@@ -19,6 +19,16 @@ This repository starts with the prompts and rule books for a fresh Hermes build.
 | [4. Test the full workflow](setup/PROMPT_04_TEST_AND_REPAIR_V0_10.md) | Check an end-to-end receiving run, recovery, and owner controls. |
 | [5. Package for judges](setup/PROMPT_05_PACKAGE_FOR_JUDGES_V0_3.md) | Document setup and prepare the run evidence. |
 
+## Email sandbox
+
+[Mailpit](https://mailpit.axllent.org/) is the local email sandbox for the receiving desk. It captures both the supplier's test email and the Worker's reply.
+
+1. Send a sample shipment notice with a packing slip to `receiving@ourshop.test.invalid` through Mailpit's SMTP server.
+2. The desk picks up the message through the Mailpit API. Intake reviews it and gives the Worker a work order.
+3. Check the receiving report against the purchase order and dock count. Open Mailpit to verify the Worker's reply in the same thread.
+
+Prompt 1 connects the sandbox inbox. Prompt 3 builds the receiving and reply workflow. Prompt 4 tests the full path from email to report and reply.
+
 ## Record the results
 
 Save the run trace and model usage for each build stage. Track the total build cost separately from the cost of one receiving test run.
