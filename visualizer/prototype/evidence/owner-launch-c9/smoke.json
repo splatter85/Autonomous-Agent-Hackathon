@@ -1,0 +1,128 @@
+{
+  "url": "http://127.0.0.1:60007/prototype/",
+  "server_pid": 56488,
+  "chrome": "158.0.8127.37",
+  "source_label": "Demonstration \u00b7 No live connection",
+  "counts": [
+    1,
+    1,
+    0,
+    1,
+    1
+  ],
+  "elapsed_seconds": 29.94,
+  "animation_lab_closed": true,
+  "work_disclosure_opened_and_reclosed": true,
+  "history": "Assignment 1\nCompleted\n\nWork item \u00b7 sample-1\n\nNew assignment received at INTAKE\n\nWorker started reading the assignment\n\nWork completed locally; sending is still separate\n\nOne outbound dispatch observed at the tube release\n\nDelivery separately confirmed; no second departure",
+  "art_fallback_hidden": true,
+  "page_errors": [],
+  "failed_requests": [],
+  "http_errors": [],
+  "external_responses": [],
+  "responses": [
+    [
+      200,
+      "http://127.0.0.1:60007/prototype/"
+    ],
+    [
+      200,
+      "http://127.0.0.1:60007/prototype/styles.css"
+    ],
+    [
+      200,
+      "http://127.0.0.1:60007/prototype/app.js"
+    ],
+    [
+      200,
+      "http://127.0.0.1:60007/assets/recovered-20261127/pixel-head-selector-happy.jpeg"
+    ],
+    [
+      200,
+      "http://127.0.0.1:60007/assets/continuation-20261127/cast-and-room/atlas-portrait.png"
+    ],
+    [
+      200,
+      "http://127.0.0.1:60007/assets/continuation-20261127/cast-and-room/nexus-portrait.png"
+    ],
+    [
+      200,
+      "http://127.0.0.1:60007/assets/continuation-20261127/cast-and-room/aureus-portrait.png"
+    ],
+    [
+      200,
+      "http://127.0.0.1:60007/assets/recovered-20261127/bright-room-intake-role-panels.jpeg"
+    ],
+    [
+      200,
+      "http://127.0.0.1:60007/assets/continuation-20261127/cast-and-room/study-registered.png"
+    ],
+    [
+      200,
+      "http://127.0.0.1:60007/prototype/preview-state.js"
+    ],
+    [
+      200,
+      "http://127.0.0.1:60007/prototype/pixel-rig.js"
+    ],
+    [
+      200,
+      "http://127.0.0.1:60007/prototype/pixel-head.js"
+    ],
+    [
+      200,
+      "http://127.0.0.1:60007/prototype/personality.js"
+    ],
+    [
+      200,
+      "http://127.0.0.1:60007/prototype/motion.js"
+    ],
+    [
+      200,
+      "http://127.0.0.1:60007/prototype/grips.js"
+    ],
+    [
+      200,
+      "http://127.0.0.1:60007/prototype/scene.js"
+    ],
+    [
+      200,
+      "http://127.0.0.1:60007/prototype/work-list.js"
+    ],
+    [
+      200,
+      "http://127.0.0.1:60007/prototype/observations.js"
+    ],
+    [
+      200,
+      "http://127.0.0.1:60007/assets/recovered-20261127/shared-chair-brown-brass.png"
+    ],
+    [
+      200,
+      "http://127.0.0.1:60007/assets/recovered-20261127/pixel-arm-viewer-left.png"
+    ],
+    [
+      200,
+      "http://127.0.0.1:60007/assets/recovered-20261127/pixel-armless-body-with-head.jpeg"
+    ],
+    [
+      200,
+      "http://127.0.0.1:60007/assets/recovered-20261127/pixel-arm-viewer-right.png"
+    ],
+    [
+      200,
+      "http://127.0.0.1:60007/assets/generated-20261127/pixel-front-expression-study-v1.png"
+    ],
+    [
+      200,
+      "http://127.0.0.1:60007/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png"
+    ],
+    [
+      200,
+      "http://127.0.0.1:60007/assets/generated-20261127/pixel-head-down-working-v1.png"
+    ],
+    [
+      200,
+      "http://127.0.0.1:60007/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png"
+    ]
+  ]
+}

@@ -828,9 +828,20 @@
           "events": [],
           "profile": "eutonos.work-attribution.v1"
         },
+        "checkpoint": {
+          "checks": [
+            "42 focused Node tests; independent Windows Chrome cast, room, keyboard, narrow, normal and reduced-motion coverage; final owner smoke 1 received / 1 completed / 0 review; 105 code/config/media paths unchanged from audited8993426; setup tree48905561 preserved; native NAV and adoption verified; normal GitHub main push and ls-remote readback passed."
+          ],
+          "date": "2026-11-27",
+          "result": "C9 standalone visualizer is integrated and published on GitHub main e5176b7da53e844d768ba054a0680fa00936be02. The owner checkout is clean at that commit; its loopback preview passed a real normal Chrome work cycle. Native NAV resolves nine committed routes and all 36 bindings, preserving the existing receiving-desk records and contracts.",
+          "what": "C9 standalone visualizer is integrated and published on GitHub main e5176b7da53e844d768ba054a0680fa00936be02. The owner checkout is clean at that commit; its loopback preview passed a real normal Chrome work cycle. Native NAV resolves nine committed routes and all 36 bindings, preserving the existing receiving-desk records and contracts.",
+          "why": "Continue verified C7/C8 without recreating artwork, repair observed transfer details and paper rolling, and preserve a durable native campaign and honest runtime boundary."
+        },
+        "last_work_request": "60b9a2077d3a2b5bbe43785fbf33d6aeeafccadd08d626797867f5926d9934bc",
         "progress": {
           "basis": "Five historical prototype stages are backfilled from preserved evidence. Integration/refinement are active; actual producer availability and final owner acceptance remain unknown.",
-          "percent": null
+          "percent": null,
+          "updated_on": "2026-11-27"
         },
         "stage_order": {
           "profile": "eutonos.stage-order.v1",
@@ -891,7 +902,7 @@
         }
       },
       "id": "agent-visualizer",
-      "next_action": "Complete C7 native/adequacy review, preserve the final candidate and integrate reviewed C9 improvements; coordinate the actual publisher with the contest Builder.",
+      "next_action": "Wait for the not-yet-built contest ETHOS runtime and Builder handoff; qualify a producer-owned sanitized read-only snapshot in AV11, then address actual-source findings and Rick visual acceptance in AV12.",
       "status": "active",
       "summary": "Continue the existing visualizer from C7/C8, preserve artwork/provenance, integrate with the contest repository and EUTONOS, refine observed defects and qualify a read-only connection to actual ETHOS activity. The original receiving-desk campaign and role contracts remain owned by the contest Builder.",
       "title": "Agent Visualizer contest integration",
@@ -1523,14 +1534,63 @@
             "kind": "created",
             "recorded_at": "2026-11-27T23:02:25.254395+00:00"
           },
-          "events": [],
+          "events": [
+            {
+              "completed_revision": "78ea1c72193cefca9ba8817be442a09f5667a9d9c21a0e1f00d055797c728cce",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": null,
+                "session": null
+              },
+              "event_id": "a8222668-ad56-5695-81c7-465616a2c9f9",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-27T23:40:16.384301+00:00",
+              "work_event_id": "work-56339ef57948c4b95e75"
+            }
+          ],
           "profile": "eutonos.work-attribution.v1"
-        }
+        },
+        "last_work_request": "0e9632cc10114128e4e212385e0cc27e46f966bf2b052ed4f0b442855b487086",
+        "progress": {
+          "basis": "GitHub main e5176b7da53e844d768ba054a0680fa00936be02 and the clean owner checkout match. NAV resolves nine committed records and all 36 bindings, adoption verification passes, the actual owner Chrome cycle passed, and checkpoint RAM closeout-d53a91403b5f4029f760 landed with current_verified true. The parent campaign remains open; live qualification and owner acceptance are AV11/AV12.",
+          "percent": 100,
+          "updated_on": "2026-11-27"
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "78ea1c72193cefca9ba8817be442a09f5667a9d9c21a0e1f00d055797c728cce",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": null,
+                "session": null
+              },
+              "event_id": "a8222668-ad56-5695-81c7-465616a2c9f9",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-27T23:40:16.384301+00:00",
+              "work_event_id": "work-56339ef57948c4b95e75"
+            },
+            "checks": [
+              "visualizer/prototype/work-notes/integration-closeout-c9.md",
+              "visualizer/prototype/work-notes/nav-review-c9.md: nine routes, 36 bindings, native current source/maps and committed retrieval",
+              "visualizer/prototype/work-notes/launch-c9.md: actual owner checkout cycle and loopback preview",
+              "RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json",
+              "setup tree 48905561a40d6a077b6b398f2e336888ffbfb17c preserved; all eight preexisting work records unchanged"
+            ],
+            "date": "2026-11-27",
+            "id": "work-56339ef57948c4b95e75",
+            "result": "GitHub main e5176b7da53e844d768ba054a0680fa00936be02 and the clean owner checkout match. NAV resolves nine committed records and all 36 bindings, adoption verification passes, the actual owner Chrome cycle passed, and checkpoint RAM closeout-d53a91403b5f4029f760 landed with current_verified true. The parent campaign remains open; live qualification and owner acceptance are AV11/AV12.",
+            "status": "completed",
+            "what": "Integrated the reviewed C9 visualizer, campaign and native EUTONOS records into the contest repository.",
+            "why": "Deliver the existing animated workstation without replacing concurrent contest setup or claiming an unbuilt runtime."
+          }
+        ]
       },
       "id": "agent-visualizer-av10",
-      "next_action": "Complete the stage acceptance described in the campaign.",
       "parent_id": "agent-visualizer",
-      "status": "active",
+      "status": "completed",
       "summary": "Integrate reviewed source plus existing EUTONOS setup into contest main without overwriting concurrent work. Update NAV, native board, RAM and ChatGPT/DC entry route; run tests, merge locally, push and verify exact local/GitHub refs.",
       "title": "Repository and EUTONOS integration",
       "type": "stage"
@@ -1556,10 +1616,11 @@
           },
           "events": [],
           "profile": "eutonos.work-attribution.v1"
-        }
+        },
+        "last_work_request": "7cebff56977bc2960702fd8b0ee4989d7fb84b8380158a2bb35d8e112a9bf222"
       },
       "id": "agent-visualizer-av11",
-      "next_action": "Obtain the contest Builder's actual publisher binding and sanitized source sample.",
+      "next_action": "Wait for the contest build campaign first Builder handoff. Rick and the coordinator confirmed the runtime is not built; then coordinate a producer-owned sanitized read-only snapshot using runtime-handoff-av11.md. Do not start Hermes from this visualizer campaign.",
       "parent_id": "agent-visualizer",
       "status": "blocked",
       "summary": "Coordinate with the actual contest Builder. Receive an authorized sanitized publisher and stable source/run/worker/queue IDs with sequence/snapshot guarantees, then trace real input, work, review, completion and independent role events to screen. Never infer outcomes from session existence or demonstrations.",
@@ -1600,4 +1661,9 @@
   ],
   "profile": "eutonos.tokenslang.board.v1"
 }
+```
+
+
+```tokenslang-ram-links
+{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json"],"work_id":"agent-visualizer"}],"profile":"eutonos.tokenslang.ram-links.v2"}
 ```

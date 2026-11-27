@@ -108,6 +108,33 @@ Derived from closeout results; agents write each result once.
 ```tokenslang-change
 {
   "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-56339ef57948c4b95e75",
+  "title": "Repository and EUTONOS integration",
+  "summary": "GitHub main e5176b7da53e844d768ba054a0680fa00936be02 and the clean owner checkout match. NAV resolves nine committed records and all 36 bindings, adoption verification passes, the actual owner Chrome cycle passed, and checkpoint RAM closeout-d53a91403b5f4029f760 landed with current_verified true. The parent campaign remains open; live qualification and owner acceptance are AV11/AV12.",
+  "status": "completed",
+  "date": "2026-11-27",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "agent-visualizer-av10",
+    "why": "Deliver the existing animated workstation without replacing concurrent contest setup or claiming an unbuilt runtime.",
+    "checks": [
+      "visualizer/prototype/work-notes/integration-closeout-c9.md",
+      "visualizer/prototype/work-notes/nav-review-c9.md: nine routes, 36 bindings, native current source/maps and committed retrieval",
+      "visualizer/prototype/work-notes/launch-c9.md: actual owner checkout cycle and loopback preview",
+      "RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json",
+      "setup tree 48905561a40d6a077b6b398f2e336888ffbfb17c preserved; all eight preexisting work records unchanged"
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
   "id": "work-2563b1ecdc7b44f02629",
   "title": "Set up EUTONOS for the contest repository",
   "summary": "Project registration, Docs, delegation, dashboard, native board, NAV and RAM are ready on the existing runtime.",
