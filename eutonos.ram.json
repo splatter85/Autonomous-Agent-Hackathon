@@ -1,0 +1,11 @@
+{
+  "current_task": "WORK.md",
+  "namespace": "autonomous-agent-hackathon.native",
+  "profile": "eutonos.tokenslang.ram-config.v1",
+  "repository_id": "autonomous-agent-hackathon.repo",
+  "scope_id": "autonomous-agent-hackathon.local",
+  "store_root": "RAM",
+  "work_owners": {
+    "agentware-contest-build": "WORK.md"
+  }
+}

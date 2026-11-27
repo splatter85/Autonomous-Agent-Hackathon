@@ -1,0 +1,80 @@
+{
+  "adoption_profile": {
+    "modules": [
+      "dashboard",
+      "delegation",
+      "docs",
+      "nav",
+      "ram"
+    ],
+    "namespace": "autonomous-agent-hackathon.native",
+    "nav": {
+      "context_paths": [
+        "docs/ARCHITECTURE.md",
+        "README.md"
+      ],
+      "excluded_roots": [
+        "node_modules"
+      ],
+      "map_root": "NAV",
+      "source_roots": [
+        "setup"
+      ]
+    },
+    "owners": {
+      "architecture": {
+        "path": "docs/ARCHITECTURE.md",
+        "resource_id": "autonomous-agent-hackathon.doc.architecture"
+      },
+      "current_task": {
+        "path": "WORK.md",
+        "resource_id": "autonomous-agent-hackathon.doc.current-task"
+      },
+      "purpose": {
+        "path": "README.md",
+        "resource_id": "autonomous-agent-hackathon.doc.purpose"
+      }
+    },
+    "profile": "eutonos.tokenslang.adoption-profile.v1",
+    "repository_id": "autonomous-agent-hackathon.repo",
+    "scope_id": "autonomous-agent-hackathon.local"
+  },
+  "identity_owners_fingerprint": "3f2c694bf197896863ea4ccbe1637c21d2191ca9fa0629a6e0f49a090eb1bf3a",
+  "managed": {
+    "AGENTS.md": {
+      "mode": "block",
+      "sha256": "2bf99d4ef3d026622330d65bf3d31f465f27eb144a39c8ce6cf9a55702f791de"
+    },
+    "CLAUDE.md": {
+      "mode": "whole",
+      "sha256": "5bcc46a3b1749eb78ab443c3090655ebc2dc5d68efa01ff1a4ec40811d4d1a1d"
+    },
+    "eutonos.nav.json": {
+      "mode": "whole",
+      "sha256": "4387f7ff43d4e9937b840e1805fe0432c264d16406783e6569ed7e16346d35a1"
+    },
+    "eutonos.ram.json": {
+      "mode": "whole",
+      "sha256": "3abc1dd80c922a7b0ba751b411bf688da4a5dad6b2b7965f094d89d38dd42cb4"
+    },
+    "eutonos.read.json": {
+      "mode": "whole",
+      "sha256": "b68d359d7699b99afb934eafca67b2d454493653c865605bf62a0a1904d51dec"
+    },
+    "tools/eutonos_project.py": {
+      "mode": "whole",
+      "sha256": "a320dbe7d386909a87245cb9cf74fce201d0e954188b4500c0c8d5d45eb8fb2c"
+    }
+  },
+  "package_version": "0.5.4",
+  "profile": "eutonos.tokenslang.adoption-manifest.v1",
+  "profile_fingerprint": "9f796c228b8595fbe967d457aa968f4b8e14ac881cf9e5ce6a81eb298b2a51a8",
+  "selected_modules": [
+    "dashboard",
+    "delegation",
+    "docs",
+    "nav",
+    "ram"
+  ],
+  "source_fingerprint": "273d37988b21f3d869f6d58e7755c6f4536e053b8146f300f9c3c121b9801c08"
+}
