@@ -174,11 +174,54 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
     sheets.push(sheet);
   }
   const paper=node(deskPropsLayer,'g',{'data-prop':'active-paper',display:'none'});
+  const paperClip=node(defs,'clipPath',{id:id('unrolled-paper'),clipPathUnits:'userSpaceOnUse'});
+  const unrolledEdge=node(paperClip,'path');
+  gradient(defs,id('paper-curl'),[
+    ['0%','#bdaa85'],['22%','#f3e6c7'],['40%','#fff6dd'],['68%','#eadbb9'],['100%','#a68e65']
+  ],{x2:'0%',y2:'100%'});
   const flatPaper=node(paper,'g',{'data-paper-shape':'flat'});
   paperFace(flatPaper,url('paper'));
   const rolledPaper=node(paper,'g',{'data-paper-shape':'rolled',display:'none'});
-  node(rolledPaper,'rect',{x:-31,y:-5,width:62,height:10,rx:4,fill:url('paper'),stroke:'#bca885','stroke-width':1});
-  node(rolledPaper,'ellipse',{cx:30,cy:0,rx:3,ry:5,fill:'#efe1bc',stroke:'#a49270','stroke-width':1});
+  node(rolledPaper,'rect',{x:-31,y:-5,width:62,height:10,rx:4,fill:url('paper-curl'),stroke:'#ac9570','stroke-width':1});
+  node(rolledPaper,'ellipse',{cx:30,cy:0,rx:3,ry:5,fill:'#cdbb96',stroke:'#917c5a','stroke-width':1});
+  node(rolledPaper,'path',{d:'M30 -3.5 C32.4 -3.7 32.4 3.8 30.2 3.8 C28.3 3.8 28.2 -2.1 29.9 -2.1 C31.2 -2.1 31.4 1.5 30.2 1.5',
+    fill:'none',stroke:'#fff0cf','stroke-width':.9,'stroke-linecap':'round'});
+
+  function setPaperShape(roll=0) {
+    const n=Number.isFinite(roll) ? Math.max(0,Math.min(1,roll)) : 0;
+    flatPaper.setAttribute('display',n===1?'none':'inline');
+    rolledPaper.setAttribute('display',n===0?'none':'inline');
+    if (n===0) {
+      flatPaper.removeAttribute('clip-path');
+      flatPaper.removeAttribute('transform');
+      return;
+    }
+    if (n===1) {
+      rolledPaper.removeAttribute('transform');
+      return;
+    }
+
+    // The near hand starts winding the far edge. Keep the remaining print and
+    // handwritten ink at full height until that diagonal edge passes over them.
+    const cutY=-32+66*n;
+    const slideY=-34*n;
+    const leftX=-56-10*n, rightX=50+16*n;
+    const lead=4.5*Math.sin(Math.PI*n);
+    const slope=-2*lead/(rightX-leftX);
+    const cutAt=x=>cutY+lead+(x-leftX)*slope;
+    unrolledEdge.setAttribute('d',`M-78 ${cutAt(-78)} L78 ${cutAt(78)} V37 H-78Z`);
+    const width=1-(1-62/132)*n*n*(3-2*n);
+    flatPaper.setAttribute('clip-path',url('unrolled-paper'));
+    flatPaper.setAttribute('transform',`translate(0 ${slideY}) scale(${width} 1)`);
+
+    // The roll shares the cut edge. Its diameter grows while the folded width
+    // settles into the carrier-sized roll already used by the grip and loader.
+    const dx=(rightX-leftX)*width, dy=-2*lead;
+    const centerX=(rightX+leftX)*width/2, centerY=cutY+slideY;
+    const angle=Math.atan2(dy,dx)*180/Math.PI;
+    const diameter=n*(2-n);
+    rolledPaper.setAttribute('transform',`translate(${centerX} ${centerY}) rotate(${angle}) scale(${Math.hypot(dx,dy)/62} ${diameter})`);
+  }
   let inkPoints=[];
   const ink=node(flatPaper,'path',{d:'',stroke:'#365c61','stroke-width':1.5,fill:'none'});
   const pen=node(deskPropsLayer,'g',{'data-prop':'pen'});
@@ -224,7 +267,7 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
     chairLayer, bodyLayer, armLayer, propsLayer, deskPropsLayer,
     getProp: name=>props[name],
     placeProp(name,parent=deskPropsLayer){const prop=props[name];if(prop&&prop.parentNode!==parent)parent.append(prop);},
-    setPaperShape(roll=0){const n=Math.max(0,Math.min(1,roll));flatPaper.setAttribute('transform',`scale(1 ${1-n*.88})`);flatPaper.setAttribute('opacity',1-n);rolledPaper.setAttribute('display',n>0?'inline':'none');rolledPaper.setAttribute('opacity',n);},
+    setPaperShape,
     setInk(){inkPoints=[];ink.setAttribute('d','');},
     addInkPoint(x,y,row=0){if(!Number.isFinite(x)||!Number.isFinite(y))return;const last=inkPoints.at(-1);if(last&&Math.hypot(last.x-x,last.y-y)<.4&&last.row===row)return;inkPoints.push({x,y,row});ink.setAttribute('d',inkPoints.map((p,i)=>`${!i||p.row!==inkPoints[i-1].row?'M':'L'}${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join(' '));},
     setCapsuleOpen(open){capsuleParts.closedCap.setAttribute('display',open?'none':'inline');},
