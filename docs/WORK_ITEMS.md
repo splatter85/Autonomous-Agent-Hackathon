@@ -306,7 +306,21 @@
             "kind": "created",
             "recorded_at": "2026-11-27T22:35:40.742491+00:00"
           },
-          "events": [],
+          "events": [
+            {
+              "completed_revision": "21b481312fac231b04bed2715d93e1f582b6e019065471e58003453b25cc99bb",
+              "context": {
+                "app": null,
+                "model": null,
+                "session": null
+              },
+              "event_id": "8223327b-fca1-5bed-9814-c3776fef7f82",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-27T22:59:16.892063+00:00",
+              "work_event_id": "work-2563b1ecdc7b44f02629"
+            }
+          ],
           "profile": "eutonos.work-attribution.v1"
         },
         "checkpoint": {
@@ -442,8 +456,8 @@
             "evidence": [],
             "id": "add.project-entries",
             "related_work_ids": [],
-            "remaining_action": "Owner-managed installer consent if ever needed",
-            "required": true,
+            "remaining_action": "Installer-managed permissions are outside the owner-selected dev-linked setup. This check remains blocked because no managed installer consent is recorded.",
+            "required": false,
             "state": "blocked",
             "title": "Project permission entries and exclude lines applied; Effects recorded on the project.",
             "verification_history": []
@@ -747,17 +761,45 @@
             "verification_history": []
           }
         ],
-        "last_work_request": "c2b580f8b82392792f60bbfb1c58f2ccdd44156ff565a395f0dec964aa600113",
+        "last_work_request": "3da755664ca65f4930f97e1a951e54448653336fb52c093cbaf615c8727ba523",
         "progress": {
-          "basis": "All three selected modules are locally verified. The remaining required check is conditional on owner-managed installer consent.",
-          "percent": null,
+          "basis": "Project registration, Docs, delegation, dashboard, native board, NAV and RAM are ready on the existing runtime.",
+          "percent": 100,
           "updated_on": "2026-11-27"
-        }
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "21b481312fac231b04bed2715d93e1f582b6e019065471e58003453b25cc99bb",
+              "context": {
+                "app": null,
+                "model": null,
+                "session": null
+              },
+              "event_id": "8223327b-fca1-5bed-9814-c3776fef7f82",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-27T22:59:16.892063+00:00",
+              "work_event_id": "work-2563b1ecdc7b44f02629"
+            },
+            "checks": [
+              "Committed NAV refresh 37cf93a; setup verify passed and the guided add plan reported every step done.",
+              "Terra independently confirmed fresh NAV and reviewed the dev-linked checklist scope.",
+              "Native campaign stage order, RAM readback and the dashboard projection were verified.",
+              "Installer-managed project entries remain blocked and were not applied. The fresh Hermes build and its compaction recovery have not run."
+            ],
+            "date": "2026-11-27",
+            "id": "work-2563b1ecdc7b44f02629",
+            "result": "Project registration, Docs, delegation, dashboard, native board, NAV and RAM are ready on the existing runtime.",
+            "status": "completed",
+            "what": "Verified the existing dev-linked setup and refreshed NAV after the visualizer merge.",
+            "why": "Rick chose the existing dev-linked EUTONOS setup used for his other repositories."
+          }
+        ]
       },
       "id": "agentware-contest-eutonos-adoption",
-      "next_action": "Owner-managed installer consent if ever needed",
-      "status": "blocked",
-      "summary": "Track the packaged add-repository checklist in this contest repository. This setup records current work and source navigation for the build.",
+      "status": "completed",
+      "summary": "Record the dev-linked setup for this checkout, including work tracking, NAV and RAM. Installer-managed entries are outside this project setup.",
       "title": "Set up EUTONOS for the contest repository",
       "type": "slice"
     },
