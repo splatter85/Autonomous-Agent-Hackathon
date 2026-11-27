@@ -1,0 +1,14 @@
+# Independent integration coverage review
+
+**Verdict — ACCEPT** for `d8d86e87838c621691c55807a7e1661433a2d6a0` as the Pixel/bright-studio **local fixture prototype**. The independent integration coverage is proportionate to the changed paths. I found no material uncovered risk within this scope.
+
+| Area | Evidence reviewed |
+| --- | --- |
+| Exact merge and preservation | Read-only Git inspection on Splatter verified parents `042b663ea30cde7809c3652f4abacb30390ee23e` (C2) and `dccf01abebdba8c3f6dafc4427b8763d1a75593b` (main). Against main, 75 files changed, with 66 additions and nine modifications. All 73 visualizer paths, the handoff and the five appended TRACE lines match C2. All 32 paths changed from C2 match main. The seven prior reference/concept rasters match main exactly. The candidate diff passed its whitespace check. |
+| Artwork, documentation and calibration | Independently recomputed SHA-256 and byte length for all 25 archived rasters and all 22 listed prototype checkpoint files. Every entry matched. The scoped plan, checkpoint ledger, manifests, registration data, author reviews and handoff distinguish accepted source bytes, prototype measurements and remaining artwork. |
+| Functional coverage | The native integration run recorded 12 premerge, 16 pulse and five source tests passing. The focused reducer suite recorded nine passing cases on Windows, including duplicate delivery/intake, local completion, selected-item isolation, retained review and explicit closure. Prior module-level rechecks exercised the independent arm-depth repair, front/turned face and interrupted blink behavior. The candidate retains those tested prototype bytes. |
+| Browser coverage | The C2 evidence records normal dispatch, a subsequent flagged intake, explicit review closure, a reduced-motion split result, keyboard control and a narrow layout. All six retained JPEGs decoded. I inspected the 390 × 844 control capture and the hidden-character capture, which retains readable counts, status and review paper with the chair and robot removed. |
+
+The native checker result remains **BLOCKED / COVERAGE_REVIEW_REQUIRED** for the 75 unregistered paths. This record supplies the documented external coverage judgment and changes no checker configuration. The open limits remain finger contact, simplified handoffs/capsule preparation, the result-tray slide, other characters and room, live-runtime integration and Rick’s visual acceptance. The evidence supports the scoped prototype merge. A later expansion of those features needs its own acceptance evidence.
+
+Reviewed by the Astra integration-coverage reviewer, November 27, 2026. This reviewer authored the separate Pixel head module and previously cross-reviewed the rig, workstation and controls. The integration judgment above uses immutable Git comparisons, digest checks, shared test results and preserved browser evidence.

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Pixel contact regression</title>
+<h1>Pixel contact regression</h1>
+<p id="result" role="status">Checking both wrists against the composed rig…</p>
+<svg id="workstation" viewBox="0 0 1536 865" width="640" aria-label="Pixel contact test rig"></svg>
+<script type="module">
+import {createScene} from '../scene.js';
+import {createPixelRig} from '../pixel-rig.js';
+import {createPixelHead} from '../pixel-head.js';
+import {pixelContact} from '../motion.js';
+
+const result = document.querySelector('#result');
+try {
+  const scene = createScene(document.querySelector('#workstation'), {assetBase: '../../assets/'});
+  const rig = createPixelRig({...scene, assetBase: '../../assets/'});
+  const {neck, headWidth} = rig.getAnchors();
+  const head = createPixelHead(rig.headMount, {assetBase: '../../assets/', neck, headWidth});
+  let seed = 20261127;
+  function random() {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 2 ** 32;
+  }
+  let maxError = 0;
+  let maxAngle = 0;
+  for (let index = 0; index < 128; index++) {
+    const pose = {recline: random() * 18, lean: random() * 20 - 10, shiftX: random() * 360 - 180};
+    for (const side of ['left', 'right']) {
+      pose[side + 'Shoulder'] = 300 * random() - 150;
+      pose[side + 'Elbow'] = 310 * random() - 155;
+      pose[side + 'Wrist'] = 220 * random() - 110;
+    }
+    rig.setPose(pose);
+    for (const side of ['left', 'right']) {
+      const actual = rig.getGripPose(side);
+      const predicted = pixelContact(pose, side);
+      maxError = Math.max(maxError, Math.hypot(actual.x - predicted.x, actual.y - predicted.y));
+      maxAngle = Math.max(maxAngle, Math.abs(((actual.angle - predicted.angle + 540) % 360) - 180));
+    }
+  }
+  if (!(maxError < .001 && maxAngle < .001)) throw Error('Grip drift exceeds tolerance');
+  result.textContent = 'PASS · 256 wrist comparisons. Maximum position error ' + maxError.toExponential(2) +
+    ' px, maximum angular error ' + maxAngle.toExponential(2) + '°.';
+
+  rig.setPose({lean: -2, recline: 0, shiftX: 0, leftShoulder: -35.8, leftElbow: 41.5,
+    leftWrist: -.5, rightShoulder: 9, rightElbow: -4, rightWrist: 4});
+  head.setPose({view: 'working', expression: 'focused'});
+} catch (error) {
+  result.textContent = 'FAIL · ' + error.message;
+  throw error;
+}
+</script>
+</html>

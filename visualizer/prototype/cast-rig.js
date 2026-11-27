@@ -1,0 +1,232 @@
+import { createPixelRig } from './pixel-rig.js';
+import registration from './cast-registration.json' with {type:'json'};
+
+const SVG = 'http://www.w3.org/2000/svg';
+const SIDES = ['left', 'right'];
+const FRONT_FACES = ['neutral', 'focused', 'curious', 'happy', 'concerned', 'sleepy', 'wake'];
+const HEAD_VIEWS = ['left', 'right', 'working', 'thinking'];
+const DEG = 180 / Math.PI;
+let nextInstance = 0;
+
+export const CAST_CAPABILITIES = Object.freeze({
+  nexus: { expressions: true, gaze: true, blink: true, tilt: true, views: true,
+    description: 'Coordinated silver face and registered head views.' },
+  atlas: { expressions: false, gaze: true, blink: true, tilt: false, views: true,
+    description: 'Blue optic travels within the fixed opening in the sphere.' },
+  aureus: { expressions: false, gaze: false, blink: true, tilt: true, views: true,
+    description: 'Rigid brass face, neck tilt and optical dimming. Direction poses use a fixed-view approximation.' }
+});
+
+function element(parent, type, attrs = {}) {
+  const e = document.createElementNS(SVG, type);
+  for (const [key,value] of Object.entries(attrs)) e.setAttribute(key, value);
+  if (parent) parent.append(e);
+  return e;
+}
+
+function transform(node, m) {
+  node.setAttribute('transform', 'matrix(' + [m.a,m.b,m.c,m.d,m.e,m.f].join(' ') + ')');
+}
+
+function project(m, [x,y]) {
+  const p = m.transformPoint({x,y});
+  return {x:p.x,y:p.y};
+}
+
+function distance(a,b) { return Math.hypot(b[0]-a[0],b[1]-a[1]); }
+
+function placeLink(node, a, b, from, to, thickness) {
+  const dx=to.x-from.x, dy=to.y-from.y;
+  const original = Math.atan2(b[1]-a[1],b[0]-a[0]) * DEG;
+  // Only the longitudinal dimension can extend; the metal retains its thickness.
+  const m = new DOMMatrix().translate(from.x,from.y).rotate(Math.atan2(dy,dx)*DEG)
+    .scale(Math.hypot(dx,dy)/distance(a,b), thickness).rotate(-original).translate(-a[0],-a[1]);
+  transform(node,m);
+}
+
+function elbowBetween(shoulder, wrist, upper, lower, side) {
+  const dx=wrist.x-shoulder.x, dy=wrist.y-shoulder.y;
+  const d=Math.max(.0001,Math.hypot(dx,dy));
+  // A fixed-view source cannot articulate perspective and depth. Long reaches
+  // extend the links just enough to retain actual grip registration. Short
+  // reaches foreshorten the longer bone and keep the joint inside both ends.
+  const stretch=Math.max(1,d/(upper+lower)*1.001);
+  const a=Math.min(upper*stretch,lower*stretch+d*.97);
+  const b=Math.min(lower*stretch,a+d*.97);
+  const along=(a*a-b*b+d*d)/(2*d);
+  const across=Math.sqrt(Math.max(0,a*a-along*along))*(side==='left'?1:-1);
+  return { x:shoulder.x+(along*dx-across*dy)/d, y:shoulder.y+(along*dy+across*dx)/d, stretch };
+}
+
+function drawBearing(group, x, y, radius, fill) {
+  return element(group,'circle',{cx:x,cy:y,r:radius,fill,stroke:'#323338','stroke-width':1.0});
+}
+
+/**
+ * Install the selected additional cast member. The common chair and contact
+ * frame come directly from the Pixel rig. Only its chair is mounted on screen.
+ * The cast supplies all visible body, face, optic, arm, palm and finger pixels.
+ */
+export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,assetBase='../assets/',idPrefix='cast'}) {
+  const spec=registration.characters[character];
+  if (!spec) throw new RangeError('Unknown cast member: '+character);
+  const uid=idPrefix+'-'+character+'-'+(++nextInstance);
+  const detachedBody=element(null,'g'), detachedArms=element(null,'g');
+  const driver=createPixelRig({chairLayer,bodyLayer:detachedBody,armLayer:detachedArms,assetBase,idPrefix:uid+'-chair'});
+  const body=element(bodyLayer,'g',{'data-cast':character,'pointer-events':'none'});
+  const defs=element(body,'defs');
+  const base=new URL(assetBase.replace(/\/?$/, '/'),document.baseURI);
+  element(defs,'image',{id:uid+'-sheet',width:spec.atlas.width,height:spec.atlas.height,
+    href:new URL('continuation-20261127/cast-and-room/'+character+'-parts.png',base).href});
+  const metal=element(defs,'radialGradient',{id:uid+'-metal',cx:'.34',cy:'.26',r:'.82'});
+  const colors=character==='aureus'?['#c3aa70','#705b31','#1d1912']:['#bdc3c6','#666963','#191b1e'];
+  for(const [i,offset] of ['0','.44','1'].entries()) element(metal,'stop',{offset,'stop-color':colors[i]});
+  const metalFill='url(#'+uid+'-metal)';
+
+  function sprite(parent,key) {
+    const [x,y,w,h,sx,sy]=spec.atlas.sprites[key];
+    const e=element(parent,'svg', {x:sx,y:sy,width:w,height:h,viewBox:[x,y,w,h].join(' '),
+      overflow:'hidden','data-sprite':key});
+    element(e,'use',{href:'#'+uid+'-sheet'});
+    return e;
+  }
+
+  const trunk=element(body,'g',{'data-cast-part':'seated-body'});
+  sprite(trunk,'torso');
+  const face=element(trunk,'g',{'data-cast-part':character==='atlas'?'optic':'head'});
+  let updateFace;
+  if (character==='nexus') {
+    const view=element(face,'svg',{overflow:'hidden'});
+    element(view,'use',{href:'#'+uid+'-sheet'});
+    const eyes=element(face,'svg',{overflow:'hidden','data-cast-part':'gaze',display:'none'});
+    element(eyes,'use',{href:'#'+uid+'-sheet'});
+    let currentKey, currentPatch;
+    updateFace=pose=>{
+      const key=HEAD_VIEWS.includes(pose.view)?pose.view:pose.blink?'blink':
+        FRONT_FACES.includes(pose.expression)?pose.expression:'neutral';
+      if(key!==currentKey){
+        const [x,y,w,h,sx,sy]=spec.atlas.sprites[key];
+        for(const [k,v] of Object.entries({x:sx,y:sy,width:w,height:h,viewBox:[x,y,w,h].join(' '),'data-face':key})) view.setAttribute(k,v);
+        currentKey=key;
+      }
+      const depth=Math.max(Math.abs(pose.gazeX),Math.abs(pose.gazeY));
+      const hasGaze=FRONT_FACES.includes(key)&&depth>.01;
+      eyes.setAttribute('display',hasGaze?'inline':'none');
+      if(hasGaze){
+        const direction=Math.abs(pose.gazeX)>=Math.abs(pose.gazeY)?(pose.gazeX<0?'left':'right'):(pose.gazeY<0?'up':'down');
+        const patch=key+'-'+direction;
+        if(patch!==currentPatch){
+          const [x,y,w,h,sx,sy]=spec.atlas.sprites[patch];
+          for(const [k,v] of Object.entries({x:sx,y:sy,width:w,height:h,viewBox:[x,y,w,h].join(' ')}))eyes.setAttribute(k,v);
+          currentPatch=patch;
+        }
+        eyes.setAttribute('opacity',Math.min(depth,1));
+      }
+      face.setAttribute('transform','rotate('+pose.tilt+' '+spec.neck.join(' ')+')');
+    };
+  } else if (character==='atlas') {
+    // The photographic white shell and black rim remain fixed. Only pixels
+    // inside the machined opening can move. Keep the original brass lens ring.
+    const aperture='M501 319 Q570 310 643 320 Q656 354 647 393 L641 403 Q573 412 498 402 Q484 360 501 319Z';
+    const clip=element(defs,'clipPath',{id:uid+'-aperture'});
+    element(clip,'path',{d:aperture});
+    const recess=element(face,'g',{'clip-path':'url(#'+uid+'-aperture)'});
+    element(recess,'path',{d:aperture,fill:'#171a1d'});
+    for(const x of [518,531,612,626]) element(recess,'path',{d:'M'+x+' 313q-12 51 1 95',fill:'none',stroke:'#474341','stroke-width':2});
+    const carrier=element(recess,'g',{'data-cast-part':'moving-lens'});
+    element(carrier,'ellipse',{cx:572,cy:361,rx:56,ry:54,fill:metalFill,stroke:'#26221b','stroke-width':2});
+    sprite(carrier,'optic');
+    const shutter=element(recess,'path',{d:'M482 311H660V360Q572 371 482 360ZM482 413H660V369Q572 359 482 369Z',fill:'#393b3a'});
+    updateFace=pose=>{
+      const x=pose.view==='left'?-1:pose.view==='right'?1:pose.gazeX;
+      const y=['working','thinking'].includes(pose.view)?1:pose.gazeY;
+      carrier.setAttribute('transform','translate('+(x*20)+' '+(y*9)+')');
+      shutter.setAttribute('display',pose.blink||pose.expression==='sleepy'?'inline':'none');
+    };
+  } else {
+    sprite(face,'head');
+    const dim=element(face,'g',{fill:'#242117',opacity:'.8'});
+    for(const x of [258,308]) element(dim,'ellipse',{cx:x,cy:119,rx:11,ry:12});
+    updateFace=pose=>{
+      const yaw=pose.view==='left'?-1:pose.view==='right'?1:0;
+      const pitch=pose.view==='thinking'?1:pose.view==='working'?.68:0;
+      const [nx,ny]=spec.neck;
+      const head=new DOMMatrix().translate(nx,ny).rotate(pose.tilt).translate(0,pitch*6)
+        .skewX(yaw*4).scale(1-.045*Math.abs(yaw),1-.065*pitch).translate(-nx,-ny);
+      transform(face,head);
+      dim.setAttribute('display',pose.blink||pose.expression==='sleepy'?'inline':'none');
+    };
+  }
+
+  const behind=element(body,'g',{'data-cast-part':'arms-behind'});
+  const front=element(armLayer,'g',{'data-cast':character,'data-cast-part':'arms-front','pointer-events':'none'});
+  const arms={};
+  for(const side of SIDES){
+    const group=element(front,'g',{'data-arm':side});
+    const upper=element(group,'g'), fore=element(group,'g'), palm=element(group,'g');
+    const propLayer=element(group,'g',{'data-grip-layer':side});
+    const fingers=element(group,'g'), curl=element(fingers,'g');
+    const [s,e,w]=spec[side];
+    drawBearing(upper,...s,character==='atlas'?11:18,metalFill);
+    sprite(upper,side+'Upper');
+    drawBearing(fore,...e,character==='atlas'?15:17,metalFill);
+    sprite(fore,side+'Fore');
+    drawBearing(palm,...w,character==='atlas'?15:13,metalFill);
+    sprite(palm,side+'Palm');
+    sprite(curl,side+'Fingers');
+    arms[side]={group,upper,fore,palm,propLayer,fingers,curl};
+  }
+
+  const pose={lean:0,recline:0,tilt:0,gazeX:0,gazeY:0,view:'front',expression:'neutral',blink:false};
+  const world={};
+  function setPose(next={}) {
+    Object.assign(pose,next);
+    driver.setPose(next);
+    const canonical=driver.getAnchors();
+    const seat=canonical.seat;
+    const pitch=Math.max(0,Math.min(1,pose.recline/18));
+    const [sx,sy]=spec.seat,[hx,hy]=spec.hinge;
+    const bodyFrame=new DOMMatrix().translate(seat.x,seat.y).scale(spec.scale).translate(-sx,-sy)
+      .translate(hx,hy).rotate(pose.lean).translate(-hx,-hy)
+      .translate(sx,sy).scale(1-.026*pitch,1-.095*pitch).translate(-sx,-sy);
+    transform(trunk,bodyFrame);
+    updateFace(pose);
+    world.seat=seat;world.sceneNeck=project(bodyFrame,spec.neck);
+    for (const side of SIDES) {
+      const arm=arms[side];
+      const requestedDepth=next[side+'ArmDepth']??next.armDepth;
+      if(requestedDepth)pose[side+'ArmDepth']=requestedDepth;
+      const depth=pose[side+'ArmDepth']==='behind'?behind:front;
+      if(arm.group.parentNode!==depth)depth.append(arm.group);
+      const [srcShoulder,srcElbow,srcWrist,srcGrip]=spec[side];
+      const shoulder=project(bodyFrame,srcShoulder),grip=driver.getGripPose(side);
+      const handFrame=new DOMMatrix().translate(grip.x,grip.y).rotate(grip.angle)
+        .scale(spec.scale).translate(-srcGrip[0],-srcGrip[1]);
+      const wrist=project(handFrame,srcWrist);
+      const elbow=elbowBetween(shoulder,wrist,distance(srcShoulder,srcElbow)*spec.scale,
+        distance(srcElbow,srcWrist)*spec.scale,side);
+      placeLink(arm.upper,srcShoulder,srcElbow,shoulder,elbow,spec.scale);
+      placeLink(arm.fore,srcElbow,srcWrist,elbow,wrist,spec.scale);
+      transform(arm.palm,handFrame);
+      transform(arm.fingers,handFrame);
+      const mode=pose[side+'Grip']??'open';
+      const amount=mode==='open'?0:Math.min(1,Math.max(0,pose[side+'GripAmount']??1));
+      const [gx,gy]=srcGrip;
+      const bend={sheet:.28,pen:.48,capsule:.38}[mode]??0;
+      const curlFrame=new DOMMatrix().translate(gx,gy).rotate(amount*(side==='left'?-5:5))
+        .scale(1-.08*amount,1-bend*amount).translate(-gx,-gy);
+      transform(arm.curl,curlFrame);
+      arm.group.setAttribute('data-grip-mode',mode);
+      arm.group.setAttribute('data-link-extension',elbow.stretch.toFixed(3));
+      world[side+'Shoulder']=shoulder;world[side+'Elbow']={x:elbow.x,y:elbow.y};world[side+'Wrist']=wrist;
+      world[side+'Grip']={x:grip.x,y:grip.y};
+      world[side+'Fingertip']=project(handFrame.multiply(curlFrame),[gx,gy+42]);
+    }
+  }
+  setPose();
+  return {
+    setPose,getGripPose:side=>driver.getGripPose(side),getGripLayer:side=>arms[side]?.propLayer,
+    getAnchors:()=>({neck:{x:spec.neck[0],y:spec.neck[1]},...structuredClone(world)}),
+    destroy(){driver.destroy();body.remove();front.remove();}
+  };
+}

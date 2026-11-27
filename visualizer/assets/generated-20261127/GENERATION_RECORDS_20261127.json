@@ -1,0 +1,221 @@
+{
+  "generation_mode": "built-in imagegen",
+  "source_lifecycle": "Original generated output bytes are preserved under repository paths; transient session paths are provenance only.",
+  "prompt_retention": "Eleven exact generation/edit prompts are retained. The first two front-sheet calls were not available verbatim after context compaction; FACIAL_EXPRESSIONS.md retains their design brief, not an asserted exact call transcript.",
+  "records": [
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/pixel-front-expression-study-v1.png",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/generated_images/exec-29cb3c92-5828-4f22-b955-6960efedcdec.png",
+      "method": "built-in imagegen",
+      "transparent_background": false,
+      "prompt_record_status": "exact original tool prompt unavailable; see FACIAL_EXPRESSIONS.md image production request for design specification",
+      "exact_prompt": null,
+      "input_session_paths": [],
+      "input_repository_paths": [],
+      "review": "Eight frontal examples; RGB sheet, not separated or registered animation plates.",
+      "status": "expression-selection study"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/nexus-front-expression-study-v1.png",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/generated_images/exec-25656a46-3b10-431e-89dc-7a5b919d8c0c.png",
+      "method": "built-in imagegen",
+      "transparent_background": false,
+      "prompt_record_status": "exact original tool prompt unavailable; see FACIAL_EXPRESSIONS.md image production request for design specification",
+      "exact_prompt": null,
+      "input_session_paths": [],
+      "input_repository_paths": [],
+      "review": "Eight coordinated frontal face examples; RGB sheet, not separated or registered animation plates.",
+      "status": "expression-selection study"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/studies/pixel-yaw-viewer-right-happy-attempt-v1.png",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/generated_images/exec-9c852dbd-edc5-4446-894f-a75fa13d5ac1.png",
+      "method": "built-in imagegen",
+      "transparent_background": true,
+      "prompt_record_status": "exact tool prompt",
+      "exact_prompt": "Use case: identity-preserve / transparent cutout. Asset: one Pixel neutral turned-head layer for the exact recovered seated robot. Input 1 is the seated identity and original head placement reference; input 2 is additional head identity detail. Render ONLY a single complete head and its short head-side neck connector on an untrimmed 1086 by 1448 transparent canvas. Rotate the head gently in true 3D yaw approximately 18 degrees toward viewer-left, toward the left edge of the image; the head should visibly look that way while remaining nearly frontal, NOT a full side profile. Keep the scene camera and neck attachment fixed; no in-plane head tilt. Preserve the exact white segmented shell, glossy black visor, thin gold visor border, cyan side rings, side modules and short dark mechanical neck mount. Give the two cyan display eyes a calm neutral open rounded shape, with no smile expression and no mouth. Maintain the head's scale and location in the seated reference: head and short neck connection occupy the upper central area, approximately x260\u2013825 and y60\u2013555. Keep the neck attachment centered near x543, y535. The remainder of the canvas is empty transparent space. Preserve original soft neutral lighting, materials and scale. Include the complete crown and chin with natural asymmetric ear and face visibility caused by the turn. Remove the torso, shoulders, arms, all body parts below the neck connection, props and background. Actual alpha transparency, no white matte, no checkerboard painted into pixels, no text, no comparison grid, no additional heads. This is a single neutral angle only.",
+      "input_session_paths": [
+        "/workspace/scratch/45fb45b1974b/visualizer-new-uploads/Autonomous Profit Lab/C4E791DF-B58E-48F3-81E5-F367BE71F0B2.jpeg",
+        "/workspace/scratch/45fb45b1974b/visualizer-new-uploads/Autonomous Profit Lab/F3E727DA-0B07-4E60-9456-5FB8C468F78A.jpeg"
+      ],
+      "input_repository_paths": [
+        "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/recovered-20261127/pixel-seated-candidate.jpeg",
+        "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg"
+      ],
+      "review": "Requested viewer-left neutral; observed viewer-right turn with happy crescents. Shell scale exceeds requested scene registration.",
+      "status": "superseded attempt; not accepted for neutral view"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/studies/pixel-yaw-viewer-left-happy-attempt-v1.png",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/generated_images/exec-98b84979-ed46-401e-b579-c597961e16b6.png",
+      "method": "built-in imagegen",
+      "transparent_background": true,
+      "prompt_record_status": "exact tool prompt",
+      "exact_prompt": "Use case: identity-preserve / transparent cutout. Asset: one Pixel neutral turned-head layer for the exact recovered seated robot. Input 1 is the seated identity and original head placement reference; input 2 is additional head identity detail. Render ONLY a single complete head and its short head-side neck connector on an untrimmed 1086 by 1448 transparent canvas. Rotate the head gently in true 3D yaw approximately 18 degrees toward viewer-right, toward the right edge of the image; the head should visibly look that way while remaining nearly frontal, NOT a full side profile. Keep the scene camera and neck attachment fixed; no in-plane head tilt. Preserve the exact white segmented shell, glossy black visor, thin gold visor border, cyan side rings, side modules and short dark mechanical neck mount. Give the two cyan display eyes a calm neutral open rounded shape, with no smile expression and no mouth. Maintain the head's scale and location in the seated reference: head and short neck connection occupy the upper central area, approximately x260\u2013825 and y60\u2013555. Keep the neck attachment centered near x543, y535. The remainder of the canvas is empty transparent space. Preserve original soft neutral lighting, materials and scale. Include the complete crown and chin with natural asymmetric ear and face visibility caused by the turn. Remove the torso, shoulders, arms, all body parts below the neck connection, props and background. Actual alpha transparency, no white matte, no checkerboard painted into pixels, no text, no comparison grid, no additional heads. This is a single neutral angle only.",
+      "input_session_paths": [
+        "/workspace/scratch/45fb45b1974b/visualizer-new-uploads/Autonomous Profit Lab/C4E791DF-B58E-48F3-81E5-F367BE71F0B2.jpeg",
+        "/workspace/scratch/45fb45b1974b/visualizer-new-uploads/Autonomous Profit Lab/F3E727DA-0B07-4E60-9456-5FB8C468F78A.jpeg"
+      ],
+      "input_repository_paths": [
+        "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/recovered-20261127/pixel-seated-candidate.jpeg",
+        "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg"
+      ],
+      "review": "Requested viewer-right neutral; observed viewer-left turn with happy crescents. Shell scale exceeds requested scene registration.",
+      "status": "superseded attempt; not accepted for neutral view"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/nexus-head-viewer-left-neutral-v1.png",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/generated_images/exec-3aca219b-0e73-458e-becf-6b774c1196b2.png",
+      "method": "built-in imagegen",
+      "transparent_background": true,
+      "prompt_record_status": "exact tool prompt",
+      "exact_prompt": "Use case: identity-preserve / transparent cutout. Asset: one Nexus neutral turned-head layer for the exact recovered seated robot. Input 1 is the seated identity and original head placement reference; input 2 is additional head identity detail. Render ONLY a single complete head and its short head-side neck connector on an untrimmed 1026 by 1533 transparent canvas. Rotate the head gently in true 3D yaw approximately 18 degrees toward viewer-left, toward the left edge of the image; the head should visibly look that way while remaining nearly frontal, NOT a full side profile. Keep the scene camera and neck attachment fixed; no in-plane head tilt. Preserve the smooth bald frosted silver synthetic face, gray-blue irises, original ears/nose/lips/chin, realistic optical highlights and short dark metallic neck mechanism. Calm neutral expression: relaxed lids, closed neutral lips, no emotion. The second reference's TOP LEFT face is the neutral frontal identity reference; ignore its other expressions. Maintain the head's original scale and location at the top of the seated source image. Keep the neck attachment centered near x513, y320; the whole head and short neck assembly stay approximately within x385\u2013640, y10\u2013330. Leave the remainder of the canvas transparent. Preserve original soft neutral lighting, materials and scale. Include the complete crown and chin with natural asymmetric ear and face visibility caused by the turn. Remove the torso, shoulders, arms, all body parts below the neck connection, props and background. Actual alpha transparency, no white matte, no checkerboard painted into pixels, no text, no comparison grid, no additional heads. This is a single neutral angle only.",
+      "input_session_paths": [
+        "/workspace/scratch/45fb45b1974b/visualizer-new-uploads/Autonomous Profit Lab/6BD82CCB-090C-4020-AECA-8F1C0EEEF0F8.jpeg",
+        "/workspace/scratch/45fb45b1974b/generated_images/exec-25656a46-3b10-431e-89dc-7a5b919d8c0c.png"
+      ],
+      "input_repository_paths": [
+        "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/recovered-20261127/nexus-seated-candidate.jpeg",
+        "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/nexus-front-expression-study-v1.png"
+      ],
+      "review": "Slight viewer-left yaw with calm face. Actual 1025x1534, not requested1026x1533; head/neck oversized relative to requested bounds.",
+      "status": "neutral yaw candidate; scene registration pending"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/studies/nexus-yaw-right-request-unaccepted-v1.png",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/generated_images/exec-54b69e2e-a8e3-4c41-88b4-eaa1e2b82b42.png",
+      "method": "built-in imagegen",
+      "transparent_background": true,
+      "prompt_record_status": "exact tool prompt",
+      "exact_prompt": "Use case: identity-preserve / transparent cutout. Asset: one Nexus neutral turned-head layer for the exact recovered seated robot. Input 1 is the seated identity and original head placement reference; input 2 is additional head identity detail. Render ONLY a single complete head and its short head-side neck connector on an untrimmed 1026 by 1533 transparent canvas. Rotate the head gently in true 3D yaw approximately 18 degrees toward viewer-right, toward the right edge of the image; the head should visibly look that way while remaining nearly frontal, NOT a full side profile. Keep the scene camera and neck attachment fixed; no in-plane head tilt. Preserve the smooth bald frosted silver synthetic face, gray-blue irises, original ears/nose/lips/chin, realistic optical highlights and short dark metallic neck mechanism. Calm neutral expression: relaxed lids, closed neutral lips, no emotion. The second reference's TOP LEFT face is the neutral frontal identity reference; ignore its other expressions. Maintain the head's original scale and location at the top of the seated source image. Keep the neck attachment centered near x513, y320; the whole head and short neck assembly stay approximately within x385\u2013640, y10\u2013330. Leave the remainder of the canvas transparent. Preserve original soft neutral lighting, materials and scale. Include the complete crown and chin with natural asymmetric ear and face visibility caused by the turn. Remove the torso, shoulders, arms, all body parts below the neck connection, props and background. Actual alpha transparency, no white matte, no checkerboard painted into pixels, no text, no comparison grid, no additional heads. This is a single neutral angle only.",
+      "input_session_paths": [
+        "/workspace/scratch/45fb45b1974b/visualizer-new-uploads/Autonomous Profit Lab/6BD82CCB-090C-4020-AECA-8F1C0EEEF0F8.jpeg",
+        "/workspace/scratch/45fb45b1974b/generated_images/exec-25656a46-3b10-431e-89dc-7a5b919d8c0c.png"
+      ],
+      "input_repository_paths": [
+        "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/recovered-20261127/nexus-seated-candidate.jpeg",
+        "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/nexus-front-expression-study-v1.png"
+      ],
+      "review": "Requested viewer-right; observed another slight viewer-left orientation. Requires corrected yaw. Registration unverified.",
+      "status": "superseded attempt; wrong direction"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/generated_images/exec-bfc107e2-b39b-4248-938c-384a115ab6aa.png",
+      "method": "built-in imagegen",
+      "transparent_background": true,
+      "prompt_record_status": "exact tool prompt",
+      "exact_prompt": "Use case: precise-object-edit. Edit the supplied transparent Pixel head in place. Change ONLY the two cyan LED eye shapes and their immediate cyan bloom on the black visor. Replace both smiling crescent arches with a calm neutral matched pair of softly rounded filled cyan ovals, neither happy nor angry, with original tiny dot-matrix texture. The head already faces toward the VIEWER-LEFT edge; preserve that exact physical yaw, outline, large right-side module, all helmet pixels, gold trim, black visor reflections, lighting, neck flange, canvas size 1086x1448, scale and placement. Do not mirror or rotate it. Keep true alpha and empty lower canvas. No mouth, brows, other objects or labels. The result must visibly have OPEN NEUTRAL OVAL eyes, not crescent smile eyes.",
+      "input_session_paths": [
+        "/workspace/scratch/45fb45b1974b/generated_images/exec-98b84979-ed46-401e-b579-c597961e16b6.png"
+      ],
+      "input_repository_paths": [
+        "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/studies/pixel-yaw-viewer-left-happy-attempt-v1.png"
+      ],
+      "review": "Neutral open cyan ovals replace the happy eyes; observed turn is viewer-left. Candidate preserves Pixel likeness. Halo/stray alpha and seated-body scale/neck fit remain unverified.",
+      "status": "neutral yaw candidate; scene registration pending"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/generated_images/exec-1fbe3d9c-6be3-4c4c-a02b-037282944436.png",
+      "method": "built-in imagegen",
+      "transparent_background": true,
+      "prompt_record_status": "exact tool prompt",
+      "exact_prompt": "Use case: precise-object-edit. Edit the supplied transparent Pixel head in place. Change ONLY the two cyan LED eye shapes and their immediate cyan bloom on the black visor. Replace both smiling crescent arches with a calm neutral matched pair of softly rounded filled cyan ovals, neither happy nor angry, with original tiny dot-matrix texture. The head already faces toward the VIEWER-RIGHT edge; preserve that exact physical yaw, outline, large left-side module, all helmet pixels, gold trim, black visor reflections, lighting, neck flange, canvas size 1086x1448, scale and placement. Do not mirror or rotate it. Keep true alpha and empty lower canvas. No mouth, brows, other objects or labels. The result must visibly have OPEN NEUTRAL OVAL eyes, not crescent smile eyes.",
+      "input_session_paths": [
+        "/workspace/scratch/45fb45b1974b/generated_images/exec-9c852dbd-edc5-4446-894f-a75fa13d5ac1.png"
+      ],
+      "input_repository_paths": [
+        "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/studies/pixel-yaw-viewer-right-happy-attempt-v1.png"
+      ],
+      "review": "Neutral open cyan ovals replace the happy eyes; observed turn is viewer-right. Candidate preserves Pixel likeness. Halo/stray alpha and seated-body scale/neck fit remain unverified.",
+      "status": "neutral yaw candidate; scene registration pending"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/nexus-head-viewer-right-neutral-v2.png",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/generated_images/exec-64e729b4-f06e-49fe-a681-b301ecfdd040.png",
+      "method": "built-in imagegen",
+      "transparent_background": true,
+      "prompt_record_status": "exact tool prompt",
+      "exact_prompt": "Use case: identity-preserve. Correct ONLY the yaw direction of this transparent Nexus head. Turn the physical head gently toward the RIGHT EDGE OF THE IMAGE, about 20 degrees, the opposite of the supplied view. The nose tip must sit to the viewer's RIGHT of the crown/neck center line. Show MORE of the ear on the LEFT side of the image and LESS of the ear on the RIGHT side; the face aims right while remaining nearly frontal. Direct both gray-blue eyes toward the right image edge. Retain a completely calm neutral closed-mouth expression. Preserve the exact smooth frosted silver synthetic face likeness, bald crown, eye color, original nose/lips/chin, short metallic neck rods, soft key light and source scale. Preserve untrimmed 1025x1534 transparent canvas, crown at y17, neck attachment centered x513 around y536; large empty lower canvas. No head pitch or roll, no shoulders or torso, no background, no text, no sheet. Output one head looking toward the VIEWER-RIGHT edge with actual alpha transparency.",
+      "input_session_paths": [
+        "/workspace/scratch/45fb45b1974b/generated_images/exec-54b69e2e-a8e3-4c41-88b4-eaa1e2b82b42.png"
+      ],
+      "input_repository_paths": [
+        "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/studies/nexus-yaw-right-request-unaccepted-v1.png"
+      ],
+      "review": "Corrected view now visibly turns toward viewer-right, with calm closed lips and gray-blue eyes. Angle and scale are not calibrated to the other views; pale edge pixels and neck fit remain unverified.",
+      "status": "neutral yaw candidate; scene registration pending"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/pixel-head-down-working-v1.png",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/generated_images/exec-921f158d-8d26-436b-97c0-11c828cdd47d.png",
+      "method": "built-in imagegen",
+      "transparent_background": true,
+      "prompt_record_status": "exact tool prompt",
+      "exact_prompt": "Use case: identity-preserve. Single transparent PNG layer for Pixel, the small robot in reference 1 (exact head identity), reference 2 (canvas placement), and reference 3 (cyan LED-eye style). Render the ivory rounded helmet with glossy black visor, thin gold rim and seams, cyan side rings and the short black neck flange, front-facing with exactly zero yaw or roll. Pitch the entire head gently downward about 12\u201315 degrees toward an implied desktop, revealing a little more crown. Working expression: a pair of softly narrowed, open luminous cyan LED ovals sitting low on the visor, calm and attentive. No mouth, brows, nose, torso, shoulders, desk, shadow on ground, text or second head. Keep physical proportions and studio highlights of source. Untrimmed portrait 1086x1448 transparent registration canvas: head plus neck centered at x543, spanning roughly x260\u2013825 and y60\u2013555, as in the seated full-body reference with all other parts deleted. Leave the entire lower 60 percent truly transparent. Do not crop to subject.",
+      "input_session_paths": [
+        "/workspace/scratch/45fb45b1974b/visualizer-new-uploads/Autonomous Profit Lab/F3E727DA-0B07-4E60-9456-5FB8C468F78A.jpeg",
+        "/workspace/scratch/45fb45b1974b/visualizer-new-uploads/Autonomous Profit Lab/C4E791DF-B58E-48F3-81E5-F367BE71F0B2.jpeg",
+        "/workspace/scratch/45fb45b1974b/generated_images/exec-29cb3c92-5828-4f22-b955-6960efedcdec.png"
+      ],
+      "input_repository_paths": [
+        "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg",
+        "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/recovered-20261127/pixel-seated-candidate.jpeg",
+        "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/pixel-front-expression-study-v1.png"
+      ],
+      "review": "Both show a centered mouthless ivory head, open cyan dot-matrix eyes low in the visor, a visible crown, and a short neck. Working has matched horizontal ovals. Thinking hard has a flatter left eye and taller right eye. Downward gaze is clearer than physical pitch; no calibrated pitch measurement. Generated subjects exceed requested footprint. Tiny detached alpha flecks occur above the crown, especially in thinking hard. Silhouettes are close but differ; desk registration and animation alignment are unverified.",
+      "status": "pose/expression candidate; scene registration pending"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/pixel-head-down-thinking-hard-v1.png",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/generated_images/exec-c75948f7-acee-4048-a478-a1f1f3d7fb8d.png",
+      "method": "built-in imagegen",
+      "transparent_background": true,
+      "prompt_record_status": "exact tool prompt",
+      "exact_prompt": "Use case: precise-object-edit. Edit only the two cyan eyes of this supplied Pixel working head. Thinking hard: both low-set cyan dot-matrix eyes concentrate on the same point on an implied desktop below the frame. Make the viewer-left eye subtly tighter with a nearly flat top, and the right eye slightly taller/rounder and a touch higher, like someone puzzling through a problem. Maintain open luminous shapes, gentle curiosity, no scowl, pain, anger, brows, pupils or mouth. Lock every other pixel where possible: identical downward pitch, front-facing yaw, helmet, seams, short neck flange, silhouette, center, scale, padding, transparent canvas, transparent lower space, reflections, cyan rings, neck position. Keep untrimmed portrait canvas. No text or additional object.",
+      "input_session_paths": [
+        "/workspace/scratch/45fb45b1974b/generated_images/exec-921f158d-8d26-436b-97c0-11c828cdd47d.png"
+      ],
+      "input_repository_paths": [
+        "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/pixel-head-down-working-v1.png"
+      ],
+      "review": "Both show a centered mouthless ivory head, open cyan dot-matrix eyes low in the visor, a visible crown, and a short neck. Working has matched horizontal ovals. Thinking hard has a flatter left eye and taller right eye. Downward gaze is clearer than physical pitch; no calibrated pitch measurement. Generated subjects exceed requested footprint. Tiny detached alpha flecks occur above the crown, especially in thinking hard. Silhouettes are close but differ; desk registration and animation alignment are unverified.",
+      "status": "pose/expression candidate; scene registration pending"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/nexus-head-down-working-v1.png",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/generated_images/exec-1f5ecaa1-b863-4daf-adbe-98a032828c12.png",
+      "method": "built-in imagegen",
+      "transparent_background": true,
+      "prompt_record_status": "exact tool prompt",
+      "exact_prompt": "Identity-preserve edit. Image 1 supplies Nexus and the original body canvas; image 2 supplies exact facial identity and volume. Create one replacement head on an untrimmed transparent 1026x1533 portrait body canvas. Keep only the head and short exposed mechanical neck from the seated silver android; everything below the neck is empty transparent space. The entire subject is small at top-center, within x385..640, y10..330, neck attachment at 513,320. Keep the camera fixed at the body reference distance. Front-on yaw; pitch the physical head gently downward 12\u201315 degrees toward desk and lower the pale gray-blue irises to look down with open attentive eyes. Working expression, relaxed brow and softly closed lips. Match smooth frosted silver synthetic face, delicate faint crown circuit details, soft studio lighting, reference ears, slim face and original slender black-and-metal neck rods. No shoulders, torso, desk, hair, human skin tones, backdrop, text, framing or sheet. One isolated head.",
+      "input_session_paths": [
+        "/workspace/scratch/45fb45b1974b/visualizer-new-uploads/Autonomous Profit Lab/6BD82CCB-090C-4020-AECA-8F1C0EEEF0F8.jpeg",
+        "/workspace/scratch/45fb45b1974b/generated_images/exec-25656a46-3b10-431e-89dc-7a5b919d8c0c.png"
+      ],
+      "input_repository_paths": [
+        "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/recovered-20261127/nexus-seated-candidate.jpeg",
+        "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/nexus-front-expression-study-v1.png"
+      ],
+      "review": "Working has open downward-looking eyes and relaxed closed lips. Thinking hard shows a modestly knitted brow and narrower lids. Both preserve silver facial material, frontal yaw, subtle crown detail and exposed neck. Pale fringes along sections of the outline merit a dark-background composite check. The neck extends below the requested body anchor. Production placement and cross-frame registration require review.",
+      "status": "pose/expression candidate; scene registration pending"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/nexus-head-down-thinking-hard-v1.png",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/generated_images/exec-e5365f2b-e767-4fd0-a612-9e458bb7d6e8.png",
+      "method": "built-in imagegen",
+      "transparent_background": true,
+      "prompt_record_status": "exact tool prompt",
+      "exact_prompt": "Expression-only edit to the attached Nexus working head on transparent body-sized canvas. Nexus is now thinking hard about a difficult problem on the desk. Keep the head still in exactly the same place looking down. Draw inner brows modestly together and down, narrow eyes slightly, engage lower eyelids/upper cheek very softly and gently compress the closed lips, a believable coordinated analytical expression. Keep original identity, smooth frosted silver finish, eyes and crown detail, existing neck, head silhouette, scale/pivot, placement, lighting, transparency, and framing. No anger, pain or dramatic grimace. One head with short neck, no body or text. Retain the untrimmed portrait source canvas (nominal 1026x1533, requested x385\u2013640 y10\u2013330 with neck pivot 513,320); prioritize matching the supplied working image's actual framing precisely.",
+      "input_session_paths": [
+        "/workspace/scratch/45fb45b1974b/generated_images/exec-1f5ecaa1-b863-4daf-adbe-98a032828c12.png"
+      ],
+      "input_repository_paths": [
+        "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/nexus-head-down-working-v1.png"
+      ],
+      "review": "Working has open downward-looking eyes and relaxed closed lips. Thinking hard shows a modestly knitted brow and narrower lids. Both preserve silver facial material, frontal yaw, subtle crown detail and exposed neck. Pale fringes along sections of the outline merit a dark-background composite check. The neck extends below the requested body anchor. Production placement and cross-frame registration require review.",
+      "status": "pose/expression candidate; scene registration pending"
+    }
+  ]
+}

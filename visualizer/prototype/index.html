@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Pixel’s desk · The Operator’s Workshop</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <div class="page-title">
+        <p>The Operator’s Workshop</p>
+        <h1>Pixel’s desk</h1>
+      </div>
+      <div class="page-actions">
+        <span id="source-mode" class="source-mode">Demonstration · No live connection</span>
+        <button id="preview-demo" class="primary" type="button">
+          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="m4.5 2.8 8.2 5.2-8.2 5.2z" fill="currentColor"/></svg>
+          Preview a work cycle
+        </button>
+      </div>
+    </header>
+    <div class="workspace">
+      <section class="stage-column" aria-label="Agent workstation">
+        <div class="appearance-bar">
+          <div class="character-picker">
+            <button id="character-toggle" aria-expanded="false" aria-controls="character-options" aria-label="Choose a robot"><img id="character-portrait" src="../assets/recovered-20261127/pixel-head-selector-happy.jpeg" alt=""><span id="character-name">Pixel</span><span class="picker-chevron" aria-hidden="true"></span></button>
+            <div id="character-options" class="character-options" hidden>
+              <button data-character="pixel" aria-pressed="true"><img src="../assets/recovered-20261127/pixel-head-selector-happy.jpeg" alt="">Pixel</button>
+              <button data-character="nexus" aria-pressed="false"><img src="../assets/continuation-20261127/cast-and-room/nexus-portrait.png" alt="">Nexus</button>
+              <button data-character="atlas" aria-pressed="false"><img src="../assets/continuation-20261127/cast-and-room/atlas-portrait.png" alt="">Atlas</button>
+              <button data-character="aureus" aria-pressed="false"><img src="../assets/continuation-20261127/cast-and-room/aureus-portrait.png" alt="">Aureus</button>
+            </div>
+          </div>
+          <div class="room-picker" role="group" aria-label="Room">
+            <button data-room="bright" aria-pressed="true"><img src="../assets/recovered-20261127/bright-room-intake-role-panels.jpeg" alt=""><span>Bright studio</span></button>
+            <button data-room="study" aria-pressed="false"><img src="../assets/continuation-20261127/cast-and-room/study-registered.png" alt=""><span>Teal study</span></button>
+          </div>
+        </div>
+        <div class="stage-wrap">
+          <svg id="workstation" viewBox="0 0 1536 865" role="img" aria-labelledby="scene-title scene-description">
+            <title id="scene-title">Pixel seated in the bright studio</title>
+            <desc id="scene-description">A white robot with cyan eyes sits in a brown chair behind a wooden desk. Paper arrives at the left intake, review slips stay in a tray, and outgoing capsules use the right tube.</desc>
+          </svg>
+          <p class="media-fallback" id="media-fallback" hidden>Some artwork could not load. Work details and status remain available.</p>
+        </div>
+        <div class="status-strip">
+          <div class="activity"><span id="activity-dot" class="activity-dot" aria-hidden="true"></span><span id="activity" role="status" aria-live="polite">At rest</span></div>
+          <div class="count-summary" id="count-summary">Received 0 · Completed 0 · Needs review 0</div>
+        </div>
+      </section>
+      <aside class="work-panel" aria-labelledby="work-heading">
+        <header><h2 id="work-heading">Work</h2></header>
+        <p id="work-source-status" class="work-source-status" hidden></p>
+        <div id="work-list">
+          <p id="work-empty" class="work-empty">No work items yet.</p>
+        </div>
+      </aside>
+    </div>
+    <details id="animation-lab" class="animation-lab">
+      <summary>Animation lab</summary>
+      <div class="lab-grid">
+        <div class="lab-samples">
+          <div class="cycle-panel">
+            <div class="section-intro"><h2>Sample controls</h2><p>Run, pause or reset a demonstration.</p></div>
+            <div class="cycle-controls">
+              <label class="select-label" for="outcome">Sample</label>
+              <select id="outcome">
+                <option value="dispatch">Complete and send</option>
+                <option value="local">Complete locally</option>
+                <option value="review">Flagged intake → review</option>
+                <option value="split">Send result, keep review note</option>
+              </select>
+              <button id="play-cycle" class="secondary">Play cycle</button>
+              <button id="pause-cycle" disabled>Pause</button>
+              <button id="stop-cycle" title="Stop this sample. Play starts a new paper." disabled>Stop cycle</button>
+              <button id="reset-preview" class="quiet">Reset sample</button>
+            </div>
+            <p class="motion-status" id="motion-phase" aria-live="off">At rest</p>
+            <div class="cycle-footer"><span id="sample-note">Completion and sending are separate steps. Review slips stay until explicitly cleared.</span><button id="clear-review" class="text-button" disabled>Resolve one review slip</button></div>
+            <details class="event-details"><summary>Sample event history <span id="event-count">0 events</span></summary><ol id="event-log"><li class="empty">Run a sample to see its events.</li></ol></details>
+          </div>
+          <details class="observations-panel"><summary>Inspect saved observations</summary>
+            <p>Load a sanitized observation file to inspect its settled counts and role activity. A saved file does not establish a live runtime connection.</p>
+            <label for="observation-file">Observation JSON file</label><input id="observation-file" type="file" accept="application/json,.json">
+            <label for="observation-json">Or paste observation JSON</label><textarea id="observation-json" rows="5" spellcheck="false" placeholder="Paste a source-scoped observation document"></textarea>
+            <div class="observation-actions"><button id="load-observations">Inspect observations</button><button id="load-example">Load synthetic example</button></div>
+            <p id="source-status" role="status">Demonstration mode. No runtime connection.</p>
+            <p class="control-hint">Use Reset sample to return to the demonstration. Imported review entries are read-only.</p>
+          </details>
+        </div>
+        <section class="controls" aria-label="Pose controls">
+          <section class="control-section">
+            <div class="section-heading"><h2>Pose</h2><button class="text-button" id="reset-pose">Reset pose</button></div>
+            <div class="preset-grid" aria-label="Pose presets">
+              <button data-preset="rest" aria-pressed="true">At rest</button>
+              <button data-preset="working" aria-pressed="false">Working</button>
+              <button data-preset="thinking" aria-pressed="false">Thinking hard</button>
+              <button data-preset="relaxed" aria-pressed="false">Lean back</button>
+            </div>
+          </section>
+          <section class="control-section">
+            <h2>Head direction</h2>
+            <div class="choice-grid head-choices" aria-label="Head direction">
+              <button data-view="left" aria-pressed="false">Left</button>
+              <button data-view="front" aria-pressed="true">Front</button>
+              <button data-view="right" aria-pressed="false">Right</button>
+              <button data-view="working" aria-pressed="false">↓ Working</button>
+              <button data-view="thinking" aria-pressed="false">↓ Thinking hard</button>
+            </div>
+            <p class="control-hint">Left and right are from your point of view.</p>
+          </section>
+          <section class="control-section">
+            <div class="section-heading"><h2>Expression</h2><button id="blink" class="text-button">Blink</button></div>
+            <div class="expression-choices" aria-label="Facial expression">
+              <button data-expression="neutral" aria-pressed="true">Neutral</button>
+              <button data-expression="focused" aria-pressed="false">Focused</button>
+              <button data-expression="curious" aria-pressed="false">Curious</button>
+              <button data-expression="happy" aria-pressed="false">Happy</button>
+              <button data-expression="concerned" aria-pressed="false">Concerned</button>
+              <button data-expression="sleepy" aria-pressed="false">Sleepy</button>
+              <button data-expression="wake" aria-pressed="false">Wide awake</button>
+            </div>
+            <p class="control-hint" id="expression-hint">Expressions change the eyes inside Pixel’s visor.</p>
+            <label class="gaze-control" for="gaze">Eye gaze <select id="gaze"><option value="center">Forward</option><option value="left">Left</option><option value="right">Right</option><option value="down">Down at desk</option><option value="up">Up</option></select></label>
+            <label class="slider-label" for="tilt">Head tilt <output for="tilt" id="tilt-output">0°</output></label>
+            <input id="tilt" type="range" min="-12" max="12" value="0" data-pose="tilt">
+          </section>
+          <section class="control-section">
+            <label class="slider-label heading-label" for="recline">Chair recline <output for="recline" id="recline-output">0°</output></label>
+            <input id="recline" type="range" min="0" max="18" value="0" data-pose="recline">
+            <details class="arm-details"><summary>Move the arms</summary>
+              <div class="joint-controls">
+                <fieldset><legend>Left arm <small>on your left</small></legend>
+                  <label class="slider-label" for="leftShoulder">Shoulder <output id="leftShoulder-output">0°</output></label><input id="leftShoulder" data-pose="leftShoulder" type="range" min="-135" max="135" value="0">
+                  <label class="slider-label" for="leftElbow">Elbow <output id="leftElbow-output">0°</output></label><input id="leftElbow" data-pose="leftElbow" type="range" min="-145" max="145" value="0">
+                  <label class="slider-label" for="leftWrist">Wrist <output id="leftWrist-output">0°</output></label><input id="leftWrist" data-pose="leftWrist" type="range" min="-95" max="95" value="0">
+                  <label class="check-label"><input id="left-arm-depth" type="checkbox"> Left arm behind desk</label>
+                </fieldset>
+                <fieldset><legend>Right arm <small>on your right</small></legend>
+                  <label class="slider-label" for="rightShoulder">Shoulder <output id="rightShoulder-output">0°</output></label><input id="rightShoulder" data-pose="rightShoulder" type="range" min="-135" max="135" value="0">
+                  <label class="slider-label" for="rightElbow">Elbow <output id="rightElbow-output">0°</output></label><input id="rightElbow" data-pose="rightElbow" type="range" min="-145" max="145" value="0">
+                  <label class="slider-label" for="rightWrist">Wrist <output id="rightWrist-output">0°</output></label><input id="rightWrist" data-pose="rightWrist" type="range" min="-95" max="95" value="0">
+                  <label class="check-label"><input id="right-arm-depth" type="checkbox"> Right arm behind desk</label>
+                </fieldset>
+                <label class="slider-label" for="lean">Body lean <output id="lean-output">0°</output></label><input id="lean" data-pose="lean" type="range" min="-10" max="10" value="0">
+                <label class="check-label"><input id="arm-depth" type="checkbox"> Rest arms behind desk</label>
+              </div>
+            </details>
+          </section>
+          <section class="control-section display-controls">
+            <label class="check-label"><input id="idle-motion" type="checkbox" checked> Quiet idle personality</label>
+            <label class="check-label"><input id="reduced-motion" type="checkbox"> Reduced motion</label>
+            <label class="check-label"><input id="show-guides" type="checkbox"> Show placement guides</label>
+            <label class="check-label"><input id="hide-art" type="checkbox"> Hide character art</label>
+          </section>
+        </section>
+      </div>
+    </details>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

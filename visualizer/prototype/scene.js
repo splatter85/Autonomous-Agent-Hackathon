@@ -1,0 +1,266 @@
+/** The recovered, chair-free room is the fixed camera for every scene layer. */
+const SVG = 'http://www.w3.org/2000/svg';
+
+export const SCENE_ANCHORS = Object.freeze({
+  viewBox: [0, 0, 1536, 865],
+  deskRear: { x: 768, y: 529 },
+  lamp: { x: 390, y: 496 },
+  intake: { x: 364, y: 577 },
+  reading: { x: 645, y: 475 },
+  writing: { x: 716, y: 630 },
+  review: { x: 1033, y: 655 },
+  localResult: { x: 810, y: 650 },
+  capsuleDock: { x: 894, y: 606 },
+  capsulePacking: { x: 818, y: 550 },
+  capRest: { x: 796, y: 603 },
+  outlet: { x: 1134, y: 480 },
+  restingPen: { x: 816, y: 634, rotation: 131 },
+  director: { x: 457, y: 64 },
+  continuity: { x: 1078, y: 64 },
+  intakeRoute: [[100,-55],[100,142],[107,216],[130,267],[171,308],[224,342],[262,380],[276,424]],
+  outboundRoute: [[1134,480],[1160,459],[1175,427],[1202,386],[1250,353],[1312,322],[1371,286],[1407,241],[1427,192],[1434,141],[1434,-55]],
+});
+
+const ROOM_RASTER = 'recovered-20261127/bright-room-intake-role-panels.jpeg';
+const DESK_PATH = 'M0 544 L126 529 L133 528 L133 509 Q134 451 171 441 L208 435 L211 423 L342 420 L350 428 Q421 427 440 470 Q449 490 451 530 L1039 530 L1038 482 Q1039 468 1057 460 L1100 441 Q1097 400 1113 374 Q1129 345 1152 342 Q1194 335 1227 364 Q1252 390 1248 434 L1264 428 L1269 439 L1265 457 Q1287 482 1301 533 L1455 531 L1536 542 L1536 865 L0 865 Z';
+// Only the near-facing lips of these supports cross above supported objects.
+const GLASS_SHELLS = [
+  'M49 0 H157 L157 188 Q153 243 193 273 Q223 294 260 310 Q322 338 330 418 L223 426 Q218 384 150 350 Q72 312 60 238 Q55 207 54 179Z',
+  'M1384 0 H1491 L1481 188 Q1484 255 1432 304 Q1400 340 1301 390 Q1267 407 1248 434 Q1253 377 1191 349 Q1163 336 1139 349 Q1160 302 1226 284 Q1343 251 1364 216 Q1381 195 1384 170Z',
+];
+const RIM_PATHS = [
+  'M270 566 L338 608 L496 581 L499 597 L342 632 L327 629 L270 586Z',
+  'M918 607 L929 604 L949 657 L951 692 L1136 692 L1138 653 L1146 646 L1154 657 L1153 710 L935 712 L928 673Z',
+  'M552 776 Q563 784 576 784 L963 782 L980 775 L980 786 Q977 796 956 796 L569 796 Q556 794 552 790Z',
+  // Brass couplings occlude a capsule passing through either tube.
+  'M46 156 Q94 143 158 152 L165 160 L165 176 Q113 190 45 180 L39 174 L40 160Z',
+  'M1378 155 Q1429 143 1488 150 L1497 156 L1498 178 Q1441 189 1379 182 L1372 176 L1371 163Z',
+  // The receiving terminal conceals the end of the incoming route.
+  'M210 424 Q274 414 344 421 L351 427 L346 439 Q281 453 211 439Z',
+  'M1039 483 Q1037 471 1049 465 L1105 441 L1107 448 L1051 475 L1050 505 L1169 513 L1173 481 L1227 455 L1229 459 L1184 486 L1181 516 L1170 524 L1046 518 Q1038 515 1039 507Z',
+];
+
+function node(parent, tag, attrs = {}, text) {
+  const el = document.createElementNS(SVG, tag);
+  for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, String(value));
+  if (text !== undefined) el.textContent = text;
+  parent.append(el);
+  return el;
+}
+
+function gradient(defs, id, stops, attrs = {}) {
+  const g = node(defs, 'linearGradient', { id, ...attrs });
+  for (const [offset, color] of stops) node(g, 'stop', { offset, 'stop-color': color });
+}
+
+function countText(value) {
+  return Number.isSafeInteger(value) && value >= 0 ? String(value) : '—';
+}
+
+function positionProp(el, {visible, x, y, rotation = 0, scale = 1} = {}) {
+  const show = visible && [x, y, rotation, scale].every(Number.isFinite) && scale > 0;
+  el.setAttribute('display', show ? 'inline' : 'none');
+  if (show) el.setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(' + rotation + ') scale(' + scale + ')');
+}
+
+/** Counter text is duplicated in the host's accessible text summary. */
+function counter(parent, x, y, label, width, dark, brassFill) {
+  const g = node(parent, 'g', {transform: 'translate(' + x + ' ' + y + ')'});
+  node(g,'rect',{x:1,y:2,width,height:39,rx:5,fill:'#1d1711',opacity:'.35'});
+  node(g,'rect',{width,height:38,rx:5,fill:brassFill,stroke:'#664325','stroke-width':1.3});
+  node(g,'rect',{x:2.6,y:2.6,width:width-5.2,height:32.8,rx:3,fill:dark});
+  node(g,'circle',{cx:7,cy:19,r:1.2,fill:'#b99466'});
+  node(g,'text',{x:13,y:22.7,fill:'#f2e7d2','font-size':11.7,'font-weight':650,'letter-spacing':1.0},label);
+  return node(g,'text',{x:width-11,y:26,fill:'#fff4da','text-anchor':'end','font-family':'Georgia, serif','font-size':22},'—');
+}
+
+function paintCount(el, value) {
+  const str = countText(value);
+  el.textContent = str;
+  el.removeAttribute('textLength');
+  if (str.length > 3) {
+    el.setAttribute('textLength', '41');
+    el.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+  }
+}
+
+function sign(parent, x, y, name) {
+  const g=node(parent,'g',{transform:'translate('+x+' '+y+')',display:'none'});
+  node(g,'rect',{x:-99,y:-35,width:198,height:70,rx:4,fill:'#153c33',opacity:'.8'});
+  node(g,'path',{d:'M-81 -24 H81 M-81 24 H81',fill:'none',stroke:'#86c1a3','stroke-width':.75,opacity:.8});
+  node(g,'text',{x:0,y:7,'text-anchor':'middle','font-family':'Georgia, serif','font-size':21,'letter-spacing':2,fill:'#dcf5c8'},name);
+  return g;
+}
+
+function paperFace(parent, parchment) {
+  node(parent,'path',{d:'M-56 -31 L50 -31 L65 27 Q65 30 62 30 L-67 30Z',fill:'#543c29',opacity:.21,transform:'translate(1 2)'});
+  node(parent,'path',{d:'M-56 -31 L50 -31 L65 27 L-66 29Z',fill:parchment,stroke:'#bca885','stroke-width':1.3});
+  node(parent,'path',{d:'M-47 -21 H-21 M-49 -9 H30 M-51 -3 H45 M-52 3 H38 M-54 10 H16',fill:'none',stroke:'#7b7971','stroke-width':1.7,opacity:.68});
+  node(parent,'path',{d:'M-47 -17 H13',stroke:'#aa8d69','stroke-width':1.2});
+  node(parent,'circle',{cx:38,cy:-19,r:5.3,fill:'none',stroke:'#558b79','stroke-width':1.7});
+  node(parent,'circle',{cx:38,cy:-19,r:2.4,fill:'#558b79',opacity:.6});
+}
+
+function penFace(parent, metal) {
+  // Local origin is the nib tip for an exact grip-to-paper registration.
+  node(parent,'path',{d:'M-69 -2.9 L-19 -3.5 L-12 -2.6 L-12 2.6 L-19 3.5 L-69 2.9 Q-73 0 -69 -2.9Z',fill:'#17312f',stroke:'#4b3930','stroke-width':.9});
+  node(parent,'path',{d:'M-71 -2.4 Q-72 -4 -67 -4 L-49 -4 L-45 -2.7 L-65 -2.8 L-67 -1Z',fill:metal});
+  node(parent,'path',{d:'M-16 -3.3 L-9 -2.5 L0 0 L-9 2.4 L-16 3.3Z',fill:metal,stroke:'#67543b','stroke-width':.7});
+  node(parent,'path',{d:'M-68 -1.5 L-21 -2 M-10 0 H-1',stroke:'#d4d2b8','stroke-width':.7,opacity:.83});
+}
+
+function capsuleFace(parent, metal, glass) {
+  node(parent,'rect',{x:-34,y:-13,width:68,height:26,rx:12.5,fill:metal,stroke:'#503425','stroke-width':1.9});
+  node(parent,'rect',{x:-23,y:-11,width:47,height:22,rx:5,fill:glass,stroke:'#816238','stroke-width':1.2});
+  const contents=node(parent,'g',{'data-capsule-contents':true});
+  node(contents,'path',{d:'M-19 -5 Q-17 -9 -12 -8 L17 -6 L18 6 L-17 6Z',fill:'#f0e1be',stroke:'#b5a17f','stroke-width':1});
+  node(contents,'path',{d:'M-14 -3 H13 M-13 1 H9',stroke:'#a18a66','stroke-width':1});
+  node(parent,'path',{d:'M-20 -7 L16 -7 M-21 -4 L-14 -4',fill:'none',stroke:'#fafbff','stroke-width':1.5,opacity:.87});
+  node(parent,'path',{d:'M-24 -12 v24',stroke:'#6e4c2c','stroke-width':2.1});
+  const rim=node(parent,'ellipse',{cx:30,cy:0,rx:4,ry:10,fill:'#1b3432',stroke:'#d1a878','stroke-width':2});
+  const closedCap=node(parent,'g',{'data-capsule-lid':true});
+  capFace(closedCap,metal);
+  closedCap.setAttribute('transform','translate(30 0)');
+  return {contents,rim,closedCap};
+}
+function capFace(parent,metal){
+  node(parent,'path',{d:'M-4 -12 Q8 -13 9 0 Q8 13 -4 12Z',fill:metal,stroke:'#60432b','stroke-width':1.4});
+  node(parent,'path',{d:'M-3 -10 V10 M1 -10 Q5 0 1 10',stroke:'#f7d69a','stroke-width':1,opacity:.8});
+}
+
+export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}) {
+  svg.setAttribute('viewBox','0 0 1536 865');
+  const tree=node(svg,'g',{'data-scene':'bright-workstation','font-family':'Arial, sans-serif','pointer-events':'none','aria-hidden':'true'});
+  const defs=node(tree,'defs');
+  const url=name=>'url(#'+idPrefix+'-'+name+')';
+  const id=name=>idPrefix+'-'+name;
+  const brass=[['0%','#ead3a6'],['26%','#ab7a49'],['55%','#fae3af'],['78%','#b1885c'],['100%','#765330']];
+  gradient(defs,id('brass'),brass,{x2:'0%',y2:'100%'});
+  gradient(defs,id('paper'),[['0%','#fffae9'],['65%','#f2e9d4'],['100%','#d9c7a4']],{x2:'35%',y2:'100%'});
+  gradient(defs,id('glass'),[['0%','#93c4bd'],['36%','#d4e9d9'],['77%','#54938a'],['100%','#25564e']],{x2:'0%',y2:'100%'});
+  const deskClip=node(defs,'clipPath',{id:id('desk')});
+  node(deskClip,'path',{d:DESK_PATH});
+  const glassClip=node(defs,'clipPath',{id:id('tube-shells')});
+  GLASS_SHELLS.forEach(d=>node(glassClip,'path',{d}));
+  const rimClip=node(defs,'clipPath',{id:id('rims')});
+  RIM_PATHS.forEach(d=>node(rimClip,'path',{d}));
+  const roomImage={width:1536,height:865,preserveAspectRatio:'none',href:assetBase.replace(/\/?$/,'/')+ROOM_RASTER};
+  const imageDef=node(defs,'image',{id:id('plate'),...roomImage});
+  imageDef.addEventListener('error',()=>svg.setAttribute('data-room-image','unavailable'));
+  const layer=name=>node(tree,'g',{'data-layer':name});
+  const background=layer('room');
+  node(background,'use',{href:'#'+id('plate')});
+  const chairLayer=layer('chair');
+  const bodyLayer=layer('robot-body');
+  const desk=layer('desk-foreground');
+  node(desk,'use',{href:'#'+id('plate'),'clip-path':url('desk')});
+  const deskPropsLayer=layer('desk-props');
+  // Shallow, fixed pads show which objects are supported by the desk as
+  // the empty carrier, cap and worker move independently.
+  const dock=SCENE_ANCHORS.capsuleDock, recess=SCENE_ANCHORS.capRest;
+  node(deskPropsLayer,'ellipse',{cx:dock.x,cy:dock.y+11,rx:37,ry:4.2,fill:'#312820',opacity:.43});
+  node(deskPropsLayer,'path',{d:`M${dock.x-32} ${dock.y+7} q1 7 8 7 h47 q7 0 8 -7`,fill:'none',stroke:'#77583f','stroke-width':3.4});
+  node(deskPropsLayer,'ellipse',{cx:recess.x,cy:recess.y+7,rx:12,ry:4.4,fill:'#514434',stroke:'#ad936b','stroke-width':1.4});
+  const armLayer=layer('foreground-arms');
+  const propsLayer=layer('props');
+  const reviewStack=node(deskPropsLayer,'g',{'data-prop':'review-stack',transform:'translate(1033 655)'});
+  const sheets=[];
+  for (let i=0; i<8; i++) {
+    const jitter=[0,1,-1,2,-1,0,1,-1][i];
+    const sheet=node(reviewStack,'g',{transform:'translate('+jitter+' '+(-i*2.7)+')'});
+    node(sheet,'path',{d:'M-78 -33 L63 -33 L89 29 L-81 30Z',fill:url('paper'),stroke:'#b59b74','stroke-width':1.45});
+    node(sheet,'path',{d:'M-64 -22 L-18 -22 M-65 -15 L39 -15 M-65 -10 L43 -10 M-64 -5 L26 -5',stroke:'#8a8476','stroke-width':1.6,opacity:.6});
+    node(sheet,'path',{d:'M56 -22 l6 0 l5 12 l-7 0Z',fill:'#aa624f',opacity:.75});
+    sheets.push(sheet);
+  }
+  const paper=node(deskPropsLayer,'g',{'data-prop':'active-paper',display:'none'});
+  const flatPaper=node(paper,'g',{'data-paper-shape':'flat'});
+  paperFace(flatPaper,url('paper'));
+  const rolledPaper=node(paper,'g',{'data-paper-shape':'rolled',display:'none'});
+  node(rolledPaper,'rect',{x:-31,y:-5,width:62,height:10,rx:4,fill:url('paper'),stroke:'#bca885','stroke-width':1});
+  node(rolledPaper,'ellipse',{cx:30,cy:0,rx:3,ry:5,fill:'#efe1bc',stroke:'#a49270','stroke-width':1});
+  let inkPoints=[];
+  const ink=node(flatPaper,'path',{d:'',stroke:'#365c61','stroke-width':1.5,fill:'none'});
+  const pen=node(deskPropsLayer,'g',{'data-prop':'pen'});
+  penFace(pen,url('brass'));
+  const capsule=node(deskPropsLayer,'g',{'data-prop':'capsule',display:'none'});
+  // The left hand can work the open rim while the right hand supports the
+  // far end. Give the detached cap exactly the same native orientation.
+  const capsuleParts=capsuleFace(node(capsule,'g',{transform:'scale(-1 1)'}),url('brass'),url('glass'));
+  const loadClip=node(defs,'clipPath',{id:id('loaded-length'),clipPathUnits:'userSpaceOnUse'});
+  const loadWindow=node(loadClip,'rect',{x:24,y:-12,width:0,height:24});
+  capsuleParts.contents.setAttribute('clip-path',url('loaded-length'));
+  const cap=node(deskPropsLayer,'g',{'data-prop':'capsule-cap',display:'none'});
+  capFace(node(cap,'g',{transform:'scale(-1 1)'}),url('brass'));
+  const note=node(deskPropsLayer,'g',{'data-prop':'review-note',display:'none'});
+  paperFace(note,url('paper'));
+  node(note,'path',{d:'M34 -25 h9 v10 h-9Z',fill:'#ae604b'});
+  const incoming=node(propsLayer,'g',{'data-prop':'incoming-capsule',display:'none'});
+  capsuleFace(incoming,url('brass'),url('glass'));
+  const props={paper,pen,capsule,cap,note,incoming};
+  const rims=layer('near-tray-lips');
+  // Original glazing at partial opacity makes the carrier pass inside the glass.
+  node(rims,'use',{href:'#'+id('plate'),'clip-path':url('tube-shells'),opacity:.3});
+  node(rims,'use',{href:'#'+id('plate'),'clip-path':url('rims')});
+  const labels=layer('indicators');
+  const received=counter(labels,180,35,'RECEIVED',142,'#283731',url('brass'));
+  const completed=counter(labels,1207,35,'COMPLETED',153,'#283731',url('brass'));
+  const review=counter(labels,958,549,'NEEDS REVIEW',158,'#37403a',url('brass'));
+  const director=sign(labels,457,64,'DIRECTOR');
+  const continuity=sign(labels,1078,64,'CONTINUITY');
+  const lamp=node(labels,'g',{'data-indicator':'intake-lamp',transform:'translate(390 496)'});
+  const halo=node(lamp,'ellipse',{rx:15,ry:17,opacity:'.22'});
+  const bulb=node(lamp,'ellipse',{rx:10.2,ry:11.3});
+  node(lamp,'ellipse',{cx:-3,cy:-4,rx:2.4,ry:3,fill:'#ffffed',opacity:.83});
+  const guides=layer('calibration');
+  for (const [name,point] of Object.entries(SCENE_ANCHORS)) {
+    if (!Number.isFinite(point.x)) continue;
+    const g=node(guides,'g',{transform:'translate('+point.x+' '+point.y+')'});
+    node(g,'path',{d:'M-9 0H9M0 -9V9',stroke:'#fff','stroke-width':3});
+    node(g,'path',{d:'M-9 0H9M0 -9V9',stroke:'#b74749','stroke-width':1.35});
+    node(g,'text',{x:12,y:-7,'font-size':14,fill:'#fff','paint-order':'stroke',stroke:'#122422','stroke-width':3},name);
+  }
+  const methods={
+    chairLayer, bodyLayer, armLayer, propsLayer, deskPropsLayer,
+    getProp: name=>props[name],
+    placeProp(name,parent=deskPropsLayer){const prop=props[name];if(prop&&prop.parentNode!==parent)parent.append(prop);},
+    setPaperShape(roll=0){const n=Math.max(0,Math.min(1,roll));flatPaper.setAttribute('transform',`scale(1 ${1-n*.88})`);flatPaper.setAttribute('opacity',1-n);rolledPaper.setAttribute('display',n>0?'inline':'none');rolledPaper.setAttribute('opacity',n);},
+    setInk(){inkPoints=[];ink.setAttribute('d','');},
+    addInkPoint(x,y,row=0){if(!Number.isFinite(x)||!Number.isFinite(y))return;const last=inkPoints.at(-1);if(last&&Math.hypot(last.x-x,last.y-y)<.4&&last.row===row)return;inkPoints.push({x,y,row});ink.setAttribute('d',inkPoints.map((p,i)=>`${!i||p.row!==inkPoints[i-1].row?'M':'L'}${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join(' '));},
+    setCapsuleOpen(open){capsuleParts.closedCap.setAttribute('display',open?'none':'inline');},
+    setCapsuleLoaded(progress) {
+      const fraction=Math.max(0,Math.min(1,Number(progress)||0));
+      loadWindow.setAttribute('x',24-48*fraction);
+      loadWindow.setAttribute('width',48*fraction);
+      capsuleParts.contents.setAttribute('display',fraction>0?'inline':'none');
+    },
+    setState(state={}) {
+      paintCount(received,state.received);
+      paintCount(completed,state.completed);
+      paintCount(review,state.reviewCount);
+      for(const [el,key]of [[received,'received'],[completed,'completed'],[review,'reviews']]){el.setAttribute('fill',state.quality?.[key]==='stale'?'#f2c173':'#fff4da');el.setAttribute('data-quality',state.quality?.[key]||'demonstration');}
+      const count=countText(state.reviewCount)==='—'?0:state.reviewCount;
+      sheets.forEach((sheet,index)=>sheet.setAttribute('display',index<count?'inline':'none'));
+      director.setAttribute('display',state.director===true?'inline':'none');
+      continuity.setAttribute('display',state.continuity===true?'inline':'none');
+      const color={red:'#fe6257',green:'#88ef9e'}[state.intake];
+      lamp.setAttribute('display',color?'inline':'none');
+      if (color) {
+        bulb.setAttribute('fill',color);
+        halo.setAttribute('fill',color);
+      }
+    },
+    setPaper: pose=>positionProp(paper,pose),
+    setPen: pose=>positionProp(pen,pose),
+    setCapsule: pose=>positionProp(capsule,pose),
+    setIncoming: pose=>positionProp(incoming,pose),
+    setCap: pose=>positionProp(cap,pose),
+    setNote: pose=>positionProp(note,pose),
+    setGuides: visible=>guides.setAttribute('display',visible?'inline':'none'),
+    destroy: ()=>tree.remove(),
+  };
+  methods.setState();
+  methods.setGuides(false);
+  methods.setPen({visible:true,...SCENE_ANCHORS.restingPen});
+  return methods;
+}

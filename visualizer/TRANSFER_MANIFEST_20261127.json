@@ -1,0 +1,1002 @@
+{
+    "recorded_at_utc":  "2026-11-27T22:40:13.8317163Z",
+    "source_repository":  "splatter85/Autonomous-Profit-Lab",
+    "source_commit":  "0465bdd5288a08b89a5e2852b8a9f0c9af7f1984",
+    "source_component":  "docs/contests/AGENTWARE-2026/Agent Visualizer/",
+    "destination_repository":  "splatter85/Autonomous-Agent-Hackathon",
+    "destination_component":  "visualizer/",
+    "destination_base":  "254ce3763a576bab03ec135d918f0e7016ad2e5f",
+    "cutoff_utc":  "2026-11-27T18:00:00Z",
+    "copy_method":  "Tracked-file copy; no timestamp setters or history rewriting",
+    "copied_files":  141,
+    "code_and_test_configuration_files":  25,
+    "files":  [
+                  {
+                      "path":  "ART_PROMPTS.md",
+                      "bytes":  14134,
+                      "sha256":  "31cbdd2b8fb1eaef58295e5ddf4234bdc80ab2a364bd3e1582af19440b2a515f",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.5270644Z"
+                  },
+                  {
+                      "path":  "ASSET_REGISTER.md",
+                      "bytes":  6389,
+                      "sha256":  "aa4e91180f1d4758b8bbbf5f99f3745b93dd4da23a0ddaf961ab33579b43d5d7",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.6148489Z"
+                  },
+                  {
+                      "path":  "BUILD_PROMPTS.md",
+                      "bytes":  18927,
+                      "sha256":  "fa89659f66035450d4a3d275ab1f9e6ec9ce240ab17aaee3e35925c6c472e0d5",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.6183590Z"
+                  },
+                  {
+                      "path":  "CHECKPOINTS.md",
+                      "bytes":  26130,
+                      "sha256":  "c5eec90f02d95ac69a5cb156211051e84c70d00e305c4420ea61bf91b71600af",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.6283590Z"
+                  },
+                  {
+                      "path":  "CODE_PROVENANCE_20261127.md",
+                      "bytes":  5266,
+                      "sha256":  "472e498cd3dc17c2026b6c533eaf81b90d6ad19381baf42682704e16ded4862d",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.6403595Z"
+                  },
+                  {
+                      "path":  "CONTEST_TIMING.md",
+                      "bytes":  2980,
+                      "sha256":  "99ffb66dff4d7d60b145af29ddfdc80c8e712bc0a3310fdf72e6aee206513d36",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.6443630Z"
+                  },
+                  {
+                      "path":  "DESIGN_DECISIONS.md",
+                      "bytes":  11498,
+                      "sha256":  "36a3b1e8ad80e40b38106ad17c941ff71f935e2235d8accaf16dacb2de7c90ae",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.6493592Z"
+                  },
+                  {
+                      "path":  "FACIAL_EXPRESSIONS.md",
+                      "bytes":  11802,
+                      "sha256":  "5b732d68b26138bc5ed4b94a803d244a3c1bc858394b8b9688644e1e86c389e4",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.6585221Z"
+                  },
+                  {
+                      "path":  "IMPLEMENTATION_PLAN.md",
+                      "bytes":  9634,
+                      "sha256":  "438e43a23b4214e5de6d873b4f6ad92f9a26319c9a4de471a095be60402760ba",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.6699999Z"
+                  },
+                  {
+                      "path":  "INTEGRATION_REVIEW_20261127.md",
+                      "bytes":  2898,
+                      "sha256":  "051776c7c3ddb092f4913c42d99f78db889dbc1d177cd1c0fe866e14a6a1d503",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.6809996Z"
+                  },
+                  {
+                      "path":  "MOTION_AND_STATES.md",
+                      "bytes":  18160,
+                      "sha256":  "66846a308a4584cfbfffc862b34ae22b503e4847009d1637aa65c353a09962b8",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.6928025Z"
+                  },
+                  {
+                      "path":  "README.md",
+                      "bytes":  10163,
+                      "sha256":  "965cc77a20e392702a201bfc357cc6a0f311ebbb6017e059444ff1d3f0309949",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.7023628Z"
+                  },
+                  {
+                      "path":  "RECOVERY_STATUS_20261127.md",
+                      "bytes":  3059,
+                      "sha256":  "7c0b878d3349455d024fa6c086357ac325c768bdd7acc9eeaefc2f2b15f59dd7",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.7138673Z"
+                  },
+                  {
+                      "path":  "REVIEW_AND_HANDOFF.md",
+                      "bytes":  10620,
+                      "sha256":  "5832dfb3f88cfc12fc64d791196d0231e3ff74351fdfe46ffdd28820df161ece",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.7178665Z"
+                  },
+                  {
+                      "path":  "SCENE_AND_ASSETS.md",
+                      "bytes":  17221,
+                      "sha256":  "7de2e34c256aec4a5acc01d709222d8da773250b7cff30976097f6c4f71e0be4",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.7283838Z"
+                  },
+                  {
+                      "path":  "WORKFLOW_AND_RENDERING.md",
+                      "bytes":  14823,
+                      "sha256":  "2179d212c85ac263796bcbb56a5df30294e2455c33bea907ff41f42a9bc86ae6",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.7378859Z"
+                  },
+                  {
+                      "path":  "WORK_SESSION_20261127.md",
+                      "bytes":  11381,
+                      "sha256":  "1262a061e42274884d7f1697d16b497d3265d202f30960728dc695ea91bbf488",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.7478896Z"
+                  },
+                  {
+                      "path":  "assets/ASSET_MANIFEST_20261127.json",
+                      "bytes":  28989,
+                      "sha256":  "6cd9507846337516fbce0871cfc725448a556745c4f30d027dda4acce1b7ff62",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.7588913Z"
+                  },
+                  {
+                      "path":  "assets/README.md",
+                      "bytes":  818,
+                      "sha256":  "c19c5b3f76c78ef44377e50a6077f869dec4d4632863762454a6ba69b6fc0f5e",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.7688897Z"
+                  },
+                  {
+                      "path":  "assets/continuation-20261127/cast-and-room/atlas-parts.png",
+                      "bytes":  1014588,
+                      "sha256":  "fd70a72ecd14afa82a22473d6a5e529f398f156e451e6267285cd0f0ed1faf85",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.7748900Z"
+                  },
+                  {
+                      "path":  "assets/continuation-20261127/cast-and-room/atlas-portrait.png",
+                      "bytes":  27818,
+                      "sha256":  "dee9899ddaff9d29508afbff26ab0188030f75279517062899a769e845ccccf8",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.7858889Z"
+                  },
+                  {
+                      "path":  "assets/continuation-20261127/cast-and-room/aureus-parts.png",
+                      "bytes":  599886,
+                      "sha256":  "9b0a8e1b1e9bdb809fe8ded714673969947f8ac2e4b7a237d1d0d505a53b7ad8",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.7948936Z"
+                  },
+                  {
+                      "path":  "assets/continuation-20261127/cast-and-room/aureus-portrait.png",
+                      "bytes":  22984,
+                      "sha256":  "667e356ae5de76f8930555f7642e8fb45392ee745389c59b691718368d610602",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.8038942Z"
+                  },
+                  {
+                      "path":  "assets/continuation-20261127/cast-and-room/aureus-prompt.txt",
+                      "bytes":  1237,
+                      "sha256":  "aaf62eda80eaf5fe5a192ed69badb8326fffe7c955acf4c5908b37fe7b4e5a20",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.8126943Z"
+                  },
+                  {
+                      "path":  "assets/continuation-20261127/cast-and-room/build-art.py",
+                      "bytes":  16020,
+                      "sha256":  "f3851b293fc4df48a04d404f091f3ea79b792b57519f80a62671673ef54751f3",
+                      "code_or_test_configuration":  true,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.8216967Z"
+                  },
+                  {
+                      "path":  "assets/continuation-20261127/cast-and-room/cast-room-render.jpg",
+                      "bytes":  705008,
+                      "sha256":  "65c0547f34dc25c70d06659afd77735cb75aac6ac07c62716eb1db8e2b1d4469",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.8356983Z"
+                  },
+                  {
+                      "path":  "assets/continuation-20261127/cast-and-room/nexus-parts.png",
+                      "bytes":  1758555,
+                      "sha256":  "af5fb03ea5f86182701ffea25c8f873f18828e7422c54f85f466557183866049",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.8447104Z"
+                  },
+                  {
+                      "path":  "assets/continuation-20261127/cast-and-room/nexus-portrait.png",
+                      "bytes":  21047,
+                      "sha256":  "af2d55e7e593f955115bc4948e2ea132df88b6284a0e93d926bc3c19f509a85c",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.8568241Z"
+                  },
+                  {
+                      "path":  "assets/continuation-20261127/cast-and-room/render-measurements.json",
+                      "bytes":  3116,
+                      "sha256":  "de615e25d5b2d8b084c56a9637252f1ee3079d7cf08fac0602d5eb3e93305e3f",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.8648833Z"
+                  },
+                  {
+                      "path":  "assets/continuation-20261127/cast-and-room/study-generated.png",
+                      "bytes":  2004604,
+                      "sha256":  "b8136bca10554e3ae8436f4edf7f5a4e23b727361339bb700f07dd5fc1ab427f",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.8740519Z"
+                  },
+                  {
+                      "path":  "assets/continuation-20261127/cast-and-room/study-prompt.txt",
+                      "bytes":  983,
+                      "sha256":  "f70122b7a4c7fc3eae91be0d86b84d43d4ca02edf0dd58dd08e252c4951748d3",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.8860564Z"
+                  },
+                  {
+                      "path":  "assets/continuation-20261127/cast-and-room/study-registered.png",
+                      "bytes":  1900185,
+                      "sha256":  "d96df1b2865fddd1baae6c87cdcfc156165e4a883a3a069ee7e8344a3534e775",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.8900803Z"
+                  },
+                  {
+                      "path":  "assets/continuation-20261127/pixel-grips/pixel-grip-contact-proof-v1.jpg",
+                      "bytes":  284007,
+                      "sha256":  "5a791dd829df0118bce80000fdc690260dbe25824986a459cad0150d724ad7e1",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.9146941Z"
+                  },
+                  {
+                      "path":  "assets/generated-20261127/GENERATION_RECORDS_20261127.json",
+                      "bytes":  28670,
+                      "sha256":  "91a8dbdf69ffdae85aa82064dc841d5cf26d9a5fd0a780049c39b806d8038ae4",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.9232124Z"
+                  },
+                  {
+                      "path":  "assets/generated-20261127/README.md",
+                      "bytes":  2183,
+                      "sha256":  "b5640bfd260898c357c455e8be8d690efda8f7efa70290676d586bbbeb36a099",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.9332111Z"
+                  },
+                  {
+                      "path":  "assets/generated-20261127/nexus-front-expression-study-v1.png",
+                      "bytes":  1557612,
+                      "sha256":  "4b7b5cef28bba36fadbfab0910505393aae038ae709de1c719f8f94c4444ed02",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.9397212Z"
+                  },
+                  {
+                      "path":  "assets/generated-20261127/nexus-head-down-thinking-hard-v1.png",
+                      "bytes":  199754,
+                      "sha256":  "6932b3a46b76bc51e211b20dd9c522c3f13b20043f541037a652430413bbdd9f",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.9507203Z"
+                  },
+                  {
+                      "path":  "assets/generated-20261127/nexus-head-down-working-v1.png",
+                      "bytes":  202216,
+                      "sha256":  "7696d79efd4dfd854f6b4f0bc6863e2f40dbf2735d02c5d8270e2c4be2c82a68",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.9572295Z"
+                  },
+                  {
+                      "path":  "assets/generated-20261127/nexus-head-viewer-left-neutral-v1.png",
+                      "bytes":  320339,
+                      "sha256":  "37f384f34bbe7af8aba9d1efd8a91b02cb0abb07540f8d95a23f775430f1b40e",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.9656169Z"
+                  },
+                  {
+                      "path":  "assets/generated-20261127/nexus-head-viewer-right-neutral-v2.png",
+                      "bytes":  308357,
+                      "sha256":  "3558a68ee4a9989f6408ffac7dec80f32f4cf830235fff9a2cfed69a8bc3d7e4",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.9726229Z"
+                  },
+                  {
+                      "path":  "assets/generated-20261127/nexus-work-heads-record.json",
+                      "bytes":  4349,
+                      "sha256":  "84ab2d281077ae8b49e5b330b3a8853ff8e4c02682cb36fc9a81ed902b9c58a0",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.9816213Z"
+                  },
+                  {
+                      "path":  "assets/generated-20261127/nexus-work-heads-record.md",
+                      "bytes":  3756,
+                      "sha256":  "4f2e78cc798b3b970ebc388105f220b368c03df1e6ba787b03d7e0a4c9173f0f",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.9896234Z"
+                  },
+                  {
+                      "path":  "assets/generated-20261127/pixel-front-expression-study-v1.png",
+                      "bytes":  1650912,
+                      "sha256":  "7c909f869336b3947e0ee03195f4c9ca2d1489e65a0bebbe76413025c4c5c991",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:12.9996300Z"
+                  },
+                  {
+                      "path":  "assets/generated-20261127/pixel-head-down-thinking-hard-v1.png",
+                      "bytes":  680976,
+                      "sha256":  "e41b7e989dd7b411fb2d3fa14d988d5c2a86382b77faeca9f0102b344ebe7db6",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.0094040Z"
+                  },
+                  {
+                      "path":  "assets/generated-20261127/pixel-head-down-working-v1.png",
+                      "bytes":  693500,
+                      "sha256":  "cfbdaf40fd1a31207af854e5565d2ddecab4f325a3c63c81c4d8f740eac210ef",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.0186550Z"
+                  },
+                  {
+                      "path":  "assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png",
+                      "bytes":  761582,
+                      "sha256":  "602f74cbaa99d31900fde944689c68670679f3929cf732fabec39d3576cb77c8",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.0266635Z"
+                  },
+                  {
+                      "path":  "assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png",
+                      "bytes":  713694,
+                      "sha256":  "c949e0868ca369909d9d06911ce68cee62169ad057f657013c9a1514a98e9ef6",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.0359135Z"
+                  },
+                  {
+                      "path":  "assets/generated-20261127/pixel-work-heads-record.json",
+                      "bytes":  4747,
+                      "sha256":  "5453f756e8d934c61507318c2ca6f4991e4505191954c5f26e80e2cad32c6b00",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.0508034Z"
+                  },
+                  {
+                      "path":  "assets/generated-20261127/pixel-work-heads-record.md",
+                      "bytes":  4260,
+                      "sha256":  "d84f4ec92656918890009821042704fc45854324b27d05d0aa9af5e7491fe754",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.0538036Z"
+                  },
+                  {
+                      "path":  "assets/generated-20261127/studies/nexus-yaw-right-request-unaccepted-v1.png",
+                      "bytes":  302375,
+                      "sha256":  "9af8d3e0c66041b159f3e81f2f02eec9cc0c389dae8afc8bd48fdeb7289aa8f4",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.0628040Z"
+                  },
+                  {
+                      "path":  "assets/generated-20261127/studies/pixel-yaw-viewer-left-happy-attempt-v1.png",
+                      "bytes":  770738,
+                      "sha256":  "d9af2425f2c9ff5dc5eaa66f9e44df065837061e35fd4ef68dceb9fccd3c13bb",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.0709379Z"
+                  },
+                  {
+                      "path":  "assets/generated-20261127/studies/pixel-yaw-viewer-right-happy-attempt-v1.png",
+                      "bytes":  702517,
+                      "sha256":  "919a2078878ba366eb238c56d435aad79d75ecf62d098ade3abb39557e1b34cd",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.0799358Z"
+                  },
+                  {
+                      "path":  "assets/recovered-20261127/atlas-seated-candidate.jpeg",
+                      "bytes":  260786,
+                      "sha256":  "ee2510cda93602c628fe383d138ac8ce0afa3fec5c81a521511f50dc433fc413",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.0879384Z"
+                  },
+                  {
+                      "path":  "assets/recovered-20261127/bright-room-chair-free-pre-intake.jpeg",
+                      "bytes":  500455,
+                      "sha256":  "8be388d823780c29cff43cd18eb8a2d5de8328f3e7c6d86130ba55ced62a5d37",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.0959384Z"
+                  },
+                  {
+                      "path":  "assets/recovered-20261127/bright-room-intake-role-panels.jpeg",
+                      "bytes":  441850,
+                      "sha256":  "b907612aa28c3250a91790ffc324681e897fb3bce7ea6a79fe16d2dd60af7495",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.1044469Z"
+                  },
+                  {
+                      "path":  "assets/recovered-20261127/nexus-seated-candidate.jpeg",
+                      "bytes":  179372,
+                      "sha256":  "294273c39cf4ecae775526d478eef3f4db6e4a0972e363686fffd0162e86e1b5",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.1139585Z"
+                  },
+                  {
+                      "path":  "assets/recovered-20261127/pixel-arm-viewer-left.png",
+                      "bytes":  205406,
+                      "sha256":  "3d4e5c65d9d708cd02d3375abcb791d6091858de30369924947010a850e242ad",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.1215085Z"
+                  },
+                  {
+                      "path":  "assets/recovered-20261127/pixel-arm-viewer-right.png",
+                      "bytes":  204848,
+                      "sha256":  "ca3bcd08ff47c57b3fb74ac4013757015d201f7ae9b37cb54dd2289236261793",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.1295198Z"
+                  },
+                  {
+                      "path":  "assets/recovered-20261127/pixel-armless-body-with-head.jpeg",
+                      "bytes":  174588,
+                      "sha256":  "3604581b82be629799e0c212685472a920ffa1a3b24e224378cca194d649e9df",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.1375164Z"
+                  },
+                  {
+                      "path":  "assets/recovered-20261127/pixel-eyes-happy-crisp.png",
+                      "bytes":  53629,
+                      "sha256":  "eaf8127521e5d21cb5910beff1b305f632fe977cd9e584a5a4e9be0d801cb75d",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.1440242Z"
+                  },
+                  {
+                      "path":  "assets/recovered-20261127/pixel-eyes-happy-glow.png",
+                      "bytes":  103463,
+                      "sha256":  "a11092fef394b5dbc7affc76d4db1e45114292b5dc2ccc4cfeb34287871baedb",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.1510252Z"
+                  },
+                  {
+                      "path":  "assets/recovered-20261127/pixel-head-selector-happy.jpeg",
+                      "bytes":  182203,
+                      "sha256":  "37007858b0f0e36d354ac445a2b4fc9e5947586a6bab405c5f12906eb2bdb260",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.1570251Z"
+                  },
+                  {
+                      "path":  "assets/recovered-20261127/pixel-seated-candidate.jpeg",
+                      "bytes":  212608,
+                      "sha256":  "248163b32c572de262c809dffdd7df4f2b55ca45502475859670e97c48019ce1",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.1660493Z"
+                  },
+                  {
+                      "path":  "assets/recovered-20261127/recovered-assets-manifest-20261127.json",
+                      "bytes":  11140,
+                      "sha256":  "cf7e436da01f170dc55ac7436b3cd72525466050b10344df52be75d9454693ef",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.1735668Z"
+                  },
+                  {
+                      "path":  "assets/recovered-20261127/recovered-assets-manifest-20261127.md",
+                      "bytes":  2394,
+                      "sha256":  "e71846a23e7542de35de0805cf4146aec3562960cf533db3ada0cd0cde8db8c8",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.1826200Z"
+                  },
+                  {
+                      "path":  "assets/recovered-20261127/shared-chair-brown-brass.png",
+                      "bytes":  719861,
+                      "sha256":  "4de5eed93e13c081d090036dc3629d4e2ae0e2a61b3a5bdc528162d758eacd31",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.1906198Z"
+                  },
+                  {
+                      "path":  "concepts/review-pile-two-rooms-v1.png",
+                      "bytes":  2465364,
+                      "sha256":  "32ce74fc8b678bf6f11bc942e6d8ee875eeb1f449bc5c9046ee635314a1531f3",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.1988579Z"
+                  },
+                  {
+                      "path":  "prototype/README.md",
+                      "bytes":  8712,
+                      "sha256":  "fbd69bf0485504167354f52d96664eed5f1f3f45fd06c03a70a3ed30a7771753",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.2109144Z"
+                  },
+                  {
+                      "path":  "prototype/RUNTIME_INTERFACE.md",
+                      "bytes":  10166,
+                      "sha256":  "5e38d5364095c897627752652459f086c474b888a5287f9e9db9187cd4c46611",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.2199146Z"
+                  },
+                  {
+                      "path":  "prototype/app.js",
+                      "bytes":  32796,
+                      "sha256":  "aa84a056ca1ebdddcb4b9d819f62fd0a39e447161ccb070e47963e5f53d8ccf5",
+                      "code_or_test_configuration":  true,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.2320430Z"
+                  },
+                  {
+                      "path":  "prototype/cast-registration.json",
+                      "bytes":  13675,
+                      "sha256":  "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.2510532Z"
+                  },
+                  {
+                      "path":  "prototype/cast-rig.js",
+                      "bytes":  12026,
+                      "sha256":  "cd2680dcced5830eb913ad9f05d834ecfd10c9255e7dac2ea78d5512c0efe8fa",
+                      "code_or_test_configuration":  true,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.2604332Z"
+                  },
+                  {
+                      "path":  "prototype/checkpoint.json",
+                      "bytes":  4869,
+                      "sha256":  "a498f09b9f407b1ae3d0f5ee043fab97d020a44254afc5c88c13348ebb9ef182",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.2780141Z"
+                  },
+                  {
+                      "path":  "prototype/continuation-checkpoint.json",
+                      "bytes":  5668,
+                      "sha256":  "163734edf38cbf86252585183a0d9ab7c02f5f33c6095d0efe683c5f28d8a888",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.2815200Z"
+                  },
+                  {
+                      "path":  "prototype/environment.js",
+                      "bytes":  1021,
+                      "sha256":  "79837b9c973c7d6e8e98c81d821fb69449375de26c82c10d06c491ad45df1afd",
+                      "code_or_test_configuration":  true,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.2840278Z"
+                  },
+                  {
+                      "path":  "prototype/evidence/README.md",
+                      "bytes":  1509,
+                      "sha256":  "05b4d91d6cac98b9c6de7d6f876b219418923712d993a12687b9340ed40a9d5e",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.2990392Z"
+                  },
+                  {
+                      "path":  "prototype/evidence/atlas-bright-browser-c7.jpg",
+                      "bytes":  149843,
+                      "sha256":  "d6c3c03f3c27240d3ee99d9a03f86180dd605c67c7ab8817fe01ab2db0e8d9a1",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.3020380Z"
+                  },
+                  {
+                      "path":  "prototype/evidence/atlas-study-browser-c7.jpg",
+                      "bytes":  166432,
+                      "sha256":  "7e2dfcc09bd5bf61129ac8d2ab892c2648bcd1480e1743e06a543eea3f1c86b0",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.3109625Z"
+                  },
+                  {
+                      "path":  "prototype/evidence/aureus-bright-browser-c7.jpg",
+                      "bytes":  150148,
+                      "sha256":  "a3178b2d7796ff49bf9ac81c5a804806367b884b3d277240646d2e55172ba36c",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.3183631Z"
+                  },
+                  {
+                      "path":  "prototype/evidence/aureus-study-browser-c7.jpg",
+                      "bytes":  165582,
+                      "sha256":  "8357f3023f2c4a6d99b85f7b51ac66864d4886068bb583e084dd55bb92f50adf",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.3262979Z"
+                  },
+                  {
+                      "path":  "prototype/evidence/clean-observations-narrow-c7.jpg",
+                      "bytes":  54765,
+                      "sha256":  "84ea5d2529eed0d375b3247b18955f994addbc92120935a8e2092c8bd1dc4c12",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.3318285Z"
+                  },
+                  {
+                      "path":  "prototype/evidence/clean-work-list-desktop-c7.jpg",
+                      "bytes":  171436,
+                      "sha256":  "602cb0ec98098e8c420dc9a791f8b105489f1f520cd20147484ee91b2fbabfd5",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.3398242Z"
+                  },
+                  {
+                      "path":  "prototype/evidence/clean-work-list-narrow-c7.jpg",
+                      "bytes":  58343,
+                      "sha256":  "5f039c4fb1bf81c1b9b1b207e9dc24183dc06e28f4098e7e837e9051997c8ba9",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.3473362Z"
+                  },
+                  {
+                      "path":  "prototype/evidence/idle-four-robots.jpg",
+                      "bytes":  591554,
+                      "sha256":  "aa4e843a648b159ac5fe22c8d13290e35dbecdede8964510589f57a93fb177de",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.3553397Z"
+                  },
+                  {
+                      "path":  "prototype/evidence/idle-four-robots.webp",
+                      "bytes":  767978,
+                      "sha256":  "6bc3fa334a4361b3131250544e23e274b81250fa7f74a3ae9ec8c809b86e17e8",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.3630174Z"
+                  },
+                  {
+                      "path":  "prototype/evidence/imported-observations-browser-c7.jpg",
+                      "bytes":  168146,
+                      "sha256":  "9eadae41e69eddde263166a41dd385e2ef13a39b7910864bea05c152ed9efce8",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.3715278Z"
+                  },
+                  {
+                      "path":  "prototype/evidence/narrow-stale-browser-c7.jpg",
+                      "bytes":  60541,
+                      "sha256":  "63cd5aa8cbe409fca89c8674801942ba41d83bb31f875d7eda83caa402946714",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.3785286Z"
+                  },
+                  {
+                      "path":  "prototype/evidence/nexus-bright-browser-c7.jpg",
+                      "bytes":  147798,
+                      "sha256":  "b7204211741b106f35ed625305c5b0ee10d99d0ea21384264722f4010796b24a",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.3865344Z"
+                  },
+                  {
+                      "path":  "prototype/evidence/nexus-study-browser-c6.jpg",
+                      "bytes":  163682,
+                      "sha256":  "d7fd603aeb637d9b1c63f89b30604587d2c65bd8aaac8cab0678af27bd7694ae",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.3935336Z"
+                  },
+                  {
+                      "path":  "prototype/evidence/observation-roles-browser-c7.jpg",
+                      "bytes":  232010,
+                      "sha256":  "40eac355e177d2c9896be69589ecf2ded556b45c7c388ffd2b9f7141edfd7e2c",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.4000426Z"
+                  },
+                  {
+                      "path":  "prototype/evidence/pixel-cap-browser-c6.jpg",
+                      "bytes":  131961,
+                      "sha256":  "cec9c0034b1c53bdf81b3320ac363eb2706b04f51b94fb71511d682ee7a7e269",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.4075449Z"
+                  },
+                  {
+                      "path":  "prototype/evidence/pixel-dispatch-motion-v1.mp4",
+                      "bytes":  1366925,
+                      "sha256":  "fe1cfe866733066956026fa87188fe0a93573aba0e628c60a5efde59bab4264b",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.4150494Z"
+                  },
+                  {
+                      "path":  "prototype/evidence/pixel-dispatch-motion-v2.mp4",
+                      "bytes":  1376937,
+                      "sha256":  "de6d67ac65f673f43062be2d1cbae2b28ca842a7053eecebe81a1bc401f8e7fb",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.4240533Z"
+                  },
+                  {
+                      "path":  "prototype/evidence/pixel-load-browser-c6.jpg",
+                      "bytes":  149119,
+                      "sha256":  "895ba1e4c81f85d637be4d5befd607a0919f281612d981446e0bb705edd3bba4",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.4340566Z"
+                  },
+                  {
+                      "path":  "prototype/evidence/pixel-narrow-browser.jpg",
+                      "bytes":  50997,
+                      "sha256":  "bd489d255b75ca2f8fae5fb9770781fb0a2333fbde44c5d8a98a3a9e668aafc3",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.4412960Z"
+                  },
+                  {
+                      "path":  "prototype/evidence/pixel-narrow-controls-browser.jpg",
+                      "bytes":  35620,
+                      "sha256":  "ab20a498cd6956045302b1840590ef802cc196a529932f40d29309cb21e78a86",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.4478408Z"
+                  },
+                  {
+                      "path":  "prototype/evidence/pixel-pickup-browser-c6.jpg",
+                      "bytes":  148882,
+                      "sha256":  "bb92d50854a1f7a5cace7d57cca37fa7f005c3dbdd80c4a18cc9d82a06b54224",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.4553484Z"
+                  },
+                  {
+                      "path":  "prototype/evidence/pixel-status-without-art-browser.jpg",
+                      "bytes":  162617,
+                      "sha256":  "6a8f626bdee7781f89d379d78b8acc18cea69c16e90924f6148cdf8c38af97ad",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.4623481Z"
+                  },
+                  {
+                      "path":  "prototype/evidence/pixel-study-browser-c7.jpg",
+                      "bytes":  166067,
+                      "sha256":  "4b298cfb35f1a2da540760d606d6cc742db383803323ea96b5fa8763a463f943",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.4698608Z"
+                  },
+                  {
+                      "path":  "prototype/evidence/pixel-study-review-browser-c7.jpg",
+                      "bytes":  166351,
+                      "sha256":  "f6a292c9d76de1e75ef791e5731ba8d219f70f13ce7214fe845d2e410ee5fc4b",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.4758587Z"
+                  },
+                  {
+                      "path":  "prototype/evidence/pixel-thinking-browser.jpg",
+                      "bytes":  167120,
+                      "sha256":  "95b2076a2a1ff20628eafb0b6a0839eea53f584e56dc32a22032848924792eb2",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.4848626Z"
+                  },
+                  {
+                      "path":  "prototype/evidence/pixel-working-browser-final.jpg",
+                      "bytes":  166474,
+                      "sha256":  "5e81b8845a611987e97ee25c25705b904ecebfb5f39d70fb6fc8ebbf0fcdf7f3",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.4918617Z"
+                  },
+                  {
+                      "path":  "prototype/evidence/pixel-working-browser.jpg",
+                      "bytes":  167660,
+                      "sha256":  "6b4e6a1470c2a03dc75930d8bf47e988709c9c4f9fcef2cc155ab453ceeb59f1",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.5006203Z"
+                  },
+                  {
+                      "path":  "prototype/fixtures/observations-example.json",
+                      "bytes":  966,
+                      "sha256":  "85a0d20b35ea330136c7c1db967911c81ede28435acad469dc11ebb3c45132a4",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.5071282Z"
+                  },
+                  {
+                      "path":  "prototype/grips.js",
+                      "bytes":  7611,
+                      "sha256":  "3082a1449ff9c8a081c2dd6a02042ad81ecfc1864028b6c11f115d66b4dac9a6",
+                      "code_or_test_configuration":  true,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.5143347Z"
+                  },
+                  {
+                      "path":  "prototype/head-registration.json",
+                      "bytes":  4560,
+                      "sha256":  "d1c5ded37adc8236527f99e7ed913fe199045a90bba0e9b83e836d0dad68f019",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.5183361Z"
+                  },
+                  {
+                      "path":  "prototype/index.html",
+                      "bytes":  12566,
+                      "sha256":  "ac1bccd04dc9dd5d9b77f39ef7f1fbb61a15f6a70f5558d9f59486846b3ec7f0",
+                      "code_or_test_configuration":  true,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.5273486Z"
+                  },
+                  {
+                      "path":  "prototype/motion.js",
+                      "bytes":  3433,
+                      "sha256":  "1736e317ed5a88640b7bcf111c19f0d9b4177886d0c7cd5ada832b87492fafb9",
+                      "code_or_test_configuration":  true,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.5373484Z"
+                  },
+                  {
+                      "path":  "prototype/motion.test.mjs",
+                      "bytes":  3388,
+                      "sha256":  "b14c9733f6b47446fad6da7f09fed46eae71ef32cfdcf909b4410ef107edc674",
+                      "code_or_test_configuration":  true,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.5403471Z"
+                  },
+                  {
+                      "path":  "prototype/observations.js",
+                      "bytes":  13965,
+                      "sha256":  "6fced9f055ecb13d8a0219621815b727ffbbe6c591cf46d7a19ed555b3b0eaf9",
+                      "code_or_test_configuration":  true,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.5520667Z"
+                  },
+                  {
+                      "path":  "prototype/observations.test.mjs",
+                      "bytes":  13165,
+                      "sha256":  "ae7c72f475e7705c71eef5ee691ed65f65114366bc28a1ec833222be036ceeed",
+                      "code_or_test_configuration":  true,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.5680715Z"
+                  },
+                  {
+                      "path":  "prototype/package.json",
+                      "bytes":  209,
+                      "sha256":  "3765c8689abcd6313b63ab3552b5e1c5b73e7459e4dc5f01fae764cf0f683ea7",
+                      "code_or_test_configuration":  true,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.5785942Z"
+                  },
+                  {
+                      "path":  "prototype/personality.js",
+                      "bytes":  2909,
+                      "sha256":  "adde1ab29133eee8e9357dfc923d41e2044f2c12496af6cf5644f9c3b6ca526a",
+                      "code_or_test_configuration":  true,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.5815960Z"
+                  },
+                  {
+                      "path":  "prototype/personality.test.mjs",
+                      "bytes":  3045,
+                      "sha256":  "2ff2e8c1b162d92fab0c8b808ff9a979f310ade19a5d7072f27952144f35439c",
+                      "code_or_test_configuration":  true,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.5955957Z"
+                  },
+                  {
+                      "path":  "prototype/pixel-head.js",
+                      "bytes":  7395,
+                      "sha256":  "488811e6c2b6fe14a28606147b538ca140d3b5871f2419556426aab431c15c65",
+                      "code_or_test_configuration":  true,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.5995968Z"
+                  },
+                  {
+                      "path":  "prototype/pixel-rig.js",
+                      "bytes":  14144,
+                      "sha256":  "413402fedbf5183a56abe71c374fea0b1e2191907413b1218694c9e50641950d",
+                      "code_or_test_configuration":  true,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.6025976Z"
+                  },
+                  {
+                      "path":  "prototype/preview-state.js",
+                      "bytes":  4048,
+                      "sha256":  "0103d45617980edbb9372db47a9d2c82f20272ad730a2fd11c6e16220534123a",
+                      "code_or_test_configuration":  true,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.6193268Z"
+                  },
+                  {
+                      "path":  "prototype/preview-state.test.mjs",
+                      "bytes":  5219,
+                      "sha256":  "3692ce1d4cbe73ca9afe77e49916bf8117eb82997a2bba51d3228e9fd4f370a5",
+                      "code_or_test_configuration":  true,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.6243252Z"
+                  },
+                  {
+                      "path":  "prototype/qa/choreography-check.mjs",
+                      "bytes":  9812,
+                      "sha256":  "a058d5347bed831a780d839ea958363688f1bffd9278a26203dab39d77232258",
+                      "code_or_test_configuration":  true,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.6343276Z"
+                  },
+                  {
+                      "path":  "prototype/qa/motion-contract.html",
+                      "bytes":  2368,
+                      "sha256":  "199e5b7c3618cb50aff7bf6697817f8a4048f0431cc5771a54b6511383e27cc8",
+                      "code_or_test_configuration":  true,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.6478339Z"
+                  },
+                  {
+                      "path":  "prototype/qa/narrow.html",
+                      "bytes":  388,
+                      "sha256":  "8018f7f15342189c10c1596c3b95cd2b13b97c7c5e4264dbb02d6d18a933f0a6",
+                      "code_or_test_configuration":  true,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.6621896Z"
+                  },
+                  {
+                      "path":  "prototype/qa/render-dispatch.mjs",
+                      "bytes":  4110,
+                      "sha256":  "a74e9704ec06d2669e74442305c71fd3c158da2152dddfea38be2399df3f4527",
+                      "code_or_test_configuration":  true,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.6659272Z"
+                  },
+                  {
+                      "path":  "prototype/scene-calibration.json",
+                      "bytes":  3434,
+                      "sha256":  "785dffc0a4520eae255acb4142a988982611f39726b0db800cd06db6610e1b47",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.6804350Z"
+                  },
+                  {
+                      "path":  "prototype/scene.js",
+                      "bytes":  16565,
+                      "sha256":  "3cb37b6de0a5c90a4e4e2d1a287b54bfa7b7a174050d49f7786237ef5498abc2",
+                      "code_or_test_configuration":  true,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.6844341Z"
+                  },
+                  {
+                      "path":  "prototype/styles.css",
+                      "bytes":  13694,
+                      "sha256":  "76daaad5aaca35d7c56ef148d7471d3112f1b1d2ae4605e2debdda2ba32d3551",
+                      "code_or_test_configuration":  true,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.7003678Z"
+                  },
+                  {
+                      "path":  "prototype/work-list.js",
+                      "bytes":  4877,
+                      "sha256":  "8ba223fffd15f474ddfcdaa8dfab2100b558512d05fb1c17784b20aa3d6213f6",
+                      "code_or_test_configuration":  true,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.7093780Z"
+                  },
+                  {
+                      "path":  "prototype/work-list.test.mjs",
+                      "bytes":  5520,
+                      "sha256":  "f5748eaf6894ccb2f0c8d91f407f4a6b098042cf68febac399e0738046cc6eeb",
+                      "code_or_test_configuration":  true,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.7128856Z"
+                  },
+                  {
+                      "path":  "prototype/work-notes/astra-cast-rooms-20261127.md",
+                      "bytes":  9084,
+                      "sha256":  "144b15c027f49d8a1cabc31edcdb129e2a87eba1513d3b6c2ee3fb1f15fd4f91",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.7158853Z"
+                  },
+                  {
+                      "path":  "prototype/work-notes/astra-cast-switch-review-20261127.md",
+                      "bytes":  9974,
+                      "sha256":  "be755c8d870bdc5fa12b18b43bc565d2913a7f6772b03d2c7cb212c1ee45a205",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.7258986Z"
+                  },
+                  {
+                      "path":  "prototype/work-notes/astra-grips-20261127.md",
+                      "bytes":  14315,
+                      "sha256":  "36b0538dc6415eb22ff3683187110b6ff2eb1920babf03d4d5c4e6bbb4187e14",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.7341886Z"
+                  },
+                  {
+                      "path":  "prototype/work-notes/astra-head-system.md",
+                      "bytes":  8100,
+                      "sha256":  "46b31119e2df85946556e17e333f4e39469b5645ca06d053be32e81e344983d4",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.7431942Z"
+                  },
+                  {
+                      "path":  "prototype/work-notes/astra-observation-review-20261127.md",
+                      "bytes":  3524,
+                      "sha256":  "7431dbfbf57d14092a783b68f6405122832cf5027d0980035447ae5e9fbe0c94",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.7461945Z"
+                  },
+                  {
+                      "path":  "prototype/work-notes/astra-pixel-rig.md",
+                      "bytes":  9015,
+                      "sha256":  "24283eff2a2dde9664fd5205ef0ac1df3bd760832c8a8096943944b891f3a392",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.7491939Z"
+                  },
+                  {
+                      "path":  "prototype/work-notes/astra-runtime-20261127.md",
+                      "bytes":  10704,
+                      "sha256":  "6bbdb60b926066c4926aeb0c739584240621e049ce21be8fed8fb45ba1121e32",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.7592022Z"
+                  },
+                  {
+                      "path":  "prototype/work-notes/astra-scene-props.md",
+                      "bytes":  10330,
+                      "sha256":  "adfa0cba43b2d3aa4f3f820408d616e3206f26ddd59ccc69cc7df5e02febf0f2",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.7682054Z"
+                  },
+                  {
+                      "path":  "references/robot-atlas-reference.png",
+                      "bytes":  127569,
+                      "sha256":  "b185de4e0a0f8b9d425c7ed841f0c54dcb59241b5f250ec47296aab1e4b50639",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.7772047Z"
+                  },
+                  {
+                      "path":  "references/robot-aureus-reference.png",
+                      "bytes":  599410,
+                      "sha256":  "63e9b57ed42c11bb5a92db8c7a88830fca93b04878f77be6aac8760376999b3b",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.7842047Z"
+                  },
+                  {
+                      "path":  "references/robot-nexus-reference.jpeg",
+                      "bytes":  255426,
+                      "sha256":  "bebd00de07e11c12f34d4415a4dc9ad87c871ef787b4c3b3d2a86ae2f14b1e53",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.7932071Z"
+                  },
+                  {
+                      "path":  "references/robot-pixel-reference.jpeg",
+                      "bytes":  512017,
+                      "sha256":  "178d621e2214dfd1c99c84d7a7b0a80990344c2906ada8b836ef0c5cb6f750b7",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.8002069Z"
+                  },
+                  {
+                      "path":  "references/rooms-teal-library-and-sky-studio.png",
+                      "bytes":  2284052,
+                      "sha256":  "890ad7a2dce77f67f095450762e50806617ea183cb32706ab030577afb173a79",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.8077092Z"
+                  },
+                  {
+                      "path":  "references/rooms-twin-tube-desks.png",
+                      "bytes":  2399173,
+                      "sha256":  "675977e993eef517def3706e085ce8508d3b25cb69d8f3d8527e8b683b73481d",
+                      "code_or_test_configuration":  false,
+                      "destination_creation_utc":  "2026-11-27T22:40:13.8197196Z"
+                  }
+              ]
+}

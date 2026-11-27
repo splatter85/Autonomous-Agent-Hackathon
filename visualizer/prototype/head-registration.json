@@ -1,0 +1,170 @@
+{
+  "coordinateSystem": "Source raster pixels, top-left origin. Rectangle bounds are left, top, right-exclusive, bottom-exclusive. The neck is the estimated center of the visible mounting flange. Each displayed head uses the specified silhouette width and rotates about that datum.",
+  "provenance": "Angular selections and expression sheet are the preserved generated-20261127 sources. The recreated frontal mount defines a new prototype registration. The original isolated frontal head and its seated attachment were unavailable.",
+  "geometryMethod": "Opaque angular footprint = largest connected component at alpha >= 128. Viewports retain its soft edge to the extent of the largest connected alpha > 0 component. Front silhouette = largest connected component of minimum RGB channel < 226 in the lower-right cell, with holes filled, eroded by one pixel and contour simplified at 0.85 source pixels.",
+  "views": {
+    "front": {
+      "asset": "generated-20261127/pixel-front-expression-study-v1.png",
+      "sha256": "7c909f869336b3947e0ee03195f4c9ca2d1489e65a0bebbe76413025c4c5c991",
+      "rasterSize": [
+        1774,
+        887
+      ],
+      "mode": "RGB",
+      "neckPivot": [
+        1544.5,
+        797
+      ],
+      "shellWidth": 372,
+      "cleanCellShellBounds": [
+        1359,
+        473,
+        1731,
+        820
+      ],
+      "workingEyeOrigin": [
+        1544.5,
+        670
+      ],
+      "eyeCells": {
+        "neutral": [
+          231.5,
+          232.5
+        ],
+        "focused": [
+          669.5,
+          232.5
+        ],
+        "curious": [
+          1107.5,
+          232.5
+        ],
+        "happy": [
+          1544.5,
+          232.5
+        ],
+        "concerned": [
+          231.5,
+          669
+        ],
+        "sleepy": [
+          669.5,
+          671
+        ],
+        "wake": [
+          1107.5,
+          670
+        ]
+      },
+      "expressionRendering": "Source-cell cyan emission over the matte-clipped clean shell. Pixel texture and paired shapes come from the source. Gaze offsets are capped at 10 x 7 source pixels. Blink flattens and dims the active paired emission."
+    },
+    "left": {
+      "asset": "generated-20261127/pixel-head-viewer-left-neutral-v2.png",
+      "sha256": "602f74cbaa99d31900fde944689c68670679f3929cf732fabec39d3576cb77c8",
+      "rasterSize": [
+        1086,
+        1448
+      ],
+      "mode": "RGBA",
+      "neckPivot": [
+        542.5,
+        785
+      ],
+      "shellWidth": 821,
+      "opaqueFootprint": [
+        147,
+        65,
+        968,
+        831
+      ],
+      "viewport": [
+        143,
+        60,
+        973,
+        839
+      ],
+      "expressionRendering": "Baked view. Frontal gaze, expression and blink layers are hidden."
+    },
+    "right": {
+      "asset": "generated-20261127/pixel-head-viewer-right-neutral-v2.png",
+      "sha256": "c949e0868ca369909d9d06911ce68cee62169ad057f657013c9a1514a98e9ef6",
+      "rasterSize": [
+        1086,
+        1448
+      ],
+      "mode": "RGBA",
+      "neckPivot": [
+        544.5,
+        782
+      ],
+      "shellWidth": 791,
+      "opaqueFootprint": [
+        142,
+        77,
+        933,
+        821
+      ],
+      "viewport": [
+        130,
+        69,
+        942,
+        825
+      ],
+      "expressionRendering": "Baked view. Frontal gaze, expression and blink layers are hidden."
+    },
+    "working": {
+      "asset": "generated-20261127/pixel-head-down-working-v1.png",
+      "sha256": "cfbdaf40fd1a31207af854e5565d2ddecab4f325a3c63c81c4d8f740eac210ef",
+      "rasterSize": [
+        1055,
+        1491
+      ],
+      "mode": "RGBA",
+      "neckPivot": [
+        527,
+        748
+      ],
+      "shellWidth": 751,
+      "opaqueFootprint": [
+        152,
+        69,
+        903,
+        794
+      ],
+      "viewport": [
+        147,
+        64,
+        908,
+        802
+      ],
+      "expressionRendering": "Baked view. Frontal gaze, expression and blink layers are hidden."
+    },
+    "thinking": {
+      "asset": "generated-20261127/pixel-head-down-thinking-hard-v1.png",
+      "sha256": "e41b7e989dd7b411fb2d3fa14d988d5c2a86382b77faeca9f0102b344ebe7db6",
+      "rasterSize": [
+        1055,
+        1491
+      ],
+      "mode": "RGBA",
+      "neckPivot": [
+        527,
+        748
+      ],
+      "shellWidth": 751,
+      "opaqueFootprint": [
+        152,
+        68,
+        903,
+        795
+      ],
+      "viewport": [
+        145,
+        63,
+        909,
+        800
+      ],
+      "expressionRendering": "Baked view. Frontal gaze, expression and blink layers are hidden."
+    }
+  }
+}

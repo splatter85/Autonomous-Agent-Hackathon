@@ -1,0 +1,66 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {idlePose} from './personality.js';
+
+const characters = ['pixel','nexus','atlas','aureus'];
+const sample = (character,t,flags={}) => idlePose({
+  character, elapsedSeconds:t, eligible:true, reducedMotion:false, ...flags
+});
+
+test('idle is explicit and interruptions immediately release a sleeping overlay', () => {
+  for (const [robot,sleepTime] of [['pixel',80],['nexus',95],['atlas',77],['aureus',106]]) {
+    assert.equal(sample(robot,sleepTime).label,'Dozing');
+    assert.equal(sample(robot,sleepTime).pose.blink,true);
+    for(const flags of [{eligible:false},{eligible:null},{reducedMotion:true},{reducedMotion:undefined}])
+      assert.equal(sample(robot,sleepTime,flags),null);
+    assert.equal(sample(robot,0),null);
+  }
+  for(const t of [-1,NaN,Infinity,'80']) assert.equal(sample('pixel',t),null);
+  assert.equal(sample('unknown',90),null);
+  assert.equal(idlePose(),null);
+});
+
+test('four deterministic performances use supported anatomy and contain only cosmetic pose fields', () => {
+  const allowed=new Set(['blink','recline','lean','tilt','gazeX','gazeY','expression']);
+  const traces=[];
+  for(const id of characters){
+    const labels=new Set(), signature=[];
+    let sawClosed=false, sawOpenWake=false;
+    for(let i=0;i<1500;i++){
+      const t=i/10;
+      const result=sample(id,t);
+      assert.deepEqual(sample(id,t),result);
+      if(!result)continue;
+      assert.deepEqual(Object.keys(result).sort(),['label','pose']);
+      labels.add(result.label);
+      const pose=result.pose;
+      for(const [key,v] of Object.entries(pose)){
+        assert.ok(allowed.has(key));
+        if(typeof v==='number')assert.ok(Number.isFinite(v));
+      }
+      assert.ok(Math.abs(pose.gazeX??0)<=.7 && Math.abs(pose.gazeY??0)<=.73);
+      assert.ok(Math.abs(pose.tilt??0)<4 && (pose.recline??0)<=11);
+      if(id==='atlas') assert.deepEqual(Object.keys(pose).sort(),['blink','gazeX','gazeY']);
+      if(id==='aureus') for(const key of ['expression','gazeX','gazeY'])assert.ok(!(key in pose));
+      sawClosed ||= result.label==='Dozing' && pose.blink;
+      sawOpenWake ||= result.label==='Waking' && !pose.blink;
+      if(i%10===0)signature.push(result.label);
+    }
+    assert.deepEqual(labels,new Set(['Patient sitting','Relaxing','Dozing','Waking']));
+    assert.ok(sawClosed && sawOpenWake);
+    traces.push(signature.join('/'));
+  }
+  assert.equal(new Set(traces).size,4);
+});
+
+test('crossing glance and cycle boundaries preserves continuous numeric posture', () => {
+  const cases={pixel:[11.3,22.6,74,85,112],nexus:[14.1,28.2,88,100,130],
+    atlas:[15.8,31.6,67,85,108],aureus:[17.3,34.6,99,109,146]};
+  for(const [id,boundaries] of Object.entries(cases)){
+    for(const t of boundaries){
+      const before=sample(id,t-.0001)?.pose??{}, after=sample(id,t+.0001)?.pose??{};
+      for(const field of ['tilt','lean','gazeX','gazeY','recline'])
+        assert.ok(Math.abs((before[field]??0)-(after[field]??0))<.003,id+' '+t+' '+field);
+    }
+  }
+});
