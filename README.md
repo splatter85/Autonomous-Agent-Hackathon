@@ -32,3 +32,16 @@ Prompt 1 connects the sandbox inbox. Prompt 3 builds the receiving and reply wor
 ## Record the results
 
 Save the run trace and model usage for each build stage. Track the total build cost separately from the cost of one receiving test run.
+
+## Visualizer
+
+The Operator's Workshop shows four selectable robots at the same desk in two rooms. Expand an assignment in the Work list to read its history. A green check marks completion, and an amber triangle marks an unresolved review. The preview plays demonstration work cycles and has no live runtime connection.
+
+From the repository root, start a local static server.
+
+```sh
+cd visualizer
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [the local workstation](http://127.0.0.1:8000/prototype/). See the [visualizer overview](visualizer/README.md) and [prototype guide](visualizer/prototype/README.md).

@@ -1,0 +1,214 @@
+import {readFile} from 'node:fs/promises';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createObservationState, applyObservation, observationView, importObservations} from './observations.js';
+
+const example = JSON.parse(await readFile(new URL('./fixtures/observations-example.json', import.meta.url)));
+const scope = example.scope;
+const initial = () => createObservationState(scope);
+const baseline = (facts = {}, seq = 0) => ({kind: 'snapshot', seq, facts: {
+  received: [], completed: [], reviews: [], dispatched: [], delivered: [],
+  director: false, continuity: false, activity: {phase: 'working', item: 'a'}, ...facts
+}});
+const event = (seq, type, fields) => ({kind: 'event', seq, type, ...fields});
+const replay = (...packets) => packets.reduce(applyObservation, initial());
+const view = (...packets) => observationView(replay(...packets));
+
+test('import settles with two independent reviews and both roles active during explicit idle', () => {
+  const result = importObservations(example);
+  assert.equal(result.source, 'authored-example');
+  assert.equal(result.cursor, 20);
+  assert.deepEqual([result.received, result.completed, result.reviewCount], [1, 1, 2]);
+  assert.deepEqual(result.reviews, ['existing-note', 'paper-a-note-1']);
+  assert.deepEqual([result.director, result.continuity, result.activity], [true, true, 'Idle']);
+  assert.deepEqual(result.dispatched, ['output-a']);
+  assert.deepEqual(result.delivered, ['output-a']);
+  assert.ok(!Object.hasOwn(result, 'cue'));
+});
+
+test('unknown, known empty and independently stale facets stay distinguishable', () => {
+  assert.equal(view().availability, 'unavailable');
+  assert.equal(view().reviewCount, null);
+  const result = view(baseline({reviews: ['keep']}), {kind: 'snapshot', seq: 1, facts: {director: true, completed: []}},
+    event(2, 'review.closed', {review: 'keep'}));
+  assert.equal(result.reviewCount, 1);
+  assert.equal(result.quality.reviews, 'stale');
+  assert.equal(result.completed, 0);
+  assert.equal(result.quality.completed, 'current');
+  assert.equal(result.quality.continuity, 'stale');
+  assert.equal(result.director, true);
+  const fresh = view({kind: 'snapshot', seq: 0, facts: {}}, event(1, 'received', {item: 'a'}));
+  assert.equal(fresh.received, null);
+  assert.throws(() => view({kind: 'snapshot', seq: 0, facts: {}}, event(1, 'received', {item: 'a'}),
+    baseline({}, 2)), /lost an identity/);
+});
+
+test('items, outgoing transfers, worker activity and review entries use separate identities', () => {
+  const packets = [baseline({reviews: ['a-note', 'b-note']}), event(1, 'received', {item: 'a'}),
+    event(2, 'received', {item: 'a'}), event(3, 'completed', {item: 'other'}),
+    event(4, 'completed', {item: 'other'}), event(5, 'review.closed', {review: 'a-note'}),
+    event(6, 'dispatched', {item: 'other', transfer: 'x'})];
+  let state = replay(...packets);
+  assert.equal(state.cue, null);
+  let result = observationView(state);
+  assert.deepEqual([result.received, result.completed, result.delivered.length], [1, 1, 0]);
+  assert.deepEqual(result.reviews, ['b-note']);
+  assert.deepEqual([result.activity, result.activeItem], ['Working', 'a']);
+  const sending = event(7, 'dispatched', {item: 'a', transfer: 'y'});
+  state = applyObservation(state, sending);
+  assert.deepEqual(state.cue, {type: 'outbound', item: 'a', transfer: 'y'});
+  state = applyObservation(state, sending);
+  assert.equal(state.cue, null);
+  state = applyObservation(state, event(8, 'delivered', {item: 'a', transfer: 'y'}));
+  assert.equal(state.cue, null);
+  assert.deepEqual(observationView(state).delivered, ['y']);
+});
+
+test('first delivery can depict one new transfer without manufacturing a dispatch fact', () => {
+  let state = replay(baseline(), event(1, 'completed', {item: 'a'}));
+  assert.equal(state.cue, null);
+  state = applyObservation(state, event(2, 'delivered', {item: 'a', transfer: 'output'}));
+  assert.equal(state.cue.type, 'outbound');
+  assert.deepEqual(observationView(state).dispatched, []);
+  state = applyObservation(state, event(3, 'dispatched', {item: 'a', transfer: 'output'}));
+  assert.equal(state.cue, null);
+  assert.equal(replay(baseline({dispatched: null}), event(1, 'delivered', {item: 'a', transfer: 'output'})).cue, null);
+});
+
+test('the first snapshot, a gap and reconnect reconcile without historical cues or an empty pile', () => {
+  const old = baseline({reviews: ['r1', 'r2'], dispatched: ['past']}, 40);
+  const gap = event(44, 'review.closed', {review: 'r1'});
+  let state = replay(old, gap, event(41, 'review.closed', {review: 'r2'}), baseline({}, 43));
+  assert.deepEqual([state.cursor, observationView(state).availability, observationView(state).reviewCount], [40, 'stale', 2]);
+  state = applyObservation(state, baseline({reviews: ['r2'], dispatched: ['past']}, 44));
+  assert.deepEqual([state.cue, observationView(state).availability, observationView(state).reviewCount], [null, 'current', 1]);
+  state = applyObservation(state, {kind: 'disconnect'});
+  state = applyObservation(state, event(45, 'delivered', {item: 'a', transfer: 'past'}));
+  assert.deepEqual([state.cursor, observationView(state).reviewCount, observationView(state).availability], [44, 1, 'stale']);
+  state = applyObservation(state, baseline({reviews: [], dispatched: ['past'], delivered: ['past']}, 45));
+  assert.deepEqual([state.cue, observationView(state).reviewCount, observationView(state).availability], [null, 0, 'current']);
+  state = applyObservation(state, event(46, 'delivered', {item: 'a', transfer: 'past'}));
+  assert.equal(state.cue, null);
+});
+
+test('older packets cannot roll back current facts and duplicate conflicting events fail closed', () => {
+  const open = event(8, 'review.open', {review: 'note'});
+  const state = replay(baseline({}, 7), open, event(9, 'review.closed', {review: 'note'}), open);
+  assert.deepEqual(observationView(state).reviews, []);
+  assert.throws(() => applyObservation(state, event(8, 'review.open', {review: 'different'})), /Conflicting/);
+  assert.throws(() => applyObservation(state, baseline({reviews: ['other']}, 9)), /Conflicting/);
+  const disconnected = applyObservation(state, {kind: 'disconnect'});
+  assert.throws(() => applyObservation(disconnected, baseline({reviews: ['other']}, 9)), /Conflicting/);
+  const partial = applyObservation(state, {kind: 'snapshot', seq: 10, facts: {}});
+  assert.equal(applyObservation(partial, baseline({reviews: ['other']}, 10)).facts.reviews.size, 1);
+  assert.throws(() => replay(baseline({received: ['a']}), baseline({}, 3)), /lost an identity/);
+  assert.equal(view(event(15, 'completed', {item: 'a'}), baseline({}, 14)).completed, null);
+});
+
+test('scope, shape and identities are validated and input/settled views are isolated', () => {
+  for (const bad of [
+    {version: 2, scope, packets: []},
+    {version: 1, scope: {...scope, run: ''}, packets: []},
+    {version: 1, scope, packets: [baseline({reviews: ['a', 'a']})]},
+    {version: 1, scope, packets: [event(1, 'appearance', {robot: 'Pixel'})]},
+    {version: 1, scope, packets: [event(1, 'completed', {item: 'a', body: 'free text'})]},
+    {version: 1, scope, packets: [baseline({director: 'true'})]},
+    {version: 1, scope, packets: [event(1, 'activity', {value: {phase: 'idle', item: 'a'}})]}
+  ]) assert.throws(() => importObservations(bad), TypeError);
+  const state = replay(baseline({reviews: ['r']}));
+  const first = observationView(state);
+  first.reviews.push('tamper');
+  first.scope.run = 'tamper';
+  applyObservation(state, event(1, 'review.closed', {review: 'r'}));
+  assert.deepEqual(observationView(state).reviews, ['r']);
+  assert.equal(observationView(state).scope.run, scope.run);
+});
+
+test('authoritative totals display exactly even without item history, with no inferred increments', () => {
+  const start = baseline({received: {total: 48}, completed: {total: 33}}, 6);
+  const current = view(start);
+  assert.deepEqual([current.received, current.completed, current.quality.received], [48, 33, 'current']);
+  const item = event(7, 'received', {item: 'uncertain'});
+  const pending = view(start, item);
+  assert.deepEqual([pending.received, pending.quality.received, pending.quality.completed], [48, 'stale', 'current']);
+  const refreshed = view(start, item, {kind: 'snapshot', seq: 8, facts: {received: {total: 49}}});
+  assert.deepEqual([refreshed.received, refreshed.quality.received], [49, 'current']);
+  assert.throws(() => view(start, baseline({received: {total: 47}}, 9)), /lost an identity/);
+  assert.deepEqual([pending.asOf.received, pending.asOf.completed], [6, 7]);
+});
+
+test('gapped and historical events retain their position and transfer-to-item binding', () => {
+  const gap = event(3, 'role', {role: 'director', active: true});
+  assert.throws(() => view(baseline(), gap, event(3, 'role', {role: 'director', active: false})), /Conflicting/);
+  assert.throws(() => view(baseline({}, 10), event(3, 'role', {role: 'director', active: true}),
+    event(3, 'role', {role: 'director', active: false})), /Conflicting/);
+  assert.throws(() => view(baseline(), event(1, 'dispatched', {item: 'a', transfer: 'x'}),
+    event(2, 'delivered', {item: 'b', transfer: 'x'})), /different item/);
+  assert.throws(() => view(baseline(), event(3, 'delivered', {item: 'a', transfer: 'x'}), baseline({}, 5)),
+    /lost an identity/);
+});
+
+test('snapshot and occurrence at one inclusive watermark agree in either arrival order', () => {
+  const close = event(2, 'review.closed', {review: 'old'});
+  const wrongQueue = {kind: 'snapshot', seq: 2, facts: {reviews: ['old']}};
+  const partial = {kind: 'snapshot', seq: 1, facts: {}};
+  assert.throws(() => view(baseline({reviews: ['old']}), partial, close, wrongQueue), /contradicts/);
+  assert.throws(() => view(wrongQueue, close), /contradicts/);
+  assert.throws(() => view(baseline(), event(3, 'role', {role: 'director', active: true}), baseline({}, 3)), /contradicts/);
+  assert.deepEqual(view(baseline({reviews: ['old']}), partial, close, {
+    kind: 'snapshot', seq: 2, facts: {reviews: []}
+  }).reviews, []);
+  assert.throws(() => view(baseline({completed: {total: 1}}, 7),
+    event(6, 'completed', {item: 'a'}), event(5, 'completed', {item: 'b'})), /contradicts/);
+  const late = view(baseline({completed: {total: 1}}, 7), event(10, 'completed', {item: 'later'}),
+    event(6, 'completed', {item: 'before'}));
+  assert.deepEqual([late.completed, late.quality.completed], [1, 'stale']);
+});
+
+test('named work lists expose only authoritative identities and remain isolated', () => {
+  const state=replay(baseline({received:['a'],completed:['a']}));
+  const named=observationView(state);
+  assert.deepEqual(named.receivedItems,['a']);
+  assert.deepEqual(named.completedItems,['a']);
+  named.completedItems.push('invented');
+  assert.deepEqual(observationView(state).completedItems,['a']);
+  const totals=view(baseline({received:{total:7},completed:{total:3}}));
+  assert.equal(totals.receivedItems,null);
+  assert.equal(totals.completedItems,null);
+  const unknown=observationView(createObservationState(scope));
+  assert.equal(unknown.receivedItems,null);
+});
+
+test('named evidence survives a later absolute total and remains independent of aggregate coverage', () => {
+  const named = baseline({received:['a'], completed:['a']}, 5);
+  const totals = baseline({received:{total:6}, completed:{total:4}}, 7);
+  let result = view(named, totals);
+  assert.deepEqual(result.itemEvidence.completed, {items:[{id:'a',quality:'current'}], complete:false});
+  assert.equal(result.completed, 4);
+  assert.equal(result.completedItems, null);
+  const done = event(8, 'completed', {item:'new'});
+  result = view(named, totals, done);
+  assert.equal(result.quality.completed, 'stale');
+  assert.deepEqual(result.itemEvidence.completed, {
+    items:[{id:'a',quality:'stale'}, {id:'new',quality:'current'}], complete:false
+  });
+  const blank = {kind:'snapshot',seq:0,facts:{}};
+  const partial = view(blank, event(1, 'received', {item:'job'}));
+  assert.equal(partial.received, null);
+  assert.deepEqual(partial.itemEvidence.received, {items:[{id:'job',quality:'current'}], complete:false});
+});
+
+test('the accepted cut gates named rows and does not count an anonymous remainder twice', () => {
+  const start = baseline({completed:{total:2}}, 5);
+  const gap = event(8, 'completed', {item:'later'});
+  const before = event(3, 'completed', {item:'old'});
+  let result = view(start, gap, before);
+  assert.deepEqual(result.itemEvidence.completed, {items:[{id:'old',quality:'stale'}], complete:false});
+  const covered = {kind:'snapshot',seq:8,facts:{completed:{total:3}}};
+  result = view(start, gap, before, covered);
+  assert.deepEqual(result.itemEvidence.completed.items.map(e=>e.id).sort(), ['later','old']);
+  assert.equal(result.itemEvidence.completed.complete, false);
+  assert.equal(view(start, before, event(4,'completed',{item:'also-old'})).itemEvidence.completed.complete, true);
+  assert.equal(view(start, gap, before, covered, {kind:'disconnect'}).itemEvidence.completed.items.every(e=>e.quality==='stale'), true);
+  assert.deepEqual(view(gap).itemEvidence.completed, {items:[],complete:false});
+});

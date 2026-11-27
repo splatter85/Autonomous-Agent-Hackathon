@@ -1,0 +1,187 @@
+{
+  "renderer": "Node DOM geometry using @napi-rs/canvas DOMMatrix and Sharp/librsvg rendering; local pose fixtures",
+  "contactSheet": "cast-room-render.jpg",
+  "sheetSha256": "65c0547f34dc25c70d06659afd77735cb75aac6ac07c62716eb1db8e2b1d4469",
+  "camera": [
+    1536,
+    865
+  ],
+  "maximumCanonicalGripError": 0,
+  "maximumSampledArmLengthRatio": 1.085,
+  "sharedForeground": {
+    "rectangle": [
+      0,
+      545,
+      1536,
+      865
+    ],
+    "equalPixels": 491520,
+    "totalPixels": 491520
+  },
+  "samples": [
+    {
+      "cid": "pixel",
+      "room": "bright",
+      "poseName": "neutral",
+      "delta": 0,
+      "extension": []
+    },
+    {
+      "cid": "nexus",
+      "room": "bright",
+      "poseName": "working",
+      "delta": 0,
+      "extension": [
+        1.085,
+        1.04
+      ]
+    },
+    {
+      "cid": "atlas",
+      "room": "bright",
+      "poseName": "neutral",
+      "delta": 0,
+      "extension": [
+        1,
+        1
+      ]
+    },
+    {
+      "cid": "aureus",
+      "room": "bright",
+      "poseName": "look",
+      "delta": 0,
+      "extension": [
+        1,
+        1
+      ]
+    },
+    {
+      "cid": "pixel",
+      "room": "study",
+      "poseName": "neutral",
+      "delta": 0,
+      "extension": []
+    },
+    {
+      "cid": "nexus",
+      "room": "study",
+      "poseName": "working",
+      "delta": 0,
+      "extension": [
+        1.085,
+        1.04
+      ]
+    },
+    {
+      "cid": "nexus",
+      "room": "study",
+      "poseName": "neutral",
+      "delta": 0,
+      "extension": [
+        1.001,
+        1.002
+      ]
+    },
+    {
+      "cid": "nexus",
+      "room": "study",
+      "poseName": "look",
+      "delta": 0,
+      "extension": [
+        1,
+        1
+      ]
+    },
+    {
+      "cid": "nexus",
+      "room": "study",
+      "poseName": "doze",
+      "delta": 0,
+      "extension": [
+        1,
+        1
+      ]
+    },
+    {
+      "cid": "atlas",
+      "room": "study",
+      "poseName": "neutral",
+      "delta": 0,
+      "extension": [
+        1,
+        1
+      ]
+    },
+    {
+      "cid": "atlas",
+      "room": "study",
+      "poseName": "working",
+      "delta": 0,
+      "extension": [
+        1,
+        1
+      ]
+    },
+    {
+      "cid": "atlas",
+      "room": "study",
+      "poseName": "look",
+      "delta": 0,
+      "extension": [
+        1,
+        1
+      ]
+    },
+    {
+      "cid": "atlas",
+      "room": "study",
+      "poseName": "doze",
+      "delta": 0,
+      "extension": [
+        1,
+        1
+      ]
+    },
+    {
+      "cid": "aureus",
+      "room": "study",
+      "poseName": "look",
+      "delta": 0,
+      "extension": [
+        1,
+        1
+      ]
+    },
+    {
+      "cid": "aureus",
+      "room": "study",
+      "poseName": "neutral",
+      "delta": 0,
+      "extension": [
+        1,
+        1
+      ]
+    },
+    {
+      "cid": "aureus",
+      "room": "study",
+      "poseName": "working",
+      "delta": 0,
+      "extension": [
+        1,
+        1
+      ]
+    },
+    {
+      "cid": "aureus",
+      "room": "study",
+      "poseName": "doze",
+      "delta": 0,
+      "extension": [
+        1,
+        1
+      ]
+    }
+  ]
+}

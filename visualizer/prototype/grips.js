@@ -1,0 +1,153 @@
+// Pixel's four plated digits, measured at the dark knuckle, middle hinge and tip
+// on each original arm. Left/right always mean the viewer's side of the desk.
+export const GRIP_MODES = Object.freeze(["open", "sheet", "pen", "capsule"]);
+
+const FINGERS = {
+  left: [
+    [[310, 862], [322, 889], [340, 919], 10.6],
+    [[340, 843], [360, 870], [373, 909], 12.4],
+    [[370, 830], [392, 858], [401, 897], 12.1],
+    [[393, 822], [414, 843], [429, 874], 8.1]
+  ],
+  right: [
+    [[805, 861], [792, 889], [779, 919], 10.6],
+    [[772, 843], [756, 871], [743, 909], 12.4],
+    [[741, 830], [724, 858], [708, 897], 12.1],
+    [[717, 822], [696, 843], [678, 874], 8.1]
+  ]
+};
+
+// Lower outline of the palm cup follows the four scallops of the original
+// casting. The cut extends slightly into the dark sockets for overlap.
+const PALMS = {
+  left: 'M245 757 H445 V806 L399 809 Q392 813 393 819 Q384 820 384 828 Q379 819 371 821 Q358 823 357 836 Q349 829 339 834 Q330 836 326 850 Q315 846 308 853 Q302 856 299 865 Q295 873 298 882 Q289 885 279 879 L245 879 Z',
+  right: 'M654 757 H860 V879 L834 879 Q823 885 814 882 Q817 872 814 864 Q813 855 808 852 Q800 849 790 850 Q786 837 777 833 Q767 830 755 836 Q753 824 743 821 Q733 818 727 828 Q725 819 718 819 Q718 812 709 807 L654 806 Z'
+};
+
+// Closing targets are middle-hinge and fingertip offsets from the registered
+// grip, in native pixels toward the center of the workstation and downward.
+// Distal and proximal segments keep independent projections and depth.
+const CLOSED = {
+  sheet:   [[-34, 17, -26, 29], [-9, -1, -5, 15], [18, -15, 0, 2], [30, -18, 3, 0]],
+  pen:     [[-31, 13, -16, 11], [-7, -1, 2, 8], [17, -17, 0, 1], [29, -16, 1, -1]],
+  capsule: [[-34, 13, -20, 19], [-15, -2, -1, 8], [8, -15, 2, 1], [30, -19, 18, -4]]
+};
+const NEAR_DIGITS = { sheet: [2], pen: [0, 2], capsule: [0, 1, 2] };
+
+function clamp01(value) {
+  return Math.min(1, Math.max(0, value));
+}
+
+function between(a, b, t) {
+  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+}
+
+// A frame aligned to the original finger. X runs along the bone; Y cuts
+// across it. Clips restrict each sample to the photographed ceramic plate.
+function frame(a, b) {
+  const angle = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
+  return new DOMMatrix().translate(...a).rotate(angle);
+}
+
+export function createHandGrip({ side, wrist, spec, handClip, sourceId, jointFill, node, pathClip, setMatrix }) {
+  const use = (parent, clip) => node('use', {href: '#' + sourceId, 'clip-path': clip}, parent);
+  const openHand = use(wrist, handClip);
+  const back = node('g', {'data-grip-depth': 'palm', display: 'none'}, wrist);
+  // Rear casting recessed below the ceramic palm. It remains visible through
+  // the spaces between flexed knuckles, especially when seen from the side.
+  const knuckles = node('g', side === 'left' ? {} : {transform: 'translate(1113 0) scale(-1 1)'}, back);
+  node('path', {d: 'M291 851 Q291 867 301 871 Q307 875 315 870 Q332 863 343 855 Q360 845 376 838 Q394 835 399 828 Q402 822 393 816 Q379 811 356 824 Z',
+    fill: jointFill, stroke: '#292420', 'stroke-width': 1.15}, knuckles);
+  const palm = node('g', {'clip-path': handClip}, back);
+  use(palm, pathClip(side + '-palm', PALMS[side]));
+  const farFingers = node('g', {}, back);
+  // Props use world coordinates inside this group; the rig supplies the
+  // inverse wrist transform. Only the contacting fingers cover the object.
+  const propLayer = node('g', {'data-grip-layer': side}, wrist);
+  const nearFingers = node('g', {'data-grip-depth': 'fingers', display: 'none'}, wrist);
+  const digits = FINGERS[side].map(([base, joint, tip, width], i) => {
+    const group = node('g', {'data-digit': i}, farFingers);
+    const segments = [[base, joint], [joint, tip]].map(([a, b], index) => {
+      const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      const basis = frame(a, b);
+      // Generate the same silhouette in the source coordinate frame as the
+      // original PNG. The circular pad at the far end of a fingertip stays soft.
+      const p = (x, y) => {
+        const v = basis.transformPoint({x, y});
+        return v.x.toFixed(2) + ' ' + v.y.toFixed(2);
+      };
+      const end = length;
+      const w = width * (index ? .98 : 1);
+      const path = index
+        ? `M ${p(-2,-w*.68)}
+           Q ${p(1,-w)} ${p(end*.27,-w)} L ${p(end*.72,-w*.94)}
+           Q ${p(end+1,-w*.74)} ${p(end,0)}
+           Q ${p(end,w*.72)} ${p(end*.76,w*.88)}
+           Q ${p(end*.44,w*1.02)} ${p(end*.17,w*.93)}
+           Q ${p(-3,w*.8)} ${p(-2,w*.48)} Z`
+        : `M ${p(-3,-w*.62)}
+           Q ${p(0,-w)} ${p(end*.25,-w)} L ${p(end*.79,-w*.96)}
+           Q ${p(end+1,-w*.85)} ${p(end+2,-w*.46)} L ${p(end+2,w*.53)}
+           Q ${p(end,w*.95)} ${p(end*.8,w*.98)} L ${p(end*.2,w)}
+           Q ${p(-2,w*.95)} ${p(-3,w*.52)} Z`;
+      const layer = node('g', {}, group);
+      const bearing = node('ellipse', {cx: a[0], cy: a[1], rx: w*.83, ry: w*.85, fill: jointFill}, layer);
+      const plate = node('g', {}, layer);
+      use(plate, pathClip(side + '-digit-' + i + '-' + index, path));
+      return {bearing, plate, length, inverseBasis: basis.inverse()};
+    });
+    return {group, base, joint, tip, segments};
+  });
+  let mode = 'open';
+  let amount = 0;
+  let contactTip = null;
+
+  function update(nextMode, nextAmount) {
+    const targetMode = GRIP_MODES.includes(nextMode) ? nextMode : mode;
+    let t = targetMode === mode ? amount : 1;
+    if (Number.isFinite(nextAmount)) t = clamp01(nextAmount);
+    if (targetMode === 'open') t = 0;
+    if (targetMode === mode && t === amount) return;
+    const visible = t > 0;
+    contactTip = null;
+    // At the start of a pickup, ease from the intact photo into the matched
+    // segmented plates. Small differences in their antialiased edges stay quiet.
+    const shellBlend = clamp01(t / .18);
+    for (const layer of [back, nearFingers]) {
+      layer.setAttribute('display', visible ? 'inline' : 'none');
+      layer.setAttribute('opacity', shellBlend);
+    }
+    openHand.setAttribute('display', shellBlend < 1 ? 'inline' : 'none');
+    openHand.setAttribute('opacity', 1 - shellBlend);
+    wrist.setAttribute('data-grip', targetMode);
+    if (visible) {
+      const near = NEAR_DIGITS[targetMode];
+      const inward = side === 'left' ? 1 : -1;
+      for (const [i, digit] of digits.entries()) {
+        const parent = near.includes(i) ? nearFingers : farFingers;
+        if (digit.group.parentNode !== parent) parent.append(digit.group);
+        const [mx, my, tx, ty] = CLOSED[targetMode][i];
+        const [gx, gy] = spec.grip;
+        const joint = between(digit.joint, [gx + inward*mx, gy + my], t);
+        const tip = between(digit.tip, [gx + inward*tx, gy + ty], t);
+        if (i === 2) contactTip = tip;
+        const points = [digit.base, joint, tip];
+        digit.segments.forEach((segment, j) => {
+          const a = points[j], b = points[j+1];
+          const distance = Math.hypot(b[0]-a[0], b[1]-a[1]);
+          // The bone rolls toward camera as it flexes. Shortening applies
+          // along the bone only; the shell and the ball retain their width.
+          const placed = frame(a, b).scale(distance / segment.length, 1);
+          setMatrix(segment.plate, placed.multiply(segment.inverseBasis));
+          segment.bearing.setAttribute('cx', a[0]);
+          segment.bearing.setAttribute('cy', a[1]);
+        });
+      }
+    }
+    mode = targetMode;
+    amount = t;
+  }
+
+  wrist.setAttribute('data-grip', mode);
+  return {propLayer, update, get amount() { return amount; }, get contactTip() { return contactTip; }};
+}

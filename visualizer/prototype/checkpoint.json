@@ -1,0 +1,157 @@
+{
+  "recorded_at_utc": "2026-11-27T21:15:49Z",
+  "checkpoint": "C2",
+  "previous_commit": "366af00ebfe5a3442a39e617d2bbc444b3a94dfc",
+  "scope": "Pixel bright-studio local art prototype; no live runtime",
+  "requested_helper_model": "gpt-6.2-astra",
+  "requested_reasoning_effort": "high",
+  "helpers": [
+    "astra_pixel_rig",
+    "astra_head_system",
+    "astra_scene_props"
+  ],
+  "tests": {
+    "command": "node --test preview-state.test.mjs",
+    "passed": 9,
+    "failed": 0,
+    "javascript_syntax_files_passed": 5
+  },
+  "browser_evidence": {
+    "browser": "cloud Chrome",
+    "desktop": true,
+    "normal_motion_complete_send": true,
+    "reduced_motion_split": true,
+    "review_persists_across_pose": true,
+    "explicit_review_close": true,
+    "narrow_iframe_css_width": 390,
+    "narrow_document_client_width": 375,
+    "horizontal_overflow": false,
+    "keyboard_controls": true,
+    "hidden_art_status": true
+  },
+  "archive": {
+    "added_rasters_verified": 25,
+    "hash_mismatches": 0,
+    "original_reference_rasters_inherited_unchanged": 7
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 5271,
+      "sha256": "992e8ad90e1508f71e4031ce3330c1013988c9d62b6b9044b4f1152304ed7cad"
+    },
+    {
+      "path": "app.js",
+      "bytes": 15838,
+      "sha256": "81a3880c536804428e7a57eef604d0c94bb97bc01396ebf5c9072309216f577d"
+    },
+    {
+      "path": "evidence/pixel-narrow-browser.jpg",
+      "bytes": 50997,
+      "sha256": "bd489d255b75ca2f8fae5fb9770781fb0a2333fbde44c5d8a98a3a9e668aafc3"
+    },
+    {
+      "path": "evidence/pixel-narrow-controls-browser.jpg",
+      "bytes": 35620,
+      "sha256": "ab20a498cd6956045302b1840590ef802cc196a529932f40d29309cb21e78a86"
+    },
+    {
+      "path": "evidence/pixel-status-without-art-browser.jpg",
+      "bytes": 162617,
+      "sha256": "6a8f626bdee7781f89d379d78b8acc18cea69c16e90924f6148cdf8c38af97ad"
+    },
+    {
+      "path": "evidence/pixel-thinking-browser.jpg",
+      "bytes": 167120,
+      "sha256": "95b2076a2a1ff20628eafb0b6a0839eea53f584e56dc32a22032848924792eb2"
+    },
+    {
+      "path": "evidence/pixel-working-browser-final.jpg",
+      "bytes": 166474,
+      "sha256": "5e81b8845a611987e97ee25c25705b904ecebfb5f39d70fb6fc8ebbf0fcdf7f3"
+    },
+    {
+      "path": "evidence/pixel-working-browser.jpg",
+      "bytes": 167660,
+      "sha256": "6b4e6a1470c2a03dc75930d8bf47e988709c9c4f9fcef2cc155ab453ceeb59f1"
+    },
+    {
+      "path": "head-registration.json",
+      "bytes": 4560,
+      "sha256": "d1c5ded37adc8236527f99e7ed913fe199045a90bba0e9b83e836d0dad68f019"
+    },
+    {
+      "path": "index.html",
+      "bytes": 8949,
+      "sha256": "a688db09e1dacab3df94a2944186e7dea5781c9f2247d63490739c98e689e8bf"
+    },
+    {
+      "path": "package.json",
+      "bytes": 131,
+      "sha256": "171354fda022d6e48632c91ca08e2a5398d7676437e369a77f4e3c434ea79fd4"
+    },
+    {
+      "path": "pixel-head.js",
+      "bytes": 7395,
+      "sha256": "488811e6c2b6fe14a28606147b538ca140d3b5871f2419556426aab431c15c65"
+    },
+    {
+      "path": "pixel-rig.js",
+      "bytes": 12093,
+      "sha256": "f3a2c99cb9c3d554d37577bad5c5b90accea2cac1af8b81398b4123d32a638d5"
+    },
+    {
+      "path": "preview-state.js",
+      "bytes": 3885,
+      "sha256": "69809b244fd36e2687b12aadbe387ac7e9698855d451b336ee46fe41ff659bd0"
+    },
+    {
+      "path": "preview-state.test.mjs",
+      "bytes": 4372,
+      "sha256": "5e6c5cb943ee6fd7586f2b5191a3f7d35e33ca67477089cd91961fb5a3d03c3f"
+    },
+    {
+      "path": "qa/narrow.html",
+      "bytes": 388,
+      "sha256": "8018f7f15342189c10c1596c3b95cd2b13b97c7c5e4264dbb02d6d18a933f0a6"
+    },
+    {
+      "path": "scene-calibration.json",
+      "bytes": 2852,
+      "sha256": "5da2676501e54434d9aed09d381283f607226b42b99851296d9c4a0ba70a3bbc"
+    },
+    {
+      "path": "scene.js",
+      "bytes": 12162,
+      "sha256": "5732a0848cd54858f597354eddd447e47cba870cc79db3132db47529cbd6eb2c"
+    },
+    {
+      "path": "styles.css",
+      "bytes": 8910,
+      "sha256": "f02d14937ad91f2a0e3f55c10b158d149bba987159cf3be00cfba79772aefb80"
+    },
+    {
+      "path": "work-notes/astra-head-system.md",
+      "bytes": 8100,
+      "sha256": "46b31119e2df85946556e17e333f4e39469b5645ca06d053be32e81e344983d4"
+    },
+    {
+      "path": "work-notes/astra-pixel-rig.md",
+      "bytes": 9015,
+      "sha256": "24283eff2a2dde9664fd5205ef0ac1df3bd760832c8a8096943944b891f3a392"
+    },
+    {
+      "path": "work-notes/astra-scene-props.md",
+      "bytes": 10330,
+      "sha256": "adfa0cba43b2d3aa4f3f820408d616e3206f26ddd59ccc69cc7df5e02febf0f2"
+    }
+  ],
+  "open_work": [
+    "finger closure and complete physical paper/capsule handoffs",
+    "Nexus, Atlas and Aureus rigs",
+    "registered dark room and independent selectors",
+    "complete idle personality",
+    "confirmed contest checkout and read-only runtime adapter",
+    "owner visual acceptance"
+  ]
+}
