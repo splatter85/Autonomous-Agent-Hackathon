@@ -1,0 +1,45 @@
+{
+  "bindings": [
+    {
+      "kind": "docs",
+      "label": "autonomous-agent-hackathon.doc.architecture",
+      "path": "docs/ARCHITECTURE.md",
+      "resource_id": "autonomous-agent-hackathon.doc.architecture",
+      "state": "active",
+      "visibility": "public"
+    },
+    {
+      "kind": "docs",
+      "label": "autonomous-agent-hackathon.doc.current-task",
+      "path": "WORK.md",
+      "resource_id": "autonomous-agent-hackathon.doc.current-task",
+      "state": "active",
+      "visibility": "public"
+    },
+    {
+      "kind": "docs",
+      "label": "autonomous-agent-hackathon.doc.purpose",
+      "path": "README.md",
+      "resource_id": "autonomous-agent-hackathon.doc.purpose",
+      "state": "active",
+      "visibility": "public"
+    }
+  ],
+  "excluded_roots": [],
+  "namespace": "autonomous-agent-hackathon.native",
+  "owners": {
+    "current_task": {
+      "namespace": "autonomous-agent-hackathon.native",
+      "resource_id": "autonomous-agent-hackathon.doc.current-task",
+      "scope_id": "autonomous-agent-hackathon.local"
+    }
+  },
+  "profile": "eutonos.tokenslang.catalog.v1",
+  "repository_id": "autonomous-agent-hackathon.repo",
+  "scope_id": "autonomous-agent-hackathon.local",
+  "source_paths": [
+    "README.md",
+    "WORK.md",
+    "docs/ARCHITECTURE.md"
+  ]
+}
