@@ -212,3 +212,36 @@ test('the accepted cut gates named rows and does not count an anonymous remainde
   assert.equal(view(start, gap, before, covered, {kind:'disconnect'}).itemEvidence.completed.items.every(e=>e.quality==='stale'), true);
   assert.deepEqual(view(gap).itemEvidence.completed, {items:[],complete:false});
 });
+
+test('transfer stages need an accepted item binding, including when a snapshot already names the transfer', () => {
+  const start = baseline({dispatched:['x','unbound']}, 5);
+  const delivered = event(8, 'delivered', {item:'job', transfer:'x'});
+  assert.deepEqual(view(start).transferEvidence, []);
+  assert.deepEqual(view(start, delivered).transferEvidence, []);
+  assert.deepEqual(view(start, delivered, baseline({dispatched:['x','unbound']}, 7)).transferEvidence, []);
+
+  const covered = baseline({dispatched:['x','unbound'], delivered:['x']}, 8);
+  const expected = [
+    {item:'job', transfer:'x', stage:'dispatched', firstSeen:5, quality:'current'},
+    {item:'job', transfer:'x', stage:'delivered', firstSeen:8, quality:'current'}
+  ];
+  assert.deepEqual(view(start, delivered, covered, delivered).transferEvidence, expected);
+  assert.deepEqual(view(start, covered, delivered).transferEvidence, expected);
+  assert.deepEqual(view(start, covered).transferEvidence, []);
+});
+
+test('transfer facts track their own coverage through partial refresh, disconnect and a repeated stage', () => {
+  const start = {kind:'snapshot', seq:5, facts:{}};
+  const dispatch = event(6, 'dispatched', {item:'job', transfer:'x'});
+  const delivery = event(7, 'delivered', {item:'job', transfer:'x'});
+  const partial = {kind:'snapshot',seq:8,facts:{delivered:['x']}};
+  assert.deepEqual(view(start, dispatch).transferEvidence, [
+    {item:'job', transfer:'x', stage:'dispatched', firstSeen:6, quality:'current'}
+  ]);
+  const stages = (...packets) => view(start, dispatch, delivery, ...packets)
+    .transferEvidence.map(entry => [entry.stage, entry.quality]);
+  assert.deepEqual(stages(partial), [['dispatched','stale'],['delivered','current']]);
+  assert.deepEqual(stages(partial, {kind:'disconnect'}), [['dispatched','stale'],['delivered','stale']]);
+  assert.deepEqual(stages(partial, event(9,'dispatched',{item:'job',transfer:'x'}), dispatch),
+    [['dispatched','current'],['delivered','current']]);
+});

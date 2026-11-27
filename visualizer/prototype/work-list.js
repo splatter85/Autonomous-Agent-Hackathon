@@ -76,7 +76,12 @@ export function projectObservedWork(view) {
   const evidence = view.itemEvidence;
   const received = new Map(evidence.received.items.map(item => [item.id, item.quality]));
   const completed = new Map(evidence.completed.items.map(item => [item.id, item.quality]));
-  const ids = new Set([view.activeItem, ...received.keys(), ...completed.keys()]);
+  const transfersByItem = new Map();
+  for (const entry of view.transferEvidence ?? []) {
+    if (!transfersByItem.has(entry.item)) transfersByItem.set(entry.item, []);
+    transfersByItem.get(entry.item).push(entry);
+  }
+  const ids = new Set([view.activeItem, ...received.keys(), ...completed.keys(), ...transfersByItem.keys()]);
   ids.delete(null);
   const rows = [];
   for (const id of ids) {
@@ -93,6 +98,15 @@ export function projectObservedWork(view) {
     if (completed.has(id)) {
       status = qualifiedLabel(completed.get(id),'Completed');
       details.push(status);
+    }
+    const transfers = transfersByItem.get(id) || [];
+    for (const entry of transfers) {
+      const label = entry.stage === 'dispatched' ? 'Dispatched' : 'Delivered';
+      details.push(qualifiedLabel(entry.quality, label+' · '+entry.transfer));
+    }
+    if (!status && transfers.length) {
+      const quality = transfers.some(entry => entry.quality === 'current') ? 'current' : 'stale';
+      status = qualifiedLabel(quality,'Transfer observed');
     }
     rows.push(workRow(id,status,completed.has(id),false,details));
   }
