@@ -14,23 +14,25 @@ APL C7 is `0465bdd5288a08b89a5e2852b8a9f0c9af7f1984`, component tree `c69ff848b6
 
 Existing local EUTONOS setup plus visualizer is `e229bb8cf900d437a0da3af57169016858c23520` on `local/eutonos-contest-setup`. It was fast-forwarded into the isolated visualizer branch; the owner checkout was not changed. Both Windows source/destination baseline runs passed 38 tests. Fresh Chrome and later changes have their own evidence pins.
 
+C9 preserved final implementation at `899342662a3bf7c378f38d55b2c4449bd7b0c2d7` and reconciled concurrent setup main `1b3ea9d7cf9fcf59f56b0b00ac89a5d34ed18e9c` in merge `f3d04f5556c147d0988e4b67ebf7f4bcaff13149`. AV5-AV9 native completion records are filed with independent findings. The [integration receipt](../../../visualizer/prototype/work-notes/integration-closeout-c9.md) owns final publication, NAV/RAM readback and exact local states; the native board owns current lifecycle status.
+
 Historical stages are backfilled from preserved C0-C7 records. Their new board creation dates do not claim earlier filing, new implementation, live acceptance or owner approval.
 
 ## Stage map
 
-| Stage | Outcome | Initial state | Evidence / next boundary |
+| Stage | Outcome | C9 review state | Evidence / next boundary |
 | --- | --- | --- | --- |
 | AV0 | Design and artwork recovery | completed | [Evidence](../../../visualizer/RECOVERY_STATUS_20261127.md) |
 | AV1 | Pixel scene and articulation | completed | [Evidence](../../../visualizer/CHECKPOINTS.md) |
 | AV2 | Physical work cycle | completed | [Evidence](../../../visualizer/prototype/evidence/README.md) |
 | AV3 | Cast, rooms and quiet idle | completed | [Evidence](../../../visualizer/prototype/cast-registration.json) |
 | AV4 | Clean work browser and saved observations | completed | [Evidence](../../../visualizer/CHECKPOINTS.md) |
-| AV5 | Continuation adequacy and native review | active | [Evidence](../../../visualizer/prototype/work-notes/c7-native-review-c8.md) |
-| AV6 | Contest transfer and provenance | active | [Evidence](../../../visualizer/DESTINATION_PROVENANCE_20261127.md) |
-| AV7 | Visual and observation refinement | active | [Evidence](../../../visualizer/prototype/RUNTIME_INTERFACE.md) |
-| AV8 | Observation scaffold correctness review | planned | [Evidence](../../../visualizer/prototype/RUNTIME_INTERFACE.md) |
-| AV9 | Final assembled implementation review | planned | [Evidence](../../../visualizer/prototype/README.md) |
-| AV10 | Repository and EUTONOS integration | active | [Evidence](../../../AGENTS.md) |
+| AV5 | Continuation adequacy and native review | completed | [Evidence](../../../visualizer/prototype/work-notes/c7-native-review-c8.md) |
+| AV6 | Contest transfer and provenance | completed | [Evidence](../../../visualizer/DESTINATION_PROVENANCE_20261127.md) |
+| AV7 | Visual and observation refinement | completed | [Evidence](../../../visualizer/prototype/RUNTIME_INTERFACE.md) |
+| AV8 | Observation scaffold correctness review | completed | [Evidence](../../../visualizer/prototype/RUNTIME_INTERFACE.md) |
+| AV9 | Final assembled implementation review | completed | [Evidence](../../../visualizer/prototype/README.md) |
+| AV10 | Repository and EUTONOS integration | native board / receipt | [Evidence](../../../AGENTS.md) |
 | AV11 | Actual ETHOS agent connection and qualification | blocked | [Evidence](../../../visualizer/prototype/RUNTIME_INTERFACE.md) |
 | AV12 | Repair, regression and owner acceptance | planned | [Evidence](../../../visualizer/CHECKPOINTS.md) |
 
@@ -54,7 +56,7 @@ New Aureus art, additional fingers, extreme-pose cleanup, consultation acting, p
 
 ## Read-only producer and real qualification
 
-At pickup the repository contains the static visualizer and setup, not an authoritative activity publisher; its native board still records first-build/runtime verification as pending. APL rehearsal events, session existence, task board state and successful static-file fetches are not live contest activity.
+Rick and the contest coordinator confirmed on November 27 that the contest ETHOS runtime has not been built. The repository contains the static visualizer and setup, without an authoritative activity publisher or first Builder handoff. The [AV11 handoff](../../../visualizer/prototype/work-notes/runtime-handoff-av11.md) records the future producer-owned, sanitized snapshot requirements. APL rehearsal events, session existence, task board state and successful static-file fetches are not live contest activity.
 
 Coordinate with the contest Builder for source/run/worker/queue identity, export schema version, source sequence and complete snapshot cut, authoritative facets, producer freshness/heartbeat, an authorized read-only transport and a sanitized trace. Use the existing runtime contract. Do not modify role contracts or start, stop or reconfigure Hermes.
 
@@ -75,5 +77,7 @@ Final acceptance needs a usable launch path, resolved assets, clean UI, correct 
 Build window: **November 27, 2026 noon CST (18:00 UTC) through November 30 noon CST (18:00 UTC)**. Preserve original APL commit references, Git blob/SHA-256 mappings, authoring evidence and observed timestamps. Never alter dates/history or treat copied creation dates as origin proof.
 
 The [official brief](https://www.agentwarehack.com/brief/) requires project code during the window and explicitly permits prior plans/prompt sketches. The inspected public rules do not classify advance artwork. Record each asset's evidence and unknowns; do not assert organizer permission. Resolve eligibility of any selected pre-kickoff/undated asset before final submission.
+
+The final [provenance review](../../../visualizer/prototype/work-notes/provenance-review-c9.md) preserves original and candidate code/media hashes with actual timestamp observations. The root EUTONOS launcher is reused development tooling whose source predates kickoff; its November 27 repository addition does not establish new authorship. Keep that distinction in any submission eligibility review alongside the undated/supplied artwork.
 
 Overall effort estimate: **unknown**. Historical prototype scope is verified; producer availability, live integration defects and owner acceptance are not measured. Stage count is not effort.

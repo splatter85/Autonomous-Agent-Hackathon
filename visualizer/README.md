@@ -6,6 +6,12 @@ Choose one of four robots and two rooms, then select **Preview a work cycle**. T
 
 Rick approved the [implementation game plan](IMPLEMENTATION_PLAN.md). Three native Astra xhigh helpers worked on the November 27 APL continuation. Its branch, `work/agent-visualizer-motion-20261127`, started from merged APL main `ff7db7d67c25ff83ce9d997a640260e4e1bf2ea9`. The preserved art baseline is recovery commit `3ee4aa375084efa877ef305ff91bf30b61235f2d`. The [checkpoint ledger](CHECKPOINTS.md) records progress, exact sources and open work.
 
+## Current continuation — C9
+
+The [C9 checkpoint](CHECKPOINTS.md) and [native campaign](../docs/campaigns/AGENT-VISUALIZER/README.md) are the current pickup route. The reviewed candidate adds explicit imported dispatch/delivery details and continuous paper curling, with 42 passing focused tests and independent Windows Chrome review. Three additional native GPT-6.2 Astra Ultra helpers supported this continuation. Original artwork and motion evidence remain preserved. See the [integration receipt](prototype/work-notes/integration-closeout-c9.md) for exact Git/NAV/RAM delivery and local launch status.
+
+Rick and the contest coordinator confirmed that the contest ETHOS runtime has not been built. The [future source handoff](prototype/work-notes/runtime-handoff-av11.md) keeps actual-agent qualification separate from the working demonstration and saved-export importer.
+
 ## Design packet baseline
 
 **Original design and builder handoff · November 27, 2026.** Four selected robots, two selectable rooms, one shared workstation, and a visible review pile. The original packet prepared the visualizer through prose specifications, image references, concept art and staged prompts. At that original handoff, no application or rig had been built. The newer prototype work above supersedes that status for the stated local proof; actual runtime integration remains open.

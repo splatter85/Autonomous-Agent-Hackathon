@@ -14,11 +14,20 @@
         "README.md"
       ],
       "excluded_roots": [
-        "node_modules"
+        "node_modules",
+        "visualizer/assets",
+        "visualizer/concepts",
+        "visualizer/references",
+        "visualizer/prototype/evidence",
+        "visualizer/prototype/work-notes",
+        "visualizer/provenance",
+        "visualizer/TRANSFER_MANIFEST_20261127.json"
       ],
       "map_root": "NAV",
       "source_roots": [
-        "setup"
+        "setup",
+        "visualizer",
+        "docs/campaigns/AGENT-VISUALIZER"
       ]
     },
     "owners": {
@@ -51,7 +60,7 @@
     },
     "eutonos.nav.json": {
       "mode": "whole",
-      "sha256": "4387f7ff43d4e9937b840e1805fe0432c264d16406783e6569ed7e16346d35a1"
+      "sha256": "ec5ae90ba747c6f967755a9f21565c0187cd1e3b6abcfb24dd74ec510961e16a"
     },
     "eutonos.ram.json": {
       "mode": "whole",
@@ -68,7 +77,7 @@
   },
   "package_version": "0.5.4",
   "profile": "eutonos.tokenslang.adoption-manifest.v1",
-  "profile_fingerprint": "9f796c228b8595fbe967d457aa968f4b8e14ac881cf9e5ce6a81eb298b2a51a8",
+  "profile_fingerprint": "d2864c82bb11dd5426226b04ff8a4f53854f2e3006e7e007beeebc7c2b4a49e8",
   "selected_modules": [
     "dashboard",
     "delegation",

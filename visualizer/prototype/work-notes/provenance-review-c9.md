@@ -1,5 +1,19 @@
 # C9 independent provenance review
 
+## Implementation candidate
+
+The independent run completed on **November 27 at 23:12:06 UTC** against Hackathon commit `899342662a3bf7c378f38d55b2c4449bd7b0c2d7`. All **160 committed component paths** matched their native working-copy SHA-256. Each of the 27 code/configuration rows and 78 art/evidence rows includes the APL, initial import and candidate hashes where the file existed, the full source/introduction/change commits and dates, the original transfer creation observation, and the separately measured native creation and last-write timestamps.
+
+| Candidate comparison | Result |
+| --- | --- |
+| Code and configuration | 25 code files and two configuration files. Of the 26 initial-import code/configuration paths, 21 retain identical bytes and five have post-import changes. The new provenance audit utility first enters Git at 23:10:53Z. |
+| Changed imported code | At 23:05:04Z, `7866e3f048d1c2bd5c0762781be074a90d3afd32` changes the observation reducer, work-list projection and their two tests. At 23:10:53Z, `899342662a3bf7c378f38d55b2c4449bd7b0c2d7` changes the paper rendering in `scene.js`. |
+| Code/configuration copy observations | The 25 APL code/configuration source paths have native creation times between 21:47:27.8714405Z and 22:37:59.0583042Z. All 27 candidate paths have native creation times between 22:40:12.8216967Z and 23:02:23.9848423Z. |
+| Artwork and evidence | All 42 imported artwork rasters and 27 imported evidence files match the original APL bytes. The nine new files are eight native browser evidence images and the paper-roll comparison. All enter Hackathon Git at 23:10:53Z. |
+| Transfer receipt | The original manifest remains byte-identical to the recorded SHA-256 below. Its original 141-file scope is preserved. |
+
+[Candidate code/configuration CSV](../../provenance/code-and-config-8993426.csv) · [Candidate art/evidence CSV](../../provenance/art-and-evidence-8993426.csv). The code/configuration CSV SHA-256 is `48b25661ff35fb288d094fb50b91a472964d9b3a3d1d43c91fdf1974930d1487`. The art/evidence CSV SHA-256 is `2d92cd7e5c8ca2acca9d8cc1bf2588b5c206f04a141f65267b191bd3692d9745`. These CSVs and the narrative are later evidence for the pinned implementation.
+
 ## Imported candidate
 
 The comparison pins APL revision `0465bdd5288a08b89a5e2852b8a9f0c9af7f1984` and Hackathon import `e740ee8a1ba0e577af830e73bcc606448b140695`. Both inspected repositories have full local ancestry. The original [transfer manifest](../../TRANSFER_MANIFEST_20261127.json) inventories 141 APL files and retains SHA-256 `70c1c494d1f8c2ca4b2828701c10536abdeae67aef15c6d80b4272a76496bdf0`. Each APL blob agrees with its recorded SHA-256. The committed import has 144 files. All 24 code files, the npm test configuration and all 69 artwork/evidence files match their corresponding APL blobs.
@@ -19,7 +33,7 @@ Git records the first inclusion of a tracked path. File creation measures the pa
 
 ## Artwork
 
-The shipped tree contains 42 design/production rasters and 27 screenshots or motion evidence files. All original timestamps below refer to embedded or repository records. Generating a derivative during the build preserves its dependency on earlier source material.
+The imported tree contains 42 design/production rasters and 27 screenshots or motion evidence files. I independently matched the original seven SHA-256 entries in the asset register, all 25 rows of the recovery/art manifest, all 12 source-upload checksums and all eight registered production-asset byte counts and digests against canonical APL blobs. All original timestamps below refer to embedded or repository records. Generating a derivative during the build preserves its dependency on earlier source material.
 
 | Source group | Count | Origin evidence |
 | --- | ---: | --- |

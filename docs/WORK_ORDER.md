@@ -7,6 +7,7 @@ Saved priority only: agents start work when the owner assigns it. An assigned sc
 | Order | Work | State | Progress |
 | --- | --- | --- | --- |
 | 1 | [agentware-contest-build · Agentware contest receiving desk](WORK_ITEMS.md) | active | Not estimated |
+| 2 | [agent-visualizer · Agent Visualizer contest integration](WORK_ITEMS.md) | active | Not estimated |
 
 ## Next Work
 

@@ -69,3 +69,11 @@ For each checkpoint record: source/branch, changed files, agent contributions, w
 ## Scope and acceptance
 
 This request authorizes the saved plan, art/prototype development and progress records. It does not establish a live runtime feed, change ETHOS contracts, start/stop a running worker or publish/deploy an application. The existing source archive remains the recovery baseline. A prototype passing its checks is a reviewable implementation checkpoint, not Rick's final visual approval or a verified contest submission.
+
+## C9 continuation and remaining campaign
+
+The [native Agent Visualizer campaign](../docs/campaigns/AGENT-VISUALIZER/README.md) now owns the continuation stages and supersedes the original assignment table for current work. Rick authorized local/GitHub integration and selected three additional native GPT-6.2 Astra Ultra helpers; root keeps integration, shared geometry, interfaces and application state. C9 verified the existing C7/C8 work, corrected imported transfer detail and refined continuous paper rolling with the existing artwork. The final standalone candidate passed 42 focused tests and independent native Chrome review.
+
+Continue from [C9](CHECKPOINTS.md), not the original builder prompts. AV10 covers repository, NAV and RAM delivery; AV11 requires the not-yet-built contest runtime's actual producer-owned read-only source; AV12 covers real-source repairs, regression and Rick's acceptance. The [integration receipt](prototype/work-notes/integration-closeout-c9.md) records actual delivery and the [AV11 handoff](prototype/work-notes/runtime-handoff-av11.md) defines the future sanitized snapshot qualification. Do not start Hermes or replace role contracts as part of visualizer continuation.
+
+The nine-step [paper curl](prototype/evidence/paper-roll-c9.png) and actual-browser evidence guide subsequent visual decisions. Additional seated Aureus art, individual fingers, extreme-pose transitions, pen play, richer consultation and cinematic polish remain optional refinements whose value should be checked in the running application. C9 added evidence images and reused the existing production artwork. Preserve the original prompts, artwork, source calibration and provenance when further work is authorized.

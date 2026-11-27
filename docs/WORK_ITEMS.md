@@ -1136,14 +1136,59 @@
             "kind": "created",
             "recorded_at": "2026-11-27T23:02:25.254395+00:00"
           },
-          "events": [],
+          "events": [
+            {
+              "completed_revision": "a6b23d6934067d469e730099bb39febcebca0fd860d9fcb9c971aab3af9163f2",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": null,
+                "session": null
+              },
+              "event_id": "1ba3185a-d406-5962-b251-4824378196d4",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-27T23:16:40.798545+00:00",
+              "work_event_id": "work-1976ea49399c0907dc88"
+            }
+          ],
           "profile": "eutonos.work-attribution.v1"
-        }
+        },
+        "last_work_request": "77c8d048d8ac607c2d91bb853b844f49daac8d0b7af67946f66f1260f2ad1be1",
+        "progress": {
+          "basis": "KEEP the baseline. 38 baseline tests, all eight appearances, keyboard/narrow work rows and 256 contact checks passed.",
+          "percent": 100,
+          "updated_on": "2026-11-27"
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "a6b23d6934067d469e730099bb39febcebca0fd860d9fcb9c971aab3af9163f2",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": null,
+                "session": null
+              },
+              "event_id": "1ba3185a-d406-5962-b251-4824378196d4",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-27T23:16:40.798545+00:00",
+              "work_event_id": "work-1976ea49399c0907dc88"
+            },
+            "checks": [
+              "visualizer/prototype/work-notes/c7-native-review-c8.md: independent AV5 KEEP disposition and native screenshots"
+            ],
+            "date": "2026-11-27",
+            "id": "work-1976ea49399c0907dc88",
+            "result": "KEEP the baseline. 38 baseline tests, all eight appearances, keyboard/narrow work rows and 256 contact checks passed.",
+            "status": "completed",
+            "what": "Independently verified the preserved C7/C8 baseline in native Windows Chrome and Node.",
+            "why": "Continue existing implementation and artwork from verified evidence."
+          }
+        ]
       },
       "id": "agent-visualizer-av5",
-      "next_action": "Complete the stage acceptance described in the campaign.",
       "parent_id": "agent-visualizer",
-      "status": "active",
+      "status": "completed",
       "summary": "Review-only gate: verify C7/C8 source, normal interface, motion evidence, preservation and smallest remaining plan. KEEP/CHANGE/DEFER findings with exact evidence. Model preference: higher-capability advisory; owner selected native Astra Ultra.",
       "title": "Continuation adequacy and native review",
       "type": "stage"
@@ -1167,14 +1212,61 @@
             "kind": "created",
             "recorded_at": "2026-11-27T23:02:25.254395+00:00"
           },
-          "events": [],
+          "events": [
+            {
+              "completed_revision": "907fa05964d7a0915d53264f7f71d599fe6ffdfd7a31adbb67a8eb3c557f1801",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": null,
+                "session": null
+              },
+              "event_id": "d9d9decf-c002-506d-bcd9-54fe5ec10b3f",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-27T23:16:40.798545+00:00",
+              "work_event_id": "work-c78967113c2f9ca5ca39"
+            }
+          ],
           "profile": "eutonos.work-attribution.v1"
-        }
+        },
+        "last_work_request": "db30a39b441b478830a6320b4f6fd1a4c016a57bd248e3ab548a694574ba1136",
+        "progress": {
+          "basis": "160 candidate files match their native bytes; all 69 original media files are unchanged. Twenty-seven code/config and 78 media rows audited. Reused EUTONOS wrapper provenance and undetermined artwork eligibility remain explicitly disclosed.",
+          "percent": 100,
+          "updated_on": "2026-11-27"
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "907fa05964d7a0915d53264f7f71d599fe6ffdfd7a31adbb67a8eb3c557f1801",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": null,
+                "session": null
+              },
+              "event_id": "d9d9decf-c002-506d-bcd9-54fe5ec10b3f",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-27T23:16:40.798545+00:00",
+              "work_event_id": "work-c78967113c2f9ca5ca39"
+            },
+            "checks": [
+              "visualizer/provenance/code-and-config-8993426.csv",
+              "visualizer/provenance/art-and-evidence-8993426.csv",
+              "visualizer/prototype/work-notes/provenance-review-c9.md: independent final audit; audit utility independently reviewed"
+            ],
+            "date": "2026-11-27",
+            "id": "work-c78967113c2f9ca5ca39",
+            "result": "160 candidate files match their native bytes; all 69 original media files are unchanged. Twenty-seven code/config and 78 media rows audited. Reused EUTONOS wrapper provenance and undetermined artwork eligibility remain explicitly disclosed.",
+            "status": "completed",
+            "what": "Audited the existing transfer and final committed candidate 899342662a3bf7c378f38d55b2c4449bd7b0c2d7.",
+            "why": "Preserve original history, artwork and actual timestamps with bounded contest claims."
+          }
+        ]
       },
       "id": "agent-visualizer-av6",
-      "next_action": "Complete the stage acceptance described in the campaign.",
       "parent_id": "agent-visualizer",
-      "status": "active",
+      "status": "completed",
       "summary": "Verify existing 141-file C8 transfer and final candidate ancestry, hashes, real filesystem dates and per-asset evidence. Preserve history; separately record unresolved organizer artwork eligibility.",
       "title": "Contest transfer and provenance",
       "type": "stage"
@@ -1198,14 +1290,61 @@
             "kind": "created",
             "recorded_at": "2026-11-27T23:02:25.254395+00:00"
           },
-          "events": [],
+          "events": [
+            {
+              "completed_revision": "c9d7229ea73e86d993443f9979e90ba79aeade76f4b86b375759c18664e9ac8d",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": null,
+                "session": null
+              },
+              "event_id": "4abbbecc-032d-51c6-b790-6fca353e212b",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-27T23:16:40.798545+00:00",
+              "work_event_id": "work-b3cb17c835df161edbb6"
+            }
+          ],
           "profile": "eutonos.work-attribution.v1"
-        }
+        },
+        "last_work_request": "2f27b3e38d3de3cd9c0678ee4eeaa7d355ba124abc69a0891a590c7b609e8dea",
+        "progress": {
+          "basis": "42 tests passed. Final scene d14aeb3b3f96b0330ddae7abb7ad443eeff595380adfa4c4938cb96b58ce44de passed normal/reduced Chrome dispatch and exact identity handoff after independent correction.",
+          "percent": 100,
+          "updated_on": "2026-11-27"
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "c9d7229ea73e86d993443f9979e90ba79aeade76f4b86b375759c18664e9ac8d",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": null,
+                "session": null
+              },
+              "event_id": "4abbbecc-032d-51c6-b790-6fca353e212b",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-27T23:16:40.798545+00:00",
+              "work_event_id": "work-b3cb17c835df161edbb6"
+            },
+            "checks": [
+              "visualizer/prototype/work-notes/runtime-history-c8.md",
+              "visualizer/prototype/work-notes/paper-roll-c9.md",
+              "visualizer/prototype/evidence/paper-roll-c9.png"
+            ],
+            "date": "2026-11-27",
+            "id": "work-b3cb17c835df161edbb6",
+            "result": "42 tests passed. Final scene d14aeb3b3f96b0330ddae7abb7ad443eeff595380adfa4c4938cb96b58ce44de passed normal/reduced Chrome dispatch and exact identity handoff after independent correction.",
+            "status": "completed",
+            "what": "Restored independently observed transfer details and refined the continuous paper curl.",
+            "why": "Correct the observed work-history omission and improve the visible rolling action while retaining grip geometry and clean controls."
+          }
+        ]
       },
       "id": "agent-visualizer-av7",
-      "next_action": "Complete the stage acceptance described in the campaign.",
       "parent_id": "agent-visualizer",
-      "status": "active",
+      "status": "completed",
       "summary": "Repair explicit imported dispatch/delivery history and improve continuous paper curling using the existing layered rig. Preserve all anchors, artwork, outcomes and clean controls. More art/poses only if their value is supported by actual viewing.",
       "title": "Visual and observation refinement",
       "type": "stage"
@@ -1229,14 +1368,60 @@
             "kind": "created",
             "recorded_at": "2026-11-27T23:02:25.254395+00:00"
           },
-          "events": [],
+          "events": [
+            {
+              "completed_revision": "80e2fcbc60f4501e9653241fbbde21737b5973b228d8b1f0cb34fe65662606cf",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": null,
+                "session": null
+              },
+              "event_id": "e2e4fb56-1e96-5e66-850c-84c53461ba0d",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-27T23:16:40.798545+00:00",
+              "work_event_id": "work-e31fd2142f8939eca22e"
+            }
+          ],
           "profile": "eutonos.work-attribution.v1"
-        }
+        },
+        "last_work_request": "dd743fb7dd70d8ebbb19ea43b264970b65c67fea44beb5b302772d2ebd27dac3",
+        "progress": {
+          "basis": "KEEP the source-scoped scaffold. Forty-two focused tests, 36 real-browser import cases and additional author enumeration passed. Actual producer qualification is deferred to AV11 because Rick and the coordinator confirm the runtime has not been built.",
+          "percent": 100,
+          "updated_on": "2026-11-27"
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "80e2fcbc60f4501e9653241fbbde21737b5973b228d8b1f0cb34fe65662606cf",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": null,
+                "session": null
+              },
+              "event_id": "e2e4fb56-1e96-5e66-850c-84c53461ba0d",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-27T23:16:40.798545+00:00",
+              "work_event_id": "work-e31fd2142f8939eca22e"
+            },
+            "checks": [
+              "visualizer/prototype/work-notes/c7-native-review-c8.md: AV8 KEEP/DEFER disposition",
+              "visualizer/prototype/work-notes/runtime-handoff-av11.md"
+            ],
+            "date": "2026-11-27",
+            "id": "work-e31fd2142f8939eca22e",
+            "result": "KEEP the source-scoped scaffold. Forty-two focused tests, 36 real-browser import cases and additional author enumeration passed. Actual producer qualification is deferred to AV11 because Rick and the coordinator confirm the runtime has not been built.",
+            "status": "completed",
+            "what": "Independently reviewed the imported observation scaffold and per-item transfer projection.",
+            "why": "Keep completion, dispatch, delivery, review and unavailable live facts independent."
+          }
+        ]
       },
       "id": "agent-visualizer-av8",
-      "next_action": "Complete the stage acceptance described in the campaign.",
       "parent_id": "agent-visualizer",
-      "status": "planned",
+      "status": "completed",
       "summary": "Review-only gate: independently inspect reducer, source-to-work mapping, future publisher boundary, unknown/stale handling, ordering and reconnect design. No producer means no live acceptance. Keep the smallest adapter. Model preference: higher-capability advisory.",
       "title": "Observation scaffold correctness review",
       "type": "stage"
@@ -1260,14 +1445,61 @@
             "kind": "created",
             "recorded_at": "2026-11-27T23:02:25.254395+00:00"
           },
-          "events": [],
+          "events": [
+            {
+              "completed_revision": "00b64f260d03fc9b779838459405156c6b5d97ac1a448e142a7a2ff914d90d81",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": null,
+                "session": null
+              },
+              "event_id": "0afbab94-53cf-5d40-85f1-776876256355",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-27T23:16:40.798545+00:00",
+              "work_event_id": "work-baad824b14064c01d7ea"
+            }
+          ],
           "profile": "eutonos.work-attribution.v1"
-        }
+        },
+        "last_work_request": "2eeda9ab5e7a41d93d3b4d1938882ac89c7a70000b423af1154fec59368f50a6",
+        "progress": {
+          "basis": "PASS for the standalone slice. Actual normal and reduced dispatches, exact flat reset, endpoint alignment, clean work rows, four robots/two rooms and narrow/keyboard behavior are evidenced. Live-agent acceptance remains AV11/AV12.",
+          "percent": 100,
+          "updated_on": "2026-11-27"
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "00b64f260d03fc9b779838459405156c6b5d97ac1a448e142a7a2ff914d90d81",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": null,
+                "session": null
+              },
+              "event_id": "0afbab94-53cf-5d40-85f1-776876256355",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-27T23:16:40.798545+00:00",
+              "work_event_id": "work-baad824b14064c01d7ea"
+            },
+            "checks": [
+              "visualizer/prototype/work-notes/c7-native-review-c8.md: AV9 PASS with final source hashes",
+              "visualizer/prototype/evidence/c8-native-paper-cycle.jpg",
+              "visualizer/prototype/evidence/c8-native-transfer-history.jpg"
+            ],
+            "date": "2026-11-27",
+            "id": "work-baad824b14064c01d7ea",
+            "result": "PASS for the standalone slice. Actual normal and reduced dispatches, exact flat reset, endpoint alignment, clean work rows, four robots/two rooms and narrow/keyboard behavior are evidenced. Live-agent acceptance remains AV11/AV12.",
+            "status": "completed",
+            "what": "Independently reviewed the final assembled standalone application.",
+            "why": "Catch material visual, interaction and projection defects before repository delivery."
+          }
+        ]
       },
       "id": "agent-visualizer-av9",
-      "next_action": "Complete the stage acceptance described in the campaign.",
       "parent_id": "agent-visualizer",
-      "status": "planned",
+      "status": "completed",
       "summary": "Review-only gate: examine the assembled UI, motion, source projections and application failures across all four robots/two rooms, normal/reduced motion, keyboard and narrow views. Re-review material corrections before qualification. Model preference: higher-capability advisory.",
       "title": "Final assembled implementation review",
       "type": "stage"
