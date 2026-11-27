@@ -760,6 +760,568 @@
       "summary": "Track the packaged add-repository checklist in this contest repository. This setup records current work and source navigation for the build.",
       "title": "Set up EUTONOS for the contest repository",
       "type": "slice"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/AGENT-VISUALIZER/README.md"
+        },
+        {
+          "path": "visualizer/CHECKPOINTS.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "gpt-6.2-astra",
+              "session": null
+            },
+            "event_id": "964cf283-7488-5970-8aa9-610e7465f25a",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-27T23:02:25.254395+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        },
+        "progress": {
+          "basis": "Five historical prototype stages are backfilled from preserved evidence. Integration/refinement are active; actual producer availability and final owner acceptance remain unknown.",
+          "percent": null
+        },
+        "stage_order": {
+          "profile": "eutonos.stage-order.v1",
+          "rows": [
+            {
+              "id": "agent-visualizer-av0",
+              "label": "AV0"
+            },
+            {
+              "id": "agent-visualizer-av1",
+              "label": "AV1"
+            },
+            {
+              "id": "agent-visualizer-av2",
+              "label": "AV2"
+            },
+            {
+              "id": "agent-visualizer-av3",
+              "label": "AV3"
+            },
+            {
+              "id": "agent-visualizer-av4",
+              "label": "AV4"
+            },
+            {
+              "id": "agent-visualizer-av5",
+              "label": "AV5"
+            },
+            {
+              "id": "agent-visualizer-av6",
+              "label": "AV6"
+            },
+            {
+              "id": "agent-visualizer-av7",
+              "label": "AV7"
+            },
+            {
+              "id": "agent-visualizer-av8",
+              "label": "AV8"
+            },
+            {
+              "id": "agent-visualizer-av9",
+              "label": "AV9"
+            },
+            {
+              "id": "agent-visualizer-av10",
+              "label": "AV10"
+            },
+            {
+              "id": "agent-visualizer-av11",
+              "label": "AV11"
+            },
+            {
+              "id": "agent-visualizer-av12",
+              "label": "AV12"
+            }
+          ]
+        }
+      },
+      "id": "agent-visualizer",
+      "next_action": "Complete C7 native/adequacy review, preserve the final candidate and integrate reviewed C9 improvements; coordinate the actual publisher with the contest Builder.",
+      "status": "active",
+      "summary": "Continue the existing visualizer from C7/C8, preserve artwork/provenance, integrate with the contest repository and EUTONOS, refine observed defects and qualify a read-only connection to actual ETHOS activity. The original receiving-desk campaign and role contracts remain owned by the contest Builder.",
+      "title": "Agent Visualizer contest integration",
+      "type": "campaign"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "visualizer/RECOVERY_STATUS_20261127.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "gpt-6.2-astra",
+              "session": null
+            },
+            "event_id": "43308a07-4b9b-5f96-b897-6212ccef903a",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-27T23:02:25.254395+00:00"
+          },
+          "events": [
+            {
+              "completed_revision": "6fb941d54ea9fee2e907f075fa868ff09f37d031eae51094a89021d82e3b2616",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "251b89b4-226f-544e-9740-7d92136a0bda",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-27T23:02:25.254395+00:00"
+            }
+          ],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-av0",
+      "next_action": "Preserve historical evidence; no repeat implementation.",
+      "parent_id": "agent-visualizer",
+      "status": "completed",
+      "summary": "Backfilled from APL C0 and the preserved recovery/generation manifests: design, prompts and original art saved. This records the original evidence, not fresh art or final owner acceptance.",
+      "title": "Design and artwork recovery",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "visualizer/CHECKPOINTS.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "gpt-6.2-astra",
+              "session": null
+            },
+            "event_id": "a675d1c5-e036-5ffc-a68c-61e58f637fd6",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-27T23:02:25.254395+00:00"
+          },
+          "events": [
+            {
+              "completed_revision": "a2de4d1f9113605b73a4d2bb0467b49959ef49aab7ee0dd02926a110900e02bf",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "01a45ec1-5c37-5327-828c-472da210e4e2",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-27T23:02:25.254395+00:00"
+            }
+          ],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-av1",
+      "next_action": "Preserve historical evidence; no repeat implementation.",
+      "parent_id": "agent-visualizer",
+      "status": "completed",
+      "summary": "Backfilled from C1-C3: calibrated Pixel/bright-studio layers, head/arms, keyboard controls and reviewed browser proof.",
+      "title": "Pixel scene and articulation",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "visualizer/prototype/evidence/README.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "gpt-6.2-astra",
+              "session": null
+            },
+            "event_id": "b3478a11-e147-5c76-b422-e9fccbfe14c6",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-27T23:02:25.254395+00:00"
+          },
+          "events": [
+            {
+              "completed_revision": "af05baaa0a9920b0ab3ae7a4b08dea65921b65a7008ff588d7d982ca217e1254",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "0c91e041-b94b-52fc-8fa8-457bc02dc7b7",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-27T23:02:25.254395+00:00"
+            }
+          ],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-av2",
+      "next_action": "Preserve historical evidence; no repeat implementation.",
+      "parent_id": "agent-visualizer",
+      "status": "completed",
+      "summary": "Backfilled from C4-C6: paper/pen contact, direct review handoff, capsule opening/loading/closure, inbound/outbound choreography and interruption checks.",
+      "title": "Physical work cycle",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "visualizer/prototype/cast-registration.json"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "gpt-6.2-astra",
+              "session": null
+            },
+            "event_id": "0254ade4-057e-5a76-ac13-82161ff513eb",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-27T23:02:25.254395+00:00"
+          },
+          "events": [
+            {
+              "completed_revision": "875ec27a9a91dda68ee90c1e5501855964fda9e0156f0038ae59dc9042101a37",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "4f385dfb-5be7-5a5e-b040-5e06647886ec",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-27T23:02:25.254395+00:00"
+            }
+          ],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-av3",
+      "next_action": "Preserve historical evidence; no repeat implementation.",
+      "parent_id": "agent-visualizer",
+      "status": "completed",
+      "summary": "Backfilled from C5-C6 within the documented prototype scope: four cast rigs, two registered rooms and honest idle gating. Final Aureus art, full fingers and pen play remain AV7 opportunities.",
+      "title": "Cast, rooms and quiet idle",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "visualizer/CHECKPOINTS.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "gpt-6.2-astra",
+              "session": null
+            },
+            "event_id": "2731f02f-5c9a-5bd9-9770-bd477e2ec54b",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-27T23:02:25.254395+00:00"
+          },
+          "events": [
+            {
+              "completed_revision": "70e5e393a9d5be319104569f6fae76e4c04baf45ebc182400f452e6e00f4c28f",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "64b8a9e0-7f99-50e0-86fe-f97ca3e359f6",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-27T23:02:25.254395+00:00"
+            }
+          ],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-av4",
+      "next_action": "Preserve historical evidence; no repeat implementation.",
+      "parent_id": "agent-visualizer",
+      "status": "completed",
+      "summary": "Backfilled from C7: compact selectors, expandable work rows, independent completed/review indicators, closed lab and strict saved-export semantics. No live connection claimed.",
+      "title": "Clean work browser and saved observations",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "visualizer/prototype/work-notes/c7-native-review-c8.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "gpt-6.2-astra",
+              "session": null
+            },
+            "event_id": "0970aebc-8322-52df-b605-f4bbc115b9b7",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-27T23:02:25.254395+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-av5",
+      "next_action": "Complete the stage acceptance described in the campaign.",
+      "parent_id": "agent-visualizer",
+      "status": "active",
+      "summary": "Review-only gate: verify C7/C8 source, normal interface, motion evidence, preservation and smallest remaining plan. KEEP/CHANGE/DEFER findings with exact evidence. Model preference: higher-capability advisory; owner selected native Astra Ultra.",
+      "title": "Continuation adequacy and native review",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "visualizer/DESTINATION_PROVENANCE_20261127.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "gpt-6.2-astra",
+              "session": null
+            },
+            "event_id": "f3803964-55d3-52ba-887e-f82e97947929",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-27T23:02:25.254395+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-av6",
+      "next_action": "Complete the stage acceptance described in the campaign.",
+      "parent_id": "agent-visualizer",
+      "status": "active",
+      "summary": "Verify existing 141-file C8 transfer and final candidate ancestry, hashes, real filesystem dates and per-asset evidence. Preserve history; separately record unresolved organizer artwork eligibility.",
+      "title": "Contest transfer and provenance",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "visualizer/prototype/RUNTIME_INTERFACE.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "gpt-6.2-astra",
+              "session": null
+            },
+            "event_id": "97ca5427-6449-5435-a138-0cab6a9bb118",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-27T23:02:25.254395+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-av7",
+      "next_action": "Complete the stage acceptance described in the campaign.",
+      "parent_id": "agent-visualizer",
+      "status": "active",
+      "summary": "Repair explicit imported dispatch/delivery history and improve continuous paper curling using the existing layered rig. Preserve all anchors, artwork, outcomes and clean controls. More art/poses only if their value is supported by actual viewing.",
+      "title": "Visual and observation refinement",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "visualizer/prototype/RUNTIME_INTERFACE.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "gpt-6.2-astra",
+              "session": null
+            },
+            "event_id": "0c2ed63a-a088-5f96-ad76-aad8b41ff4a7",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-27T23:02:25.254395+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-av8",
+      "next_action": "Complete the stage acceptance described in the campaign.",
+      "parent_id": "agent-visualizer",
+      "status": "planned",
+      "summary": "Review-only gate: independently inspect reducer, source-to-work mapping, future publisher boundary, unknown/stale handling, ordering and reconnect design. No producer means no live acceptance. Keep the smallest adapter. Model preference: higher-capability advisory.",
+      "title": "Observation scaffold correctness review",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "visualizer/prototype/README.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "gpt-6.2-astra",
+              "session": null
+            },
+            "event_id": "fc6d927c-ba72-55c8-9558-f42fd6fbc153",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-27T23:02:25.254395+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-av9",
+      "next_action": "Complete the stage acceptance described in the campaign.",
+      "parent_id": "agent-visualizer",
+      "status": "planned",
+      "summary": "Review-only gate: examine the assembled UI, motion, source projections and application failures across all four robots/two rooms, normal/reduced motion, keyboard and narrow views. Re-review material corrections before qualification. Model preference: higher-capability advisory.",
+      "title": "Final assembled implementation review",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "AGENTS.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "gpt-6.2-astra",
+              "session": null
+            },
+            "event_id": "d611d582-e906-50a5-a740-6fefbc2038d2",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-27T23:02:25.254395+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-av10",
+      "next_action": "Complete the stage acceptance described in the campaign.",
+      "parent_id": "agent-visualizer",
+      "status": "active",
+      "summary": "Integrate reviewed source plus existing EUTONOS setup into contest main without overwriting concurrent work. Update NAV, native board, RAM and ChatGPT/DC entry route; run tests, merge locally, push and verify exact local/GitHub refs.",
+      "title": "Repository and EUTONOS integration",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "visualizer/prototype/RUNTIME_INTERFACE.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "gpt-6.2-astra",
+              "session": null
+            },
+            "event_id": "2a15ab73-7663-5db6-95b2-011b86154be7",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-27T23:02:25.254395+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-av11",
+      "next_action": "Obtain the contest Builder's actual publisher binding and sanitized source sample.",
+      "parent_id": "agent-visualizer",
+      "status": "blocked",
+      "summary": "Coordinate with the actual contest Builder. Receive an authorized sanitized publisher and stable source/run/worker/queue IDs with sequence/snapshot guarantees, then trace real input, work, review, completion and independent role events to screen. Never infer outcomes from session existence or demonstrations.",
+      "title": "Actual ETHOS agent connection and qualification",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "visualizer/CHECKPOINTS.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "gpt-6.2-astra",
+              "session": null
+            },
+            "event_id": "4ad33d70-154b-5386-b636-262d65e4f1e2",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-27T23:02:25.254395+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-av12",
+      "next_action": "Complete the stage acceptance described in the campaign.",
+      "parent_id": "agent-visualizer",
+      "status": "planned",
+      "summary": "Fix findings from actual-agent end-to-end runs; re-test disconnect/reconnect, replay/gaps, mixed completion/review, cancellation and reduced motion. Obtain Rick's visual acceptance and resolve artwork eligibility before packaging the truthful submission handoff.",
+      "title": "Repair, regression and owner acceptance",
+      "type": "stage"
     }
   ],
   "profile": "eutonos.tokenslang.board.v1"

@@ -24,3 +24,9 @@ After a context reset, read the selected stage and next action on the [native bo
 ```tokenslang-ram-links
 {"links":[{"memories":["RAM/record-700db23d9738649c8bdf42e88990589f0ffe88d0d7d2540c66567c28a07b5212.json"],"work_id":"agentware-contest-build"}],"profile":"eutonos.tokenslang.ram-links.v2"}
 ```
+
+## Concurrent Agent Visualizer work
+
+Rick assigned the [Agent Visualizer campaign](docs/campaigns/AGENT-VISUALIZER/README.md), native ID `agent-visualizer`, on November 27. Continue from [C8 and the latest checkpoint](visualizer/CHECKPOINTS.md) in its isolated worktree. Its existing clean interface and artwork are preserved. Native review, provenance, source-history fixes, paper-roll refinement and EUTONOS integration are in progress; actual ETHOS connection awaits an authoritative publisher from the contest Builder. This parallel scope does not replace or dispatch the receiving-desk build above.
+
+To resume the visualizer from this checkout, run `python -X utf8 tools/eutonos_project.py workflow expert precheck agent-visualizer` and open the stage and evidence named in the result.

@@ -6,5 +6,6 @@ Generated from native work records and the saved priority order. Edit through th
 | --- | --- | --- | --- |
 | 1 | [agentware-contest-build · Agentware contest receiving desk](WORK_ITEMS.md) | active | Not estimated |
 | 2 | [agentware-contest-eutonos-adoption · Set up EUTONOS for the contest repository](WORK_ITEMS.md) | blocked | Not estimated |
+| 3 | [agent-visualizer · Agent Visualizer contest integration](WORK_ITEMS.md) | active | Not estimated |
 
 [Work order](WORK_ORDER.md) · [Done Work](DONE_WORK.md) · [Done Campaigns](campaigns/done/README.md)

@@ -1,7 +1,8 @@
 {
   "current": [
     "agentware-contest-build",
-    "agentware-contest-eutonos-adoption"
+    "agentware-contest-eutonos-adoption",
+    "agent-visualizer"
   ],
   "next": [],
   "profile": "eutonos.work-order.v1"
