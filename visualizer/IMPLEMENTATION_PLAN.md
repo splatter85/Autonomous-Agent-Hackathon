@@ -1,0 +1,71 @@
+# Agent Visualizer — implementation game plan
+
+Approved by Rick on November 27, 2026: “Alright save this gameplan in the repo. As we do work and hit checkpoints record the progress. Work with 3 Astra high agents to start doing everything we need.”
+
+## Resume from here
+
+Read [CHECKPOINTS.md](CHECKPOINTS.md) for the latest verified result, exact source and next action. The artwork is already preserved in [ASSET_REGISTER.md](ASSET_REGISTER.md) and [assets/ASSET_MANIFEST_20261127.json](assets/ASSET_MANIFEST_20261127.json). The preceding recovery/art session is [WORK_SESSION_20261127.md](WORK_SESSION_20261127.md). Do not regenerate or hunt for those files because the chat ended.
+
+Work branch: `work/agent-visualizer-prototype-20261127`, initially based on recovery commit `3ee4aa375084efa877ef305ff91bf30b61235f2d` of `splatter85/Autonomous-Profit-Lab`. Root owns integration and branch updates. Each helper writes its own evidence and ownership notes. A saved checkpoint is a Git commit plus its verified outcome, rather than an assertion that everything was finished.
+
+### November 27 continuation
+
+The first implementation was merged through PR #123 at `ff7db7d67c25ff83ce9d997a640260e4e1bf2ea9`. The continuation branch is `work/agent-visualizer-motion-20261127`; the original assignments and measurements below describe that earlier phase. Current helpers are `astra_grips`, `astra_cast_rooms` and `astra_runtime_review`, each requested as native `gpt-6.2-astra` / `xhigh`. Root remains the only integration owner. C4 onward records bounded ownership and the new calibrated contacts.
+
+## First usable result
+
+Build a small interactive **Pixel prototype in the bright studio** using the recovered artwork. It must let Rick choose a facial expression, turn the head left/right, look down in the working and thinking-hard poses, move both arms independently, and recline the chair. The chair, torso, head, desk and arms must remain separate layers with documented pivots. Include readable status and reduced motion. This is the first proof of the layered method before multiplying the rig across the cast.
+
+The bright studio is the newly approved starting room; the older AV1 warm-study suggestion remains historical. This plan supplements the AV1–AV4 builder sequence and does not rewrite the ETHOS prompts or role contracts.
+
+## Seven stages
+
+| Stage | Work and result | Checkpoint evidence |
+| --- | --- | --- |
+| 1. Master scene assembly | Fix a 1536 × 865 scene, seat Pixel in the separate complete chair, register the bright room and foreground desk, and share the neck, shoulder, wrist and prop anchors. | Inspect the actual assembled scene; record source paths, coordinates, scale and occlusion limits. |
+| 2. Character articulation | Separate head, torso, upper arms, forearms and hands. Register front expressions, neutral side views and the two downward poses. Build manual pose controls and supported chair movement. | Exercise the controls; inspect neck attachment and joint seams at working/rest/extreme poses. Record remaining art or rig limitations. |
+| 3. Workstation props | Add paper, pen, outbound capsule and persistent review sheets at shared pickup, writing, release and tube anchors. | Inspect each settled contact/transfer; maintain one owner of each transient prop and an exact accessible review count. |
+| 4. First animated work cycle | Demonstrate intake → pickup → reading/writing → local completion, review filing or separately evidenced dispatch. Keep completion and dispatch distinct. | Run a clearly labeled local fixture, interruption and reset. Test semantic separation and deduplication. Do not claim a fixture is a real runtime observation. |
+| 5. Complete cast and rooms | Extend the calibrated arrangement to Nexus, Atlas and Aureus, and the dark teal study. Keep physical desk geometry and tube paths fixed across all eight combinations. | Registered contact sheet, independent keyboard-accessible robot/room selectors, all combinations checked during activity. |
+| 6. Personality and idle | Add supported blink/gaze, relaxation, pen play, doze and wake, with quiet defaults and interruptions. | Actual motion samples for every robot. Idle behavior only when idle is established; reduced-motion equivalence. |
+| 7. ETHOS integration and qualification | Connect the confirmed contest implementation's read-only observations. Reconcile exact counters, unresolved review identities, independently active roles, ordering, reconnect and interruption. | Trace actual source events to screen, verify the normal launch path, and separately report model review, owner acceptance and unverified live behavior. |
+
+Runtime-interface discovery proceeds alongside stages 1–4. It must establish the actual target checkout, source identities, event meanings and snapshot guarantees before a live adapter is claimed. The APL documentation repository and rehearsal manifests are not themselves the contest runtime. Until that target is established, the visual proof lives in [prototype/](prototype/) and clearly identifies its manual demonstration state.
+
+## Concurrent assignments
+
+Rick expressly requested **three Astra High agents**. These native workers are requested with `gpt-6.2-astra`, reasoning effort `high`; this records tool configuration, not an inferred provider bill or independently verified backend identity.
+
+| Owner | Exclusive files / work | Integration boundary |
+| --- | --- | --- |
+| Root | Plan, checkpoint ledger, page/UI, fixture state and choreography, validation, integration | Shared SVG scene contract, source preservation, exact commits and final review |
+| `astra_pixel_rig` | `prototype/pixel-rig.js`; body, chair and limb pivots; own work log | Takes supplied scene layers; exposes head mount, pose API and anchors |
+| `astra_head_system` | `prototype/pixel-head.js`, head registration data; own work log | Fits all selected heads at one neck mount; front eyes stay within visor |
+| `astra_scene_props` | `prototype/scene.js`, scene calibration; own work log | Owns room/desk layers and prop presentation; discovers runtime evidence read-only |
+
+Helpers do not push or edit each other's modules. When a slice is ready, a non-author inspects the assembled result and root resolves material findings. The next commit records the actual result and remaining work. No recursive helper spawning is needed.
+
+## Shared scene contract
+
+- Fixed scene: `viewBox="0 0 1536 865"`; both room layers use identical bounds. Bright desk back edge is approximately y529.
+- Layers: room → chair → torso/head → desk foreground → foreground arms → transient props → readable labels. Arms can change desk depth without replacing the room.
+- Pixel source frame: 1086 × 1448; initial seated scale 0.48 and origin y177, center x768. Calibrate against rendered contact, not only source bounds. Initial neck anchor is source (543,535).
+- Room anchor candidates: intake lamp (390,496), printed sheet (364,577), reading (645,475), writing (708,648), review stack (1033,655), finished holding area (765,752), outbound saddle (1134,480). Record any visual correction in scene calibration.
+- Assets are referenced from `../assets/`. Original files remain byte-for-byte intact. Runtime SVG masks/clips are non-destructive rendering, and any future edited raster gets a distinct versioned file with source/prompt/hash records.
+- Modules use standard browser JavaScript and SVG, with no package installation or service dependency for this proof. A static server is sufficient. A renderer/module split lets an actual host app adopt the geometry later without inheriting demonstration state.
+
+## Required behavior
+
+Pixel has cyan eyes and no mouth. Turned heads use neutral expressions; downward working and thinking-hard retain their separate authored expressions. Nexus must coordinate its silver face rather than wear floating sticker eyes. Atlas retains its low sphere and moving optic behind the fixed opening rim.
+
+Ordinary paper intake lights green. Source-flagged work with an established review route lights red and goes directly to the pile. Completion does not dispatch a capsule. A safe result may dispatch while a separate review note remains. Received is top left, Completed top right, Needs review above the persistent stack. Director and Continuity panels remain independently blank until their activity is established. Selection and cosmetic motion never create a runtime outcome or reset the pile.
+
+## Checkpoint discipline
+
+Save progress at each reviewable boundary: plan persisted; calibrated assembly; interactive articulation; complete local cycle; additional character/room; qualified source integration. Save sooner when an expensive image generation or a meaningful failed approach must survive.
+
+For each checkpoint record: source/branch, changed files, agent contributions, what actually works, exact checks and results, unresolved limitations, and the next concrete action. Keep exact image prompts and measured metadata when new raster art is made. Do not mark a whole stage complete because one candidate image or module exists. Append concise source-level outcomes to the repository trace at integration.
+
+## Scope and acceptance
+
+This request authorizes the saved plan, art/prototype development and progress records. It does not establish a live runtime feed, change ETHOS contracts, start/stop a running worker or publish/deploy an application. The existing source archive remains the recovery baseline. A prototype passing its checks is a reviewable implementation checkpoint, not Rick's final visual approval or a verified contest submission.

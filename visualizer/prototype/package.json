@@ -1,0 +1,1 @@
+{"name":"agent-visualizer-pixel-prototype","private":true,"type":"module","scripts":{"test":"node --test preview-state.test.mjs observations.test.mjs motion.test.mjs personality.test.mjs work-list.test.mjs"}}

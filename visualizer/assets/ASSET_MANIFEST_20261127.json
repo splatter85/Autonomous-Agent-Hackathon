@@ -1,0 +1,704 @@
+{
+  "version": 1,
+  "date": "2026-11-27",
+  "repository": "splatter85/Autonomous-Profit-Lab",
+  "branch": "docs/agent-visualizer-recovery-20261127",
+  "base_commit": "24c9990b498393a313e20e2e9200347308729c43",
+  "scope": "25 images added in this preservation pass; seven earlier registered images remain unchanged.",
+  "counts": {
+    "recovered_originals": 12,
+    "generated_selected_candidates_and_sheets": 10,
+    "generated_superseded_studies": 3,
+    "new_images": 25,
+    "earlier_registered_images": 7,
+    "total_visualizer_images": 32
+  },
+  "bbox_convention": "left, top, right exclusive, bottom exclusive",
+  "sha_note": "Git blob SHA-1 calculated from exact bytes and verified against GitHub create_blob result.",
+  "total_new_bytes": 12103641,
+  "files": [
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/recovered-20261127/pixel-eyes-happy-crisp.png",
+      "file": "pixel-eyes-happy-crisp.png",
+      "category": "recovered-original",
+      "role": "Pixel happy-eye pair, crisp",
+      "status": "Recovered candidate; fit, registration and supported motion remain unverified.",
+      "review": "true alpha; original encoding preserved.",
+      "width": 1086,
+      "height": 1448,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_nonzero_bbox": [
+        212,
+        79,
+        934,
+        1335
+      ],
+      "alpha_ge_128_bbox": [
+        413,
+        344,
+        674,
+        388
+      ],
+      "size_bytes": 53629,
+      "sha256": "eaf8127521e5d21cb5910beff1b305f632fe977cd9e584a5a4e9be0d801cb75d",
+      "git_blob_sha1": "87f90467beb0c5c902e5b36084422ce915315cb7",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/visualizer-new-uploads/Autonomous Profit Lab/DDDBE66D-A82A-4B23-8CD4-1616117289F5.png"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/recovered-20261127/pixel-eyes-happy-glow.png",
+      "file": "pixel-eyes-happy-glow.png",
+      "category": "recovered-original",
+      "role": "Pixel happy-eye pair with glow",
+      "status": "Recovered candidate; fit, registration and supported motion remain unverified.",
+      "review": "true alpha; original encoding preserved.",
+      "width": 1086,
+      "height": 1448,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        253
+      ],
+      "alpha_nonzero_bbox": [
+        137,
+        57,
+        900,
+        1207
+      ],
+      "alpha_ge_128_bbox": [
+        412,
+        339,
+        678,
+        392
+      ],
+      "size_bytes": 103463,
+      "sha256": "a11092fef394b5dbc7affc76d4db1e45114292b5dc2ccc4cfeb34287871baedb",
+      "git_blob_sha1": "66db6f664deb773bb8d96ab8ab952902643bb7f4",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/visualizer-new-uploads/Autonomous Profit Lab/FA14BA64-41DD-4071-90F7-F7D76CF81E5C.png"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/recovered-20261127/pixel-arm-viewer-left.png",
+      "file": "pixel-arm-viewer-left.png",
+      "category": "recovered-original",
+      "role": "Pixel viewer-left arm",
+      "status": "Recovered candidate; fit, registration and supported motion remain unverified.",
+      "review": "true alpha; original encoding preserved.",
+      "width": 1086,
+      "height": 1448,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_nonzero_bbox": [
+        90,
+        81,
+        958,
+        1424
+      ],
+      "alpha_ge_128_bbox": [
+        216,
+        506,
+        437,
+        922
+      ],
+      "size_bytes": 205406,
+      "sha256": "3d4e5c65d9d708cd02d3375abcb791d6091858de30369924947010a850e242ad",
+      "git_blob_sha1": "b295435f398dc9a449104a5f512796c89e6860c5",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/visualizer-new-uploads/Autonomous Profit Lab/3A47FFBF-BA60-47D5-B5C6-C1E459976029.png"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/recovered-20261127/pixel-arm-viewer-right.png",
+      "file": "pixel-arm-viewer-right.png",
+      "category": "recovered-original",
+      "role": "Pixel viewer-right arm",
+      "status": "Recovered candidate; fit, registration and supported motion remain unverified.",
+      "review": "true alpha; original encoding preserved.",
+      "width": 1086,
+      "height": 1448,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_nonzero_bbox": [
+        238,
+        102,
+        958,
+        1350
+      ],
+      "alpha_ge_128_bbox": [
+        663,
+        508,
+        871,
+        922
+      ],
+      "size_bytes": 204848,
+      "sha256": "ca3bcd08ff47c57b3fb74ac4013757015d201f7ae9b37cb54dd2289236261793",
+      "git_blob_sha1": "8c0f8ddf5269160fd766b2e96bc0ed8580ece803",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/visualizer-new-uploads/Autonomous Profit Lab/AA2F000D-9C81-4502-80F2-8DAD72A7432F.png"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/recovered-20261127/shared-chair-brown-brass.png",
+      "file": "shared-chair-brown-brass.png",
+      "category": "recovered-original",
+      "role": "Separate brown and brass chair",
+      "status": "Recovered candidate; fit, registration and supported motion remain unverified.",
+      "review": "true alpha; original encoding preserved.",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_nonzero_bbox": [
+        0,
+        19,
+        1644,
+        941
+      ],
+      "alpha_ge_128_bbox": [
+        563,
+        232,
+        1109,
+        925
+      ],
+      "size_bytes": 719861,
+      "sha256": "4de5eed93e13c081d090036dc3629d4e2ae0e2a61b3a5bdc528162d758eacd31",
+      "git_blob_sha1": "27e97f3ad87c2a67677c2c6822f5aecefc7f3ee6",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/visualizer-new-uploads/Autonomous Profit Lab/92BEBF66-0F93-436F-930B-08A9B82831A0.png"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/recovered-20261127/bright-room-intake-role-panels.jpeg",
+      "file": "bright-room-intake-role-panels.jpeg",
+      "category": "recovered-original",
+      "role": "Updated bright room with INTAKE and blank role panels",
+      "status": "Recovered candidate; fit, registration and supported motion remain unverified.",
+      "review": "opaque room; original encoding preserved.",
+      "width": 1536,
+      "height": 865,
+      "format": "JPEG",
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "alpha_nonzero_bbox": null,
+      "alpha_ge_128_bbox": null,
+      "size_bytes": 441850,
+      "sha256": "b907612aa28c3250a91790ffc324681e897fb3bce7ea6a79fe16d2dd60af7495",
+      "git_blob_sha1": "66f824c566eb30c27ee0d70749bef969b362e91b",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/visualizer-new-uploads/Autonomous Profit Lab/2A8974F8-2402-4EDB-9DC7-0825E33C734B.jpeg"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/recovered-20261127/atlas-seated-candidate.jpeg",
+      "file": "atlas-seated-candidate.jpeg",
+      "category": "recovered-original",
+      "role": "Seated Atlas candidate",
+      "status": "Recovered candidate; fit, registration and supported motion remain unverified.",
+      "review": "opaque white background; original encoding preserved.",
+      "width": 1180,
+      "height": 1333,
+      "format": "JPEG",
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "alpha_nonzero_bbox": null,
+      "alpha_ge_128_bbox": null,
+      "size_bytes": 260786,
+      "sha256": "ee2510cda93602c628fe383d138ac8ce0afa3fec5c81a521511f50dc433fc413",
+      "git_blob_sha1": "24c9c6c43d3874137041866588e602bbb4a2af67",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/visualizer-new-uploads/Autonomous Profit Lab/1916568F-F01E-47FB-BB55-4164BAFBCDC7.jpeg"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/recovered-20261127/nexus-seated-candidate.jpeg",
+      "file": "nexus-seated-candidate.jpeg",
+      "category": "recovered-original",
+      "role": "Seated Nexus candidate",
+      "status": "Recovered candidate; fit, registration and supported motion remain unverified.",
+      "review": "opaque white background; original encoding preserved.",
+      "width": 1026,
+      "height": 1533,
+      "format": "JPEG",
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "alpha_nonzero_bbox": null,
+      "alpha_ge_128_bbox": null,
+      "size_bytes": 179372,
+      "sha256": "294273c39cf4ecae775526d478eef3f4db6e4a0972e363686fffd0162e86e1b5",
+      "git_blob_sha1": "d30b5b6f039e29acebfbfbb3e5e750fee9ba5197",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/visualizer-new-uploads/Autonomous Profit Lab/6BD82CCB-090C-4020-AECA-8F1C0EEEF0F8.jpeg"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/recovered-20261127/pixel-seated-candidate.jpeg",
+      "file": "pixel-seated-candidate.jpeg",
+      "category": "recovered-original",
+      "role": "Seated Pixel candidate",
+      "status": "Recovered candidate; fit, registration and supported motion remain unverified.",
+      "review": "opaque white background; original encoding preserved.",
+      "width": 1086,
+      "height": 1448,
+      "format": "JPEG",
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "alpha_nonzero_bbox": null,
+      "alpha_ge_128_bbox": null,
+      "size_bytes": 212608,
+      "sha256": "248163b32c572de262c809dffdd7df4f2b55ca45502475859670e97c48019ce1",
+      "git_blob_sha1": "e3539e61e177110d751778129a12f4bd63a934b5",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/visualizer-new-uploads/Autonomous Profit Lab/C4E791DF-B58E-48F3-81E5-F367BE71F0B2.jpeg"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/recovered-20261127/pixel-armless-body-with-head.jpeg",
+      "file": "pixel-armless-body-with-head.jpeg",
+      "category": "recovered-original",
+      "role": "Pixel armless body with its head still present",
+      "status": "Recovered candidate; fit, registration and supported motion remain unverified.",
+      "review": "opaque white background; original encoding preserved.",
+      "width": 1086,
+      "height": 1448,
+      "format": "JPEG",
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "alpha_nonzero_bbox": null,
+      "alpha_ge_128_bbox": null,
+      "size_bytes": 174588,
+      "sha256": "3604581b82be629799e0c212685472a920ffa1a3b24e224378cca194d649e9df",
+      "git_blob_sha1": "911aea85396a6f0058f1300cafc9b54b98448077",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/visualizer-new-uploads/Autonomous Profit Lab/D5959A51-5529-41CF-9AAD-0CA32E2CC77D.jpeg"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/recovered-20261127/bright-room-chair-free-pre-intake.jpeg",
+      "file": "bright-room-chair-free-pre-intake.jpeg",
+      "category": "recovered-original",
+      "role": "Earlier chair-free bright room without INTAKE",
+      "status": "Recovered candidate; fit, registration and supported motion remain unverified.",
+      "review": "opaque room; original encoding preserved.",
+      "width": 1536,
+      "height": 864,
+      "format": "JPEG",
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "alpha_nonzero_bbox": null,
+      "alpha_ge_128_bbox": null,
+      "size_bytes": 500455,
+      "sha256": "8be388d823780c29cff43cd18eb8a2d5de8328f3e7c6d86130ba55ced62a5d37",
+      "git_blob_sha1": "f96cad6e06075057b056c9f48475ecd6445821b0",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/visualizer-new-uploads/Autonomous Profit Lab/E34B9F1E-7869-4EBF-8885-58B440CD3235.jpeg"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg",
+      "file": "pixel-head-selector-happy.jpeg",
+      "category": "recovered-original",
+      "role": "Pixel square head portrait with happy eyes",
+      "status": "Recovered candidate; fit, registration and supported motion remain unverified.",
+      "review": "opaque white background; original encoding preserved.",
+      "width": 1254,
+      "height": 1254,
+      "format": "JPEG",
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "alpha_nonzero_bbox": null,
+      "alpha_ge_128_bbox": null,
+      "size_bytes": 182203,
+      "sha256": "37007858b0f0e36d354ac445a2b4fc9e5947586a6bab405c5f12906eb2bdb260",
+      "git_blob_sha1": "72b5adbbeea66b54e3b959cb121998cb34c185de",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/visualizer-new-uploads/Autonomous Profit Lab/F3E727DA-0B07-4E60-9456-5FB8C468F78A.jpeg"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/pixel-front-expression-study-v1.png",
+      "file": "pixel-front-expression-study-v1.png",
+      "category": "generated-candidate",
+      "role": "pixel-front-expression-study-v1.png",
+      "status": "expression-selection study",
+      "review": "Eight frontal examples; RGB sheet, not separated or registered animation plates.",
+      "width": 1774,
+      "height": 887,
+      "format": "PNG",
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "alpha_nonzero_bbox": null,
+      "alpha_ge_128_bbox": null,
+      "size_bytes": 1650912,
+      "sha256": "7c909f869336b3947e0ee03195f4c9ca2d1489e65a0bebbe76413025c4c5c991",
+      "git_blob_sha1": "eaf6675b2cde34c5907f67b63c6056293f5312be",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/generated_images/exec-29cb3c92-5828-4f22-b955-6960efedcdec.png"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/nexus-front-expression-study-v1.png",
+      "file": "nexus-front-expression-study-v1.png",
+      "category": "generated-candidate",
+      "role": "nexus-front-expression-study-v1.png",
+      "status": "expression-selection study",
+      "review": "Eight coordinated frontal face examples; RGB sheet, not separated or registered animation plates.",
+      "width": 1774,
+      "height": 887,
+      "format": "PNG",
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "alpha_nonzero_bbox": null,
+      "alpha_ge_128_bbox": null,
+      "size_bytes": 1557612,
+      "sha256": "4b7b5cef28bba36fadbfab0910505393aae038ae709de1c719f8f94c4444ed02",
+      "git_blob_sha1": "8070b156b4349c49c8c85986dca88d8c7fe00bb1",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/generated_images/exec-25656a46-3b10-431e-89dc-7a5b919d8c0c.png"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/studies/pixel-yaw-viewer-right-happy-attempt-v1.png",
+      "file": "pixel-yaw-viewer-right-happy-attempt-v1.png",
+      "category": "superseded-generation",
+      "role": "studies/pixel-yaw-viewer-right-happy-attempt-v1.png",
+      "status": "superseded attempt; not accepted for neutral view",
+      "review": "Requested viewer-left neutral; observed viewer-right turn with happy crescents. Shell scale exceeds requested scene registration.",
+      "width": 1086,
+      "height": 1448,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_nonzero_bbox": [
+        66,
+        8,
+        1031,
+        1422
+      ],
+      "alpha_ge_128_bbox": [
+        143,
+        78,
+        931,
+        820
+      ],
+      "size_bytes": 702517,
+      "sha256": "919a2078878ba366eb238c56d435aad79d75ecf62d098ade3abb39557e1b34cd",
+      "git_blob_sha1": "4cee6fab5f6c1948287f7612b35e74839ed613df",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/generated_images/exec-9c852dbd-edc5-4446-894f-a75fa13d5ac1.png"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/studies/pixel-yaw-viewer-left-happy-attempt-v1.png",
+      "file": "pixel-yaw-viewer-left-happy-attempt-v1.png",
+      "category": "superseded-generation",
+      "role": "studies/pixel-yaw-viewer-left-happy-attempt-v1.png",
+      "status": "superseded attempt; not accepted for neutral view",
+      "review": "Requested viewer-right neutral; observed viewer-left turn with happy crescents. Shell scale exceeds requested scene registration.",
+      "width": 1086,
+      "height": 1448,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_nonzero_bbox": [
+        0,
+        31,
+        991,
+        1448
+      ],
+      "alpha_ge_128_bbox": [
+        147,
+        66,
+        966,
+        829
+      ],
+      "size_bytes": 770738,
+      "sha256": "d9af2425f2c9ff5dc5eaa66f9e44df065837061e35fd4ef68dceb9fccd3c13bb",
+      "git_blob_sha1": "9fc48a06519f2f951460c8781092cbd7015bd153",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/generated_images/exec-98b84979-ed46-401e-b579-c597961e16b6.png"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/nexus-head-viewer-left-neutral-v1.png",
+      "file": "nexus-head-viewer-left-neutral-v1.png",
+      "category": "generated-candidate",
+      "role": "nexus-head-viewer-left-neutral-v1.png",
+      "status": "neutral yaw candidate; scene registration pending",
+      "review": "Slight viewer-left yaw with calm face. Actual 1025x1534, not requested1026x1533; head/neck oversized relative to requested bounds.",
+      "width": 1025,
+      "height": 1534,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_nonzero_bbox": [
+        25,
+        15,
+        969,
+        1510
+      ],
+      "alpha_ge_128_bbox": [
+        340,
+        18,
+        680,
+        568
+      ],
+      "size_bytes": 320339,
+      "sha256": "37f384f34bbe7af8aba9d1efd8a91b02cb0abb07540f8d95a23f775430f1b40e",
+      "git_blob_sha1": "e5c76463014d7bf02c6b37b36686e4c41aa7420b",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/generated_images/exec-3aca219b-0e73-458e-becf-6b774c1196b2.png"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/studies/nexus-yaw-right-request-unaccepted-v1.png",
+      "file": "nexus-yaw-right-request-unaccepted-v1.png",
+      "category": "superseded-generation",
+      "role": "studies/nexus-yaw-right-request-unaccepted-v1.png",
+      "status": "superseded attempt; wrong direction",
+      "review": "Requested viewer-right; observed another slight viewer-left orientation. Requires corrected yaw. Registration unverified.",
+      "width": 1025,
+      "height": 1534,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_nonzero_bbox": [
+        33,
+        14,
+        1005,
+        1508
+      ],
+      "alpha_ge_128_bbox": [
+        355,
+        17,
+        683,
+        536
+      ],
+      "size_bytes": 302375,
+      "sha256": "9af8d3e0c66041b159f3e81f2f02eec9cc0c389dae8afc8bd48fdeb7289aa8f4",
+      "git_blob_sha1": "bde98b3181553e2b2fb0c9280414bae7575f1483",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/generated_images/exec-54b69e2e-a8e3-4c41-88b4-eaa1e2b82b42.png"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png",
+      "file": "pixel-head-viewer-left-neutral-v2.png",
+      "category": "generated-candidate",
+      "role": "pixel-head-viewer-left-neutral-v2.png",
+      "status": "neutral yaw candidate; scene registration pending",
+      "review": "Neutral open cyan ovals replace the happy eyes; observed turn is viewer-left. Candidate preserves Pixel likeness. Halo/stray alpha and seated-body scale/neck fit remain unverified.",
+      "width": 1086,
+      "height": 1448,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_nonzero_bbox": [
+        106,
+        3,
+        1031,
+        1360
+      ],
+      "alpha_ge_128_bbox": [
+        147,
+        65,
+        968,
+        831
+      ],
+      "size_bytes": 761582,
+      "sha256": "602f74cbaa99d31900fde944689c68670679f3929cf732fabec39d3576cb77c8",
+      "git_blob_sha1": "3cd636b3f9e3ed352c2c0f4326bb87a5241fcf7c",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/generated_images/exec-bfc107e2-b39b-4248-938c-384a115ab6aa.png"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png",
+      "file": "pixel-head-viewer-right-neutral-v2.png",
+      "category": "generated-candidate",
+      "role": "pixel-head-viewer-right-neutral-v2.png",
+      "status": "neutral yaw candidate; scene registration pending",
+      "review": "Neutral open cyan ovals replace the happy eyes; observed turn is viewer-right. Candidate preserves Pixel likeness. Halo/stray alpha and seated-body scale/neck fit remain unverified.",
+      "width": 1086,
+      "height": 1448,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_nonzero_bbox": [
+        80,
+        7,
+        1031,
+        1392
+      ],
+      "alpha_ge_128_bbox": [
+        142,
+        77,
+        933,
+        821
+      ],
+      "size_bytes": 713694,
+      "sha256": "c949e0868ca369909d9d06911ce68cee62169ad057f657013c9a1514a98e9ef6",
+      "git_blob_sha1": "5a5b01a8d1b0a894abde75460d14d433827ea873",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/generated_images/exec-1fbe3d9c-6be3-4c4c-a02b-037282944436.png"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/nexus-head-viewer-right-neutral-v2.png",
+      "file": "nexus-head-viewer-right-neutral-v2.png",
+      "category": "generated-candidate",
+      "role": "nexus-head-viewer-right-neutral-v2.png",
+      "status": "neutral yaw candidate; scene registration pending",
+      "review": "Corrected view now visibly turns toward viewer-right, with calm closed lips and gray-blue eyes. Angle and scale are not calibrated to the other views; pale edge pixels and neck fit remain unverified.",
+      "width": 1025,
+      "height": 1535,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_nonzero_bbox": [
+        0,
+        0,
+        870,
+        751
+      ],
+      "alpha_ge_128_bbox": [
+        319,
+        15,
+        675,
+        538
+      ],
+      "size_bytes": 308357,
+      "sha256": "3558a68ee4a9989f6408ffac7dec80f32f4cf830235fff9a2cfed69a8bc3d7e4",
+      "git_blob_sha1": "9ade78ea1625925e811e5bda6adc28a5a280e9e9",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/generated_images/exec-64e729b4-f06e-49fe-a681-b301ecfdd040.png"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/pixel-head-down-working-v1.png",
+      "file": "pixel-head-down-working-v1.png",
+      "category": "generated-candidate",
+      "role": "Pixel looking down: working",
+      "status": "pose/expression candidate; scene registration pending",
+      "review": "Both show a centered mouthless ivory head, open cyan dot-matrix eyes low in the visor, a visible crown, and a short neck. Working has matched horizontal ovals. Thinking hard has a flatter left eye and taller right eye. Downward gaze is clearer than physical pitch; no calibrated pitch measurement. Generated subjects exceed requested footprint. Tiny detached alpha flecks occur above the crown, especially in thinking hard. Silhouettes are close but differ; desk registration and animation alignment are unverified.",
+      "width": 1055,
+      "height": 1491,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_nonzero_bbox": [
+        125,
+        0,
+        1025,
+        1357
+      ],
+      "alpha_ge_128_bbox": [
+        152,
+        69,
+        903,
+        794
+      ],
+      "size_bytes": 693500,
+      "sha256": "cfbdaf40fd1a31207af854e5565d2ddecab4f325a3c63c81c4d8f740eac210ef",
+      "git_blob_sha1": "71dab968aaf656cfae39743ac2a3c1f39ea85965",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/generated_images/exec-921f158d-8d26-436b-97c0-11c828cdd47d.png"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/pixel-head-down-thinking-hard-v1.png",
+      "file": "pixel-head-down-thinking-hard-v1.png",
+      "category": "generated-candidate",
+      "role": "Pixel looking down: thinking hard",
+      "status": "pose/expression candidate; scene registration pending",
+      "review": "Both show a centered mouthless ivory head, open cyan dot-matrix eyes low in the visor, a visible crown, and a short neck. Working has matched horizontal ovals. Thinking hard has a flatter left eye and taller right eye. Downward gaze is clearer than physical pitch; no calibrated pitch measurement. Generated subjects exceed requested footprint. Tiny detached alpha flecks occur above the crown, especially in thinking hard. Silhouettes are close but differ; desk registration and animation alignment are unverified.",
+      "width": 1055,
+      "height": 1491,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_nonzero_bbox": [
+        145,
+        15,
+        986,
+        1451
+      ],
+      "alpha_ge_128_bbox": [
+        152,
+        68,
+        903,
+        795
+      ],
+      "size_bytes": 680976,
+      "sha256": "e41b7e989dd7b411fb2d3fa14d988d5c2a86382b77faeca9f0102b344ebe7db6",
+      "git_blob_sha1": "fd1659203f9f402524e654fd1e9801c26fe67b34",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/generated_images/exec-c75948f7-acee-4048-a478-a1f1f3d7fb8d.png"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/nexus-head-down-working-v1.png",
+      "file": "nexus-head-down-working-v1.png",
+      "category": "generated-candidate",
+      "role": "Nexus looking down: working",
+      "status": "pose/expression candidate; scene registration pending",
+      "review": "Working has open downward-looking eyes and relaxed closed lips. Thinking hard shows a modestly knitted brow and narrower lids. Both preserve silver facial material, frontal yaw, subtle crown detail and exposed neck. Pale fringes along sections of the outline merit a dark-background composite check. The neck extends below the requested body anchor. Production placement and cross-frame registration require review.",
+      "width": 1025,
+      "height": 1534,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_nonzero_bbox": [
+        0,
+        14,
+        995,
+        1477
+      ],
+      "alpha_ge_128_bbox": [
+        385,
+        17,
+        635,
+        424
+      ],
+      "size_bytes": 202216,
+      "sha256": "7696d79efd4dfd854f6b4f0bc6863e2f40dbf2735d02c5d8270e2c4be2c82a68",
+      "git_blob_sha1": "e8bc7bf1285d3a18ee5e2127bafb037b23db98ba",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/generated_images/exec-1f5ecaa1-b863-4daf-adbe-98a032828c12.png"
+    },
+    {
+      "repository_path": "docs/contests/AGENTWARE-2026/Agent Visualizer/assets/generated-20261127/nexus-head-down-thinking-hard-v1.png",
+      "file": "nexus-head-down-thinking-hard-v1.png",
+      "category": "generated-candidate",
+      "role": "Nexus looking down: thinking hard",
+      "status": "pose/expression candidate; scene registration pending",
+      "review": "Working has open downward-looking eyes and relaxed closed lips. Thinking hard shows a modestly knitted brow and narrower lids. Both preserve silver facial material, frontal yaw, subtle crown detail and exposed neck. Pale fringes along sections of the outline merit a dark-background composite check. The neck extends below the requested body anchor. Production placement and cross-frame registration require review.",
+      "width": 1025,
+      "height": 1534,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_nonzero_bbox": [
+        0,
+        0,
+        821,
+        1282
+      ],
+      "alpha_ge_128_bbox": [
+        386,
+        17,
+        635,
+        423
+      ],
+      "size_bytes": 199754,
+      "sha256": "6932b3a46b76bc51e211b20dd9c522c3f13b20043f541037a652430413bbdd9f",
+      "git_blob_sha1": "f39e5401e06a855f0a9b523ef5acabf905b0700d",
+      "source_session_path": "/workspace/scratch/45fb45b1974b/generated_images/exec-e5365f2b-e767-4fd0-a612-9e458bb7d6e8.png"
+    }
+  ]
+}

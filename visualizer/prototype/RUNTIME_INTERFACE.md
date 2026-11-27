@@ -1,0 +1,53 @@
+# Imported observations
+
+The workshop can settle a sanitized JSON export into counters, review entries, independent role signs and a worker activity label. The included example is authored test data. The adapter reads the supplied object in memory. Its view describes the end of that export. A fresh live observation from the contest entry has yet to be qualified.
+
+## What the inspected sources establish
+
+Inspection used the tracked APL tree at `ff7db7d67c25ff83ce9d997a640260e4e1bf2ea9`. No Hermes session, private runtime store or running contest workload was opened.
+
+| Source in APL | Verified interface or artifact | Limit for this display |
+| --- | --- | --- |
+| [Run3 intake manifest](https://github.com/splatter85/Autonomous-Profit-Lab/blob/ff7db7d67c25ff83ce9d997a640260e4e1bf2ea9/docs/contests/AGENTWARE-2026/rehearsal_packets/RUN3_INTAKE_20261127/MANIFEST.json) | `packet`, `created_utc`, `versions` and `members` identify a rehearsal input package. Member records contain `path`, `source`, `bytes` and `sha256`. | The entries inventory files. A member count gives no received-work or review count. |
+| [Intake contract](https://github.com/splatter85/Autonomous-Profit-Lab/blob/ff7db7d67c25ff83ce9d997a640260e4e1bf2ea9/docs/contests/AGENTWARE-2026/ETHOS_CONTEST/contracts/INTAKE_RULES_V1.md) | The design numbers incoming items, uses one numbered work-order folder per item and writes `END OF ORDER` on a complete **order**. It expects a separate review note for each bad part. | The marker identifies a finished intake document. It does not establish completed deliverables. One item can have multiple review notes. The contract supplies no queue snapshot watermark or durable ID per note. |
+| [Codex continuity monitor](https://github.com/splatter85/Autonomous-Profit-Lab/blob/ff7db7d67c25ff83ce9d997a640260e4e1bf2ea9/docs/contests/AGENTWARE-2026/ETHOS/Scripts/continuity_monitor.py) and [host control](https://github.com/splatter85/Autonomous-Profit-Lab/blob/ff7db7d67c25ff83ce9d997a640260e4e1bf2ea9/docs/contests/AGENTWARE-2026/ETHOS/Scripts/ethos_control.py) | Tracked code requests `thread/turns/list` per `threadId`, uses `nextCursor` for pagination and distinguishes queued notifications from matching persisted messages. Host control separately reads native Goal status. | These scripts contain active control paths and were inspected as source only. A page cursor, notification, role session, native Goal and finished role turn each have different meanings from a workshop event or result. |
+| [Hermes interface audit](https://github.com/splatter85/Autonomous-Profit-Lab/blob/ff7db7d67c25ff83ce9d997a640260e4e1bf2ea9/docs/contests/AGENTWARE-2026/evaluation/HERMES_INTERFACE_AUDIT_20261119.md) | The November 19 source audit of Hermes `2bd378ed1b8d6bf2192cb26e0a55ff3091e6bd19` records logical conversation identity, physical transcript lineage, execution generation, session resume and transcript/pending-prompt replay. It also reports turn/session outcomes from `on_session_end` and the advertised `event-replay-v1` capability. | This historical audit supplies no joined watermark for accepted items, verified outcomes, unresolved entries, result transfers and role activity in the actual contest entry. A raw turn-completed flag cannot supply the Completed counter. |
+| [Progress Desk specification](https://github.com/splatter85/Autonomous-Profit-Lab/blob/ff7db7d67c25ff83ce9d997a640260e4e1bf2ea9/docs/contests/AGENTWARE-2026/gui/EXPERIENCE.md), [rehearsal register](https://github.com/splatter85/Autonomous-Profit-Lab/blob/ff7db7d67c25ff83ce9d997a640260e4e1bf2ea9/docs/contests/AGENTWARE-2026/results/PRACTICE_BUILD_REGISTER.md) and [setup decisions](https://github.com/splatter85/Autonomous-Profit-Lab/blob/ff7db7d67c25ff83ce9d997a640260e4e1bf2ea9/docs/contests/AGENTWARE-2026/ETHOS_CONTEST/SETUP_DECISIONS.md) | These locate the proposed GUI, separate practice build history and the private Run3 context. | They identify sources to qualify. The APL preview and its playback fixtures do not identify a verified contest submission checkout or authorize a live attachment. |
+
+For a real exporter, qualify the actual contest entry revision, its normal launch path, run/worker/queue binding and exact item, review and transfer identities. Trace independent receipts for activity, accepted work, success, dispatch, delivery and queue closure. Establish each field's coverage and source watermark through attachment, a duplicate and a reconnect. A source with only a static complete cut can supply a snapshot. A source with unrelated feeds and no common watermark cannot supply ordered deltas in this format. Leave each unsupported fact unavailable.
+
+## Version 1 export
+
+The [example JSON](fixtures/observations-example.json) ends at sequence 20 with one item received, one completed, one transfer observed at dispatch and delivery, and two unresolved review entries. The worker is explicitly idle while both roles are active.
+
+- `version` is 1. `scope` contains the sanitized identities `source`, `run`, `worker` and `queue`. Received and Completed cover the same worker and run. The queue can span tasks. An envelope binds every packet to this exact scope. Import each scope separately. A producer restart that reuses sequence numbers or resets cumulative counters requires a new scope.
+- `packets` is an array in observation order. An event's stable occurrence identity is its scope and immutable source sequence. An integer assigned by a reader as packets arrive is insufficient. Repeated delivery of an observation preserves its original sequence. Item IDs, unresolved-entry IDs and transfer IDs are separate. A transfer ID remains the same from dispatch through delivery.
+- A `snapshot` has `seq` and `facts`. Each supplied fact is authoritative at that inclusive watermark. A list is complete within its scope. Empty lists mean known empty, while an omitted or null field is unavailable. Previously known values survive an unavailable field with `stale` quality. Snapshot reconciliation emits no gestures.
+- An `event` has `seq`, `type` and the fields in the table below. After a snapshot, deltas must be contiguous. Older or repeated events do not replay. A gap preserves prior facts as stale and requires a snapshot covering the highest observed sequence. A `disconnect` packet has only `kind` and explicitly marks the stream stale. Silence alone changes nothing.
+- An identifier starts with an ASCII letter or digit, followed by letters, digits, periods, underscores, colons or hyphens, up to 128 characters. The format accepts the listed fields and activity vocabulary. The exporter supplies opaque sanitized IDs. Input validation cannot establish that an identifier is anonymous.
+
+| Snapshot fact | Accepted representation | Event |
+| --- | --- | --- |
+| `received`, `completed` | Complete cumulative distinct item IDs, or an authoritative `{"total": 48}` | `received` or `completed` with `item`. An item delta makes a total-only value stale until an authoritative total refreshes it. Its distinctness against the old total is unknown. |
+| `reviews` | All currently unresolved review entry IDs | `review.open` or `review.closed` with `review`. Open/close membership by entry identity. An authoritative complete snapshot can remove absent entries. |
+| `dispatched`, `delivered` | Complete cumulative IDs of transfers evidenced at **that** stage | `dispatched` or `delivered` with `transfer` and `item`. Completion and delivery never add a dispatch fact. |
+| `director`, `continuity` | Independent source booleans | `role` with `role` and boolean `active`. A registered or available role is insufficient evidence. |
+| `activity` | `{"phase": "working", "item": "paper-a"}` | `activity` with the same object as `value`. Use `item: null` for an uncorrelated observation or for confirmed idle. Other item events leave this fact alone. |
+
+Activity phases are `assigned`, `working`, `reviewing`, `waiting`, `waiting.input`, `waiting.approval`, `waiting.dependency`, `completed`, `failed`, `stopped`, `stopped.owner`, `canceled` and `idle`. Intake flags, destinations, approvals, private document text and commands are outside this export's vocabulary. An importer cannot infer review membership or an intake lamp from an activity label.
+
+## Browser and reducer API
+
+```js
+import {importObservations} from './observations.js';
+
+const view = importObservations(JSON.parse(fileText));
+```
+
+`importObservations` returns a settled copy after validating and reducing the supplied export. Render `received`, `completed` and `reviewCount` as nullable numbers. `reviews`, `dispatched` and `delivered` are nullable ID lists. `director` and `continuity` are nullable booleans. `activity` is a readable label and `activeItem` is nullable. The scope and latest applied cursor travel with the result. The `asOf` map gives the last authoritative sequence for each field, including stale values.
+
+`quality` carries `current`, `stale` or `unavailable` for each field, including `reviews` for the review count. Show unknown values as unavailable. Label preserved values last known. Illuminate a role only when its own value is true and current. `availability` summarizes whether any current or last-known facts are present. A current field is current **at the export position**. A mixed-coverage view still needs the field-specific labels.
+
+For incremental tests or a scoped producer, `createObservationState(scope)`, `applyObservation(previous, packet)` and `observationView(state)` expose the same logic. Only an accepted new incremental outgoing observation for the currently selected item can return a one-shot `state.cue`, and only with complete outbound observation history. The first evidenced dispatch or delivery for a transfer can do this once. Both histories count reported facts. A delivery-only producer that can establish zero separately reported dispatches can supply an empty dispatch-observation list. Unknown dispatch coverage stays unavailable. Snapshots, stale input, repeated events and settled imports are quiet. Character and room selection have no path into this reducer.
+
+Run `node --test observations.test.mjs` in this directory.

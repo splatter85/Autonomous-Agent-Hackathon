@@ -1,0 +1,174 @@
+{
+  "checkpoint": "C7",
+  "recorded_at_utc": "2026-11-27T22:35:43.337367+00:00",
+  "source_parent": "363744e52eefb39f809c0de6910829ea4ab6260a",
+  "scope": "Clean work-list host, physical demonstration, four rigs, two rooms and sanitized saved observations; no live runtime",
+  "requested_helper_model": "gpt-6.2-astra",
+  "requested_reasoning_effort": "xhigh",
+  "helpers": [
+    "astra_grips",
+    "astra_cast_rooms",
+    "astra_runtime_review"
+  ],
+  "verification": {
+    "focused_node_tests": 38,
+    "full_application_outcomes": 8,
+    "normal_and_reduced_interruption_checks": true,
+    "clean_desktop_browser_review": true,
+    "narrow_client_width": 375,
+    "narrow_scroll_width": 375,
+    "owner_visual_acceptance": false
+  },
+  "files": [
+    {
+      "path": "prototype/app.js",
+      "bytes": 32796,
+      "sha256": "aa84a056ca1ebdddcb4b9d819f62fd0a39e447161ccb070e47963e5f53d8ccf5"
+    },
+    {
+      "path": "prototype/cast-registration.json",
+      "bytes": 13675,
+      "sha256": "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26"
+    },
+    {
+      "path": "prototype/cast-rig.js",
+      "bytes": 12026,
+      "sha256": "cd2680dcced5830eb913ad9f05d834ecfd10c9255e7dac2ea78d5512c0efe8fa"
+    },
+    {
+      "path": "prototype/environment.js",
+      "bytes": 1021,
+      "sha256": "79837b9c973c7d6e8e98c81d821fb69449375de26c82c10d06c491ad45df1afd"
+    },
+    {
+      "path": "prototype/evidence/clean-observations-narrow-c7.jpg",
+      "bytes": 54765,
+      "sha256": "84ea5d2529eed0d375b3247b18955f994addbc92120935a8e2092c8bd1dc4c12"
+    },
+    {
+      "path": "prototype/evidence/clean-work-list-desktop-c7.jpg",
+      "bytes": 171436,
+      "sha256": "602cb0ec98098e8c420dc9a791f8b105489f1f520cd20147484ee91b2fbabfd5"
+    },
+    {
+      "path": "prototype/evidence/clean-work-list-narrow-c7.jpg",
+      "bytes": 58343,
+      "sha256": "5f039c4fb1bf81c1b9b1b207e9dc24183dc06e28f4098e7e837e9051997c8ba9"
+    },
+    {
+      "path": "prototype/evidence/pixel-dispatch-motion-v2.mp4",
+      "bytes": 1376937,
+      "sha256": "de6d67ac65f673f43062be2d1cbae2b28ca842a7053eecebe81a1bc401f8e7fb"
+    },
+    {
+      "path": "prototype/grips.js",
+      "bytes": 7611,
+      "sha256": "3082a1449ff9c8a081c2dd6a02042ad81ecfc1864028b6c11f115d66b4dac9a6"
+    },
+    {
+      "path": "prototype/index.html",
+      "bytes": 12566,
+      "sha256": "ac1bccd04dc9dd5d9b77f39ef7f1fbb61a15f6a70f5558d9f59486846b3ec7f0"
+    },
+    {
+      "path": "prototype/motion.js",
+      "bytes": 3433,
+      "sha256": "1736e317ed5a88640b7bcf111c19f0d9b4177886d0c7cd5ada832b87492fafb9"
+    },
+    {
+      "path": "prototype/motion.test.mjs",
+      "bytes": 3388,
+      "sha256": "b14c9733f6b47446fad6da7f09fed46eae71ef32cfdcf909b4410ef107edc674"
+    },
+    {
+      "path": "prototype/observations.js",
+      "bytes": 13965,
+      "sha256": "6fced9f055ecb13d8a0219621815b727ffbbe6c591cf46d7a19ed555b3b0eaf9"
+    },
+    {
+      "path": "prototype/observations.test.mjs",
+      "bytes": 13165,
+      "sha256": "ae7c72f475e7705c71eef5ee691ed65f65114366bc28a1ec833222be036ceeed"
+    },
+    {
+      "path": "prototype/personality.js",
+      "bytes": 2909,
+      "sha256": "adde1ab29133eee8e9357dfc923d41e2044f2c12496af6cf5644f9c3b6ca526a"
+    },
+    {
+      "path": "prototype/personality.test.mjs",
+      "bytes": 3045,
+      "sha256": "2ff2e8c1b162d92fab0c8b808ff9a979f310ade19a5d7072f27952144f35439c"
+    },
+    {
+      "path": "prototype/pixel-head.js",
+      "bytes": 7395,
+      "sha256": "488811e6c2b6fe14a28606147b538ca140d3b5871f2419556426aab431c15c65"
+    },
+    {
+      "path": "prototype/pixel-rig.js",
+      "bytes": 14144,
+      "sha256": "413402fedbf5183a56abe71c374fea0b1e2191907413b1218694c9e50641950d"
+    },
+    {
+      "path": "prototype/preview-state.js",
+      "bytes": 4048,
+      "sha256": "0103d45617980edbb9372db47a9d2c82f20272ad730a2fd11c6e16220534123a"
+    },
+    {
+      "path": "prototype/preview-state.test.mjs",
+      "bytes": 5219,
+      "sha256": "3692ce1d4cbe73ca9afe77e49916bf8117eb82997a2bba51d3228e9fd4f370a5"
+    },
+    {
+      "path": "prototype/qa/choreography-check.mjs",
+      "bytes": 9812,
+      "sha256": "a058d5347bed831a780d839ea958363688f1bffd9278a26203dab39d77232258"
+    },
+    {
+      "path": "prototype/qa/motion-contract.html",
+      "bytes": 2368,
+      "sha256": "199e5b7c3618cb50aff7bf6697817f8a4048f0431cc5771a54b6511383e27cc8"
+    },
+    {
+      "path": "prototype/qa/narrow.html",
+      "bytes": 388,
+      "sha256": "8018f7f15342189c10c1596c3b95cd2b13b97c7c5e4264dbb02d6d18a933f0a6"
+    },
+    {
+      "path": "prototype/qa/render-dispatch.mjs",
+      "bytes": 4110,
+      "sha256": "a74e9704ec06d2669e74442305c71fd3c158da2152dddfea38be2399df3f4527"
+    },
+    {
+      "path": "prototype/scene-calibration.json",
+      "bytes": 3434,
+      "sha256": "785dffc0a4520eae255acb4142a988982611f39726b0db800cd06db6610e1b47"
+    },
+    {
+      "path": "prototype/scene.js",
+      "bytes": 16565,
+      "sha256": "3cb37b6de0a5c90a4e4e2d1a287b54bfa7b7a174050d49f7786237ef5498abc2"
+    },
+    {
+      "path": "prototype/styles.css",
+      "bytes": 13694,
+      "sha256": "76daaad5aaca35d7c56ef148d7471d3112f1b1d2ae4605e2debdda2ba32d3551"
+    },
+    {
+      "path": "prototype/work-list.js",
+      "bytes": 4877,
+      "sha256": "8ba223fffd15f474ddfcdaa8dfab2100b558512d05fb1c17784b20aa3d6213f6"
+    },
+    {
+      "path": "prototype/work-list.test.mjs",
+      "bytes": 5520,
+      "sha256": "f5748eaf6894ccb2f0c8d91f407f4a6b098042cf68febac399e0738046cc6eeb"
+    },
+    {
+      "path": "prototype/package.json",
+      "bytes": 209,
+      "sha256": "3765c8689abcd6313b63ab3552b5e1c5b73e7459e4dc5f01fae764cf0f683ea7"
+    }
+  ]
+}

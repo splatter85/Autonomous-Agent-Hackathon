@@ -1,0 +1,177 @@
+{
+  "camera": {
+    "reference": "../assets/recovered-20261127/bright-room-intake-role-panels.jpeg",
+    "sha256": "b907612aa28c3250a91790ffc324681e897fb3bce7ea6a79fe16d2dd60af7495",
+    "width": 1536,
+    "height": 865,
+    "origin": "top-left",
+    "units": "reference pixels"
+  },
+  "anchors": {
+    "viewBox": [
+      0,
+      0,
+      1536,
+      865
+    ],
+    "deskRear": {
+      "x": 768,
+      "y": 529
+    },
+    "lamp": {
+      "x": 390,
+      "y": 496
+    },
+    "intake": {
+      "x": 364,
+      "y": 577
+    },
+    "reading": {
+      "x": 645,
+      "y": 475
+    },
+    "writing": {
+      "x": 716,
+      "y": 630
+    },
+    "review": {
+      "x": 1033,
+      "y": 655
+    },
+    "localResult": {
+      "x": 810,
+      "y": 650
+    },
+    "capsuleDock": {
+      "x": 894,
+      "y": 606
+    },
+    "capsulePacking": {
+      "x": 818,
+      "y": 550
+    },
+    "capRest": {
+      "x": 796,
+      "y": 603
+    },
+    "outlet": {
+      "x": 1134,
+      "y": 480
+    },
+    "restingPen": {
+      "x": 816,
+      "y": 634,
+      "rotation": 131
+    },
+    "director": {
+      "x": 457,
+      "y": 64
+    },
+    "continuity": {
+      "x": 1078,
+      "y": 64
+    },
+    "intakeRoute": [
+      [
+        100,
+        -55
+      ],
+      [
+        100,
+        142
+      ],
+      [
+        107,
+        216
+      ],
+      [
+        130,
+        267
+      ],
+      [
+        171,
+        308
+      ],
+      [
+        224,
+        342
+      ],
+      [
+        262,
+        380
+      ],
+      [
+        276,
+        424
+      ]
+    ],
+    "outboundRoute": [
+      [
+        1134,
+        480
+      ],
+      [
+        1160,
+        459
+      ],
+      [
+        1175,
+        427
+      ],
+      [
+        1202,
+        386
+      ],
+      [
+        1250,
+        353
+      ],
+      [
+        1312,
+        322
+      ],
+      [
+        1371,
+        286
+      ],
+      [
+        1407,
+        241
+      ],
+      [
+        1427,
+        192
+      ],
+      [
+        1434,
+        141
+      ],
+      [
+        1434,
+        -55
+      ]
+    ]
+  },
+  "depth": [
+    "room",
+    "chair",
+    "robot-body including any behind-desk arm",
+    "clipped original desk",
+    "desk-supported props and fixed cradles",
+    "foreground arms with wrist-mounted carried props between palm and near digits",
+    "released airborne props",
+    "original tube glazing, near brass couplings, terminal collar and tray lips",
+    "indicators"
+  ],
+  "notes": [
+    "Point estimates come from the bright plate.",
+    "The printer\u2019s optical center and visible output tray have independent anchors.",
+    "The review tray and local result rest have different physical centers.",
+    "Maximum eight visible sheets; exact count remains source-owned.",
+    "A paper pose uses the page center. A pen pose uses its nib tip. A capsule pose uses its center with its unrotated long axis horizontal.",
+    "Route samples are presentation geometry, not timestamps or source events.",
+    "Chair is rendered by the robot rig into the separate chair layer; room contains no chair.",
+    "The dark study uses separately registered art in continuation-20261127/cast-and-room/study-registered.png; the workstation foreground remains shared.",
+    "During insertion the carrier center is (818,550), with the opening 30 px to viewer-left and the supporting right grip 14 px to viewer-right. The closed body rotates about its center while retaining that grip offset."
+  ]
+}

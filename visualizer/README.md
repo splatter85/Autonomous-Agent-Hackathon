@@ -1,0 +1,65 @@
+# Agent Visualizer — The Operator’s Workshop
+
+The Operator’s Workshop is a standalone static visualizer. Continue development in the `visualizer/` folder of `Autonomous-Agent-Hackathon`. Autonomous Profit Lab (APL) retains the historical design, recovered art, implementation checkpoints and review evidence. The component runs from a static file server and makes no changes to the running Hermes or ETHOS systems.
+
+Choose one of four robots and two rooms, then select **Preview a work cycle**. The Work list shows each assignment, a green check for completion and an amber triangle for an unresolved review. Expand a row to see its history. The closed **Animation lab** holds the testing controls and can inspect a sanitized observation export. The preview has no live runtime connection. See the [prototype guide](prototype/README.md) for launch and use, and the [evidence](prototype/evidence/) for captured behavior.
+
+Rick approved the [implementation game plan](IMPLEMENTATION_PLAN.md). Three native Astra xhigh helpers worked on the November 27 APL continuation. Its branch, `work/agent-visualizer-motion-20261127`, started from merged APL main `ff7db7d67c25ff83ce9d997a640260e4e1bf2ea9`. The preserved art baseline is recovery commit `3ee4aa375084efa877ef305ff91bf30b61235f2d`. The [checkpoint ledger](CHECKPOINTS.md) records progress, exact sources and open work.
+
+## Design packet baseline
+
+**Original design and builder handoff · November 27, 2026.** Four selected robots, two selectable rooms, one shared workstation, and a visible review pile. The original packet prepared the visualizer through prose specifications, image references, concept art and staged prompts. At that original handoff, no application or rig had been built. The newer prototype work above supersedes that status for the stated local proof; actual runtime integration remains open.
+
+The recovery branch contains 32 raster files. Seven belong to the original design packet. Twelve are byte-exact user uploads, and thirteen are new generations: two frontal expression sheets, four selected neutral yaw candidates, four downward-looking candidates and three superseded yaw attempts. See the [asset manifest](assets/ASSET_MANIFEST_20261127.json) for paths and hashes.
+
+## The experience
+
+A friendly, high-quality CG robot sits at a desk. Work travels through the **left pneumatic tube** into a printer-like **INTAKE** terminal. Its ordinary cycle lights green and presents a sheet on the tray; the robot picks up that paper, reads and works with a pen. Source-flagged intake with an established review route lights red and goes directly from the tray to the review pile. The paper follows the source’s actual disposition: **send through the right tube**, **place on the review pile**, or **rest in the finished holding area while its destination is unknown**. Paper edges visibly accumulate on the review pile. A readable pending count stays exact even when the pile reaches its visual height limit.
+
+The review pile persists while the worker does another job, relaxes or sleeps during confirmed idle. A safe result can be sent while a separate review note from the same job remains on the pile. This preserves Rick’s earlier direction about doing the safe requested work and retaining the note about the suspect portion.
+
+Click the current robot’s circular headshot to expand the other headshots and choose a different robot. Use a separate thumbnail picker to change the room. These change appearance while preserving the task, review backlog and any paper or capsule already moving. All four robots sit at the same physical workstation in both rooms.
+
+![Two-room CG direction with a visible review pile](concepts/review-pile-two-rooms-v1.png)
+
+*New concept frame: Pixel in the warm study and bright studio. This establishes mood and review-pile staging; it is a flattened illustration, not a geometrically registered scene or animation asset.*
+
+## Read or hand off
+
+**Current requirements:** [WORKFLOW_AND_RENDERING.md](WORKFLOW_AND_RENDERING.md) governs intake, layers, counters and role signs. [FACIAL_EXPRESSIONS.md](FACIAL_EXPRESSIONS.md) governs Pixel/Nexus front expressions, neutral left/right head views, and downward working and thinking-hard poses. Use [ASSET_REGISTER.md](ASSET_REGISTER.md) and [RECOVERY_STATUS_20261127.md](RECOVERY_STATUS_20261127.md) to distinguish available files from reported candidates and unmade production assets.
+
+| File | Purpose |
+| --- | --- |
+| [WORKFLOW_AND_RENDERING.md](WORKFLOW_AND_RENDERING.md) | Current printer intake, separate layers, counters and role signs |
+| [FACIAL_EXPRESSIONS.md](FACIAL_EXPRESSIONS.md) | Front expressions, neutral turns, downward poses and historical recovery clues |
+| [DESIGN_DECISIONS.md](DESIGN_DECISIONS.md) | User decisions, proposed defaults, behavior coverage and scope |
+| [CONTEST_TIMING.md](CONTEST_TIMING.md) | Recorded contest timing and established limits of this packet |
+| [RECOVERY_STATUS_20261127.md](RECOVERY_STATUS_20261127.md) | Verified saved images, unrecovered candidates and next asset work |
+| [Work session](WORK_SESSION_20261127.md) | Preservation history and continuation instructions |
+| [asset manifest](assets/ASSET_MANIFEST_20261127.json) | Inventory and hashes of the art |
+| [recovered upload manifest](assets/recovered-20261127/recovered-assets-manifest-20261127.json) | Original upload filenames and transparency |
+| [generation records](assets/generated-20261127/GENERATION_RECORDS_20261127.json) | Generation requests, outputs and review observations |
+| [SCENE_AND_ASSETS.md](SCENE_AND_ASSETS.md) | Shared geometry, seating, prop ownership, layers and selectors |
+| [MOTION_AND_STATES.md](MOTION_AND_STATES.md) | Honest state mapping, review-pile behavior, choreography and idle variation |
+| [ART_PROMPTS.md](ART_PROMPTS.md) | Production art requests, reference inputs and visual checks |
+| [ASSET_REGISTER.md](ASSET_REGISTER.md) | Exact supplied images, generated concepts, provenance and missing assets |
+| [BUILD_PROMPTS.md](BUILD_PROMPTS.md) | Common brief, four staged implementation prompts and independent review |
+| [REVIEW_AND_HANDOFF.md](REVIEW_AND_HANDOFF.md) | What was checked, what remains untested, and concrete acceptance cases |
+
+For a fresh builder, provide **this whole folder**, the target contest submission checkout, and the common brief plus Prompt 1 from BUILD_PROMPTS.md. Read WORKFLOW_AND_RENDERING.md and FACIAL_EXPRESSIONS.md first; retain the AV1–AV4 stage sequence. Each later stage builds on the prior handoff. The short launcher at the end of that file is ready to paste. No access to this conversation is needed to understand the design.
+
+## Implementation direction
+
+Use a fixed camera and one shared physical set. Separate the room, the entire chair behind the robot, seated body, humanoid head, independently ordered arms, workstation and props. Atlas uses its low sphere and a moving optic within the fixed aperture instead of a detached head. Keep fixed tube/tray occlusion where needed. Display Received at top left, Completed at top right, Needs review above the pile, and the two independently observed role signs. Start by proving one source-to-screen interaction and the review pile with **Pixel in the warm study**, the proposed default. Then fit the smallest reach and largest limb envelope, complete all eight appearances, and add the shared work cycle and idle repertoire.
+
+The art target is convincing CG. Prerendered rigged CG can supply that appearance without a fully interactive 3D world. A layered fixed-view scene is a practical delivery approach; a genuinely rigged 3D scene is an option if usable models and tools exist. Still poses with honest text are a valuable interim fallback. They do not satisfy the full grab/read/write/review/send and idle animation request. A reference PNG gives the builder neither a rig nor reliable hand geometry.
+
+Use actual runtime observations for activity and queue data. The visualizer does not decide whether work is sketchy, invent completion, change role contracts, or control the agent. Missing activity stays visibly unavailable; a disconnected review feed does not make the pile empty. Decoration and randomized idle motions require no model calls.
+
+## Contest preparation boundary
+
+The [official November 26 brief](https://www.agentwarehack.com/brief/) explicitly permits planning documents and prompt sketches before kickoff and requires project code to be written in the 72-hour build window. The stated window is **November 27, noon CST through November 30, noon CST**. Source checked November 27, 2026. The original packet was design and prompt work. The browser implementation followed in APL. The [code provenance audit](CODE_PROVENANCE_20261127.md) identifies the APL revision and files examined, their first recorded Git introductions, and the separately observed checkout and staging timestamps. Those dates establish when the specified copies were recorded. They do not establish the first keystroke or the history of untracked drafts.
+
+The examined brief does not explicitly classify advance graphics. This packet makes no organizer-clearance claim for prepared art. The asset register separates user-supplied references, generated concept images and unmade production assets; a code license does not establish redistribution rights for every reference. Select the submission’s actual shipped assets on their own provenance and applicable contest rules.
+
+The historical APL sources document the earlier contest setup, GUI concept and requirements. Access to that archive may require repository permissions. [Setup decisions](https://github.com/splatter85/Autonomous-Profit-Lab/blob/ff7db7d67c25ff83ce9d997a640260e4e1bf2ea9/docs/contests/AGENTWARE-2026/ETHOS_CONTEST/SETUP_DECISIONS.md) · [GUI concept](https://github.com/splatter85/Autonomous-Profit-Lab/blob/ff7db7d67c25ff83ce9d997a640260e4e1bf2ea9/docs/contests/AGENTWARE-2026/gui/EXPERIENCE.md) · [Contest requirements](https://github.com/splatter85/Autonomous-Profit-Lab/blob/ff7db7d67c25ff83ce9d997a640260e4e1bf2ea9/docs/contests/AGENTWARE-2026/CONTEST_RULES_AND_REQUIREMENTS.md).

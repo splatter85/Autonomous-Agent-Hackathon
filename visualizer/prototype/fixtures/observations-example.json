@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "scope": {"source": "authored-example", "run": "sample-run", "worker": "sample-worker", "queue": "sample-review"},
+  "packets": [
+    {"kind": "snapshot", "seq": 14, "facts": {
+      "received": ["paper-a"], "completed": [], "reviews": ["existing-note"],
+      "dispatched": [], "delivered": [], "director": true, "continuity": false,
+      "activity": {"phase": "working", "item": "paper-a"}
+    }},
+    {"kind": "event", "seq": 15, "type": "review.open", "review": "paper-a-note-1"},
+    {"kind": "event", "seq": 16, "type": "completed", "item": "paper-a"},
+    {"kind": "event", "seq": 17, "type": "dispatched", "item": "paper-a", "transfer": "output-a"},
+    {"kind": "event", "seq": 18, "type": "delivered", "item": "paper-a", "transfer": "output-a"},
+    {"kind": "event", "seq": 19, "type": "role", "role": "continuity", "active": true},
+    {"kind": "event", "seq": 20, "type": "activity", "value": {"phase": "idle", "item": null}}
+  ]
+}

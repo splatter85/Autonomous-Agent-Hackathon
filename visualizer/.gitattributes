@@ -1,0 +1,3 @@
+# Preserve the imported component bytes in Windows checkouts.
+# The parent repository keeps its own existing line-ending behavior.
+* -text
