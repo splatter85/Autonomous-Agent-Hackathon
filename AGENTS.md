@@ -83,3 +83,25 @@ Keep the readable AGENTS/selected onboarding route if optional orientation is un
 
 Requests to implement features or finish campaigns, stages, slices or implementation work include integration and merging into the established target unless explicitly scoped to exploration, research, testing, prototypes or another narrower deliverable. Implementation is finished when scoped changes pass required checks, are integrated into that target, and the target state is verified. Local edits, a commit, passing tests, worker handback or an open PR are intermediate; unmerged implementation remains unfinished. The coordinator owns final integration. Resolve the target from repository and campaign rules (a stage target may be a campaign branch, not main); ask only about material ambiguity. Preserve required reviews, branch protections, dependency ordering, concurrent work and explicit narrower instructions. Use the appropriate fast-forward, squash or merge strategy. If blocked, state the exact remaining step rather than claim completion. Merge does not authorize deployment, installation, restart or release, bypass permissions, or widen the task. Follow applicable global and repository instructions; surface conflicts rather than silently overriding them.
 <!-- eutonos:completion:end -->
+
+The owner approved the full Docs, delegation, dashboard, NAV and RAM setup together after reviewing the read-only plan. The native setup slice records the verification and permission state.
+
+<!-- EUTONOS setup: begin -->
+## EUTONOS setup status
+
+Docs configuration is readable through `eutonos.read.json`. Native owners remain authoritative. Verify the installation before claiming readiness; interrupted apply may be incomplete. Setup preferences do not dispatch work or schedule reminders.
+
+- Docs: ready
+- NAV: ready
+- RAM: ready
+
+3 of 3 selected modules ready. Next module: none.
+
+- [architecture](docs/ARCHITECTURE.md)
+- [current task](WORK.md)
+- [purpose](README.md)
+
+```tokenslang-setup
+{"docs":"ready","manifest":"eutonos.adoption.json","nav":"ready","next_module":null,"preferences":{"continuation":"paused","last_offer_at":null,"next_eligible_at":null,"reminders":"off","reoffer_used":false},"profile":"eutonos.tokenslang.setup.v1","ram":"ready","selected_modules":["docs","nav","ram"]}
+```
+<!-- EUTONOS setup: end -->
