@@ -89,3 +89,32 @@ test('a future named completion stays out of the work list until a snapshot reac
   assert.equal(rows.find(row=>row.id==='review:later').completed,false);
   assert.equal(rows.find(row=>row.id==='summary:observed').completed,false);
 });
+
+test('expanded work shows separate named transfer stages without changing completion, review or identity', () => {
+  const start = snapshot({received:['job'], completed:['job'], reviews:['job'], dispatched:[], delivered:[]});
+  const dispatch = {kind:'event',seq:6,type:'dispatched',item:'job',transfer:'output-a'};
+  const delivery = {kind:'event',seq:7,type:'delivered',item:'job',transfer:'output-a'};
+  const arrived = {kind:'event',seq:8,type:'delivered',item:'other',transfer:'receipt-only'};
+  const rows = observed(start, dispatch, delivery, arrived, dispatch);
+  const job = rows.find(row => row.id === 'work:job');
+  assert.deepEqual(job.details, ['Received','Completed','Dispatched · output-a','Delivered · output-a']);
+  assert.deepEqual([job.completed,job.review], [true,false]);
+  const other = rows.find(row => row.id === 'work:other');
+  assert.deepEqual([other.completed,other.status,other.details], [false,'Transfer observed',['Delivered · receipt-only']]);
+  assert.equal(rows.find(row => row.id === 'review:job').review, true);
+
+  const stale = observed(start, dispatch, delivery, arrived, {kind:'disconnect'});
+  assert.deepEqual(stale.find(row => row.id === 'work:other').details, ['Delivered · receipt-only (last known)']);
+  assert.equal(stale.find(row => row.id === 'work:other').status, 'Transfer observed (last known)');
+});
+
+test('snapshot-only transfer IDs cannot acquire a work row through matching text or another run', () => {
+  const cut = snapshot({received:['match'],completed:[],reviews:[],dispatched:['match'],delivered:['match']});
+  assert.deepEqual(observed(cut)[0].details, ['Received']);
+  const binding = {kind:'event',seq:4,type:'delivered',item:'other',transfer:'match'};
+  const linked = observed(cut, binding);
+  assert.deepEqual(linked.find(row => row.id === 'work:match').details, ['Received']);
+  assert.deepEqual(linked.find(row => row.id === 'work:other').details, ['Delivered · match','Dispatched · match']);
+  const independent = importObservations({version:1,scope:{...scope,run:'run-2'},packets:[cut]});
+  assert.deepEqual(projectObservedWork(independent).map(row => row.id), ['work:match']);
+});

@@ -296,6 +296,33 @@ function itemEvidence(state) {
   return evidence;
 }
 
+// A cumulative snapshot names transfer stages, but only an accepted event
+// identifies their work item. Recorded future events also serve validation and
+// must not leak an item binding before the accepted cursor reaches them.
+function transferEvidence(state) {
+  if (state.cursor === null) return [];
+  const bindings = new Map();
+  for (const [seq, event] of state.recorded) {
+    if (!event.transfer || seq > state.cursor) continue;
+    if (!bindings.has(event.transfer)) bindings.set(event.transfer, {item: event.item});
+    const binding = bindings.get(event.transfer);
+    binding[event.type] = Math.max(binding[event.type] ?? -1, seq);
+  }
+
+  const entries = [];
+  for (const stage of ['dispatched', 'delivered']) {
+    for (const [transfer, firstSeen] of state.observed[stage]) {
+      const binding = bindings.get(transfer);
+      if (!binding || firstSeen > state.cursor) continue;
+      const latestEvent = binding[stage] ?? -1;
+      const current = state.synchronized &&
+        (state.quality[stage] === 'current' || latestEvent >= state.snapshotCursor);
+      entries.push({item: binding.item, transfer, stage, firstSeen, quality: current ? 'current' : 'stale'});
+    }
+  }
+  return entries.sort((a, b) => a.firstSeen - b.firstSeen);
+}
+
 /** Settled presentation. A view read can never emit a transition. */
 export function observationView(state) {
   const {facts, quality, scope} = state;
@@ -306,7 +333,7 @@ export function observationView(state) {
     quality: {...quality}, asOf: {...state.asOf}, received: total(facts.received), completed: total(facts.completed),
     receivedItems:facts.received instanceof Set?[...facts.received]:null,
     completedItems:facts.completed instanceof Set?[...facts.completed]:null,
-    itemEvidence:itemEvidence(state),
+    itemEvidence:itemEvidence(state), transferEvidence:transferEvidence(state),
     reviewCount: facts.reviews?.size ?? null, reviews: members('reviews'),
     dispatched: members('dispatched'), delivered: members('delivered'),
     director: facts.director, continuity: facts.continuity, activity: facts.activity ? labels[facts.activity.phase] : null,

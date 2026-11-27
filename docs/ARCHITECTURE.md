@@ -11,3 +11,7 @@ Four persistent Hermes sessions do the work. Intake reviews each outside message
 The expanded workflow is designed to take independent Mailpit messages and desk-drop tickets through one oldest-first Inbox. A model-free input program preserves each submission and its files. Intake reviews submissions in order and writes a separate order for each. The Worker matches approved orders by purchase order and shipment IDs, applies the effective revision, and writes a receiving report. Any required email response stays in the original Mailpit thread.
 
 The integrated check observes the report and sandbox reply at their actual destinations, including an exact duplicate and a cross-route revision. [Current work](../WORK.md) records which checks are still pending.
+
+## Agent Visualizer
+
+The independent `visualizer/` component is a static browser application. Its renderer shares fixed workstation geometry across four robots and two rooms. A demonstration reducer owns authored sample outcomes; a separate observation reducer accepts sanitized source facts, with explicit scope, sequence, freshness and unknown values. Work-list projection preserves separate receipt, completion, review and transfer identities. The component does not invoke or control ETHOS roles. An actual producer binding and end-to-end runtime qualification remain open in the [visualizer campaign](campaigns/AGENT-VISUALIZER/README.md).

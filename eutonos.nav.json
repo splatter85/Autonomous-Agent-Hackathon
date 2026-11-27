@@ -4,7 +4,14 @@
     "README.md"
   ],
   "excluded_roots": [
-    "node_modules"
+    "node_modules",
+    "visualizer/assets",
+    "visualizer/concepts",
+    "visualizer/references",
+    "visualizer/prototype/evidence",
+    "visualizer/prototype/work-notes",
+    "visualizer/provenance",
+    "visualizer/TRANSFER_MANIFEST_20261127.json"
   ],
   "map_root": "NAV",
   "namespace": "autonomous-agent-hackathon.native",
@@ -12,6 +19,8 @@
   "repository_id": "autonomous-agent-hackathon.repo",
   "scope_id": "autonomous-agent-hackathon.local",
   "source_roots": [
-    "setup"
+    "setup",
+    "visualizer",
+    "docs/campaigns/AGENT-VISUALIZER"
   ]
 }

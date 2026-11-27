@@ -24,3 +24,9 @@ After a context reset, read the selected stage and next action on the [native bo
 ```tokenslang-ram-links
 {"links":[{"memories":["RAM/record-700db23d9738649c8bdf42e88990589f0ffe88d0d7d2540c66567c28a07b5212.json"],"work_id":"agentware-contest-build"}],"profile":"eutonos.tokenslang.ram-links.v2"}
 ```
+
+## Concurrent Agent Visualizer work
+
+Rick assigned the [Agent Visualizer campaign](docs/campaigns/AGENT-VISUALIZER/README.md), native ID `agent-visualizer`, on November 27. Continue from [C9](visualizer/CHECKPOINTS.md) and its [integration receipt](visualizer/prototype/work-notes/integration-closeout-c9.md). The clean interface and original artwork are preserved; native verification, provenance audit, imported transfer-history repair and paper-curl refinement are complete for the standalone slice (AV5-AV9). The native board owns AV10 repository/NAV/RAM delivery status. Rick and the coordinator confirmed that the ETHOS runtime has not been built, so AV11 actual-agent qualification is blocked and AV12 repair/regression/owner acceptance remains planned. This parallel scope does not replace or dispatch the receiving-desk build above.
+
+To resume the visualizer from this checkout, run `python -X utf8 tools/eutonos_project.py workflow expert precheck agent-visualizer` and open the stage and evidence named in the result.

@@ -9,5 +9,8 @@
 /NAV/** text eol=lf
 /RAM/** text eol=lf
 
-# The existing NAV baseline was verified against the CRLF README checkout.
-/README.md text eol=crlf
+# Preserve the selected visualizer campaign source across Windows checkouts.
+/docs/campaigns/AGENT-VISUALIZER/** text eol=lf
+
+# Canonical bytes let native NAV and committed-source reads share one digest.
+/README.md text eol=lf

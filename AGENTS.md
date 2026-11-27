@@ -105,3 +105,13 @@ Docs configuration is readable through `eutonos.read.json`. Native owners remain
 {"docs":"ready","manifest":"eutonos.adoption.json","nav":"ready","next_module":null,"preferences":{"continuation":"paused","last_offer_at":null,"next_eligible_at":null,"reminders":"off","reoffer_used":false},"profile":"eutonos.tokenslang.setup.v1","ram":"ready","selected_modules":["docs","nav","ram"]}
 ```
 <!-- EUTONOS setup: end -->
+
+## ChatGPT through Remote Desktop Commander
+
+Use the authorized device's native checkout and verify its Git branch, HEAD and dirty state. Keep one integration owner and use an isolated worktree when the contest Builder has concurrent work. The visualizer's campaign is [Agent Visualizer](docs/campaigns/AGENT-VISUALIZER/README.md); its continuation ledger is [CHECKPOINTS](visualizer/CHECKPOINTS.md). Read them before changing the component.
+
+On Splatter the existing development runtime was verified at `C:\Users\splat\.eutonos\runtime\Scripts\python.exe`. When the wrapper cannot find its launcher, set `EUTONOS_PYTHON` to that verified interpreter **in the current shell**, then run `python -X utf8 tools/eutonos_project.py workflow guide task` and the selected work precheck. Recheck the path on another machine. Missing launchers do not require a new install, hook, service or model session.
+
+Use the native managed board/NAV/RAM commands. The wrapper supplies this checkout's root. Enroll an external host and actor for the actual worktree as documented; never borrow another session's identity. If ChatGPT exposes no native thread ID, the supported closeout option `--client "ChatGPT Desktop Commander"` supplies a per-closeout identity; do not invent a Codex/Hermes ID. Read back the native filing and exact RAM result and verify Git delivery separately.
+
+Preserve the running Hermes environment, ETHOS role contracts, existing setup prompts and unrelated work. The visualizer observes only an explicitly identified, authorized source; demonstration and imported/exported cuts must not be relabeled live. Capture provenance and original timestamps without changing them.
