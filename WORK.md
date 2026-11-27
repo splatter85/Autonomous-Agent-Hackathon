@@ -1,0 +1,19 @@
+# Current work
+
+The next step is to start the first contest build in a fresh, ordinary Hermes Builder session. Use the [v14 build order](setup/BUILD_ORDER_MINIMAL_V14.md) and give the Builder Prompt 1 unchanged. Wait for its handoff and record the observed checks before giving it Prompt 2. The remaining stages follow in order: 3, 3B, 4 and 5.
+
+The last verified public recipe commit is `254ce3763a576bab03ec135d918f0e7016ad2e5f`. It contains the six prompts and rule books. The pinned recipe covers sandbox email. The contest build is pending, and runtime verification and judge packaging are still open.
+
+## Receiving desk scope
+
+The contest workflow needs two input routes: supplier email through local Mailpit and a synthetic desk-drop ticket. Both feed the same oldest-first Inbox. Intake makes a separate work order for each item. The Worker uses the purchase order and shipment IDs to recognize when approved orders refer to the same shipment.
+
+Two overlapping cases are prepared and await execution: an exact duplicate and a cross-route revision. Check the report against the effective shipment data and confirm that overlapping inputs do not duplicate receiving work or sandbox replies. This expanded scope remains open work beyond the pinned email recipe.
+
+## Verify and resume
+
+Use `git status --short --branch`, `git rev-parse HEAD` and `git diff --check` to check the checkout. Verify stage outcomes against the actual destination and the checks in the matching prompt. Record the source revision, observed results, unresolved work and next action on the contest repository's native board. See [Architecture](docs/ARCHITECTURE.md) for the roles and input flow.
+
+```tokenslang-work
+{"goal":"Build and verify the Agentware receiving desk using the approved Hermes recipe.","optional":[],"profile":"eutonos.tokenslang.work.v1","required":[{"path":"README.md"},{"path":"setup/BUILD_ORDER_MINIMAL_V14.md"}],"status":"selected","work_id":"agentware-contest-build"}
+```
