@@ -309,24 +309,79 @@
           "events": [],
           "profile": "eutonos.work-attribution.v1"
         },
+        "checkpoint": {
+          "checks": [
+            "Oriented the established contest repository at public recipe 254ce3763a576bab03ec135d918f0e7016ad2e5f and verified local setup commit 1bd46c514dbd33c8cc9e29e3b4bdf1ef959869e2.",
+            "Verified exact-root project registration and host admission. A fresh device-registry read returned the one enabled native-root entry for the contest checkout.",
+            "Guided add completed with changed=false. Setup verify returned verified with Docs owners populated and NAV and RAM verified. The committed acceptance manifest reports locally-verified.",
+            "The exact-root dashboard projection reported zero diagnostics. Native stage-order check returned six rows in order with no errors or warnings. Git diff --check and native repository checks passed.",
+            "NAV closed 16 sweeps with 10 accepted packets, five verified records and a current no-op maintenance result. Four committed searches found the expected source bindings.",
+            "Fresh exact RAM GET verified closeout-996716057f0df7848db7 revision 1 and the current work owner has one RAM link.",
+            "The final Setup status records that the owner authorized all three modules and that Docs, NAV, and RAM are ready. First Hermes build and live compaction remain unrun."
+          ],
+          "date": "2026-11-27",
+          "result": "Docs, NAV, and RAM are ready locally. The dev-linked runtime works and has no active release installation or installer consent, so the required project permission rows remain unapplied. Claude Desktop Auto mode and Codex trust remain optional owner actions.",
+          "what": "Verified Docs, native boards, NAV, and RAM for the contest repository and finalized local adoption.",
+          "why": "The owner authorized all three EUTONOS modules for the contest repository and its native work board."
+        },
         "completion_checks": [
           {
-            "evidence": [],
+            "evidence": [
+              {
+                "path": "WORK.md"
+              },
+              {
+                "path": "docs/ARCHITECTURE.md"
+              }
+            ],
             "id": "add.orient",
             "related_work_ids": [],
-            "remaining_action": "Record the orientation in the slice.",
             "required": true,
-            "state": "pending",
-            "title": "Exact root, branch, HEAD and dirty state recorded; repository classified; owners listed."
+            "state": "verified",
+            "title": "Exact root, branch, HEAD and dirty state recorded; repository classified; owners listed.",
+            "verification": {
+              "actor": {
+                "context": {
+                  "app": null,
+                  "model": null,
+                  "session": null
+                },
+                "event_id": "7f62c5b5-954a-400c-8026-5fe145f3190e",
+                "human": null,
+                "recorded_at": "2026-11-27T22:44:00.033582+00:00"
+              },
+              "definition_sha256": "e11b6e8a5bd679f70128fa0576dfe8a57ce1c37b27e2118e9f44ffd6c3865fac"
+            },
+            "verification_history": []
           },
           {
-            "evidence": [],
+            "evidence": [
+              {
+                "path": "eutonos.adoption.json"
+              },
+              {
+                "path": "eutonos.read.json"
+              }
+            ],
             "id": "add.registered",
             "related_work_ids": [],
-            "remaining_action": "Read back the projects.json entry and the host's admission.",
             "required": true,
-            "state": "pending",
-            "title": "add-project registered the root and created or adopted its one host."
+            "state": "verified",
+            "title": "add-project registered the root and created or adopted its one host.",
+            "verification": {
+              "actor": {
+                "context": {
+                  "app": null,
+                  "model": null,
+                  "session": null
+                },
+                "event_id": "7f62c5b5-954a-400c-8026-5fe145f3190e",
+                "human": null,
+                "recorded_at": "2026-11-27T22:44:00.033582+00:00"
+              },
+              "definition_sha256": "528802bdabb0cb95c55b9bcb76c2cc1a59ccd841fab24b0b8f920ff0708f1c95"
+            },
+            "verification_history": []
           },
           {
             "evidence": [
@@ -351,52 +406,99 @@
                 "recorded_at": "2026-11-27T22:35:40.742491+00:00"
               },
               "definition_sha256": "5ffb457ebb53ad79ba45f578ba3ca23d54c7d8b8de6267ba7c0daf9a120d9527"
-            }
+            },
+            "verification_history": []
           },
           {
-            "evidence": [],
+            "evidence": [
+              {
+                "path": "eutonos.adoption.json"
+              },
+              {
+                "path": "eutonos.acceptance.json"
+              }
+            ],
             "id": "add.adoption-applied",
             "related_work_ids": [],
-            "remaining_action": "Read back eutonos.adoption.json and verify-profile.",
             "required": true,
-            "state": "pending",
-            "title": "Adoption profile planned read-only, applied, and recorded in eutonos.adoption.json."
+            "state": "verified",
+            "title": "Adoption profile planned read-only, applied, and recorded in eutonos.adoption.json.",
+            "verification": {
+              "actor": {
+                "context": {
+                  "app": null,
+                  "model": null,
+                  "session": null
+                },
+                "event_id": "7f62c5b5-954a-400c-8026-5fe145f3190e",
+                "human": null,
+                "recorded_at": "2026-11-27T22:44:00.033582+00:00"
+              },
+              "definition_sha256": "2ba33fcad3c31ef61379e19eb9ea80ec55f3849fe2c08f55d6c3cc6d34ed2362"
+            },
+            "verification_history": []
           },
           {
             "evidence": [],
             "id": "add.project-entries",
             "related_work_ids": [],
-            "remaining_action": "Read back the project's recorded Effects against the files.",
+            "remaining_action": "Owner-managed installer consent if ever needed",
             "required": true,
-            "state": "pending",
-            "title": "Project permission entries and exclude lines applied; Effects recorded on the project."
+            "state": "blocked",
+            "title": "Project permission entries and exclude lines applied; Effects recorded on the project.",
+            "verification_history": []
           },
           {
             "evidence": [],
             "id": "add.person-desktop-auto",
             "related_work_ids": [],
-            "remaining_action": "Ask the person; confirm from the newest session record.",
+            "remaining_action": "Optional owner action deferred.",
             "required": false,
             "state": "pending",
-            "title": "Desktop Auto mode chosen for this folder (person step)."
+            "title": "Desktop Auto mode chosen for this folder (person step).",
+            "verification_history": []
           },
           {
             "evidence": [],
             "id": "add.person-codex-trust",
             "related_work_ids": [],
-            "remaining_action": "Ask the person; confirm with the Codex trust readback.",
+            "remaining_action": "Optional owner action deferred.",
             "required": false,
             "state": "pending",
-            "title": "Codex trust given for this root (person step)."
+            "title": "Codex trust given for this root (person step).",
+            "verification_history": []
           },
           {
-            "evidence": [],
+            "evidence": [
+              {
+                "path": "WORK.md"
+              },
+              {
+                "path": "docs/ARCHITECTURE.md"
+              },
+              {
+                "path": "eutonos.read.json"
+              }
+            ],
             "id": "add.docs",
             "related_work_ids": [],
-            "remaining_action": "Run the Docs discovery pass, file it, verify.",
             "required": true,
-            "state": "pending",
-            "title": "Docs module filed and verified."
+            "state": "verified",
+            "title": "Docs module filed and verified.",
+            "verification": {
+              "actor": {
+                "context": {
+                  "app": null,
+                  "model": null,
+                  "session": null
+                },
+                "event_id": "7f62c5b5-954a-400c-8026-5fe145f3190e",
+                "human": null,
+                "recorded_at": "2026-11-27T22:44:00.033582+00:00"
+              },
+              "definition_sha256": "ba9aff966df0017f51005a7d781a0e3ad36c8df2a9470f07aee87cd7d966e216"
+            },
+            "verification_history": []
           },
           {
             "evidence": [
@@ -424,85 +526,237 @@
                 "recorded_at": "2026-11-27T22:35:40.742491+00:00"
               },
               "definition_sha256": "bee76a8a20b0486556a4550929418fbe2b476622dcde6c376f49952b4404d17c"
-            }
+            },
+            "verification_history": []
           },
           {
-            "evidence": [],
+            "evidence": [
+              {
+                "path": "NAV/NAV_RUN.json"
+              },
+              {
+                "path": "NAV/NAVIGATION.md"
+              }
+            ],
             "id": "add.nav",
             "related_work_ids": [],
-            "remaining_action": "Build the source map and verify freshness.",
             "required": false,
-            "state": "pending",
-            "title": "NAV module filed and verified."
+            "state": "verified",
+            "title": "NAV module filed and verified.",
+            "verification": {
+              "actor": {
+                "context": {
+                  "app": null,
+                  "model": null,
+                  "session": null
+                },
+                "event_id": "7f62c5b5-954a-400c-8026-5fe145f3190e",
+                "human": null,
+                "recorded_at": "2026-11-27T22:44:00.033582+00:00"
+              },
+              "definition_sha256": "0089fce714260b9147b9e5579bf3f00e00d84838947b539c4db943b950d02c5a"
+            },
+            "verification_history": []
           },
           {
-            "evidence": [],
+            "evidence": [
+              {
+                "path": "WORK.md"
+              },
+              {
+                "path": "RAM/record-700db23d9738649c8bdf42e88990589f0ffe88d0d7d2540c66567c28a07b5212.json"
+              }
+            ],
             "id": "add.ram",
             "related_work_ids": [],
-            "remaining_action": "File one record and read it back.",
             "required": false,
-            "state": "pending",
-            "title": "RAM module filed and read back from a fresh process."
+            "state": "verified",
+            "title": "RAM module filed and read back from a fresh process.",
+            "verification": {
+              "actor": {
+                "context": {
+                  "app": null,
+                  "model": null,
+                  "session": null
+                },
+                "event_id": "7f62c5b5-954a-400c-8026-5fe145f3190e",
+                "human": null,
+                "recorded_at": "2026-11-27T22:44:00.033582+00:00"
+              },
+              "definition_sha256": "9b871fec29c8e25533a32eb39538cf477a9b78578a6444af2571d556aa0953a1"
+            },
+            "verification_history": []
           },
           {
-            "evidence": [],
+            "evidence": [
+              {
+                "path": "AGENTS.md"
+              }
+            ],
             "id": "add.module-boundaries",
             "related_work_ids": [],
-            "remaining_action": "Record each offer in the Setup status block.",
             "required": true,
-            "state": "pending",
-            "title": "The person was asked whether to continue at each module boundary."
+            "state": "verified",
+            "title": "The person was asked whether to continue at each module boundary.",
+            "verification": {
+              "actor": {
+                "context": {
+                  "app": null,
+                  "model": null,
+                  "session": null
+                },
+                "event_id": "7f62c5b5-954a-400c-8026-5fe145f3190e",
+                "human": null,
+                "recorded_at": "2026-11-27T22:44:00.033582+00:00"
+              },
+              "definition_sha256": "42d21e4414a06da7082c85066dacbbde8cba67963aa0564b171dee20ec868683"
+            },
+            "verification_history": []
           },
           {
-            "evidence": [],
+            "evidence": [
+              {
+                "path": "WORK.md"
+              },
+              {
+                "path": "eutonos.acceptance.json"
+              }
+            ],
             "id": "add.repository-checks",
             "related_work_ids": [],
-            "remaining_action": "Run the repository's verification commands.",
             "required": true,
-            "state": "pending",
-            "title": "The repository's own checks pass."
+            "state": "verified",
+            "title": "The repository's own checks pass.",
+            "verification": {
+              "actor": {
+                "context": {
+                  "app": null,
+                  "model": null,
+                  "session": null
+                },
+                "event_id": "7f62c5b5-954a-400c-8026-5fe145f3190e",
+                "human": null,
+                "recorded_at": "2026-11-27T22:44:00.033582+00:00"
+              },
+              "definition_sha256": "a786e91d2114681345c7a419362b870b07f6117eb0b4c6ed3d166ca4d68b7b3d"
+            },
+            "verification_history": []
           },
           {
-            "evidence": [],
+            "evidence": [
+              {
+                "path": "eutonos.acceptance.json"
+              }
+            ],
             "id": "add.finalize",
             "related_work_ids": [],
-            "remaining_action": "Plan and apply eutonos-setup finalize.",
             "required": true,
-            "state": "pending",
-            "title": "eutonos-setup finalize planned, applied and read back."
+            "state": "verified",
+            "title": "eutonos-setup finalize planned, applied and read back.",
+            "verification": {
+              "actor": {
+                "context": {
+                  "app": null,
+                  "model": null,
+                  "session": null
+                },
+                "event_id": "7f62c5b5-954a-400c-8026-5fe145f3190e",
+                "human": null,
+                "recorded_at": "2026-11-27T22:44:00.033582+00:00"
+              },
+              "definition_sha256": "2dd1ed159419999f0df928c9f216fc5d1da9c9318018948f618d5706069b33d0"
+            },
+            "verification_history": []
           },
           {
-            "evidence": [],
+            "evidence": [
+              {
+                "path": "eutonos.acceptance.json"
+              }
+            ],
             "id": "add.acceptance",
             "related_work_ids": [],
-            "remaining_action": "Record the acceptance evidence.",
             "required": true,
-            "state": "pending",
-            "title": "Evidence recorded in eutonos.acceptance.json."
+            "state": "verified",
+            "title": "Evidence recorded in eutonos.acceptance.json.",
+            "verification": {
+              "actor": {
+                "context": {
+                  "app": null,
+                  "model": null,
+                  "session": null
+                },
+                "event_id": "7f62c5b5-954a-400c-8026-5fe145f3190e",
+                "human": null,
+                "recorded_at": "2026-11-27T22:44:00.033582+00:00"
+              },
+              "definition_sha256": "eba82c3fd896b799d22f3afa1e6d7f7030f0cd1f7cac100dc061f2c1c7957153"
+            },
+            "verification_history": []
           },
           {
-            "evidence": [],
+            "evidence": [
+              {
+                "path": "AGENTS.md"
+              }
+            ],
             "id": "add.setup-status",
             "related_work_ids": [],
-            "remaining_action": "Update the Setup status block; the slice points to it and does not copy it.",
             "required": true,
-            "state": "pending",
-            "title": "The Setup status block shows the real state of Docs, NAV and RAM."
+            "state": "verified",
+            "title": "The Setup status block shows the real state of Docs, NAV and RAM.",
+            "verification": {
+              "actor": {
+                "context": {
+                  "app": null,
+                  "model": null,
+                  "session": null
+                },
+                "event_id": "7f62c5b5-954a-400c-8026-5fe145f3190e",
+                "human": null,
+                "recorded_at": "2026-11-27T22:44:00.033582+00:00"
+              },
+              "definition_sha256": "e08d0f104914e11f5017fb2dfa3de02ec77a18e84ea6b6d484e83bc1a014adc9"
+            },
+            "verification_history": []
           },
           {
-            "evidence": [],
+            "evidence": [
+              {
+                "path": "eutonos.read.json"
+              }
+            ],
             "id": "add.device-enrolled",
             "related_work_ids": [],
-            "remaining_action": "Enroll the root in device-repositories.json and read it back.",
             "required": false,
-            "state": "pending",
-            "title": "The root is enrolled in device-repositories.json (device repository list)."
+            "state": "verified",
+            "title": "The root is enrolled in device-repositories.json (device repository list).",
+            "verification": {
+              "actor": {
+                "context": {
+                  "app": null,
+                  "model": null,
+                  "session": null
+                },
+                "event_id": "7f62c5b5-954a-400c-8026-5fe145f3190e",
+                "human": null,
+                "recorded_at": "2026-11-27T22:44:00.033582+00:00"
+              },
+              "definition_sha256": "a0002997f11bbde690e78484b789a08555c1ddfe3e205abb9b04eb74a36b5ed7"
+            },
+            "verification_history": []
           }
-        ]
+        ],
+        "last_work_request": "c2b580f8b82392792f60bbfb1c58f2ccdd44156ff565a395f0dec964aa600113",
+        "progress": {
+          "basis": "All three selected modules are locally verified. The remaining required check is conditional on owner-managed installer consent.",
+          "percent": null,
+          "updated_on": "2026-11-27"
+        }
       },
       "id": "agentware-contest-eutonos-adoption",
-      "next_action": "Verify the remaining add-repository checklist from the Setup status and host readbacks, then close the setup slice.",
-      "status": "active",
+      "next_action": "Owner-managed installer consent if ever needed",
+      "status": "blocked",
       "summary": "Track the packaged add-repository checklist in this contest repository. This setup records current work and source navigation for the build.",
       "title": "Set up EUTONOS for the contest repository",
       "type": "slice"

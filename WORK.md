@@ -14,7 +14,7 @@ Two overlapping cases are prepared and await execution: an exact duplicate and a
 
 Use `git status --short --branch`, `git rev-parse HEAD` and `git diff --check` to check the checkout. Verify stage outcomes against the actual destination and the checks in the matching prompt. Record the source revision, observed results, unresolved work and next action on the contest repository's native board. See [Architecture](docs/ARCHITECTURE.md) for the roles and input flow.
 
-After a context reset, read the selected stage and next action on the [native board](docs/WORK_ITEMS.md). Recover the linked RAM note below and use NAV to find the current source and prompt. Verify the revision and pick up the first unfinished check.
+After a context reset, read the selected stage and next action on the [native board](docs/WORK_ITEMS.md). Run `python tools/eutonos_project.py workflow expert precheck agentware-contest-build --root .` to retrieve the board item and linked RAM. If the wrapper needs a dev-linked runtime, point `EUTONOS_PYTHON` at the installed EUTONOS Python for the current shell. Use NAV to find the current source and prompt. Verify the revision and pick up the first unfinished check.
 
 ```tokenslang-work
 {"goal":"Build and verify the Agentware receiving desk using the approved Hermes recipe.","optional":[],"profile":"eutonos.tokenslang.work.v1","required":[{"path":"README.md"},{"path":"setup/BUILD_ORDER_MINIMAL_V14.md"}],"status":"selected","work_id":"agentware-contest-build"}
