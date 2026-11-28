@@ -825,7 +825,40 @@
             "kind": "created",
             "recorded_at": "2026-11-27T23:02:25.254395+00:00"
           },
-          "events": [],
+          "events": [
+            {
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": null,
+                "session": null
+              },
+              "event_id": "74dabd4f-870f-5df7-a973-7136e237e834",
+              "human": null,
+              "kind": "stage-order",
+              "order": [
+                "agent-visualizer-av0",
+                "agent-visualizer-av1",
+                "agent-visualizer-av2",
+                "agent-visualizer-av3",
+                "agent-visualizer-av4",
+                "agent-visualizer-av5",
+                "agent-visualizer-av6",
+                "agent-visualizer-av7",
+                "agent-visualizer-av8",
+                "agent-visualizer-av9",
+                "agent-visualizer-av10",
+                "agent-visualizer-sound",
+                "agent-visualizer-awareness",
+                "agent-visualizer-acting",
+                "agent-visualizer-cinematic",
+                "agent-visualizer-av-qualification",
+                "agent-visualizer-av11",
+                "agent-visualizer-av12"
+              ],
+              "reason": "Owner requested five sensory/cinematic polish stages before actual ETHOS connection and final acceptance; preserve existing IDs and history.",
+              "recorded_at": "2026-11-28T00:38:50.040564+00:00"
+            }
+          ],
           "profile": "eutonos.work-attribution.v1"
         },
         "checkpoint": {
@@ -837,72 +870,159 @@
           "what": "C9 standalone visualizer is integrated and published on GitHub main e5176b7da53e844d768ba054a0680fa00936be02. The owner checkout is clean at that commit; its loopback preview passed a real normal Chrome work cycle. Native NAV resolves nine committed routes and all 36 bindings, preserving the existing receiving-desk records and contracts.",
           "why": "Continue verified C7/C8 without recreating artwork, repair observed transfer details and paper rolling, and preserve a durable native campaign and honest runtime boundary."
         },
-        "last_work_request": "5a6648e4f3e675739e1ad460520b84fbf99c6cdd784a33f87ad5217af806cb0e",
+        "last_work_request": "93e510316655d144aef0921aed20a41de5e638866c374025af6c6a4a4d2e1852",
         "progress": {
-          "basis": "Historical prototype stages and the standalone verification, refinement, repository and native integration stages are complete. Overall remaining effort is unknown until the contest runtime exists and AV11 actual-source qualification plus AV12 repair and owner acceptance establish the remaining work.",
+          "basis": "AV0-AV10 complete in standalone scope; five new polish stages planned, actual producer and owner acceptance remain open. Overall effort unknown.",
           "percent": null,
           "updated_on": "2026-11-27"
         },
         "stage_order": {
+          "history": [
+            {
+              "event_id": "74dabd4f-870f-5df7-a973-7136e237e834",
+              "from": {
+                "agent-visualizer-acting": null,
+                "agent-visualizer-av-qualification": null,
+                "agent-visualizer-av11": "AV11",
+                "agent-visualizer-av12": "AV12",
+                "agent-visualizer-awareness": null,
+                "agent-visualizer-cinematic": null,
+                "agent-visualizer-sound": null
+              },
+              "order": [
+                "agent-visualizer-av0",
+                "agent-visualizer-av1",
+                "agent-visualizer-av2",
+                "agent-visualizer-av3",
+                "agent-visualizer-av4",
+                "agent-visualizer-av5",
+                "agent-visualizer-av6",
+                "agent-visualizer-av7",
+                "agent-visualizer-av8",
+                "agent-visualizer-av9",
+                "agent-visualizer-av10",
+                "agent-visualizer-sound",
+                "agent-visualizer-awareness",
+                "agent-visualizer-acting",
+                "agent-visualizer-cinematic",
+                "agent-visualizer-av-qualification",
+                "agent-visualizer-av11",
+                "agent-visualizer-av12"
+              ],
+              "reason": "Owner requested five sensory/cinematic polish stages before actual ETHOS connection and final acceptance; preserve existing IDs and history.",
+              "recorded_at": "2026-11-28T00:38:50.040564+00:00",
+              "to": {
+                "agent-visualizer-acting": "AV13",
+                "agent-visualizer-av-qualification": "AV15",
+                "agent-visualizer-av11": "AV16",
+                "agent-visualizer-av12": "AV17",
+                "agent-visualizer-awareness": "AV12",
+                "agent-visualizer-cinematic": "AV14",
+                "agent-visualizer-sound": "AV11"
+              }
+            }
+          ],
           "profile": "eutonos.stage-order.v1",
           "rows": [
             {
+              "former_labels": [],
               "id": "agent-visualizer-av0",
               "label": "AV0"
             },
             {
+              "former_labels": [],
               "id": "agent-visualizer-av1",
               "label": "AV1"
             },
             {
+              "former_labels": [],
               "id": "agent-visualizer-av2",
               "label": "AV2"
             },
             {
+              "former_labels": [],
               "id": "agent-visualizer-av3",
               "label": "AV3"
             },
             {
+              "former_labels": [],
               "id": "agent-visualizer-av4",
               "label": "AV4"
             },
             {
+              "former_labels": [],
               "id": "agent-visualizer-av5",
               "label": "AV5"
             },
             {
+              "former_labels": [],
               "id": "agent-visualizer-av6",
               "label": "AV6"
             },
             {
+              "former_labels": [],
               "id": "agent-visualizer-av7",
               "label": "AV7"
             },
             {
+              "former_labels": [],
               "id": "agent-visualizer-av8",
               "label": "AV8"
             },
             {
+              "former_labels": [],
               "id": "agent-visualizer-av9",
               "label": "AV9"
             },
             {
+              "former_labels": [],
               "id": "agent-visualizer-av10",
               "label": "AV10"
             },
             {
-              "id": "agent-visualizer-av11",
+              "former_labels": [],
+              "id": "agent-visualizer-sound",
               "label": "AV11"
             },
             {
-              "id": "agent-visualizer-av12",
+              "former_labels": [],
+              "id": "agent-visualizer-awareness",
               "label": "AV12"
+            },
+            {
+              "former_labels": [],
+              "id": "agent-visualizer-acting",
+              "label": "AV13"
+            },
+            {
+              "former_labels": [],
+              "id": "agent-visualizer-cinematic",
+              "label": "AV14"
+            },
+            {
+              "former_labels": [],
+              "id": "agent-visualizer-av-qualification",
+              "label": "AV15"
+            },
+            {
+              "former_labels": [
+                "AV11"
+              ],
+              "id": "agent-visualizer-av11",
+              "label": "AV16"
+            },
+            {
+              "former_labels": [
+                "AV12"
+              ],
+              "id": "agent-visualizer-av12",
+              "label": "AV17"
             }
           ]
         }
       },
       "id": "agent-visualizer",
-      "next_action": "Wait for the not-yet-built contest ETHOS runtime and Builder handoff; qualify a producer-owned sanitized read-only snapshot in AV11, then address actual-source findings and Rick visual acceptance in AV12.",
+      "next_action": "Implement AV11-AV15 sensory and cinematic polish from the saved research; AV16 actual source qualification remains blocked on the Builder and AV17 requires real-source regression and owner acceptance.",
       "status": "active",
       "summary": "Continue the existing visualizer from C7/C8, preserve artwork/provenance, integrate with the contest repository and EUTONOS, refine observed defects and qualify a read-only connection to actual ETHOS activity. The original receiving-desk campaign and role contracts remain owned by the contest Builder.",
       "title": "Agent Visualizer contest integration",
@@ -1593,6 +1713,156 @@
       "status": "completed",
       "summary": "Integrate reviewed source plus existing EUTONOS setup into contest main without overwriting concurrent work. Update NAV, native board, RAM and ChatGPT/DC entry route; run tests, merge locally, push and verify exact local/GitHub refs.",
       "title": "Repository and EUTONOS integration",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "visualizer/prototype/work-notes/SENSORY_POLISH_RESEARCH_20261127.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": null,
+              "session": null
+            },
+            "event_id": "6d650cef-34c5-5eb0-9e3a-f6f44c38a8d1",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-28T00:38:50.040564+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-sound",
+      "parent_id": "agent-visualizer",
+      "status": "planned",
+      "summary": "Local event-synchronized Web Audio, original or verified eligible foley, opt-in, mixer, stereo, distinct Director and quieter Continuity; trace cue timing and cancellation.",
+      "title": "Sound engine and sound assets",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "visualizer/prototype/work-notes/SENSORY_POLISH_RESEARCH_20261127.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": null,
+              "session": null
+            },
+            "event_id": "053edaac-795d-5d56-9e56-53ee177adc29",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-28T00:38:50.040564+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-awareness",
+      "parent_id": "agent-visualizer",
+      "status": "planned",
+      "summary": "Atlas independent clipped optic in sideways and downward views, target tracking, incoming/outgoing anticipation, preserve rig contacts.",
+      "title": "Eye tracking and environmental awareness",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "visualizer/prototype/work-notes/SENSORY_POLISH_RESEARCH_20261127.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": null,
+              "session": null
+            },
+            "event_id": "5b97b1be-ed58-59cd-80bd-44b4ebdcd30a",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-28T00:38:50.040564+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-acting",
+      "parent_id": "agent-visualizer",
+      "status": "planned",
+      "summary": "Layer primary motions, actual event reactions and seeded cosmetic glances; look up/down while working, glance left on incoming work, character-specific acting.",
+      "title": "Personality and working micro-behaviors",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "visualizer/prototype/work-notes/SENSORY_POLISH_RESEARCH_20261127.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": null,
+              "session": null
+            },
+            "event_id": "a9c3ecb6-2058-5233-b499-e2af1541fb27",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-28T00:38:50.040564+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-cinematic",
+      "parent_id": "agent-visualizer",
+      "status": "planned",
+      "summary": "Improve cast grips, seating, props, paper/pen/capsule, restrained lighting, original artwork preserved.",
+      "title": "Physical animation and cinematic polish",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "visualizer/prototype/work-notes/SENSORY_POLISH_RESEARCH_20261127.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": null,
+              "session": null
+            },
+            "event_id": "d5f916c2-9392-586f-bb91-d47a52797930",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-28T00:38:50.040564+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-av-qualification",
+      "parent_id": "agent-visualizer",
+      "status": "planned",
+      "summary": "Independent normal/reduced-motion 64-case cast matrix, overlapping cues, cancel/reconnect/visibility, actual listening and regression evidence.",
+      "title": "Full-cast audiovisual qualification",
       "type": "stage"
     },
     {

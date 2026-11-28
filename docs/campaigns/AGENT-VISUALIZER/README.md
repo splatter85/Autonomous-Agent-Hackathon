@@ -32,15 +32,20 @@ Historical stages are backfilled from preserved C0-C7 records. Their new board c
 | AV7 | Visual and observation refinement | completed | [Evidence](../../../visualizer/prototype/RUNTIME_INTERFACE.md) |
 | AV8 | Observation scaffold correctness review | completed | [Evidence](../../../visualizer/prototype/RUNTIME_INTERFACE.md) |
 | AV9 | Final assembled implementation review | completed | [Evidence](../../../visualizer/prototype/README.md) |
-| AV10 | Repository and EUTONOS integration | native board / receipt | [Evidence](../../../AGENTS.md) |
-| AV11 | Actual ETHOS agent connection and qualification | blocked | [Evidence](../../../visualizer/prototype/RUNTIME_INTERFACE.md) |
-| AV12 | Repair, regression and owner acceptance | planned | [Evidence](../../../visualizer/CHECKPOINTS.md) |
+| AV10 | Repository and EUTONOS integration | completed | [Evidence](../../../AGENTS.md) |
+| AV11 | Sound engine and sound assets | planned | [Research and acceptance](../../../visualizer/prototype/work-notes/SENSORY_POLISH_RESEARCH_20261127.md) |
+| AV12 | Eye tracking and environmental awareness | planned | [Research and acceptance](../../../visualizer/prototype/work-notes/SENSORY_POLISH_RESEARCH_20261127.md) |
+| AV13 | Personality and working micro-behaviors | planned | [Research and acceptance](../../../visualizer/prototype/work-notes/SENSORY_POLISH_RESEARCH_20261127.md) |
+| AV14 | Physical animation and cinematic polish | planned | [Research and acceptance](../../../visualizer/prototype/work-notes/SENSORY_POLISH_RESEARCH_20261127.md) |
+| AV15 | Full-cast audiovisual qualification | planned | [Research and acceptance](../../../visualizer/prototype/work-notes/SENSORY_POLISH_RESEARCH_20261127.md) |
+| AV16 | Actual ETHOS agent connection and qualification | blocked | [Evidence](../../../visualizer/prototype/RUNTIME_INTERFACE.md) |
+| AV17 | Repair, regression and owner acceptance | planned | [Evidence](../../../visualizer/CHECKPOINTS.md) |
 
 AV0–AV4 are complete only within original prototype scope. AV3 includes the existing upper-body Aureus candidate and excludes future pen play/full cast finger articulation.
 
 AV5 is the continuation adequacy review; AV8 is the scaffold correctness/efficiency review; AV9 is the final assembled review. Each is review-only, uses exact source/consumer pins and **KEEP / CHANGE / DEFER** findings, and has a higher-capability model preference (advisory; owner choice controls). Material corrections get independent re-review. Earlier review satisfies only its examined scope.
 
-The final stages are repository integration (AV10), actual agent connection/qualification (AV11), and repairs/regression/owner acceptance (AV12). AV10 can deliver a reviewed standalone slice while AV11 is blocked on a producer. The whole campaign stays open.
+The owner inserted AV11–AV15 after C9. AV10 remains completed; the original live and acceptance stages retain their stable IDs and historical evidence but now display AV16 and AV17. The [sensory and cinematic research](../../../visualizer/prototype/work-notes/SENSORY_POLISH_RESEARCH_20261127.md) defines the five new increments; the [builder handoff](../../../visualizer/prototype/work-notes/SENSORY_POLISH_HANDOFF_20261127.md) is the next pickup. Historical C9 receipts and filenames retain the former stage labels. AV16 remains blocked on the actual producer; the campaign stays active.
 
 ## Clean interface and bounded refinement
 
@@ -52,17 +57,17 @@ C9 has two bounded refinements justified by actual captures/motion:
 1. Preserve accepted explicit item-to-transfer associations so saved work history can display separately observed dispatch and delivery. Neither implies completion.
 2. Improve the projected paper curl using existing SVG geometry, preserving flat/rolled endpoints, prop origins, grips and shared anchors.
 
-New Aureus art, additional fingers, extreme-pose cleanup, consultation acting, pen play and cinematic work remain later opportunities. No new raster is required for this slice.
+New Aureus art, additional fingers, extreme-pose cleanup, consultation acting, pen play and cinematic work are now scoped in AV11–AV15. No new raster was required for C9. The new research is planning only; no sound assets or application changes are delivered by this planning checkpoint.
 
 ## Read-only producer and real qualification
 
-Rick and the contest coordinator confirmed on November 27 that the contest ETHOS runtime has not been built. The repository contains the static visualizer and setup, without an authoritative activity publisher or first Builder handoff. The [AV11 handoff](../../../visualizer/prototype/work-notes/runtime-handoff-av11.md) records the future producer-owned, sanitized snapshot requirements. APL rehearsal events, session existence, task board state and successful static-file fetches are not live contest activity.
+Rick and the contest coordinator confirmed on November 27 that the contest ETHOS runtime has not been built. The repository contains the static visualizer and setup, without an authoritative activity publisher or first Builder handoff. The [AV16 handoff (formerly AV11)](../../../visualizer/prototype/work-notes/runtime-handoff-av11.md) records the future producer-owned, sanitized snapshot requirements. APL rehearsal events, session existence, task board state and successful static-file fetches are not live contest activity.
 
 Coordinate with the contest Builder for source/run/worker/queue identity, export schema version, source sequence and complete snapshot cut, authoritative facets, producer freshness/heartbeat, an authorized read-only transport and a sanitized trace. Use the existing runtime contract. Do not modify role contracts or start, stop or reconfigure Hermes.
 
 Keep demonstration, saved/imported cuts, unavailable facets and verified live data distinct. A live consumer must retain reducer state across polls/failures, reject older/contradictory cuts and unexpected scope changes, and reconcile reconnect without losing reviews or double counting. A static JSON response remains a saved cut even when fetch succeeds.
 
-AV11 traces already-authorized actual input, work, independent Director/Continuity facts, completion, review and separately evidenced dispatch/delivery to screen. Test duplicate/revised inputs, stale/unknown data, disconnect/reconnect, replay/gaps, interruption and reduced motion. Review membership must survive unrelated work. No synthetic outcome may be presented as real.
+AV16 traces already-authorized actual input, work, independent Director/Continuity facts, completion, review and separately evidenced dispatch/delivery to screen. Test duplicate/revised inputs, stale/unknown data, disconnect/reconnect, replay/gaps, interruption and reduced motion. Review membership must survive unrelated work. No synthetic outcome may be presented as real.
 
 ## Checks, delivery and acceptance
 
