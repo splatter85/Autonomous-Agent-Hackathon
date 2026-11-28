@@ -10,12 +10,17 @@ export function installEnvironment(svg, { assetBase = '../assets/' } = {}) {
   const plate = id?.startsWith('#') && svg.querySelector(id);
   if (!plate) throw new Error('Install the environment after the workstation scene.');
   const base = new URL(assetBase.replace(/\/?$/, '/'), svg.ownerDocument.baseURI);
-  function setRoom(name) {
+  function imageURL(name) {
     if (!Object.hasOwn(ROOM_FILES, name)) throw new RangeError('Unknown room: ' + name);
-    plate.setAttribute('href', new URL(ROOM_FILES[name], base).href);
+    return new URL(ROOM_FILES[name], base).href;
+  }
+  function setRoom(name) {
+    plate.setAttribute('href', imageURL(name));
     svg.setAttribute('data-room', name);
     svg.removeAttribute('data-room-image');
   }
-  setRoom('bright');
-  return { setRoom, destroy() { setRoom('bright'); } };
+  if (new URL(plate.getAttribute('href'),svg.ownerDocument.baseURI).href===imageURL('bright')) {
+    svg.setAttribute('data-room','bright');
+  } else setRoom('bright');
+  return { imageURL, setRoom, destroy() { setRoom('bright'); } };
 }

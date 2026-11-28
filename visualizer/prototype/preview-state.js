@@ -3,13 +3,13 @@ export function createPreviewState() {
   return {received:[],queued:[],completed:[],dispatched:[],delivered:[],departures:[],reviews:[],seen:[],history:[],phase:'idle',intake:'off',director:false,continuity:false,activeItem:null,paper:null,status:'Ready for work'};
 }
 
-const validType = new Set(['intake','work.started','work.completed','dispatch','delivery','review.open','review.closed','role','idle']);
+const validType = new Set(['intake','work.started','work.completed','dispatch','delivery','review.open','review.closed','role','idle','sample.interrupted']);
 
 /** Explicit event identity prevents duplicate counters and duplicate departures. */
 export function applyPreviewEvent(previous, event) {
   if (!event || typeof event.id!=='string' || !event.id || !validType.has(event.type)) throw new TypeError('A fixture event needs a stable id and known type');
   if (previous.seen.includes(event.id)) return previous;
-  if (['intake','work.started','work.completed','dispatch','delivery'].includes(event.type) && (typeof event.item!=='string'||!event.item)) throw new TypeError('This event requires an item identity');
+  if (['intake','work.started','work.completed','dispatch','delivery','sample.interrupted'].includes(event.type) && (typeof event.item!=='string'||!event.item)) throw new TypeError('This event requires an item identity');
   if (event.type.startsWith('review.') && (typeof event.reviewId!=='string'||!event.reviewId)) throw new TypeError('A review transition requires its own identity');
   if (event.type==='role' && (!['director','continuity'].includes(event.role)||typeof event.active!=='boolean')) throw new TypeError('A role transition needs a known role and boolean state');
   if (event.type==='intake' && event.flagged && (event.reviewRoute!==true || !event.reviewId)) throw new TypeError('Flagged intake needs an established review route and review identity');
@@ -43,6 +43,12 @@ export function applyPreviewEvent(previous, event) {
     case 'review.open':add('reviews',event.reviewId);if(affectsCurrent){state.phase='review';state.intake='off';if(!event.retainedNote)state.paper=null;state.status=event.retainedNote?'A separate review note remains on the desk':'Paper routed to the review tray';}break;
     case 'review.closed':state.reviews=state.reviews.filter(id=>id!==event.reviewId);state.status=state.reviews.length?'Review slip resolved · other slips remain':'Review slip resolved';break;
     case 'role':state[event.role]=event.active;break;
+    case 'sample.interrupted':
+      if (state.activeItem === event.item) {
+        state.activeItem=null;state.phase='stopped';state.paper=null;state.intake='off';
+        state.status='Ready for the next assignment';
+      }
+      break;
     case 'idle':state.activeItem=null;state.phase='idle';state.intake='off';state.status=state.queued.length?'At rest · received assignments await a work-start event':state.reviews.length?'At rest · review slips remain':'At rest';break;
   }
   return state;

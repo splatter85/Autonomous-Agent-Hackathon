@@ -1,25 +1,10 @@
 // Loaded only by the qualification driver, after the actual page is ready.
+import {cueCoverage,expectedCounts as expected,timingCoverage} from './av15-coverage.js';
+export {cueCoverage};
 const $=s=>document.querySelector(s);
 const app=()=>window.pixelPreview;
 const wait=t=>new Promise(r=>setTimeout(r,t));
-const expected={dispatch:[1,1,1,1,0],local:[1,1,0,0,0],review:[1,0,0,0,1],split:[1,1,1,1,1]};
 const names={paper:'active-paper',note:'review-note',pen:'pen',cap:'capsule-cap',capsule:'capsule'};
-
-export function cueCoverage({outcome,reduced},trace){
-  const played=trace.filter(row=>row.disposition==='played');
-  const audible=new Set(played.map(row=>row.name)),findings=[];
-  if(reduced){
-    if(played.some(row=>row.category!=='roles'))findings.push('Reduced cycle played decorative audio');
-  } else {
-    const needed=['intake','impact','scanner','printer','paper','servo'];
-    if(outcome!=='review')needed.push('nib','pen','thought');
-    if(outcome==='split'||outcome==='dispatch')needed.push('roll','outlet');
-    if(outcome==='review'||outcome==='split')needed.push('director');
-    for(const cue of needed)if(!audible.has(cue))findings.push('Missing scheduled '+cue);
-  }
-  if((outcome==='review'||outcome==='local')&&(audible.has('outlet')||audible.has('roll')))findings.push('Local/review outcome played dispatch audio');
-  return findings;
-}
 
 export async function select({robot,room,outcome,reduced}){
   $('#reset-preview').click();
@@ -43,8 +28,8 @@ export async function runCase(config){
   await select(config);
   const host=app(), start=performance.now(), errors=new Set(), phases=[], holds=new Set();
   let frames=0,maxSlip=0,inkChanges=0,previousInk='',lidOpen=false,contentsInOpen=false,closedAfterLoad=false;
-  const markers={intake:[],printer:[],outlet:[],nib:[],roll:[],pen:[]};
-  const mark=(name,now,first=false)=>{if(!first||!markers[name].length)markers[name].push(now);};
+  const markers=new Map();
+  const mark=(key,now)=>{if(!markers.has(key))markers.set(key,now);};
   const atlasWriting=new Set(),atlasInbound=new Set(),atlasOutbound=new Set();
   const activePaper=$('[data-prop="active-paper"]'), ink=activePaper.querySelector('[data-paper-shape="flat"] path:last-child');
   const capsule=$('[data-prop="capsule"]'),lid=capsule.querySelector('[data-capsule-lid]'),loaded=capsule.querySelector('[data-capsule-contents]');
@@ -64,13 +49,15 @@ export async function runCase(config){
       maxSlip=Math.max(maxSlip,Math.hypot(x-a.x,y-a.y));
       if(screen[k].parentElement?.getAttribute('data-grip-layer')!==h.side)errors.add(k+' not inside '+h.side+' grip');
     }
-    if(m.held.pen)mark('pen',now,true);
-    if(m.props.paper?.visible)mark('printer',now,true);
-    if(rolled.getAttribute('display')==='inline')mark('roll',now,true);
-    if(/travelling inside the outbound/i.test(m.phase))mark('outlet',now,true);
+    if(m.held.pen)mark('pen',now);
+    if(m.props.paper?.visible)mark('printer',now);
+    if(rolled.getAttribute('display')==='inline')mark('roll',now);
+    if(/travelling inside the outbound/i.test(m.phase))mark('outlet',now);
     const line=ink.getAttribute('d');
     if(line&&line!==previousInk){
-      previousInk=line;inkChanges++;mark('nib',now);
+      previousInk=line;inkChanges++;
+      const strokeId=ink.getAttribute('data-stroke-id');
+      if(strokeId)mark('ink/'+strokeId,now);
       if(!m.held.pen||!m.props.paper.visible)errors.add('Ink changed without pen or paper');
       // Ink points and measured nib are both transformed by the displayed page.
       const end=line.match(/[-.\d]+[ ,]+[-.\d]+$/);
@@ -84,7 +71,7 @@ export async function runCase(config){
     if(lidOpen&&lid.getAttribute('display')==='none'&&loaded.getAttribute('display')==='inline')contentsInOpen=true;
     if(contentsInOpen&&lid.getAttribute('display')==='inline')closedAfterLoad=true;
     if(incoming.getAttribute('display')==='inline'){
-      inboundBeforeIntake=true;mark('intake',now,true);
+      inboundBeforeIntake=true;mark('intake',now);
       if(host.getState().received.length)errors.add('Receipt preceded arrival');
     }
     if(optic){
@@ -123,7 +110,7 @@ export async function runCase(config){
   if($('#source-mode').textContent!=='Demonstration · No live connection')errors.add('Incorrect source identity');
   if(!$('#media-fallback').hidden)errors.add('Missing artwork');
   const trace=host.sound.trace().filter(e=>e.visualMs>=start);
-  const scheduled=trace.filter(e=>e.disposition==='scheduled'||e.disposition==='played');
+  const scheduled=trace.filter(e=>e.disposition==='played');
   for(const reason of cueCoverage(config,trace))errors.add(reason);
   if(optic&&!config.reduced&&(atlasInbound.size<2||(send&&atlasOutbound.size<2)||(config.outcome!=='review'&&atlasWriting.size<2)))errors.add('Atlas optic did not vary during a tracked visual phase');
   // An independent rAF reader saw the displayed prop, first ink geometry or
@@ -131,12 +118,16 @@ export async function runCase(config){
   // reported separately. Negative deltas mean the scheduler ran first.
   const sync=[];
   for(const cue of scheduled){
-    const samples=markers[cue.name];
-    if(!samples?.length||((cue.name==='pen'||cue.name==='printer')&&sync.some(r=>r.name===cue.name)))continue;
-    const seen=samples.reduce((a,b)=>Math.abs(a-cue.scheduledMs)<=Math.abs(b-cue.scheduledMs)?a:b);
-    sync.push({name:cue.name,id:cue.id,frameMs:seen,scheduledMs:cue.scheduledMs,deltaMs:+(cue.scheduledMs-seen).toFixed(2)});
+    const marker=cue.name==='nib'?'ink/'+cue.id:cue.name;
+    if(!markers.has(marker))continue;
+    const frameMs=markers.get(marker);
+    const pair={name:cue.name,id:cue.id,frameMs,scheduledMs:cue.scheduledMs,deltaMs:+(cue.scheduledMs-frameMs).toFixed(2)};
+    if(cue.name==='nib')pair.visualStrokeId=marker.slice(4);
+    sync.push(pair);
   }
-  return {...config,sync,startMs:start,durationMs:Math.round(performance.now()-start),frames,counts,
+  const timingVersion=2;
+  for(const reason of timingCoverage({...config,timingVersion},trace,sync))errors.add(reason);
+  return {...config,timingVersion,sync,startMs:start,durationMs:Math.round(performance.now()-start),frames,counts,
     maxGripErrorPx:maxSlip,inkChanges,heldProps:[...holds],closedAfterLoad,phases,
     distinctAtlasLensPositions:{writing:atlasWriting.size,inbound:atlasInbound.size,outbound:atlasOutbound.size},
     cues:trace,failures:[...errors]};

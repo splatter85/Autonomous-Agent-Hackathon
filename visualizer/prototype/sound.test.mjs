@@ -78,3 +78,61 @@ test('failure midway through building the graph closes it and a second gesture b
   assert.equal(await sound.setEnabled(true),true);assert.equal(created,2);assert.equal(sound.snapshot().failure,'');
   assert.equal(sound.cue('pen',{id:'retry',epoch:0}),true);assert.ok(sound.createCaptureStream());
 });
+
+test('late playback failure publishes a retryable status, disposes the graph and consumes the failed event',async()=>{
+  const first=mockAudio().ctx, next=mockAudio().ctx, statuses=[];
+  let builds=0, closures=0, trackStops=0;
+  first.close=async()=>{closures++;first.state='closed';};
+  first.createMediaStreamDestination=()=>({stream:{getTracks:()=>[{stop(){trackStops++;}}]}});
+  const sound=createWorkshopSound({contextFactory:()=>++builds===1?first:next});
+  const unsubscribe=sound.subscribe(state=>statuses.push([state.enabled,state.context,state.failure]));
+  assert.deepEqual(statuses,[[false,'unopened','']]);
+  await sound.setEnabled(true);
+  assert.equal(sound.cue('pen',{id:'before',epoch:0}),true);
+  const recording=sound.createCaptureStream();
+  first.createStereoPanner=()=>{throw new DOMException('Device unavailable','NotSupportedError');};
+  assert.equal(sound.cue('paper',{id:'failed',epoch:0}),false);
+  assert.deepEqual(statuses.at(-1),[false,'unopened','NotSupportedError']);
+  assert.equal(closures,1);assert.equal(sound.snapshot().cached,0);assert.equal(sound.snapshot().active,0);
+  assert.equal(trackStops,1);recording.release();assert.equal(trackStops,1);
+  assert.equal(sound.trace().at(-1).disposition,'unavailable');
+  assert.equal(await sound.setEnabled(true),true);assert.equal(builds,2);
+  assert.deepEqual(statuses.at(-1),[true,'running','']);
+  assert.equal(sound.cue('paper',{id:'failed',epoch:0}),false);
+  assert.equal(sound.cue('paper',{id:'fresh',epoch:0}),true);
+  unsubscribe();await sound.setEnabled(false);assert.deepEqual(statuses.at(-1),[true,'running','']);
+});
+
+test('temporary interruptions, restored output and terminal closure update subscribers without replay',async()=>{
+  const output=mockAudio(),first=output.ctx,replacement=mockAudio().ctx,events=new EventTarget(),statuses=[];
+  first.addEventListener=events.addEventListener.bind(events);
+  first.removeEventListener=events.removeEventListener.bind(events);
+  const transition=state=>{first.state=state;events.dispatchEvent(new Event('statechange'));};
+  let builds=0;
+  const sound=createWorkshopSound({contextFactory:()=>++builds===1?first:replacement});
+  sound.subscribe(state=>statuses.push([state.enabled,state.context,state.failure]));
+  await sound.setEnabled(true);
+  assert.equal(sound.cue('pen',{id:'first',epoch:0}),true);
+  sound.setPaused(true);assert.equal(typeof output.sources[0].onended,'function');
+  transition('interrupted');
+  assert.deepEqual(statuses.at(-1),[true,'interrupted','']);assert.equal(sound.snapshot().active,0);
+  assert.equal(output.sources[0].onended,null);sound.setPaused(false);
+  assert.equal(sound.cue('paper',{id:'during',epoch:0}),false);
+  transition('running');assert.deepEqual(statuses.at(-1),[true,'running','']);
+  assert.equal(sound.cue('paper',{id:'during',epoch:0}),false);
+  transition('closed');assert.deepEqual(statuses.at(-1),[false,'unopened','InvalidStateError']);
+  assert.equal(await sound.setEnabled(true),true);assert.equal(builds,2);
+  transition('closed');assert.deepEqual(statuses.at(-1),[true,'running','']);
+  assert.equal(sound.cue('paper',{id:'fresh',epoch:0}),true);
+});
+
+test('a replacement graph with the same panner failure stays unavailable on the retry gesture',async()=>{
+  const first=mockAudio().ctx, second=mockAudio().ctx;
+  const failPanner=()=>{throw new DOMException('Stereo output unavailable','NotSupportedError');};
+  let builds=0;
+  const sound=createWorkshopSound({contextFactory:()=>++builds===1?first:second});
+  await sound.setEnabled(true);first.createStereoPanner=failPanner;second.createStereoPanner=failPanner;
+  assert.equal(sound.cue('pen',{id:'fail',epoch:0}),false);
+  assert.equal(await sound.setEnabled(true),false);
+  assert.equal(builds,2);assert.equal(sound.enabled,false);assert.equal(sound.snapshot().failure,'NotSupportedError');
+});

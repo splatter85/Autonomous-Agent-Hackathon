@@ -1,5 +1,5 @@
 import { createPixelRig } from './pixel-rig.js';
-import {atlasTravel, eyeFrameAt, installEyePatches, paintViews} from './awareness.js';
+import {atlasTravel, eyeFrameAt, installEyePatches, createViewBlend} from './awareness.js';
 import {installCastFingers,installSeatedSupport} from './cinematic-rig.js';
 import registration from './cast-registration.json' with {type:'json'};
 
@@ -119,10 +119,12 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
         ellipses:sockets[key],travel:[2,1]});
       layers[key]=layer;
     }
+    const paintViews=createViewBlend({defs,parent:face,layers,id:uid+'-head-blend',
+      bounds:{x:400,y:0,width:210,height:310}});
     let currentKey, currentPatch;
     updateFace=pose=>{
       const weights=pose.viewWeights||{[pose.view]:1};
-      paintViews(layers,weights,pose.view);
+      paintViews(weights,pose.view);
       for(const [viewName,track] of Object.entries(trackers)){
         if(weights[viewName]) track(pose.gazeX,pose.gazeY);
       }

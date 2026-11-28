@@ -1,4 +1,4 @@
-import {eyeFrameAt,installEyePatches,paintViews} from './awareness.js';
+import {eyeFrameAt,installEyePatches,createViewBlend} from './awareness.js';
 
 /* Pixel's five registered head views. Geometry is in the original raster pixels. */
 const SVG = 'http://www.w3.org/2000/svg';
@@ -102,6 +102,8 @@ export function createPixelHead(parent, {
     trackers[key]=installEyePatches({defs,parent:window,id:id+'-'+key+'-leds',imageId,ellipses:a.leds,travel:[13,7]});
     layers[key]=layer;
   }
+  const paintViews=createViewBlend({defs,parent:host,layers,id:id+'-blend',
+    bounds:{x:-headWidth*.6,y:-headWidth,width:headWidth*1.2,height:headWidth*1.2}});
   const state = { view: 'front', expression: 'neutral', tilt: 0, gazeX: 0, gazeY: 0, blink: false };
   let lastCell;
   function setPose(pose = {}) {
@@ -114,7 +116,7 @@ export function createPixelHead(parent, {
     host.setAttribute('transform', 'translate(' + neck.x + ' ' + neck.y + ') rotate(' + state.tilt + ')');
     host.setAttribute('data-view', state.view);
     const weights=pose.viewWeights || {[state.view]:1};
-    paintViews(layers,weights,state.view);
+    paintViews(weights,state.view);
     for(const [key,track] of Object.entries(trackers)) {
       if(weights[key]) track(state.gazeX,state.gazeY);
     }

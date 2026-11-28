@@ -188,12 +188,62 @@ export async function edges({openTab,out,resultFile,version,sleep}) {
       assert.deepEqual(row.failures,[]);assert.deepEqual(row.counts,[1,1,0,0,0]);
       return {failure:blocked.failure,finalCounts:row.counts};
     });
-    await check('blocked character image retains readable work and fallback',async()=>{
+    await check('browser-injected panner failure and explicit context closure update the sound button and permit one-click recovery',async()=>{
+      const instrument=`const NativeAudio=window.AudioContext;
+        window.avAudioContexts=[];
+        window.AudioContext=class extends NativeAudio {
+          constructor(...args){super(...args);window.avAudioContexts.push(this);}
+          createStereoPanner(){
+            if(window.avFailPanner){window.avFailPanner=false;throw new DOMException('QA simulated output failure','NotSupportedError');}
+            return super.createStereoPanner();
+          }
+        };`;
+      const t=await open({intercept:t=>t.send('Page.addScriptToEvaluateOnNewDocument',{source:instrument})});
+      const status=()=>t.js(`({sound:pixelPreview.sound.snapshot(),pressed:document.querySelector('#sound-toggle').getAttribute('aria-pressed'),
+        message:document.querySelector('#sound-status').textContent,contexts:avAudioContexts.map(context=>context.state)})`);
+      const running="pixelPreview.sound.snapshot().context==='running'&&document.querySelector('#sound-toggle').getAttribute('aria-pressed')==='true'";
+      async function failed(reason){
+        await t.poll("pixelPreview.sound.snapshot().failure==="+JSON.stringify(reason)+"&&document.querySelector('#sound-toggle').getAttribute('aria-pressed')==='false'");
+        const state=await status();
+        assert.equal(state.sound.enabled,false);assert.match(state.message,/unavailable/i);
+        return state;
+      }
+      await t.poll(running);
+      await t.js('window.avFailPanner=true');await click(t,'play-cycle');
+      const playbackFailure=await failed('NotSupportedError');
+      await click(t,'stop-cycle');await click(t,'sound-toggle');await t.poll(running);
+      await t.js('avAudioContexts.at(-1).close()');
+      const closed=await failed('InvalidStateError');
+      await click(t,'sound-toggle');await t.poll(running);
+      await click(t,'reset-preview');await click(t,'play-cycle');
+      await t.poll("pixelPreview.sound.trace().some(row=>row.epoch===pixelPreview.sound.snapshot().epoch&&row.name==='intake'&&row.disposition==='played')",10000);
+      const recovered=await status();
+      assert.deepEqual(recovered.contexts,['closed','closed','running']);
+      await click(t,'stop-cycle');
+      return {injected:'One transient stereo-panner failure, followed by explicit closure of a real browser AudioContext',
+        playbackFailure,closed,recovered};
+    });
+    await check('blocked character image preserves the current appearance and retries the same selection',async()=>{
       const t=await open({intercept:async t=>{await t.send('Network.enable');await t.send('Network.setBlockedURLs',{urls:['*aureus-parts.png*']});}});
-      const row=await t.js(`avQA.runCase(${JSON.stringify({...demo,robot:'aureus',outcome:'review',reduced:true})})`);
-      assert.deepEqual(row.counts,[1,0,0,0,1]);assert.deepEqual(row.failures,['Missing artwork']);
+      await select(t,{...demo,robot:'pixel',room:'study',outcome:'review',reduced:true});
+      const appearance=()=>t.js(`({character:pixelPreview.getMotion().character,room:pixelPreview.getMotion().room,
+        selected:document.querySelector('[data-character][aria-pressed="true"]').dataset.character,
+        warning:document.querySelector('#media-fallback').textContent,warningHidden:document.querySelector('#media-fallback').hidden,
+        source:document.querySelector('#source-mode').textContent})`);
+      const choose=()=>t.js("document.querySelector('[data-character=aureus]').click()");
+      await choose();
+      await t.poll("!document.querySelector('#media-fallback').hidden&&/retry/i.test(document.querySelector('#media-fallback').textContent)");
+      const retained=await appearance();
+      assert.equal(retained.character,'pixel');assert.equal(retained.selected,'pixel');assert.equal(retained.room,'study');
+      assert.match(retained.warning,/aureus/i);assert.match(retained.source,/Demonstration/);
       await t.shot('missing-art-fallback.jpg');
-      return {finalCounts:row.counts,source:await t.js("document.querySelector('#source-mode').textContent"),fallback:await t.js("document.querySelector('#media-fallback').textContent")};
+      await t.send('Network.setBlockedURLs',{urls:[]});await choose();
+      await t.poll("pixelPreview.getMotion().character==='aureus'&&document.querySelector('#media-fallback').hidden");
+      const recovered=await appearance();
+      assert.equal(recovered.selected,'aureus');assert.equal(recovered.room,'study');
+      const row=await t.js(`avQA.runCase(${JSON.stringify({...demo,robot:'aureus',room:'study',outcome:'review',reduced:true})})`);
+      assert.deepEqual(row.counts,[1,0,0,0,1]);assert.deepEqual(row.failures,[]);
+      return {retained,recovered,finalCounts:row.counts};
     });
   }finally{await Promise.all(tabs.map(t=>t.close().catch(()=>{})));}
   return rows.filter(r=>!r.pass).length;
