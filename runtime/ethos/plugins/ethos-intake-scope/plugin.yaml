@@ -1,0 +1,6 @@
+name: ethos-intake-scope
+version: '0.1.0'
+description: Enforce the reserved ETHOS Intake session's desk-only file and order-handoff boundary.
+kind: standalone
+provides_hooks:
+  - pre_tool_call

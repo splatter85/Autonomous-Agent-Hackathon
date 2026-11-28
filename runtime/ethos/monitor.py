@@ -1,0 +1,689 @@
+"""ETHOS model-free monitor: reads the desk, decides with monitor_policy, submits native wakes.
+
+It never answers approvals, never relays a Director answer and never carries item content into a
+wake. It writes nothing outside the desk's own .monitor directory, cannot send while run is off,
+and refuses to act on an owner hold. From the checkout root:
+
+    python -B runtime/ethos/monitor.py --root DESK --once [--dry-run] [--role worker|intake]
+    python -B runtime/ethos/monitor.py --root DESK --supervise
+    python -B runtime/ethos/monitor.py --root DESK --status | --stop
+
+The supervisor and the monitor child keep separate records (supervisor.json, monitor.json) so a
+child write cannot hide the supervisor's child pid or restart count.
+"""
+from __future__ import annotations
+
+import argparse
+import asyncio
+import json
+import os
+import re
+import sqlite3
+import subprocess
+import sys
+import time
+import uuid
+from contextlib import contextmanager, suppress
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from local_files import has_complete_order, is_redirected, local_directory, write_json  # noqa: E402
+from monitor_policy import Observation, choose  # noqa: E402
+
+HERMES = os.environ.get('HERMES_BIN', 'hermes')
+STATE_DIR = '.monitor'
+STATE, LOCK, STOP = 'state.json', 'monitor.lock', 'stop.flag'
+WATCH_GUARD, SUPERVISOR_GUARD = 'watch.sqlite', 'supervisor.sqlite'
+SUPERVISOR_LOCK = 'supervisor.lock'  # pre-upgrade metadata; never use it to terminate a process
+SUPERVISOR, CHILD = 'supervisor.json', 'monitor.json'
+POLL_SECONDS, MAX_RESTARTS, BACKOFF_BASE = 45, 5, 10
+WAKE_TEXTS = {
+    'worker': ("Monitor wake: the run switch is on. Recheck the current objective, the owner's controls "
+               "and pending inputs. If no task is active, check the oldest completed Work Intake order "
+               "not already recorded; admit only its approved work. Otherwise continue eligible assigned work. "
+               "This wake supplies no order contents and does not grant authorization."),
+    'intake': ("Monitor wake: an item is waiting in the inbox with no complete work order. Recheck the run "
+               "switch and the owner's controls, then work the oldest waiting item in order. This message "
+               "carries no new instruction and no item content."),
+}
+
+
+WATCHED = ('worker', 'intake')
+
+
+# --- small helpers -------------------------------------------------------------------------------
+
+def dir_state(root: Path) -> Path:
+    return local_directory(root / STATE_DIR, create=True)
+
+
+class MonitorBusy(RuntimeError):
+    pass
+
+
+@contextmanager
+def process_guard(directory: Path, name: str, *, existing_only: bool = False):
+    """An OS-released lock on one stable inode; never unlink or replace the guard file."""
+    path = directory / name
+    if is_redirected(path) or (path.exists() and path.stat().st_nlink != 1):
+        raise ValueError('invalid monitor guard path')
+    uri = path.absolute().as_uri() + ('?mode=rw' if existing_only else '?mode=rwc')
+    db = sqlite3.connect(uri, uri=True, timeout=0)
+    try:
+        try:
+            db.execute('BEGIN IMMEDIATE')
+        except sqlite3.OperationalError as exc:
+            if exc.sqlite_errorcode in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
+                raise MonitorBusy(name) from exc
+            raise
+        yield
+    finally:
+        db.close()
+
+
+def guard_held(directory: Path, name: str) -> bool:
+    if not (directory / name).exists():
+        return False
+    try:
+        with process_guard(directory, name, existing_only=True):
+            return False
+    except MonitorBusy:
+        return True
+
+
+def read_json(path: Path, default):
+    try:
+        return json.loads(path.read_bytes())
+    except (OSError, ValueError):
+        return default
+
+
+def read_wake_state(path: Path) -> dict:
+    try:
+        state = json.loads(path.read_bytes())
+    except FileNotFoundError:
+        return {'receipts': {}}
+    except (OSError, ValueError) as exc:
+        raise ValueError('wake state is unreadable; refusing to submit') from exc
+    if (not isinstance(state, dict) or not isinstance(state.get('receipts'), dict)
+            or any(not isinstance(receipt, dict) for receipt in state['receipts'].values())):
+        raise ValueError('wake state has an invalid shape; refusing to submit')
+    return state
+
+
+def alive(pid) -> bool:
+    """Legacy PID metadata is only a conservative migration guard, not a kill authorization."""
+    if type(pid) is not int or pid <= 0:
+        return False
+    import csv
+    out = subprocess.run(['tasklist', '/FI', f'PID eq {pid}', '/FO', 'CSV', '/NH'],
+                         capture_output=True, text=True, timeout=5, check=True)
+    return any(len(row) > 1 and row[1] == str(pid) for row in csv.reader(out.stdout.splitlines()))
+
+
+def legacy_owner(directory: Path, *, supervisor: bool) -> bool:
+    name, legacy_lock, key = ((SUPERVISOR, SUPERVISOR_LOCK, 'supervisor_pid') if supervisor
+                              else (CHILD, LOCK, 'pid'))
+    record = read_json(directory / name, {})
+    if record.get('guarded') is True:
+        return False
+    claim = read_json(directory / legacy_lock, {})
+    return alive(claim.get('pid') or record.get(key))
+
+
+def role_binding(root: Path, role: str) -> dict | None:
+    entry = (read_json(root / 'role-bindings.json', {}).get('roles') or {}).get(role)
+    return entry if isinstance(entry, dict) and entry.get('session_id') else None
+
+
+def role_db(root: Path, role: str, home: Path) -> Path:
+    """A role in its own profile keeps its own store; the root home serves the default profile."""
+    profile = (role_binding(root, role) or {}).get('profile')
+    if profile and profile not in ('default', 'local'):
+        return home / 'profiles' / profile / 'state.db'
+    return home / 'state.db'
+
+
+def store_rows(db: Path, sql: str, params: tuple = ()) -> list:
+    import sqlite3
+    try:
+        con = sqlite3.connect(db.absolute().as_uri() + '?mode=ro', uri=True, timeout=2)
+        try:
+            return con.execute(sql, params).fetchall()
+        finally:
+            con.close()
+    except sqlite3.Error as exc:
+        raise RuntimeError('native admission store unavailable') from exc
+
+
+def turn_end(session_id: str, db: Path) -> tuple[str, str | None]:
+    rows = store_rows(db, "select admission_id, outcome from session_admissions "
+                          "where target_session_id=? and status='terminal' order by seq desc limit 1",
+                      (session_id,))
+    if not rows:
+        return 'none', None
+    outcome = (rows[0][1] or '').lower()
+    kind = ('completed' if outcome == 'completed' else
+            'verified_failure' if outcome in ('failed', 'error') else 'unclassified')
+    return kind, rows[0][0]
+
+
+def idle_seconds(session_id: str, db: Path) -> float | None:
+    rows = store_rows(db, 'select last_activity_at from sessions where id=?', (session_id,))
+    return max(0.0, time.time() - float(rows[0][0])) if rows and rows[0][0] else None
+
+
+def tool_items(session_id: str, db: Path) -> int | None:
+    rows = store_rows(db, "select count(*) from messages where session_id=? and role='tool'", (session_id,))
+    return int(rows[0][0]) if rows else None
+
+
+def wake_finished(admission_id, db: Path) -> bool:
+    """Read the exact persisted wake; retained for inspection of pre-upgrade receipts."""
+    if not admission_id:
+        return False
+    rows = store_rows(db, 'select status from session_admissions where admission_id=? limit 1', (admission_id,))
+    return bool(rows) and rows[0][0] == 'terminal'
+
+
+def receipt_key(role, turn_id, trigger_id):
+    if role == 'worker' and trigger_id:
+        return f'worker:order:{trigger_id}'
+    key = trigger_id if role == 'intake' else turn_id
+    return f'{role}:{key}' if key else None
+
+
+def reconcile_wakes(state, role, binding, db) -> bool:
+    """Reconcile the original request, never resubmit based on an absent ledger row."""
+    changed = False
+    for key, receipt in state['receipts'].items():
+        if not key.startswith(f'{role}:') or receipt.get('settled'):
+            continue
+        request, aid = receipt.get('input_id'), receipt.get('admission_id')
+        if not (request or aid) or receipt.get('session_id', binding['session_id']) != binding['session_id']:
+            continue
+        rows = store_rows(db, 'select admission_id, status, outcome, generation from session_admissions '
+                          'where target_session_id=? and ' + ('request_id=?' if request else 'admission_id=?'),
+                          (binding['session_id'], request or aid))
+        if len(rows) != 1:
+            continue
+        admission, status, outcome, generation = rows[0]
+        # Only a claimed native execution or its settled generation proves a start.
+        started = status in ('started', 'terminal') and type(generation) is int and generation > 0
+        refused = status == 'terminal' and outcome == 'rejected' and generation is None
+        counted = receipt.get('counted', not request and receipt.get('started', False))
+        updated = dict(receipt, admission_id=admission)
+        if (started or refused) and not counted:
+            updated.update(attempts=receipt.get('attempts', 0) + 1, counted=True)
+        if status in ('queued', 'started', 'terminal'):
+            updated.update(delivery_unknown=False, started=bool(started), native_status=status,
+                           settled=status == 'terminal', native_outcome=outcome)
+        if updated != receipt:
+            receipt.update(updated)
+            changed = True
+    return changed
+
+
+def outstanding_wakes(state, role):
+    return any(not r.get('settled') and (r.get('input_id') or r.get('admission_id') or r.get('delivery_unknown'))
+               for key, r in state['receipts'].items() if key.startswith(f'{role}:'))
+
+
+def ingested_drop_names(root: Path) -> set[str]:
+    """Drop names the spool has already recorded, from either the live or the archived item."""
+    recorded = set()
+    for parent in ('inbox', 'originals'):
+        for source in (root / parent).glob('*/source.json'):
+            try:
+                value = json.loads(source.read_bytes()).get('source_id')
+            except (OSError, ValueError):
+                continue
+            if isinstance(value, str):
+                recorded.add(value)
+    return recorded
+
+
+def ingest_backlog(root: Path, stale_seconds: float = 60.0) -> int:
+    """Published drops still waiting to be ingested; a healthy spool clears these within seconds.
+
+    A drop the spool has recorded (live item or archived item) is consumed, not backlog - the spool
+    leaves the published directory in place, so the record is what distinguishes the two.
+    """
+    drop = root / 'desk-drop'
+    if not drop.is_dir():
+        return 0
+    recorded = ingested_drop_names(root)
+    now = time.time()
+    total = 0
+    for item in drop.glob('*.ready'):
+        try:
+            if item.name in recorded:
+                continue
+            if item.is_dir() and now - item.stat().st_mtime >= stale_seconds:
+                total += 1
+        except OSError:
+            continue
+    return total
+
+
+def inbox_waiting(root: Path) -> list[str]:
+    """Numbers of inbox items whose work order is not complete yet."""
+    waiting = []
+    inbox = root / 'inbox'
+    if not inbox.is_dir():
+        return waiting
+    for item in sorted(inbox.iterdir()):
+        if not (item.is_dir() and item.name.isdigit()):
+            continue
+        order = root / 'work-orders' / item.name / 'order.md'
+        try:
+            done = has_complete_order(order)
+        except OSError:
+            done = False
+        if not done:
+            waiting.append(item.name)
+    return waiting
+
+
+def pending_worker_order(root: Path, desk: dict) -> str | None:
+    """Find the oldest archived Intake order whose header asks for work, not an authorization."""
+    originals = root / 'originals'
+    orders = root / 'work-orders'
+    if not originals.is_dir() or not orders.is_dir() or is_redirected(originals) or is_redirected(orders):
+        return None
+    closed = {entry['order'] for entry in desk.get('closed_tasks', [])
+              if isinstance(entry, dict) and isinstance(entry.get('order'), str)}
+    numbers = (p.name for p in originals.iterdir() if re.fullmatch(r'[0-9]{6,}', p.name)
+               and p.is_dir() and not is_redirected(p))
+    for number in sorted(numbers, key=lambda n: (int(n), n)):
+        relative = f'work-orders/{number}/order.md'
+        if relative in closed:
+            continue
+        manifest = originals / number / 'source.json'
+        order = root / relative
+        try:
+            if (is_redirected(manifest) or not manifest.is_file() or manifest.stat().st_nlink != 1
+                    or is_redirected(order.parent) or is_redirected(order) or not order.is_file()
+                    or order.stat().st_nlink != 1):
+                continue
+            source = read_json(manifest, {})
+            if not isinstance(source, dict) or source.get('number') != number or source.get('source') not in ('mailpit', 'desk-drop'):
+                continue
+            with order.open('rb') as stream:
+                heading, blank, marker = (stream.readline(128).rstrip(b'\r\n') for _ in range(3))
+            if (heading == f'# Work order {number}'.encode('ascii') and blank == b''
+                    and marker in (b'Work requested: Yes.', b'**Work requested:** Yes.')
+                    and has_complete_order(order)):
+                return number
+        except OSError:
+            continue
+    return None
+
+
+# --- gateway client ------------------------------------------------------------------------------
+
+class Gateway:
+    def __init__(self, ws):
+        self.ws, self._id = ws, 0
+        self.transport_failed = False
+
+    @classmethod
+    async def open(cls, profile: str | None = None):
+        from websockets.asyncio.client import connect
+        command = [HERMES, *(('-p', profile) if profile else ()), 'gateway', 'attach', '--json']
+        ticket = await asyncio.to_thread(lambda: json.loads(subprocess.run(
+            command, check=True, capture_output=True, encoding='utf-8', timeout=30).stdout))
+        return cls(await connect(ticket['url'], subprotocols=ticket['protocols'], open_timeout=15, close_timeout=2))
+
+    async def close(self):
+        await self.ws.close()
+
+    async def rpc(self, method, timeout: float = 30.0, **params):
+        """Bound the whole exchange, even if the gateway keeps producing unrelated frames."""
+        self._id += 1
+        rid = self._id
+        try:
+            async with asyncio.timeout(timeout):
+                await self.ws.send(json.dumps({'jsonrpc': '2.0', 'id': rid, 'method': method, 'params': params}))
+                while True:
+                    msg = json.loads(await self.ws.recv())
+                    if not isinstance(msg, dict):
+                        raise ValueError('expected one RPC frame')
+                    if msg.get('id') == rid:
+                        return msg.get('result'), msg.get('error')
+        except TimeoutError:
+            self.transport_failed = True
+            return None, f'no response to {method} within {timeout:g}s'
+        except (OSError, ValueError):
+            self.transport_failed = True
+            return None, f'transport error on {method}'
+
+
+# --- observe / decide / act ---------------------------------------------------------------------
+
+async def observe(root: Path, role: str, gw: Gateway, home: Path, state: dict) -> Observation:
+    binding = role_binding(root, role)
+    db = role_db(root, role, home)
+    info, error = (await gw.rpc('session.resume', session_id=binding['session_id'], omit_messages=True)
+                   if binding else (None, 'no binding'))
+    readable = (isinstance(info, dict) and error is None and binding is not None
+                and info.get('session_id') == binding['session_id'] and type(info.get('running')) is bool)
+    info = info if readable else {}
+    pending = info.get('pending')
+    open_requests = info.get('open_requests')
+    prompts = info.get('prompts')
+    running = info.get('running') is True
+    unsettled_native = readable and bool(store_rows(
+        db, "select 1 from session_admissions where target_session_id=? and status in ('unknown','started') limit 1",
+        (binding['session_id'],)))
+    kind, admission = turn_end(binding['session_id'], db) if readable else ('none', None)
+    # Read owner controls after the native snapshot. The effect boundary checks them again.
+    desk = read_json(root / 'current-objectives.json', {})
+    desk = desk if isinstance(desk, dict) and desk.get('schema') == 'ethos.current-objectives.v1' else {}
+    run, task = desk.get('run'), desk.get('current_task')
+    run = run if isinstance(run, dict) else {}
+    task = task if isinstance(task, dict) else {}
+
+    waiting_for_owner = role == 'worker' and task.get('state') == 'waiting'
+    backlog = 0
+    if role == 'intake':
+        waiting = inbox_waiting(root)
+        backlog = ingest_backlog(root)
+        current_work = bool(waiting) or running
+        trigger = waiting[0] if waiting else None
+    else:
+        trigger = pending_worker_order(root, desk) if not task and not running else None
+        current_work = (bool(task) and not waiting_for_owner) or trigger is not None
+    execution = ('active' if running else
+                 'waiting_reply' if waiting_for_owner else
+                 'deliberate_stop' if run.get('enabled') is False and run.get('owner_hold') else
+                 'idle' if readable and not unsettled_native else 'unknown')
+    key = receipt_key(role, admission, trigger)
+    receipts = state['receipts'].get(key, {})
+    head = None
+    pending_known = isinstance(pending, list)
+    if pending_known and pending:
+        first = pending[0]
+        head = (first.get('admission_id') or first.get('identity') or first.get('input_id')
+                if isinstance(first, dict) else None)
+        pending_known = isinstance(head, str) and bool(head)
+    return Observation(
+        role=role, run=run.get('enabled'), owner_hold=run.get('owner_hold'), current_work=current_work,
+        route_verified=readable, execution=execution, pending_head=head,
+        approval_open=(bool(prompts or open_requests)
+                       if isinstance(prompts, list) and isinstance(open_requests, list) else None),
+        turn_end=kind, turn_id=admission,
+        attempts_started_or_refused=receipts.get('attempts', 0),
+        delivery_unknown=outstanding_wakes(state, role), prior_wake_started=bool(receipts.get('started')),
+        idle_seconds=idle_seconds(binding['session_id'], db) if readable else None,
+        completed_tool_items=tool_items(binding['session_id'], db) if readable else None,
+        trigger_id=trigger, pending_known=pending_known,
+        already_notified=bool(receipts.get('notified')),
+        prior_wake_finished=bool(receipts.get('settled')) if trigger else False,
+        ingest_backlog=backlog, desk_revision=desk.get('revision'),
+    )
+
+
+async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool) -> dict:
+    directory = root / STATE_DIR if dry_run else dir_state(root)
+    path = directory / STATE
+    state = read_wake_state(path)
+    binding = role_binding(root, role)
+    if binding and reconcile_wakes(state, role, binding, role_db(root, role, home)) and not dry_run:
+        write_json(path, state, replace=True)
+    observation = await observe(root, role, gw, home, state)
+    decision = choose(observation)
+    identity = receipt_key(role, observation.turn_id, observation.trigger_id)
+    record = {'role': role, 'identity': identity, 'execution': observation.execution,
+              'turn_end': observation.turn_end, 'action': decision.action, 'reason': decision.reason,
+              'reference': decision.reference, 'submitted': False}
+    if decision.action == 'schedule_existing':
+        # This gateway drains its FIFO itself; its submit RPC cannot schedule an existing head.
+        return dict(record, action='wait', reason='native input is already queued; no separate head scheduler')
+    if decision.action == 'notify_exhausted':
+        # Do not claim delivery, or send over the watched role's operator connection, as a peer.
+        return dict(record, reason='wake limit reached; verified companion notice transport is not configured')
+    if dry_run or decision.action != 'propose_wake' or not (binding and identity):
+        return record
+
+    latest = await observe(root, role, gw, home, state)
+    latest_key = receipt_key(role, latest.turn_id, latest.trigger_id)
+    if (choose(latest) != decision or latest_key != identity or latest.desk_revision != observation.desk_revision
+            or role_binding(root, role) != binding):
+        return dict(record, action='wait', reason='owner controls, target or native eligibility changed before admission')
+
+    previous = state['receipts'].get(identity)
+    rid = str(uuid.uuid4())
+    receipt = {'attempts': (previous or {}).get('attempts', 0), 'input_id': rid,
+               'session_id': binding['session_id'], 'delivery_unknown': True, 'at': time.time()}
+    state['receipts'][identity] = receipt
+    write_json(path, state, replace=True)  # must land before any request can cross the gateway
+    owner = read_json(root / 'current-objectives.json', {})
+    if ((directory / STOP).exists() or not isinstance(owner, dict) or type(latest.desk_revision) is not int
+            or owner.get('revision') != latest.desk_revision or role_binding(root, role) != binding
+            or not isinstance(owner.get('run'), dict) or owner['run'].get('enabled') is not True
+            or owner['run'].get('owner_hold') is not False):
+        if previous is None:
+            del state['receipts'][identity]
+        else:
+            state['receipts'][identity] = previous
+        write_json(path, state, replace=True)
+        return dict(record, action='wait', reason='owner controls or target changed at admission boundary')
+
+    try:
+        result, error = await gw.rpc('prompt.submit', session_id=binding['session_id'],
+                                     text=WAKE_TEXTS[role], input_id=rid)
+    except OSError:
+        result, error = None, 'transport lost before receipt'
+    aid = result.get('admission_id') if isinstance(result, dict) else None
+    if error is not None or not isinstance(aid, str) or not aid:
+        return dict(record, outcome={'state': 'uncertain', 'input_id': rid})
+    receipt.update(admission_id=aid, delivery_unknown=False, native_status='accepted')
+    write_json(path, state, replace=True)
+    return dict(record, submitted=True, outcome={'state': 'accepted', 'input_id': rid, 'admission_id': aid})
+
+
+# --- process shapes ------------------------------------------------------------------------------
+
+async def watch(root: Path, role: str, home: Path) -> int:
+    directory = dir_state(root)
+    if legacy_owner(directory, supervisor=False):
+        print('legacy monitor still owns this desk', file=sys.stderr)
+        return 3
+    try:
+        with process_guard(directory, WATCH_GUARD):
+            return await watch_locked(root, directory, role, home)
+    except MonitorBusy:
+        print('monitor already owns this desk', file=sys.stderr)
+        return 3
+
+
+async def watch_locked(root: Path, directory: Path, role: str, home: Path) -> int:
+    gateways: dict[str | None, Gateway] = {}
+    stop_flag = directory / STOP
+    try:
+        while not stop_flag.exists():
+            records = {}
+            for watched in WATCHED:
+                if stop_flag.exists():
+                    break
+                binding = role_binding(root, watched)
+                if binding is None:
+                    records[watched] = {'role': watched, 'action': 'wait', 'execution': 'unknown',
+                                        'submitted': False, 'reason': 'no enrolled role binding'}
+                    continue
+                profile = binding.get('profile')
+                try:
+                    if profile not in gateways:
+                        gateways[profile] = await Gateway.open(profile)
+                    gw = gateways[profile]
+                    records[watched] = await run_once(root, watched, gw, home, dry_run=False)
+                    if gw.transport_failed:
+                        records[watched]['route_health'] = 'transport degraded; will reconnect'
+                        await gateways.pop(profile).close()
+                except Exception as exc:  # a broken route must be recorded, not fatal to the other role
+                    records[watched] = {'role': watched, 'action': 'wait', 'execution': 'unknown',
+                                        'submitted': False, 'reason': str(exc) if type(exc) is RuntimeError
+                                        else f'role observation failed ({type(exc).__name__})'}
+                    dead = gateways.pop(profile, None)
+                    if dead:
+                        with suppress(Exception):
+                            await dead.close()
+            write_json(directory / CHILD, {'state': 'running', 'guarded': True, 'pid': os.getpid(),
+                                           'watched': list(WATCHED), 'at': time.time(), 'records': records},
+                       replace=True)
+            deadline = time.monotonic() + POLL_SECONDS
+            while not stop_flag.exists() and time.monotonic() < deadline:
+                await asyncio.sleep(min(0.5, max(0, deadline - time.monotonic())))
+        write_json(directory / CHILD, {'state': 'stopped', 'guarded': True, 'pid': os.getpid(), 'role': role,
+                                       'reason': 'stop-requested', 'at': time.time()}, replace=True)
+        return 0
+    finally:
+        for gw in gateways.values():
+            with suppress(Exception):
+                await gw.close()
+
+
+def supervise(root: Path, role: str, home: Path) -> int:
+    directory = dir_state(root)
+    if legacy_owner(directory, supervisor=True) or legacy_owner(directory, supervisor=False):
+        print('legacy supervisor or monitor still owns this desk', file=sys.stderr)
+        return 3
+    try:
+        with process_guard(directory, SUPERVISOR_GUARD):
+            if guard_held(directory, WATCH_GUARD):
+                raise MonitorBusy(WATCH_GUARD)
+            # A deliberate supervisor start clears only the process stop marker: never the owner's hold.
+            (directory / STOP).unlink(missing_ok=True)
+            return supervise_locked(root, directory, role, home)
+    except MonitorBusy:
+        print('supervisor or watcher already owns this desk', file=sys.stderr)
+        return 3
+
+
+def supervise_locked(root: Path, directory: Path, role: str, home: Path) -> int:
+    restarts = 0
+    stop_flag = directory / STOP
+    record = {'guarded': True, 'supervisor_pid': os.getpid(), 'role': role}
+    while not stop_flag.exists():
+        child = subprocess.Popen([sys.executable, '-B', str(Path(__file__).resolve()), '--root', str(root),
+                                  '--role', role, '--hermes-home', str(home.absolute()), '--watch'])
+        write_json(directory / SUPERVISOR, dict(record, state='running', child_pid=child.pid,
+                                               restarts=restarts, at=time.time()), replace=True)
+        if child.wait() == 3:
+            write_json(directory / SUPERVISOR, dict(record, state='conflict', at=time.time()), replace=True)
+            return 3
+        if stop_flag.exists():
+            break
+        if restarts == MAX_RESTARTS:
+            write_json(directory / SUPERVISOR, dict(record, state='exhausted', restarts=restarts,
+                                                   at=time.time()), replace=True)
+            return 4
+        restarts += 1
+        write_json(directory / SUPERVISOR, dict(record, state='restarting', restarts=restarts,
+                                               reason='child-exited', at=time.time()), replace=True)
+        deadline = time.monotonic() + min(BACKOFF_BASE * (2 ** (restarts - 1)), 300)
+        while not stop_flag.exists() and time.monotonic() < deadline:
+            time.sleep(min(0.5, max(0, deadline - time.monotonic())))
+    write_json(directory / SUPERVISOR, dict(record, state='stopped', restarts=restarts, at=time.time()), replace=True)
+    return 0
+
+
+def process_owners(directory: Path) -> tuple[bool, bool]:
+    return (guard_held(directory, SUPERVISOR_GUARD) or legacy_owner(directory, supervisor=True),
+            guard_held(directory, WATCH_GUARD) or legacy_owner(directory, supervisor=False))
+
+
+def status(root: Path) -> int:
+    directory = dir_state(root)
+    supervisor = read_json(directory / SUPERVISOR, {})
+    child = read_json(directory / CHILD, {})
+    supervising, watching = process_owners(directory)
+    stop_requested = (directory / STOP).exists()
+    running = watching and not stop_requested
+    if stop_requested:
+        state = 'stopping' if supervising or watching else 'stopped'
+    elif watching:
+        state = 'running'
+    elif supervising:
+        state = 'restarting' if supervisor.get('state') == 'restarting' else 'starting'
+    else:
+        old_state = supervisor.get('state') or child.get('state')
+        state = 'not-running' if old_state in ('running', 'restarting') else old_state or 'never-started'
+    records = child.get('records') or {}
+    print(json.dumps({'state': state, 'running': running, 'supervisor': supervisor, 'child': child,
+                      'supervisor_lock_live': supervising, 'monitor_lock_live': watching,
+                      'stop_flag': stop_requested, 'records': records}, indent=1))
+    return 0 if running else 1
+
+
+def stop(root: Path) -> int:
+    directory = dir_state(root)
+    flag = directory / STOP
+    if is_redirected(flag):
+        raise ValueError('invalid monitor stop flag')
+    flag.touch()
+    supervising, watching = process_owners(directory)
+    stopped = not (supervising or watching)
+    print(json.dumps({'stopped': stopped, 'stop_flag': True,
+                      'supervisor_lock_live': supervising, 'monitor_lock_live': watching}))
+    return 0 if stopped else 5
+
+
+async def main_async(args) -> int:
+    root = local_directory(args.root.absolute())
+    if args.status:
+        return status(root)
+    if args.stop:
+        return stop(root)
+    if args.supervise:
+        return await asyncio.to_thread(supervise, root, args.role, args.hermes_home)
+    if args.watch:
+        return await watch(root, args.role, args.hermes_home)
+    async def check_once() -> int:
+        binding = role_binding(root, args.role)
+        if not binding:
+            print(f'no enrolled {args.role} binding', file=sys.stderr)
+            return 2
+        gw = await Gateway.open(binding.get('profile'))
+        try:
+            result = await run_once(root, args.role, gw, args.hermes_home, dry_run=args.dry_run)
+            print(json.dumps(result, indent=1))
+            return 0
+        finally:
+            await gw.close()
+
+    if args.dry_run:
+        return await check_once()
+    directory = dir_state(root)
+    if legacy_owner(directory, supervisor=True) or legacy_owner(directory, supervisor=False):
+        print('legacy supervisor or monitor still owns this desk', file=sys.stderr)
+        return 3
+    try:
+        with process_guard(directory, WATCH_GUARD):
+            if guard_held(directory, SUPERVISOR_GUARD):
+                raise MonitorBusy(SUPERVISOR_GUARD)
+            return await check_once()
+    except MonitorBusy:
+        print('supervisor or watcher already owns this desk', file=sys.stderr)
+        return 3
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root', type=Path, required=True)
+    parser.add_argument('--role', choices=('worker', 'intake'), default='worker')
+    parser.add_argument('--hermes-home', type=Path,
+                        default=Path(os.environ.get('HERMES_HOME') or (Path.home() / 'AppData/Local/hermes')))
+    group = parser.add_mutually_exclusive_group(required=True)
+    for flag in ('--once', '--watch', '--supervise', '--status', '--stop'):
+        group.add_argument(flag, action='store_true')
+    parser.add_argument('--dry-run', action='store_true')
+    args = parser.parse_args()
+    if args.dry_run and not args.once:
+        parser.error('--dry-run requires --once')
+    return asyncio.run(main_async(args))
+
+
+if __name__ == '__main__':
+    sys.exit(main())

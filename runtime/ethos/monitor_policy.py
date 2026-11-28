@@ -1,0 +1,77 @@
+"""Pure wake/assessment policy. It cannot admit a turn or send any native message."""
+from dataclasses import dataclass
+from typing import Literal
+
+WAKE_ATTEMPTS = 10
+INACTIVITY_SECONDS = 600
+DRIFT_TOOL_ITEMS = 300
+
+
+@dataclass(frozen=True)
+class Observation:
+    role: Literal['worker', 'intake']
+    run: bool | None
+    owner_hold: bool | None
+    current_work: bool | None
+    route_verified: bool
+    execution: Literal['idle', 'active', 'waiting_reply', 'deliberate_stop', 'unknown']
+    pending_head: str | None
+    approval_open: bool | None
+    turn_end: Literal['completed', 'verified_failure', 'none', 'unclassified', 'interrupted']
+    turn_id: str | None
+    attempts_started_or_refused: int
+    delivery_unknown: bool
+    prior_wake_started: bool
+    idle_seconds: float | None
+    completed_tool_items: int | None
+    trigger_id: str | None = None
+    pending_known: bool = True
+    already_notified: bool = False
+    prior_wake_finished: bool = False
+    ingest_backlog: int = 0
+    desk_revision: int | None = None
+
+
+@dataclass(frozen=True)
+class Decision:
+    action: Literal['wait', 'assess_continuity', 'schedule_existing', 'propose_wake', 'notify_exhausted']
+    reason: str
+    reference: str | None = None
+
+
+def choose(o: Observation) -> Decision:
+    if o.run is not True or o.owner_hold is not False:
+        return Decision('wait', 'run is off or owner hold is present or unknown')
+    if not o.route_verified:
+        return Decision('wait', 'no authenticated route')
+    if o.approval_open is not False:
+        return Decision('wait', 'approval is open or unobserved')
+    if not o.pending_known or o.delivery_unknown:
+        return Decision('wait', 'reconcile native input and delivery before any action')
+    if o.current_work is not True:
+        if o.role == 'intake' and o.ingest_backlog:
+            return Decision('wait', f'{o.ingest_backlog} published drop(s) sitting un-ingested; '
+                                    'the spool may not be running')
+        return Decision('wait', 'no confirmed eligible work')
+    if o.execution == 'active':
+        if ((o.idle_seconds is not None and o.idle_seconds >= INACTIVITY_SECONDS) or
+                (o.completed_tool_items is not None and o.completed_tool_items >= DRIFT_TOOL_ITEMS)):
+            return Decision('assess_continuity', 'inspect progress; do not interrupt', o.turn_id)
+        return Decision('wait', 'leave the running role quiet')
+    if o.execution != 'idle' or o.turn_end in ('unclassified', 'interrupted'):
+        return Decision('wait', 'leave explicit waits, interruptions and unknown execution quiet')
+    if o.pending_head is not None:
+        return Decision('schedule_existing', 'use precisely this eligible native queue head', o.pending_head)
+    if o.prior_wake_started and not o.prior_wake_finished:
+        return Decision('wait', 'a wake for this observation already started and its turn has not ended')
+    if o.turn_end in ('completed', 'verified_failure') and o.turn_id:
+        reference = o.turn_id
+    elif o.turn_end == 'none' and o.trigger_id:
+        reference = o.trigger_id
+    else:
+        return Decision('wait', 'no classified turn end or eligible item identity')
+    if o.attempts_started_or_refused >= WAKE_ATTEMPTS:
+        if o.already_notified:
+            return Decision('wait', 'exhaustion for this identity was already reported', reference)
+        return Decision('notify_exhausted', 'notify Director and Continuity once', reference)
+    return Decision('propose_wake', 'recheck the same role, controls and pending inputs before admission', reference)

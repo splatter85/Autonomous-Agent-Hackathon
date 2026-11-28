@@ -1,0 +1,162 @@
+import asyncio
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import AsyncMock, patch
+
+SCRIPT = Path(__file__).resolve().parents[1] / 'objectives.py'
+sys.path.insert(0, str(SCRIPT.parent))
+from peer_inspection import inspect_peer
+
+
+class ObjectivesTest(unittest.TestCase):
+    def setUp(self):
+        temp_root = Path(os.environ['TMPDIR']).resolve()
+        self.assertFalse(temp_root.is_relative_to(SCRIPT.parents[2]))
+        scratch = tempfile.TemporaryDirectory(dir=temp_root)
+        self.addCleanup(scratch.cleanup)
+        self.root = Path(scratch.name)
+        self.run_cli('init', '--objective', 'Check synthetic receiving work.', '--mode', 'rolling')
+
+    def run_cli(self, *args, ok=True):
+        result = subprocess.run([sys.executable, '-B', str(SCRIPT), '--root', str(self.root), *args],
+                                capture_output=True, text=True)
+        if not ok:
+            self.assertNotEqual(result.returncode, 0)
+            return result.stderr
+        self.assertEqual(result.returncode, 0, result.stderr)
+        return json.loads(result.stdout)
+
+    def test_starts_off_and_status_does_not_mutate(self):
+        state = self.run_cli('status')
+        self.assertFalse(state['run']['enabled'])
+        self.assertFalse(state['run']['owner_hold'])
+        self.assertEqual(self.run_cli('status'), state)
+
+    def test_inspection_reports_only_the_enrolled_peers_queue_and_receipt(self):
+        sid, aid = 'local-' + 'a' * 64, 'b' * 32
+        binding = {'session_id': sid, 'profile': 'default', 'route': f'agent:main:local:dm:{sid}'}
+        (self.root / 'role-bindings.json').write_text(json.dumps(
+            {'schema': 'ethos.role-bindings.v1', 'roles': {'worker': binding}}))
+        snapshot = {'session_id': sid, 'running': False, 'open_requests': [],
+                    'prompts': [{'kind': 'approval', 'command': 'private approval details'}],
+                    'pending': [{'admission_id': aid, 'text': 'private input content'}]}
+        receipt = {'admission_id': aid, 'ref': {'session_id': sid}, 'status': 'terminal',
+                   'outcome': 'completed', 'execution_generation': 3}
+        gateway = AsyncMock()
+        gateway.rpc.side_effect = [(snapshot, None), (snapshot, None), (receipt, None),
+                                   (snapshot, None), ({**receipt, 'ref': {'session_id': 'other'}}, None)]
+        with patch('peer_inspection.Gateway.open', return_value=gateway):
+            status = asyncio.run(inspect_peer(self.root, 'worker'))
+            self.assertEqual(status['pending_admission_ids'], [aid])
+            self.assertEqual(status['open_approvals'][0]['role'], 'worker')
+            self.assertNotIn('private', json.dumps(status))
+            self.assertEqual(asyncio.run(inspect_peer(self.root, 'worker', aid))['outcome'], 'completed')
+            with self.assertRaisesRegex(ValueError, 'receipt unavailable'):
+                asyncio.run(inspect_peer(self.root, 'worker', aid))
+        self.assertEqual([call.args[0] for call in gateway.rpc.await_args_list],
+                         ['session.resume', 'session.resume', 'prompt.receipt', 'session.resume', 'prompt.receipt'])
+        self.assertEqual(gateway.close.await_count, 3)
+
+    def test_inspection_refuses_unknown_role_and_arbitrary_receipt_input(self):
+        self.assertIn('invalid choice', self.run_cli('peer-status', 'unrelated-session', ok=False))
+        self.assertIn('hexadecimal', self.run_cli('receipt', 'worker', '../other', ok=False))
+
+    def bind(self, role='worker', session_id='local-fixture-role'):
+        (self.root / 'role-bindings.json').write_text(json.dumps(
+            {'schema': 'ethos.role-bindings.v1', 'roles': {role: {'session_id': session_id}}}))
+        return session_id
+
+    def test_run_requires_exactly_one_qualified_identity(self):
+        self.assertIn('exactly one', self.run_cli('run', '--reason', 'x', ok=False))
+        self.assertIn('role bindings', self.run_cli('run', '--reason', 'x', '--session', 'local-nope', ok=False))
+
+    def test_unenrolled_session_is_refused(self):
+        self.bind()
+        self.assertIn('not an enrolled role session',
+                      self.run_cli('run', '--reason', 'x', '--session', 'local-somebody-else', ok=False))
+        self.assertFalse(self.run_cli('status')['run']['enabled'])
+
+    def test_enrolled_role_sets_run_and_records_who_and_why(self):
+        session_id = self.bind()
+        out = self.run_cli('run', '--reason', 'Authorized synthetic receiving work', '--session', session_id)
+        self.assertTrue(out['run']['enabled'])
+        self.assertFalse(out['run']['owner_hold'])
+        self.assertEqual(out['run']['set_by'], f'role:worker:{session_id[:16]}')
+        self.assertEqual(out['run']['reason'], 'Authorized synthetic receiving work')
+        self.assertEqual(self.run_cli('status'), out)
+
+    def test_role_cannot_release_an_owner_hold(self):
+        session_id = self.bind()
+        self.run_cli('stop', '--reason', 'Owner paused fixture')
+        held = (self.root / 'current-objectives.json').read_bytes()
+        self.assertIn('owner hold',
+                      self.run_cli('run', '--reason', 'carry on', '--session', session_id, ok=False))
+        self.assertEqual((self.root / 'current-objectives.json').read_bytes(), held)
+        self.assertTrue(self.run_cli('status')['run']['owner_hold'])
+
+    def test_description_of_owner_input_cannot_release_the_hold(self):
+        self.bind()
+        self.run_cli('stop', '--reason', 'Owner paused fixture')
+        prior = self.run_cli('status')
+        refused = self.run_cli('run', '--reason', 'Owner asked to continue',
+                               '--owner-input', 'desktop chat: finish Prompt 1', ok=False)
+        self.assertIn('verified owner continuation', refused)
+        self.assertEqual(self.run_cli('status'), prior)
+
+    def test_task_transition_records_then_closes_with_evidence(self):
+        out = self.run_cli('task', '--id', 'task-000001', '--order', 'work-orders/000001/order.md',
+                           '--state', 'open', '--evidence', 'output/report.md')
+        self.assertEqual(out['current_task']['id'], 'task-000001')
+        self.assertEqual(out['current_task']['evidence'], ['output/report.md'])
+        self.assertEqual(self.run_cli('task')['current_task']['id'], 'task-000001')
+        closed = self.run_cli('task', '--id', 'task-000001', '--close')
+        self.assertIsNone(closed['current_task'])
+        self.assertEqual(closed['closed_tasks'], 1)
+        self.assertEqual(self.run_cli('status')['closed_tasks'][0], {
+            'id': 'task-000001', 'order': 'work-orders/000001/order.md', 'state': 'closed',
+            'evidence': ['output/report.md'], 'dependencies': [],
+        })
+        self.assertEqual(self.run_cli('task', '--id', 'task-000001', '--close'), closed)
+        self.assertEqual(self.run_cli('task')['closed_tasks'], 1)
+
+    def test_close_does_not_create_a_record_for_an_unadmitted_task(self):
+        self.assertIn('no matching open task',
+                      self.run_cli('task', '--id', 'unadmitted', '--state', 'open', '--close', ok=False))
+        self.assertEqual(self.run_cli('status')['closed_tasks'], [])
+
+    def test_task_rejects_desk_relative_escapes_and_closed_as_current(self):
+        for path in ('output/../outside.md', 'C:drive-relative.md', 'output/./report.md'):
+            self.assertIn('relative', self.run_cli('task', '--id', 'a', '--state', 'open',
+                                                   '--evidence', path, ok=False))
+        self.assertIn('--close', self.run_cli('task', '--id', 'a', '--state', 'closed', ok=False))
+        self.assertIsNone(self.run_cli('status')['current_task'])
+
+    def test_task_refuses_bad_state_absolute_evidence_and_a_second_id(self):
+        self.assertIn('invalid choice', self.run_cli('task', '--id', 'a', '--state', 'nope', ok=False))
+        self.assertIn('relative', self.run_cli('task', '--id', 'a', '--state', 'open',
+                                               '--evidence', 'C:/tmp/x', ok=False))
+        self.run_cli('task', '--id', 'a', '--state', 'open')
+        self.assertIn('still open', self.run_cli('task', '--id', 'b', '--state', 'open', ok=False))
+
+    def test_init_does_not_reset_an_existing_record(self):
+        self.run_cli('stop', '--reason', 'Keep hold')
+        self.run_cli('init', '--objective', 'Other', '--mode', 'finite', ok=False)
+        self.assertTrue(self.run_cli('status')['run']['owner_hold'])
+
+    def test_hash_accepts_output_and_refuses_outside_input(self):
+        output = self.root / 'output'
+        output.mkdir()
+        (output / 'report.md').write_bytes(b'abc')
+        out = self.run_cli('hash', 'output/report.md')
+        self.assertEqual(out['sha256'], 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad')
+        self.assertIn('scope', self.run_cli('hash', 'inbox/000001/ticket.md', ok=False))
+        self.assertIn('scope', self.run_cli('hash', 'output/../current-objectives.json', ok=False))
+
+
+if __name__ == '__main__':
+    unittest.main()

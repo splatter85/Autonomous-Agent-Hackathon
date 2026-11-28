@@ -1,0 +1,216 @@
+"""Inspect or pause the local desk. Native owner and Worker adapters are not enabled."""
+import argparse
+import asyncio
+import hashlib
+import json
+import ntpath
+import re
+from pathlib import Path, PureWindowsPath
+
+from local_files import is_redirected, local_directory, regular_file, serialized, write_json
+
+RECORD = 'current-objectives.json'
+BINDINGS = 'role-bindings.json'
+
+
+def reserved_name(name: str) -> bool:
+    if hasattr(ntpath, 'isreserved'):
+        return ntpath.isreserved(name)
+    return PureWindowsPath(name).is_reserved()  # Python 3.12
+
+
+def load(root: Path) -> dict:
+    record = root / RECORD
+    if not regular_file(record):
+        raise ValueError('no initialized Current Objectives record')
+    data = json.loads(record.read_bytes())
+    if data.get('schema') != 'ethos.current-objectives.v1':
+        raise ValueError('unrecognized Current Objectives record')
+    return data
+
+
+def prepare(root: Path, objective: str, mode: str) -> dict:
+    if not objective.strip():
+        raise ValueError('a standing objective is required')
+    with serialized(root, '.objectives-lock.sqlite'):
+        if (root / RECORD).exists() or is_redirected(root / RECORD):
+            raise ValueError('Current Objectives already exists; not reset')
+        data = {
+            'schema': 'ethos.current-objectives.v1', 'revision': 1, 'standing_objective': objective,
+            'mode': mode, 'run': {'enabled': False, 'owner_hold': False, 'set_by': 'setup',
+                                  'reason': 'Staged pending native control qualification'},
+            'current_task': None, 'closed_tasks': [],
+        }
+        write_json(root / RECORD, data, replace=True)
+        return data
+
+
+def stop(root: Path, reason: str) -> dict:
+    if not reason.strip():
+        raise ValueError('a STOP reason is required')
+    with serialized(root, '.objectives-lock.sqlite'):
+        data = load(root)
+        data['run'] = {'enabled': False, 'owner_hold': True, 'set_by': 'local-operator', 'reason': reason}
+        data['revision'] += 1
+        write_json(root / RECORD, data, replace=True)
+        return data
+
+
+def enrolled_role(root: Path, session_id: str) -> str:
+    """Bind a run transition to an enrolled native role session.
+
+    The session id comes from the desk's own enrollment record, so a transition names the
+    role it was made for. This is operator-attested identity, not proof of owner identity:
+    it cannot release an owner hold, and the owner route records the input it acts on.
+    """
+    record = root / BINDINGS
+    if not regular_file(record):
+        raise ValueError('no role bindings record; cannot qualify a role session')
+    for role, entry in (json.loads(record.read_bytes()).get('roles') or {}).items():
+        if isinstance(entry, dict) and entry.get('session_id') == session_id:
+            return role
+    raise ValueError('session is not an enrolled role session')
+
+
+def resume(root: Path, reason: str, session: str | None, owner_input: str | None) -> dict:
+    if not reason.strip():
+        raise ValueError('a run reason is required')
+    if bool(session) == bool(owner_input):
+        raise ValueError('exactly one of --session or --owner-input is required')
+    if session:
+        identity = f'role:{enrolled_role(root, session)}:{session[:16]}'
+    elif owner_input.strip():
+        identity = f'local-operator-reference:{owner_input.strip()}'
+    else:
+        raise ValueError('an owner input reference cannot be blank')
+    with serialized(root, '.objectives-lock.sqlite'):
+        data = load(root)
+        if data['run'].get('owner_hold') is not False:
+            raise ValueError('owner hold in force or unknown; a verified owner continuation is required')
+        data['run'] = {'enabled': True, 'owner_hold': False, 'set_by': identity, 'reason': reason}
+        data['revision'] += 1
+        write_json(root / RECORD, data, replace=True)
+        return data
+
+
+TASK_STATES = ('open', 'waiting', 'closed')
+
+
+def valid_relative_parts(parts: list[str]) -> bool:
+    return all(re.fullmatch(r'[A-Za-z0-9_. -]+', part) and part not in ('.', '..')
+               and not part.endswith((' ', '.')) and not reserved_name(part) for part in parts)
+
+
+def relative_value(value: str, what: str) -> str:
+    if not value or not valid_relative_parts(value.split('/')):
+        raise ValueError(f'{what} must be recorded relative to the desk, with ordinary forward-slash paths')
+    return value
+
+
+def set_task(root: Path, task_id: str, order: str | None, state: str | None,
+             evidence: list[str], dependencies: list[str], close: bool) -> dict:
+    """Worker-owned task transition on the one Current Objectives record."""
+    if not re.fullmatch(r'[A-Za-z0-9_.-]{1,64}', task_id or ''):
+        raise ValueError('a task id of letters, digits, dot, dash or underscore is required')
+    if not close and state not in TASK_STATES[:-1]:
+        raise ValueError('use --state open or waiting, or --close to close an admitted task')
+    if order:
+        order = relative_value(order, 'the order path')
+    evidence = [relative_value(item, 'evidence') for item in evidence]
+    with serialized(root, '.objectives-lock.sqlite'):
+        data = load(root)
+        current = data.get('current_task')
+        closed_tasks = data.get('closed_tasks') or []
+        already_closed = any(task.get('id') == task_id for task in closed_tasks)
+        if already_closed:
+            if close and not (order or evidence or dependencies):
+                return {'revision': data['revision'], 'current_task': current, 'closed_tasks': len(closed_tasks)}
+            raise ValueError('task is already closed; use a new id for new work')
+        if current and current.get('id') != task_id:
+            raise ValueError(f"task {current.get('id')} is still open; close it first")
+        if close and current is None:
+            raise ValueError('no matching open task to close')
+        previous = current or {}
+        task = {'id': task_id, 'order': order or previous.get('order'), 'state': 'closed' if close else state,
+                'evidence': list(dict.fromkeys([*previous.get('evidence', []), *evidence])),
+                'dependencies': dependencies or (previous.get('dependencies', []) if close else [])}
+        if close:
+            data['closed_tasks'] = closed_tasks + [task]
+            data['current_task'] = None
+        else:
+            data['current_task'] = task
+        data['revision'] += 1
+        write_json(root / RECORD, data, replace=True)
+        return {'revision': data['revision'], 'current_task': data['current_task'],
+                'closed_tasks': len(data['closed_tasks'])}
+
+
+def file_hash(root: Path, relative: str) -> dict:
+    parts = relative.split('/')
+    if not valid_relative_parts(parts):
+        raise ValueError('file outside reviewed hash scope')
+    if parts == [RECORD] or (parts[0] == 'output' and len(parts) > 1) or (
+            len(parts) > 2 and parts[0] == 'work-orders' and re.fullmatch(r'[0-9]{6,}', parts[1])):
+        target = root.joinpath(*parts)
+    else:
+        raise ValueError('file outside reviewed hash scope')
+    local_directory(target.parent)
+    if not regular_file(target):
+        raise ValueError('hash requires a regular workspace file')
+    with target.open('rb') as stream:
+        digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+    return {'path': relative, 'sha256': digest}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root', type=Path, required=True, help='operator-selected existing desk root')
+    actions = parser.add_subparsers(dest='action', required=True)
+    init = actions.add_parser('init')
+    init.add_argument('--objective', required=True)
+    init.add_argument('--mode', choices=('rolling', 'finite'), required=True)
+    actions.add_parser('status')
+    from peer_inspection import ROLES, inspect_peer
+    actions.add_parser('peer-status').add_argument('role', choices=ROLES)
+    receipt = actions.add_parser('receipt')
+    receipt.add_argument('role', choices=ROLES)
+    receipt.add_argument('admission_id')
+    task = actions.add_parser('task')
+    task.add_argument('--id')
+    task.add_argument('--order')
+    task.add_argument('--state', choices=TASK_STATES)
+    task.add_argument('--evidence', action='append', default=[])
+    task.add_argument('--dependency', action='append', default=[])
+    task.add_argument('--close', action='store_true')
+    run = actions.add_parser('run')
+    run.add_argument('--reason', required=True)
+    run.add_argument('--session', help='enrolled native role session id setting run for authorized work')
+    run.add_argument('--owner-input', help='reference to the owner input being carried out')
+    actions.add_parser('stop').add_argument('--reason', required=True)
+    actions.add_parser('hash').add_argument('path')
+    args = parser.parse_args()
+    try:
+        root = local_directory(args.root.absolute())
+        match args.action:
+            case 'init': result = prepare(root, args.objective, args.mode)
+            case 'status': result = load(root)
+            case 'peer-status': result = asyncio.run(inspect_peer(root, args.role))
+            case 'receipt': result = asyncio.run(inspect_peer(root, args.role, args.admission_id))
+            case 'task':
+                if args.id:
+                    result = set_task(root, args.id, args.order, args.state,
+                                      args.evidence, args.dependency, args.close)
+                else:
+                    data = load(root)
+                    result = {'revision': data['revision'], 'current_task': data['current_task'],
+                              'closed_tasks': len(data.get('closed_tasks') or [])}
+            case 'stop': result = stop(root, args.reason)
+            case 'hash': result = file_hash(root, args.path)
+            case 'run': result = resume(root, args.reason, args.session, args.owner_input)
+        print(json.dumps(result))
+    except (OSError, ValueError, KeyError) as exc:
+        parser.exit(1, f'{exc}\n')
+
+
+if __name__ == '__main__':
+    main()

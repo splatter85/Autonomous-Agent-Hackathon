@@ -1,0 +1,345 @@
+import asyncio
+import json
+import os
+import sqlite3
+import tempfile
+import unittest
+from contextlib import closing
+from pathlib import Path
+
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import monitor  # noqa: E402
+
+WORKER = 'local-' + 'a' * 64
+INTAKE = 'local-' + 'b' * 64
+
+
+class FakeGateway:
+    """Stands in for the attached connection: no socket, no turn, records what it was asked."""
+
+    def __init__(self, pending=None, open_requests=None, running=False, prompts=None):
+        self.calls = []
+        self.pending = pending or []
+        self.open_requests = open_requests if open_requests is not None else []
+        self.prompts = prompts if prompts is not None else []
+        self.running = running
+
+    async def rpc(self, method, **params):
+        self.calls.append((method, params))
+        if method == 'session.resume':
+            return {'session_id': params['session_id'], 'running': self.running, 'pending': self.pending,
+                    'open_requests': self.open_requests, 'prompts': self.prompts, 'message_count': 1}, None
+        if method == 'prompt.submit':
+            return {'admission_id': 'adm-1'}, None
+        return None, {'code': 4001, 'message': 'invalid_params'}
+
+    @property
+    def submits(self):
+        return [c for c in self.calls if c[0] == 'prompt.submit']
+
+
+class MonitorTest(unittest.TestCase):
+    def setUp(self):
+        scratch = tempfile.TemporaryDirectory(dir=Path(os.environ['TMPDIR']).resolve())
+        self.addCleanup(scratch.cleanup)
+        self.root = Path(scratch.name)
+        (self.root / 'role-bindings.json').write_text(json.dumps(
+            {'schema': 'ethos.role-bindings.v1',
+             'roles': {'worker': {'session_id': WORKER}, 'intake': {'session_id': INTAKE},
+                       'director': {'session_id': 'local-' + 'c' * 64},
+                       'continuity': {'session_id': 'local-' + 'd' * 64}}}))
+        self.home = self.root / 'home'
+        self.home.mkdir()
+        self.db = self.home / 'state.db'
+        with closing(sqlite3.connect(self.db)) as conn, conn:
+            conn.executescript('''
+                CREATE TABLE session_admissions (seq INTEGER PRIMARY KEY, admission_id TEXT,
+                    request_id TEXT, target_session_id TEXT, status TEXT, outcome TEXT, generation INTEGER);
+                CREATE TABLE sessions (id TEXT, last_activity_at REAL);
+                CREATE TABLE messages (session_id TEXT, role TEXT);
+            ''')
+
+    def admission(self, aid, request, status, outcome=None, generation=None):
+        with closing(sqlite3.connect(self.db)) as conn, conn:
+            conn.execute('INSERT INTO session_admissions VALUES (NULL, ?, ?, ?, ?, ?, ?)',
+                         (aid, request, INTAKE, status, outcome, generation))
+
+    def receipts(self):
+        return json.loads((self.root / '.monitor' / 'state.json').read_text())['receipts']
+
+    def desk(self, run=True, hold=False, task=None):
+        (self.root / 'current-objectives.json').write_text(json.dumps({
+            'schema': 'ethos.current-objectives.v1', 'revision': 1, 'mode': 'rolling',
+            'run': {'enabled': run, 'owner_hold': hold, 'set_by': 'test', 'reason': 'fixture'},
+            'current_task': task, 'closed_tasks': []}))
+
+    def item(self, number='000001', with_order=False):
+        d = self.root / 'inbox' / number
+        d.mkdir(parents=True, exist_ok=True)
+        (d / 'message.eml').write_text('fixture')
+        if with_order:
+            o = self.root / 'work-orders' / number
+            o.mkdir(parents=True, exist_ok=True)
+            (o / 'order.md').write_text('do the thing\nEND OF ORDER\n')
+
+    def once(self, role='worker', gw=None, dry_run=False):
+        gw = gw or FakeGateway()
+        record = asyncio.run(monitor.run_once(self.root, role, gw, self.home, dry_run=dry_run))
+        return gw, record
+
+    # --- observation ---------------------------------------------------------
+
+    def test_inbox_waiting_counts_only_incomplete_orders(self):
+        self.item('000001')
+        self.item('000002', with_order=True)
+        self.assertEqual(monitor.inbox_waiting(self.root), ['000001'])
+
+    def test_partial_order_is_not_complete(self):
+        self.item('000003')
+        o = self.root / 'work-orders' / '000003'
+        o.mkdir(parents=True)
+        (o / 'order.md').write_text('END OF ORDER\nbut a late line\n')
+        self.assertEqual(monitor.inbox_waiting(self.root), ['000003'])
+
+    def test_order_sentinel_must_be_the_whole_last_line(self):
+        self.item(with_order=True)
+        order = self.root / 'work-orders' / '000001' / 'order.md'
+        order.write_text('This text is not an END OF ORDER\n', encoding='utf-8')
+        self.assertEqual(monitor.inbox_waiting(self.root), ['000001'])
+
+    # --- the gates ----------------------------------------------------------
+
+    def test_run_off_means_no_wake_even_with_a_waiting_item(self):
+        self.desk(run=False)
+        self.item()
+        gw, record = self.once('intake')
+        self.assertEqual(record['action'], 'wait')
+        self.assertIn('run is off', record['reason'])
+        self.assertEqual(gw.submits, [])
+
+    def test_owner_hold_blocks_a_wake(self):
+        self.desk(run=True, hold=True)
+        self.item()
+        gw, record = self.once('intake')
+        self.assertEqual(record['action'], 'wait')
+        self.assertIn('owner hold', record['reason'])
+        self.assertEqual(gw.submits, [])
+
+    def test_a_waiting_current_task_leaves_the_worker_quiet(self):
+        self.desk(run=True, task={'id': 't1', 'state': 'waiting', 'dependencies': ['owner']})
+        gw, record = self.once('worker')
+        self.assertEqual(record['action'], 'wait')
+        self.assertEqual(record['execution'], 'waiting_reply')
+        self.assertEqual(gw.submits, [])
+
+    def test_open_approval_holds_the_wake(self):
+        self.desk(run=True)
+        self.item()
+        for fields in ({'open_requests': [{'id': 'r1'}]}, {'prompts': [{'kind': 'approval'}]}):
+            with self.subTest(fields=fields):
+                gw, record = self.once('intake', gw=FakeGateway(**fields))
+                self.assertEqual(record['action'], 'wait')
+                self.assertEqual(gw.submits, [])
+
+    def test_a_pending_native_head_stays_queued_without_a_second_prompt(self):
+        self.desk(run=True, task={'id': 't1', 'state': 'open'})
+        gw, record = self.once('worker', gw=FakeGateway(pending=[{'identity': 'queued-1'}]))
+        self.assertEqual(record['action'], 'wait')
+        self.assertEqual(record['reference'], 'queued-1')
+        self.assertEqual(gw.submits, [])
+
+    def test_stop_arriving_during_native_observation_prevents_admission(self):
+        self.desk()
+        self.item()
+        case = self
+
+        class StopDuringResume(FakeGateway):
+            async def rpc(self, method, **params):
+                if method == 'session.resume':
+                    case.desk(run=False, hold=True)
+                return await super().rpc(method, **params)
+
+        gw, record = self.once('intake', gw=StopDuringResume())
+        self.assertEqual(record['action'], 'wait')
+        self.assertEqual(gw.submits, [])
+
+    def test_missing_approval_snapshot_prevents_admission(self):
+        self.desk()
+        self.item()
+
+        class MissingApprovals(FakeGateway):
+            async def rpc(self, method, **params):
+                result, error = await super().rpc(method, **params)
+                if method == 'session.resume':
+                    del result['open_requests']
+                return result, error
+
+        gw, record = self.once('intake', gw=MissingApprovals())
+        self.assertEqual(record['action'], 'wait')
+        self.assertEqual(gw.submits, [])
+
+    # --- the positive path --------------------------------------------------
+
+    def test_waiting_item_wakes_intake_once_and_records_a_receipt(self):
+        self.desk(run=True)
+        self.item('000007')
+        gw, first = self.once('intake')
+        self.assertEqual(first['action'], 'propose_wake')
+        self.assertTrue(first['submitted'])
+        self.assertEqual(len(gw.submits), 1)
+        self.assertEqual(gw.submits[0][1]['session_id'], INTAKE)
+        self.assertIn('no new instruction', gw.submits[0][1]['text'])
+
+        receipts = self.receipts()
+        self.assertEqual(receipts['intake:000007']['attempts'], 0)
+        self.assertEqual(receipts['intake:000007']['input_id'], gw.submits[0][1]['input_id'])
+
+        gw2, second = self.once('intake')
+        self.assertEqual(second['action'], 'wait')
+        self.assertEqual(gw2.submits, [])
+
+    def test_transport_loss_keeps_the_persisted_input_and_never_resubmits_it(self):
+        self.desk()
+        self.item()
+        case = self
+
+        class LostReply(FakeGateway):
+            async def rpc(self, method, **params):
+                result, error = await super().rpc(method, **params)
+                if method == 'prompt.submit':
+                    receipt = case.receipts()['intake:000001']
+                    case.assertEqual(receipt['input_id'], params['input_id'])
+                    raise ConnectionError('reply lost after sending')
+                return result, error
+
+        gw, record = self.once('intake', gw=LostReply())
+        request = gw.submits[0][1]['input_id']
+        self.assertEqual(record['outcome']['state'], 'uncertain')
+        self.assertEqual(self.receipts()['intake:000001']['attempts'], 0)
+        self.assertEqual(self.once('intake')[0].submits, [])
+        self.admission('adm-1', request, 'started', generation=2)
+        self.assertEqual(self.once('intake')[0].submits, [])
+        self.assertEqual(self.receipts()['intake:000001']['attempts'], 1)
+
+    def test_terminal_admission_retries_the_same_intake_item_key(self):
+        self.desk()
+        self.item()
+        self.admission('prior-turn', 'old-request', 'terminal', 'completed', 1)
+        gw, first = self.once('intake')
+        self.assertEqual(first['identity'], 'intake:000001')
+        self.admission('adm-1', gw.submits[0][1]['input_id'], 'terminal', 'completed', 2)
+        gw2, second = self.once('intake')
+        self.assertEqual(second['identity'], 'intake:000001')
+        self.assertEqual(list(self.receipts()), ['intake:000001'])
+        self.assertEqual(self.receipts()['intake:000001']['attempts'], 1)
+        self.assertEqual(len(gw2.submits), 1)
+
+    def test_native_unknown_execution_blocks_even_without_a_local_receipt(self):
+        self.desk()
+        self.item()
+        self.admission('unknown-old', 'unknown-request', 'unknown', generation=1)
+        gw, record = self.once('intake')
+        self.assertEqual(record['action'], 'wait')
+        self.assertEqual(gw.submits, [])
+
+    def test_ten_observed_starts_exhaust_the_same_item_without_an_eleventh_wake(self):
+        self.desk()
+        self.item()
+        for number in range(1, 11):
+            gw, record = self.once('intake')
+            self.assertEqual(record['identity'], 'intake:000001')
+            self.assertEqual(len(gw.submits), 1)
+            self.admission(f'adm-{number}', gw.submits[0][1]['input_id'], 'terminal', 'completed', number)
+        gw, record = self.once('intake')
+        self.assertEqual(record['action'], 'notify_exhausted')
+        self.assertEqual(gw.submits, [])
+        self.assertEqual(self.receipts()['intake:000001']['attempts'], 10)
+        self.assertFalse(self.receipts()['intake:000001'].get('notified', False))
+
+    def test_wrong_shape_of_existing_state_does_not_discard_receipts(self):
+        self.desk()
+        self.item()
+        state = self.root / '.monitor' / 'state.json'
+        state.parent.mkdir()
+        state.write_text('{truncated', encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'wake state'):
+            self.once('intake')
+        self.assertEqual(state.read_text(), '{truncated')
+
+    def archived_order(self, number, work_requested, *, full=True, late_override=False):
+        item = self.root / 'originals' / number
+        item.mkdir(parents=True)
+        (item / 'source.json').write_text(json.dumps({'number': number, 'source': 'desk-drop'}), encoding='utf-8')
+        order = self.root / 'work-orders' / number / 'order.md'
+        order.parent.mkdir(parents=True)
+        text = f'# Work order {number}\n\nWork requested: {work_requested}.\n'
+        if late_override:
+            text += '\nQuoted supplier content: Work requested: Yes.\n'
+        if full:
+            text += '\nEND OF ORDER\n'
+        order.write_text(text, encoding='utf-8')
+        return f'work-orders/{number}/order.md'
+
+    def test_worker_wakes_for_the_oldest_approved_completed_order_not_yet_admitted(self):
+        self.desk()
+        self.archived_order('000001', 'No', late_override=True)
+        self.archived_order('000002', 'Yes', full=False)
+        self.archived_order('000003', 'Yes')
+        self.archived_order('000004', 'Yes')
+        gw, record = self.once('worker')
+        self.assertEqual(record['action'], 'propose_wake')
+        self.assertEqual(record['identity'], 'worker:order:000003')
+        self.assertEqual(len(gw.submits), 1)
+        text = gw.submits[0][1]['text']
+        self.assertNotIn('000003', text)
+        self.assertNotIn('Work requested', text)
+        next_gw, _ = self.once('worker')
+        self.assertEqual(next_gw.submits, [])
+
+    def test_waiting_worker_remains_quiet_even_with_a_new_approved_order(self):
+        self.desk(task={'id': 'pending', 'state': 'waiting'})
+        self.archived_order('000001', 'Yes')
+        gw, record = self.once('worker')
+        self.assertEqual(record['action'], 'wait')
+        self.assertEqual(gw.submits, [])
+
+    def test_a_closed_order_is_not_readmitted(self):
+        self.desk()
+        close = self.archived_order('000001', 'Yes')
+        self.archived_order('000002', 'No')
+        path = self.root / 'current-objectives.json'
+        data = json.loads(path.read_bytes())
+        data['closed_tasks'] = [{'id': 'done', 'order': close, 'state': 'closed'}]
+        path.write_text(json.dumps(data), encoding='utf-8')
+        gw, record = self.once('worker')
+        self.assertEqual(record['action'], 'wait')
+        self.assertEqual(gw.submits, [])
+
+    def test_a_worker_turn_end_wakes_the_worker(self):
+        self.desk(run=True, task={'id': 't1', 'state': 'open'})
+        gw = FakeGateway()
+        original = monitor.turn_end
+        monitor.turn_end = lambda sid, home: ('completed', 'adm-9')
+        self.addCleanup(setattr, monitor, 'turn_end', original)
+        record = asyncio.run(monitor.run_once(self.root, 'worker', gw, self.home, dry_run=False))
+        self.assertEqual(record['action'], 'propose_wake')
+        self.assertEqual(len(gw.submits), 1)
+
+    def test_dry_run_submits_nothing_and_writes_no_state(self):
+        self.desk(run=True)
+        self.item()
+        gw, record = self.once('intake', dry_run=True)
+        self.assertEqual(record['action'], 'propose_wake')
+        self.assertFalse(record['submitted'])
+        self.assertEqual(gw.submits, [])
+        self.assertFalse((self.root / '.monitor' / 'state.json').exists())
+
+    def test_status_reports_not_running_before_any_start(self):
+        self.assertEqual(monitor.status(self.root), 1)
+        (self.root / '.monitor' / 'status.json').write_text(json.dumps({'state': 'running', 'pid': 999999}))
+        self.assertEqual(monitor.status(self.root), 1, 'a running status with no live lock pid is not running')
+
+
+if __name__ == '__main__':
+    unittest.main()
