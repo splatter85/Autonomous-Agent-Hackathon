@@ -1,3 +1,4 @@
+import {characterProgress,MOTION_STYLES,createPunctuationPolicy} from './character-audio-polish.mjs';
 import {createAtmosphereDirector,createAtmosphereRenderer,ROOM_EVENTS,weatherChoices} from './atmosphere.mjs';
 import {STAMP_REST,STAMP_GRIP,stampContact,stampImpression,documentStroke,capsulePose,createMechanicalEffects} from './mechanical-polish.mjs';
 import {createCountTracker,createScenePolish,createMicroActing,createPreferences,createCinema,duckDuration} from './polish.mjs';
@@ -62,6 +63,11 @@ function updateAtmosphere(dt,enabled,eventEligible){
  atmosphere.draw(frame);
  sound.setWeather(frame?.weather.sound??null,frame?.weather.soundStrength??0);
  for(const item of frame?.cues??[])cue(item.name,{...item,decorative:true});
+ const rare=frame?.event;
+ if(rare&&['meteor','satellite','fireflies'].includes(rare.id)&&rare.progress>=.40){
+  const id='room-'+rare.id+'-'+rare.serial;
+  if(id!==lastAtmospherePunctuation){lastAtmospherePunctuation=id;punctuate('wonder',id,eventEligible);}
+ }
  atmosphereEventAllowed=!!frame&&eventEligible&&frame.weather.kind!=='storm';
  $('#preview-atmosphere-event').disabled=!atmosphereEventAllowed;
  if(frame){
@@ -97,7 +103,8 @@ let held={},propPoses={},motion='At rest',idleStarted=0,paused=false,importReque
 let attachedSource=null,observationFeed=null,feedStatus=null;
 const feedLabels={connecting:'Connecting',current:'Current',stale:'Last known',unavailable:'Unavailable'};
 let manualOverride=false,idleApplied=false,idleLabel='';
-const sound=createWorkshopSound();
+const sound=createWorkshopSound(),punctuation=createPunctuationPolicy();
+let lastAtmospherePunctuation=null;
 let awareness=createAwareness({character,seed:1}),sensoryOverlay={},idleOverlay={},renderedPose={...basePose};
 let animationTime=0,lastFrame=null,penClear=false,penProgress=null,cosmeticPenAngle=0,cueNumber=0,appearanceRequest=0,roomRequest=0;
 let behaviorLabel='',extraIntakeBusy=false,extraIntakeNumber=0;
@@ -115,9 +122,15 @@ function trace(kind,detail={}){visualTrace.push({kind,epoch,visualMs:performance
 function cue(name,options={}){
  const id=options.id??`cue-${++cueNumber}`,visualMs=performance.now(),reduced=$('#reduced-motion').checked;
  trace('cue',{name,id});if(!reduced&&!paused&&!document.hidden)polish.cue(name,animationTime);
- const played=sound.cue(name,{epoch,id,character,reduced,visualMs,...options});
- if(played)dj.duckFor(duckDuration(name,options.decorative));
+ const played=sound.cue(name,{epoch,id,character,reduced,visualMs,room,desk:svg.dataset.desk,tube:svg.dataset.tube,...options});
+ if(played)dj.duckFor(name.startsWith('motif-')?1050:duckDuration(name,options.decorative));
  return played;
+}
+function punctuate(kind,id,allowed=true){
+ const eligible=allowed&&$('#office-life').checked&&!paused&&!document.hidden&&!$('#reduced-motion').checked&&sound.enabled;
+ const music=dj.getState();
+ const name=punctuation.consider({id,kind,now:animationTime,eligible,music:music.volume>0});
+ if(name)cue(name,{id:'punctuation-'+id,x:768,intensity:.72,decorative:true});
 }
 function renderRig(){renderedPose={...pose,...idleOverlay,...sensoryOverlay,...microOverlay,...lifeOverlay};rig.setPose(renderedPose);head?.setPose(renderedPose);syncHeld();life.updateContacts(rig.getGripPose('right'),rig.getGripLayer('right'));idlePerformance.updateContact(rig.getGripPose('right'),rig.getGripLayer('right'));scene.setCastContact?.(rig.getAnchors());}
 function cancelLife(){const visible=Object.keys(lifeOverlay).length>0;life.cancel();lifeOverlay={};if(visible)renderRig();}
@@ -317,7 +330,12 @@ function tween(duration,draw,token,{linear=false,semantic=false}={}){
   requestAnimationFrame(frame);
  });
 }
-function movePose(target,duration,token,draw){const from={...pose},to={...pose,...target};return tween(duration,t=>{const step={...to};for(const k of Object.keys(to))if(typeof to[k]==='number')step[k]=lerp(from[k]??0,to[k],t);showPose(step,t===1);draw?.(t);},token);}
+function movePose(target,duration,token,draw){
+ const from={...pose},to={...pose,...target},style=$('#working-personality').checked?character:null;
+ const precision=motion.startsWith('Writing')||motion.includes('rolling')||motion.includes('Sliding the result')||motion.includes('Closing the carrier')||Object.keys(target).every(k=>k.endsWith('Grip')||k.endsWith('GripAmount'));
+ if(style&&!precision&&!$('#reduced-motion').checked)trace('motion.style',{style:MOTION_STYLES[style],character:style,phase:motion});
+ return tween(duration,t=>{const q=characterProgress(style,t,{precision,reduced:$('#reduced-motion').checked});const step={...to};for(const k of Object.keys(to))if(typeof to[k]==='number')step[k]=lerp(from[k]??0,to[k],q);showPose(step,t===1);draw?.(q);},token);
+}
 function contactPose(targets,body={}){
  let next={...pose,...body,recline:0,leftArmDepth:body.leftArmDepth??'front',rightArmDepth:body.rightArmDepth??'front',blink:false};
  for(const [side,target]of Object.entries(targets)){const result=solveContact(side,target,next,{preferElbowOut:character==='pixel'&&next.view==='working'});if(result.error>4)throw new Error(`${side} hand cannot reach this contact (${result.error.toFixed(1)} px)`);next=result.pose;}
@@ -563,6 +581,7 @@ async function playCycle(){
    await movePose(presets.rest,950,token);
   }
   record('idle',{label:'Worker explicitly idle; outstanding review membership preserved'});phase('At rest');idleStarted=animationTime;
+  if(state.completed.includes(item)&&state.completed.length%5===0)punctuate('milestone','demo-'+demoGeneration+'-'+item,true);
   $('#sample-note').textContent=outcome==='review'?'The flagged sheet was filed without being completed or sent.':outcome==='local'?'The result is complete and still on the desk. No dispatch occurred.':outcome==='split'?'The safe result was sent once. Its separate review note remains.':'The result was completed, loaded and sent once. Delivery was a separate event.';
  }catch(error){if(error!==cancelled){console.error(error);phase('Contact needs correction — sample stopped');$('#activity').textContent=error.message;}}
  finally{if(token===epoch){setBusy(false);void settleCharacterChoice(true);}}

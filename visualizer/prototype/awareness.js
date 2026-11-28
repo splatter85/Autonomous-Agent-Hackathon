@@ -1,10 +1,10 @@
 /** Rendering only. The caller owns facts, elapsed simulation time, and props. */
 const views = ['front', 'left', 'right', 'working', 'thinking'];
 const profiles = {
-  pixel:  {eye:46, lead:100, turn:225, glance:[4.8,10.6], hold:[650,1030], tilt:2.7, pen:14, quiet:1.00},
-  nexus:  {eye:55, lead:128, turn:260, glance:[6.1,13.1], hold:[660,1250], tilt:1.65, pen:7, quiet:1.08},
-  atlas:  {eye:38, lead:70, turn:145, glance:[5.0,12.0], hold:[550,960], tilt:0, pen:8, quiet:0.95},
-  aureus: {eye:65, lead:135, turn:290, glance:[6.9,14.6], hold:[790,1350], tilt:1.25, pen:6, quiet:1.12}
+  pixel:  {eye:38, lead:85, turn:190, glance:[4.4,9.6], hold:[550,970], tilt:3.1, pen:14, quiet:.96},
+  nexus:  {eye:58, lead:140, turn:285, glance:[6.5,13.8], hold:[800,1400], tilt:1.5, pen:7, quiet:1.12},
+  atlas:  {eye:31, lead:52, turn:145, glance:[5.2,11.8], hold:[500,920], tilt:0, pen:8, quiet:.95},
+  aureus: {eye:70, lead:145, turn:310, glance:[8.4,16.2], hold:[900,1500], tilt:.8, pen:4, quiet:1.25}
 };
 const events = {
   intake:{priority:3,hold:900, cooldown:460},

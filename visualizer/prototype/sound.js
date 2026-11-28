@@ -1,3 +1,4 @@
+import {acousticProfile,applyAcoustics,characterVoice,isCharacterVoice,motifSample,MOTIF_NAMES,MAX_ACOUSTIC_BUFFERS} from './character-audio-polish.mjs';
 import {synthesizeWeatherBed} from './atmosphere.mjs';
 import {travelTime} from './mechanical-polish.mjs';
 import {takeVariation,fatiguePolicy,synthesizeAmbience} from './polish.mjs';
@@ -17,6 +18,7 @@ const definitions = {
   'wake-alarm':['machinery',.42,.25], 'wake-bird':['foley',.24,.26],
   hat:['foley',.18,.26], fireworks:['foley',.54,.25],
   'desk-pop':['foley',.26,.26],popper:['foley',.40,.23],blower:['foley',.52,.23],
+  'motif-success':['foley',.94,.32], 'motif-wonder':['foley',.94,.26], 'motif-rhythm':['foley',.82,.40],
   director: ['roles', .35, .35], continuity: ['roles', .35, .12]
 };
 export const SOUND_CUES = Object.freeze(Object.keys(definitions));
@@ -24,6 +26,7 @@ export const SOUND_CUES = Object.freeze(Object.keys(definitions));
 // cues bypass this decorative budget, including the independently gated nib.
 const quietFamily = {
   'weather-thunder':['weather',8000], 'weather-birds':['weather',8000],
+  'motif-success':['motif',75000], 'motif-wonder':['motif',75000], 'motif-rhythm':['motif',75000],
   thought:['thought',6000], hum:['thought',6000], 'pen-tap':['tap',260],
   'wake-soft':['wake',3500], 'wake-alarm':['wake',3500], 'wake-bird':['wake',3500],
   hat:['celebration',2500], fireworks:['celebration',2500], affirmation:['celebration',2500],
@@ -66,7 +69,7 @@ function pulse(time, period, width) {
 
 // The same mono, 24 kHz PCM goes to the real-time Web Audio graph and the WAV exporter.
 // Four repeatable takes change motor tuning, paper grain and the formant-rich cast voices.
-export function synthesizeCue(name, {variant = 0, character = 'pixel', sampleRate = 24000} = {}) {
+export function synthesizeCue(name, {variant = 0, character = 'pixel', sampleRate = 24000, room='bright', desk='original', tube='original'} = {}) {
   if (!Object.hasOwn(definitions, name)) throw new RangeError('Unknown Workshop sound ' + name);
   if (!Number.isInteger(sampleRate) || sampleRate < 8000 || sampleRate > 96000) throw new RangeError('Unsupported sample rate');
   const [category, length, level] = definitions[name];
@@ -84,7 +87,9 @@ export function synthesizeCue(name, {variant = 0, character = 'pixel', sampleRat
     high += highMix * (noise - high);
     const mid = high - low, hiss = noise - high, t = i / sampleRate, u = t / length;
     let y;
-    switch (name) {
+    if(isCharacterVoice(name))y=characterVoice(name,cast,t,u,tune,low,mid);
+    else if(MOTIF_NAMES.includes(name))y=motifSample(name,t,u,tune,mid);
+    else switch (name) {
       case 'intake': case 'outlet': {
         // A valve opens rapidly; pressure swells and the metal resonance slides as the carrier travels.
         const inward = name === 'intake';
@@ -150,11 +155,6 @@ export function synthesizeCue(name, {variant = 0, character = 'pixel', sampleRat
         // A hard nib against wood gives a short bright onset and a lower knock.
         y=.55*exp(-t*90)*sin(tau*890*t*tune)+.36*exp(-t*46)*sin(tau*282*t*tune)+.32*exp(-t*122)*mid;
         break;
-      case 'wake-soft': {
-        const rotor=tau*voice*(148*t+102*t*t);
-        y=sin(Math.PI*u)**1.5*(.54*sin(rotor)+.18*sin(2.04*rotor)+.12*mid);
-        break;
-      }
       case 'wake-alarm': {
         const bell=s=>s<0?0:exp(-s*22)*(.6*sin(tau*665*s*tune)+.23*sin(tau*998*s*tune));
         y=bell(t)+.6*bell(t-.17);
@@ -178,21 +178,9 @@ export function synthesizeCue(name, {variant = 0, character = 'pixel', sampleRat
         y = sin(Math.PI*u)*(.43*sin(rotor + .8*sin(rotor*2)) + .26*mid + .18*sin(rotor*4.07));
         break;
       }
-      case 'hum': case 'thought': {
-        const thinking = name === 'thought';
-        const phase = tau*voice*((thinking?255:181)*t + (thinking?9:4)*sin(Math.PI*u) + .11*sin(tau*5.1*t));
-        const syllable = thinking ? .78*env(t,.31,.075,.095)+env(t-.30,.35,.07,.14) : sin(Math.PI*u)**.65;
-        y = syllable*(.57*sin(phase+.42*sin(2*phase)) + .21*sin(2*phase) + .10*sin(3*phase+.9) + .08*low);
-        break;
-      }
       case 'director': case 'continuity': {
         const director = name === 'director', first = (director?554:659)*tune, second = (director?740:554)*tune;
         y = .70*env(t,.16,.016,.071)*sin(tau*first*t) + .74*env(t-.133,.206,.022,.11)*sin(tau*second*(t-.133));
-        break;
-      }
-      case 'affirmation': case 'surprise': {
-        const up=name==='surprise',pitch=voice*(up?370:310),bend=up?210:65;
-        y=Math.sin(Math.PI*u)**1.6*(.62*sin(tau*(pitch*t+bend*t*t))+.15*sin(tau*pitch*2.03*t)+.05*mid);
         break;
       }
       case 'desk-pop': case 'popper':
@@ -204,7 +192,7 @@ export function synthesizeCue(name, {variant = 0, character = 'pixel', sampleRat
     }
     samples[i] = clamp(y, -1, 1) * level * env(t,length, name==='pen'||name==='pen-tap'?.0015:.005, .018);
   }
-  return {samples,sampleRate};
+  return {samples:applyAcoustics(samples,sampleRate,acousticProfile(name,{room,desk,tube})),sampleRate};
 }
 
 export function createWorkshopSound({contextFactory = () => new (globalThis.AudioContext || globalThis.webkitAudioContext)(),
@@ -395,18 +383,19 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
   }
   function reset(nextEpoch) { cancel(); epoch = nextEpoch; seen.clear(); last.clear(); paused = false; notify(); }
   function cue(name, {id, epoch: token, position, x = position?.x ?? 768, endX = x, travelRoute, easedTravel=false,
-    robotId, character = robotId ?? 'pixel', at, intensity=1, decorative=false, reduced=false, visualMs=clock()} = {}) {
+    robotId, character = robotId ?? 'pixel', at, intensity=1, decorative=false, reduced=false, visualMs=clock(),room='bright',desk='original',tube='original'} = {}) {
     if (!Object.hasOwn(definitions,name) || token !== epoch || typeof id !== 'string' || !id.length) return false;
     const key = name+'|'+id;
     if (seen.has(key)) return false;
     seen.add(key);
     const [category] = definitions[name], variant = cueVariant(name,id,token);
     const routeStops = routePanStops(travelRoute);
+    const acoustics=acousticProfile(name,{room,desk,tube});
     const budget=quietFamily[name];
     const optional=!!(decorative||budget) && category!=='roles';
     const level=Number.isFinite(intensity)?clamp(intensity,0,1):1;
     const row = {epoch,id,name,category,visualMs,variant,decorative:optional,intensity:level,
-      robotId:character,...(Number.isFinite(at)?{sourceAt:at}:{}),
+      robotId:character,acousticKey:acoustics.key,room:acoustics.room,material:acoustics.material,...(Number.isFinite(at)?{sourceAt:at}:{}),
       pan:routeStops?.[0].pan ?? panAt(Number.isFinite(x)?x:768),
       endPan:routeStops?.at(-1).pan ?? panAt(Number.isFinite(endX)?endX:768)};
     const note = disposition => { addTrace({...row, disposition}); return false; };
@@ -424,14 +413,16 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
         [...active].some(voice=>voice.decorative && voice.until>now))) return note('coalesced');
     if (name==='intake'||name==='scanner'||category==='roles') cancelDecorative();
     const cast = category === 'robot' && Object.hasOwn(castFactors,character)?character:'pixel';
-    const bufferKey = name+'/'+cast+'/'+variant;
+    const bufferKey = name+'/'+cast+'/'+variant+'/'+acoustics.key;
     let source, pan, gate;
     try {
       let buffer = buffers.get(bufferKey);
       if (!buffer) {
-        const {samples,sampleRate} = synthesizeCue(name,{variant,character:cast});
-        buffer = ctx.createBuffer(1,samples.length,sampleRate); buffer.copyToChannel(samples,0); buffers.set(bufferKey,buffer);
-      }
+        const {samples,sampleRate} = synthesizeCue(name,{variant,character:cast,room,desk,tube});
+        buffer = ctx.createBuffer(1,samples.length,sampleRate); buffer.copyToChannel(samples,0);
+        if(buffers.size>=MAX_ACOUSTIC_BUFFERS)buffers.delete(buffers.keys().next().value);
+      }else buffers.delete(bufferKey);
+      buffers.set(bufferKey,buffer);
       source = ctx.createBufferSource(); pan = ctx.createStereoPanner(); gate = ctx.createGain();
       const variation=takeVariation(name,id,token);
       const appliedLevel=Math.min(1,level*variation.gain*fatigue.gain);
