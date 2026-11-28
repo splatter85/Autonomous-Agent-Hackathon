@@ -1,6 +1,6 @@
 # Operator's Workshop — polish and quality-of-life backlog
 
-Owner direction, 2026-11-28: preserve all forty proposals; implement all fourteen Small items first. Medium and Large items remain proposals, not authorization to implement. Build on C20's qualified runtime without disturbing C21 publication or changing ETHOS.
+Owner direction, 2026-11-28: preserve all forty proposals; implement the thirteen remaining Small items first, plus the separately requested sandbox Start/Stop control (P35 replacement). Medium and Large items remain proposals, not authorization to implement. Build on C20's qualified runtime without disturbing C21 publication or changing ETHOS.
 
 | ID | Effort | Proposal | Acceptance / intended experience |
 |---|---|---|---|
@@ -38,7 +38,7 @@ Owner direction, 2026-11-28: preserve all forty proposals; implement all fourtee
 | P32 | Small | Audio fatigue management | Adapt optional cue frequency/intensity during sustained sessions; protect role/work cues. |
 | P33 | Small | Cinema mode | Larger stage, minimal chrome, accessible reveal/exit and responsive layout. |
 | P34 | Medium | Automatic cinematic close-ups | Gentle zoom/pan to meaningful actions and return, using current layers. |
-| P35 | Small | Continuous demonstration | Explicit opt-in authored fictional cycles and varying idle gaps, cancel on Stop/import/live/hidden; never real agent instructions. |
+| P35 | Replaced / scope to verify | Start/Stop sandbox jobs from viewer | Explicit owner-operated Start/Stop for authorized sandbox submissions; Start runs sandbox jobs through the existing supported ingress, Stop prevents subsequent submissions (does not claim to interrupt active work or stop ETHOS). Display actual source and controller receipts; no fictional auto-demo loop. Verify sandbox interfaces before enabling controls. |
 | P36 | Medium | Discovery journal | Record encountered optional events separate from work facts. |
 | P37 | Medium | Interactive desk objects | Harmless idle reactions; no actual instructions. |
 | P38 | Large | Activity replay | Recent animation replay with corresponding event history, distinct from live activity. |
@@ -51,8 +51,8 @@ Owner direction, 2026-11-28: preserve all forty proposals; implement all fourtee
 - Work, source truth, prop ownership and role signals always take priority. Missing/stale activity is not idle. Decorative events do not change facts. Keep authored demonstrations, saved observations and verified live facts distinct.
 - Use fixed-camera layered art and original sound synthesis; no new external music, model calls or broad renderer rewrite. Keep C-3PO restrained, use available safe rig geometry, preserve existing artwork and audio-only opt-in.
 - Keep normal DJ control volume-only. Reduced motion, hidden tab, Stop, pause, reset, import, mute and disposal must cancel inappropriate optional behavior.
-- Small scope: P01, P03, P07, P12, P13, P14, P23, P26, P29, P30, P32, P33, P35, P39. Check existing implementation before duplicating. Acceptance includes regression suite, actual-browser observations and rendered/audio graph checks as appropriate; human listening is separate.
-- Suggested first twelve priorities from the brainstorm: P35, P33, P17, P18, P24, P16, P28, P29, P05, P01, P19, P36. The owner's subsequent direction overrides the implementation order: Small first.
+- Small scope: P01, P03, P07, P12, P13, P14, P23, P26, P29, P30, P32, P33, P39. P35 is superseded by the owner-directed sandbox control, not an autonomous fictional demo. Check existing implementation before duplicating. Acceptance includes regression suite, actual-browser observations and rendered/audio graph checks as appropriate; human listening is separate.
+- Suggested first twelve priorities from the brainstorm: P35, P33, P17, P18, P24, P16, P28, P29, P05, P01, P19, P36. The owner's subsequent direction overrides the implementation order: Small first, but replace P35 with Start/Stop sandbox jobs. Original P35 automatic fictional demonstration is explicitly skipped.
 - Multi-stage event example (future Medium scope): cleaner arrives with soft motor hum, bumps a chair and chirps, colleague nudges it clear, cleaner chirps happily and exits. No work-state effects.
 
 ## Status
