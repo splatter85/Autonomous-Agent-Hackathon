@@ -234,11 +234,18 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},seed=14741}={}){
    node(g,'path',{d:'M-19 -31 L18 -36 M-25 -16 L25 -22',stroke:'#517b6c','stroke-width':8});
    node(g,'circle',{cx:0,cy:-76,r:6,fill:'#d4e0c2'});
   }else if(kind==='blower'){
-   node(g,'path',{d:'M-24 -4 L-2 -7 L3 -5 V5 L-2 7 L-24 4Z',fill:'#65b7a4',stroke:'#2e514f','stroke-width':2});
+   // The fixed lower jaw rests in the palm. Its outlet turns up to the paper ribbon.
+   node(g,'path',{d:'M-12 8 Q-14 13 -8 15 L31 15 Q35 15 35 11 V4 Q35 -2 40 -2 H44 V-7 H39 Q29 -7 29 3 V8Z',fill:'#d3ab65',stroke:'#654a2b','stroke-width':2});
+   const folds=node(g,'g',{'data-pump-folds':true});
+   node(folds,'path',{d:'M12 8 L8 4 L12 1 L8 -3 L12 -6 L8 -10 L12 -13 H27 L31 -10 L27 -6 L31 -3 L27 1 L31 4 L27 8Z',fill:'#51b7a3',stroke:'#29524a','stroke-width':2});
+   node(folds,'path',{d:'M12 4 H27 M12 -3 H27 M12 -10 H27',fill:'none',stroke:'#c1eed2','stroke-width':2});
+   const press=node(g,'g',{'data-pump-press':true});
+   node(press,'path',{d:'M-14 -16 Q-16 -13 -13 -10 H29 V-15Z',fill:'#d5b172',stroke:'#62492e','stroke-width':2});
+   node(press,'path',{d:'M-11 -15 H4',fill:'none',stroke:'#f9deb0','stroke-width':2});
    for(const [stroke,width] of [['#5c3b34',11],['#f4c38d',7.5],['#fff0c9',2]]){
     node(g,'path',{'data-blower-ribbon':true,...(width===7.5?{'data-blower':true}:{}),d:'M0 0 Q12 -4 25 -9',fill:'none',stroke,'stroke-width':width,'stroke-linecap':'round'});
    }
-   node(g,'path',{d:'M-5 -7 L-1 -7 L1 6 L-3 7Z',fill:'#f5dcad'});
+   node(g,'path',{d:'M39 -8 H43 V-1 H39Z',fill:'#f4d6a1'});
   }else if(kind==='popper'){
    node(g,'path',{d:'M-12 24 L-10 -42 L14 -42 L11 24Z',fill:'#c6a66b',stroke:'#6b5e43','stroke-width':2});
    node(g,'ellipse',{cx:2,cy:-42,rx:12,ry:4,fill:'#587b67',stroke:'#d1bf8d','stroke-width':2});
@@ -310,7 +317,7 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},seed=14741}={}){
   if(solved?.error<4&&kind!=='fireworks'){
    for(const key of ['rightShoulder','rightElbow','rightWrist','shiftX','lean','recline'])pose[key]=(base[key]||0)+((solved.pose[key]||0)-(base[key]||0))*weight;
    if(kind==='hat')hatLow=pixelContact({...base,...pose},'right').y>535;
-   pose.rightGrip=kind==='thumbs'?'thumbs-up':'capsule';pose.rightGripAmount=weight;
+   pose.rightGrip=kind==='thumbs'?'thumbs-up':'capsule';pose.rightGripAmount=kind==='blower'?weight*(.30+.70*Math.sin(Math.PI*clamp((t-.24)/.5))):weight;
    pose.rightArmDepth=kind==='hat'&&hatLow?'behind':'front';
   }
   if(kind==='thumbs'&&context.character!=='pixel')pose.tilt=(base.tilt||0)+Math.sin(t*Math.PI)*(context.character==='aureus'?1.5:3);
@@ -332,7 +339,10 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},seed=14741}={}){
     if(kind==='blower'){
      const open=Math.sin(Math.PI*clamp((t-.24)/.5)),length=25+76*open,rise=9+23*open,curl=12-8*open;
      const shape=`M0 0 Q${length*.34} -2 ${length} ${-rise} q${curl} ${-curl} 0 ${-curl*1.4} q${-curl} -1 ${-curl*.7} ${curl*.6}`;
-     for(const ribbon of prop.querySelectorAll('[data-blower-ribbon]'))ribbon.setAttribute('d',shape);
+     const press=prop.querySelector('[data-pump-press]'),folds=prop.querySelector('[data-pump-folds]');
+     press.setAttribute('transform',`translate(0 ${open*13})`);
+     folds.setAttribute('transform',`translate(0 8) scale(1 ${1-open*13/21}) translate(0 -8)`);
+     for(const ribbon of prop.querySelectorAll('[data-blower-ribbon]')){ribbon.setAttribute('d',shape);ribbon.setAttribute('transform','translate(42 -4.5)');}
     }
     if(kind==='popper')for(const piece of prop.querySelectorAll('[data-confetti]')){
      const i=Number(piece.getAttribute('data-confetti')),u=clamp((t-.4)/.5);
