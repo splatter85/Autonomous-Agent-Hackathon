@@ -205,21 +205,23 @@ function tween(duration,draw,token,{linear=false,semantic=false}={}){
 }
 function movePose(target,duration,token,draw){const from={...pose},to={...pose,...target};return tween(duration,t=>{const step={...to};for(const k of Object.keys(to))if(typeof to[k]==='number')step[k]=lerp(from[k]??0,to[k],t);showPose(step,t===1);draw?.(t);},token);}
 function contactPose(targets,body={}){
- let next={...pose,...body,recline:0,leftArmDepth:'front',rightArmDepth:'front',blink:false};
- for(const [side,target]of Object.entries(targets)){const result=solveContact(side,target,next);if(result.error>4)throw new Error(`${side} hand cannot reach this contact (${result.error.toFixed(1)} px)`);next=result.pose;}
+ let next={...pose,...body,recline:0,leftArmDepth:body.leftArmDepth??'front',rightArmDepth:body.rightArmDepth??'front',blink:false};
+ for(const [side,target]of Object.entries(targets)){const result=solveContact(side,target,next,{preferElbowOut:character==='pixel'&&next.view==='working'});if(result.error>4)throw new Error(`${side} hand cannot reach this contact (${result.error.toFixed(1)} px)`);next=result.pose;}
  return next;
 }
 async function reach(targets,body,duration,token,draw){if(!motion.startsWith('Writing'))cue('servo',{x:Object.values(targets)[0]?.x});return movePose(contactPose(targets,body),duration,token,draw);}
 async function closeGrip(side,mode,token){await movePose({[side+'Grip']:mode,[side+'GripAmount']:1},220,token);}
 async function openGrip(side,token){await movePose({[side+'GripAmount']:0},220,token);showPose({[side+'Grip']:'open'});}
-function deskReset(){for(const n of Object.keys(held))detach(n);held={};hide('paper');hide('note');hide('cap');hide('incoming');put('queued',{visible:false,...A.intake,rotation:0,scale:1});scene.setPaperShape(0);scene.setInk(0);scene.setCapsuleOpen(false);scene.setCapsuleLoaded(false);put('pen',{visible:true,...A.restingPen,scale:1});put('capsule',{visible:true,...A.capsuleDock,rotation:0,scale:1});}
+function deskReset(){for(const n of Object.keys(held))detach(n);held={};hide('paper');hide('note');hide('cap');hide('incoming');put('queued',{visible:false,...A.intake,rotation:0,scale:1});scene.setPaperShape(0);scene.setInk(0);scene.setCapsuleOpen(false);scene.setCapsuleLoaded(false);put('pen',{visible:true,...A.restingPen,scale:1});scene.placeProp('capsule',scene.storageLayer);put('capsule',{visible:true,...A.capsuleStorage,rotation:0,scale:1});}
 function pointOnProp(name,point){const p=propPoses[name],r=p.rotation*Math.PI/180;return{x:p.x+p.scale*(point.x*Math.cos(r)-point.y*Math.sin(r)),y:p.y+p.scale*(point.x*Math.sin(r)+point.y*Math.cos(r))};}
-const intakePinch={x:47,y:-22},rightPinch={x:30,y:-31},penPinch={x:-26,y:0};
-async function layPaper(token){phase('Lowering the sheet onto the work mat');await reach({left:{x:A.writing.x+intakePinch.x,y:A.writing.y+intakePinch.y,angle:0}},{shiftX:40,lean:8,view:'working'},1150,token,t=>{held.paper.rotation=lerp(held.paper.startRotation??-12,0,t);syncHeld();});detach('paper');put('paper',{visible:true,...A.writing,rotation:0,scale:1});await openGrip('left',token);}
+// All side IDs are viewer-relative: the robot's left arm is 'right'.
+const intakePinch={x:-58,y:-18},rightPinch={x:30,y:-31},penPinch={x:-26,y:0};
+async function layPaper(token){phase('Lowering the sheet onto the work mat');await reach({left:{x:A.writing.x+intakePinch.x,y:A.writing.y+intakePinch.y,angle:0}},{shiftX:-48,lean:4,view:'working'},1150,token,t=>{held.paper.rotation=lerp(held.paper.startRotation??-12,0,t);scene.setPaperBend?.(.7*(1-t));syncHeld();});detach('paper');put('paper',{visible:true,...A.writing,rotation:0,scale:1});await openGrip('left',token);}
 async function pickRight(name,token){phase('Taking the sheet by its rear edge');const contact=pointOnProp(name,rightPinch);await reach({right:{...contact,angle:15}},{shiftX:-30,lean:4,view:'working'},850,token);await closeGrip('right','sheet',token);hold(name,'right',rightPinch,0);}
 async function fileReview(name,reviewId,item,token,retainedNote=false){
  if(!held[name])await pickRight(name,token);phase('Carrying the sheet to review');const y=A.review.y-Math.min(7,state.reviews.length)*2.7;
- await reach({right:{x:A.review.x+rightPinch.x,y:y+rightPinch.y,angle:-30}},{shiftX:180,lean:10,view:'right'},1450,token);
+ await reach({right:{x:A.review.x+rightPinch.x,y:y+rightPinch.y-24,angle:-16}},{shiftX:180,lean:8,view:'right'},1120,token,t=>{held[name].rotation=-8*Math.sin(Math.PI*t);if(name==='paper')scene.setPaperBend?.(.45*t);syncHeld();});
+ await reach({right:{x:A.review.x+rightPinch.x,y:y+rightPinch.y,angle:-8}},{},330,token,t=>{if(name==='paper')scene.setPaperBend?.(.45*(1-t));syncHeld();});
  detach(name);put(name,{visible:true,x:A.review.x,y,rotation:0,scale:1});await openGrip('right',token);hide(name);
  record('review.open',{item,reviewId,retainedNote,label:retainedNote?'Separate review note placed on the unresolved pile':'Flagged paper placed directly on the unresolved review pile'});
 }
@@ -270,11 +272,20 @@ async function loadCapsule(token) {
  const mouth={x:center.x-30,y:center.y};
  const support={...supportAt(center),angle:15};
  const rollPinch={x:-25,y:0};
- phase('Holding the carrier and unscrewing its cap');
- await reach({right:{...supportAt(dock),angle:20},left:{...capOnDock,angle:-35}},
-   {shiftX:118,lean:0,view:'working'},1050,token);
+ phase('Retrieving the empty carrier from beneath the desk');
+ // The stored carrier is always rendered behind the opaque desk. The robot's
+ // left arm (viewer right) enters that layer, takes it, and raises it into view.
+ await reach({right:{...supportAt(A.capsuleStorage),angle:20}},
+   {shiftX:118,lean:0,view:'working',rightArmDepth:'behind'},850,token);
  await closeGrip('right','capsule',token);
  hold('capsule','right',carrierSupport,0);
+ phase('Lifting the empty carrier above the desk');
+ await reach({right:{...supportAt({x:dock.x,y:500}),angle:5}},
+   {rightArmDepth:'behind'},680,token);
+ showPose({rightArmDepth:'front'});
+ phase('Holding the carrier and unscrewing its cap');
+ await reach({right:{...supportAt(dock),angle:20},left:{...capOnDock,angle:-35}},
+   {shiftX:118,lean:0,view:'working'},850,token);
  await closeGrip('left','capsule',token);
  scene.setCapsuleOpen(true);
  hold('cap','left',{x:0,y:0});
@@ -287,11 +298,20 @@ async function loadCapsule(token) {
  await openGrip('left',token);
 
  phase('Folding and rolling the finished sheet');
- await reach({left:{x:A.writing.x-45,y:A.writing.y-22,angle:0},right:support},
+ const rollStart=scene.getPaperRollContact(0);
+ await reach({left:{x:A.writing.x+rollStart.x,y:A.writing.y+rollStart.y,angle:0},right:support},
    {shiftX:20,lean:0,view:'working'},850,token);
  await closeGrip('left','sheet',token);
- const finishedRoll={x:A.writing.x+rollPinch.x,y:A.writing.y,angle:0};
- let rollSound=false;await reach({left:finishedRoll,right:support},{shiftX:15,lean:-10},850,token,t=>{scene.setPaperShape(t);if(t>0&&!rollSound){rollSound=true;cue('roll',{x:A.writing.x});}});
+ let rollSound=false;
+ // Keyframe the winding edge and the contacting fingers together. Explicitly
+ // settle the final shape even if reduced motion skipped intermediate frames.
+ for(let i=1;i<=5;i++){
+  const from=(i-1)/5,to=i/5;
+  const grip=scene.getPaperRollContact(to);
+  await reach({left:{x:A.writing.x+grip.x,y:A.writing.y+grip.y,angle:0},right:support},
+    {shiftX:15,lean:-10},170,token,t=>{scene.setPaperShape(lerp(from,to,t));if(t>0&&!rollSound){rollSound=true;cue('roll',{x:A.writing.x});}});
+ }
+ scene.setPaperShape(1);
  await openGrip('left',token);
  await closeGrip('left','capsule',token);
  hold('paper','left',rollPinch);
@@ -336,13 +356,14 @@ async function playCycle(){
   let intakeSound=false,printerSound=false;
   await tween(1630,t=>{put('incoming',{visible:t<1,...routePoint(A.intakeRoute,t),scale:1});if(!intakeSound){intakeSound=true;cue('intake',{id:`intake-${item}`,x:A.intakeRoute[0][0],endX:A.intake.x});}},token,{linear:true});
   hide('incoming');phase('The intake prints a new assignment');record('intake',{item,flagged:outcome==='review',reviewRoute:outcome==='review',reviewId,label:outcome==='review'?'Flagged intake observed with an established review route':'New assignment received at INTAKE'});
-  await tween(650,t=>{put('paper',{visible:true,x:A.intake.x,y:A.intake.y-22*(1-t),rotation:0,scale:1});if(!printerSound){printerSound=true;cue('printer',{id:`printer-${item}`,x:A.intake.x});}},token);
-  phase('Reaching for the edge of the sheet');await reach({left:{x:A.intake.x+47,y:A.intake.y-22,angle:20}},{shiftX:-180,lean:-8,view:'left'},1300,token);
-  await closeGrip('left','sheet',token);hold('paper','left',intakePinch,0);
+  scene.placeProp('paper',scene.intakePaperLayer);
+  await tween(650,t=>{put('paper',{visible:true,x:A.intake.x-14*(1-t),y:A.intake.y-22*(1-t),rotation:A.intake.rotation,scale:1});if(!printerSound){printerSound=true;cue('printer',{id:`printer-${item}`,x:A.intake.x});}},token);
+  phase('Reaching for the edge of the sheet');await reach({left:{...pointOnProp('paper',intakePinch),angle:20}},{shiftX:-280,lean:-8,view:'left'},1300,token);
+  await closeGrip('left','sheet',token);hold('paper','left',intakePinch,A.intake.rotation);scene.setPaperBend(.7);
   if(outcome==='review'){
-   phase('Passing the flagged sheet directly to the other hand');await reach({left:{x:763,y:542}},{shiftX:-30,lean:0,view:'front',expression:'neutral'},1250,token);await reach({right:{x:746,y:533}},{},550,token);await closeGrip('right','sheet',token);hold('paper','right',rightPinch,0);await openGrip('left',token);await fileReview('paper',reviewId,item,token);record('role',{role:'director',active:true,label:'Director independently reviewing the flagged note'});await movePose(presets.rest,900,token);await tween(900,()=>{},token,{semantic:true});record('role',{role:'director',active:false,label:'Director activity ended; the review note remains unresolved'});
+   phase('Passing the flagged sheet directly to the other hand');await reach({left:{x:730+intakePinch.x,y:550+intakePinch.y}},{shiftX:-30,lean:0,view:'front',expression:'neutral'},1250,token,t=>{held.paper.rotation=lerp(A.intake.rotation,0,t);syncHeld();});await reach({right:{...pointOnProp('paper',rightPinch),angle:5}},{},550,token);await closeGrip('right','sheet',token);scene.setPaperBend(0);hold('paper','right',rightPinch,0);await openGrip('left',token);await fileReview('paper',reviewId,item,token);record('role',{role:'director',active:true,label:'Director independently reviewing the flagged note'});await movePose(presets.rest,900,token);await tween(900,()=>{},token,{semantic:true});record('role',{role:'director',active:false,label:'Director activity ended; the review note remains unresolved'});
   }else{
-   phase('Lifting and reading the assignment');await reach({left:{x:697,y:500},right:{x:788,y:564}},{shiftX:-64,lean:-2,view:'working'},1500,token,t=>{held.paper.rotation=-12*t;syncHeld();});
+   phase('Lifting and reading the assignment');await reach({left:{x:A.reading.x-60,y:A.reading.y-5,angle:10},right:{x:788,y:564}},{shiftX:-64,lean:-2,view:'working'},1500,token,t=>{held.paper.rotation=lerp(A.intake.rotation,-12,t);scene.setPaperBend?.(.7);syncHeld();});
    record('work.started',{item,label:'Worker started reading the assignment'});await tween(850,()=>{},token);held.paper.startRotation=-12;await layPaper(token);await writePaper(token);
    record('work.completed',{item,label:'Work completed locally; sending is still separate'});
    if(outcome==='split'){
@@ -352,7 +373,8 @@ async function playCycle(){
     await pickRight('paper',token);phase('Placing the completed result in the holding area');await reach({right:{x:A.localResult.x+30,y:A.localResult.y-31,angle:5}},{shiftX:40,lean:8,view:'working'},950,token);detach('paper');put('paper',{visible:true,...A.localResult,rotation:0,scale:1});await openGrip('right',token);
    }else{
     await loadCapsule(token);phase('Carrying the closed capsule to the outbound tube');
-    await reach({right:{...supportAt(A.outlet,-39),angle:-40}},{shiftX:180,lean:8,view:'right'},1600,token,t=>{held.capsule.rotation=-39*t;syncHeld();});
+    await reach({right:{...supportAt({x:1070,y:512},-24),angle:-24}},{shiftX:180,lean:6,view:'right'},1000,token,t=>{held.capsule.rotation=-24*t;syncHeld();});
+    await reach({right:{...supportAt(A.outlet,-39),angle:-40}},{shiftX:180,lean:8,view:'right'},600,token,t=>{held.capsule.rotation=lerp(-24,-39,t);syncHeld();});
     detach('capsule',scene.propsLayer);put('capsule',{visible:true,...A.outlet,rotation:-39,scale:1});await openGrip('right',token);
     record('dispatch',{item,label:'One outbound dispatch observed at the tube release'});phase('Capsule travelling inside the outbound tube');
     const departurePose={...pose};let outletSound=false;
@@ -521,7 +543,8 @@ async function demoIncoming(){
   await tween(1630,t=>{put('incoming',{visible:t<1,...routePoint(A.intakeRoute,t),scale:1});if(!intakeSound){intakeSound=true;cue('intake',{id:`intake-${item}`,x:100,endX:A.intake.x});}},token,{linear:true});hide('incoming');
   demoTitles.set('work:'+item,'Incoming assignment '+extraIntakeNumber);
   record('intake',{item,queued:true,label:'Additional demonstration assignment received while the current paper remains in progress'});
-  await tween(650,t=>{put('queued',{visible:true,x:A.intake.x,y:A.intake.y-22*(1-t),rotation:0,scale:1});if(!printerSound){printerSound=true;cue('printer',{id:`printer-${item}`,x:A.intake.x});}},token);hide('queued');
+  scene.placeProp('queued',scene.intakePaperLayer);
+  await tween(650,t=>{put('queued',{visible:true,x:A.intake.x-14*(1-t),y:A.intake.y-22*(1-t),rotation:A.intake.rotation,scale:1});if(!printerSound){printerSound=true;cue('printer',{id:`printer-${item}`,x:A.intake.x});}},token);hide('queued');
  }catch(error){if(error!==cancelled)console.error(error);}finally{if(token===epoch){extraIntakeBusy=false;updateDemoEventControls();}}
 }
 listen($('#work-previous'),'click',()=>{if(workPage>0){workPage--;renderWorkList();}});
