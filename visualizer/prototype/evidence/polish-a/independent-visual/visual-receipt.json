@@ -1,0 +1,4925 @@
+{
+  "equivalentServedSource": "20df416e619ea2af52b154a5d484f70e668c67f5",
+  "browser": "151.0.7922.34",
+  "sourceFiles": {
+    "visualizer/prototype/index.html": "129872e795eb1f2091816ecdaf96a65fe3cf510620136be8e9f48c75f7397f32",
+    "visualizer/prototype/styles.css": "45c0f071815e7a1e627f3c5badfc8c478250ec68d88bb67955da203cf3b1b013",
+    "visualizer/prototype/c18-ledger.css": "e6369775253251d2bf03e6f14bec2e7d592261defd2248cd9ffe270b40219d97",
+    "visualizer/prototype/c18-controls.css": "b985f6cbb88d378f1806a68ae670cc022a1adbb4596f93c50a498e1c8b298eb0",
+    "visualizer/prototype/polish.css": "9eba8799a2bfa20aafc385914959f818be4fd77e5b385d1104bd1313b4a3670b",
+    "visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg": "37007858b0f0e36d354ac445a2b4fc9e5947586a6bab405c5f12906eb2bdb260",
+    "visualizer/assets/continuation-20261127/cast-and-room/nexus-portrait.png": "af2d55e7e593f955115bc4948e2ea132df88b6284a0e93d926bc3c19f509a85c",
+    "visualizer/prototype/app.js": "4c4d672b26b311016ed92d65b54858ce588a03d41246fe3914f92130f7e5bcda",
+    "visualizer/assets/continuation-20261127/cast-and-room/atlas-portrait.png": "dee9899ddaff9d29508afbff26ab0188030f75279517062899a769e845ccccf8",
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-portrait.png": "667e356ae5de76f8930555f7642e8fb45392ee745389c59b691718368d610602",
+    "visualizer/assets/recovered-20261127/bright-room-intake-role-panels.jpeg": "b907612aa28c3250a91790ffc324681e897fb3bce7ea6a79fe16d2dd60af7495",
+    "visualizer/assets/continuation-20261127/cast-and-room/study-registered.png": "d96df1b2865fddd1baae6c87cdcfc156165e4a883a3a069ee7e8344a3534e775",
+    "visualizer/prototype/desk-props.mjs": "78d002ce05126a5890a255d34317e0070ff6fc8918b5ef5082174a672d7911a8",
+    "visualizer/prototype/desk-gestures.mjs": "3e793d5968b9b7a072625b23e4738dbcbd6b2c17b2f67315bb15675a04dabb97",
+    "visualizer/prototype/entertainment-director.mjs": "3bcc24710e543e977e4b867ca5420df9ea8bbe80653732f060fd2d13d2227f2a",
+    "visualizer/prototype/desk-policy.mjs": "25eeedb5ee3a2055d2998aff71fe1adfbf953fbb493458d9dd9dd35264aaa260",
+    "visualizer/prototype/character-audio-polish.mjs": "db6a7e2a55889fcfe384d9905c1ef7e1e22cf41d06ca6e765ebb86d57a6ebcfc",
+    "visualizer/prototype/atmosphere.mjs": "d48949b360cc2f141b2c2baffef51d3ff6cfbf484cf8013dca26e79ccf9551f5",
+    "visualizer/prototype/mechanical-polish.mjs": "5e40f9ce3e13ad2aeb329ccbd787b596c1144530ecacafc8c40975ec5a6221eb",
+    "visualizer/prototype/polish.mjs": "c9c35e6c1540df60920cc2b013522c30a8f83d1d7a1f398397a96e92d8956d74",
+    "visualizer/prototype/pixel-rig.js": "016e56647a1dc9f93b327c5368d2119051d9511e795546268e5a5ee81aeaa19f",
+    "visualizer/prototype/sandbox-control.mjs": "ac29502f5a003a8d69041bc001c7c03edb59875c6106ea9c99552c44f540e416",
+    "visualizer/prototype/scene.js": "454b3cbd64605dccbc32c77315187c47a04bd2df0b197b6704342d5ce837e431",
+    "visualizer/prototype/pixel-head.js": "5fc75c454c3f5f588bf1ecdcc9d211216ec62deda99255a5ccda253d50655f10",
+    "visualizer/prototype/preview-state.js": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+    "visualizer/prototype/motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+    "visualizer/prototype/observations.js": "ef3f8efe21194eb73624c004067cce39eec9452e12e489e3923ad9912df19207",
+    "visualizer/prototype/c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+    "visualizer/prototype/work-list.js": "6d23d34299175563a9eca7e7ddc2c91770577afcfa57359eb337ea71992dc7da",
+    "visualizer/prototype/sound.js": "ea3aafe6e4a0e459e22988f79b28b3c8b3894a3fb86fabb49c6850fd6338e76d",
+    "visualizer/prototype/observation-feed.mjs": "e2f1bf00d7411836529e606d0dc7976fa6ffe02808e1fa3be4347d2b6158e787",
+    "visualizer/prototype/environment.js": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+    "visualizer/prototype/awareness.js": "3cd32f5c5f0cbd4b5f14420c55e2868de2e4f1c92c0d0674ceea6140e9f18149",
+    "visualizer/prototype/appearance.js": "a1d63b7119f29aa0fffda2edc46ce518629a2c22b29edcb0f0162bead9594782",
+    "visualizer/prototype/automatic-dj.mjs": "27506f978d80404b27af6620e00913b4ccc13b1da43a89a5a1f0780396d786a4",
+    "visualizer/prototype/living-workshop.mjs": "f57a63915ebe71d75f4aea0037489d6d29f6144b74fb747619e485280d8515c5",
+    "visualizer/prototype/scene-finishing.js": "d8f306b10af3f3e4d8e4b9c595a387db855d9e35e046b0f3c4c33e5412204ce5",
+    "visualizer/prototype/grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+    "visualizer/prototype/personality.js": "adde1ab29133eee8e9357dfc923d41e2044f2c12496af6cf5644f9c3b6ca526a",
+    "visualizer/prototype/c18-dj-library.mjs": "4af1a0e2daf7d8d9c5a30efcfab05f3444d0215bdef05448436fbd136ecf13d9",
+    "visualizer/prototype/automatic-dj-core.mjs": "5f07c933453217238c3184c759c7094c98e8df7a1c994173dee5a4815ffe06d0",
+    "visualizer/assets/recovered-20261127/pixel-armless-body-with-head.jpeg": "3604581b82be629799e0c212685472a920ffa1a3b24e224378cca194d649e9df",
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-left.png": "3d4e5c65d9d708cd02d3375abcb791d6091858de30369924947010a850e242ad",
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-right.png": "ca3bcd08ff47c57b3fb74ac4013757015d201f7ae9b37cb54dd2289236261793",
+    "visualizer/prototype/observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+    "visualizer/assets/recovered-20261127/shared-chair-brown-brass.png": "4de5eed93e13c081d090036dc3629d4e2ae0e2a61b3a5bdc528162d758eacd31",
+    "visualizer/assets/c18-environments/conservatory.webp": "8eda962797984c8649e928561df8705a82fb9afdc586a7580b2b13fc73a8a40d",
+    "visualizer/assets/c18-environments/observatory.webp": "44b64d0e09eac0a5bda3d28358e710aa9a2ab380125555cab0cc7db6c6d0ce95",
+    "visualizer/prototype/automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f",
+    "visualizer/assets/generated-20261127/pixel-front-expression-study-v1.png": "7c909f869336b3947e0ee03195f4c9ca2d1489e65a0bebbe76413025c4c5c991",
+    "visualizer/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png": "602f74cbaa99d31900fde944689c68670679f3929cf732fabec39d3576cb77c8",
+    "visualizer/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png": "c949e0868ca369909d9d06911ce68cee62169ad057f657013c9a1514a98e9ef6",
+    "visualizer/assets/generated-20261127/pixel-head-down-working-v1.png": "cfbdaf40fd1a31207af854e5565d2ddecab4f325a3c63c81c4d8f740eac210ef",
+    "visualizer/assets/generated-20261127/pixel-head-down-thinking-hard-v1.png": "e41b7e989dd7b411fb2d3fa14d988d5c2a86382b77faeca9f0102b344ebe7db6",
+    "visualizer/prototype/cast-rig.js": "7771339f653c4152f25ef3b5cb422e99c5ede48c73266c79e8a36719b38f535e",
+    "visualizer/prototype/cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+    "visualizer/prototype/cast-registration.json": "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26",
+    "visualizer/assets/continuation-20261127/cast-and-room/nexus-parts.png": "af5fb03ea5f86182701ffea25c8f873f18828e7422c54f85f466557183866049",
+    "visualizer/assets/c18-environments/slate.webp": "5c80c9207bf5b500784fcf1a620d0c92f9b8c7bfa07842eb471732648d628a95",
+    "visualizer/assets/c18-environments/nickel.webp": "78d0ecb548b576deaf9c27a30b1e46d46cd55fc3ea78ac233d61d3d3c439ae10",
+    "visualizer/assets/continuation-20261127/cast-and-room/atlas-parts.png": "fd70a72ecd14afa82a22473d6a5e529f398f156e451e6267285cd0f0ed1faf85",
+    "visualizer/assets/c18-environments/maple.webp": "bad47437fa17cd52288edbb2848fa8fc21e961a6f195075260544ec58e22439a",
+    "visualizer/assets/c18-environments/copper.webp": "cf9f04be019321f80ed8aaa0497c59178b5d37bda0189fe353ca5c80bf4f5d59",
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-parts.png": "9b0a8e1b1e9bdb809fe8ded714673969947f8ac2e4b7a237d1d0d505a53b7ad8"
+  },
+  "contactSheetSHA256": {
+    "top-contact-sheet.jpg": "b67635fcf2ac1d4adbb820d1fafc9959c64a2e7acb0782b48998f0d1f66e1afd",
+    "duck-contact-sheet.jpg": "6f2638ca8f4d4b9944246c00f3485cfd160d48665c7eafc2963485fa0f5a302e",
+    "wrist-contact-sheet.jpg": "f6baab93130b3e20856d92f8fbc435ea335db071ff4f63eb7f39bad0c714f24e",
+    "paper-contact-sheet.jpg": "85890b343cc5a29a47e2ccc957bde6646bf5092bf60321f0b556deb829668788"
+  },
+  "errors": [],
+  "propCases": [
+    {
+      "character": "pixel",
+      "room": "bright",
+      "desk": "original",
+      "tube": "original",
+      "kind": "desk-top",
+      "frames": [
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "pixel",
+            "stage": "reach",
+            "progress": 0.008648648648648649,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "storage",
+            "depth": "front",
+            "position": {
+              "x": 906.5156287456323,
+              "y": 572.4168311550294
+            }
+          },
+          "hand": {
+            "x": 866.2487435472676,
+            "y": 591.79233075569
+          },
+          "propCount": 1,
+          "point": {
+            "x": 906.5156249999999,
+            "y": 572.4168090820312
+          },
+          "gripError": null,
+          "extensions": [],
+          "button": false,
+          "time": 96,
+          "file": "pixel-desk-top-00096.png",
+          "sha256": "9fc1c60e7758c718eeeab87103c2ff8ee7589ef2b99c6f18ae799e5f74f4d9d1"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "pixel",
+            "stage": "storage-reach",
+            "progress": 0.12396396396396396,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "storage",
+            "depth": "behind",
+            "position": {
+              "x": 906.5156287456323,
+              "y": 572.4168311550294
+            }
+          },
+          "hand": {
+            "x": 911.613283922485,
+            "y": 564.5145198652513
+          },
+          "propCount": 1,
+          "point": {
+            "x": 906.5156249999999,
+            "y": 572.4168090820312
+          },
+          "gripError": null,
+          "extensions": [],
+          "button": false,
+          "time": 1376,
+          "file": "pixel-desk-top-01376.png",
+          "sha256": "142ba39428fb123d771b7a13a0968c453fb968cbbf01517eddbdf7473a8489e3"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "pixel",
+            "stage": "grasp",
+            "progress": 0.16288288288288288,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "storage",
+            "depth": "behind",
+            "position": {
+              "x": 906.5156287456323,
+              "y": 572.4168311550294
+            }
+          },
+          "hand": {
+            "x": 906.5156356929494,
+            "y": 572.4168223167744
+          },
+          "propCount": 1,
+          "point": {
+            "x": 906.5156249999999,
+            "y": 572.4168090820312
+          },
+          "gripError": null,
+          "extensions": [],
+          "button": false,
+          "time": 1808,
+          "file": "pixel-desk-top-01808.png",
+          "sha256": "22c250814e3a4db7e54df5b98c279d9f7392d20c0de364a3215f02087fcd60a8"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "pixel",
+            "stage": "lift",
+            "progress": 0.22054054054054054,
+            "visible": true,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "behind",
+            "position": {
+              "x": 914.5924512448604,
+              "y": 500.0945065771075
+            }
+          },
+          "hand": {
+            "x": 914.5924512448604,
+            "y": 500.0945065771075
+          },
+          "propCount": 1,
+          "point": {
+            "x": 914.5925283501336,
+            "y": 500.09446288478154
+          },
+          "gripError": 8.86241643716484e-05,
+          "extensions": [],
+          "button": false,
+          "time": 2448,
+          "file": "pixel-desk-top-02448.png",
+          "sha256": "5ba32774b6570b6d6d9d92fbef05ff51172ec3f993ba1922a940787d29e46d09"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "pixel",
+            "stage": "present",
+            "progress": 0.307027027027027,
+            "visible": true,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "front",
+            "position": {
+              "x": 882.4547375874146,
+              "y": 471.73570419939574
+            }
+          },
+          "hand": {
+            "x": 882.4547375874146,
+            "y": 471.73570419939574
+          },
+          "propCount": 1,
+          "point": {
+            "x": 882.4547258030722,
+            "y": 471.73570344473313
+          },
+          "gripError": 1.1808481763983088e-05,
+          "extensions": [],
+          "button": false,
+          "time": 3408,
+          "file": "pixel-desk-top-03408.png",
+          "sha256": "069a452afa45e50a5b0efaff5a9996fc1a76a9cf4b75debc0dbda2c71843934c"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "pixel",
+            "stage": "withdraw",
+            "progress": 0.41945945945945945,
+            "visible": true,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "desk",
+            "depth": "front",
+            "position": {
+              "x": 954.372002164156,
+              "y": 547.0684338864963
+            }
+          },
+          "hand": {
+            "x": 954.3799439874972,
+            "y": 547.0561144120144
+          },
+          "propCount": 1,
+          "point": {
+            "x": 954.3720092773438,
+            "y": 547.0684204101562
+          },
+          "gripError": null,
+          "extensions": [],
+          "button": false,
+          "time": 4656,
+          "file": "pixel-desk-top-04656.png",
+          "sha256": "9b236bff069492c1d474af6503f9e5ef0169d31cd8f687461c09b9d2dfd3b27a"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "pixel",
+            "stage": "play",
+            "progress": 0.5131531531531531,
+            "visible": true,
+            "canInteract": true,
+            "interrupted": false,
+            "owner": "desk",
+            "depth": "front",
+            "position": {
+              "x": 954.372002164156,
+              "y": 547.0684338864963
+            }
+          },
+          "hand": {
+            "x": 972.5994851655994,
+            "y": 504.3977220319313
+          },
+          "propCount": 1,
+          "point": {
+            "x": 954.3720092773438,
+            "y": 547.0684204101562
+          },
+          "gripError": null,
+          "extensions": [],
+          "button": true,
+          "time": 5696,
+          "file": "pixel-desk-top-05696.png",
+          "sha256": "cbfa768d0aeb989318ba0774df614cf8f44dd2cdc28887cf1373dc2afec8ecb6"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "pixel",
+            "stage": "raise-to-stow",
+            "progress": 0.7452252252252253,
+            "visible": true,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "front",
+            "position": {
+              "x": 903.6789803174663,
+              "y": 479.3876095885405
+            }
+          },
+          "hand": {
+            "x": 903.6789803174663,
+            "y": 479.3876095885405
+          },
+          "propCount": 1,
+          "point": {
+            "x": 903.6789956526891,
+            "y": 479.3876192622859
+          },
+          "gripError": 1.813147560624594e-05,
+          "extensions": [],
+          "button": false,
+          "time": 8272,
+          "file": "pixel-desk-top-08272.png",
+          "sha256": "db7728fccca957e32052da59579333acc5aafec2a7b11ddbaaa41fff5a050441"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "pixel",
+            "stage": "put-away",
+            "progress": 0.8115315315315316,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "behind",
+            "position": {
+              "x": 914.3957269604293,
+              "y": 558.8781437461448
+            }
+          },
+          "hand": {
+            "x": 914.3957269604293,
+            "y": 558.8781437461448
+          },
+          "propCount": 1,
+          "point": {
+            "x": 914.3958087935757,
+            "y": 558.8781737750567
+          },
+          "gripError": 8.716879829422604e-05,
+          "extensions": [],
+          "button": false,
+          "time": 9008,
+          "file": "pixel-desk-top-09008.png",
+          "sha256": "a49f39e5ad9ba7ac3174a91e13a6b9241833e443ba1c1c290f5c6a87af1e9112"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "pixel",
+            "stage": "empty-hand",
+            "progress": 0.8605405405405405,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "storage",
+            "depth": "behind",
+            "position": {
+              "x": 906.5156287456323,
+              "y": 572.4168311550294
+            }
+          },
+          "hand": {
+            "x": 906.5176405100751,
+            "y": 572.4141410271797
+          },
+          "propCount": 1,
+          "point": {
+            "x": 906.5156249999999,
+            "y": 572.4168090820312
+          },
+          "gripError": null,
+          "extensions": [],
+          "button": false,
+          "time": 9552,
+          "file": "pixel-desk-top-09552.png",
+          "sha256": "55bf7a8b35c0964011a946eaa7d02004d6c35cdc9e4da3afa51241f18b48c57e"
+        },
+        {
+          "task": null,
+          "hand": {
+            "x": 864.0000078976154,
+            "y": 593.1599906980991
+          },
+          "propCount": 0,
+          "point": null,
+          "gripError": null,
+          "extensions": [],
+          "button": false,
+          "time": 11200,
+          "file": "pixel-desk-top-11200.png",
+          "sha256": "8b0fd6d010ada14dd6ae0a6577d4dc9dfe09c4d0d5d678772103c9a58fb7b04f"
+        }
+      ]
+    },
+    {
+      "character": "pixel",
+      "room": "bright",
+      "desk": "original",
+      "tube": "original",
+      "kind": "desk-keepsake",
+      "frames": [
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "pixel",
+            "stage": "reach",
+            "progress": 0.008648648648648649,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "storage",
+            "depth": "front",
+            "position": {
+              "x": 906.5156287456323,
+              "y": 572.4168311550294
+            }
+          },
+          "hand": {
+            "x": 866.2487435472676,
+            "y": 591.79233075569
+          },
+          "propCount": 1,
+          "point": {
+            "x": 906.5156249999999,
+            "y": 572.4168090820312
+          },
+          "gripError": null,
+          "extensions": [],
+          "button": false,
+          "time": 96,
+          "file": "pixel-desk-keepsake-00096.png",
+          "sha256": "47ab4b3c4c4c0a3596e46e4d7990ce691f7a6a20f073c8611bf12e3af80253bc"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "pixel",
+            "stage": "storage-reach",
+            "progress": 0.12396396396396396,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "storage",
+            "depth": "behind",
+            "position": {
+              "x": 906.5156287456323,
+              "y": 572.4168311550294
+            }
+          },
+          "hand": {
+            "x": 911.613283922485,
+            "y": 564.5145198652513
+          },
+          "propCount": 1,
+          "point": {
+            "x": 906.5156249999999,
+            "y": 572.4168090820312
+          },
+          "gripError": null,
+          "extensions": [],
+          "button": false,
+          "time": 1376,
+          "file": "pixel-desk-keepsake-01376.png",
+          "sha256": "695b913904adc0e97f60ae3fb3b6ec482bed2948e54866305dcca3340e5ad17a"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "pixel",
+            "stage": "grasp",
+            "progress": 0.16288288288288288,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "storage",
+            "depth": "behind",
+            "position": {
+              "x": 906.5156287456323,
+              "y": 572.4168311550294
+            }
+          },
+          "hand": {
+            "x": 906.5156356929494,
+            "y": 572.4168223167744
+          },
+          "propCount": 1,
+          "point": {
+            "x": 906.5156249999999,
+            "y": 572.4168090820312
+          },
+          "gripError": null,
+          "extensions": [],
+          "button": false,
+          "time": 1808,
+          "file": "pixel-desk-keepsake-01808.png",
+          "sha256": "5be877f362e931a7010212143349d621a8c0be1015497bd3bf19d667882b5d53"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "pixel",
+            "stage": "lift",
+            "progress": 0.22054054054054054,
+            "visible": true,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "behind",
+            "position": {
+              "x": 914.5924512448604,
+              "y": 500.0945065771075
+            }
+          },
+          "hand": {
+            "x": 914.5924512448604,
+            "y": 500.0945065771075
+          },
+          "propCount": 1,
+          "point": {
+            "x": 914.5925283501336,
+            "y": 500.09446288478154
+          },
+          "gripError": 8.86241643716484e-05,
+          "extensions": [],
+          "button": false,
+          "time": 2448,
+          "file": "pixel-desk-keepsake-02448.png",
+          "sha256": "c5f15d3281fb93816cbbfa4f8bd0beea57acd829765abc6e6b75ac6a063c47cc"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "pixel",
+            "stage": "present",
+            "progress": 0.307027027027027,
+            "visible": true,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "front",
+            "position": {
+              "x": 882.4547375874146,
+              "y": 471.73570419939574
+            }
+          },
+          "hand": {
+            "x": 882.4547375874146,
+            "y": 471.73570419939574
+          },
+          "propCount": 1,
+          "point": {
+            "x": 882.4547258030722,
+            "y": 471.73570344473313
+          },
+          "gripError": 1.1808481763983088e-05,
+          "extensions": [],
+          "button": false,
+          "time": 3408,
+          "file": "pixel-desk-keepsake-03408.png",
+          "sha256": "bbdd4649b7b9357a117d2620c6d3481344dfe7090b8329e8a5f5fd694354b259"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "pixel",
+            "stage": "inspect",
+            "progress": 0.41945945945945945,
+            "visible": true,
+            "canInteract": true,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "front",
+            "position": {
+              "x": 881.9576366718145,
+              "y": 471.46332585455366
+            }
+          },
+          "hand": {
+            "x": 881.9576366718145,
+            "y": 471.46332585455366
+          },
+          "propCount": 1,
+          "point": {
+            "x": 881.9576223837923,
+            "y": 471.46318274476965
+          },
+          "gripError": 0.0001438212705244127,
+          "extensions": [],
+          "button": true,
+          "time": 4656,
+          "file": "pixel-desk-keepsake-04656.png",
+          "sha256": "72a2525a551f80492745167fbc391d82ea2b75beba644927f900648c46b2a53b"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "pixel",
+            "stage": "inspect",
+            "progress": 0.5131531531531531,
+            "visible": true,
+            "canInteract": true,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "front",
+            "position": {
+              "x": 881.9576366718145,
+              "y": 471.46332585455366
+            }
+          },
+          "hand": {
+            "x": 881.9576366718145,
+            "y": 471.46332585455366
+          },
+          "propCount": 1,
+          "point": {
+            "x": 881.9576223837923,
+            "y": 471.46318274476965
+          },
+          "gripError": 0.0001438212705244127,
+          "extensions": [],
+          "button": true,
+          "time": 5696,
+          "file": "pixel-desk-keepsake-05696.png",
+          "sha256": "93a9519a50d740099b0f71f091bd9cf2df978c4501eb66c5cbb74ab90b149dc7"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "pixel",
+            "stage": "raise-to-stow",
+            "progress": 0.7452252252252253,
+            "visible": true,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "front",
+            "position": {
+              "x": 900.70013602953,
+              "y": 477.48372233552595
+            }
+          },
+          "hand": {
+            "x": 900.70013602953,
+            "y": 477.48372233552595
+          },
+          "propCount": 1,
+          "point": {
+            "x": 900.7002857706424,
+            "y": 477.4837539561515
+          },
+          "gripError": 0.00015304334256626057,
+          "extensions": [],
+          "button": false,
+          "time": 8272,
+          "file": "pixel-desk-keepsake-08272.png",
+          "sha256": "a432dd48e5cc2f910fce0d9308e13f99a3428e42d559442a2d2862e4768bbd5b"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "pixel",
+            "stage": "put-away",
+            "progress": 0.8115315315315316,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "behind",
+            "position": {
+              "x": 914.3957269604293,
+              "y": 558.8781437461448
+            }
+          },
+          "hand": {
+            "x": 914.3957269604293,
+            "y": 558.8781437461448
+          },
+          "propCount": 1,
+          "point": {
+            "x": 914.3958087935757,
+            "y": 558.8781737750567
+          },
+          "gripError": 8.716879829422604e-05,
+          "extensions": [],
+          "button": false,
+          "time": 9008,
+          "file": "pixel-desk-keepsake-09008.png",
+          "sha256": "71fcf6fd3964b5a94eec1683b6c386b66c3e87a4fdeb4b7c5b014fe1137d90bd"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "pixel",
+            "stage": "empty-hand",
+            "progress": 0.8605405405405405,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "storage",
+            "depth": "behind",
+            "position": {
+              "x": 906.5156287456323,
+              "y": 572.4168311550294
+            }
+          },
+          "hand": {
+            "x": 906.5176405100751,
+            "y": 572.4141410271797
+          },
+          "propCount": 1,
+          "point": {
+            "x": 906.5156249999999,
+            "y": 572.4168090820312
+          },
+          "gripError": null,
+          "extensions": [],
+          "button": false,
+          "time": 9552,
+          "file": "pixel-desk-keepsake-09552.png",
+          "sha256": "7be11de61044dbef3be3d71c27960659731b4704bfcca25587c149c1686b090e"
+        },
+        {
+          "task": null,
+          "hand": {
+            "x": 864.0000078976154,
+            "y": 593.1599906980991
+          },
+          "propCount": 0,
+          "point": null,
+          "gripError": null,
+          "extensions": [],
+          "button": false,
+          "time": 11200,
+          "file": "pixel-desk-keepsake-11200.png",
+          "sha256": "a4c21cfeb965d01bd1aa3ceb71297eff0442ea66a37b4b23705acbf4c893e288"
+        }
+      ]
+    },
+    {
+      "character": "pixel",
+      "room": "bright",
+      "desk": "original",
+      "tube": "original",
+      "kind": "wrist-check",
+      "frames": [
+        {
+          "task": {
+            "id": "desk-preview-3",
+            "kind": "wrist-check",
+            "preview": true,
+            "character": "pixel",
+            "stage": "raise",
+            "progress": 0.03,
+            "visible": true,
+            "canInteract": false,
+            "owner": "robot"
+          },
+          "hand": {
+            "x": 862.6145725405357,
+            "y": 592.1249407214183
+          },
+          "propCount": 0,
+          "point": null,
+          "gripError": null,
+          "extensions": [],
+          "button": false,
+          "time": 96,
+          "file": "pixel-wrist-check-00096.png",
+          "sha256": "89259c07e3c063644e17b8a2bb98c4e9b7f9236be9df6cb3ea661a5709593a20"
+        },
+        {
+          "task": {
+            "id": "desk-preview-3",
+            "kind": "wrist-check",
+            "preview": true,
+            "character": "pixel",
+            "stage": "raise",
+            "progress": 0.25,
+            "visible": true,
+            "canInteract": false,
+            "owner": "robot"
+          },
+          "hand": {
+            "x": 833.1872820616933,
+            "y": 534.5446503124451
+          },
+          "propCount": 0,
+          "point": null,
+          "gripError": null,
+          "extensions": [],
+          "button": false,
+          "time": 800,
+          "file": "pixel-wrist-check-00800.png",
+          "sha256": "fa89f10fac05fea56a120dec6068c403336367ebdb07830e1c80ae96f0d1cbf5"
+        },
+        {
+          "task": {
+            "id": "desk-preview-3",
+            "kind": "wrist-check",
+            "preview": true,
+            "character": "pixel",
+            "stage": "check",
+            "progress": 0.515,
+            "visible": true,
+            "canInteract": false,
+            "owner": "robot"
+          },
+          "hand": {
+            "x": 835.2710391066581,
+            "y": 516.6654822993637
+          },
+          "propCount": 0,
+          "point": null,
+          "gripError": null,
+          "extensions": [],
+          "button": false,
+          "time": 1648,
+          "file": "pixel-wrist-check-01648.png",
+          "sha256": "dc3170be768b759a57ba7868f66e598dd664171048f944e885d574f7c5cdfcb5"
+        },
+        {
+          "task": {
+            "id": "desk-preview-3",
+            "kind": "wrist-check",
+            "preview": true,
+            "character": "pixel",
+            "stage": "lower",
+            "progress": 0.795,
+            "visible": true,
+            "canInteract": false,
+            "owner": "robot"
+          },
+          "hand": {
+            "x": 834.5318278458919,
+            "y": 544.103342842719
+          },
+          "propCount": 0,
+          "point": null,
+          "gripError": null,
+          "extensions": [],
+          "button": false,
+          "time": 2544,
+          "file": "pixel-wrist-check-02544.png",
+          "sha256": "9db12a8785f114e1eb878d9347a5e061daf1ef4cb244639b1e6eae63e6087cfc"
+        },
+        {
+          "task": null,
+          "hand": {
+            "x": 864.0000078976154,
+            "y": 593.1599906980991
+          },
+          "propCount": 0,
+          "point": null,
+          "gripError": null,
+          "extensions": [],
+          "button": false,
+          "time": 3296,
+          "file": "pixel-wrist-check-03296.png",
+          "sha256": "56d8f4b7b07927b8c05b9e67431ec244e8724ef79b0ee110d548f0cd978d82fe"
+        }
+      ]
+    },
+    {
+      "character": "nexus",
+      "room": "study",
+      "desk": "slate",
+      "tube": "nickel",
+      "kind": "desk-top",
+      "frames": [
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "nexus",
+            "stage": "reach",
+            "progress": 0.008648648648648649,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "storage",
+            "depth": "front",
+            "position": {
+              "x": 906.5156287456323,
+              "y": 572.4168311550294
+            }
+          },
+          "hand": {
+            "x": 866.2487435472676,
+            "y": 591.79233075569
+          },
+          "propCount": 1,
+          "point": {
+            "x": 906.5156249999999,
+            "y": 572.4168090820312
+          },
+          "gripError": null,
+          "extensions": [
+            1.001,
+            1
+          ],
+          "button": false,
+          "time": 96,
+          "file": "nexus-desk-top-00096.png",
+          "sha256": "4cc9fb7c20f28608fc1722f27530e56e2b46cd18bb913536e7963c0b752de665"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "nexus",
+            "stage": "storage-reach",
+            "progress": 0.12396396396396396,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "storage",
+            "depth": "behind",
+            "position": {
+              "x": 906.5156287456323,
+              "y": 572.4168311550294
+            }
+          },
+          "hand": {
+            "x": 911.613283922485,
+            "y": 564.5145198652513
+          },
+          "propCount": 1,
+          "point": {
+            "x": 906.5156249999999,
+            "y": 572.4168090820312
+          },
+          "gripError": null,
+          "extensions": [
+            1,
+            1.001
+          ],
+          "button": false,
+          "time": 1376,
+          "file": "nexus-desk-top-01376.png",
+          "sha256": "9b2beeab256fd6bf04884b5e1ae41995ff39d83f0fa8a8d174cb50b90b6d56d5"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "nexus",
+            "stage": "grasp",
+            "progress": 0.16288288288288288,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "storage",
+            "depth": "behind",
+            "position": {
+              "x": 906.5156287456323,
+              "y": 572.4168311550294
+            }
+          },
+          "hand": {
+            "x": 906.5156356929494,
+            "y": 572.4168223167744
+          },
+          "propCount": 1,
+          "point": {
+            "x": 906.5156249999999,
+            "y": 572.4168090820312
+          },
+          "gripError": null,
+          "extensions": [
+            1,
+            1.001
+          ],
+          "button": false,
+          "time": 1808,
+          "file": "nexus-desk-top-01808.png",
+          "sha256": "2f682e9ed1a99a7e452549f24044a0bd96bda4a77296daf8c0d67228b14b5e12"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "nexus",
+            "stage": "lift",
+            "progress": 0.22054054054054054,
+            "visible": true,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "behind",
+            "position": {
+              "x": 914.5924512448604,
+              "y": 500.0945065771075
+            }
+          },
+          "hand": {
+            "x": 914.5924512448604,
+            "y": 500.0945065771075
+          },
+          "propCount": 1,
+          "point": {
+            "x": 914.5924682617188,
+            "y": 500.0945129394532
+          },
+          "gripError": 1.816735838726095e-05,
+          "extensions": [
+            1,
+            1.001
+          ],
+          "button": false,
+          "time": 2448,
+          "file": "nexus-desk-top-02448.png",
+          "sha256": "850a98e120a27fef787400f9c84169052e2bfe71f6f306611bf0c804e7d0af9d"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "nexus",
+            "stage": "present",
+            "progress": 0.307027027027027,
+            "visible": true,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "front",
+            "position": {
+              "x": 882.4547375874146,
+              "y": 471.73570419939574
+            }
+          },
+          "hand": {
+            "x": 882.4547375874146,
+            "y": 471.73570419939574
+          },
+          "propCount": 1,
+          "point": {
+            "x": 882.4547119140624,
+            "y": 471.73571777343744
+          },
+          "gripError": 2.904093008984538e-05,
+          "extensions": [
+            1.001,
+            1
+          ],
+          "button": false,
+          "time": 3408,
+          "file": "nexus-desk-top-03408.png",
+          "sha256": "a4d82f67cde931c5e2d12c998e9b6c0d6f9902bdd3aed8251b6f850a78408153"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "nexus",
+            "stage": "withdraw",
+            "progress": 0.41945945945945945,
+            "visible": true,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "desk",
+            "depth": "front",
+            "position": {
+              "x": 954.372002164156,
+              "y": 547.0684338864963
+            }
+          },
+          "hand": {
+            "x": 954.3799439874972,
+            "y": 547.0561144120144
+          },
+          "propCount": 1,
+          "point": {
+            "x": 954.3720092773438,
+            "y": 547.0684204101562
+          },
+          "gripError": null,
+          "extensions": [
+            1.001,
+            1
+          ],
+          "button": false,
+          "time": 4656,
+          "file": "nexus-desk-top-04656.png",
+          "sha256": "0651aa5b0e653dfb1eb5ca065fb25c45aee547ccf511e7bb39c2c45369e1883e"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "nexus",
+            "stage": "play",
+            "progress": 0.5131531531531531,
+            "visible": true,
+            "canInteract": true,
+            "interrupted": false,
+            "owner": "desk",
+            "depth": "front",
+            "position": {
+              "x": 954.372002164156,
+              "y": 547.0684338864963
+            }
+          },
+          "hand": {
+            "x": 972.5994851655994,
+            "y": 504.3977220319313
+          },
+          "propCount": 1,
+          "point": {
+            "x": 954.3720092773438,
+            "y": 547.0684204101562
+          },
+          "gripError": null,
+          "extensions": [
+            1.001,
+            1
+          ],
+          "button": true,
+          "time": 5696,
+          "file": "nexus-desk-top-05696.png",
+          "sha256": "6ab05025db9d0b5fcb523dc45e76493ed5def13b650c14bdc1aa0ff36733855e"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "nexus",
+            "stage": "raise-to-stow",
+            "progress": 0.7452252252252253,
+            "visible": true,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "front",
+            "position": {
+              "x": 903.6789803174663,
+              "y": 479.3876095885405
+            }
+          },
+          "hand": {
+            "x": 903.6789803174663,
+            "y": 479.3876095885405
+          },
+          "propCount": 1,
+          "point": {
+            "x": 903.678955078125,
+            "y": 479.3876037597657
+          },
+          "gripError": 2.5903647730361934e-05,
+          "extensions": [
+            1.001,
+            1
+          ],
+          "button": false,
+          "time": 8272,
+          "file": "nexus-desk-top-08272.png",
+          "sha256": "83685b00567ac877ca6dfc3ffcb4dc5d1bc3eaead52035fd5daa392b386fc710"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "nexus",
+            "stage": "put-away",
+            "progress": 0.8115315315315316,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "behind",
+            "position": {
+              "x": 914.3957269604293,
+              "y": 558.8781437461448
+            }
+          },
+          "hand": {
+            "x": 914.3957269604293,
+            "y": 558.8781437461448
+          },
+          "propCount": 1,
+          "point": {
+            "x": 914.395751953125,
+            "y": 558.878173828125
+          },
+          "gripError": 3.910959433143915e-05,
+          "extensions": [
+            1,
+            1.001
+          ],
+          "button": false,
+          "time": 9008,
+          "file": "nexus-desk-top-09008.png",
+          "sha256": "05673b866e5bc85bd58ae369185a8e10497882fe6e636da26bad288925c755b0"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "nexus",
+            "stage": "empty-hand",
+            "progress": 0.8605405405405405,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "storage",
+            "depth": "behind",
+            "position": {
+              "x": 906.5156287456323,
+              "y": 572.4168311550294
+            }
+          },
+          "hand": {
+            "x": 906.5176405100751,
+            "y": 572.4141410271797
+          },
+          "propCount": 1,
+          "point": {
+            "x": 906.5156249999999,
+            "y": 572.4168090820312
+          },
+          "gripError": null,
+          "extensions": [
+            1,
+            1.001
+          ],
+          "button": false,
+          "time": 9552,
+          "file": "nexus-desk-top-09552.png",
+          "sha256": "7a0918323b6a8cd3c4376cfe2473d81bbf6001ad735632dad001602667dc0cf9"
+        },
+        {
+          "task": null,
+          "hand": {
+            "x": 864.0000078976154,
+            "y": 593.1599906980991
+          },
+          "propCount": 0,
+          "point": null,
+          "gripError": null,
+          "extensions": [
+            1.001,
+            1.002
+          ],
+          "button": false,
+          "time": 11200,
+          "file": "nexus-desk-top-11200.png",
+          "sha256": "0573f4e39c1949a0f260fad061fa12c2568e6a8d345d7e67b1668c327a541ce9"
+        }
+      ]
+    },
+    {
+      "character": "nexus",
+      "room": "study",
+      "desk": "slate",
+      "tube": "nickel",
+      "kind": "desk-keepsake",
+      "frames": [
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "nexus",
+            "stage": "reach",
+            "progress": 0.008648648648648649,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "storage",
+            "depth": "front",
+            "position": {
+              "x": 906.5156287456323,
+              "y": 572.4168311550294
+            }
+          },
+          "hand": {
+            "x": 866.2487435472676,
+            "y": 591.79233075569
+          },
+          "propCount": 1,
+          "point": {
+            "x": 906.5156249999999,
+            "y": 572.4168090820312
+          },
+          "gripError": null,
+          "extensions": [
+            1.001,
+            1
+          ],
+          "button": false,
+          "time": 96,
+          "file": "nexus-desk-keepsake-00096.png",
+          "sha256": "dac2a9b977cc3f07f9ee9ec43519f127e9fac9052691e052abd938942ca67984"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "nexus",
+            "stage": "storage-reach",
+            "progress": 0.12396396396396396,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "storage",
+            "depth": "behind",
+            "position": {
+              "x": 906.5156287456323,
+              "y": 572.4168311550294
+            }
+          },
+          "hand": {
+            "x": 911.613283922485,
+            "y": 564.5145198652513
+          },
+          "propCount": 1,
+          "point": {
+            "x": 906.5156249999999,
+            "y": 572.4168090820312
+          },
+          "gripError": null,
+          "extensions": [
+            1,
+            1.001
+          ],
+          "button": false,
+          "time": 1376,
+          "file": "nexus-desk-keepsake-01376.png",
+          "sha256": "93b4e388ca358aa71bd1f0578b31b4a720c64493f4422fe23d273713fa9fd2f0"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "nexus",
+            "stage": "grasp",
+            "progress": 0.16288288288288288,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "storage",
+            "depth": "behind",
+            "position": {
+              "x": 906.5156287456323,
+              "y": 572.4168311550294
+            }
+          },
+          "hand": {
+            "x": 906.5156356929494,
+            "y": 572.4168223167744
+          },
+          "propCount": 1,
+          "point": {
+            "x": 906.5156249999999,
+            "y": 572.4168090820312
+          },
+          "gripError": null,
+          "extensions": [
+            1,
+            1.001
+          ],
+          "button": false,
+          "time": 1808,
+          "file": "nexus-desk-keepsake-01808.png",
+          "sha256": "478a2fb5280597e6aa8cbda8e0b026b781a1909060e3432a8476edd226bb0d99"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "nexus",
+            "stage": "lift",
+            "progress": 0.22054054054054054,
+            "visible": true,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "behind",
+            "position": {
+              "x": 914.5924512448604,
+              "y": 500.0945065771075
+            }
+          },
+          "hand": {
+            "x": 914.5924512448604,
+            "y": 500.0945065771075
+          },
+          "propCount": 1,
+          "point": {
+            "x": 914.5924682617188,
+            "y": 500.0945129394532
+          },
+          "gripError": 1.816735838726095e-05,
+          "extensions": [
+            1,
+            1.001
+          ],
+          "button": false,
+          "time": 2448,
+          "file": "nexus-desk-keepsake-02448.png",
+          "sha256": "8380c5029b4224cf42d4d5f9377c5b124b9ea9c25d213b8a5dad6b9248284725"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "nexus",
+            "stage": "present",
+            "progress": 0.307027027027027,
+            "visible": true,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "front",
+            "position": {
+              "x": 882.4547375874146,
+              "y": 471.73570419939574
+            }
+          },
+          "hand": {
+            "x": 882.4547375874146,
+            "y": 471.73570419939574
+          },
+          "propCount": 1,
+          "point": {
+            "x": 882.4547119140624,
+            "y": 471.73571777343744
+          },
+          "gripError": 2.904093008984538e-05,
+          "extensions": [
+            1.001,
+            1
+          ],
+          "button": false,
+          "time": 3408,
+          "file": "nexus-desk-keepsake-03408.png",
+          "sha256": "ac22e2d547d38ab6e0ce0acfa37caa24ee0eeb82e77eb3a8cdc62f0ad8667361"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "nexus",
+            "stage": "inspect",
+            "progress": 0.41945945945945945,
+            "visible": true,
+            "canInteract": true,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "front",
+            "position": {
+              "x": 881.9576366718145,
+              "y": 471.46332585455366
+            }
+          },
+          "hand": {
+            "x": 881.9576366718145,
+            "y": 471.46332585455366
+          },
+          "propCount": 1,
+          "point": {
+            "x": 881.9576416015625,
+            "y": 471.4633178710937
+          },
+          "gripError": 9.382859286491331e-06,
+          "extensions": [
+            1.001,
+            1
+          ],
+          "button": true,
+          "time": 4656,
+          "file": "nexus-desk-keepsake-04656.png",
+          "sha256": "60536799e6fb1e81773496d1c8120a7054c8a4c6c35cec802a23b87cbb816390"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "nexus",
+            "stage": "inspect",
+            "progress": 0.5131531531531531,
+            "visible": true,
+            "canInteract": true,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "front",
+            "position": {
+              "x": 881.9576366718145,
+              "y": 471.46332585455366
+            }
+          },
+          "hand": {
+            "x": 881.9576366718145,
+            "y": 471.46332585455366
+          },
+          "propCount": 1,
+          "point": {
+            "x": 881.9576416015625,
+            "y": 471.4633178710937
+          },
+          "gripError": 9.382859286491331e-06,
+          "extensions": [
+            1.001,
+            1
+          ],
+          "button": true,
+          "time": 5696,
+          "file": "nexus-desk-keepsake-05696.png",
+          "sha256": "0b55ff2ca03d0a5821ab900ee8cc10473048186a9a399d5c60898c28bf8ce999"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "nexus",
+            "stage": "raise-to-stow",
+            "progress": 0.7452252252252253,
+            "visible": true,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "front",
+            "position": {
+              "x": 900.70013602953,
+              "y": 477.48372233552595
+            }
+          },
+          "hand": {
+            "x": 900.70013602953,
+            "y": 477.48372233552595
+          },
+          "propCount": 1,
+          "point": {
+            "x": 900.7001342773436,
+            "y": 477.48373413085943
+          },
+          "gripError": 1.1924766195217693e-05,
+          "extensions": [
+            1.001,
+            1
+          ],
+          "button": false,
+          "time": 8272,
+          "file": "nexus-desk-keepsake-08272.png",
+          "sha256": "23de4a921c3fc7cc0ee4d7bf308c72ed68a7a3468b88d622f9154bbdc43aaa9c"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "nexus",
+            "stage": "put-away",
+            "progress": 0.8115315315315316,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "behind",
+            "position": {
+              "x": 914.3957269604293,
+              "y": 558.8781437461448
+            }
+          },
+          "hand": {
+            "x": 914.3957269604293,
+            "y": 558.8781437461448
+          },
+          "propCount": 1,
+          "point": {
+            "x": 914.395751953125,
+            "y": 558.878173828125
+          },
+          "gripError": 3.910959433143915e-05,
+          "extensions": [
+            1,
+            1.001
+          ],
+          "button": false,
+          "time": 9008,
+          "file": "nexus-desk-keepsake-09008.png",
+          "sha256": "09eb215313bf63856dbb3e65107d03cfe2582c13d5758735ded2e0ddcb595ac9"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "nexus",
+            "stage": "empty-hand",
+            "progress": 0.8605405405405405,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "storage",
+            "depth": "behind",
+            "position": {
+              "x": 906.5156287456323,
+              "y": 572.4168311550294
+            }
+          },
+          "hand": {
+            "x": 906.5176405100751,
+            "y": 572.4141410271797
+          },
+          "propCount": 1,
+          "point": {
+            "x": 906.5156249999999,
+            "y": 572.4168090820312
+          },
+          "gripError": null,
+          "extensions": [
+            1,
+            1.001
+          ],
+          "button": false,
+          "time": 9552,
+          "file": "nexus-desk-keepsake-09552.png",
+          "sha256": "df5829d3be0f5ff6c70afb37fb3d475092c5d6c4b469cd6ac0f4375e61ce1106"
+        },
+        {
+          "task": null,
+          "hand": {
+            "x": 864.0000078976154,
+            "y": 593.1599906980991
+          },
+          "propCount": 0,
+          "point": null,
+          "gripError": null,
+          "extensions": [
+            1.001,
+            1.002
+          ],
+          "button": false,
+          "time": 11200,
+          "file": "nexus-desk-keepsake-11200.png",
+          "sha256": "667a2154c782b94db8eaa9d29dcb043afe1f27ce713f798be5e25519f073b9b4"
+        }
+      ]
+    },
+    {
+      "character": "nexus",
+      "room": "study",
+      "desk": "slate",
+      "tube": "nickel",
+      "kind": "wrist-check",
+      "frames": [
+        {
+          "task": {
+            "id": "desk-preview-3",
+            "kind": "wrist-check",
+            "preview": true,
+            "character": "nexus",
+            "stage": "raise",
+            "progress": 0.03,
+            "visible": true,
+            "canInteract": false,
+            "owner": "robot"
+          },
+          "hand": {
+            "x": 862.350978703712,
+            "y": 592.1825762669652
+          },
+          "propCount": 0,
+          "point": null,
+          "gripError": null,
+          "extensions": [
+            1.001,
+            1.002
+          ],
+          "button": false,
+          "time": 96,
+          "file": "nexus-wrist-check-00096.png",
+          "sha256": "8b59578661d1c5defa897e81cac0f708da76b566ff399e33ad5cab851f3f320c"
+        },
+        {
+          "task": {
+            "id": "desk-preview-3",
+            "kind": "wrist-check",
+            "preview": true,
+            "character": "nexus",
+            "stage": "raise",
+            "progress": 0.25,
+            "visible": true,
+            "canInteract": false,
+            "owner": "robot"
+          },
+          "hand": {
+            "x": 827.8481601181004,
+            "y": 534.8505578956631
+          },
+          "propCount": 0,
+          "point": null,
+          "gripError": null,
+          "extensions": [
+            1.001,
+            1
+          ],
+          "button": false,
+          "time": 800,
+          "file": "nexus-wrist-check-00800.png",
+          "sha256": "247eff314d1d91e6c6bee6384d33b805ef46f77062c465ee8f4bd40e3e0d9676"
+        },
+        {
+          "task": {
+            "id": "desk-preview-3",
+            "kind": "wrist-check",
+            "preview": true,
+            "character": "nexus",
+            "stage": "check",
+            "progress": 0.515,
+            "visible": true,
+            "canInteract": false,
+            "owner": "robot"
+          },
+          "hand": {
+            "x": 829.5243333136223,
+            "y": 519.4791152894593
+          },
+          "propCount": 0,
+          "point": null,
+          "gripError": null,
+          "extensions": [
+            1.001,
+            1
+          ],
+          "button": false,
+          "time": 1648,
+          "file": "nexus-wrist-check-01648.png",
+          "sha256": "6a45d910b933ff894cf98a94cdb56fde69ca3d940f1530ab427cfb2422b5636b"
+        },
+        {
+          "task": {
+            "id": "desk-preview-3",
+            "kind": "wrist-check",
+            "preview": true,
+            "character": "nexus",
+            "stage": "lower",
+            "progress": 0.795,
+            "visible": true,
+            "canInteract": false,
+            "owner": "robot"
+          },
+          "hand": {
+            "x": 829.3269940977162,
+            "y": 544.395028014924
+          },
+          "propCount": 0,
+          "point": null,
+          "gripError": null,
+          "extensions": [
+            1.001,
+            1
+          ],
+          "button": false,
+          "time": 2544,
+          "file": "nexus-wrist-check-02544.png",
+          "sha256": "69e0548f4b96157d29494898eb24cffa20a1d4a6d2deb95e420df7f0292c067b"
+        },
+        {
+          "task": null,
+          "hand": {
+            "x": 864.0000078976154,
+            "y": 593.1599906980991
+          },
+          "propCount": 0,
+          "point": null,
+          "gripError": null,
+          "extensions": [
+            1.001,
+            1.002
+          ],
+          "button": false,
+          "time": 3296,
+          "file": "nexus-wrist-check-03296.png",
+          "sha256": "f35f2423077d5c2c59f3f788689e8ce915fb8e99cb76eea035dcf7f30344f6b7"
+        }
+      ]
+    },
+    {
+      "character": "atlas",
+      "room": "observatory",
+      "desk": "maple",
+      "tube": "copper",
+      "kind": "desk-top",
+      "frames": [
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "atlas",
+            "stage": "reach",
+            "progress": 0.008648648648648649,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "storage",
+            "depth": "front",
+            "position": {
+              "x": 906.5156287456323,
+              "y": 572.4168311550294
+            }
+          },
+          "hand": {
+            "x": 866.2487435472676,
+            "y": 591.79233075569
+          },
+          "propCount": 1,
+          "point": {
+            "x": 906.5156249999999,
+            "y": 572.4168090820312
+          },
+          "gripError": null,
+          "extensions": [
+            1,
+            1
+          ],
+          "button": false,
+          "time": 96,
+          "file": "atlas-desk-top-00096.png",
+          "sha256": "b8718383de387f41a6640908e7f6b7d272d50b98605a0872ef328b3b053b6f58"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "atlas",
+            "stage": "storage-reach",
+            "progress": 0.12396396396396396,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "storage",
+            "depth": "behind",
+            "position": {
+              "x": 906.5156287456323,
+              "y": 572.4168311550294
+            }
+          },
+          "hand": {
+            "x": 911.613283922485,
+            "y": 564.5145198652513
+          },
+          "propCount": 1,
+          "point": {
+            "x": 906.5156249999999,
+            "y": 572.4168090820312
+          },
+          "gripError": null,
+          "extensions": [
+            1,
+            1
+          ],
+          "button": false,
+          "time": 1376,
+          "file": "atlas-desk-top-01376.png",
+          "sha256": "6303fd74a7636181ce2aeb43a9b03f711497127610fd28c00d601215f1a4235d"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "atlas",
+            "stage": "grasp",
+            "progress": 0.16288288288288288,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "storage",
+            "depth": "behind",
+            "position": {
+              "x": 906.5156287456323,
+              "y": 572.4168311550294
+            }
+          },
+          "hand": {
+            "x": 906.5156356929494,
+            "y": 572.4168223167744
+          },
+          "propCount": 1,
+          "point": {
+            "x": 906.5156249999999,
+            "y": 572.4168090820312
+          },
+          "gripError": null,
+          "extensions": [
+            1,
+            1
+          ],
+          "button": false,
+          "time": 1808,
+          "file": "atlas-desk-top-01808.png",
+          "sha256": "82b73e94c41ef6b730fc7acc7c411835fd7666e7d428b10431a7d7cee6d531fc"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "atlas",
+            "stage": "lift",
+            "progress": 0.22054054054054054,
+            "visible": true,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "behind",
+            "position": {
+              "x": 914.5924512448604,
+              "y": 500.0945065771075
+            }
+          },
+          "hand": {
+            "x": 914.5924512448604,
+            "y": 500.0945065771075
+          },
+          "propCount": 1,
+          "point": {
+            "x": 914.5924682617188,
+            "y": 500.0945129394532
+          },
+          "gripError": 1.816735838726095e-05,
+          "extensions": [
+            1,
+            1
+          ],
+          "button": false,
+          "time": 2448,
+          "file": "atlas-desk-top-02448.png",
+          "sha256": "8c5d50e3c03d612da88c34d2fd5927f1968824356f9bb25c842c698208dab889"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "atlas",
+            "stage": "present",
+            "progress": 0.307027027027027,
+            "visible": true,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "front",
+            "position": {
+              "x": 882.4547375874146,
+              "y": 471.73570419939574
+            }
+          },
+          "hand": {
+            "x": 882.4547375874146,
+            "y": 471.73570419939574
+          },
+          "propCount": 1,
+          "point": {
+            "x": 882.4547119140624,
+            "y": 471.73571777343744
+          },
+          "gripError": 2.904093008984538e-05,
+          "extensions": [
+            1,
+            1
+          ],
+          "button": false,
+          "time": 3408,
+          "file": "atlas-desk-top-03408.png",
+          "sha256": "628669f7da601ab498e1115d26f18134c991682af687038b17c3c6ad278eaf69"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "atlas",
+            "stage": "withdraw",
+            "progress": 0.41945945945945945,
+            "visible": true,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "desk",
+            "depth": "front",
+            "position": {
+              "x": 954.372002164156,
+              "y": 547.0684338864963
+            }
+          },
+          "hand": {
+            "x": 954.3799439874972,
+            "y": 547.0561144120144
+          },
+          "propCount": 1,
+          "point": {
+            "x": 954.3720092773438,
+            "y": 547.0684204101562
+          },
+          "gripError": null,
+          "extensions": [
+            1,
+            1
+          ],
+          "button": false,
+          "time": 4656,
+          "file": "atlas-desk-top-04656.png",
+          "sha256": "f92cd7f8ecc25db44001760198dff86a1420715223abbe5cf794f166adf307fa"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "atlas",
+            "stage": "play",
+            "progress": 0.5131531531531531,
+            "visible": true,
+            "canInteract": true,
+            "interrupted": false,
+            "owner": "desk",
+            "depth": "front",
+            "position": {
+              "x": 954.372002164156,
+              "y": 547.0684338864963
+            }
+          },
+          "hand": {
+            "x": 972.5994851655994,
+            "y": 504.3977220319313
+          },
+          "propCount": 1,
+          "point": {
+            "x": 954.3720092773438,
+            "y": 547.0684204101562
+          },
+          "gripError": null,
+          "extensions": [
+            1,
+            1
+          ],
+          "button": true,
+          "time": 5696,
+          "file": "atlas-desk-top-05696.png",
+          "sha256": "a15c2470e35bbbd12a7be966a8dfa55b7583e8dd639714cac928a889a0095d73"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "atlas",
+            "stage": "raise-to-stow",
+            "progress": 0.7452252252252253,
+            "visible": true,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "front",
+            "position": {
+              "x": 903.6789803174663,
+              "y": 479.3876095885405
+            }
+          },
+          "hand": {
+            "x": 903.6789803174663,
+            "y": 479.3876095885405
+          },
+          "propCount": 1,
+          "point": {
+            "x": 903.678955078125,
+            "y": 479.3876037597657
+          },
+          "gripError": 2.5903647730361934e-05,
+          "extensions": [
+            1,
+            1
+          ],
+          "button": false,
+          "time": 8272,
+          "file": "atlas-desk-top-08272.png",
+          "sha256": "084f1fbce905e2760d696f865cdf443ada2eccdb7513fe36b3868d49ce9d62bf"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "atlas",
+            "stage": "put-away",
+            "progress": 0.8115315315315316,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "behind",
+            "position": {
+              "x": 914.3957269604293,
+              "y": 558.8781437461448
+            }
+          },
+          "hand": {
+            "x": 914.3957269604293,
+            "y": 558.8781437461448
+          },
+          "propCount": 1,
+          "point": {
+            "x": 914.395751953125,
+            "y": 558.878173828125
+          },
+          "gripError": 3.910959433143915e-05,
+          "extensions": [
+            1,
+            1
+          ],
+          "button": false,
+          "time": 9008,
+          "file": "atlas-desk-top-09008.png",
+          "sha256": "93d7d5450fde876764a49c4d57499add2cb661c2faeb17b94145d9cf0a81f46b"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "atlas",
+            "stage": "empty-hand",
+            "progress": 0.8605405405405405,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "storage",
+            "depth": "behind",
+            "position": {
+              "x": 906.5156287456323,
+              "y": 572.4168311550294
+            }
+          },
+          "hand": {
+            "x": 906.5176405100751,
+            "y": 572.4141410271797
+          },
+          "propCount": 1,
+          "point": {
+            "x": 906.5156249999999,
+            "y": 572.4168090820312
+          },
+          "gripError": null,
+          "extensions": [
+            1,
+            1
+          ],
+          "button": false,
+          "time": 9552,
+          "file": "atlas-desk-top-09552.png",
+          "sha256": "7c476f45087fad25a8df558dddfd97717fc356e9c8db2c7d2ac15d1a9c418847"
+        },
+        {
+          "task": null,
+          "hand": {
+            "x": 864.0000078976154,
+            "y": 593.1599906980991
+          },
+          "propCount": 0,
+          "point": null,
+          "gripError": null,
+          "extensions": [
+            1,
+            1
+          ],
+          "button": false,
+          "time": 11200,
+          "file": "atlas-desk-top-11200.png",
+          "sha256": "8b963a685de6b3ca9b4268d6fea1130d1a43d9192f6c7831a7eace2132506649"
+        }
+      ]
+    },
+    {
+      "character": "atlas",
+      "room": "observatory",
+      "desk": "maple",
+      "tube": "copper",
+      "kind": "desk-keepsake",
+      "frames": [
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "atlas",
+            "stage": "reach",
+            "progress": 0.008648648648648649,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "storage",
+            "depth": "front",
+            "position": {
+              "x": 906.5156287456323,
+              "y": 572.4168311550294
+            }
+          },
+          "hand": {
+            "x": 866.2487435472676,
+            "y": 591.79233075569
+          },
+          "propCount": 1,
+          "point": {
+            "x": 906.5156249999999,
+            "y": 572.4168090820312
+          },
+          "gripError": null,
+          "extensions": [
+            1,
+            1
+          ],
+          "button": false,
+          "time": 96,
+          "file": "atlas-desk-keepsake-00096.png",
+          "sha256": "2ce8e533f4b43a4116eaa60c78ce1eaee3b5ea173e3316e2e1c86f4bf741cd92"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "atlas",
+            "stage": "storage-reach",
+            "progress": 0.12396396396396396,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "storage",
+            "depth": "behind",
+            "position": {
+              "x": 906.5156287456323,
+              "y": 572.4168311550294
+            }
+          },
+          "hand": {
+            "x": 911.613283922485,
+            "y": 564.5145198652513
+          },
+          "propCount": 1,
+          "point": {
+            "x": 906.5156249999999,
+            "y": 572.4168090820312
+          },
+          "gripError": null,
+          "extensions": [
+            1,
+            1
+          ],
+          "button": false,
+          "time": 1376,
+          "file": "atlas-desk-keepsake-01376.png",
+          "sha256": "8853972b37ab7997ab9234b59a1807de464c14e83427c9e4d1e383f5b8ea602c"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "atlas",
+            "stage": "grasp",
+            "progress": 0.16288288288288288,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "storage",
+            "depth": "behind",
+            "position": {
+              "x": 906.5156287456323,
+              "y": 572.4168311550294
+            }
+          },
+          "hand": {
+            "x": 906.5156356929494,
+            "y": 572.4168223167744
+          },
+          "propCount": 1,
+          "point": {
+            "x": 906.5156249999999,
+            "y": 572.4168090820312
+          },
+          "gripError": null,
+          "extensions": [
+            1,
+            1
+          ],
+          "button": false,
+          "time": 1808,
+          "file": "atlas-desk-keepsake-01808.png",
+          "sha256": "3bc5857250cf556e8c0bd039f7b6a28577ca91cf3753267d61217393340ca322"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "atlas",
+            "stage": "lift",
+            "progress": 0.22054054054054054,
+            "visible": true,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "behind",
+            "position": {
+              "x": 914.5924512448604,
+              "y": 500.0945065771075
+            }
+          },
+          "hand": {
+            "x": 914.5924512448604,
+            "y": 500.0945065771075
+          },
+          "propCount": 1,
+          "point": {
+            "x": 914.5924682617188,
+            "y": 500.0945129394532
+          },
+          "gripError": 1.816735838726095e-05,
+          "extensions": [
+            1,
+            1
+          ],
+          "button": false,
+          "time": 2448,
+          "file": "atlas-desk-keepsake-02448.png",
+          "sha256": "b3a11d61b0f68890c32e0347a0c32e113e98f8cfdf184a133bd019a1739a52d6"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "atlas",
+            "stage": "present",
+            "progress": 0.307027027027027,
+            "visible": true,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "front",
+            "position": {
+              "x": 882.4547375874146,
+              "y": 471.73570419939574
+            }
+          },
+          "hand": {
+            "x": 882.4547375874146,
+            "y": 471.73570419939574
+          },
+          "propCount": 1,
+          "point": {
+            "x": 882.4547119140624,
+            "y": 471.73571777343744
+          },
+          "gripError": 2.904093008984538e-05,
+          "extensions": [
+            1,
+            1
+          ],
+          "button": false,
+          "time": 3408,
+          "file": "atlas-desk-keepsake-03408.png",
+          "sha256": "40aac5954f537689f723f66e110217e62d08eeb82185b7dcacd7d6ee660aef0a"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "atlas",
+            "stage": "inspect",
+            "progress": 0.41945945945945945,
+            "visible": true,
+            "canInteract": true,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "front",
+            "position": {
+              "x": 881.9576366718145,
+              "y": 471.46332585455366
+            }
+          },
+          "hand": {
+            "x": 881.9576366718145,
+            "y": 471.46332585455366
+          },
+          "propCount": 1,
+          "point": {
+            "x": 881.9576416015625,
+            "y": 471.4633178710937
+          },
+          "gripError": 9.382859286491331e-06,
+          "extensions": [
+            1,
+            1
+          ],
+          "button": true,
+          "time": 4656,
+          "file": "atlas-desk-keepsake-04656.png",
+          "sha256": "20d138bb8cc2ec180a49b19442d9b90ffccdf94ccbbd859cd207d8b9b57ddd59"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "atlas",
+            "stage": "inspect",
+            "progress": 0.5131531531531531,
+            "visible": true,
+            "canInteract": true,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "front",
+            "position": {
+              "x": 881.9576366718145,
+              "y": 471.46332585455366
+            }
+          },
+          "hand": {
+            "x": 881.9576366718145,
+            "y": 471.46332585455366
+          },
+          "propCount": 1,
+          "point": {
+            "x": 881.9576416015625,
+            "y": 471.4633178710937
+          },
+          "gripError": 9.382859286491331e-06,
+          "extensions": [
+            1,
+            1
+          ],
+          "button": true,
+          "time": 5696,
+          "file": "atlas-desk-keepsake-05696.png",
+          "sha256": "48fdd5280f73c4defa4b0dceab9bd39f5284a91df8f04a9630af270251889bc4"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "atlas",
+            "stage": "raise-to-stow",
+            "progress": 0.7452252252252253,
+            "visible": true,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "front",
+            "position": {
+              "x": 900.70013602953,
+              "y": 477.48372233552595
+            }
+          },
+          "hand": {
+            "x": 900.70013602953,
+            "y": 477.48372233552595
+          },
+          "propCount": 1,
+          "point": {
+            "x": 900.7001342773436,
+            "y": 477.48373413085943
+          },
+          "gripError": 1.1924766195217693e-05,
+          "extensions": [
+            1,
+            1
+          ],
+          "button": false,
+          "time": 8272,
+          "file": "atlas-desk-keepsake-08272.png",
+          "sha256": "0c1d2afefa0df3e7c9a78dbe2f4848bf7dc4ae1f0e9cd0c402bd13a0004df37f"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "atlas",
+            "stage": "put-away",
+            "progress": 0.8115315315315316,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "behind",
+            "position": {
+              "x": 914.3957269604293,
+              "y": 558.8781437461448
+            }
+          },
+          "hand": {
+            "x": 914.3957269604293,
+            "y": 558.8781437461448
+          },
+          "propCount": 1,
+          "point": {
+            "x": 914.395751953125,
+            "y": 558.878173828125
+          },
+          "gripError": 3.910959433143915e-05,
+          "extensions": [
+            1,
+            1
+          ],
+          "button": false,
+          "time": 9008,
+          "file": "atlas-desk-keepsake-09008.png",
+          "sha256": "36858d08b6d8894bb12c9ace0a859df59f2d648ee8bd64e8d8c001e9c8890d20"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "atlas",
+            "stage": "empty-hand",
+            "progress": 0.8605405405405405,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "storage",
+            "depth": "behind",
+            "position": {
+              "x": 906.5156287456323,
+              "y": 572.4168311550294
+            }
+          },
+          "hand": {
+            "x": 906.5176405100751,
+            "y": 572.4141410271797
+          },
+          "propCount": 1,
+          "point": {
+            "x": 906.5156249999999,
+            "y": 572.4168090820312
+          },
+          "gripError": null,
+          "extensions": [
+            1,
+            1
+          ],
+          "button": false,
+          "time": 9552,
+          "file": "atlas-desk-keepsake-09552.png",
+          "sha256": "367f817b0aedf68313209bdf160076239b8af4bcf853207ed10ba0aa2d30c646"
+        },
+        {
+          "task": null,
+          "hand": {
+            "x": 864.0000078976154,
+            "y": 593.1599906980991
+          },
+          "propCount": 0,
+          "point": null,
+          "gripError": null,
+          "extensions": [
+            1,
+            1
+          ],
+          "button": false,
+          "time": 11200,
+          "file": "atlas-desk-keepsake-11200.png",
+          "sha256": "8d486df8e8627d101dc58034d16fbbc29b57ba8456c476c7506b53cdecdaa6c3"
+        }
+      ]
+    },
+    {
+      "character": "atlas",
+      "room": "observatory",
+      "desk": "maple",
+      "tube": "copper",
+      "kind": "wrist-check",
+      "frames": [
+        {
+          "task": {
+            "id": "desk-preview-3",
+            "kind": "wrist-check",
+            "preview": true,
+            "character": "atlas",
+            "stage": "raise",
+            "progress": 0.03,
+            "visible": true,
+            "canInteract": false,
+            "owner": "robot"
+          },
+          "hand": {
+            "x": 863.1520229673777,
+            "y": 592.2567022664992
+          },
+          "propCount": 0,
+          "point": null,
+          "gripError": null,
+          "extensions": [
+            1,
+            1
+          ],
+          "button": false,
+          "time": 96,
+          "file": "atlas-wrist-check-00096.png",
+          "sha256": "acff1b3a83a5f769eb5d255aa44872fd211f70e026f5f2711a09ca97d7cbb1d6"
+        },
+        {
+          "task": {
+            "id": "desk-preview-3",
+            "kind": "wrist-check",
+            "preview": true,
+            "character": "atlas",
+            "stage": "raise",
+            "progress": 0.25,
+            "visible": true,
+            "canInteract": false,
+            "owner": "robot"
+          },
+          "hand": {
+            "x": 842.3021992669239,
+            "y": 547.3699580194419
+          },
+          "propCount": 0,
+          "point": null,
+          "gripError": null,
+          "extensions": [
+            1,
+            1
+          ],
+          "button": false,
+          "time": 800,
+          "file": "atlas-wrist-check-00800.png",
+          "sha256": "1f8a618dfe6e13191468b27880e4d3ae2cbe814765465d86f7f7805aa9e78a8b"
+        },
+        {
+          "task": {
+            "id": "desk-preview-3",
+            "kind": "wrist-check",
+            "preview": true,
+            "character": "atlas",
+            "stage": "check",
+            "progress": 0.515,
+            "visible": true,
+            "canInteract": false,
+            "owner": "robot"
+          },
+          "hand": {
+            "x": 841.115623368664,
+            "y": 533.3699811204016
+          },
+          "propCount": 0,
+          "point": null,
+          "gripError": null,
+          "extensions": [
+            1,
+            1
+          ],
+          "button": false,
+          "time": 1648,
+          "file": "atlas-wrist-check-01648.png",
+          "sha256": "b9e1d86a2ce7a0cb24f768a33329e6dd5156dd97fb5c2d32dd3e7d92491f919b"
+        },
+        {
+          "task": {
+            "id": "desk-preview-3",
+            "kind": "wrist-check",
+            "preview": true,
+            "character": "atlas",
+            "stage": "lower",
+            "progress": 0.795,
+            "visible": true,
+            "canInteract": false,
+            "owner": "robot"
+          },
+          "hand": {
+            "x": 843.9187161179411,
+            "y": 554.7049547051776
+          },
+          "propCount": 0,
+          "point": null,
+          "gripError": null,
+          "extensions": [
+            1,
+            1
+          ],
+          "button": false,
+          "time": 2544,
+          "file": "atlas-wrist-check-02544.png",
+          "sha256": "ff4bc20955d4989b5a33ff4e253c62cfc6ef7db9ac489923587cf92573a97f6d"
+        },
+        {
+          "task": null,
+          "hand": {
+            "x": 864.0000078976154,
+            "y": 593.1599906980991
+          },
+          "propCount": 0,
+          "point": null,
+          "gripError": null,
+          "extensions": [
+            1,
+            1
+          ],
+          "button": false,
+          "time": 3296,
+          "file": "atlas-wrist-check-03296.png",
+          "sha256": "b307d7c11b1b4e3b30a43d893b700ff4fd5a7e231906c888dcb833b57d24f1c8"
+        }
+      ]
+    },
+    {
+      "character": "aureus",
+      "room": "conservatory",
+      "desk": "original",
+      "tube": "copper",
+      "kind": "desk-top",
+      "frames": [
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "aureus",
+            "stage": "reach",
+            "progress": 0.008648648648648649,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "storage",
+            "depth": "front",
+            "position": {
+              "x": 906.5156287456323,
+              "y": 572.4168311550294
+            }
+          },
+          "hand": {
+            "x": 866.2487435472676,
+            "y": 591.79233075569
+          },
+          "propCount": 1,
+          "point": {
+            "x": 906.5156249999999,
+            "y": 572.4168090820312
+          },
+          "gripError": null,
+          "extensions": [
+            1.03,
+            1
+          ],
+          "button": false,
+          "time": 96,
+          "file": "aureus-desk-top-00096.png",
+          "sha256": "6434d79849bd73e3624b97774152da65cee75972d4f32dfe4c504ed9d0a6a1bc"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "aureus",
+            "stage": "storage-reach",
+            "progress": 0.12396396396396396,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "storage",
+            "depth": "behind",
+            "position": {
+              "x": 906.5156287456323,
+              "y": 572.4168311550294
+            }
+          },
+          "hand": {
+            "x": 911.613283922485,
+            "y": 564.5145198652513
+          },
+          "propCount": 1,
+          "point": {
+            "x": 906.5156249999999,
+            "y": 572.4168090820312
+          },
+          "gripError": null,
+          "extensions": [
+            1,
+            1.03
+          ],
+          "button": false,
+          "time": 1376,
+          "file": "aureus-desk-top-01376.png",
+          "sha256": "01e99b7389c99097328204df0ef0f7ec51dcb9f357ec77c094a31f8d68120952"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "aureus",
+            "stage": "grasp",
+            "progress": 0.16288288288288288,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "storage",
+            "depth": "behind",
+            "position": {
+              "x": 906.5156287456323,
+              "y": 572.4168311550294
+            }
+          },
+          "hand": {
+            "x": 906.5156356929494,
+            "y": 572.4168223167744
+          },
+          "propCount": 1,
+          "point": {
+            "x": 906.5156249999999,
+            "y": 572.4168090820312
+          },
+          "gripError": null,
+          "extensions": [
+            1,
+            1.03
+          ],
+          "button": false,
+          "time": 1808,
+          "file": "aureus-desk-top-01808.png",
+          "sha256": "33ad7973665fb992fa4eec9ebe9790540e4856e150e2528998f31d9198bc2d8d"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "aureus",
+            "stage": "lift",
+            "progress": 0.22054054054054054,
+            "visible": true,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "behind",
+            "position": {
+              "x": 914.5924512448604,
+              "y": 500.0945065771075
+            }
+          },
+          "hand": {
+            "x": 914.5924512448604,
+            "y": 500.0945065771075
+          },
+          "propCount": 1,
+          "point": {
+            "x": 914.5924682617188,
+            "y": 500.0945129394532
+          },
+          "gripError": 1.816735838726095e-05,
+          "extensions": [
+            1,
+            1.03
+          ],
+          "button": false,
+          "time": 2448,
+          "file": "aureus-desk-top-02448.png",
+          "sha256": "f04f5f4aff37d59bb97f91829c5ce8c017550888664405c05f9475cea305388f"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "aureus",
+            "stage": "present",
+            "progress": 0.307027027027027,
+            "visible": true,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "front",
+            "position": {
+              "x": 904.7115469216021,
+              "y": 493.60493411162355
+            }
+          },
+          "hand": {
+            "x": 904.7115469216021,
+            "y": 493.60493411162355
+          },
+          "propCount": 1,
+          "point": {
+            "x": 904.7115478515625,
+            "y": 493.6049194335938
+          },
+          "gripError": 1.470746012864027e-05,
+          "extensions": [
+            1.03,
+            1
+          ],
+          "button": false,
+          "time": 3408,
+          "file": "aureus-desk-top-03408.png",
+          "sha256": "7b80af994fe5d30f4b40af835f8399026d071682fb6283bb233b48c0c16a6c62"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "aureus",
+            "stage": "withdraw",
+            "progress": 0.41945945945945945,
+            "visible": true,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "desk",
+            "depth": "front",
+            "position": {
+              "x": 954.372002164156,
+              "y": 547.0684338864963
+            }
+          },
+          "hand": {
+            "x": 954.3799439874972,
+            "y": 547.0561144120144
+          },
+          "propCount": 1,
+          "point": {
+            "x": 954.3720092773438,
+            "y": 547.0684204101562
+          },
+          "gripError": null,
+          "extensions": [
+            1.03,
+            1
+          ],
+          "button": false,
+          "time": 4656,
+          "file": "aureus-desk-top-04656.png",
+          "sha256": "779dd941543289c7d42211b56fcf8a8819453b647c9a597898915d4585144204"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "aureus",
+            "stage": "play",
+            "progress": 0.5131531531531531,
+            "visible": true,
+            "canInteract": true,
+            "interrupted": false,
+            "owner": "desk",
+            "depth": "front",
+            "position": {
+              "x": 954.372002164156,
+              "y": 547.0684338864963
+            }
+          },
+          "hand": {
+            "x": 972.5994851655994,
+            "y": 504.3977220319313
+          },
+          "propCount": 1,
+          "point": {
+            "x": 954.3720092773438,
+            "y": 547.0684204101562
+          },
+          "gripError": null,
+          "extensions": [
+            1.03,
+            1
+          ],
+          "button": true,
+          "time": 5696,
+          "file": "aureus-desk-top-05696.png",
+          "sha256": "c634b456b58c137a1b82b24d064807d3629173e6b850a9743d47e09b1f1dea73"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "aureus",
+            "stage": "raise-to-stow",
+            "progress": 0.7452252252252253,
+            "visible": true,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "front",
+            "position": {
+              "x": 903.6789803174663,
+              "y": 479.3876095885405
+            }
+          },
+          "hand": {
+            "x": 903.6789803174663,
+            "y": 479.3876095885405
+          },
+          "propCount": 1,
+          "point": {
+            "x": 903.678955078125,
+            "y": 479.3876037597657
+          },
+          "gripError": 2.5903647730361934e-05,
+          "extensions": [
+            1.03,
+            1
+          ],
+          "button": false,
+          "time": 8272,
+          "file": "aureus-desk-top-08272.png",
+          "sha256": "19c704763c897e46ff27a0c40d2ed69148848bc3989094b215dbb5c360894951"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "aureus",
+            "stage": "put-away",
+            "progress": 0.8115315315315316,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "behind",
+            "position": {
+              "x": 914.3957269604293,
+              "y": 558.8781437461448
+            }
+          },
+          "hand": {
+            "x": 914.3957269604293,
+            "y": 558.8781437461448
+          },
+          "propCount": 1,
+          "point": {
+            "x": 914.395751953125,
+            "y": 558.878173828125
+          },
+          "gripError": 3.910959433143915e-05,
+          "extensions": [
+            1,
+            1.03
+          ],
+          "button": false,
+          "time": 9008,
+          "file": "aureus-desk-top-09008.png",
+          "sha256": "a7fa8e2816b5485a933aab7e1d70b9d3c76be97443c3e1ff1e4568eb6b451f45"
+        },
+        {
+          "task": {
+            "id": "desk-preview-1",
+            "kind": "desk-top",
+            "preview": true,
+            "character": "aureus",
+            "stage": "empty-hand",
+            "progress": 0.8605405405405405,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "storage",
+            "depth": "behind",
+            "position": {
+              "x": 906.5156287456323,
+              "y": 572.4168311550294
+            }
+          },
+          "hand": {
+            "x": 906.5176405100751,
+            "y": 572.4141410271797
+          },
+          "propCount": 1,
+          "point": {
+            "x": 906.5156249999999,
+            "y": 572.4168090820312
+          },
+          "gripError": null,
+          "extensions": [
+            1,
+            1.03
+          ],
+          "button": false,
+          "time": 9552,
+          "file": "aureus-desk-top-09552.png",
+          "sha256": "fc839cb4b0aa71955bfc067ecba37da553d2f442ec06d0679fedf3f3971c0da0"
+        },
+        {
+          "task": null,
+          "hand": {
+            "x": 864.0000078976154,
+            "y": 593.1599906980991
+          },
+          "propCount": 0,
+          "point": null,
+          "gripError": null,
+          "extensions": [
+            1.03,
+            1
+          ],
+          "button": false,
+          "time": 11200,
+          "file": "aureus-desk-top-11200.png",
+          "sha256": "2d0ac0db969b4aded0a4a4a763d83d23fb8f52941ee94d8c6493bfec921a5524"
+        }
+      ]
+    },
+    {
+      "character": "aureus",
+      "room": "conservatory",
+      "desk": "original",
+      "tube": "copper",
+      "kind": "desk-keepsake",
+      "frames": [
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "aureus",
+            "stage": "reach",
+            "progress": 0.008648648648648649,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "storage",
+            "depth": "front",
+            "position": {
+              "x": 906.5156287456323,
+              "y": 572.4168311550294
+            }
+          },
+          "hand": {
+            "x": 866.2487435472676,
+            "y": 591.79233075569
+          },
+          "propCount": 1,
+          "point": {
+            "x": 906.5156249999999,
+            "y": 572.4168090820312
+          },
+          "gripError": null,
+          "extensions": [
+            1.03,
+            1
+          ],
+          "button": false,
+          "time": 96,
+          "file": "aureus-desk-keepsake-00096.png",
+          "sha256": "ab6a2f9f732fa0cb47b5191238784ce170481aa5d8b872a320a9f83fe2f15690"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "aureus",
+            "stage": "storage-reach",
+            "progress": 0.12396396396396396,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "storage",
+            "depth": "behind",
+            "position": {
+              "x": 906.5156287456323,
+              "y": 572.4168311550294
+            }
+          },
+          "hand": {
+            "x": 911.613283922485,
+            "y": 564.5145198652513
+          },
+          "propCount": 1,
+          "point": {
+            "x": 906.5156249999999,
+            "y": 572.4168090820312
+          },
+          "gripError": null,
+          "extensions": [
+            1,
+            1.03
+          ],
+          "button": false,
+          "time": 1376,
+          "file": "aureus-desk-keepsake-01376.png",
+          "sha256": "ce98ccd7105c7f79583cb1739a214a8dd1bbd191b3316a682046be23d1b63592"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "aureus",
+            "stage": "grasp",
+            "progress": 0.16288288288288288,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "storage",
+            "depth": "behind",
+            "position": {
+              "x": 906.5156287456323,
+              "y": 572.4168311550294
+            }
+          },
+          "hand": {
+            "x": 906.5156356929494,
+            "y": 572.4168223167744
+          },
+          "propCount": 1,
+          "point": {
+            "x": 906.5156249999999,
+            "y": 572.4168090820312
+          },
+          "gripError": null,
+          "extensions": [
+            1,
+            1.03
+          ],
+          "button": false,
+          "time": 1808,
+          "file": "aureus-desk-keepsake-01808.png",
+          "sha256": "94020c5bb2f26528866b4569fd66c16cac6091ffc5d64b9f8f4516205e6ba328"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "aureus",
+            "stage": "lift",
+            "progress": 0.22054054054054054,
+            "visible": true,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "behind",
+            "position": {
+              "x": 914.5924512448604,
+              "y": 500.0945065771075
+            }
+          },
+          "hand": {
+            "x": 914.5924512448604,
+            "y": 500.0945065771075
+          },
+          "propCount": 1,
+          "point": {
+            "x": 914.5924682617188,
+            "y": 500.0945129394532
+          },
+          "gripError": 1.816735838726095e-05,
+          "extensions": [
+            1,
+            1.03
+          ],
+          "button": false,
+          "time": 2448,
+          "file": "aureus-desk-keepsake-02448.png",
+          "sha256": "01bb72a96c0a245a1259a56834478f26fe43f6ed875df4bad9c5af3f1eab847a"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "aureus",
+            "stage": "present",
+            "progress": 0.307027027027027,
+            "visible": true,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "front",
+            "position": {
+              "x": 904.7115469216021,
+              "y": 493.60493411162355
+            }
+          },
+          "hand": {
+            "x": 904.7115469216021,
+            "y": 493.60493411162355
+          },
+          "propCount": 1,
+          "point": {
+            "x": 904.7115478515625,
+            "y": 493.6049194335938
+          },
+          "gripError": 1.470746012864027e-05,
+          "extensions": [
+            1.03,
+            1
+          ],
+          "button": false,
+          "time": 3408,
+          "file": "aureus-desk-keepsake-03408.png",
+          "sha256": "d2f9b2fc22ed09140ff398532604dadbd59169799d7cdf43fc0fe4cb836391d9"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "aureus",
+            "stage": "inspect",
+            "progress": 0.41945945945945945,
+            "visible": true,
+            "canInteract": true,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "front",
+            "position": {
+              "x": 904.7340918852833,
+              "y": 493.59232262339754
+            }
+          },
+          "hand": {
+            "x": 904.7340918852833,
+            "y": 493.59232262339754
+          },
+          "propCount": 1,
+          "point": {
+            "x": 904.7340698242186,
+            "y": 493.59231567382807
+          },
+          "gripError": 2.3129787939482353e-05,
+          "extensions": [
+            1.03,
+            1
+          ],
+          "button": true,
+          "time": 4656,
+          "file": "aureus-desk-keepsake-04656.png",
+          "sha256": "a97988d229c308812e705546013359ec09c03be84d7258d4b9ba7fd32f57975e"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "aureus",
+            "stage": "inspect",
+            "progress": 0.5131531531531531,
+            "visible": true,
+            "canInteract": true,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "front",
+            "position": {
+              "x": 904.7340918852833,
+              "y": 493.59232262339754
+            }
+          },
+          "hand": {
+            "x": 904.7340918852833,
+            "y": 493.59232262339754
+          },
+          "propCount": 1,
+          "point": {
+            "x": 904.7340698242186,
+            "y": 493.59231567382807
+          },
+          "gripError": 2.3129787939482353e-05,
+          "extensions": [
+            1.03,
+            1
+          ],
+          "button": true,
+          "time": 5696,
+          "file": "aureus-desk-keepsake-05696.png",
+          "sha256": "b9c6ede1129304b645c16ae31f7cbab0abc4f9c68ff5ae5d555784ff3b76dec5"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "aureus",
+            "stage": "raise-to-stow",
+            "progress": 0.7452252252252253,
+            "visible": true,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "front",
+            "position": {
+              "x": 901.4269370646182,
+              "y": 478.44442806808365
+            }
+          },
+          "hand": {
+            "x": 901.4269370646182,
+            "y": 478.44442806808365
+          },
+          "propCount": 1,
+          "point": {
+            "x": 901.4269409179686,
+            "y": 478.4444274902343
+          },
+          "gripError": 3.8964367747103806e-06,
+          "extensions": [
+            1.03,
+            1
+          ],
+          "button": false,
+          "time": 8272,
+          "file": "aureus-desk-keepsake-08272.png",
+          "sha256": "53ea841ec683d52393cd691587878d5792950f02afa774997b57d96627a87cfa"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "aureus",
+            "stage": "put-away",
+            "progress": 0.8115315315315316,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "hand",
+            "depth": "behind",
+            "position": {
+              "x": 914.3957269604293,
+              "y": 558.8781437461448
+            }
+          },
+          "hand": {
+            "x": 914.3957269604293,
+            "y": 558.8781437461448
+          },
+          "propCount": 1,
+          "point": {
+            "x": 914.395751953125,
+            "y": 558.878173828125
+          },
+          "gripError": 3.910959433143915e-05,
+          "extensions": [
+            1,
+            1.03
+          ],
+          "button": false,
+          "time": 9008,
+          "file": "aureus-desk-keepsake-09008.png",
+          "sha256": "b3a1162beebbbd21a0c2bcd763a3f6a386aa638dd7bda3f30759a9abb696c95c"
+        },
+        {
+          "task": {
+            "id": "desk-preview-2",
+            "kind": "desk-keepsake",
+            "preview": true,
+            "character": "aureus",
+            "stage": "empty-hand",
+            "progress": 0.8605405405405405,
+            "visible": false,
+            "canInteract": false,
+            "interrupted": false,
+            "owner": "storage",
+            "depth": "behind",
+            "position": {
+              "x": 906.5156287456323,
+              "y": 572.4168311550294
+            }
+          },
+          "hand": {
+            "x": 906.5176405100751,
+            "y": 572.4141410271797
+          },
+          "propCount": 1,
+          "point": {
+            "x": 906.5156249999999,
+            "y": 572.4168090820312
+          },
+          "gripError": null,
+          "extensions": [
+            1,
+            1.03
+          ],
+          "button": false,
+          "time": 9552,
+          "file": "aureus-desk-keepsake-09552.png",
+          "sha256": "a980ad1492e2e736a6bb9aedb358b46ee5118ac394b7ce618fae7f1d908dc812"
+        },
+        {
+          "task": null,
+          "hand": {
+            "x": 864.0000078976154,
+            "y": 593.1599906980991
+          },
+          "propCount": 0,
+          "point": null,
+          "gripError": null,
+          "extensions": [
+            1.03,
+            1
+          ],
+          "button": false,
+          "time": 11200,
+          "file": "aureus-desk-keepsake-11200.png",
+          "sha256": "ba67f1acba61f9c601a99b94dd6fa25955b6085de33683ca7feef84a36693e19"
+        }
+      ]
+    },
+    {
+      "character": "aureus",
+      "room": "conservatory",
+      "desk": "original",
+      "tube": "copper",
+      "kind": "wrist-check",
+      "frames": [
+        {
+          "task": {
+            "id": "desk-preview-3",
+            "kind": "wrist-check",
+            "preview": true,
+            "character": "aureus",
+            "stage": "raise",
+            "progress": 0.03,
+            "visible": true,
+            "canInteract": false,
+            "owner": "robot"
+          },
+          "hand": {
+            "x": 863.4371433798083,
+            "y": 592.6143830194798
+          },
+          "propCount": 0,
+          "point": null,
+          "gripError": null,
+          "extensions": [
+            1.03,
+            1
+          ],
+          "button": false,
+          "time": 96,
+          "file": "aureus-wrist-check-00096.png",
+          "sha256": "d939d3cd833e8466b53b401c56b36b2da1a9e4d22c7e1f37b511983aefb9bda5"
+        },
+        {
+          "task": {
+            "id": "desk-preview-3",
+            "kind": "wrist-check",
+            "preview": true,
+            "character": "aureus",
+            "stage": "raise",
+            "progress": 0.25,
+            "visible": true,
+            "canInteract": false,
+            "owner": "robot"
+          },
+          "hand": {
+            "x": 847.0438342228553,
+            "y": 568.0325904851192
+          },
+          "propCount": 0,
+          "point": null,
+          "gripError": null,
+          "extensions": [
+            1.03,
+            1
+          ],
+          "button": false,
+          "time": 800,
+          "file": "aureus-wrist-check-00800.png",
+          "sha256": "0a5777a44f8be236b6b2e00c6d123c57fb384154e7b8d0feaa528ce37bda1fa7"
+        },
+        {
+          "task": {
+            "id": "desk-preview-3",
+            "kind": "wrist-check",
+            "preview": true,
+            "character": "aureus",
+            "stage": "check",
+            "progress": 0.515,
+            "visible": true,
+            "canInteract": false,
+            "owner": "robot"
+          },
+          "hand": {
+            "x": 844.2201693547629,
+            "y": 560.9594255002014
+          },
+          "propCount": 0,
+          "point": null,
+          "gripError": null,
+          "extensions": [
+            1.03,
+            1
+          ],
+          "button": false,
+          "time": 1648,
+          "file": "aureus-wrist-check-01648.png",
+          "sha256": "af90545d1c58c12df0ad1b8c039c132674a8fdac4467c072b32c38f3415c43e8"
+        },
+        {
+          "task": {
+            "id": "desk-preview-3",
+            "kind": "wrist-check",
+            "preview": true,
+            "character": "aureus",
+            "stage": "lower",
+            "progress": 0.795,
+            "visible": true,
+            "canInteract": false,
+            "owner": "robot"
+          },
+          "hand": {
+            "x": 848.8391418563248,
+            "y": 571.9360642480717
+          },
+          "propCount": 0,
+          "point": null,
+          "gripError": null,
+          "extensions": [
+            1.03,
+            1
+          ],
+          "button": false,
+          "time": 2544,
+          "file": "aureus-wrist-check-02544.png",
+          "sha256": "733a36fe9dfe77d740fac21a3cd5c935ac6df01adfdef8ce9303e3e0de623076"
+        },
+        {
+          "task": null,
+          "hand": {
+            "x": 864.0000078976154,
+            "y": 593.1599906980991
+          },
+          "propCount": 0,
+          "point": null,
+          "gripError": null,
+          "extensions": [
+            1.03,
+            1
+          ],
+          "button": false,
+          "time": 3296,
+          "file": "aureus-wrist-check-03296.png",
+          "sha256": "43f5ce31510416c58bfab297694f9a0b5ec8017b204c2da1cd76b6b4982b5662"
+        }
+      ]
+    }
+  ],
+  "workCases": [
+    {
+      "character": "pixel",
+      "outcome": "local",
+      "pre": {
+        "desk": {
+          "id": "desk-preview-1",
+          "kind": "wrist-check",
+          "preview": true,
+          "character": "pixel",
+          "stage": "check",
+          "progress": 0.535,
+          "visible": true,
+          "canInteract": false,
+          "owner": "robot"
+        },
+        "pose": {
+          "leftShoulder": 0,
+          "leftElbow": 0,
+          "leftWrist": 0,
+          "rightShoulder": -11,
+          "rightElbow": 65,
+          "rightWrist": 28,
+          "recline": 0,
+          "lean": 0,
+          "shiftX": 0,
+          "armDepth": "front",
+          "leftArmDepth": "front",
+          "rightArmDepth": "front",
+          "leftGrip": "open",
+          "rightGrip": "sheet",
+          "leftGripAmount": 0,
+          "rightGripAmount": 0.62,
+          "view": "front",
+          "expression": "neutral",
+          "tilt": 0,
+          "gazeX": 0.3,
+          "gazeY": 0.38,
+          "blink": false
+        }
+      },
+      "active": {
+        "busy": true,
+        "desk": {
+          "kind": "wrist-check",
+          "stage": "interrupt-return",
+          "interrupted": true,
+          "visible": true,
+          "canInteract": false
+        },
+        "pose": {
+          "leftShoulder": 0,
+          "leftElbow": 0,
+          "leftWrist": 0,
+          "rightShoulder": -10.498423630842577,
+          "rightElbow": 62.036139636797046,
+          "rightWrist": 26.723260151235653,
+          "recline": 0,
+          "lean": 0,
+          "shiftX": 0,
+          "armDepth": "front",
+          "leftArmDepth": "front",
+          "rightArmDepth": "front",
+          "leftGrip": "open",
+          "rightGrip": "sheet",
+          "leftGripAmount": 0,
+          "rightGripAmount": 0.591729331920218,
+          "view": "left",
+          "expression": "neutral",
+          "tilt": 0,
+          "gazeX": 0.286282422571197,
+          "gazeY": 0.36267281633819815,
+          "blink": false,
+          "viewWeights": {
+            "front": 1
+          }
+        }
+      },
+      "reads": 56,
+      "maxPinchError": 0.0001349248634196722,
+      "frames": {
+        "pickup": {
+          "file": "pixel-local-pickup.png",
+          "sha256": "1373dba1e5f8b11fbf57477851a0898f2129f5b4613522fb96dee180363836f6",
+          "sample": {
+            "busy": true,
+            "phase": "Lifting and reading the assignment",
+            "picked": true,
+            "peak": false,
+            "lowering": false,
+            "release": false,
+            "error": 1.8247732786591497e-05,
+            "rotation": -12,
+            "stamp": true
+          }
+        },
+        "inspection": {
+          "file": "pixel-local-inspection.png",
+          "sha256": "8e3baa336354fda47d178a2ce5f89d62a008c29539a754f4fe6ae0ba9be4f7f3",
+          "sample": {
+            "busy": true,
+            "phase": "Lifting and reading the assignment",
+            "picked": false,
+            "peak": true,
+            "lowering": false,
+            "release": false,
+            "error": 4.9027277700111946e-05,
+            "rotation": -2,
+            "stamp": true,
+            "cue": {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1126.2999999821186,
+              "animationMs": 8128,
+              "name": "paper",
+              "id": "inspect-sample-1"
+            }
+          }
+        },
+        "lowering": {
+          "file": "pixel-local-lowering.png",
+          "sha256": "136c2aca159f58c98d7e4b9cb34214c772c5411eb04995debb9b3338bcdb6df5",
+          "sample": {
+            "busy": true,
+            "phase": "Lowering the sheet onto the work mat",
+            "picked": false,
+            "peak": false,
+            "lowering": true,
+            "release": false,
+            "error": 6.456410045909058e-05,
+            "rotation": -2.8656253715731506,
+            "stamp": true,
+            "cue": {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1126.2999999821186,
+              "animationMs": 8128,
+              "name": "paper",
+              "id": "inspect-sample-1"
+            }
+          }
+        },
+        "release": {
+          "file": "pixel-local-release.png",
+          "sha256": "200fdb897905eebe43c85fd45c3d3ec141b04deff2c30af82657d4899e918c42",
+          "sample": {
+            "busy": true,
+            "phase": "Lowering the sheet onto the work mat",
+            "picked": false,
+            "peak": false,
+            "lowering": false,
+            "release": true,
+            "error": null,
+            "rotation": 0,
+            "stamp": true,
+            "cue": {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1126.2999999821186,
+              "animationMs": 8128,
+              "name": "paper",
+              "id": "inspect-sample-1"
+            }
+          }
+        }
+      },
+      "final": {
+        "received": 1,
+        "completed": 1,
+        "dispatched": 0,
+        "delivered": 0,
+        "reviews": 0,
+        "trace": [
+          {
+            "kind": "paper.inspection",
+            "epoch": 1,
+            "visualMs": 1122.3999999761581,
+            "animationMs": 7968,
+            "item": "sample-1",
+            "variant": "tilt"
+          },
+          {
+            "kind": "cue",
+            "epoch": 1,
+            "visualMs": 1126.2999999821186,
+            "animationMs": 8128,
+            "name": "paper",
+            "id": "inspect-sample-1"
+          }
+        ]
+      }
+    },
+    {
+      "character": "nexus",
+      "outcome": "dispatch",
+      "pre": {
+        "desk": {
+          "id": "desk-preview-1",
+          "kind": "wrist-check",
+          "preview": true,
+          "character": "nexus",
+          "stage": "check",
+          "progress": 0.535,
+          "visible": true,
+          "canInteract": false,
+          "owner": "robot"
+        },
+        "pose": {
+          "leftShoulder": 0,
+          "leftElbow": 0,
+          "leftWrist": 0,
+          "rightShoulder": -6,
+          "rightElbow": 63,
+          "rightWrist": 26,
+          "recline": 0,
+          "lean": 0,
+          "shiftX": 0,
+          "armDepth": "front",
+          "leftArmDepth": "front",
+          "rightArmDepth": "front",
+          "leftGrip": "open",
+          "rightGrip": "sheet",
+          "leftGripAmount": 0,
+          "rightGripAmount": 0.48,
+          "view": "front",
+          "expression": "neutral",
+          "tilt": 0,
+          "gazeX": 0.3,
+          "gazeY": 0.38,
+          "blink": false
+        }
+      },
+      "active": {
+        "busy": true,
+        "desk": {
+          "kind": "wrist-check",
+          "stage": "interrupt-return",
+          "interrupted": true,
+          "visible": true,
+          "canInteract": false
+        },
+        "pose": {
+          "leftShoulder": 0,
+          "leftElbow": 0,
+          "leftWrist": 0,
+          "rightShoulder": -5.726412889550497,
+          "rightElbow": 60.12733534028022,
+          "rightWrist": 24.81445585471882,
+          "recline": 0,
+          "lean": 0,
+          "shiftX": 0,
+          "armDepth": "front",
+          "leftArmDepth": "front",
+          "rightArmDepth": "front",
+          "leftGrip": "open",
+          "rightGrip": "sheet",
+          "leftGripAmount": 0,
+          "rightGripAmount": 0.45811303116403973,
+          "view": "left",
+          "expression": "neutral",
+          "tilt": 0,
+          "gazeX": 0.2862862595345672,
+          "gazeY": 0.36267281633819815,
+          "blink": false,
+          "viewWeights": {
+            "front": 1
+          }
+        }
+      },
+      "reads": 56,
+      "maxPinchError": 4.103292674710936e-05,
+      "frames": {
+        "pickup": {
+          "file": "nexus-dispatch-pickup.png",
+          "sha256": "49682439f13b3b49a30e487caf199e6166bd6a1af15e61fd02ee2a9af668f395",
+          "sample": {
+            "busy": true,
+            "phase": "Lifting and reading the assignment",
+            "picked": true,
+            "peak": false,
+            "lowering": false,
+            "release": false,
+            "error": 2.3261199868220725e-05,
+            "rotation": -12,
+            "stamp": true
+          }
+        },
+        "inspection": {
+          "file": "nexus-dispatch-inspection.png",
+          "sha256": "a0fdf963114b68c951ef47ae2f4061d46120d72c002f2998751749f8d9cbbc37",
+          "sample": {
+            "busy": true,
+            "phase": "Lifting and reading the assignment",
+            "picked": false,
+            "peak": true,
+            "lowering": false,
+            "release": false,
+            "error": 2.657402138419242e-06,
+            "rotation": -15.6,
+            "stamp": true,
+            "cue": {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1055,
+              "animationMs": 8128,
+              "name": "paper",
+              "id": "inspect-sample-1"
+            }
+          }
+        },
+        "lowering": {
+          "file": "nexus-dispatch-lowering.png",
+          "sha256": "5a5b079b14b4422efc63f39fc06777539d1318bedc891ec98c4bbfaba4e0abcb",
+          "sample": {
+            "busy": true,
+            "phase": "Lowering the sheet onto the work mat",
+            "picked": false,
+            "peak": false,
+            "lowering": true,
+            "release": false,
+            "error": 1.5891872172893495e-05,
+            "rotation": -3.466760419934202,
+            "stamp": true,
+            "cue": {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1055,
+              "animationMs": 8128,
+              "name": "paper",
+              "id": "inspect-sample-1"
+            }
+          }
+        },
+        "release": {
+          "file": "nexus-dispatch-release.png",
+          "sha256": "d77573688ac2bf94ad37525069cce93032280ef07cbefa426b05325fdc7b7587",
+          "sample": {
+            "busy": true,
+            "phase": "Lowering the sheet onto the work mat",
+            "picked": false,
+            "peak": false,
+            "lowering": false,
+            "release": true,
+            "error": null,
+            "rotation": 0,
+            "stamp": true,
+            "cue": {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1055,
+              "animationMs": 8128,
+              "name": "paper",
+              "id": "inspect-sample-1"
+            }
+          }
+        }
+      },
+      "final": {
+        "received": 1,
+        "completed": 1,
+        "dispatched": 1,
+        "delivered": 1,
+        "reviews": 0,
+        "trace": [
+          {
+            "kind": "paper.inspection",
+            "epoch": 1,
+            "visualMs": 1048.5999999940395,
+            "animationMs": 7968,
+            "item": "sample-1",
+            "variant": "closer"
+          },
+          {
+            "kind": "cue",
+            "epoch": 1,
+            "visualMs": 1055,
+            "animationMs": 8128,
+            "name": "paper",
+            "id": "inspect-sample-1"
+          }
+        ]
+      }
+    },
+    {
+      "character": "atlas",
+      "outcome": "split",
+      "pre": {
+        "desk": {
+          "id": "desk-preview-1",
+          "kind": "wrist-check",
+          "preview": true,
+          "character": "atlas",
+          "stage": "check",
+          "progress": 0.535,
+          "visible": true,
+          "canInteract": false,
+          "owner": "robot"
+        },
+        "pose": {
+          "leftShoulder": 0,
+          "leftElbow": 0,
+          "leftWrist": 0,
+          "rightShoulder": -14,
+          "rightElbow": 53,
+          "rightWrist": 23,
+          "recline": 0,
+          "lean": 0,
+          "shiftX": 0,
+          "armDepth": "front",
+          "leftArmDepth": "front",
+          "rightArmDepth": "front",
+          "leftGrip": "open",
+          "rightGrip": "sheet",
+          "leftGripAmount": 0,
+          "rightGripAmount": 0.48,
+          "view": "front",
+          "expression": "neutral",
+          "tilt": 0,
+          "gazeX": 0,
+          "gazeY": 0,
+          "blink": false
+        }
+      },
+      "active": {
+        "busy": true,
+        "desk": {
+          "kind": "wrist-check",
+          "stage": "interrupt-return",
+          "interrupted": true,
+          "visible": true,
+          "canInteract": false
+        },
+        "pose": {
+          "leftShoulder": 0,
+          "leftElbow": 0,
+          "leftWrist": 0,
+          "rightShoulder": -13.361630075617827,
+          "rightElbow": 50.583313857696055,
+          "rightWrist": 21.95124940994357,
+          "recline": 0,
+          "lean": 0,
+          "shiftX": 0,
+          "armDepth": "front",
+          "leftArmDepth": "front",
+          "rightArmDepth": "front",
+          "leftGrip": "open",
+          "rightGrip": "sheet",
+          "leftGripAmount": 0,
+          "rightGripAmount": 0.45811303116403973,
+          "view": "left",
+          "expression": "neutral",
+          "tilt": 0,
+          "gazeX": -0.21202233074273028,
+          "gazeY": 0.5923361070949239,
+          "blink": false,
+          "viewWeights": {
+            "front": 1
+          }
+        }
+      },
+      "reads": 56,
+      "maxPinchError": 4.068425608753383e-05,
+      "frames": {
+        "pickup": {
+          "file": "atlas-split-pickup.png",
+          "sha256": "70f3a9d678fd13e4a19df31c73ae7335ac691e5f8d8d191e25ccd894c69bfeff",
+          "sample": {
+            "busy": true,
+            "phase": "Lifting and reading the assignment",
+            "picked": true,
+            "peak": false,
+            "lowering": false,
+            "release": false,
+            "error": 2.3261199868220725e-05,
+            "rotation": -12,
+            "stamp": true
+          }
+        },
+        "inspection": {
+          "file": "atlas-split-inspection.png",
+          "sha256": "d93f21d5431c9af99626759e4c5f3acece285ea83793ee876b2ab1719731ab0c",
+          "sample": {
+            "busy": true,
+            "phase": "Lifting and reading the assignment",
+            "picked": false,
+            "peak": true,
+            "lowering": false,
+            "release": false,
+            "error": 3.821947482174217e-05,
+            "rotation": -16.62,
+            "stamp": true,
+            "cue": {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1103.1000000238419,
+              "animationMs": 8128,
+              "name": "paper",
+              "id": "inspect-sample-1"
+            }
+          }
+        },
+        "lowering": {
+          "file": "atlas-split-lowering.png",
+          "sha256": "f47ded66fb5aa2acd80c196c29a80c2473e3ebcdddfdf3efa3e96fc07fcd6cc4",
+          "sample": {
+            "busy": true,
+            "phase": "Lowering the sheet onto the work mat",
+            "picked": false,
+            "peak": false,
+            "lowering": true,
+            "release": false,
+            "error": 3.390652221292847e-05,
+            "rotation": -4.672949841414125,
+            "stamp": true,
+            "cue": {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1103.1000000238419,
+              "animationMs": 8128,
+              "name": "paper",
+              "id": "inspect-sample-1"
+            }
+          }
+        },
+        "release": {
+          "file": "atlas-split-release.png",
+          "sha256": "7c4397cd1856970d27b3c73d00b3f61f4bc8a015f930c65e7ad6b908e5f2bac7",
+          "sample": {
+            "busy": true,
+            "phase": "Lowering the sheet onto the work mat",
+            "picked": false,
+            "peak": false,
+            "lowering": false,
+            "release": true,
+            "error": null,
+            "rotation": 0,
+            "stamp": true,
+            "cue": {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1103.1000000238419,
+              "animationMs": 8128,
+              "name": "paper",
+              "id": "inspect-sample-1"
+            }
+          }
+        }
+      },
+      "final": {
+        "received": 1,
+        "completed": 1,
+        "dispatched": 1,
+        "delivered": 1,
+        "reviews": 1,
+        "trace": [
+          {
+            "kind": "paper.inspection",
+            "epoch": 1,
+            "visualMs": 1088.300000011921,
+            "animationMs": 7968,
+            "item": "sample-1",
+            "variant": "flatten"
+          },
+          {
+            "kind": "cue",
+            "epoch": 1,
+            "visualMs": 1103.1000000238419,
+            "animationMs": 8128,
+            "name": "paper",
+            "id": "inspect-sample-1"
+          }
+        ]
+      }
+    },
+    {
+      "character": "aureus",
+      "outcome": "review",
+      "pre": {
+        "desk": {
+          "id": "desk-preview-1",
+          "kind": "wrist-check",
+          "preview": true,
+          "character": "aureus",
+          "stage": "check",
+          "progress": 0.535,
+          "visible": true,
+          "canInteract": false,
+          "owner": "robot"
+        },
+        "pose": {
+          "leftShoulder": 0,
+          "leftElbow": 0,
+          "leftWrist": 0,
+          "rightShoulder": -8,
+          "rightElbow": 33,
+          "rightWrist": 12,
+          "recline": 0,
+          "lean": 0,
+          "shiftX": 0,
+          "armDepth": "front",
+          "leftArmDepth": "front",
+          "rightArmDepth": "front",
+          "leftGrip": "open",
+          "rightGrip": "open",
+          "leftGripAmount": 0,
+          "rightGripAmount": 0,
+          "view": "front",
+          "expression": "neutral",
+          "tilt": 0,
+          "gazeX": 0.09,
+          "gazeY": 0.12,
+          "blink": false
+        }
+      },
+      "active": {
+        "busy": true,
+        "desk": {
+          "kind": "wrist-check",
+          "stage": "interrupt-return",
+          "interrupted": true,
+          "visible": true,
+          "canInteract": false
+        },
+        "pose": {
+          "leftShoulder": 0,
+          "leftElbow": 0,
+          "leftWrist": 0,
+          "rightShoulder": -7.6352171860673295,
+          "rightElbow": 31.49527089252773,
+          "rightWrist": 11.452825779100994,
+          "recline": 0,
+          "lean": 0,
+          "shiftX": 0,
+          "armDepth": "front",
+          "leftArmDepth": "front",
+          "rightArmDepth": "front",
+          "leftGrip": "open",
+          "rightGrip": "open",
+          "leftGripAmount": 0,
+          "rightGripAmount": 0,
+          "view": "left",
+          "expression": "neutral",
+          "tilt": 0,
+          "gazeX": 0.08587977213752886,
+          "gazeY": 0.11452825779100993,
+          "blink": false,
+          "viewWeights": {
+            "front": 1
+          }
+        }
+      },
+      "reads": 18,
+      "maxPinchError": 3.362007312315914e-05,
+      "frames": {
+        "pickup": {
+          "file": "aureus-review-pickup.png",
+          "sha256": "a69fa1e933570869f8734b845764d298a95b8abfee8c2a666a0fd21ee8ac39ad",
+          "sample": {
+            "busy": true,
+            "phase": "Lowering the sheet onto the work mat",
+            "picked": true,
+            "peak": false,
+            "lowering": false,
+            "release": false,
+            "error": 2.3261199868220725e-05,
+            "rotation": -12,
+            "stamp": true
+          }
+        },
+        "lowering": {
+          "file": "aureus-review-lowering.png",
+          "sha256": "e30cd2c061f1898b779a0c5aacf4c6216d6559fc0da308eba264baa44e5ec538",
+          "sample": {
+            "busy": true,
+            "phase": "Lowering the sheet onto the work mat",
+            "picked": false,
+            "peak": false,
+            "lowering": true,
+            "release": false,
+            "error": 2.89453367511113e-05,
+            "rotation": -2.2362525282400227,
+            "stamp": true
+          }
+        },
+        "release": {
+          "file": "aureus-review-release.png",
+          "sha256": "47fd275d4d6488c243eafa7fb61acd5f24fb0519ea4daf6d7256ff6320ed7875",
+          "sample": {
+            "busy": true,
+            "phase": "Lowering the sheet onto the work mat",
+            "picked": false,
+            "peak": false,
+            "lowering": false,
+            "release": true,
+            "error": null,
+            "rotation": 0,
+            "stamp": true
+          }
+        }
+      },
+      "final": {
+        "received": 1,
+        "completed": 0,
+        "dispatched": 0,
+        "delivered": 0,
+        "reviews": 1,
+        "trace": []
+      }
+    },
+    {
+      "character": "aureus",
+      "outcome": "local",
+      "pre": {
+        "desk": {
+          "id": "desk-preview-1",
+          "kind": "wrist-check",
+          "preview": true,
+          "character": "aureus",
+          "stage": "check",
+          "progress": 0.535,
+          "visible": true,
+          "canInteract": false,
+          "owner": "robot"
+        },
+        "pose": {
+          "leftShoulder": 0,
+          "leftElbow": 0,
+          "leftWrist": 0,
+          "rightShoulder": -8,
+          "rightElbow": 33,
+          "rightWrist": 12,
+          "recline": 0,
+          "lean": 0,
+          "shiftX": 0,
+          "armDepth": "front",
+          "leftArmDepth": "front",
+          "rightArmDepth": "front",
+          "leftGrip": "open",
+          "rightGrip": "open",
+          "leftGripAmount": 0,
+          "rightGripAmount": 0,
+          "view": "front",
+          "expression": "neutral",
+          "tilt": 0,
+          "gazeX": 0.09,
+          "gazeY": 0.12,
+          "blink": false
+        }
+      },
+      "active": {
+        "busy": true,
+        "desk": {
+          "kind": "wrist-check",
+          "stage": "interrupt-return",
+          "interrupted": true,
+          "visible": true,
+          "canInteract": false
+        },
+        "pose": {
+          "leftShoulder": 0,
+          "leftElbow": 0,
+          "leftWrist": 0,
+          "rightShoulder": -7.6352171860673295,
+          "rightElbow": 31.49527089252773,
+          "rightWrist": 11.452825779100994,
+          "recline": 0,
+          "lean": 0,
+          "shiftX": 0,
+          "armDepth": "front",
+          "leftArmDepth": "front",
+          "rightArmDepth": "front",
+          "leftGrip": "open",
+          "rightGrip": "open",
+          "leftGripAmount": 0,
+          "rightGripAmount": 0,
+          "view": "left",
+          "expression": "neutral",
+          "tilt": 0,
+          "gazeX": 0.08587977213752886,
+          "gazeY": 0.11452825779100993,
+          "blink": false,
+          "viewWeights": {
+            "front": 1
+          }
+        }
+      },
+      "reads": 56,
+      "maxPinchError": 3.454003282917748e-05,
+      "frames": {
+        "pickup": {
+          "file": "aureus-local-pickup.png",
+          "sha256": "7b4ad9ed49bd64f04b781fbe0da4b2f054c864fd908fc16d55c105ecd1f78cf1",
+          "sample": {
+            "busy": true,
+            "phase": "Lifting and reading the assignment",
+            "picked": true,
+            "peak": false,
+            "lowering": false,
+            "release": false,
+            "error": 2.3261199868220725e-05,
+            "rotation": -12,
+            "stamp": true
+          }
+        },
+        "inspection": {
+          "file": "aureus-local-inspection.png",
+          "sha256": "5fbf6632e06c782a40041f0c0d0495825f0a6d526d4871b031587084cccbc904",
+          "sample": {
+            "busy": true,
+            "phase": "Lifting and reading the assignment",
+            "picked": false,
+            "peak": true,
+            "lowering": false,
+            "release": false,
+            "error": 1.5399037782892215e-05,
+            "rotation": -5.5,
+            "stamp": true,
+            "cue": {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1023.5,
+              "animationMs": 8128,
+              "name": "paper",
+              "id": "inspect-sample-1"
+            }
+          }
+        },
+        "lowering": {
+          "file": "aureus-local-lowering.png",
+          "sha256": "2dcaba0e7f85377e933b4c659c6e83a323b52c0dfc886e3e1d7c20bc135ea3ae",
+          "sample": {
+            "busy": true,
+            "phase": "Lowering the sheet onto the work mat",
+            "picked": false,
+            "peak": false,
+            "lowering": true,
+            "release": false,
+            "error": 1.7549323161860323e-05,
+            "rotation": -2.8159285278974533,
+            "stamp": true,
+            "cue": {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1023.5,
+              "animationMs": 8128,
+              "name": "paper",
+              "id": "inspect-sample-1"
+            }
+          }
+        },
+        "release": {
+          "file": "aureus-local-release.png",
+          "sha256": "2d54e79f766467fd58f7fc39c5af8996cdb135a38afe00dfbaaf30d5e64b373d",
+          "sample": {
+            "busy": true,
+            "phase": "Lowering the sheet onto the work mat",
+            "picked": false,
+            "peak": false,
+            "lowering": false,
+            "release": true,
+            "error": null,
+            "rotation": 0,
+            "stamp": true,
+            "cue": {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1023.5,
+              "animationMs": 8128,
+              "name": "paper",
+              "id": "inspect-sample-1"
+            }
+          }
+        }
+      },
+      "final": {
+        "received": 1,
+        "completed": 1,
+        "dispatched": 0,
+        "delivered": 0,
+        "reviews": 0,
+        "trace": [
+          {
+            "kind": "paper.inspection",
+            "epoch": 1,
+            "visualMs": 1017.8000000119209,
+            "animationMs": 7968,
+            "item": "sample-1",
+            "variant": "tilt"
+          },
+          {
+            "kind": "cue",
+            "epoch": 1,
+            "visualMs": 1023.5,
+            "animationMs": 8128,
+            "name": "paper",
+            "id": "inspect-sample-1"
+          }
+        ]
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "character": "pixel",
+      "kind": "desk-top",
+      "time": 3408,
+      "stage": "present",
+      "visiblePixels": 227,
+      "unoccludedPixels": 252,
+      "percentVisible": 90.1,
+      "shoulder": {
+        "x": 838.0800084769726,
+        "y": 456.35999375581747
+      },
+      "elbow": {
+        "x": 905.3278235805324,
+        "y": 400.52277478620925
+      },
+      "hand": {
+        "x": 882.4547375874146,
+        "y": 471.73570419939574
+      }
+    },
+    {
+      "character": "pixel",
+      "kind": "desk-keepsake",
+      "time": 3408,
+      "stage": "present",
+      "visiblePixels": 289,
+      "unoccludedPixels": 393,
+      "percentVisible": 73.5,
+      "shoulder": {
+        "x": 838.0800084769726,
+        "y": 456.35999375581747
+      },
+      "elbow": {
+        "x": 905.3278235805324,
+        "y": 400.52277478620925
+      },
+      "hand": {
+        "x": 882.4547375874146,
+        "y": 471.73570419939574
+      }
+    },
+    {
+      "character": "nexus",
+      "kind": "desk-top",
+      "time": 3408,
+      "stage": "present",
+      "visiblePixels": 170,
+      "unoccludedPixels": 257,
+      "percentVisible": 66.1,
+      "shoulder": {
+        "x": 874.3800064325333,
+        "y": 320.6399836540222
+      },
+      "elbow": {
+        "x": 978.4423085655015,
+        "y": 439.4162206494197
+      },
+      "hand": {
+        "x": 882.4547375874146,
+        "y": 471.73570419939574
+      }
+    },
+    {
+      "character": "nexus",
+      "kind": "desk-keepsake",
+      "time": 3408,
+      "stage": "present",
+      "visiblePixels": 254,
+      "unoccludedPixels": 390,
+      "percentVisible": 65.1,
+      "shoulder": {
+        "x": 874.3800064325333,
+        "y": 320.6399836540222
+      },
+      "elbow": {
+        "x": 978.4423085655015,
+        "y": 439.4162206494197
+      },
+      "hand": {
+        "x": 882.4547375874146,
+        "y": 471.73570419939574
+      }
+    },
+    {
+      "character": "atlas",
+      "kind": "desk-top",
+      "time": 3408,
+      "stage": "present",
+      "visiblePixels": 155,
+      "unoccludedPixels": 255,
+      "percentVisible": 60.8,
+      "shoulder": {
+        "x": 893.3199992179871,
+        "y": 347.9599986076355
+      },
+      "elbow": {
+        "x": 974.7870054438183,
+        "y": 485.52135291748505
+      },
+      "hand": {
+        "x": 882.4547375874146,
+        "y": 471.73570419939574
+      }
+    },
+    {
+      "character": "atlas",
+      "kind": "desk-keepsake",
+      "time": 3408,
+      "stage": "present",
+      "visiblePixels": 300,
+      "unoccludedPixels": 403,
+      "percentVisible": 74.4,
+      "shoulder": {
+        "x": 893.3199992179871,
+        "y": 347.9599986076355
+      },
+      "elbow": {
+        "x": 974.7870054438183,
+        "y": 485.52135291748505
+      },
+      "hand": {
+        "x": 882.4547375874146,
+        "y": 471.73570419939574
+      }
+    },
+    {
+      "character": "aureus",
+      "kind": "desk-top",
+      "time": 3408,
+      "stage": "present",
+      "visiblePixels": 188,
+      "unoccludedPixels": 249,
+      "percentVisible": 75.5,
+      "shoulder": {
+        "x": 876.5399985313416,
+        "y": 385.4399884939194
+      },
+      "elbow": {
+        "x": 969.4579795820805,
+        "y": 425.95314297853736
+      },
+      "hand": {
+        "x": 904.7115469216021,
+        "y": 493.60493411162355
+      }
+    },
+    {
+      "character": "aureus",
+      "kind": "desk-keepsake",
+      "time": 3408,
+      "stage": "present",
+      "visiblePixels": 354,
+      "unoccludedPixels": 398,
+      "percentVisible": 88.9,
+      "shoulder": {
+        "x": 876.5399985313416,
+        "y": 385.4399884939194
+      },
+      "elbow": {
+        "x": 969.4579795820805,
+        "y": 425.95314297853736
+      },
+      "hand": {
+        "x": 904.7115469216021,
+        "y": 493.60493411162355
+      }
+    }
+  ],
+  "workSources": {
+    "visualizer/prototype/index.html": "129872e795eb1f2091816ecdaf96a65fe3cf510620136be8e9f48c75f7397f32",
+    "visualizer/prototype/styles.css": "45c0f071815e7a1e627f3c5badfc8c478250ec68d88bb67955da203cf3b1b013",
+    "visualizer/prototype/c18-ledger.css": "e6369775253251d2bf03e6f14bec2e7d592261defd2248cd9ffe270b40219d97",
+    "visualizer/prototype/polish.css": "9eba8799a2bfa20aafc385914959f818be4fd77e5b385d1104bd1313b4a3670b",
+    "visualizer/prototype/c18-controls.css": "b985f6cbb88d378f1806a68ae670cc022a1adbb4596f93c50a498e1c8b298eb0",
+    "visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg": "37007858b0f0e36d354ac445a2b4fc9e5947586a6bab405c5f12906eb2bdb260",
+    "visualizer/assets/continuation-20261127/cast-and-room/nexus-portrait.png": "af2d55e7e593f955115bc4948e2ea132df88b6284a0e93d926bc3c19f509a85c",
+    "visualizer/prototype/app.js": "4c4d672b26b311016ed92d65b54858ce588a03d41246fe3914f92130f7e5bcda",
+    "visualizer/assets/continuation-20261127/cast-and-room/atlas-portrait.png": "dee9899ddaff9d29508afbff26ab0188030f75279517062899a769e845ccccf8",
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-portrait.png": "667e356ae5de76f8930555f7642e8fb45392ee745389c59b691718368d610602",
+    "visualizer/assets/recovered-20261127/bright-room-intake-role-panels.jpeg": "b907612aa28c3250a91790ffc324681e897fb3bce7ea6a79fe16d2dd60af7495",
+    "visualizer/assets/continuation-20261127/cast-and-room/study-registered.png": "d96df1b2865fddd1baae6c87cdcfc156165e4a883a3a069ee7e8344a3534e775",
+    "visualizer/prototype/desk-props.mjs": "78d002ce05126a5890a255d34317e0070ff6fc8918b5ef5082174a672d7911a8",
+    "visualizer/prototype/desk-gestures.mjs": "3e793d5968b9b7a072625b23e4738dbcbd6b2c17b2f67315bb15675a04dabb97",
+    "visualizer/prototype/entertainment-director.mjs": "3bcc24710e543e977e4b867ca5420df9ea8bbe80653732f060fd2d13d2227f2a",
+    "visualizer/prototype/desk-policy.mjs": "25eeedb5ee3a2055d2998aff71fe1adfbf953fbb493458d9dd9dd35264aaa260",
+    "visualizer/prototype/character-audio-polish.mjs": "db6a7e2a55889fcfe384d9905c1ef7e1e22cf41d06ca6e765ebb86d57a6ebcfc",
+    "visualizer/prototype/atmosphere.mjs": "d48949b360cc2f141b2c2baffef51d3ff6cfbf484cf8013dca26e79ccf9551f5",
+    "visualizer/prototype/mechanical-polish.mjs": "5e40f9ce3e13ad2aeb329ccbd787b596c1144530ecacafc8c40975ec5a6221eb",
+    "visualizer/prototype/polish.mjs": "c9c35e6c1540df60920cc2b013522c30a8f83d1d7a1f398397a96e92d8956d74",
+    "visualizer/prototype/sandbox-control.mjs": "ac29502f5a003a8d69041bc001c7c03edb59875c6106ea9c99552c44f540e416",
+    "visualizer/prototype/scene.js": "454b3cbd64605dccbc32c77315187c47a04bd2df0b197b6704342d5ce837e431",
+    "visualizer/prototype/pixel-rig.js": "016e56647a1dc9f93b327c5368d2119051d9511e795546268e5a5ee81aeaa19f",
+    "visualizer/prototype/pixel-head.js": "5fc75c454c3f5f588bf1ecdcc9d211216ec62deda99255a5ccda253d50655f10",
+    "visualizer/prototype/preview-state.js": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+    "visualizer/prototype/motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+    "visualizer/prototype/observations.js": "ef3f8efe21194eb73624c004067cce39eec9452e12e489e3923ad9912df19207",
+    "visualizer/prototype/c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+    "visualizer/prototype/work-list.js": "6d23d34299175563a9eca7e7ddc2c91770577afcfa57359eb337ea71992dc7da",
+    "visualizer/prototype/sound.js": "ea3aafe6e4a0e459e22988f79b28b3c8b3894a3fb86fabb49c6850fd6338e76d",
+    "visualizer/prototype/living-workshop.mjs": "f57a63915ebe71d75f4aea0037489d6d29f6144b74fb747619e485280d8515c5",
+    "visualizer/prototype/appearance.js": "a1d63b7119f29aa0fffda2edc46ce518629a2c22b29edcb0f0162bead9594782",
+    "visualizer/prototype/awareness.js": "3cd32f5c5f0cbd4b5f14420c55e2868de2e4f1c92c0d0674ceea6140e9f18149",
+    "visualizer/prototype/environment.js": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+    "visualizer/prototype/automatic-dj.mjs": "27506f978d80404b27af6620e00913b4ccc13b1da43a89a5a1f0780396d786a4",
+    "visualizer/prototype/observation-feed.mjs": "e2f1bf00d7411836529e606d0dc7976fa6ffe02808e1fa3be4347d2b6158e787",
+    "visualizer/prototype/scene-finishing.js": "d8f306b10af3f3e4d8e4b9c595a387db855d9e35e046b0f3c4c33e5412204ce5",
+    "visualizer/prototype/personality.js": "adde1ab29133eee8e9357dfc923d41e2044f2c12496af6cf5644f9c3b6ca526a",
+    "visualizer/prototype/grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+    "visualizer/prototype/automatic-dj-core.mjs": "5f07c933453217238c3184c759c7094c98e8df7a1c994173dee5a4815ffe06d0",
+    "visualizer/prototype/c18-dj-library.mjs": "4af1a0e2daf7d8d9c5a30efcfab05f3444d0215bdef05448436fbd136ecf13d9",
+    "visualizer/assets/recovered-20261127/pixel-armless-body-with-head.jpeg": "3604581b82be629799e0c212685472a920ffa1a3b24e224378cca194d649e9df",
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-right.png": "ca3bcd08ff47c57b3fb74ac4013757015d201f7ae9b37cb54dd2289236261793",
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-left.png": "3d4e5c65d9d708cd02d3375abcb791d6091858de30369924947010a850e242ad",
+    "visualizer/prototype/observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+    "visualizer/assets/recovered-20261127/shared-chair-brown-brass.png": "4de5eed93e13c081d090036dc3629d4e2ae0e2a61b3a5bdc528162d758eacd31",
+    "visualizer/assets/generated-20261127/pixel-front-expression-study-v1.png": "7c909f869336b3947e0ee03195f4c9ca2d1489e65a0bebbe76413025c4c5c991",
+    "visualizer/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png": "602f74cbaa99d31900fde944689c68670679f3929cf732fabec39d3576cb77c8",
+    "visualizer/assets/c18-environments/observatory.webp": "44b64d0e09eac0a5bda3d28358e710aa9a2ab380125555cab0cc7db6c6d0ce95",
+    "visualizer/assets/generated-20261127/pixel-head-down-thinking-hard-v1.png": "e41b7e989dd7b411fb2d3fa14d988d5c2a86382b77faeca9f0102b344ebe7db6",
+    "visualizer/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png": "c949e0868ca369909d9d06911ce68cee62169ad057f657013c9a1514a98e9ef6",
+    "visualizer/assets/generated-20261127/pixel-head-down-working-v1.png": "cfbdaf40fd1a31207af854e5565d2ddecab4f325a3c63c81c4d8f740eac210ef",
+    "visualizer/assets/c18-environments/conservatory.webp": "8eda962797984c8649e928561df8705a82fb9afdc586a7580b2b13fc73a8a40d",
+    "visualizer/prototype/automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f",
+    "visualizer/prototype/cast-rig.js": "7771339f653c4152f25ef3b5cb422e99c5ede48c73266c79e8a36719b38f535e",
+    "visualizer/prototype/cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+    "visualizer/prototype/cast-registration.json": "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26",
+    "visualizer/assets/continuation-20261127/cast-and-room/nexus-parts.png": "af5fb03ea5f86182701ffea25c8f873f18828e7422c54f85f466557183866049",
+    "visualizer/assets/continuation-20261127/cast-and-room/atlas-parts.png": "fd70a72ecd14afa82a22473d6a5e529f398f156e451e6267285cd0f0ed1faf85",
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-parts.png": "9b0a8e1b1e9bdb809fe8ded714673969947f8ac2e4b7a237d1d0d505a53b7ad8"
+  },
+  "maskSources": {
+    "visualizer/prototype/index.html": "129872e795eb1f2091816ecdaf96a65fe3cf510620136be8e9f48c75f7397f32",
+    "visualizer/prototype/styles.css": "45c0f071815e7a1e627f3c5badfc8c478250ec68d88bb67955da203cf3b1b013",
+    "visualizer/prototype/c18-ledger.css": "e6369775253251d2bf03e6f14bec2e7d592261defd2248cd9ffe270b40219d97",
+    "visualizer/assets/continuation-20261127/cast-and-room/nexus-portrait.png": "af2d55e7e593f955115bc4948e2ea132df88b6284a0e93d926bc3c19f509a85c",
+    "visualizer/prototype/c18-controls.css": "b985f6cbb88d378f1806a68ae670cc022a1adbb4596f93c50a498e1c8b298eb0",
+    "visualizer/prototype/polish.css": "9eba8799a2bfa20aafc385914959f818be4fd77e5b385d1104bd1313b4a3670b",
+    "visualizer/assets/continuation-20261127/cast-and-room/atlas-portrait.png": "dee9899ddaff9d29508afbff26ab0188030f75279517062899a769e845ccccf8",
+    "visualizer/assets/recovered-20261127/bright-room-intake-role-panels.jpeg": "b907612aa28c3250a91790ffc324681e897fb3bce7ea6a79fe16d2dd60af7495",
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-portrait.png": "667e356ae5de76f8930555f7642e8fb45392ee745389c59b691718368d610602",
+    "visualizer/prototype/app.js": "4c4d672b26b311016ed92d65b54858ce588a03d41246fe3914f92130f7e5bcda",
+    "visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg": "37007858b0f0e36d354ac445a2b4fc9e5947586a6bab405c5f12906eb2bdb260",
+    "visualizer/prototype/entertainment-director.mjs": "3bcc24710e543e977e4b867ca5420df9ea8bbe80653732f060fd2d13d2227f2a",
+    "visualizer/prototype/desk-props.mjs": "78d002ce05126a5890a255d34317e0070ff6fc8918b5ef5082174a672d7911a8",
+    "visualizer/prototype/desk-gestures.mjs": "3e793d5968b9b7a072625b23e4738dbcbd6b2c17b2f67315bb15675a04dabb97",
+    "visualizer/prototype/desk-policy.mjs": "25eeedb5ee3a2055d2998aff71fe1adfbf953fbb493458d9dd9dd35264aaa260",
+    "visualizer/prototype/character-audio-polish.mjs": "db6a7e2a55889fcfe384d9905c1ef7e1e22cf41d06ca6e765ebb86d57a6ebcfc",
+    "visualizer/prototype/atmosphere.mjs": "d48949b360cc2f141b2c2baffef51d3ff6cfbf484cf8013dca26e79ccf9551f5",
+    "visualizer/prototype/mechanical-polish.mjs": "5e40f9ce3e13ad2aeb329ccbd787b596c1144530ecacafc8c40975ec5a6221eb",
+    "visualizer/assets/continuation-20261127/cast-and-room/study-registered.png": "d96df1b2865fddd1baae6c87cdcfc156165e4a883a3a069ee7e8344a3534e775",
+    "visualizer/prototype/sandbox-control.mjs": "ac29502f5a003a8d69041bc001c7c03edb59875c6106ea9c99552c44f540e416",
+    "visualizer/prototype/polish.mjs": "c9c35e6c1540df60920cc2b013522c30a8f83d1d7a1f398397a96e92d8956d74",
+    "visualizer/prototype/scene.js": "454b3cbd64605dccbc32c77315187c47a04bd2df0b197b6704342d5ce837e431",
+    "visualizer/prototype/pixel-rig.js": "016e56647a1dc9f93b327c5368d2119051d9511e795546268e5a5ee81aeaa19f",
+    "visualizer/prototype/pixel-head.js": "5fc75c454c3f5f588bf1ecdcc9d211216ec62deda99255a5ccda253d50655f10",
+    "visualizer/prototype/preview-state.js": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+    "visualizer/prototype/motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+    "visualizer/prototype/observations.js": "ef3f8efe21194eb73624c004067cce39eec9452e12e489e3923ad9912df19207",
+    "visualizer/prototype/c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+    "visualizer/prototype/sound.js": "ea3aafe6e4a0e459e22988f79b28b3c8b3894a3fb86fabb49c6850fd6338e76d",
+    "visualizer/prototype/awareness.js": "3cd32f5c5f0cbd4b5f14420c55e2868de2e4f1c92c0d0674ceea6140e9f18149",
+    "visualizer/prototype/work-list.js": "6d23d34299175563a9eca7e7ddc2c91770577afcfa57359eb337ea71992dc7da",
+    "visualizer/prototype/appearance.js": "a1d63b7119f29aa0fffda2edc46ce518629a2c22b29edcb0f0162bead9594782",
+    "visualizer/prototype/environment.js": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+    "visualizer/prototype/living-workshop.mjs": "f57a63915ebe71d75f4aea0037489d6d29f6144b74fb747619e485280d8515c5",
+    "visualizer/prototype/automatic-dj.mjs": "27506f978d80404b27af6620e00913b4ccc13b1da43a89a5a1f0780396d786a4",
+    "visualizer/prototype/observation-feed.mjs": "e2f1bf00d7411836529e606d0dc7976fa6ffe02808e1fa3be4347d2b6158e787",
+    "visualizer/prototype/scene-finishing.js": "d8f306b10af3f3e4d8e4b9c595a387db855d9e35e046b0f3c4c33e5412204ce5",
+    "visualizer/prototype/grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+    "visualizer/prototype/personality.js": "adde1ab29133eee8e9357dfc923d41e2044f2c12496af6cf5644f9c3b6ca526a",
+    "visualizer/prototype/automatic-dj-core.mjs": "5f07c933453217238c3184c759c7094c98e8df7a1c994173dee5a4815ffe06d0",
+    "visualizer/prototype/c18-dj-library.mjs": "4af1a0e2daf7d8d9c5a30efcfab05f3444d0215bdef05448436fbd136ecf13d9",
+    "visualizer/assets/recovered-20261127/pixel-armless-body-with-head.jpeg": "3604581b82be629799e0c212685472a920ffa1a3b24e224378cca194d649e9df",
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-left.png": "3d4e5c65d9d708cd02d3375abcb791d6091858de30369924947010a850e242ad",
+    "visualizer/prototype/observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-right.png": "ca3bcd08ff47c57b3fb74ac4013757015d201f7ae9b37cb54dd2289236261793",
+    "visualizer/assets/recovered-20261127/shared-chair-brown-brass.png": "4de5eed93e13c081d090036dc3629d4e2ae0e2a61b3a5bdc528162d758eacd31",
+    "visualizer/assets/c18-environments/conservatory.webp": "8eda962797984c8649e928561df8705a82fb9afdc586a7580b2b13fc73a8a40d",
+    "visualizer/assets/c18-environments/observatory.webp": "44b64d0e09eac0a5bda3d28358e710aa9a2ab380125555cab0cc7db6c6d0ce95",
+    "visualizer/prototype/automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f",
+    "visualizer/assets/generated-20261127/pixel-front-expression-study-v1.png": "7c909f869336b3947e0ee03195f4c9ca2d1489e65a0bebbe76413025c4c5c991",
+    "visualizer/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png": "c949e0868ca369909d9d06911ce68cee62169ad057f657013c9a1514a98e9ef6",
+    "visualizer/assets/generated-20261127/pixel-head-down-working-v1.png": "cfbdaf40fd1a31207af854e5565d2ddecab4f325a3c63c81c4d8f740eac210ef",
+    "visualizer/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png": "602f74cbaa99d31900fde944689c68670679f3929cf732fabec39d3576cb77c8",
+    "visualizer/assets/generated-20261127/pixel-head-down-thinking-hard-v1.png": "e41b7e989dd7b411fb2d3fa14d988d5c2a86382b77faeca9f0102b344ebe7db6",
+    "visualizer/prototype/cast-rig.js": "7771339f653c4152f25ef3b5cb422e99c5ede48c73266c79e8a36719b38f535e",
+    "visualizer/prototype/cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+    "visualizer/prototype/cast-registration.json": "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26",
+    "visualizer/assets/continuation-20261127/cast-and-room/nexus-parts.png": "af5fb03ea5f86182701ffea25c8f873f18828e7422c54f85f466557183866049",
+    "visualizer/assets/continuation-20261127/cast-and-room/atlas-parts.png": "fd70a72ecd14afa82a22473d6a5e529f398f156e451e6267285cd0f0ed1faf85",
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-parts.png": "9b0a8e1b1e9bdb809fe8ded714673969947f8ac2e4b7a237d1d0d505a53b7ad8"
+  }
+}

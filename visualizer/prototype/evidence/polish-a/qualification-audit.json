@@ -1,0 +1,49 @@
+{
+  "frozenSource": "20df416e619ea2af52b154a5d484f70e668c67f5",
+  "baseline": "295c7c361db8c4289a7c2f2e4d71ba5dcb106b79",
+  "sourceHashMatches": {
+    "desk": 48,
+    "work": 40,
+    "visual": 64,
+    "visual-work": 60,
+    "visual-mask": 60,
+    "native": 58,
+    "perf-current": 54,
+    "perf-baseline": 51,
+    "unit-source": 48,
+    "desk-captures": 61,
+    "work-captures": 19,
+    "native-video-captures": 2
+  },
+  "performanceMedians": {
+    "controlled-32ms": {
+      "base": {
+        "wallMsPerFrame": 0.14833333333333334,
+        "mainThreadTaskMsPerFrame": 0.08981,
+        "scriptMsPerFrame": 6.000000000000001e-05
+      },
+      "current": {
+        "wallMsPerFrame": 0.13333333333333333,
+        "mainThreadTaskMsPerFrame": 0.07466666666666666,
+        "scriptMsPerFrame": 4.3333333333333334e-05
+      }
+    },
+    "native-RAF": {
+      "base": {
+        "wallMsPerFrame": 16.666666666666668,
+        "mainThreadTaskMsPerFrame": 1.2622166666666665,
+        "scriptMsPerFrame": 0.34730833333333333,
+        "p95FrameIntervalMs": 18.299999999999955,
+        "over25ms": 0
+      },
+      "current": {
+        "wallMsPerFrame": 16.655833333333334,
+        "mainThreadTaskMsPerFrame": 1.1281083333333333,
+        "scriptMsPerFrame": 0.3136333333333334,
+        "p95FrameIntervalMs": 18.200000000000045,
+        "over25ms": 0
+      }
+    }
+  },
+  "errors": []
+}

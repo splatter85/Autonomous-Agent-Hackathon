@@ -1,0 +1,668 @@
+{
+  "checkpoint": "295c7c361db8c4289a7c2f2e4d71ba5dcb106b79",
+  "cases": [
+    {
+      "character": "pixel",
+      "outcome": "local",
+      "pre": {
+        "desk": {
+          "id": "desk-preview-1",
+          "kind": "wrist-check",
+          "preview": true,
+          "character": "pixel",
+          "stage": "check",
+          "progress": 0.535,
+          "visible": true,
+          "canInteract": false,
+          "owner": "robot"
+        },
+        "pose": {
+          "leftShoulder": 0,
+          "leftElbow": 0,
+          "leftWrist": 0,
+          "rightShoulder": -11,
+          "rightElbow": 65,
+          "rightWrist": 28,
+          "recline": 0,
+          "lean": 0,
+          "shiftX": 0,
+          "armDepth": "front",
+          "leftArmDepth": "front",
+          "rightArmDepth": "front",
+          "leftGrip": "open",
+          "rightGrip": "sheet",
+          "leftGripAmount": 0,
+          "rightGripAmount": 0.62,
+          "view": "front",
+          "expression": "neutral",
+          "tilt": 0,
+          "gazeX": 0.3,
+          "gazeY": 0.38,
+          "blink": false
+        }
+      },
+      "active": {
+        "busy": true,
+        "desk": {
+          "kind": "wrist-check",
+          "stage": "interrupt-return",
+          "interrupted": true,
+          "visible": true,
+          "canInteract": false
+        },
+        "pose": {
+          "leftShoulder": 0,
+          "leftElbow": 0,
+          "leftWrist": 0,
+          "rightShoulder": -10.498423630842577,
+          "rightElbow": 62.036139636797046,
+          "rightWrist": 26.723260151235653,
+          "recline": 0,
+          "lean": 0,
+          "shiftX": 0,
+          "armDepth": "front",
+          "leftArmDepth": "front",
+          "rightArmDepth": "front",
+          "leftGrip": "open",
+          "rightGrip": "sheet",
+          "leftGripAmount": 0,
+          "rightGripAmount": 0.591729331920218,
+          "view": "left",
+          "expression": "neutral",
+          "tilt": 0,
+          "gazeX": 0.286282422571197,
+          "gazeY": 0.36267281633819815,
+          "blink": false,
+          "viewWeights": {
+            "front": 1
+          }
+        }
+      },
+      "reads": 56,
+      "maxPinchError": 0.0001349248634196722,
+      "frames": {
+        "pickup": {
+          "file": "pixel-local-pickup.png",
+          "sha256": "1c1bf3fa603ad2f7cf53f0feb62efb06584c63ae1412e82c0f8e23444663279d",
+          "sample": {
+            "busy": true,
+            "phase": "Lifting and reading the assignment",
+            "picked": true,
+            "peak": false,
+            "lay": false,
+            "error": 0.000018247732786591497,
+            "rotation": -12,
+            "stamp": true
+          }
+        },
+        "inspection": {
+          "file": "pixel-local-inspection.png",
+          "sha256": "e0cb4e052bb39c3e7bd5e921114d6e3ff2df1bf8bfae4fc12da696f974c72f09",
+          "sample": {
+            "busy": true,
+            "phase": "Lifting and reading the assignment",
+            "picked": false,
+            "peak": true,
+            "lay": false,
+            "error": 0.0000419909989048945,
+            "rotation": -8.138115204559334,
+            "stamp": true
+          }
+        },
+        "lowering": {
+          "file": "pixel-local-lowering.png",
+          "sha256": "ac8464cdc74615cd544008f664fd0fd6cad30f1348003de72efbfbbcaa33d660",
+          "sample": {
+            "busy": true,
+            "phase": "Lowering the sheet onto the work mat",
+            "picked": false,
+            "peak": false,
+            "lay": true,
+            "error": 0.00005607504786476505,
+            "rotation": -11.996586789725981,
+            "stamp": true,
+            "cue": {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1178,
+              "animationMs": 8128,
+              "name": "paper",
+              "id": "inspect-sample-1"
+            }
+          }
+        }
+      },
+      "final": {
+        "received": 1,
+        "completed": 1,
+        "dispatched": 0,
+        "delivered": 0,
+        "reviews": 0,
+        "trace": [
+          {
+            "kind": "paper.inspection",
+            "epoch": 1,
+            "visualMs": 1026.199999988079,
+            "animationMs": 7968,
+            "item": "sample-1",
+            "variant": "tilt"
+          },
+          {
+            "kind": "cue",
+            "epoch": 1,
+            "visualMs": 1178,
+            "animationMs": 8128,
+            "name": "paper",
+            "id": "inspect-sample-1"
+          }
+        ]
+      }
+    },
+    {
+      "character": "nexus",
+      "outcome": "dispatch",
+      "pre": {
+        "desk": {
+          "id": "desk-preview-1",
+          "kind": "wrist-check",
+          "preview": true,
+          "character": "nexus",
+          "stage": "check",
+          "progress": 0.535,
+          "visible": true,
+          "canInteract": false,
+          "owner": "robot"
+        },
+        "pose": {
+          "leftShoulder": 0,
+          "leftElbow": 0,
+          "leftWrist": 0,
+          "rightShoulder": -6,
+          "rightElbow": 63,
+          "rightWrist": 26,
+          "recline": 0,
+          "lean": 0,
+          "shiftX": 0,
+          "armDepth": "front",
+          "leftArmDepth": "front",
+          "rightArmDepth": "front",
+          "leftGrip": "open",
+          "rightGrip": "sheet",
+          "leftGripAmount": 0,
+          "rightGripAmount": 0.48,
+          "view": "front",
+          "expression": "neutral",
+          "tilt": 0,
+          "gazeX": 0.3,
+          "gazeY": 0.38,
+          "blink": false
+        }
+      },
+      "active": {
+        "busy": true,
+        "desk": {
+          "kind": "wrist-check",
+          "stage": "interrupt-return",
+          "interrupted": true,
+          "visible": true,
+          "canInteract": false
+        },
+        "pose": {
+          "leftShoulder": 0,
+          "leftElbow": 0,
+          "leftWrist": 0,
+          "rightShoulder": -5.726412889550497,
+          "rightElbow": 60.12733534028022,
+          "rightWrist": 24.81445585471882,
+          "recline": 0,
+          "lean": 0,
+          "shiftX": 0,
+          "armDepth": "front",
+          "leftArmDepth": "front",
+          "rightArmDepth": "front",
+          "leftGrip": "open",
+          "rightGrip": "sheet",
+          "leftGripAmount": 0,
+          "rightGripAmount": 0.45811303116403973,
+          "view": "left",
+          "expression": "neutral",
+          "tilt": 0,
+          "gazeX": 0.2862862595345672,
+          "gazeY": 0.36267281633819815,
+          "blink": false,
+          "viewWeights": {
+            "front": 1
+          }
+        }
+      },
+      "reads": 56,
+      "maxPinchError": 0.00004103292674710936,
+      "frames": {
+        "pickup": {
+          "file": "nexus-dispatch-pickup.png",
+          "sha256": "4bdb13257b6ca10c553fe345219538e703053a8e6e834ce7749c8de1616b0001",
+          "sample": {
+            "busy": true,
+            "phase": "Lifting and reading the assignment",
+            "picked": true,
+            "peak": false,
+            "lay": false,
+            "error": 0.000023261199868220725,
+            "rotation": -12,
+            "stamp": true
+          }
+        },
+        "inspection": {
+          "file": "nexus-dispatch-inspection.png",
+          "sha256": "58874486002a3b6a2b406cdf1c907430ed9d28ea5bda8f1a564c09dd253e9f72",
+          "sample": {
+            "busy": true,
+            "phase": "Lifting and reading the assignment",
+            "picked": false,
+            "peak": true,
+            "lay": false,
+            "error": 0.000032619025734135845,
+            "rotation": -14.393477549358842,
+            "stamp": true,
+            "cue": {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1005.3000000119209,
+              "animationMs": 8128,
+              "name": "paper",
+              "id": "inspect-sample-1"
+            }
+          }
+        },
+        "lowering": {
+          "file": "nexus-dispatch-lowering.png",
+          "sha256": "3c959054866b973db43b1ccfbef27ad1ff4b027e3053d6aa845f1090268e8f9a",
+          "sample": {
+            "busy": true,
+            "phase": "Lowering the sheet onto the work mat",
+            "picked": false,
+            "peak": false,
+            "lay": true,
+            "error": 0.000017956371872255122,
+            "rotation": -11.996929426987323,
+            "stamp": true,
+            "cue": {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1005.3000000119209,
+              "animationMs": 8128,
+              "name": "paper",
+              "id": "inspect-sample-1"
+            }
+          }
+        }
+      },
+      "final": {
+        "received": 1,
+        "completed": 1,
+        "dispatched": 1,
+        "delivered": 1,
+        "reviews": 0,
+        "trace": [
+          {
+            "kind": "paper.inspection",
+            "epoch": 1,
+            "visualMs": 1001.1999999880791,
+            "animationMs": 7968,
+            "item": "sample-1",
+            "variant": "closer"
+          },
+          {
+            "kind": "cue",
+            "epoch": 1,
+            "visualMs": 1005.3000000119209,
+            "animationMs": 8128,
+            "name": "paper",
+            "id": "inspect-sample-1"
+          }
+        ]
+      }
+    },
+    {
+      "character": "atlas",
+      "outcome": "split",
+      "pre": {
+        "desk": {
+          "id": "desk-preview-1",
+          "kind": "wrist-check",
+          "preview": true,
+          "character": "atlas",
+          "stage": "check",
+          "progress": 0.535,
+          "visible": true,
+          "canInteract": false,
+          "owner": "robot"
+        },
+        "pose": {
+          "leftShoulder": 0,
+          "leftElbow": 0,
+          "leftWrist": 0,
+          "rightShoulder": -14,
+          "rightElbow": 53,
+          "rightWrist": 23,
+          "recline": 0,
+          "lean": 0,
+          "shiftX": 0,
+          "armDepth": "front",
+          "leftArmDepth": "front",
+          "rightArmDepth": "front",
+          "leftGrip": "open",
+          "rightGrip": "sheet",
+          "leftGripAmount": 0,
+          "rightGripAmount": 0.48,
+          "view": "front",
+          "expression": "neutral",
+          "tilt": 0,
+          "gazeX": 0,
+          "gazeY": 0,
+          "blink": false
+        }
+      },
+      "active": {
+        "busy": true,
+        "desk": {
+          "kind": "wrist-check",
+          "stage": "interrupt-return",
+          "interrupted": true,
+          "visible": true,
+          "canInteract": false
+        },
+        "pose": {
+          "leftShoulder": 0,
+          "leftElbow": 0,
+          "leftWrist": 0,
+          "rightShoulder": -13.361630075617827,
+          "rightElbow": 50.583313857696055,
+          "rightWrist": 21.95124940994357,
+          "recline": 0,
+          "lean": 0,
+          "shiftX": 0,
+          "armDepth": "front",
+          "leftArmDepth": "front",
+          "rightArmDepth": "front",
+          "leftGrip": "open",
+          "rightGrip": "sheet",
+          "leftGripAmount": 0,
+          "rightGripAmount": 0.45811303116403973,
+          "view": "left",
+          "expression": "neutral",
+          "tilt": 0,
+          "gazeX": -0.21202233074273028,
+          "gazeY": 0.5923361070949239,
+          "blink": false,
+          "viewWeights": {
+            "front": 1
+          }
+        }
+      },
+      "reads": 56,
+      "maxPinchError": 0.00004068425608753383,
+      "frames": {
+        "pickup": {
+          "file": "atlas-split-pickup.png",
+          "sha256": "e045277567f06e9d6ee49d178977a84a4f59d21f09fe419ae8c407cee89fbd73",
+          "sample": {
+            "busy": true,
+            "phase": "Lifting and reading the assignment",
+            "picked": true,
+            "peak": false,
+            "lay": false,
+            "error": 0.000023261199868220725,
+            "rotation": -12,
+            "stamp": true
+          }
+        },
+        "inspection": {
+          "file": "atlas-split-inspection.png",
+          "sha256": "e1b188744f1edb1d8c8483eda13ea1d5a6a05baff2e3ae9d982a84827ece13b7",
+          "sample": {
+            "busy": true,
+            "phase": "Lifting and reading the assignment",
+            "picked": false,
+            "peak": true,
+            "lay": false,
+            "error": 0.00002254013494271235,
+            "rotation": -13.784190775493588,
+            "stamp": true
+          }
+        },
+        "lowering": {
+          "file": "atlas-split-lowering.png",
+          "sha256": "a6808360888d988e4945dcddd1028b4c9d8be2310fb05d18bcd612b3e83bbe8f",
+          "sample": {
+            "busy": true,
+            "phase": "Lowering the sheet onto the work mat",
+            "picked": false,
+            "peak": false,
+            "lay": true,
+            "error": 0.000014663895668033649,
+            "rotation": -11.999016396939625,
+            "stamp": true,
+            "cue": {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1128.3999999761581,
+              "animationMs": 8128,
+              "name": "paper",
+              "id": "inspect-sample-1"
+            }
+          }
+        }
+      },
+      "final": {
+        "received": 1,
+        "completed": 1,
+        "dispatched": 1,
+        "delivered": 1,
+        "reviews": 1,
+        "trace": [
+          {
+            "kind": "paper.inspection",
+            "epoch": 1,
+            "visualMs": 971.7999999821186,
+            "animationMs": 7968,
+            "item": "sample-1",
+            "variant": "flatten"
+          },
+          {
+            "kind": "cue",
+            "epoch": 1,
+            "visualMs": 1128.3999999761581,
+            "animationMs": 8128,
+            "name": "paper",
+            "id": "inspect-sample-1"
+          }
+        ]
+      }
+    },
+    {
+      "character": "aureus",
+      "outcome": "review",
+      "pre": {
+        "desk": {
+          "id": "desk-preview-1",
+          "kind": "wrist-check",
+          "preview": true,
+          "character": "aureus",
+          "stage": "check",
+          "progress": 0.535,
+          "visible": true,
+          "canInteract": false,
+          "owner": "robot"
+        },
+        "pose": {
+          "leftShoulder": 0,
+          "leftElbow": 0,
+          "leftWrist": 0,
+          "rightShoulder": -8,
+          "rightElbow": 33,
+          "rightWrist": 12,
+          "recline": 0,
+          "lean": 0,
+          "shiftX": 0,
+          "armDepth": "front",
+          "leftArmDepth": "front",
+          "rightArmDepth": "front",
+          "leftGrip": "open",
+          "rightGrip": "open",
+          "leftGripAmount": 0,
+          "rightGripAmount": 0,
+          "view": "front",
+          "expression": "neutral",
+          "tilt": 0,
+          "gazeX": 0.09,
+          "gazeY": 0.12,
+          "blink": false
+        }
+      },
+      "active": {
+        "busy": true,
+        "desk": {
+          "kind": "wrist-check",
+          "stage": "interrupt-return",
+          "interrupted": true,
+          "visible": true,
+          "canInteract": false
+        },
+        "pose": {
+          "leftShoulder": 0,
+          "leftElbow": 0,
+          "leftWrist": 0,
+          "rightShoulder": -7.6352171860673295,
+          "rightElbow": 31.49527089252773,
+          "rightWrist": 11.452825779100994,
+          "recline": 0,
+          "lean": 0,
+          "shiftX": 0,
+          "armDepth": "front",
+          "leftArmDepth": "front",
+          "rightArmDepth": "front",
+          "leftGrip": "open",
+          "rightGrip": "open",
+          "leftGripAmount": 0,
+          "rightGripAmount": 0,
+          "view": "left",
+          "expression": "neutral",
+          "tilt": 0,
+          "gazeX": 0.08587977213752886,
+          "gazeY": 0.11452825779100993,
+          "blink": false,
+          "viewWeights": {
+            "front": 1
+          }
+        }
+      },
+      "reads": 18,
+      "maxPinchError": 0.00003362007312315914,
+      "frames": {
+        "pickup": {
+          "file": "aureus-review-pickup.png",
+          "sha256": "f62bf582df9eec57801f9fba05634bf01e760afc38f6285845fc0297e7a147ff",
+          "sample": {
+            "busy": true,
+            "phase": "Lowering the sheet onto the work mat",
+            "picked": true,
+            "peak": false,
+            "lay": true,
+            "error": 0.000023261199868220725,
+            "rotation": -12,
+            "stamp": true
+          }
+        },
+        "lowering": {
+          "file": "aureus-review-lowering.png",
+          "sha256": "b30871e153e4535534f7307b43df517ecc78be46a05d40051d6da1844a6e4f27",
+          "sample": {
+            "busy": true,
+            "phase": "Lowering the sheet onto the work mat",
+            "picked": false,
+            "peak": false,
+            "lay": true,
+            "error": 0.000005279861284172151,
+            "rotation": -11.017928158416264,
+            "stamp": true
+          }
+        }
+      },
+      "final": {
+        "received": 1,
+        "completed": 0,
+        "dispatched": 0,
+        "delivered": 0,
+        "reviews": 1,
+        "trace": []
+      }
+    }
+  ],
+  "errors": [],
+  "sources": {
+    "base": {},
+    "current": {
+      "visualizer/prototype/index.html": "129872e795eb1f2091816ecdaf96a65fe3cf510620136be8e9f48c75f7397f32",
+      "visualizer/prototype/styles.css": "45c0f071815e7a1e627f3c5badfc8c478250ec68d88bb67955da203cf3b1b013",
+      "visualizer/prototype/c18-ledger.css": "e6369775253251d2bf03e6f14bec2e7d592261defd2248cd9ffe270b40219d97",
+      "visualizer/prototype/c18-controls.css": "b985f6cbb88d378f1806a68ae670cc022a1adbb4596f93c50a498e1c8b298eb0",
+      "visualizer/prototype/polish.css": "9eba8799a2bfa20aafc385914959f818be4fd77e5b385d1104bd1313b4a3670b",
+      "visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg": "37007858b0f0e36d354ac445a2b4fc9e5947586a6bab405c5f12906eb2bdb260",
+      "visualizer/prototype/app.js": "d0b734503134d1ac4ef345a7995fb91b3572367346771688adc475a35267b070",
+      "visualizer/assets/continuation-20261127/cast-and-room/nexus-portrait.png": "af2d55e7e593f955115bc4948e2ea132df88b6284a0e93d926bc3c19f509a85c",
+      "visualizer/assets/continuation-20261127/cast-and-room/atlas-portrait.png": "dee9899ddaff9d29508afbff26ab0188030f75279517062899a769e845ccccf8",
+      "visualizer/assets/continuation-20261127/cast-and-room/aureus-portrait.png": "667e356ae5de76f8930555f7642e8fb45392ee745389c59b691718368d610602",
+      "visualizer/assets/recovered-20261127/bright-room-intake-role-panels.jpeg": "b907612aa28c3250a91790ffc324681e897fb3bce7ea6a79fe16d2dd60af7495",
+      "visualizer/assets/continuation-20261127/cast-and-room/study-registered.png": "d96df1b2865fddd1baae6c87cdcfc156165e4a883a3a069ee7e8344a3534e775",
+      "visualizer/prototype/entertainment-director.mjs": "3bcc24710e543e977e4b867ca5420df9ea8bbe80653732f060fd2d13d2227f2a",
+      "visualizer/prototype/desk-props.mjs": "a566bb1bc7cc7fbf2574f21d7cd9e09010552e9ff5058a81c70ef9b7538d5b5d",
+      "visualizer/prototype/desk-gestures.mjs": "3e793d5968b9b7a072625b23e4738dbcbd6b2c17b2f67315bb15675a04dabb97",
+      "visualizer/prototype/desk-policy.mjs": "25eeedb5ee3a2055d2998aff71fe1adfbf953fbb493458d9dd9dd35264aaa260",
+      "visualizer/prototype/character-audio-polish.mjs": "db6a7e2a55889fcfe384d9905c1ef7e1e22cf41d06ca6e765ebb86d57a6ebcfc",
+      "visualizer/prototype/atmosphere.mjs": "d48949b360cc2f141b2c2baffef51d3ff6cfbf484cf8013dca26e79ccf9551f5",
+      "visualizer/prototype/mechanical-polish.mjs": "5e40f9ce3e13ad2aeb329ccbd787b596c1144530ecacafc8c40975ec5a6221eb",
+      "visualizer/prototype/polish.mjs": "c9c35e6c1540df60920cc2b013522c30a8f83d1d7a1f398397a96e92d8956d74",
+      "visualizer/prototype/sandbox-control.mjs": "ac29502f5a003a8d69041bc001c7c03edb59875c6106ea9c99552c44f540e416",
+      "visualizer/prototype/scene.js": "454b3cbd64605dccbc32c77315187c47a04bd2df0b197b6704342d5ce837e431",
+      "visualizer/prototype/pixel-head.js": "5fc75c454c3f5f588bf1ecdcc9d211216ec62deda99255a5ccda253d50655f10",
+      "visualizer/prototype/pixel-rig.js": "016e56647a1dc9f93b327c5368d2119051d9511e795546268e5a5ee81aeaa19f",
+      "visualizer/prototype/preview-state.js": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+      "visualizer/prototype/motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+      "visualizer/prototype/observations.js": "ef3f8efe21194eb73624c004067cce39eec9452e12e489e3923ad9912df19207",
+      "visualizer/prototype/work-list.js": "6d23d34299175563a9eca7e7ddc2c91770577afcfa57359eb337ea71992dc7da",
+      "visualizer/prototype/sound.js": "ea3aafe6e4a0e459e22988f79b28b3c8b3894a3fb86fabb49c6850fd6338e76d",
+      "visualizer/prototype/c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+      "visualizer/prototype/awareness.js": "3cd32f5c5f0cbd4b5f14420c55e2868de2e4f1c92c0d0674ceea6140e9f18149",
+      "visualizer/prototype/environment.js": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+      "visualizer/prototype/appearance.js": "a1d63b7119f29aa0fffda2edc46ce518629a2c22b29edcb0f0162bead9594782",
+      "visualizer/prototype/observation-feed.mjs": "e2f1bf00d7411836529e606d0dc7976fa6ffe02808e1fa3be4347d2b6158e787",
+      "visualizer/prototype/automatic-dj.mjs": "27506f978d80404b27af6620e00913b4ccc13b1da43a89a5a1f0780396d786a4",
+      "visualizer/prototype/living-workshop.mjs": "f57a63915ebe71d75f4aea0037489d6d29f6144b74fb747619e485280d8515c5",
+      "visualizer/prototype/scene-finishing.js": "d8f306b10af3f3e4d8e4b9c595a387db855d9e35e046b0f3c4c33e5412204ce5",
+      "visualizer/prototype/grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+      "visualizer/prototype/personality.js": "adde1ab29133eee8e9357dfc923d41e2044f2c12496af6cf5644f9c3b6ca526a",
+      "visualizer/prototype/automatic-dj-core.mjs": "5f07c933453217238c3184c759c7094c98e8df7a1c994173dee5a4815ffe06d0",
+      "visualizer/prototype/c18-dj-library.mjs": "4af1a0e2daf7d8d9c5a30efcfab05f3444d0215bdef05448436fbd136ecf13d9",
+      "visualizer/assets/recovered-20261127/pixel-armless-body-with-head.jpeg": "3604581b82be629799e0c212685472a920ffa1a3b24e224378cca194d649e9df",
+      "visualizer/assets/recovered-20261127/pixel-arm-viewer-left.png": "3d4e5c65d9d708cd02d3375abcb791d6091858de30369924947010a850e242ad",
+      "visualizer/assets/recovered-20261127/shared-chair-brown-brass.png": "4de5eed93e13c081d090036dc3629d4e2ae0e2a61b3a5bdc528162d758eacd31",
+      "visualizer/assets/recovered-20261127/pixel-arm-viewer-right.png": "ca3bcd08ff47c57b3fb74ac4013757015d201f7ae9b37cb54dd2289236261793",
+      "visualizer/prototype/observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+      "visualizer/assets/c18-environments/observatory.webp": "44b64d0e09eac0a5bda3d28358e710aa9a2ab380125555cab0cc7db6c6d0ce95",
+      "visualizer/assets/c18-environments/conservatory.webp": "8eda962797984c8649e928561df8705a82fb9afdc586a7580b2b13fc73a8a40d",
+      "visualizer/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png": "c949e0868ca369909d9d06911ce68cee62169ad057f657013c9a1514a98e9ef6",
+      "visualizer/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png": "602f74cbaa99d31900fde944689c68670679f3929cf732fabec39d3576cb77c8",
+      "visualizer/assets/generated-20261127/pixel-front-expression-study-v1.png": "7c909f869336b3947e0ee03195f4c9ca2d1489e65a0bebbe76413025c4c5c991",
+      "visualizer/prototype/automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f",
+      "visualizer/assets/generated-20261127/pixel-head-down-working-v1.png": "cfbdaf40fd1a31207af854e5565d2ddecab4f325a3c63c81c4d8f740eac210ef",
+      "visualizer/assets/generated-20261127/pixel-head-down-thinking-hard-v1.png": "e41b7e989dd7b411fb2d3fa14d988d5c2a86382b77faeca9f0102b344ebe7db6",
+      "visualizer/prototype/cast-rig.js": "7771339f653c4152f25ef3b5cb422e99c5ede48c73266c79e8a36719b38f535e",
+      "visualizer/prototype/cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+      "visualizer/prototype/cast-registration.json": "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26",
+      "visualizer/assets/continuation-20261127/cast-and-room/nexus-parts.png": "af5fb03ea5f86182701ffea25c8f873f18828e7422c54f85f466557183866049",
+      "visualizer/assets/continuation-20261127/cast-and-room/atlas-parts.png": "fd70a72ecd14afa82a22473d6a5e529f398f156e451e6267285cd0f0ed1faf85",
+      "visualizer/assets/continuation-20261127/cast-and-room/aureus-parts.png": "9b0a8e1b1e9bdb809fe8ded714673969947f8ac2e4b7a237d1d0d505a53b7ad8"
+    }
+  }
+}

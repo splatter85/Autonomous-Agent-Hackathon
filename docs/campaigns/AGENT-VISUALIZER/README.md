@@ -212,7 +212,7 @@ The owner approved the following sequence. Implement, independently review, repa
 | Polish-D — Presentation (deferred) | P34 automatic cinematic close-ups; P40 clickable physical status indicators | Separate owner authorization after A–C; preserve status readability and source truth |
 | Separate unresolved scope | P38 activity replay; P35 replacement sandbox Start/Stop | Separately scoped; do not silently enable sandbox writes or substitute a fictional auto-demo |
 
-The next session is specifically **Polish-A**. Do not implement B/C/D, replay, sandbox submission or C21 integration in that session unless the owner later explicitly changes scope.
+**Polish-A is now engineering-qualified.** Package B is the next planned package, but remains unstarted pending a separate owner assignment. Do not implement C/D, replay, sandbox submission or C21 integration as part of this closeout.
 
 ### Polish-A — desk personality: owner constraints and acceptance
 
@@ -239,3 +239,7 @@ C: short multi-stage continuity/comedy using the existing props and background c
 
 Lead remains the sole Git integration owner; request three additional native GPT-6.2 Astra Ultra agents for disjoint artwork/props, choreography, audio/interaction tests and independent verification, rotating assignments as work completes. If unavailable, disclose rather than claiming substitution. Read repository instructions and use supported native administration where applicable; do not hand-edit generated boards/maps. Each package must preserve a concise closeout with exact baseline/result, changed paths, source-pinned evidence, checks, repaired defects, residual limits, and next scope. Publish to the isolated polish branch, verify readback, and avoid interfering with concurrent C21/Builder work. Final combined qualification and main integration are separate. Protect contest readiness and the November 30 noon CST deadline; optional additions are not a reason to compromise the qualified submission.
 
+
+### Polish-A qualified checkpoint (2026-11-28)
+
+Result runtime `20df416e619ea2af52b154a5d484f70e668c67f5`, planning parent `daa1a153fd36828477725964db0529e25a45be12`. [Closeout](../../../visualizer/prototype/work-notes/polish-a-closeout.md) and [evidence](../../../visualizer/prototype/evidence/polish-a/README.md) record P04/P10/P11/P15/P37, 173 passing automated tests, 26 desk checks, five work cases, eight reviewed repairs, actual renders and bounded performance measurements. Prior evidence preserved. Scoped engineering PASS; human audition and actual ETHOS source qualification remain separate. Package B is ready to take ownership only when separately assigned.

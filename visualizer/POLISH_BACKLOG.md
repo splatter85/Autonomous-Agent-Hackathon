@@ -87,11 +87,15 @@ The [native campaign scope and acceptance](../docs/campaigns/AGENT-VISUALIZER/RE
 
 | Order | Package | IDs | Status |
 |---|---|---|---|
-| 1 | Polish-A — Desk personality | P04, P10, P11, P15, P37 | Ready for implementation |
+| 1 | Polish-A — Desk personality | P04, P10, P11, P15, P37 | Engineering-qualified; [closeout](prototype/work-notes/polish-a-closeout.md) |
 | 2 | Polish-B — Background characters | P20, P21, P22 | Planned after A |
 | 3 | Polish-C — Animated storytelling | P16, P24 | Planned after B |
 | Deferred | Polish-D — Presentation | P34, P40 | Separate approval |
 | Separate | Activity replay / sandbox control | P38 / P35 | Outstanding; separate scope |
 
-**Owner constraint:** the desk remains work-focused. One optional toy and one personal keepsake at most, normally hidden under the desk/in side storage; only one recreational item out at a time. Retrieve, handle or briefly play, then physically put it away. No permanent toy display, work obstruction, or stranded props. New entertainment uses the existing lightweight director, quiet audio and discovery journal. See the campaign for complete physical, source-truth, performance and acceptance requirements. The next implementation session owns A only.
+**Owner constraint:** the desk remains work-focused. One optional toy and one personal keepsake at most, normally hidden under the desk/in side storage; only one recreational item out at a time. Retrieve, handle or briefly play, then physically put it away. No permanent toy display, work obstruction, or stranded props. New entertainment uses the existing lightweight director, quiet audio and discovery journal. See the campaign for complete physical, source-truth, performance and acceptance requirements. Package A is engineering-qualified; Package B remains unstarted pending separate assignment.
 
+
+### Polish-A closeout (2026-11-28)
+
+All five authorized IDs implemented and scoped-qualified at `20df416e619ea2af52b154a5d484f70e668c67f5`: 173/173 tests, 26 desk-browser checks, five work cases, independent visual review and source/evidence audit. The top and duck remain hidden at rest; paper and wrist routines use existing choreography and Director policy. [Evidence and limitations](prototype/work-notes/polish-a-closeout.md). Package B is next only on owner assignment.

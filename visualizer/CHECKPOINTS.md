@@ -231,3 +231,7 @@ This is focused C18 engineering acceptance. Human visual/music/listening accepta
 - **Limits and next scope:** fixed-view anatomy and projected paper, Pixel handheld hat, brief Sonny forearm occlusion, owner visual/listening/music acceptance and unresolved character artwork/name rights remain recorded. C19 delivers a stable engineering candidate for **C20 comprehensive qualification**, which has not begun. C21 native filing and live ETHOS remain separate; stop after C19 delivery.
 
 C19 publication boundary: the supplied local main is clean at aa9a1d44764879978a4659b014f3df188baee357 with seven additional ETHOS Operator commits outside the visualizer. Preserve it unchanged. Publish C19 directly from its isolated branch to GitHub main; pick up C20 from that delivered revision, not the differing local main tree. [Boundary receipt](prototype/evidence/c19/integration/publication-boundary.json).
+
+## Polish-A — desk personality (2026-11-28)
+
+Frozen qualified implementation `20df416e619ea2af52b154a5d484f70e668c67f5`; planning `daa1a153fd36828477725964db0529e25a45be12`; prior implementation `295c7c361db8c4289a7c2f2e4d71ba5dcb106b79`. 173/173 tests, 26 browser desk checks, five work cases and independent rendered review. [Closeout](prototype/work-notes/polish-a-closeout.md), [evidence index](prototype/evidence/polish-a/README.md). Isolated polish branch only; B not started; human audition, live source and final integration remain separate.
