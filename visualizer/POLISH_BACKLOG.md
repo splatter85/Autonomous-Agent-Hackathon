@@ -99,3 +99,10 @@ The [native campaign scope and acceptance](../docs/campaigns/AGENT-VISUALIZER/RE
 ### Polish-A closeout (2026-11-28)
 
 All five authorized IDs implemented and scoped-qualified at `20df416e619ea2af52b154a5d484f70e668c67f5`: 173/173 tests, 26 desk-browser checks, five work cases, independent visual review and source/evidence audit. The top and duck remain hidden at rest; paper and wrist routines use existing choreography and Director policy. [Evidence and limitations](prototype/work-notes/polish-a-closeout.md). Package B is next only on owner assignment.
+
+### Owner feedback after Polish-B candidate (2026-11-28)
+
+- C-3PO/Aureus relaxed elbow clearance: implemented locally, hands and wrist positions unchanged.
+- Atlas: more frequent and wider horizontal/elevated idle scans within the existing optic aperture; implemented locally.
+- Rain: quieter continuous overlapping loop, retain bed across storm/rain and work admission; implemented locally.
+- **Open — alternative-hand work choreography:** evaluate viewer-right hand for intake pickup and viewer-left hand for outbound tube placement (anatomical right/left are reversed from viewer labels). Owner phrased this as a tentative change. Existing near-side choreography remains intact pending a focused reach, handoff, grip/contact, occlusion and full-cast rendered qualification pass. Do not merely swap side labels. No Package C/D expansion.

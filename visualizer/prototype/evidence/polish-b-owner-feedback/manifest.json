@@ -1,0 +1,33 @@
+{
+  "runtime": "0c137335e33e05548dd858afa8629903f2afbd98",
+  "baseline": "362347a15681840326f7bd4ad13af7db1f1fb7d5",
+  "sourceHashesMatched": 163,
+  "files": {
+    "aureus-current.jpg": "130f85f3f29a5b52982ffb1b9873bf6ffb110be116d7761a85a130cf958f5b21",
+    "aureus-base.jpg": "ed94ea5fde798e061c832d7623243b006816b9ca6118ffd42d6f043b6e1f0901",
+    "npm-test.txt": "bdd86fde5881232826f0689db788e4ae600d507ffdf9355b1d205502f828a245",
+    "atlas-left.jpg": "cf1a67f5236dad290b59174133d16c27d76dcc276f51aadafbd4c6df7e9301e9",
+    "atlas-right.jpg": "101e8a0f90f973044f7354bae37a0a384f2d8380fd28ac5754024c45ed78503e",
+    "receipt.json": "8d7eb12a0466578c7d5d801d569e2669405a1adc7a0b8626c6af8484efb52f28",
+    "work-regression/aureus-bright-maintenance-check.jpg": "bbff007aecbf6948359f04e96731cafc898d61d9d7ac2beb7c1fe81fa6a43123",
+    "work-regression/aureus-conservatory-maintenance-check.jpg": "af6bbeebe8f21f2baaa70f1623c44115e4067acf60dea73c7f3d39a92db23551",
+    "work-regression/pixel-bright-maintenance-check.jpg": "a99ceb373631bf90afc08da16741c524ff2839bd7dd79ccee78dd81b676ef403",
+    "work-regression/aureus-local-read.jpg": "1b7d92535db80f7394332607b75b388856497a291ace580a05fe1db569185e53",
+    "work-regression/atlas-observatory-maintenance-check.jpg": "cb3463cf1f67b0c5597fecd82c3c6f68a4b70d97c0a5e338b96e839109e73668",
+    "work-regression/aureus-local-pickup.jpg": "88de90e493a8bc7dbef418cda963bd2492cedc200dc2c84b3fb704f4d9ed819e",
+    "work-regression/aureus-review-pickup.jpg": "956be0a85a4202ca697b33650a830168b43978a7b7c5f6ebe165a5e4b634744e",
+    "work-regression/nexus-local-read.jpg": "d9c19a2105cf570210c0e445178185e0d43ad95fa781aed1f59becb9edda4dee",
+    "work-regression/nexus-local-pickup.jpg": "6f21506a6a07c167caf65071b8f5a62d16b7210541c30ff9a5fb7e087a059166",
+    "work-regression/atlas-split-laid.jpg": "2e505c77ee6dd1f921d44ec1ba75242816df10397b11b6e8a70208761ae2df71",
+    "work-regression/pixel-dispatch-laid.jpg": "989e87863f98a0397824ef293b8f424cb7cd212a330b429979ffbd3227998054",
+    "work-regression/atlas-split-read.jpg": "e7dbc57bf6229a05a3780bacba3f8f2034b7b428f430e467c1072f02c79a6b81",
+    "work-regression/pixel-dispatch-read.jpg": "4e8738034e731b2c83f7255c18e8241e3f9deae0f85719363866f6702546a6ef",
+    "work-regression/pixel-dispatch-pickup.jpg": "16d371c9e12c30c85e5a978fb34006b8bd15b0ba520508a38ad7b6844e61fe5a",
+    "work-regression/nexus-local-laid.jpg": "85a6c69a4bd046916d7ca2398a5e839ec0c1d6f8666dab548eb0441efb6dd15c",
+    "work-regression/aureus-review-laid.jpg": "4d59c78d1e61c7c4ebd0fed58bde23f4fd0b16ef2f4f0d8a4a8d428e030a4557",
+    "work-regression/aureus-local-laid.jpg": "46fdbae84453e30b7cd4b16a63431f0c24e5d696663340da58e26da2e7d2b63d",
+    "work-regression/nexus-study-maintenance-check.jpg": "9f42c83d50c9b733bec186f462846f16028264e91703362cac94632e2ff0b9a3",
+    "work-regression/atlas-split-pickup.jpg": "98109822d99cada1c1e917b7ff4df9e6a381734c26fcfa39200856d3aab764b9",
+    "work-regression/receipt.json": "f7ba6a2ab377b632d5851ceedbf5870994e7f6b0831f8c11f496c191c6f2b879"
+  }
+}
