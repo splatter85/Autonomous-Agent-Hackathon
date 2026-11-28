@@ -1,3 +1,4 @@
+import {travelTime} from './mechanical-polish.mjs';
 import {takeVariation,fatiguePolicy,synthesizeAmbience} from './polish.mjs';
 // Original Workshop Foley. Every sample is computed locally from these score recipes.
 // Durations are seconds. Gains are linear. No sampled recordings or network assets.
@@ -5,6 +6,7 @@ export const SOUND_GAINS = Object.freeze({master:.72, machinery:.82, foley:.8, r
 const definitions = {
   intake: ['machinery', 1.63, .50], outlet: ['machinery', 1.80, .48], impact: ['machinery', .19, .46],
   'counter-click':['machinery',.075,.25],
+  'valve-hiss':['machinery',.53,.33], 'latch-click':['machinery',.13,.36], 'stamp-thunk':['foley',.23,.58],
   scanner: ['machinery', .19, .29], printer: ['machinery', .63, .50],
   paper: ['foley', .17, .48], roll: ['foley', .80, .50], nib: ['foley', .095, .39], pen: ['foley', .09, .38],
   servo: ['robot', .30, .34], thought: ['robot', .65, .51], hum: ['robot', .79, .44],
@@ -114,6 +116,20 @@ export function synthesizeCue(name, {variant = 0, character = 'pixel', sampleRat
       case 'pen':
         y = exp(-t*81)*(.78*sin(tau*1380*t*tune)+.48*hiss) + .30*exp(-t*40)*sin(tau*322*t*tune);
         break;
+      case 'valve-hiss': {
+        const gate=Math.sin(Math.PI*u)**.85;
+        y=gate*(.74*hiss+.42*mid+.10*sin(tau*(390*t-90*t*t)*tune))+.12*exp(-t*43)*low;
+        break;
+      }
+      case 'latch-click':
+        y=.68*exp(-t*71)*sin(tau*710*t*tune)+.34*exp(-t*43)*mid+.14*exp(-t*35)*sin(tau*205*t);
+        break;
+      case 'stamp-thunk': {
+        const rebound=Math.max(0,t-.042);
+        y=.76*exp(-t*28)*sin(tau*tune*(98*t-14*t*t))+.35*exp(-t*51)*mid+
+          (t>.042?.15*exp(-rebound*48)*sin(tau*280*rebound*tune):0);
+        break;
+      }
       case 'counter-click':
         y=.53*exp(-t*95)*sin(tau*740*t*tune)+.42*exp(-t*110)*mid;
         break;
@@ -337,7 +353,7 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
     }
   }
   function reset(nextEpoch) { cancel(); epoch = nextEpoch; seen.clear(); last.clear(); paused = false; notify(); }
-  function cue(name, {id, epoch: token, position, x = position?.x ?? 768, endX = x, travelRoute,
+  function cue(name, {id, epoch: token, position, x = position?.x ?? 768, endX = x, travelRoute, easedTravel=false,
     robotId, character = robotId ?? 'pixel', at, intensity=1, decorative=false, reduced=false, visualMs=clock()} = {}) {
     if (!Object.hasOwn(definitions,name) || token !== epoch || typeof id !== 'string' || !id.length) return false;
     const key = name+'|'+id;
@@ -382,9 +398,21 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
       if(source.detune&&variation.cents)source.detune.value=variation.cents;
       pan.pan.setValueAtTime(row.pan,start);
       if (routeStops) {
-        const durationPerUnit = buffer.duration / routeStops.at(-1).distance;
-        for (const {distance,pan:waypoint} of routeStops.slice(1)) {
-          pan.pan.linearRampToValueAtTime(waypoint,start + distance * durationPerUnit);
+        const total=routeStops.at(-1).distance;
+        if(easedTravel){
+          // Sample the same distance profile as the painted carrier, including vertices.
+          const fractions=new Set(routeStops.map(point=>point.distance/total));
+          for(let i=1;i<32;i++)fractions.add(i/32);
+          let index=1;
+          for(const fraction of [...fractions].sort((a,b)=>a-b)){
+            if(!fraction)continue;
+            while(index<routeStops.length-1&&fraction*total>routeStops[index].distance)index++;
+            const a=routeStops[index-1],b=routeStops[index];
+            const u=Math.min(1,Math.max(0,(fraction*total-a.distance)/(b.distance-a.distance)));
+            pan.pan.linearRampToValueAtTime(a.pan+(b.pan-a.pan)*u,start+buffer.duration*travelTime(fraction));
+          }
+        }else for (const {distance,pan:waypoint} of routeStops.slice(1)) {
+          pan.pan.linearRampToValueAtTime(waypoint,start + distance/total*buffer.duration);
         }
       } else {
         pan.pan.linearRampToValueAtTime(row.endPan,start+buffer.duration);

@@ -1,0 +1,13 @@
+{
+  "cases": 16,
+  "stampContacts": 20,
+  "captures": 22,
+  "maxPadContactSceneUnits": 1.577,
+  "newCueDispositions": {
+    "valve-hiss:played": 24,
+    "stamp-thunk:played": 20,
+    "latch-click:played": 8
+  },
+  "reducedMotion": "passed dispatch",
+  "interruption": "passed Stop while stamp held and Reset"
+}

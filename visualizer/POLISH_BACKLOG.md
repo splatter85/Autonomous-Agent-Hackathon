@@ -58,3 +58,7 @@ Owner direction, 2026-11-28: preserve all forty proposals; implement the thirtee
 ## Status
 
 Backlog recorded; implementation and acceptance tracked separately. Do not infer that a proposal is shipped from its inclusion here.
+
+### Mechanical polish continuation (2026-11-28)
+
+Owner authorized P02, P05, P06 and P08 after the Small pass. Implemented together on the isolated polish branch; [closeout and qualification](prototype/work-notes/polish-mechanical-closeout.md). Remaining Medium/Large proposals are not authorized by this change. P35 remains an unconnected sandbox-control boundary.

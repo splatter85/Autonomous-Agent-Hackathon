@@ -1,3 +1,4 @@
+import {drawStamp,drawGenericForm,createImpression,STAMP_REST} from './mechanical-polish.mjs';
 /** The recovered, chair-free room is the fixed camera for every scene layer. */
 import {installSceneFinishing} from './scene-finishing.js';
 const SVG = 'http://www.w3.org/2000/svg';
@@ -97,11 +98,12 @@ function sign(parent, x, y, name) {
   return g;
 }
 
-function paperFace(parent, parchment) {
+function paperFace(parent, parchment, generic=false) {
   node(parent,'path',{d:'M-56 -31 L50 -31 L65 27 Q65 30 62 30 L-67 30Z',fill:'#543c29',opacity:.21,transform:'translate(1 2)'});
   node(parent,'path',{d:'M-56 -31 L50 -31 L65 27 L-66 29Z',fill:parchment,stroke:'#bca885','stroke-width':1.3});
-  node(parent,'path',{d:'M-47 -21 H-21 M-49 -9 H30 M-51 -3 H45 M-52 3 H38 M-54 10 H16',fill:'none',stroke:'#7b7971','stroke-width':1.7,opacity:.68});
-  node(parent,'path',{d:'M-47 -17 H13',stroke:'#aa8d69','stroke-width':1.2});
+  if(generic)drawGenericForm(parent);
+  else node(parent,'path',{d:'M-47 -21 H-21 M-49 -9 H30 M-51 -3 H45 M-52 3 H38 M-54 10 H16',fill:'none',stroke:'#7b7971','stroke-width':1.7,opacity:.68});
+  node(parent,'path',{d:generic?'M-47 -17 H-17':'M-47 -17 H13',stroke:'#aa8d69','stroke-width':1.2});
   node(parent,'circle',{cx:38,cy:-19,r:5.3,fill:'none',stroke:'#558b79','stroke-width':1.7});
   node(parent,'circle',{cx:38,cy:-19,r:2.4,fill:'#558b79',opacity:.6});
 }
@@ -126,7 +128,11 @@ function capsuleFace(parent, metal, glass) {
   const closedCap=node(parent,'g',{'data-capsule-lid':true});
   capFace(closedCap,metal);
   closedCap.setAttribute('transform','translate(30 0)');
-  return {contents,rim,closedCap};
+  const catchTab=node(closedCap,'g',{'data-capsule-catch':'locked'});
+  node(catchTab,'rect',{x:-5,y:-4,width:7,height:8,rx:1.5,fill:'#805d38',stroke:'#f6d7a3','stroke-width':.8});
+  node(catchTab,'path',{d:'M-3 0 H0',stroke:'#9be8c4','stroke-width':1.3,'stroke-linecap':'round'});
+  const glint=node(parent,'path',{d:'M-17 -8 L-9 -8 M-17 -6 L-13 -6',stroke:'#fffbe9','stroke-width':1.7,'stroke-linecap':'round',opacity:.25});
+  return {contents,rim,closedCap,catchTab,glint};
 }
 function capFace(parent,metal){
   node(parent,'path',{d:'M-4 -12 Q8 -13 9 0 Q8 13 -4 12Z',fill:metal,stroke:'#60432b','stroke-width':1.4});
@@ -185,12 +191,13 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   intakePaperLayer.setAttribute('clip-path',url('intake-tray'));
   const propsLayer=layer('props');
   const reviewStack=node(deskPropsLayer,'g',{'data-prop':'review-stack',transform:'translate(1033 655)'});
-  const sheets=[];
+  const sheets=[],reviewImpressions=[];
   for (let i=0; i<8; i++) {
     const jitter=[0,1,-1,2,-1,0,1,-1][i];
     const sheet=node(reviewStack,'g',{transform:'translate('+jitter+' '+(-i*2.7)+')'});
     paperFace(sheet,url('paper'));
     node(sheet,'path',{d:'M34 -25 h9 v10 h-9Z',fill:'#ae604b'});
+    reviewImpressions.push(createImpression(sheet));
     sheets.push(sheet);
   }
   const paper=node(deskPropsLayer,'g',{'data-prop':'active-paper',display:'none'});
@@ -200,7 +207,8 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
     ['0%','#bdaa85'],['22%','#f3e6c7'],['40%','#fff6dd'],['68%','#eadbb9'],['100%','#a68e65']
   ],{x2:'0%',y2:'100%'});
   const flatPaper=node(paper,'g',{'data-paper-shape':'flat'});
-  paperFace(flatPaper,url('paper'));
+  paperFace(flatPaper,url('paper'),true);
+  const markPaper=createImpression(flatPaper);
   const rolledPaper=node(paper,'g',{'data-paper-shape':'rolled',display:'none'});
   node(rolledPaper,'rect',{x:-31,y:-5,width:62,height:10,rx:4,fill:url('paper-curl'),stroke:'#ac9570','stroke-width':1});
   node(rolledPaper,'ellipse',{cx:30,cy:0,rx:3,ry:5,fill:'#cdbb96',stroke:'#917c5a','stroke-width':1});
@@ -259,6 +267,8 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   const ink=node(flatPaper,'path',{d:'',stroke:'#365c61','stroke-width':1.5,fill:'none'});
   const pen=node(deskPropsLayer,'g',{'data-prop':'pen'});
   penFace(pen,url('brass'));
+  const stamp=node(deskPropsLayer,'g',{'data-prop':'rubber-stamp',display:'none'});
+  drawStamp(stamp);
   const capsule=node(deskPropsLayer,'g',{'data-prop':'capsule',display:'none'});
   // The left hand can work the open rim while the right hand supports the
   // far end. Give the detached cap exactly the same native orientation.
@@ -270,6 +280,7 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   capFace(node(cap,'g',{transform:'scale(-1 1)'}),url('brass'));
   const note=node(deskPropsLayer,'g',{'data-prop':'review-note',display:'none'});
   paperFace(note,url('paper'));
+  const markNote=createImpression(note);
   node(note,'path',{d:'M34 -25 h9 v10 h-9Z',fill:'#ae604b'});
   const queued=node(deskPropsLayer,'g',{'data-prop':'queued-paper',display:'none'});
   paperFace(queued,url('paper'));
@@ -279,8 +290,12 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
     paperFace(sheet,url('paper'));return sheet;
   });
   const incoming=node(propsLayer,'g',{'data-prop':'incoming-capsule',display:'none'});
-  capsuleFace(incoming,url('brass'),url('glass'));
-  const props={paper,pen,capsule,cap,note,incoming,queued};
+  const incomingParts=capsuleFace(incoming,url('brass'),url('glass'));
+  const props={paper,pen,capsule,cap,note,incoming,queued,stamp};
+  const tubeFxLayer=node(propsLayer,'g',{'data-layer':'tube-pressure','clip-path':url('tube-shells')});
+  propsLayer.insertBefore(tubeFxLayer,incoming);
+  const fixtureFxLayer=node(propsLayer,'g',{'data-layer':'tube-valves'});
+  propsLayer.insertBefore(fixtureFxLayer,incoming);
   const finishing=installSceneFinishing({defs,deskPropsLayer,propsLayer,props,id});
   const rims=layer('near-tray-lips');
   // Original glazing at partial opacity makes the carrier pass inside the glass.
@@ -314,7 +329,7 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
     node(g,'text',{x:12,y:-7,'font-size':14,fill:'#fff','paint-order':'stroke',stroke:'#122422','stroke-width':3},name);
   }
   const methods={
-    chairLayer, bodyLayer, armLayer, propsLayer, deskPropsLayer,officeLayer,intakePaperLayer,storageLayer,
+    chairLayer, bodyLayer, armLayer, propsLayer, deskPropsLayer,officeLayer,intakePaperLayer,storageLayer,tubeFxLayer,fixtureFxLayer,
     setPhysicalPresentation: finishing.update,
     setCastContact: finishing.setCastContact,
     getProp: name=>props[name],
@@ -330,7 +345,16 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
       if(strokeId&&last&&last.row===row)ink.setAttribute('data-stroke-id',strokeId);
       else ink.removeAttribute('data-stroke-id');
     },
-    setCapsuleOpen(open){capsuleParts.closedCap.setAttribute('display',open?'none':'inline');},
+    setCapsuleOpen(open){capsuleParts.closedCap.setAttribute('display',open?'none':'inline');capsuleParts.catchTab.setAttribute('data-capsule-catch',open?'open':'locked');},
+    setCapsuleGlint(kind,progress){
+      const glint=(kind==='intake'?incomingParts:capsuleParts).glint;
+      const moving=Number.isFinite(progress)&&progress>0&&progress<1;
+      glint.setAttribute('transform','translate('+(moving?23*Math.sin(Math.PI*progress):0)+' 0)');
+      glint.setAttribute('opacity',moving?String(.28+.5*Math.sin(Math.PI*progress)**2):'.25');
+    },
+    setReviewStampFlags(flags=[]){reviewImpressions.forEach((set,i)=>set(flags[i]?'review':null));},
+    setDocumentStamp(name,type,position){if(name==='paper')markPaper(type,position);else if(name==='note')markNote(type,position);},
+    setStamp:pose=>positionProp(stamp,pose),
     setCapsuleLoaded(progress) {
       const fraction=Math.max(0,Math.min(1,Number(progress)||0));
       loadWindow.setAttribute('x',24-48*fraction);
@@ -373,5 +397,6 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   methods.setState();
   methods.setGuides(false);
   methods.setPen({visible:true,...SCENE_ANCHORS.restingPen});
+  methods.setStamp({visible:true,...STAMP_REST});
   return methods;
 }
