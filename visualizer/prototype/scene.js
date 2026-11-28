@@ -197,6 +197,19 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   node(rolledPaper,'path',{d:'M30 -3.5 C32.4 -3.7 32.4 3.8 30.2 3.8 C28.3 3.8 28.2 -2.1 29.9 -2.1 C31.2 -2.1 31.4 1.5 30.2 1.5',
     fill:'none',stroke:'#fff0cf','stroke-width':.9,'stroke-linecap':'round'});
 
+  // Return the left end of the winding edge in page-local coordinates.
+  function getPaperRollContact(roll=0) {
+    const n=Math.max(0,Math.min(1,Number(roll)||0));
+    if(n===1)return {x:-25,y:0};
+    const width=1-(1-62/132)*n*n*(3-2*n);
+    return {x:(-56-10*n)*width+6,y:-32+32*n+4.5*Math.sin(Math.PI*n)};
+  }
+  function setPaperBend(amount=0) {
+    const n=Math.max(0,Math.min(1,Number(amount)||0));
+    // Hinge the far side away from the gripping edge, keeping the pinch fixed.
+    const x=-58,y=-18;
+    flatPaper.setAttribute('transform',n?('translate('+x+' '+y+') skewY('+(-8*n)+') scale('+(1-.08*n)+' 1) translate('+(-x)+' '+(-y)+')'):'translate(0 0)');
+  }
   function setPaperShape(roll=0) {
     const n=Number.isFinite(roll) ? Math.max(0,Math.min(1,roll)) : 0;
     flatPaper.setAttribute('display',n===1?'none':'inline');
@@ -292,7 +305,7 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
     setPhysicalPresentation: finishing.update,
     getProp: name=>props[name],
     placeProp(name,parent=deskPropsLayer){const prop=props[name];if(prop&&prop.parentNode!==parent)parent.append(prop);},
-    setPaperShape,
+    setPaperShape,getPaperRollContact,setPaperBend,
     setInk(){inkPoints=[];ink.setAttribute('d','');ink.removeAttribute('data-stroke-id');},
     addInkPoint(x,y,row=0,strokeId){
       if(!Number.isFinite(x)||!Number.isFinite(y))return;
