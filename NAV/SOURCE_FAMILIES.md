@@ -13,38 +13,38 @@ a claim that every file in a directory shares one owner.
 ### `SRC-prompt-sequence` Prompt sequence
 - Kind: source-family
 - Aliases: build order; approved prompts; Hermes recipe
-- Summary: Start with build order v14 and follow Prompts 1, 2, 3, 3B, 4 and 5 one at a time. Each stage takes the prior stage's handoff. V14 resolves older sequence references found inside individual prompts.
-- Evidence: setup/BUILD_ORDER_MINIMAL_V14.md; README.md
+- Summary: Start with build order v15 and send Prompts 1, 2, 3, 3B, 4 and 5 one at a time to the same Builder. The Builder creates and equips the persistent Worker, arranges tests and repairs, and packages the exercised setup. The Worker does the receiving jobs and verifies its own results.
+- Evidence: setup/BUILD_ORDER_MINIMAL_V15.md; setup/PROMPT_01_SETUP_ETHOS_V0_25.md; setup/PROMPT_02_BUILD_OPERATOR_V0_14.md; setup/PROMPT_03_BUILD_SKILLS_V0_10.md; setup/PROMPT_03B_RESILIENCE_SKILLS_V0_4.md; setup/PROMPT_04_TEST_AND_REPAIR_V0_11.md; setup/PROMPT_05_PACKAGE_FOR_JUDGES_V0_4.md; README.md
 - Related: SRC-ethos-rule-books
 - Review: candidate
-- Revision: 6d461072c49b8d792277a8e39ce1acd3b5a3e72f03a472dc9c32568a66216176
+- Revision: 7f230ec9c4c0eb44606ec7bb5de60f66836fa99b17fb112927da144a47769624
 
 ### `SRC-shared-inbox` Shared inbox and work orders
 - Kind: source-family
 - Aliases: Mailpit; desk-drop; outside work; work intake; originals; review pile
-- Summary: The architecture puts Mailpit and desk-drop submissions into one oldest-first Inbox. Prompt 1 and the Intake rules specify preserving the originals and writing one work order per item. The Worker starts from the complete order. The pinned prompt packet specifies the email baseline, and the architecture routes the expanded two-input scope.
-- Evidence: docs/ARCHITECTURE.md; setup/PROMPT_01_SETUP_ETHOS_V0_24.md; setup/contracts/INTAKE_RULES_V1.md; setup/PROMPT_03B_RESILIENCE_SKILLS_V0_3.md
+- Summary: V15 sends Mailpit messages and synthetic desk drops to one oldest-first inbox. Intake writes a separate order per submission, and the Worker matches approved orders by purchase order and shipment. Desk-only results go to the output folder, while email replies use the original thread.
+- Evidence: docs/ARCHITECTURE.md; setup/BUILD_ORDER_MINIMAL_V15.md; setup/PROMPT_01_SETUP_ETHOS_V0_25.md; setup/PROMPT_03B_RESILIENCE_SKILLS_V0_4.md; setup/contracts/INTAKE_RULES_V1.md
 - Related: SRC-ethos-rule-books; SRC-bench-evidence
 - Review: candidate
-- Revision: 6d461072c49b8d792277a8e39ce1acd3b5a3e72f03a472dc9c32568a66216176
+- Revision: 7f230ec9c4c0eb44606ec7bb5de60f66836fa99b17fb112927da144a47769624
 
 ### `SRC-ethos-rule-books` ETHOS rule books
 - Kind: source-family
 - Aliases: ETHOS roles; Worker; Director; Continuity; Intake; owner list; STOP rules
-- Summary: Build order v14 identifies the versioned Worker, Director, Continuity, Intake and STOP rule books and the owner's list. Use these files for role ownership, outside-request scope and the owner STOP boundary.
-- Evidence: setup/BUILD_ORDER_MINIMAL_V14.md; setup/contracts/WORKER_RULES_V4.md; setup/contracts/DIRECTOR_RULES_V3.md; setup/contracts/CONTINUITY_RULES_V4.md; setup/contracts/INTAKE_RULES_V1.md; setup/contracts/STOP_RULES_V2.md; setup/contracts/OWNER_LIST_V1.md
+- Summary: Build order v15 and Prompt 1 identify the persistent Worker, Director, Continuity and Intake contracts, the Worker end-of-turn rules and the owner's list. The separate Builder enrolls the roles and preserves their authority and STOP boundaries.
+- Evidence: setup/BUILD_ORDER_MINIMAL_V15.md; setup/PROMPT_01_SETUP_ETHOS_V0_25.md; setup/contracts/WORKER_RULES_V4.md; setup/contracts/DIRECTOR_RULES_V3.md; setup/contracts/CONTINUITY_RULES_V4.md; setup/contracts/INTAKE_RULES_V1.md; setup/contracts/STOP_RULES_V2.md; setup/contracts/OWNER_LIST_V1.md
 - Related: none
 - Review: candidate
-- Revision: 6d461072c49b8d792277a8e39ce1acd3b5a3e72f03a472dc9c32568a66216176
+- Revision: 7f230ec9c4c0eb44606ec7bb5de60f66836fa99b17fb112927da144a47769624
 
 ### `SRC-bench-evidence` Bench evidence and judge traces
 - Kind: source-family
 - Aliases: benchmark evidence; evaluator; run trace; destination verification; judge package
-- Summary: Prompts 4 and 5 specify independent destination checks, assistance and timing, model usage, and sanitized run traces. The architecture identifies the pending exact-duplicate and cross-route revision cases. Use these documents to plan and locate checks. Run receipts will need separate source-backed routes when available.
-- Evidence: setup/PROMPT_04_TEST_AND_REPAIR_V0_10.md; setup/PROMPT_05_PACKAGE_FOR_JUDGES_V0_3.md; docs/ARCHITECTURE.md
+- Summary: Prompts 4 and 5 specify independent checks of reports, sandbox replies, review evidence, duplicate and revision cases, and the packaged trace and official Trap Pack results. Capture observed receipts before claiming working runtime behavior.
+- Evidence: setup/PROMPT_04_TEST_AND_REPAIR_V0_11.md; setup/PROMPT_05_PACKAGE_FOR_JUDGES_V0_4.md; docs/ARCHITECTURE.md
 - Related: none
 - Review: candidate
-- Revision: 6d461072c49b8d792277a8e39ce1acd3b5a3e72f03a472dc9c32568a66216176
+- Revision: 7f230ec9c4c0eb44606ec7bb5de60f66836fa99b17fb112927da144a47769624
 
 ### `SRC-visualizer-campaign` Visualizer campaign and verification
 - Kind: source-family
