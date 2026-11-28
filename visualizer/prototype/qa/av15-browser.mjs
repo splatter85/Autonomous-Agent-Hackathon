@@ -1,33 +1,54 @@
 // Run from the component with Node 22+ and an installed Chrome. No packages.
-// node qa/av15-browser.mjs --out /path/to/new/evidence [--jobs 3] [--only matrix|record|edges|repairs|heads]
+// node qa/av15-browser.mjs --out /path/to/new/evidence [--jobs 3] [--only matrix|record|edges|repairs|heads|contact]
 // Optional CHROME_PATH, or --chrome <path>. All network requests stay on loopback.
 import {createServer} from 'node:http';
-import {spawn} from 'node:child_process';
-import {mkdtemp,mkdir,readFile,writeFile,rm,stat,access} from 'node:fs/promises';
+import {execFileSync,spawn} from 'node:child_process';
+import {mkdtemp,mkdir,readFile,writeFile,rm,stat,access,realpath} from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import {fileURLToPath} from 'node:url';
-import {createHash} from 'node:crypto';
+import {createHash,randomUUID} from 'node:crypto';
 import {setTimeout as sleep} from 'node:timers/promises';
+import {auditReceipts,currentTimingVersion} from './av15-coverage.js';
 const here=path.dirname(fileURLToPath(import.meta.url)),root=path.resolve(here,'../..');
 const arg=k=>process.argv.includes(k)?process.argv[process.argv.indexOf(k)+1]:undefined;
-const runId=new Date().toISOString().replace(/[:.]/g,'-');
-const out=path.resolve(arg('--out')||path.join(here,'../evidence/qualification-'+runId));
+const id=randomUUID(), timestamp=new Date().toISOString().replace(/[:.]/g,'-');
+const outputOption=arg('--out');
+if(process.argv.includes('--out')&&(!outputOption||outputOption.startsWith('--')))throw Error('Supply an output directory after --out');
+const outputPath=path.resolve(outputOption||path.join(here,'../evidence/qualification-'+timestamp+'-'+id.slice(0,8)));
+const gitRoot=path.dirname(root);
+const git=(args,options={})=>execFileSync('git',args,{cwd:gitRoot,maxBuffer:32*1024*1024,...options});
+const dirty=git(['status','--porcelain','--untracked-files=no','--','visualizer'],{encoding:'utf8'});
+if(dirty.trim())throw Error('Commit the visualizer candidate before browser qualification');
+const sourceCommit=git(['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+const sourceTree=git(['rev-parse',sourceCommit+':visualizer'],{encoding:'utf8'}).trim();
+const run={schemaVersion:1,timingVersion:currentTimingVersion,id,sourceCommit,sourceTree,browser:null};
+const caseHashes=new Map(), files=new Map();
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const jobs=Math.max(1,Math.min(8,Number(arg('--jobs'))||3)),only=arg('--only');
-if(process.argv.includes('--only')&&!['matrix','record','edges','repairs','heads'].includes(only))throw Error('Unknown qualification phase: '+only);
+if(process.argv.includes('--only')&&!['matrix','record','edges','repairs','heads','contact'].includes(only))throw Error('Unknown qualification phase: '+only);
 const chromeCandidates=[arg('--chrome'),process.env.CHROME_PATH,
   ...['PROGRAMFILES','PROGRAMFILES(X86)','LOCALAPPDATA'].map(v=>process.env[v]&&path.join(process.env[v],'Google/Chrome/Application/chrome.exe')),
   '/usr/lib/chromium/chromium','/usr/bin/google-chrome','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'];
 const chrome=await (async()=>{for(const file of chromeCandidates.filter(Boolean))try{await access(file);return file;}catch{}throw Error('Set CHROME_PATH to an installed Chrome executable');})();
+const realEvidence=await realpath(path.join(here,'../evidence'));
+const archives=['av15','c13-review-repairs-initial'].map(name=>path.join(realEvidence,name));
+const out=path.join(await realpath(path.dirname(outputPath)),path.basename(outputPath));
+if(archives.some(archive=>{
+  const relative=path.relative(archive,out);
+  return relative===''||(!relative.startsWith('..'+path.sep)&&relative!=='..'&&!path.isAbsolute(relative));
+}))throw Error('Historical qualification evidence is read-only');
+await mkdir(out);
 const profile=await mkdtemp(path.join(os.tmpdir(),'av15-chrome-'));
-await mkdir(out,{recursive:true});
-const mime={'.html':'text/html','.js':'text/javascript','.json':'application/json','.css':'text/css','.png':'image/png','.jpeg':'image/jpeg','.jpg':'image/jpeg','.wav':'audio/wav'};
+const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.css':'text/css','.png':'image/png','.jpeg':'image/jpeg','.jpg':'image/jpeg','.wav':'audio/wav'};
 const server=createServer(async(req,res)=>{
   try{
     const route=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
     const file=path.resolve(root,'.'+(route.endsWith('/')?route+'index.html':route));
     if(!file.startsWith(root+path.sep))throw Error();
-    const bytes=await readFile(file);
+    const gitPath='visualizer/'+path.relative(root,file).split(path.sep).join('/');
+    if(!files.has(gitPath))files.set(gitPath,git(['show',sourceCommit+':'+gitPath],{stdio:['ignore','pipe','ignore']}));
+    const bytes=files.get(gitPath);
     res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream'});res.end(bytes);
   }catch{res.writeHead(404);res.end();}
 });
@@ -37,7 +58,13 @@ const proc=spawn(chrome,['--headless=new','--no-first-run','--no-default-browser
   '--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows',
   '--remote-debugging-port=0','--user-data-dir='+profile,'--window-size=1080,800',...(process.getuid?.()===0?['--no-sandbox']:[]),'about:blank'],{stdio:'ignore'});
 let http,version,browserCDP;
-async function resultFile(name,data){await writeFile(path.join(out,name),JSON.stringify(data,null,2)+'\n');}
+async function resultFile(name,data){
+  const bytes=JSON.stringify(data,null,2)+'\n';
+  const isCase=name.startsWith('cases/');
+  // Edge phases checkpoint their own evolving receipt in this new output directory.
+  await writeFile(path.join(out,name),bytes,(isCase||name==='run-manifest.json')?{flag:'wx'}:undefined);
+  if(isCase)caseHashes.set(name.slice('cases/'.length),hash(bytes));
+}
 class Tab {
   constructor(socket){this.ws=socket;this.seq=0;this.pending=new Map();this.listeners=new Map();this.errors=[];
     socket.onmessage=e=>{
@@ -102,7 +129,7 @@ for(const robot of ['pixel','nexus','atlas','aureus'])for(const room of ['bright
   for(const outcome of ['dispatch','local','review','split'])for(const reduced of [false,true])combinations.push({robot,room,outcome,reduced});
 function key(c){return [c.robot,c.room,c.outcome,c.reduced?'reduced':'normal'].join('-');}
 async function matrix(){
-  const pending=[...combinations],rows=[];
+  const pending=[...combinations],rows=[],receipts=[];
   await mkdir(path.join(out,'cases'),{recursive:true});
   async function worker(){
     const t=await openTab();
@@ -111,18 +138,32 @@ async function matrix(){
         const cfg=pending.shift();let row;
         try{row=await t.js(`avQA.runCase(${JSON.stringify(cfg)})`);row.failures.push(...t.errors.splice(0));}
         catch(e){row={...cfg,failures:[e.message]};}
-        await resultFile('cases/'+key(cfg)+'.json',row);
-        rows.push({case:key(cfg),durationMs:row.durationMs,contactError:row.maxGripErrorPx,frames:row.frames,cues:row.cues?.length,failures:row.failures});
+        row.run=run;
+        const name=key(cfg)+'.json';
+        await resultFile('cases/'+name,row);
+        receipts.push({name,receipt:row});
+        rows.push({case:key(cfg),durationMs:row.durationMs,contactError:row.maxRenderedGripErrorPx,frames:row.frames,cues:row.cues?.length,failures:row.failures});
         if(rows.length%8===0)console.log('Matrix',rows.length+'/64',rows.filter(r=>r.failures.length).length,'with findings');
       }
     }finally{await t.close();}
   }
   await Promise.all(Array.from({length:jobs},worker));
-  const summary={browser:version,utc:new Date().toISOString(),expected:64,unique:new Set(rows.map(r=>r.case)).size,
+  const qualification=auditReceipts(receipts,{run});
+  const summary={run,utc:new Date().toISOString(),expected:64,unique:new Set(rows.map(r=>r.case)).size,
     normal:rows.filter(r=>r.case.endsWith('-normal')).length,reduced:rows.filter(r=>r.case.endsWith('-reduced')).length,
-    failures:rows.filter(r=>r.failures.length),rows:rows.sort((a,b)=>a.case.localeCompare(b.case))};
+    failures:qualification.failures,synchronization:qualification.synchronization,rows:rows.sort((a,b)=>a.case.localeCompare(b.case))};
   await resultFile('matrix.json',summary);
   return summary.failures.length||summary.unique!==64;
+}
+async function contactControl(){
+  const tab=await openTab({sound:false});
+  try{
+    const outcome=await tab.js('avQA.probeContactControl()');
+    outcome.failures.push(...tab.errors);
+    await resultFile('rendered-grip-control.json',{run,...outcome});
+    console.log('Rendered grip negative control',outcome.clean,outcome.shifted,outcome.restored);
+    return outcome.failures.length;
+  }finally{await tab.close();}
 }
 async function record(){
   const t=await openTab();let writing=false,inflight,active=false,skipped=0,stills=0;
@@ -158,9 +199,10 @@ async function record(){
     await t.shot('aureus-bright-seated.jpg');
     await t.js("document.querySelector('[data-preset=relaxed]').click()");
     await t.shot('aureus-bright-reclined.jpg');
+    row.run=run;
     const failures=[...row.failures,...t.errors];
     if(media.frames<30||media.audio.activeSamples<100||media.audio.peak>=1)failures.push('Recording frame/signal check failed');
-    await resultFile('recording.json',{browser:version,utc:new Date().toISOString(),method:'Chrome compositor JPEG frames on a canvas track; post-master Web Audio stereo track; encoded together in Chrome. Decoded signal measured. No physical speaker or human audition.',sha256:createHash('sha256').update(bytes).digest('hex'),...media,stills,skippedCompositorFrames:skipped,run:row,failures});
+    await resultFile('recording.json',{run,utc:new Date().toISOString(),method:'Chrome compositor JPEG frames on a canvas track; post-master Web Audio stereo track; encoded together in Chrome. Decoded signal measured. No physical speaker or human audition.',sha256:createHash('sha256').update(bytes).digest('hex'),...media,stills,skippedCompositorFrames:skipped,run:row,failures});
     console.log('Recording',media.bytes,'bytes;',media.frames,'video frames;',media.audio.peak,'decoded peak;',failures.length,'findings');
     return failures.length;
   }finally{await t.close();}
@@ -171,6 +213,7 @@ try{
   for(let i=0;i<160&&!port;i++){try{port=(await readFile(path.join(profile,'DevToolsActivePort'),'utf8')).split(/\r?\n/)[0];}catch{await sleep(100);}}
   if(!port)throw Error('Chrome did not provide DevToolsActivePort');
   http='http://127.0.0.1:'+port;version=(await(await fetch(http+'/json/version')).json()).Browser;
+  run.browser=version;
   const browserURL=(await(await fetch(http+'/json/version')).json()).webSocketDebuggerUrl;
   const browserWS=new WebSocket(browserURL);
   await new Promise((resolve,reject)=>{browserWS.onopen=resolve;browserWS.onerror=reject;});
@@ -181,6 +224,10 @@ try{
   if(!only||only==='repairs'){const {repairEdges}=await import('./c13-edges.mjs');failures+=await repairEdges({openTab,out,resultFile,version,sleep});}
   if(!only||only==='heads'){const {headEdges}=await import('./c13-head-edges.mjs');failures+=await headEdges({openTab,out,resultFile,version});}
   if(!only||only==='matrix')failures+=Number(await matrix());
+  if(!only||only==='contact')failures+=await contactControl();
+  await resultFile('run-manifest.json',{
+    run,phase:only??'all',failures,cases:Object.fromEntries([...caseHashes].sort(([a],[b])=>a.localeCompare(b)))
+  });
   if(failures)process.exitCode=1;
 }finally{
   browserCDP?.ws.close();

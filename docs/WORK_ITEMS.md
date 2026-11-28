@@ -1005,9 +1005,9 @@
           "what": "C15 research and two planned stages saved: AV18 truthful intake, expression and restrained office life; AV19 automatic background DJ with only volume at runtime, owner-selected groups and independent implementation without EUTONOS code/player reuse. No product implementation.",
           "why": "The owner requested research/planning and two stages, including the final volume-only automatic DJ correction."
         },
-        "last_work_request": "284e84fed0b7a136477aa02551a2053ccc9cf241c27699ce2e5acba30aa24d50",
+        "last_work_request": "f13e38916755045eef9f844a28298aac11d4f9edd467a4a7847d69911ab5af29",
         "progress": {
-          "basis": "Research and two-stage planning complete; implementation, C14 repairs, actual producer, listening and owner acceptance remain unmeasured. Stage count is not effort.",
+          "basis": "C16 recovered the C13 application onto C15. Repair, browser qualification, actual producer, auditory review and owner acceptance remain unmeasured.",
           "percent": null,
           "updated_on": "2026-11-27"
         },
@@ -1202,7 +1202,7 @@
         }
       },
       "id": "agent-visualizer",
-      "next_action": "Use the saved C14 repair and exact-candidate qualification sequence for the next bounded implementation assignment; qualify the AV16 producer, then select AV18/AV19 slices from C15. Keep final AV17 and human listening gates open.",
+      "next_action": "C16 authorized implementation is active. Repair and re-qualify the recovered C13 candidate, deliver bounded AV18/AV19 slices, and seek the Builder-owned actual producer. Keep AV11/AV15 listening, AV16 real trace and AV17 owner acceptance open until verified.",
       "status": "active",
       "summary": "Continue the existing visualizer from C7/C8, preserve artwork/provenance, integrate with the contest repository and EUTONOS, refine observed defects and qualify a read-only connection to actual ETHOS activity. The original receiving-desk campaign and role contracts remain owned by the contest Builder.",
       "title": "Agent Visualizer contest integration",
@@ -2495,7 +2495,7 @@
           "events": [],
           "profile": "eutonos.work-attribution.v1"
         },
-        "last_work_request": "3640c8fb35e16539a1995dc68f8bda22184f5ed8e071fcbc0b5981498cd22aa0",
+        "last_work_request": "bd07cd178a57e887114e53ab7a3b73265656e26b4a48b47d63de1335d49b304b",
         "progress": {
           "basis": "Architecture and missing producer contract are concrete; actual role enrollment, Worker authority, publisher and live end-to-end qualification are not established.",
           "percent": null,
@@ -2503,7 +2503,7 @@
         }
       },
       "id": "agent-visualizer-av11",
-      "next_action": "Use C14 builder-handoff-av16-c14.md after the Builder's normal enrollment/first-job handoff. Local inbox/objectives/monitor primitives and an isolated smoke now exist, but Worker transitions and an authoritative publisher remain unqualified. Supply source/run/worker/queue and occurrence identities, consistent cut/facet evidence, heartbeat/reset/retention, allowlisted read transport and actual two-route/revision/delivery traces. Repair C14 F01/F02 before maintained attachment; no Hermes control from the viewer.",
+      "next_action": "The Builder records four reserved native sessions and candidate Intake scope but no ordinary qualified role turn, Worker objective transition or authorized publisher. Use the saved AV16 handoff after the Builder's ordinary setup and first actual job. Provenance, consistent cuts, per-facet freshness, replay/retention and real two-route/destination receipts remain required.",
       "parent_id": "agent-visualizer",
       "status": "blocked",
       "summary": "Coordinate with the actual contest Builder. Receive an authorized sanitized publisher and stable source/run/worker/queue IDs with sequence/snapshot guarantees, then trace real input, work, review, completion and independent role events to screen. Never infer outcomes from session existence or demonstrations.",
@@ -2531,12 +2531,13 @@
           },
           "events": [],
           "profile": "eutonos.work-attribution.v1"
-        }
+        },
+        "last_work_request": "1986fefcc537537361c4c2880e2a4051c8b9be594c25b57ddc08150ecf07cea9"
       },
       "id": "agent-visualizer-av12",
-      "next_action": "Complete the stage acceptance described in the campaign.",
+      "next_action": "Qualify the exact combined C16 candidate with focused regressions, its browser matrix and independent evidence. Keep actual-source and Rick's acceptance gates open until their evidence is available.",
       "parent_id": "agent-visualizer",
-      "status": "planned",
+      "status": "active",
       "summary": "Fix findings from actual-agent end-to-end runs; re-test disconnect/reconnect, replay/gaps, mixed completion/review, cancellation and reduced motion. Obtain Rick's visual acceptance and resolve artwork eligibility before packaging the truthful submission handoff.",
       "title": "Repair, regression and owner acceptance",
       "type": "stage"
@@ -2562,12 +2563,13 @@
           },
           "events": [],
           "profile": "eutonos.work-attribution.v1"
-        }
+        },
+        "last_work_request": "3a3aae9a733c1e71ee78ec3c123def914a3cdf623ab2c64f1ba1970442a096d8"
       },
       "id": "agent-visualizer-living-workshop",
-      "next_action": "Use the C15 living-workshop plan for the future implementation. Qualify any feature included in the contest build under AV17 before submission.",
+      "next_action": "Implement the bounded C16 queue/result presentation and workshop behavior. Qualify supported cast and source combinations under AV17. Actual pressure and live input stay dependent on AV16.",
       "parent_id": "agent-visualizer",
-      "status": "planned",
+      "status": "active",
       "summary": "Owner-requested research/planning for truthful pending intake pile, expressive non-Aureus faces, restrained stoic Aureus, thumbs-up, rare original celebrations including fictional desk-pop counter, generic background robots, copier coffee and complete birthday setup/teardown under shared quiet budget. Implementation and AV17 acceptance remain pending; see visualizer/prototype/work-notes/living-workshop-plan-c15.md.",
       "title": "Living workshop: intake, expression and office life",
       "type": "stage"
@@ -2593,12 +2595,13 @@
           },
           "events": [],
           "profile": "eutonos.work-attribution.v1"
-        }
+        },
+        "last_work_request": "a1404a6d67420ad8ca4ead79cbea8732d92e80bc3aaadfdcb07631c22ec0b20a"
       },
       "id": "agent-visualizer-adaptive-music",
-      "next_action": "Use the independent implementation prompt and qualify queue-pressure evidence, musical transitions and any included contest-build behavior before AV17 acceptance.",
+      "next_action": "Implement and verify independent setup-selected groups, automatic operation and one runtime volume control. Qualify only the measured transition/lifecycle tier, and retain owner listening and actual-workload dependency.",
       "parent_id": "agent-visualizer",
-      "status": "planned",
+      "status": "active",
       "summary": "Independently implement automatic background DJ behavior inspired by EUTONOS Music, without copying/reusing its code/assets/player, owner-selected calm/ramp/high music at setup, ONLY volume slider at runtime; genuine queue pressure affects musical transitions and bounded robot hurry. Detailed prompt visualizer/prototype/work-notes/automatic-dj-implementation-prompt-c15.md; actual producer and qualification still pending.",
       "title": "Automatic soundtrack and workload pace",
       "type": "stage"

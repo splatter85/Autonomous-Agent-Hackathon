@@ -1,0 +1,18 @@
+AV15 browser Chrome/158.0.8127.37
+Recording 4449931 bytes; 883 video frames; 0.4709759056568146 decoded peak; 2 findings
+Edge PASS short work, simulation pause, appearance change, stop, reset and repeated sound toggles
+Edge PASS long working cycle, overlapping intake and independent role bursts
+Edge PASS sideways Atlas gaze and nib contact on the same incoming frames
+Edge PASS real browser hidden and visible transition, without replay
+Edge PASS saved current, duplicate, gapped, reconnect and unknown cuts remain silent
+Edge PASS queue arrival is removed when importing unknown saved state
+Edge PASS audio context denied; visual cycle still completes
+Edge PASS browser-injected panner failure and explicit context closure update the sound button and permit one-click recovery
+Edge PASS blocked character image preserves the current appearance and retries the same selection
+Playback edge PASS Stop then Play retains an existing review and queued intake, and a cosmetic toggle preserves consultation
+Playback edge PASS paused cast swap keeps the lifted pen frozen, then resumes the same job with reduced motion
+Playback edge PASS reducing motion fades an active intake sound and completes the same dispatch
+Playback edge PASS failed room keeps the prior plate, permits retry, and discards a superseded decode
+Matrix 8/64 2 with findings
+Matrix 16/64 5 with findings
+Matrix 24/64 8 with findings

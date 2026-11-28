@@ -1,0 +1,344 @@
+{
+  "sourceDirectory": "C:\\Users\\splat\\AppData\\Local\\Temp\\av15-c13-qualification-20261128T030031Z",
+  "destination": "visualizer/prototype/evidence/c13-review-repairs-initial",
+  "copiedUTC": "2026-11-28T03:12:55.502310+00:00",
+  "method": "Byte-exact copy into a new versioned evidence directory. Observed file times are recorded without changing timestamps. Test results remain those in the original run receipts.",
+  "files": [
+    {
+      "path": "atlas-long-work-overlap.jpg",
+      "bytes": 125109,
+      "sha256": "247e3f74551c96ed2a9b30442356256d042cc99087cc596dcbfdcf1533c3ee9d",
+      "observedSourceCreatedUTC": "2026-11-28T03:01:26.535497+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:01:26.535497+00:00"
+    },
+    {
+      "path": "atlas-nib-intake-gaze.jpg",
+      "bytes": 121845,
+      "sha256": "add7331e3542958616cd66fc04737fabeb48901a9ff48dae225ff11846270b91",
+      "observedSourceCreatedUTC": "2026-11-28T03:02:34.621561+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:02:34.621561+00:00"
+    },
+    {
+      "path": "atlas-study-cap.jpg",
+      "bytes": 125223,
+      "sha256": "1cb3afca3c073eaf345683eeb72498017c3d197d58271053d6c9059510bb6135",
+      "observedSourceCreatedUTC": "2026-11-28T03:00:52.714678+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:00:52.714678+00:00"
+    },
+    {
+      "path": "atlas-study-insert.jpg",
+      "bytes": 124580,
+      "sha256": "d402778348283a78c30b6ffba5408a150946cc948dabd55c00bdebdef9607fd1",
+      "observedSourceCreatedUTC": "2026-11-28T03:00:56.951948+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:00:56.951948+00:00"
+    },
+    {
+      "path": "atlas-study-outbound.jpg",
+      "bytes": 124592,
+      "sha256": "70c3ec6aa65441bb00b814cd3459f03952a0029aa6c337124a71d0e3a62593fe",
+      "observedSourceCreatedUTC": "2026-11-28T03:00:59.639373+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:00:59.639373+00:00"
+    },
+    {
+      "path": "atlas-study-roll.jpg",
+      "bytes": 125258,
+      "sha256": "5fa9c64d45ef4b075204d2060527f7292fce9375f92107819471b5514cdbc8d4",
+      "observedSourceCreatedUTC": "2026-11-28T03:00:53.541855+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:00:53.541855+00:00"
+    },
+    {
+      "path": "atlas-study-split.webm",
+      "bytes": 4449931,
+      "sha256": "011b79b6533b595f70898fa46a3f22d7a86d5ff9936232704d2dfeffe81b4cd1",
+      "observedSourceCreatedUTC": "2026-11-28T03:01:04.611546+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:01:04.614055+00:00"
+    },
+    {
+      "path": "atlas-study-writing.jpg",
+      "bytes": 121651,
+      "sha256": "bea7beae7636c8fe156702af2a82b6be59998f1e61e4c2aab478d3d87f1c53b0",
+      "observedSourceCreatedUTC": "2026-11-28T03:00:43.681774+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:00:43.681774+00:00"
+    },
+    {
+      "path": "aureus-bright-reclined.jpg",
+      "bytes": 111206,
+      "sha256": "02f00f20391aec4cc0df6fdc1178463cf0c2876ddc65b88d1f899c37d41e93b6",
+      "observedSourceCreatedUTC": "2026-11-28T03:01:04.785442+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:01:04.785442+00:00"
+    },
+    {
+      "path": "aureus-bright-seated.jpg",
+      "bytes": 111635,
+      "sha256": "58e0b03c6e6663a109de42b511c97c11f0b0351d1a26a9dbc0424a8c47e86371",
+      "observedSourceCreatedUTC": "2026-11-28T03:01:04.708617+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:01:04.708617+00:00"
+    },
+    {
+      "path": "browser-run.log",
+      "bytes": 1416,
+      "sha256": "f930881dee58b5d030d92d77b26be5e9c089410f7f1d59a122b6d660c0075e8f",
+      "observedSourceCreatedUTC": "2026-11-28T03:00:31.267803+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:04:40.415168+00:00"
+    },
+    {
+      "path": "c13-playback-edges.json",
+      "bytes": 3717,
+      "sha256": "3898d4f06e60f448f3b99e4149b00f5f5375df5754a7f61d250791763b0b77aa",
+      "observedSourceCreatedUTC": "2026-11-28T03:02:59.790660+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:03:13.236105+00:00"
+    },
+    {
+      "path": "cases/nexus-bright-dispatch-normal.json",
+      "bytes": 19135,
+      "sha256": "1329f78260e403a9efcff5368dc39d99644d7a3a3648cc462c045b2b8b77803e",
+      "observedSourceCreatedUTC": "2026-11-28T03:04:34.815438+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:04:34.816438+00:00"
+    },
+    {
+      "path": "cases/nexus-bright-dispatch-reduced.json",
+      "bytes": 13142,
+      "sha256": "b3422c8b71b917940837e34c73be41834400ab6863a585885b62cf63dd936163",
+      "observedSourceCreatedUTC": "2026-11-28T03:04:10.582115+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:04:10.583115+00:00"
+    },
+    {
+      "path": "cases/nexus-bright-local-normal.json",
+      "bytes": 13174,
+      "sha256": "02bb9a5a374f746cf9bda67c382495cb5c363bdfe1351ad79b010fd27d0950c9",
+      "observedSourceCreatedUTC": "2026-11-28T03:04:29.199306+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:04:29.199306+00:00"
+    },
+    {
+      "path": "cases/nexus-bright-local-reduced.json",
+      "bytes": 8919,
+      "sha256": "6d5dffef5c0aac048289f2a6ad77da60c1ba31ec10da11bc59e4d7718b416634",
+      "observedSourceCreatedUTC": "2026-11-28T03:04:29.832430+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:04:29.832430+00:00"
+    },
+    {
+      "path": "cases/nexus-bright-review-normal.json",
+      "bytes": 5034,
+      "sha256": "3ed5358120e305c4dcda5dbfe7544c8199d7a1ce23c78d7c271530000e398e60",
+      "observedSourceCreatedUTC": "2026-11-28T03:04:39.481232+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:04:39.482233+00:00"
+    },
+    {
+      "path": "cases/nexus-bright-review-reduced.json",
+      "bytes": 3987,
+      "sha256": "559e47c60cb328107272792302e772403802ce27eb8abca67aa4213ae6ea473e",
+      "observedSourceCreatedUTC": "2026-11-28T03:04:35.031460+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:04:35.031460+00:00"
+    },
+    {
+      "path": "cases/nexus-bright-split-reduced.json",
+      "bytes": 14430,
+      "sha256": "4f25b9145d797786de86ae18cd9b74f7064c5826cda2af6c8b1648f86c884da7",
+      "observedSourceCreatedUTC": "2026-11-28T03:04:37.565794+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:04:37.565794+00:00"
+    },
+    {
+      "path": "cases/nexus-study-dispatch-reduced.json",
+      "bytes": 13165,
+      "sha256": "b2590383dd8e2f0c82c616dffe3b37f112266926e13575a54caa5fa881088e77",
+      "observedSourceCreatedUTC": "2026-11-28T03:04:40.415168+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:04:40.415168+00:00"
+    },
+    {
+      "path": "cases/pixel-bright-dispatch-normal.json",
+      "bytes": 19093,
+      "sha256": "7a4793ab970d44481370c34a1c1b16dbfc9c8b6b010a4e2eca5e593f947e2f3d",
+      "observedSourceCreatedUTC": "2026-11-28T03:03:45.117393+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:03:45.117393+00:00"
+    },
+    {
+      "path": "cases/pixel-bright-dispatch-reduced.json",
+      "bytes": 13104,
+      "sha256": "e69ff129c58e18f1b063e218015ef2a7ff811be476b82a038fca20f8e95c92b1",
+      "observedSourceCreatedUTC": "2026-11-28T03:03:17.067291+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:03:17.068291+00:00"
+    },
+    {
+      "path": "cases/pixel-bright-local-normal.json",
+      "bytes": 13422,
+      "sha256": "d49b02f07867fe016b7ca1fb12f10b2627b3c165fa3a15bb9d9852001b9f70a6",
+      "observedSourceCreatedUTC": "2026-11-28T03:03:34.718054+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:03:34.718054+00:00"
+    },
+    {
+      "path": "cases/pixel-bright-local-reduced.json",
+      "bytes": 8794,
+      "sha256": "1b7477f439d32dd394bf91bbe7eccbc5e54e9aed1913195af08f8db294d4b263",
+      "observedSourceCreatedUTC": "2026-11-28T03:03:17.700883+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:03:17.700883+00:00"
+    },
+    {
+      "path": "cases/pixel-bright-review-normal.json",
+      "bytes": 5032,
+      "sha256": "de76e00e872eafb3aa60c282db9a69e507c262de8f059abd1a684a88059094c6",
+      "observedSourceCreatedUTC": "2026-11-28T03:03:27.350244+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:03:27.350244+00:00"
+    },
+    {
+      "path": "cases/pixel-bright-review-reduced.json",
+      "bytes": 3986,
+      "sha256": "8d8a5d3b9b86ee82504ed16dc44874fbe6dd783c8e77599c6cc5acc862578a10",
+      "observedSourceCreatedUTC": "2026-11-28T03:03:27.568263+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:03:27.568263+00:00"
+    },
+    {
+      "path": "cases/pixel-bright-split-normal.json",
+      "bytes": 20235,
+      "sha256": "234878b211ce9fd8c4808871ed5b9928a05c52c0e3165f8a72bcf997617a9f8f",
+      "observedSourceCreatedUTC": "2026-11-28T03:03:59.350371+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:03:59.350371+00:00"
+    },
+    {
+      "path": "cases/pixel-bright-split-reduced.json",
+      "bytes": 14402,
+      "sha256": "7b267c5664813fc0f8db6f38086af6e4a09b56d5bddf9dd79003cd0a96b06b36",
+      "observedSourceCreatedUTC": "2026-11-28T03:03:35.700902+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:03:35.700902+00:00"
+    },
+    {
+      "path": "cases/pixel-study-dispatch-normal.json",
+      "bytes": 18646,
+      "sha256": "32b250dffcc1b65247b2700b64c00dfa96ef8795485afc978ba637798e2686dd",
+      "observedSourceCreatedUTC": "2026-11-28T03:04:04.717014+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:04:04.717014+00:00"
+    },
+    {
+      "path": "cases/pixel-study-dispatch-reduced.json",
+      "bytes": 13096,
+      "sha256": "71e04662627d33f29290223b5409925bb2edfe1b799d02c805a074b8e981d0d3",
+      "observedSourceCreatedUTC": "2026-11-28T03:03:46.049954+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:03:46.050574+00:00"
+    },
+    {
+      "path": "cases/pixel-study-local-normal.json",
+      "bytes": 13108,
+      "sha256": "bb0b0438336a39f33783b68922634053af829e2df37599b29adcc37d10d01caf",
+      "observedSourceCreatedUTC": "2026-11-28T03:04:04.616857+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:04:04.616857+00:00"
+    },
+    {
+      "path": "cases/pixel-study-local-reduced.json",
+      "bytes": 8845,
+      "sha256": "058c5720606ffde6a37447483cc445fcabb39b3856ab308288ecb95db71ca24f",
+      "observedSourceCreatedUTC": "2026-11-28T03:03:59.999386+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:03:59.999386+00:00"
+    },
+    {
+      "path": "cases/pixel-study-review-normal.json",
+      "bytes": 5076,
+      "sha256": "f1406707524cd4521f7efd4a361663f88ad661465a86e9cbee343914536b13c7",
+      "observedSourceCreatedUTC": "2026-11-28T03:04:09.633034+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:04:09.633034+00:00"
+    },
+    {
+      "path": "cases/pixel-study-review-reduced.json",
+      "bytes": 4013,
+      "sha256": "33d1a08bdd52da1e4704649eafc127a7dc76e7d02c0f4cadd6be62b66844872d",
+      "observedSourceCreatedUTC": "2026-11-28T03:04:04.832183+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:04:04.833181+00:00"
+    },
+    {
+      "path": "cases/pixel-study-split-normal.json",
+      "bytes": 20457,
+      "sha256": "9464f38842857c7a0475162c3156a4238b79246216fa45998158f7cf24dd924a",
+      "observedSourceCreatedUTC": "2026-11-28T03:04:36.549450+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:04:36.549450+00:00"
+    },
+    {
+      "path": "cases/pixel-study-split-reduced.json",
+      "bytes": 14428,
+      "sha256": "ccab00a4c1be1cccaacac20c45e687a301b6c11da54d61ba163fa0b4479c9fdf",
+      "observedSourceCreatedUTC": "2026-11-28T03:04:05.816211+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:04:05.816211+00:00"
+    },
+    {
+      "path": "commands.json",
+      "bytes": 881,
+      "sha256": "659a7e67e9fa696545f4c6451826f789a1c82b6a533fe1770a1b8ee80a369f3e",
+      "observedSourceCreatedUTC": "2026-11-28T03:00:31.267803+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:00:31.267803+00:00"
+    },
+    {
+      "path": "cue-audit.json",
+      "bytes": 8089,
+      "sha256": "d1bdae5cc09905f08f55676e98ecc9a8a459a2c4d8706063ea4a165c519d2af8",
+      "observedSourceCreatedUTC": "2026-11-28T03:04:45.349206+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:04:45.349206+00:00"
+    },
+    {
+      "path": "decoded-frame-inspection.jpg",
+      "bytes": 207393,
+      "sha256": "a704374b1e52bab53a4534c00a7c38b8617abc4f5638d23513f6795d4c9b0f6d",
+      "observedSourceCreatedUTC": "2026-11-28T03:05:58.400912+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:05:58.402912+00:00"
+    },
+    {
+      "path": "edges.json",
+      "bytes": 20818,
+      "sha256": "c32af348a9cbf4c054bacd47573261913f2357da1f91c332bea8656f155167a5",
+      "observedSourceCreatedUTC": "2026-11-28T03:01:10.247990+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:02:49.301868+00:00"
+    },
+    {
+      "path": "head-crossfade.json",
+      "bytes": 3027,
+      "sha256": "dcea46d9c468b128d0390769ecad293b5b6c6e828d79c5c164f9562c224884e2",
+      "observedSourceCreatedUTC": "2026-11-28T03:03:15.841660+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:03:15.841660+00:00"
+    },
+    {
+      "path": "interruption.json",
+      "bytes": 3375,
+      "sha256": "19d9058e934dee5912dbf74022655cb09ec446eb43e840a2931421b07c4452e0",
+      "observedSourceCreatedUTC": "2026-11-28T03:04:44.576624+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:04:44.576624+00:00"
+    },
+    {
+      "path": "missing-art-fallback.jpg",
+      "bytes": 119497,
+      "sha256": "54c78205d952c5194fdce6f896ddc30ada172e893c67550c592efc44dd514fe8",
+      "observedSourceCreatedUTC": "2026-11-28T03:02:49.010496+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:02:49.010496+00:00"
+    },
+    {
+      "path": "recording.json",
+      "bytes": 22647,
+      "sha256": "b344eff44e11e9f930ae81d34975fb0b3658bfb0fcdad4a00ddf7b90558b5d68",
+      "observedSourceCreatedUTC": "2026-11-28T03:01:04.787444+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:01:04.787444+00:00"
+    },
+    {
+      "path": "run-summary.json",
+      "bytes": 477,
+      "sha256": "0e889a9e8a714aea25a2a33611e0cddf05fd4e24f9a9e539992fcb4d5c8e9bae",
+      "observedSourceCreatedUTC": "2026-11-28T03:04:45.452051+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:04:45.452051+00:00"
+    },
+    {
+      "path": "source-after.json",
+      "bytes": 24215,
+      "sha256": "61ce005876394774245cbc8c014666a5d6b2373f6860da712e6acb6788435328",
+      "observedSourceCreatedUTC": "2026-11-28T03:04:45.451047+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:04:45.452051+00:00"
+    },
+    {
+      "path": "source-before.json",
+      "bytes": 24215,
+      "sha256": "530dcce0f1188d7b2e92386b936d3d4834671a3164c0bf88ad97a5ce53edcae6",
+      "observedSourceCreatedUTC": "2026-11-28T03:00:31.238746+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:00:31.239748+00:00"
+    },
+    {
+      "path": "strict-audit.log",
+      "bytes": 78,
+      "sha256": "1aa9278d9e95e4d2c221113ba2ba3408ab563c795378d28ec7d62b6c26d4a0f8",
+      "observedSourceCreatedUTC": "2026-11-28T03:04:45.305853+00:00",
+      "observedSourceModifiedUTC": "2026-11-28T03:04:45.351206+00:00"
+    }
+  ]
+}

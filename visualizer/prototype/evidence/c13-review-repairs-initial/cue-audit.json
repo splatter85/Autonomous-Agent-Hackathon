@@ -1,0 +1,351 @@
+{
+  "unique": 24,
+  "expected": 64,
+  "missing": [
+    "nexus-bright-split-normal",
+    "nexus-study-dispatch-normal",
+    "nexus-study-local-normal",
+    "nexus-study-local-reduced",
+    "nexus-study-review-normal",
+    "nexus-study-review-reduced",
+    "nexus-study-split-normal",
+    "nexus-study-split-reduced",
+    "atlas-bright-dispatch-normal",
+    "atlas-bright-dispatch-reduced",
+    "atlas-bright-local-normal",
+    "atlas-bright-local-reduced",
+    "atlas-bright-review-normal",
+    "atlas-bright-review-reduced",
+    "atlas-bright-split-normal",
+    "atlas-bright-split-reduced",
+    "atlas-study-dispatch-normal",
+    "atlas-study-dispatch-reduced",
+    "atlas-study-local-normal",
+    "atlas-study-local-reduced",
+    "atlas-study-review-normal",
+    "atlas-study-review-reduced",
+    "atlas-study-split-normal",
+    "atlas-study-split-reduced",
+    "aureus-bright-dispatch-normal",
+    "aureus-bright-dispatch-reduced",
+    "aureus-bright-local-normal",
+    "aureus-bright-local-reduced",
+    "aureus-bright-review-normal",
+    "aureus-bright-review-reduced",
+    "aureus-bright-split-normal",
+    "aureus-bright-split-reduced",
+    "aureus-study-dispatch-normal",
+    "aureus-study-dispatch-reduced",
+    "aureus-study-local-normal",
+    "aureus-study-local-reduced",
+    "aureus-study-review-normal",
+    "aureus-study-review-reduced",
+    "aureus-study-split-normal",
+    "aureus-study-split-reduced"
+  ],
+  "failures": [
+    {
+      "name": "nexus-bright-dispatch-normal.json",
+      "check": [
+        "Missing timed cue nib-0-2-0",
+        "Missing timing pair nib-0-2-0"
+      ]
+    },
+    {
+      "name": "nexus-bright-local-normal.json",
+      "check": [
+        "Missing timed cue nib-0-2-0",
+        "Missing timing pair nib-0-2-0"
+      ]
+    },
+    {
+      "name": "pixel-bright-dispatch-normal.json",
+      "check": [
+        "Missing timed cue nib-0-2-0",
+        "Missing timing pair nib-0-2-0"
+      ]
+    },
+    {
+      "name": "pixel-bright-local-normal.json",
+      "check": [
+        "Missing timed cue nib-0-2-0",
+        "Missing timing pair nib-0-2-0"
+      ]
+    },
+    {
+      "name": "pixel-bright-split-normal.json",
+      "check": [
+        "Missing timed cue nib-0-2-0",
+        "Missing timing pair nib-0-2-0"
+      ]
+    },
+    {
+      "name": "pixel-study-dispatch-normal.json",
+      "check": [
+        "Missing timed cue nib-0-2-0",
+        "Missing timing pair nib-0-2-0"
+      ]
+    },
+    {
+      "name": "pixel-study-local-normal.json",
+      "check": [
+        "Missing timed cue nib-0-2-0",
+        "Missing timing pair nib-0-2-0"
+      ]
+    },
+    {
+      "name": "pixel-study-split-normal.json",
+      "check": [
+        "Missing timed cue nib-0-2-0",
+        "Missing timing pair nib-0-2-0"
+      ]
+    },
+    {
+      "name": "nexus-bright-split-normal.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "nexus-study-dispatch-normal.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "nexus-study-local-normal.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "nexus-study-local-reduced.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "nexus-study-review-normal.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "nexus-study-review-reduced.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "nexus-study-split-normal.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "nexus-study-split-reduced.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "atlas-bright-dispatch-normal.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "atlas-bright-dispatch-reduced.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "atlas-bright-local-normal.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "atlas-bright-local-reduced.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "atlas-bright-review-normal.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "atlas-bright-review-reduced.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "atlas-bright-split-normal.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "atlas-bright-split-reduced.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "atlas-study-dispatch-normal.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "atlas-study-dispatch-reduced.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "atlas-study-local-normal.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "atlas-study-local-reduced.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "atlas-study-review-normal.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "atlas-study-review-reduced.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "atlas-study-split-normal.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "atlas-study-split-reduced.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "aureus-bright-dispatch-normal.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "aureus-bright-dispatch-reduced.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "aureus-bright-local-normal.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "aureus-bright-local-reduced.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "aureus-bright-review-normal.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "aureus-bright-review-reduced.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "aureus-bright-split-normal.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "aureus-bright-split-reduced.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "aureus-study-dispatch-normal.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "aureus-study-dispatch-reduced.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "aureus-study-local-normal.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "aureus-study-local-reduced.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "aureus-study-review-normal.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "aureus-study-review-reduced.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "aureus-study-split-normal.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    },
+    {
+      "name": "aureus-study-split-reduced.json",
+      "check": [
+        "Missing case configuration"
+      ]
+    }
+  ],
+  "method": "Compared each expected cue with its observed frame. Delta is the audio scheduler timestamp minus the visible frame timestamp in milliseconds. The target is within 80 ms. Physical speaker latency is outside this measurement.",
+  "synchronization": {
+    "count": 128,
+    "maxAbsMs": 34.2,
+    "outlierCount": 0,
+    "outliers": []
+  }
+}

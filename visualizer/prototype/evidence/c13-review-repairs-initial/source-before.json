@@ -1,0 +1,498 @@
+{
+  "utc": "2026-11-28T03:00:31.206598+00:00",
+  "head": "995719cfe09b1305749417ad0a1a4572ff836fe9",
+  "sourceCommit": "995719cfe09b1305749417ad0a1a4572ff836fe9",
+  "treeSHA256": "10e3ac7481421c1fc468e017acdda42cb669d204650ed03071a59ba71272093a",
+  "files": {
+    "visualizer/assets/ASSET_MANIFEST_20261127.json": {
+      "bytes": 28989,
+      "sha256": "6cd9507846337516fbce0871cfc725448a556745c4f30d027dda4acce1b7ff62",
+      "commitBlob": "68e1922fa698fbd38c4f14244b6698d36d09368f"
+    },
+    "visualizer/assets/README.md": {
+      "bytes": 818,
+      "sha256": "c19c5b3f76c78ef44377e50a6077f869dec4d4632863762454a6ba69b6fc0f5e",
+      "commitBlob": "db34789695247058d4e8af19424130cd97160da2"
+    },
+    "visualizer/assets/continuation-20261127/cast-and-room/atlas-parts.png": {
+      "bytes": 1014588,
+      "sha256": "fd70a72ecd14afa82a22473d6a5e529f398f156e451e6267285cd0f0ed1faf85",
+      "commitBlob": "d53b83bda2a46c3c452348e2c4911c928025741e"
+    },
+    "visualizer/assets/continuation-20261127/cast-and-room/atlas-portrait.png": {
+      "bytes": 27818,
+      "sha256": "dee9899ddaff9d29508afbff26ab0188030f75279517062899a769e845ccccf8",
+      "commitBlob": "3828d2319cbdd912576a9eddd2454bf6b1f1be9b"
+    },
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-parts.png": {
+      "bytes": 599886,
+      "sha256": "9b0a8e1b1e9bdb809fe8ded714673969947f8ac2e4b7a237d1d0d505a53b7ad8",
+      "commitBlob": "e6e9eab26de064f0a826c43c603f048b0eeff564"
+    },
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-portrait.png": {
+      "bytes": 22984,
+      "sha256": "667e356ae5de76f8930555f7642e8fb45392ee745389c59b691718368d610602",
+      "commitBlob": "70ed1e2842591468c297bfe69ffea3879e9d96a6"
+    },
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-prompt.txt": {
+      "bytes": 1237,
+      "sha256": "aaf62eda80eaf5fe5a192ed69badb8326fffe7c955acf4c5908b37fe7b4e5a20",
+      "commitBlob": "534641b7e134d84c56fe6ec44c9059ff649ba99e"
+    },
+    "visualizer/assets/continuation-20261127/cast-and-room/build-art.py": {
+      "bytes": 16020,
+      "sha256": "f3851b293fc4df48a04d404f091f3ea79b792b57519f80a62671673ef54751f3",
+      "commitBlob": "4358da83554341ba9f5dbcf15c19c5b16ca8f60f"
+    },
+    "visualizer/assets/continuation-20261127/cast-and-room/cast-room-render.jpg": {
+      "bytes": 705008,
+      "sha256": "65c0547f34dc25c70d06659afd77735cb75aac6ac07c62716eb1db8e2b1d4469",
+      "commitBlob": "291b1bcc05146c35f07ab957bdae129a2b2abd77"
+    },
+    "visualizer/assets/continuation-20261127/cast-and-room/nexus-parts.png": {
+      "bytes": 1758555,
+      "sha256": "af5fb03ea5f86182701ffea25c8f873f18828e7422c54f85f466557183866049",
+      "commitBlob": "7cbfe2fb3c6f85f8a83503cb6032f3c06b71c2d5"
+    },
+    "visualizer/assets/continuation-20261127/cast-and-room/nexus-portrait.png": {
+      "bytes": 21047,
+      "sha256": "af2d55e7e593f955115bc4948e2ea132df88b6284a0e93d926bc3c19f509a85c",
+      "commitBlob": "7f97c4c8bc2b676e3f78452cdbbcce85292e109e"
+    },
+    "visualizer/assets/continuation-20261127/cast-and-room/render-measurements.json": {
+      "bytes": 3116,
+      "sha256": "de615e25d5b2d8b084c56a9637252f1ee3079d7cf08fac0602d5eb3e93305e3f",
+      "commitBlob": "6a7d44dae0f3b65cd7eda142d1f37530ebc0b340"
+    },
+    "visualizer/assets/continuation-20261127/cast-and-room/study-generated.png": {
+      "bytes": 2004604,
+      "sha256": "b8136bca10554e3ae8436f4edf7f5a4e23b727361339bb700f07dd5fc1ab427f",
+      "commitBlob": "7e98d46c007e492edcde3880735e7307e623d8af"
+    },
+    "visualizer/assets/continuation-20261127/cast-and-room/study-prompt.txt": {
+      "bytes": 983,
+      "sha256": "f70122b7a4c7fc3eae91be0d86b84d43d4ca02edf0dd58dd08e252c4951748d3",
+      "commitBlob": "8d420b7723cfbc24552b9cbfc996e261c8f1b709"
+    },
+    "visualizer/assets/continuation-20261127/cast-and-room/study-registered.png": {
+      "bytes": 1900185,
+      "sha256": "d96df1b2865fddd1baae6c87cdcfc156165e4a883a3a069ee7e8344a3534e775",
+      "commitBlob": "ca1b23234a48c16500e92110d88e60db2a575651"
+    },
+    "visualizer/assets/continuation-20261127/pixel-grips/pixel-grip-contact-proof-v1.jpg": {
+      "bytes": 284007,
+      "sha256": "5a791dd829df0118bce80000fdc690260dbe25824986a459cad0150d724ad7e1",
+      "commitBlob": "db63c4e1fc9e536a2c280f10bb258fe192e167e4"
+    },
+    "visualizer/assets/generated-20261127/GENERATION_RECORDS_20261127.json": {
+      "bytes": 28670,
+      "sha256": "91a8dbdf69ffdae85aa82064dc841d5cf26d9a5fd0a780049c39b806d8038ae4",
+      "commitBlob": "dcc18b1c04eb50b15cbde2298e45de1700b9645b"
+    },
+    "visualizer/assets/generated-20261127/README.md": {
+      "bytes": 2183,
+      "sha256": "b5640bfd260898c357c455e8be8d690efda8f7efa70290676d586bbbeb36a099",
+      "commitBlob": "c4897fa06f88af5912b7d8154dd3c2e007405440"
+    },
+    "visualizer/assets/generated-20261127/nexus-front-expression-study-v1.png": {
+      "bytes": 1557612,
+      "sha256": "4b7b5cef28bba36fadbfab0910505393aae038ae709de1c719f8f94c4444ed02",
+      "commitBlob": "8070b156b4349c49c8c85986dca88d8c7fe00bb1"
+    },
+    "visualizer/assets/generated-20261127/nexus-head-down-thinking-hard-v1.png": {
+      "bytes": 199754,
+      "sha256": "6932b3a46b76bc51e211b20dd9c522c3f13b20043f541037a652430413bbdd9f",
+      "commitBlob": "f39e5401e06a855f0a9b523ef5acabf905b0700d"
+    },
+    "visualizer/assets/generated-20261127/nexus-head-down-working-v1.png": {
+      "bytes": 202216,
+      "sha256": "7696d79efd4dfd854f6b4f0bc6863e2f40dbf2735d02c5d8270e2c4be2c82a68",
+      "commitBlob": "e8bc7bf1285d3a18ee5e2127bafb037b23db98ba"
+    },
+    "visualizer/assets/generated-20261127/nexus-head-viewer-left-neutral-v1.png": {
+      "bytes": 320339,
+      "sha256": "37f384f34bbe7af8aba9d1efd8a91b02cb0abb07540f8d95a23f775430f1b40e",
+      "commitBlob": "e5c76463014d7bf02c6b37b36686e4c41aa7420b"
+    },
+    "visualizer/assets/generated-20261127/nexus-head-viewer-right-neutral-v2.png": {
+      "bytes": 308357,
+      "sha256": "3558a68ee4a9989f6408ffac7dec80f32f4cf830235fff9a2cfed69a8bc3d7e4",
+      "commitBlob": "9ade78ea1625925e811e5bda6adc28a5a280e9e9"
+    },
+    "visualizer/assets/generated-20261127/nexus-work-heads-record.json": {
+      "bytes": 4349,
+      "sha256": "84ab2d281077ae8b49e5b330b3a8853ff8e4c02682cb36fc9a81ed902b9c58a0",
+      "commitBlob": "87d01aacd0f263ea318fb461292029031fdf8d26"
+    },
+    "visualizer/assets/generated-20261127/nexus-work-heads-record.md": {
+      "bytes": 3756,
+      "sha256": "4f2e78cc798b3b970ebc388105f220b368c03df1e6ba787b03d7e0a4c9173f0f",
+      "commitBlob": "7ee229ba7bea67f4f5a76575b05c6aecd9706164"
+    },
+    "visualizer/assets/generated-20261127/pixel-front-expression-study-v1.png": {
+      "bytes": 1650912,
+      "sha256": "7c909f869336b3947e0ee03195f4c9ca2d1489e65a0bebbe76413025c4c5c991",
+      "commitBlob": "eaf6675b2cde34c5907f67b63c6056293f5312be"
+    },
+    "visualizer/assets/generated-20261127/pixel-head-down-thinking-hard-v1.png": {
+      "bytes": 680976,
+      "sha256": "e41b7e989dd7b411fb2d3fa14d988d5c2a86382b77faeca9f0102b344ebe7db6",
+      "commitBlob": "fd1659203f9f402524e654fd1e9801c26fe67b34"
+    },
+    "visualizer/assets/generated-20261127/pixel-head-down-working-v1.png": {
+      "bytes": 693500,
+      "sha256": "cfbdaf40fd1a31207af854e5565d2ddecab4f325a3c63c81c4d8f740eac210ef",
+      "commitBlob": "71dab968aaf656cfae39743ac2a3c1f39ea85965"
+    },
+    "visualizer/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png": {
+      "bytes": 761582,
+      "sha256": "602f74cbaa99d31900fde944689c68670679f3929cf732fabec39d3576cb77c8",
+      "commitBlob": "3cd636b3f9e3ed352c2c0f4326bb87a5241fcf7c"
+    },
+    "visualizer/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png": {
+      "bytes": 713694,
+      "sha256": "c949e0868ca369909d9d06911ce68cee62169ad057f657013c9a1514a98e9ef6",
+      "commitBlob": "5a5b01a8d1b0a894abde75460d14d433827ea873"
+    },
+    "visualizer/assets/generated-20261127/pixel-work-heads-record.json": {
+      "bytes": 4747,
+      "sha256": "5453f756e8d934c61507318c2ca6f4991e4505191954c5f26e80e2cad32c6b00",
+      "commitBlob": "1e9293adb6634fa02cee22050d0f0b325e3d0fae"
+    },
+    "visualizer/assets/generated-20261127/pixel-work-heads-record.md": {
+      "bytes": 4260,
+      "sha256": "d84f4ec92656918890009821042704fc45854324b27d05d0aa9af5e7491fe754",
+      "commitBlob": "e3075e4b3472ee41738d7970beb1c8ce8d2a24b7"
+    },
+    "visualizer/assets/generated-20261127/studies/nexus-yaw-right-request-unaccepted-v1.png": {
+      "bytes": 302375,
+      "sha256": "9af8d3e0c66041b159f3e81f2f02eec9cc0c389dae8afc8bd48fdeb7289aa8f4",
+      "commitBlob": "bde98b3181553e2b2fb0c9280414bae7575f1483"
+    },
+    "visualizer/assets/generated-20261127/studies/pixel-yaw-viewer-left-happy-attempt-v1.png": {
+      "bytes": 770738,
+      "sha256": "d9af2425f2c9ff5dc5eaa66f9e44df065837061e35fd4ef68dceb9fccd3c13bb",
+      "commitBlob": "9fc48a06519f2f951460c8781092cbd7015bd153"
+    },
+    "visualizer/assets/generated-20261127/studies/pixel-yaw-viewer-right-happy-attempt-v1.png": {
+      "bytes": 702517,
+      "sha256": "919a2078878ba366eb238c56d435aad79d75ecf62d098ade3abb39557e1b34cd",
+      "commitBlob": "4cee6fab5f6c1948287f7612b35e74839ed613df"
+    },
+    "visualizer/assets/recovered-20261127/atlas-seated-candidate.jpeg": {
+      "bytes": 260786,
+      "sha256": "ee2510cda93602c628fe383d138ac8ce0afa3fec5c81a521511f50dc433fc413",
+      "commitBlob": "24c9c6c43d3874137041866588e602bbb4a2af67"
+    },
+    "visualizer/assets/recovered-20261127/bright-room-chair-free-pre-intake.jpeg": {
+      "bytes": 500455,
+      "sha256": "8be388d823780c29cff43cd18eb8a2d5de8328f3e7c6d86130ba55ced62a5d37",
+      "commitBlob": "f96cad6e06075057b056c9f48475ecd6445821b0"
+    },
+    "visualizer/assets/recovered-20261127/bright-room-intake-role-panels.jpeg": {
+      "bytes": 441850,
+      "sha256": "b907612aa28c3250a91790ffc324681e897fb3bce7ea6a79fe16d2dd60af7495",
+      "commitBlob": "66f824c566eb30c27ee0d70749bef969b362e91b"
+    },
+    "visualizer/assets/recovered-20261127/nexus-seated-candidate.jpeg": {
+      "bytes": 179372,
+      "sha256": "294273c39cf4ecae775526d478eef3f4db6e4a0972e363686fffd0162e86e1b5",
+      "commitBlob": "d30b5b6f039e29acebfbfbb3e5e750fee9ba5197"
+    },
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-left.png": {
+      "bytes": 205406,
+      "sha256": "3d4e5c65d9d708cd02d3375abcb791d6091858de30369924947010a850e242ad",
+      "commitBlob": "b295435f398dc9a449104a5f512796c89e6860c5"
+    },
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-right.png": {
+      "bytes": 204848,
+      "sha256": "ca3bcd08ff47c57b3fb74ac4013757015d201f7ae9b37cb54dd2289236261793",
+      "commitBlob": "8c0f8ddf5269160fd766b2e96bc0ed8580ece803"
+    },
+    "visualizer/assets/recovered-20261127/pixel-armless-body-with-head.jpeg": {
+      "bytes": 174588,
+      "sha256": "3604581b82be629799e0c212685472a920ffa1a3b24e224378cca194d649e9df",
+      "commitBlob": "911aea85396a6f0058f1300cafc9b54b98448077"
+    },
+    "visualizer/assets/recovered-20261127/pixel-eyes-happy-crisp.png": {
+      "bytes": 53629,
+      "sha256": "eaf8127521e5d21cb5910beff1b305f632fe977cd9e584a5a4e9be0d801cb75d",
+      "commitBlob": "87f90467beb0c5c902e5b36084422ce915315cb7"
+    },
+    "visualizer/assets/recovered-20261127/pixel-eyes-happy-glow.png": {
+      "bytes": 103463,
+      "sha256": "a11092fef394b5dbc7affc76d4db1e45114292b5dc2ccc4cfeb34287871baedb",
+      "commitBlob": "66db6f664deb773bb8d96ab8ab952902643bb7f4"
+    },
+    "visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg": {
+      "bytes": 182203,
+      "sha256": "37007858b0f0e36d354ac445a2b4fc9e5947586a6bab405c5f12906eb2bdb260",
+      "commitBlob": "72b5adbbeea66b54e3b959cb121998cb34c185de"
+    },
+    "visualizer/assets/recovered-20261127/pixel-seated-candidate.jpeg": {
+      "bytes": 212608,
+      "sha256": "248163b32c572de262c809dffdd7df4f2b55ca45502475859670e97c48019ce1",
+      "commitBlob": "e3539e61e177110d751778129a12f4bd63a934b5"
+    },
+    "visualizer/assets/recovered-20261127/recovered-assets-manifest-20261127.json": {
+      "bytes": 11140,
+      "sha256": "cf7e436da01f170dc55ac7436b3cd72525466050b10344df52be75d9454693ef",
+      "commitBlob": "f7c50284caabd3d4e0cff7429fe1726613215a8f"
+    },
+    "visualizer/assets/recovered-20261127/recovered-assets-manifest-20261127.md": {
+      "bytes": 2394,
+      "sha256": "e71846a23e7542de35de0805cf4146aec3562960cf533db3ada0cd0cde8db8c8",
+      "commitBlob": "f769540ebef1e6d4fe8211e983dc4f1768f44131"
+    },
+    "visualizer/assets/recovered-20261127/shared-chair-brown-brass.png": {
+      "bytes": 719861,
+      "sha256": "4de5eed93e13c081d090036dc3629d4e2ae0e2a61b3a5bdc528162d758eacd31",
+      "commitBlob": "27e97f3ad87c2a67677c2c6822f5aecefc7f3ee6"
+    },
+    "visualizer/prototype/app.js": {
+      "bytes": 44337,
+      "sha256": "5e536f59adbfb9c9ebe66a34c9b16478b3423a316843736855f3930ae8b85785",
+      "commitBlob": "6372ab592b31f141ffa28af7605d20d02261d4bf"
+    },
+    "visualizer/prototype/appearance.js": {
+      "bytes": 2261,
+      "sha256": "e032cecb2806ef54e048acd5cf1ef0a18d63787b10635dc87d5de1bb019ae829",
+      "commitBlob": "0d5d26c1ca396b691b087be0271bd388bfbed81d"
+    },
+    "visualizer/prototype/av15-coverage.test.mjs": {
+      "bytes": 4804,
+      "sha256": "172026aedeecb1504589338520b96d1c1f0d118e33d2286d2b9d51d1ae17625f",
+      "commitBlob": "20c20d21c782b0ecd13241b820b568a28f05003a"
+    },
+    "visualizer/prototype/awareness.js": {
+      "bytes": 12589,
+      "sha256": "f7296e35405a1a33d896905719198c031a1a08dcc1a0f72c2f52eb91c46277cb",
+      "commitBlob": "5ee050273aaf8a9b5d226d729deb16165d29f925"
+    },
+    "visualizer/prototype/awareness.test.mjs": {
+      "bytes": 8063,
+      "sha256": "0d6bec6e586f16e23ad2b3b509edac1d134e44bf4d4fbd6968d100f298d25ace",
+      "commitBlob": "565dfdb419d48da4cd7095a2ca155b54b2725951"
+    },
+    "visualizer/prototype/cast-registration.json": {
+      "bytes": 13675,
+      "sha256": "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26",
+      "commitBlob": "eedcb34f3bae2d3301c63e3a6351dad977c64673"
+    },
+    "visualizer/prototype/cast-rig.js": {
+      "bytes": 13851,
+      "sha256": "48508d21ba8ffec3b7fb03569533f8ababb3e09d86b436a9c05aa904b6973641",
+      "commitBlob": "5875c575b1617c40c96ca5ef6a25b4a838a07f4f"
+    },
+    "visualizer/prototype/checkpoint.json": {
+      "bytes": 4869,
+      "sha256": "a498f09b9f407b1ae3d0f5ee043fab97d020a44254afc5c88c13348ebb9ef182",
+      "commitBlob": "03a5ee31e90133d8fa2ae1c2f80e9a2211cb4d9a"
+    },
+    "visualizer/prototype/cinematic-rig.js": {
+      "bytes": 4250,
+      "sha256": "c042745a544e69be16f988fbbb3bcc504d024de23a4b7896370054272095c146",
+      "commitBlob": "7d2489f06a2fde5f27ae00fc729f527bc6c9b76d"
+    },
+    "visualizer/prototype/cinematic.test.mjs": {
+      "bytes": 3810,
+      "sha256": "047c5b337aea25a9a6b08e0cba484d8c0cce3d94d346aca4026ba6331435d538",
+      "commitBlob": "bd5aad2f5bd86977c13904a364800806c06a0e25"
+    },
+    "visualizer/prototype/continuation-checkpoint.json": {
+      "bytes": 5668,
+      "sha256": "163734edf38cbf86252585183a0d9ab7c02f5f33c6095d0efe683c5f28d8a888",
+      "commitBlob": "3748bdef2844349c1f54d1cefb15d5fc4d8a97dc"
+    },
+    "visualizer/prototype/environment.js": {
+      "bytes": 1238,
+      "sha256": "3ec48a491b36af1f7ea4aed5a44ac4746a2f5784cd56365b2119d38c512b5d66",
+      "commitBlob": "f358adc8adfd5ef14838791fce8a7358c9852217"
+    },
+    "visualizer/prototype/fixtures/observations-example.json": {
+      "bytes": 966,
+      "sha256": "85a0d20b35ea330136c7c1db967911c81ede28435acad469dc11ebb3c45132a4",
+      "commitBlob": "95a0dee4a2717096234cef02e02c42b2d11f19e8"
+    },
+    "visualizer/prototype/grips.js": {
+      "bytes": 7611,
+      "sha256": "3082a1449ff9c8a081c2dd6a02042ad81ecfc1864028b6c11f115d66b4dac9a6",
+      "commitBlob": "ef61e728396f96328a59d3c8b36506d616844ec2"
+    },
+    "visualizer/prototype/head-registration.json": {
+      "bytes": 4560,
+      "sha256": "d1c5ded37adc8236527f99e7ed913fe199045a90bba0e9b83e836d0dad68f019",
+      "commitBlob": "441435b3d165df18f17160d7f176b5eab234e71f"
+    },
+    "visualizer/prototype/index.html": {
+      "bytes": 14557,
+      "sha256": "7fd1f6221191edaca12d12704811d3e43911249f416c4496c32b7f41e44fa369",
+      "commitBlob": "4b9e8bc416b3b70c7ea3b342174ea25d05170b18"
+    },
+    "visualizer/prototype/motion.js": {
+      "bytes": 3433,
+      "sha256": "1736e317ed5a88640b7bcf111c19f0d9b4177886d0c7cd5ada832b87492fafb9",
+      "commitBlob": "587116b62cf3406382407acd5c19f9e70a99229b"
+    },
+    "visualizer/prototype/motion.test.mjs": {
+      "bytes": 3388,
+      "sha256": "b14c9733f6b47446fad6da7f09fed46eae71ef32cfdcf909b4410ef107edc674",
+      "commitBlob": "0e59f6b612e65b089dbdb0406e9e0aae496e452e"
+    },
+    "visualizer/prototype/observations.js": {
+      "bytes": 15261,
+      "sha256": "f2afcbaf4cf205738650818633fe6b39d12313d5a4f205d561fbe7931a9ea8d5",
+      "commitBlob": "efdd485a34df59b321a385a7c3f10c537905e0d3"
+    },
+    "visualizer/prototype/observations.test.mjs": {
+      "bytes": 15164,
+      "sha256": "05ef2e0c25cd00d52714ca10118fc9c8eeffec228fad71dd6ef2eebfa7e09b04",
+      "commitBlob": "755026825d39370c2077c50d68211923191c0782"
+    },
+    "visualizer/prototype/package.json": {
+      "bytes": 315,
+      "sha256": "8215e5e9af096368bd8d229b8c724a7a55cfd57e622dfb4b4b8574bc8de15c74",
+      "commitBlob": "19d90d2aa3ac0f1848204d00e17506e37d524b7f"
+    },
+    "visualizer/prototype/personality.js": {
+      "bytes": 2909,
+      "sha256": "adde1ab29133eee8e9357dfc923d41e2044f2c12496af6cf5644f9c3b6ca526a",
+      "commitBlob": "f058acdcd79553fe8d2aa5f0bcd2e59894aafb1c"
+    },
+    "visualizer/prototype/personality.test.mjs": {
+      "bytes": 3045,
+      "sha256": "2ff2e8c1b162d92fab0c8b808ff9a979f310ade19a5d7072f27952144f35439c",
+      "commitBlob": "3fc900aa6d6dea74c66762c31d126cfd125a0d4c"
+    },
+    "visualizer/prototype/pixel-head.js": {
+      "bytes": 7964,
+      "sha256": "2a141a119dafec4cae3ae192a913d743871ea6c5ecff48914ea43c983c2523f3",
+      "commitBlob": "fec7e9ee886da57a2e6a91dbbd775ef737275265"
+    },
+    "visualizer/prototype/pixel-rig.js": {
+      "bytes": 14144,
+      "sha256": "413402fedbf5183a56abe71c374fea0b1e2191907413b1218694c9e50641950d",
+      "commitBlob": "199f6a83c438dc0c329ffbe132ba34fd4ceb4e58"
+    },
+    "visualizer/prototype/preview-state.js": {
+      "bytes": 4700,
+      "sha256": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+      "commitBlob": "8e5062ed9a33bcc2af5eddaeaa8631c8addf93e4"
+    },
+    "visualizer/prototype/preview-state.test.mjs": {
+      "bytes": 8149,
+      "sha256": "4f8c4d55aaabbfe13ca1c1b7013c30f1f33e927a38ad463ff6c73437188865b0",
+      "commitBlob": "3d428bd5c908a02cd15e51d396749ba9cbdfbfa1"
+    },
+    "visualizer/prototype/qa/av15-audit.mjs": {
+      "bytes": 911,
+      "sha256": "10656a23ebf5e4f4c4ff248c89e1bfebed58cc3f56662cd4778964a67c099679",
+      "commitBlob": "53b6e6219475d1df22e86585bde89275203624a4"
+    },
+    "visualizer/prototype/qa/av15-browser.mjs": {
+      "bytes": 12311,
+      "sha256": "f71be2c3ed1ce3c0b40f84b001475404d61f717e4e0f2b45ac551c4331cd713d",
+      "commitBlob": "82fccd44e1c1c6e9f450ac86b43b5152b22e6378"
+    },
+    "visualizer/prototype/qa/av15-coverage.js": {
+      "bytes": 6146,
+      "sha256": "5bc258e4693e4fa7c570fab202bff4946c01d9b079ba1fd4b100cc600fc69f32",
+      "commitBlob": "69bb9b1b64d1619d5f0324a57c6f6ff9d16f3c37"
+    },
+    "visualizer/prototype/qa/av15-edges.mjs": {
+      "bytes": 18301,
+      "sha256": "e4b1153540b9182ae41a20f4064cb7545ff89a9d1f1d4d6463089c6b8d12495b",
+      "commitBlob": "c039e134c4463fda2a224c5db0fb358e55cec014"
+    },
+    "visualizer/prototype/qa/av15-probe.js": {
+      "bytes": 10246,
+      "sha256": "8b9986845290d0088e33f7437486a83f4e373b4024b952166ca98046d707a4a8",
+      "commitBlob": "b3292a649403752152ce52a5c9d37f04e4511ad0"
+    },
+    "visualizer/prototype/qa/c13-edges.mjs": {
+      "bytes": 9682,
+      "sha256": "2bbb8d0e4f5efb65c054fcbae9d496a9498c7a6660359d1bd9dae1800bc0a416",
+      "commitBlob": "750b18a89ca703ad224598993a2a9688d7428c45"
+    },
+    "visualizer/prototype/qa/c13-head-edges.mjs": {
+      "bytes": 1151,
+      "sha256": "8b3b823e692da80d922df6a7ba89d171852960eba1339dcf27aff8b391ced90b",
+      "commitBlob": "7895dbd6231183001ffea6632230ec74e3ba95a9"
+    },
+    "visualizer/prototype/qa/choreography-check.mjs": {
+      "bytes": 11292,
+      "sha256": "5ea288fd28bc991c4db6ca0fe41da4c4dc97c194047bc7483f24e1546e5bfd90",
+      "commitBlob": "6dd6e3b5b2db29f983cdd83f6c3a9df29586c2b3"
+    },
+    "visualizer/prototype/qa/head-crossfade.js": {
+      "bytes": 3604,
+      "sha256": "4d9d3c1bcd44d4addfbc55c70811c5984fdd14e575cb7e9346008bdc3f726363",
+      "commitBlob": "82a3ffb85271436821a79cf161e8527c3c28eff7"
+    },
+    "visualizer/prototype/qa/motion-contract.html": {
+      "bytes": 2368,
+      "sha256": "199e5b7c3618cb50aff7bf6697817f8a4048f0431cc5771a54b6511383e27cc8",
+      "commitBlob": "c70473dd6d526279fdc9ddac2118c6608c4802cb"
+    },
+    "visualizer/prototype/qa/narrow.html": {
+      "bytes": 388,
+      "sha256": "8018f7f15342189c10c1596c3b95cd2b13b97c7c5e4264dbb02d6d18a933f0a6",
+      "commitBlob": "f9630782954c07c83bff18a214dd876b941a8bfa"
+    },
+    "visualizer/prototype/qa/playback-boundaries.mjs": {
+      "bytes": 5158,
+      "sha256": "3cf1247ff1f78c50ff2a62d00d7d14e4f9b287b71825ceb9ab5a5b4e18e1fd57",
+      "commitBlob": "76fce34c75c825f1fccca4209a38c7303c214623"
+    },
+    "visualizer/prototype/qa/render-dispatch.mjs": {
+      "bytes": 4110,
+      "sha256": "a74e9704ec06d2669e74442305c71fd3c158da2152dddfea38be2399df3f4527",
+      "commitBlob": "453bdaf86a1d86628a86288a1bd687e3913ef63d"
+    },
+    "visualizer/prototype/qa/sound-evidence.mjs": {
+      "bytes": 10465,
+      "sha256": "1e890b0ce2f97d77d67d47b64a4644c7015dd04f5936cd57219ab21e5d9f49b0",
+      "commitBlob": "fabc82c604d2acd1b358afc474fda0c294f62154"
+    },
+    "visualizer/prototype/scene-calibration.json": {
+      "bytes": 3434,
+      "sha256": "785dffc0a4520eae255acb4142a988982611f39726b0db800cd06db6610e1b47",
+      "commitBlob": "d4b2badee86409339b7e4ed5e0e6dca0586e633d"
+    },
+    "visualizer/prototype/scene-finishing.js": {
+      "bytes": 3108,
+      "sha256": "c5c7eb79e425b6b50031776ca62d04d9a060f3f02067742193e39bf19d76ee88",
+      "commitBlob": "31a6d0bd95983c90b479419b99088ef77964c2f9"
+    },
+    "visualizer/prototype/scene.js": {
+      "bytes": 18986,
+      "sha256": "cfff059987e8b24af35c88faa7dc66bde38711da48622525c580e40b0d838b22",
+      "commitBlob": "89e808fe96c0b03c69f033cc8c4b6b84f4b0d7ab"
+    },
+    "visualizer/prototype/sound.js": {
+      "bytes": 14651,
+      "sha256": "e043f2bb8746d945a395cc9ee6e6e1c934149a992c477f34b82ddef9c181ddd7",
+      "commitBlob": "c30dd63ced03d0d4135c698cb5262f8473a864cb"
+    },
+    "visualizer/prototype/sound.test.mjs": {
+      "bytes": 10174,
+      "sha256": "8ba590f73b48c0c190b0b1dc20f5047a8c18c8484adbf6d90c7582a8f3c11e6f",
+      "commitBlob": "3deb390e059333a00884292ff3b14bad8608e357"
+    },
+    "visualizer/prototype/styles.css": {
+      "bytes": 14353,
+      "sha256": "44e750a83c21dc2cac31d3b8b5d53c8515efc7729921a4d7a349b5cf0a7f54e1",
+      "commitBlob": "f4ebaabc776083aa7bbd6161480eab14301e5a6e"
+    },
+    "visualizer/prototype/work-list.js": {
+      "bytes": 5584,
+      "sha256": "96658dadb282e4ab6f2fe5ccd9579f63863fa62f8fb3dc3abd50e39a21158923",
+      "commitBlob": "a08c57090b8b8b171b2ac57128bea8bf9e895636"
+    },
+    "visualizer/prototype/work-list.test.mjs": {
+      "bytes": 7680,
+      "sha256": "e21efe51cb97ee92622150a904a37dc0284d18d86ddf33a62d0dfbf9cacfd5cc",
+      "commitBlob": "16e5834448e8403838b064d348b20891f0f33b62"
+    }
+  }
+}

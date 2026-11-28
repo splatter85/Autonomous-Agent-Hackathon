@@ -1,0 +1,144 @@
+{
+  "browser": "Chrome/158.0.8127.37",
+  "rows": [
+    {
+      "name": "Stop then Play retains an existing review and queued intake, and a cosmetic toggle preserves consultation",
+      "startUTC": "2026-11-28T03:02:49.314Z",
+      "evidence": {
+        "consultation": {
+          "before": "consultation",
+          "after": "consultation",
+          "active": true
+        },
+        "interrupted": "sample-2",
+        "retainedQueue": [
+          "overlap-2-1"
+        ],
+        "reviews": [
+          "review-1",
+          "review-3"
+        ],
+        "received": [
+          "sample-1",
+          "sample-2",
+          "overlap-2-1",
+          "sample-3"
+        ],
+        "newItem": "sample-3",
+        "newReview": "review-3",
+        "completed": [],
+        "dispatched": [],
+        "delivered": [],
+        "departures": []
+      },
+      "pass": true
+    },
+    {
+      "name": "paused cast swap keeps the lifted pen frozen, then resumes the same job with reduced motion",
+      "startUTC": "2026-11-28T03:02:59.791Z",
+      "evidence": {
+        "frozen": {
+          "pen": {
+            "visible": true,
+            "x": 784.0667793268651,
+            "y": 584.6176068498937,
+            "rotation": 127.81622357287269,
+            "scale": 1
+          },
+          "grip": {
+            "x": 800.0081792229723,
+            "y": 564.0780895879815
+          },
+          "owner": "sample-1",
+          "epoch": 2
+        },
+        "swapped": {
+          "pen": {
+            "visible": true,
+            "x": 784.0667793268651,
+            "y": 584.6176068498937,
+            "rotation": 127.81622357287269,
+            "scale": 1
+          },
+          "grip": {
+            "x": 800.0081792229723,
+            "y": 564.0780895879815
+          },
+          "paused": true,
+          "unusedPixelArms": 0
+        },
+        "final": {
+          "received": [
+            "sample-1"
+          ],
+          "completed": [
+            "sample-1"
+          ],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "queued": [],
+          "epoch": 2,
+          "held": {}
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "reducing motion fades an active intake sound and completes the same dispatch",
+      "startUTC": "2026-11-28T03:03:11.096Z",
+      "evidence": {
+        "cut": {
+          "activeBefore": 1,
+          "activeAfter": 0,
+          "epoch": 2,
+          "priorEpoch": 2,
+          "busy": true,
+          "intakeCue": "intake-sample-1"
+        },
+        "item": "sample-1",
+        "received": [
+          "sample-1"
+        ],
+        "completed": [
+          "sample-1"
+        ],
+        "dispatched": [
+          "sample-1"
+        ],
+        "delivered": [
+          "sample-1"
+        ],
+        "departures": [
+          "sample-1"
+        ],
+        "reviews": [],
+        "queued": []
+      },
+      "pass": true
+    },
+    {
+      "name": "failed room keeps the prior plate, permits retry, and discards a superseded decode",
+      "startUTC": "2026-11-28T03:03:12.899Z",
+      "evidence": {
+        "failed": {
+          "room": "bright",
+          "plate": "../assets/recovered-20261127/bright-room-intake-role-panels.jpeg",
+          "warning": true
+        },
+        "recovered": {
+          "room": "study",
+          "plate": "http://127.0.0.1:64016/assets/continuation-20261127/cast-and-room/study-registered.png",
+          "warning": false
+        },
+        "latest": {
+          "room": "study",
+          "plate": "http://127.0.0.1:64016/assets/continuation-20261127/cast-and-room/study-registered.png",
+          "warning": false
+        }
+      },
+      "pass": true
+    }
+  ]
+}

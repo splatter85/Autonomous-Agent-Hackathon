@@ -1,6 +1,6 @@
 // Pixel's four plated digits, measured at the dark knuckle, middle hinge and tip
 // on each original arm. Left/right always mean the viewer's side of the desk.
-export const GRIP_MODES = Object.freeze(["open", "sheet", "pen", "capsule"]);
+export const GRIP_MODES = Object.freeze(["open", "sheet", "pen", "capsule", "thumbs-up"]);
 
 const FINGERS = {
   left: [
@@ -30,9 +30,10 @@ const PALMS = {
 const CLOSED = {
   sheet:   [[-34, 17, -26, 29], [-9, -1, -5, 15], [18, -15, 0, 2], [30, -18, 3, 0]],
   pen:     [[-31, 13, -16, 11], [-7, -1, 2, 8], [17, -17, 0, 1], [29, -16, 1, -1]],
-  capsule: [[-34, 13, -20, 19], [-15, -2, -1, 8], [8, -15, 2, 1], [30, -19, 18, -4]]
+  capsule: [[-34, 13, -20, 19], [-15, -2, -1, 8], [8, -15, 2, 1], [30, -19, 18, -4]],
+  'thumbs-up': [[-34, -35, -36, -75], [-15, -2, -1, 8], [8, -15, 2, 1], [30, -19, 18, -4]]
 };
-const NEAR_DIGITS = { sheet: [2], pen: [0, 2], capsule: [0, 1, 2] };
+const NEAR_DIGITS = { sheet: [2], pen: [0, 2], capsule: [0, 1, 2], 'thumbs-up': [0, 1, 2] };
 
 function clamp01(value) {
   return Math.min(1, Math.max(0, value));
@@ -64,7 +65,9 @@ export function createHandGrip({ side, wrist, spec, handClip, sourceId, jointFil
   // Props use world coordinates inside this group; the rig supplies the
   // inverse wrist transform. Only the contacting fingers cover the object.
   const propLayer = node('g', {'data-grip-layer': side}, wrist);
-  const nearFingers = node('g', {'data-grip-depth': 'fingers', display: 'none'}, wrist);
+  const [gripX, gripY] = spec.grip;
+  const nearFingers = node('g', {'data-grip-depth': 'fingers', 'data-grip-origin': side,
+    'data-grip-x': gripX, 'data-grip-y': gripY, display: 'none'}, wrist);
   const digits = FINGERS[side].map(([base, joint, tip, width], i) => {
     const group = node('g', {'data-digit': i}, farFingers);
     const segments = [[base, joint], [joint, tip]].map(([a, b], index) => {

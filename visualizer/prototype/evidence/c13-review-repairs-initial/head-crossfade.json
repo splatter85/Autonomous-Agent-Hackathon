@@ -1,0 +1,151 @@
+{
+  "browser": "Chrome/158.0.8127.37",
+  "utc": "2026-11-28T03:03:13.237Z",
+  "rows": [
+    {
+      "character": "pixel",
+      "view": "left",
+      "weight": 0.5,
+      "contour": 1210,
+      "wrongContour": 0,
+      "interior": 44756,
+      "dimInterior": 0
+    },
+    {
+      "character": "pixel",
+      "view": "left",
+      "weight": 0.999,
+      "contour": 1210,
+      "wrongContour": 0,
+      "interior": 44756,
+      "dimInterior": 0
+    },
+    {
+      "character": "pixel",
+      "view": "right",
+      "weight": 0.5,
+      "contour": 958,
+      "wrongContour": 0,
+      "interior": 45426,
+      "dimInterior": 0
+    },
+    {
+      "character": "pixel",
+      "view": "right",
+      "weight": 0.999,
+      "contour": 958,
+      "wrongContour": 0,
+      "interior": 45426,
+      "dimInterior": 0
+    },
+    {
+      "character": "pixel",
+      "view": "working",
+      "weight": 0.5,
+      "contour": 1815,
+      "wrongContour": 0,
+      "interior": 45810,
+      "dimInterior": 0
+    },
+    {
+      "character": "pixel",
+      "view": "working",
+      "weight": 0.999,
+      "contour": 1815,
+      "wrongContour": 0,
+      "interior": 45810,
+      "dimInterior": 0
+    },
+    {
+      "character": "pixel",
+      "view": "thinking",
+      "weight": 0.5,
+      "contour": 1884,
+      "wrongContour": 0,
+      "interior": 45832,
+      "dimInterior": 0
+    },
+    {
+      "character": "pixel",
+      "view": "thinking",
+      "weight": 0.999,
+      "contour": 1884,
+      "wrongContour": 0,
+      "interior": 45832,
+      "dimInterior": 0
+    },
+    {
+      "character": "nexus",
+      "view": "left",
+      "weight": 0.5,
+      "contour": 308,
+      "wrongContour": 0,
+      "interior": 10478,
+      "dimInterior": 0
+    },
+    {
+      "character": "nexus",
+      "view": "left",
+      "weight": 0.999,
+      "contour": 308,
+      "wrongContour": 0,
+      "interior": 10478,
+      "dimInterior": 0
+    },
+    {
+      "character": "nexus",
+      "view": "right",
+      "weight": 0.5,
+      "contour": 1341,
+      "wrongContour": 0,
+      "interior": 10368,
+      "dimInterior": 0
+    },
+    {
+      "character": "nexus",
+      "view": "right",
+      "weight": 0.999,
+      "contour": 1341,
+      "wrongContour": 0,
+      "interior": 10368,
+      "dimInterior": 0
+    },
+    {
+      "character": "nexus",
+      "view": "working",
+      "weight": 0.5,
+      "contour": 84,
+      "wrongContour": 0,
+      "interior": 10189,
+      "dimInterior": 0
+    },
+    {
+      "character": "nexus",
+      "view": "working",
+      "weight": 0.999,
+      "contour": 84,
+      "wrongContour": 0,
+      "interior": 10189,
+      "dimInterior": 0
+    },
+    {
+      "character": "nexus",
+      "view": "thinking",
+      "weight": 0.5,
+      "contour": 74,
+      "wrongContour": 0,
+      "interior": 10280,
+      "dimInterior": 0
+    },
+    {
+      "character": "nexus",
+      "view": "thinking",
+      "weight": 0.999,
+      "contour": 74,
+      "wrongContour": 0,
+      "interior": 10280,
+      "dimInterior": 0
+    }
+  ],
+  "failures": []
+}

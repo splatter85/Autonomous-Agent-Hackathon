@@ -1,0 +1,75 @@
+﻿{
+    "utc":  "2026-11-28T03:04:44.5096029Z",
+    "reason":  "Coordinator stopped this initial qualification after recording exposed an absent first writing stroke and cue; preserve partial receipts and rerun the repaired candidate in a new directory",
+    "ownedNode":  37456,
+    "command":  "\"C:\\Program Files\\nodejs\\node.exe\" qa/av15-browser.mjs --out C:\\Users\\splat\\AppData\\Local\\Temp\\av15-c13-qualification-20261128T030031Z --jobs 3",
+    "ownedBrowser":  57868,
+    "ownedProfile":  "C:\\Users\\splat\\AppData\\Local\\Temp\\av15-chrome-tCm1fh",
+    "processTree":  [
+                        {
+                            "ProcessId":  37456,
+                            "ParentProcessId":  69528,
+                            "Name":  "node.exe"
+                        },
+                        {
+                            "ProcessId":  57868,
+                            "ParentProcessId":  37456,
+                            "Name":  "chrome.exe"
+                        },
+                        {
+                            "ProcessId":  70584,
+                            "ParentProcessId":  57868,
+                            "Name":  "chrome.exe"
+                        },
+                        {
+                            "ProcessId":  12856,
+                            "ParentProcessId":  57868,
+                            "Name":  "chrome.exe"
+                        },
+                        {
+                            "ProcessId":  46140,
+                            "ParentProcessId":  57868,
+                            "Name":  "chrome.exe"
+                        },
+                        {
+                            "ProcessId":  33888,
+                            "ParentProcessId":  57868,
+                            "Name":  "chrome.exe"
+                        },
+                        {
+                            "ProcessId":  43680,
+                            "ParentProcessId":  57868,
+                            "Name":  "chrome.exe"
+                        },
+                        {
+                            "ProcessId":  67252,
+                            "ParentProcessId":  57868,
+                            "Name":  "chrome.exe"
+                        },
+                        {
+                            "ProcessId":  17932,
+                            "ParentProcessId":  57868,
+                            "Name":  "chrome.exe"
+                        },
+                        {
+                            "ProcessId":  68368,
+                            "ParentProcessId":  57868,
+                            "Name":  "chrome.exe"
+                        },
+                        {
+                            "ProcessId":  67068,
+                            "ParentProcessId":  57868,
+                            "Name":  "chrome.exe"
+                        },
+                        {
+                            "ProcessId":  68152,
+                            "ParentProcessId":  57868,
+                            "Name":  "chrome.exe"
+                        },
+                        {
+                            "ProcessId":  26948,
+                            "ParentProcessId":  57868,
+                            "Name":  "chrome.exe"
+                        }
+                    ]
+}

@@ -39,9 +39,9 @@ Historical stages are backfilled from preserved C0-C7 records. Their new board c
 | AV14 | Physical animation and cinematic polish | completed in the independently qualified fixed-camera scope | [Physical review](../../../visualizer/prototype/work-notes/cinematic-av14.md) |
 | AV15 | Full-cast audiovisual qualification | active; 64/64 and 8/8 verified, listening open | [Actual audiovisual evidence](../../../visualizer/prototype/evidence/av15/README.md) |
 | AV16 | Actual ETHOS agent connection and qualification | blocked | [Evidence](../../../visualizer/prototype/RUNTIME_INTERFACE.md) |
-| AV17 | Repair, regression and owner acceptance | planned | [Evidence](../../../visualizer/CHECKPOINTS.md) |
-| AV18 | Living workshop: intake, expression and office life | planned; research saved, no implementation | [C15 plan](../../../visualizer/prototype/work-notes/living-workshop-plan-c15.md) |
-| AV19 | Automatic soundtrack and workload pace | planned; volume-only automatic DJ specification saved | [Independent implementation prompt](../../../visualizer/prototype/work-notes/automatic-dj-implementation-prompt-c15.md) |
+| AV17 | Repair, regression and owner acceptance | active; C16 implementation and qualification | [Evidence](../../../visualizer/CHECKPOINTS.md) |
+| AV18 | Living workshop: intake, expression and office life | active; bounded C16 implementation | [C15 plan](../../../visualizer/prototype/work-notes/living-workshop-plan-c15.md) |
+| AV19 | Automatic soundtrack and workload pace | active; independent volume-only implementation | [Independent implementation prompt](../../../visualizer/prototype/work-notes/automatic-dj-implementation-prompt-c15.md) |
 
 AV0–AV4 are complete only within original prototype scope. AV3 includes the existing upper-body Aureus candidate and excludes future pen play/full cast finger articulation.
 
@@ -106,3 +106,8 @@ Next implementation scope: authorize the bounded saved repair sequence, re-revie
 Three new native `gpt-6.1-terra` agents researched expression/celebration, ambient office life and adaptive music alongside the primary agent. The [C15 research plan](../../../visualizer/prototype/work-notes/living-workshop-plan-c15.md) adds AV18 and AV19 without renumbering existing stages. Intake accumulates from actual pending work while the Worker is busy; Pixel, Nexus and Atlas gain proposed expressive beats, while Aureus stays stoic. Occasional thumbs-up, original celebrations including the fictional desk-pop counter, generic background movement, copier coffee and a complete rare birthday setup/teardown share a quiet attention budget. Capsule colors remain unchanged. New assets/rigs are future separate additions, not regeneration of existing art.
 
 Rick's final DJ direction is authoritative: owner-selected calm/ramp/high music at setup, automatic operation, **only a volume slider during normal use**, and an independently written implementation inspired by EUTONOS behavior. Do not copy/port its source, reuse its player or copy private music. The [detailed prompt](../../../visualizer/prototype/work-notes/automatic-dj-implementation-prompt-c15.md) replaces earlier embed/manual-control suggestions and specifies transitions, audio clock, source truth, lifecycle, browser startup and acceptance. This adds planned work only. C14 repairs, actual-source AV16 and a simple judge launch remain the priority; anything included from AV18/AV19 must return through AV17 final regression and owner acceptance. [C15 delivery](../../../visualizer/prototype/work-notes/integration-closeout-c15.md).
+
+
+## C16 implementation checkpoint
+
+Native work reopened the bounded implementation at AV17–AV19, using the recovered C13 source on top of C15 and retaining the C14 findings. See the [assignment and Builder readback](../../../visualizer/prototype/work-notes/c16-assignment.md) and [implementation checkpoints](../../../visualizer/CHECKPOINTS.md). Actual ETHOS qualification remains dependent on the Builder's authorized source. Browser signal checks and final product acceptance continue to have their own evidence.

@@ -1,0 +1,681 @@
+{
+  "browser": "Chrome/158.0.8127.37",
+  "rows": [
+    {
+      "name": "short work, simulation pause, appearance change, stop, reset and repeated sound toggles",
+      "startUTC": "2026-11-28T03:01:04.790Z",
+      "evidence": {
+        "holdBefore": {
+          "visible": true,
+          "x": 363.92573728228325,
+          "y": 577.0971647661315,
+          "rotation": 0,
+          "scale": 1
+        },
+        "holdAfter": {
+          "visible": true,
+          "x": 363.92573728228325,
+          "y": 577.0971647661315,
+          "rotation": 0,
+          "scale": 1
+        },
+        "heldAfterStop": [
+          "paper"
+        ],
+        "finalSound": {
+          "epoch": 4,
+          "enabled": true,
+          "paused": false,
+          "hidden": false,
+          "context": "running",
+          "failure": "",
+          "gains": {
+            "master": 0.72,
+            "machinery": 0.82,
+            "foley": 0.8,
+            "robot": 0.58,
+            "roles": 0.85
+          },
+          "active": 0,
+          "cached": 7
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "long working cycle, overlapping intake and independent role bursts",
+      "startUTC": "2026-11-28T03:01:10.247Z",
+      "evidence": {
+        "workOwner": "sample-1",
+        "heldAtQueuedReceipt": {
+          "pen": {
+            "side": "right",
+            "point": {
+              "x": -26,
+              "y": 0
+            },
+            "rotation": 117,
+            "scale": 1,
+            "followAngle": false
+          }
+        },
+        "queued": "overlap-1-1",
+        "behaviors": [
+          "intake",
+          "look-up",
+          "pen-adjust",
+          "consultation",
+          "thinking"
+        ],
+        "cues": [
+          {
+            "epoch": 2,
+            "id": "run-1-event-3",
+            "name": "director",
+            "category": "roles",
+            "visualMs": 14383.600000023842,
+            "variant": 1,
+            "pan": -0.4049479166666667,
+            "endPan": -0.4049479166666667,
+            "scheduledMs": 14385.200000017881,
+            "audioTime": 14.272,
+            "disposition": "played"
+          },
+          {
+            "epoch": 2,
+            "id": "run-1-event-4",
+            "name": "continuity",
+            "category": "roles",
+            "visualMs": 14385.40000000596,
+            "variant": 0,
+            "pan": 0.4036458333333333,
+            "endPan": 0.4036458333333333,
+            "scheduledMs": 14387,
+            "audioTime": 14.272,
+            "disposition": "played"
+          }
+        ],
+        "counts": [
+          2,
+          1
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "sideways Atlas gaze and nib contact on the same incoming frames",
+      "startUTC": "2026-11-28T03:02:22.543Z",
+      "evidence": {
+        "initial": "sample-1",
+        "maxOutstanding": 2,
+        "ownership": true,
+        "peakGripError": 0,
+        "peakNibError": 0.006400783328963455,
+        "rows": [
+          {
+            "afterIntakeStartMs": 183,
+            "nibError": 0.006400783328963455,
+            "gripError": 0,
+            "gazeX": -0.8461592518066582,
+            "gazeY": -0.7327027285047907,
+            "lens": "translate(-17.769 -1.734)",
+            "incomingX": 100,
+            "inkLength": 25
+          },
+          {
+            "afterIntakeStartMs": 200,
+            "nibError": 0.003839907658969881,
+            "gripError": 0,
+            "gazeX": -0.8668762184995084,
+            "gazeY": -0.767809355716654,
+            "lens": "translate(-18.204 -2.948)",
+            "incomingX": 100,
+            "inkLength": 38
+          },
+          {
+            "afterIntakeStartMs": 217,
+            "nibError": 0.003796718632016836,
+            "gripError": 0,
+            "gazeX": -0.8835183890381472,
+            "gazeY": -0.7955919992729366,
+            "lens": "translate(-18.554 -4.076)",
+            "incomingX": 100,
+            "inkLength": 51
+          },
+          {
+            "afterIntakeStartMs": 233,
+            "nibError": 0.003304705266102223,
+            "gripError": 0,
+            "gazeX": -0.8969572785657512,
+            "gazeY": -0.8175897734756284,
+            "lens": "translate(-18.836 -4.889)",
+            "incomingX": 100,
+            "inkLength": 64
+          },
+          {
+            "afterIntakeStartMs": 250,
+            "nibError": 0.004072946953825582,
+            "gripError": 0,
+            "gazeX": -0.9077350787154329,
+            "gazeY": -0.8347746945731156,
+            "lens": "translate(-19.067 -5.162)",
+            "incomingX": 100,
+            "inkLength": 78
+          },
+          {
+            "afterIntakeStartMs": 285,
+            "nibError": 0.004608803263283676,
+            "gripError": 0,
+            "gazeX": -0.923266501307001,
+            "gazeY": -0.8581944793098188,
+            "lens": "translate(-19.623 -5.262)",
+            "incomingX": 100,
+            "inkLength": 92
+          },
+          {
+            "afterIntakeStartMs": 333,
+            "nibError": 0.004100605849740626,
+            "gripError": 0,
+            "gazeX": -0.9368004784326792,
+            "gazeY": -0.8753106290516365,
+            "lens": "translate(-20.272 -5.313)",
+            "incomingX": 100,
+            "inkLength": 106
+          },
+          {
+            "afterIntakeStartMs": 350,
+            "nibError": 0.003944698117921051,
+            "gripError": 0,
+            "gazeX": -0.9396582702916779,
+            "gazeY": -0.8778789394161938,
+            "lens": "translate(-20.341 -5.322)",
+            "incomingX": 100,
+            "inkLength": 120
+          },
+          {
+            "afterIntakeStartMs": 367,
+            "nibError": 0.0021314056400413735,
+            "gripError": 0,
+            "gazeX": -0.9419421979986802,
+            "gazeY": -0.8793251591578075,
+            "lens": "translate(-20.366 -5.329)",
+            "incomingX": 100,
+            "inkLength": 134
+          },
+          {
+            "afterIntakeStartMs": 383,
+            "nibError": 0.0050430515117738575,
+            "gripError": 0,
+            "gazeX": -0.943775207825047,
+            "gazeY": -0.8798489312275478,
+            "lens": "translate(-20.386 -5.331)",
+            "incomingX": 100,
+            "inkLength": 148
+          },
+          {
+            "afterIntakeStartMs": 400,
+            "nibError": 0.001354178589527567,
+            "gripError": 0,
+            "gazeX": -0.9452188881686593,
+            "gazeY": -0.8795982159628255,
+            "lens": "translate(-20.402 -5.328)",
+            "incomingX": 100,
+            "inkLength": 162
+          },
+          {
+            "afterIntakeStartMs": 435,
+            "nibError": 0.0018294729682285843,
+            "gripError": 0,
+            "gazeX": -0.9472887855976582,
+            "gazeY": -0.8772787950768335,
+            "lens": "translate(-20.424 -5.312)",
+            "incomingX": 100,
+            "inkLength": 176
+          },
+          {
+            "afterIntakeStartMs": 483,
+            "nibError": 0.004551601016450318,
+            "gripError": 0,
+            "gazeX": -0.9490391289160536,
+            "gazeY": -0.8704170858474127,
+            "lens": "translate(-20.444 -5.269)",
+            "incomingX": 100,
+            "inkLength": 190
+          },
+          {
+            "afterIntakeStartMs": 500,
+            "nibError": 0.0037394714294953597,
+            "gripError": 0,
+            "gazeX": -0.9493911940253722,
+            "gazeY": -0.8674283229557906,
+            "lens": "translate(-20.447 -5.250)",
+            "incomingX": 100,
+            "inkLength": 204
+          },
+          {
+            "afterIntakeStartMs": 517,
+            "nibError": 0.004143289845332546,
+            "gripError": 0,
+            "gazeX": -0.9496635587194336,
+            "gazeY": -0.8641433077951393,
+            "lens": "translate(-20.450 -5.230)",
+            "incomingX": 100,
+            "inkLength": 218
+          },
+          {
+            "afterIntakeStartMs": 533,
+            "nibError": 0.0024812250202916344,
+            "gripError": 0,
+            "gazeX": -0.9498719296595777,
+            "gazeY": -0.8605821298625218,
+            "lens": "translate(-20.453 -5.208)",
+            "incomingX": 100,
+            "inkLength": 232
+          },
+          {
+            "afterIntakeStartMs": 550,
+            "nibError": 0.004106181944663478,
+            "gripError": 0,
+            "gazeX": -0.9500280739376614,
+            "gazeY": -0.8567793832689747,
+            "lens": "translate(-20.454 -5.185)",
+            "incomingX": 100,
+            "inkLength": 246
+          },
+          {
+            "afterIntakeStartMs": 586,
+            "nibError": 0.004133830960002457,
+            "gripError": 0,
+            "gazeX": -0.9502263486246509,
+            "gazeY": -0.8484075334527077,
+            "lens": "translate(-20.456 -5.134)",
+            "incomingX": 100,
+            "inkLength": 260
+          },
+          {
+            "afterIntakeStartMs": 967,
+            "nibError": 0.005954886359456028,
+            "gripError": 0,
+            "gazeX": -0.9477556911269942,
+            "gazeY": -0.6681961227762355,
+            "lens": "translate(-20.429 -4.045)",
+            "incomingX": 121.3821918800061,
+            "inkLength": 272
+          },
+          {
+            "afterIntakeStartMs": 1150,
+            "nibError": 0.0038191901395350308,
+            "gripError": 0,
+            "gazeX": -0.9427393856270381,
+            "gazeY": -0.5233256890260236,
+            "lens": "translate(-20.375 -3.171)",
+            "incomingX": 156.96915058223772,
+            "inkLength": 284
+          },
+          {
+            "afterIntakeStartMs": 1167,
+            "nibError": 0.004654079775969046,
+            "gripError": 0,
+            "gazeX": -0.942091256523528,
+            "gazeY": -0.5096408593803131,
+            "lens": "translate(-20.368 -3.089)",
+            "incomingX": 160.75389722831392,
+            "inkLength": 296
+          },
+          {
+            "afterIntakeStartMs": 1183,
+            "nibError": 0.0028877904468040494,
+            "gripError": 0,
+            "gazeX": -0.9414169218011312,
+            "gazeY": -0.49566139586794483,
+            "lens": "translate(-20.360 -3.004)",
+            "incomingX": 164.56144355298102,
+            "inkLength": 308
+          },
+          {
+            "afterIntakeStartMs": 1200,
+            "nibError": 0.0038077014781725932,
+            "gripError": 0,
+            "gazeX": -0.9407213377847259,
+            "gazeY": -0.4814286658218463,
+            "lens": "translate(-20.353 -2.918)",
+            "incomingX": 168.3689898776477,
+            "inkLength": 320
+          },
+          {
+            "afterIntakeStartMs": 1217,
+            "nibError": 0.004285211935604581,
+            "gripError": 0,
+            "gazeX": -0.9400058233471905,
+            "gazeY": -0.4669197613532796,
+            "lens": "translate(-20.345 -2.831)",
+            "incomingX": 172.4004724398174,
+            "inkLength": 333
+          },
+          {
+            "afterIntakeStartMs": 1252,
+            "nibError": 0.004499018156240125,
+            "gripError": 0,
+            "gazeX": -0.9384814465578678,
+            "gazeY": -0.43843754318366385,
+            "lens": "translate(-20.328 -2.659)",
+            "incomingX": 181.43784590917988,
+            "inkLength": 346
+          },
+          {
+            "afterIntakeStartMs": 1300,
+            "nibError": 0.0060326913877780525,
+            "gripError": 0,
+            "gazeX": -0.9359114879496125,
+            "gazeY": -0.3983594745375517,
+            "lens": "translate(-20.300 -2.417)",
+            "incomingX": 194.98033648339043,
+            "inkLength": 359
+          },
+          {
+            "afterIntakeStartMs": 1317,
+            "nibError": 0.00515250060347214,
+            "gripError": 0,
+            "gazeX": -0.9349868958158785,
+            "gazeY": -0.3852646904025707,
+            "lens": "translate(-20.290 -2.338)",
+            "incomingX": 199.51259284790538,
+            "inkLength": 372
+          },
+          {
+            "afterIntakeStartMs": 1333,
+            "nibError": 0.00517251501789649,
+            "gripError": 0,
+            "gazeX": -0.9340376276644821,
+            "gazeY": -0.37228819409790903,
+            "lens": "translate(-20.280 -2.259)",
+            "incomingX": 204.0177099527529,
+            "inkLength": 385
+          },
+          {
+            "afterIntakeStartMs": 1350,
+            "nibError": 0.002852185731761858,
+            "gripError": 0,
+            "gazeX": -0.9330548077348867,
+            "gazeY": -0.35924714577555633,
+            "lens": "translate(-20.269 -2.180)",
+            "incomingX": 208.54996631726834,
+            "inkLength": 398
+          },
+          {
+            "afterIntakeStartMs": 1366,
+            "nibError": 0.0025869760347052057,
+            "gripError": 0,
+            "gazeX": -0.9320439112505002,
+            "gazeY": -0.346174511761562,
+            "lens": "translate(-20.258 -2.102)",
+            "incomingX": 213.08222268178332,
+            "inkLength": 411
+          },
+          {
+            "afterIntakeStartMs": 1401,
+            "nibError": 0.0045084254521665455,
+            "gripError": 0,
+            "gazeX": -0.9299393331680691,
+            "gazeY": -0.3198318680076442,
+            "lens": "translate(-20.235 -1.942)",
+            "incomingX": 222.14673541081365,
+            "inkLength": 424
+          },
+          {
+            "afterIntakeStartMs": 1450,
+            "nibError": 0.003332974460071896,
+            "gripError": 0,
+            "gazeX": -0.9266538523898672,
+            "gazeY": -0.27756673536727383,
+            "lens": "translate(-20.199 -1.687)",
+            "incomingX": 233.8429126329116,
+            "inkLength": 437
+          },
+          {
+            "afterIntakeStartMs": 1467,
+            "nibError": 0.004803974506814148,
+            "gripError": 0,
+            "gazeX": -0.9255611757802529,
+            "gazeY": -0.26174890294622405,
+            "lens": "translate(-20.187 -1.591)",
+            "incomingX": 237.6276592789878,
+            "inkLength": 450
+          },
+          {
+            "afterIntakeStartMs": 1483,
+            "nibError": 0.0027996204596205986,
+            "gripError": 0,
+            "gazeX": -0.9244571524005893,
+            "gazeY": -0.24510389298557697,
+            "lens": "translate(-20.175 -1.490)",
+            "incomingX": 241.435205603655,
+            "inkLength": 463
+          },
+          {
+            "afterIntakeStartMs": 1500,
+            "nibError": 0.00333226783117381,
+            "gripError": 0,
+            "gazeX": -0.9233499591168862,
+            "gazeY": -0.22790708609101057,
+            "lens": "translate(-20.163 -1.386)",
+            "incomingX": 245.2199522497312,
+            "inkLength": 476
+          },
+          {
+            "afterIntakeStartMs": 1517,
+            "nibError": 0.002606416232025089,
+            "gripError": 0,
+            "gazeX": -0.9222249797672225,
+            "gazeY": -0.21006767534080673,
+            "lens": "translate(-20.151 -1.277)",
+            "incomingX": 249.0274985743979,
+            "inkLength": 489
+          },
+          {
+            "afterIntakeStartMs": 1533,
+            "nibError": 0.0033319010932614844,
+            "gripError": 0,
+            "gazeX": -0.9210854749394832,
+            "gazeY": -0.19174761967157844,
+            "lens": "translate(-20.138 -1.166)",
+            "incomingX": 252.83504489906505,
+            "inkLength": 502
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "real browser hidden and visible transition, without replay",
+      "startUTC": "2026-11-28T03:02:36.238Z",
+      "evidence": {
+        "visibility": [
+          [
+            "hidden",
+            855.0999999940395
+          ],
+          [
+            "visible",
+            1236.5
+          ]
+        ],
+        "receivedOnReturn": 0,
+        "frozenCueCount": 1
+      },
+      "pass": true
+    },
+    {
+      "name": "saved current, duplicate, gapped, reconnect and unknown cuts remain silent",
+      "startUTC": "2026-11-28T03:02:37.541Z",
+      "evidence": {
+        "cuts": [
+          {
+            "count": 2,
+            "quality": "current",
+            "source": "Saved observations · Not live"
+          },
+          {
+            "count": 2,
+            "quality": "stale",
+            "source": "Saved observations · Not live"
+          },
+          {
+            "count": 1,
+            "quality": "current",
+            "source": "Saved observations · Not live"
+          },
+          {
+            "count": null,
+            "quality": "unavailable",
+            "source": "Saved observations · Not live"
+          }
+        ],
+        "played": 0,
+        "active": 0
+      },
+      "pass": true
+    },
+    {
+      "name": "queue arrival is removed when importing unknown saved state",
+      "startUTC": "2026-11-28T03:02:37.846Z",
+      "evidence": {
+        "visibleBeforeImport": true,
+        "unknown": null,
+        "queuedVisible": false,
+        "renderedDisplay": "none",
+        "source": "Saved observations · Not live"
+      },
+      "pass": true
+    },
+    {
+      "name": "audio context denied; visual cycle still completes",
+      "startUTC": "2026-11-28T03:02:45.964Z",
+      "evidence": {
+        "failure": "NotAllowedError",
+        "finalCounts": [
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "browser-injected panner failure and explicit context closure update the sound button and permit one-click recovery",
+      "startUTC": "2026-11-28T03:02:47.085Z",
+      "evidence": {
+        "injected": "One transient stereo-panner failure, followed by explicit closure of a real browser AudioContext",
+        "playbackFailure": {
+          "sound": {
+            "epoch": 1,
+            "enabled": false,
+            "paused": false,
+            "hidden": false,
+            "context": "unopened",
+            "failure": "NotSupportedError",
+            "gains": {
+              "master": 0.72,
+              "machinery": 0.82,
+              "foley": 0.8,
+              "robot": 0.58,
+              "roles": 0.85
+            },
+            "active": 0,
+            "cached": 0
+          },
+          "pressed": "false",
+          "message": "Audio is unavailable in this browser. The workshop can continue silently; try Sound on again.",
+          "contexts": [
+            "closed"
+          ]
+        },
+        "closed": {
+          "sound": {
+            "epoch": 2,
+            "enabled": false,
+            "paused": false,
+            "hidden": false,
+            "context": "unopened",
+            "failure": "InvalidStateError",
+            "gains": {
+              "master": 0.72,
+              "machinery": 0.82,
+              "foley": 0.8,
+              "robot": 0.58,
+              "roles": 0.85
+            },
+            "active": 0,
+            "cached": 0
+          },
+          "pressed": "false",
+          "message": "Audio is unavailable in this browser. The workshop can continue silently; try Sound on again.",
+          "contexts": [
+            "closed",
+            "closed"
+          ]
+        },
+        "recovered": {
+          "sound": {
+            "epoch": 4,
+            "enabled": true,
+            "paused": false,
+            "hidden": false,
+            "context": "running",
+            "failure": "",
+            "gains": {
+              "master": 0.72,
+              "machinery": 0.82,
+              "foley": 0.8,
+              "robot": 0.58,
+              "roles": 0.85
+            },
+            "active": 1,
+            "cached": 1
+          },
+          "pressed": "true",
+          "message": "Workshop sounds enabled. Continuity uses a quieter cue.",
+          "contexts": [
+            "closed",
+            "closed",
+            "running"
+          ]
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "blocked character image preserves the current appearance and retries the same selection",
+      "startUTC": "2026-11-28T03:02:48.693Z",
+      "evidence": {
+        "retained": {
+          "character": "pixel",
+          "room": "study",
+          "selected": "pixel",
+          "warning": "Aureus artwork could not load. Select Aureus to retry.",
+          "warningHidden": false,
+          "source": "Demonstration · No live connection"
+        },
+        "recovered": {
+          "character": "aureus",
+          "room": "study",
+          "selected": "aureus",
+          "warning": "",
+          "warningHidden": true,
+          "source": "Demonstration · No live connection"
+        },
+        "finalCounts": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "pass": true
+    }
+  ],
+  "previousAttempts": []
+}

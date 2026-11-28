@@ -102,3 +102,9 @@ The real browser recordings have measured signal, stereo, timing and level check
 The observation importer proves a local contract, not a connection to actual contest events. Qualifying a live source requires an identified authorized target, its event meanings, authoritative snapshots and reconnect/order guarantees. Current source findings and missing guarantees are in [RUNTIME_INTERFACE.md](RUNTIME_INTERFACE.md). No running Hermes environment, ETHOS contract or contest submission is modified by this prototype.
 
 For exact verified scope, source hashes, independent review, browser results and the next action, continue from [CHECKPOINTS.md](../CHECKPOINTS.md).
+
+### Source-pinned C16 browser qualification
+
+Run `node qa/av15-browser.mjs --out PATH_TO_NEW_DIRECTORY` from the committed prototype. The runner serves the selected Git revision's visualizer files to Chrome over loopback. It stamps each case with run, browser, source commit/tree and version, and records the case SHA-256s in `run-manifest.json`. A current run applies the same 80 ms cue-to-frame limit in the matrix and recorded case. The grip test measures actual rendered prop and finger-layer transforms and runs a deliberate translated-layer control. `--only contact` runs that control alone.
+
+Recheck a complete new matrix with `node qa/av15-audit.mjs EVIDENCE_DIRECTORY`. Use `--write` only to create a new audit file in the chosen directory. Recheck the read-only C12 archive explicitly with `node qa/av15-audit.mjs evidence/av15 --historical`. The historical archive and the partial [C13 first attempt](evidence/c13-review-repairs-initial/) remain separate from current qualification. Encoded browser media and timing measurements leave listening/fatigue and owner acceptance open.

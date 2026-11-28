@@ -1,5 +1,5 @@
 // Loaded only by the qualification driver, after the actual page is ready.
-import {cueCoverage,expectedCounts as expected,timingCoverage} from './av15-coverage.js';
+import {cueCoverage,currentTimingVersion,expectedCounts as expected,timingCoverage} from './av15-coverage.js';
 export {cueCoverage};
 const $=s=>document.querySelector(s);
 const app=()=>window.pixelPreview;
@@ -24,10 +24,51 @@ export async function select({robot,room,outcome,reduced}){
   $('#outcome').value=outcome;
 }
 
+function renderedContact(element, side, point) {
+  const finger=element.parentElement?.parentElement?.querySelector('[data-grip-origin="'+side+'"]');
+  const grip=finger?.getScreenCTM(), prop=element.getScreenCTM();
+  if(!grip||!prop||!finger.getClientRects().length)throw Error('Missing rendered '+side+' finger landmark');
+  const a=new DOMPoint(Number(finger.dataset.gripX),Number(finger.dataset.gripY)).matrixTransform(grip);
+  const b=new DOMPoint(point.x,point.y).matrixTransform(prop);
+  const error=Math.hypot(a.x-b.x,a.y-b.y);
+  if(!Number.isFinite(error))throw Error('Invalid rendered '+side+' hand contact');
+  return error;
+}
+
+export async function probeContactControl(){
+  const config={robot:'pixel',room:'bright',outcome:'local',reduced:false};
+  await select(config);
+  const host=app(), paper=$('[data-prop="active-paper"]');
+  $('#play-cycle').click();
+  try{
+    const deadline=performance.now()+30000;
+    while(performance.now()<deadline){
+      await new Promise(requestAnimationFrame);
+      const hand=host.getMotion().held.paper;
+      if(!hand)continue;
+      const layer=paper.parentElement;
+      const previous=layer.getAttribute('transform');
+      const clean=renderedContact(paper,hand.side,hand.point);
+      let shifted;
+      try{
+        layer.setAttribute('transform',(previous?previous+' ':'')+'translate(20 0)');
+        shifted=renderedContact(paper,hand.side,hand.point);
+      }finally{
+        if(previous===null)layer.removeAttribute('transform');
+        else layer.setAttribute('transform',previous);
+      }
+      const restored=renderedContact(paper,hand.side,hand.point);
+      return {clean,shifted,restored,failures:clean<=.35&&shifted>5&&restored<=.35?[]:
+        ['Rendered grip oracle did not detect and recover from a deliberate 20-unit translation']};
+    }
+    throw Error('No held paper for rendered grip negative control');
+  }finally{$('#stop-cycle').click();}
+}
+
 export async function runCase(config){
   await select(config);
   const host=app(), start=performance.now(), errors=new Set(), phases=[], holds=new Set();
-  let frames=0,maxSlip=0,inkChanges=0,previousInk='',lidOpen=false,contentsInOpen=false,closedAfterLoad=false;
+  let frames=0,maxSlip=0,maxRenderedSlip=0,inkChanges=0,previousInk='',lidOpen=false,contentsInOpen=false,closedAfterLoad=false;
   const markers=new Map();
   const mark=(key,now)=>{if(!markers.has(key))markers.set(key,now);};
   const atlasWriting=new Set(),atlasInbound=new Set(),atlasOutbound=new Set();
@@ -48,6 +89,7 @@ export async function runCase(config){
       const a=anchors[h.side+'Grip'];
       maxSlip=Math.max(maxSlip,Math.hypot(x-a.x,y-a.y));
       if(screen[k].parentElement?.getAttribute('data-grip-layer')!==h.side)errors.add(k+' not inside '+h.side+' grip');
+      else maxRenderedSlip=Math.max(maxRenderedSlip,renderedContact(screen[k],h.side,h.point));
     }
     if(m.held.pen)mark('pen',now);
     if(m.props.paper?.visible)mark('printer',now);
@@ -106,6 +148,7 @@ export async function runCase(config){
   if(send&&(!holds.has('cap')||!holds.has('capsule')||!closedAfterLoad))errors.add('Incomplete capsule handoff');
   if(config.outcome==='split'&&!holds.has('note'))errors.add('Missing separate review note');
   if(maxSlip>1e-5)errors.add('Hand contact slipped');
+  if(maxRenderedSlip>.35)errors.add('Rendered hand contact slipped');
   if($('#count-summary').textContent!=='Received 1 · Completed '+counts[1]+' · Needs review '+review)errors.add('Rendered counters disagree');
   if($('#source-mode').textContent!=='Demonstration · No live connection')errors.add('Incorrect source identity');
   if(!$('#media-fallback').hidden)errors.add('Missing artwork');
@@ -125,10 +168,10 @@ export async function runCase(config){
     if(cue.name==='nib')pair.visualStrokeId=marker.slice(4);
     sync.push(pair);
   }
-  const timingVersion=2;
+  const timingVersion=currentTimingVersion;
   for(const reason of timingCoverage({...config,timingVersion},trace,sync))errors.add(reason);
   return {...config,timingVersion,sync,startMs:start,durationMs:Math.round(performance.now()-start),frames,counts,
-    maxGripErrorPx:maxSlip,inkChanges,heldProps:[...holds],closedAfterLoad,phases,
+    maxGripErrorPx:maxSlip,maxRenderedGripErrorPx:maxRenderedSlip,inkChanges,heldProps:[...holds],closedAfterLoad,phases,
     distinctAtlasLensPositions:{writing:atlasWriting.size,inbound:atlasInbound.size,outbound:atlasOutbound.size},
     cues:trace,failures:[...errors]};
 }

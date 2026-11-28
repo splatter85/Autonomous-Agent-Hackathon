@@ -1,3 +1,5 @@
+export const timingLimitMs = 80;
+export const currentTimingVersion = 2;
 const expectedCases = new Set();
 for (const robot of ['pixel','nexus','atlas','aureus'])
   for (const room of ['bright','study'])
@@ -22,6 +24,9 @@ function requiredTimings({outcome,reduced}) {
 export function cueCoverage({outcome,reduced},trace) {
   const played = trace.filter(row => row.disposition === 'played');
   const audible = new Set(played.map(row => row.name)), findings = [];
+  if (reduced && !['intake','printer','servo'].every(name =>
+      trace.some(row => row.name === name && row.disposition === 'reduced')))
+    findings.push('Missing reduced-mode suppression trace');
   if (reduced && played.some(row => row.category !== 'roles')) findings.push('Reduced cycle played decorative audio');
   const needed = reduced ? [] : ['intake','impact','scanner','printer','paper','servo'];
   if (!reduced && outcome !== 'review') needed.push('pen','nib','thought');
@@ -32,9 +37,11 @@ export function cueCoverage({outcome,reduced},trace) {
   return findings;
 }
 
-export function timingCoverage(config,trace,pairs) {
+export function timingCoverage(config,trace,pairs,{historical=false}={}) {
   const errors = [], required = new Set(requiredTimings(config));
   const cues = new Map(), matched = new Set(), inkFrames = new Set();
+  if (historical ? config.timingVersion !== undefined : config.timingVersion !== currentTimingVersion)
+    errors.push('Unexpected or missing timing evidence version');
   for (const cue of trace) {
     if (cue.disposition !== 'played' || !timedFamilies.has(cue.name)) continue;
     const key = keyFor(cue);
@@ -52,8 +59,10 @@ export function timingCoverage(config,trace,pairs) {
     matched.add(key);
     if (![pair.frameMs,pair.scheduledMs,pair.deltaMs].every(Number.isFinite) ||
         Number((pair.scheduledMs-pair.frameMs).toFixed(2)) !== pair.deltaMs) errors.push('Invalid timing measurement '+key);
+    if (Math.abs(pair.scheduledMs-pair.frameMs) > timingLimitMs + 1e-9)
+      errors.push('Timing exceeds '+timingLimitMs+' ms for '+key);
     if (pair.name === 'nib') {
-      if (config.timingVersion === 2 && pair.visualStrokeId !== pair.id) errors.push('Ink marker does not identify '+key);
+      if (!historical && pair.visualStrokeId !== pair.id) errors.push('Ink marker does not identify '+key);
       if (inkFrames.has(pair.frameMs)) errors.push('Multiple strokes use the same ink frame '+key);
       inkFrames.add(pair.frameMs);
     }
@@ -65,7 +74,20 @@ export function timingCoverage(config,trace,pairs) {
   return errors;
 }
 
-export function auditReceipts(receipts) {
+const gitId = /^[a-f0-9]{40}$/;
+const uuid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
+export function validRun(run) {
+  return run?.schemaVersion === 1 && run.timingVersion === currentTimingVersion &&
+    uuid.test(run.id) && gitId.test(run.sourceCommit) && gitId.test(run.sourceTree) &&
+    typeof run.browser === 'string' && run.browser.length > 0;
+}
+
+export function sameRun(actual, expected) {
+  return validRun(actual) && validRun(expected) &&
+    ['id','sourceCommit','sourceTree','browser'].every(key => actual[key] === expected[key]);
+}
+
+export function auditReceipts(receipts,{historical=false,run}={}) {
   const seen = new Set(), failures = [], pairs = [];
   for (const {name,receipt:r} of receipts) {
     const config = [r.robot,r.room,r.outcome,r.reduced===true?'reduced':r.reduced===false?'normal':'invalid'].join('-');
@@ -73,6 +95,8 @@ export function auditReceipts(receipts) {
     const cues = Array.isArray(r.cues) ? r.cues : [], sync = Array.isArray(r.sync) ? r.sync : [];
     for (const field of ['failures','cues','sync']) if (!Array.isArray(r[field])) check.push('Missing receipt array '+field);
     if (!Number.isInteger(r.frames) || r.frames <= 0) check.push('Missing positive browser frame count');
+    if (!historical && (!Number.isFinite(r.maxRenderedGripErrorPx) || r.maxRenderedGripErrorPx > .35))
+      check.push('Missing or excessive rendered hand contact error');
     const counts = Object.hasOwn(expectedCounts,r.outcome) ? expectedCounts[r.outcome] : null;
     if (!Array.isArray(r.counts) || !counts || r.counts.length !== counts.length || !counts.every((n,i)=>n===r.counts[i]))
       check.push('Missing or incorrect work outcome counts');
@@ -80,7 +104,8 @@ export function auditReceipts(receipts) {
     if (name !== config+'.json') check.push('Receipt filename does not match '+config);
     if (seen.has(config)) check.push('Duplicate case configuration '+config);
     seen.add(config);
-    check.push(...cueCoverage(r,cues),...timingCoverage(r,cues,sync));
+    if (historical ? r.run !== undefined : !sameRun(r.run,run)) check.push('Receipt does not belong to the selected evidence run');
+    check.push(...cueCoverage(r,cues),...timingCoverage(r,cues,sync,{historical}));
     if (r.robot === 'atlas' && !r.reduced) {
       const pos = r.distinctAtlasLensPositions || {};
       const axes = ['inbound'];
@@ -93,7 +118,7 @@ export function auditReceipts(receipts) {
   }
   const missing = [...expectedCases].filter(config => !seen.has(config));
   for (const config of missing) failures.push({name:config+'.json',check:['Missing case configuration']});
-  const outliers = pairs.filter(p => Math.abs(p.scheduledMs-p.frameMs) > 80);
+  const outliers = pairs.filter(p => Math.abs(p.scheduledMs-p.frameMs) > timingLimitMs + 1e-9);
   return {unique:seen.size,expected:expectedCases.size,missing,failures,
     method:'Compared each expected cue with its observed frame. Delta is the audio scheduler timestamp minus the visible frame timestamp in milliseconds. The target is within 80 ms. Physical speaker latency is outside this measurement.',
     synchronization:{count:pairs.length,maxAbsMs:pairs.length?Math.max(...pairs.map(p=>Math.abs(p.deltaMs))):null,
