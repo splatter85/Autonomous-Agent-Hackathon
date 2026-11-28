@@ -8,10 +8,16 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 const out=process.argv[2];if(!out)throw Error('Usage: node qa/visual-audit.mjs OUTPUT [--quick]');
 const quick=process.argv.includes('--quick'),step=96;
-const cast=['pixel','nexus','atlas','aureus'];
+const allCast=['pixel','nexus','atlas','aureus'];
+const castArg=process.argv.find(a=>a.startsWith('--cast='))?.slice(7);
+const cast=castArg?castArg.split(','):allCast;
+assert.ok(cast.length&&cast.every(c=>allCast.includes(c)),'Unknown cast filter');
+const actionArg=process.argv.find(a=>a.startsWith('--action='))?.slice(9);
+const selected=actionArg?new Set(actionArg.split(',')):null;
+const includes=a=>!selected||selected.has(a);
 const rooms={pixel:'bright',nexus:'study',atlas:'observatory',aureus:'conservatory'};
 const expected={dispatch:[1,1,1,1,0],local:[1,1,0,0,0],review:[1,0,0,0,1],split:[1,1,1,1,1]};
-const outcomes=quick?['split','local','review']:Object.keys(expected);
+const outcomes=quick&&!selected?['split','local','review']:Object.keys(expected);
 const extras={thumbs:2800,hat:8200,popper:3400,blower:3800,fireworks:4800,'desk-pop':4000,passer:7600,coffee:23000,birthday:42000,'desk-top':11200,'desk-keepsake':11200,'wrist-check':3400,cleaner:14000,'delivery-cart':14500};
 const commit=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const sha=b=>createHash('sha256').update(b).digest('hex');
@@ -57,11 +63,12 @@ async function work(character,outcome){
  let p=await open(character),trace=[];
  try{await beginWork(p.page,outcome);for(let i=0;i<1500;i++){await advance(p.page,step);const f=await read(p.page);trace.push(f);if(!f.busy)break;}}finally{await p.context.close();}
  assert.deepEqual(trace.at(-1).facts,expected[outcome],character+' '+outcome);assert.equal(trace.at(-1).busy,false);
- const targets=plan(trace),frames=[];
+ const targets=plan(trace),frames=[];let replayPhaseDifferences=0,replayOwnershipDifferences=0;
  p=await open(character);
  try{await beginWork(p.page,outcome);const scheduled=new Map(targets.map(t=>[t.index,t.reasons]));let previous=null;
   for(let index=0;index<1500;index++){
    await advance(p.page,step);const f=await read(p.page),reasons=[...(scheduled.get(index)??[])];
+   if(trace[index]){if(trace[index].phase!==f.phase){replayPhaseDifferences++;if(scheduled.has(index))reasons.push('planned-phase-differs');}if(ownerKey(trace[index])!==ownerKey(f)){replayOwnershipDifferences++;if(scheduled.has(index))reasons.push('planned-ownership-differs');}}
    if(!previous||f.phase!==previous.phase)reasons.push('actual-phase-entry');
    if(previous&&ownerKey(f)!==ownerKey(previous))reasons.push('actual-grip-change');
    if(!f.busy)reasons.push('actual-settled');
@@ -72,7 +79,7 @@ async function work(character,outcome){
   const covered=new Set(frames.map(f=>f.phase));
   for(const f of trace)assert.ok(covered.has(f.phase),'missing phase: '+f.phase);
  }finally{await p.context.close();}
- const info={character,room:rooms[character],action:'work-'+outcome,traceSamples:trace.length,stepMs:step,frames,finalFacts:trace.at(-1).facts};
+ const info={character,room:rooms[character],action:'work-'+outcome,traceSamples:trace.length,stepMs:step,replayPhaseDifferences,replayOwnershipDifferences,frames,finalFacts:trace.at(-1).facts};
  await writeFile(path.join(folder,'receipt.json'),JSON.stringify(info,null,2));cases.push({character,action:info.action,frames:frames.length,traceSamples:trace.length});console.log(character,info.action,frames.length,'frames');
 }
 async function decoration(character,kind,duration){
@@ -101,12 +108,12 @@ async function idle(character){
 }
 try{
  for(const character of cast){
-  for(const outcome of outcomes)await work(character,outcome);
-  await idle(character);
-  for(const [kind,duration]of Object.entries(extras))await decoration(character,kind,duration);
+  for(const outcome of outcomes)if(includes('work-'+outcome))await work(character,outcome);
+  if(includes('idle'))await idle(character);
+  for(const [kind,duration]of Object.entries(extras))if(includes('decor-'+kind))await decoration(character,kind,duration);
  }
  assert.deepEqual(h.errors,[]);
 }finally{
- await writeFile(path.join(out,'audit.json'),JSON.stringify({commit,method:'96ms phase census then exact controlled-clock replay; real Chromium screenshots; original scene; no live source',browser:h.browser.version(),quick,elapsedMs:Date.now()-started,cases,sources:h.sources,errors:h.errors,reviewStatus:'UNREVIEWED'},null,2));
+ await writeFile(path.join(out,'audit.json'),JSON.stringify({commit,method:'96ms phase census then exact controlled-clock replay; real Chromium screenshots; original scene; no live source',browser:h.browser.version(),quick,cast,selectedActions:selected?[...selected]:null,elapsedMs:Date.now()-started,cases,sources:h.sources,errors:h.errors,reviewStatus:'UNREVIEWED'},null,2));
  await h.close();
 }
