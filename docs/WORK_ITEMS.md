@@ -34,9 +34,20 @@
           "events": [],
           "profile": "eutonos.work-attribution.v1"
         },
+        "checkpoint": {
+          "checks": [
+            "Four suit-source checks passed. Native Hermes context added the boundary on the fixture Worker alone. An isolated spool admitted one case, preserved original ticket and attachment bytes and ignored its second scan."
+          ],
+          "date": "2026-11-28",
+          "result": "Prompt 2 preparation is verified. The native Prompt 1 Builder still owns the required live handoff.",
+          "what": "Recorded Prompt 2 preparation.",
+          "why": "Keep the working stages and live qualification evidence distinct."
+        },
+        "last_work_request": "0a57fa42673db3c1e49ae482f296318d13367362c198cff0cda380445a3544ed",
         "progress": {
-          "basis": "The recipe is pinned and overlap cases are prepared. No contest runtime stage is verified, and the build, evaluation and packaging effort has not been measured.",
-          "percent": null
+          "basis": "Overall effort unknown while the live handoff, evaluation and target integration are open.",
+          "percent": null,
+          "updated_on": "2026-11-28"
         },
         "stage_order": {
           "profile": "eutonos.stage-order.v1",
@@ -127,12 +138,27 @@
           },
           "events": [],
           "profile": "eutonos.work-attribution.v1"
+        },
+        "checkpoint": {
+          "checks": [
+            "Four suit-source checks passed. Native Hermes context added the boundary on the fixture Worker alone. An isolated spool admitted one case, preserved original ticket and attachment bytes and ignored its second scan."
+          ],
+          "date": "2026-11-28",
+          "result": "Prepared OP2-731 and passed fixture-only checks at local commit 2ed71cf3a8c5d8e7c5f60504cef13f9a0d1dbab2. The live Prompt 2 stage remains blocked on the Prompt 1 Builder handoff.",
+          "what": "Added the four inputs for OP2-731 and exercised the scoped loader and spool in separate temporary desks.",
+          "why": "Verify the Operator and a fresh synthetic case while preserving the live Worker and its pending dependency."
+        },
+        "last_work_request": "ac60346b1f79159cd3e1f54610eff34626e0f1ddcbaaf7108df601bcaade4a0f",
+        "progress": {
+          "basis": "Source and case preparation verified; the remaining live dependency and integration effort are unmeasured.",
+          "percent": null,
+          "updated_on": "2026-11-28"
         }
       },
       "id": "agentware-contest-stage-2",
-      "next_action": "Verify a fresh synthetic task on the existing Worker, including the resulting artifact and independent destination check.",
+      "next_action": "After the verified Prompt 1 handoff, equip the enrolled Worker, admit OP2-731 once and observe Director advice, actual research, independently checked output and task close.",
       "parent_id": "agentware-contest-build",
-      "status": "planned",
+      "status": "blocked",
       "summary": "The Builder equips the same Worker with orientation, skill discovery, lessons, Director advice and research, and arranges its first Operator test.",
       "title": "Build the Operator",
       "type": "stage"
@@ -2662,5 +2688,5 @@
 
 
 ```tokenslang-ram-links
-{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json","RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json"],"work_id":"agent-visualizer"}],"profile":"eutonos.tokenslang.ram-links.v2"}
+{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json","RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json"],"work_id":"agent-visualizer"},{"memories":["RAM/record-10675fcd1df1ffd2c48d74fbc64e6e3aa8e618f92f50568b62167a2808f69d65.json","RAM/record-6d2e281711447b4dcd40c337866815c79d078be708980afb3c868495fda43070.json"],"work_id":"agentware-contest-stage-2"}],"profile":"eutonos.tokenslang.ram-links.v2"}
 ```
