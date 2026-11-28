@@ -90,6 +90,29 @@ class ObjectivesTest(unittest.TestCase):
         self.assertEqual(out['run']['reason'], 'Authorized synthetic receiving work')
         self.assertEqual(self.run_cli('status'), out)
 
+    def test_checkpoint_and_pause_cli_preserve_open_assignment(self):
+        worker = self.bind()
+        self.run_cli('run', '--reason', 'authorized', '--session', worker)
+        self.run_cli('task', '--id', 'sample-task', '--state', 'open', '--dependency', 'dock count')
+        args = ('checkpoint', '--session', worker, '--id', 'sample-task', '--next-step', 'Verify saved report')
+        marked = self.run_cli(*args)
+        self.assertEqual(marked['current_task']['checkpoint']['next_step'], 'Verify saved report')
+        self.assertEqual(self.run_cli(*args), marked)
+        paused = self.run_cli('pause', '--session', worker, '--reason', 'Await dock count')
+        self.assertEqual(paused['current_task'], marked['current_task'])
+        self.assertEqual(paused['current_task']['dependencies'], ['dock count'])
+        self.assertFalse(paused['run']['enabled'])
+        self.assertFalse(paused['run']['owner_hold'])
+
+    def test_nonworker_cannot_pause_or_checkpoint(self):
+        other = self.bind(role='director')
+        before = self.run_cli('status')
+        self.assertIn('only the enrolled Worker',
+                      self.run_cli('pause', '--session', other, '--reason', 'wait', ok=False))
+        self.assertIn('only the enrolled Worker', self.run_cli('checkpoint', '--session', other,
+                      '--id', 'sample-task', '--next-step', 'refresh', ok=False))
+        self.assertEqual(self.run_cli('status'), before)
+
     def test_role_cannot_release_an_owner_hold(self):
         session_id = self.bind()
         self.run_cli('stop', '--reason', 'Owner paused fixture')

@@ -96,6 +96,48 @@ def resume(root: Path, reason: str, session: str | None, owner_input: str | None
 TASK_STATES = ('open', 'waiting', 'closed')
 
 
+def worker_identity(root: Path, session_id: str) -> str:
+    if enrolled_role(root, session_id) != 'worker':
+        raise ValueError('only the enrolled Worker can record this transition')
+    return f'role:worker:{session_id[:16]}'
+
+
+def pause(root: Path, reason: str, session_id: str) -> dict:
+    """Pause automatic wakes without closing the task or impersonating an owner STOP."""
+    if not reason.strip():
+        raise ValueError('a resume condition is required')
+    with serialized(root, '.objectives-lock.sqlite'):
+        identity = worker_identity(root, session_id)
+        data = load(root)
+        if data['run'].get('owner_hold') is not False:
+            raise ValueError('owner hold in force or unknown; leave it unchanged')
+        run = {'enabled': False, 'owner_hold': False, 'set_by': identity, 'reason': reason.strip()}
+        if data['run'] != run:
+            data['run'] = run
+            data['revision'] += 1
+            write_json(root / RECORD, data, replace=True)
+        return data
+
+
+def checkpoint(root: Path, task_id: str, next_step: str, session_id: str) -> dict:
+    """Record a new actionable continuation without altering approval, task state or Run."""
+    if not next_step.strip():
+        raise ValueError('an actionable next step is required')
+    with serialized(root, '.objectives-lock.sqlite'):
+        identity = worker_identity(root, session_id)
+        data = load(root)
+        current = data.get('current_task')
+        if not isinstance(current, dict) or current.get('id') != task_id or current.get('state') != 'open':
+            raise ValueError('checkpoint requires the matching open task')
+        prior = current.get('checkpoint') or {}
+        if prior.get('next_step') != next_step.strip():
+            data['revision'] += 1
+            current['checkpoint'] = {'revision': data['revision'], 'next_step': next_step.strip(),
+                                     'set_by': identity}
+            write_json(root / RECORD, data, replace=True)
+        return data
+
+
 def valid_relative_parts(parts: list[str]) -> bool:
     return all(re.fullmatch(r'[A-Za-z0-9_. -]+', part) and part not in ('.', '..')
                and not part.endswith((' ', '.')) and not reserved_name(part) for part in parts)
@@ -134,6 +176,8 @@ def set_task(root: Path, task_id: str, order: str | None, state: str | None,
         task = {'id': task_id, 'order': order or previous.get('order'), 'state': 'closed' if close else state,
                 'evidence': list(dict.fromkeys([*previous.get('evidence', []), *evidence])),
                 'dependencies': dependencies or (previous.get('dependencies', []) if close else [])}
+        if 'checkpoint' in previous and task['order'] == previous.get('order'):
+            task['checkpoint'] = previous['checkpoint']
         if close:
             data['closed_tasks'] = closed_tasks + [task]
             data['current_task'] = None
@@ -186,6 +230,13 @@ def main():
     run.add_argument('--reason', required=True)
     run.add_argument('--session', help='enrolled native role session id setting run for authorized work')
     run.add_argument('--owner-input', help='reference to the owner input being carried out')
+    worker_pause = actions.add_parser('pause')
+    worker_pause.add_argument('--reason', required=True, help='what would let work resume')
+    worker_pause.add_argument('--session', required=True, help='enrolled native Worker session id')
+    save_checkpoint = actions.add_parser('checkpoint')
+    save_checkpoint.add_argument('--id', required=True)
+    save_checkpoint.add_argument('--next-step', required=True)
+    save_checkpoint.add_argument('--session', required=True, help='enrolled native Worker session id')
     actions.add_parser('stop').add_argument('--reason', required=True)
     actions.add_parser('hash').add_argument('path')
     args = parser.parse_args()
@@ -205,6 +256,8 @@ def main():
                     result = {'revision': data['revision'], 'current_task': data['current_task'],
                               'closed_tasks': len(data.get('closed_tasks') or [])}
             case 'stop': result = stop(root, args.reason)
+            case 'pause': result = pause(root, args.reason, args.session)
+            case 'checkpoint': result = checkpoint(root, args.id, args.next_step, args.session)
             case 'hash': result = file_hash(root, args.path)
             case 'run': result = resume(root, args.reason, args.session, args.owner_input)
         print(json.dumps(result))

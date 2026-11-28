@@ -2,6 +2,7 @@ import asyncio
 import json
 import os
 import sqlite3
+import subprocess
 import tempfile
 import unittest
 from contextlib import closing
@@ -10,6 +11,7 @@ from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import monitor  # noqa: E402
+import objectives  # noqa: E402
 
 WORKER = 'local-' + 'a' * 64
 INTAKE = 'local-' + 'b' * 64
@@ -18,8 +20,9 @@ INTAKE = 'local-' + 'b' * 64
 class FakeGateway:
     """Stands in for the attached connection: no socket, no turn, records what it was asked."""
 
-    def __init__(self, pending=None, open_requests=None, running=False, prompts=None):
+    def __init__(self, pending=None, open_requests=None, running=False, prompts=None, admission_id='adm-1'):
         self.calls = []
+        self.admission_id = admission_id
         self.pending = pending or []
         self.open_requests = open_requests if open_requests is not None else []
         self.prompts = prompts if prompts is not None else []
@@ -31,7 +34,7 @@ class FakeGateway:
             return {'session_id': params['session_id'], 'running': self.running, 'pending': self.pending,
                     'open_requests': self.open_requests, 'prompts': self.prompts, 'message_count': 1}, None
         if method == 'prompt.submit':
-            return {'admission_id': 'adm-1'}, None
+            return {'admission_id': self.admission_id}, None
         return None, {'code': 4001, 'message': 'invalid_params'}
 
     @property
@@ -60,10 +63,10 @@ class MonitorTest(unittest.TestCase):
                 CREATE TABLE messages (session_id TEXT, role TEXT);
             ''')
 
-    def admission(self, aid, request, status, outcome=None, generation=None):
+    def admission(self, aid, request, status, outcome=None, generation=None, *, session=INTAKE):
         with closing(sqlite3.connect(self.db)) as conn, conn:
             conn.execute('INSERT INTO session_admissions VALUES (NULL, ?, ?, ?, ?, ?, ?)',
-                         (aid, request, INTAKE, status, outcome, generation))
+                         (aid, request, session, status, outcome, generation))
 
     def receipts(self):
         return json.loads((self.root / '.monitor' / 'state.json').read_text())['receipts']
@@ -247,7 +250,7 @@ class MonitorTest(unittest.TestCase):
         self.desk()
         self.item()
         for number in range(1, 11):
-            gw, record = self.once('intake')
+            gw, record = self.once('intake', gw=FakeGateway(admission_id=f'adm-{number}'))
             self.assertEqual(record['identity'], 'intake:000001')
             self.assertEqual(len(gw.submits), 1)
             self.admission(f'adm-{number}', gw.submits[0][1]['input_id'], 'terminal', 'completed', number)
@@ -326,6 +329,106 @@ class MonitorTest(unittest.TestCase):
         self.assertEqual(record['action'], 'propose_wake')
         self.assertEqual(len(gw.submits), 1)
 
+    def start_worker_recovery(self):
+        self.desk(task={'id': 't1', 'state': 'open'})
+        self.admission('ordinary', 'owner-input', 'terminal', 'completed', 1, session=WORKER)
+        gateway, first = self.once('worker')
+        self.assertTrue(first['submitted'])
+        return gateway.submits[0][1]
+
+    def test_completed_worker_recovery_stays_quiet_across_scans_and_restart(self):
+        sent = self.start_worker_recovery()
+        self.admission('adm-1', sent['input_id'], 'terminal', 'completed', 2, session=WORKER)
+        for _ in range(3):
+            gateway, record = self.once('worker')
+            self.assertEqual([params for method, params in gateway.calls if method != 'session.resume'], [])
+            self.assertEqual(record['action'], 'wait')
+            self.assertIn('exact Worker recovery', record['reason'])
+        fresh_process = subprocess.run([sys.executable, '-B', str(Path(__file__).resolve()),
+                                        '--isolated-scan', str(self.root)],
+                                       capture_output=True, text=True, check=True, timeout=15)
+        restarted = json.loads(fresh_process.stdout)
+        self.assertEqual(restarted['calls'], ['session.resume'])
+        self.assertIn('exact Worker recovery', restarted['record']['reason'])
+        receipts = self.receipts()
+        self.assertEqual(list(receipts), ['worker:ordinary'])
+        self.assertTrue(receipts['worker:ordinary']['quiet_recovery'])
+        self.assertEqual(receipts['worker:ordinary']['admission_id'], 'adm-1')
+        self.assertIn('If no authorized work is underway and there is no actionable next step, '
+                      'record what would let work resume and turn Run off before ending. '
+                      'The objective may stay open.', sent['text'])
+
+    def test_worker_recovery_does_not_hide_genuine_queued_and_consumed_input(self):
+        sent = self.start_worker_recovery()
+        self.admission('adm-1', sent['input_id'], 'terminal', 'completed', 2, session=WORKER)
+        self.admission('genuine', 'peer-input', 'queued', session=WORKER)
+        gateway, queued = self.once('worker', gw=FakeGateway(pending=[{'admission_id': 'genuine'}]))
+        self.assertEqual(gateway.submits, [])
+        self.assertEqual(queued['reference'], 'genuine')
+        with closing(sqlite3.connect(self.db)) as conn, conn:
+            conn.execute("update session_admissions set status='terminal', outcome='completed', generation=3 "
+                         "where admission_id='genuine'")
+        gateway, later = self.once('worker')
+        self.assertTrue(later['submitted'])
+        self.assertEqual(later['identity'], 'worker:genuine')
+
+    def test_worker_recovery_allows_a_fresh_checkpoint_but_not_a_repeat(self):
+        sent = self.start_worker_recovery()
+        self.admission('adm-1', sent['input_id'], 'terminal', 'completed', 2, session=WORKER)
+        self.assertFalse(self.once('worker')[1]['submitted'])
+        a = objectives.checkpoint(self.root, 't1', 'Verify the saved report at destination', WORKER)
+        b = objectives.checkpoint(self.root, 't1', 'Verify the saved report at destination', WORKER)
+        self.assertEqual(a, b)
+        self.assertTrue(self.once('worker')[1]['submitted'])
+
+    def test_checkpoint_recorded_during_recovery_makes_a_followup_eligible(self):
+        sent = self.start_worker_recovery()
+        objectives.checkpoint(self.root, 't1', 'Verify the saved report at destination', WORKER)
+        self.admission('adm-1', sent['input_id'], 'terminal', 'completed', 2, session=WORKER)
+        _, record = self.once('worker', gw=FakeGateway(admission_id='adm-2'))
+        self.assertTrue(record['submitted'])
+        next_request = self.receipts()['worker:adm-1']['input_id']
+        self.admission('adm-2', next_request, 'terminal', 'completed', 3, session=WORKER)
+        self.assertEqual(self.once('worker')[0].submits, [])
+
+    def test_worker_recovery_cannot_be_rebound_to_another_native_admission(self):
+        sent = self.start_worker_recovery()
+        self.admission('unrelated', sent['input_id'], 'terminal', 'completed', 2, session=WORKER)
+        self.assertEqual(self.once('worker')[0].submits, [])
+        original = self.receipts()['worker:ordinary']
+        self.assertEqual(original['admission_id'], 'adm-1')
+        self.assertFalse(original.get('quiet_recovery', False))
+
+    def test_interrupted_worker_recovery_retains_native_wait(self):
+        sent = self.start_worker_recovery()
+        self.admission('adm-1', sent['input_id'], 'terminal', 'interrupted', 2, session=WORKER)
+        gateway, record = self.once('worker')
+        self.assertEqual(gateway.submits, [])
+        self.assertIn('interruptions', record['reason'])
+        self.assertFalse(self.receipts()['worker:ordinary'].get('quiet_recovery', False))
+
+    def test_worker_pause_preserves_open_task_and_prevents_wake(self):
+        self.desk(task={'id': 't1', 'state': 'open'})
+        self.admission('ordinary', 'owner-input', 'terminal', 'completed', 1, session=WORKER)
+        paused = objectives.pause(self.root, 'Await the revised dock count', WORKER)
+        self.assertEqual(paused['current_task'], {'id': 't1', 'state': 'open'})
+        self.assertFalse(paused['run']['enabled'])
+        self.assertFalse(paused['run']['owner_hold'])
+        self.assertEqual(paused['run']['reason'], 'Await the revised dock count')
+        self.assertEqual(self.once('worker')[0].submits, [])
+        held = objectives.stop(self.root, 'Owner STOP')
+        with self.assertRaisesRegex(ValueError, 'owner hold'):
+            objectives.pause(self.root, 'Not allowed to replace STOP', WORKER)
+        self.assertEqual(objectives.load(self.root), held)
+
+    def test_worker_recovery_failure_is_not_settled_as_quiet(self):
+        sent = self.start_worker_recovery()
+        self.admission('adm-1', sent['input_id'], 'terminal', 'failed', 2, session=WORKER)
+        _, record = self.once('worker')
+        self.assertTrue(record['submitted'])
+        self.assertEqual(record['turn_end'], 'verified_failure')
+        self.assertFalse(self.receipts()['worker:ordinary'].get('quiet_recovery'))
+
     def test_dry_run_submits_nothing_and_writes_no_state(self):
         self.desk(run=True)
         self.item()
@@ -342,4 +445,13 @@ class MonitorTest(unittest.TestCase):
 
 
 if __name__ == '__main__':
-    unittest.main()
+    if len(sys.argv) == 3 and sys.argv[1] == '--isolated-scan':
+        root = Path(sys.argv[2]).resolve(strict=True)
+        scratch = Path(os.environ['TMPDIR']).resolve(strict=True)
+        if root.parent != scratch:
+            raise ValueError('scan fixture must be in the test scratch directory')
+        gateway = FakeGateway()
+        record = asyncio.run(monitor.run_once(root, 'worker', gateway, root / 'home', dry_run=False))
+        print(json.dumps({'record': record, 'calls': [method for method, _ in gateway.calls]}))
+    else:
+        unittest.main()

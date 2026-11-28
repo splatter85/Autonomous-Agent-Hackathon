@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import hashlib
 import json
 import os
 import re
@@ -41,6 +42,8 @@ WAKE_TEXTS = {
     'worker': ("Monitor wake: the run switch is on. Recheck the current objective, the owner's controls "
                "and pending inputs. If no task is active, check the oldest completed Work Intake order "
                "not already recorded; admit only its approved work. Otherwise continue eligible assigned work. "
+               "If no authorized work is underway and there is no actionable next step, "
+               "record what would let work resume and turn Run off before ending. The objective may stay open. "
                "This wake supplies no order contents and does not grant authorization."),
     'intake': ("Monitor wake: an item is waiting in the inbox with no complete work order. Recheck the run "
                "switch and the owner's controls, then work the oldest waiting item in order. This message "
@@ -208,6 +211,8 @@ def reconcile_wakes(state, role, binding, db) -> bool:
         if len(rows) != 1:
             continue
         admission, status, outcome, generation = rows[0]
+        if aid and aid != admission:
+            continue  # an accepted native admission ID must not be rebound to a different turn
         # Only a claimed native execution or its settled generation proves a start.
         started = status in ('started', 'terminal') and type(generation) is int and generation > 0
         refused = status == 'terminal' and outcome == 'rejected' and generation is None
@@ -227,6 +232,38 @@ def reconcile_wakes(state, role, binding, db) -> bool:
 def outstanding_wakes(state, role):
     return any(not r.get('settled') and (r.get('input_id') or r.get('admission_id') or r.get('delivery_unknown'))
                for key, r in state['receipts'].items() if key.startswith(f'{role}:'))
+
+
+def worker_continuation(binding, desk, task, trigger):
+    # An objective revision is not a continuation: STOP, Pause and Run also change it.
+    scope = [binding.get('profile'), binding.get('route'), desk.get('standing_objective'), desk.get('mode'),
+             task.get('id'), task.get('order'), trigger, task.get('checkpoint')]
+    return hashlib.sha256(json.dumps(scope, sort_keys=True).encode()).hexdigest()
+
+
+def quiet_worker_recovery(state, binding, db, admission, input_seq, continuation):
+    """Return the original recovery key only for one exact, clean native turn with no new input."""
+    if not admission or input_seq is None or continuation is None:
+        return None
+    candidates = [(key, receipt) for key, receipt in state['receipts'].items()
+                  if key.startswith('worker:') and receipt.get('session_id') == binding['session_id']
+                  and receipt.get('admission_id') == admission and receipt.get('input_id')
+                  and receipt.get('settled') is True and receipt.get('native_outcome') == 'completed'
+                  and receipt.get('worker_continuation') == continuation
+                  and type(receipt.get('native_input_seq')) is int]
+    if len(candidates) != 1:
+        return None
+    key, receipt = candidates[0]
+    baseline = receipt['native_input_seq']
+    # The per-session high water must be this recovery. Exclude any other native input that
+    # arrived after the pre-submit observation, even if it ran/was steered without remaining queued.
+    return key if store_rows(db, """select 1 from session_admissions as wake
+        where wake.target_session_id=? and wake.admission_id=? and wake.request_id=?
+          and wake.status='terminal' and wake.outcome='completed' and wake.generation > 0
+          and wake.seq=? and wake.seq > ? and not exists (
+            select 1 from session_admissions as other where other.target_session_id=wake.target_session_id
+            and other.seq > ? and other.seq <> wake.seq)""",
+        (binding['session_id'], admission, receipt['input_id'], input_seq, baseline, baseline)) else None
 
 
 def ingested_drop_names(root: Path) -> set[str]:
@@ -407,20 +444,34 @@ async def observe(root: Path, role: str, gw: Gateway, home: Path, state: dict) -
         head = (first.get('admission_id') or first.get('identity') or first.get('input_id')
                 if isinstance(first, dict) else None)
         pending_known = isinstance(head, str) and bool(head)
+    approval = (bool(prompts or open_requests)
+                if isinstance(prompts, list) and isinstance(open_requests, list) else None)
+    delivery_unknown = outstanding_wakes(state, role)
+    scope = input_seq = quiet_origin = None
+    if role == 'worker' and readable:
+        scope = worker_continuation(binding, desk, task, trigger)
+        input_seq, queued = store_rows(db, "select coalesce(max(seq), 0), max(status='queued') "
+                                          "from session_admissions where target_session_id=?",
+                                      (binding['session_id'],))[0]
+        if queued and head is None:
+            pending_known = False  # an older gateway snapshot must not hide a durable queued input
+        if (execution == 'idle' and kind == 'completed' and pending_known and head is None
+                and approval is False and not delivery_unknown):
+            quiet_origin = quiet_worker_recovery(state, binding, db, admission, input_seq, scope)
     return Observation(
         role=role, run=run.get('enabled'), owner_hold=run.get('owner_hold'), current_work=current_work,
         route_verified=readable, execution=execution, pending_head=head,
-        approval_open=(bool(prompts or open_requests)
-                       if isinstance(prompts, list) and isinstance(open_requests, list) else None),
+        approval_open=approval,
         turn_end=kind, turn_id=admission,
         attempts_started_or_refused=receipts.get('attempts', 0),
-        delivery_unknown=outstanding_wakes(state, role), prior_wake_started=bool(receipts.get('started')),
+        delivery_unknown=delivery_unknown, prior_wake_started=bool(receipts.get('started')),
         idle_seconds=idle_seconds(binding['session_id'], db) if readable else None,
         completed_tool_items=tool_items(binding['session_id'], db) if readable else None,
         trigger_id=trigger, pending_known=pending_known,
         already_notified=bool(receipts.get('notified')),
         prior_wake_finished=bool(receipts.get('settled')) if trigger else False,
         ingest_backlog=backlog, desk_revision=desk.get('revision'),
+        worker_continuation=scope, native_input_seq=input_seq, quiet_recovery_origin=quiet_origin,
     )
 
 
@@ -432,6 +483,11 @@ async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool
     if binding and reconcile_wakes(state, role, binding, role_db(root, role, home)) and not dry_run:
         write_json(path, state, replace=True)
     observation = await observe(root, role, gw, home, state)
+    if observation.quiet_recovery_origin and not dry_run:
+        origin = state['receipts'][observation.quiet_recovery_origin]
+        if origin.get('quiet_recovery') is not True:
+            origin['quiet_recovery'] = True
+            write_json(path, state, replace=True)
     decision = choose(observation)
     identity = receipt_key(role, observation.turn_id, observation.trigger_id)
     record = {'role': role, 'identity': identity, 'execution': observation.execution,
@@ -449,6 +505,8 @@ async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool
     latest = await observe(root, role, gw, home, state)
     latest_key = receipt_key(role, latest.turn_id, latest.trigger_id)
     if (choose(latest) != decision or latest_key != identity or latest.desk_revision != observation.desk_revision
+            or latest.worker_continuation != observation.worker_continuation
+            or latest.native_input_seq != observation.native_input_seq
             or role_binding(root, role) != binding):
         return dict(record, action='wait', reason='owner controls, target or native eligibility changed before admission')
 
@@ -456,6 +514,8 @@ async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool
     rid = str(uuid.uuid4())
     receipt = {'attempts': (previous or {}).get('attempts', 0), 'input_id': rid,
                'session_id': binding['session_id'], 'delivery_unknown': True, 'at': time.time()}
+    if role == 'worker':
+        receipt.update(worker_continuation=latest.worker_continuation, native_input_seq=latest.native_input_seq)
     state['receipts'][identity] = receipt
     write_json(path, state, replace=True)  # must land before any request can cross the gateway
     owner = read_json(root / 'current-objectives.json', {})

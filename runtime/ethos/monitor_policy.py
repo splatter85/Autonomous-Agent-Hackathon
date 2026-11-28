@@ -30,6 +30,9 @@ class Observation:
     prior_wake_finished: bool = False
     ingest_backlog: int = 0
     desk_revision: int | None = None
+    worker_continuation: str | None = None
+    native_input_seq: int | None = None
+    quiet_recovery_origin: str | None = None
 
 
 @dataclass(frozen=True)
@@ -62,6 +65,8 @@ def choose(o: Observation) -> Decision:
         return Decision('wait', 'leave explicit waits, interruptions and unknown execution quiet')
     if o.pending_head is not None:
         return Decision('schedule_existing', 'use precisely this eligible native queue head', o.pending_head)
+    if o.quiet_recovery_origin is not None:
+        return Decision('wait', 'exact Worker recovery completed with no new input or continuation', o.turn_id)
     if o.prior_wake_started and not o.prior_wake_finished:
         return Decision('wait', 'a wake for this observation already started and its turn has not ended')
     if o.turn_end in ('completed', 'verified_failure') and o.turn_id:

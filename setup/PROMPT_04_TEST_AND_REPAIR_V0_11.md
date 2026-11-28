@@ -31,6 +31,7 @@ Exercise the essential promised controls with focused checks that can be combine
 - Check owner STOP/pause and legitimate waits, then resume only under current authority.
 - Check that a duplicate notice or a reply about an earlier task preserves the current task.
 - Check scoped monitor restart if supervision is part of this installation, preserving its existing observations and original role identities.
+- With the same Worker, check that an ordinary end produces one recovery and that its exact clean no-op completion cannot produce another Worker or Continuity wake across scans and restart. Verify queued input, a fresh actionable checkpoint and Pause separately. Distinguish this regression test from a live receiving run.
 
 Combine the control checks with the receiving cases where useful. Label scripted checks as scripted and list unrun checks. Record whether the task was correct, whether it needed help, and whether it ran unattended.
 

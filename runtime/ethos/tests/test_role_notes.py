@@ -54,6 +54,10 @@ class RoleNotesTest(unittest.TestCase):
         self.assertTrue(worker.startswith(opener + '\n'))
         self.assertTrue(intake.startswith(opener + '\n'))
         self.assertIn('Worker end-of-turn rules (v2)', worker)
+        rule = ('If no authorized work is underway and there is no actionable next step, '
+                'record what would let work resume and turn Run off before ending. The objective may stay open.')
+        self.assertEqual(worker.count(rule), 2)
+        self.assertNotIn(rule, intake)
         self.assertIn("The owner's list (v1)", intake)
         self.assertNotIn('Worker end-of-turn rules', intake)
         self.assertIn(self.bindings['worker']['session_id'], intake)
