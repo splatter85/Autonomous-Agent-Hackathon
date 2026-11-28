@@ -1,0 +1,90 @@
+{
+  "config": {
+    "robot": "aureus",
+    "room": "observatory",
+    "outcome": "local",
+    "reduced": true,
+    "desk": "original",
+    "tube": "nickel",
+    "record": false
+  },
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "chrome": "158.0.8127.37",
+  "physicalAudioMuted": true,
+  "headed": true,
+  "viewport": {
+    "width": 1600,
+    "height": 1000
+  },
+  "deviceScaleFactor": 1,
+  "calibration": null,
+  "clock": "native",
+  "errors": [
+    "TimeoutError('Page.wait_for_function: Timeout 30000ms exceeded.')"
+  ],
+  "sourceURL": "http://127.0.0.1:56020/prototype/",
+  "windowBounds": {
+    "left": 396,
+    "top": 26,
+    "width": 900,
+    "height": 605,
+    "windowState": "normal"
+  },
+  "diagnostics": {
+    "url": "http://127.0.0.1:56020/prototype/",
+    "title": "Pixel’s desk · The Operator’s Workshop",
+    "ready": "complete",
+    "visible": "visible",
+    "api": false,
+    "script": [
+      "http://127.0.0.1:56020/prototype/app.js"
+    ],
+    "loaded": [
+      [
+        "http://127.0.0.1:56020/prototype/styles.css",
+        13.300000011920929
+      ],
+      [
+        "http://127.0.0.1:56020/prototype/c18-ledger.css",
+        16.5
+      ],
+      [
+        "http://127.0.0.1:56020/prototype/c18-controls.css",
+        16.700000017881393
+      ],
+      [
+        "http://127.0.0.1:56020/assets/recovered-20261127/pixel-head-selector-happy.jpeg",
+        19.5
+      ],
+      [
+        "http://127.0.0.1:56020/assets/continuation-20261127/cast-and-room/nexus-portrait.png",
+        20.69999998807907
+      ],
+      [
+        "http://127.0.0.1:56020/assets/continuation-20261127/cast-and-room/aureus-portrait.png",
+        22.299999982118607
+      ],
+      [
+        "http://127.0.0.1:56020/assets/continuation-20261127/cast-and-room/atlas-portrait.png",
+        22.5
+      ],
+      [
+        "http://127.0.0.1:56020/assets/recovered-20261127/bright-room-intake-role-panels.jpeg",
+        26.900000005960464
+      ],
+      [
+        "http://127.0.0.1:56020/assets/continuation-20261127/cast-and-room/study-registered.png",
+        30.19999998807907
+      ],
+      [
+        "http://127.0.0.1:56020/prototype/app.js",
+        13.200000017881393
+      ],
+      [
+        "http://127.0.0.1:56020/favicon.ico",
+        0.800000011920929
+      ]
+    ],
+    "stage": null
+  }
+}

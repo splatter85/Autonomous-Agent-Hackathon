@@ -1,0 +1,65 @@
+[
+  {
+    "cast": "four-cast-dispatch",
+    "wallSeconds": 35.60378410000703,
+    "chrome": "158.0.8127.37",
+    "streams": [
+      {
+        "file": "../extended-matrix/atlas-observatory-dispatch-normal/workshop.webm",
+        "duration": 35.24,
+        "rate": 1,
+        "ranges": [
+          [
+            0,
+            35.24
+          ]
+        ],
+        "frames": 881,
+        "dropped": 39,
+        "ended": true
+      },
+      {
+        "file": "../extended-matrix/aureus-observatory-dispatch-normal/workshop.webm",
+        "duration": 34.76,
+        "rate": 1,
+        "ranges": [
+          [
+            0,
+            34.76
+          ]
+        ],
+        "frames": 869,
+        "dropped": 38,
+        "ended": true
+      },
+      {
+        "file": "../extended-matrix/nexus-conservatory-dispatch-normal/workshop.webm",
+        "duration": 35.32,
+        "rate": 1,
+        "ranges": [
+          [
+            0,
+            35.32
+          ]
+        ],
+        "frames": 883,
+        "dropped": 39,
+        "ended": true
+      },
+      {
+        "file": "../extended-matrix/pixel-conservatory-dispatch-normal/workshop.webm",
+        "duration": 35.24,
+        "rate": 1,
+        "ranges": [
+          [
+            0,
+            35.24
+          ]
+        ],
+        "frames": 881,
+        "dropped": 39,
+        "ended": true
+      }
+    ]
+  }
+]

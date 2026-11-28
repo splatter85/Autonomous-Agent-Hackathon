@@ -1,0 +1,7080 @@
+{
+ "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+ "clock": "controlled presentation RAF, 32 ms steps",
+ "headed": true,
+ "mute": true,
+ "errors": [],
+ "samples": [
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.1395301443454,
+    278.6038198679966
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    0.03645026217365266,
+    0.6000554368983095
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    372.87359784706916,
+    233.86823972590378
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 1,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 14496,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 0,
+   "sheet": "atlas-working-arrivals-01.jpg",
+   "tile": 0
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    379.47765634439963,
+    288.4868502009223
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.9174991478031718,
+    -0.8852215799262191
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    368.72437987977685,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 1,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 14656,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 160,
+   "sheet": "atlas-working-arrivals-01.jpg",
+   "tile": 1
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    358.1324636288638,
+    293.7983597808116
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.9512987118665144,
+    -0.9210529346610064
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    363.0498409203962,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 1,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 14816,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 320,
+   "sheet": "atlas-working-arrivals-01.jpg",
+   "tile": 2
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    361.0962514865428,
+    293.8391538291307
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.9510004763427832,
+    -0.8998602886760824
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 1,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 14976,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 480,
+   "sheet": "atlas-working-arrivals-01.jpg",
+   "tile": 3
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    364.64721243822527,
+    294.4277422405284
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.9504834055688879,
+    -0.8679010391468737
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 1,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 15136,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 640,
+   "sheet": "atlas-working-arrivals-01.jpg",
+   "tile": 4
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    368.0956161327424,
+    293.8817711758397
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.9493851666618476,
+    -0.8202571096261628
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 1,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 15296,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 800,
+   "sheet": "atlas-working-arrivals-01.jpg",
+   "tile": 5
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    371.4808873242584,
+    294.4651473926847
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.9470220571641232,
+    -0.7506776312763254
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 1,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 15456,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 960,
+   "sheet": "atlas-working-arrivals-01.jpg",
+   "tile": 6
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    369.94982392163087,
+    295.0027105938659
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.9418863752945262,
+    -0.6629049165488354
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 1,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 15616,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 1120,
+   "sheet": "atlas-working-arrivals-01.jpg",
+   "tile": 7
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    359.7545542030096,
+    295.69017952156236
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.9336326814012575,
+    -0.5705785178424692
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 1,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 15776,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 1280,
+   "sheet": "atlas-working-arrivals-01.jpg",
+   "tile": 8
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    358.4817804122554,
+    295.51470906757993
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.9226561230399296,
+    -0.4697066063821915
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 1,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 15936,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 1440,
+   "sheet": "atlas-working-arrivals-01.jpg",
+   "tile": 9
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    361.7867431943238,
+    295.81912861786446
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.9117150012035178,
+    -0.29787840488763906
+   ],
+   "blink": true,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 1,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 16096,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 1600,
+   "sheet": "atlas-working-arrivals-01.jpg",
+   "tile": 10
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    365.34413115879545,
+    296.33866927689957
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "intake",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.8643143199501209,
+    0.5416523278361759
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 1,
+   "art": [],
+   "facts": [
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 16256,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 1760,
+   "sheet": "atlas-working-arrivals-01.jpg",
+   "tile": 11
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    368.7325619338614,
+    295.8628938072761
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "intake",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.8605038816262313,
+    0.6046643473683859
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 1,
+   "art": [],
+   "facts": [
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 16416,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 1920,
+   "sheet": "atlas-working-arrivals-01.jpg",
+   "tile": 12
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    371.7702646500405,
+    296.45126177574224
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "intake",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.8604473402218117,
+    0.6055993547813979
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 1,
+   "art": [],
+   "facts": [
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 16576,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 2080,
+   "sheet": "atlas-working-arrivals-01.jpg",
+   "tile": 13
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    363.60824265707475,
+    297.8794842306065
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "intake",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.8604465012289868,
+    0.6056132289417387
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 1,
+   "art": [],
+   "facts": [
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 16736,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 2240,
+   "sheet": "atlas-working-arrivals-01.jpg",
+   "tile": 14
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    358.2808152916653,
+    297.22537367517447
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "intake",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.8604464887795443,
+    0.6056134348142511
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 1,
+   "art": [],
+   "facts": [
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 16896,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 2400,
+   "sheet": "atlas-working-arrivals-02.jpg",
+   "tile": 0
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    361.432289859853,
+    297.7130838411577
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "intake",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.8604464885948125,
+    0.605613437869102
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 1,
+   "art": [],
+   "facts": [
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 17056,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 2560,
+   "sheet": "atlas-working-arrivals-02.jpg",
+   "tile": 1
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    364.92822506876524,
+    298.4289066813675
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.9501565894086552,
+    -0.8989809662627144
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 1,
+   "art": [],
+   "facts": [
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 17216,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 2720,
+   "sheet": "atlas-working-arrivals-02.jpg",
+   "tile": 2
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    368.3242153732639,
+    297.7938984713167
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.9509832355478376,
+    -0.8995328305712473
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 1,
+   "art": [],
+   "facts": [
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 17376,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 2880,
+   "sheet": "atlas-working-arrivals-02.jpg",
+   "tile": 3
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    371.82833416841083,
+    298.4408101195987
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.9504831497403777,
+    -0.8678961801412786
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 1,
+   "art": [],
+   "facts": [
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 17536,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 3040,
+   "sheet": "atlas-working-arrivals-02.jpg",
+   "tile": 4
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    376.00788558615034,
+    296.98270460994655
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.9493851628657218,
+    -0.8202570375255337
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 1,
+   "art": [],
+   "facts": [
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 17696,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 3200,
+   "sheet": "atlas-working-arrivals-02.jpg",
+   "tile": 5
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    391.3657878625351,
+    284.06949542539115
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.9470220571077943,
+    -0.7506776302064562
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 1,
+   "art": [],
+   "facts": [
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 17856,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 3360,
+   "sheet": "atlas-working-arrivals-02.jpg",
+   "tile": 6
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.9418863752936905,
+    -0.66290491653296
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 1,
+   "art": [],
+   "facts": [
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 18016,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 3520,
+   "sheet": "atlas-working-arrivals-02.jpg",
+   "tile": 7
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.9336326814012452,
+    -0.5705785178422336
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 1,
+   "art": [],
+   "facts": [
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 18176,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 3680,
+   "sheet": "atlas-working-arrivals-02.jpg",
+   "tile": 8
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.9226561230399294,
+    -0.46970660638218803
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 1,
+   "art": [],
+   "facts": [
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 18336,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 3840,
+   "sheet": "atlas-working-arrivals-02.jpg",
+   "tile": 9
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.9117150012035178,
+    -0.297878404887639
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 1,
+   "art": [],
+   "facts": [
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 18496,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 4000,
+   "sheet": "atlas-working-arrivals-02.jpg",
+   "tile": 10
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "intake",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.8643143199501209,
+    0.5416523278361759
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 3,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.014232665330779206
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 2,
+   "art": [],
+   "facts": [
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 18656,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 4160,
+   "sheet": "atlas-working-arrivals-02.jpg",
+   "tile": 11
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "intake",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.8605038816262313,
+    0.6046643473683859
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 3,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.03661617566912553
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 2,
+   "art": [],
+   "facts": [
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 18816,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 4320,
+   "sheet": "atlas-working-arrivals-02.jpg",
+   "tile": 12
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "intake",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.8604473402218117,
+    0.6055993547813979
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 3,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.05742958106785183
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 2,
+   "art": [],
+   "facts": [
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 18976,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 4480,
+   "sheet": "atlas-working-arrivals-02.jpg",
+   "tile": 13
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "intake",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.8604465012289868,
+    0.6056132289417387
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 3,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.0767830174924146
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 2,
+   "art": [],
+   "facts": [
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 19136,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 4640,
+   "sheet": "atlas-working-arrivals-02.jpg",
+   "tile": 14
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "intake",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.8604464887795443,
+    0.6056134348142511
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 3,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.09477889535402176
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 2,
+   "art": [],
+   "facts": [
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 19296,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 4800,
+   "sheet": "atlas-working-arrivals-03.jpg",
+   "tile": 0
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "intake",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.8604464885948125,
+    0.605613437869102
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 3,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.11151244142333169
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 2,
+   "art": [],
+   "facts": [
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 19456,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 4960,
+   "sheet": "atlas-working-arrivals-03.jpg",
+   "tile": 1
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "thinking",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.6818149652032635,
+    -0.7002238532878889
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 3,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.12707220273128664
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 2,
+   "art": [],
+   "facts": [
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 19616,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 5120,
+   "sheet": "atlas-working-arrivals-03.jpg",
+   "tile": 2
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "thinking",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.4829946427669305,
+    -0.5719323340067354
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 3,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.14154051512351565
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 2,
+   "art": [],
+   "facts": [
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 19776,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 5280,
+   "sheet": "atlas-working-arrivals-03.jpg",
+   "tile": 3
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "thinking",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.4800444361759421,
+    -0.5700286730473666
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 3,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.15499393894770414
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 2,
+   "art": [],
+   "facts": [
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 19936,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 5440,
+   "sheet": "atlas-working-arrivals-03.jpg",
+   "tile": 4
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "thinking",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.48000065936870806,
+    -0.5700004254666338
+   ],
+   "blink": true,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 3,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.16750366417940815
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 2,
+   "art": [],
+   "facts": [
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 20096,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 5600,
+   "sheet": "atlas-working-arrivals-03.jpg",
+   "tile": 5
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "thinking",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.4800000097840798,
+    -0.5700000063133106
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 3,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.17913588713007186
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 2,
+   "art": [],
+   "facts": [
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 20256,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 5760,
+   "sheet": "atlas-working-arrivals-03.jpg",
+   "tile": 6
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "thinking",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.4800000001451816,
+    -0.5700000000936803
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 3,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.18995216073063254
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 2,
+   "art": [],
+   "facts": [
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 20416,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 5920,
+   "sheet": "atlas-working-arrivals-03.jpg",
+   "tile": 7
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.8969378269974112,
+    -0.566147712391305
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 3,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.2000097202442688
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 2,
+   "art": [],
+   "facts": [
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 20576,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 6080,
+   "sheet": "atlas-working-arrivals-03.jpg",
+   "tile": 8
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.9221116243690141,
+    -0.46964085962509333
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 3,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.20936178613183026
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 2,
+   "art": [],
+   "facts": [
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 20736,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 6240,
+   "sheet": "atlas-working-arrivals-03.jpg",
+   "tile": 9
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.9117069216292165,
+    -0.29787742930066813
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 3,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.21805784567258754
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 2,
+   "art": [],
+   "facts": [
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 20896,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 6400,
+   "sheet": "atlas-working-arrivals-03.jpg",
+   "tile": 10
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "intake",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.864314200060901,
+    0.5416523423124784
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.24037658016130273
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 3,
+   "art": [],
+   "facts": [
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 21056,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 6560,
+   "sheet": "atlas-working-arrivals-03.jpg",
+   "tile": 11
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "intake",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.8605038798472483,
+    0.6046643475831934
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.27027895742097985
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 3,
+   "art": [],
+   "facts": [
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 21216,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 6720,
+   "sheet": "atlas-working-arrivals-03.jpg",
+   "tile": 12
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "intake",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.8604473401954141,
+    0.6055993547845854
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.2980838142501208
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 3,
+   "art": [],
+   "facts": [
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 21376,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 6880,
+   "sheet": "atlas-working-arrivals-03.jpg",
+   "tile": 13
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "intake",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.860446501228595,
+    0.605613228941786
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.3239382824944082
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 3,
+   "art": [],
+   "facts": [
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 21536,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 7040,
+   "sheet": "atlas-working-arrivals-03.jpg",
+   "tile": 14
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "intake",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.8604464887795384,
+    0.6056134348142518
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.34797917334676787
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 3,
+   "art": [],
+   "facts": [
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 21696,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 7200,
+   "sheet": "atlas-working-arrivals-04.jpg",
+   "tile": 0
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "intake",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.8604464885948124,
+    0.605613437869102
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.37033370129583043
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 3,
+   "art": [],
+   "facts": [
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 21856,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 7360,
+   "sheet": "atlas-working-arrivals-04.jpg",
+   "tile": 1
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    386.6510527050294,
+    286.5042085134882
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.9501565894086552,
+    -0.8989809662627144
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.39112015729258764
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 3,
+   "art": [],
+   "facts": [
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 22016,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 7520,
+   "sheet": "atlas-working-arrivals-04.jpg",
+   "tile": 2
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    359.549748756278,
+    294.0346512057644
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.9509832355478376,
+    -0.8995328305712473
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.4104485346973651
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 3,
+   "art": [],
+   "facts": [
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 22176,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 7680,
+   "sheet": "atlas-working-arrivals-04.jpg",
+   "tile": 3
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    360.4600825666511,
+    293.86045646891586
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.9504831497403777,
+    -0.8678961801412786
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.42842111131936306
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 3,
+   "art": [],
+   "facts": [
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 22336,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 7840,
+   "sheet": "atlas-working-arrivals-04.jpg",
+   "tile": 4
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    364.0257181859795,
+    294.33004259825583
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.9493851628657218,
+    -0.8202570375255337
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.445132990628681
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 3,
+   "art": [],
+   "facts": [
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 22496,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 8000,
+   "sheet": "atlas-working-arrivals-04.jpg",
+   "tile": 5
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    367.519200066376,
+    294.01537927018194
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.9470220571077943,
+    -0.7506776302064562
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.4606726050046948
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 3,
+   "art": [],
+   "facts": [
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 22656,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 8160,
+   "sheet": "atlas-working-arrivals-04.jpg",
+   "tile": 6
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    370.93666993511385,
+    294.36377121969673
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.9418863752936905,
+    -0.66290491653296
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.475122183683771
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 3,
+   "art": [],
+   "facts": [
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 22816,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 8320,
+   "sheet": "atlas-working-arrivals-04.jpg",
+   "tile": 7
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    371.1366976281091,
+    294.6986933358071
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.9336326814012452,
+    -0.5705785178422336
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.4885581878825041
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 3,
+   "art": [],
+   "facts": [
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 22976,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 8480,
+   "sheet": "atlas-working-arrivals-04.jpg",
+   "tile": 8
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    361.44489159633866,
+    295.82146777568875
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.9226561230399294,
+    -0.46970660638218803
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.5010517153989696
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 3,
+   "art": [],
+   "facts": [
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 23136,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 8640,
+   "sheet": "atlas-working-arrivals-04.jpg",
+   "tile": 9
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    358.12916591349557,
+    295.4649813046672
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.9117150012035178,
+    -0.297878404887639
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.5126688768329769
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 3,
+   "art": [],
+   "facts": [
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 23296,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 8800,
+   "sheet": "atlas-working-arrivals-04.jpg",
+   "tile": 10
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    361.3955294249755,
+    295.73349331939426
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "intake",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.8643143199501209,
+    0.5416523278361759
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.5377038107469021
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 23456,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 8960,
+   "sheet": "atlas-working-arrivals-04.jpg",
+   "tile": 11
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    364.9769820101853,
+    296.3832852904288
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "intake",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.8605038816262313,
+    0.6046643473683859
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.5701318579719302
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 23616,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 9120,
+   "sheet": "atlas-working-arrivals-04.jpg",
+   "tile": 12
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    369.1126203167405,
+    295.9394188698087
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "intake",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.8604473402218117,
+    0.6055993547813979
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.6002852201113477
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 23776,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 9280,
+   "sheet": "atlas-working-arrivals-04.jpg",
+   "tile": 13
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    371.2151790441612,
+    296.63405837291833
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "intake",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.8604465012289868,
+    0.6056132289417387
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.6283234563332657
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 23936,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 9440,
+   "sheet": "atlas-working-arrivals-04.jpg",
+   "tile": 14
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    361.4911644038238,
+    297.7854111079162
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "intake",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.8604464887795443,
+    0.6056134348142511
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.6543949334309526
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 24096,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 9600,
+   "sheet": "atlas-working-arrivals-05.jpg",
+   "tile": 0
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    358.2808152916653,
+    297.22537367517447
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "intake",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.8604464885948125,
+    0.605613437869102
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.6786376109187703
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 24256,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 9760,
+   "sheet": "atlas-working-arrivals-05.jpg",
+   "tile": 1
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    362.2660809256208,
+    297.91438807454625
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.0358042536759758,
+    0.6688216704643549
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.7011797710570806
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 24416,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 9920,
+   "sheet": "atlas-working-arrivals-05.jpg",
+   "tile": 2
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    367.8137809416774,
+    297.9251292315109
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    0.014988918413092925,
+    0.6715990115978848
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.7221406976691093
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 24576,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 10080,
+   "sheet": "atlas-working-arrivals-05.jpg",
+   "tile": 3
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    371.82833416841083,
+    298.4408101195987
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    0.06125277863077696,
+    0.6690960352878332
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.7416313073417892
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 24736,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 10240,
+   "sheet": "atlas-working-arrivals-05.jpg",
+   "tile": 4
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    376.00788558615034,
+    296.98270460994655
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.03674940268078421,
+    0.6799133813325904
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.7597547363506365
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 24896,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 10400,
+   "sheet": "atlas-working-arrivals-05.jpg",
+   "tile": 5
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    391.3657878625351,
+    284.06949542539115
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.038203613586860925,
+    0.680073895133228
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.7766068864144252
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 25056,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 10560,
+   "sheet": "atlas-working-arrivals-05.jpg",
+   "tile": 6
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.03822519197757684,
+    0.6800762769263303
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.7922769321675669
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 25216,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 10720,
+   "sheet": "atlas-working-arrivals-05.jpg",
+   "tile": 7
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.038225512169747,
+    0.6800763122687019
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.806847793035533
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 25376,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 10880,
+   "sheet": "atlas-working-arrivals-05.jpg",
+   "tile": 8
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.03822551692093661,
+    0.6800763127931316
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.8203965720102888
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 25536,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 11040,
+   "sheet": "atlas-working-arrivals-05.jpg",
+   "tile": 9
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.038225516991437405,
+    0.6800763128009134
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.8329949636475573
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 25696,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 11200,
+   "sheet": "atlas-working-arrivals-05.jpg",
+   "tile": 10
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.038225516992483534,
+    0.6800763128010289
+   ],
+   "blink": true,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.8447096334448668
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 25856,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 11360,
+   "sheet": "atlas-working-arrivals-05.jpg",
+   "tile": 11
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.038225516992499056,
+    0.6800763128010306
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.8556025706078959
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 26016,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 11520,
+   "sheet": "atlas-working-arrivals-05.jpg",
+   "tile": 12
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.03822551699249929,
+    0.6800763128010306
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.8657314160718074
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 26176,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 11680,
+   "sheet": "atlas-working-arrivals-05.jpg",
+   "tile": 13
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.03822551699249929,
+    0.6800763128010306
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.8751497675133273
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 26336,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 11840,
+   "sheet": "atlas-working-arrivals-05.jpg",
+   "tile": 14
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.03822551699249929,
+    0.6800763128010306
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.8839074629675655
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 26496,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 12000,
+   "sheet": "atlas-working-arrivals-06.jpg",
+   "tile": 0
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.03822551699249929,
+    0.6800763128010306
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.8920508445503629
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 26656,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 12160,
+   "sheet": "atlas-working-arrivals-06.jpg",
+   "tile": 1
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.03822551699249929,
+    0.6800763128010306
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.8996230036816731
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 26816,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 12320,
+   "sheet": "atlas-working-arrivals-06.jpg",
+   "tile": 2
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.03822551699249929,
+    0.6800763128010306
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9066640091076017
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 26976,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 12480,
+   "sheet": "atlas-working-arrivals-06.jpg",
+   "tile": 3
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.03822551699249929,
+    0.6800763128010306
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9132111189277012
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 27136,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 12640,
+   "sheet": "atlas-working-arrivals-06.jpg",
+   "tile": 4
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.03822551699249929,
+    0.6800763128010306
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9192989777494813
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 27296,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 12800,
+   "sheet": "atlas-working-arrivals-06.jpg",
+   "tile": 5
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.03822551699249929,
+    0.6800763128010306
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9249598000133981
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 27456,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 12960,
+   "sheet": "atlas-working-arrivals-06.jpg",
+   "tile": 6
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.03822551699249929,
+    0.6800763128010306
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9302235404583984
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 27616,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 13120,
+   "sheet": "atlas-working-arrivals-06.jpg",
+   "tile": 7
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.03822551699249929,
+    0.6800763128010306
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9351180526300562
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 27776,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 13280,
+   "sheet": "atlas-working-arrivals-06.jpg",
+   "tile": 8
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    0.13825769955747166,
+    0.6020169584500933
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9396692362700589
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 27936,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 13440,
+   "sheet": "atlas-working-arrivals-06.jpg",
+   "tile": 9
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    380.76273728739756,
+    290.0977916181473
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    0.22225566113218714,
+    0.584638170406683
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9439011743669691
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 28096,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 13600,
+   "sheet": "atlas-working-arrivals-06.jpg",
+   "tile": 10
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    358.14971469442844,
+    293.8367340768542
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.011748942057205856,
+    0.649597242763281
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9478362605934761
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 28256,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 13760,
+   "sheet": "atlas-working-arrivals-06.jpg",
+   "tile": 11
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    361.3958199371629,
+    293.82420187823357
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.03640049957545,
+    0.6508099533180502
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9514953178044858
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 28416,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 13920,
+   "sheet": "atlas-working-arrivals-06.jpg",
+   "tile": 12
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    364.9524697769061,
+    294.47270484768706
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    0.0037251655953101665,
+    0.6520283774040005
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9548977082230882
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 28576,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 14080,
+   "sheet": "atlas-working-arrivals-06.jpg",
+   "tile": 13
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    369.4044643277633,
+    294.04583792554564
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    0.03912018005695438,
+    0.647998359315272
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9580614358974644
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 28736,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 14240,
+   "sheet": "atlas-working-arrivals-06.jpg",
+   "tile": 14
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    371.1366976281091,
+    294.6986933358071
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    0.07208826760523897,
+    0.6501346040643267
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9610032419708914
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 28896,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 14400,
+   "sheet": "atlas-working-arrivals-07.jpg",
+   "tile": 0
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    361.44489159633866,
+    295.82146777568875
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    0.012873937736075317,
+    0.6584090302607236
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9637386932689738
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 29056,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 14560,
+   "sheet": "atlas-working-arrivals-07.jpg",
+   "tile": 1
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    358.12916591349557,
+    295.4649813046672
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.050623085526865674,
+    0.6599039833780695
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9662822646728714
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 29216,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 14720,
+   "sheet": "atlas-working-arrivals-07.jpg",
+   "tile": 2
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    362.47946409687506,
+    295.96185178938026
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.025075573328092744,
+    0.6600586842453865
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9686474157144054
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 29376,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 14880,
+   "sheet": "atlas-working-arrivals-07.jpg",
+   "tile": 3
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    368.1085974995248,
+    295.83896085642584
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    0.015504021489149292,
+    0.6614085119519628
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9708466617983555
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 29536,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 15040,
+   "sheet": "atlas-working-arrivals-07.jpg",
+   "tile": 4
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    371.86481070398673,
+    296.4188995334075
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    0.062125965553355166,
+    0.6591472947655698
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9728916404288251
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 29696,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 15200,
+   "sheet": "atlas-working-arrivals-07.jpg",
+   "tile": 5
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    368.17732751478474,
+    297.4160364311133
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    0.06432074005970526,
+    0.662151592224377
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9747931727901179
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 29856,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 15360,
+   "sheet": "atlas-working-arrivals-07.jpg",
+   "tile": 6
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    358.80308064731196,
+    297.35337860794704
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.022979792657202548,
+    0.6695763431480714
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9765613210079861
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 30016,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 15520,
+   "sheet": "atlas-working-arrivals-07.jpg",
+   "tile": 7
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    361.2103407093804,
+    297.69505781387306
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.045425096200446845,
+    0.6689378798743615
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9782054413942546
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 30176,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 15680,
+   "sheet": "atlas-working-arrivals-07.jpg",
+   "tile": 8
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    364.92822506876524,
+    298.4289066813675
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.001449163547904097,
+    0.6712798049313822
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9797342339565676
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 30336,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 15840,
+   "sheet": "atlas-working-arrivals-07.jpg",
+   "tile": 9
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    368.3242153732639,
+    297.7938984713167
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    0.03799499732743475,
+    0.6686470406468004
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9811557884352441
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 30496,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 16000,
+   "sheet": "atlas-working-arrivals-07.jpg",
+   "tile": 10
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    371.92460052660664,
+    298.4164183342366
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.019399671872852124,
+    0.6780545195046098
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9824776271108506
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 30656,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 16160,
+   "sheet": "atlas-working-arrivals-07.jpg",
+   "tile": 11
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    382.18285783145313,
+    293.32297861629365
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.03794616862573113,
+    0.6800463123069381
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9837067446090112
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 30816,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 16320,
+   "sheet": "atlas-working-arrivals-07.jpg",
+   "tile": 12
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    394.45613473136063,
+    279.5974544608956
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.03822137186597137,
+    0.6800758676370036
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9848496449130827
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 30976,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 16480,
+   "sheet": "atlas-working-arrivals-07.jpg",
+   "tile": 13
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.03822545548480504,
+    0.680076306195439
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9859123757805559
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 31136,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 16640,
+   "sheet": "atlas-working-arrivals-07.jpg",
+   "tile": 14
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.03822551607981389,
+    0.6800763127030132
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9869005607452961
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 31296,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 16800,
+   "sheet": "atlas-working-arrivals-08.jpg",
+   "tile": 0
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.038225516978956355,
+    0.6800763127995763
+   ],
+   "blink": true,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.987819428874967
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 31456,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 16960,
+   "sheet": "atlas-working-arrivals-08.jpg",
+   "tile": 1
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "thinking",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    0.25674709201778934,
+    -0.03146385524897055
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.988673842441102
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 31616,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 17120,
+   "sheet": "atlas-working-arrivals-08.jpg",
+   "tile": 2
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "thinking",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    0.4766872491075586,
+    -0.5620089009802369
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9894683226482424
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 31776,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 17280,
+   "sheet": "atlas-working-arrivals-08.jpg",
+   "tile": 3
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "thinking",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    0.47995084355865925,
+    -0.5698814236255707
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9902070735582884
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 31936,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 17440,
+   "sheet": "atlas-working-arrivals-08.jpg",
+   "tile": 4
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "thinking",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    0.47999927058936703,
+    -0.5699982404977665
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9908940043366626
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 32096,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 17600,
+   "sheet": "atlas-working-arrivals-08.jpg",
+   "tile": 5
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    0.05795240879335509,
+    0.44807355937240667
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9915327499380026
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 32256,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 17760,
+   "sheet": "atlas-working-arrivals-08.jpg",
+   "tile": 6
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.036798375405140284,
+    0.676633726832427
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.992126690340843
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 32416,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 17920,
+   "sheet": "atlas-working-arrivals-08.jpg",
+   "tile": 7
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.038204340271399025,
+    0.6800252297945745
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9926789684330698
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 32576,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 18080,
+   "sheet": "atlas-working-arrivals-08.jpg",
+   "tile": 8
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.03822520276052642,
+    0.6800755548029523
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9931925066427875
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 32736,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 18240,
+   "sheet": "atlas-working-arrivals-08.jpg",
+   "tile": 9
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.038225512329750404,
+    0.6800763015534333
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9936700224026046
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 32896,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 18400,
+   "sheet": "atlas-working-arrivals-08.jpg",
+   "tile": 10
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.03822551692331083,
+    0.6800763126341326
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9941140425291675
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 33056,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 18560,
+   "sheet": "atlas-working-arrivals-08.jpg",
+   "tile": 11
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.038225516991472634,
+    0.6800763127985541
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9945269165940328
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 33216,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 18720,
+   "sheet": "atlas-working-arrivals-08.jpg",
+   "tile": 12
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.03822551699248406,
+    0.6800763128009939
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9949108293566318
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 33376,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 18880,
+   "sheet": "atlas-working-arrivals-08.jpg",
+   "tile": 13
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    395.09797523692816,
+    278.5527481434518
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "behavior": "pen-adjust",
+   "view": "thinking",
+   "expression": "neutral",
+   "gaze": [
+    -0.03822551699249906,
+    0.6800763128010301
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.995267812325118
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 33536,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 19040,
+   "sheet": "atlas-working-arrivals-08.jpg",
+   "tile": 14
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    393.7402512798043,
+    280.1210231142512
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    0.24619383645021542,
+    0.5548848434210462
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9955997545062696
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 33696,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 19200,
+   "sheet": "atlas-working-arrivals-09.jpg",
+   "tile": 0
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    367.8053216910765,
+    294.0367711978049
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    0.1326172497662977,
+    0.6253317721952589
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9959084124013368
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 33856,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 19360,
+   "sheet": "atlas-working-arrivals-09.jpg",
+   "tile": 1
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    357.93860678773024,
+    293.80166137962965
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.04770806908890611,
+    0.6511030213354876
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9961954193007213
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 34016,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 19520,
+   "sheet": "atlas-working-arrivals-09.jpg",
+   "tile": 2
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    362.4979623612453,
+    294.05452098761765
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    -0.02632271077294506,
+    0.6503711443294223
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9964622939266768
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 34176,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 19680,
+   "sheet": "atlas-working-arrivals-09.jpg",
+   "tile": 3
+  },
+  {
+   "cast": "atlas",
+   "actorRect": null,
+   "grip": [
+    368.1707234723659,
+    293.8635340185267
+   ],
+   "gestureGrip": "pen",
+   "gestureAmount": 1,
+   "phase": "Writing with the nib on the paper",
+   "behavior": "",
+   "view": "working",
+   "expression": "neutral",
+   "gaze": [
+    0.014271228170791784,
+    0.6515935855793473
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    362.9953974698307,
+    233.8682397259038
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 5,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": false,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0.9967104484697618
+   },
+   "holds": {
+    "pen": "right"
+   },
+   "queued": 4,
+   "art": [],
+   "facts": [
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 34336,
+   "label": "atlas-working-arrivals",
+   "elapsedMs": 19840,
+   "sheet": "atlas-working-arrivals-09.jpg",
+   "tile": 4
+  }
+ ],
+ "assertions": [
+  {
+   "name": "four additional authored arrivals",
+   "passed": true,
+   "value": [
+    0,
+    2400,
+    4800,
+    7200
+   ]
+  },
+  {
+   "name": "higher work pace",
+   "passed": true,
+   "value": 0.9967104484697618
+  }
+ ],
+ "chrome": "158.0.8127.37",
+ "nativeWindow": {
+  "pid": 83300,
+  "hwnd": 279317234,
+  "rect": [
+   -3600,
+   36,
+   -2150,
+   966
+  ],
+  "workArea": [
+   -3840,
+   0,
+   0,
+   2076
+  ],
+  "visible": true,
+  "minimized": false,
+  "allOnMonitor": true
+ },
+ "camera": {
+  "viewport": [
+   815,
+   438
+  ],
+  "devicePixelRatio": 1.75,
+  "screen": [
+   -2195,
+   0,
+   2195,
+   1187
+  ],
+  "visible": "visible",
+  "stage": {
+   "x": 20.955358505249023,
+   "y": 271.8125,
+   "width": 758.6607666015625,
+   "height": 427.2321472167969,
+   "top": 271.8125,
+   "right": 779.6161251068115,
+   "bottom": 699.0446472167969,
+   "left": 20.955358505249023
+  },
+  "screenshotScale": "one raster pixel per CSS pixel"
+ },
+ "servedHashes": {
+  "app.js": "e34a4bd5168a9f7cfbda183f56310d3e4bd91de54899e0ae918a320c69c38b97",
+  "living-workshop.mjs": "4b17bd773fcb4974a739fa43fd57ddb1e4ebcc966534571c19a697b1e943578e",
+  "cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+  "c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+  "cast-rig.js": "7771339f653c4152f25ef3b5cb422e99c5ede48c73266c79e8a36719b38f535e",
+  "observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e"
+ },
+ "hatReachStudy": {}
+}

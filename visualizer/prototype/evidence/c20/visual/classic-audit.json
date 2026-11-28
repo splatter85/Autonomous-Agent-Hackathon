@@ -1,0 +1,1194 @@
+{
+  "families": {
+    "classic": 64
+  },
+  "qualified": 64,
+  "issues": [],
+  "negativeControls": {
+    "removePlayed": true,
+    "removeRequest": true,
+    "wrongEpoch": true,
+    "outside6000ms": true
+  },
+  "rows": [
+    {
+      "identity": [
+        "bright",
+        "atlas",
+        "dispatch",
+        false
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/atlas-bright-dispatch-normal.json",
+      "rawFailures": [
+        "Missing scheduled thought"
+      ],
+      "thoughtFamilyWitness": {
+        "request": "cue-230",
+        "priorPlayed": "cue-227",
+        "priorName": "hum",
+        "epoch": 22,
+        "priorVisualMs": 186941.40000000596,
+        "requestVisualMs": 187817.40000000596,
+        "gapMs": 876.0
+      },
+      "failures": [],
+      "frames": 783,
+      "maxRenderedGripPx": 6.106902486167913e-05,
+      "timedPairs": 17
+    },
+    {
+      "identity": [
+        "bright",
+        "atlas",
+        "dispatch",
+        true
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/atlas-bright-dispatch-reduced.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 346,
+      "maxRenderedGripPx": 4.598880794531993e-05,
+      "timedPairs": 0
+    },
+    {
+      "identity": [
+        "bright",
+        "atlas",
+        "local",
+        false
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/atlas-bright-local-normal.json",
+      "rawFailures": [
+        "Missing scheduled thought"
+      ],
+      "thoughtFamilyWitness": {
+        "request": "cue-281",
+        "priorPlayed": "cue-279",
+        "priorName": "hum",
+        "epoch": 24,
+        "priorVisualMs": 214383.5,
+        "requestVisualMs": 215092.79999998212,
+        "gapMs": 709.2999999821186
+      },
+      "failures": [],
+      "frames": 477,
+      "maxRenderedGripPx": 6.379978238952864e-05,
+      "timedPairs": 15
+    },
+    {
+      "identity": [
+        "bright",
+        "atlas",
+        "local",
+        true
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/atlas-bright-local-reduced.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 202,
+      "maxRenderedGripPx": 3.9338659803923345e-05,
+      "timedPairs": 0
+    },
+    {
+      "identity": [
+        "bright",
+        "atlas",
+        "review",
+        false
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/atlas-bright-review-normal.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 266,
+      "maxRenderedGripPx": 8.32924745065299e-05,
+      "timedPairs": 2
+    },
+    {
+      "identity": [
+        "bright",
+        "atlas",
+        "review",
+        true
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/atlas-bright-review-reduced.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 102,
+      "maxRenderedGripPx": 2.129674538986237e-05,
+      "timedPairs": 0
+    },
+    {
+      "identity": [
+        "bright",
+        "atlas",
+        "split",
+        false
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/atlas-bright-split-normal.json",
+      "rawFailures": [
+        "Missing scheduled thought"
+      ],
+      "thoughtFamilyWitness": {
+        "request": "cue-270",
+        "priorPlayed": "cue-268",
+        "priorName": "hum",
+        "epoch": 26,
+        "priorVisualMs": 230940.5,
+        "requestVisualMs": 231524.80000001192,
+        "gapMs": 584.3000000119209
+      },
+      "failures": [],
+      "frames": 855,
+      "maxRenderedGripPx": 6.0025840705598686e-05,
+      "timedPairs": 17
+    },
+    {
+      "identity": [
+        "bright",
+        "atlas",
+        "split",
+        true
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/atlas-bright-split-reduced.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 374,
+      "maxRenderedGripPx": 4.598880794531993e-05,
+      "timedPairs": 0
+    },
+    {
+      "identity": [
+        "study",
+        "atlas",
+        "dispatch",
+        false
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/atlas-study-dispatch-normal.json",
+      "rawFailures": [
+        "Missing scheduled thought"
+      ],
+      "thoughtFamilyWitness": {
+        "request": "cue-294",
+        "priorPlayed": "cue-292",
+        "priorName": "hum",
+        "epoch": 26,
+        "priorVisualMs": 234382.90000000596,
+        "requestVisualMs": 235008.79999998212,
+        "gapMs": 625.8999999761581
+      },
+      "failures": [],
+      "frames": 785,
+      "maxRenderedGripPx": 6.827408177722302e-05,
+      "timedPairs": 17
+    },
+    {
+      "identity": [
+        "study",
+        "atlas",
+        "dispatch",
+        true
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/atlas-study-dispatch-reduced.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 344,
+      "maxRenderedGripPx": 4.598880794531993e-05,
+      "timedPairs": 0
+    },
+    {
+      "identity": [
+        "study",
+        "atlas",
+        "local",
+        false
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/atlas-study-local-normal.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 476,
+      "maxRenderedGripPx": 5.380332739214106e-05,
+      "timedPairs": 15
+    },
+    {
+      "identity": [
+        "study",
+        "atlas",
+        "local",
+        true
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/atlas-study-local-reduced.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 202,
+      "maxRenderedGripPx": 3.9338659803923345e-05,
+      "timedPairs": 0
+    },
+    {
+      "identity": [
+        "study",
+        "atlas",
+        "review",
+        false
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/atlas-study-review-normal.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 266,
+      "maxRenderedGripPx": 8.32924745065299e-05,
+      "timedPairs": 2
+    },
+    {
+      "identity": [
+        "study",
+        "atlas",
+        "review",
+        true
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/atlas-study-review-reduced.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 102,
+      "maxRenderedGripPx": 2.129674538986237e-05,
+      "timedPairs": 0
+    },
+    {
+      "identity": [
+        "study",
+        "atlas",
+        "split",
+        false
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/atlas-study-split-normal.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 859,
+      "maxRenderedGripPx": 6.827408177722302e-05,
+      "timedPairs": 17
+    },
+    {
+      "identity": [
+        "study",
+        "atlas",
+        "split",
+        true
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/atlas-study-split-reduced.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 376,
+      "maxRenderedGripPx": 4.598880794531993e-05,
+      "timedPairs": 0
+    },
+    {
+      "identity": [
+        "bright",
+        "aureus",
+        "dispatch",
+        false
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/aureus-bright-dispatch-normal.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 784,
+      "maxRenderedGripPx": 5.264070087170329e-05,
+      "timedPairs": 17
+    },
+    {
+      "identity": [
+        "bright",
+        "aureus",
+        "dispatch",
+        true
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/aureus-bright-dispatch-reduced.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 346,
+      "maxRenderedGripPx": 4.754289059268491e-05,
+      "timedPairs": 0
+    },
+    {
+      "identity": [
+        "bright",
+        "aureus",
+        "local",
+        false
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/aureus-bright-local-normal.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 475,
+      "maxRenderedGripPx": 5.3099801830840475e-05,
+      "timedPairs": 15
+    },
+    {
+      "identity": [
+        "bright",
+        "aureus",
+        "local",
+        true
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/aureus-bright-local-reduced.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 199,
+      "maxRenderedGripPx": 4.1524400887723e-05,
+      "timedPairs": 0
+    },
+    {
+      "identity": [
+        "bright",
+        "aureus",
+        "review",
+        false
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/aureus-bright-review-normal.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 266,
+      "maxRenderedGripPx": 5.516262197272341e-05,
+      "timedPairs": 2
+    },
+    {
+      "identity": [
+        "bright",
+        "aureus",
+        "review",
+        true
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/aureus-bright-review-reduced.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 102,
+      "maxRenderedGripPx": 1.9936370606177854e-05,
+      "timedPairs": 0
+    },
+    {
+      "identity": [
+        "bright",
+        "aureus",
+        "split",
+        false
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/aureus-bright-split-normal.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 857,
+      "maxRenderedGripPx": 5.478353697277394e-05,
+      "timedPairs": 17
+    },
+    {
+      "identity": [
+        "bright",
+        "aureus",
+        "split",
+        true
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/aureus-bright-split-reduced.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 374,
+      "maxRenderedGripPx": 4.754289059268491e-05,
+      "timedPairs": 0
+    },
+    {
+      "identity": [
+        "study",
+        "aureus",
+        "dispatch",
+        false
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/aureus-study-dispatch-normal.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 781,
+      "maxRenderedGripPx": 5.3099801830840475e-05,
+      "timedPairs": 17
+    },
+    {
+      "identity": [
+        "study",
+        "aureus",
+        "dispatch",
+        true
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/aureus-study-dispatch-reduced.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 346,
+      "maxRenderedGripPx": 4.754289059268491e-05,
+      "timedPairs": 0
+    },
+    {
+      "identity": [
+        "study",
+        "aureus",
+        "local",
+        false
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/aureus-study-local-normal.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 476,
+      "maxRenderedGripPx": 5.8738557280021614e-05,
+      "timedPairs": 15
+    },
+    {
+      "identity": [
+        "study",
+        "aureus",
+        "local",
+        true
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/aureus-study-local-reduced.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 203,
+      "maxRenderedGripPx": 4.1524400887723e-05,
+      "timedPairs": 0
+    },
+    {
+      "identity": [
+        "study",
+        "aureus",
+        "review",
+        false
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/aureus-study-review-normal.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 266,
+      "maxRenderedGripPx": 4.949281394468131e-05,
+      "timedPairs": 2
+    },
+    {
+      "identity": [
+        "study",
+        "aureus",
+        "review",
+        true
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/aureus-study-review-reduced.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 102,
+      "maxRenderedGripPx": 1.9936370606177854e-05,
+      "timedPairs": 0
+    },
+    {
+      "identity": [
+        "study",
+        "aureus",
+        "split",
+        false
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/aureus-study-split-normal.json",
+      "rawFailures": [
+        "Missing scheduled thought"
+      ],
+      "thoughtFamilyWitness": {
+        "request": "cue-446",
+        "priorPlayed": "cue-443",
+        "priorName": "hum",
+        "epoch": 42,
+        "priorVisualMs": 371895.09999999404,
+        "requestVisualMs": 373354.59999999404,
+        "gapMs": 1459.5
+      },
+      "failures": [],
+      "frames": 858,
+      "maxRenderedGripPx": 6.277083723656444e-05,
+      "timedPairs": 17
+    },
+    {
+      "identity": [
+        "study",
+        "aureus",
+        "split",
+        true
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/aureus-study-split-reduced.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 377,
+      "maxRenderedGripPx": 4.754289059268491e-05,
+      "timedPairs": 0
+    },
+    {
+      "identity": [
+        "bright",
+        "nexus",
+        "dispatch",
+        false
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/nexus-bright-dispatch-normal.json",
+      "rawFailures": [
+        "Missing scheduled thought"
+      ],
+      "thoughtFamilyWitness": {
+        "request": "cue-109",
+        "priorPlayed": "cue-106",
+        "priorName": "hum",
+        "epoch": 12,
+        "priorVisualMs": 92568.90000000596,
+        "requestVisualMs": 94153.19999998808,
+        "gapMs": 1584.2999999821186
+      },
+      "failures": [],
+      "frames": 788,
+      "maxRenderedGripPx": 7.039130237739287e-05,
+      "timedPairs": 17
+    },
+    {
+      "identity": [
+        "bright",
+        "nexus",
+        "dispatch",
+        true
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/nexus-bright-dispatch-reduced.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 345,
+      "maxRenderedGripPx": 5.584929230860811e-05,
+      "timedPairs": 0
+    },
+    {
+      "identity": [
+        "bright",
+        "nexus",
+        "local",
+        false
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/nexus-bright-local-normal.json",
+      "rawFailures": [
+        "Missing scheduled thought"
+      ],
+      "thoughtFamilyWitness": {
+        "request": "cue-149",
+        "priorPlayed": "cue-146",
+        "priorName": "hum",
+        "epoch": 12,
+        "priorVisualMs": 118177.5,
+        "requestVisualMs": 119720.09999999404,
+        "gapMs": 1542.5999999940395
+      },
+      "failures": [],
+      "frames": 476,
+      "maxRenderedGripPx": 8.725294669366377e-05,
+      "timedPairs": 15
+    },
+    {
+      "identity": [
+        "bright",
+        "nexus",
+        "local",
+        true
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/nexus-bright-local-reduced.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 200,
+      "maxRenderedGripPx": 5.584929230860811e-05,
+      "timedPairs": 0
+    },
+    {
+      "identity": [
+        "bright",
+        "nexus",
+        "review",
+        false
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/nexus-bright-review-normal.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 266,
+      "maxRenderedGripPx": 5.800017717672479e-05,
+      "timedPairs": 2
+    },
+    {
+      "identity": [
+        "bright",
+        "nexus",
+        "review",
+        true
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/nexus-bright-review-reduced.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 102,
+      "maxRenderedGripPx": 2.030367704018654e-05,
+      "timedPairs": 0
+    },
+    {
+      "identity": [
+        "bright",
+        "nexus",
+        "split",
+        false
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/nexus-bright-split-normal.json",
+      "rawFailures": [
+        "Missing scheduled thought"
+      ],
+      "thoughtFamilyWitness": {
+        "request": "cue-172",
+        "priorPlayed": "cue-169",
+        "priorName": "hum",
+        "epoch": 20,
+        "priorVisualMs": 135640.59999999404,
+        "requestVisualMs": 136975.20000001788,
+        "gapMs": 1334.6000000238419
+      },
+      "failures": [],
+      "frames": 858,
+      "maxRenderedGripPx": 8.725294669366377e-05,
+      "timedPairs": 17
+    },
+    {
+      "identity": [
+        "bright",
+        "nexus",
+        "split",
+        true
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/nexus-bright-split-reduced.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 373,
+      "maxRenderedGripPx": 5.584929230860811e-05,
+      "timedPairs": 0
+    },
+    {
+      "identity": [
+        "study",
+        "nexus",
+        "dispatch",
+        false
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/nexus-study-dispatch-normal.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 786,
+      "maxRenderedGripPx": 8.725294669366377e-05,
+      "timedPairs": 17
+    },
+    {
+      "identity": [
+        "study",
+        "nexus",
+        "dispatch",
+        true
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/nexus-study-dispatch-reduced.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 345,
+      "maxRenderedGripPx": 5.584929230860811e-05,
+      "timedPairs": 0
+    },
+    {
+      "identity": [
+        "study",
+        "nexus",
+        "local",
+        false
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/nexus-study-local-normal.json",
+      "rawFailures": [
+        "Missing scheduled thought"
+      ],
+      "thoughtFamilyWitness": {
+        "request": "cue-217",
+        "priorPlayed": "cue-214",
+        "priorName": "hum",
+        "epoch": 20,
+        "priorVisualMs": 166650.30000001192,
+        "requestVisualMs": 167943.30000001192,
+        "gapMs": 1293.0
+      },
+      "failures": [],
+      "frames": 477,
+      "maxRenderedGripPx": 8.725294669366377e-05,
+      "timedPairs": 15
+    },
+    {
+      "identity": [
+        "study",
+        "nexus",
+        "local",
+        true
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/nexus-study-local-reduced.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 202,
+      "maxRenderedGripPx": 5.584929230860811e-05,
+      "timedPairs": 0
+    },
+    {
+      "identity": [
+        "study",
+        "nexus",
+        "review",
+        false
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/nexus-study-review-normal.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 267,
+      "maxRenderedGripPx": 5.252572375183579e-05,
+      "timedPairs": 2
+    },
+    {
+      "identity": [
+        "study",
+        "nexus",
+        "review",
+        true
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/nexus-study-review-reduced.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 102,
+      "maxRenderedGripPx": 2.030367704018654e-05,
+      "timedPairs": 0
+    },
+    {
+      "identity": [
+        "study",
+        "nexus",
+        "split",
+        false
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/nexus-study-split-normal.json",
+      "rawFailures": [
+        "Missing scheduled thought"
+      ],
+      "thoughtFamilyWitness": {
+        "request": "cue-216",
+        "priorPlayed": "cue-213",
+        "priorName": "hum",
+        "epoch": 24,
+        "priorVisualMs": 182264.40000000596,
+        "requestVisualMs": 183807.20000001788,
+        "gapMs": 1542.800000011921
+      },
+      "failures": [],
+      "frames": 859,
+      "maxRenderedGripPx": 8.13567042530551e-05,
+      "timedPairs": 17
+    },
+    {
+      "identity": [
+        "study",
+        "nexus",
+        "split",
+        true
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/nexus-study-split-reduced.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 376,
+      "maxRenderedGripPx": 5.584929230860811e-05,
+      "timedPairs": 0
+    },
+    {
+      "identity": [
+        "bright",
+        "pixel",
+        "dispatch",
+        false
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/pixel-bright-dispatch-normal.json",
+      "rawFailures": [
+        "Missing scheduled thought"
+      ],
+      "thoughtFamilyWitness": {
+        "request": "cue-9",
+        "priorPlayed": "cue-6",
+        "priorName": "hum",
+        "epoch": 2,
+        "priorVisualMs": 11347.40000000596,
+        "requestVisualMs": 13223,
+        "gapMs": 1875.5999999940395
+      },
+      "failures": [],
+      "frames": 780,
+      "maxRenderedGripPx": 5.847036071226882e-05,
+      "timedPairs": 17
+    },
+    {
+      "identity": [
+        "bright",
+        "pixel",
+        "dispatch",
+        true
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/pixel-bright-dispatch-reduced.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 344,
+      "maxRenderedGripPx": 4.699005368444757e-05,
+      "timedPairs": 0
+    },
+    {
+      "identity": [
+        "bright",
+        "pixel",
+        "local",
+        false
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/pixel-bright-local-normal.json",
+      "rawFailures": [
+        "Missing scheduled thought"
+      ],
+      "thoughtFamilyWitness": {
+        "request": "cue-9",
+        "priorPlayed": "cue-6",
+        "priorName": "hum",
+        "epoch": 2,
+        "priorVisualMs": 11405.199999988079,
+        "requestVisualMs": 13322,
+        "gapMs": 1916.800000011921
+      },
+      "failures": [],
+      "frames": 474,
+      "maxRenderedGripPx": 4.587853573612003e-05,
+      "timedPairs": 15
+    },
+    {
+      "identity": [
+        "bright",
+        "pixel",
+        "local",
+        true
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/pixel-bright-local-reduced.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 201,
+      "maxRenderedGripPx": 3.839405579247092e-05,
+      "timedPairs": 0
+    },
+    {
+      "identity": [
+        "bright",
+        "pixel",
+        "review",
+        false
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/pixel-bright-review-normal.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 266,
+      "maxRenderedGripPx": 5.947448858075009e-05,
+      "timedPairs": 2
+    },
+    {
+      "identity": [
+        "bright",
+        "pixel",
+        "review",
+        true
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/pixel-bright-review-reduced.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 102,
+      "maxRenderedGripPx": 4.154130512842638e-05,
+      "timedPairs": 0
+    },
+    {
+      "identity": [
+        "bright",
+        "pixel",
+        "split",
+        false
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/pixel-bright-split-normal.json",
+      "rawFailures": [
+        "Missing scheduled thought"
+      ],
+      "thoughtFamilyWitness": {
+        "request": "cue-60",
+        "priorPlayed": "cue-57",
+        "priorName": "hum",
+        "epoch": 8,
+        "priorVisualMs": 38893.5,
+        "requestVisualMs": 40394,
+        "gapMs": 1500.5
+      },
+      "failures": [],
+      "frames": 856,
+      "maxRenderedGripPx": 4.862086930871621e-05,
+      "timedPairs": 17
+    },
+    {
+      "identity": [
+        "bright",
+        "pixel",
+        "split",
+        true
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/pixel-bright-split-reduced.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 376,
+      "maxRenderedGripPx": 4.699005368444757e-05,
+      "timedPairs": 0
+    },
+    {
+      "identity": [
+        "study",
+        "pixel",
+        "dispatch",
+        false
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/pixel-study-dispatch-normal.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 783,
+      "maxRenderedGripPx": 5.847036071226882e-05,
+      "timedPairs": 17
+    },
+    {
+      "identity": [
+        "study",
+        "pixel",
+        "dispatch",
+        true
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/pixel-study-dispatch-reduced.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 345,
+      "maxRenderedGripPx": 4.699005368444757e-05,
+      "timedPairs": 0
+    },
+    {
+      "identity": [
+        "study",
+        "pixel",
+        "local",
+        false
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/pixel-study-local-normal.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 474,
+      "maxRenderedGripPx": 4.587853573612003e-05,
+      "timedPairs": 15
+    },
+    {
+      "identity": [
+        "study",
+        "pixel",
+        "local",
+        true
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/pixel-study-local-reduced.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 200,
+      "maxRenderedGripPx": 3.839405579247092e-05,
+      "timedPairs": 0
+    },
+    {
+      "identity": [
+        "study",
+        "pixel",
+        "review",
+        false
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/pixel-study-review-normal.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 266,
+      "maxRenderedGripPx": 5.947448858075009e-05,
+      "timedPairs": 2
+    },
+    {
+      "identity": [
+        "study",
+        "pixel",
+        "review",
+        true
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/pixel-study-review-reduced.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 102,
+      "maxRenderedGripPx": 4.154130512842638e-05,
+      "timedPairs": 0
+    },
+    {
+      "identity": [
+        "study",
+        "pixel",
+        "split",
+        false
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/pixel-study-split-normal.json",
+      "rawFailures": [
+        "Missing scheduled thought"
+      ],
+      "thoughtFamilyWitness": {
+        "request": "cue-116",
+        "priorPlayed": "cue-113",
+        "priorName": "hum",
+        "epoch": 14,
+        "priorVisualMs": 87142.40000000596,
+        "requestVisualMs": 88684.70000001788,
+        "gapMs": 1542.300000011921
+      },
+      "failures": [],
+      "frames": 855,
+      "maxRenderedGripPx": 5.847036071226882e-05,
+      "timedPairs": 17
+    },
+    {
+      "identity": [
+        "study",
+        "pixel",
+        "split",
+        true
+      ],
+      "family": "classic",
+      "source": "classic-matrix/cases/pixel-study-split-reduced.json",
+      "rawFailures": [],
+      "thoughtFamilyWitness": null,
+      "failures": [],
+      "frames": 376,
+      "maxRenderedGripPx": 4.699005368444757e-05,
+      "timedPairs": 0
+    }
+  ],
+  "rawLegacyManifestSHA256": "d0cf8e6abac2aafbb29611082facf2de5600a8ab867676f63b560b284ffa9be3",
+  "classicRun": {
+    "schemaVersion": 1,
+    "timingVersion": 2,
+    "id": "277e2c7c-d30e-4bd2-9ba4-18effdfdc33c",
+    "sourceCommit": "bdc87a2440fb0f05f5d13a0d3911d62a938601dd",
+    "sourceTree": "805dbcfd1251070f63db3fb1d9552d497e478c61",
+    "browser": "Chrome/158.0.8127.37",
+    "headed": true,
+    "muted": true
+  },
+  "finishPairs": {},
+  "timedPairs": 408,
+  "maxAbsAudioVisualMs": 42.7,
+  "maxRenderedGripCSSPx": 8.725294669366377e-05
+}

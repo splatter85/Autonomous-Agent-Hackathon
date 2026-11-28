@@ -1,0 +1,61 @@
+[
+ {
+  "name": "original shifted grip",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "startUTC": "2026-11-28T18:20:27.022855+00:00",
+  "finishUTC": "2026-11-28T18:20:37.173235+00:00",
+  "exitCode": 0,
+  "command": [
+   "node",
+   "qa/av15-browser.mjs",
+   "--only",
+   "contact",
+   "--headed",
+   "--mute-audio",
+   "--jobs",
+   "1",
+   "--out",
+   "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-c20-20261128\\visualizer\\prototype\\evidence\\c20\\visual\\grip-negative-control"
+  ],
+  "worktree": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-c20-qa-a61fc64-20261128\\visualizer\\prototype"
+ },
+ {
+  "name": "original 64 cases",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "startUTC": "2026-11-28T18:20:37.173951+00:00",
+  "finishUTC": "2026-11-28T18:27:19.038116+00:00",
+  "exitCode": 1,
+  "command": [
+   "node",
+   "qa/av15-browser.mjs",
+   "--only",
+   "matrix",
+   "--headed",
+   "--mute-audio",
+   "--jobs",
+   "3",
+   "--out",
+   "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-c20-20261128\\visualizer\\prototype\\evidence\\c20\\visual\\classic-final"
+  ],
+  "worktree": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-c20-qa-a61fc64-20261128\\visualizer\\prototype"
+ },
+ {
+  "name": "extended 64 cases",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "startUTC": "2026-11-28T18:27:19.038796+00:00",
+  "finishUTC": "2026-11-28T18:27:51.276390+00:00",
+  "exitCode": 1,
+  "command": [
+   "C:\\Program Files\\Python314\\python.exe",
+   "-u",
+   "qa/c20-visual-chrome.py",
+   "--group",
+   "matrix",
+   "--jobs",
+   "3",
+   "--out",
+   "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-c20-20261128\\visualizer\\prototype\\evidence\\c20\\visual\\extended-final"
+  ],
+  "worktree": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-c20-20261128\\visualizer\\prototype"
+ }
+]

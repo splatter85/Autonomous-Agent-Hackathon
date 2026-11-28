@@ -1,0 +1,197 @@
+{
+  "case": "evidence/c20/visual/sonny-hat-calibration/native/nexus-observatory-local-normal",
+  "stage": [
+    41,
+    190,
+    1129,
+    636
+  ],
+  "crop": [
+    470,
+    210,
+    330,
+    220
+  ],
+  "frames": [
+    {
+      "videoSeconds": 61.2,
+      "stateID": 1460,
+      "elapsedMs": 291.7,
+      "hatOwner": "right",
+      "sourceFrame": 1530,
+      "rightGrip": [
+        676,
+        626
+      ],
+      "neck": [
+        607,
+        396
+      ]
+    },
+    {
+      "videoSeconds": 62.48,
+      "stateID": 1491,
+      "elapsedMs": 1583.3,
+      "hatOwner": "right",
+      "sourceFrame": 1562,
+      "rightGrip": [
+        748,
+        453
+      ],
+      "neck": [
+        607,
+        396
+      ]
+    },
+    {
+      "videoSeconds": 62.96,
+      "stateID": 1502,
+      "elapsedMs": 2041.6,
+      "hatOwner": "right",
+      "sourceFrame": 1574,
+      "rightGrip": [
+        756,
+        353
+      ],
+      "neck": [
+        607,
+        396
+      ]
+    },
+    {
+      "videoSeconds": 63.36,
+      "stateID": 1512,
+      "elapsedMs": 2458.3,
+      "hatOwner": "right",
+      "sourceFrame": 1584,
+      "rightGrip": [
+        646,
+        294
+      ],
+      "neck": [
+        607,
+        396
+      ]
+    },
+    {
+      "videoSeconds": 63.6,
+      "stateID": 1518,
+      "elapsedMs": 2708.3,
+      "hatOwner": "right",
+      "sourceFrame": 1590,
+      "rightGrip": [
+        632,
+        286
+      ],
+      "neck": [
+        607,
+        396
+      ]
+    },
+    {
+      "videoSeconds": 63.92,
+      "stateID": 1526,
+      "elapsedMs": 3041.6,
+      "hatOwner": "right",
+      "sourceFrame": 1598,
+      "rightGrip": [
+        632,
+        286
+      ],
+      "neck": [
+        607,
+        396
+      ]
+    },
+    {
+      "videoSeconds": 64.24,
+      "stateID": 1533,
+      "elapsedMs": 3333.2,
+      "hatOwner": "head",
+      "sourceFrame": 1606,
+      "rightGrip": [
+        632,
+        286
+      ],
+      "neck": [
+        607,
+        396
+      ]
+    },
+    {
+      "videoSeconds": 64.56,
+      "stateID": 1541,
+      "elapsedMs": 3666.5,
+      "hatOwner": "head",
+      "sourceFrame": 1614,
+      "rightGrip": [
+        729,
+        338
+      ],
+      "neck": [
+        607,
+        396
+      ]
+    },
+    {
+      "videoSeconds": 65.12,
+      "stateID": 1554,
+      "elapsedMs": 4208.2,
+      "hatOwner": "head",
+      "sourceFrame": 1628,
+      "rightGrip": [
+        749,
+        349
+      ],
+      "neck": [
+        607,
+        396
+      ]
+    },
+    {
+      "videoSeconds": 65.68,
+      "stateID": 1568,
+      "elapsedMs": 4791.6,
+      "hatOwner": "head",
+      "sourceFrame": 1642,
+      "rightGrip": [
+        744,
+        346
+      ],
+      "neck": [
+        607,
+        396
+      ]
+    },
+    {
+      "videoSeconds": 66.56,
+      "stateID": 1589,
+      "elapsedMs": 5666.5,
+      "hatOwner": "right",
+      "sourceFrame": 1664,
+      "rightGrip": [
+        632,
+        286
+      ],
+      "neck": [
+        607,
+        396
+      ]
+    },
+    {
+      "videoSeconds": 67.28,
+      "stateID": 1606,
+      "elapsedMs": 6374.8,
+      "hatOwner": "right",
+      "sourceFrame": 1682,
+      "rightGrip": [
+        765,
+        377
+      ],
+      "neck": [
+        607,
+        396
+      ]
+    }
+  ]
+}

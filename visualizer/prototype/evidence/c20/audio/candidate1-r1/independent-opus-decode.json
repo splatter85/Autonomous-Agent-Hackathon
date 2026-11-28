@@ -1,0 +1,69 @@
+{
+  "sourceCommit": "772670d8aa54e840163539c33cb600433c85f8c7",
+  "file": "effects-stereo.webm",
+  "sha256": "6f0f669b70e646c94e051420f59601aa855d30f99139645dfdc1fa360080e5e1",
+  "decoder": "ffmpeg version 8.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "streams": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "opus",
+        "sample_rate": "48000",
+        "channels": 2
+      }
+    ],
+    "format": {
+      "duration": "5.821002",
+      "size": "81643"
+    }
+  },
+  "decodedFrames": 282240,
+  "windowMs": 20,
+  "minimumPeak": 0.0015,
+  "maximumJoinedWindowGapMs": 140,
+  "method": "Identify four separated signal intervals in decoded stereo interleaved float PCM. Integrate squared unscaled samples independently in each channel.",
+  "intervals": [
+    {
+      "cue": "intake",
+      "startSec": 0.22,
+      "endSec": 1.86,
+      "channelEnergy": [
+        711.9543120663205,
+        14.280858437455572
+      ],
+      "leftToRightDb": 16.976978106166523
+    },
+    {
+      "cue": "outlet",
+      "startSec": 2.24,
+      "endSec": 4.04,
+      "channelEnergy": [
+        28.369461763490914,
+        698.182164725497
+      ],
+      "leftToRightDb": -13.911176541665276
+    },
+    {
+      "cue": "director",
+      "startSec": 4.4,
+      "endSec": 4.74,
+      "channelEnergy": [
+        152.82721479517437,
+        152.8272145661897
+      ],
+      "leftToRightDb": 6.5071380546341645e-09
+    },
+    {
+      "cue": "continuity",
+      "startSec": 5.16,
+      "endSec": 5.5,
+      "channelEnergy": [
+        17.97043723402084,
+        17.970437233956282
+      ],
+      "leftToRightDb": 1.5601854081337607e-11
+    }
+  ],
+  "continuityRelativeDb": -9.29642054101064
+}

@@ -231,3 +231,11 @@ This is focused C18 engineering acceptance. Human visual/music/listening accepta
 - **Limits and next scope:** fixed-view anatomy and projected paper, Pixel handheld hat, brief Sonny forearm occlusion, owner visual/listening/music acceptance and unresolved character artwork/name rights remain recorded. C19 delivers a stable engineering candidate for **C20 comprehensive qualification**, which has not begun. C21 native filing and live ETHOS remain separate; stop after C19 delivery.
 
 C19 publication boundary: the supplied local main is clean at aa9a1d44764879978a4659b014f3df188baee357 with seven additional ETHOS Operator commits outside the visualizer. Preserve it unchanged. Publish C19 directly from its isolated branch to GitHub main; pick up C20 from that delivered revision, not the differing local main tree. [Boundary receipt](prototype/evidence/c19/integration/publication-boundary.json).
+
+## C20: dedicated qualification and delivery
+
+- Candidate 49c6163 on work/agent-visualizer-c20-20261128. Six repairs, 131 final package tests, 128 qualified work probes on a61fc64, 36 room/desk/tube combinations, 41 runtime cycles and a 600-second audio soak.
+- Sixteen canonical work videos preserve ten 34af3b3 and six a61fc64 capture revisions. Four exact-source 49c6163 blower clips, source hashes, individual robot pages and raw-evidence manifest are indexed.
+- C21 final integration remains on hold on the measured encoded timing offsets above 80 ms. Physical listening and other owner gates remain open. Splatter preview http://127.0.0.1:56020/prototype/.
+
+[C20 closeout](prototype/work-notes/c20-closeout.md) · [C20 evidence](prototype/evidence/c20/README.md)

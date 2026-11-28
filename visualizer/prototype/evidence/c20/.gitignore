@@ -1,0 +1,4 @@
+# Raw C20 records remain in the worktree. The curated files are tracked explicitly.
+*
+!*/
+!.gitignore

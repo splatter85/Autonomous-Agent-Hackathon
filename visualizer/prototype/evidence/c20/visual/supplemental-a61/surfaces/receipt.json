@@ -1,0 +1,316 @@
+{
+ "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+ "clock": "controlled presentation RAF, 32 ms steps",
+ "headed": true,
+ "mute": true,
+ "errors": [],
+ "samples": [],
+ "assertions": [
+  {
+   "name": "bright original original anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "pixel"
+   }
+  },
+  {
+   "name": "bright original nickel anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "aureus"
+   }
+  },
+  {
+   "name": "bright original copper anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "nexus"
+   }
+  },
+  {
+   "name": "bright maple original anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "atlas"
+   }
+  },
+  {
+   "name": "bright maple nickel anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "pixel"
+   }
+  },
+  {
+   "name": "bright maple copper anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "aureus"
+   }
+  },
+  {
+   "name": "bright slate original anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "nexus"
+   }
+  },
+  {
+   "name": "bright slate nickel anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "atlas"
+   }
+  },
+  {
+   "name": "bright slate copper anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "pixel"
+   }
+  },
+  {
+   "name": "study original original anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "aureus"
+   }
+  },
+  {
+   "name": "study original nickel anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "nexus"
+   }
+  },
+  {
+   "name": "study original copper anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "atlas"
+   }
+  },
+  {
+   "name": "study maple original anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "pixel"
+   }
+  },
+  {
+   "name": "study maple nickel anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "aureus"
+   }
+  },
+  {
+   "name": "study maple copper anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "nexus"
+   }
+  },
+  {
+   "name": "study slate original anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "atlas"
+   }
+  },
+  {
+   "name": "study slate nickel anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "pixel"
+   }
+  },
+  {
+   "name": "study slate copper anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "aureus"
+   }
+  },
+  {
+   "name": "observatory original original anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "nexus"
+   }
+  },
+  {
+   "name": "observatory original nickel anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "atlas"
+   }
+  },
+  {
+   "name": "observatory original copper anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "pixel"
+   }
+  },
+  {
+   "name": "observatory maple original anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "aureus"
+   }
+  },
+  {
+   "name": "observatory maple nickel anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "nexus"
+   }
+  },
+  {
+   "name": "observatory maple copper anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "atlas"
+   }
+  },
+  {
+   "name": "observatory slate original anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "pixel"
+   }
+  },
+  {
+   "name": "observatory slate nickel anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "aureus"
+   }
+  },
+  {
+   "name": "observatory slate copper anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "nexus"
+   }
+  },
+  {
+   "name": "conservatory original original anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "atlas"
+   }
+  },
+  {
+   "name": "conservatory original nickel anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "pixel"
+   }
+  },
+  {
+   "name": "conservatory original copper anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "aureus"
+   }
+  },
+  {
+   "name": "conservatory maple original anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "nexus"
+   }
+  },
+  {
+   "name": "conservatory maple nickel anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "atlas"
+   }
+  },
+  {
+   "name": "conservatory maple copper anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "pixel"
+   }
+  },
+  {
+   "name": "conservatory slate original anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "aureus"
+   }
+  },
+  {
+   "name": "conservatory slate nickel anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "nexus"
+   }
+  },
+  {
+   "name": "conservatory slate copper anchors stable",
+   "passed": true,
+   "value": {
+    "cast": "atlas"
+   }
+  }
+ ],
+ "chrome": "158.0.8127.37",
+ "nativeWindow": {
+  "pid": 83360,
+  "hwnd": 224991824,
+  "rect": [
+   -7435,
+   35,
+   -4677,
+   1888
+  ],
+  "workArea": [
+   -7680,
+   0,
+   -3840,
+   2076
+  ],
+  "visible": true,
+  "minimized": false,
+  "allOnMonitor": true
+ },
+ "camera": {
+  "viewport": [
+   892,
+   514
+  ],
+  "devicePixelRatio": 1.75,
+  "screen": [
+   -4390,
+   0,
+   2195,
+   1187
+  ],
+  "visible": "visible",
+  "stage": {
+   "x": 22.866071701049805,
+   "y": 321.7232360839844,
+   "width": 555.357177734375,
+   "height": 312.7410888671875,
+   "top": 321.7232360839844,
+   "right": 578.2232494354248,
+   "bottom": 634.4643249511719,
+   "left": 22.866071701049805
+  },
+  "screenshotScale": "one raster pixel per CSS pixel"
+ },
+ "servedHashes": {
+  "app.js": "e34a4bd5168a9f7cfbda183f56310d3e4bd91de54899e0ae918a320c69c38b97",
+  "living-workshop.mjs": "4b17bd773fcb4974a739fa43fd57ddb1e4ebcc966534571c19a697b1e943578e",
+  "cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+  "c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+  "cast-rig.js": "7771339f653c4152f25ef3b5cb422e99c5ede48c73266c79e8a36719b38f535e",
+  "observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e"
+ },
+ "hatReachStudy": {}
+}

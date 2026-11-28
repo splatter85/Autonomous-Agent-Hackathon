@@ -1,0 +1,45 @@
+﻿Γ£ö pressure requires persistence, freshness and bounded dwell (0.7172ms)
+Γ£ö holes cannot accumulate pressure and scope change rebaselines without replay (0.1237ms)
+Γ£ö manifest bounds local sources and accepts low analysis confidence as plain audio (0.7734ms)
+Γ£ö selection avoids immediate repeat and unqualified musical metadata cannot force an effect (26.9979ms)
+Γ£ö late handoffs leave the outgoing natural fade and trim stop intact (9.4987ms)
+Γ£ö audio owner resumes only when allowed, schedules EQ/tempo on audio time and honors zero during overlap (47.8417ms)
+Γ£ö two instances serialize ownership and missing assets leave another selected track available (61.7775ms)
+Γ£ö empty selections keep the slider at zero and avoid constructing a context (15.8019ms)
+Γ£ö duration preflight rejects excessive media before decoding (15.4873ms)
+Γ£ö extended context interruption relinquishes ownership before the old page can resume (54.871ms)
+Γ£ö owner setup estimates a pulse without fabricating phrase boundaries or echo eligibility (25.3387ms)
+Γ£ö silence, insufficient sample duration and changing tempo leave the ordinary fade available (15.8868ms)
+Γ£ö denied optional browser storage falls back to the served configuration, corrupt local data fails closed (13.7751ms)
+Γ£ö six cast hands retain the exact original at rest, and articulate each registered digit (2.3951ms)
+Γ£ö seated brass torso retains registered source art and the other torsos remain single sprites (0.1635ms)
+Γ£ö light follows visible tube travel and shadows stay on the desk under their actual props (0.3339ms)
+Γ£ö one actual render trigger counts one fictional desk pop, duplicates are quiet (0.67ms)
+Γ£ö work and hand ownership cancel a gesture before the gag (0.1718ms)
+Γ£ö birthday is a finite scene and every interrupted phase clears owned scenes (0.1079ms)
+Γ£ö pressure suppresses optional life and never creates operational fields (0.0826ms)
+Γ£ö Aureus suppresses face reactions; saved/stale context is quiet (0.0802ms)
+Γ£ö ordinary opportunities are sparse with no catch-up after hiding (0.105ms)
+Γ£ö safe wait does not take a Worker hand and pending decorative requests expire (0.0592ms)
+Γ£ö arrival reactions interrupt celebrations and defer queued office life (0.0667ms)
+Γ£ö natural ambient endings preserve the randomized quiet interval (0.0773ms)
+Γ£ö every published recipe has repeatable finite PCM, edge fades, and distinct alternate takes (111.4209ms)
+Γ£ö voice recipes differentiate the cast and Continuity stays over 8 dB below Director (12.8631ms)
+Γ£ö silent on load and consumed muted/hidden/paused/old cues cannot replay (6.3345ms)
+Γ£ö role bursts coalesce separately, reduced playback drops decorative bursts and rate-limits both roles (3.1401ms)
+Γ£ö an in-flight gesture unlock cannot override mute; rejection returns a usable muted state (0.797ms)
+Γ£ö scene panning clamps, gains are bounded, voices detach and repeat takes reuse buffers (3.43ms)
+Γ£ö travel panning follows registered waypoints by cumulative distance (2.5838ms)
+Γ£ö failure midway through building the graph closes it and a second gesture builds a complete graph (0.3012ms)
+Γ£ö late playback failure publishes a retryable status, disposes the graph and consumes the failed event (1.0135ms)
+Γ£ö temporary interruptions, restored output and terminal closure update subscribers without replay (0.44ms)
+Γ£ö a replacement graph with the same panner failure stays unavailable on the retry gesture (0.2345ms)
+Γ£ö decorative contact cues use actual source position, occurrence identity and a shared quiet budget (1.3026ms)
+Γä╣ tests 37
+Γä╣ suites 0
+Γä╣ pass 37
+Γä╣ fail 0
+Γä╣ cancelled 0
+Γä╣ skipped 0
+Γä╣ todo 0
+Γä╣ duration_ms 293.6705

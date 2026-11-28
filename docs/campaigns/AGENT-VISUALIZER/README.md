@@ -195,3 +195,9 @@ The functioning visible Splatter preview is http://127.0.0.1:55919/prototype/. T
 **Next stage: C20 frozen-source comprehensive qualification on the delivered candidate.** C19 stops here. No C20 matrix, C21 native filing, live ETHOS connection or unrelated development was started. Submission deadline: November 30, 2026, noon CST.
 
 C20 pickup must use the delivered GitHub C19 revision or the isolated C19 branch. The supplied local main checkout retains seven separate ETHOS Operator commits and is intentionally preserved unchanged; C19 is published directly from its verified branch. [Publication boundary](../../../visualizer/prototype/evidence/c19/integration/publication-boundary.json).
+
+### C20 qualification and dedicated delivery
+
+The dedicated C20 branch carries standalone runtime 49c6163. Six material findings were repaired and independently checked. The 128-case work matrix passed on a61fc64. The one-file blower repair passed 131 package tests, four native cast recordings and focused cue, Stop and reduced-motion checks. The evidence retains all 16 canonical work source pins, both soaks and original failures.
+
+**C21 final integration is on hold.** Thirty-nine first-painted cue distances exceeded 80 ms in the final encoded-video comparison. The quiet run did not reproduce the recorded Pixel printer delay. Owner visual acceptance, physical listening, music, fatigue and rights remain open. [C20 closeout](../../../visualizer/prototype/work-notes/c20-closeout.md) · [Evidence inventory](../../../visualizer/prototype/evidence/c20/README.md)

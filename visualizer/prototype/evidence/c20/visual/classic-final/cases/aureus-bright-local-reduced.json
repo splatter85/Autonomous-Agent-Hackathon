@@ -1,0 +1,490 @@
+{
+  "robot": "aureus",
+  "room": "bright",
+  "outcome": "local",
+  "reduced": true,
+  "timingVersion": 2,
+  "sync": [],
+  "startMs": 303838.5,
+  "durationMs": 8263,
+  "frames": 199,
+  "counts": [
+    1,
+    1,
+    0,
+    0,
+    0
+  ],
+  "maxGripErrorPx": 0,
+  "maxRenderedGripErrorPx": 0.000041524400887723,
+  "inkChanges": 15,
+  "heldProps": [
+    "paper",
+    "pen"
+  ],
+  "closedAfterLoad": false,
+  "phases": [
+    {
+      "text": "At rest",
+      "ms": 13
+    },
+    {
+      "text": "Assignment capsule travelling into INTAKE",
+      "ms": 263
+    },
+    {
+      "text": "The intake prints a new assignment",
+      "ms": 513
+    },
+    {
+      "text": "Reaching for the edge of the sheet",
+      "ms": 763
+    },
+    {
+      "text": "Lifting and reading the assignment",
+      "ms": 1263
+    },
+    {
+      "text": "Lowering the sheet onto the work mat",
+      "ms": 1763
+    },
+    {
+      "text": "Picking up the pen",
+      "ms": 2263
+    },
+    {
+      "text": "Considering the assignment with the pen clear of the paper",
+      "ms": 3013
+    },
+    {
+      "text": "Writing with the nib on the paper",
+      "ms": 3512
+    },
+    {
+      "text": "Returning the pen to its resting place",
+      "ms": 6262
+    },
+    {
+      "text": "Taking the sheet by its rear edge",
+      "ms": 7013
+    },
+    {
+      "text": "Placing the completed result in the holding area",
+      "ms": 7513
+    },
+    {
+      "text": "At rest",
+      "ms": 8262
+    }
+  ],
+  "distinctAtlasLensPositions": {
+    "writing": 0,
+    "inbound": 0,
+    "outbound": 0
+  },
+  "cues": [
+    {
+      "epoch": 32,
+      "id": "intake-sample-16",
+      "name": "intake",
+      "category": "machinery",
+      "visualMs": 304101.40000000596,
+      "variant": 3,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": -0.8697916666666666,
+      "endPan": -0.640625,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 32,
+      "id": "run-16-event-93",
+      "name": "impact",
+      "category": "machinery",
+      "visualMs": 304310.09999999404,
+      "variant": 1,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": -0.5260416666666666,
+      "endPan": -0.5260416666666666,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 32,
+      "id": "run-16-event-93",
+      "name": "scanner",
+      "category": "machinery",
+      "visualMs": 304310.09999999404,
+      "variant": 3,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": -0.5260416666666666,
+      "endPan": -0.5260416666666666,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 32,
+      "id": "printer-sample-16",
+      "name": "printer",
+      "category": "machinery",
+      "visualMs": 304351.1999999881,
+      "variant": 3,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": -0.5260416666666666,
+      "endPan": -0.5260416666666666,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-342",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 304559.6999999881,
+      "variant": 0,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": -0.6047851188506256,
+      "endPan": -0.6047851188506256,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-343",
+      "name": "paper",
+      "category": "foley",
+      "visualMs": 305060.1999999881,
+      "variant": 0,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": -0.5261646532433056,
+      "endPan": -0.5261646532433056,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-344",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 305060.2999999821,
+      "variant": 2,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": -0.23828125,
+      "endPan": -0.23828125,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-345",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 305560.2999999821,
+      "variant": 1,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": -0.14322916666666666,
+      "endPan": -0.14322916666666666,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-346",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 306059.7999999821,
+      "variant": 0,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": -0.13411458333333334,
+      "endPan": -0.13411458333333334,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-347",
+      "name": "pen",
+      "category": "foley",
+      "visualMs": 306559.90000000596,
+      "variant": 1,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": 0.06247100421291085,
+      "endPan": 0.06247100421291085,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-348",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 306810.6999999881,
+      "variant": 2,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": 0.041666666666666664,
+      "endPan": 0.041666666666666664,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-349",
+      "name": "thought",
+      "category": "robot",
+      "visualMs": 307060.5,
+      "variant": 1,
+      "decorative": true,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": 0,
+      "endPan": 0,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 32,
+      "id": "nib-0-0-0",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 307727.2999999821,
+      "variant": 1,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": -0.06264990068463971,
+      "endPan": -0.06264990068463971,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 32,
+      "id": "nib-0-0-1",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 307894.1999999881,
+      "variant": 2,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": -0.05327358859948846,
+      "endPan": -0.05327358859948846,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 32,
+      "id": "nib-0-0-2",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 308061.09999999404,
+      "variant": 3,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": -0.04420795077961589,
+      "endPan": -0.04420795077961589,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 32,
+      "id": "nib-0-0-3",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 308227.2999999821,
+      "variant": 0,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": -0.03529557789998394,
+      "endPan": -0.03529557789998394,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 32,
+      "id": "nib-0-1-0",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 308643.6999999881,
+      "variant": 2,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": -0.06265066655506739,
+      "endPan": -0.06265066655506739,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 32,
+      "id": "nib-0-1-1",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 308810.59999999404,
+      "variant": 1,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": -0.053208967577041744,
+      "endPan": -0.053208967577041744,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 32,
+      "id": "nib-0-1-2",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 308976.90000000596,
+      "variant": 0,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": -0.04432581761542561,
+      "endPan": -0.04432581761542561,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 32,
+      "id": "nib-0-1-3",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 309146.2999999821,
+      "variant": 3,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": -0.03505074724832783,
+      "endPan": -0.03505074724832783,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 32,
+      "id": "nib-0-2-0",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 309560.1999999881,
+      "variant": 3,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": -0.06255375588763383,
+      "endPan": -0.06255375588763383,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 32,
+      "id": "nib-0-2-1",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 309727.1999999881,
+      "variant": 0,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": -0.053337504351723165,
+      "endPan": -0.053337504351723165,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 32,
+      "id": "nib-0-2-2",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 309894.09999999404,
+      "variant": 1,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": -0.04438473521001137,
+      "endPan": -0.04438473521001137,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 32,
+      "id": "nib-0-2-3",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 310060.59999999404,
+      "variant": 2,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": -0.03514690947872875,
+      "endPan": -0.03514690947872875,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-350",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 310060.59999999404,
+      "variant": 3,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": 0.08471033171061615,
+      "endPan": 0.08471033171061615,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-351",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 310810.1999999881,
+      "variant": 0,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": -0.028645833333333332,
+      "endPan": -0.028645833333333332,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-352",
+      "name": "paper",
+      "category": "foley",
+      "visualMs": 311309.90000000596,
+      "variant": 2,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": -0.06753695993832724,
+      "endPan": -0.06753695993832724,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-353",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 311309.90000000596,
+      "variant": 2,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": 0.09375,
+      "endPan": 0.09375,
+      "disposition": "reduced"
+    }
+  ],
+  "failures": [],
+  "run": {
+    "schemaVersion": 1,
+    "timingVersion": 2,
+    "id": "0fea85e0-3838-4c8b-9ef6-a8ca21698b65",
+    "sourceCommit": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+    "sourceTree": "aeb959f338e9e2bdf80368be42a4d5e9604cf010",
+    "browser": "Chrome/158.0.8127.37",
+    "headed": true,
+    "muted": true
+  }
+}

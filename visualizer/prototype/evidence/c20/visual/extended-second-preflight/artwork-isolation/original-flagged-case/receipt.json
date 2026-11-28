@@ -1,0 +1,1619 @@
+{
+  "config": {
+    "robot": "pixel",
+    "room": "observatory",
+    "outcome": "split",
+    "reduced": true,
+    "desk": "maple",
+    "tube": "nickel",
+    "record": false
+  },
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "chrome": "158.0.8127.37",
+  "physicalAudioMuted": true,
+  "headed": true,
+  "viewport": {
+    "width": 1600,
+    "height": 1000
+  },
+  "deviceScaleFactor": 1,
+  "calibration": null,
+  "clock": "native",
+  "errors": [],
+  "sourceURL": "http://127.0.0.1:56020/prototype/",
+  "windowBounds": {
+    "left": 16,
+    "top": 8,
+    "width": 900,
+    "height": 605,
+    "windowState": "normal"
+  },
+  "servedRuntimeSHA256": {
+    "app.js": "e34a4bd5168a9f7cfbda183f56310d3e4bd91de54899e0ae918a320c69c38b97",
+    "cast-rig.js": "7771339f653c4152f25ef3b5cb422e99c5ede48c73266c79e8a36719b38f535e",
+    "cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+    "grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+    "scene.js": "d192195a267369464793fe8b179c18ceccbf8b10dc769e936d06bce69f0eede3",
+    "living-workshop.mjs": "4b17bd773fcb4974a739fa43fd57ddb1e4ebcc966534571c19a697b1e943578e",
+    "c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+    "observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+    "qa/av15-probe.js": "ed99b10120abaf10d95861ec69a2978cea3c6575d16b6156761e49f1a228fafa"
+  },
+  "workingDiff": [],
+  "appearance": {
+    "room": "observatory",
+    "desk": "maple",
+    "tube": "nickel",
+    "viewBox": "0 0 1536 865",
+    "plates": [
+      {
+        "kind": "room",
+        "href": "http://127.0.0.1:56020/assets/c18-environments/observatory.webp",
+        "display": null
+      },
+      {
+        "kind": "desk",
+        "href": "http://127.0.0.1:56020/assets/c18-environments/maple.webp",
+        "display": "inline"
+      },
+      {
+        "kind": "tube",
+        "href": "http://127.0.0.1:56020/assets/c18-environments/nickel.webp",
+        "display": "inline"
+      }
+    ],
+    "anchors": {
+      "neck": {
+        "x": 543,
+        "y": 535
+      },
+      "headWidth": 555,
+      "sceneNeck": {
+        "x": 768.0000100433826,
+        "y": 433.7999942600727
+      },
+      "seat": {
+        "x": 768.0000100433826,
+        "y": 608.9999903440475
+      },
+      "leftShoulder": {
+        "x": 696.9600116312504,
+        "y": 456.3599937558174
+      },
+      "leftElbow": {
+        "x": 642.2400128543377,
+        "y": 524.5199922323227
+      },
+      "leftWrist": {
+        "x": 663.3600123822689,
+        "y": 570.1199912130833
+      },
+      "leftGrip": {
+        "x": 678.240012049675,
+        "y": 593.1599906980991
+      },
+      "leftFingertip": {
+        "x": 683.0400119423866,
+        "y": 608.0399903655052
+      },
+      "rightShoulder": {
+        "x": 838.0800084769726,
+        "y": 456.3599937558174
+      },
+      "rightElbow": {
+        "x": 892.8000072538853,
+        "y": 524.5199922323227
+      },
+      "rightWrist": {
+        "x": 879.8400075435638,
+        "y": 570.1199912130833
+      },
+      "rightGrip": {
+        "x": 864.0000078976154,
+        "y": 593.1599906980991
+      },
+      "rightFingertip": {
+        "x": 858.7200080156326,
+        "y": 608.0399903655052
+      }
+    }
+  },
+  "result": {
+    "robot": "pixel",
+    "room": "observatory",
+    "outcome": "split",
+    "reduced": true,
+    "desk": "maple",
+    "tube": "nickel",
+    "record": false,
+    "timingVersion": 2,
+    "sync": [],
+    "startMs": 886.1999999880791,
+    "durationMs": 15523,
+    "frames": 373,
+    "counts": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "maxGripErrorPx": 0,
+    "maxRenderedGripErrorPx": 7.270823509461836e-05,
+    "inkChanges": 15,
+    "heldProps": [
+      "paper",
+      "pen",
+      "note",
+      "capsule",
+      "cap"
+    ],
+    "closedAfterLoad": true,
+    "phases": [
+      {
+        "text": "At rest",
+        "ms": 24
+      },
+      {
+        "text": "Assignment capsule travelling into INTAKE",
+        "ms": 274
+      },
+      {
+        "text": "The intake prints a new assignment",
+        "ms": 523
+      },
+      {
+        "text": "Reaching for the edge of the sheet",
+        "ms": 773
+      },
+      {
+        "text": "Lifting and reading the assignment",
+        "ms": 1274
+      },
+      {
+        "text": "Lowering the sheet onto the work mat",
+        "ms": 1773
+      },
+      {
+        "text": "Picking up the pen",
+        "ms": 2274
+      },
+      {
+        "text": "Considering the assignment with the pen clear of the paper",
+        "ms": 3024
+      },
+      {
+        "text": "Writing with the nib on the paper",
+        "ms": 3524
+      },
+      {
+        "text": "Returning the pen to its resting place",
+        "ms": 6273
+      },
+      {
+        "text": "Taking the sheet by its rear edge",
+        "ms": 7023
+      },
+      {
+        "text": "Carrying the sheet to review",
+        "ms": 7523
+      },
+      {
+        "text": "Retrieving the empty carrier from beneath the desk",
+        "ms": 8274
+      },
+      {
+        "text": "Lifting the empty carrier above the desk",
+        "ms": 8773
+      },
+      {
+        "text": "Holding the carrier and unscrewing its cap",
+        "ms": 9023
+      },
+      {
+        "text": "Setting the cap on the desk",
+        "ms": 9774
+      },
+      {
+        "text": "Folding and rolling the finished sheet",
+        "ms": 10273
+      },
+      {
+        "text": "Aligning the rolled result with the open carrier",
+        "ms": 12523
+      },
+      {
+        "text": "Sliding the result into the carrier",
+        "ms": 12773
+      },
+      {
+        "text": "Picking up the cap",
+        "ms": 13273
+      },
+      {
+        "text": "Closing the carrier",
+        "ms": 13773
+      },
+      {
+        "text": "Carrying the closed capsule to the outbound tube",
+        "ms": 14273
+      },
+      {
+        "text": "Capsule travelling inside the outbound tube",
+        "ms": 15023
+      },
+      {
+        "text": "At rest",
+        "ms": 15523
+      }
+    ],
+    "distinctAtlasLensPositions": {
+      "writing": 0,
+      "inbound": 0,
+      "outbound": 0
+    },
+    "cues": [
+      {
+        "epoch": 3,
+        "id": "intake-sample-1",
+        "name": "intake",
+        "category": "machinery",
+        "visualMs": 1159.7999999821186,
+        "variant": 3,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.8697916666666666,
+        "endPan": -0.640625,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "run-1-event-1",
+        "name": "impact",
+        "category": "machinery",
+        "visualMs": 1368.8999999761581,
+        "variant": 0,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.5260416666666666,
+        "endPan": -0.5260416666666666,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "run-1-event-1",
+        "name": "scanner",
+        "category": "machinery",
+        "visualMs": 1368.8999999761581,
+        "variant": 0,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.5260416666666666,
+        "endPan": -0.5260416666666666,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "printer-sample-1",
+        "name": "printer",
+        "category": "machinery",
+        "visualMs": 1409.699999988079,
+        "variant": 3,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.5260416666666666,
+        "endPan": -0.5260416666666666,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-1",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 1618.0999999940395,
+        "variant": 2,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.6047851188506256,
+        "endPan": -0.6047851188506256,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-2",
+        "name": "paper",
+        "category": "foley",
+        "visualMs": 2118.399999976158,
+        "variant": 0,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.5261646532433056,
+        "endPan": -0.5261646532433056,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-3",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 2118.5,
+        "variant": 0,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.23828125,
+        "endPan": -0.23828125,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-4",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 2618.199999988079,
+        "variant": 1,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.14322916666666666,
+        "endPan": -0.14322916666666666,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-5",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 3118.7999999821186,
+        "variant": 2,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.13411458333333334,
+        "endPan": -0.13411458333333334,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-6",
+        "name": "pen",
+        "category": "foley",
+        "visualMs": 3618.199999988079,
+        "variant": 1,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": 0.06247100421291085,
+        "endPan": 0.06247100421291085,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-7",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 3868.699999988079,
+        "variant": 0,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": 0.041666666666666664,
+        "endPan": 0.041666666666666664,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-8",
+        "name": "thought",
+        "category": "robot",
+        "visualMs": 4118.5999999940395,
+        "variant": 1,
+        "decorative": true,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": 0,
+        "endPan": 0,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "nib-0-0-0",
+        "name": "nib",
+        "category": "foley",
+        "visualMs": 4785.299999982119,
+        "variant": 3,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.062309499596333286,
+        "endPan": -0.062309499596333286,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "nib-0-0-1",
+        "name": "nib",
+        "category": "foley",
+        "visualMs": 4951.799999982119,
+        "variant": 0,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.053144214162442825,
+        "endPan": -0.053144214162442825,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "nib-0-0-2",
+        "name": "nib",
+        "category": "foley",
+        "visualMs": 5118.5,
+        "variant": 1,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.04414067256190446,
+        "endPan": -0.04414067256190446,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "nib-0-0-3",
+        "name": "nib",
+        "category": "foley",
+        "visualMs": 5284.899999976158,
+        "variant": 2,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.035239434196805565,
+        "endPan": -0.035239434196805565,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "nib-0-1-0",
+        "name": "nib",
+        "category": "foley",
+        "visualMs": 5701.899999976158,
+        "variant": 0,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.06265066655506739,
+        "endPan": -0.06265066655506739,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "nib-0-1-1",
+        "name": "nib",
+        "category": "foley",
+        "visualMs": 5868.399999976158,
+        "variant": 3,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.05325360738309944,
+        "endPan": -0.05325360738309944,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "nib-0-1-2",
+        "name": "nib",
+        "category": "foley",
+        "visualMs": 6034.799999982119,
+        "variant": 2,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.04422277288117297,
+        "endPan": -0.04422277288117297,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "nib-0-1-3",
+        "name": "nib",
+        "category": "foley",
+        "visualMs": 6201.699999988079,
+        "variant": 1,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.03500967950372447,
+        "endPan": -0.03500967950372447,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "nib-0-2-0",
+        "name": "nib",
+        "category": "foley",
+        "visualMs": 6618.0999999940395,
+        "variant": 1,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.06255787416883447,
+        "endPan": -0.06255787416883447,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "nib-0-2-1",
+        "name": "nib",
+        "category": "foley",
+        "visualMs": 6785.199999988079,
+        "variant": 2,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.053341016011992114,
+        "endPan": -0.053341016011992114,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "nib-0-2-2",
+        "name": "nib",
+        "category": "foley",
+        "visualMs": 6951.699999988079,
+        "variant": 3,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.044284185438647906,
+        "endPan": -0.044284185438647906,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "nib-0-2-3",
+        "name": "nib",
+        "category": "foley",
+        "visualMs": 7118.399999976158,
+        "variant": 0,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.035098683507278704,
+        "endPan": -0.035098683507278704,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-9",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 7118.5,
+        "variant": 2,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": 0.08471033171061615,
+        "endPan": 0.08471033171061615,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-10",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 7868.899999976158,
+        "variant": 2,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": 0.3346354166666667,
+        "endPan": 0.3346354166666667,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-11",
+        "name": "paper",
+        "category": "foley",
+        "visualMs": 8368.399999976158,
+        "variant": 2,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": 0.29552436332855603,
+        "endPan": 0.29552436332855603,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-12",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 8368.399999976158,
+        "variant": 0,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": 0.3841145833333333,
+        "endPan": 0.3841145833333333,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-13",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 8618.299999982119,
+        "variant": 3,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": 0.3841145833333333,
+        "endPan": 0.3841145833333333,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "run-1-event-5",
+        "name": "director",
+        "category": "roles",
+        "visualMs": 9119.09999999404,
+        "variant": 2,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.4049479166666667,
+        "endPan": -0.4049479166666667,
+        "scheduledMs": 9121.399999976158,
+        "audioTime": 8.330666666666668,
+        "disposition": "played"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-14",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 9121.699999988079,
+        "variant": 2,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": 0.18229166666666666,
+        "endPan": 0.18229166666666666,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-15",
+        "name": "impact",
+        "category": "machinery",
+        "visualMs": 9618.09999999404,
+        "variant": 2,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": 0.16399708484972178,
+        "endPan": 0.16399708484972178,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-16",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 9618.09999999404,
+        "variant": 0,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": 0.18229166666666666,
+        "endPan": 0.18229166666666666,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-17",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 9868.299999982119,
+        "variant": 3,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": 0.18229166666666666,
+        "endPan": 0.18229166666666666,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-18",
+        "name": "impact",
+        "category": "machinery",
+        "visualMs": 10368.09999999404,
+        "variant": 3,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": 0.1249451056779091,
+        "endPan": 0.1249451056779091,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-19",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 10368.199999988079,
+        "variant": 1,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": 0.08854166666666667,
+        "endPan": 0.08854166666666667,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-20",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 10618.199999988079,
+        "variant": 1,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": 0.036458333333333336,
+        "endPan": 0.036458333333333336,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-21",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 11118.09999999404,
+        "variant": 2,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.1328125,
+        "endPan": -0.1328125,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-22",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 11618.5,
+        "variant": 3,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.1312515782828282,
+        "endPan": -0.1312515782828282,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-23",
+        "name": "roll",
+        "category": "foley",
+        "visualMs": 11868.299999982119,
+        "variant": 0,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.06770833333333333,
+        "endPan": -0.06770833333333333,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-24",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 11868.299999982119,
+        "variant": 1,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.12343749999999994,
+        "endPan": -0.12343749999999994,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-25",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 12118.299999982119,
+        "variant": 2,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.1128835227272728,
+        "endPan": -0.1128835227272728,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-26",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 12368.09999999404,
+        "variant": 3,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.10363320707070711,
+        "endPan": -0.10363320707070711,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-27",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 12618.399999976158,
+        "variant": 0,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.10026041666666667,
+        "endPan": -0.10026041666666667,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-28",
+        "name": "paper",
+        "category": "foley",
+        "visualMs": 13368.199999988079,
+        "variant": 2,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.06779115896080128,
+        "endPan": -0.06779115896080128,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-29",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 13368.199999988079,
+        "variant": 2,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.046875,
+        "endPan": -0.046875,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-30",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 13618.299999982119,
+        "variant": 0,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": 0.032552083333333336,
+        "endPan": 0.032552083333333336,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-31",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 14118.199999988079,
+        "variant": 3,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": 0.036458333333333336,
+        "endPan": 0.036458333333333336,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-32",
+        "name": "impact",
+        "category": "machinery",
+        "visualMs": 14618.399999976158,
+        "variant": 3,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": 0.03583018970310192,
+        "endPan": 0.03583018970310192,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-33",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 14618.399999976158,
+        "variant": 1,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": 0.026041666666666668,
+        "endPan": 0.026041666666666668,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-34",
+        "name": "impact",
+        "category": "machinery",
+        "visualMs": 14868.199999988079,
+        "variant": 1,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": 0.06510416666666667,
+        "endPan": 0.06510416666666667,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-35",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 15118,
+        "variant": 3,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": 0.4098823390716098,
+        "endPan": 0.4098823390716098,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-36",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 15368.299999982119,
+        "variant": 2,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": 0.49072922325572615,
+        "endPan": 0.49072922325572615,
+        "disposition": "reduced"
+      },
+      {
+        "epoch": 3,
+        "id": "outlet-sample-1",
+        "name": "outlet",
+        "category": "machinery",
+        "visualMs": 15909.59999999404,
+        "variant": 3,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": 0.4765625,
+        "endPan": 0.8671875,
+        "disposition": "reduced"
+      }
+    ],
+    "failures": [
+      "Missing artwork"
+    ]
+  },
+  "pixelProjectedLinks": {
+    "source": "rendered shoulder/elbow/wrist registration lengths, ratios against neutral in this same viewport",
+    "restSceneUnits": {
+      "leftUpper": 87.40745768218252,
+      "leftFore": 50.25350024729799,
+      "rightUpper": 87.40745768218252,
+      "rightFore": 47.40592262088036
+    },
+    "phases": {
+      "At rest": {
+        "samples": 4,
+        "links": {
+          "leftUpper": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacent": 0
+          },
+          "leftFore": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacent": 0
+          },
+          "rightUpper": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacent": 0
+          },
+          "rightFore": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacent": 0
+          }
+        }
+      },
+      "Assignment capsule travelling into INTAKE": {
+        "samples": 3,
+        "links": {
+          "leftUpper": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacent": 0
+          },
+          "leftFore": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacent": 0
+          },
+          "rightUpper": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacent": 0
+          },
+          "rightFore": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacent": 0
+          }
+        }
+      },
+      "The intake prints a new assignment": {
+        "samples": 3,
+        "links": {
+          "leftUpper": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacent": 0
+          },
+          "leftFore": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacent": 0
+          },
+          "rightUpper": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacent": 0
+          },
+          "rightFore": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacent": 0
+          }
+        }
+      },
+      "Reaching for the edge of the sheet": {
+        "samples": 6,
+        "links": {
+          "leftUpper": {
+            "min": 0.9999999999999996,
+            "max": 1,
+            "maxAdjacent": 4.440892098500626e-16
+          },
+          "leftFore": {
+            "min": 1,
+            "max": 1.0000000000000009,
+            "maxAdjacent": 8.881784197001252e-16
+          },
+          "rightUpper": {
+            "min": 1,
+            "max": 1.0000000000000009,
+            "maxAdjacent": 8.881784197001252e-16
+          },
+          "rightFore": {
+            "min": 0.9999999999999983,
+            "max": 1,
+            "maxAdjacent": 1.6653345369377348e-15
+          }
+        }
+      },
+      "Lifting and reading the assignment": {
+        "samples": 6,
+        "links": {
+          "leftUpper": {
+            "min": 0.9999999999999996,
+            "max": 0.9999999999999997,
+            "maxAdjacent": 1.1102230246251565e-16
+          },
+          "leftFore": {
+            "min": 1,
+            "max": 1.0000000000000009,
+            "maxAdjacent": 8.881784197001252e-16
+          },
+          "rightUpper": {
+            "min": 1.0000000000000002,
+            "max": 1.0000000000000009,
+            "maxAdjacent": 6.661338147750939e-16
+          },
+          "rightFore": {
+            "min": 0.9999999999999983,
+            "max": 1.0000000000000036,
+            "maxAdjacent": 5.218048215738236e-15
+          }
+        }
+      },
+      "Lowering the sheet onto the work mat": {
+        "samples": 6,
+        "links": {
+          "leftUpper": {
+            "min": 0.9999999999999997,
+            "max": 0.9999999999999997,
+            "maxAdjacent": 0
+          },
+          "leftFore": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacent": 0
+          },
+          "rightUpper": {
+            "min": 1.0000000000000002,
+            "max": 1.0000000000000027,
+            "maxAdjacent": 2.4424906541753444e-15
+          },
+          "rightFore": {
+            "min": 1.000000000000001,
+            "max": 1.0000000000000036,
+            "maxAdjacent": 2.4424906541753444e-15
+          }
+        }
+      },
+      "Picking up the pen": {
+        "samples": 9,
+        "links": {
+          "leftUpper": {
+            "min": 0.9999999999999997,
+            "max": 1.0000000000000004,
+            "maxAdjacent": 7.771561172376096e-16
+          },
+          "leftFore": {
+            "min": 0.999999999999999,
+            "max": 1,
+            "maxAdjacent": 9.992007221626409e-16
+          },
+          "rightUpper": {
+            "min": 1.000000000000001,
+            "max": 1.0000000000000027,
+            "maxAdjacent": 1.5543122344752192e-15
+          },
+          "rightFore": {
+            "min": 0.9999999999999992,
+            "max": 1.000000000000001,
+            "maxAdjacent": 1.887379141862766e-15
+          }
+        }
+      },
+      "Considering the assignment with the pen clear of the paper": {
+        "samples": 6,
+        "links": {
+          "leftUpper": {
+            "min": 1.0000000000000004,
+            "max": 1.0000000000000004,
+            "maxAdjacent": 0
+          },
+          "leftFore": {
+            "min": 0.999999999999999,
+            "max": 0.999999999999999,
+            "maxAdjacent": 0
+          },
+          "rightUpper": {
+            "min": 0.9999999999999986,
+            "max": 1.000000000000001,
+            "maxAdjacent": 2.55351295663786e-15
+          },
+          "rightFore": {
+            "min": 0.9999999999999991,
+            "max": 0.9999999999999992,
+            "maxAdjacent": 1.1102230246251565e-16
+          }
+        }
+      },
+      "Writing with the nib on the paper": {
+        "samples": 33,
+        "links": {
+          "leftUpper": {
+            "min": 0.9999999999999999,
+            "max": 1.0000000000000004,
+            "maxAdjacent": 5.551115123125783e-16
+          },
+          "leftFore": {
+            "min": 0.999999999999998,
+            "max": 0.9999999999999994,
+            "maxAdjacent": 1.4432899320127035e-15
+          },
+          "rightUpper": {
+            "min": 0.9999999999999986,
+            "max": 1.000000000000001,
+            "maxAdjacent": 1.887379141862766e-15
+          },
+          "rightFore": {
+            "min": 0.9999999999999973,
+            "max": 1.0000000000000029,
+            "maxAdjacent": 3.3306690738754696e-15
+          }
+        }
+      },
+      "Returning the pen to its resting place": {
+        "samples": 9,
+        "links": {
+          "leftUpper": {
+            "min": 1.0000000000000002,
+            "max": 1.0000000000000002,
+            "maxAdjacent": 0
+          },
+          "leftFore": {
+            "min": 0.9999999999999991,
+            "max": 0.9999999999999991,
+            "maxAdjacent": 0
+          },
+          "rightUpper": {
+            "min": 1.0000000000000002,
+            "max": 1.000000000000002,
+            "maxAdjacent": 1.7763568394002505e-15
+          },
+          "rightFore": {
+            "min": 0.9999999999999992,
+            "max": 1.000000000000001,
+            "maxAdjacent": 1.887379141862766e-15
+          }
+        }
+      },
+      "Taking the sheet by its rear edge": {
+        "samples": 6,
+        "links": {
+          "leftUpper": {
+            "min": 0.9999999999999999,
+            "max": 1.0000000000000002,
+            "maxAdjacent": 3.3306690738754696e-16
+          },
+          "leftFore": {
+            "min": 0.9999999999999991,
+            "max": 0.9999999999999991,
+            "maxAdjacent": 0
+          },
+          "rightUpper": {
+            "min": 1.0000000000000009,
+            "max": 1.000000000000002,
+            "maxAdjacent": 1.1102230246251565e-15
+          },
+          "rightFore": {
+            "min": 0.9999999999999994,
+            "max": 1.000000000000001,
+            "maxAdjacent": 1.6653345369377348e-15
+          }
+        }
+      },
+      "Carrying the sheet to review": {
+        "samples": 9,
+        "links": {
+          "leftUpper": {
+            "min": 0.9999999999999997,
+            "max": 0.9999999999999999,
+            "maxAdjacent": 2.220446049250313e-16
+          },
+          "leftFore": {
+            "min": 0.9999999999999991,
+            "max": 1.0000000000000004,
+            "maxAdjacent": 1.3322676295501878e-15
+          },
+          "rightUpper": {
+            "min": 0.9999999999999996,
+            "max": 1.0000000000000009,
+            "maxAdjacent": 1.3322676295501878e-15
+          },
+          "rightFore": {
+            "min": 0.9999999999999994,
+            "max": 1.0000000000000024,
+            "maxAdjacent": 1.7763568394002505e-15
+          }
+        }
+      },
+      "Retrieving the empty carrier from beneath the desk": {
+        "samples": 6,
+        "links": {
+          "leftUpper": {
+            "min": 0.9999999999999997,
+            "max": 1.0000000000000002,
+            "maxAdjacent": 5.551115123125783e-16
+          },
+          "leftFore": {
+            "min": 1.0000000000000004,
+            "max": 1.0000000000000009,
+            "maxAdjacent": 4.440892098500626e-16
+          },
+          "rightUpper": {
+            "min": 0.9999999999999999,
+            "max": 1.0000000000000004,
+            "maxAdjacent": 5.551115123125783e-16
+          },
+          "rightFore": {
+            "min": 0.9999999999999978,
+            "max": 1.0000000000000024,
+            "maxAdjacent": 4.6629367034256575e-15
+          }
+        }
+      },
+      "Lifting the empty carrier above the desk": {
+        "samples": 3,
+        "links": {
+          "leftUpper": {
+            "min": 1.0000000000000002,
+            "max": 1.0000000000000002,
+            "maxAdjacent": 0
+          },
+          "leftFore": {
+            "min": 1.0000000000000009,
+            "max": 1.0000000000000009,
+            "maxAdjacent": 0
+          },
+          "rightUpper": {
+            "min": 1.0000000000000004,
+            "max": 1.0000000000000004,
+            "maxAdjacent": 0
+          },
+          "rightFore": {
+            "min": 0.9999999999999978,
+            "max": 0.9999999999999978,
+            "maxAdjacent": 0
+          }
+        }
+      },
+      "Holding the carrier and unscrewing its cap": {
+        "samples": 9,
+        "links": {
+          "leftUpper": {
+            "min": 1,
+            "max": 1.0000000000000002,
+            "maxAdjacent": 2.220446049250313e-16
+          },
+          "leftFore": {
+            "min": 0.9999999999999999,
+            "max": 1.0000000000000009,
+            "maxAdjacent": 9.992007221626409e-16
+          },
+          "rightUpper": {
+            "min": 0.9999999999999982,
+            "max": 1.0000000000000004,
+            "maxAdjacent": 2.220446049250313e-15
+          },
+          "rightFore": {
+            "min": 0.9999999999999978,
+            "max": 0.999999999999998,
+            "maxAdjacent": 2.220446049250313e-16
+          }
+        }
+      },
+      "Setting the cap on the desk": {
+        "samples": 6,
+        "links": {
+          "leftUpper": {
+            "min": 0.9999999999999999,
+            "max": 1,
+            "maxAdjacent": 1.1102230246251565e-16
+          },
+          "leftFore": {
+            "min": 0.9999999999999999,
+            "max": 1.0000000000000004,
+            "maxAdjacent": 5.551115123125783e-16
+          },
+          "rightUpper": {
+            "min": 1.0000000000000004,
+            "max": 1.0000000000000004,
+            "maxAdjacent": 0
+          },
+          "rightFore": {
+            "min": 0.9999999999999978,
+            "max": 0.9999999999999978,
+            "maxAdjacent": 0
+          }
+        }
+      },
+      "Folding and rolling the finished sheet": {
+        "samples": 27,
+        "links": {
+          "leftUpper": {
+            "min": 0.9999999999999987,
+            "max": 1.0000000000000004,
+            "maxAdjacent": 1.7763568394002505e-15
+          },
+          "leftFore": {
+            "min": 0.999999999999997,
+            "max": 1.0000000000000013,
+            "maxAdjacent": 4.3298697960381105e-15
+          },
+          "rightUpper": {
+            "min": 0.9999999999999996,
+            "max": 1.0000000000000027,
+            "maxAdjacent": 2.9976021664879227e-15
+          },
+          "rightFore": {
+            "min": 0.9999999999999973,
+            "max": 1.0000000000000018,
+            "maxAdjacent": 3.9968028886505635e-15
+          }
+        }
+      },
+      "Aligning the rolled result with the open carrier": {
+        "samples": 3,
+        "links": {
+          "leftUpper": {
+            "min": 1.0000000000000002,
+            "max": 1.0000000000000002,
+            "maxAdjacent": 0
+          },
+          "leftFore": {
+            "min": 1.0000000000000002,
+            "max": 1.0000000000000002,
+            "maxAdjacent": 0
+          },
+          "rightUpper": {
+            "min": 1.0000000000000007,
+            "max": 1.0000000000000007,
+            "maxAdjacent": 0
+          },
+          "rightFore": {
+            "min": 1.0000000000000007,
+            "max": 1.0000000000000007,
+            "maxAdjacent": 0
+          }
+        }
+      },
+      "Sliding the result into the carrier": {
+        "samples": 6,
+        "links": {
+          "leftUpper": {
+            "min": 0.999999999999999,
+            "max": 1.0000000000000002,
+            "maxAdjacent": 1.2212453270876722e-15
+          },
+          "leftFore": {
+            "min": 0.9999999999999996,
+            "max": 0.9999999999999997,
+            "maxAdjacent": 1.1102230246251565e-16
+          },
+          "rightUpper": {
+            "min": 1.0000000000000002,
+            "max": 1.0000000000000002,
+            "maxAdjacent": 0
+          },
+          "rightFore": {
+            "min": 1,
+            "max": 1.0000000000000004,
+            "maxAdjacent": 4.440892098500626e-16
+          }
+        }
+      },
+      "Picking up the cap": {
+        "samples": 6,
+        "links": {
+          "leftUpper": {
+            "min": 0.999999999999999,
+            "max": 1.0000000000000002,
+            "maxAdjacent": 1.2212453270876722e-15
+          },
+          "leftFore": {
+            "min": 0.9999999999999997,
+            "max": 1.0000000000000007,
+            "maxAdjacent": 9.992007221626409e-16
+          },
+          "rightUpper": {
+            "min": 1.0000000000000002,
+            "max": 1.0000000000000002,
+            "maxAdjacent": 0
+          },
+          "rightFore": {
+            "min": 1.0000000000000004,
+            "max": 1.0000000000000004,
+            "maxAdjacent": 0
+          }
+        }
+      },
+      "Closing the carrier": {
+        "samples": 6,
+        "links": {
+          "leftUpper": {
+            "min": 0.999999999999999,
+            "max": 1,
+            "maxAdjacent": 9.992007221626409e-16
+          },
+          "leftFore": {
+            "min": 0.9999999999999994,
+            "max": 1.0000000000000007,
+            "maxAdjacent": 1.2212453270876722e-15
+          },
+          "rightUpper": {
+            "min": 1.0000000000000002,
+            "max": 1.0000000000000002,
+            "maxAdjacent": 0
+          },
+          "rightFore": {
+            "min": 1.0000000000000004,
+            "max": 1.0000000000000004,
+            "maxAdjacent": 0
+          }
+        }
+      },
+      "Carrying the closed capsule to the outbound tube": {
+        "samples": 9,
+        "links": {
+          "leftUpper": {
+            "min": 0.9999999999999997,
+            "max": 1.0000000000000002,
+            "maxAdjacent": 5.551115123125783e-16
+          },
+          "leftFore": {
+            "min": 0.9999999999999978,
+            "max": 1.0000000000000007,
+            "maxAdjacent": 2.886579864025407e-15
+          },
+          "rightUpper": {
+            "min": 0.9999999999999992,
+            "max": 1.0000000000000002,
+            "maxAdjacent": 9.992007221626409e-16
+          },
+          "rightFore": {
+            "min": 1.0000000000000002,
+            "max": 1.000000000000002,
+            "maxAdjacent": 1.7763568394002505e-15
+          }
+        }
+      },
+      "Capsule travelling inside the outbound tube": {
+        "samples": 6,
+        "links": {
+          "leftUpper": {
+            "min": 1,
+            "max": 1.0000000000000002,
+            "maxAdjacent": 2.220446049250313e-16
+          },
+          "leftFore": {
+            "min": 1,
+            "max": 1.0000000000000007,
+            "maxAdjacent": 6.661338147750939e-16
+          },
+          "rightUpper": {
+            "min": 0.9999999999999999,
+            "max": 1,
+            "maxAdjacent": 1.1102230246251565e-16
+          },
+          "rightFore": {
+            "min": 1,
+            "max": 1.000000000000002,
+            "maxAdjacent": 1.9984014443252818e-15
+          }
+        }
+      }
+    }
+  },
+  "visibilityHistory": [
+    {
+      "time": 882.6999999880791,
+      "state": "visible",
+      "screenX": 16,
+      "screenY": 8
+    },
+    {
+      "time": 16423.19999998808,
+      "state": "visible",
+      "screenX": 16,
+      "screenY": 8
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# Preserve exact terminal output, including its display padding.
+audio/signal/unit.txt -whitespace

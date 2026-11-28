@@ -1,0 +1,41 @@
+{
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "nativeCases": 15,
+  "playedEvents": 528,
+  "cueCounts": {
+    "intake": 15,
+    "impact": 47,
+    "scanner": 15,
+    "printer": 15,
+    "servo": 224,
+    "paper": 34,
+    "pen": 11,
+    "thought": 9,
+    "nib": 132,
+    "director": 8,
+    "roll": 8,
+    "outlet": 8,
+    "hum": 2
+  },
+  "suppressedCounts": {
+    "servo / coalesced": 16,
+    "thought / coalesced": 2
+  },
+  "duplicatePlayedIds": 0,
+  "requestedVisualToScheduled": {
+    "medianMs": 0.3,
+    "p95Ms": 3.5,
+    "maxMs": 7.1
+  },
+  "nearestRenderedStateToRequestedVisual": {
+    "medianMs": 1.7,
+    "p95Ms": 3.2,
+    "maxMs": 5.7
+  },
+  "nearestDecodedSampleToRequestedVisual": {
+    "medianMs": 39.6,
+    "p95Ms": 80.4,
+    "maxMs": 85.4
+  },
+  "sampling": "Nearest decoded compositor state is sampled at 80 or 160 ms. Timing measures clock registration and sampled visual proximity. Physical acoustic latency and human judgment are outside this measurement."
+}

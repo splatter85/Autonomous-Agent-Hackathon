@@ -1,0 +1,36 @@
+✔ pressure requires persistence, freshness and bounded dwell (0.9545ms)
+✔ holes cannot accumulate pressure and scope change rebaselines without replay (0.1521ms)
+✔ manifest bounds local sources and accepts low analysis confidence as plain audio (0.6667ms)
+✔ selection avoids immediate repeat and unqualified musical metadata cannot force an effect (28.0647ms)
+✔ late handoffs leave the outgoing natural fade and trim stop intact (9.2885ms)
+✔ audio owner resumes only when allowed, schedules EQ/tempo on audio time and honors zero during overlap (53.3743ms)
+✔ two instances serialize ownership and missing assets leave another selected track available (62.5813ms)
+✔ empty selections keep the slider at zero and avoid constructing a context (15.492ms)
+✔ duration preflight rejects excessive media before decoding (15.1758ms)
+✔ extended context interruption relinquishes ownership before the old page can resume (55.6821ms)
+✔ owner setup estimates a pulse without fabricating phrase boundaries or echo eligibility (33.9709ms)
+✔ silence, insufficient sample duration and changing tempo leave the ordinary fade available (15.9359ms)
+✔ denied optional browser storage falls back to the served configuration, corrupt local data fails closed (14.8815ms)
+✔ six cast hands retain the exact original at rest, and articulate each registered digit (2.6942ms)
+✔ seated brass torso retains registered source art and the other torsos remain single sprites (0.1441ms)
+✔ light follows visible tube travel and shadows stay on the desk under their actual props (0.3253ms)
+✔ every published recipe has repeatable finite PCM, edge fades, and distinct alternate takes (137.0648ms)
+✔ voice recipes differentiate the cast and Continuity stays over 8 dB below Director (10.9762ms)
+✔ silent on load and consumed muted/hidden/paused/old cues cannot replay (9.2893ms)
+✔ role bursts coalesce separately, reduced playback drops decorative bursts and rate-limits both roles (2.6435ms)
+✔ an in-flight gesture unlock cannot override mute; rejection returns a usable muted state (0.324ms)
+✔ scene panning clamps, gains are bounded, voices detach and repeat takes reuse buffers (4.642ms)
+✔ travel panning follows registered waypoints by cumulative distance (3.712ms)
+✔ failure midway through building the graph closes it and a second gesture builds a complete graph (0.3103ms)
+✔ late playback failure publishes a retryable status, disposes the graph and consumes the failed event (0.8753ms)
+✔ temporary interruptions, restored output and terminal closure update subscribers without replay (0.5684ms)
+✔ a replacement graph with the same panner failure stays unavailable on the retry gesture (0.2376ms)
+✔ decorative contact cues use actual source position, occurrence identity and a shared quiet budget (1.9561ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 313.9824

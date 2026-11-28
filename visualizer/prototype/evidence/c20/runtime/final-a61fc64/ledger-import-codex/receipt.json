@@ -1,0 +1,124 @@
+{
+  "url": "http://127.0.0.1:56952/prototype/",
+  "headed": true,
+  "muted": true,
+  "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "sourceHashes": {
+    "app.js": "e34a4bd5168a9f7cfbda183f56310d3e4bd91de54899e0ae918a320c69c38b97",
+    "appearance.js": "a1d63b7119f29aa0fffda2edc46ce518629a2c22b29edcb0f0162bead9594782",
+    "automatic-dj-core.mjs": "5f07c933453217238c3184c759c7094c98e8df7a1c994173dee5a4815ffe06d0",
+    "automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f",
+    "automatic-dj.mjs": "633544ec351476e6706f27e31c072453af67b510dcf84cded3e2b91007b33455",
+    "awareness.js": "494fcc8e79835911e2467db1f00c515ad68917cf879032f1e8c9210538031a60",
+    "c18-controls.css": "b985f6cbb88d378f1806a68ae670cc022a1adbb4596f93c50a498e1c8b298eb0",
+    "c18-dj-library.mjs": "4af1a0e2daf7d8d9c5a30efcfab05f3444d0215bdef05448436fbd136ecf13d9",
+    "c18-dj-prepare.mjs": "65555e35fcc00537073d0fdf95140599eafcdd1da7c2d327f5781bb4e6fa64fe",
+    "c18-dj-setup.mjs": "420bbe4a62a0e17372b6213a208c64ef354b27aeb6ec757c9e67a5bf2b40a83d",
+    "c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+    "c18-ledger.css": "e6369775253251d2bf03e6f14bec2e7d592261defd2248cd9ffe270b40219d97",
+    "cast-registration.json": "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26",
+    "cast-rig.js": "7771339f653c4152f25ef3b5cb422e99c5ede48c73266c79e8a36719b38f535e",
+    "checkpoint.json": "a498f09b9f407b1ae3d0f5ee043fab97d020a44254afc5c88c13348ebb9ef182",
+    "cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+    "continuation-checkpoint.json": "163734edf38cbf86252585183a0d9ab7c02f5f33c6095d0efe683c5f28d8a888",
+    "environment.js": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+    "grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+    "head-registration.json": "d1c5ded37adc8236527f99e7ed913fe199045a90bba0e9b83e836d0dad68f019",
+    "index.html": "0239a25e5328680ec237fe83c724e310e1e85fa23dc8443f408bc8b00401a0c8",
+    "living-workshop.mjs": "4b17bd773fcb4974a739fa43fd57ddb1e4ebcc966534571c19a697b1e943578e",
+    "motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+    "music-setup.html": "a131ecb3343f501e2cd31665e4352c8301c7b8228385f384132e9046dd76cf32",
+    "observation-feed.mjs": "e2f1bf00d7411836529e606d0dc7976fa6ffe02808e1fa3be4347d2b6158e787",
+    "observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+    "observations.js": "ef3f8efe21194eb73624c004067cce39eec9452e12e489e3923ad9912df19207",
+    "package.json": "eb8d2eb263c3de75a88f7411c59d64cfd226fa59d546cd6bc20ad18568bedcd5",
+    "personality.js": "adde1ab29133eee8e9357dfc923d41e2044f2c12496af6cf5644f9c3b6ca526a",
+    "pixel-head.js": "5fc75c454c3f5f588bf1ecdcc9d211216ec62deda99255a5ccda253d50655f10",
+    "pixel-rig.js": "016e56647a1dc9f93b327c5368d2119051d9511e795546268e5a5ee81aeaa19f",
+    "preview-state.js": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+    "scene-calibration.json": "28851ccd5ece7a3098a8560b8d72c1a5721d0e69342b402b62f4486704c35c8b",
+    "scene-finishing.js": "4ce864d7c875451bec87d37d2d9809fd1ec5b132ae2e780434ddd765ee9caad1",
+    "scene.js": "d192195a267369464793fe8b179c18ceccbf8b10dc769e936d06bce69f0eede3",
+    "sound.js": "35a415fc8693b67f6c9a9bacac9939cba8a951fb30ddd22c898904da8bb07dc9",
+    "styles.css": "2ba064d973a29c59fae2abac89f5c0889c2cf0f16c481c0403770fd5cec6e430",
+    "work-list.js": "6d23d34299175563a9eca7e7ddc2c91770577afcfa57359eb337ea71992dc7da"
+  },
+  "checks": [
+    {
+      "name": "responsive_ledger",
+      "details": {
+        "widths": [
+          {
+            "inner": 320,
+            "document": 305,
+            "listHeight": 288,
+            "listScroll": 1848,
+            "expanded": true
+          },
+          {
+            "inner": 390,
+            "document": 375,
+            "listHeight": 288,
+            "listScroll": 1848,
+            "expanded": true
+          },
+          {
+            "inner": 768,
+            "document": 753,
+            "listHeight": 288,
+            "listScroll": 1848,
+            "expanded": true
+          },
+          {
+            "inner": 1440,
+            "document": 1425,
+            "listHeight": 288,
+            "listScroll": 1848,
+            "expanded": true
+          }
+        ],
+        "nextTop": 0,
+        "reviewBorrowsSender": false,
+        "rowOpenAfterPaging": true
+      },
+      "pageErrors": [],
+      "failedHTTP": [],
+      "passed": true
+    },
+    {
+      "name": "late_import",
+      "details": {
+        "invalidStatus": "Could not import: Invalid observation JSON",
+        "afterReset": {
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "observation": null
+        },
+        "source": "Demonstration mode. No runtime connection."
+      },
+      "pageErrors": [],
+      "failedHTTP": [],
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "chrome": "158.0.8127.37",
+  "sourceUnchanged": true,
+  "passed": true
+}
