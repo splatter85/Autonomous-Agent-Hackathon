@@ -48,6 +48,16 @@ def contact_sheet(images, target, columns=3, width=410):
         sheet.paste(tile, (x, y + 19))
     sheet.save(target, quality=91)
 
+def sampled_animation(entries, target):
+    frames, durations = [], []
+    for index, (when, contents) in enumerate(entries):
+        frame = Image.open(io.BytesIO(contents)).convert("RGB")
+        w, h = frame.size
+        frame = frame.crop((int(w * .33), 0, int(w * .73), int(h * .81)))
+        frames.append(frame)
+        durations.append(entries[index + 1][0] - when if index + 1 < len(entries) else 400)
+    frames[0].save(target, save_all=True, append_images=frames[1:], duration=durations, loop=0, quality=87)
+
 def run(args):
     args.out.mkdir(parents=True, exist_ok=True)
     evidence = {"clock": args.mode, "viewport": [1440, 990], "muted": True, "headed": True,
@@ -56,7 +66,9 @@ def run(args):
                            if x.suffix in {".js", ".mjs", ".json", ".css", ".html"}},
                 "pageErrors": [], "httpErrors": [], "cases": []}
     with tempfile.TemporaryDirectory(prefix="c19-visual-chrome-") as profile, sync_playwright() as p:
-        video = {"record_video_dir": args.out / "video", "record_video_size": {"width": 1440, "height": 990}} if args.mode == "real" else {}
+        video = {}
+        if args.mode in {"real", "performance"}:
+            video = {"record_video_dir": args.out / "video", "record_video_size": {"width": 1440, "height": 990}}
         ctx = p.chromium.launch_persistent_context(profile, executable_path=str(CHROME), headless=False,
             args=["--mute-audio"], viewport={"width": 1440, "height": 990}, device_scale_factor=1, **video)
         evidence["browser"] = ctx.browser.version if ctx.browser else str(CHROME)
@@ -123,6 +135,19 @@ def run(args):
                     for label, text in PHASES:
                         if text in motion["phase"] and label not in case["phases"]:
                             case["phases"][label] = round(time.monotonic() - start, 3) if args.mode == "real" else step * 96
+                    if args.mode == "idle" and args.expect_repair and case["character"] == "atlas":
+                        read_start = case["phases"].get("read")
+                        if (read_start is not None and step * 96 >= read_start + 1632
+                                and "Lifting and reading" in motion["phase"] and "atlasRead" not in case):
+                            case["atlasRead"] = stage.evaluate("""el=>{
+                                const lens=el.querySelector('[data-cast-part="moving-lens"]');
+                                const p=new DOMPoint(572,361).matrixTransform(lens.getScreenCTM());
+                                const paper=el.querySelector('[data-prop="active-paper"] [data-paper-shape="flat"]')
+                                    .getBoundingClientRect();
+                                return {optic:{x:p.x,y:p.y},paper:{left:paper.left,right:paper.right,
+                                    top:paper.top,bottom:paper.bottom}};
+                            }""")
+                            screenshot("atlas-reading-clear")
                     if args.mode == "real":
                         for label, text in PHASES:
                             if text in motion["phase"] and label not in {key for key, _ in images}:
@@ -132,6 +157,10 @@ def run(args):
                                     images.append((label, screenshot(key)))
                     if not motion["busy"]:
                         break
+                if args.mode == "idle" and args.expect_repair and case["character"] == "atlas":
+                    reading = case["atlasRead"]
+                    optic, paper = reading["optic"], reading["paper"]
+                    assert paper["right"] < optic["x"] - 8 or paper["top"] > optic["y"] + 8, reading
                 if images:
                     contact_sheet(images, args.out / f"{case['character']}-work-phases.jpg")
                 state = page.evaluate("pixelPreview.getState()")
@@ -143,16 +172,38 @@ def run(args):
 
             def sample_acts(case):
                 images = []
+                support_frames = []
                 start = 0
-                for when in (8000, 9152, 10304, 12608, 16000, 22400, 32640, 33600, 34624, 34880, 35616, 37120, 38400, 40000):
+                for when in (8000, 8736, 9152, 10304, 12608, 16000, 16800, 22400, 32640, 33600,
+                             34624, 34880, 35616, 37120, 38400, 40000):
                     advance(when - start)
                     start = when
                     idle = page.evaluate("pixelPreview.getIdle()")
                     phase = get_motion()["phase"]
                     key = {10304:"chin", 34880:"tap"}.get(when)
-                    images.append((f"{when / 1000:0.2f}s  {phase}",
-                                   screenshot(f"{case['character']}-{key}" if key else None)))
-                    case.setdefault("idle", []).append({"ms": when, "idle": idle, "motion": get_motion()})
+                    photo = screenshot(f"{case['character']}-{key}" if key else None)
+                    images.append((f"{when / 1000:0.2f}s  {phase}", photo))
+                    if args.expect_repair and case["character"] == "nexus" and when <= 16800:
+                        support_frames.append((when, photo))
+                    frame = {"ms": when, "idle": idle, "motion": get_motion()}
+                    if args.expect_repair and case["character"] == "nexus":
+                        frame["support"] = stage.evaluate("""el=>{
+                            const api=window.pixelPreview, anchors=api.getAnchors();
+                            const arm=el.querySelector('[data-cast="nexus"] [data-arm="right"]');
+                            return {grip:anchors.rightGrip,tip:anchors.rightFingertip,neck:anchors.sceneNeck,
+                                contact:api.getSensory().renderedPose.rightContact??null,
+                                extension:Number(arm.dataset.linkExtension)};
+                        }""")
+                    case.setdefault("idle", []).append(frame)
+                if args.expect_repair and case["character"] == "nexus":
+                    by_time = {frame["ms"]: frame for frame in case["idle"]}
+                    support = by_time[10304]["support"]
+                    assert "Chin in hand" in by_time[10304]["motion"]["phase"], support
+                    assert support["contact"] and support["tip"]["y"] < support["neck"]["y"] - 10, support
+                    assert all(by_time[ms]["support"]["contact"] is None for ms in (22400, 40000)), by_time
+                    assert all(by_time[ms]["support"]["extension"] <= 1.015
+                               for ms in (8736, 9152, 10304, 12608, 16000, 16800)), by_time
+                    sampled_animation(support_frames, args.out / "nexus-supported-idle.webp")
                 contact_sheet(images, args.out / f"{case['character']}-idle-phases.jpg", columns=4, width=330)
                 if case["character"] == "pixel":
                     advance(106880)  # next 112s identity cycle plus 34.88s
@@ -170,7 +221,8 @@ def run(args):
             def sample_life(case):
                 check("#office-life", True)
                 images = []
-                life = [("hat", [1200, 2300, 3600, 4100, 5600, 7000, 8400]),
+                hat_frames = []
+                life = [("hat", [1200, 2300, 2848, 3200, 3600, 4100, 4800, 5600, 6350, 7000, 8400]),
                         ("thumbs", [600, 1100, 1900, 3800])]
                 if case["character"] == "pixel":
                     life += [("fireworks", [900, 1650, 2350, 3050, 3950, 5100]),
@@ -194,9 +246,47 @@ def run(args):
                         key = f"{case['character']}-hat" if kind == "hat" and when == 4100 else None
                         photo = screenshot(key)
                         images.append((tag, photo))
+                        if args.expect_repair and kind == "hat" and case["character"] in {"nexus", "aureus"}:
+                            hat_frames.append((when, photo))
                         case.setdefault("life", []).append({"kind": kind, "ms": when, "owner": owner, "life": page.evaluate("pixelPreview.getLife()")})
                     advance(250)
                 contact_sheet(images, args.out / f"{case['character']}-life-phases.jpg", columns=4, width=330)
+                if args.expect_repair:
+                    hats = {frame["ms"]: frame["owner"] for frame in case["life"] if frame["kind"] == "hat"}
+                    worn = "right" if case["character"] == "pixel" else "head"
+                    assert hats[2300] == "right" and hats[3600] == hats[4100] == worn and hats[5600] == "right", hats
+                    assert hats[8400] is None, hats
+                    if hat_frames:
+                        sampled_animation(hat_frames, args.out / f"{case['character']}-hat.webp")
+                    if case["character"] == "nexus":
+                        select("#life-kind", "hat")
+                        click("#preview-life")
+                        advance(2304)
+                        assert page.evaluate("!!pixelPreview.getSensory().renderedPose.rightContact")
+                        screenshot("nexus-hat-before-stop")
+                        click("#stop-cycle")
+                        advance(96)
+                        assert not stage.locator('[data-celebration="hat"]').count()
+                        assert not page.evaluate("!!pixelPreview.getSensory().renderedPose.rightContact")
+                        screenshot("nexus-hat-after-stop")
+                        case["nativeHatStopClearsContact"] = True
+                        fallback = page.evaluate("""async()=>{
+                            const {createLivingWorkshop}=await import('./living-workshop.mjs');
+                            const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+                            const layer=()=>{const g=document.createElementNS(svg.namespaceURI,'g');svg.append(g);return g;};
+                            const scene={officeLayer:layer(),propsLayer:layer(),bodyLayer:layer()};
+                            const life=createLivingWorkshop({scene,svg});
+                            const context={enabled:true,fresh:true,handsFree:true,character:'nexus',
+                                room:'bright',scope:'authored-qa-only',crown:{x:768,y:400},
+                                resolveContact:(_side,target)=>({contact:target,error:target.angle===90?12:0})};
+                            life.sample(0,context);life.preview('hat');life.sample(32,context);
+                            const frame=life.sample(4132,context),prop=svg.querySelector('[data-celebration="hat"]');
+                            const result={owner:prop?.getAttribute('data-hand-owned'),native:!!frame.pose.rightContact};
+                            life.dispose();
+                            return result;
+                        }""")
+                        assert fallback == {"owner": "right", "native": False}, fallback
+                        case["unreachableNativeHatStaysHandheld"] = True
 
             def sample_work_interruption(case):
                 click("#reset-preview")
@@ -228,12 +318,40 @@ def run(args):
                 case["interruption"] = {"pauseFreezesPaper": True, "resumeMovesPaper": True,
                                         "stopFreezesHeldPaper": True, "resetClearsHeldPaper": True}
 
+            def record_performance(case):
+                check("#reduced-motion", True)
+                run_cycle(case, "local")
+                check("#reduced-motion", False)
+                check("#idle-motion", True)
+                start = time.monotonic()
+                page.wait_for_function("!!pixelPreview.getSensory().renderedPose.rightContact",
+                                       timeout=12000, polling=50)
+                case["wallSecondsToSupport"] = round(time.monotonic()-start, 3)
+                page.wait_for_function("!pixelPreview.getSensory().renderedPose.rightContact",
+                                       timeout=12000, polling=50)
+                case["wallSecondsToSupportExit"] = round(time.monotonic()-start, 3)
+                check("#office-life", True)
+                select("#life-kind", "hat")
+                click("#preview-life")
+                started = time.monotonic()
+                page.wait_for_function("""document.querySelector(
+                    '[data-celebration="hat"][data-hand-owned="head"]')""", timeout=5500, polling=50)
+                case["wallSecondsToWornHat"] = round(time.monotonic()-started, 3)
+                page.wait_for_function("""!document.querySelector('[data-celebration="hat"]')""",
+                                       timeout=8000, polling=50)
+                case["wallSecondsToHatCleanup"] = round(time.monotonic()-started, 3)
+                advance(500)
+
+            targets = args.character or (["nexus"] if args.mode == "performance" else [row[0] for row in CAST])
             for character, room, desk, tube in CAST:
-                if args.character and character not in args.character:
+                if character not in targets:
                     continue
                 case = {"character": character, "room": room, "desk": desk, "tube": tube, "phases": {}}
                 evidence["cases"].append(case)
                 choose(character, room, desk, tube)
+                if args.mode == "performance":
+                    record_performance(case)
+                    continue
                 screenshot(f"{character}-seated")
                 run_cycle(case, "split" if args.mode == "real" else "local")
                 if args.mode == "idle":
@@ -249,8 +367,12 @@ def run(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", choices=["real", "idle"], required=True)
+    parser.add_argument("--mode", choices=["real", "idle", "performance"], required=True)
     parser.add_argument("--url", default="http://127.0.0.1:55919/prototype/")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--character", nargs="+", choices=[row[0] for row in CAST])
-    run(parser.parse_args())
+    parser.add_argument("--expect-repair", action="store_true")
+    options = parser.parse_args()
+    if options.mode == "performance" and options.character not in (None, ["nexus"]):
+        parser.error("The native-time performance recording is scoped to Sonny.")
+    run(options)

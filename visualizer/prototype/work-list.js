@@ -132,7 +132,10 @@ function observedWork(view, pageIndex, pageSize, detailLimit) {
       }
       remaining += pending.length - shown;
     }
-    if (activity && (!status || view.quality.activity === 'current')) status = activity;
+    if (activity && (!status || view.quality.activity === 'current')) {
+      const completionUnconfirmed = view.phase === 'completed' && completed.get(id) !== 'current';
+      status = completionUnconfirmed ? 'Reported activity · ' + activity : activity;
+    }
     const transfers = transfersByItem.get(id) || [];
     const shown = Math.min(transfers.length, detailLimit - details.length);
     for (let i = 0; i < shown; i++) {

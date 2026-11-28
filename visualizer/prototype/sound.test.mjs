@@ -5,11 +5,12 @@ import {createWorkshopSound, SOUND_CUES, SOUND_GAINS, synthesizeCue} from './sou
 function rms(samples) { return Math.sqrt(samples.reduce((sum,x)=>sum+x*x,0)/samples.length); }
 function mockAudio({initialState = 'running', resume} = {}) {
   let clock = 10, contexts = 0;
-  const sources=[];
-  const parameter=()=>({value:1,setValueAtTime(value){this.value=value;},linearRampToValueAtTime(value){this.value=value;},cancelScheduledValues(){},setTargetAtTime(value){this.value=value;}});
+  const sources=[], panners=[];
+  const parameter=()=>({value:1,setValueAtTime(value){this.value=value;},ramps:[],linearRampToValueAtTime(value,at){this.value=value;this.ramps.push({value,at});},cancelScheduledValues(){},setTargetAtTime(value){this.value=value;}});
   const node=()=>({connect(){},disconnect(){}});
   const ctx={state:initialState,currentTime:1,destination:node(),createWaveShaper:node,
-    createGain:()=>({...node(),gain:parameter()}),createStereoPanner:()=>({...node(),pan:parameter()}),
+    createGain:()=>({...node(),gain:parameter()}),
+    createStereoPanner(){const panner={...node(),pan:parameter()};panners.push(panner);return panner;},
     createDynamicsCompressor:()=>Object.fromEntries([...Object.entries(node()),...['threshold','knee','ratio','attack','release'].map(k=>[k,parameter()])]),
     createBuffer:(_,frames,rate)=>({duration:frames/rate,copyToChannel(){}}),
     createBufferSource(){const source={...node(),start(t){this.startTime=t;},stop(t){this.stopTime=t;}};sources.push(source);return source;},
@@ -17,7 +18,7 @@ function mockAudio({initialState = 'running', resume} = {}) {
     createMediaStreamDestination:()=>({...node(),stream:{getTracks:()=>[]}})};
   const sound=createWorkshopSound({contextFactory:()=>{contexts++;return ctx;},clock:()=>clock});
   const event=(name,id,extra={})=>sound.cue(name,{epoch:0,id,...extra});
-  return {sound,event,ctx,sources,advance:ms=>clock+=ms,contexts:()=>contexts};
+  return {sound,event,ctx,sources,panners,advance:ms=>clock+=ms,contexts:()=>contexts};
 }
 
 test('every published recipe has repeatable finite PCM, edge fades, and distinct alternate takes',()=>{
@@ -66,6 +67,17 @@ test('scene panning clamps, gains are bounded, voices detach and repeat takes re
   event('outlet','route',{x:1300,endX:1700});const [row]=sound.trace();assert.ok(row.endPan>row.pan&&row.endPan<1);assert.equal(row.disposition,'played');
   sources[0].onended();assert.equal(sound.snapshot().active,0);const sink=sound.createCaptureStream();sink.release();sink.release();
   for(let i=0;i<20;i++){event('paper','p'+i);sources.at(-1).onended();}assert.ok(sound.snapshot().cached<=5);
+});
+
+test('travel panning follows registered waypoints by cumulative distance',async()=>{
+  const {sound,event,ctx,panners}=mockAudio();
+  await sound.setEnabled(true);
+  assert.equal(event('intake','route',{travelRoute:[[100,0],[100,30],[140,30],[140,60]]}),true);
+  const ramps=panners.at(-1).pan.ramps;
+  assert.deepEqual(ramps.map(({value})=>value),[100,140,140].map(x=>(x-768)/768));
+  for (const [index,fraction] of [.3,.7,1].entries()) {
+    assert.ok(Math.abs(ramps[index].at-(ctx.currentTime+1.63*fraction))<1e-9);
+  }
 });
 
 test('failure midway through building the graph closes it and a second gesture builds a complete graph',async()=>{

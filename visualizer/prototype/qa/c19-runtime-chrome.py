@@ -148,6 +148,30 @@ def run(url, out, verify):
                 "workFactsPreserved": before["state"] == after["state"]}
 
             load()
+            page.locator("#outcome").evaluate("el => { el.value = 'local'; }")
+            click("#play-cycle")
+            advance(20000, "Boolean(pixelPreview.getMotion().held.pen)")
+            test_pen = """() => {
+              const motion = pixelPreview.getMotion();
+              return {held:motion.held.pen, prop:motion.props.pen};
+            }"""
+            before_pause = page.evaluate(test_pen)
+            click("#pause-cycle")
+            advance(350)
+            paused = page.evaluate(test_pen)
+            click("#pause-cycle")
+            advance(150)
+            before_stop = page.evaluate(test_pen)
+            before_state = page.evaluate("pixelPreview.getState()")
+            click("#stop-cycle")
+            advance(450)
+            result["primaryPauseAndStop"] = {
+                "pausePreservedPen": before_pause == paused,
+                "stopPreservedPen": before_stop == page.evaluate(test_pen),
+                "stopPreservedFacts": before_state == page.evaluate("pixelPreview.getState()")
+            }
+
+            load()
             click("#reduced-motion")
             page.locator("#outcome").evaluate("el => { el.value = 'split'; }")
             click("#play-cycle")
@@ -180,6 +204,7 @@ def run(url, out, verify):
         assert result["ledgerPage"]["expansionRetained"], result["ledgerPage"]
         assert result["stopDecoration"]["after"]["rendered"] == "open", result["stopDecoration"]
         assert result["stopDecoration"]["workFactsPreserved"], result["stopDecoration"]
+        assert all(result["primaryPauseAndStop"].values()), result["primaryPauseAndStop"]
         review_at = next(e["ms"] for e in events if "separate review note" in e["label"])
         dispatch_at = next(e["ms"] for e in events if "outbound dispatch" in e["label"])
         endings = [e for e in events if e.get("active") is False]

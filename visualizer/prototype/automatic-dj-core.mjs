@@ -206,7 +206,7 @@ function nextBoundary(start, period, after) {
   return start + Math.max(0, Math.ceil((after - start - 1e-7) / period)) * period;
 }
 
-export const DJ_AUDIO = Object.freeze({ headroom: .56, lead: .09, fade: 4, maxBoundaryWait: 9, minPlay: 12,
+export const DJ_AUDIO = Object.freeze({ headroom: .56, lead: .09, fade: 4, endFade: .22, maxBoundaryWait: 9, minPlay: 12,
   maxTempoDifference: .04, maxSeconds: 240, maxChannels: 2, sampleRate: 44100, maxBytes: 20 * 1024 * 1024 });
 
 export function planHandoff(current, incoming, now, changing) {
@@ -214,6 +214,10 @@ export function planHandoff(current, incoming, now, changing) {
   const natural = Math.max(current.startAt + 1.25, current.endAt - DJ_AUDIO.fade);
   const at = changing ? Math.max(earliest, Math.min(natural, current.startAt + DJ_AUDIO.minPlay))
     : Math.max(earliest, natural);
+  // Once the natural fade is due, leave its envelope and trim stop intact.
+  if (at >= current.endAt - DJ_AUDIO.endFade) {
+    return { technique: 'sequential', at: Math.max(earliest, current.endAt), duration: 0, offset: incoming.in, rate: 1 };
+  }
   const duration = Math.min(DJ_AUDIO.fade, current.endAt - at, incoming.out - incoming.in - .5);
   const plain = { technique: 'fade', at, duration: Math.max(.04, duration), offset: incoming.in, rate: 1 };
   if (duration < 2.5 || current.track.id === incoming.track.id || !current.track.timing || !incoming.track.timing) return plain;

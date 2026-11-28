@@ -192,8 +192,8 @@ function makeDeck(context, bus, incoming, { at, offset, rate, initialGain, rateR
   }
 }
 
-function fadeEnd(deck, duration = .22) {
-  deck.gain.setValueAtTime(1, deck.endAt - duration);
+function fadeEnd(deck) {
+  deck.gain.setValueAtTime(1, deck.endAt - DJ_AUDIO.endFade);
   deck.gain.linearRampToValueAtTime(0, deck.endAt);
 }
 
@@ -217,6 +217,7 @@ function addEcho(context, bus, deck, plan) {
 
 export function scheduleHandoff(context, bus, from, incoming, plan) {
   const { at, duration, offset, rate, technique } = plan;
+  if (technique === 'sequential') return scheduleSequential(context, bus, incoming, at, technique);
   const beatmix = technique !== 'fade';
   const end = at + duration;
   const to = makeDeck(context, bus, incoming, { at, offset, rate, initialGain: 0,
@@ -249,7 +250,7 @@ export function scheduleHandoff(context, bus, from, incoming, plan) {
     for (const parameter of [from.gain, from.bass, from.filter]) {
       try { parameter.cancelScheduledValues(at); } catch {}
     }
-    if (from.endAt > at + .22) {
+    if (from.endAt > at + DJ_AUDIO.endFade) {
       try { fadeEnd(from); } catch {}
     }
     const extras = from.nodes.splice(retainedNodes);
@@ -261,14 +262,13 @@ export function scheduleHandoff(context, bus, from, incoming, plan) {
   }
 }
 
-function scheduleRepeat(context, bus, deck, incoming) {
-  const at = deck.endAt;
+function scheduleSequential(context, bus, incoming, at, technique) {
   const to = makeDeck(context, bus, incoming, { at, offset: incoming.in, rate: 1, initialGain: 0 });
   try {
     to.gain.setValueAtTime(0, at);
     to.gain.linearRampToValueAtTime(1, at + .8);
     fadeEnd(to);
-    return { to, at, end: at, tail: at, technique: 'sequential-repeat', rate: 1 };
+    return { to, at, end: at, tail: at, technique, rate: 1 };
   } catch (error) {
     to.close();
     throw error;
@@ -624,7 +624,7 @@ export function createAutomaticDj({
         const incoming = standby;
         standby = null;
         try {
-          handoff = scheduleRepeat(context, bus, current, incoming);
+          handoff = scheduleSequential(context, bus, incoming, current.endAt, 'sequential-repeat');
           attachEnded(handoff.to);
         } catch {
           failed.set(incoming.track.id, now() + retryDelay);

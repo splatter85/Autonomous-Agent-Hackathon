@@ -242,6 +242,31 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
   }
 
   const pose={lean:0,recline:0,tilt:0,gazeX:0,gazeY:0,view:'front',expression:'neutral',blink:false};
+  const visibleGrips={};
+  const supportsDecorativeReach=character==='nexus'||character==='aureus';
+  const handScale=spec.scale*(character==='aureus'?.67:1);
+  const linkScale=spec.scale*(character==='aureus'?.78:1);
+
+  function handMatrix(side,grip,restAngle=0) {
+    const [gx,gy]=spec[side][3];
+    return new DOMMatrix().translate(grip.x,grip.y).rotate(grip.angle+restAngle)
+      .scale(handScale).translate(-gx,-gy);
+  }
+
+  function armLengths(side) {
+    const [shoulder,elbow,wrist]=spec[side];
+    return [distance(shoulder,elbow)*linkScale,distance(elbow,wrist)*linkScale];
+  }
+
+  function solveDecorativeContact(side,target) {
+    const shoulder=world[side+'Shoulder'];
+    if(side!=='right'||!shoulder||![target?.x,target?.y,target?.angle].every(Number.isFinite))return undefined;
+    const wrist=project(handMatrix(side,target),spec[side][2]);
+    const [upper,lower]=armLengths(side);
+    const length=Math.hypot(wrist.x-shoulder.x,wrist.y-shoulder.y);
+    return {contact:{x:target.x,y:target.y,angle:target.angle},
+      error:Math.max(0,length-upper-lower,Math.abs(upper-lower)-length)};
+  }
   const world={};
   let gazeFrame;
   const eyeCenter={nexus:[504,124],atlas:[571.5,361.5],aureus:[282,118]}[character];
@@ -272,17 +297,18 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
       const inward=side==='left'?1:-1;
       const shoulderSource=character==='aureus'?[srcShoulder[0]+inward*15,srcShoulder[1]]:srcShoulder;
       // Keep Atlas arches 40 px higher relative to its lowered shell.
-      const shoulder=project(character==='atlas'?bodyFrame.translate(0,20):bodyFrame,shoulderSource),grip=driver.getGripPose(side);
+      const shoulder=project(character==='atlas'?bodyFrame.translate(0,20):bodyFrame,shoulderSource);
+      // An omitted decorative contact always restores the ordinary work driver.
+      const decorative=supportsDecorativeReach&&side==='right'&&next.rightContact;
+      const grip=decorative||driver.getGripPose(side);
       const mode=pose[side+'Grip']??'open';
       const restWeight=mode==='open'?Math.max(0,1-(Math.abs(pose[side+'Shoulder']||0)+Math.abs(pose[side+'Elbow']||0)+Math.abs(pose[side+'Wrist']||0))/35):0;
-      const restAngle=character==='aureus'?-inward*58*restWeight:0;
-      const handScale=spec.scale*(character==='aureus'?.67:1);
-      const handFrame=new DOMMatrix().translate(grip.x,grip.y).rotate(grip.angle+restAngle)
-        .scale(handScale).translate(-srcGrip[0],-srcGrip[1]);
+      const restAngle=character==='aureus'&&!decorative?-inward*58*restWeight:0;
+      const handFrame=handMatrix(side,grip,restAngle);
       const wrist=project(handFrame,srcWrist);
-      const linkScale=spec.scale*(character==='aureus'?.78:1);
-      const elbow=elbowBetween(shoulder,wrist,distance(srcShoulder,srcElbow)*linkScale,
-        distance(srcElbow,srcWrist)*linkScale,side);
+      const [upper,lower]=armLengths(side);
+      const elbow=elbowBetween(shoulder,wrist,upper,lower,side);
+      visibleGrips[side]={...grip};
       placeLink(arm.upper,srcShoulder,srcElbow,shoulder,elbow,spec.scale);
       placeLink(arm.fore,srcElbow,srcWrist,elbow,wrist,spec.scale);
       transform(arm.palm,handFrame);
@@ -307,7 +333,8 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
   }
   setPose();
   return {
-    setPose,getGazeFrame:()=>({...gazeFrame}),getGripPose:side=>driver.getGripPose(side),getGripLayer:side=>arms[side]?.propLayer,
+    setPose,getGazeFrame:()=>({...gazeFrame}),getGripPose:side=>visibleGrips[side]?{...visibleGrips[side]}:undefined,getGripLayer:side=>arms[side]?.propLayer,
+    solveDecorativeContact:supportsDecorativeReach?solveDecorativeContact:undefined,
     getAnchors:()=>({neck:{x:spec.neck[0],y:spec.neck[1]},...structuredClone(world)}),
     destroy(){driver.destroy();body.remove();front.remove();}
   };

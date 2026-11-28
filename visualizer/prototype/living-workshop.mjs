@@ -137,6 +137,31 @@ function sceneBackground(parent,task){
  return {actors,machine,banner,cake,table};
 }
 
+function hatReachPath(resolve,base,crown,character){
+ const rest=pixelContact(base,'right');
+ // C-3PO's ordinary open hand rests turned inward at the wrist.
+ if(character==='aureus'){
+  const flex=Math.abs(base.rightShoulder||0)+Math.abs(base.rightElbow||0)+Math.abs(base.rightWrist||0);
+  rest.angle+=58*clamp(1-flex/35);
+ }
+ const sonny=character==='nexus';
+ const points=[rest,
+  {x:crown.x+170,y:crown.y+(sonny?330:290),angle:sonny?90:100},
+  {x:crown.x+(sonny?220:190),y:crown.y+(sonny?100:80),angle:sonny?150:145},
+  {x:crown.x+34,y:crown.y,angle:160}
+ ];
+ function at(progress){
+  const index=Math.min(2,Math.floor(progress*3)),w=smoothstep(clamp(progress*3-index));
+  const from=points[index],to=points[index+1];
+  return {x:from.x+(to.x-from.x)*w,y:from.y+(to.y-from.y)*w,angle:from.angle+(to.angle-from.angle)*w};
+ }
+ // Validate the path as well as the endpoint so the hat can stay attached
+ // without stretching a visible arm through the forehead.
+ const reachable=Array.from({length:25},(_,i)=>resolve('right',at(i/24))?.error)
+  .every(error=>Number.isFinite(error)&&error<=2);
+ return reachable?at:null;
+}
+
 /** Owns only temporary office/celebration nodes; base art is never changed. */
 export function createLivingWorkshop({scene,svg,onCue=()=>{},seed=14741}={}){
  const policy=createLifePolicy({seed});
@@ -241,11 +266,19 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},seed=14741}={}){
   if(foregroundId!==task.id){
    clearFront();foregroundId=task.id;if(kind!=='thumbs')prop=foregroundProp(kind);
    if(kind==='hat'){
-    const crown=context.crown||{x:768,y:280};
-    const low=solveContact('right',{x:915,y:610,angle:10},{...base,shiftX:65,lean:0,recline:0});
-    const high=solveContact('right',{x:crown.x+34,y:crown.y,angle:35},{...base,shiftX:0,lean:0,recline:0});
-    const canWear=Number.isFinite(context.crown?.x)&&Number.isFinite(context.crown?.y)&&high.error<4;
-    gesturePlan={low,high:canWear?high:solveContact('right',{x:920,y:500,angle:-30},{...base,shiftX:65,lean:0,recline:0}),canWear,crown};
+    const candidate=context.crown;
+    const hasCrown=Number.isFinite(candidate?.x)&&Number.isFinite(candidate?.y);
+    // Seat the brim on the visible shell and head crests.
+    const rise={atlas:32,aureus:44}[context.character]??0;
+    const crown=hasCrown?{x:candidate.x,y:candidate.y-rise}:{x:768,y:280};
+    const nativeReach=hasCrown&&context.resolveContact?hatReachPath(context.resolveContact,base,crown,context.character):null;
+    if(nativeReach)gesturePlan={nativeReach,canWear:true,crown};
+    else{
+     const low=solveContact('right',{x:915,y:610,angle:10},{...base,shiftX:65,lean:0,recline:0});
+     const high=context.resolveContact?null:solveContact('right',{x:crown.x+34,y:crown.y,angle:35},{...base,shiftX:0,lean:0,recline:0});
+     const canWear=hasCrown&&high?.error<4;
+     gesturePlan={low,high:canWear?high:solveContact('right',{x:920,y:500,angle:-30},{...base,shiftX:65,lean:0,recline:0}),canWear,crown};
+    }
    }else {
     const salute=context.character==='aureus'?{x:942,y:543,angle:-42}:{x:965,y:475,angle:-50};
     const targets={thumbs:salute,blower:{x:866,y:414,angle:0},popper:{x:917,y:442,angle:-55},'desk-pop':{x:946,y:372,angle:-80}};
@@ -253,17 +286,27 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},seed=14741}={}){
    }
   }
   let visible=weight>0,solved=gesturePlan.solved;
+  const pose={};
   if(kind==='hat'){
-   const {low,high,canWear,crown}=gesturePlan;
-   const k=smoothstep(clamp((t-.14)/.23))*(1-smoothstep(clamp((t-.68)/.20)));
-   const targetPose={...low.pose};
-   for(const key of ['rightShoulder','rightElbow','rightWrist','shiftX','lean','recline'])targetPose[key]=(low.pose[key]||0)+((high.pose[key]||0)-(low.pose[key]||0))*k;
-   solved={pose:targetPose,error:Math.max(low.error,high.error)};
+   const {low,high,canWear,crown,nativeReach}=gesturePlan;
    visible=t>.11&&t<.90;
    hatOnHead=canWear&&t>=.39&&t<=.65?{x:crown.x,y:crown.y,angle:0}:null;
+   if(nativeReach){
+    const lift=smoothstep(clamp(t/.39))*(1-smoothstep(clamp((t-.65)/.28)));
+    const release=smoothstep(clamp((t-.39)/.08))*smoothstep(clamp((.65-t)/.08));
+    pose.rightContact=nativeReach(lift*(1-.24*release));
+    hatLow=pose.rightContact.y>535;
+    pose.rightGrip='capsule';
+    pose.rightGripAmount=weight*(1-release);
+    pose.rightArmDepth=hatLow?'behind':'front';
+   }else{
+    const k=smoothstep(clamp((t-.14)/.23))*(1-smoothstep(clamp((t-.68)/.20)));
+    const targetPose={...low.pose};
+    for(const key of ['rightShoulder','rightElbow','rightWrist','shiftX','lean','recline'])targetPose[key]=(low.pose[key]||0)+((high.pose[key]||0)-(low.pose[key]||0))*k;
+    solved={pose:targetPose,error:Math.max(low.error,high.error)};
+   }
   }else if(kind==='fireworks')visible=true;
-  const pose={};
-  if(solved.error<4&&kind!=='fireworks'){
+  if(solved?.error<4&&kind!=='fireworks'){
    for(const key of ['rightShoulder','rightElbow','rightWrist','shiftX','lean','recline'])pose[key]=(base[key]||0)+((solved.pose[key]||0)-(base[key]||0))*weight;
    if(kind==='hat')hatLow=pixelContact({...base,...pose},'right').y>535;
    pose.rightGrip=kind==='thumbs'?'thumbs-up':'capsule';pose.rightGripAmount=weight;

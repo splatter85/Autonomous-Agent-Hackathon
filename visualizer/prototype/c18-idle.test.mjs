@@ -87,3 +87,21 @@ test('wake cue coincides with the opening frame and is consumed once',()=>{
     s.frame(wake+80,id);assert.deepEqual(s.events.map(e=>e.cue),[cue]);
   }
 });
+
+
+test('Sonny supports the cheek only after the complete native contact path is admitted',()=>{
+  const admitted={resolveContact:(_side,contact)=>({contact,error:0})};
+  const s=stage();
+  s.frame(0,'nexus',admitted);
+  const reach=s.frame(11000,'nexus',admitted);
+  assert.equal(reach.label,'Chin in hand');
+  assert.deepEqual(reach.pose.rightContact,{x:800,y:275,angle:145});
+  s.frame(11200,'nexus',{...admitted,quiet:false});
+  assert.equal(s.frame(13000,'nexus',admitted).pose.rightContact,undefined);
+  assert.equal(s.frame(17500,'nexus',admitted).pose.rightContact,undefined);
+
+  const rejected={resolveContact:(_side,contact)=>({contact,error:contact.y>330&&contact.y<390?6:0})};
+  const retry=stage();
+  retry.frame(0,'nexus',rejected);
+  assert.equal(retry.frame(11000,'nexus',rejected).pose.rightContact,undefined);
+});
