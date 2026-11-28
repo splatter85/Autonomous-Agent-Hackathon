@@ -56,3 +56,11 @@ The numerical matrix passes its80ms scheduler/frame tolerance. The decoded recor
 Historical C19 evidence is unchanged. Rejected captures/calibrations, failed startup/autoplay attempts, the original127/128 audit and successful correction receipts remain source-pinned. Original artwork is unchanged. External recovery artifacts, including names ending in `-codex`, are ancillary records from a concurrent coordinator and are not credited in this qualification.
 
 Engineering checks, independent visual critique, owner visual acceptance, music preference and physical listening/fatigue are distinct. The fixed-camera rig retains some occluded depth, Sonny far-eye overlap, partially hidden C-3PO pen shaft and Pixel handheld-hat limitations. C-3PO/Sonny artwork/name rights remain unresolved. This is a standalone fixture release candidate; live ETHOS integration, unattended contest completion and C21 main integration/native administration were not performed.
+
+## Publication and preview verification
+
+The complete evidence payload was published as [c2014ef9ee87436765b595ff95b35dd59f16bbc5](https://github.com/splatter85/Autonomous-Agent-Hackathon/commit/c2014ef9ee87436765b595ff95b35dd59f16bbc5) on the dedicated qualified branch. [Publication boundary](integration/publication-boundary.json) distinguishes the payload from the later metadata-only receipt commit and preserves the initial failed native ref read.
+
+[Complete file/SHA-256 manifest](integration/file-manifest.json) · [Staged-source, history, media and link audit](integration/final-file-audit.json) · [Visible owner-preview receipt](integration/owner-preview/20261128T191727539792Z/receipt.json) · [Owner scene screenshot](integration/owner-preview/20261128T191727539792Z/preview.jpg) · [Evidence viewer screenshot](integration/owner-preview/20261128T191727539792Z/evidence-index.jpg).
+
+The lead and visual reviewer opened both preview screenshots. The normal demonstration completed once with no page/resource errors, and the dedicated Chrome window stayed visible after automation disconnected. Final Git/remote verification belongs to the metadata delivery receipt and observed branch ref; main integration remains C21.

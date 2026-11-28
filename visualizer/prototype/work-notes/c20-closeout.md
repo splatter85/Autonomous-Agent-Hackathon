@@ -101,3 +101,11 @@ The fixed-camera layered renderer retains camera-hidden finger surfaces, some sh
 The release is visually improved and stable in the measured standalone scope, with complete source-attributed handling evidence and nonauthor verification. [Independent review](c20-independent-review.md) and the feature-by-feature owner table distinguish implemented, partial and acceptance-gated requirements.
 
 C21 may integrate this dedicated branch and complete native administration. It must retain the unresolved C-3PO/Sonny artwork/name rights questions; neither permission nor organizer clearance is asserted. C20 does not rename characters, connect a live ETHOS source, establish unattended contest completion or perform C21's final integration. The submission deadline remains November30,2026 at noon CST.
+
+## Publication verification
+
+The complete C20 evidence payload is published at [c2014ef9ee87436765b595ff95b35dd59f16bbc5](https://github.com/splatter85/Autonomous-Agent-Hackathon/commit/c2014ef9ee87436765b595ff95b35dd59f16bbc5). Native push returned0 and the independent GitHub ref API matched. The first native post-push ref read encountered a connection failure; no duplicate push was made. [Publication boundary and immutable payload audit hashes](../evidence/c20/integration/publication-boundary.json).
+
+The [staged deliverable audit](../evidence/c20/integration/final-file-audit.json) verifies runtime/asset/history preservation, committed companion files, index-versus-disk agreement and navigation. [Complete evidence inventory](../evidence/c20/integration/file-manifest.json). A later metadata-only commit records this receipt; it does not change the qualified runtime or imply a new execution of its tests.
+
+The [actual owner-preview receipt](../evidence/c20/integration/owner-preview/20261128T191727539792Z/receipt.json) records a visible Chrome158.0.8127.37 window, source49c, one complete normal work cycle, no page/resource errors, initial Sound off/music0 and a demonstration/no-live badge. Root and visual independently opened its scene and index screenshots. The browser remains open on Splatter.

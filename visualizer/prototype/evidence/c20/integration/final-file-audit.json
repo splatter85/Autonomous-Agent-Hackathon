@@ -1,8 +1,8 @@
 {
   "schema": "c20-evidence-audit.v1",
-  "utc": "2026-11-28T19:22:05.855097+00:00",
+  "utc": "2026-11-28T19:29:11.432410+00:00",
   "runtime": "49c6163f31981b0e672c352dedc6237a2a72ec69",
-  "head": "49c6163f31981b0e672c352dedc6237a2a72ec69",
+  "head": "c2014ef9ee87436765b595ff95b35dd59f16bbc5",
   "runtime_files": 125,
   "runtime_mismatches": [],
   "runtime_pins": [
@@ -636,7 +636,7 @@
   "original_art_files": 50,
   "original_art_changes": [],
   "documents_checked": 30,
-  "local_links_checked": 2897,
+  "local_links_checked": 2907,
   "broken_links": [],
   "candidate_manifest_files": 150,
   "candidate_inventory_sha256": "602f5eea44857069a2a28eadb0b5bf5974de8a3fc3326c6a882944553d1d1467",
@@ -826,8 +826,8 @@
   "published_scope": true,
   "unindexed_deliverables": [],
   "index_worktree_differences": [],
-  "evidence_files": 2873,
-  "evidence_bytes": 852291109,
+  "evidence_files": 2874,
+  "evidence_bytes": 852297876,
   "oversize_files": [],
   "largest_files": [
     {

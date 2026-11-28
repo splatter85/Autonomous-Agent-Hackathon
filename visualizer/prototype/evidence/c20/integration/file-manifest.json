@@ -431,6 +431,11 @@
       "sha256": "29a2ee3741f63a88a32765593c832dd1ab0cb6d3198310ecd775103aa3612a4e"
     },
     {
+      "path": "integration/publication-boundary.json",
+      "bytes": 5534,
+      "sha256": "97c53cad44d615ac4b22797e1aa620df8a84758ddef79d668d0dc225424712ea"
+    },
+    {
       "path": "integration/q1/source-manifest.json",
       "bytes": 45343,
       "sha256": "b1f782dcb0580e7987b0a33bd29ba0a7f93c7a8701dcd06089c8d7c197591990"
@@ -442,8 +447,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7357,
-      "sha256": "fff400cbda6f14857f2901b7be91239dbfd24f3542a6347b6bf5e894d818c93b"
+      "bytes": 8590,
+      "sha256": "26816d2de671e5cba2c2928b6e8294a13e0f14713686b2bb0a767f86625223e2"
     },
     {
       "path": "robots/atlas.html",
