@@ -1,0 +1,238 @@
+import {
+  applyObservation, applyObservationBatch, createObservationState, MAX_OBSERVATION_BYTES,
+  observationView, recheckpointObservation
+} from './observations.js';
+
+const scopeKeys = ['source', 'run', 'worker', 'queue'];
+const sourceProfile = 'agent-visualizer.observation-publication.v1';
+const maximumLifetimeMs = 300_000;
+const futureClockAllowanceMs = 5_000;
+
+function exactFields(value, keys, label) {
+  if (!value || typeof value !== 'object' || Array.isArray(value) ||
+      Object.keys(value).length !== keys.length || keys.some(key => !Object.hasOwn(value, key))) {
+    throw new TypeError('Invalid ' + label);
+  }
+}
+
+function loopbackOrigin(origin) {
+  const url = new URL(origin);
+  if (!['http:', 'https:'].includes(url.protocol) || !['127.0.0.1', '[::1]'].includes(url.hostname)) {
+    throw new TypeError('Observation publications require numeric loopback');
+  }
+  return url.origin;
+}
+
+function validateSource(source, origin) {
+  exactFields(source, ['enabled', 'endpoint', 'provenance', 'producer', 'version', 'scope'], 'source settings');
+  if (source.enabled !== true || !['fixture', 'producer'].includes(source.provenance) ||
+      typeof source.producer !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(source.producer) ||
+      typeof source.endpoint !== 'string' ||
+      !/^\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+$/.test(source.endpoint) ||
+      ['.', '..'].includes(source.endpoint.split('/').at(-1))) {
+    throw new TypeError('Invalid pinned observation source');
+  }
+  createObservationState(source.scope, source.version);
+  const url = new URL(source.endpoint, loopbackOrigin(origin));
+  return {...source, endpoint: url.pathname, scope: {...source.scope}};
+}
+
+function getOptions(signal) {
+  return {method: 'GET', mode: 'same-origin', credentials: 'omit', cache: 'no-store',
+    referrerPolicy: 'no-referrer', redirect: 'error', signal};
+}
+
+async function readBody(response, limit) {
+  if (!response.ok || response.redirected) throw new Error('Observation source response unavailable');
+  if (!response.headers.get('content-type')?.toLowerCase().startsWith('application/json')) {
+    throw new TypeError('Expected JSON observation response');
+  }
+  if (Number(response.headers.get('content-length')) > limit) throw new RangeError('Observation response exceeds limit');
+  const reader = response.body?.getReader();
+  if (!reader) throw new Error('Observation response body unavailable');
+  const decoder = new TextDecoder('utf-8', {fatal: true});
+  let bytes = 0;
+  let text = '';
+  try {
+    while (true) {
+      const {done, value} = await reader.read();
+      if (done) return text + decoder.decode();
+      bytes += value.byteLength;
+      if (bytes > limit) throw new RangeError('Observation response exceeds limit');
+      text += decoder.decode(value, {stream: true});
+    }
+  } catch (error) {
+    void reader.cancel().catch(() => {});
+    throw error;
+  } finally {
+    reader.releaseLock();
+  }
+}
+
+export async function loadObservationSource({fetchImpl = globalThis.fetch,
+  origin = globalThis.location?.origin, signal} = {}) {
+  if (!origin || !['127.0.0.1', '[::1]'].includes(new URL(origin).hostname)) return null;
+  const url = new URL('./observation-source.json', import.meta.url);
+  if (url.origin !== loopbackOrigin(origin)) throw new TypeError('Observation setup origin changed');
+  const data = JSON.parse(await readBody(await fetchImpl(url.href, getOptions(signal)), 4_096));
+  if (data?.enabled === false) {
+    exactFields(data, ['enabled'], 'disabled source settings');
+    return null;
+  }
+  return validateSource(data, origin);
+}
+
+function utcMillis(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/.test(value)) {
+    throw new TypeError('Expected original UTC publication timestamp');
+  }
+  const time = Date.parse(value);
+  const canonical = value.replace(/(\.\d{1,3})?Z$/, (_, fraction = '.') => fraction.padEnd(4, '0') + 'Z');
+  if (!Number.isFinite(time) || new Date(time).toISOString() !== canonical) throw new TypeError('Invalid UTC timestamp');
+  return time;
+}
+
+function decodePublication(text, source, now) {
+  const publication = JSON.parse(text);
+  exactFields(publication, ['profile', 'provenance', 'producer', 'generatedAt', 'expiresAt',
+    'recheckpoint', 'version', 'scope', 'packets'], 'observation publication');
+  exactFields(publication.scope, scopeKeys, 'publication scope');
+  if (publication.profile !== sourceProfile || publication.provenance !== source.provenance ||
+      publication.producer !== source.producer || publication.version !== source.version ||
+      scopeKeys.some(key => publication.scope[key] !== source.scope[key])) {
+    throw new TypeError('Observation source identity changed');
+  }
+  const generated = utcMillis(publication.generatedAt);
+  const expires = utcMillis(publication.expiresAt);
+  if (generated > now + futureClockAllowanceMs || expires <= now ||
+      expires <= generated || expires - generated > maximumLifetimeMs) {
+    throw new RangeError('Observation publication is outside its freshness window');
+  }
+  if (!Array.isArray(publication.packets) || publication.packets.length === 0 ||
+      typeof publication.recheckpoint !== 'boolean' ||
+      (publication.recheckpoint && publication.packets[0]?.kind !== 'snapshot')) {
+    throw new TypeError('Observation publication requires an evidence batch');
+  }
+  return {...publication, generated, expires};
+}
+
+export function createObservationFeed(settings, {
+  onUpdate = () => {}, origin = globalThis.location?.origin, fetchImpl = globalThis.fetch,
+  now = Date.now, setTimer = setTimeout, clearTimer = clearTimeout, intervalMs = 2_000, timeoutMs = 4_000
+} = {}) {
+  const source = validateSource(settings, origin);
+  if (![intervalMs, timeoutMs].every(value => Number.isFinite(value) && value > 0)) {
+    throw new RangeError('Observation feed requires positive polling and timeout durations');
+  }
+  const url = new URL(source.endpoint, loopbackOrigin(origin));
+  let observation = createObservationState(source.scope, source.version);
+  let accepted = null;
+  let status = 'unavailable';
+  let running = false;
+  let generation = 0;
+  let pending = null;
+  let pollTimer = null;
+  let expiryTimer = null;
+
+  function getState() {
+    return {view: accepted && observationView(observation), provenance: source.provenance, status,
+      generatedAt: accepted?.generatedAt ?? null, expiresAt: accepted?.expiresAt ?? null};
+  }
+
+  function publish(next) {
+    status = next;
+    onUpdate(getState());
+  }
+
+  function markStale() {
+    observation = applyObservation(observation, {kind: 'disconnect'});
+    if (status !== 'stale' || !accepted) {
+      const next = accepted ? 'stale' : 'unavailable';
+      if (status !== next) publish(next);
+    }
+  }
+
+  function scheduleExpiry(id) {
+    clearTimer(expiryTimer);
+    expiryTimer = setTimer(() => {
+      if (!running || generation !== id) return;
+      if (accepted.expires > now()) scheduleExpiry(id);
+      else markStale();
+    }, Math.max(0, accepted.expires - now()));
+  }
+
+  async function poll(id) {
+    if (!running || generation !== id || pending) return;
+    const controller = new AbortController();
+    const request = {controller, timeout: null};
+    pending = request;
+    request.timeout = setTimer(() => {
+      controller.abort();
+      if (running && generation === id) markStale();
+    }, timeoutMs);
+    try {
+      const response = await fetchImpl(url.href, getOptions(controller.signal));
+      if (response.url && response.url !== url.href) throw new TypeError('Observation response location changed');
+      const text = await readBody(response, MAX_OBSERVATION_BYTES);
+      if (!running || generation !== id || controller.signal.aborted) return;
+      const data = decodePublication(text, source, now());
+      if (accepted && (data.generated < accepted.generated ||
+          (data.generated === accepted.generated && text !== accepted.text))) {
+        throw new RangeError('Observation publication moved backward or changed a retained heartbeat');
+      }
+      if (!accepted && data.packets[0]?.kind !== 'snapshot') {
+        throw new TypeError('Observation publication requires a baseline snapshot');
+      }
+      let next = observation;
+      if (data.recheckpoint && data.packets[0].seq > (observation.cursor ?? -1)) {
+        next = recheckpointObservation(observation, data.packets[0]);
+      }
+      next = applyObservationBatch(next, data.packets);
+      const watermark = data.packets.reduce((last, packet) =>
+        packet.kind === 'disconnect' ? last : Math.max(last, packet.seq), -1);
+      if (next.cursor === null || watermark < observation.floor) {
+        throw new RangeError('Observation publication does not cover the retained evidence watermark');
+      }
+      observation = next;
+      accepted = {text, generated: data.generated, expires: data.expires,
+        generatedAt: data.generatedAt, expiresAt: data.expiresAt};
+      scheduleExpiry(id);
+      const nextStatus = !next.synchronized || Object.values(next.quality).includes('stale') &&
+        !Object.values(next.quality).includes('current') ? 'stale' : 'current';
+      publish(nextStatus);
+    } catch {
+      if (running && generation === id) markStale();
+    } finally {
+      clearTimer(request.timeout);
+      if (pending === request) {
+        pending = null;
+        // Stop/start can request a fresh poll, but the prior fetch must finish aborting first.
+        if (running) pollTimer = setTimer(() => void poll(generation), generation === id ? intervalMs : 0);
+      }
+    }
+  }
+
+  function start() {
+    if (running) return;
+    running = true;
+    generation += 1;
+    publish('connecting');
+    void poll(generation);
+  }
+
+  function stop() {
+    if (!running) return;
+    running = false;
+    generation += 1;
+    clearTimer(pollTimer);
+    clearTimer(expiryTimer);
+    if (pending) {
+      clearTimer(pending.timeout);
+      pending.controller.abort();
+    }
+    observation = applyObservation(observation, {kind: 'disconnect'});
+    status = accepted ? 'stale' : 'unavailable';
+  }
+
+  return {start, stop, getState};
+}

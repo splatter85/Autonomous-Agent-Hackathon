@@ -22,7 +22,8 @@ const dirty=git(['status','--porcelain','--untracked-files=no','--','visualizer'
 if(dirty.trim())throw Error('Commit the visualizer candidate before browser qualification');
 const sourceCommit=git(['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const sourceTree=git(['rev-parse',sourceCommit+':visualizer'],{encoding:'utf8'}).trim();
-const run={schemaVersion:1,timingVersion:currentTimingVersion,id,sourceCommit,sourceTree,browser:null};
+const headed=process.argv.includes('--headed'),muted=process.argv.includes('--mute-audio');
+const run={schemaVersion:1,timingVersion:currentTimingVersion,id,sourceCommit,sourceTree,browser:null,headed,muted};
 const caseHashes=new Map(), files=new Map();
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const jobs=Math.max(1,Math.min(8,Number(arg('--jobs'))||3)),only=arg('--only');
@@ -54,7 +55,8 @@ const server=createServer(async(req,res)=>{
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const base='http://127.0.0.1:'+server.address().port+'/prototype/';
-const proc=spawn(chrome,['--headless=new','--no-first-run','--no-default-browser-check','--disable-extensions','--disable-dev-shm-usage',
+const proc=spawn(chrome,[...(headed?[]:['--headless=new']),...(muted?['--mute-audio']:[]),
+  '--no-first-run','--no-default-browser-check','--disable-extensions','--disable-dev-shm-usage',
   '--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows',
   '--remote-debugging-port=0','--user-data-dir='+profile,'--window-size=1080,800',...(process.getuid?.()===0?['--no-sandbox']:[]),'about:blank'],{stdio:'ignore'});
 let http,version,browserCDP;

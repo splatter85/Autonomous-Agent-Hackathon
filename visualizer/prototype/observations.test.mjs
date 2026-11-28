@@ -281,6 +281,43 @@ test('complementary same-cut packets retain fresh facets and explicit reconnecti
     [1,true,'stale','current']);
 });
 
+test('same-cut events complement omitted snapshot facts in both orders', () => {
+  const prior = baseline({director:false,continuity:true,reviews:['old'],received:['first'],activity:{phase:'idle'}},9);
+  const changes = [
+    [event(10,'role',{role:'director',active:true}), 'director', result => result.director, true],
+    [event(10,'activity',{value:{phase:'working',item:'job'}}), 'activity', result => result.activeItem, 'job'],
+    [event(10,'review.closed',{review:'old'}), 'reviews', result => result.reviews, []],
+    [event(10,'received',{item:'next'}), 'received', result => result.receivedItems, ['first','next']]
+  ];
+  const omitted = {kind:'snapshot',seq:10,facts:{continuity:true}};
+  for (const [change,facet,read,expected] of changes) {
+    for (const packets of [[change,omitted],[omitted,change]]) {
+      const result = view(prior,...packets);
+      assert.deepEqual([read(result),result.quality[facet],result.asOf[facet]], [expected,'current',10]);
+      assert.equal(result.quality.continuity,'current');
+    }
+  }
+  const role = changes[0][0];
+  const wrong = {kind:'snapshot',seq:10,facts:{director:false}};
+  const previous = replay(prior);
+  for (const packets of [[role,wrong],[wrong,role]]) {
+    assert.throws(() => applyObservationBatch(previous, packets), /contradicts/);
+    assert.equal(observationView(previous).director,false);
+  }
+  const unrelated = event(11,'role',{role:'continuity',active:true});
+  assert.throws(() => view(prior,wrong,unrelated,role), /contradicts/);
+  for (const packets of [[role,omitted],[omitted,role]]) {
+    const initialized = view(...packets);
+    assert.deepEqual([initialized.director,initialized.quality.director,initialized.asOf.director],
+      [true,'current',10]);
+  }
+  const disconnected = view(prior,role,{kind:'disconnect'},omitted,role);
+  assert.deepEqual([disconnected.director,disconnected.quality.director,disconnected.quality.continuity],
+    [true,'stale','current']);
+  const noBase = view(baseline({reviews:['old']},8),omitted,changes[2][0]);
+  assert.deepEqual([noBase.reviews,noBase.quality.reviews],[['old'],'stale']);
+});
+
 test('historical cumulative cuts validate already known and subsequently delivered facts', () => {
   const first = {kind: 'snapshot', seq: 7, facts: {received: ['job']}};
   const later = {kind: 'snapshot', seq: 10, facts: {received: []}};

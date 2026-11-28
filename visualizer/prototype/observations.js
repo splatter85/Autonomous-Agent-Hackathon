@@ -111,7 +111,7 @@ export function createObservationState(scope, version = 1) {
   return {scope: {...scope}, version, observed, cursor: null, snapshotCursor: null, floor: 0, synchronized: false, facts, quality,
     asOf: {...facts}, recorded: new Map(), cuts: new Map(), cumulativeCuts: new Map(), identities: new Set(),
     witnessMembers: 0, transferItems: new Map(), archivedTransfers: new Map(), queueArchive: null,
-    replayFloor: 0, cue: null};
+    replayFloor: 0, cue: null, latestEventSeq: null, snapshotBase: new Set()};
 }
 
 function retainIdentity(state, namespace, id) {
@@ -270,9 +270,21 @@ function snapshot(state, packet) {
   rememberCut(state, seq, nextFacts);
   if (seq < state.floor || (state.cursor !== null && seq < state.cursor)) return;
   const extendsSameCut = state.synchronized && state.cursor === seq && state.snapshotCursor === seq;
+  if (!extendsSameCut) {
+    const contiguous = state.synchronized && seq === state.cursor + 1;
+    state.snapshotBase = new Set(contiguous ? fields.filter(key => state.quality[key] === 'current') : []);
+  }
+  // A same-cut occurrence provides independent evidence for its own facet.
+  const occurrence = state.latestEventSeq === seq ? state.recorded.get(seq) : null;
+  const eventFacet = occurrence ? eventField(occurrence) : null;
   for (const key of fields) {
     if (!nextFacts.has(key)) {
-      if (extendsSameCut && state.quality[key] === 'current' && state.asOf[key] === seq) continue;
+      if (key === eventFacet && isFullEventFacet(key)) {
+        applyEvent(state, occurrence);
+        state.asOf[key] = seq;
+        continue;
+      }
+      if ((extendsSameCut || key === eventFacet) && state.quality[key] === 'current' && state.asOf[key] === seq) continue;
       state.quality[key] = state.facts[key] === null ? 'unavailable' : 'stale';
     } else {
       const value = nextFacts.get(key);
@@ -392,6 +404,10 @@ function setFact(state, field, value) {
   state.quality[field] = 'current';
 }
 
+function isFullEventFacet(field) {
+  return field === 'activity' || roles.includes(field);
+}
+
 function applyEvent(state, event, previouslyObserved) {
   const {facts, quality} = state;
   switch (event.type) {
@@ -446,6 +462,8 @@ function reducePacket(state, packet) {
   state.cue = null;
   if (packet?.kind === 'disconnect') {
     record(packet, ['kind'], 'disconnect');
+    state.latestEventSeq = null;
+    state.snapshotBase.clear();
     settleStale(state, state.floor);
     return;
   }
@@ -460,6 +478,7 @@ function reducePacket(state, packet) {
   }
   if (earlier) return;
   state.recorded.set(seq, payload);
+  state.latestEventSeq = Math.max(state.latestEventSeq ?? seq, seq);
   checkPacketCapacity(state);
   retainIdentity(state, 'item', payload.item ?? payload.value?.item);
   retainIdentity(state, 'review', payload.review);
@@ -486,6 +505,16 @@ function reducePacket(state, packet) {
     }
   }
   if (state.cursor !== null && seq <= state.cursor) {
+    // An occurrence delivered after its covering partial snapshot can fill
+    // its own omitted facet. Set deltas still need a contiguous base.
+    const sameCut = state.synchronized && seq === state.cursor && seq === state.snapshotCursor;
+    if (sameCut && explicitCut === undefined && (isFullEventFacet(field) || state.snapshotBase.has(field))) {
+      state.quality[field] = 'current';
+      applyEvent(state, payload, previouslyObserved);
+      if (state.quality[field] === 'current') state.asOf[field] = seq;
+      state.cue = null;
+      return;
+    }
     const asOf = state.asOf[field];
     // Cumulative membership is also binding after the occurrence position.
     if (asOf === seq || (observed && asOf !== null && asOf >= seq)) {

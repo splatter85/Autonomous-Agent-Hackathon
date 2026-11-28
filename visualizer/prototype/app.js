@@ -3,7 +3,7 @@ import {createPixelRig} from './pixel-rig.js';
 import {createPixelHead} from './pixel-head.js';
 import {createPreviewState,applyPreviewEvent,counters} from './preview-state.js';
 import {solveContact,propAtGrip,routePoint,smoothstep} from './motion.js';
-import {importObservationText,MAX_OBSERVATION_BYTES} from './observations.js';
+import {createObservationState,importObservationText,MAX_OBSERVATION_BYTES,observationView} from './observations.js';
 import {idlePose} from './personality.js';
 import {projectDemoWork,projectObservedWorkPage,OBSERVATION_PAGE_SIZE} from './work-list.js';
 import {createWorkshopSound} from './sound.js';
@@ -11,6 +11,7 @@ import {createAwareness} from './awareness.js';
 import {stageCharacter,preloadArtwork} from './appearance.js';
 import {createLivingWorkshop} from './living-workshop.mjs';
 import {createAutomaticDj} from './automatic-dj.mjs';
+import {createObservationFeed,loadObservationSource} from './observation-feed.mjs';
 
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const uiLifetime=new AbortController();
@@ -31,6 +32,8 @@ const presets={
 };
 let pose={...basePose},state=createPreviewState(),observation=null,epoch=0,runNumber=0,eventNumber=0,busy=false;
 let held={},propPoses={},motion='At rest',idleStarted=0,paused=false,importRequest=0;
+let attachedSource=null,observationFeed=null,feedStatus=null;
+const feedLabels={connecting:'Connecting',current:'Current',stale:'Last known',unavailable:'Unavailable'};
 let manualOverride=false,idleApplied=false,idleLabel='';
 const sound=createWorkshopSound();
 let awareness=createAwareness({character,seed:1}),sensoryOverlay={},idleOverlay={},renderedPose={...basePose};
@@ -78,7 +81,8 @@ function hide(name){detach(name);put(name,{visible:false});}
 function phase(text){motion=text;svg.dataset.motion=text;$('#motion-phase').textContent=text;trace('phase',{phase:text});describeScene();}
 function roleStatus(view,key){const q=view.quality[key];return q==='current'?(view[key]?'active':'inactive'):q==='stale'?'last known '+(view[key]?'active':'inactive'):'unavailable';}
 function faceLabel(){return pose.view==='front'?pose.expression:pose.view==='thinking'?'thinking hard':pose.view==='working'?'working':'neutral';}
-function describeScene(){const c=observation||counters(state);const freshness=key=>observation?.quality[key]==='stale'?' (last known)':observation?.quality[key]==='unavailable'?' (unavailable)':'';$('#scene-title').textContent=`${names[character]} in the ${room==='study'?'dark teal study':'bright studio'}`;$('#scene-description').textContent=`${names[character]} in the ${room==='study'?'dark teal study':'bright studio'}. ${observation?'Imported observation file':'Authored demonstration'}: ${observation?(observation.activity||'Activity unavailable')+freshness('activity'):state.status}. Received ${c.received??'unknown'}${freshness('received')}, completed ${c.completed??'unknown'}${freshness('completed')}, needs review ${c.reviewCount??'unknown'}${freshness('reviews')}. ${motion}. Head ${pose.view}, expression ${faceLabel()}.${observation?' Director '+roleStatus(observation,'director')+'. Continuity '+roleStatus(observation,'continuity')+'.':''}`;}
+function feedLabel(){return attachedSource.provenance==='fixture'?'Observation fixture':'ETHOS observations';}
+function describeScene(){const c=observation||counters(state);const freshness=key=>observation?.quality[key]==='stale'?' (last known)':observation?.quality[key]==='unavailable'?' (unavailable)':'';$('#scene-title').textContent=`${names[character]} in the ${room==='study'?'dark teal study':'bright studio'}`;$('#scene-description').textContent=`${names[character]} in the ${room==='study'?'dark teal study':'bright studio'}. ${attachedSource?feedLabel():observation?'Imported observation file':'Authored demonstration'}: ${observation?(observation.activity||'Activity unavailable')+freshness('activity'):state.status}. Received ${c.received??'unknown'}${freshness('received')}, completed ${c.completed??'unknown'}${freshness('completed')}, needs review ${c.reviewCount??'unknown'}${freshness('reviews')}. ${motion}. Head ${pose.view}, expression ${faceLabel()}.${observation?' Director '+roleStatus(observation,'director')+'. Continuity '+roleStatus(observation,'continuity')+'.':''}`;}
 function showPose(next,updateControls=true){
  clearIdlePose();
  pose={...pose,...next};renderRig();
@@ -140,18 +144,18 @@ function renderWorkList(){
 }
 function renderState(){
  const c=observation||counters(state),quality=observation?.quality;
- $('#source-mode').textContent=observation?'Saved observations · Not live':'Demonstration · No live connection';
+ $('#source-mode').textContent=attachedSource?`${feedLabel()} \u00b7 ${feedLabels[feedStatus]}`:observation?'Saved observations · Not live':'Demonstration · No live connection';
  const source=$('#work-source-status');source.hidden=!observation;source.textContent=observation?'Director: '+roleStatus(observation,'director')+' · Continuity: '+roleStatus(observation,'continuity'):'';renderWorkList();
  scene.setPending({count:observation?observation.workload?.pending:state.queued.length,quality:observation?observation.workload?.pendingQuality:'demonstration'});
  scene.setState({...c,intake:observation?'off':state.intake,director:observation?(quality.director==='current'?observation.director:null):state.director,continuity:observation?(quality.continuity==='current'?observation.continuity:null):state.continuity});
  const label=(key,value,facet)=>`${key} ${value??'—'}${quality?.[facet]==='stale'?' (last known)':quality?.[facet]==='unavailable'?' (unknown)':''}`;
  $('#count-summary').textContent=[label('Pending',observation?observation.workload?.pending:state.queued.length,'workerQueue'),label('Received',c.received,'received'),label('Completed',c.completed,'completed'),label('Needs review',c.reviewCount,'reviews')].join(' · ');
- $('#activity').textContent=observation?`${observation.activity||'Activity unavailable'}${quality.activity==='stale'?' (last known)':''} · Imported file`:state.status;
+ $('#activity').textContent=observation?`${observation.activity||'Activity unavailable'}${quality.activity==='stale'?' (last known)':''} · ${attachedSource?feedLabel():'Imported file'}`:state.status;
  $('#activity-dot').dataset.phase=observation?'unknown':state.phase;
  $('#clear-review').disabled=!!observation||busy||!state.reviews.length;
- $('#event-count').textContent=observation?'Imported snapshot':state.history.length+' events';
+ $('#event-count').textContent=attachedSource?'Source snapshot':observation?'Imported snapshot':state.history.length+' events';
  const list=$('#event-log');list.replaceChildren();
- const events=observation?[{label:`Source ${observation.source}; cursor ${observation.cursor??'unknown'}. No animation or live connection follows this import.`}]:state.history.slice(-16);
+ const events=attachedSource?[{label:`${feedLabel()}. Source ${observation.source}; cursor ${observation.cursor??'unknown'}. ${feedLabels[feedStatus]}.`}]:observation?[{label:`Source ${observation.source}; cursor ${observation.cursor??'unknown'}. No animation or live connection follows this import.`}]:state.history.slice(-16);
  if(!events.length){const li=document.createElement('li');li.className='empty';li.textContent='Run a sample to see its events.';list.append(li);}
  for(const e of events){const li=document.createElement('li');li.textContent=e.label;list.append(li);}describeScene();
 }
@@ -178,7 +182,7 @@ function record(type,extra={}){
  updateDemoEventControls();
 }
 function updateDemoEventControls(){const enabled=busy&&!observation&&state.phase==='working'&&!paused;$('#demo-intake').disabled=!enabled||extraIntakeBusy;$('#demo-director').disabled=!enabled;$('#demo-continuity').disabled=!enabled;}
-function setBusy(value){busy=value;if(value)demoTransport='active';$('#preview-demo').disabled=value;$('#preview-demo').textContent=value?'Working…':observation?'Back to demonstration':'Preview a work cycle';$('#play-cycle').disabled=value||!!observation;$('#stop-cycle').disabled=!value;$('#pause-cycle').disabled=!value;$('#outcome').disabled=value||!!observation;$('#long-work').disabled=value;$('#clear-review').disabled=value||!!observation||!state.reviews.length;updateDemoEventControls();}
+function setBusy(value){busy=value;if(value)demoTransport='active';$('#preview-demo').disabled=value||!!attachedSource;$('#preview-demo').textContent=value?'Working…':attachedSource?'Preview a work cycle':observation?'Back to demonstration':'Preview a work cycle';$('#play-cycle').disabled=value||!!observation;$('#stop-cycle').disabled=!value;$('#pause-cycle').disabled=!value;$('#outcome').disabled=value||!!observation;$('#long-work').disabled=value||!!attachedSource;$('#clear-review').disabled=value||!!observation||!state.reviews.length;updateDemoEventControls();}
 function clearIdlePose(){if(!idleApplied)return;idleOverlay={};idleApplied=false;idleLabel='';renderRig();}
 function pauseMotion(){const wasBusy=busy;if(wasBusy)demoTransport='stopped';pose={...renderedPose};if(held.pen&&penClear)held.pen.rotation+=cosmeticPenAngle;penClear=false;idleApplied=false;manualOverride=true;cancelLife();dj.observe(null);++epoch;++presentationClock;sound.reset(epoch);clearSensory();penProgress=null;penPerformer=null;extraIntakeBusy=false;paused=false;setBusy(false);if(wasBusy&&!observation)for(const role of ['director','continuity'])if(state[role])record('role',{role,active:false,label:'Demonstration '+role+' activity canceled by Stop'});if(wasBusy)updateWorkload();if(motion.startsWith('Idle ·'))phase('At rest');$('#pause-cycle').textContent='Pause';if(wasBusy){phase('Sample stopped — held objects stay in place');$('#activity').textContent=state.status+' · Sample stopped';}}
 function tween(duration,draw,token,{linear=false,semantic=false}={}){
@@ -374,10 +378,10 @@ listen($('#gaze'),'change',e=>{const g={center:[0,0],left:[-1,0],right:[1,0],dow
 listen($('#reset-pose'),'click',()=>{pauseMotion();choosePreset('rest');const next={...presets.rest};for(const h of Object.values(held)){next[h.side+'Grip']=pose[h.side+'Grip'];next[h.side+'GripAmount']=pose[h.side+'GripAmount'];}showPose(next);phase('Manual pose');});
 listen($('#blink'),'click',async()=>{pauseMotion();const token=epoch;showPose({blink:true});await tween(180,()=>{},token).catch(()=>{});if(token===epoch)showPose({blink:false});});
 listen($('#play-cycle'),'click',playCycle);listen($('#stop-cycle'),'click',pauseMotion);
-listen($('#pause-cycle'),'click',()=>{paused=!paused;demoTransport=paused?'paused':'active';++presentationClock;sound.setPaused(paused);cancelLife();updateWorkload();$('#pause-cycle').textContent=paused?'Resume':'Pause';updateDemoEventControls();trace('pause',{paused});});
-function resetSample(){++demoGeneration;demoProjectionSequence=0;demoTitles.clear();workPage=0;expandedWork.clear();$('#role-receipt').hidden=true;++importRequest;pauseMotion();observation=null;demoTransport='idle';state=createPreviewState();manualOverride=false;updateWorkload();deskReset();showPose(presets.rest);choosePreset('rest');phase('At rest');renderState();setBusy(false);$('#source-status').textContent='Demonstration mode. No runtime connection.';$('#sample-note').textContent='Completion and sending are separate steps. Review slips persist until explicitly resolved.';}
+listen($('#pause-cycle'),'click',()=>{if(attachedSource)return;paused=!paused;demoTransport=paused?'paused':'active';++presentationClock;sound.setPaused(paused);cancelLife();updateWorkload();$('#pause-cycle').textContent=paused?'Resume':'Pause';updateDemoEventControls();trace('pause',{paused});});
+function resetSample(){if(attachedSource)return;++demoGeneration;demoProjectionSequence=0;demoTitles.clear();workPage=0;expandedWork.clear();$('#role-receipt').hidden=true;++importRequest;pauseMotion();observation=null;demoTransport='idle';state=createPreviewState();manualOverride=false;updateWorkload();deskReset();showPose(presets.rest);choosePreset('rest');phase('At rest');renderState();setBusy(false);$('#source-status').textContent='Demonstration mode. No runtime connection.';$('#sample-note').textContent='Completion and sending are separate steps. Review slips persist until explicitly resolved.';}
 listen($('#reset-preview'),'click',resetSample);
-listen($('#preview-demo'),'click',()=>{if(observation){resetSample();return;}if(busy)return;$('#outcome').value=['dispatch','review','split','local'][runNumber%4];playCycle();});
+listen($('#preview-demo'),'click',()=>{if(attachedSource)return;if(observation){resetSample();return;}if(busy)return;$('#outcome').value=['dispatch','review','split','local'][runNumber%4];playCycle();});
 listen($('#clear-review'),'click',()=>{if(observation)return;const reviewId=state.reviews[0];if(reviewId)record('review.closed',{reviewId,label:'This specific demonstration review slip was explicitly resolved'});});
 listen($('#show-guides'),'change',e=>scene.setGuides(e.target.checked));listen($('#hide-art'),'change',e=>{svg.setAttribute('data-hide-character',String(e.target.checked));syncHeld();});
 function motionPreferenceChanged(){
@@ -388,10 +392,52 @@ function motionPreferenceChanged(){
 listen($('#reduced-motion'),'change',motionPreferenceChanged);
 listen(motionPreference,'change',e=>{$('#reduced-motion').checked=e.matches;motionPreferenceChanged();});
 listen($('#idle-motion'),'change',e=>{clearIdlePose();if(e.target.checked){manualOverride=false;idleStarted=animationTime;}if(motion.startsWith('Idle ·'))phase('At rest');});
-function showImported(text){const view=importObservationText(text);pauseMotion();workPage=0;$('#role-receipt').hidden=true;observation=view;updateWorkload();deskReset();showPose(presets.rest);phase('Settled imported observations — no live connection');renderState();setBusy(false);$('#source-status').textContent=`Imported ${view.source} / ${view.scope.run}. ${view.availability} file; facets are labeled separately. Run ${view.scope.run}, worker ${view.scope.worker}, queue ${view.scope.queue}. This is not a live connection; — means unknown. Last-known values retain their source sequence. Director: ${roleStatus(view,'director')}. Continuity: ${roleStatus(view,'continuity')}.`;}
-listen($('#load-observations'),'click',()=>{++importRequest;try{showImported($('#observation-json').value);}catch(e){$('#source-status').textContent='Could not import: '+e.message;}});
-listen($('#load-example'),'click',async()=>{const request=++importRequest;try{const response=await fetch('./fixtures/observations-example.json');if(!response.ok)throw new Error('Example unavailable');const text=await response.text();if(request!==importRequest)return;$('#observation-json').value=text;showImported(text);}catch(e){if(request===importRequest)$('#source-status').textContent=e.message;}});
-listen($('#observation-file'),'change',async e=>{const request=++importRequest;try{const file=e.target.files[0];if(!file)return;if(file.size>MAX_OBSERVATION_BYTES)throw new Error('Choose a sanitized JSON file under 2 MB');const text=await file.text();if(request!==importRequest)return;$('#observation-json').value=text;showImported(text);}catch(error){if(request===importRequest)$('#source-status').textContent='Could not import: '+error.message;}});
+function showImported(text){if(attachedSource)return;const view=importObservationText(text);pauseMotion();workPage=0;$('#role-receipt').hidden=true;observation=view;updateWorkload();deskReset();showPose(presets.rest);phase('Settled imported observations — no live connection');renderState();setBusy(false);$('#source-status').textContent=`Imported ${view.source} / ${view.scope.run}. ${view.availability} file; facets are labeled separately. Run ${view.scope.run}, worker ${view.scope.worker}, queue ${view.scope.queue}. This is not a live connection; — means unknown. Last-known values retain their source sequence. Director: ${roleStatus(view,'director')}. Continuity: ${roleStatus(view,'continuity')}.`;}
+listen($('#load-observations'),'click',()=>{if(attachedSource)return;++importRequest;try{showImported($('#observation-json').value);}catch(e){$('#source-status').textContent='Could not import: '+e.message;}});
+listen($('#load-example'),'click',async()=>{if(attachedSource)return;const request=++importRequest;try{const response=await fetch('./fixtures/observations-example.json');if(!response.ok)throw new Error('Example unavailable');const text=await response.text();if(request!==importRequest)return;$('#observation-json').value=text;showImported(text);}catch(e){if(request===importRequest)$('#source-status').textContent=e.message;}});
+listen($('#observation-file'),'change',async e=>{if(attachedSource)return;const request=++importRequest;try{const file=e.target.files[0];if(!file)return;if(file.size>MAX_OBSERVATION_BYTES)throw new Error('Choose a sanitized JSON file under 2 MB');const text=await file.text();if(request!==importRequest)return;$('#observation-json').value=text;showImported(text);}catch(error){if(request===importRequest)$('#source-status').textContent='Could not import: '+error.message;}});
+async function connectObservationSource(){
+ let source;
+ try{
+  source=await loadObservationSource({signal:uiLifetime.signal});
+ }catch{
+  if(!disposed&&!observation)$('#source-status').textContent='Observation source settings could not be loaded. Demonstration is available.';
+  return;
+ }
+ if(!source||disposed)return;
+ ++importRequest;
+ pauseMotion();
+ attachedSource=source;
+ feedStatus='connecting';
+ const emptyView=observationView(createObservationState(source.scope,source.version));
+ observation=emptyView;
+ workPage=0;
+ $('#role-receipt').hidden=true;
+ for(const id of ['reset-preview','long-work','preview-life','load-observations','load-example','observation-file','observation-json']){
+  $('#'+id).disabled=true;
+ }
+ updateWorkload();
+ deskReset();
+ showPose(presets.rest);
+ phase('Settled source observations');
+ setBusy(false);
+ let settledWorking=false;
+ observationFeed=createObservationFeed(source,{onUpdate({view,status}){
+  if(disposed)return;
+  observation=view??emptyView;
+  feedStatus=status;
+  const working=status==='current'&&view?.quality.activity==='current'&&view.activeItem!==null&&
+   ['working','reviewing'].includes(view.phase);
+  if(working!==settledWorking){
+   settledWorking=working;
+   showPose(working?presets.working:presets.rest);
+  }
+  const sourceScope=source.scope;
+  $('#source-status').textContent=`${feedLabel()} ${sourceScope.source} / ${sourceScope.run}. ${feedLabels[status]}. Worker ${sourceScope.worker}, queue ${sourceScope.queue}. Facets have separate availability.`;
+  renderState();
+ }});
+ observationFeed.start();
+}
 const roomNames={bright:'Bright studio',study:'Teal study'};
 const artworkWarnings=new Map();
 const missingActiveArtwork=new Set();
@@ -532,8 +578,8 @@ function updateWorkload(){
 listen($('#music-volume'),'input',event=>{const value=dj.setVolume(Number(event.target.value)/100);$('#music-volume-value').value=Math.round(value*100)+'%';if(value>0)dj.unlock();});
 listen($('#office-life'),'change',()=>{cancelLife();renderRig();});
 listen($('#preview-life'),'click',()=>{if(observation||busy||paused||demoTransport==='stopped'||Object.keys(held).length){$('#life-preview-status').textContent='Finish or reset the sample before a decorative preview.';return;}manualOverride=false;life.preview($('#life-kind').value);$('#life-preview-status').textContent='Decorative demonstration only. Work facts stay unchanged.';});
-function dispose(){if(disposed)return;disposed=true;++epoch;++appearanceRequest;++roomRequest;++importRequest;uiLifetime.abort();unsubscribeSound();life.dispose();dj.dispose();sound.dispose();}
-listen(globalThis.window,'pagehide',event=>{if(!event.persisted)dispose();else{cancelLife();sound.setHidden(true);}});
-listen(globalThis.window,'pageshow',()=>{if(!disposed){++presentationClock;lastFrame=null;sound.setHidden(document.hidden);}});
-showPose(presets.rest);deskReset();renderState();phase('At rest');requestAnimationFrame(idleFrame);dj.start();updateWorkload();
+function dispose(){if(disposed)return;disposed=true;++epoch;++appearanceRequest;++roomRequest;++importRequest;uiLifetime.abort();observationFeed?.stop();unsubscribeSound();life.dispose();dj.dispose();sound.dispose();}
+listen(globalThis.window,'pagehide',event=>{if(!event.persisted)dispose();else{observationFeed?.stop();cancelLife();sound.setHidden(true);}});
+listen(globalThis.window,'pageshow',()=>{if(!disposed){++presentationClock;lastFrame=null;sound.setHidden(document.hidden);observationFeed?.start();}});
+showPose(presets.rest);deskReset();renderState();phase('At rest');requestAnimationFrame(idleFrame);dj.start();updateWorkload();void connectObservationSource();
 window.pixelPreview=Object.freeze({sound,dj,dispose,getLife:()=>life.snapshot(),getState:()=>structuredClone(state),getPose:()=>({...pose}),getAnchors:()=>rig.getAnchors(),getObservation:()=>observation?structuredClone(observation):null,getMotion:()=>({phase:motion,busy,paused,character,room,held:structuredClone(held),props:structuredClone(propPoses)}),getSensory:()=>({renderedPose:structuredClone(renderedPose),behavior:behaviorLabel,penClear,cosmeticPenAngle,animationTime}),trace:()=>structuredClone(visualTrace)});
