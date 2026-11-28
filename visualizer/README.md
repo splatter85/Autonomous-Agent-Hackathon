@@ -6,7 +6,11 @@ Choose one of four robots and two rooms, then select **Preview a work cycle**. T
 
 Rick approved the [implementation game plan](IMPLEMENTATION_PLAN.md). Three native Astra xhigh helpers worked on the November 27 APL continuation. Its branch, `work/agent-visualizer-motion-20261127`, started from merged APL main `ff7db7d67c25ff83ce9d997a640260e4e1bf2ea9`. The preserved art baseline is recovery commit `3ee4aa375084efa877ef305ff91bf30b61235f2d`. The [checkpoint ledger](CHECKPOINTS.md) records progress, exact sources and open work.
 
-## Current continuation — C14 review and integration planning
+## Current continuation — C15 living workshop and automatic DJ planning
+
+The [C15 plan](prototype/work-notes/living-workshop-plan-c15.md) adds two planned stages: AV18 for truthful intake accumulation, expressions, celebrations and restrained office life; AV19 for an automatic soundtrack and bounded workload pace. Three native GPT-6.1 Terra agents researched the ideas alongside the primary. Aureus stays stoic; existing art and capsule appearance are preserved. The [detailed DJ prompt](prototype/work-notes/automatic-dj-implementation-prompt-c15.md) specifies an original implementation inspired by EUTONOS behavior, owner-selected music at setup and only a volume slider at runtime. No EUTONOS code/player/private music is reused. No new feature is implemented by this planning checkpoint. [Delivery](prototype/work-notes/integration-closeout-c15.md).
+
+## C14 review and integration planning
 
 Read the [independent findings and repair sequence](prototype/work-notes/independent-review-c14.md), [actual ETHOS architecture](prototype/work-notes/ethos-architecture-c14.md), [Builder handoff](prototype/work-notes/builder-handoff-av16-c14.md) and [C14 delivery receipt](prototype/work-notes/integration-closeout-c14.md). Two native Astra Max reviewers and one native Astra High architect worked alongside the primary review. Seven P2 and two P3 defects have proposed corrections; this checkpoint changes documentation only.
 

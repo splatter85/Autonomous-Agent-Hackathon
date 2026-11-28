@@ -90,7 +90,7 @@ The remaining AV11/AV15 gate is real headphone/speaker audition of the selected 
 
 AV16 still requires the Builder’s actual authorized ETHOS producer, snapshots, sequence and scope guarantees. AV17 remains integrated regression, repair and Rick’s owner acceptance. Demonstration completion, saved facts, source unavailability and actual observations stay distinct. Do not start/stop Hermes or modify ETHOS role contracts as part of this continuation.
 
-## C14 — current review-led continuation
+## C14 — review-led continuation
 
 The [C14 independent review](prototype/work-notes/independent-review-c14.md) supersedes older pickup instructions. Published C12 `761530f` and recovered local C13 `50cc3a8` are distinct; local repairs and partial evidence are preserved. C14 uses two native Astra Max reviewers and one native Astra High integration architect alongside the primary reviewer. This assignment is review/planning and documentation/native/Git delivery, not unrestricted code correction.
 
@@ -99,3 +99,9 @@ Read the saved [repair sequence and exact regressions](prototype/work-notes/inde
 The [AV16 architecture](prototype/work-notes/ethos-architecture-c14.md) and [Builder handoff](prototype/work-notes/builder-handoff-av16-c14.md) reuse the observation reducer and work browser with a producer-owned, read-only consistent publication. The staged Builder inbox/objectives/monitor work has no qualified activity publisher yet. Repository board status cannot substitute for actual agent activity. An actual-source presenter must follow observations rather than advance a timed demonstration.
 
 Current gates: AV11/AV15 actual listening and fatigue; AV16 qualified producer and end-to-end actual trace; AV17 integrated regression and Rick's acceptance. AV12–AV14 remain complete only within their historical qualified scope. Reliability, live source truth and a simple judge launch take priority over new art/refactoring before November 30, 2026 noon CST. [Native/Git closeout](prototype/work-notes/integration-closeout-c14.md).
+
+## C15 — current research and future feature plan
+
+Read the [Living Workshop plan](prototype/work-notes/living-workshop-plan-c15.md) and [automatic DJ implementation prompt](prototype/work-notes/automatic-dj-implementation-prompt-c15.md). Three native GPT-6.1 Terra researchers worked alongside the primary agent. AV18 adds truthful pending intake, expressive non-Aureus faces, restrained gestures, complete original celebrations and sparse background office life. AV19 adds an independently implemented automatic soundtrack and bounded workload pace. The only runtime DJ control is volume; owner music selection happens in setup. No EUTONOS code/player/assets/private music is copied or reused. Earlier manual-DJ/embed suggestions are superseded.
+
+Both stages are planned, with no implementation in this checkpoint. Keep all AV0–AV17 labels/IDs and prior evidence; AV17 qualifies whichever new features are included in the contest build. Follow the C14 repair sequence first, obtain the actual producer, then take small independently reviewed slices. Preserve the running application and artwork. [C15 native/Git receipt](prototype/work-notes/integration-closeout-c15.md).

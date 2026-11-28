@@ -48,12 +48,12 @@ a claim that every file in a directory shares one owner.
 
 ### `SRC-visualizer-campaign` Visualizer campaign and verification
 - Kind: source-family
-- Aliases: visualizer work items; AV0-AV17; Operator's Workshop campaign; C14 independent review; C12/C13 findings; Builder coordination
-- Summary: Open the campaign and latest checkpoint for the C14 independent review, exact source revisions, nine confirmed defects, proposed repairs and Builder handoff. Published C12 and local unqualified C13 are distinct. Native board owns status; AV11/AV15 listening, AV16 actual-source qualification and AV17 owner acceptance remain separate gates. C14 publishes documentation only.
+- Aliases: visualizer work items; AV0-AV17; Operator's Workshop campaign; C14 independent review; C12/C13 findings; Builder coordination; AV0-AV19; C15 living workshop; AV18 living workshop; AV19 automatic DJ; automatic DJ implementation prompt
+- Summary: The campaign and implementation plan link planned AV18 living workshop and AV19 automatic DJ implementation prompt. AV18 covers actual pending intake, stoic Aureus, expressive castmates, quiet office life and rare complete celebrations. AV19 specifies an independently written player with owner-selected calm/ramp/high groups at setup and only volume during use. The C14 review records nine defects in the reviewed C13 candidate and preserves the published C12 baseline. Native board owns stage status; AV11/AV15 listening, AV16 producer qualification and AV17 owner acceptance remain open.
 - Evidence: docs/campaigns/AGENT-VISUALIZER/README.md; visualizer/CHECKPOINTS.md; visualizer/IMPLEMENTATION_PLAN.md; README.md
 - Related: SRC-visualizer-sound; SRC-visualizer-awareness; JRN-visualizer-av-qualification; JRN-visualizer-observations
 - Review: candidate
-- Revision: 792f10bc30ef2b55a46fb7fbc57855419936c652e4f72a9e4a9f08e1d96df2eb
+- Revision: 5b26dc9104b40c1339418397b972b0c27808e86ebceda8cc790452fcb0ae1006
 
 ### `SRC-visualizer-rig` Robot rig, props and motion
 - Kind: source-family

@@ -877,22 +877,98 @@
               "recorded_at": "2026-11-28T03:41:27.275179+00:00",
               "reviewed_revision": "10f4642e28a9e4cc7414ebe873334bb711f3c9731a93f942fbd39723252a0d33",
               "source_commit": "50cc3a8f281e06c958e81cd330944593d553f878"
+            },
+            {
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "decision": "KEEP",
+              "event_id": "410564b9-6aa1-5df2-9d52-700a710294e3",
+              "evidence": [
+                "C14 DOCUMENTATION-ONLY delivery review: independently checked consolidated findings, architecture and Builder handoff; retain all product CHANGE findings at reviewed C13 source50cc. KEEP here accepts the review packet, not the application defects, live source or owner acceptance.",
+                "Committed verification: 14 reviewed file hashes match, links resolve, 23 committed documentation/native-record paths; application, artwork and setup unchanged. Exactly agent-visualizer and agent-visualizer-av11 changed; 25 of27 board items preserved semantically.",
+                "Local main and review HEAD9cda36fe26569ef7719231c6b1fc8e215469f17b; GitHub API independently returns same main SHA. Native committed NAV ranks campaign/observation routes first with all4/all5 bindings unchanged. Existing preview HTTP200; C13 remains50cc and concurrent owner checkout preserved."
+              ],
+              "human": null,
+              "kind": "reviewed",
+              "recorded_at": "2026-11-28T04:07:00.924908+00:00",
+              "reviewed_revision": "390ea994b07c8d052ee1daca51ea2b20af43f53c6b1cd1efc54f114f6775c222",
+              "source_commit": "9cda36fe26569ef7719231c6b1fc8e215469f17b"
+            },
+            {
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "ce0d32aa-44a2-5f85-8652-5833cc049795",
+              "evidence": [
+                "Documentation-only C14 review packet integrated into local main and GitHub main at 9cda36fe26569ef7719231c6b1fc8e215469f17b; GitHub ref verified via independent API after an intermittent native Git read connection failure.",
+                "23 docs/native-record files, 14 reviewed hashes matched, 25 other board records unchanged; production application/assets/setup unchanged from published C12. Original local C13 and dirty owner checkout preserved.",
+                "Native NAV committed reader passed both requested routes at exact 9cda with all 4 campaign/all 5 observation source bindings unchanged; RAM capture independently read back. This integration records review documentation only; no defect correction, actual producer or human acceptance is claimed."
+              ],
+              "human": null,
+              "kind": "integrated",
+              "recorded_at": "2026-11-28T04:07:34.002584+00:00",
+              "source_commit": "9cda36fe26569ef7719231c6b1fc8e215469f17b",
+              "target_commit": "9cda36fe26569ef7719231c6b1fc8e215469f17b",
+              "target_ref": "refs/heads/main",
+              "verification": "raw-git-ancestry",
+              "verified": true
+            },
+            {
+              "context": {
+                "app": null,
+                "model": null,
+                "session": null
+              },
+              "event_id": "0f9184bc-7f26-511d-9042-0c5257d6049d",
+              "human": null,
+              "kind": "stage-order",
+              "order": [
+                "agent-visualizer-av0",
+                "agent-visualizer-av1",
+                "agent-visualizer-av2",
+                "agent-visualizer-av3",
+                "agent-visualizer-av4",
+                "agent-visualizer-av5",
+                "agent-visualizer-av6",
+                "agent-visualizer-av7",
+                "agent-visualizer-av8",
+                "agent-visualizer-av9",
+                "agent-visualizer-av10",
+                "agent-visualizer-sound",
+                "agent-visualizer-awareness",
+                "agent-visualizer-acting",
+                "agent-visualizer-cinematic",
+                "agent-visualizer-av-qualification",
+                "agent-visualizer-av11",
+                "agent-visualizer-av12",
+                "agent-visualizer-living-workshop",
+                "agent-visualizer-adaptive-music"
+              ],
+              "reason": "Append the two owner-requested planned stages while preserving AV0 through AV17 and AV17 acceptance of the chosen contest build.",
+              "recorded_at": "2026-11-28T04:33:55.949226+00:00"
             }
           ],
           "profile": "eutonos.work-attribution.v1"
         },
         "checkpoint": {
           "checks": [
-            "55 focused tests passed; disposable reproducers confirmed defects; historical C12 64 cases and 408 pairs recalculated at max44ms; 14 authored files hash-verified and all relative links resolve; three non-author report checks accepted."
+            "Three native GPT-6.1 Terra researchers performed online research alongside the primary; two reviewed the consolidated draft and clarifications were incorporated.",
+            "Native documentation preimages and expected output hashes verified; native batch write-batch-7937aa57c6481d50cd606402 created two planned stages; stage order has 20 rows, no errors/warnings, with AV0-AV17 unchanged.",
+            "Primary sources and pinned EUTONOS Music behavioral docs checked; rich transition options remain independent proposed behavior, not copied implementation or physical listening qualification."
           ],
           "date": "2026-11-27",
-          "result": "C14 independent review and integration design saved: seven P2 and two P3 defects; no material fixes. Published C12 and local C13 remain distinct. Actual producer remains unqualified.",
-          "what": "C14 independent review and integration design saved: seven P2 and two P3 defects; no material fixes. Published C12 and local C13 remain distinct. Actual producer remains unqualified.",
-          "why": "Recover interrupted review, preserve concurrent development and make next repairs and Builder handoff concrete."
+          "result": "C15 research and two planned stages saved: AV18 truthful intake, expression and restrained office life; AV19 automatic background DJ with only volume at runtime, owner-selected groups and independent implementation without EUTONOS code/player reuse. No product implementation.",
+          "what": "C15 research and two planned stages saved: AV18 truthful intake, expression and restrained office life; AV19 automatic background DJ with only volume at runtime, owner-selected groups and independent implementation without EUTONOS code/player reuse. No product implementation.",
+          "why": "The owner requested research/planning and two stages, including the final volume-only automatic DJ correction."
         },
-        "last_work_request": "63fb1a6ee5fc6073f595a15439fe5c2c258ea396631df5b59541363642dbb286",
+        "last_work_request": "284e84fed0b7a136477aa02551a2053ccc9cf241c27699ce2e5acba30aa24d50",
         "progress": {
-          "basis": "C14 review and architecture are complete; seven P2/two P3 repairs, qualified producer, human listening and acceptance remain unresolved. Stage count is not an effort estimate.",
+          "basis": "Research and two-stage planning complete; implementation, C14 repairs, actual producer, listening and owner acceptance remain unmeasured. Stage count is not effort.",
           "percent": null,
           "updated_on": "2026-11-27"
         },
@@ -939,6 +1015,41 @@
                 "agent-visualizer-awareness": "AV12",
                 "agent-visualizer-cinematic": "AV14",
                 "agent-visualizer-sound": "AV11"
+              }
+            },
+            {
+              "event_id": "0f9184bc-7f26-511d-9042-0c5257d6049d",
+              "from": {
+                "agent-visualizer-adaptive-music": null,
+                "agent-visualizer-living-workshop": null
+              },
+              "order": [
+                "agent-visualizer-av0",
+                "agent-visualizer-av1",
+                "agent-visualizer-av2",
+                "agent-visualizer-av3",
+                "agent-visualizer-av4",
+                "agent-visualizer-av5",
+                "agent-visualizer-av6",
+                "agent-visualizer-av7",
+                "agent-visualizer-av8",
+                "agent-visualizer-av9",
+                "agent-visualizer-av10",
+                "agent-visualizer-sound",
+                "agent-visualizer-awareness",
+                "agent-visualizer-acting",
+                "agent-visualizer-cinematic",
+                "agent-visualizer-av-qualification",
+                "agent-visualizer-av11",
+                "agent-visualizer-av12",
+                "agent-visualizer-living-workshop",
+                "agent-visualizer-adaptive-music"
+              ],
+              "reason": "Append the two owner-requested planned stages while preserving AV0 through AV17 and AV17 acceptance of the chosen contest build.",
+              "recorded_at": "2026-11-28T04:33:55.949226+00:00",
+              "to": {
+                "agent-visualizer-adaptive-music": "AV19",
+                "agent-visualizer-living-workshop": "AV18"
               }
             }
           ],
@@ -1037,12 +1148,22 @@
               ],
               "id": "agent-visualizer-av12",
               "label": "AV17"
+            },
+            {
+              "former_labels": [],
+              "id": "agent-visualizer-living-workshop",
+              "label": "AV18"
+            },
+            {
+              "former_labels": [],
+              "id": "agent-visualizer-adaptive-music",
+              "label": "AV19"
             }
           ]
         }
       },
       "id": "agent-visualizer",
-      "next_action": "Authorize the saved bounded repair and exact-candidate qualification sequence, then AV16 connection after the Builder contract; retain human listening and AV17 acceptance gates.",
+      "next_action": "Use the saved C14 repair and exact-candidate qualification sequence for the next bounded implementation assignment; qualify the AV16 producer, then select AV18/AV19 slices from C15. Keep final AV17 and human listening gates open.",
       "status": "active",
       "summary": "Continue the existing visualizer from C7/C8, preserve artwork/provenance, integrate with the contest repository and EUTONOS, refine observed defects and qualify a read-only connection to actual ETHOS activity. The original receiving-desk campaign and role contracts remain owned by the contest Builder.",
       "title": "Agent Visualizer contest integration",
@@ -2380,6 +2501,68 @@
       "summary": "Fix findings from actual-agent end-to-end runs; re-test disconnect/reconnect, replay/gaps, mixed completion/review, cancellation and reduced motion. Obtain Rick's visual acceptance and resolve artwork eligibility before packaging the truthful submission handoff.",
       "title": "Repair, regression and owner acceptance",
       "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "visualizer/prototype/work-notes/living-workshop-plan-c15.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": null,
+              "model": null,
+              "session": null
+            },
+            "event_id": "09d8ba49-3167-5236-ae15-cac47d462a21",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-28T04:33:55.949226+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-living-workshop",
+      "next_action": "Use the C15 living-workshop plan for the future implementation. Qualify any feature included in the contest build under AV17 before submission.",
+      "parent_id": "agent-visualizer",
+      "status": "planned",
+      "summary": "Owner-requested research/planning for truthful pending intake pile, expressive non-Aureus faces, restrained stoic Aureus, thumbs-up, rare original celebrations including fictional desk-pop counter, generic background robots, copier coffee and complete birthday setup/teardown under shared quiet budget. Implementation and AV17 acceptance remain pending; see visualizer/prototype/work-notes/living-workshop-plan-c15.md.",
+      "title": "Living workshop: intake, expression and office life",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "visualizer/prototype/work-notes/automatic-dj-implementation-prompt-c15.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": null,
+              "model": null,
+              "session": null
+            },
+            "event_id": "6c4a77ba-15f4-5ea0-8824-e2402baf0fcf",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-28T04:33:55.949226+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-adaptive-music",
+      "next_action": "Use the independent implementation prompt and qualify queue-pressure evidence, musical transitions and any included contest-build behavior before AV17 acceptance.",
+      "parent_id": "agent-visualizer",
+      "status": "planned",
+      "summary": "Independently implement automatic background DJ behavior inspired by EUTONOS Music, without copying/reusing its code/assets/player, owner-selected calm/ramp/high music at setup, ONLY volume slider at runtime; genuine queue pressure affects musical transitions and bounded robot hurry. Detailed prompt visualizer/prototype/work-notes/automatic-dj-implementation-prompt-c15.md; actual producer and qualification still pending.",
+      "title": "Automatic soundtrack and workload pace",
+      "type": "stage"
     }
   ],
   "profile": "eutonos.tokenslang.board.v1"
@@ -2388,5 +2571,5 @@
 
 
 ```tokenslang-ram-links
-{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json"],"work_id":"agent-visualizer"}],"profile":"eutonos.tokenslang.ram-links.v2"}
+{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json"],"work_id":"agent-visualizer"}],"profile":"eutonos.tokenslang.ram-links.v2"}
 ```
