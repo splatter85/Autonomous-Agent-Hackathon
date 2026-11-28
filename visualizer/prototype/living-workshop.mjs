@@ -1,10 +1,12 @@
 // Original fixed-camera office fiction. This module never writes work facts.
 import {solveContact,pixelContact,propAtGrip,smoothstep} from './motion.js';
+import {colleagueFrame} from './colleague-exchange.mjs';
+import {VEHICLE_DURATION,VEHICLE_KINDS,mountOfficeVehicle} from './office-vehicles.mjs';
 
 const NS='http://www.w3.org/2000/svg';
 const clamp=x=>Math.min(1,Math.max(0,x));
-const DURATIONS={thumbs:2800,hat:8200,popper:3400,blower:3800,fireworks:4800,'desk-pop':4000,passer:7600,coffee:23000,birthday:42000};
-const BACKGROUND=new Set(['passer','coffee','birthday']);
+const DURATIONS={thumbs:2800,hat:8200,popper:3400,blower:3800,fireworks:4800,'desk-pop':4000,passer:7600,coffee:23000,birthday:42000,...VEHICLE_DURATION};
+const BACKGROUND=new Set(['passer','coffee','birthday',...VEHICLE_KINDS]);
 const MAJOR=['hat','popper','blower','fireworks','desk-pop'];
 const randomFrom=seed=>()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return(seed>>>0)/4294967296;};
 
@@ -36,7 +38,7 @@ export function createLifePolicy({seed=14741}={}){
   if(foreground&&(context.busy||!context.handsFree)){foreground=null;nextOffice=now+45000;}
   if(foreground&&now-foreground.start>=DURATIONS[foreground.kind]){foreground=null;nextOffice=now+45000;}
   if(background&&(pressure>=.5||now-background.start>=DURATIONS[background.kind]||(context.automatic===false&&(context.busy||!context.handsFree)))){background=null;nextOffice=Math.max(nextOffice,now+45000);}
-  if(pending&&now-pending.created>45000)pending=null;
+  if(pending&&(now-pending.created>45000||((pending.kind==='passer'||VEHICLE_KINDS.includes(pending.kind))&&context.automatic===false&&(context.busy||!context.handsFree))))pending=null;
   if(pending&&!foreground&&!background&&!reaction&&context.admit!==false){
    const {kind,id,preview}=pending,isBackground=BACKGROUND.has(kind),isMajor=MAJOR.includes(kind);
    const safe=isBackground?pressure<.5&&(context.automatic!==false||(!context.busy&&context.handsFree)):!context.busy&&context.handsFree;
@@ -111,9 +113,10 @@ function copier(parent){
  node(g,'path',{d:'M-13 -47 L32 -54 V-49 L-13 -42Z',fill:'#f1ead5'});
  node(g,'circle',{cx:29,cy:-74,r:3,fill:'#a6caa4'});return g;
 }
-function sceneBackground(parent,task){
+function sceneBackground(parent,task,onCue){
  const {kind}=task;
  const actors=[];let machine=null,banner=null,cake=null,table=null;
+ if(VEHICLE_KINDS.includes(kind))return {vehicle:mountOfficeVehicle(parent,kind,{onCue})};
  if(kind==='passer')actors.push(extra(parent,{walking:task.walking,tone:task.walking?'#a5afbe':'#9ba9a4'}));
  if(kind==='coffee'){machine=copier(parent);move(machine,509,548,.85);actors.push(extra(parent,{walking:true}),extra(parent,{tone:'#bba786'}));}
  if(kind==='birthday'){
@@ -164,28 +167,36 @@ function hatReachPath(resolve,base,crown,character){
 }
 
 /** Owns only temporary office/celebration nodes; base art is never changed. */
-export function createLivingWorkshop({scene,svg,onCue=()=>{},seed=14741}={}){
+export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},seed=14741}={}){
  const policy=createLifePolicy({seed});
  const rear=node(scene.officeLayer,'g',{'data-life-layer':'rear','aria-hidden':'true'});
  const front=node(scene.propsLayer,'g',{'data-life-layer':'celebration','aria-hidden':'true'});
- let backgroundId=null,background=null,foregroundId=null,prop=null,lastCue=null,disposed=false,latest={deskPops:0,pace:1},hatOnHead=null,hatLow=false,gesturePlan=null;
- function clearRear(){rear.replaceChildren();backgroundId=null;background=null;}
+ let backgroundId=null,background=null,foregroundId=null,prop=null,lastCue=null,disposed=false,latest={deskPops:0,pace:1},hatOnHead=null,hatLow=false,gesturePlan=null,exchange=null,retirement=null,lastTime=0;
+ function clearRetirement(){retirement?.remove();retirement=null;}
+ function clearRear({retire=false}={}){if((exchange&&(exchange.greet||exchange.respond)&&!exchange.finished)||background?.vehicle?.needsCancel())onCancelCue();exchange=null;if(retire&&background?.vehicle){clearRetirement();retirement=background.vehicle.retire(scene.officeLayer,lastTime);}else clearRetirement();rear.replaceChildren();backgroundId=null;background=null;}
  function clearFront(){prop?.remove();front.replaceChildren();foregroundId=null;prop=null;hatOnHead=null;hatLow=false;gesturePlan=null;if(!disposed&&front.parentNode!==scene.propsLayer)scene.propsLayer.append(front);}
- function updateRear(task){
-  if(!task){if(backgroundId)clearRear();return;}
-  if(backgroundId!==task.id){clearRear();backgroundId=task.id;background=sceneBackground(rear,task);}
+ function updateRear(task,context){
+  if(!task){if(backgroundId)clearRear({retire:context.busy&&!context.hidden&&!context.paused&&!context.reduced&&context.enabled!==false&&context.fresh!==false});return;}
+  if(backgroundId!==task.id){clearRear();backgroundId=task.id;background=sceneBackground(rear,task,onCue);}
+  if(background.vehicle){const frame=background.vehicle.sample(task);task.visible=frame.visible;return;}
   const {actors,banner,cake,table}=background,t=task.progress;
   if(task.kind==='passer'){
-   const progress=t<.42?t/.42*.44:t<.57?.44:.44+(t-.57)/.43*.56;
-   const actor=actors[0],moving=t<.42||t>.57;
-   const bob=actor.walking&&moving?Math.abs(Math.sin(t*DURATIONS.passer/150))*2:0;
-   move(actor.g,180+1176*progress,550-bob,.69);
-   actor.g.setAttribute('opacity',Math.min(1,t/.055,(1-t)/.055));
-   if(actor.walking)gait(actor,t*DURATIONS.passer,moving);
-   // A brief curious tilt during the pause, still behind the working cast.
-   const glance=smoothstep(clamp((t-.38)/.06))*(1-smoothstep(clamp((t-.53)/.07)));
-   actor.head.setAttribute('transform',`rotate(${-7*glance} 0 -98)`);
-   return;
+   const actor=actors[0],f=colleagueFrame(t,context.character,actor.walking,context.pose);
+   const bob=actor.walking&&f.moving?Math.abs(Math.sin(t*DURATIONS.passer/150))*2:0;
+   move(actor.g,f.x,550-bob,.69);
+   actor.g.setAttribute('opacity',f.opacity);
+   if(actor.walking)gait(actor,t*DURATIONS.passer,f.moving);
+   actor.head.setAttribute('transform',`rotate(${f.headTilt} 0 -98)`);
+   actor.right.setAttribute('d',`M26 -91 Q45 -70 ${f.waveX} ${f.waveY}`);
+   if(!exchange)exchange={greet:false,respond:false,finished:false};
+   if(!exchange.greet&&t>=f.greetingAt&&t<.49){
+    exchange.greet=true;onCue('wake-soft',{id:'colleague-'+task.id+'-greeting',x:f.x,character:f.voice,intensity:.55,decorative:true});
+   }
+   if(!exchange.respond&&t>=f.responseAt&&t<.70){
+    exchange.respond=true;onCue('affirmation',{id:'colleague-'+task.id+'-reply',x:768,intensity:.55,decorative:true});
+   }
+   if(t>.85)exchange.finished=true;
+   return f.pose;
   }
   if(task.kind==='coffee'){
    const enter=smoothstep(clamp(t/.16)),leave=smoothstep(clamp((t-.83)/.17));
@@ -363,9 +374,10 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},seed=14741}={}){
  }
  function sample(time,context={}){
   if(disposed)return {foreground:null,background:null,reaction:null,pose:{},deskPops:latest.deskPops,pace:1};
-  latest=policy.step(time,context);updateRear(latest.background);
+  lastTime=time;if(retirement&&(context.hidden||context.paused||context.reduced||context.stopped||context.enabled===false||context.fresh===false||!retirement.sample(time)))clearRetirement();
+  latest=policy.step(time,context);const rearPose=updateRear(latest.background,context);
   if(!latest.foreground){if(foregroundId)clearFront();}
-  const pose=gesture(latest.foreground,context);
+  const pose={...rearPose,...gesture(latest.foreground,context)};
   if(latest.reaction){
    const {kind,start,end}=latest.reaction,progress=clamp((time-start)/(end-start));
    const weight=smoothstep(clamp(progress/.12))*(1-smoothstep(clamp((progress-.65)/.35)));
@@ -383,8 +395,8 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},seed=14741}={}){
  return {sample,observe:policy.request,
   updateContacts(grip,gripLayer){if(disposed)return;if(prop){const handOwned=prop.getAttribute('data-hand-owned')==='right';const parent=handOwned&&gripLayer?gripLayer:front;if(prop.parentNode!==parent)parent.append(prop);if(handOwned&&grip){const kind=prop.getAttribute('data-celebration');const at=propAtGrip(grip,{point:kind==='hat'?{x:34,y:0}:kind==='popper'?{x:0,y:18}:{x:0,y:0},rotation:['hat','blower','popper'].includes(kind)?0:grip.angle+70});move(prop,at.x,at.y,1,at.rotation);}}const target=hatLow?scene.bodyLayer:scene.propsLayer;if(front.parentNode!==target)target.append(front);},
   preview(kind){return policy.request(kind,'preview-'+Date.now()+'-'+Math.random(),{preview:true});},
-  cancel(){if(disposed)return;policy.cancel();clearRear();clearFront();latest={...latest,foreground:null,background:null,reaction:null};},
-  snapshot:()=>({...policy.snapshot(),foreground:latest.foreground?.kind??null,background:latest.background?.kind??null,reaction:latest.reaction?.kind??null}),
+  cancel({retire=false}={}){if(disposed)return;policy.cancel();clearRear({retire});clearFront();latest={...latest,foreground:null,background:null,reaction:null};},
+  snapshot:()=>({...policy.snapshot(),foreground:latest.foreground?.kind??null,background:latest.background?.kind??null,reaction:latest.reaction?.kind??null,retiring:!!retirement}),
   dispose(){if(disposed)return;disposed=true;policy.dispose();clearFront();rear.remove();front.remove();latest={...latest,foreground:null,background:null,reaction:null};}
  };
 }

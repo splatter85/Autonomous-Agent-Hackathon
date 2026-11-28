@@ -14,6 +14,7 @@ const definitions = {
   paper: ['foley', .17, .48], roll: ['foley', .80, .50], nib: ['foley', .095, .39], pen: ['foley', .09, .38],
   servo: ['robot', .30, .34], thought: ['robot', .65, .51], hum: ['robot', .79, .44],
   affirmation:['robot',.42,.32],surprise:['robot',.38,.27],
+  'cleaner-motor':['machinery',3.5,.16], 'cleaner-dock':['foley',.19,.19], 'cart-roll':['foley',4.6,.18], 'cart-chime':['foley',.48,.21],
   'top-contact':['foley',.15,.28], 'keepsake-contact':['foley',.12,.27], 'joint-check':['robot',.14,.26],
   'pen-tap':['foley',.105,.31], 'wake-soft':['robot',.34,.24],
   'wake-alarm':['machinery',.42,.25], 'wake-bird':['foley',.24,.26],
@@ -26,6 +27,7 @@ export const SOUND_CUES = Object.freeze(Object.keys(definitions));
 // Minimum real-time spacing within each family. Essential desk and role
 // cues bypass this decorative budget, including the independently gated nib.
 const quietFamily = {
+  'cleaner-motor':['cleaner',1300], 'cleaner-dock':['cleaner',1300], 'cart-roll':['cart',1300], 'cart-chime':['cart',1300],
   'weather-thunder':['weather',8000], 'weather-birds':['weather',8000],
   'motif-success':['motif',75000], 'motif-wonder':['motif',75000], 'motif-rhythm':['motif',75000],
   'top-contact':['desk-personality',750], 'keepsake-contact':['desk-personality',750], 'joint-check':['desk-personality',750],
@@ -157,6 +159,24 @@ export function synthesizeCue(name, {variant = 0, character = 'pixel', sampleRat
         // A hard nib against wood gives a short bright onset and a lower knock.
         y=.55*exp(-t*90)*sin(tau*890*t*tune)+.36*exp(-t*46)*sin(tau*282*t*tune)+.32*exp(-t*122)*mid;
         break;
+      case 'cleaner-motor': {
+        const power=sin(Math.PI*u)**.42, phase=tau*tune*(142*t+18*t*t/length);
+        y=power*(.40*sin(phase+.38*sin(phase*2))+.16*sin(phase*2.7)+.45*mid+.15*hiss);
+        break;
+      }
+      case 'cleaner-dock':
+        y=exp(-t*22)*(.45*sin(tau*320*t*tune)+.35*mid+.25*sin(tau*660*t*tune));
+        break;
+      case 'cart-roll': {
+        const power=sin(Math.PI*u)**.46, grain=.72+.28*sin(tau*7*t*tune);
+        y=power*(.48*low+.44*mid*grain+.19*sin(tau*91*t*tune)+.07*hiss);
+        break;
+      }
+      case 'cart-chime': {
+        const bell=q=>q<0?0:exp(-q*12)*(.48*sin(tau*740*q*tune)+.18*sin(tau*1110*q*tune));
+        y=bell(t)+.65*bell(t-.13);
+        break;
+      }
       case 'top-contact':
         // A tiny rigid spindle meets the surface, with a quickly dying overtone.
         y=.55*exp(-t*55)*sin(tau*620*t*tune)+.32*exp(-t*32)*sin(tau*345*t*tune)+.18*exp(-t*100)*mid;

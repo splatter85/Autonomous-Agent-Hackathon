@@ -11,7 +11,7 @@ const repo=fileURLToPath(new URL('../../../',import.meta.url));
 export const checkpoint='295c7c361db8c4289a7c2f2e4d71ba5dcb106b79';
 const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const mime={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml'};
-export async function setup(){
+export async function setup({baseline=checkpoint}={}){
  const cache=new Map(),sources={base:{},current:{}},errors=[];
  const server=createServer(async(req,res)=>{
    try {
@@ -22,7 +22,7 @@ export async function setup(){
     const key=version+'/'+file;
     let bytes=cache.get(key);
     if(!bytes){
-      bytes=version==='base'?execFileSync('git',['show',checkpoint+':'+file],{cwd:repo,maxBuffer:32*1024*1024,stdio:['ignore','pipe','ignore']}):await readFile(path.join(repo,file));
+      bytes=version==='base'?execFileSync('git',['show',baseline+':'+file],{cwd:repo,maxBuffer:32*1024*1024,stdio:['ignore','pipe','ignore']}):await readFile(path.join(repo,file));
       cache.set(key,bytes);
       sources[version][file]=createHash('sha256').update(bytes).digest('hex');
     }
