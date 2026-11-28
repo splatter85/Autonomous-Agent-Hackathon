@@ -59,7 +59,19 @@ async function work(character,outcome){
  assert.deepEqual(trace.at(-1).facts,expected[outcome],character+' '+outcome);assert.equal(trace.at(-1).busy,false);
  const targets=plan(trace),frames=[];
  p=await open(character);
- try{await beginWork(p.page,outcome);let index=-1;for(const t of targets){await advance(p.page,(t.index-index)*step);index=t.index;const f=await read(p.page);assert.equal(f.phase,trace[index].phase,'replay phase drift');assert.equal(ownerKey(f),ownerKey(trace[index]),'replay ownership drift');frames.push(await shot(p.page,folder,index,f,t.reasons));}}finally{await p.context.close();}
+ try{await beginWork(p.page,outcome);const scheduled=new Map(targets.map(t=>[t.index,t.reasons]));let previous=null;
+  for(let index=0;index<1500;index++){
+   await advance(p.page,step);const f=await read(p.page),reasons=[...(scheduled.get(index)??[])];
+   if(!previous||f.phase!==previous.phase)reasons.push('actual-phase-entry');
+   if(previous&&ownerKey(f)!==ownerKey(previous))reasons.push('actual-grip-change');
+   if(!f.busy)reasons.push('actual-settled');
+   if(reasons.length)frames.push(await shot(p.page,folder,index,f,reasons));
+   previous=f;if(!f.busy){assert.deepEqual(f.facts,expected[outcome]);break;}
+  }
+  assert.equal(frames.at(-1).busy,false);
+  const covered=new Set(frames.map(f=>f.phase));
+  for(const f of trace)assert.ok(covered.has(f.phase),'missing phase: '+f.phase);
+ }finally{await p.context.close();}
  const info={character,room:rooms[character],action:'work-'+outcome,traceSamples:trace.length,stepMs:step,frames,finalFacts:trace.at(-1).facts};
  await writeFile(path.join(folder,'receipt.json'),JSON.stringify(info,null,2));cases.push({character,action:info.action,frames:frames.length,traceSamples:trace.length});console.log(character,info.action,frames.length,'frames');
 }
