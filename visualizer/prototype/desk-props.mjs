@@ -9,6 +9,10 @@ const joints = (shoulder, elbow, wrist) => ({...neutral, rightShoulder:shoulder,
 const CLEAR = joints(-89, 73, -6);
 const STORE = joints(-17, -16, 38);
 const INSPECT = joints(-91, 99, -34);
+// Gold holds the object farther from its chest and lowers the outward elbow.
+const GOLD_INSPECT = joints(-65, 93, -94);
+// At these grip angles the top's body emerges beside the cast's front fingers.
+const CARRY_TILT = {pixel:0, nexus:-34, atlas:-52, aureus:40};
 // The keyboard ends at x≈920. Keep the tip and its entire shadow on
 // bare wood between the keyboard and the back of the review tray.
 const SET_DOWN = joints(-35, -16, 6);
@@ -26,7 +30,8 @@ function step(end, stage, pose, depth, owner, grip) {
   return {end, stage, pose, depth, owner, grip};
 }
 
-function normalSequence(kind, base) {
+function normalSequence(kind, base, character) {
+  const inspection = character==='aureus' ? GOLD_INSPECT : INSPECT;
   const isTop = kind === 'desk-top';
   return [
     step(0, 'ready', base, 'front', 'storage', 0),
@@ -34,7 +39,7 @@ function normalSequence(kind, base) {
     step(1580, 'storage-reach', STORE, 'behind', 'storage', 0),
     step(1850, 'grasp', STORE, 'behind', 'storage', 1),
     step(2780, 'lift', CLEAR, 'behind', 'hand', 1),
-    step(3520, 'present', INSPECT, 'front', 'hand', 1),
+    step(3520, 'present', inspection, 'front', 'hand', 1),
     ...(isTop ? [
       step(4400, 'place', SET_DOWN, 'front', 'hand', 1),
       step(4640, 'release', SET_DOWN, 'front', 'desk', 0),
@@ -43,7 +48,7 @@ function normalSequence(kind, base) {
       step(7360, 'retrieve', SET_DOWN, 'front', 'desk', 0),
       step(7610, 'regrasp', SET_DOWN, 'front', 'desk', 1)
     ] : [
-      step(7610, 'inspect', INSPECT, 'front', 'hand', 1)
+      step(7610, 'inspect', inspection, 'front', 'hand', 1)
     ]),
     step(8390, 'raise-to-stow', CLEAR, 'front', 'hand', 1),
     step(9270, 'put-away', STORE, 'behind', 'hand', 1),
@@ -143,7 +148,7 @@ export function createDeskProps({scene, onCue = () => {}}) {
     if (active || !['desk-top','desk-keepsake'].includes(kind) ||
         !['pixel','nexus','atlas','aureus'].includes(character) || !Number.isFinite(now)) return false;
     const base = Object.fromEntries(FRAME.map(key => [key, Number(basePose[key]) || 0]));
-    const sequence = normalSequence(kind, base);
+    const sequence = normalSequence(kind, base, character);
     active = {kind,id,preview,character,base,sequence,start:now,art:drawProp(scene,kind),
       queuedCue:null,reactedAt:null,interrupted:false,progress:0,
       frame:readSequence(sequence,0),position:{...STOWED},visible:false,canInteract:false};
@@ -208,7 +213,15 @@ export function createDeskProps({scene, onCue = () => {}}) {
       if (!active.interrupted) active.spin = frame.owner === 'desk' ? u*(2-u)*12*Math.PI : 0;
       const spin = active.spin || 0;
       const wobble = !active.interrupted && spin ? (1+.9*u+1.8*reaction)*Math.sin(spin)*Math.sin(Math.PI*u) : 0;
-      art.art.setAttribute('transform',`rotate(${wobble} 0 ${TIP})`);
+      // The knob stays exactly between the fingers while lifting the body
+      // out beside each character's palm. It is vertical before desk support.
+      if (!active.interrupted) {
+        const emerging=smoothstep(clamp((elapsed-1850)/680));
+        const upright=1-smoothstep(clamp((elapsed-3520)/880));
+        const returnTilt=smoothstep(clamp((elapsed-7610)/450))*(1-smoothstep(clamp((elapsed-8390)/710)));
+        active.carryAngle=CARRY_TILT[active.character]*Math.max(emerging*upright,returnTilt);
+      }
+      art.art.setAttribute('transform',inHand ? `rotate(${active.carryAngle || 0})` : `rotate(${wobble} 0 ${TIP})`);
       art.inlay.setAttribute('cx',String(-7*Math.cos(spin)));
       art.inlay.setAttribute('cy',String(8+2*Math.sin(spin)));
     } else {

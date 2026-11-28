@@ -169,6 +169,7 @@ function syncDeskAction(task){
 }
 function cancelDesk(){deskProps.cancel();maintenance=null;deskReturn=null;deskOverlay={};syncDeskAction(null);encounter.sample('desk',null,null,animationTime);}
 function interruptDesk(){
+ const current=deskSnapshot();if(current&&!current.interrupted){sound.cancelDecorative();entertainmentDirector.interrupt();}
  if(maintenance){deskReturn={from:{...deskOverlay},at:animationTime};maintenance=null;}
  deskProps.interrupt(animationTime);syncDeskAction(null);encounter.sample('desk',null,null,animationTime);
 }

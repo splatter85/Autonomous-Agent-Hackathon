@@ -159,3 +159,19 @@ test('interruption before a touch is rendered cancels its pending sound',()=>{
   frame(5632);
   assert.ok(!cues.some(cue=>cue.id==='occurrence-interact'));
 });
+
+test('a carried top tips about its knob, goes upright at support, and gold inspects clear of its chest',()=>{
+  for (const character of cast) {
+    const {art,frame}=fixture('desk-top',character);
+    const {state}=frame(3519);
+    assert.equal(state.owner,'hand');
+    const tilt=Number(art.children[0].attrs.transform.match(/^rotate\(([-.\d]+)\)$/)[1]);
+    if (character==='nexus'||character==='atlas')assert.ok(tilt<=-30);
+    if (character==='aureus') {
+      assert.ok(tilt>=30);
+      assert.ok(state.position.x>900 && state.position.y>490 && state.position.y+27<530);
+    }
+    frame(4400);
+    assert.equal(art.children[0].attrs.transform,'rotate(0 0 27)');
+  }
+});
