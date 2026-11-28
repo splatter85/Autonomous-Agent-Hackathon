@@ -1,0 +1,65 @@
+{
+  "browser": "158.0.8127.37",
+  "denied": "permission",
+  "ownerVolume": 0.46,
+  "preMixRms": 0.03244172540862031,
+  "secondaryInitialRms": 0,
+  "recoveredSecondOwnerRms": 0.03244172540862031,
+  "mutedRms": 0,
+  "zeroElapsed": 0.08126984126984027,
+  "liveHandoff": {
+    "technique": "beat-eq",
+    "successorId": "ramp",
+    "startsAt": 12.150952380952383,
+    "endsAt": 16.150952380952383,
+    "rate": 0.975609756097561
+  },
+  "offline": {
+    "plan": {
+      "technique": "beat-eq-echo",
+      "at": 15.609756097560975,
+      "duration": 3.902439024390244,
+      "offset": 0,
+      "rate": 1.025,
+      "beatSeconds": 0.4878048780487805
+    },
+    "peak": 0.30813199281692505,
+    "peakStep": 0.004799142479896545,
+    "overlap": 0.03229086582614188,
+    "credibleTail": 0.025674767235187117,
+    "afterTail": 0.10725104095543048
+  },
+  "noEcho": {
+    "plan": {
+      "technique": "beat-eq",
+      "at": 15.609756097560975,
+      "duration": 3.902439024390244,
+      "offset": 0,
+      "rate": 1.025,
+      "beatSeconds": 0.4878048780487805
+    },
+    "peak": 0.30813199281692505,
+    "peakStep": 0.004799142479896545,
+    "overlap": 0.03227051516523411,
+    "credibleTail": 0.02587779011672383,
+    "afterTail": 0.10725104095542297
+  },
+  "beatResidualMs": [
+    2.0408163265308588,
+    0,
+    1.3605442176896076,
+    -0.6802721088448038
+  ],
+  "errors": [],
+  "sha256": {
+    "automatic-dj.mjs": "633544ec351476e6706f27e31c072453af67b510dcf84cded3e2b91007b33455",
+    "automatic-dj-core.mjs": "5f07c933453217238c3184c759c7094c98e8df7a1c994173dee5a4815ffe06d0",
+    "automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f",
+    "automatic-dj.test.mjs": "1972d8ae14392b46d133ebfc89914ea10d6dbbdddf8a2161183e4e139a737f9c"
+  },
+  "headed": true,
+  "outputMuted": true,
+  "disposedBoth": true,
+  "sourceStable": true,
+  "harnessSha256": "995e49426924c7f3eb8094e55190350523cc4bd5f401b7a0a56b2afa65a65573"
+}

@@ -2,13 +2,15 @@
 
 The Operator’s Workshop is a standalone static visualizer. Continue development in the `visualizer/` folder of `Autonomous-Agent-Hackathon`. Autonomous Profit Lab (APL) retains the historical design, recovered art, implementation checkpoints and review evidence. The component runs from a static file server and makes no changes to the running Hermes or ETHOS systems.
 
-Choose one of four robots and two rooms, then select **Preview a work cycle**. The Work list shows each assignment, a green check for completion and an amber triangle for an unresolved review. Expand a row to see its history. The closed **Animation lab** holds the testing controls and can inspect a sanitized observation export. The preview has no live runtime connection. See the [prototype guide](prototype/README.md) for launch and use, and the [evidence](prototype/evidence/) for captured behavior.
+Choose one of four robots and four rooms, with independent desk and tube finishes, then select **Preview a work cycle**. The Work list shows each assignment, a green check for completion and an amber triangle for an unresolved review. Expand a row to see its history. The closed **Animation lab** holds the testing controls and can inspect a sanitized observation export. The preview has no live runtime connection. See the [prototype guide](prototype/README.md) for launch and use, and the [evidence](prototype/evidence/) for captured behavior.
 
 Rick approved the [implementation game plan](IMPLEMENTATION_PLAN.md). Three native Astra xhigh helpers worked on the November 27 APL continuation. Its branch, `work/agent-visualizer-motion-20261127`, started from merged APL main `ff7db7d67c25ff83ce9d997a640260e4e1bf2ea9`. The preserved art baseline is recovery commit `3ee4aa375084efa877ef305ff91bf30b61235f2d`. The [checkpoint ledger](CHECKPOINTS.md) records progress, exact sources and open work.
 
-## Current continuation - C16 recovery
+## Current continuation — C19 release candidate
 
-C16 recovered the preserved C13 prototype over C15 and addressed the C14 findings. The workshop adds a bounded pending-work presentation, restrained character and office activity, and an independent automatic DJ with music chosen during setup and a runtime volume slider. [C16 recovery and decisions](prototype/work-notes/c16-recovery-closeout.md)
+C19 independently reviewed the complete C18 implementation and repaired confirmed observation, interruption, UI, audio and native-contact defects. The [C19 consolidated checkpoint](prototype/work-notes/c19-closeout.md) records the source-pinned tests, targeted visible Chrome checks, actual animation evidence and remaining limits. The [defect register](prototype/work-notes/c19-defect-register.md) preserves reproduction evidence and dispositions. C20 comprehensive qualification is the next stage; it has not started.
+
+C18 supplies the four rooms, material choices, compact ledger, idle and celebration behaviors, original sound, and owner music setup for the independent automatic DJ. Historical [C16 recovery and decisions](prototype/work-notes/c16-recovery-closeout.md) remain preserved.
 
 The observation inspector accepts saved cuts. The optional maintained reader ships disabled and has a separately named authored fixture. Actual receiving and destination qualification still needs the Builder's authorized producer. [Reader contract](prototype/RUNTIME_INTERFACE.md#c16-maintained-publication-reader) · [Builder handoff](prototype/work-notes/c16-builder-handoff.md)
 
@@ -44,7 +46,7 @@ A friendly, high-quality CG robot sits at a desk. Work travels through the **lef
 
 The review pile persists while the worker does another job, relaxes or sleeps during confirmed idle. A safe result can be sent while a separate review note from the same job remains on the pile. This preserves Rick’s earlier direction about doing the safe requested work and retaining the note about the suspect portion.
 
-Click the current robot’s circular headshot to expand the other headshots and choose a different robot. Use a separate thumbnail picker to change the room. These change appearance while preserving the task, review backlog and any paper or capsule already moving. All four robots sit at the same physical workstation in both rooms.
+Click the current robot’s circular headshot to expand the other headshots and choose a different robot. Use a separate thumbnail picker to change the room. These change appearance while preserving the task, review backlog and any paper or capsule already moving. All four robots sit at the same physical workstation in all four settings.
 
 ![Two-room CG direction with a visible review pile](concepts/review-pile-two-rooms-v1.png)
 

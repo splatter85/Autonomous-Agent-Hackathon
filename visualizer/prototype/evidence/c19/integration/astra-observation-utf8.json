@@ -1,0 +1,20 @@
+{
+  "queueAtSameWatermark": {
+    "before": [
+      "alpha",
+      "beta"
+    ],
+    "after": "rejected"
+  },
+  "activityIndependentOfResult": {
+    "label": "Reported activity · Completed",
+    "completedMark": false,
+    "aggregateCompleted": 0,
+    "details": [
+      "Sender unknown",
+      "Observation source · fixture-source",
+      "Received",
+      "Reported activity · Completed"
+    ]
+  }
+}

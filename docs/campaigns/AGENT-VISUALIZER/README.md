@@ -180,3 +180,16 @@ Rick's current C18 assignment supersedes the historical per-package testing/publ
 Runtime 8df30fd4bc0f9026de38c4f11eca343f0e066dfd contains F1/F2/F3/F4/A1/A2 and the discovered targeted repairs. [The consolidated checkpoint](../../../visualizer/prototype/work-notes/c18-closeout.md) records the 126-test final source, 45 combined Chrome checks, actual rendered captures, graph and music fixtures, remaining limits and dedicated visible preview. All automated Chrome checks were visible and isolated; physical audio was muted for measurement. No C19 independent combined review, C20 qualification, C21 final administration or actual ETHOS connection was performed.
 
 Next boundary: C19 on a separate owner assignment. The requested C-3PO and Sonny display labels retain stable internal IDs; submission rights remain unresolved and explicitly reported. Human visual acceptance and listening remain open. The package and evidence receipts preserve initial attempts and subsequent corrections without relabeling historical results.
+
+
+## C19 delivered — independent combined review and repaired release candidate (2026-11-28)
+
+Rick's C19 assignment supersedes the historical publication order above: C19-R/F/T/C includes integration and GitHub main publication of the verified release candidate. C21 remains the later consolidated native lifecycle/administrative stage. C18 was treated as completed; no implementation campaign was restarted.
+
+Tested runtime: `553296fb34b8d8a57b7b8bff8295b37a9b578755`, based on C18 delivery `3109503b2f7d385e04c04e1cd95ecc6acc926701`. The [C19 checkpoint](../../../visualizer/prototype/work-notes/c19-closeout.md), [defect register](../../../visualizer/prototype/work-notes/c19-defect-register.md) and [evidence index](../../../visualizer/prototype/evidence/c19/README.md) record three independent sol Ultra reviews, root integration review, coordinated ownership, ten P2/four P3 repairs, and subsequent independent verification by three Astra medium helpers. Service-tier selection was unavailable and was disclosed.
+
+The complete relevant suite passes 131/131. Targeted verification includes two reducer cases, six runtime Chrome groups, three repaired audio checks, a separate DJ lifecycle smoke, four controlled-clock cast cases, native-time Sonny support/hat motion and a real-time owner preview. No confirmed P0 or P1 was found. All original artwork and historical evidence remain unchanged; no EUTONOS Music source or private assets were copied.
+
+The functioning visible Splatter preview is http://127.0.0.1:55919/prototype/. The source reader remains disabled. Fixed-camera anatomy/paper limits, brief Sonny forearm occlusion, Pixel's handheld hat fallback, owner visual/music/listening acceptance and C-3PO/Sonny rights questions remain explicit. This is readiness to enter C20, not completion of qualification or contest clearance.
+
+**Next stage: C20 frozen-source comprehensive qualification on the delivered candidate.** C19 stops here. No C20 matrix, C21 native filing, live ETHOS connection or unrelated development was started. Submission deadline: November 30, 2026, noon CST.

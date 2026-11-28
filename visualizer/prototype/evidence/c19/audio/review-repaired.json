@@ -1,0 +1,169 @@
+{
+  "sourceHashes": {
+    "app.js": "2dc3bdfd6a7ce921d42e0d1b30f43075671ca47964ebe728f4ef3ac338d29bb2",
+    "sound.js": "35a415fc8693b67f6c9a9bacac9939cba8a951fb30ddd22c898904da8bb07dc9",
+    "c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+    "automatic-dj.mjs": "633544ec351476e6706f27e31c072453af67b510dcf84cded3e2b91007b33455",
+    "automatic-dj-core.mjs": "5f07c933453217238c3184c759c7094c98e8df7a1c994173dee5a4815ffe06d0",
+    "motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+    "scene-calibration.json": "28851ccd5ece7a3098a8560b8d72c1a5721d0e69342b402b62f4486704c35c8b"
+  },
+  "harnessSha256": "2ebfbc10d8bfc1800dcef23b5b334f294797247c2317241bf66178be984f5c36",
+  "outputMuted": true,
+  "headed": true,
+  "errors": [],
+  "browser": "158.0.8127.37",
+  "maintainedIdleExit": {
+    "before": {
+      "cue": {
+        "epoch": 1,
+        "id": "idle-1-0-recline",
+        "name": "hum",
+        "category": "robot",
+        "visualMs": 2144.5,
+        "variant": 0,
+        "decorative": true,
+        "intensity": 0.38,
+        "robotId": "pixel",
+        "sourceAt": 22016,
+        "pan": 0.003382575932990258,
+        "endPan": 0.003382575932990258,
+        "scheduledMs": 2148.800000011921,
+        "audioTime": 1.6906666666666668,
+        "disposition": "played"
+      },
+      "audio": {
+        "epoch": 1,
+        "enabled": true,
+        "paused": false,
+        "hidden": false,
+        "context": "running",
+        "failure": "",
+        "gains": {
+          "master": 0.72,
+          "machinery": 0.82,
+          "foley": 0.8,
+          "robot": 0.58,
+          "roles": 0.85
+        },
+        "active": 1,
+        "cached": 1
+      },
+      "now": 2149.300000011921
+    },
+    "after": {
+      "active": 0,
+      "now": 2153.9000000059605,
+      "afterFrame": 0,
+      "eligible": false,
+      "phase": "working"
+    },
+    "cueToAcceptedCutMs": 5.0999999940395355,
+    "decorativeVoiceCancelled": true
+  },
+  "lateTrimHandoff": {
+    "control": {
+      "plan": {
+        "technique": "sequential",
+        "at": 4.055,
+        "duration": 0,
+        "offset": 0,
+        "rate": 1
+      },
+      "trimmedOut": 4,
+      "postTrimPeak": 0
+    },
+    "planned": {
+      "plan": {
+        "technique": "sequential",
+        "at": 4.055,
+        "duration": 0,
+        "offset": 0,
+        "rate": 1
+      },
+      "trimmedOut": 4,
+      "postTrimPeak": 0
+    },
+    "trimmedAudioRemainedSilent": true
+  },
+  "intakePanning": {
+    "cue": {
+      "epoch": 1,
+      "id": "intake-sample-1",
+      "name": "intake",
+      "category": "machinery",
+      "visualMs": 148.40000000596046,
+      "variant": 1,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.8697916666666666,
+      "endPan": -0.640625,
+      "scheduledMs": 153.40000000596046,
+      "audioTime": 0.032,
+      "disposition": "played"
+    },
+    "expected": [
+      {
+        "value": -0.8697916666666666,
+        "time": 0.6178159426712622
+      },
+      {
+        "value": -0.8606770833333334,
+        "time": 0.838850970006952
+      },
+      {
+        "value": -0.8307291666666666,
+        "time": 1.0052179485210881
+      },
+      {
+        "value": -0.77734375,
+        "time": 1.1776403997819167
+      },
+      {
+        "value": -0.7083333333333334,
+        "time": 1.3648881275421547
+      },
+      {
+        "value": -0.6588541666666666,
+        "time": 1.5246943018814592
+      },
+      {
+        "value": -0.640625,
+        "time": 1.662
+      }
+    ],
+    "observed": [
+      {
+        "value": -0.8697916666666666,
+        "time": 0.6178159426712622
+      },
+      {
+        "value": -0.8606770833333334,
+        "time": 0.838850970006952
+      },
+      {
+        "value": -0.8307291666666666,
+        "time": 1.0052179485210881
+      },
+      {
+        "value": -0.77734375,
+        "time": 1.1776403997819167
+      },
+      {
+        "value": -0.7083333333333334,
+        "time": 1.3648881275421547
+      },
+      {
+        "value": -0.6588541666666666,
+        "time": 1.5246943018814592
+      },
+      {
+        "value": -0.640625,
+        "time": 1.662
+      }
+    ],
+    "matches": true
+  },
+  "stableSources": true
+}
