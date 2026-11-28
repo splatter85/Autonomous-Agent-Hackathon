@@ -6,6 +6,8 @@
   <meta name="color-scheme" content="light">
   <title>Pixel’s desk · The Operator’s Workshop</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="c18-ledger.css">
+  <link rel="stylesheet" href="c18-controls.css">
 </head>
 <body>
   <main>
@@ -28,12 +30,13 @@
       <section class="stage-column" aria-label="Agent workstation">
         <div class="appearance-bar">
           <div class="character-picker">
+            <span id="character-status" class="character-status" role="status"></span>
             <button id="character-toggle" aria-expanded="false" aria-controls="character-options" aria-label="Choose a robot"><img id="character-portrait" src="../assets/recovered-20261127/pixel-head-selector-happy.jpeg" alt=""><span id="character-name">Pixel</span><span class="picker-chevron" aria-hidden="true"></span></button>
             <div id="character-options" class="character-options" hidden>
-              <button data-character="pixel" aria-pressed="true"><img src="../assets/recovered-20261127/pixel-head-selector-happy.jpeg" alt="">Pixel</button>
-              <button data-character="nexus" aria-pressed="false"><img src="../assets/continuation-20261127/cast-and-room/nexus-portrait.png" alt="">Nexus</button>
-              <button data-character="atlas" aria-pressed="false"><img src="../assets/continuation-20261127/cast-and-room/atlas-portrait.png" alt="">Atlas</button>
-              <button data-character="aureus" aria-pressed="false"><img src="../assets/continuation-20261127/cast-and-room/aureus-portrait.png" alt="">Aureus</button>
+              <button data-character="pixel" aria-pressed="true"><img src="../assets/recovered-20261127/pixel-head-selector-happy.jpeg" alt=""><span>Pixel</span></button>
+              <button data-character="nexus" aria-pressed="false"><img src="../assets/continuation-20261127/cast-and-room/nexus-portrait.png" alt=""><span>Sonny</span></button>
+              <button data-character="atlas" aria-pressed="false"><img src="../assets/continuation-20261127/cast-and-room/atlas-portrait.png" alt=""><span>Atlas</span></button>
+              <button data-character="aureus" aria-pressed="false"><img src="../assets/continuation-20261127/cast-and-room/aureus-portrait.png" alt=""><span>C-3PO</span></button>
             </div>
           </div>
           <div class="room-picker" role="group" aria-label="Room">
@@ -41,6 +44,7 @@
             <button data-room="study" aria-pressed="false"><img src="../assets/continuation-20261127/cast-and-room/study-registered.png" alt=""><span>Teal study</span></button>
           </div>
         </div>
+        <div class="material-bar"><label for="desk-style">Desk <select id="desk-style" aria-label="Desk finish"></select></label><label for="tube-style">Tubes <select id="tube-style" aria-label="Tube finish"></select></label></div>
         <div class="stage-wrap">
           <svg id="workstation" viewBox="0 0 1536 865" role="img" aria-labelledby="scene-title scene-description">
             <title id="scene-title">Pixel seated in the bright studio</title>
@@ -86,6 +90,7 @@
             <p class="motion-status" id="motion-phase" aria-live="off">At rest</p>
             <details class="sensory-settings">
               <summary>Sound &amp; behavior</summary>
+              <p><a href="./music-setup.html" target="_blank" rel="noopener">Choose calm, ramp and high-energy music</a> during setup. The soundtrack then runs automatically.</p>
               <p id="sound-status" role="status">Sound is off. Enable it when you want to hear the workshop.</p>
               <div class="sound-mixer">
                 <label for="sound-master">Overall volume <input id="sound-master" data-sound-gain="master" type="range" min="0" max="100" value="72"></label>
@@ -95,6 +100,7 @@
                 <label for="sound-roles">Director &amp; Continuity <input id="sound-roles" data-sound-gain="roles" type="range" min="0" max="100" value="85"></label>
               </div>
               <label class="check-label"><input id="working-personality" type="checkbox" checked> Working glances &amp; personality</label>
+              <label class="check-label"><input id="auto-rotate" type="checkbox" checked> Rotate robots between assignments</label>
               <label class="check-label"><input id="office-life" type="checkbox" checked> Quiet office life &amp; occasional celebrations</label>
               <label class="check-label"><input id="long-work" type="checkbox"> Extended work demonstration (one minute)</label>
               <p>These controls create labeled demonstration events only. Saved observations remain still and silent.</p>

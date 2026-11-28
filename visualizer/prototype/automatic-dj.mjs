@@ -1,5 +1,7 @@
 import { createWorkloadEnergy, validateDjConfig, chooseTrack, planHandoff, DJ_AUDIO } from './automatic-dj-core.mjs';
 
+import {readLocalDjManifest, readLocalDjBytes} from './c18-dj-library.mjs';
+
 const configUrl = new URL('./automatic-dj.config.json', import.meta.url);
 const volumeKey = 'operator-workshop.music-volume.v1';
 const lockName = 'operator-workshop.automatic-dj.v1';
@@ -276,7 +278,8 @@ function scheduleRepeat(context, bus, deck, incoming) {
 export function createAutomaticDj({
   onStatus = () => {}, contextFactory = defaultContext, fetchFile = globalThis.fetch?.bind(globalThis),
   locks = globalThis.navigator?.locks, browserDocument = globalThis.document, now = () => performance.now(),
-  random = Math.random, storage, tickInterval = 250, inspectDuration = inspectBrowserDuration
+  random = Math.random, storage, tickInterval = 250, inspectDuration = inspectBrowserDuration,
+  readLocalManifest = readLocalDjManifest, readLocalBytes = readLocalDjBytes
 } = {}) {
   if (storage === undefined) {
     try { storage = globalThis.localStorage; } catch {}
@@ -288,6 +291,7 @@ export function createAutomaticDj({
   let volume = readVolume(storage);
   let pressure = energy.update(now());
   let config;
+  let localLibrary = false;
   let configError = false;
   let configRequest;
   let context;
@@ -422,8 +426,17 @@ export function createAutomaticDj({
   function prepareConfig() {
     if (configRequest || disposed) return;
     const deadline = withDeadline(lifetime.signal, 8000);
-    configRequest = readResponse(fetchFile, configUrl, 48 * 1024, deadline.signal)
-      .then(bytes => validateDjConfig(JSON.parse(new TextDecoder().decode(bytes))))
+    configRequest = Promise.resolve().then(async () => {
+      const local = await readLocalManifest(deadline.signal);
+      deadline.signal.throwIfAborted();
+      if (local !== null) {
+        const parsed = validateDjConfig(local);
+        localLibrary = true;
+        return parsed;
+      }
+      const bytes = await readResponse(fetchFile, configUrl, 48 * 1024, deadline.signal);
+      return validateDjConfig(JSON.parse(new TextDecoder().decode(bytes)));
+    })
       .then(parsed => {
         if (disposed) return;
         config = parsed;
@@ -511,7 +524,8 @@ export function createAutomaticDj({
     const deadline = withDeadline(controller.signal, 10000);
     const owner = context;
     try {
-      const bytes = await readResponse(fetchFile, new URL(selection.track.src, configUrl), DJ_AUDIO.maxBytes, deadline.signal);
+      const bytes = localLibrary ? await readLocalBytes(selection.track, deadline.signal)
+        : await readResponse(fetchFile, new URL(selection.track.src, configUrl), DJ_AUDIO.maxBytes, deadline.signal);
       if (controller.signal.aborted || owner !== context || !releaseLock) return;
       const duration = await inspectDuration(bytes, selection.track, deadline.signal);
       if (controller.signal.aborted || owner !== context || !releaseLock) return;

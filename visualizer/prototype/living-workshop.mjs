@@ -12,7 +12,7 @@ const randomFrom=seed=>()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return(
 export function createLifePolicy({seed=14741}={}){
  const random=randomFrom(seed||1),seen=new Set();
  let now=0,foreground=null,background=null,reaction=null,pending=null,lastMedium=-Infinity,lastMajor=-Infinity;
- let nextOffice=45000,birthdayUsed=false,deskPops=0,serial=0,lastContext=null,disposed=false;
+ let nextOffice=45000,birthdayUsed=false,deskPops=0,serial=0,passers=0,lastContext=null,disposed=false;
  const finish=()=>{foreground=null;background=null;reaction=null;pending=null;nextOffice=now+45000;};
  function request(kind,id,{major=false,preview=false}={}){
   if(disposed||typeof id!=='string'||!id||seen.has(id))return false;
@@ -52,6 +52,10 @@ export function createLifePolicy({seed=14741}={}){
    background={kind,id:'ambient-'+(++serial),start:now,popCounted:false};
    if(kind==='birthday')birthdayUsed=true;
    nextOffice=now+DURATIONS[kind]+60000+random()*60000;
+  }
+  if(background?.kind==='passer'&&background.walking===undefined){
+   // Alternate locomotion without consuming random numbers used for scheduling.
+   background.walking=Boolean(passers++%2);
   }
   // One semantic occurrence, counted at the actual rendered gag trigger.
   let pop=false;
@@ -107,9 +111,10 @@ function copier(parent){
  node(g,'path',{d:'M-13 -47 L32 -54 V-49 L-13 -42Z',fill:'#f1ead5'});
  node(g,'circle',{cx:29,cy:-74,r:3,fill:'#a6caa4'});return g;
 }
-function sceneBackground(parent,kind){
+function sceneBackground(parent,task){
+ const {kind}=task;
  const actors=[];let machine=null,banner=null,cake=null,table=null;
- if(kind==='passer')actors.push(extra(parent,{walking:false}));
+ if(kind==='passer')actors.push(extra(parent,{walking:task.walking,tone:task.walking?'#a5afbe':'#9ba9a4'}));
  if(kind==='coffee'){machine=copier(parent);move(machine,509,548,.85);actors.push(extra(parent,{walking:true}),extra(parent,{tone:'#bba786'}));}
  if(kind==='birthday'){
   for(let i=0;i<4;i++)actors.push(extra(parent,{walking:i%2===0,tone:['#a7b7ac','#baa98b','#8fa9aa','#b0a4b3'][i]}));
@@ -142,11 +147,19 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},seed=14741}={}){
  function clearFront(){prop?.remove();front.replaceChildren();foregroundId=null;prop=null;hatOnHead=null;hatLow=false;gesturePlan=null;if(!disposed&&front.parentNode!==scene.propsLayer)scene.propsLayer.append(front);}
  function updateRear(task){
   if(!task){if(backgroundId)clearRear();return;}
-  if(backgroundId!==task.id){clearRear();backgroundId=task.id;background=sceneBackground(rear,task.kind);}
+  if(backgroundId!==task.id){clearRear();backgroundId=task.id;background=sceneBackground(rear,task);}
   const {actors,banner,cake,table}=background,t=task.progress;
   if(task.kind==='passer'){
    const progress=t<.42?t/.42*.44:t<.57?.44:.44+(t-.57)/.43*.56;
-   move(actors[0].g,320+880*progress,550,.69);return;
+   const actor=actors[0],moving=t<.42||t>.57;
+   const bob=actor.walking&&moving?Math.abs(Math.sin(t*DURATIONS.passer/150))*2:0;
+   move(actor.g,180+1176*progress,550-bob,.69);
+   actor.g.setAttribute('opacity',Math.min(1,t/.055,(1-t)/.055));
+   if(actor.walking)gait(actor,t*DURATIONS.passer,moving);
+   // A brief curious tilt during the pause, still behind the working cast.
+   const glance=smoothstep(clamp((t-.38)/.06))*(1-smoothstep(clamp((t-.53)/.07)));
+   actor.head.setAttribute('transform',`rotate(${-7*glance} 0 -98)`);
+   return;
   }
   if(task.kind==='coffee'){
    const enter=smoothstep(clamp(t/.16)),leave=smoothstep(clamp((t-.83)/.17));
@@ -205,7 +218,14 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},seed=14741}={}){
    node(g,'path',{d:'M-6 14 L-10 -4 L-8 -30 H3 V-1 L11 3 L12 12 L4 12 L4 26 H-4Z',fill:'#53675e',stroke:'#c5bc9c','stroke-width':2});
    node(g,'path',{'data-pop-puff':true,d:'M-3 -37 Q-18 -44 -5 -51 Q5 -63 15 -49 Q27 -46 15 -36Z',fill:'#d9d6bb',opacity:0});
   }else if(kind==='fireworks'){
-   for(let i=0;i<12;i++){const angle=i*Math.PI/6;node(g,'path',{'data-firework':i,d:`M0 0 Q${Math.cos(angle)*30} ${Math.sin(angle)*24} ${Math.cos(angle)*78} ${Math.sin(angle)*62+17}`,fill:'none',stroke:['#d9b975','#93bdab','#d4d5b4'][i%3],'stroke-width':2,'stroke-linecap':'round'});}
+   for(let burst=0;burst<3;burst++){
+    const shell=node(g,'g',{'data-firework-burst':burst,opacity:0});
+    for(let i=0;i<12;i++){
+     const angle=(i+burst/3)*Math.PI/6,dx=Math.cos(angle),dy=Math.sin(angle);
+     node(shell,'path',{d:`M${dx*12} ${dy*10} Q${dx*38} ${dy*30-4} ${dx*68} ${dy*55+10}`,
+      fill:'none',stroke:['#f1ca80','#98c8b0','#ebccce'][(i+burst)%3],'stroke-width':2.3,'stroke-linecap':'round'});
+    }
+   }
   }
   return g;
  }
@@ -219,10 +239,11 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},seed=14741}={}){
     const crown=context.crown||{x:768,y:280};
     const low=solveContact('right',{x:915,y:610,angle:10},{...base,shiftX:65,lean:0,recline:0});
     const high=solveContact('right',{x:crown.x+34,y:crown.y,angle:35},{...base,shiftX:0,lean:0,recline:0});
-    const canWear=context.character==='atlas'&&high.error<4;
+    const canWear=Number.isFinite(context.crown?.x)&&Number.isFinite(context.crown?.y)&&high.error<4;
     gesturePlan={low,high:canWear?high:solveContact('right',{x:920,y:500,angle:-30},{...base,shiftX:65,lean:0,recline:0}),canWear,crown};
    }else {
-    const targets={thumbs:{x:965,y:475,angle:-50},blower:{x:866,y:414,angle:0},popper:{x:917,y:442,angle:-55},'desk-pop':{x:946,y:372,angle:-80}};
+    const salute=context.character==='aureus'?{x:942,y:543,angle:-42}:{x:965,y:475,angle:-50};
+    const targets={thumbs:salute,blower:{x:866,y:414,angle:0},popper:{x:917,y:442,angle:-55},'desk-pop':{x:946,y:372,angle:-80}};
     gesturePlan={solved:solveContact('right',targets[kind]||targets.thumbs,{...base,shiftX:kind==='thumbs'?24:base.shiftX||0,recline:0,lean:0})};
    }
   }
@@ -237,18 +258,24 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},seed=14741}={}){
    hatOnHead=canWear&&t>=.39&&t<=.65?{x:crown.x,y:crown.y,angle:0}:null;
   }else if(kind==='fireworks')visible=true;
   const pose={};
-  if(solved.error<4&&kind!=='fireworks'&&(kind!=='thumbs'||context.character==='pixel')){
+  if(solved.error<4&&kind!=='fireworks'){
    for(const key of ['rightShoulder','rightElbow','rightWrist','shiftX','lean','recline'])pose[key]=(base[key]||0)+((solved.pose[key]||0)-(base[key]||0))*weight;
    if(kind==='hat')hatLow=pixelContact({...base,...pose},'right').y>535;
    pose.rightGrip=kind==='thumbs'?'thumbs-up':'capsule';pose.rightGripAmount=weight;
    pose.rightArmDepth=kind==='hat'&&hatLow?'behind':'front';
   }
-  if(kind==='thumbs'&&context.character!=='pixel')pose.tilt=(base.tilt||0)+Math.sin(t*Math.PI)*(context.character==='aureus'?2:5);
+  if(kind==='thumbs'&&context.character!=='pixel')pose.tilt=(base.tilt||0)+Math.sin(t*Math.PI)*(context.character==='aureus'?1.5:3);
   if(context.character!=='aureus'){pose.expression=kind==='desk-pop'?'surprised':'delighted';pose.view='front';pose.viewWeights={front:1};}
   if(kind!=='thumbs'){
    show(prop,visible);
    if(kind==='fireworks'){
-    move(prop,1075,240,.40+Math.sin(t*Math.PI)*.75);prop.setAttribute('opacity',Math.sin(Math.PI*t)*.62);
+    const origins=[[1050,233],[1146,192],[1009,168]];
+    for(const shell of prop.children){
+     const i=Number(shell.getAttribute('data-firework-burst')),u=clamp((t-.15-i*.19)/.44);
+     const [x,y]=origins[i];
+     move(shell,x,y+20*u*u,.12+.86*(1-(1-u)**2));
+     shell.setAttribute('opacity',Math.sin(u*Math.PI)*.85);
+    }
    }else {
     // Attached after final rig composition in updateContacts(), never screen-guessed.
     prop.setAttribute('data-hand-owned',hatOnHead?'head':'right');
@@ -258,16 +285,31 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},seed=14741}={}){
     if(kind==='desk-pop'){const puff=prop.querySelector('[data-pop-puff]'),u=clamp((t-.4625)/.27);puff.setAttribute('opacity',t>.4625?(1-u)*.65:0);puff.setAttribute('transform',`translate(0 ${-u*23}) scale(${1+u*.45})`);}
    }
   }
-  const cueAt=kind==='desk-pop'?.4625:kind==='hat'?.38:.4;
-  if(t>=cueAt&&lastCue!==task.id){lastCue=task.id;onCue(['desk-pop','popper','blower'].includes(kind)?kind:'affirmation',{x:900,decorative:true});}
+  const cueAt={thumbs:.2,hat:gesturePlan.canWear ? .39 : .14,fireworks:.15,popper:.4,blower:.24,'desk-pop':.4625}[kind];
+  if(t>=cueAt&&lastCue!==task.id){
+   lastCue=task.id;
+   const x=kind==='fireworks'?1050:kind==='hat'&&hatOnHead?hatOnHead.x:pixelContact({...base,...pose},'right').x;
+   onCue(kind==='thumbs'?'affirmation':kind,{id:'life-'+task.id,x,decorative:true});
+  }
   return pose;
  }
  function sample(time,context={}){
-  if(disposed)return {pose:{},deskPops:latest.deskPops,pace:1};
+  if(disposed)return {foreground:null,background:null,reaction:null,pose:{},deskPops:latest.deskPops,pace:1};
   latest=policy.step(time,context);updateRear(latest.background);
   if(!latest.foreground){if(foregroundId)clearFront();}
   const pose=gesture(latest.foreground,context);
-  if(latest.reaction){pose.expression=latest.reaction.kind==='arrival'?'surprised':'concerned';pose.view='front';pose.viewWeights={front:1};pose.gazeX=latest.reaction.kind==='arrival'?-.5:.35;}
+  if(latest.reaction){
+   const {kind,start,end}=latest.reaction,progress=clamp((time-start)/(end-start));
+   const weight=smoothstep(clamp(progress/.12))*(1-smoothstep(clamp((progress-.65)/.35)));
+   const base=context.pose||{},target=kind==='arrival'?-.58:.35;
+   pose.gazeX=(base.gazeX||0)+(target-(base.gazeX||0))*weight;
+   if(weight>.12){
+    pose.expression=kind==='arrival'?'surprised':'concerned';
+    const source=base.view||'front';
+    pose.view=weight>.5?'front':source;
+    pose.viewWeights=source==='front'?{front:1}:{[source]:1-weight,front:weight};
+   }
+  }
   return {...latest,pose};
  }
  return {sample,observe:policy.request,

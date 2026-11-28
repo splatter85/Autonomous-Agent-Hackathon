@@ -111,8 +111,10 @@ export function createWorkloadEnergy(policy = DJ_POLICY) {
 
 function readTiming(value) {
   if (!value || !finiteBetween(value.confidence, .9, 1) ||
-      !finiteBetween(value.bpm, 55, 180) || !finiteBetween(value.downbeat, 0, 30) ||
-      ![4, 8, 16, 32].includes(value.phraseBeats) || value.analysis !== 'measured-constant-grid-v1') return null;
+      !finiteBetween(value.bpm, 55, 180) || !finiteBetween(value.downbeat, 0, 30)) return null;
+  const phrase = value.analysis === 'measured-constant-grid-v1' && [4,8,16,32].includes(value.phraseBeats);
+  const pulse = value.analysis === 'measured-pulse-grid-v1' && value.phraseBeats === 1 && !value.echoExit;
+  if (!phrase && !pulse) return null;
   return { bpm: value.bpm, downbeat: value.downbeat, phraseBeats: value.phraseBeats,
     echoExit: value.echoExit === true };
 }

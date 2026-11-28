@@ -1,0 +1,31 @@
+{
+  "camera": {
+    "width": 1536,
+    "height": 865,
+    "reference": "../recovered-20261127/bright-room-intake-role-panels.jpeg",
+    "sha256": "b907612aa28c3250a91790ffc324681e897fb3bce7ea6a79fe16d2dd60af7495"
+  },
+  "generation": "OpenAI built-in ImageGen. Two new, independently prompted panorama artworks, generated for this workshop. Wall masters are full-frame 1536 × 548 WebP resamples of the original generated PNGs. build-plates.py registers the recovered hardware and derives desk/tube finish overlays.",
+  "walls": [
+    {
+      "name": "observatory",
+      "source": "observatory-wall.webp",
+      "generatedPngSHA256": "4e4d25683706e1da57fe92e43966548928197344676adc7d2a3b6e268f77b927",
+      "wallSHA256": "3a2353df828430eb74601cae34369d080758f621d6ca0014fb105aded0000a67",
+      "prompt": "Use case: stylized-concept. Production matte painting for the back wall of a high-quality realistic miniature robot operator workshop. Ultra-wide 2.8:1 panorama, front elevation of an eccentric vintage mountaintop astronomy observatory at blue hour. Eye-level, camera level, centered symmetrical structure, restrained perspective. Broad elegant steel-blue arched observation window with thin powder-blue mullions at center, dusky ridges of layered mountains, one crescent moon in cobalt sky. Brass astronomical measuring instrument on a narrow wall-mounted display shelf at the far left and a few bound star atlases at the far right, ribbed dark walnut wall panels with hand-finished bronze joinery, two small warm practical lamps reaching down. Balanced softly luminous center, tactile architectural craftsmanship, subtle grain, cinematic naturalism. Composition stretches horizontally across the image as a theatre backdrop, fills to all four edges. Empty midground for later robot compositing. Frame only the rear wall from upper valance down to a low wainscot, straight-on. No furniture in the foreground, no front desk, no table, no chair, no hanging pneumatic tubes, no robots, people, signs, labels or text. No border or black letterbox. Original artwork."
+    },
+    {
+      "name": "conservatory",
+      "source": "conservatory-wall.webp",
+      "generatedPngSHA256": "af99732d12784489ff15204f554bf6e43f500f2090ecad99523e069e3fb9abe6",
+      "wallSHA256": "0ca8431e76d6818c1c10691f058fba21d96fd921c41964d9c9428469c18d902f",
+      "prompt": "Use case: stylized-concept. Ultra-wide 2.8:1 original cinematic realistic miniature environment matte, straight-on front elevation of a botanist's Victorian conservatory atelier in spring. Long low panoramic back wall, full bleed. Elegant glasshouse arches and fine oxidized sage-green painted iron glazing bars, pale sunlit sky, apricot climbing roses and feathery fern fronds clustered against the FAR SIDE WALLS, open soft-lit central view into misty garden foliage. Pale limewashed plaster and celadon tile knee wall with a horizontal walnut sill across bottom quarter. Honey morning light casts angled window shadows on the plaster, authentic cast iron rivets, warm stone and terracotta. Chic weathered artist's workshop, carefully designed lush lived-in realism with exquisite craft detail and deliberately calm value structure around center where a robot will later be composited. Orthogonal level camera, gentle single-point perspective. Show rear wall only from transom to base, head-on at seated eye height. No foreground furniture, no table/desk, no chairs, no pipes, no people, no robots, no text, letters or labels, no border or black bars."
+    }
+  ],
+  "materials": {
+    "slate": "Contrast-compressed original desk lighting, deterministic fine grain, cool slate reflectance.",
+    "maple": "Registered original wood grain remapped to a pale maple reflectance curve.",
+    "nickel": "Original equipment metal and bolt registration, neutral satin nickel highlights and cool glass wash.",
+    "copper": "Original equipment metal and bolt registration, burnished copper highlights and warm glass wash."
+  }
+}

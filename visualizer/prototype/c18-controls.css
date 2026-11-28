@@ -1,0 +1,41 @@
+
+/* C18 appearance controls. Existing artwork and identifiers are retained. */
+.appearance-bar { min-height: 58px; gap: 12px 20px; }
+.character-picker { min-width: 142px; padding-right: 88px; }
+#character-toggle { width: 56px; height: 56px; min-height: 56px; padding: 3px; border-radius: 50%; position: relative; justify-content: center; box-shadow: 0 2px 7px #354a3a16; }
+#character-toggle img { width: 48px; height: 48px; object-fit: cover; }
+#character-name { position: absolute; left: 65px; top: 17px; white-space: nowrap; font-size: 14px; }
+#character-toggle .picker-chevron { position: absolute; right: -76px; top: 27px; width: 7px; height: 7px; }
+#character-toggle[aria-expanded="true"] { box-shadow: 0 0 0 4px #dce7d9; }
+.character-options { border-radius: 38px; padding: 9px 13px; gap: 12px; z-index: 5; top: calc(100% + 10px); box-shadow: 0 8px 25px #24332222; }
+.character-options button { min-width: 62px; height: 78px; padding: 3px; border: 0; border-radius: 30px; background: transparent; font-size: 11px; gap: 3px; }
+.character-options button[aria-pressed="true"] { display: none; }
+.character-options img { width: 52px; height: 52px; border: 2px solid #ced8ca; object-fit: cover; }
+.character-options button:hover img, .character-options button:focus-visible img { border-color: var(--green); }
+.character-options button:hover { background: #edf2e8; }
+.character-status { position: absolute; top: 100%; left: 0; width: 260px; padding-top: 3px; font-size: 11px; color: var(--muted); pointer-events: none; }
+.character-status:empty { display: none; }
+.room-picker { gap: 5px; justify-content: flex-end; }
+.room-picker button { font-size: 11px; }
+.room-picker img { width: 38px; height: 27px; }
+.material-bar { display: flex; justify-content: flex-end; gap: 14px; margin: 2px 0 10px; }
+.material-bar label { display: flex; align-items: center; gap: 7px; font-size: 11px; color: var(--muted); }
+.material-bar select { min-height: 30px; padding: 3px 22px 3px 8px; font-size: 11px; background-color: #fffefa; }
+@media(max-width:850px) {
+ .appearance-bar { align-items: flex-start; }
+ .room-picker { max-width: calc(100% - 162px); }
+ .room-picker button { min-height: 34px; }
+ .room-picker img { width: 32px; height: 24px; }
+ .material-bar { margin-top: 12px; }
+}
+@media(max-width:540px) {
+ .appearance-bar { gap: 15px; }
+ .room-picker { max-width: 100%; justify-content: flex-start; }
+ .material-bar { justify-content: flex-start; gap: 8px; flex-wrap: wrap; }
+ .character-status { left: 160px; top: 14px; width: calc(100vw - 220px); padding: 0; }
+ .character-picker { width: 100%; }
+}
+@media(prefers-reduced-motion:no-preference) {
+ .character-options { animation: picker-reveal 140ms ease-out; transform-origin: 28px 0; }
+ @keyframes picker-reveal { from { opacity: 0; transform: translateY(-4px) scale(.96); } to { opacity: 1; transform: none; } }
+}

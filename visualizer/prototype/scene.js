@@ -152,7 +152,17 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   const rimClip=node(defs,'clipPath',{id:id('rims')});
   RIM_PATHS.forEach(d=>node(rimClip,'path',{d}));
   const roomImage={width:1536,height:865,preserveAspectRatio:'none',href:assetBase.replace(/\/?$/,'/')+ROOM_RASTER};
-  const imageDef=node(defs,'image',{id:id('plate'),...roomImage});
+  // The color adjustments are uniform lighting on each transparent rig layer.
+  // Screen-space props and photographic plates keep their own painted light.
+  node(defs,'style',{},`
+    svg[data-room="observatory"] :is([data-layer="robot-body"],[data-layer="foreground-arms"],[data-layer="chair"]) {filter:brightness(.91) saturate(.87)}
+    svg[data-room="conservatory"] :is([data-layer="robot-body"],[data-layer="foreground-arms"],[data-layer="chair"]) {filter:sepia(.075) saturate(1.03) brightness(1.025)}
+  `);
+  const plate=node(defs,'g',{id:id('plate')});
+  const imageDef=node(plate,'image',{'data-environment-plate':'room',...roomImage});
+  for(const [kind,y,height] of [['desk',521,344],['tube',0,641]]){
+    node(plate,'image',{'data-environment-plate':kind,x:0,y,width:1536,height,preserveAspectRatio:'none',display:'none'});
+  }
   imageDef.addEventListener('error',()=>svg.setAttribute('data-room-image','unavailable'));
   const layer=name=>node(tree,'g',{'data-layer':name});
   const background=layer('room');
@@ -303,6 +313,7 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   const methods={
     chairLayer, bodyLayer, armLayer, propsLayer, deskPropsLayer,officeLayer,intakePaperLayer,storageLayer,
     setPhysicalPresentation: finishing.update,
+    setCastContact: finishing.setCastContact,
     getProp: name=>props[name],
     placeProp(name,parent=deskPropsLayer){const prop=props[name];if(prop&&prop.parentNode!==parent)parent.append(prop);},
     setPaperShape,getPaperRollContact,setPaperBend,

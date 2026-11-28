@@ -23,6 +23,36 @@ export function installSceneFinishing({defs,deskPropsLayer,propsLayer,props,id})
   const shadows={};
   for(const [key,[rx,ry]] of Object.entries(shapes))
     shadows[key]=add(floor,'ellipse',{rx,ry,fill:shadow,display:'none'});
+  // Fixed-camera tabletop receives diffuse torso occlusion and two tighter
+  // moving contact pools. Paint behind the props and clip to the desk plane.
+  const cast=add(floor,'g',{'data-detail':'cast-contact-shadows','clip-path':'url(#'+id('desk')+')','pointer-events':'none'});
+  const bodyShadow=add(cast,'ellipse',{rx:126,ry:17,fill:shadow,display:'none',opacity:.28});
+  const hands={};
+  for(const side of ['left','right']){
+    hands[side]=add(cast,'ellipse',{'data-shadow-hand':side,fill:shadow,display:'none'});
+  }
+  function setCastContact(anchors={}){
+    const seat=anchors.seat;
+    if(Number.isFinite(seat?.x)){
+      bodyShadow.setAttribute('display','inline');
+      bodyShadow.setAttribute('cx',seat.x+6);bodyShadow.setAttribute('cy',535);
+    }
+    for(const side of ['left','right']){
+      const point=anchors[side+'Grip'],finger=anchors[side+'Fingertip'];
+      const valid=Number.isFinite(point?.x)&&Number.isFinite(point?.y)&&point.y>=465&&point.y<790;
+      const pool=hands[side];
+      pool.setAttribute('display',valid?'inline':'none');
+      if(!valid)continue;
+      const fingertipOK=Number.isFinite(finger?.x)&&Number.isFinite(finger?.y);
+      const x=fingertipOK ? .75*point.x+.25*finger.x : point.x;
+      const y=fingertipOK ? .75*point.y+.25*finger.y : point.y;
+      const height=Math.max(0,Math.min(1,(605-y)/136));
+      pool.setAttribute('cx',x+3+height*11);
+      pool.setAttribute('cy',Math.max(533,y+9+height*34));
+      pool.setAttribute('rx',24+height*26);pool.setAttribute('ry',6+height*7);
+      pool.setAttribute('opacity',(.32-.24*height).toFixed(3));
+    }
+  }
   const trails=add(propsLayer,'g',{'clip-path':'url(#'+id('tube-shells')+')','data-detail':'glass-reflections'});
   propsLayer.insertBefore(trails,props.incoming);
   const reflections={};
@@ -54,5 +84,5 @@ export function installSceneFinishing({defs,deskPropsLayer,propsLayer,props,id})
     shape.setAttribute('transform',`translate(${x} ${y}) rotate(${name==='pen'?pose.rotation||0:0}) scale(${scale*(1+height*.30)})`);
     shape.setAttribute('opacity',owner ? .24-height*.17 : .33);
   }
-  return {update};
+  return {update,setCastContact};
 }

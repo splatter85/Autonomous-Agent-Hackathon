@@ -1,0 +1,248 @@
+import {idlePose} from './personality.js';
+import {solveContact, propAtGrip} from './motion.js';
+
+const cast = ['pixel', 'nexus', 'atlas', 'aureus'];
+const rhythm = {
+  pixel:  {cycle:112, wake:85, chin:[59,-17], fidget:1},
+  nexus:  {cycle:130, wake:100, chin:[16,-4], fidget:.62},
+  atlas:  {cycle:108, wake:85, chin:[118,20], fidget:.82},
+  aureus: {cycle:146, wake:109, chin:null, fidget:.3}
+};
+const clamp = x => Math.max(0, Math.min(1, x));
+const ease = x => { const t=clamp(x); return t*t*(3-2*t); };
+const windowWeight = (t,start,hold,end) => ease((t-start)/hold)*ease((end-t)/hold);
+const joints = ['rightShoulder','rightElbow','rightWrist','lean','recline','shiftX'];
+const penPinch = {x:-26,y:0};
+const idlePenStart = 32;
+const taps = [2.85, 3.58, 4.55];
+const scenePoint = (x,y) => ({x,y});
+
+export function idleEvidence({observation,feedCurrent=false,demoState}={}) {
+  if (observation) {
+    const {quality,workload} = observation;
+    return feedCurrent === true && quality?.activity === 'current' &&
+      observation.phase === 'idle' && observation.activeItem === null &&
+      workload?.pendingQuality === 'current' && workload.pending === 0;
+  }
+  return demoState?.phase === 'idle' && demoState.activeItem === null &&
+    demoState.queued?.length === 0 && demoState.history?.some(event=>event.type==='idle') === true;
+}
+
+// This multiplier only changes presentation intervals during actual work.
+export function workPace({observation,feedCurrent=false,demoState}={}) {
+  let pending;
+  if (observation) {
+    const {quality,workload} = observation;
+    if (!feedCurrent || quality?.activity!=='current' || observation.phase!=='working' ||
+        !observation.activeItem || workload?.pendingQuality!=='current') return 1;
+    pending=workload.pending;
+  } else if (demoState?.phase==='working' && demoState.activeItem) {
+    pending=demoState.queued?.length;
+  }
+  if (!Number.isSafeInteger(pending) || pending<2) return 1;
+  return 1+.55*clamp((pending-1)/3);
+}
+
+export function createCastRotation({random=Math.random}={}) {
+  let remaining=[];
+  return {next(current) {
+    remaining=remaining.filter(id=>id!==current);
+    if (!remaining.length) {
+      remaining=cast.filter(id=>id!==current);
+      for(let i=remaining.length-1;i>0;i--) {
+        const j=Math.floor(clamp(random())*(i+1))%(i+1);
+        [remaining[i],remaining[j]]=[remaining[j],remaining[i]];
+      }
+    }
+    return remaining.pop();
+  }};
+}
+
+function mixPose(a,b,fraction) {
+  const pose={};
+  for (const key of joints) {
+    const from=a[key]??0;
+    pose[key]=from+((b[key]??0)-from)*fraction;
+  }
+  return pose;
+}
+
+function pinchAtNib(nib,rotation) {
+  const a=rotation*Math.PI/180;
+  return {x:nib.x+penPinch.x*Math.cos(a), y:nib.y+penPinch.x*Math.sin(a), angle:12};
+}
+
+function makePenPlan(base,restingPen) {
+  const neutral={...base,recline:0,lean:0,shiftX:0};
+  const parked=solveContact('right',pinchAtNib(restingPen,restingPen.rotation),neutral);
+  // Keep the same elbow branch throughout a tap. Registered endpoints and a
+  // short dwell let sound follow the first frame that really reaches the desk.
+  const tapAngle=117;
+  const surface=scenePoint(restingPen.x-12,restingPen.y-1);
+  const down=solveContact('right',pinchAtNib(surface,tapAngle),parked.pose);
+  const up=solveContact('right',pinchAtNib({...surface,y:surface.y-14},tapAngle),down.pose);
+  if (Math.max(parked.error,up.error,down.error)>2) return null;
+  return {parked:parked.pose,up:up.pose,down:down.pose,tapAngle,surface};
+}
+
+function penFrame(t,base,plan,restingPen) {
+  const {parked,up,down,tapAngle}=plan;
+  let pose, rotation=restingPen.rotation, tap=null;
+  const held=t>=1.32 && t<6.5;
+  if(t<1.32) pose=mixPose(base,parked,ease(t/1));
+  else if(t<2.2) {
+    const lift=ease((t-1.32)/.88);
+    pose=mixPose(parked,up,lift);
+    rotation+=(tapAngle-rotation)*lift;
+  } else if(t<5.6) {
+    pose=mixPose(up,up,0);
+    rotation=tapAngle;
+    for(const [index,at] of taps.entries()) {
+      if(t<at-.2 || t>at+.42) continue;
+      const depth=ease((t-at+.2)/.2)*ease((at+.42-t)/.31);
+      pose=mixPose(up,down,depth);
+      if(t>=at && t<=at+.11) tap=index;
+      break;
+    }
+  } else if(t<6.5) {
+    const lower=ease((t-5.6)/.88);
+    pose=mixPose(up,parked,lower);
+    rotation=tapAngle+(restingPen.rotation-tapAngle)*lower;
+  } else pose=mixPose(parked,base,ease((t-6.82)/.95));
+  pose.rightArmDepth='front';
+  pose.rightGrip='pen';
+  pose.rightGripAmount=ease((t-1)/.32)*ease((6.82-t)/.32);
+  return {pose,rotation,tap,held};
+}
+
+function wakeDrawing(scene,kind) {
+  const parent=kind==='bird'?scene.officeLayer:scene.deskPropsLayer;
+  if(!parent?.ownerDocument) return null;
+  function add(host,tag,attrs) {
+    const el=parent.ownerDocument.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(const [key,value] of Object.entries(attrs)) el.setAttribute(key,String(value));
+    host.appendChild(el); return el;
+  }
+  const group=add(parent,'g',{'data-idle-wake':kind,'aria-hidden':'true','pointer-events':'none'});
+  if(kind==='bird') {
+    const bird=add(group,'g',{fill:'#485b59'});
+    add(bird,'path',{d:'M-15 0 Q-4 -5 1 -2 Q6 -9 11 -3 L15 -2 L11 0 Q4 6 -3 4Z'});
+    const wing=add(bird,'path',{d:'M3 0 Q-7 -18 -13 -12 Q-8 -2 0 3Z',fill:'#72847c'});
+    return {group,draw(t) {
+      // A distant bird banks against the window and leaves on the same path.
+      const inbound=t<=0, travel=ease(inbound?(t+1.2)/1.2:t/1.35);
+      const x=inbound?1015+85*travel:1100-100*travel, y=inbound?187+33*travel:220-56*travel;
+      bird.setAttribute('transform','translate('+x+' '+y+') scale('+(inbound?1:-1)+' 1)');
+      wing.setAttribute('transform','rotate('+(17*Math.sin(t*24))+')');
+      group.setAttribute('opacity',String(.75*ease((t+1.2)/.22)*ease((1.35-t)/.25)));
+    }};
+  }
+  const clock=add(group,'g',{transform:'translate(894 594)'});
+  add(clock,'ellipse',{cx:0,cy:3,rx:11,ry:3,fill:'#403a31',opacity:.3});
+  add(clock,'circle',{cx:0,cy:-5,r:8,fill:'#d5c6a3',stroke:'#695e4c','stroke-width':2});
+  add(clock,'path',{d:'M0 -10 V-5 H4',fill:'none',stroke:'#554d41','stroke-width':1.4});
+  const ring=add(clock,'path',{d:'M-11 -12 Q-14 -9 -13 -5 M11 -12 Q14 -9 13 -5',fill:'none',stroke:'#a48142','stroke-width':1.4});
+  return {group,draw(t) {
+    group.setAttribute('opacity',String(ease((t+1.2)/.3)*ease((1.35-t)/.3)));
+    ring.setAttribute('opacity',String(t<0?0:Math.max(0,Math.cos(t*15))*ease((1-t)/.7)));
+  }};
+}
+
+/** One visual owner for the existing pen. Use after final rig composition for
+ * contact placement. cancel() synchronously returns a decorative grip to rest. */
+export function createIdlePerformance({scene,restingPen,putPen,onCue=()=>{}}) {
+  let start=null,identity=null,serial=0,pass=-1,blocked=new Set(),sent=new Set();
+  let penPlan,chinPlan,pen=null,ownsPen=false,wake=null,frame=null;
+  function returnPen() {
+    if(ownsPen) {
+      scene.placeProp('pen',scene.deskPropsLayer);
+      putPen({visible:true,...restingPen,scale:1});
+    }
+    pen=null; ownsPen=false;
+  }
+  function clearWake() {wake?.group.remove(); wake=null;}
+  function cancel() {
+    returnPen(); clearWake(); start=null; identity=null; frame=null;
+    pass=-1; blocked.clear(); sent.clear(); penPlan=chinPlan=undefined;
+  }
+  function emit(cue,tag,position,intensity) {
+    if(sent.has(tag)||!frame) return;
+    sent.add(tag);
+    onCue({id:'idle-'+serial+'-'+pass+'-'+tag,cue,robotId:frame.character,at:frame.time,
+      position,intensity,decorative:true});
+  }
+  function sample({time,character,scope,eligible,quiet,basePose={},neck}={}) {
+    if(eligible!==true || !rhythm[character] || !Number.isFinite(time)) {cancel();return null;}
+    const key=JSON.stringify([character,scope]);
+    if(identity!==key || time<start) {cancel();identity=key;start=time;serial++;}
+    const profile=rhythm[character],elapsed=(time-start)/1000;
+    const cycle=Math.floor(elapsed/profile.cycle),t=elapsed%profile.cycle;
+    if(cycle!==pass) {
+      pass=cycle; blocked.clear(); sent.clear(); chinPlan=penPlan=undefined;
+    }
+    frame={character,time};
+    const resting=t>=8 && t<=17, playing=t>=idlePenStart && t<idlePenStart+7.8;
+    const wakeTime=t-profile.wake, waking=wakeTime>=-1.2 && wakeTime<1.35;
+    if(quiet!==true) {
+      if(resting) blocked.add('chin');
+      if(playing) blocked.add('pen');
+      if(waking || (wakeTime>=-20 && wakeTime<0)) blocked.add('wake');
+      returnPen(); clearWake(); return null;
+    }
+    const original=idlePose({character,elapsedSeconds:elapsed,eligible:true,reducedMotion:false});
+    if(!original) {returnPen();clearWake();return null;}
+    const result={label:original.label,pose:{...original.pose}};
+    const pose=result.pose;
+    // A small shoulder roll eases toward the reclined backrest. Keep Atlas's
+    // fixed shell seated and let its forearms and optic carry the movement.
+    const settle=windowWeight(t,19,2.6,29)*profile.fidget;
+    const weight=windowWeight(t,4,1.1,7.5)*profile.fidget;
+    pose.leftShoulder=(basePose.leftShoulder??0)+settle*4.2;
+    pose.leftElbow=(basePose.leftElbow??0)-settle*6.6;
+    pose.leftWrist=(basePose.leftWrist??0)+weight*Math.sin((t-4)*3.3)*4;
+    if(character==='aureus') pose.gazeX=.13*Math.sin(t*.42)*windowWeight(t,4,1.5,18);
+    if(resting && profile.chin && !blocked.has('chin') && Number.isFinite(neck?.x) && Number.isFinite(neck?.y)) {
+      if(chinPlan===undefined) {
+        const target={x:neck.x+profile.chin[0],y:neck.y+profile.chin[1]};
+        const solved=solveContact('right',target,basePose,{preferElbowOut:true});
+        chinPlan=solved.error<=2.2?solved.pose:null;
+      }
+      if(chinPlan) {
+        const w=windowWeight(t,8,1.55,17);
+        Object.assign(pose,mixPose(basePose,chinPlan,w),{rightArmDepth:'front',rightGrip:'open'});
+        if(character!=='atlas') pose.tilt=3*w;
+        result.label=character==='atlas'?'Resting against one hand':'Chin in hand';
+      }
+    }
+    if(playing && !blocked.has('pen')) {
+      if(penPlan===undefined) penPlan=makePenPlan(basePose,restingPen);
+      if(penPlan) {
+        const state=penFrame(t-idlePenStart,basePose,penPlan,restingPen);
+        if(state.held) {ownsPen=true;pen=state;} else returnPen();
+        Object.assign(pose,state.pose,{gazeX:.29,gazeY:.42});
+        result.label=state.held?'Tapping the pen':t-idlePenStart>6.5?'Returning the pen':'Reaching for the pen';
+      }
+    } else returnPen();
+    const kind=['spontaneous','alarm','bird'][(pass+cast.indexOf(character))%3];
+    if(waking && kind!=='spontaneous' && !blocked.has('wake')) {
+      wake??=wakeDrawing(scene,kind);
+      wake?.draw(wakeTime);
+      if(wakeTime>=0) {
+        const position=kind==='bird'?scenePoint(1100,220):scenePoint(894,589);
+        emit('wake-'+kind,'wake',position,.45);
+        pose.gazeX=.48*windowWeight(wakeTime,-.1,.23,1.35);
+      }
+    } else clearWake();
+    if(wakeTime>=0 && wakeTime<.85 && kind==='spontaneous' && !blocked.has('wake'))
+      emit('wake-soft','wake',neck??scenePoint(768,425),.38);
+    return result;
+  }
+  function updateContact(grip,gripLayer) {
+    if(!ownsPen || !pen || !grip || !gripLayer) return;
+    const at=propAtGrip(grip,{point:penPinch,rotation:pen.rotation});
+    scene.placeProp('pen',gripLayer); putPen({visible:true,...at});
+    if(pen.tap!==null && Math.hypot(at.x-penPlan.surface.x,at.y-penPlan.surface.y)<=2)
+      emit('pen-tap','tap-'+pen.tap,scenePoint(at.x,at.y),.48);
+  }
+  return {sample,updateContact,cancel,get ownsPen(){return ownsPen;}};
+}

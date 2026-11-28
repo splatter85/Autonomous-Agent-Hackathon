@@ -174,13 +174,46 @@
   ],
   "notes": [
     "Point estimates come from the bright plate.",
-    "The printer\u2019s optical center and visible output tray have independent anchors.",
+    "The printer’s optical center and visible output tray have independent anchors.",
     "The review tray and local result rest have different physical centers.",
     "Maximum eight visible sheets; exact count remains source-owned.",
     "A paper pose uses the page center. A pen pose uses its nib tip. A capsule pose uses its center with its unrotated long axis horizontal.",
     "Route samples are presentation geometry, not timestamps or source events.",
     "Chair is rendered by the robot rig into the separate chair layer; room contains no chair.",
     "The dark study uses separately registered art in continuation-20261127/cast-and-room/study-registered.png; the workstation foreground remains shared.",
-    "During insertion the carrier center is (818,550), with the opening 30 px to viewer-left and the supporting right grip 14 px to viewer-right. The closed body rotates about its center while retaining that grip offset."
-  ]
+    "During insertion the carrier center is (818,550), with the opening 30 px to viewer-left and the supporting right grip 14 px to viewer-right. The closed body rotates about its center while retaining that grip offset.",
+    "C18 wall art fills the rear 1536 × 548 pixels. Native machine outlines, sign brackets, desk, shell highlights, and rim masks stay in registered coordinates. Cast contact shadows use current world-space seat and hand positions."
+  ],
+  "materials": {
+    "artDirectory": "../assets/c18-environments",
+    "registeredRooms": [
+      "bright",
+      "study",
+      "observatory",
+      "conservatory"
+    ],
+    "desks": [
+      "original",
+      "slate",
+      "maple"
+    ],
+    "tubes": [
+      "original",
+      "nickel",
+      "copper"
+    ],
+    "deskOverlayRect": [
+      0,
+      521,
+      1536,
+      344
+    ],
+    "tubeOverlayRect": [
+      0,
+      0,
+      1536,
+      641
+    ],
+    "composition": "All room, desk, tube shell and near-lip uses reference the same composed plate. Material choices use recovered pixels at the shared camera scale."
+  }
 }

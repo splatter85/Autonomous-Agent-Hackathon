@@ -47,7 +47,7 @@ export function installCastFingers({character,side,curl,defs,sprite,uid,spec}) {
     const stamp=mode+'/'+value;
     if(stamp===previous)return;
     previous=stamp;
-    const active=value>0&&['sheet','pen','capsule'].includes(mode);
+    const active=value>0&&['sheet','pen','capsule','thumbs-up'].includes(mode);
     open.setAttribute('display',active?'none':'inline');
     articulated.setAttribute('display',active?'inline':'none');
     if(!active)return;
@@ -55,6 +55,15 @@ export function installCastFingers({character,side,curl,defs,sprite,uid,spec}) {
       // The index stays long on a sheet; outer fingers tuck toward the palm.
       // Narrow pen grips stagger more deeply than a broad cylindrical carrier.
       const outside=(side==='left'?segments.length-i-1:i)/(segments.length-1);
+      // Oppose the innermost digit while the remaining digits fold into
+      // their registered knuckles. Atlas uses its three-finger gripper.
+      if(mode==='thumbs-up'){
+        const opposed=outside===0,sign=side==='right'?-1:1;
+        const turn=sign*(opposed?126:-(8+12*outside))*value;
+        const length=1-(opposed ? .13 : .54+.12*outside)*value;
+        pivot.setAttribute('transform',`translate(${x} ${y}) rotate(${turn}) scale(1 ${length}) translate(${-x} ${-y})`);
+        continue;
+      }
       const bend=(mode==='sheet'?.08:mode==='pen'?.25:.16)*value;
       const articulation=character==='aureus'&&mode==='pen'?1.6:1;
       const turn=(side==='left'?-1:1)*bend*(2+outside*16)*articulation;

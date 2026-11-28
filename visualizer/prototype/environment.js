@@ -1,26 +1,54 @@
-const ROOM_FILES = Object.freeze({
-  bright: 'recovered-20261127/bright-room-intake-role-panels.jpeg',
-  study: 'continuation-20261127/cast-and-room/study-registered.png'
+const ROOMS = Object.freeze({
+  bright: ['Bright studio', 'recovered-20261127/bright-room-intake-role-panels.jpeg'],
+  study: ['Teal study', 'continuation-20261127/cast-and-room/study-registered.png'],
+  observatory: ['Orbit observatory', 'c18-environments/observatory.webp'],
+  conservatory: ['Glasshouse atelier', 'c18-environments/conservatory.webp']
 });
+const DESKS = Object.freeze({
+  original: ['Original walnut'], slate: ['Architect’s slate', 'c18-environments/slate.webp'],
+  maple: ['Pale maple', 'c18-environments/maple.webp']
+});
+const TUBES = Object.freeze({
+  original: ['Original brass'], nickel: ['Satin nickel', 'c18-environments/nickel.webp'],
+  copper: ['Burnished copper', 'c18-environments/copper.webp']
+});
+const choices = catalog => Object.freeze(Object.entries(catalog).map(([id, [label]]) => Object.freeze({id, label})));
+export const ROOM_CHOICES = choices(ROOMS);
+export const DESK_CHOICES = choices(DESKS);
+export const TUBE_CHOICES = choices(TUBES);
 
-/** Switch the single source sampled by the room, desk, glass and near lips. */
-export function installEnvironment(svg, { assetBase = '../assets/' } = {}) {
-  const room = svg.querySelector('[data-layer="room"] use');
-  const id = room?.getAttribute('href');
-  const plate = id?.startsWith('#') && svg.querySelector(id);
-  if (!plate) throw new Error('Install the environment after the workstation scene.');
+/** Every sampled crop uses the same registered room and its two material layers. */
+export function installEnvironment(svg, {assetBase = '../assets/'} = {}) {
+  const room = svg.querySelector('[data-environment-plate="room"]');
+  const desk = svg.querySelector('[data-environment-plate="desk"]');
+  const tube = svg.querySelector('[data-environment-plate="tube"]');
+  if (!room || !desk || !tube) throw new Error('Install the environment after the workstation scene.');
   const base = new URL(assetBase.replace(/\/?$/, '/'), svg.ownerDocument.baseURI);
-  function imageURL(name) {
-    if (!Object.hasOwn(ROOM_FILES, name)) throw new RangeError('Unknown room: ' + name);
-    return new URL(ROOM_FILES[name], base).href;
+  function urlFor(catalog, id) {
+    if (!Object.hasOwn(catalog, id)) throw new RangeError('Unknown environment choice: '+id);
+    return catalog[id][1] ? new URL(catalog[id][1], base).href : null;
   }
-  function setRoom(name) {
-    plate.setAttribute('href', imageURL(name));
-    svg.setAttribute('data-room', name);
+  const imageURL = id => urlFor(ROOMS, id);
+  const deskURL = id => urlFor(DESKS, id);
+  const tubeURL = id => urlFor(TUBES, id);
+  function setRoom(id) {
+    const href = imageURL(id);
+    if (new URL(room.getAttribute('href'), svg.ownerDocument.baseURI).href !== href) room.setAttribute('href', href);
+    svg.setAttribute('data-room', id);
     svg.removeAttribute('data-room-image');
   }
-  if (new URL(plate.getAttribute('href'),svg.ownerDocument.baseURI).href===imageURL('bright')) {
-    svg.setAttribute('data-room','bright');
-  } else setRoom('bright');
-  return { imageURL, setRoom, destroy() { setRoom('bright'); } };
+  function material(node, type, id, url) {
+    if (url) node.setAttribute('href', url);
+    else node.removeAttribute('href');
+    node.setAttribute('display', url ? 'inline' : 'none');
+    svg.setAttribute('data-'+type, id);
+  }
+  const setDesk = id => material(desk,'desk',id,deskURL(id));
+  const setTube = id => material(tube,'tube',id,tubeURL(id));
+  setRoom(svg.getAttribute('data-room') || 'bright');
+  setDesk(svg.getAttribute('data-desk') || 'original');
+  setTube(svg.getAttribute('data-tube') || 'original');
+  return {imageURL, deskURL, tubeURL, setRoom, setDesk, setTube, destroy() {
+    setRoom('bright'); setDesk('original'); setTube('original');
+  }};
 }

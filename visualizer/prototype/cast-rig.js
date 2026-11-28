@@ -267,7 +267,10 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
       const amount=mode==='open'?0:Math.min(1,Math.max(0,pose[side+'GripAmount']??1));
       const [gx,gy]=srcGrip;
       const bend=(character==='aureus'?{sheet:.16,pen:.25,capsule:.22}:{sheet:.28,pen:.48,capsule:.38})[mode]??0;
-      const curlFrame=new DOMMatrix().translate(gx,gy).rotate(amount*(side==='left'?-5:5))
+      // The opposed-digit salute is articulated at each knuckle; avoid
+      // rotating its whole hand a second time around the contact origin.
+      const knuckleTurn=mode==='thumbs-up'?0:amount*(side==='left'?-5:5);
+      const curlFrame=new DOMMatrix().translate(gx,gy).rotate(knuckleTurn)
         .scale(1-.08*amount,1-bend*amount).translate(-gx,-gy);
       transform(arm.curl,curlFrame);
       arm.setDigits(mode,amount);
