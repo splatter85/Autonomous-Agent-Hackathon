@@ -2541,7 +2541,7 @@
           "what": "Built and qualified a default-disabled maintained observation consumer using an authored fixture. Rechecked the Builder handoff read-only.",
           "why": "The maintained reader can be verified now while actual queue, result and destination evidence require the authorized Builder."
         },
-        "last_work_request": "691d202a3d3c6c14ebf157f24d44c43aaae2af95c1dc1ac90b8444b7180fbeee",
+        "last_work_request": "e9e1c4d1d1a1652bf3df340080586c11b2b8bb37d4bd52f3c8ccecec80a8b866",
         "progress": {
           "basis": "Consumer contract and fixture verification are complete. The first live trace and producer qualification remain blocked, with unknown remaining effort.",
           "percent": null,
@@ -2549,10 +2549,10 @@
         }
       },
       "id": "agent-visualizer-av11",
-      "next_action": "After the Builder's normal receiving test, obtain the exact authorized publisher endpoint and sanitized consistent saved cut and verify one Worker admission, state, work result and independent destination. Qualify each observed facet and maintained reconnect against the Builder evidence.",
+      "next_action": "After the normal receiving test, qualify one Worker admission and independently verified destination on the actual publisher. Then trace one official and one private trap occurrence from confirmed injection to verified handling. Show a pending occurrence until handling evidence arrives. Verify replay and reconnect preserve both facts without duplicate rows. Publish only sanitized metadata and keep raw fixtures and evaluator answers with the evaluator.",
       "parent_id": "agent-visualizer",
       "status": "blocked",
-      "summary": "Coordinate with the actual contest Builder. Receive an authorized sanitized publisher and stable source/run/worker/queue IDs with sequence/snapshot guarantees, then trace real input, work, review, completion and independent role events to screen. Never infer outcomes from session existence or demonstrations.",
+      "summary": "Qualify the contest Builder's authorized read-only publisher with stable source, run, worker and queue IDs and sequence and snapshot guarantees. Trace real work and role activity to screen. Add a Trap Packs list beside the work list for official and private cases observed in that run. Carry the same opaque occurrence ID from confirmed injection to evidenced handling. Display pack, case ID, lane, timestamps and handling state, and link the related sanitized work item when known. Keep evaluator outcomes distinct from agent handling.",
       "title": "Actual ETHOS agent connection and qualification",
       "type": "stage"
     },
