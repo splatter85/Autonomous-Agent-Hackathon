@@ -1,0 +1,174 @@
+{
+  "browser": "Chrome/158.0.8127.37",
+  "rows": [
+    {
+      "name": "short work, simulation pause, appearance change, stop, reset and repeated sound toggles",
+      "startUTC": "2026-11-28T00:55:00.173Z",
+      "evidence": {
+        "holdBefore": {
+          "visible": true,
+          "x": 363.92573728228325,
+          "y": 577.0971647661315,
+          "rotation": 0,
+          "scale": 1
+        },
+        "holdAfter": {
+          "visible": true,
+          "x": 363.92573728228325,
+          "y": 577.0971647661315,
+          "rotation": 0,
+          "scale": 1
+        },
+        "heldAfterStop": [
+          "paper"
+        ],
+        "finalSound": {
+          "epoch": 4,
+          "enabled": true,
+          "paused": false,
+          "hidden": false,
+          "context": "running",
+          "failure": "",
+          "gains": {
+            "master": 0.72,
+            "machinery": 0.82,
+            "foley": 0.8,
+            "robot": 0.58,
+            "roles": 0.85
+          },
+          "active": 0,
+          "cached": 7
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "long working cycle, overlapping intake and independent role bursts",
+      "startUTC": "2026-11-28T00:55:06.580Z",
+      "evidence": {
+        "workOwner": "sample-1",
+        "heldAtQueuedReceipt": {
+          "pen": {
+            "side": "right",
+            "point": {
+              "x": -26,
+              "y": 0
+            },
+            "rotation": 117,
+            "scale": 1,
+            "followAngle": false
+          }
+        },
+        "queued": "overlap-1-1",
+        "behaviors": [
+          "intake",
+          "look-up",
+          "pen-adjust",
+          "consultation",
+          "thinking"
+        ],
+        "cues": [
+          {
+            "epoch": 2,
+            "id": "run-1-event-3",
+            "name": "director",
+            "category": "roles",
+            "visualMs": 14982.40000000596,
+            "variant": 1,
+            "pan": -0.4049479166666667,
+            "endPan": -0.4049479166666667,
+            "scheduledMs": 14984.09999999404,
+            "audioTime": 14.872,
+            "disposition": "played"
+          },
+          {
+            "epoch": 2,
+            "id": "run-1-event-4",
+            "name": "continuity",
+            "category": "roles",
+            "visualMs": 14984.299999982119,
+            "variant": 0,
+            "pan": 0.4036458333333333,
+            "endPan": 0.4036458333333333,
+            "scheduledMs": 14985.90000000596,
+            "audioTime": 14.88,
+            "disposition": "played"
+          }
+        ],
+        "counts": [
+          2,
+          1
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "real browser hidden and visible transition, without replay",
+      "startUTC": "2026-11-28T00:56:23.513Z",
+      "pass": false,
+      "finding": "Object reference chain is too long"
+    },
+    {
+      "name": "saved current, duplicate, gapped, reconnect and unknown cuts remain silent",
+      "startUTC": "2026-11-28T00:56:24.429Z",
+      "evidence": {
+        "cuts": [
+          {
+            "count": 2,
+            "quality": "current",
+            "source": "Saved observations · Not live"
+          },
+          {
+            "count": 2,
+            "quality": "stale",
+            "source": "Saved observations · Not live"
+          },
+          {
+            "count": 1,
+            "quality": "current",
+            "source": "Saved observations · Not live"
+          },
+          {
+            "count": null,
+            "quality": "unavailable",
+            "source": "Saved observations · Not live"
+          }
+        ],
+        "played": 0,
+        "active": 0
+      },
+      "pass": true
+    },
+    {
+      "name": "audio context denied; visual cycle still completes",
+      "startUTC": "2026-11-28T00:56:24.595Z",
+      "evidence": {
+        "failure": "NotAllowedError",
+        "finalCounts": [
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "blocked character image retains readable work and fallback",
+      "startUTC": "2026-11-28T00:56:26.622Z",
+      "evidence": {
+        "finalCounts": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "source": "Demonstration · No live connection",
+        "fallback": "Some artwork could not load. Work details and status remain available."
+      },
+      "pass": true
+    }
+  ]
+}

@@ -81,3 +81,11 @@ The nine-step [paper curl](prototype/evidence/paper-roll-c9.png) and actual-brow
 ## Sensory polish continuation (after C9)
 
 Owner-approved sequence: AV11 sound; AV12 awareness; AV13 personality and working glances; AV14 physical/cinematic polish; AV15 full-cast audiovisual qualification; AV16 actual ETHOS connection (former AV11, stable ID unchanged); AV17 repair and owner acceptance (former AV12). Earlier entries retain their historical labels. Read [research and acceptance](prototype/work-notes/SENSORY_POLISH_RESEARCH_20261127.md) and [handoff](prototype/work-notes/SENSORY_POLISH_HANDOFF_20261127.md) before implementing. No implementation or media acquisition occurred in this planning checkpoint.
+
+## Sensory implementation pickup after C11
+
+Continue from the [C10/C11 receipts](CHECKPOINTS.md), the [actual AV15 evidence](prototype/evidence/av15/README.md) and the native campaign board. The implementation reuses C9 art and adds local procedural sound, independent clipped optics, composed working reactions, cast-specific pen adjustments, additional source-derived finger segments and restrained environmental finishing. The native Chrome matrix passed all 64 combinations and all eight interruption/failure groups. All 408 measured sound/visible-frame pairs meet the 80 ms target after repairs. These results do not certify a live producer or physical audio output.
+
+The remaining AV11/AV15 gate is real headphone/speaker audition of the selected cues, including repeated Continuity and long-work sound fatigue. This model session could record and decode audio but could not listen to it; leave the gate open until someone actually listens. AV12–AV14 have independent source, geometry and actual image review within the fixed-camera demonstration scope. Preserve the first failed timing run and later passing records. Do not regenerate art to repair unseen below-desk geometry without a justified visual requirement.
+
+AV16 still requires the Builder’s actual authorized ETHOS producer, snapshots, sequence and scope guarantees. AV17 remains integrated regression, repair and Rick’s owner acceptance. Demonstration completion, saved facts, source unavailability and actual observations stay distinct. Do not start/stop Hermes or modify ETHOS role contracts as part of this continuation.

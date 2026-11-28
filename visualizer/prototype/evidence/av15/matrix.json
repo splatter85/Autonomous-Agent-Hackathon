@@ -1,0 +1,523 @@
+{
+  "browser": "Chrome/158.0.8127.37",
+  "utc": "2026-11-28T01:07:56.984Z",
+  "expected": 64,
+  "unique": 64,
+  "normal": 32,
+  "reduced": 32,
+  "failures": [],
+  "rows": [
+    {
+      "case": "atlas-bright-dispatch-normal",
+      "durationMs": 30971,
+      "contactError": 1.1368683772161603e-13,
+      "frames": 727,
+      "cues": 43,
+      "failures": []
+    },
+    {
+      "case": "atlas-bright-dispatch-reduced",
+      "durationMs": 2341,
+      "contactError": 0,
+      "frames": 55,
+      "cues": 42,
+      "failures": []
+    },
+    {
+      "case": "atlas-bright-local-normal",
+      "durationMs": 19964,
+      "contactError": 1.1368683772161603e-13,
+      "frames": 469,
+      "cues": 29,
+      "failures": []
+    },
+    {
+      "case": "atlas-bright-local-reduced",
+      "durationMs": 1618,
+      "contactError": 0,
+      "frames": 38,
+      "cues": 28,
+      "failures": []
+    },
+    {
+      "case": "atlas-bright-review-normal",
+      "durationMs": 10202,
+      "contactError": 0,
+      "frames": 240,
+      "cues": 11,
+      "failures": []
+    },
+    {
+      "case": "atlas-bright-review-reduced",
+      "durationMs": 552,
+      "contactError": 0,
+      "frames": 13,
+      "cues": 11,
+      "failures": []
+    },
+    {
+      "case": "atlas-bright-split-normal",
+      "durationMs": 34027,
+      "contactError": 5.684341886080802e-14,
+      "frames": 798,
+      "cues": 47,
+      "failures": []
+    },
+    {
+      "case": "atlas-bright-split-reduced",
+      "durationMs": 2515,
+      "contactError": 0,
+      "frames": 59,
+      "cues": 46,
+      "failures": []
+    },
+    {
+      "case": "atlas-study-dispatch-normal",
+      "durationMs": 30961,
+      "contactError": 1.1368683772161603e-13,
+      "frames": 726,
+      "cues": 43,
+      "failures": []
+    },
+    {
+      "case": "atlas-study-dispatch-reduced",
+      "durationMs": 2344,
+      "contactError": 0,
+      "frames": 55,
+      "cues": 42,
+      "failures": []
+    },
+    {
+      "case": "atlas-study-local-normal",
+      "durationMs": 19956,
+      "contactError": 1.1368683772161603e-13,
+      "frames": 468,
+      "cues": 28,
+      "failures": []
+    },
+    {
+      "case": "atlas-study-local-reduced",
+      "durationMs": 1619,
+      "contactError": 0,
+      "frames": 38,
+      "cues": 28,
+      "failures": []
+    },
+    {
+      "case": "atlas-study-review-normal",
+      "durationMs": 10235,
+      "contactError": 0,
+      "frames": 240,
+      "cues": 11,
+      "failures": []
+    },
+    {
+      "case": "atlas-study-review-reduced",
+      "durationMs": 551,
+      "contactError": 0,
+      "frames": 13,
+      "cues": 11,
+      "failures": []
+    },
+    {
+      "case": "atlas-study-split-normal",
+      "durationMs": 33946,
+      "contactError": 1.2710574864626038e-13,
+      "frames": 796,
+      "cues": 47,
+      "failures": []
+    },
+    {
+      "case": "atlas-study-split-reduced",
+      "durationMs": 2514,
+      "contactError": 0,
+      "frames": 59,
+      "cues": 46,
+      "failures": []
+    },
+    {
+      "case": "aureus-bright-dispatch-normal",
+      "durationMs": 30971,
+      "contactError": 1.6077746776921858e-13,
+      "frames": 726,
+      "cues": 43,
+      "failures": []
+    },
+    {
+      "case": "aureus-bright-dispatch-reduced",
+      "durationMs": 2341,
+      "contactError": 0,
+      "frames": 55,
+      "cues": 42,
+      "failures": []
+    },
+    {
+      "case": "aureus-bright-local-normal",
+      "durationMs": 19963,
+      "contactError": 1.6077746776921858e-13,
+      "frames": 468,
+      "cues": 28,
+      "failures": []
+    },
+    {
+      "case": "aureus-bright-local-reduced",
+      "durationMs": 1616,
+      "contactError": 0,
+      "frames": 38,
+      "cues": 28,
+      "failures": []
+    },
+    {
+      "case": "aureus-bright-review-normal",
+      "durationMs": 10197,
+      "contactError": 0,
+      "frames": 239,
+      "cues": 11,
+      "failures": []
+    },
+    {
+      "case": "aureus-bright-review-reduced",
+      "durationMs": 553,
+      "contactError": 0,
+      "frames": 13,
+      "cues": 11,
+      "failures": []
+    },
+    {
+      "case": "aureus-bright-split-normal",
+      "durationMs": 34030,
+      "contactError": 1.1368683772161603e-13,
+      "frames": 798,
+      "cues": 46,
+      "failures": []
+    },
+    {
+      "case": "aureus-bright-split-reduced",
+      "durationMs": 2509,
+      "contactError": 0,
+      "frames": 59,
+      "cues": 46,
+      "failures": []
+    },
+    {
+      "case": "aureus-study-dispatch-normal",
+      "durationMs": 30968,
+      "contactError": 1.1368683772161603e-13,
+      "frames": 727,
+      "cues": 42,
+      "failures": []
+    },
+    {
+      "case": "aureus-study-dispatch-reduced",
+      "durationMs": 2344,
+      "contactError": 0,
+      "frames": 55,
+      "cues": 42,
+      "failures": []
+    },
+    {
+      "case": "aureus-study-local-normal",
+      "durationMs": 19999,
+      "contactError": 1.1368683772161603e-13,
+      "frames": 469,
+      "cues": 29,
+      "failures": []
+    },
+    {
+      "case": "aureus-study-local-reduced",
+      "durationMs": 1618,
+      "contactError": 0,
+      "frames": 38,
+      "cues": 28,
+      "failures": []
+    },
+    {
+      "case": "aureus-study-review-normal",
+      "durationMs": 10188,
+      "contactError": 0,
+      "frames": 239,
+      "cues": 11,
+      "failures": []
+    },
+    {
+      "case": "aureus-study-review-reduced",
+      "durationMs": 550,
+      "contactError": 0,
+      "frames": 13,
+      "cues": 11,
+      "failures": []
+    },
+    {
+      "case": "aureus-study-split-normal",
+      "durationMs": 33998,
+      "contactError": 1.1368683772161603e-13,
+      "frames": 798,
+      "cues": 47,
+      "failures": []
+    },
+    {
+      "case": "aureus-study-split-reduced",
+      "durationMs": 2514,
+      "contactError": 0,
+      "frames": 59,
+      "cues": 46,
+      "failures": []
+    },
+    {
+      "case": "nexus-bright-dispatch-normal",
+      "durationMs": 30969,
+      "contactError": 1.1368683772161603e-13,
+      "frames": 727,
+      "cues": 42,
+      "failures": []
+    },
+    {
+      "case": "nexus-bright-dispatch-reduced",
+      "durationMs": 2320,
+      "contactError": 0,
+      "frames": 55,
+      "cues": 42,
+      "failures": []
+    },
+    {
+      "case": "nexus-bright-local-normal",
+      "durationMs": 19931,
+      "contactError": 1.1368683772161603e-13,
+      "frames": 468,
+      "cues": 29,
+      "failures": []
+    },
+    {
+      "case": "nexus-bright-local-reduced",
+      "durationMs": 1621,
+      "contactError": 0,
+      "frames": 38,
+      "cues": 28,
+      "failures": []
+    },
+    {
+      "case": "nexus-bright-review-normal",
+      "durationMs": 10229,
+      "contactError": 0,
+      "frames": 240,
+      "cues": 11,
+      "failures": []
+    },
+    {
+      "case": "nexus-bright-review-reduced",
+      "durationMs": 552,
+      "contactError": 0,
+      "frames": 13,
+      "cues": 11,
+      "failures": []
+    },
+    {
+      "case": "nexus-bright-split-normal",
+      "durationMs": 33945,
+      "contactError": 1.1368683772161603e-13,
+      "frames": 796,
+      "cues": 46,
+      "failures": []
+    },
+    {
+      "case": "nexus-bright-split-reduced",
+      "durationMs": 2512,
+      "contactError": 0,
+      "frames": 59,
+      "cues": 46,
+      "failures": []
+    },
+    {
+      "case": "nexus-study-dispatch-normal",
+      "durationMs": 30963,
+      "contactError": 1.1368683772161603e-13,
+      "frames": 726,
+      "cues": 42,
+      "failures": []
+    },
+    {
+      "case": "nexus-study-dispatch-reduced",
+      "durationMs": 2320,
+      "contactError": 0,
+      "frames": 55,
+      "cues": 42,
+      "failures": []
+    },
+    {
+      "case": "nexus-study-local-normal",
+      "durationMs": 19961,
+      "contactError": 1.1368683772161603e-13,
+      "frames": 468,
+      "cues": 29,
+      "failures": []
+    },
+    {
+      "case": "nexus-study-local-reduced",
+      "durationMs": 1617,
+      "contactError": 0,
+      "frames": 38,
+      "cues": 28,
+      "failures": []
+    },
+    {
+      "case": "nexus-study-review-normal",
+      "durationMs": 10238,
+      "contactError": 0,
+      "frames": 240,
+      "cues": 11,
+      "failures": []
+    },
+    {
+      "case": "nexus-study-review-reduced",
+      "durationMs": 550,
+      "contactError": 0,
+      "frames": 13,
+      "cues": 11,
+      "failures": []
+    },
+    {
+      "case": "nexus-study-split-normal",
+      "durationMs": 34001,
+      "contactError": 1.1368683772161603e-13,
+      "frames": 798,
+      "cues": 47,
+      "failures": []
+    },
+    {
+      "case": "nexus-study-split-reduced",
+      "durationMs": 2515,
+      "contactError": 0,
+      "frames": 59,
+      "cues": 46,
+      "failures": []
+    },
+    {
+      "case": "pixel-bright-dispatch-normal",
+      "durationMs": 31199,
+      "contactError": 1.1368683772161603e-13,
+      "frames": 725,
+      "cues": 43,
+      "failures": []
+    },
+    {
+      "case": "pixel-bright-dispatch-reduced",
+      "durationMs": 2733,
+      "contactError": 0,
+      "frames": 55,
+      "cues": 42,
+      "failures": []
+    },
+    {
+      "case": "pixel-bright-local-normal",
+      "durationMs": 20185,
+      "contactError": 1.1368683772161603e-13,
+      "frames": 467,
+      "cues": 29,
+      "failures": []
+    },
+    {
+      "case": "pixel-bright-local-reduced",
+      "durationMs": 1975,
+      "contactError": 0,
+      "frames": 38,
+      "cues": 28,
+      "failures": []
+    },
+    {
+      "case": "pixel-bright-review-normal",
+      "durationMs": 10225,
+      "contactError": 0,
+      "frames": 240,
+      "cues": 11,
+      "failures": []
+    },
+    {
+      "case": "pixel-bright-review-reduced",
+      "durationMs": 527,
+      "contactError": 0,
+      "frames": 13,
+      "cues": 11,
+      "failures": []
+    },
+    {
+      "case": "pixel-bright-split-normal",
+      "durationMs": 33941,
+      "contactError": 1.1368683772161603e-13,
+      "frames": 797,
+      "cues": 47,
+      "failures": []
+    },
+    {
+      "case": "pixel-bright-split-reduced",
+      "durationMs": 2515,
+      "contactError": 0,
+      "frames": 59,
+      "cues": 46,
+      "failures": []
+    },
+    {
+      "case": "pixel-study-dispatch-normal",
+      "durationMs": 30930,
+      "contactError": 1.2710574864626038e-13,
+      "frames": 727,
+      "cues": 43,
+      "failures": []
+    },
+    {
+      "case": "pixel-study-dispatch-reduced",
+      "durationMs": 2320,
+      "contactError": 0,
+      "frames": 55,
+      "cues": 42,
+      "failures": []
+    },
+    {
+      "case": "pixel-study-local-normal",
+      "durationMs": 19951,
+      "contactError": 1.1368683772161603e-13,
+      "frames": 468,
+      "cues": 29,
+      "failures": []
+    },
+    {
+      "case": "pixel-study-local-reduced",
+      "durationMs": 1595,
+      "contactError": 0,
+      "frames": 38,
+      "cues": 28,
+      "failures": []
+    },
+    {
+      "case": "pixel-study-review-normal",
+      "durationMs": 10185,
+      "contactError": 0,
+      "frames": 239,
+      "cues": 11,
+      "failures": []
+    },
+    {
+      "case": "pixel-study-review-reduced",
+      "durationMs": 530,
+      "contactError": 0,
+      "frames": 13,
+      "cues": 11,
+      "failures": []
+    },
+    {
+      "case": "pixel-study-split-normal",
+      "durationMs": 34015,
+      "contactError": 1.1368683772161603e-13,
+      "frames": 798,
+      "cues": 46,
+      "failures": []
+    },
+    {
+      "case": "pixel-study-split-reduced",
+      "durationMs": 2511,
+      "contactError": 0,
+      "frames": 59,
+      "cues": 46,
+      "failures": []
+    }
+  ]
+}

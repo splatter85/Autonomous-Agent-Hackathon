@@ -1,0 +1,290 @@
+{
+  "renderer": "sharp 0.35.5 / librsvg 2.63.2",
+  "coordinateSpace": "460 × 280 RGB crop, 2 raster pixels per room unit",
+  "threshold": "maximum absolute RGB channel difference > 12",
+  "input": "Opposite normalized gazes (-1,-1), (+1,+1) at identical neutral body/arm pose",
+  "sourceSHA256": {
+    "awareness.js": "3c7c9436e2194c550456d86a796f95514e1bfd291203e146da779a75f1487728",
+    "pixel-head.js": "e936dbd08bc22b4fd993d1f27bae03ed4fe7df7b5aed009c33b756bd4448161a",
+    "cast-rig.js": "3ded333c09b653fb56a1c26dc99106fe596bddec355e78830d060a8cefc145d5",
+    "cinematic-rig.js": "c042745a544e69be16f988fbbb3bcc504d024de23a4b7896370054272095c146",
+    "pixel-rig.js": "413402fedbf5183a56abe71c374fea0b1e2191907413b1218694c9e50641950d",
+    "grips.js": "3082a1449ff9c8a081c2dd6a02042ad81ecfc1864028b6c11f115d66b4dac9a6",
+    "cast-registration.json": "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26",
+    "../assets/recovered-20261127/pixel-arm-viewer-left.png": "3d4e5c65d9d708cd02d3375abcb791d6091858de30369924947010a850e242ad",
+    "../assets/recovered-20261127/pixel-arm-viewer-right.png": "ca3bcd08ff47c57b3fb74ac4013757015d201f7ae9b37cb54dd2289236261793",
+    "../assets/recovered-20261127/shared-chair-brown-brass.png": "4de5eed93e13c081d090036dc3629d4e2ae0e2a61b3a5bdc528162d758eacd31",
+    "../assets/recovered-20261127/pixel-armless-body-with-head.jpeg": "3604581b82be629799e0c212685472a920ffa1a3b24e224378cca194d649e9df",
+    "../assets/generated-20261127/pixel-front-expression-study-v1.png": "7c909f869336b3947e0ee03195f4c9ca2d1489e65a0bebbe76413025c4c5c991",
+    "../assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png": "602f74cbaa99d31900fde944689c68670679f3929cf732fabec39d3576cb77c8",
+    "../assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png": "c949e0868ca369909d9d06911ce68cee62169ad057f657013c9a1514a98e9ef6",
+    "../assets/generated-20261127/pixel-head-down-working-v1.png": "cfbdaf40fd1a31207af854e5565d2ddecab4f325a3c63c81c4d8f740eac210ef",
+    "../assets/generated-20261127/pixel-head-down-thinking-hard-v1.png": "e41b7e989dd7b411fb2d3fa14d988d5c2a86382b77faeca9f0102b344ebe7db6",
+    "../assets/continuation-20261127/cast-and-room/nexus-parts.png": "af5fb03ea5f86182701ffea25c8f873f18828e7422c54f85f466557183866049",
+    "../assets/continuation-20261127/cast-and-room/atlas-parts.png": "fd70a72ecd14afa82a22473d6a5e529f398f156e451e6267285cd0f0ed1faf85",
+    "../assets/continuation-20261127/cast-and-room/aureus-parts.png": "9b0a8e1b1e9bdb809fe8ded714673969947f8ac2e4b7a237d1d0d505a53b7ad8"
+  },
+  "contactSheetSHA256": "efe6e2f26c7cf435d9238329053d1b7a57c81ca12e0638d50a009bb351fbdb42",
+  "results": [
+    {
+      "character": "pixel",
+      "view": "front",
+      "changedPixels": 21244,
+      "maxDifference": 250,
+      "bounds": [
+        99,
+        47,
+        383,
+        200
+      ],
+      "maxGripCoordinateOrAngleDifference": 0
+    },
+    {
+      "character": "pixel",
+      "view": "left",
+      "changedPixels": 13112,
+      "maxDifference": 233,
+      "bounds": [
+        56,
+        108,
+        314,
+        187
+      ],
+      "maxGripCoordinateOrAngleDifference": 0
+    },
+    {
+      "character": "pixel",
+      "view": "right",
+      "changedPixels": 13792,
+      "maxDifference": 234,
+      "bounds": [
+        137,
+        103,
+        402,
+        184
+      ],
+      "maxGripCoordinateOrAngleDifference": 0
+    },
+    {
+      "character": "pixel",
+      "view": "working",
+      "changedPixels": 11569,
+      "maxDifference": 237,
+      "bounds": [
+        96,
+        160,
+        363,
+        227
+      ],
+      "maxGripCoordinateOrAngleDifference": 0
+    },
+    {
+      "character": "pixel",
+      "view": "thinking",
+      "changedPixels": 10662,
+      "maxDifference": 240,
+      "bounds": [
+        98,
+        158,
+        362,
+        226
+      ],
+      "maxGripCoordinateOrAngleDifference": 0
+    },
+    {
+      "character": "nexus",
+      "view": "front",
+      "changedPixels": 476,
+      "maxDifference": 156,
+      "bounds": [
+        165,
+        134,
+        293,
+        145
+      ],
+      "maxGripCoordinateOrAngleDifference": 0
+    },
+    {
+      "character": "nexus",
+      "view": "left",
+      "changedPixels": 238,
+      "maxDifference": 161,
+      "bounds": [
+        144,
+        131,
+        256,
+        141
+      ],
+      "maxGripCoordinateOrAngleDifference": 0
+    },
+    {
+      "character": "nexus",
+      "view": "right",
+      "changedPixels": 223,
+      "maxDifference": 189,
+      "bounds": [
+        223,
+        134,
+        329,
+        143
+      ],
+      "maxGripCoordinateOrAngleDifference": 0
+    },
+    {
+      "character": "nexus",
+      "view": "working",
+      "changedPixels": 175,
+      "maxDifference": 118,
+      "bounds": [
+        178,
+        171,
+        282,
+        177
+      ],
+      "maxGripCoordinateOrAngleDifference": 0
+    },
+    {
+      "character": "nexus",
+      "view": "thinking",
+      "changedPixels": 177,
+      "maxDifference": 98,
+      "bounds": [
+        178,
+        172,
+        282,
+        178
+      ],
+      "maxGripCoordinateOrAngleDifference": 0
+    },
+    {
+      "character": "atlas",
+      "view": "front",
+      "changedPixels": 12863,
+      "maxDifference": 244,
+      "bounds": [
+        150,
+        91,
+        310,
+        187
+      ],
+      "maxGripCoordinateOrAngleDifference": 0
+    },
+    {
+      "character": "atlas",
+      "view": "left",
+      "changedPixels": 10805,
+      "maxDifference": 248,
+      "bounds": [
+        150,
+        91,
+        289,
+        187
+      ],
+      "maxGripCoordinateOrAngleDifference": 0
+    },
+    {
+      "character": "atlas",
+      "view": "right",
+      "changedPixels": 10869,
+      "maxDifference": 248,
+      "bounds": [
+        171,
+        91,
+        310,
+        187
+      ],
+      "maxGripCoordinateOrAngleDifference": 0
+    },
+    {
+      "character": "atlas",
+      "view": "working",
+      "changedPixels": 12735,
+      "maxDifference": 241,
+      "bounds": [
+        150,
+        91,
+        310,
+        187
+      ],
+      "maxGripCoordinateOrAngleDifference": 0
+    },
+    {
+      "character": "atlas",
+      "view": "thinking",
+      "changedPixels": 12735,
+      "maxDifference": 241,
+      "bounds": [
+        150,
+        91,
+        310,
+        187
+      ],
+      "maxGripCoordinateOrAngleDifference": 0
+    },
+    {
+      "character": "aureus",
+      "view": "front",
+      "changedPixels": 1748,
+      "maxDifference": 190,
+      "bounds": [
+        173,
+        121,
+        287,
+        159
+      ],
+      "maxGripCoordinateOrAngleDifference": 0
+    },
+    {
+      "character": "aureus",
+      "view": "left",
+      "changedPixels": 1686,
+      "maxDifference": 199,
+      "bounds": [
+        186,
+        121,
+        295,
+        159
+      ],
+      "maxGripCoordinateOrAngleDifference": 0
+    },
+    {
+      "character": "aureus",
+      "view": "right",
+      "changedPixels": 1689,
+      "maxDifference": 194,
+      "bounds": [
+        164,
+        121,
+        273,
+        159
+      ],
+      "maxGripCoordinateOrAngleDifference": 0
+    },
+    {
+      "character": "aureus",
+      "view": "working",
+      "changedPixels": 1689,
+      "maxDifference": 196,
+      "bounds": [
+        173,
+        136,
+        287,
+        172
+      ],
+      "maxGripCoordinateOrAngleDifference": 0
+    },
+    {
+      "character": "aureus",
+      "view": "thinking",
+      "changedPixels": 1656,
+      "maxDifference": 193,
+      "bounds": [
+        173,
+        143,
+        287,
+        178
+      ],
+      "maxGripCoordinateOrAngleDifference": 0
+    }
+  ]
+}

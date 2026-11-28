@@ -1,0 +1,184 @@
+{
+  "robot": "nexus",
+  "room": "bright",
+  "outcome": "review",
+  "reduced": true,
+  "sync": [],
+  "startMs": 59742,
+  "durationMs": 553,
+  "frames": 13,
+  "counts": [
+    1,
+    0,
+    0,
+    0,
+    1
+  ],
+  "maxGripErrorPx": 0,
+  "inkChanges": 0,
+  "heldProps": [
+    "paper"
+  ],
+  "closedAfterLoad": false,
+  "phases": [
+    {
+      "text": "At rest",
+      "ms": 40
+    },
+    {
+      "text": "Assignment capsule travelling into INTAKE",
+      "ms": 83
+    },
+    {
+      "text": "The intake prints a new assignment",
+      "ms": 126
+    },
+    {
+      "text": "Reaching for the edge of the sheet",
+      "ms": 169
+    },
+    {
+      "text": "Passing the flagged sheet directly to the other hand",
+      "ms": 255
+    },
+    {
+      "text": "Carrying the sheet to review",
+      "ms": 425
+    },
+    {
+      "text": "At rest",
+      "ms": 553
+    }
+  ],
+  "distinctAtlasLensPositions": {
+    "writing": 0,
+    "inbound": 0,
+    "outbound": 0
+  },
+  "cues": [
+    {
+      "epoch": 16,
+      "id": "cue-140",
+      "name": "intake",
+      "category": "machinery",
+      "visualMs": 59781.90000000596,
+      "variant": 1,
+      "pan": -0.8697916666666666,
+      "endPan": -0.5260416666666666,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 16,
+      "id": "run-8-event-39",
+      "name": "impact",
+      "category": "machinery",
+      "visualMs": 59825.10000002384,
+      "variant": 2,
+      "pan": -0.5260416666666666,
+      "endPan": -0.5260416666666666,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 16,
+      "id": "run-8-event-39",
+      "name": "scanner",
+      "category": "machinery",
+      "visualMs": 59825.10000002384,
+      "variant": 2,
+      "pan": -0.5260416666666666,
+      "endPan": -0.5260416666666666,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 16,
+      "id": "cue-141",
+      "name": "printer",
+      "category": "machinery",
+      "visualMs": 59825.10000002384,
+      "variant": 0,
+      "pan": -0.5260416666666666,
+      "endPan": -0.5260416666666666,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 16,
+      "id": "cue-142",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 59867.70000001788,
+      "variant": 0,
+      "pan": -0.46484375,
+      "endPan": -0.46484375,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 16,
+      "id": "cue-143",
+      "name": "paper",
+      "category": "foley",
+      "visualMs": 59953.90000000596,
+      "variant": 0,
+      "pan": -0.5261383629136936,
+      "endPan": -0.5261383629136936,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 16,
+      "id": "cue-144",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 59953.90000000596,
+      "variant": 2,
+      "pan": -0.006510416666666667,
+      "endPan": -0.006510416666666667,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 16,
+      "id": "cue-145",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 59996.80000001192,
+      "variant": 1,
+      "pan": -0.028645833333333332,
+      "endPan": -0.028645833333333332,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 16,
+      "id": "cue-146",
+      "name": "paper",
+      "category": "foley",
+      "visualMs": 60082,
+      "variant": 3,
+      "pan": -0.06771452581921356,
+      "endPan": -0.06771452581921356,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 16,
+      "id": "cue-147",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 60124.60000002384,
+      "variant": 3,
+      "pan": 0.3841145833333333,
+      "endPan": 0.3841145833333333,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 16,
+      "id": "run-8-event-41",
+      "name": "director",
+      "category": "roles",
+      "visualMs": 60209.90000000596,
+      "variant": 1,
+      "pan": -0.4049479166666667,
+      "endPan": -0.4049479166666667,
+      "scheduledMs": 60210.5,
+      "audioTime": 59.98133333333333,
+      "disposition": "played"
+    }
+  ],
+  "failures": []
+}

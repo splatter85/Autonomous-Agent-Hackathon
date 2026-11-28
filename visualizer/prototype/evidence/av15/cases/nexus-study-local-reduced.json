@@ -1,0 +1,394 @@
+{
+  "robot": "nexus",
+  "room": "study",
+  "outcome": "local",
+  "reduced": true,
+  "sync": [],
+  "startMs": 74276.69999998808,
+  "durationMs": 1617,
+  "frames": 38,
+  "counts": [
+    1,
+    1,
+    0,
+    0,
+    0
+  ],
+  "maxGripErrorPx": 0,
+  "inkChanges": 12,
+  "heldProps": [
+    "paper",
+    "pen"
+  ],
+  "closedAfterLoad": false,
+  "phases": [
+    {
+      "text": "At rest",
+      "ms": 40
+    },
+    {
+      "text": "Assignment capsule travelling into INTAKE",
+      "ms": 83
+    },
+    {
+      "text": "The intake prints a new assignment",
+      "ms": 126
+    },
+    {
+      "text": "Reaching for the edge of the sheet",
+      "ms": 168
+    },
+    {
+      "text": "Lifting and reading the assignment",
+      "ms": 253
+    },
+    {
+      "text": "Lowering the sheet onto the work mat",
+      "ms": 339
+    },
+    {
+      "text": "Picking up the pen",
+      "ms": 425
+    },
+    {
+      "text": "Considering the assignment with the pen clear of the paper",
+      "ms": 552
+    },
+    {
+      "text": "Writing with the nib on the paper",
+      "ms": 637
+    },
+    {
+      "text": "Returning the pen to its resting place",
+      "ms": 1277
+    },
+    {
+      "text": "Taking the sheet by its rear edge",
+      "ms": 1404
+    },
+    {
+      "text": "Placing the completed result in the holding area",
+      "ms": 1489
+    },
+    {
+      "text": "At rest",
+      "ms": 1617
+    }
+  ],
+  "distinctAtlasLensPositions": {
+    "writing": 0,
+    "inbound": 0,
+    "outbound": 0
+  },
+  "cues": [
+    {
+      "epoch": 14,
+      "id": "intake-sample-7",
+      "name": "intake",
+      "category": "machinery",
+      "visualMs": 74359.79999998212,
+      "variant": 3,
+      "pan": -0.8697916666666666,
+      "endPan": -0.5260416666666666,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 14,
+      "id": "run-7-event-41",
+      "name": "impact",
+      "category": "machinery",
+      "visualMs": 74360,
+      "variant": 0,
+      "pan": -0.5260416666666666,
+      "endPan": -0.5260416666666666,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 14,
+      "id": "run-7-event-41",
+      "name": "scanner",
+      "category": "machinery",
+      "visualMs": 74360,
+      "variant": 0,
+      "pan": -0.5260416666666666,
+      "endPan": -0.5260416666666666,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 14,
+      "id": "printer-sample-7",
+      "name": "printer",
+      "category": "machinery",
+      "visualMs": 74402.39999997616,
+      "variant": 3,
+      "pan": -0.5260416666666666,
+      "endPan": -0.5260416666666666,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 14,
+      "id": "cue-120",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 74402.5,
+      "variant": 2,
+      "pan": -0.46484375,
+      "endPan": -0.46484375,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 14,
+      "id": "cue-121",
+      "name": "paper",
+      "category": "foley",
+      "visualMs": 74488,
+      "variant": 2,
+      "pan": -0.5261383629136936,
+      "endPan": -0.5261383629136936,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 14,
+      "id": "cue-122",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 74488.09999999404,
+      "variant": 0,
+      "pan": -0.09244791666666667,
+      "endPan": -0.09244791666666667,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 14,
+      "id": "cue-123",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 74573.09999999404,
+      "variant": 3,
+      "pan": -0.006510416666666667,
+      "endPan": -0.006510416666666667,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 14,
+      "id": "cue-124",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 74658.39999997616,
+      "variant": 2,
+      "pan": -0.13411458333333334,
+      "endPan": -0.13411458333333334,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 14,
+      "id": "cue-125",
+      "name": "pen",
+      "category": "foley",
+      "visualMs": 74744.19999998808,
+      "variant": 3,
+      "pan": 0.06247100421291085,
+      "endPan": 0.06247100421291085,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 14,
+      "id": "cue-126",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 74786.39999997616,
+      "variant": 0,
+      "pan": 0.041666666666666664,
+      "endPan": 0.041666666666666664,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 14,
+      "id": "cue-127",
+      "name": "thought",
+      "category": "robot",
+      "visualMs": 74829,
+      "variant": 3,
+      "pan": 0,
+      "endPan": 0,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 14,
+      "id": "nib-0-0-0",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 74957.09999999404,
+      "variant": 1,
+      "pan": -0.06251092647665708,
+      "endPan": -0.06251092647665708,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 14,
+      "id": "nib-0-0-1",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 75000.09999999404,
+      "variant": 2,
+      "pan": -0.053286279075369425,
+      "endPan": -0.053286279075369425,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 14,
+      "id": "nib-0-0-2",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 75042.19999998808,
+      "variant": 3,
+      "pan": -0.04420795077961559,
+      "endPan": -0.04420795077961559,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 14,
+      "id": "nib-0-0-3",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 75084.5,
+      "variant": 0,
+      "pan": -0.03529557789998394,
+      "endPan": -0.03529557789998394,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 14,
+      "id": "nib-0-1-0",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 75170,
+      "variant": 2,
+      "pan": -0.06222763634603634,
+      "endPan": -0.06222763634603634,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 14,
+      "id": "nib-0-1-1",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 75213,
+      "variant": 1,
+      "pan": -0.053278343551158645,
+      "endPan": -0.053278343551158645,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 14,
+      "id": "nib-0-1-2",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 75255.89999997616,
+      "variant": 0,
+      "pan": -0.04439187762118676,
+      "endPan": -0.04439187762118676,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 14,
+      "id": "nib-0-1-3",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 75298.29999998212,
+      "variant": 3,
+      "pan": -0.035096737786937414,
+      "endPan": -0.035096737786937414,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 14,
+      "id": "nib-0-2-0",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 75384.19999998808,
+      "variant": 3,
+      "pan": -0.06211488336037455,
+      "endPan": -0.06211488336037455,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 14,
+      "id": "nib-0-2-1",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 75426.5,
+      "variant": 0,
+      "pan": -0.05316841663308421,
+      "endPan": -0.05316841663308421,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 14,
+      "id": "nib-0-2-2",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 75469.5,
+      "variant": 1,
+      "pan": -0.04413502729461927,
+      "endPan": -0.04413502729461927,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 14,
+      "id": "nib-0-2-3",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 75511.79999998212,
+      "variant": 2,
+      "pan": -0.03510751407267865,
+      "endPan": -0.03510751407267865,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 14,
+      "id": "cue-128",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 75511.79999998212,
+      "variant": 2,
+      "pan": 0.08471033171061615,
+      "endPan": 0.08471033171061615,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 14,
+      "id": "cue-129",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 75639,
+      "variant": 1,
+      "pan": -0.028645833333333332,
+      "endPan": -0.028645833333333332,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 14,
+      "id": "cue-130",
+      "name": "paper",
+      "category": "foley",
+      "visualMs": 75723.5,
+      "variant": 0,
+      "pan": -0.06757326140463278,
+      "endPan": -0.06757326140463278,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 14,
+      "id": "cue-131",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 75723.5,
+      "variant": 0,
+      "pan": 0.09375,
+      "endPan": 0.09375,
+      "disposition": "reduced"
+    }
+  ],
+  "failures": []
+}

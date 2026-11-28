@@ -1,0 +1,11 @@
+{
+  "unique": 64,
+  "failures": [],
+  "method": "Original Chrome case traces and independent rAF-visible markers. Delta = audio scheduler timestamp minus observed visible frame timestamp in milliseconds; target absolute difference <=80 ms. These clocks do not measure physical speaker latency.",
+  "synchronization": {
+    "count": 408,
+    "maxAbsMs": 44,
+    "outlierCount": 0,
+    "outliers": []
+  }
+}

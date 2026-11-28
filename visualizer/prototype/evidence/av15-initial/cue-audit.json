@@ -1,0 +1,604 @@
+{
+  "unique": 64,
+  "failures": [],
+  "method": "Original Chrome case traces and independent rAF-visible markers. Delta = audio scheduler timestamp minus observed visible frame timestamp in milliseconds; target absolute difference <=80 ms. These clocks do not measure physical speaker latency.",
+  "synchronization": {
+    "count": 408,
+    "maxAbsMs": 128.1,
+    "outlierCount": 74,
+    "outliers": [
+      {
+        "case": "atlas-bright-dispatch-normal.json",
+        "name": "intake",
+        "id": "cue-95",
+        "frameMs": 95382.80000001192,
+        "scheduledMs": 95297.80000001192,
+        "deltaMs": -85
+      },
+      {
+        "case": "atlas-bright-dispatch-normal.json",
+        "name": "printer",
+        "id": "cue-96",
+        "frameMs": 97131.90000000596,
+        "scheduledMs": 97047.69999998808,
+        "deltaMs": -84.2
+      },
+      {
+        "case": "atlas-bright-dispatch-normal.json",
+        "name": "roll",
+        "id": "cue-113",
+        "frameMs": 115391.69999998808,
+        "scheduledMs": 115265.09999999404,
+        "deltaMs": -126.6
+      },
+      {
+        "case": "atlas-bright-local-normal.json",
+        "name": "intake",
+        "id": "cue-238",
+        "frameMs": 99936.20000001788,
+        "scheduledMs": 99851.70000001788,
+        "deltaMs": -84.5
+      },
+      {
+        "case": "atlas-bright-local-normal.json",
+        "name": "printer",
+        "id": "cue-239",
+        "frameMs": 101681.20000001788,
+        "scheduledMs": 101597.10000002384,
+        "deltaMs": -84.1
+      },
+      {
+        "case": "atlas-bright-review-normal.json",
+        "name": "intake",
+        "id": "cue-171",
+        "frameMs": 102104.39999997616,
+        "scheduledMs": 102019,
+        "deltaMs": -85.4
+      },
+      {
+        "case": "atlas-bright-review-normal.json",
+        "name": "printer",
+        "id": "cue-172",
+        "frameMs": 103854.29999998212,
+        "scheduledMs": 103769.19999998808,
+        "deltaMs": -85.1
+      },
+      {
+        "case": "atlas-bright-split-normal.json",
+        "name": "intake",
+        "id": "cue-187",
+        "frameMs": 112862.39999997616,
+        "scheduledMs": 112776.69999998808,
+        "deltaMs": -85.7
+      },
+      {
+        "case": "atlas-bright-split-normal.json",
+        "name": "printer",
+        "id": "cue-188",
+        "frameMs": 114607.5,
+        "scheduledMs": 114523.19999998808,
+        "deltaMs": -84.3
+      },
+      {
+        "case": "atlas-bright-split-normal.json",
+        "name": "roll",
+        "id": "cue-208",
+        "frameMs": 135920.39999997616,
+        "scheduledMs": 135793.5,
+        "deltaMs": -126.9
+      },
+      {
+        "case": "atlas-study-dispatch-normal.json",
+        "name": "intake",
+        "id": "cue-198",
+        "frameMs": 121795.69999998808,
+        "scheduledMs": 121709.29999998212,
+        "deltaMs": -86.4
+      },
+      {
+        "case": "atlas-study-dispatch-normal.json",
+        "name": "printer",
+        "id": "cue-199",
+        "frameMs": 123546.29999998212,
+        "scheduledMs": 123462.29999998212,
+        "deltaMs": -84
+      },
+      {
+        "case": "atlas-study-dispatch-normal.json",
+        "name": "roll",
+        "id": "cue-216",
+        "frameMs": 141777.5,
+        "scheduledMs": 141650.29999998212,
+        "deltaMs": -127.2
+      },
+      {
+        "case": "atlas-study-local-normal.json",
+        "name": "intake",
+        "id": "cue-312",
+        "frameMs": 124768.60000002384,
+        "scheduledMs": 124685.90000000596,
+        "deltaMs": -82.7
+      },
+      {
+        "case": "atlas-study-local-normal.json",
+        "name": "printer",
+        "id": "cue-313",
+        "frameMs": 126518.20000001788,
+        "scheduledMs": 126433.60000002384,
+        "deltaMs": -84.6
+      },
+      {
+        "case": "atlas-study-review-normal.json",
+        "name": "intake",
+        "id": "cue-138",
+        "frameMs": 127978.69999998808,
+        "scheduledMs": 127894.19999998808,
+        "deltaMs": -84.5
+      },
+      {
+        "case": "atlas-study-review-normal.json",
+        "name": "printer",
+        "id": "cue-139",
+        "frameMs": 129724.69999998808,
+        "scheduledMs": 129640.30000001192,
+        "deltaMs": -84.4
+      },
+      {
+        "case": "atlas-study-split-normal.json",
+        "name": "intake",
+        "id": "cue-154",
+        "frameMs": 138748.59999999404,
+        "scheduledMs": 138663.59999999404,
+        "deltaMs": -85
+      },
+      {
+        "case": "atlas-study-split-normal.json",
+        "name": "printer",
+        "id": "cue-155",
+        "frameMs": 140496,
+        "scheduledMs": 140411.80000001192,
+        "deltaMs": -84.2
+      },
+      {
+        "case": "atlas-study-split-normal.json",
+        "name": "roll",
+        "id": "cue-175",
+        "frameMs": 161820.59999999404,
+        "scheduledMs": 161694.59999999404,
+        "deltaMs": -126
+      },
+      {
+        "case": "aureus-bright-dispatch-normal.json",
+        "name": "intake",
+        "id": "cue-219",
+        "frameMs": 146874,
+        "scheduledMs": 146789.69999998808,
+        "deltaMs": -84.3
+      },
+      {
+        "case": "aureus-bright-dispatch-normal.json",
+        "name": "printer",
+        "id": "cue-220",
+        "frameMs": 148622.5,
+        "scheduledMs": 148538.29999998212,
+        "deltaMs": -84.2
+      },
+      {
+        "case": "aureus-bright-dispatch-normal.json",
+        "name": "roll",
+        "id": "cue-237",
+        "frameMs": 166879.09999999404,
+        "scheduledMs": 166751,
+        "deltaMs": -128.1
+      },
+      {
+        "case": "aureus-bright-local-normal.json",
+        "name": "intake",
+        "id": "cue-385",
+        "frameMs": 149563.70000001788,
+        "scheduledMs": 149479,
+        "deltaMs": -84.7
+      },
+      {
+        "case": "aureus-bright-local-normal.json",
+        "name": "printer",
+        "id": "cue-386",
+        "frameMs": 151310.60000002384,
+        "scheduledMs": 151225.80000001192,
+        "deltaMs": -84.8
+      },
+      {
+        "case": "aureus-bright-review-normal.json",
+        "name": "intake",
+        "id": "cue-241",
+        "frameMs": 154356.19999998808,
+        "scheduledMs": 154270.59999999404,
+        "deltaMs": -85.6
+      },
+      {
+        "case": "aureus-bright-review-normal.json",
+        "name": "printer",
+        "id": "cue-242",
+        "frameMs": 156108.89999997616,
+        "scheduledMs": 156024.5,
+        "deltaMs": -84.4
+      },
+      {
+        "case": "aureus-bright-split-normal.json",
+        "name": "intake",
+        "id": "cue-257",
+        "frameMs": 165147.79999998212,
+        "scheduledMs": 165063.59999999404,
+        "deltaMs": -84.2
+      },
+      {
+        "case": "aureus-bright-split-normal.json",
+        "name": "printer",
+        "id": "cue-258",
+        "frameMs": 166899,
+        "scheduledMs": 166814.09999999404,
+        "deltaMs": -84.9
+      },
+      {
+        "case": "aureus-bright-split-normal.json",
+        "name": "roll",
+        "id": "cue-277",
+        "frameMs": 188172.5,
+        "scheduledMs": 188045.89999997616,
+        "deltaMs": -126.6
+      },
+      {
+        "case": "aureus-study-dispatch-normal.json",
+        "name": "intake",
+        "id": "cue-430",
+        "frameMs": 172038.90000000596,
+        "scheduledMs": 171953.80000001192,
+        "deltaMs": -85.1
+      },
+      {
+        "case": "aureus-study-dispatch-normal.json",
+        "name": "printer",
+        "id": "cue-431",
+        "frameMs": 173785.90000000596,
+        "scheduledMs": 173701,
+        "deltaMs": -84.9
+      },
+      {
+        "case": "aureus-study-dispatch-normal.json",
+        "name": "roll",
+        "id": "cue-447",
+        "frameMs": 192076.5,
+        "scheduledMs": 191949.90000000596,
+        "deltaMs": -126.6
+      },
+      {
+        "case": "aureus-study-local-normal.json",
+        "name": "intake",
+        "id": "cue-214",
+        "frameMs": 175119.09999999404,
+        "scheduledMs": 175034.69999998808,
+        "deltaMs": -84.4
+      },
+      {
+        "case": "aureus-study-local-normal.json",
+        "name": "printer",
+        "id": "cue-215",
+        "frameMs": 176866.19999998808,
+        "scheduledMs": 176782,
+        "deltaMs": -84.2
+      },
+      {
+        "case": "aureus-study-review-normal.json",
+        "name": "intake",
+        "id": "cue-262",
+        "frameMs": 179444.89999997616,
+        "scheduledMs": 179360.39999997616,
+        "deltaMs": -84.5
+      },
+      {
+        "case": "aureus-study-review-normal.json",
+        "name": "printer",
+        "id": "cue-263",
+        "frameMs": 181196.39999997616,
+        "scheduledMs": 181111.29999998212,
+        "deltaMs": -85.1
+      },
+      {
+        "case": "aureus-study-split-normal.json",
+        "name": "intake",
+        "id": "cue-278",
+        "frameMs": 190239.09999999404,
+        "scheduledMs": 190154.19999998808,
+        "deltaMs": -84.9
+      },
+      {
+        "case": "aureus-study-split-normal.json",
+        "name": "printer",
+        "id": "cue-279",
+        "frameMs": 191987.59999999404,
+        "scheduledMs": 191902.89999997616,
+        "deltaMs": -84.7
+      },
+      {
+        "case": "aureus-study-split-normal.json",
+        "name": "roll",
+        "id": "cue-299",
+        "frameMs": 213262.79999998212,
+        "scheduledMs": 213136.29999998212,
+        "deltaMs": -126.5
+      },
+      {
+        "case": "nexus-bright-dispatch-normal.json",
+        "name": "printer",
+        "id": "cue-53",
+        "frameMs": 46138.80000001192,
+        "scheduledMs": 46054.19999998808,
+        "deltaMs": -84.6
+      },
+      {
+        "case": "nexus-bright-dispatch-normal.json",
+        "name": "roll",
+        "id": "cue-69",
+        "frameMs": 64402,
+        "scheduledMs": 64275.5,
+        "deltaMs": -126.5
+      },
+      {
+        "case": "nexus-bright-local-normal.json",
+        "name": "printer",
+        "id": "cue-84",
+        "frameMs": 48765.79999998212,
+        "scheduledMs": 48681.59999999404,
+        "deltaMs": -84.2
+      },
+      {
+        "case": "nexus-bright-review-normal.json",
+        "name": "intake",
+        "id": "cue-132",
+        "frameMs": 50348.60000002384,
+        "scheduledMs": 50263.60000002384,
+        "deltaMs": -85
+      },
+      {
+        "case": "nexus-bright-review-normal.json",
+        "name": "printer",
+        "id": "cue-133",
+        "frameMs": 52096.5,
+        "scheduledMs": 52015,
+        "deltaMs": -81.5
+      },
+      {
+        "case": "nexus-bright-split-normal.json",
+        "name": "intake",
+        "id": "cue-148",
+        "frameMs": 61106.40000000596,
+        "scheduledMs": 61024.5,
+        "deltaMs": -81.9
+      },
+      {
+        "case": "nexus-bright-split-normal.json",
+        "name": "printer",
+        "id": "cue-149",
+        "frameMs": 62855.90000000596,
+        "scheduledMs": 62773,
+        "deltaMs": -82.9
+      },
+      {
+        "case": "nexus-bright-split-normal.json",
+        "name": "roll",
+        "id": "cue-168",
+        "frameMs": 84143.40000000596,
+        "scheduledMs": 84018.70000001788,
+        "deltaMs": -124.7
+      },
+      {
+        "case": "nexus-study-dispatch-normal.json",
+        "name": "intake",
+        "id": "cue-129",
+        "frameMs": 69498.5,
+        "scheduledMs": 69413.39999997616,
+        "deltaMs": -85.1
+      },
+      {
+        "case": "nexus-study-dispatch-normal.json",
+        "name": "printer",
+        "id": "cue-130",
+        "frameMs": 71245.5,
+        "scheduledMs": 71160.69999998808,
+        "deltaMs": -84.8
+      },
+      {
+        "case": "nexus-study-dispatch-normal.json",
+        "name": "roll",
+        "id": "cue-146",
+        "frameMs": 89517.69999998808,
+        "scheduledMs": 89391.69999998808,
+        "deltaMs": -126
+      },
+      {
+        "case": "nexus-study-local-normal.json",
+        "name": "intake",
+        "id": "cue-80",
+        "frameMs": 75357.09999999404,
+        "scheduledMs": 75273,
+        "deltaMs": -84.1
+      },
+      {
+        "case": "nexus-study-local-normal.json",
+        "name": "printer",
+        "id": "cue-81",
+        "frameMs": 77107.80000001192,
+        "scheduledMs": 77023.90000000596,
+        "deltaMs": -83.9
+      },
+      {
+        "case": "nexus-study-review-normal.json",
+        "name": "intake",
+        "id": "cue-150",
+        "frameMs": 77068.39999997616,
+        "scheduledMs": 76983.69999998808,
+        "deltaMs": -84.7
+      },
+      {
+        "case": "nexus-study-review-normal.json",
+        "name": "printer",
+        "id": "cue-151",
+        "frameMs": 78818.79999998212,
+        "scheduledMs": 78735.29999998212,
+        "deltaMs": -83.5
+      },
+      {
+        "case": "nexus-study-split-normal.json",
+        "name": "intake",
+        "id": "cue-166",
+        "frameMs": 87832.09999999404,
+        "scheduledMs": 87747.09999999404,
+        "deltaMs": -85
+      },
+      {
+        "case": "nexus-study-split-normal.json",
+        "name": "printer",
+        "id": "cue-167",
+        "frameMs": 89580.29999998212,
+        "scheduledMs": 89496.09999999404,
+        "deltaMs": -84.2
+      },
+      {
+        "case": "nexus-study-split-normal.json",
+        "name": "roll",
+        "id": "cue-187",
+        "frameMs": 110833.39999997616,
+        "scheduledMs": 110705.89999997616,
+        "deltaMs": -127.5
+      },
+      {
+        "case": "pixel-bright-dispatch-normal.json",
+        "name": "printer",
+        "id": "cue-2",
+        "frameMs": 3384.300000011921,
+        "scheduledMs": 3290.5,
+        "deltaMs": -93.8
+      },
+      {
+        "case": "pixel-bright-dispatch-normal.json",
+        "name": "roll",
+        "id": "cue-19",
+        "frameMs": 21623.90000000596,
+        "scheduledMs": 21498.59999999404,
+        "deltaMs": -125.3
+      },
+      {
+        "case": "pixel-bright-local-normal.json",
+        "name": "printer",
+        "id": "cue-2",
+        "frameMs": 3373.2000000178814,
+        "scheduledMs": 3278.800000011921,
+        "deltaMs": -94.4
+      },
+      {
+        "case": "pixel-bright-review-normal.json",
+        "name": "intake",
+        "id": "cue-15",
+        "frameMs": 3269.7999999821186,
+        "scheduledMs": 3143.0999999940395,
+        "deltaMs": -126.7
+      },
+      {
+        "case": "pixel-bright-split-normal.json",
+        "name": "intake",
+        "id": "cue-37",
+        "frameMs": 4607,
+        "scheduledMs": 4526.5999999940395,
+        "deltaMs": -80.4
+      },
+      {
+        "case": "pixel-bright-split-normal.json",
+        "name": "roll",
+        "id": "cue-58",
+        "frameMs": 27597.399999976158,
+        "scheduledMs": 27472.79999998212,
+        "deltaMs": -124.6
+      },
+      {
+        "case": "pixel-study-dispatch-normal.json",
+        "name": "intake",
+        "id": "cue-54",
+        "frameMs": 16013.799999982119,
+        "scheduledMs": 15932.899999976158,
+        "deltaMs": -80.9
+      },
+      {
+        "case": "pixel-study-dispatch-normal.json",
+        "name": "printer",
+        "id": "cue-55",
+        "frameMs": 17762.5,
+        "scheduledMs": 17679.5,
+        "deltaMs": -83
+      },
+      {
+        "case": "pixel-study-dispatch-normal.json",
+        "name": "roll",
+        "id": "cue-72",
+        "frameMs": 36059.5,
+        "scheduledMs": 35933.19999998808,
+        "deltaMs": -126.3
+      },
+      {
+        "case": "pixel-study-local-normal.json",
+        "name": "intake",
+        "id": "cue-44",
+        "frameMs": 23913.5,
+        "scheduledMs": 23831.90000000596,
+        "deltaMs": -81.6
+      },
+      {
+        "case": "pixel-study-local-normal.json",
+        "name": "printer",
+        "id": "cue-45",
+        "frameMs": 25661.5,
+        "scheduledMs": 25578.40000000596,
+        "deltaMs": -83.1
+      },
+      {
+        "case": "pixel-study-review-normal.json",
+        "name": "intake",
+        "id": "cue-44",
+        "frameMs": 34201,
+        "scheduledMs": 34117.69999998808,
+        "deltaMs": -83.3
+      },
+      {
+        "case": "pixel-study-review-normal.json",
+        "name": "printer",
+        "id": "cue-45",
+        "frameMs": 35947,
+        "scheduledMs": 35863.09999999404,
+        "deltaMs": -83.9
+      },
+      {
+        "case": "pixel-study-split-normal.json",
+        "name": "intake",
+        "id": "cue-77",
+        "frameMs": 39104.59999999404,
+        "scheduledMs": 39022.79999998212,
+        "deltaMs": -81.8
+      },
+      {
+        "case": "pixel-study-split-normal.json",
+        "name": "printer",
+        "id": "cue-78",
+        "frameMs": 40852.5,
+        "scheduledMs": 40768.5,
+        "deltaMs": -84
+      },
+      {
+        "case": "pixel-study-split-normal.json",
+        "name": "roll",
+        "id": "cue-97",
+        "frameMs": 62146.19999998808,
+        "scheduledMs": 62019.5,
+        "deltaMs": -126.7
+      }
+    ]
+  }
+}

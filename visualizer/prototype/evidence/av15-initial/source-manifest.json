@@ -1,0 +1,125 @@
+{
+  "recorded_utc": "2026-11-28T00:54:33.722083+00:00",
+  "method": "Original native file bytes checked before writing; no timestamp setters; files retained original creation dates where previously present.",
+  "files": [
+    {
+      "path": "visualizer/prototype/app.js",
+      "baseline": "89a23c87eddebb3244cb4f2174b66d042b043e41",
+      "sha256": "c7841ebe39ba2f3a7bf3ba57455435bd1f3d5c4f0eb900022dd9f53e681d567d",
+      "observed_creation_utc": "2026-11-27T22:40:13.232043+00:00",
+      "observed_modified_utc": "2026-11-28T00:54:33.560858+00:00"
+    },
+    {
+      "path": "visualizer/prototype/index.html",
+      "baseline": "a9a7bd2df3327d42b173c7d19472c170f76b4ef7",
+      "sha256": "7fd1f6221191edaca12d12704811d3e43911249f416c4496c32b7f41e44fa369",
+      "observed_creation_utc": "2026-11-27T22:40:13.527349+00:00",
+      "observed_modified_utc": "2026-11-28T00:54:33.573894+00:00"
+    },
+    {
+      "path": "visualizer/prototype/styles.css",
+      "baseline": "3063c2b9b277029f5eacf06d3a97ba49c464ddd8",
+      "sha256": "44e750a83c21dc2cac31d3b8b5d53c8515efc7729921a4d7a349b5cf0a7f54e1",
+      "observed_creation_utc": "2026-11-27T22:40:13.700368+00:00",
+      "observed_modified_utc": "2026-11-28T00:54:33.580910+00:00"
+    },
+    {
+      "path": "visualizer/prototype/scene.js",
+      "baseline": "e020b957e37d4715179c407d8f542ccb847fc30c",
+      "sha256": "9a426fab1c000dce8ec95927e7f2469b4187d9e4f5c029226e535fb01162d5ea",
+      "observed_creation_utc": "2026-11-27T22:40:13.684434+00:00",
+      "observed_modified_utc": "2026-11-28T00:54:33.585540+00:00"
+    },
+    {
+      "path": "visualizer/prototype/preview-state.js",
+      "baseline": "7a2995a1d0b6831d3b6bfa83e2468350553fa32c",
+      "sha256": "4a2209f83e62691c2ba1d0dc955022b01dc9f5901deb2189e83830499cd97726",
+      "observed_creation_utc": "2026-11-27T22:40:13.619327+00:00",
+      "observed_modified_utc": "2026-11-28T00:54:33.596584+00:00"
+    },
+    {
+      "path": "visualizer/prototype/preview-state.test.mjs",
+      "baseline": "6ff12da77d4348469a7ee4bc822873d71a4c828e",
+      "sha256": "b98eae6236b43b0f2b2951b6c875871f5615113e1f546ae7892240a7bdad0645",
+      "observed_creation_utc": "2026-11-27T22:40:13.624325+00:00",
+      "observed_modified_utc": "2026-11-28T00:54:33.606371+00:00"
+    },
+    {
+      "path": "visualizer/prototype/package.json",
+      "baseline": "502ac4cfd59a6817eccaeb003ad8c12c7d922031",
+      "sha256": "3e9556578dfd6bce5b0fe7a7c1c20742223c80587ec9f7d0cd63a4c77ba528d7",
+      "observed_creation_utc": "2026-11-27T22:40:13.578594+00:00",
+      "observed_modified_utc": "2026-11-28T00:54:33.612881+00:00"
+    },
+    {
+      "path": "visualizer/prototype/awareness.js",
+      "baseline": null,
+      "sha256": "3c7c9436e2194c550456d86a796f95514e1bfd291203e146da779a75f1487728",
+      "observed_creation_utc": "2026-11-28T00:54:33.619901+00:00",
+      "observed_modified_utc": "2026-11-28T00:54:33.619901+00:00"
+    },
+    {
+      "path": "visualizer/prototype/awareness.test.mjs",
+      "baseline": null,
+      "sha256": "d61971d81c9169c886b8356e1e3d7269cab814a15dee59958bc17e359dd01d92",
+      "observed_creation_utc": "2026-11-28T00:54:33.631958+00:00",
+      "observed_modified_utc": "2026-11-28T00:54:33.631958+00:00"
+    },
+    {
+      "path": "visualizer/prototype/pixel-head.js",
+      "baseline": "cf8f8acc5a38360f9a57e34859b2733873940769",
+      "sha256": "e936dbd08bc22b4fd993d1f27bae03ed4fe7df7b5aed009c33b756bd4448161a",
+      "observed_creation_utc": "2026-11-27T22:40:13.599597+00:00",
+      "observed_modified_utc": "2026-11-28T00:54:33.639470+00:00"
+    },
+    {
+      "path": "visualizer/prototype/cast-rig.js",
+      "baseline": "94d3b1c96ac6c2ebb4c2d7977404e5f7a5b4d4f9",
+      "sha256": "3ded333c09b653fb56a1c26dc99106fe596bddec355e78830d060a8cefc145d5",
+      "observed_creation_utc": "2026-11-27T22:40:13.260433+00:00",
+      "observed_modified_utc": "2026-11-28T00:54:33.650995+00:00"
+    },
+    {
+      "path": "visualizer/prototype/cinematic-rig.js",
+      "baseline": null,
+      "sha256": "c042745a544e69be16f988fbbb3bcc504d024de23a4b7896370054272095c146",
+      "observed_creation_utc": "2026-11-28T00:54:33.663016+00:00",
+      "observed_modified_utc": "2026-11-28T00:54:33.663016+00:00"
+    },
+    {
+      "path": "visualizer/prototype/scene-finishing.js",
+      "baseline": null,
+      "sha256": "c5c7eb79e425b6b50031776ca62d04d9a060f3f02067742193e39bf19d76ee88",
+      "observed_creation_utc": "2026-11-28T00:54:33.673540+00:00",
+      "observed_modified_utc": "2026-11-28T00:54:33.673540+00:00"
+    },
+    {
+      "path": "visualizer/prototype/cinematic.test.mjs",
+      "baseline": null,
+      "sha256": "047c5b337aea25a9a6b08e0cba484d8c0cce3d94d346aca4026ba6331435d538",
+      "observed_creation_utc": "2026-11-28T00:54:33.683555+00:00",
+      "observed_modified_utc": "2026-11-28T00:54:33.683555+00:00"
+    },
+    {
+      "path": "visualizer/prototype/qa/av15-browser.mjs",
+      "baseline": null,
+      "sha256": "8b6868aeb8270ec3ba338e41d4fb360ad03a52c89ee220ea9833f1ed5900fc23",
+      "observed_creation_utc": "2026-11-28T00:54:33.691664+00:00",
+      "observed_modified_utc": "2026-11-28T00:54:33.691664+00:00"
+    },
+    {
+      "path": "visualizer/prototype/qa/av15-probe.js",
+      "baseline": null,
+      "sha256": "a4d55ca52bc9bfd9dbd92d672583e0cc565cd25e20ffe2e15ed8f5669e1a3123",
+      "observed_creation_utc": "2026-11-28T00:54:33.701421+00:00",
+      "observed_modified_utc": "2026-11-28T00:54:33.701421+00:00"
+    },
+    {
+      "path": "visualizer/prototype/qa/av15-edges.mjs",
+      "baseline": null,
+      "sha256": "6fd0117d9902ebeb092cd5e0b8a649a1f227fc0ce7ccdb3df7d993d273d9ef78",
+      "observed_creation_utc": "2026-11-28T00:54:33.713466+00:00",
+      "observed_modified_utc": "2026-11-28T00:54:33.713466+00:00"
+    }
+  ]
+}

@@ -1,0 +1,856 @@
+{
+  "robot": "aureus",
+  "room": "study",
+  "outcome": "split",
+  "reduced": false,
+  "sync": [
+    {
+      "name": "intake",
+      "id": "cue-278",
+      "frameMs": 190239.09999999404,
+      "scheduledMs": 190154.19999998808,
+      "deltaMs": -84.9
+    },
+    {
+      "name": "printer",
+      "id": "cue-279",
+      "frameMs": 191987.59999999404,
+      "scheduledMs": 191902.89999997616,
+      "deltaMs": -84.7
+    },
+    {
+      "name": "pen",
+      "id": "cue-286",
+      "frameMs": 199662.29999998212,
+      "scheduledMs": 199620.5,
+      "deltaMs": -41.8
+    },
+    {
+      "name": "nib",
+      "id": "nib-0-0-0",
+      "frameMs": 201622.69999998808,
+      "scheduledMs": 201622.79999998212,
+      "deltaMs": 0.1
+    },
+    {
+      "name": "nib",
+      "id": "nib-0-0-1",
+      "frameMs": 201836.29999998212,
+      "scheduledMs": 201793.79999998212,
+      "deltaMs": -42.5
+    },
+    {
+      "name": "nib",
+      "id": "nib-0-0-2",
+      "frameMs": 202007.69999998808,
+      "scheduledMs": 201965,
+      "deltaMs": -42.7
+    },
+    {
+      "name": "nib",
+      "id": "nib-0-0-3",
+      "frameMs": 202178.89999997616,
+      "scheduledMs": 202137,
+      "deltaMs": -41.9
+    },
+    {
+      "name": "nib",
+      "id": "nib-0-1-0",
+      "frameMs": 202734.89999997616,
+      "scheduledMs": 202735.09999999404,
+      "deltaMs": 0.2
+    },
+    {
+      "name": "nib",
+      "id": "nib-0-1-1",
+      "frameMs": 202946.79999998212,
+      "scheduledMs": 202904.89999997616,
+      "deltaMs": -41.9
+    },
+    {
+      "name": "nib",
+      "id": "nib-0-1-2",
+      "frameMs": 203117,
+      "scheduledMs": 203074.89999997616,
+      "deltaMs": -42.1
+    },
+    {
+      "name": "nib",
+      "id": "nib-0-1-3",
+      "frameMs": 203287.5,
+      "scheduledMs": 203245.19999998808,
+      "deltaMs": -42.3
+    },
+    {
+      "name": "nib",
+      "id": "nib-0-2-0",
+      "frameMs": 203840.39999997616,
+      "scheduledMs": 203883.79999998212,
+      "deltaMs": 43.4
+    },
+    {
+      "name": "nib",
+      "id": "nib-0-2-1",
+      "frameMs": 204053.59999999404,
+      "scheduledMs": 204011.5,
+      "deltaMs": -42.1
+    },
+    {
+      "name": "nib",
+      "id": "nib-0-2-2",
+      "frameMs": 204225.19999998808,
+      "scheduledMs": 204182.79999998212,
+      "deltaMs": -42.4
+    },
+    {
+      "name": "nib",
+      "id": "nib-0-2-3",
+      "frameMs": 204394.59999999404,
+      "scheduledMs": 204352.79999998212,
+      "deltaMs": -41.8
+    },
+    {
+      "name": "roll",
+      "id": "cue-299",
+      "frameMs": 213262.79999998212,
+      "scheduledMs": 213136.29999998212,
+      "deltaMs": -126.5
+    },
+    {
+      "name": "outlet",
+      "id": "cue-309",
+      "frameMs": 220425.29999998212,
+      "scheduledMs": 220382.89999997616,
+      "deltaMs": -42.4
+    }
+  ],
+  "startMs": 189432,
+  "durationMs": 33978,
+  "frames": 797,
+  "counts": [
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "maxGripErrorPx": 1.1368683772161603e-13,
+  "inkChanges": 30,
+  "heldProps": [
+    "paper",
+    "pen",
+    "note",
+    "capsule",
+    "cap"
+  ],
+  "closedAfterLoad": true,
+  "phases": [
+    {
+      "text": "At rest",
+      "ms": 40
+    },
+    {
+      "text": "Assignment capsule travelling into INTAKE",
+      "ms": 765
+    },
+    {
+      "text": "The intake prints a new assignment",
+      "ms": 2513
+    },
+    {
+      "text": "Reaching for the edge of the sheet",
+      "ms": 3236
+    },
+    {
+      "text": "Lifting and reading the assignment",
+      "ms": 4902
+    },
+    {
+      "text": "Lowering the sheet onto the work mat",
+      "ms": 7374
+    },
+    {
+      "text": "Picking up the pen",
+      "ms": 8868
+    },
+    {
+      "text": "Considering the assignment with the pen clear of the paper",
+      "ms": 10486
+    },
+    {
+      "text": "Writing with the nib on the paper",
+      "ms": 11722
+    },
+    {
+      "text": "Returning the pen to its resting place",
+      "ms": 15048
+    },
+    {
+      "text": "Taking the sheet by its rear edge",
+      "ms": 16413
+    },
+    {
+      "text": "Carrying the sheet to review",
+      "ms": 17606
+    },
+    {
+      "text": "Holding the carrier and unscrewing its cap",
+      "ms": 19439
+    },
+    {
+      "text": "Setting the cap on the desk",
+      "ms": 21699
+    },
+    {
+      "text": "Folding and rolling the finished sheet",
+      "ms": 22554
+    },
+    {
+      "text": "Aligning the rolled result with the open carrier",
+      "ms": 25236
+    },
+    {
+      "text": "Sliding the result into the carrier",
+      "ms": 26133
+    },
+    {
+      "text": "Picking up the cap",
+      "ms": 27285
+    },
+    {
+      "text": "Closing the carrier",
+      "ms": 28139
+    },
+    {
+      "text": "Carrying the closed capsule to the outbound tube",
+      "ms": 29032
+    },
+    {
+      "text": "Capsule travelling inside the outbound tube",
+      "ms": 30993
+    },
+    {
+      "text": "At rest",
+      "ms": 33978
+    }
+  ],
+  "distinctAtlasLensPositions": {
+    "writing": 0,
+    "inbound": 0,
+    "outbound": 0
+  },
+  "cues": [
+    {
+      "epoch": 32,
+      "id": "cue-278",
+      "name": "intake",
+      "category": "machinery",
+      "visualMs": 190154.09999999404,
+      "variant": 1,
+      "pan": -0.8697916666666666,
+      "endPan": -0.5260416666666666,
+      "scheduledMs": 190154.19999998808,
+      "audioTime": 189.93066666666667,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "run-16-event-87",
+      "name": "impact",
+      "category": "machinery",
+      "visualMs": 191902.5,
+      "variant": 2,
+      "pan": -0.5260416666666666,
+      "endPan": -0.5260416666666666,
+      "scheduledMs": 191902.59999999404,
+      "audioTime": 191.68,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "run-16-event-87",
+      "name": "scanner",
+      "category": "machinery",
+      "visualMs": 191902.59999999404,
+      "variant": 2,
+      "pan": -0.5260416666666666,
+      "endPan": -0.5260416666666666,
+      "scheduledMs": 191902.89999997616,
+      "audioTime": 191.68,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-279",
+      "name": "printer",
+      "category": "machinery",
+      "visualMs": 191902.89999997616,
+      "variant": 0,
+      "pan": -0.5260416666666666,
+      "endPan": -0.5260416666666666,
+      "scheduledMs": 191902.89999997616,
+      "audioTime": 191.68,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-280",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 192625.29999998212,
+      "variant": 1,
+      "pan": -0.46484375,
+      "endPan": -0.46484375,
+      "scheduledMs": 192625.39999997616,
+      "audioTime": 192.4,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-281",
+      "name": "paper",
+      "category": "foley",
+      "visualMs": 194291.39999997616,
+      "variant": 1,
+      "pan": -0.5261383629136936,
+      "endPan": -0.5261383629136936,
+      "scheduledMs": 194291.59999999404,
+      "audioTime": 194.072,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-282",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 194291.59999999404,
+      "variant": 3,
+      "pan": -0.09244791666666667,
+      "endPan": -0.09244791666666667,
+      "scheduledMs": 194291.59999999404,
+      "audioTime": 194.072,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-283",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 196763.09999999404,
+      "variant": 0,
+      "pan": -0.006510416666666667,
+      "endPan": -0.006510416666666667,
+      "scheduledMs": 196763.19999998808,
+      "audioTime": 196.54133333333334,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-284",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 198257.79999998212,
+      "variant": 1,
+      "pan": -0.13411458333333334,
+      "endPan": -0.13411458333333334,
+      "scheduledMs": 198257.89999997616,
+      "audioTime": 198.04,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-285",
+      "name": "hum",
+      "category": "robot",
+      "visualMs": 199110.19999998808,
+      "variant": 1,
+      "pan": 0,
+      "endPan": 0,
+      "scheduledMs": 199111.69999998808,
+      "audioTime": 198.89066666666668,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-286",
+      "name": "pen",
+      "category": "foley",
+      "visualMs": 199620.39999997616,
+      "variant": 1,
+      "pan": 0.06247100421291085,
+      "endPan": 0.06247100421291085,
+      "scheduledMs": 199620.5,
+      "audioTime": 199.4,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-287",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 199875.29999998212,
+      "variant": 0,
+      "pan": 0.041666666666666664,
+      "endPan": 0.041666666666666664,
+      "scheduledMs": 199875.39999997616,
+      "audioTime": 199.65066666666667,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-288",
+      "name": "thought",
+      "category": "robot",
+      "visualMs": 200344.59999999404,
+      "variant": 1,
+      "pan": 0,
+      "endPan": 0,
+      "scheduledMs": 200345.79999998212,
+      "audioTime": 200.12,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "nib-0-0-0",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 201622.79999998212,
+      "variant": 1,
+      "pan": -0.06242817195846051,
+      "endPan": -0.06242817195846051,
+      "scheduledMs": 201622.79999998212,
+      "audioTime": 201.4,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "nib-0-0-1",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 201793.69999998808,
+      "variant": 2,
+      "pan": -0.060470894658860797,
+      "endPan": -0.060470894658860797,
+      "scheduledMs": 201793.79999998212,
+      "audioTime": 201.57066666666665,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "nib-0-0-2",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 201964.89999997616,
+      "variant": 3,
+      "pan": -0.051252468647683035,
+      "endPan": -0.051252468647683035,
+      "scheduledMs": 201965,
+      "audioTime": 201.74133333333333,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "nib-0-0-3",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 202136.89999997616,
+      "variant": 0,
+      "pan": -0.042164479445941705,
+      "endPan": -0.042164479445941705,
+      "scheduledMs": 202137,
+      "audioTime": 201.92,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "nib-0-1-0",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 202735,
+      "variant": 2,
+      "pan": -0.06211317634464253,
+      "endPan": -0.06211317634464253,
+      "scheduledMs": 202735.09999999404,
+      "audioTime": 202.512,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "nib-0-1-1",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 202904.69999998808,
+      "variant": 1,
+      "pan": -0.06030206080668258,
+      "endPan": -0.06030206080668258,
+      "scheduledMs": 202904.89999997616,
+      "audioTime": 202.68,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "nib-0-1-2",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 203074.79999998212,
+      "variant": 0,
+      "pan": -0.051371685580362016,
+      "endPan": -0.051371685580362016,
+      "scheduledMs": 203074.89999997616,
+      "audioTime": 202.85066666666665,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "nib-0-1-3",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 203245,
+      "variant": 3,
+      "pan": -0.04238559871431254,
+      "endPan": -0.04238559871431254,
+      "scheduledMs": 203245.19999998808,
+      "audioTime": 203.02133333333333,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "nib-0-2-0",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 203883.59999999404,
+      "variant": 3,
+      "pan": -0.062132609978784746,
+      "endPan": -0.062132609978784746,
+      "scheduledMs": 203883.79999998212,
+      "audioTime": 203.66133333333335,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "nib-0-2-1",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 204011.39999997616,
+      "variant": 0,
+      "pan": -0.06013232468617735,
+      "endPan": -0.06013232468617735,
+      "scheduledMs": 204011.5,
+      "audioTime": 203.792,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "nib-0-2-2",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 204182.79999998212,
+      "variant": 1,
+      "pan": -0.05115429416252567,
+      "endPan": -0.05115429416252567,
+      "scheduledMs": 204182.79999998212,
+      "audioTime": 203.96,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "nib-0-2-3",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 204352.59999999404,
+      "variant": 2,
+      "pan": -0.04212333623480132,
+      "endPan": -0.04212333623480132,
+      "scheduledMs": 204352.79999998212,
+      "audioTime": 204.13066666666666,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-289",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 204437.09999999404,
+      "variant": 2,
+      "pan": 0.08471033171061615,
+      "endPan": 0.08471033171061615,
+      "scheduledMs": 204437.19999998808,
+      "audioTime": 204.22133333333332,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-290",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 205802.09999999404,
+      "variant": 0,
+      "pan": -0.028645833333333332,
+      "endPan": -0.028645833333333332,
+      "scheduledMs": 205802.29999998212,
+      "audioTime": 205.58133333333333,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-291",
+      "name": "paper",
+      "category": "foley",
+      "visualMs": 206995.09999999404,
+      "variant": 0,
+      "pan": -0.06757326140463278,
+      "endPan": -0.06757326140463278,
+      "scheduledMs": 206995.19999998808,
+      "audioTime": 206.77066666666667,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-292",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 206995.29999998212,
+      "variant": 2,
+      "pan": 0.3841145833333333,
+      "endPan": 0.3841145833333333,
+      "scheduledMs": 206995.29999998212,
+      "audioTime": 206.77066666666667,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "run-16-event-91",
+      "name": "director",
+      "category": "roles",
+      "visualMs": 208829.29999998212,
+      "variant": 1,
+      "pan": -0.4049479166666667,
+      "endPan": -0.4049479166666667,
+      "scheduledMs": 208829.39999997616,
+      "audioTime": 208.61066666666667,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-293",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 208829.39999997616,
+      "variant": 1,
+      "pan": 0.18229166666666666,
+      "endPan": 0.18229166666666666,
+      "scheduledMs": 208829.39999997616,
+      "audioTime": 208.61066666666667,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-294",
+      "name": "impact",
+      "category": "machinery",
+      "visualMs": 210235.59999999404,
+      "variant": 1,
+      "pan": 0.16414926182686163,
+      "endPan": 0.16414926182686163,
+      "scheduledMs": 210235.69999998808,
+      "audioTime": 210.01066666666668,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-295",
+      "name": "impact",
+      "category": "machinery",
+      "visualMs": 210533.39999997616,
+      "variant": 0,
+      "pan": 0.1249301275150428,
+      "endPan": 0.1249301275150428,
+      "scheduledMs": 210533.5,
+      "audioTime": 210.312,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-296",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 210533.5,
+      "variant": 2,
+      "pan": 0.08854166666666667,
+      "endPan": 0.08854166666666667,
+      "scheduledMs": 210533.5,
+      "audioTime": 210.312,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-297",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 211088.5,
+      "variant": 1,
+      "pan": 0.036458333333333336,
+      "endPan": 0.036458333333333336,
+      "scheduledMs": 211088.69999998808,
+      "audioTime": 210.872,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-298",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 211944.09999999404,
+      "variant": 0,
+      "pan": -0.12630208333333334,
+      "endPan": -0.12630208333333334,
+      "scheduledMs": 211944.19999998808,
+      "audioTime": 211.72,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-299",
+      "name": "roll",
+      "category": "foley",
+      "visualMs": 213135.69999998808,
+      "variant": 1,
+      "pan": -0.06770833333333333,
+      "endPan": -0.06770833333333333,
+      "scheduledMs": 213136.29999998212,
+      "audioTime": 212.912,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-300",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 213136.29999998212,
+      "variant": 2,
+      "pan": -0.10026041666666667,
+      "endPan": -0.10026041666666667,
+      "scheduledMs": 213136.39999997616,
+      "audioTime": 212.912,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-301",
+      "name": "paper",
+      "category": "foley",
+      "visualMs": 214625,
+      "variant": 2,
+      "pan": -0.06773943228112349,
+      "endPan": -0.06773943228112349,
+      "scheduledMs": 214625.09999999404,
+      "audioTime": 214.4,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-302",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 214625.09999999404,
+      "variant": 0,
+      "pan": -0.046875,
+      "endPan": -0.046875,
+      "scheduledMs": 214625.09999999404,
+      "audioTime": 214.4,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-303",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 215521.89999997616,
+      "variant": 3,
+      "pan": 0.032552083333333336,
+      "endPan": 0.032552083333333336,
+      "scheduledMs": 215522,
+      "audioTime": 215.30133333333333,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-304",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 216674.59999999404,
+      "variant": 2,
+      "pan": 0.036458333333333336,
+      "endPan": 0.036458333333333336,
+      "scheduledMs": 216674.69999998808,
+      "audioTime": 216.45066666666668,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-305",
+      "name": "impact",
+      "category": "machinery",
+      "visualMs": 217527.89999997616,
+      "variant": 2,
+      "pan": 0.035809193168558906,
+      "endPan": 0.035809193168558906,
+      "scheduledMs": 217528.09999999404,
+      "audioTime": 217.312,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-306",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 217528.09999999404,
+      "variant": 0,
+      "pan": 0.026041666666666668,
+      "endPan": 0.026041666666666668,
+      "scheduledMs": 217528.09999999404,
+      "audioTime": 217.312,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-307",
+      "name": "impact",
+      "category": "machinery",
+      "visualMs": 218123.5,
+      "variant": 0,
+      "pan": 0.06510416666666667,
+      "endPan": 0.06510416666666667,
+      "scheduledMs": 218123.59999999404,
+      "audioTime": 217.90133333333333,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-308",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 218421.89999997616,
+      "variant": 2,
+      "pan": 0.49072922325572615,
+      "endPan": 0.49072922325572615,
+      "scheduledMs": 218421.89999997616,
+      "audioTime": 218.2,
+      "disposition": "played"
+    },
+    {
+      "epoch": 32,
+      "id": "cue-309",
+      "name": "outlet",
+      "category": "machinery",
+      "visualMs": 220382.79999998212,
+      "variant": 1,
+      "pan": 0.4765625,
+      "endPan": 0.8671875,
+      "scheduledMs": 220382.89999997616,
+      "audioTime": 220.16,
+      "disposition": "played"
+    }
+  ],
+  "failures": []
+}

@@ -11,7 +11,7 @@ cd visualizer
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Then open `http://127.0.0.1:8000/prototype/`. For the retained APL archive, first change to `docs/contests/AGENTWARE-2026/Agent Visualizer` and run the same server command. All art paths remain relative to this component. The ES modules require a static server; opening `index.html` directly with `file://` is not supported. Stop the manually started server when finished. The development-session cloud preview uses the managed Sites daemon instead of this command; neither route deploys a contest application.
+Then open `http://127.0.0.1:8000/prototype/`. For the retained APL archive, first change to `docs/contests/AGENTWARE-2026/Agent Visualizer` and run the same server command. All art paths remain relative to this component. The ES modules require a static server; opening `index.html` directly with `file://` is not supported. Stop the manually started server when finished. The current review uses the isolated Windows worktree and a loopback static server. Historical C7 captures used a separate cloud preview; neither route deploys a contest application.
 
 ## The workstation and Work list
 
@@ -19,6 +19,7 @@ Then open `http://127.0.0.1:8000/prototype/`. For the retained APL archive, firs
 2. Expand an assignment to read its recorded steps. The row shows a **green check** when completion is recorded and an **amber warning triangle** when it has an unresolved review. A completed result with a separate pending note shows both marks. Status words accompany the symbols. Click the row again to collapse it, or focus its summary and use Enter or Space.
 3. Preview another cycle to add another assignment. The examples cycle through sending a completed result, flagging intake directly for review, sending a safe result with a retained review note, and keeping a completed result on the desk. Review entries stay in the list and on the physical pile until explicitly resolved.
 4. Use the robot portrait to change characters and the room thumbnails to switch between the bright studio and the teal study. Selections preserve the work list, paper pile and current gesture, including objects held in the robot’s hands. On a narrow screen, **Work** sits below the desk.
+5. Select **Sound off** to enable the workshop’s local sound. It starts muted on every page load. Tube travel follows the left/right position of the carrier; printing, paper, nib and mechanical cues follow the actual demonstration. Director has a distinct two-note buzzer and Continuity is substantially quieter. The label and pressed state show whether sound is enabled; an unavailable audio device leaves the visual preview usable.
 
 The source badge identifies **Demonstration · No live connection** on initial load. Received, Completed and Needs review appear on the workstation. The review count stays exact after the visible stack reaches eight sheets. The work history records completion, dispatch and delivery separately.
 
@@ -29,7 +30,16 @@ The source badge identifies **Demonstration · No live connection** on initial l
 - **Sample controls** let you pick a specific outcome, pause and resume a cycle, stop a sample, or reset the demonstration. **Resolve one review slip** closes one identified demonstration note.
 - **Pose**, **Head direction**, **Expression** and **Move the arms** expose the presets, head and chair adjustments, shoulder/elbow/wrist sliders and arm depth. Available controls depend on the robot. Pixel uses cyan eyes, Nexus coordinates its eyes and mouth, and Atlas moves its optic in the fixed opening.
 - **Quiet idle personality** permits cosmetic gaze, settling, dozing and waking after the demonstration explicitly establishes idle. **Reduced motion** suppresses those movements and shortens task transitions. **Show placement guides** and **Hide character art** support visual checks.
+- **Sound & behavior** contains separate master, machinery, foley, robot and role volumes. **Working personality** controls optional glances, thoughtful vocalizations, humming and small pen adjustments. **Long work** extends an explicitly labeled demonstration to expose the working behaviors. The three **Demo** event buttons insert a simulated queued assignment or role signal; they never represent an actual connected agent.
 - **Inspect saved observations** loads the synthetic example or a sanitized export. In this mode the badge reads **Saved observations · Not live**, work details show the imported facts, and any last-known or unavailable values are labeled. Absolute totals without item IDs appear as a summary. **Back to demonstration** returns to the normal preview. [Observation file format](RUNTIME_INTERFACE.md)
+
+## Awareness and local sound
+
+Eyes lead registered head turns toward the intake, held page, work surface and outgoing capsule. Atlas’s optic moves independently inside its fixed aperture in front, sideways and downward views. A queued demonstration arrival can attract the robot’s gaze while the current nib remains on the page. The active sheet and work owner stay unchanged. Pixel is the most playful, Nexus more measured, Atlas led by its optic, and Aureus the most restrained.
+
+Primary choreography owns hands and objects. Environmental reactions affect head and gaze; optional acting is composed over that pose. Pen play is permitted only during a lifted-nib interval and returns to the original grip before writing resumes. Confirmed idle retains the existing relaxation, doze and wake behavior. Neither a cosmetic glance nor a hum emits a receipt, completion, consultation or other factual event. Imported observations remain settled and silent. No live producer has been added.
+
+All fourteen sound families are original, seeded synthesis in `sound.js`, with four variants and cast-specific robot voices. They require no downloads, paid service, model API or ongoing connection. [Sound provenance and reproducible recordings](work-notes/sound-av11.md) preserve source hashes, authoring details, recipes and measured levels. Pause, stop, reset, appearance changes and browser visibility changes cancel or fade active sound without a replay backlog. Reduced motion suppresses decorative cue bursts while preserving explicit role indicators.
 
 ## Modules and measurements
 
@@ -45,6 +55,9 @@ The source badge identifies **Demonstration · No live connection** on initial l
 | `environment.js` | Registered dark background behind the common desk and tube foreground |
 | `motion.js` | Contact inverse kinematics, grip-relative transforms and distance-based route interpolation |
 | `personality.js` | Deterministic cosmetic idle samples gated by confirmed eligibility |
+| `awareness.js` | Seeded working reactions, target projection, eye-first head blending and grip-safe pen adjustment |
+| `sound.js` | Original cue synthesis, stereo buses, envelopes, deduplication, cancellation and audio failure recovery |
+| `cinematic-rig.js`, `scene-finishing.js` | Source-derived cast fingers, seated Aureus support, restrained desk shadows and tube reflections |
 | `preview-state.js` | Separate demonstration receipt, completion, dispatch, delivery, review identities and role activity |
 | `observations.js`, `RUNTIME_INTERFACE.md` | Strict read-only export reducer, source scope, sequencing and availability contract |
 | `qa/`, `evidence/`, `work-notes/` | Proportionate integration checks, actual browser captures, rendered motion and review dispositions |
@@ -58,10 +71,19 @@ The scene is 1536 × 865. Prop poses use paper center, pen nib, and carrier cent
 From this directory:
 
 ```sh
-node --test preview-state.test.mjs observations.test.mjs motion.test.mjs personality.test.mjs work-list.test.mjs
+npm test
 ```
 
 These focused tests cover source semantics, unknown/stale state, replay and contradictory input, kinematic contacts, route interpolation, idle eligibility and the identities, marks and details shown in the work list. They do not certify a live provider.
+
+The AV11–AV15 source has 62 focused cases, including sound permission/graph recovery, cancellation, cue coalescing, gaze bounds, event priority, independent working behavior and cast finger projection. The browser qualification driver uses Node 22+ and an installed Chrome executable, with an isolated temporary profile and loopback server. Supply `CHROME_PATH` or `--chrome` if Chrome is not found automatically. Use a fresh output directory to preserve earlier evidence:
+
+```sh
+node qa/av15-browser.mjs --jobs 4 --out evidence/av15-new-run
+node qa/av15-audit.mjs evidence/av15-new-run
+```
+
+The 64 cases cover every robot, room, outcome and motion preference. Additional checks cover queued intake during writing, role bursts, extended work, interruption, appearance changes, browser visibility, denied audio, missing art and saved-source transitions. Recording captures actual Chrome compositor frames with the production post-master stereo track; it is labeled separately from deterministic SVG renders and from physical-device listening. [AV15 evidence](evidence/av15/README.md) describes the initial findings, repairs, final source pins and reproduction commands.
 
 The development-only integration fixture runs the actual application listeners and rig through a minimal DOM/RAF adapter. It needs `@napi-rs/canvas` for DOMMatrix, available in the development runtime; the browser application does not depend on it:
 
@@ -73,7 +95,9 @@ It exercises all four outcomes in normal and reduced motion, continuous ownershi
 
 ## Remaining qualification
 
-This is a layered fixed-camera renderer, not a fully modeled 3D robot. Pixel has the strongest authored head/hand coverage. Other cast rigs project their own limb segments onto the shared contacts; some reaches require modest segment scaling. Aureus reuses the gold upper-body reference and still lacks a complete seated lower-body asset. Perspective/depth at extreme manual poses, pen-play idles, richer consultation movement and final owner visual acceptance remain open. Paper rolling uses a transitional flat/rolled rendering rather than a deforming mesh.
+This is a layered fixed-camera renderer, not a fully modeled 3D robot. Pixel has the strongest authored head/hand coverage. Other cast rigs project their own limb segments onto the shared contacts; some reaches require modest segment scaling. Aureus now has a source-derived seated waist/upper-thigh projection behind the desk, but the source does not supply complete below-desk legs or a rear view. Extreme manual poses and hidden anatomy remain outside the qualified demonstration. Paper rolling uses the preserved continuous projected curl, not a deforming mesh.
+
+The real browser recordings have measured signal, stereo, timing and level checks. This ChatGPT session could not listen to audio, so headphone/speaker audition, subjective sound fatigue and Rick’s visual acceptance remain explicitly open. AV11 and AV15 remain active for that listening gate. AV16 is the actual ETHOS connection stage; AV17 is integrated regression and owner acceptance.
 
 The observation importer proves a local contract, not a connection to actual contest events. Qualifying a live source requires an identified authorized target, its event meanings, authoritative snapshots and reconnect/order guarantees. Current source findings and missing guarantees are in [RUNTIME_INTERFACE.md](RUNTIME_INTERFACE.md). No running Hermes environment, ETHOS contract or contest submission is modified by this prototype.
 

@@ -20,7 +20,7 @@ Historical stages are backfilled from preserved C0-C7 records. Their new board c
 
 ## Stage map
 
-| Stage | Outcome | C9 review state | Evidence / next boundary |
+| Stage | Outcome | Current review state | Evidence / next boundary |
 | --- | --- | --- | --- |
 | AV0 | Design and artwork recovery | completed | [Evidence](../../../visualizer/RECOVERY_STATUS_20261127.md) |
 | AV1 | Pixel scene and articulation | completed | [Evidence](../../../visualizer/CHECKPOINTS.md) |
@@ -33,11 +33,11 @@ Historical stages are backfilled from preserved C0-C7 records. Their new board c
 | AV8 | Observation scaffold correctness review | completed | [Evidence](../../../visualizer/prototype/RUNTIME_INTERFACE.md) |
 | AV9 | Final assembled implementation review | completed | [Evidence](../../../visualizer/prototype/README.md) |
 | AV10 | Repository and EUTONOS integration | completed | [Evidence](../../../AGENTS.md) |
-| AV11 | Sound engine and sound assets | planned | [Research and acceptance](../../../visualizer/prototype/work-notes/SENSORY_POLISH_RESEARCH_20261127.md) |
-| AV12 | Eye tracking and environmental awareness | planned | [Research and acceptance](../../../visualizer/prototype/work-notes/SENSORY_POLISH_RESEARCH_20261127.md) |
-| AV13 | Personality and working micro-behaviors | planned | [Research and acceptance](../../../visualizer/prototype/work-notes/SENSORY_POLISH_RESEARCH_20261127.md) |
-| AV14 | Physical animation and cinematic polish | planned | [Research and acceptance](../../../visualizer/prototype/work-notes/SENSORY_POLISH_RESEARCH_20261127.md) |
-| AV15 | Full-cast audiovisual qualification | planned | [Research and acceptance](../../../visualizer/prototype/work-notes/SENSORY_POLISH_RESEARCH_20261127.md) |
+| AV11 | Sound engine and sound assets | active; implementation and signal checks verified, listening open | [Sound and provenance](../../../visualizer/prototype/work-notes/sound-av11.md) |
+| AV12 | Eye tracking and environmental awareness | active; independently qualified for integration | [Eye comparison and review](../../../visualizer/prototype/work-notes/awareness-av12-av13.md) |
+| AV13 | Personality and working micro-behaviors | active; independently qualified for integration | [Acting and contact review](../../../visualizer/prototype/work-notes/awareness-av12-av13.md) |
+| AV14 | Physical animation and cinematic polish | active; independently qualified for integration | [Physical review](../../../visualizer/prototype/work-notes/cinematic-av14.md) |
+| AV15 | Full-cast audiovisual qualification | active; 64/64 and 8/8 verified, listening open | [Actual audiovisual evidence](../../../visualizer/prototype/evidence/av15/README.md) |
 | AV16 | Actual ETHOS agent connection and qualification | blocked | [Evidence](../../../visualizer/prototype/RUNTIME_INTERFACE.md) |
 | AV17 | Repair, regression and owner acceptance | planned | [Evidence](../../../visualizer/CHECKPOINTS.md) |
 
@@ -45,7 +45,9 @@ AV0–AV4 are complete only within original prototype scope. AV3 includes the ex
 
 AV5 is the continuation adequacy review; AV8 is the scaffold correctness/efficiency review; AV9 is the final assembled review. Each is review-only, uses exact source/consumer pins and **KEEP / CHANGE / DEFER** findings, and has a higher-capability model preference (advisory; owner choice controls). Material corrections get independent re-review. Earlier review satisfies only its examined scope.
 
-The owner inserted AV11–AV15 after C9. AV10 remains completed; the original live and acceptance stages retain their stable IDs and historical evidence but now display AV16 and AV17. The [sensory and cinematic research](../../../visualizer/prototype/work-notes/SENSORY_POLISH_RESEARCH_20261127.md) defines the five new increments; the [builder handoff](../../../visualizer/prototype/work-notes/SENSORY_POLISH_HANDOFF_20261127.md) is the next pickup. Historical C9 receipts and filenames retain the former stage labels. AV16 remains blocked on the actual producer; the campaign stays active.
+The owner inserted AV11–AV15 after C9. AV10 remains completed; the original live and acceptance stages retain their stable IDs and historical evidence but now display AV16 and AV17. The [sensory and cinematic research](../../../visualizer/prototype/work-notes/SENSORY_POLISH_RESEARCH_20261127.md) defines the five new increments. Continue from the C10/C11 [checkpoint ledger](../../../visualizer/CHECKPOINTS.md) and final evidence instead of repeating the earlier planning handoff. Historical C9 receipts and filenames retain the former stage labels. AV16 remains blocked on the actual producer; the campaign stays active.
+
+The sensory candidate has 62 passing focused tests, 64 passing actual-browser combinations, eight passing interruption/failure groups and 408 independent sound/frame timing comparisons within the 80 ms target. The first timing run and failed evidence transports are retained alongside the repaired source. Three native GPT-6.2 Astra Ultra agents authored disjoint parts and rotated into independent review. No original art or role contract changed. Actual encoded stereo audio and browser video were captured; this conversation runtime could not listen to the sound. AV11/AV15 therefore retain an explicit headphone/speaker and fatigue gate. Engineering measurements are not a substitute for audition or Rick's acceptance.
 
 ## Clean interface and bounded refinement
 
@@ -57,7 +59,7 @@ C9 has two bounded refinements justified by actual captures/motion:
 1. Preserve accepted explicit item-to-transfer associations so saved work history can display separately observed dispatch and delivery. Neither implies completion.
 2. Improve the projected paper curl using existing SVG geometry, preserving flat/rolled endpoints, prop origins, grips and shared anchors.
 
-New Aureus art, additional fingers, extreme-pose cleanup, consultation acting, pen play and cinematic work are now scoped in AV11–AV15. No new raster was required for C9. The new research is planning only; no sound assets or application changes are delivered by this planning checkpoint.
+Additional fingers, seated Aureus support, consultation reactions, pen play and cinematic work are scoped in AV11–AV15. C10/C11 implements them with source-derived masks and existing calibration; no new production raster was required. Complete below-desk Aureus anatomy and arbitrary extreme manual poses remain outside the qualified fixed-camera demonstration. The earlier research document remains a planning record; current implementation and evidence live in the linked receipts.
 
 ## Read-only producer and real qualification
 

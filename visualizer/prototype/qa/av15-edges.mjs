@@ -67,6 +67,58 @@ export async function edges({openTab,out,resultFile,version,sleep}) {
       return {workOwner:owner,heldAtQueuedReceipt:during.held,queued:state.received[1],behaviors,
         cues:result.cues.filter(e=>['director','continuity'].includes(e.name)),counts:[state.received.length,state.completed.length]};
     });
+    await check('sideways Atlas gaze and nib contact on the same incoming frames',async()=>{
+      const t=await open();await select(t,{...demo,room:'study'});await click(t,'play-cycle');
+      await t.poll("pixelPreview.getMotion().phase.startsWith('Writing with')",30000);
+      const resultPromise=t.js(`(async()=>{
+        const app=pixelPreview,root=document.querySelector('#workstation');
+        const ink=root.querySelector('[data-paper-shape="flat"] path:last-child'),lens=root.querySelector('[data-cast-part="moving-lens"]');
+        const rows=[];const initial=app.getState().activeItem;let last=ink.getAttribute('d'),incomingAt=null;
+        let peakGripError=0,peakNibError=0,maxOutstanding=0,ownership=true;
+        const start=performance.now();
+        while(performance.now()-start<5200){
+          await new Promise(resolve=>requestAnimationFrame(resolve));
+          const m=app.getMotion(),d=ink.getAttribute('d');
+          const nextInk=d&&d!==last;last=d;
+          if(incomingAt===null&&nextInk){
+            document.querySelector('#demo-intake').click();incomingAt=performance.now();
+          }
+          if(incomingAt===null)continue;
+          const pen=m.props.pen,h=m.held.pen,paper=m.props.paper;
+          const state=app.getState();
+          maxOutstanding=Math.max(maxOutstanding,state.received.length);
+          if(nextInk&&h){
+            const [x,y]=d.match(/[-.\\d]+[ ,]+[-.\\d]+$/)[0].split(/[ ,]+/).map(Number);
+            const nibError=Math.hypot(x+paper.x-pen.x,y+paper.y-pen.y);
+            const radians=pen.rotation*Math.PI/180,g=app.getAnchors()[h.side+'Grip'];
+            const wx=pen.x+pen.scale*(h.point.x*Math.cos(radians)-h.point.y*Math.sin(radians));
+            const wy=pen.y+pen.scale*(h.point.x*Math.sin(radians)+h.point.y*Math.cos(radians));
+            const gripError=Math.hypot(wx-g.x,wy-g.y);
+            ownership=ownership&&h.side==='right'&&state.activeItem===initial;
+            peakGripError=Math.max(peakGripError,gripError);peakNibError=Math.max(peakNibError,nibError);
+            if(m.props.incoming?.visible){
+              const pose=app.getSensory().renderedPose;
+              rows.push({afterIntakeStartMs:Math.round(performance.now()-incomingAt),nibError,gripError,
+                gazeX:pose.gazeX,gazeY:pose.gazeY,lens:lens.getAttribute('transform'),incomingX:m.props.incoming.x,inkLength:d.length});
+              if(pose.gazeX<-.55)window.avPairFrame=true;
+            }
+          }
+          if(maxOutstanding===2&&rows.length&&performance.now()-incomingAt>1900)break;
+        }
+        return {initial,maxOutstanding,ownership,peakGripError,peakNibError,rows};
+      })()`);
+      let captureFailure;
+      try{await t.poll('window.avPairFrame===true',6500);await t.shot('atlas-nib-intake-gaze.jpg');}
+      catch(e){captureFailure=e.message;}
+      const result=await resultPromise;
+      assert.equal(captureFailure,undefined);
+      assert.equal(result.maxOutstanding,2);assert.equal(result.ownership,true);
+      assert.ok(result.rows.length>=3,'Need three independent stroke frames while capsule moves');
+      assert.ok(new Set(result.rows.map(r=>r.lens)).size>=3,'No independent optic travel');
+      assert.ok(result.peakGripError<1e-5&&result.peakNibError<1,'Nib or hand drift while looking at arrival');
+      await click(t,'stop-cycle');
+      return result;
+    });
     await check('real browser hidden and visible transition, without replay',async()=>{
       const t=await open();await select(t,demo);await click(t,'play-cycle');
       await t.poll("pixelPreview.getMotion().phase.includes('travelling into')",12000);
