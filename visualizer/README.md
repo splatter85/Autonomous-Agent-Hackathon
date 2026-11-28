@@ -6,9 +6,15 @@ Choose one of four robots and two rooms, then select **Preview a work cycle**. T
 
 Rick approved the [implementation game plan](IMPLEMENTATION_PLAN.md). Three native Astra xhigh helpers worked on the November 27 APL continuation. Its branch, `work/agent-visualizer-motion-20261127`, started from merged APL main `ff7db7d67c25ff83ce9d997a640260e4e1bf2ea9`. The preserved art baseline is recovery commit `3ee4aa375084efa877ef305ff91bf30b61235f2d`. The [checkpoint ledger](CHECKPOINTS.md) records progress, exact sources and open work.
 
-## Current continuation — C12
+## Current continuation — C14 review and integration planning
 
-Continue from the [C10–C12 checkpoints](CHECKPOINTS.md), [native campaign](../docs/campaigns/AGENT-VISUALIZER/README.md) and [sensory integration receipt](prototype/work-notes/integration-closeout-c12.md). The qualified source and actual audiovisual evidence are integrated into GitHub main at [f54ec4b](https://github.com/splatter85/Autonomous-Agent-Hackathon/commit/f54ec4bdbe6b333e499c030a173024849af596d9); subsequent native records are metadata-only. Existing artwork, calibration and original creation history are preserved. Do not restart the design/build prompts below.
+Read the [independent findings and repair sequence](prototype/work-notes/independent-review-c14.md), [actual ETHOS architecture](prototype/work-notes/ethos-architecture-c14.md), [Builder handoff](prototype/work-notes/builder-handoff-av16-c14.md) and [C14 delivery receipt](prototype/work-notes/integration-closeout-c14.md). Two native Astra Max reviewers and one native Astra High architect worked alongside the primary review. Seven P2 and two P3 defects have proposed corrections; this checkpoint changes documentation only.
+
+C12 `761530f` was the published source at review pickup. Local C13 `50cc3a8` contains earlier repairs and incomplete qualification, preserved separately. The running Splatter preview serves that local candidate. Do not infer GitHub publication or actual ETHOS activity from the preview. Builder inbox/objectives/monitor primitives now exist locally, but a qualified activity publisher is still missing. See the [recovery record](prototype/work-notes/recovered-c13-review-c14.md).
+
+### Historical C12 implementation and qualification
+
+The [C10–C12 checkpoints](CHECKPOINTS.md), [native campaign](../docs/campaigns/AGENT-VISUALIZER/README.md) and [sensory integration receipt](prototype/work-notes/integration-closeout-c12.md) preserve the earlier integration. The qualified source and actual audiovisual evidence are integrated into GitHub main at [f54ec4b](https://github.com/splatter85/Autonomous-Agent-Hackathon/commit/f54ec4bdbe6b333e499c030a173024849af596d9); subsequent native records are metadata-only. Existing artwork, calibration and original creation history are preserved. Do not restart the design/build prompts below.
 
 Local sound, independently constrained optics, layered working glances and pen adjustments, additional cast fingers, seated Aureus support and passive scene lighting extend the C9 workshop. The repaired source passed 62 focused tests, 64 actual-browser combinations, eight interruption/failure groups and 408 instrumented sound/frame comparisons within 80 ms. Three native GPT-6.2 Astra Ultra helpers authored disjoint pieces and rotated into independent review. The [prototype guide](prototype/README.md) explains the clean sound toggle, collapsed settings and explicitly labeled demonstrations.
 

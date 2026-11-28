@@ -1,0 +1,515 @@
+{
+  "kind": "C14 independent source review; no live qualification",
+  "reviewDateLocal": "2026-11-27",
+  "timezone": "America/Chicago",
+  "publishedBaseline": "761530fd41851874e441945b90fea1f652d5db53",
+  "historicalQualifiedCandidate": "bc664735e0617cd958cca44c563e0edf0537ecf7",
+  "localReviewedSource": "50cc3a8f281e06c958e81cd330944593d553f878",
+  "priorC13Source": "995719cfe09b1305749417ad0a1a4572ff836fe9",
+  "agentConfigurations": {
+    "audio_review": [
+      "gpt-6.2-astra",
+      "max"
+    ],
+    "animation_review": [
+      "gpt-6.2-astra",
+      "max"
+    ],
+    "ethos_architecture": [
+      "gpt-6.2-astra",
+      "high"
+    ]
+  },
+  "confirmedDefects": {
+    "P2": [
+      "F01",
+      "F02",
+      "F03",
+      "F04",
+      "F05",
+      "F06",
+      "F07"
+    ],
+    "P3": [
+      "F08",
+      "F09"
+    ]
+  },
+  "optionalClarity": [
+    "O01"
+  ],
+  "independentFocusedTests": {
+    "stateHistoryPreview": 38,
+    "soundAndAudit": 17,
+    "passed": 55
+  },
+  "primary": {
+    "kind": "disposable source review",
+    "source": "50cc3a8f281e06c958e81cd330944593d553f878",
+    "checks": [
+      {
+        "case": "malformed/path/markup/prototype input rejects atomically",
+        "count": 8,
+        "pass": true
+      },
+      {
+        "case": "complete snapshot plus reverse historical replay remains factual and quiet",
+        "traces": 80,
+        "events": 3240,
+        "pass": true
+      },
+      {
+        "case": "gap floor and identical text across work/review namespaces stay independent",
+        "pass": true
+      },
+      {
+        "case": "under-cap upload projects unbounded row count",
+        "bytes": 889068,
+        "fileCapBytes": 2000000,
+        "rows": 100000,
+        "importAndProjectionMs": 416,
+        "verdict": "confirmed missing capacity bound; no real browser overload attempted"
+      }
+    ]
+  },
+  "audio": {
+    "baseline": {
+      "cases": 64,
+      "pairs": 408,
+      "maxMs": 44,
+      "failedCases": 0,
+      "outliers": 0,
+      "frameTotal": 19172,
+      "family": {
+        "intake": 32,
+        "printer": 32,
+        "pen": 24,
+        "nib": 288,
+        "roll": 16,
+        "outlet": 16
+      },
+      "reducedCues": {
+        "reduced": 1000,
+        "played": 16
+      }
+    },
+    "historicalOnePair": {
+      "exit": 0,
+      "output": "Cue audit 64 cases; 0 coverage findings; 1 timing pairs; 0 outside 80 ms."
+    },
+    "historical63Plus1RealC13": {
+      "cases": 64,
+      "pairs": 408,
+      "maxMs": 44,
+      "failedCases": 0,
+      "outliers": 0
+    },
+    "staleTimingVersion": {
+      "corruptedInkPairs": 11,
+      "errorsWithV2": 11,
+      "errorsWithVersionOmitted": 0
+    },
+    "late81ms": {
+      "liveRunCaseFindings": [],
+      "fullMatrixAudit": {
+        "cases": 64,
+        "pairs": 408,
+        "maxMs": 81,
+        "failedCases": 0,
+        "outliers": 1
+      }
+    },
+    "reducedTrace": {
+      "originalEvents": 42,
+      "replacementEvents": 0,
+      "fullAuditor": {
+        "cases": 64,
+        "pairs": 408,
+        "maxMs": 44,
+        "failedCases": 0,
+        "outliers": 0
+      }
+    },
+    "defaultNoArgumentAudit": {
+      "exit": 0,
+      "beforeSHA256": "69b98becd63cef7940d094d25601ff35b1ba7512af5656006f7d117c91e1cd07",
+      "afterSHA256": "9c744a9e75e853cb2fc876bcd7692db437adfca4f46aded6b7575eb7d564b153",
+      "beforeKeys": [
+        "unique",
+        "failures",
+        "method",
+        "synchronization"
+      ],
+      "afterKeys": [
+        "unique",
+        "expected",
+        "missing",
+        "failures",
+        "method",
+        "synchronization"
+      ],
+      "output": "Cue audit 64 cases; 0 coverage findings; 408 timing pairs; 0 outside 80 ms."
+    }
+  },
+  "transport": {
+    "kind": "real application on deterministic DOM/RAF and audio clock; no speaker audition",
+    "evidence": [
+      {
+        "cadenceMs": 16.67,
+        "audioMs": 1630,
+        "visualTravelMs": 1700.34,
+        "msTravelAfterAudioEnds": 70.34,
+        "firstVisiblePastAudioEnd": {
+          "afterCueMs": 1633.66,
+          "x": 269.51,
+          "y": 403.62
+        }
+      },
+      {
+        "cadenceMs": 100,
+        "audioMs": 1630,
+        "visualTravelMs": 2900,
+        "msTravelAfterAudioEnds": 1270,
+        "firstVisiblePastAudioEnd": {
+          "afterCueMs": 1700,
+          "x": 131.14,
+          "y": 268.14
+        }
+      }
+    ]
+  },
+  "limits": [
+    "No complete final C13 Chrome qualification recovered",
+    "No human listening or fatigue acceptance",
+    "No qualified live producer or runtime attachment",
+    "Injected contact error demonstrates oracle sensitivity, not a shipped grip defect",
+    "All deliberate evidence mutation was in disposable copies"
+  ],
+  "animationReceipts": {
+    "disposable-workrow-results.jsonl": [
+      {
+        "phase": "working",
+        "activity": "Working",
+        "activityQuality": "current",
+        "completedQuality": "stale",
+        "work": {
+          "id": "work:job",
+          "title": "job",
+          "status": "Completed (last known)",
+          "completed": true,
+          "review": false,
+          "details": [
+            "Received (last known)",
+            "Reported activity \u00b7 Working",
+            "Completed (last known)"
+          ]
+        },
+        "review": {
+          "id": "review:job",
+          "title": "job",
+          "status": "Needs review",
+          "completed": false,
+          "review": true,
+          "details": [
+            "Queue \u00b7 q",
+            "Queue as of sequence 11"
+          ]
+        }
+      },
+      {
+        "phase": "waiting.approval",
+        "activity": "Waiting for approval",
+        "activityQuality": "current",
+        "completedQuality": "stale",
+        "work": {
+          "id": "work:job",
+          "title": "job",
+          "status": "Completed (last known)",
+          "completed": true,
+          "review": false,
+          "details": [
+            "Received (last known)",
+            "Reported activity \u00b7 Waiting for approval",
+            "Completed (last known)"
+          ]
+        },
+        "review": {
+          "id": "review:job",
+          "title": "job",
+          "status": "Needs review",
+          "completed": false,
+          "review": true,
+          "details": [
+            "Queue \u00b7 q",
+            "Queue as of sequence 11"
+          ]
+        }
+      },
+      {
+        "phase": "stopped.owner",
+        "activity": "Stopped by owner",
+        "activityQuality": "current",
+        "completedQuality": "stale",
+        "work": {
+          "id": "work:job",
+          "title": "job",
+          "status": "Completed (last known)",
+          "completed": true,
+          "review": false,
+          "details": [
+            "Received (last known)",
+            "Reported activity \u00b7 Stopped by owner",
+            "Completed (last known)"
+          ]
+        },
+        "review": {
+          "id": "review:job",
+          "title": "job",
+          "status": "Needs review",
+          "completed": false,
+          "review": true,
+          "details": [
+            "Queue \u00b7 q",
+            "Queue as of sequence 11"
+          ]
+        }
+      }
+    ],
+    "disposable-animation-results.jsonl": [
+      {
+        "case": "Stop at lifted pen",
+        "angBefore": -6.310411368988223,
+        "a": {
+          "visible": true,
+          "x": 785.2107872208818,
+          "y": 585.4565325315617,
+          "rotation": 124.68958863101177,
+          "scale": 1
+        },
+        "b": {
+          "visible": true,
+          "x": 782.9506355883098,
+          "y": 583.7005473256432,
+          "rotation": 131,
+          "scale": 1
+        },
+        "positionDelta": 2.862126734724136,
+        "phase": "Sample stopped \u2014 held objects stay in place"
+      },
+      {
+        "case": "local ink",
+        "reduced": false,
+        "frames": 1114,
+        "ids": [
+          "nib-0-0-0",
+          "nib-0-0-1",
+          "nib-0-0-2",
+          "nib-0-0-3",
+          "nib-0-1-0",
+          "nib-0-1-1",
+          "nib-0-1-2",
+          "nib-0-1-3",
+          "nib-0-2-0",
+          "nib-0-2-1",
+          "nib-0-2-2",
+          "nib-0-2-3"
+        ],
+        "starts": [
+          [
+            -3.11,
+            -11.99
+          ],
+          [
+            -2.73,
+            -8.62
+          ],
+          [
+            -2.42,
+            -5.05
+          ]
+        ],
+        "first": "M-3.11 -11.99 L-2.27 -11.93 L-0.92 -11.88 L0.79 -11.85 L2.40",
+        "rightGripSingleFrameMaxPx": 7.453553237423989,
+        "bigJumps": 0,
+        "completed": [
+          "sample-2"
+        ]
+      },
+      {
+        "case": "local ink",
+        "reduced": true,
+        "frames": 38,
+        "ids": [
+          "nib-0-0-1",
+          "nib-0-0-2",
+          "nib-0-0-3",
+          "nib-0-1-1",
+          "nib-0-1-2",
+          "nib-0-1-3",
+          "nib-0-2-1",
+          "nib-0-2-2",
+          "nib-0-2-3"
+        ],
+        "starts": [
+          [
+            3.88,
+            -11.94
+          ],
+          [
+            3.88,
+            -8.07
+          ],
+          [
+            3.96,
+            -4.07
+          ]
+        ],
+        "first": "M3.88 -11.94 L11.09 -10.63 L18.05 -11.97 L24.89 -10.54 M3.88",
+        "rightGripSingleFrameMaxPx": 175.00041447763573,
+        "bigJumps": 9,
+        "completed": [
+          "sample-3"
+        ]
+      },
+      {
+        "case": "direct-to-review Director",
+        "reduced": true,
+        "step": 16.666666666666668,
+        "frames": 12,
+        "onFrame": 11,
+        "offFrame": 12,
+        "visibleMs": 16.666666666666668,
+        "final": "idle",
+        "reviews": [
+          "review-4"
+        ],
+        "phaseAtOn": "Carrying the sheet to review"
+      },
+      {
+        "case": "direct-to-review Director",
+        "reduced": true,
+        "step": 8.333333333333334,
+        "frames": 12,
+        "onFrame": 11,
+        "offFrame": 12,
+        "visibleMs": 8.333333333333334,
+        "final": "idle",
+        "reviews": [
+          "review-5"
+        ],
+        "phaseAtOn": "Carrying the sheet to review"
+      }
+    ],
+    "disposable-idle-dom-results.jsonl": [
+      {
+        "label": "initial, no confirmed idle",
+        "ticks": 30,
+        "simulatedMs": 500,
+        "written": 0,
+        "changed": 0,
+        "sensory": "",
+        "phase": "At rest"
+      },
+      {
+        "label": "Pixel confirmed idle, before first idle movement",
+        "ticks": 30,
+        "simulatedMs": 500,
+        "written": 780,
+        "changed": 0,
+        "sensory": "",
+        "phase": "At rest"
+      },
+      {
+        "label": "Atlas confirmed idle, before first idle movement",
+        "ticks": 30,
+        "simulatedMs": 500,
+        "written": 1170,
+        "changed": 0,
+        "sensory": "",
+        "phase": "At rest"
+      },
+      {
+        "label": "Atlas reduced idle",
+        "ticks": 30,
+        "simulatedMs": 500,
+        "written": 0,
+        "changed": 0,
+        "sensory": "",
+        "phase": "At rest"
+      }
+    ],
+    "disposable-watermark-results.jsonl": [
+      {
+        "name": "conflicting cut then event immediately",
+        "accepted": false,
+        "error": "Snapshot contradicts the observed event at its watermark"
+      },
+      {
+        "name": "same three packets, unrelated event first",
+        "accepted": true,
+        "cursor": 11,
+        "reviewCount": 1,
+        "reviewQuality": "current",
+        "unresolved": [
+          "slip"
+        ],
+        "work": [
+          [
+            "review:slip",
+            "Needs review"
+          ],
+          [
+            "summary:observed",
+            "Summary"
+          ]
+        ]
+      },
+      {
+        "name": "matching closure at cut, unrelated event first",
+        "accepted": true,
+        "cursor": 11,
+        "reviewCount": 0,
+        "reviewQuality": "current",
+        "unresolved": [],
+        "work": [
+          [
+            "summary:observed",
+            "Summary"
+          ]
+        ]
+      },
+      {
+        "name": "contradictory full queue at a previous watermark",
+        "accepted": true,
+        "cursor": 11,
+        "reviewCount": 1,
+        "reviewQuality": "current",
+        "unresolved": [
+          "slip"
+        ],
+        "work": [
+          [
+            "review:slip",
+            "Needs review"
+          ],
+          [
+            "summary:observed",
+            "Summary"
+          ]
+        ]
+      }
+    ],
+    "disposable-contact-oracle-results.jsonl": [
+      {
+        "message": "unmodified source",
+        "modelAndAncestryTestPassed": true,
+        "svgAttributeChainErrorPx": 0
+      },
+      {
+        "message": "disposable parent offset",
+        "modelAndAncestryTestPassed": true,
+        "svgAttributeChainErrorPx": 20
+      }
+    ]
+  }
+}

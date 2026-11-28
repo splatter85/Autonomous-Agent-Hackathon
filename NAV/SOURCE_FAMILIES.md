@@ -48,21 +48,21 @@ a claim that every file in a directory shares one owner.
 
 ### `SRC-visualizer-campaign` Visualizer campaign and verification
 - Kind: source-family
-- Aliases: visualizer work items; AV0-AV17; Operator's Workshop campaign
-- Summary: Read the campaign and latest checkpoints for scope, integration and remaining gates. AV12-AV14 have qualified standalone implementation; AV11 and AV15 retain actual listening. AV16 requires the actual producer and AV17 owns integrated regression and owner acceptance. The campaign links to the native status board.
+- Aliases: visualizer work items; AV0-AV17; Operator's Workshop campaign; C14 independent review; C12/C13 findings; Builder coordination
+- Summary: Open the campaign and latest checkpoint for the C14 independent review, exact source revisions, nine confirmed defects, proposed repairs and Builder handoff. Published C12 and local unqualified C13 are distinct. Native board owns status; AV11/AV15 listening, AV16 actual-source qualification and AV17 owner acceptance remain separate gates. C14 publishes documentation only.
 - Evidence: docs/campaigns/AGENT-VISUALIZER/README.md; visualizer/CHECKPOINTS.md; visualizer/IMPLEMENTATION_PLAN.md; README.md
 - Related: SRC-visualizer-sound; SRC-visualizer-awareness; JRN-visualizer-av-qualification; JRN-visualizer-observations
 - Review: candidate
-- Revision: 73c1540dea92fd15aae8f3145511e98750cf7bffce9db82b71f618dfb67fc73f
+- Revision: 792f10bc30ef2b55a46fb7fbc57855419936c652e4f72a9e4a9f08e1d96df2eb
 
 ### `SRC-visualizer-rig` Robot rig, props and motion
 - Kind: source-family
-- Aliases: Pixel rig; paper curl; capsule; work choreography; room registration; Aureus seated; finger articulation; contact shadows
-- Summary: Start at the C12 continuation, prototype guide and preserved scene calibration. The scene and contact solver preserve held paper, nib and carrier ownership; source-derived cast fingers and seated Aureus support retain those anchors. Scene finishing adds restrained shadows and tube reflections. Complete hidden anatomy remains outside the fixed-camera art.
+- Aliases: Pixel rig; paper curl; capsule; work choreography; room registration; Aureus seated; finger articulation; contact shadows; C14 contact review; reduced motion; Stop pen
+- Summary: Start at the C14 review in the visualizer overview, then the prototype guide and preserved calibration. Published C12 and preserved local C13 repairs have different qualification status. The shared scene, grip ownership, source-derived fingers, seated support, shadows and reflections remain. Read the reduced-motion/Stop findings and independent contact-oracle requirement before claiming exact contact or a new candidate pass. Complete hidden anatomy remains outside the fixed-camera art.
 - Evidence: visualizer/README.md; visualizer/prototype/README.md; visualizer/prototype/scene.js; visualizer/prototype/scene-calibration.json; visualizer/prototype/motion.js; visualizer/prototype/cast-registration.json; visualizer/prototype/cast-rig.js; visualizer/prototype/cinematic-rig.js; visualizer/prototype/scene-finishing.js; visualizer/prototype/cinematic.test.mjs
 - Related: SRC-visualizer-awareness; JRN-visualizer-av-qualification
 - Review: candidate
-- Revision: c3a1a34a5e82d1b45f7a30eb2a7cae52b6aebeb71ab7a5539642010a2b2a4b5b
+- Revision: 792f10bc30ef2b55a46fb7fbc57855419936c652e4f72a9e4a9f08e1d96df2eb
 
 ### `SRC-visualizer-awareness` Environmental gaze and working personality
 - Kind: source-family
@@ -76,8 +76,8 @@ a claim that every file in a directory shares one owner.
 ### `SRC-visualizer-sound` Local workshop sound and cue timing
 - Kind: source-family
 - Aliases: Workshop sounds; cue timing; Director and Continuity volumes; original foley; printer sound
-- Summary: A sound gesture enables the original synthesized stereo mix. Physical draw hooks and explicit demonstration role events trigger cues; mute, pause, reset and hidden tabs cancel voices. Independent category gains keep frequent Continuity quieter. Source recipes and test/capture routes require no remote sound service; audible listening remains open.
+- Summary: A sound gesture enables the original synthesized stereo mix. Physical draw hooks and explicit demonstration role events trigger cues; mute, pause, reset and hidden tabs cancel voices. Director and Continuity share the Roles volume control; the original per-cue level keeps Continuity quieter. Source recipes and capture routes use no remote sound service. Follow the qualification journey for C14 timing/evidence findings; actual listening remains open.
 - Evidence: visualizer/prototype/sound.js; visualizer/prototype/sound.test.mjs; visualizer/prototype/app.js; visualizer/prototype/qa/sound-evidence.mjs; visualizer/prototype/README.md
 - Related: SURF-operators-workshop; JRN-visualizer-av-qualification
 - Review: candidate
-- Revision: 73c1540dea92fd15aae8f3145511e98750cf7bffce9db82b71f618dfb67fc73f
+- Revision: 792f10bc30ef2b55a46fb7fbc57855419936c652e4f72a9e4a9f08e1d96df2eb

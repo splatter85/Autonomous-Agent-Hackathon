@@ -1,4 +1,6 @@
-# AV11 · Read-only ETHOS handoff
+# Historical AV11 handoff — current stage AV16
+
+This is the preserved C9-era source handoff; its filename and original findings are historical. The live-connection stage is now **AV16** (stable native ID `agent-visualizer-av11`). Continue from the [C14 architecture](ethos-architecture-c14.md) and [current Builder contract](builder-handoff-av16-c14.md), which account for newly inspected local Builder primitives and the still-missing qualified publisher. The paragraphs below describe the earlier inspection, not the current checkout.
 
 Rick confirmed that the contest ETHOS runtime has yet to be built. At `1b3ea9d7cf9fcf59f56b0b00ac89a5d34ed18e9c`, the contest coordinator confirmed all six stages are planned and the first Hermes Builder handoff is pending. The [native board](../../../docs/WORK_ITEMS.md) and [changelog](../../../docs/CHANGELOG.md) record completed EUTONOS project setup. A contest observation source, scope, sequence and freshness signal remain unavailable. Rehearsal evidence belongs to its own source.
 

@@ -15,3 +15,11 @@ The integrated check observes the report and sandbox reply at their actual desti
 ## Agent Visualizer
 
 The independent `visualizer/` component is a static browser application. Its renderer shares fixed workstation geometry across four robots and two rooms. A demonstration reducer owns authored sample outcomes; a separate observation reducer accepts sanitized source facts, with explicit scope, sequence, freshness and unknown values. Work-list projection preserves separate receipt, completion, review and transfer identities. The component does not invoke or control ETHOS roles. An actual producer binding and end-to-end runtime qualification remain open in the [visualizer campaign](campaigns/AGENT-VISUALIZER/README.md).
+
+### C14 actual-source integration recommendation
+
+The [independent review](../visualizer/prototype/work-notes/independent-review-c14.md) and [AV16 architecture](../visualizer/prototype/work-notes/ethos-architecture-c14.md) distinguish the published C12 application, preserved unqualified local C13 repairs, and the Builder's untracked runtime implementation. The latter has two-route spool and objectives/monitor primitives, but actual Worker transitions and an authoritative publisher are not qualified. The [concise Builder contract](../visualizer/prototype/work-notes/builder-handoff-av16-c14.md) names the missing handoff.
+
+Proposed flow: Builder-owned operational evidence → one consistent sanitized publication → a fixed same-origin loopback read endpoint → the existing scoped observation reducer and work projection. Reuse v1 for supported facts; add explicit versioned arrival/queue/revision facts only when the producer can prove them. The consumer must repair historical-cut contradiction handling and define capacity before attachment. Polling, source freshness and passive publication remain proposed work, not an implemented feed.
+
+An event-driven presenter must hold observed work until actual activity changes and update facts before optional animation. It must not invoke a timed demonstration to invent completion, consultation or delivery. Repository board state remains a separate revision-labeled source and cannot establish runtime activity. Observer failure must not block or control ETHOS. No role contract, Hermes lifecycle, production account or Builder environment change is authorized by this review.

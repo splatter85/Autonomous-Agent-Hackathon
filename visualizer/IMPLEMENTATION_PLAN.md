@@ -70,7 +70,7 @@ For each checkpoint record: source/branch, changed files, agent contributions, w
 
 This request authorizes the saved plan, art/prototype development and progress records. It does not establish a live runtime feed, change ETHOS contracts, start/stop a running worker or publish/deploy an application. The existing source archive remains the recovery baseline. A prototype passing its checks is a reviewable implementation checkpoint, not Rick's final visual approval or a verified contest submission.
 
-## C9 continuation and remaining campaign
+## Historical C9 continuation and former stage labels
 
 The [native Agent Visualizer campaign](../docs/campaigns/AGENT-VISUALIZER/README.md) now owns the continuation stages and supersedes the original assignment table for current work. Rick authorized local/GitHub integration and selected three additional native GPT-6.2 Astra Ultra helpers; root keeps integration, shared geometry, interfaces and application state. C9 verified the existing C7/C8 work, corrected imported transfer detail and refined continuous paper rolling with the existing artwork. The final standalone candidate passed 42 focused tests and independent native Chrome review.
 
@@ -89,3 +89,13 @@ Continue from the [C10/C11 receipts](CHECKPOINTS.md), the [actual AV15 evidence]
 The remaining AV11/AV15 gate is real headphone/speaker audition of the selected cues, including repeated Continuity and long-work sound fatigue. This model session could record and decode audio but could not listen to it; leave the gate open until someone actually listens. AV12–AV14 have independent source, geometry and actual image review within the fixed-camera demonstration scope. Preserve the first failed timing run and later passing records. Do not regenerate art to repair unseen below-desk geometry without a justified visual requirement.
 
 AV16 still requires the Builder’s actual authorized ETHOS producer, snapshots, sequence and scope guarantees. AV17 remains integrated regression, repair and Rick’s owner acceptance. Demonstration completion, saved facts, source unavailability and actual observations stay distinct. Do not start/stop Hermes or modify ETHOS role contracts as part of this continuation.
+
+## C14 — current review-led continuation
+
+The [C14 independent review](prototype/work-notes/independent-review-c14.md) supersedes older pickup instructions. Published C12 `761530f` and recovered local C13 `50cc3a8` are distinct; local repairs and partial evidence are preserved. C14 uses two native Astra Max reviewers and one native Astra High integration architect alongside the primary reviewer. This assignment is review/planning and documentation/native/Git delivery, not unrestricted code correction.
+
+Read the saved [repair sequence and exact regressions](prototype/work-notes/independent-review-c14.md) before implementation: protect qualification/evidence integrity, repair contradictory observation handling and capacity, then fix transport clocks and reduced-motion/Stop boundaries. Integrate and freshly qualify the exact combined candidate; retain original artwork and failed evidence. Do not reopen the completed sensory campaign or infer acceptance from historical results.
+
+The [AV16 architecture](prototype/work-notes/ethos-architecture-c14.md) and [Builder handoff](prototype/work-notes/builder-handoff-av16-c14.md) reuse the observation reducer and work browser with a producer-owned, read-only consistent publication. The staged Builder inbox/objectives/monitor work has no qualified activity publisher yet. Repository board status cannot substitute for actual agent activity. An actual-source presenter must follow observations rather than advance a timed demonstration.
+
+Current gates: AV11/AV15 actual listening and fatigue; AV16 qualified producer and end-to-end actual trace; AV17 integrated regression and Rick's acceptance. AV12–AV14 remain complete only within their historical qualified scope. Reliability, live source truth and a simple judge launch take priority over new art/refactoring before November 30, 2026 noon CST. [Native/Git closeout](prototype/work-notes/integration-closeout-c14.md).
