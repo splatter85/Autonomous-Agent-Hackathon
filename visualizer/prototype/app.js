@@ -260,7 +260,13 @@ function pointOnProp(name,point){const p=propPoses[name],r=p.rotation*Math.PI/18
 // All side IDs are viewer-relative: the robot's left arm is 'right'.
 const intakePinch={x:-58,y:-18},rightPinch={x:30,y:-31},penPinch={x:-26,y:0};
 async function layPaper(token){phase('Lowering the sheet onto the work mat');await reach({left:{x:A.writing.x+intakePinch.x,y:A.writing.y+intakePinch.y,angle:0}},{shiftX:-48,lean:4,view:'working'},1150,token,t=>{held.paper.rotation=lerp(held.paper.startRotation??-12,0,t);scene.setPaperBend?.(.7*(1-t));syncHeld();});detach('paper');put('paper',{visible:true,...A.writing,rotation:0,scale:1});await openGrip('left',token);}
-async function pickRight(name,token){phase('Taking the sheet by its rear edge');const contact=pointOnProp(name,rightPinch);await reach({right:{...contact,angle:15}},{shiftX:-30,lean:4,view:'working'},850,token);await closeGrip('right','sheet',token);hold(name,'right',rightPinch,0);}
+async function pickRight(name,token){
+ phase('Taking the sheet by its rear edge');
+ const contact=pointOnProp(name,rightPinch);
+ const body=name==='note'?{shiftX:128,lean:4}:{shiftX:-30,lean:4};
+ await reach({right:{...contact,angle:15}},{...body,view:'working'},850,token);
+ await closeGrip('right','sheet',token);hold(name,'right',rightPinch,0);
+}
 async function fileReview(name,reviewId,item,token,retainedNote=false){
  if(!held[name])await pickRight(name,token);phase('Carrying the sheet to review');const y=A.review.y-Math.min(7,state.reviews.length)*2.7;
  await reach({right:{x:A.review.x+rightPinch.x,y:y+rightPinch.y-24,angle:-16}},{shiftX:180,lean:8,view:'right'},1120,token,t=>{held[name].rotation=-8*Math.sin(Math.PI*t);if(name==='paper')scene.setPaperBend?.(.45*t);syncHeld();});
@@ -391,6 +397,8 @@ async function playCycle(){
  if(state.activeItem!==null)record('sample.interrupted',{item:state.activeItem,label:'A new demonstration started after this sample was stopped'});
  setBusy(true);++runNumber;awareness=createAwareness({character,seed:runNumber});
  const item=`sample-${runNumber}`,reviewId=`review-${runNumber}`,outcome=$('#outcome').value;demoTitles.set('work:'+item,'Assignment '+runNumber);deskReset();choosePreset('');
+ // The split review slip is desk stationery. Its marked face stays beside the result until pickup.
+ if(outcome==='split')put('note',{visible:true,x:995,y:569,rotation:0,scale:1});
  $('#sample-note').textContent={dispatch:'The sample will complete, load and send one result.',local:'The completed sheet will stay on the desk.',review:'This flagged sheet goes directly to the review pile.',split:'A safe result will be sent and a separate review note retained.'}[outcome];
  try{
   if(state.director)record('role',{role:'director',active:false,label:'Previous demonstration Director activity ended'});
@@ -413,7 +421,7 @@ async function playCycle(){
    record('work.started',{item,label:'Worker started reading the assignment'});await tween(850,()=>{},token);held.paper.startRotation=-12;await layPaper(token);await writePaper(token);
    record('work.completed',{item,label:'Work completed locally; sending is still separate'});
    if(outcome==='split'){
-    phase('Preparing a separate review note');put('note',{visible:true,...A.writing,rotation:0,scale:1});await fileReview('note',reviewId,item,token,true);record('role',{role:'director',active:true,label:'Director activity observed on the separate review note'});
+    phase('Preparing a separate review note');await fileReview('note',reviewId,item,token,true);record('role',{role:'director',active:true,label:'Director activity observed on the separate review note'});
    }
    if(outcome==='local'){
     await pickRight('paper',token);phase('Placing the completed result in the holding area');await reach({right:{x:A.localResult.x+30,y:A.localResult.y-31,angle:5}},{shiftX:40,lean:8,view:'working'},950,token);detach('paper');put('paper',{visible:true,...A.localResult,rotation:0,scale:1});await openGrip('right',token);

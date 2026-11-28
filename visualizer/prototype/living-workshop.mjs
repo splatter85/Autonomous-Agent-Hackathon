@@ -148,7 +148,8 @@ function hatReachPath(resolve,base,crown,character){
  const points=[rest,
   {x:crown.x+170,y:crown.y+(sonny?330:290),angle:sonny?90:100},
   {x:crown.x+(sonny?220:190),y:crown.y+(sonny?100:80),angle:sonny?150:145},
-  {x:crown.x+34,y:crown.y,angle:160}
+  // Sonny turns the wrist over the brim so the forearm clears the center of the face.
+  {x:crown.x+34,y:crown.y,angle:sonny?60:160}
  ];
  function at(progress){
   const index=Math.min(2,Math.floor(progress*3)),w=smoothstep(clamp(progress*3-index));
