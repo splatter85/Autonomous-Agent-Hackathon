@@ -53,7 +53,7 @@ def native_checks(source, desk, home):
     from hermes_cli.gateway_client import GatewayClientError, GatewayRPCError, NOT_SENT
     gateway = AsyncMock()
     snapshot = {'session_id': WORKER, 'running': False, 'open_requests': [], 'prompts': [], 'pending': []}
-    gateway.rpc.side_effect = [snapshot, GatewayRPCError('stale_generation'), snapshot, GatewayClientError(NOT_SENT),
+    gateway.rpc.side_effect = [snapshot, GatewayRPCError('stale_generation', code=4001), snapshot, GatewayClientError(NOT_SENT),
                                snapshot, {'admission_id': 'c' * 32}]
     @asynccontextmanager
     async def synthetic_connection(_executable):
@@ -74,6 +74,22 @@ def native_checks(source, desk, home):
     db.close()
     assert [row[1] for row in attempts] == ['stale_generation', 'not_sent', None]
     assert len({row[0] for row in attempts}) == 3
+    for number, failure in (('000002', GatewayRPCError('storage_unavailable', code=5001)),
+                            ('000003', GatewayRPCError('not_found', code=4001))):
+        item = desk / 'inbox' / number
+        item.mkdir()
+        (item / 'source.json').write_text(json.dumps({'number': number, 'source': 'desk-drop'}))
+        extra_order = desk / 'work-orders' / number / 'order.md'
+        body = f'# Work order {number}\n\nWork requested: Yes.\n\nEND OF ORDER\n'
+        assert tool('write_file', {'path': str(extra_order), 'content': body})['verified']
+        extra = {'to': 'worker', 'text': str(extra_order), 'operation_id': f'intake:order:{number}'}
+        gateway.reset_mock()
+        gateway.rpc.side_effect = [snapshot, failure]
+        with patch.object(adapter, 'worker_connection', synthetic_connection), scoped_session_key(f'agent:{PROFILE}:local:dm:{SID}'):
+            first = tool('peer_send', extra)
+            second = tool('peer_send', extra)
+        assert first['state'] == second['state'] == 'uncertain' and first['input_id'] == second['input_id']
+        assert gateway.rpc.await_count == 2  # one snapshot, one submission
     # Rotate one disposable native transcript. A physical child ID is intentionally
     # unbound even when the stable conversation ID matches the enrollment.
     from persistence_assembly import open_persistence, profile_scope

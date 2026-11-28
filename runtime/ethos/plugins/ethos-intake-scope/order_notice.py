@@ -83,8 +83,14 @@ def definite_refusal(exc):
     except ImportError:
         return None
     if isinstance(exc, GatewayRPCError):
-        return str(exc)
-    if isinstance(exc, GatewayClientError) and str(exc) == NOT_SENT:
+        # Storage/lookup failures can also be emitted when publishing an already
+        # committed admission. Only documented pre-admission fences release the slot.
+        if exc.code == -32601:
+            return 'unknown_method'
+        if exc.code == 4001 and str(exc) in {'stale_generation', 'session_busy'}:
+            return str(exc)
+        return None
+    if type(exc) is GatewayClientError and str(exc) == NOT_SENT:
         return 'not_sent'
     return None
 
