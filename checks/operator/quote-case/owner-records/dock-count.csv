@@ -1,0 +1,5 @@
+purchase_order,shipment,sku,scanner_label,counted_units
+PO-OP2-731,SH-OP2-731,TAG-02,"Tag, 2"" blue",24
+PO-OP2-731,SH-OP2-731,TRAY-10,"Tray
+insert",28
+PO-OP2-731,SH-OP2-731,STRAP-03,Strap,8
