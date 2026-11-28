@@ -13,7 +13,8 @@ let instanceCount = 0;
 const EYE_CELLS = {
   neutral: [231.5, 232.5], focused: [669.5, 232.5],
   curious: [1107.5, 232.5], happy: [1544.5, 232.5],
-  concerned: [231.5, 669], sleepy: [669.5, 671], wake: [1107.5, 670]
+  concerned: [231.5, 669], sleepy: [669.5, 671], wake: [1107.5, 670],
+  surprised: [1107.5,670], delighted:[1544.5,232.5], determined:[669.5,232.5]
 };
 const ANGLES = {
   left: {
@@ -130,7 +131,10 @@ export function createPixelHead(parent, {
     const closed = state.blink || state.expression === 'blink';
     const x = EYE_TARGET[0] + 10 * state.gazeX;
     const y = EYE_TARGET[1] + 7 * state.gazeY;
-    eyeMotion.setAttribute('transform', 'translate(' + x + ' ' + y + ') scale(1 ' + (closed ? 0.09 : 1) + ')');
+    const widen=state.expression==='surprised'?1.13:state.expression==='delighted'?1.06:1;
+    const height=state.expression==='determined'?.83:widen;
+    eyeMotion.setAttribute('transform', 'translate(' + x + ' ' + y + ') scale('+widen+' ' + (closed ? 0.09 : height) + ')');
+    host.setAttribute('data-expression',state.expression);
     eyeMotion.setAttribute('opacity', closed ? '0.65' : cellName === 'sleepy' ? '0.76' : '1');
   }
   setPose();

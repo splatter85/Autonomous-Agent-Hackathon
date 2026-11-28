@@ -149,7 +149,9 @@ export async function runCase(config){
   if(config.outcome==='split'&&!holds.has('note'))errors.add('Missing separate review note');
   if(maxSlip>1e-5)errors.add('Hand contact slipped');
   if(maxRenderedSlip>.35)errors.add('Rendered hand contact slipped');
-  if($('#count-summary').textContent!=='Received 1 · Completed '+counts[1]+' · Needs review '+review)errors.add('Rendered counters disagree');
+  if(state.queued.length!==0)errors.add('Unexpected remaining work in the single-sample queue');
+  if($('#count-summary').textContent!=='Pending 0 · Received 1 · Completed '+counts[1]+' · Needs review '+review)
+    errors.add('Rendered counters disagree');
   if($('#source-mode').textContent!=='Demonstration · No live connection')errors.add('Incorrect source identity');
   if(!$('#media-fallback').hidden)errors.add('Missing artwork');
   const trace=host.sound.trace().filter(e=>e.visualMs>=start);

@@ -6,6 +6,8 @@ const definitions = {
   scanner: ['machinery', .19, .29], printer: ['machinery', .63, .50],
   paper: ['foley', .17, .48], roll: ['foley', .80, .50], nib: ['foley', .095, .39], pen: ['foley', .09, .38],
   servo: ['robot', .30, .34], thought: ['robot', .65, .51], hum: ['robot', .79, .44],
+  affirmation:['robot',.42,.32],surprise:['robot',.38,.27],
+  'desk-pop':['foley',.26,.26],popper:['foley',.40,.23],blower:['foley',.52,.23],
   director: ['roles', .35, .35], continuity: ['roles', .35, .12]
 };
 export const SOUND_CUES = Object.freeze(Object.keys(definitions));
@@ -99,6 +101,17 @@ export function synthesizeCue(name, {variant = 0, character = 'pixel', sampleRat
         y = .70*env(t,.16,.016,.071)*sin(tau*first*t) + .74*env(t-.133,.206,.022,.11)*sin(tau*second*(t-.133));
         break;
       }
+      case 'affirmation': case 'surprise': {
+        const up=name==='surprise',pitch=voice*(up?370:310),bend=up?210:65;
+        y=Math.sin(Math.PI*u)**1.6*(.62*sin(tau*(pitch*t+bend*t*t))+.15*sin(tau*pitch*2.03*t)+.05*mid);
+        break;
+      }
+      case 'desk-pop': case 'popper':
+        y=(name==='desk-pop'?1:1.4)*exp(-t*31)*(.52*mid+.23*low+.12*sin(tau*130*t))+.12*sin(Math.PI*u)*hiss;
+        break;
+      case 'blower':
+        y=Math.sin(Math.PI*u)**1.4*(.52*sin(tau*voice*(260*t+140*t*t))+.12*mid+.09*sin(tau*530*t));
+        break;
     }
     samples[i] = clamp(y, -1, 1) * level * env(t,length, name==='pen'?.0015:.005, .018);
   }
@@ -111,7 +124,7 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
   const releasing = new Set(), captures = new Set(), listeners = new Set();
   const log = [];
   let ctx, master, output, epoch = 0, wanted = false, paused = false, hidden = false, revision = 0, failure = '';
-  let lastStatus, stateListener;
+  let lastStatus, stateListener,disposed=false;
   function snapshot() {
     return {epoch,enabled:wanted,paused,hidden,context:ctx?.state??'unopened',failure,
       gains:{...gains},active:active.size,cached:buffers.size};
@@ -126,6 +139,7 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
     }
   }
   function subscribe(listener) {
+    if(disposed)return ()=>{};
     listeners.add(listener);
     listener(snapshot());
     return () => listeners.delete(listener);
@@ -212,6 +226,7 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
     }
   }
   async function setEnabled(value) {
+    if(disposed)return false;
     const request = ++revision;
     wanted = !!value;
     if (!wanted) { failure = ''; cancel(); notify(); return false; }
@@ -296,6 +311,7 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
     return capture;
   }
   return {get enabled(){return wanted;}, setEnabled, setGain, cue, cancel, reset, createCaptureStream, subscribe, snapshot,
+    dispose(){if(disposed)return;disposed=true;++revision;wanted=false;discardGraph();notify();listeners.clear();seen.clear();last.clear();},
     setPaused(value){paused=!!value;if(paused)cancel();notify();}, setHidden(value){hidden=!!value;if(hidden)cancel();notify();},
     trace:()=>log.map(row=>({...row}))};
 }

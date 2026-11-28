@@ -31,7 +31,7 @@ const CLOSED = {
   sheet:   [[-34, 17, -26, 29], [-9, -1, -5, 15], [18, -15, 0, 2], [30, -18, 3, 0]],
   pen:     [[-31, 13, -16, 11], [-7, -1, 2, 8], [17, -17, 0, 1], [29, -16, 1, -1]],
   capsule: [[-34, 13, -20, 19], [-15, -2, -1, 8], [8, -15, 2, 1], [30, -19, 18, -4]],
-  'thumbs-up': [[-34, -35, -36, -75], [-15, -2, -1, 8], [8, -15, 2, 1], [30, -19, 18, -4]]
+  'thumbs-up': [[-97, -23, -132, -39], [-15, -2, -1, 8], [8, -15, 2, 1], [30, -19, 18, -4]]
 };
 const NEAR_DIGITS = { sheet: [2], pen: [0, 2], capsule: [0, 1, 2], 'thumbs-up': [0, 1, 2] };
 
@@ -48,6 +48,22 @@ function between(a, b, t) {
 function frame(a, b) {
   const angle = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
   return new DOMMatrix().translate(...a).rotate(angle);
+}
+
+function drawUprightThumb({outline, plates, highlights, jointBearing}, points) {
+  const [base, joint, tip] = points;
+  outline.setAttribute('d', `M${base[0]} ${base[1]}L${joint[0]} ${joint[1]}L${tip[0]} ${tip[1]}`);
+  jointBearing.setAttribute('cx', joint[0]);
+  jointBearing.setAttribute('cy', joint[1]);
+  for (const [index, plate] of plates.entries()) {
+    const [x, y] = points[index];
+    const end = points[index + 1];
+    const dx = end[0] - x, dy = end[1] - y;
+    const distance = Math.hypot(dx, dy) || 1;
+    const hx = 3 * dy / distance, hy = -3 * dx / distance;
+    plate.setAttribute('d', `M${x + dx * .17} ${y + dy * .17}L${x + dx * .83} ${y + dy * .83}`);
+    highlights[index].setAttribute('d', `M${x + dx * .24 + hx} ${y + dy * .24 + hy}L${x + dx * .72 + hx} ${y + dy * .72 + hy}`);
+  }
 }
 
 export function createHandGrip({ side, wrist, spec, handClip, sourceId, jointFill, node, pathClip, setMatrix }) {
@@ -97,9 +113,23 @@ export function createHandGrip({ side, wrist, spec, handClip, sourceId, jointFil
       const bearing = node('ellipse', {cx: a[0], cy: a[1], rx: w*.83, ry: w*.85, fill: jointFill}, layer);
       const plate = node('g', {}, layer);
       use(plate, pathClip(side + '-digit-' + i + '-' + index, path));
-      return {bearing, plate, length, inverseBasis: basis.inverse()};
+      return {layer, bearing, plate, length, inverseBasis: basis.inverse()};
     });
-    return {group, base, joint, tip, segments};
+    let uprightThumb = null;
+    if (side === 'right' && i === 0) {
+      const art = node('g', {'data-vector-thumb': 'true', display: 'none'}, group);
+      const outline = node('path', {fill: 'none', stroke: '#25282a', 'stroke-width': 25,
+        'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, art);
+      const plates = [
+        node('path', {fill: 'none', stroke: '#dce1de', 'stroke-width': 18, 'stroke-linecap': 'round'}, art),
+        node('path', {fill: 'none', stroke: '#edf0ec', 'stroke-width': 16, 'stroke-linecap': 'round'}, art)
+      ];
+      const highlights = plates.map(() => node('path', {fill: 'none', stroke: '#acb3af',
+        'stroke-width': 2, 'stroke-linecap': 'round'}, art));
+      const jointBearing = node('circle', {r: 6, fill: '#777f7e', stroke: '#292d2d', 'stroke-width': 3}, art);
+      uprightThumb = {art, outline, plates, highlights, jointBearing};
+    }
+    return {group, base, joint, tip, segments, uprightThumb};
   });
   let mode = 'open';
   let amount = 0;
@@ -123,6 +153,15 @@ export function createHandGrip({ side, wrist, spec, handClip, sourceId, jointFil
     openHand.setAttribute('display', shellBlend < 1 ? 'inline' : 'none');
     openHand.setAttribute('opacity', 1 - shellBlend);
     wrist.setAttribute('data-grip', targetMode);
+    const thumbDigit = digits[0];
+    const thumb = thumbDigit.uprightThumb;
+    const visibleThumb = Boolean(thumb && visible && targetMode === 'thumbs-up');
+    if (thumb) {
+      thumb.art.setAttribute('display', visibleThumb ? 'inline' : 'none');
+      for (const segment of thumbDigit.segments) {
+        segment.layer.setAttribute('display', visibleThumb ? 'none' : 'inline');
+      }
+    }
     if (visible) {
       const near = NEAR_DIGITS[targetMode];
       const inward = side === 'left' ? 1 : -1;
@@ -135,6 +174,7 @@ export function createHandGrip({ side, wrist, spec, handClip, sourceId, jointFil
         const tip = between(digit.tip, [gx + inward*tx, gy + ty], t);
         if (i === 2) contactTip = tip;
         const points = [digit.base, joint, tip];
+        if (visibleThumb && digit === thumbDigit) drawUprightThumb(thumb, points);
         digit.segments.forEach((segment, j) => {
           const a = points[j], b = points[j+1];
           const distance = Math.hypot(b[0]-a[0], b[1]-a[1]);

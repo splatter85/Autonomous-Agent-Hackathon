@@ -72,7 +72,10 @@ function qualifiedLabel(quality, label) {
   return label;
 }
 
-export function projectObservedWork(view) {
+export const OBSERVATION_PAGE_SIZE = 50;
+export const OBSERVATION_ROW_DETAILS = 20;
+
+function observedWork(view, pageIndex, pageSize, detailLimit) {
   const evidence = view.itemEvidence;
   const received = new Map(evidence.received.items.map(item => [item.id, item.quality]));
   const completed = new Map(evidence.completed.items.map(item => [item.id, item.quality]));
@@ -81,36 +84,71 @@ export function projectObservedWork(view) {
     if (!transfersByItem.has(entry.item)) transfersByItem.set(entry.item, []);
     transfersByItem.get(entry.item).push(entry);
   }
-  const ids = new Set([view.activeItem, ...received.keys(), ...completed.keys(), ...transfersByItem.keys()]);
+  const pendingByItem = new Map();
+  for (const entry of view.pending ?? []) {
+    if (!pendingByItem.has(entry.item)) pendingByItem.set(entry.item, []);
+    pendingByItem.get(entry.item).push(entry);
+  }
+  const ids = new Set([view.activeItem, ...pendingByItem.keys(), ...received.keys(), ...completed.keys(), ...transfersByItem.keys()]);
   ids.delete(null);
+  const reviews = view.reviews ?? [];
+  const includeTotals = !evidence.received.complete || !evidence.completed.complete || view.reviews == null;
+  const total = ids.size + reviews.length + Number(includeTotals);
+  const pageCount = Math.ceil(total / pageSize);
+  const page = Math.max(0, Math.min(Number.isSafeInteger(pageIndex) ? pageIndex : 0, pageCount - 1));
+  const start = page === 0 ? 0 : page * pageSize;
+  const end = start + pageSize;
   const rows = [];
+  let index = 0;
   for (const id of ids) {
+    if (index >= end) break;
+    if (index++ < start) continue;
     const details = [];
+    let remaining = 0;
+    const addDetail = detail => {
+      if (details.length < detailLimit) details.push(detail);
+      else remaining++;
+    };
     let status;
     if (received.has(id)) {
       status = qualifiedLabel(received.get(id),'Received');
-      details.push(status);
-    }
-    if (id === view.activeItem && view.activity) {
-      status = qualifiedLabel(view.quality.activity,view.activity);
-      details.push('Reported activity · '+status);
+      addDetail(status);
     }
     if (completed.has(id)) {
       status = qualifiedLabel(completed.get(id),'Completed');
-      details.push(status);
+      addDetail(status);
     }
+    const activity = id === view.activeItem && view.activity ? qualifiedLabel(view.quality.activity,view.activity) : null;
+    if (activity) addDetail('Reported activity · '+activity);
+    const pending = pendingByItem.get(id) ?? [];
+    if (pending.length) {
+      const quality = view.workload.pendingQuality;
+      if (!status || quality === 'current') status = qualifiedLabel(quality, 'Pending assignment');
+      const shown = Math.min(pending.length, detailLimit - details.length);
+      for (let i = 0; i < shown; i++) {
+        const {submission, revision} = pending[i];
+        addDetail(qualifiedLabel(quality, 'Worker queue · '+submission+' · revision '+revision));
+      }
+      remaining += pending.length - shown;
+    }
+    if (activity && (!status || view.quality.activity === 'current')) status = activity;
     const transfers = transfersByItem.get(id) || [];
-    for (const entry of transfers) {
+    const shown = Math.min(transfers.length, detailLimit - details.length);
+    for (let i = 0; i < shown; i++) {
+      const entry = transfers[i];
       const label = entry.stage === 'dispatched' ? 'Dispatched' : 'Delivered';
-      details.push(qualifiedLabel(entry.quality, label+' · '+entry.transfer));
+      addDetail(qualifiedLabel(entry.quality, label+' · '+entry.transfer));
     }
+    remaining += transfers.length - shown;
     if (!status && transfers.length) {
       const quality = transfers.some(entry => entry.quality === 'current') ? 'current' : 'stale';
       status = qualifiedLabel(quality,'Transfer observed');
     }
-    rows.push(workRow(id,status,completed.has(id),false,details));
+    if (remaining) details.push(remaining+' more reported details');
+    rows.push({...workRow(id,status,completed.has(id),false,details),completionQuality: completed.get(id) ?? null});
   }
-  for (const id of view.reviews || []) {
+  for (let i = Math.max(0, start - ids.size); i < Math.min(reviews.length, end - ids.size); i++) {
+    const id = reviews[i];
     const status = qualifiedLabel(view.quality.reviews,'Needs review');
     const seq = view.asOf.reviews;
     const details = ['Queue · '+view.scope.queue];
@@ -119,7 +157,7 @@ export function projectObservedWork(view) {
   }
   // Authoritative totals can be available without the underlying work IDs.
   // Keep those numbers on a single summary row without individual checkmarks.
-  if (!evidence.received.complete || !evidence.completed.complete || view.reviews == null) {
+  if (includeTotals && total - 1 >= start && total - 1 < end) {
     const details = [];
     for (const [facet,label,value] of [['received','Received',view.received],['completed','Completed',view.completed],
       ['reviews','Needs review',view.reviewCount]]) {
@@ -127,5 +165,13 @@ export function projectObservedWork(view) {
     }
     rows.push({id:'summary:observed',title:'Reported totals',status:'Summary',completed:false,review:false,details});
   }
-  return rows;
+  return {rows, total, page, pageCount, pageSize};
+}
+
+export function projectObservedWork(view) {
+  return observedWork(view, 0, Infinity, Infinity).rows;
+}
+
+export function projectObservedWorkPage(view, pageIndex = 0) {
+  return observedWork(view, pageIndex, OBSERVATION_PAGE_SIZE, OBSERVATION_ROW_DETAILS);
 }

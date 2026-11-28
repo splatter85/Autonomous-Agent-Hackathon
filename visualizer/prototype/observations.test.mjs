@@ -1,7 +1,9 @@
 import {readFile} from 'node:fs/promises';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createObservationState, applyObservation, observationView, importObservations} from './observations.js';
+import {createObservationState, applyObservation, applyObservationBatch, recheckpointObservation,
+  observationView, importObservations, importObservationText, ObservationCapacityError, ObservationReplayError,
+  MAX_OBSERVATION_BYTES, MAX_OBSERVATION_IDENTITIES, MAX_OBSERVATION_PACKETS, MAX_OBSERVATION_WITNESS_MEMBERS} from './observations.js';
 
 const example = JSON.parse(await readFile(new URL('./fixtures/observations-example.json', import.meta.url)));
 const scope = example.scope;
@@ -78,7 +80,7 @@ test('first delivery can depict one new transfer without manufacturing a dispatc
 test('the first snapshot, a gap and reconnect reconcile without historical cues or an empty pile', () => {
   const old = baseline({reviews: ['r1', 'r2'], dispatched: ['past']}, 40);
   const gap = event(44, 'review.closed', {review: 'r1'});
-  let state = replay(old, gap, event(41, 'review.closed', {review: 'r2'}), baseline({}, 43));
+  let state = replay(old, gap, event(41, 'review.closed', {review: 'r2'}), baseline({dispatched:['past']}, 43));
   assert.deepEqual([state.cursor, observationView(state).availability, observationView(state).reviewCount], [40, 'stale', 2]);
   state = applyObservation(state, baseline({reviews: ['r2'], dispatched: ['past']}, 44));
   assert.deepEqual([state.cue, observationView(state).availability, observationView(state).reviewCount], [null, 'current', 1]);
@@ -107,7 +109,8 @@ test('older packets cannot roll back current facts and duplicate conflicting eve
 
 test('scope, shape and identities are validated and input/settled views are isolated', () => {
   for (const bad of [
-    {version: 2, scope, packets: []},
+    {version: 3, scope, packets: []},
+    {scope, packets: []},
     {version: 1, scope: {...scope, run: ''}, packets: []},
     {version: 1, scope, packets: [baseline({reviews: ['a', 'a']})]},
     {version: 1, scope, packets: [event(1, 'appearance', {robot: 'Pixel'})]},
@@ -244,4 +247,149 @@ test('transfer facts track their own coverage through partial refresh, disconnec
   assert.deepEqual(stages(partial, {kind:'disconnect'}), [['dispatched','stale'],['delivered','stale']]);
   assert.deepEqual(stages(partial, event(9,'dispatched',{item:'job',transfer:'x'}), dispatch),
     [['dispatched','current'],['delivered','current']]);
+});
+
+test('delayed contradictions keep their explicit watermark across unrelated events and omissions', () => {
+  const snapshot = facts => ({kind: 'snapshot', seq: 10, facts});
+  const listed = snapshot({reviews: ['slip']});
+  const closed = event(10, 'review.closed', {review: 'slip'});
+  const role = event(11, 'role', {role: 'director', active: true});
+  const omitted = {kind: 'snapshot', seq: 12, facts: {}};
+  const inspect = (...packets) => importObservations({version: 1, scope, packets});
+  for (const packets of [[listed, closed, role], [listed, role, omitted, closed],
+    [closed, role, omitted, listed], [listed, role, omitted, snapshot({reviews: []})]]) {
+    assert.throws(() => inspect(...packets), /contradicts|Conflicting/);
+  }
+  const accepted = replay(listed, role);
+  assert.throws(() => applyObservationBatch(accepted, [omitted, closed]), /contradicts/);
+  assert.equal(observationView(accepted).reviewCount, 1);
+  assert.equal(observationView(accepted).quality.reviews, 'current');
+  assert.equal(inspect(snapshot({reviews: []}), role, closed).reviewCount, 0);
+  assert.equal(inspect(listed, role, event(12, 'review.closed', {review: 'slip'})).reviewCount, 0);
+});
+
+test('complementary same-cut packets retain fresh facets and explicit reconnection refreshes only supplied facts', () => {
+  const first = {kind:'snapshot',seq:10,facts:{reviews:['r']}};
+  const second = {kind:'snapshot',seq:10,facts:{director:true}};
+  for (const packets of [[first,second],[second,first]]) {
+    const result = view(...packets);
+    assert.deepEqual([result.reviewCount,result.director,result.quality.reviews,result.quality.director],
+      [1,true,'current','current']);
+  }
+  const refresh = view(first, second, {kind:'disconnect'}, second);
+  assert.deepEqual([refresh.reviewCount,refresh.director,refresh.quality.reviews,refresh.quality.director],
+    [1,true,'stale','current']);
+});
+
+test('historical cumulative cuts validate already known and subsequently delivered facts', () => {
+  const first = {kind: 'snapshot', seq: 7, facts: {received: ['job']}};
+  const later = {kind: 'snapshot', seq: 10, facts: {received: []}};
+  const progressed = event(11, 'role', {role: 'continuity', active: true});
+  assert.throws(() => view(first, later, progressed), /lost an identity/);
+  assert.throws(() => view(later, progressed, first), /lost an identity/);
+  assert.throws(() => view(later, progressed, event(7, 'received', {item: 'job'})), /contradicts/);
+});
+
+test('one shared UTF-8 and structured capacity rejects oversize input before returning a view', () => {
+  const json = JSON.stringify({version: 1, scope, packets: []});
+  const template = json.replace('[]', ' [ ]');
+  const atLimit = '\uFEFF'+template+' '.repeat(MAX_OBSERVATION_BYTES - 3 - template.length);
+  assert.equal(new TextEncoder().encode(atLimit).length, MAX_OBSERVATION_BYTES);
+  assert.equal(importObservationText(atLimit).availability, 'unavailable');
+  assert.throws(() => importObservationText(atLimit+' '), ObservationCapacityError);
+  assert.throws(() => importObservationText(json+'é'.repeat(MAX_OBSERVATION_BYTES / 2)), ObservationCapacityError);
+  const packets = Array(MAX_OBSERVATION_PACKETS).fill({kind:'disconnect'});
+  assert.equal(importObservations({version: 1, scope, packets}).availability, 'unavailable');
+  assert.throws(() => importObservations({version: 1, scope, packets:[...packets,{kind:'disconnect'}]}), ObservationCapacityError);
+
+  const received = Array.from({length:MAX_OBSERVATION_IDENTITIES}, (_, i) => 'job'+i);
+  const snapshot = (seq, facts) => ({kind:'snapshot', seq, facts});
+  assert.equal(view(snapshot(0, {received})).received, MAX_OBSERVATION_IDENTITIES);
+  assert.throws(() => view(snapshot(0, {received:[...received, 'overflow']})), ObservationCapacityError);
+  const full = replay(snapshot(0, {received}));
+  assert.throws(() => applyObservation(full, event(1, 'review.open', {review:'overflow'})), ObservationCapacityError);
+  assert.equal(observationView(full).received, MAX_OBSERVATION_IDENTITIES);
+  const fullWitness = Array.from({length: MAX_OBSERVATION_WITNESS_MEMBERS / MAX_OBSERVATION_IDENTITIES},
+    (_, i) => snapshot(i, {received}));
+  assert.equal(view(...fullWitness).cursor, fullWitness.length - 1);
+  assert.throws(() => view(...fullWitness, snapshot(fullWitness.length, {received})), ObservationCapacityError);
+});
+
+test('bounded history accepts a covering recheckpoint and rejects older packets without losing cumulative identity', () => {
+  const snapshot = (seq, facts) => ({kind:'snapshot', seq, facts});
+  const packets = [snapshot(0, {received:['first'], delivered:[], dispatched:[]}),
+    event(1, 'dispatched', {item:'first', transfer:'out'}),
+    ...Array.from({length:MAX_OBSERVATION_PACKETS - 2}, (_, i) => event(i+2, 'role', {role:'director', active:false}))];
+  const full = applyObservationBatch(initial(), packets);
+  const next = MAX_OBSERVATION_PACKETS;
+  assert.equal(full.cue, null);
+  assert.throws(() => applyObservation(full, event(next, 'received', {item:'next'})), ObservationCapacityError);
+  assert.throws(() => recheckpointObservation(full, snapshot(next-1, {})), ObservationReplayError);
+  assert.throws(() => recheckpointObservation(full, snapshot(next, {received:[]})), /lost an identity/);
+  const covered = recheckpointObservation(full, snapshot(next, {received:['first'], dispatched:['out']}));
+  assert.deepEqual(observationView(covered).transferEvidence, [
+    {item:'first', transfer:'out', stage:'dispatched', firstSeen:1, quality:'current'}
+  ]);
+  assert.throws(() => applyObservation(covered, packets[1]), ObservationReplayError);
+  const resumed = applyObservation(covered, event(next+1, 'received', {item:'next'}));
+  assert.deepEqual(observationView(resumed).receivedItems, ['first','next']);
+  assert.equal(observationView(full).cursor, next-1);
+});
+
+const queue = (seq, pending) => ({kind:'snapshot', seq, facts:{workerQueue:{queueId:'worker-pending',pending}}});
+const order = (submission, item = submission, revision = 1) => ({submission, item, revision});
+const queueEvent = (seq, type, entry) => event(seq, 'queue.'+type, {queueKind:'worker',queueId:'worker-pending',...entry});
+const readQueue = (...packets) => importObservations({version:2,scope,packets});
+
+test('authored v2 workload follows pending entries, duplicate/revision, specific claim and independent worker activity', () => {
+  const jobs = Array.from({length:5}, (_, i) => order('submission-'+i, 'job-'+i));
+  const revised = {...jobs[1], revision:2};
+  const start = {kind:'snapshot', seq:0, facts:{...queue(0, []).facts,
+    received:['active-a'], activity:{phase:'working',item:'active-a'}}};
+  let state = applyObservation(createObservationState(scope,2), start);
+  for (const [i, job] of jobs.entries()) {
+    state = applyObservation(state, queueEvent(i+1, 'enter', job));
+    assert.deepEqual(state.cue,{type:'intake',item:job.item,submission:job.submission});
+  }
+  state = applyObservation(state, queueEvent(6,'enter',revised));
+  assert.equal(state.cue, null);
+  state = applyObservation(state, queueEvent(7,'enter',jobs[0]));
+  assert.equal(state.cue, null);
+  assert.deepEqual(observationView(state).workload,{pending:5,pendingQuality:'current',active:1,activeQuality:'current'});
+  assert.equal(observationView(state).pending[1].revision, 2);
+  const claim = queueEvent(8,'claim',jobs[0]);
+  state = applyObservation(state, claim);
+  assert.deepEqual(observationView(state).pending.map(entry=>entry.submission), jobs.slice(1).map(entry=>entry.submission));
+  assert.equal(observationView(state).activeItem,'active-a');
+  assert.equal(observationView(state).received,1);
+  state = applyObservation(state, claim);
+  assert.equal(observationView(state).workload.pending,4);
+  state = applyObservation(state, event(9,'activity',{value:{phase:'assigned',item:jobs[0].item}}));
+  assert.equal(observationView(state).activeItem, jobs[0].item);
+  assert.equal(observationView(state).completed, null);
+  assert.equal(view({kind:'snapshot',seq:0,facts:{activity:start.facts.activity}}).workload.pending, null);
+  assert.throws(() => view(queue(0, [])), /Unexpected field/);
+});
+
+test('v2 proves queue binding and terminal consistency across delayed events and reconnection', () => {
+  const entry = order('s1', 'a');
+  const enter = queueEvent(11, 'enter', entry);
+  const claim = queueEvent(12, 'claim', entry);
+  const gap = queueEvent(15, 'enter', order('s2', 'b'));
+  assert.throws(() => readQueue(queue(10, []), enter, claim, queueEvent(13, 'enter', entry)), /terminal regression/);
+  assert.throws(() => readQueue(queue(10, []), enter, claim, queueEvent(13, 'leave', entry)), /terminal regression/);
+  assert.throws(() => readQueue(queue(10, []), enter, queueEvent(12, 'claim', {...entry, revision:2})), /does not match/);
+  assert.throws(() => readQueue(queue(10, [entry]), event(11, 'role', {role:'director',active:true}),
+    queueEvent(10, 'claim', entry)), /contradicts/);
+  assert.throws(() => readQueue(queue(10, [entry]), queueEvent(11, 'enter', {...entry, item:'other'})), /binding/);
+  const known = applyObservationBatch(createObservationState(scope,2), [queue(10, []), enter, claim]);
+  const stale = applyObservation(known,gap);
+  assert.deepEqual(observationView(stale).workload,{pending:0,pendingQuality:'stale',active:null,activeQuality:'unavailable'});
+  assert.equal(stale.cue,null);
+  const covered = recheckpointObservation(stale,queue(15,[order('s2','b')]));
+  assert.equal(observationView(covered).workload.pending,1);
+  assert.equal(covered.cue,null);
+  assert.throws(() => applyObservation(covered,enter), ObservationReplayError);
+  assert.throws(() => applyObservation(covered,queueEvent(16,'enter',entry)), /terminal regression/);
+  assert.equal(observationView(covered).workload.pending,1);
 });

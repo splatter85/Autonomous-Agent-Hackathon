@@ -13,7 +13,7 @@ let nextInstance = 0;
 export const CAST_CAPABILITIES = Object.freeze({
   nexus: { expressions: true, gaze: true, blink: true, tilt: true, views: true,
     description: 'Coordinated silver face and registered head views.' },
-  atlas: { expressions: false, gaze: true, blink: true, tilt: false, views: true,
+  atlas: { expressions: true, gaze: true, blink: true, tilt: false, views: true,
     description: 'Blue optic travels within the fixed opening in the sphere.' },
   aureus: { expressions: false, gaze: true, blink: true, tilt: true, views: true,
     description: 'Brass mesh optics track within the sockets. Direction poses use a fixed-view neck approximation.' }
@@ -128,8 +128,10 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
       for(const [viewName,track] of Object.entries(trackers)){
         if(weights[viewName]) track(pose.gazeX,pose.gazeY);
       }
-      const key=pose.blink?'blink':
-        FRONT_FACES.includes(pose.expression)?pose.expression:'neutral';
+      const expression={surprised:'wake',delighted:'happy',determined:'focused'}[pose.expression]??pose.expression;
+      const key=pose.blink?'blink':FRONT_FACES.includes(expression)?expression:'neutral';
+      frontFace.setAttribute('data-expression',pose.expression);
+      frontFace.setAttribute('transform',pose.expression==='surprised'?'translate(0 -2)':'translate(0 0)');
       if(key!==currentKey){
         const [x,y,w,h,sx,sy]=spec.atlas.sprites[key];
         for(const [k,v] of Object.entries({x:sx,y:sy,width:w,height:h,viewBox:[x,y,w,h].join(' '),'data-face':key})) view.setAttribute(k,v);
@@ -165,7 +167,9 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
     const shutter=element(recess,'path',{d:'M482 311H660V360Q572 371 482 360ZM482 413H660V369Q572 359 482 369Z',fill:'#393b3a'});
     updateFace=pose=>{
       const {x,y}=atlasTravel(pose.viewWeights||{[pose.view]:1},pose.gazeX,pose.gazeY);
-      carrier.setAttribute('transform','translate('+x.toFixed(3)+' '+y.toFixed(3)+')');
+      const scale=pose.expression==='surprised'?1.12:pose.expression==='delighted'||pose.expression==='happy'?1.05:pose.expression==='determined'||pose.expression==='focused'?.94:1;
+      carrier.setAttribute('transform','translate('+x.toFixed(3)+' '+y.toFixed(3)+') translate(572 361) scale('+scale+') translate(-572 -361)');
+      face.setAttribute('data-expression',pose.expression);
       shutter.setAttribute('display',pose.blink||pose.expression==='sleepy'?'inline':'none');
     };
   } else {
@@ -194,7 +198,9 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
     const group=element(front,'g',{'data-arm':side});
     const upper=element(group,'g'), fore=element(group,'g'), palm=element(group,'g');
     const propLayer=element(group,'g',{'data-grip-layer':side});
-    const fingers=element(group,'g'), curl=element(fingers,'g');
+    const [gripX,gripY]=spec[side][3];
+    const fingers=element(group,'g',{'data-grip-origin':side,'data-grip-x':gripX,'data-grip-y':gripY});
+    const curl=element(fingers,'g');
     const [s,e,w]=spec[side];
     drawBearing(upper,...s,character==='atlas'?11:18,metalFill);
     sprite(upper,side+'Upper');

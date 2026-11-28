@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createPreviewState, applyPreviewEvent} from './preview-state.js';
 import {importObservations} from './observations.js';
-import {projectDemoWork, projectObservedWork} from './work-list.js';
+import {projectDemoWork, projectObservedWork, projectObservedWorkPage, OBSERVATION_PAGE_SIZE, OBSERVATION_ROW_DETAILS} from './work-list.js';
 
 const scope = {source:'fixture',run:'run-1',worker:'pixel',queue:'desk'};
 const snapshot = facts => ({kind:'snapshot',seq:5,facts});
@@ -117,4 +117,62 @@ test('snapshot-only transfer IDs cannot acquire a work row through matching text
   assert.deepEqual(linked.find(row => row.id === 'work:other').details, ['Delivered · match','Dispatched · match']);
   const independent = importObservations({version:1,scope:{...scope,run:'run-2'},packets:[cut]});
   assert.deepEqual(projectObservedWork(independent).map(row => row.id), ['work:match']);
+});
+
+test('paged work preserves every row, review namespace, totals and expanded details', () => {
+  const received = Array.from({length:OBSERVATION_PAGE_SIZE + 3}, (_,i) => 'job-'+i);
+  const reviews = Array.from({length:OBSERVATION_PAGE_SIZE}, (_,i) => 'job-'+i);
+  const facts = {received, reviews, completed: {total: 10}};
+  const view = importObservations({version:1,scope,packets:[snapshot(facts)]});
+  const all = projectObservedWork(view);
+  const pages = [0,1,2].map(page => projectObservedWorkPage(view, page));
+  assert.deepEqual(pages.flatMap(page=>page.rows), all);
+  assert.deepEqual(pages.map(page=>page.rows.length), [50,50,4]);
+  assert.ok(pages.every(page=>page.total === 104 && page.pageCount === 3));
+  assert.ok(pages[1].rows.find(row=>row.id === 'review:job-0').details.includes('Queue as of sequence 5'));
+  assert.ok(pages[2].rows.at(-1).details.includes('Completed · 10'));
+  assert.equal(projectObservedWorkPage(view,100).page,2);
+  const empty = importObservations({version:1,scope,packets:[snapshot({received:[],completed:[],reviews:[]})]});
+  assert.deepEqual(projectObservedWorkPage(empty), {rows:[],total:0,page:0,pageCount:0,pageSize:50});
+});
+
+test('current activity takes row priority while completion remains independently recorded', () => {
+  const completed = snapshot({received:['job'],completed:['job'],reviews:['job']});
+  const activity = {kind:'snapshot',seq:6,facts:{activity:{phase:'waiting.approval',item:'job'}}};
+  const [work, review] = observed(completed,activity);
+  assert.equal(work.status,'Waiting for approval');
+  assert.equal(work.completed,true);
+  assert.equal(work.completionQuality,'stale');
+  assert.ok(work.details.includes('Completed (last known)'));
+  assert.equal(review.id,'review:job');
+  const [stale] = observed(completed,activity,{kind:'snapshot',seq:7,facts:{completed:['job']}});
+  assert.equal(stale.status,'Completed');
+  assert.equal(stale.completionQuality,'current');
+  assert.ok(stale.details.includes('Reported activity · Waiting for approval (last known)'));
+});
+
+test('authored pending rows preserve the reviewed revision without claiming a completed job', () => {
+  const report = importObservations({version:2,scope,packets:[snapshot({
+    received:[],completed:[],reviews:[],workerQueue:{queueId:'worker-queue',pending:[
+      {submission:'mail-order',item:'job',revision:2},{submission:'desk-order',item:'job',revision:1}
+    ]}
+  })]});
+  const [work] = projectObservedWorkPage(report).rows;
+  assert.equal(work.status,'Pending assignment');
+  assert.equal(work.completed,false);
+  assert.deepEqual(work.details, ['Worker queue · mail-order · revision 2','Worker queue · desk-order · revision 1']);
+});
+
+test('an expansion with many submissions stays bounded and reports its exact overflow', () => {
+  const pending = Array.from({length:2047},(_,i)=>({submission:'order-'+i,item:'job',revision:0}));
+  const report = importObservations({version:2,scope,packets:[snapshot({
+    received:[],completed:[],reviews:[],activity:{phase:'working',item:'job'},
+    workerQueue:{queueId:'worker-queue',pending}
+  })]});
+  const [work] = projectObservedWorkPage(report).rows;
+  assert.equal(report.workload.pending,2047);
+  assert.equal(work.status,'Working');
+  assert.equal(work.details[0],'Reported activity · Working');
+  assert.equal(work.details.length,OBSERVATION_ROW_DETAILS+1);
+  assert.equal(work.details.at(-1),'2028 more reported details');
 });

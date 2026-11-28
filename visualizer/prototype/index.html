@@ -17,6 +17,7 @@
       <div class="page-actions">
         <span id="source-mode" class="source-mode">Demonstration · No live connection</span>
         <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false" title="Enable local workshop sounds">Sound off</button>
+        <div class="music-control"><label for="music-volume">Music volume <output id="music-volume-value" for="music-volume">0%</output></label><input id="music-volume" type="range" min="0" max="100" value="0" aria-describedby="music-status"><span id="music-status" role="status">Choose music during setup to use the automatic soundtrack.</span></div>
         <button id="preview-demo" class="primary" type="button">
           <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="m4.5 2.8 8.2 5.2-8.2 5.2z" fill="currentColor"/></svg>
           Preview a work cycle
@@ -51,6 +52,8 @@
           <div class="activity"><span id="activity-dot" class="activity-dot" aria-hidden="true"></span><span id="activity" role="status" aria-live="polite">At rest</span></div>
           <div class="count-summary" id="count-summary">Received 0 · Completed 0 · Needs review 0</div>
         </div>
+        <p id="desk-pop-count" class="desk-pop-count">Desk pops 0</p>
+        <p id="role-receipt" class="role-receipt" role="status" hidden></p>
       </section>
       <aside class="work-panel" aria-labelledby="work-heading">
         <header><h2 id="work-heading">Work</h2></header>
@@ -58,6 +61,7 @@
         <div id="work-list">
           <p id="work-empty" class="work-empty">No work items yet.</p>
         </div>
+        <nav id="work-paging" class="work-paging" aria-label="Work pages" hidden><button id="work-previous" type="button">Previous</button><span id="work-page"></span><button id="work-next" type="button">Next</button></nav>
       </aside>
     </div>
     <details id="animation-lab" class="animation-lab">
@@ -91,6 +95,7 @@
                 <label for="sound-roles">Director &amp; Continuity <input id="sound-roles" data-sound-gain="roles" type="range" min="0" max="100" value="85"></label>
               </div>
               <label class="check-label"><input id="working-personality" type="checkbox" checked> Working glances &amp; personality</label>
+              <label class="check-label"><input id="office-life" type="checkbox" checked> Quiet office life &amp; occasional celebrations</label>
               <label class="check-label"><input id="long-work" type="checkbox"> Extended work demonstration (one minute)</label>
               <p>These controls create labeled demonstration events only. Saved observations remain still and silent.</p>
               <div class="sensory-events">
@@ -99,6 +104,7 @@
                 <button id="demo-continuity" disabled>Preview Continuity acknowledgment</button>
               </div>
             </details>
+            <details class="office-preview"><summary>Decorative previews</summary><label for="life-kind">Vignette</label><select id="life-kind"><option value="thumbs">Approval gesture</option><option value="hat">Party hat</option><option value="popper">Party popper</option><option value="blower">Paper blower</option><option value="fireworks">Fireworks</option><option value="desk-pop">Fictional desk pop</option><option value="passer">Passing colleague</option><option value="coffee">Copier coffee</option><option value="birthday">Birthday gathering</option></select><button id="preview-life">Preview decoration</button><p id="life-preview-status">These previews are office fiction and do not change work facts.</p></details>
             <div class="cycle-footer"><span id="sample-note">Completion and sending are separate steps. Review slips stay until explicitly cleared.</span><button id="clear-review" class="text-button" disabled>Resolve one review slip</button></div>
             <details class="event-details"><summary>Sample event history <span id="event-count">0 events</span></summary><ol id="event-log"><li class="empty">Run a sample to see its events.</li></ol></details>
           </div>
@@ -141,6 +147,9 @@
               <button data-expression="happy" aria-pressed="false">Happy</button>
               <button data-expression="concerned" aria-pressed="false">Concerned</button>
               <button data-expression="sleepy" aria-pressed="false">Sleepy</button>
+              <button data-expression="surprised" aria-pressed="false">Surprised</button>
+              <button data-expression="delighted" aria-pressed="false">Delighted</button>
+              <button data-expression="determined" aria-pressed="false">Determined</button>
               <button data-expression="wake" aria-pressed="false">Wide awake</button>
             </div>
             <p class="control-hint" id="expression-hint">Expressions change the eyes inside Pixel’s visor.</p>

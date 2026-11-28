@@ -151,6 +151,7 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   const layer=name=>node(tree,'g',{'data-layer':name});
   const background=layer('room');
   node(background,'use',{href:'#'+id('plate')});
+  const officeLayer=layer('office-life');
   const chairLayer=layer('chair');
   const bodyLayer=layer('robot-body');
   const desk=layer('desk-foreground');
@@ -241,6 +242,11 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   node(note,'path',{d:'M34 -25 h9 v10 h-9Z',fill:'#ae604b'});
   const queued=node(deskPropsLayer,'g',{'data-prop':'queued-paper',display:'none'});
   paperFace(queued,url('paper'));
+  const pendingStack=node(deskPropsLayer,'g',{'data-prop':'pending-stack',transform:'translate(364 577)'});
+  const pendingSheets=Array.from({length:8},(_,i)=>{
+    const sheet=node(pendingStack,'g',{transform:`translate(${(i%2)*3.5} ${-i*3.6})`,display:'none'});
+    paperFace(sheet,url('paper'));return sheet;
+  });
   const incoming=node(propsLayer,'g',{'data-prop':'incoming-capsule',display:'none'});
   capsuleFace(incoming,url('brass'),url('glass'));
   const props={paper,pen,capsule,cap,note,incoming,queued};
@@ -253,6 +259,9 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   const received=counter(labels,180,35,'RECEIVED',142,'#283731',url('brass'));
   const completed=counter(labels,1207,35,'COMPLETED',153,'#283731',url('brass'));
   const review=counter(labels,958,549,'NEEDS REVIEW',158,'#37403a',url('brass'));
+  const pendingLabel=node(labels,'g',{'data-indicator':'pending-label'});
+  node(pendingLabel,'rect',{x:286,y:649,width:166,height:29,rx:5,fill:'#253730',opacity:.94});
+  const pendingText=node(pendingLabel,'text',{x:369,y:668,'text-anchor':'middle','font-size':13,fill:'#fff4da'},'PENDING —');
   const director=sign(labels,457,64,'DIRECTOR');
   const continuity=sign(labels,1078,64,'CONTINUITY');
   const lamp=node(labels,'g',{'data-indicator':'intake-lamp',transform:'translate(390 496)'});
@@ -268,7 +277,7 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
     node(g,'text',{x:12,y:-7,'font-size':14,fill:'#fff','paint-order':'stroke',stroke:'#122422','stroke-width':3},name);
   }
   const methods={
-    chairLayer, bodyLayer, armLayer, propsLayer, deskPropsLayer,
+    chairLayer, bodyLayer, armLayer, propsLayer, deskPropsLayer,officeLayer,
     setPhysicalPresentation: finishing.update,
     getProp: name=>props[name],
     placeProp(name,parent=deskPropsLayer){const prop=props[name];if(prop&&prop.parentNode!==parent)parent.append(prop);},
@@ -313,6 +322,13 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
     setCap: pose=>positionProp(cap,pose),
     setNote: pose=>positionProp(note,pose),
     setQueued: pose=>positionProp(queued,pose),
+    setPending({count=null,quality='unavailable'}={}){
+      const known=Number.isSafeInteger(count)&&count>=0&&quality!=='unavailable';
+      pendingSheets.forEach((sheet,index)=>sheet.setAttribute('display',known&&index<count?'inline':'none'));
+      pendingText.textContent=known?`PENDING ${count}${quality==='stale'?' · last known':''}`:'PENDING —';
+      pendingText.setAttribute('data-quality',quality);
+      pendingText.setAttribute('fill',quality==='stale'?'#f2c173':'#fff4da');
+    },
     setGuides: visible=>guides.setAttribute('display',visible?'inline':'none'),
     destroy: ()=>tree.remove(),
   };
