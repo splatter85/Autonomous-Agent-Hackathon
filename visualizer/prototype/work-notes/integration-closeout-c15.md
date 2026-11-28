@@ -24,6 +24,23 @@ Owner checkout remains `local/eutonos-contest-setup` at `33d26c30cc5ad67440f2b42
 
 ## Navigation and Git delivery
 
-NAV maintenance and exact Git publication will be recorded after their separate readbacks; they are not implied by successful stage/memory filing. Existing C14 native integration was already complete and is separately recorded in [its receipt](integration-closeout-c14.md).
+At Rick’s request, three new native `gpt-6.2-astra` agents used `xhigh` for delivery. `delivery_nav` completed navigation and verified committed routes, `delivery_git` published and checked Git refs, and `delivery_records` filed the native review, integration and receipt. The [C14 receipt](integration-closeout-c14.md) records the earlier two Astra Max reviews and Astra High Builder investigation.
+
+Payload `b6fa94d37edc369e0d49957cc6b603ddc5088686` directly follows the C14 baseline. Its 17 changed paths carry the planning documents and native records. The Git delivery agent verified clean local `main` and live GitHub `refs/heads/main` at that exact commit after the fast-forward and push. The review checkout independently matched the commit, its parent and tree `5729b2f13ca50aa8343bbb5355b4987d2fb61dd4`.
+
+Native NAV run `visualizer-plan-c15-20261127` finished all 12 items in three packets. The source fingerprint was `5b26dc9104b40c1339418397b972b0c27808e86ebceda8cc790452fcb0ae1006`. The maintenance readback found zero pending work. The NAV host paused at generation 2 with zero reservations or unfinished effects.
+
+At the published payload, the committed NAV reader returned view fingerprint `2189fd930c1e820d94c65f898539bf6823769d064386d5edba0132d1b519d550`. Both “C15 living workshop” and “AV19 automatic DJ implementation prompt” ranked the campaign route first (4/4 bindings). “AV16 Builder handoff” ranked bootstrap first (3/3), observations second (5/5), and the campaign third (4/4). The NAV reviewer matched every returned source binding to its committed Git blob. All nine links from the campaign, implementation plan and architecture resolved to the living-workshop plan, DJ prompt and AV16 handoff.
+
+## Native documentation review and integration
+
+Both native submissions returned `complete` with verified readback. A subsequent parent form returned the following records.
+
+| Operation | Request | Event | Resulting parent revision |
+| --- | --- | --- | --- |
+| Documentation and planning KEEP | `write-8856a8a8ffb2e43d3ef6177a` | `bfe57e52-681c-568d-9cd2-a131d19fbc1d` | `d8a05fa0143884503d58449ed678eb7f520de977ddf67ff3f9f335b27c2cfa27` |
+| Integration into `refs/heads/main` | `write-334f482c72503e977459cbd6` | `ad78d9be-d0c7-542b-b7af-9179be8a0a32` | `e644e775e643927c8ec758b3e33f46a3dfcc262007db0b1ee12df702083746c6` |
+
+The review binds to native content revision `4ee4f2224ddf38ad2bdfbea5b557b79f6f5ec5d8740cef8eee3c81ed75bec1d9` and the published payload above. Native integration verified Git ancestry with that same commit as both source and target. The campaign remains active. The following metadata delivery is scoped to these two parent events and this updated receipt.
 
 Both new stages are planned. C14 defects, the human listening/fatigue gate, actual ETHOS producer dependency and final AV17 acceptance remain open. Next material implementation must follow a bounded authorized assignment using the saved repair sequence and detailed prompt; this research does not authorize unrestricted fixes or a new music/scene build.
