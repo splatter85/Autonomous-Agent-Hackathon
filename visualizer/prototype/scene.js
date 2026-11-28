@@ -6,11 +6,12 @@ export const SCENE_ANCHORS = Object.freeze({
   viewBox: [0, 0, 1536, 865],
   deskRear: { x: 768, y: 529 },
   lamp: { x: 390, y: 496 },
-  intake: { x: 364, y: 577 },
+  intake: { x: 364, y: 577, rotation: -12 },
   reading: { x: 645, y: 475 },
   writing: { x: 716, y: 630 },
   review: { x: 1033, y: 655 },
   localResult: { x: 810, y: 650 },
+  capsuleStorage: { x: 894, y: 606 },
   capsuleDock: { x: 894, y: 606 },
   capsulePacking: { x: 818, y: 550 },
   capRest: { x: 796, y: 603 },
@@ -33,6 +34,9 @@ const RIM_PATHS = [
   'M270 566 L338 608 L496 581 L499 597 L342 632 L327 629 L270 586Z',
   'M918 607 L929 604 L949 657 L951 692 L1136 692 L1138 653 L1146 646 L1154 657 L1153 710 L935 712 L928 673Z',
   'M552 776 Q563 784 576 784 L963 782 L980 775 L980 786 Q977 796 956 796 L569 796 Q556 794 552 790Z',
+  // Near-facing brass lip of the outlet mouth. Repaint only the lip,
+  // not the complete terminal or the opening that receives the capsule.
+  'M1100 441 Q1097 400 1113 374 Q1129 345 1152 342 Q1194 335 1227 364 Q1252 390 1248 434 L1234 455 L1225 446 Q1239 410 1223 383 Q1205 354 1174 355 Q1146 354 1129 381 Q1112 406 1117 435Z',
   // Brass couplings occlude a capsule passing through either tube.
   'M46 156 Q94 143 158 152 L165 160 L165 176 Q113 190 45 180 L39 174 L40 160Z',
   'M1378 155 Q1429 143 1488 150 L1497 156 L1498 178 Q1441 189 1379 182 L1372 176 L1371 163Z',
@@ -139,6 +143,8 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   gradient(defs,id('brass'),brass,{x2:'0%',y2:'100%'});
   gradient(defs,id('paper'),[['0%','#fffae9'],['65%','#f2e9d4'],['100%','#d9c7a4']],{x2:'35%',y2:'100%'});
   gradient(defs,id('glass'),[['0%','#93c4bd'],['36%','#d4e9d9'],['77%','#54938a'],['100%','#25564e']],{x2:'0%',y2:'100%'});
+  const intakeClip=node(defs,'clipPath',{id:id('intake-tray'),clipPathUnits:'userSpaceOnUse'});
+  node(intakeClip,'path',{d:'M270 548 L417 526 L496 581 L338 608 L270 566Z'});
   const deskClip=node(defs,'clipPath',{id:id('desk')});
   node(deskClip,'path',{d:DESK_PATH});
   const glassClip=node(defs,'clipPath',{id:id('tube-shells')});
@@ -154,8 +160,10 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   const officeLayer=layer('office-life');
   const chairLayer=layer('chair');
   const bodyLayer=layer('robot-body');
+  const storageLayer=layer('behind-desk-storage');
   const desk=layer('desk-foreground');
   node(desk,'use',{href:'#'+id('plate'),'clip-path':url('desk')});
+  const machineIndicators=layer('machine-indicators');
   const deskPropsLayer=layer('desk-props');
   // Shallow, fixed pads show which objects are supported by the desk as
   // the empty carrier, cap and worker move independently.
@@ -163,16 +171,16 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   node(deskPropsLayer,'ellipse',{cx:dock.x,cy:dock.y+11,rx:37,ry:4.2,fill:'#312820',opacity:.43});
   node(deskPropsLayer,'path',{d:`M${dock.x-32} ${dock.y+7} q1 7 8 7 h47 q7 0 8 -7`,fill:'none',stroke:'#77583f','stroke-width':3.4});
   node(deskPropsLayer,'ellipse',{cx:recess.x,cy:recess.y+7,rx:12,ry:4.4,fill:'#514434',stroke:'#ad936b','stroke-width':1.4});
-  const armLayer=layer('foreground-arms');
+  const intakePaperLayer=layer('intake-paper');
+  intakePaperLayer.setAttribute('clip-path',url('intake-tray'));
   const propsLayer=layer('props');
   const reviewStack=node(deskPropsLayer,'g',{'data-prop':'review-stack',transform:'translate(1033 655)'});
   const sheets=[];
   for (let i=0; i<8; i++) {
     const jitter=[0,1,-1,2,-1,0,1,-1][i];
     const sheet=node(reviewStack,'g',{transform:'translate('+jitter+' '+(-i*2.7)+')'});
-    node(sheet,'path',{d:'M-78 -33 L63 -33 L89 29 L-81 30Z',fill:url('paper'),stroke:'#b59b74','stroke-width':1.45});
-    node(sheet,'path',{d:'M-64 -22 L-18 -22 M-65 -15 L39 -15 M-65 -10 L43 -10 M-64 -5 L26 -5',stroke:'#8a8476','stroke-width':1.6,opacity:.6});
-    node(sheet,'path',{d:'M56 -22 l6 0 l5 12 l-7 0Z',fill:'#aa624f',opacity:.75});
+    paperFace(sheet,url('paper'));
+    node(sheet,'path',{d:'M34 -25 h9 v10 h-9Z',fill:'#ae604b'});
     sheets.push(sheet);
   }
   const paper=node(deskPropsLayer,'g',{'data-prop':'active-paper',display:'none'});
@@ -242,7 +250,7 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   node(note,'path',{d:'M34 -25 h9 v10 h-9Z',fill:'#ae604b'});
   const queued=node(deskPropsLayer,'g',{'data-prop':'queued-paper',display:'none'});
   paperFace(queued,url('paper'));
-  const pendingStack=node(deskPropsLayer,'g',{'data-prop':'pending-stack',transform:'translate(364 577)'});
+  const pendingStack=node(intakePaperLayer,'g',{'data-prop':'pending-stack',transform:'translate(364 577) rotate('+SCENE_ANCHORS.intake.rotation+')'});
   const pendingSheets=Array.from({length:8},(_,i)=>{
     const sheet=node(pendingStack,'g',{transform:`translate(${(i%2)*3.5} ${-i*3.6})`,display:'none'});
     paperFace(sheet,url('paper'));return sheet;
@@ -255,16 +263,19 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   // Original glazing at partial opacity makes the carrier pass inside the glass.
   node(rims,'use',{href:'#'+id('plate'),'clip-path':url('tube-shells'),opacity:.3});
   node(rims,'use',{href:'#'+id('plate'),'clip-path':url('rims')});
+  // Released capsules travel behind the original tube/rim; hands and held
+  // props remain above that mask. Do not repaint the tube over a robot.
+  const armLayer=layer('foreground-arms');
   const labels=layer('indicators');
   const received=counter(labels,180,35,'RECEIVED',142,'#283731',url('brass'));
   const completed=counter(labels,1207,35,'COMPLETED',153,'#283731',url('brass'));
-  const review=counter(labels,958,549,'NEEDS REVIEW',158,'#37403a',url('brass'));
+  const review=counter(labels,954,716,'NEEDS REVIEW',158,'#37403a',url('brass'));
   const pendingLabel=node(labels,'g',{'data-indicator':'pending-label'});
   node(pendingLabel,'rect',{x:286,y:649,width:166,height:29,rx:5,fill:'#253730',opacity:.94});
   const pendingText=node(pendingLabel,'text',{x:369,y:668,'text-anchor':'middle','font-size':13,fill:'#fff4da'},'PENDING —');
   const director=sign(labels,457,64,'DIRECTOR');
   const continuity=sign(labels,1078,64,'CONTINUITY');
-  const lamp=node(labels,'g',{'data-indicator':'intake-lamp',transform:'translate(390 496)'});
+  const lamp=node(machineIndicators,'g',{'data-indicator':'intake-lamp',transform:'translate(390 496)'});
   const halo=node(lamp,'ellipse',{rx:15,ry:17,opacity:'.22'});
   const bulb=node(lamp,'ellipse',{rx:10.2,ry:11.3});
   node(lamp,'ellipse',{cx:-3,cy:-4,rx:2.4,ry:3,fill:'#ffffed',opacity:.83});
@@ -277,7 +288,7 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
     node(g,'text',{x:12,y:-7,'font-size':14,fill:'#fff','paint-order':'stroke',stroke:'#122422','stroke-width':3},name);
   }
   const methods={
-    chairLayer, bodyLayer, armLayer, propsLayer, deskPropsLayer,officeLayer,
+    chairLayer, bodyLayer, armLayer, propsLayer, deskPropsLayer,officeLayer,intakePaperLayer,storageLayer,
     setPhysicalPresentation: finishing.update,
     getProp: name=>props[name],
     placeProp(name,parent=deskPropsLayer){const prop=props[name];if(prop&&prop.parentNode!==parent)parent.append(prop);},

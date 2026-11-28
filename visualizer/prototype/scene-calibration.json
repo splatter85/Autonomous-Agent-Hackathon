@@ -24,7 +24,8 @@
     },
     "intake": {
       "x": 364,
-      "y": 577
+      "y": 577,
+      "rotation": -12
     },
     "reading": {
       "x": 645,
@@ -150,18 +151,26 @@
         1434,
         -55
       ]
-    ]
+    ],
+    "capsuleStorage": {
+      "x": 894,
+      "y": 606
+    }
   },
   "depth": [
     "room",
+    "office life",
     "chair",
-    "robot-body including any behind-desk arm",
+    "robot body and rear upper-arm links",
+    "behind-desk carrier storage",
     "clipped original desk",
+    "intake lamp",
     "desk-supported props and fixed cradles",
-    "foreground arms with wrist-mounted carried props between palm and near digits",
+    "intake paper clipped by the registered tray",
     "released airborne props",
-    "original tube glazing, near brass couplings, terminal collar and tray lips",
-    "indicators"
+    "original tube glazing, near brass couplings, outlet mouth and tray lips",
+    "foreground arms and wrist-mounted props between palm and near digits",
+    "indicators (review sign below tray)"
   ],
   "notes": [
     "Point estimates come from the bright plate.",
