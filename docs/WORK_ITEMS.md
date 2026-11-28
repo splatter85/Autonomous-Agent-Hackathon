@@ -1736,11 +1736,18 @@
           },
           "events": [],
           "profile": "eutonos.work-attribution.v1"
+        },
+        "last_work_request": "c926fa08a55a9497658d84180d689a836953562d7a4f3903a078491599944d00",
+        "progress": {
+          "basis": "Implementation in progress; qualification and native integration not yet complete.",
+          "percent": null,
+          "updated_on": "2026-11-27"
         }
       },
       "id": "agent-visualizer-sound",
+      "next_action": "Implement and independently qualify original local sound engine and synchronized visual integration under the AV11-AV15 owner assignment.",
       "parent_id": "agent-visualizer",
-      "status": "planned",
+      "status": "active",
       "summary": "Local event-synchronized Web Audio, original or verified eligible foley, opt-in, mixer, stereo, distinct Director and quieter Continuity; trace cue timing and cancellation.",
       "title": "Sound engine and sound assets",
       "type": "stage"
@@ -1766,11 +1773,18 @@
           },
           "events": [],
           "profile": "eutonos.work-attribution.v1"
+        },
+        "last_work_request": "5dec029d820215b0dc30304b01545d8d2ca0bc7309f70efac5e006edc5d2c8b6",
+        "progress": {
+          "basis": "Parallel implementation and qualification underway; no completion is claimed.",
+          "percent": null,
+          "updated_on": "2026-11-27"
         }
       },
       "id": "agent-visualizer-awareness",
+      "next_action": "Implement and independently qualify the assigned AV11-AV15 sensory polish scope. Preserve C9 artwork, actual-source boundary and concurrent contest work.",
       "parent_id": "agent-visualizer",
-      "status": "planned",
+      "status": "active",
       "summary": "Atlas independent clipped optic in sideways and downward views, target tracking, incoming/outgoing anticipation, preserve rig contacts.",
       "title": "Eye tracking and environmental awareness",
       "type": "stage"
@@ -1796,11 +1810,18 @@
           },
           "events": [],
           "profile": "eutonos.work-attribution.v1"
+        },
+        "last_work_request": "47d670dd92b6385b9b7119d6ddb974af623af7883f535a2877f7d562d171555a",
+        "progress": {
+          "basis": "Parallel implementation and qualification underway; no completion is claimed.",
+          "percent": null,
+          "updated_on": "2026-11-27"
         }
       },
       "id": "agent-visualizer-acting",
+      "next_action": "Implement and independently qualify the assigned AV11-AV15 sensory polish scope. Preserve C9 artwork, actual-source boundary and concurrent contest work.",
       "parent_id": "agent-visualizer",
-      "status": "planned",
+      "status": "active",
       "summary": "Layer primary motions, actual event reactions and seeded cosmetic glances; look up/down while working, glance left on incoming work, character-specific acting.",
       "title": "Personality and working micro-behaviors",
       "type": "stage"
@@ -1826,11 +1847,18 @@
           },
           "events": [],
           "profile": "eutonos.work-attribution.v1"
+        },
+        "last_work_request": "b6d71010e42c9ddaabe60537d80bc59a9118277a6319da3af98f2e6d89361242",
+        "progress": {
+          "basis": "Parallel implementation and qualification underway; no completion is claimed.",
+          "percent": null,
+          "updated_on": "2026-11-27"
         }
       },
       "id": "agent-visualizer-cinematic",
+      "next_action": "Implement and independently qualify the assigned AV11-AV15 sensory polish scope. Preserve C9 artwork, actual-source boundary and concurrent contest work.",
       "parent_id": "agent-visualizer",
-      "status": "planned",
+      "status": "active",
       "summary": "Improve cast grips, seating, props, paper/pen/capsule, restrained lighting, original artwork preserved.",
       "title": "Physical animation and cinematic polish",
       "type": "stage"
@@ -1856,11 +1884,18 @@
           },
           "events": [],
           "profile": "eutonos.work-attribution.v1"
+        },
+        "last_work_request": "89a5e0d35d08990396545b76b59ebe23cdb8702604e10455de4ca153bb389127",
+        "progress": {
+          "basis": "Parallel implementation and qualification underway; no completion is claimed.",
+          "percent": null,
+          "updated_on": "2026-11-27"
         }
       },
       "id": "agent-visualizer-av-qualification",
+      "next_action": "Implement and independently qualify the assigned AV11-AV15 sensory polish scope. Preserve C9 artwork, actual-source boundary and concurrent contest work.",
       "parent_id": "agent-visualizer",
-      "status": "planned",
+      "status": "active",
       "summary": "Independent normal/reduced-motion 64-case cast matrix, overlapping cues, cancel/reconnect/visibility, actual listening and regression evidence.",
       "title": "Full-cast audiovisual qualification",
       "type": "stage"
