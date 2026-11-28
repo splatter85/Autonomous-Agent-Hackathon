@@ -3,7 +3,7 @@ const scopeFields = ['source', 'run', 'worker', 'queue'];
 const sets = ['received', 'completed', 'reviews', 'dispatched', 'delivered'];
 const roles = ['director', 'continuity'];
 const v1Fields = [...sets, ...roles, 'activity'];
-const fields = [...v1Fields, 'workerQueue'];
+const fields = [...v1Fields, 'workerQueue', 'assignmentOrigins'];
 const labels = {
   assigned: 'Assigned', working: 'Working', reviewing: 'Reviewing', waiting: 'Waiting',
   'waiting.input': 'Waiting for input', 'waiting.approval': 'Waiting for approval',
@@ -56,7 +56,35 @@ function activity(value) {
   return {phase: value.phase, item: value.item == null ? null : identifier(value.item)};
 }
 
+// An authoritative, item-keyed snapshot facet. Metadata alone cannot add a work row.
+function assignmentOrigins(value) {
+  if (!Array.isArray(value)) throw new TypeError('Expected assignment origins');
+  if (value.length > MAX_OBSERVATION_IDENTITIES) throw new ObservationCapacityError('Too many assignment origins');
+  const ids = new Set();
+  const origins = value.map(raw => {
+    record(raw, ['item', 'email', 'sender', 'source'], 'assignment origin');
+    const item = identifier(raw.item);
+    if (ids.has(item)) throw new TypeError('Duplicate assignment origin');
+    ids.add(item);
+    const entry = {item};
+    for (const key of ['email', 'sender', 'source']) {
+      if (!Object.hasOwn(raw, key)) continue;
+      const label = raw[key];
+      if (typeof label !== 'string' || !label || label !== label.trim() ||
+        label.length > (key === 'email' ? 254 : 120) || /[\p{Cc}\p{Cf}<>\u2028\u2029]/u.test(label) ||
+        (key === 'email' && !/^[^\s@]+@[^\s@]+$/u.test(label))) {
+        throw new TypeError('Expected a sanitized assignment ' + key);
+      }
+      entry[key] = label;
+    }
+    if (Object.keys(entry).length === 1) throw new TypeError('Assignment origin has no evidence');
+    return entry;
+  });
+  return origins.sort((a, b) => a.item < b.item ? -1 : a.item > b.item ? 1 : 0);
+}
+
 function snapshotValue(field, value) {
+  if (field === 'assignmentOrigins') return assignmentOrigins(value);
   if (field === 'workerQueue') return workerQueue(value);
   if (field === 'activity') return activity(value);
   if (roles.includes(field)) return boolean(value);
@@ -225,12 +253,15 @@ function rememberCut(state, seq, facts) {
       throw new TypeError('Conflicting snapshot at the same sequence');
     }
     if (existing instanceof Set || (existing !== undefined && !(value instanceof Set))) continue;
-    if (value instanceof Set || key === 'workerQueue') {
-      state.witnessMembers += key === 'workerQueue' ? value.pending.size : value.size;
+    if (value instanceof Set || key === 'workerQueue' || key === 'assignmentOrigins') {
+      const members = key === 'workerQueue' ? value.pending : value;
+      state.witnessMembers += key === 'assignmentOrigins' ? members.length : members.size;
       if (!state.compacting && state.witnessMembers > MAX_OBSERVATION_WITNESS_MEMBERS) {
         throw new ObservationCapacityError('Observation snapshot history is full. Reattach using a covering snapshot.');
       }
-      if (key === 'workerQueue') {
+      if (key === 'assignmentOrigins') {
+        for (const entry of value) retainIdentity(state, 'item', entry.item);
+      } else if (key === 'workerQueue') {
         for (const entry of value.pending.values()) retainQueueEntry(state, entry);
       } else {
         const namespace = key === 'reviews' ? 'review' : ['dispatched', 'delivered'].includes(key) ? 'transfer' : 'item';
@@ -583,6 +614,7 @@ export function recheckpointObservation(previous, packet) {
     }
     if (fact instanceof Set) state.witnessMembers += fact.size;
     if (field === 'workerQueue') state.witnessMembers += fact.pending.size;
+    if (field === 'assignmentOrigins') state.witnessMembers += fact.length;
   }
   return state;
 }
@@ -665,7 +697,8 @@ export function observationView(state) {
     reviewCount: facts.reviews?.size ?? null, reviews: members('reviews'),
     dispatched: members('dispatched'), delivered: members('delivered'),
     director: facts.director, continuity: facts.continuity, activity: facts.activity ? labels[facts.activity.phase] : null,
-    activeItem: facts.activity?.item ?? null, phase, pending, workload};
+    activeItem: facts.activity?.item ?? null, phase, pending, workload,
+    assignmentOrigins: facts.assignmentOrigins?.map(entry => ({...entry})) ?? null};
 }
 
 /** Import is atomic. No partial view escapes on validation failure and no historical cue is returned. */

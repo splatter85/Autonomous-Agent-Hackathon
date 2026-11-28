@@ -1,0 +1,32 @@
+/* Keep rows and their open details within the operator's assigned work area. */
+#work-list {
+  max-block-size: min(18rem, 55vh);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+  padding-block-end: 0;
+}
+.work-panel { padding-block-end: 8px; }
+.work-item summary {
+  min-height: 34px;
+  padding-block: 4px;
+  gap: 6px;
+}
+.work-text {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.work-title, .work-status {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.work-title { min-width: 0; }
+.work-status { flex: 0 1 auto; margin-inline-start: auto; }
+.work-item[data-status="completed"] .work-status,
+.work-item[data-status="completed-review"] .work-status,
+.work-item[data-status="review"] .work-status { display: none; }
+.work-item[data-show-status="true"] .work-status { display: block; }
+.work-detail { margin: 0 0 8px 28px; }
+.work-item summary:focus-visible { outline-offset: -2px; }

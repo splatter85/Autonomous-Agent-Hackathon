@@ -1,6 +1,8 @@
 import {createPixelRig} from './pixel-rig.js';
 import {createPixelHead} from './pixel-head.js';
 
+export const CHARACTER_DISPLAY_NAMES = Object.freeze({pixel:'Pixel', nexus:'Sonny', atlas:'Atlas', aureus:'C-3PO'});
+
 const layers = ['chairLayer','bodyLayer','armLayer'];
 let nextPixel = 0;
 

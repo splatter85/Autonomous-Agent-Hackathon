@@ -77,6 +77,7 @@ export const OBSERVATION_ROW_DETAILS = 20;
 
 function observedWork(view, pageIndex, pageSize, detailLimit) {
   const evidence = view.itemEvidence;
+  const origins = new Map((view.assignmentOrigins ?? []).map(entry => [entry.item, entry]));
   const received = new Map(evidence.received.items.map(item => [item.id, item.quality]));
   const completed = new Map(evidence.completed.items.map(item => [item.id, item.quality]));
   const transfersByItem = new Map();
@@ -145,7 +146,9 @@ function observedWork(view, pageIndex, pageSize, detailLimit) {
       status = qualifiedLabel(quality,'Transfer observed');
     }
     if (remaining) details.push(remaining+' more reported details');
-    rows.push({...workRow(id,status,completed.has(id),false,details),completionQuality: completed.get(id) ?? null});
+    rows.push({...workRow(id,status,completed.has(id),false,details),completionQuality: completed.get(id) ?? null,
+      origin: origins.get(id) ?? null, originQuality: view.quality.assignmentOrigins,
+      observationSource: view.scope.source, detailOverflow: remaining});
   }
   for (let i = Math.max(0, start - ids.size); i < Math.min(reviews.length, end - ids.size); i++) {
     const id = reviews[i];
@@ -174,4 +177,30 @@ export function projectObservedWork(view) {
 
 export function projectObservedWorkPage(view, pageIndex = 0) {
   return observedWork(view, pageIndex, OBSERVATION_PAGE_SIZE, OBSERVATION_ROW_DETAILS);
+}
+
+/** The observation producer is separate from the person or system sending an assignment. */
+export function compactWorkTitle(entry, {demoTitle} = {}) {
+  const title = demoTitle ?? entry.title;
+  const origin = entry.origin;
+  const label = origin?.email ?? origin?.sender ?? origin?.source;
+  return label ? title + ' · ' + qualifiedLabel(entry.originQuality, label) : title;
+}
+
+export function expandedWorkDetails(entry, {demoTitle} = {}) {
+  const prefix = [];
+  if (demoTitle) prefix.push('Work item · ' + entry.title);
+  if (!entry.details.includes(entry.status)) prefix.push(entry.status);
+  if (entry.id.startsWith('work:')) {
+    const origin = entry.origin;
+    if (!origin?.sender && !origin?.email) prefix.push('Sender unknown');
+    for (const [field, label] of [['email', 'Email'], ['sender', 'Sender'], ['source', 'Assignment source']]) {
+      if (origin?.[field]) prefix.push(qualifiedLabel(entry.originQuality, label + ' · ' + origin[field]));
+    }
+    if (entry.observationSource) prefix.push('Observation source · ' + entry.observationSource);
+  }
+  const evidence = entry.detailOverflow ? entry.details.slice(0, -1) : entry.details;
+  const lines = [...prefix, ...evidence];
+  const excess = Math.max(0, lines.length - OBSERVATION_ROW_DETAILS) + (entry.detailOverflow ?? 0);
+  return excess ? [...lines.slice(0, OBSERVATION_ROW_DETAILS), excess + ' more reported details'] : lines;
 }
