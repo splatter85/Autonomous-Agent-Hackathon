@@ -88,7 +88,7 @@ The [native campaign scope and acceptance](../docs/campaigns/AGENT-VISUALIZER/RE
 | Order | Package | IDs | Status |
 |---|---|---|---|
 | 1 | Polish-A — Desk personality | P04, P10, P11, P15, P37 | Engineering-qualified; [closeout](prototype/work-notes/polish-a-closeout.md) |
-| 2 | Polish-B — Background characters | P20, P21, P22 | Planned after A |
+| 2 | Polish-B — Background characters | P20, P21, P22 | Implemented candidate; HOLD for independent qualification |
 | 3 | Polish-C — Animated storytelling | P16, P24 | Planned after B |
 | Deferred | Polish-D — Presentation | P34, P40 | Separate approval |
 | Separate | Activity replay / sandbox control | P38 / P35 | Outstanding; separate scope |

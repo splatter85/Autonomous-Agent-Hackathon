@@ -1,0 +1,2299 @@
+{
+  "baseline": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+  "runtime": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+  "checks": [
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/index.html",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/styles.css",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/c18-ledger.css",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/c18-controls.css",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/polish.css",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/app.js",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/continuation-20261127/cast-and-room/nexus-portrait.png",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/continuation-20261127/cast-and-room/atlas-portrait.png",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/continuation-20261127/cast-and-room/aureus-portrait.png",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/recovered-20261127/bright-room-intake-role-panels.jpeg",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/continuation-20261127/cast-and-room/study-registered.png",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/entertainment-director.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/desk-gestures.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/desk-props.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/desk-policy.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/character-audio-polish.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/atmosphere.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/scene.js",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/mechanical-polish.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/polish.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/sandbox-control.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/pixel-head.js",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/pixel-rig.js",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/preview-state.js",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/motion.js",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/observations.js",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/c18-idle.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/work-list.js",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/sound.js",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/awareness.js",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/living-workshop.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/environment.js",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/appearance.js",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/scene-finishing.js",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/automatic-dj.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/observation-feed.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/personality.js",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/grips.js",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/colleague-exchange.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/office-vehicles.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/automatic-dj-core.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/c18-dj-library.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/recovered-20261127/pixel-armless-body-with-head.jpeg",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/recovered-20261127/pixel-arm-viewer-right.png",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/observation-source.json",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/recovered-20261127/pixel-arm-viewer-left.png",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/recovered-20261127/shared-chair-brown-brass.png",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/generated-20261127/pixel-front-expression-study-v1.png",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/generated-20261127/pixel-head-down-working-v1.png",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/c18-environments/observatory.webp",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/generated-20261127/pixel-head-down-thinking-hard-v1.png",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/c18-environments/conservatory.webp",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/automatic-dj.config.json",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/cast-rig.js",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/cast-registration.json",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/cinematic-rig.js",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/continuation-20261127/cast-and-room/nexus-parts.png",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/continuation-20261127/cast-and-room/atlas-parts.png",
+      "matches": true
+    },
+    {
+      "receipt": "vehicles/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/continuation-20261127/cast-and-room/aureus-parts.png",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/index.html",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/styles.css",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/c18-ledger.css",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/c18-controls.css",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/polish.css",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/continuation-20261127/cast-and-room/nexus-portrait.png",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/app.js",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/recovered-20261127/bright-room-intake-role-panels.jpeg",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/continuation-20261127/cast-and-room/aureus-portrait.png",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/continuation-20261127/cast-and-room/atlas-portrait.png",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/continuation-20261127/cast-and-room/study-registered.png",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/entertainment-director.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/desk-props.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/desk-gestures.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/desk-policy.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/character-audio-polish.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/atmosphere.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/mechanical-polish.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/polish.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/sandbox-control.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/scene.js",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/pixel-head.js",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/pixel-rig.js",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/preview-state.js",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/c18-idle.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/motion.js",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/observations.js",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/awareness.js",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/work-list.js",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/sound.js",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/appearance.js",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/environment.js",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/living-workshop.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/automatic-dj.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/observation-feed.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/scene-finishing.js",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/personality.js",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/c18-dj-library.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/automatic-dj-core.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/office-vehicles.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/colleague-exchange.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/grips.js",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/recovered-20261127/pixel-arm-viewer-left.png",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/recovered-20261127/pixel-armless-body-with-head.jpeg",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/recovered-20261127/pixel-arm-viewer-right.png",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/observation-source.json",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/recovered-20261127/shared-chair-brown-brass.png",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/generated-20261127/pixel-front-expression-study-v1.png",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/c18-environments/observatory.webp",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/generated-20261127/pixel-head-down-working-v1.png",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/generated-20261127/pixel-head-down-thinking-hard-v1.png",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/c18-environments/conservatory.webp",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/automatic-dj.config.json",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/cast-rig.js",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/cinematic-rig.js",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/cast-registration.json",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/continuation-20261127/cast-and-room/nexus-parts.png",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/continuation-20261127/cast-and-room/atlas-parts.png",
+      "matches": true
+    },
+    {
+      "receipt": "colleague/receipt.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/continuation-20261127/cast-and-room/aureus-parts.png",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/index.html",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/styles.css",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/c18-ledger.css",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/polish.css",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/c18-controls.css",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/continuation-20261127/cast-and-room/nexus-portrait.png",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/app.js",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/continuation-20261127/cast-and-room/atlas-portrait.png",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/continuation-20261127/cast-and-room/aureus-portrait.png",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/recovered-20261127/bright-room-intake-role-panels.jpeg",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/continuation-20261127/cast-and-room/study-registered.png",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/entertainment-director.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/desk-props.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/desk-gestures.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/character-audio-polish.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/atmosphere.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/desk-policy.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/mechanical-polish.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/polish.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/pixel-head.js",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/pixel-rig.js",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/scene.js",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/sandbox-control.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/preview-state.js",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/motion.js",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/c18-idle.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/observations.js",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/work-list.js",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/sound.js",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/awareness.js",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/appearance.js",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/environment.js",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/observation-feed.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/living-workshop.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/automatic-dj.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/grips.js",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/scene-finishing.js",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/personality.js",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/colleague-exchange.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/office-vehicles.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/c18-dj-library.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/automatic-dj-core.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/recovered-20261127/pixel-arm-viewer-left.png",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/recovered-20261127/pixel-armless-body-with-head.jpeg",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/observation-source.json",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/recovered-20261127/pixel-arm-viewer-right.png",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/recovered-20261127/shared-chair-brown-brass.png",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/generated-20261127/pixel-front-expression-study-v1.png",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/c18-environments/observatory.webp",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/generated-20261127/pixel-head-down-working-v1.png",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/generated-20261127/pixel-head-down-thinking-hard-v1.png",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/c18-environments/conservatory.webp",
+      "matches": true
+    },
+    {
+      "receipt": "native/native-audio.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/automatic-dj.config.json",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/index.html",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/styles.css",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/assets/continuation-20261127/cast-and-room/nexus-portrait.png",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/c18-ledger.css",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/assets/continuation-20261127/cast-and-room/atlas-portrait.png",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/assets/continuation-20261127/cast-and-room/aureus-portrait.png",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/c18-controls.css",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/assets/recovered-20261127/bright-room-intake-role-panels.jpeg",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/assets/continuation-20261127/cast-and-room/study-registered.png",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/polish.css",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/app.js",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/entertainment-director.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/desk-props.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/desk-gestures.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/desk-policy.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/character-audio-polish.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/mechanical-polish.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/polish.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/sandbox-control.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/scene.js",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/pixel-rig.js",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/atmosphere.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/pixel-head.js",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/preview-state.js",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/motion.js",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/observations.js",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/c18-idle.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/work-list.js",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/sound.js",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/awareness.js",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/appearance.js",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/environment.js",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/living-workshop.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/automatic-dj.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/observation-feed.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/scene-finishing.js",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/grips.js",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/personality.js",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/automatic-dj-core.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/c18-dj-library.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/assets/recovered-20261127/shared-chair-brown-brass.png",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/assets/recovered-20261127/pixel-armless-body-with-head.jpeg",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/assets/recovered-20261127/pixel-arm-viewer-left.png",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/assets/recovered-20261127/pixel-arm-viewer-right.png",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/assets/generated-20261127/pixel-front-expression-study-v1.png",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/observation-source.json",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/assets/c18-environments/observatory.webp",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/prototype/automatic-dj.config.json",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/assets/c18-environments/conservatory.webp",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/assets/generated-20261127/pixel-head-down-working-v1.png",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+      "path": "visualizer/assets/generated-20261127/pixel-head-down-thinking-hard-v1.png",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/index.html",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/styles.css",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/c18-ledger.css",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/c18-controls.css",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/polish.css",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/app.js",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/continuation-20261127/cast-and-room/nexus-portrait.png",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/continuation-20261127/cast-and-room/atlas-portrait.png",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/continuation-20261127/cast-and-room/aureus-portrait.png",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/recovered-20261127/bright-room-intake-role-panels.jpeg",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/continuation-20261127/cast-and-room/study-registered.png",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/entertainment-director.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/desk-gestures.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/desk-props.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/desk-policy.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/character-audio-polish.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/atmosphere.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/pixel-rig.js",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/mechanical-polish.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/polish.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/pixel-head.js",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/scene.js",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/sandbox-control.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/preview-state.js",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/motion.js",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/c18-idle.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/work-list.js",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/observations.js",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/sound.js",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/awareness.js",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/environment.js",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/appearance.js",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/living-workshop.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/observation-feed.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/automatic-dj.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/grips.js",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/scene-finishing.js",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/personality.js",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/office-vehicles.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/colleague-exchange.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/automatic-dj-core.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/c18-dj-library.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/observation-source.json",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/recovered-20261127/pixel-armless-body-with-head.jpeg",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/recovered-20261127/pixel-arm-viewer-right.png",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/recovered-20261127/pixel-arm-viewer-left.png",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/recovered-20261127/shared-chair-brown-brass.png",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/generated-20261127/pixel-front-expression-study-v1.png",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/c18-environments/observatory.webp",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/generated-20261127/pixel-head-down-working-v1.png",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/c18-environments/conservatory.webp",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/assets/generated-20261127/pixel-head-down-thinking-hard-v1.png",
+      "matches": true
+    },
+    {
+      "receipt": "performance/performance.json",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/automatic-dj.config.json",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/app.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/appearance.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/atmosphere.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/automatic-dj-core.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/automatic-dj.config.json",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/automatic-dj.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/awareness.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/c18-controls.css",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/c18-dj-library.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/c18-dj-prepare.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/c18-dj-setup.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/c18-idle.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/c18-ledger.css",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/cast-registration.json",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/cast-rig.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/character-audio-polish.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/checkpoint.json",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/cinematic-rig.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/colleague-exchange.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/continuation-checkpoint.json",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/desk-gestures.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/desk-policy.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/desk-props.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/entertainment-director.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/environment.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/grips.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/head-registration.json",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/index.html",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/living-workshop.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/mechanical-polish.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/motion.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/music-setup.html",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/observation-feed.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/observation-source.json",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/observations.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/office-vehicles.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/package.json",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/personality.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/pixel-head.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/pixel-rig.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/polish.css",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/polish.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/preview-state.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/sandbox-control.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/scene-calibration.json",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/scene-finishing.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/scene.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/sound.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/styles.css",
+      "matches": true
+    },
+    {
+      "receipt": "regression-desk",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/work-list.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/index.html",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/styles.css",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/c18-ledger.css",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/app.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/c18-controls.css",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/polish.css",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/entertainment-director.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/desk-gestures.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/desk-props.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/desk-policy.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/character-audio-polish.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/atmosphere.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/mechanical-polish.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/polish.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/scene.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/sandbox-control.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/pixel-head.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/pixel-rig.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/preview-state.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/motion.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/c18-idle.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/work-list.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/observations.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/sound.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/appearance.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/awareness.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/living-workshop.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/environment.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/automatic-dj.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/observation-feed.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/grips.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/scene-finishing.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/colleague-exchange.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/office-vehicles.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/personality.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/automatic-dj-core.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/c18-dj-library.mjs",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/observation-source.json",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/automatic-dj.config.json",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/cast-rig.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/cinematic-rig.js",
+      "matches": true
+    },
+    {
+      "receipt": "regression-work",
+      "ref": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+      "path": "visualizer/prototype/cast-registration.json",
+      "matches": true
+    }
+  ],
+  "mismatches": []
+}

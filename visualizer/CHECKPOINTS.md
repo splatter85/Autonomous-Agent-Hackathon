@@ -235,3 +235,11 @@ C19 publication boundary: the supplied local main is clean at aa9a1d44764879978a
 ## Polish-A — desk personality (2026-11-28)
 
 Frozen qualified implementation `20df416e619ea2af52b154a5d484f70e668c67f5`; planning `daa1a153fd36828477725964db0529e25a45be12`; prior implementation `295c7c361db8c4289a7c2f2e4d71ba5dcb106b79`. 173/173 tests, 26 browser desk checks, five work cases and independent rendered review. [Closeout](prototype/work-notes/polish-a-closeout.md), [evidence index](prototype/evidence/polish-a/README.md). Isolated polish branch only; B not started; human audition, live source and final integration remain separate.
+
+
+## Polish-B — implemented local candidate / HOLD
+
+- **Baseline:** published A `131a18320923a142a9b9e89d87d1c3b8784120ee`. **Runtime:** `1c40ee098e548599a9fbc7e38c20f458a4f75cce`.
+- **Scope:** P20 cleaner, P21 colleague greeting, P22 delivery cart; same director and work priority, 23 discoveries.
+- **Evidence:** [candidate report](prototype/work-notes/polish-b-candidate.md), [evidence](prototype/evidence/polish-b/README.md), 181/181 automated, 12 character-room sequences, 26 desk checks, five work cases, eight source checks, eight native cues, source hash audit.
+- **HOLD:** same-author only, no native Astra spawning; fixed camera hides floor and dock, independent review and follow-up performance/visual qualification required. Keep remote A until B verified.

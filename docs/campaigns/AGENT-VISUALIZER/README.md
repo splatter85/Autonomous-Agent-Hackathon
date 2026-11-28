@@ -243,3 +243,8 @@ Lead remains the sole Git integration owner; request three additional native GPT
 ### Polish-A qualified checkpoint (2026-11-28)
 
 Result runtime `20df416e619ea2af52b154a5d484f70e668c67f5`, planning parent `daa1a153fd36828477725964db0529e25a45be12`. [Closeout](../../../visualizer/prototype/work-notes/polish-a-closeout.md) and [evidence](../../../visualizer/prototype/evidence/polish-a/README.md) record P04/P10/P11/P15/P37, 173 passing automated tests, 26 desk checks, five work cases, eight reviewed repairs, actual renders and bounded performance measurements. Prior evidence preserved. Scoped engineering PASS; human audition and actual ETHOS source qualification remain separate. Package B is ready to take ownership only when separately assigned.
+
+
+### Polish-B candidate checkpoint (2026-11-28)
+
+Local runtime `1c40ee098e548599a9fbc7e38c20f458a4f75cce` implements P20/P21/P22. [Candidate closeout](../../../visualizer/prototype/work-notes/polish-b-candidate.md) and [evidence](../../../visualizer/prototype/evidence/polish-b/README.md) retain 181 passing unit tests, twelve rendered sequences, existing A regressions and eight native audio cues. HOLD: no native helpers were exposed; independent review, floor/docking visibility and final qualification remain open. No C/D or main integration.
