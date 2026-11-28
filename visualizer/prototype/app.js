@@ -1,4 +1,7 @@
 import {createEntertainmentDirector,createDiscoveryJournal,createEncounterTracker,mountDiscoveryJournal,officeDiscovery} from './entertainment-director.mjs';
+import {createDeskProps} from './desk-props.mjs';
+import {samplePaperInspection,sampleMaintenance,PAPER_RUSTLE_PROGRESS,MAINTENANCE_DURATION_MS,MAINTENANCE_CUE_PROGRESS} from './desk-gestures.mjs';
+import {deskSourceEligible} from './desk-policy.mjs';
 import {characterProgress,MOTION_STYLES,createPunctuationPolicy} from './character-audio-polish.mjs';
 import {createAtmosphereDirector,createAtmosphereRenderer,ROOM_EVENTS,weatherChoices} from './atmosphere.mjs';
 import {STAMP_REST,STAMP_GRIP,stampContact,stampImpression,documentStroke,capsulePose,createMechanicalEffects} from './mechanical-polish.mjs';
@@ -128,6 +131,8 @@ let presentationClock=0,workPage=0;
 const expandedWork=new Set();
 let disposed=false,lifeOverlay={},workshopPressure=0,demoGeneration=0,demoProjectionSequence=0,lastDemoHeartbeat=0,demoTransport='idle';
 const life=createLivingWorkshop({scene,svg,onCue:(name,options)=>cue(name,options)});
+const deskProps=createDeskProps({scene,onCue:(name,options)=>cue(name,options)});
+let deskOverlay={},maintenance=null,deskReturn=null,deskSerial=0,deskActionKey='';
 const idlePerformance=createIdlePerformance({scene,restingPen:A.restingPen,putPen:p=>put('pen',p),onCue:({cue:name,position,...event})=>cue(name,{...event,x:position?.x})});
 const dj=createAutomaticDj({onStatus(status){const control=$('#music-volume');if(control){control.value=Math.round(status.volume*100);$('#music-volume-value').value=Math.round(status.volume*100)+'%';$('#music-status').textContent=status.message;}}});
 const visualTrace=[];
@@ -145,8 +150,66 @@ function punctuate(kind,id,allowed=true){
  const name=punctuation.consider({id,kind,now:animationTime,eligible,music:music.volume>0});
  if(name)cue(name,{id:'punctuation-'+id,x:768,intensity:.72,decorative:true});
 }
-function renderRig(){renderedPose={...pose,...idleOverlay,...sensoryOverlay,...microOverlay,...lifeOverlay};rig.setPose(renderedPose);head?.setPose(renderedPose);syncHeld();life.updateContacts(rig.getGripPose('right'),rig.getGripLayer('right'));idlePerformance.updateContact(rig.getGripPose('right'),rig.getGripLayer('right'));scene.setCastContact?.(rig.getAnchors());}
-function cancelLife(){interruptEntertainment();const visible=Object.keys(lifeOverlay).length>0;life.cancel();lifeOverlay={};if(visible)renderRig();}
+function renderRig(){renderedPose={...pose,...idleOverlay,...sensoryOverlay,...microOverlay,...lifeOverlay,...deskOverlay};rig.setPose(renderedPose);head?.setPose(renderedPose);syncHeld();life.updateContacts(rig.getGripPose('right'),rig.getGripLayer('right'));idlePerformance.updateContact(rig.getGripPose('right'),rig.getGripLayer('right'));deskProps.updateContact(rig.getGripPose('right'),rig.getGripLayer('right'));scene.setCastContact?.(rig.getAnchors());}
+function cancelLife({preserveDesk=false}={}){interruptEntertainment();const visible=Object.keys(lifeOverlay).length>0||Object.keys(deskOverlay).length>0;life.cancel();lifeOverlay={};if(!preserveDesk)cancelDesk();if(visible)renderRig();}
+function deskSourceReady(){return deskSourceEligible({observation,attached:!!attachedSource,feedCurrent:feedStatus==='current',demoState:state});}
+function deskAllowed(){return !disposed&&!busy&&!paused&&!document.hidden&&!manualOverride&&!appearanceLoading&&demoTransport!=='stopped'&&$('#office-life').checked&&!$('#reduced-motion').checked&&!Object.keys(held).length&&deskSourceReady();}
+function deskPoseSettled(){return ['leftShoulder','leftElbow','leftWrist','rightShoulder','rightElbow','rightWrist','lean','recline','shiftX'].every(key=>Math.abs((renderedPose[key]??0)-(pose[key]??0))<=2);}
+function deskSnapshot(){return deskProps.snapshot()??(maintenance?{id:maintenance.id,kind:'wrist-check',preview:maintenance.preview,character,stage:maintenance.stage,progress:maintenance.progress,visible:true,canInteract:false,owner:'robot'}:deskReturn?{kind:'wrist-check',stage:'interrupt-return',interrupted:true,visible:true,canInteract:false}:null);}
+function syncDeskAction(task){
+ const button=$('#desk-object-action'),visible=!!task?.canInteract&&deskAllowed();
+ if(!visible){if(!button.hidden){if(document.activeElement===button)svg.focus({preventScroll:true});button.hidden=true;}deskActionKey='';return;}
+ const label=task.kind==='desk-top'?'Give the spinning top a gentle nudge':'Gently bob the rubber duck';
+ if(deskActionKey!==task.id){button.setAttribute('aria-label',label);button.title=label;deskActionKey=task.id;}
+ button.hidden=false;
+ if(task.position){
+  const matrix=svg.getScreenCTM(),parent=button.offsetParent;
+  if(matrix&&parent){const point=new DOMPoint(task.position.x,task.position.y).matrixTransform(matrix),box=parent.getBoundingClientRect();button.style.left=(point.x-box.left-parent.clientLeft)+'px';button.style.top=(point.y-box.top-parent.clientTop)+'px';}
+ }
+}
+function cancelDesk(){deskProps.cancel();maintenance=null;deskReturn=null;deskOverlay={};syncDeskAction(null);encounter.sample('desk',null,null,animationTime);}
+function interruptDesk(){
+ if(maintenance){deskReturn={from:{...deskOverlay},at:animationTime};maintenance=null;}
+ deskProps.interrupt(animationTime);syncDeskAction(null);encounter.sample('desk',null,null,animationTime);
+}
+function beginDesk(kind,{id='desk-preview-'+(++deskSerial),preview=false}={}){
+ const office=life.snapshot();
+ if(!deskAllowed()||!deskPoseSettled()||deskSnapshot()||office.foreground||office.background||office.reaction||office.pending||atmosphere.snapshot()?.event||idlePerformance.ownsPen)return false;
+ // Capture the visible starting pose so a natural idle gesture never jumps.
+ const frozen={...renderedPose};idlePerformance.cancel();idleOverlay={};sensoryOverlay={};microOverlay={};idleApplied=false;
+ if(kind==='wrist-check')maintenance={id,preview,basePose:frozen,at:animationTime,progress:0,stage:'raise',cued:false};
+ else if(!deskProps.begin(kind,animationTime,{id,preview,character,basePose:frozen}))return false;
+ trace('desk.begin',{id,propKind:kind,preview});return true;
+}
+function sampleDesk(){
+ const wasActive=!!deskSnapshot();
+ if(wasActive&&!deskAllowed())interruptDesk();
+ deskOverlay=deskProps.sample(animationTime,pose)??{};
+ if(maintenance){
+  const task=maintenance,p=Math.min(1,(animationTime-task.at)/MAINTENANCE_DURATION_MS),sample=sampleMaintenance({character,progress:p,basePose:task.basePose});
+  task.progress=p;task.stage=sample.stage;deskOverlay=sample.pose;
+  if(!task.cued&&p>=MAINTENANCE_CUE_PROGRESS){task.cued=true;if(p<1)cue('joint-check',{id:task.id+'-joint',x:rig.getGripPose('right').x,decorative:true});}
+  if(p>=1){maintenance=null;deskOverlay={};}
+ }else if(deskReturn){
+  deskOverlay={};
+  const t=smoothstep(Math.min(1,(animationTime-deskReturn.at)/350));
+  for(const [key,value] of Object.entries(deskReturn.from))deskOverlay[key]=typeof value==='number'?lerp(value,typeof pose[key]==='number'?pose[key]:0,t):t<1?value:pose[key];
+  if(t>=1){deskReturn=null;deskOverlay={};}
+ }
+ if(wasActive||deskSnapshot())renderRig();
+ const task=deskSnapshot();
+ encounter.sample('desk',task&&!task.interrupted?task.kind:null,task&&!task.interrupted?task:null,animationTime);
+ syncDeskAction(task);return !!task;
+}
+function interactDesk(){
+ const task=deskProps.snapshot();
+ if(!deskAllowed()||!task?.canInteract)return false;
+ const changed=deskProps.interact(animationTime);
+ if(changed){trace('desk.interact',{id:task.id,propKind:task.kind,preview:task.preview});syncDeskAction(deskProps.snapshot());}
+ return changed;
+}
+listen($('#desk-object-action'),'click',interactDesk);
+listen(svg,'click',event=>{if(event.target.closest?.('[data-desk-prop]'))interactDesk();});
 function clearSensory(){awareness.reset();sensoryOverlay={};idleOverlay={};microOverlay={};cosmeticPenAngle=0;behaviorLabel='';svg.dataset.behavior='';renderRig();}
 function targetForGaze(){
  if(observation||manualOverride||!busy)return null;
@@ -265,7 +328,7 @@ function renderState(){
 }
 function record(type,extra={}){
  const event={id:`run-${runNumber}-event-${++eventNumber}`,type,...extra},previous=state;
- state=applyPreviewEvent(state,event);renderState();trace('event',{event:{...event}});
+ state=applyPreviewEvent(state,event);if(state!==previous&&(type==='intake'||type==='work.started'||type==='role'&&event.active))interruptDesk();renderState();trace('event',{event:{...event}});
  if(state===previous)return;
  if(type==='idle')demoTransport='idle';
  updateWorkload();
@@ -293,7 +356,7 @@ function record(type,extra={}){
 function updateDemoEventControls(){const enabled=busy&&!observation&&state.phase==='working'&&!paused;$('#demo-intake').disabled=!enabled||extraIntakeBusy;$('#demo-director').disabled=!enabled;$('#demo-continuity').disabled=!enabled;}
 function setBusy(value){busy=value;if(value)demoTransport='active';$('#preview-demo').disabled=value||!!attachedSource;$('#preview-demo').textContent=value?'Working…':attachedSource?'Preview a work cycle':observation?'Back to demonstration':'Preview a work cycle';$('#play-cycle').disabled=value||!!observation;$('#stop-cycle').disabled=!value;$('#pause-cycle').disabled=!value;$('#outcome').disabled=value||!!observation;$('#long-work').disabled=value||!!attachedSource;$('#clear-review').disabled=value||!!observation||!state.reviews.length;updateDemoEventControls();}
 function clearIdlePose(){if(!idleApplied)return;idleOverlay={};idleApplied=false;idleLabel='';renderRig();}
-function pauseMotion(){
+function pauseMotion({preserveDesk=false}={}){
  mechanical.clear();polish.clear();clearAtmosphere();microOverlay={};sound.setAmbientRoom(null);dj.clearDuck();
  const wasBusy=busy;
  const idleWasActive=idleApplied||idlePerformance.ownsPen;
@@ -302,7 +365,7 @@ function pauseMotion(){
   idleOverlay={};sensoryOverlay={};idleApplied=false;
   renderRig();
  }
- cancelLife();
+ cancelLife({preserveDesk});
  if(wasBusy){
   demoTransport='stopped';
   pose={...renderedPose};
@@ -548,7 +611,8 @@ async function loadCapsule(token) {
 async function playCycle(){
  if(observation)return;
  ++importRequest;
- pauseMotion();manualOverride=false;const token=epoch;
+ const hadDesk=!!deskSnapshot();if(hadDesk)interruptDesk();
+ pauseMotion({preserveDesk:hadDesk});manualOverride=false;const token=epoch;
  if(state.activeItem!==null)record('sample.interrupted',{item:state.activeItem,label:'A new demonstration started after this sample was stopped'});
  setBusy(true);++runNumber;awareness=createAwareness({character,seed:runNumber});
  const item=`sample-${runNumber}`,reviewId=`review-${runNumber}`,outcome=$('#outcome').value;demoTitles.set('work:'+item,'Assignment '+runNumber);deskReset();choosePreset('');
@@ -573,7 +637,15 @@ async function playCycle(){
     ? {x:A.reading.x-98,y:A.reading.y+40,angle:10}
     : {x:A.reading.x-60,y:A.reading.y-5,angle:10};
    phase('Lifting and reading the assignment');await reach({left:readingGrip,right:{x:788,y:564}},{shiftX:-64,lean:-2,view:'working'},1500,token,t=>{held.paper.rotation=lerp(A.intake.rotation,-12,t);scene.setPaperBend?.(.7);syncHeld();});
-   record('work.started',{item,label:'Worker started reading the assignment'});await tween(850,()=>{},token);held.paper.startRotation=-12;await layPaper(token);await writePaper(token);
+   record('work.started',{item,label:'Worker started reading the assignment'});
+   const readingBase={...pose};let paperRustled=false,inspectionVariant;
+   await tween(850,p=>{
+    const inspection=samplePaperInspection({character,sequence:runNumber-1,progress:p,basePose:readingBase});
+    if(inspectionVariant!==inspection.variant){inspectionVariant=inspection.variant;trace('paper.inspection',{item,variant:inspectionVariant});}
+    held.paper.rotation=inspection.rotation;scene.setPaperBend(inspection.bend);showPose({...readingBase,...inspection.pose},false);
+    if(!paperRustled&&p>=PAPER_RUSTLE_PROGRESS){paperRustled=true;if(p<1&&!$('#reduced-motion').checked)cue('paper',{id:'inspect-'+item,x:propPoses.paper.x,intensity:.5});}
+   },token,{linear:true});
+   held.paper.startRotation=-12;await layPaper(token);await writePaper(token);
    record('work.completed',{item,label:'Work completed locally; sending is still separate'});
    await stampPaper('paper','done',token);
    if(outcome==='split'){
@@ -661,11 +733,12 @@ async function connectObservationSource(){
   const wasFreshIdle=idleEvidence({observation,feedCurrent:feedStatus==='current'});
   observation=view??emptyView;
   feedStatus=status;
+  if(deskSnapshot()&&!deskSourceReady())interruptDesk();
   if(wasFreshIdle&&!idleEvidence({observation,feedCurrent:status==='current'})){
    idlePerformance.cancel();
    sound.cancelDecorative();
    clearIdlePose();
-   cancelLife();
+   cancelLife({preserveDesk:true});
    if(motion.startsWith('Idle ·'))phase('Settled source observations');
   }
   const working=status==='current'&&view?.quality.activity==='current'&&view.activeItem!==null&&
@@ -903,6 +976,7 @@ function idleFrame(now){
  const targetPressure=manualOverride?0:Math.max(0,Math.min(1,(pace-1)/.55));
  workshopPressure+=(targetPressure-workshopPressure)*(1-Math.exp(-dt/(targetPressure>workshopPressure?2200:6500)));
  const freshIdle=idleEvidence({observation,feedCurrent:!!attachedSource&&feedStatus==='current',demoState:state});
+ let deskActive=sampleDesk();
  const hadLife=Object.keys(lifeOverlay).length>0;
  const ambientIdle=freshIdle||(!observation&&!attachedSource&&state.phase==='idle'&&state.activeItem===null&&!state.queued.length);
  const handsFree=Object.keys(held).length===0;
@@ -911,24 +985,25 @@ function idleFrame(now){
  const scope=observation?JSON.stringify(observation.scope):'demo-'+demoGeneration;
  const planned=entertainmentDirector.step(animationTime,{
   enabled:decorativeAllowed&&!reduced, idle:ambientIdle,handsFree,busy,hidden:document.hidden,paused,reduced,stopped:demoTransport==='stopped',
-  scope:scope+'|'+room+'|'+character,room,occupied:!!(lastOffice.foreground||lastOffice.background||lastOffice.reaction||lastWindow?.event||idlePerformance.ownsPen),
+  scope:scope+'|'+room+'|'+character,room,deskEligible:deskAllowed()&&deskPoseSettled(),occupied:!!(deskActive||lastOffice.foreground||lastOffice.background||lastOffice.reaction||lastWindow?.event||idlePerformance.ownsPen),
   pending:!!lastOffice.pending,windowAllowed:atmosphereEnabled&&lastWindow?.room===room,weather:lastWindow?.weather.kind,
   night:lastWindow?.light.night,daylight:lastWindow?.light.daylight,birthdayUsed:lastOffice.birthdayUsed,nextPasserWalking:lastOffice.nextPasserWalking
  });
  if(planned){
   if(planned.channel==='window')atmosphereDirector.requestEvent(planned.kind,{preview:false});
+  else if(planned.channel==='desk'){if(beginDesk(planned.kind,{id:planned.occurrence,preview:false}))deskActive=sampleDesk();}
   else life.observe(planned.kind,planned.occurrence);
  }
  const anchors=rig.getAnchors(),neck=anchors.sceneNeck??{x:768,y:450};
- const lifeSample=life.sample(animationTime,{pose,character,room,resolveContact:rig.solveDecorativeContact,scope,enabled:$('#office-life').checked&&!manualOverride,reduced:$('#reduced-motion').checked,hidden:document.hidden,paused,stopped:demoTransport==='stopped',fresh:!observation||freshIdle,busy:busy||(!!observation&&!freshIdle),handsFree,pressure:workshopPressure,automatic:false,admit:!lastWindow?.event&&!idlePerformance.ownsPen,crown:{x:neck.x,y:neck.y-({pixel:227,nexus:150,atlas:81,aureus:106}[character])}});
+ const lifeSample=life.sample(animationTime,{pose,character,room,resolveContact:rig.solveDecorativeContact,scope,enabled:$('#office-life').checked&&!manualOverride,reduced:$('#reduced-motion').checked,hidden:document.hidden,paused,stopped:demoTransport==='stopped',fresh:!observation||freshIdle,busy:busy||(!!observation&&!freshIdle),handsFree:handsFree&&!deskActive,pressure:workshopPressure,automatic:false,admit:!deskActive&&!lastWindow?.event&&!idlePerformance.ownsPen,crown:{x:neck.x,y:neck.y-({pixel:227,nexus:150,atlas:81,aureus:106}[character])}});
  lifeOverlay=lifeSample.pose;$('#desk-pop-count').textContent='Desk pops '+lifeSample.deskPops;
  if(hadLife||Object.keys(lifeOverlay).length)renderRig();
  const officeTask=lifeSample.foreground??lifeSample.background;
  encounter.sample('office',officeDiscovery(officeTask),officeTask,animationTime);
- const eligible=$('#idle-motion').checked&&!manualOverride&&!busy&&freshIdle&&!Object.keys(held).length;
+ const eligible=$('#idle-motion').checked&&!manualOverride&&!busy&&freshIdle&&!Object.keys(held).length&&!deskActive;
  const officeQuiet=!lifeSample.foreground&&!lifeSample.background&&!lifeSample.reaction;
- updateAtmosphere(dt,atmosphereEnabled,ambientIdle&&!busy&&handsFree&&officeQuiet&&!idlePerformance.ownsPen&&!life.snapshot().pending);
- const quiet=officeQuiet&&!atmosphere.snapshot()?.event;
+ updateAtmosphere(dt,atmosphereEnabled,ambientIdle&&!busy&&handsFree&&officeQuiet&&!deskActive&&!idlePerformance.ownsPen&&!life.snapshot().pending);
+ const quiet=officeQuiet&&!deskActive&&!atmosphere.snapshot()?.event;
  const waiting=!!attachedSource&&attachedSource.provenance!=='fixture'&&feedStatus==='current'&&observation?.quality.activity==='current'&&observation.activeItem!==null&&String(observation.phase).startsWith('waiting');
  const previousMicro=Object.keys(microOverlay).length;
  if(waiting&&!busy&&!manualOverride&&!reduced&&!Object.keys(held).length&&quiet&&$('#working-personality').checked){
@@ -936,7 +1011,7 @@ function idleFrame(now){
   if(previousMicro||Object.keys(microOverlay).length)renderRig();
  }else if(!eligible){microOverlay=microActing({time:animationTime,eligible:false});if(previousMicro)renderRig();}
  const sample=idlePerformance.sample({time:animationTime,character,scope:observation?JSON.stringify(observation.scope):'demo-'+demoGeneration,eligible:eligible&&!$('#reduced-motion').checked,quiet,basePose:pose,neck,resolveContact:rig.solveDecorativeContact});
- $('#stop-cycle').disabled=!busy&&!sample&&!lifeSample.foreground&&!lifeSample.background&&!lifeSample.reaction&&!atmosphere.snapshot()?.event;
+ $('#stop-cycle').disabled=!busy&&!deskActive&&!sample&&!lifeSample.foreground&&!lifeSample.background&&!lifeSample.reaction&&!atmosphere.snapshot()?.event;
  if(!busy&&!eligible){if(Object.keys(sensoryOverlay).length||idleApplied){const keepMicro=microOverlay;clearSensory();microOverlay=keepMicro;if(Object.keys(microOverlay).length)renderRig();}if(motion.startsWith('Idle ·'))phase(observation?'Settled source observations':'At rest');requestAnimationFrame(idleFrame);return;}
  if((observation&&!eligible)||manualOverride||(!busy&&(!eligible||$('#reduced-motion').checked)&&!Object.keys(sensoryOverlay).length&&!idleApplied)){requestAnimationFrame(idleFrame);return;}
  idleOverlay=sample?.pose??{};
@@ -970,8 +1045,8 @@ function updateWorkload(){
 }
 listen($('#music-volume'),'input',event=>{const value=dj.setVolume(Number(event.target.value)/100);$('#music-volume-value').value=Math.round(value*100)+'%';if(value>0)dj.unlock();});
 listen($('#office-life'),'change',()=>{cancelLife();sound.cancelDecorative();sound.setAmbientRoom(null);if(!$('#office-life').checked)clearAtmosphere();microOverlay={};renderRig();});
-listen($('#preview-life'),'click',()=>{if(observation||busy||paused||demoTransport==='stopped'||Object.keys(held).length){$('#life-preview-status').textContent='Finish or reset the sample before a decorative preview.';return;}manualOverride=false;cancelLife();sound.cancelDecorative();life.preview($('#life-kind').value);$('#life-preview-status').textContent='Decorative demonstration only. Work facts stay unchanged.';});
-function dispose(){if(disposed)return;clearAtmosphere();atmosphere.dispose();mechanical.dispose();polish.dispose();sandboxControl.dispose();idlePerformance.cancel();disposed=true;++epoch;++appearanceRequest;++roomRequest;++importRequest;uiLifetime.abort();observationFeed?.stop();unsubscribeSound();life.dispose();dj.dispose();sound.dispose();}
+listen($('#preview-life'),'click',()=>{if(deskSnapshot()){$('#life-preview-status').textContent='Let this desk moment finish, or use Stop to put it away.';return;}if(observation||busy||paused||demoTransport==='stopped'||Object.keys(held).length){$('#life-preview-status').textContent='Finish or reset the sample before a decorative preview.';return;}manualOverride=false;cancelLife();sound.cancelDecorative();const kind=$('#life-kind').value;if(['desk-top','desk-keepsake','wrist-check'].includes(kind)){if(!beginDesk(kind,{preview:true})){$('#life-preview-status').textContent='Desk play waits for a clear, quiet idle desk. Reset the sample to preview.';return;}}else life.preview(kind);$('#life-preview-status').textContent='Decorative demonstration only. Work facts stay unchanged; previews do not unlock discoveries.';});
+function dispose(){if(disposed)return;cancelDesk();deskProps.dispose();clearAtmosphere();atmosphere.dispose();mechanical.dispose();polish.dispose();sandboxControl.dispose();idlePerformance.cancel();disposed=true;++epoch;++appearanceRequest;++roomRequest;++importRequest;uiLifetime.abort();observationFeed?.stop();unsubscribeSound();life.dispose();dj.dispose();sound.dispose();}
 listen(globalThis.window,'pagehide',event=>{if(!event.persisted)dispose();else{observationFeed?.stop();idlePerformance.cancel();cancelLife();clearAtmosphere();sound.setHidden(true);}});
 listen(globalThis.window,'pageshow',()=>{
  if(disposed)return;
@@ -992,4 +1067,4 @@ async function restoreAppearance(){
  }
 }
 void restoreAppearance();
-window.pixelPreview=Object.freeze({sound,dj,dispose,getAtmosphere:()=>structuredClone(atmosphere.snapshot()),getEntertainment:()=>entertainmentDirector.snapshot(),getDiscoveries:()=>discoveryJournal.snapshot(),getLife:()=>life.snapshot(),getIdle:()=>({ownsPen:idlePerformance.ownsPen,eligible:idleEvidence({observation,feedCurrent:!!attachedSource&&feedStatus==='current',demoState:state}),pendingCharacter,appearanceLoading,pressure:workshopPressure}),getState:()=>structuredClone(state),getPose:()=>({...pose}),getAnchors:()=>rig.getAnchors(),getObservation:()=>observation?structuredClone(observation):null,getMotion:()=>({phase:motion,busy,paused,character,room,held:structuredClone(held),props:structuredClone(propPoses)}),getSensory:()=>({renderedPose:structuredClone(renderedPose),behavior:behaviorLabel,penClear,cosmeticPenAngle,animationTime}),trace:()=>structuredClone(visualTrace)});
+window.pixelPreview=Object.freeze({sound,dj,dispose,getDesk:()=>structuredClone(deskSnapshot()),getAtmosphere:()=>structuredClone(atmosphere.snapshot()),getEntertainment:()=>entertainmentDirector.snapshot(),getDiscoveries:()=>discoveryJournal.snapshot(),getLife:()=>life.snapshot(),getIdle:()=>({ownsPen:idlePerformance.ownsPen,eligible:idleEvidence({observation,feedCurrent:!!attachedSource&&feedStatus==='current',demoState:state}),pendingCharacter,appearanceLoading,pressure:workshopPressure}),getState:()=>structuredClone(state),getPose:()=>({...pose}),getAnchors:()=>rig.getAnchors(),getObservation:()=>observation?structuredClone(observation):null,getMotion:()=>({phase:motion,busy,paused,character,room,held:structuredClone(held),props:structuredClone(propPoses)}),getSensory:()=>({renderedPose:structuredClone(renderedPose),behavior:behaviorLabel,penClear,cosmeticPenAngle,animationTime}),trace:()=>structuredClone(visualTrace)});

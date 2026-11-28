@@ -1,12 +1,18 @@
 // Local optional-event policy. No timer, rendering loop, network, or work mutation.
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const item=(id,label,group,threshold=.36,weight=1,rare=false)=>Object.freeze({id,label,group,threshold,weight,rare});
+const deskMoment=(id,label,threshold,prop)=>Object.freeze({
+ ...item(id,label,'Workshop',threshold),channel:'desk',stage:'foreground',prop,cooldownMs:210000
+});
 export const DISCOVERIES=Object.freeze([
  item('thumbs','A job well done','Workshop',.36),item('hat','Party hat routine','Workshop',.48),
  item('popper','Confetti surprise','Workshop',.46),item('blower','Party blower','Workshop',.42),
  item('fireworks','Workshop fireworks','Workshop',.45),item('desk-pop','Desk pop','Workshop',.49),
  item('passer-rolling','Rolling colleague','Workshop',.45,3),item('passer-walking','Walking colleague','Workshop',.45,3),
  item('coffee','Coffee break','Workshop',.56,2),item('birthday','Birthday gathering','Workshop',.60,1,true),
+ deskMoment('desk-top','A spin of the top',.56,'top'),
+ deskMoment('desk-keepsake','A moment with a keepsake',.56,'keepsake'),
+ deskMoment('wrist-check','Wrist articulation check',.52,null),
  item('balloon','Distant hot-air balloon','Bright studio',.42,2),item('birds','Passing flock of birds','Bright studio',.42,3),
  item('leaf','Drifting golden leaves','Teal study',.42,3),item('fireflies','Fireflies among the trees','Teal study',.50,1,true),
  item('satellite','Passing satellite','Orbit observatory',.44,2),item('meteor','Shooting star','Orbit observatory',.44,1,true),
@@ -40,6 +46,7 @@ export function createEntertainmentDirector({random=Math.random,firstGap=[30000,
   const safe=c.enabled===true&&c.idle===true&&c.handsFree===true&&!c.busy&&!c.hidden&&!c.paused&&!c.reduced&&!c.stopped&&!c.stale;
   if(!safe){if(safeBefore||reservation)interrupt();return null;}
   if(scope!==c.scope){interrupt();scope=c.scope;}
+  if(reservation?.channel==='desk'&&c.deskEligible!==true)interrupt();
   // Immediate invalidation; selection and history scans at most four times/sec.
   if(now-lastEvaluation<DIRECTOR_INTERVAL)return null;
   lastEvaluation=now;evaluations++;
@@ -54,7 +61,9 @@ export function createEntertainmentDirector({random=Math.random,firstGap=[30000,
   if(now<nextAt)return null;
   const visibleRoom=roomGroup[c.room],windowAllowed=c.windowAllowed===true&&c.weather!=='storm';
   const candidates=DISCOVERIES.filter(e=>{
-   if(e.group==='Workshop'){
+   if(e.channel==='desk'){
+    if(c.deskEligible!==true)return false;
+   }else if(e.group==='Workshop'){
     if(!officeAuto.has(e.id))return false;
     if(e.id.startsWith('passer-')&&e.id!==(c.nextPasserWalking?'passer-walking':'passer-rolling'))return false;
     if(e.id==='birthday'&&c.birthdayUsed)return false;
@@ -64,14 +73,15 @@ export function createEntertainmentDirector({random=Math.random,firstGap=[30000,
     if(['balloon','birds','butterfly','dragonfly'].includes(e.id)&&!(c.daylight>.42))return false;
    }
    if(e.rare&&now-started<rareAfter)return false;
-   return !recent.slice(-2).includes(e.id)&&now-(lastPlayed.get(e.id)??-Infinity)>=(e.rare?480000:150000);
+   return !recent.slice(-2).includes(e.id)&&now-(lastPlayed.get(e.id)??-Infinity)>=(e.cooldownMs??(e.rare?480000:150000));
   });
   if(!candidates.length){nextAt=now+10000;return null;}
   const total=candidates.reduce((n,e)=>n+e.weight,0);
   let n=clamp(random(),0,.999999)*total,chosen=candidates.at(-1);
   for(const e of candidates){n-=e.weight;if(n<0){chosen=e;break;}}
-  reservation={id:chosen.id,expires:now+2500};rest(now,false);
-  return {id:chosen.id,channel:windowIds.has(chosen.id)?'window':'office',kind:chosen.id.startsWith('passer-')?'passer':chosen.id,occurrence:'director-'+(++serial)};
+  const channel=chosen.channel??(windowIds.has(chosen.id)?'window':'office');
+  reservation={id:chosen.id,channel,expires:now+2500};rest(now,false);
+  return {id:chosen.id,channel,kind:chosen.id.startsWith('passer-')?'passer':chosen.id,occurrence:'director-'+(++serial)};
  }
  return {step,note,interrupt,snapshot:()=>({evaluations,nextAt:Number.isFinite(nextAt)?nextAt:null,reserved:reservation?.id??null,recent:[...recent],serial})};
 }

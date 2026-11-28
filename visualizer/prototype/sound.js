@@ -14,6 +14,7 @@ const definitions = {
   paper: ['foley', .17, .48], roll: ['foley', .80, .50], nib: ['foley', .095, .39], pen: ['foley', .09, .38],
   servo: ['robot', .30, .34], thought: ['robot', .65, .51], hum: ['robot', .79, .44],
   affirmation:['robot',.42,.32],surprise:['robot',.38,.27],
+  'top-contact':['foley',.15,.28], 'keepsake-contact':['foley',.12,.27], 'joint-check':['robot',.14,.26],
   'pen-tap':['foley',.105,.31], 'wake-soft':['robot',.34,.24],
   'wake-alarm':['machinery',.42,.25], 'wake-bird':['foley',.24,.26],
   hat:['foley',.18,.26], fireworks:['foley',.54,.25],
@@ -27,6 +28,7 @@ export const SOUND_CUES = Object.freeze(Object.keys(definitions));
 const quietFamily = {
   'weather-thunder':['weather',8000], 'weather-birds':['weather',8000],
   'motif-success':['motif',75000], 'motif-wonder':['motif',75000], 'motif-rhythm':['motif',75000],
+  'top-contact':['desk-personality',750], 'keepsake-contact':['desk-personality',750], 'joint-check':['desk-personality',750],
   thought:['thought',6000], hum:['thought',6000], 'pen-tap':['tap',260],
   'wake-soft':['wake',3500], 'wake-alarm':['wake',3500], 'wake-bird':['wake',3500],
   hat:['celebration',2500], fireworks:['celebration',2500], affirmation:['celebration',2500],
@@ -154,6 +156,18 @@ export function synthesizeCue(name, {variant = 0, character = 'pixel', sampleRat
       case 'pen-tap':
         // A hard nib against wood gives a short bright onset and a lower knock.
         y=.55*exp(-t*90)*sin(tau*890*t*tune)+.36*exp(-t*46)*sin(tau*282*t*tune)+.32*exp(-t*122)*mid;
+        break;
+      case 'top-contact':
+        // A tiny rigid spindle meets the surface, with a quickly dying overtone.
+        y=.55*exp(-t*55)*sin(tau*620*t*tune)+.32*exp(-t*32)*sin(tau*345*t*tune)+.18*exp(-t*100)*mid;
+        break;
+      case 'keepsake-contact':
+        // Soft rubber damps the bright contact noise almost immediately.
+        y=.64*exp(-t*45)*sin(tau*tune*(161*t-80*t*t))+.29*exp(-t*66)*low+.13*exp(-t*100)*mid;
+        break;
+      case 'joint-check':
+        // One short ratchet settling. It follows the wrist and never rings the desk.
+        y=exp(-t*37)*(.47*sin(tau*voice*405*t)+.33*mid)+.22*exp(-t*63)*sin(tau*voice*870*t);
         break;
       case 'wake-alarm': {
         const bell=s=>s<0?0:exp(-s*22)*(.6*sin(tau*665*s*tune)+.23*sin(tau*998*s*tune));
@@ -405,7 +419,7 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
     if (reduced && category !== 'roles') return note('reduced');
     const now = clock();
     const cohort = budget?'quiet-'+budget[0]:reduced?'reduced-role':name;
-    const fatigue=optional&&['thought','hum','surprise'].includes(name)?fatiguePolicy(optionalCount,now-(audibleSince??now)):{gain:1,spacing:1};
+    const fatigue=optional&&(budget?.[0]==='desk-personality'||['thought','hum','surprise'].includes(name))?fatiguePolicy(optionalCount,now-(audibleSince??now)):{gain:1,spacing:1};
     const spacing = budget?budget[1]*fatigue.spacing:category==='roles'?(reduced?850:1200):name==='servo'?450:0;
     if (level===0 || gains.master===0 || gains[category]===0) return note('muted');
     if (now-(last.get(cohort)??-Infinity)<spacing || active.size>=12) return note('coalesced');

@@ -49,10 +49,11 @@
         </div>
         <div class="material-bar"><label for="desk-style">Desk <select id="desk-style" aria-label="Desk finish"></select></label><label for="tube-style">Tubes <select id="tube-style" aria-label="Tube finish"></select></label></div>
         <div class="stage-wrap">
-          <svg id="workstation" viewBox="0 0 1536 865" role="img" aria-labelledby="scene-title scene-description">
+          <svg id="workstation" viewBox="0 0 1536 865" role="img" tabindex="-1" aria-labelledby="scene-title scene-description">
             <title id="scene-title">Pixel seated in the bright studio</title>
             <desc id="scene-description">A white robot with cyan eyes sits in a brown chair behind a wooden desk. Paper arrives at the left intake, review slips stay in a tray, and outgoing capsules use the right tube.</desc>
           </svg>
+          <button id="desk-object-action" class="desk-object-action" type="button" hidden aria-label="Play with the visible desk object"></button>
           <p class="media-fallback" id="media-fallback" hidden>Some artwork could not load. Work details and status remain available.</p>
         </div>
         <div class="status-strip">
@@ -121,7 +122,7 @@
                 <button id="demo-continuity" disabled>Preview Continuity acknowledgment</button>
               </div>
             </details>
-            <details class="office-preview"><summary>Decorative previews</summary><label for="life-kind">Vignette</label><select id="life-kind"><option value="thumbs">Approval gesture</option><option value="hat">Party hat</option><option value="popper">Party popper</option><option value="blower">Paper blower</option><option value="fireworks">Fireworks</option><option value="desk-pop">Fictional desk pop</option><option value="passer">Passing colleague</option><option value="coffee">Copier coffee</option><option value="birthday">Birthday gathering</option></select><button id="preview-life">Preview decoration</button><p id="life-preview-status">These previews are office fiction and do not change work facts.</p></details>
+            <details class="office-preview"><summary>Decorative previews</summary><label for="life-kind">Vignette</label><select id="life-kind"><option value="thumbs">Approval gesture</option><option value="hat">Party hat</option><option value="popper">Party popper</option><option value="blower">Paper blower</option><option value="fireworks">Fireworks</option><option value="desk-pop">Fictional desk pop</option><option value="passer">Passing colleague</option><option value="coffee">Copier coffee</option><option value="birthday">Birthday gathering</option><option value="desk-top">Hidden spinning top</option><option value="desk-keepsake">Rubber duck keepsake</option><option value="wrist-check">Wrist maintenance</option></select><button id="preview-life">Preview decoration</button><p id="life-preview-status">These previews are office fiction and do not change work facts.</p></details>
             <details class="office-preview" id="atmosphere-settings">
               <summary>Window, time &amp; weather</summary>
               <label class="check-label"><input id="atmosphere-enabled" type="checkbox" checked> Animated sunlight and weather</label>

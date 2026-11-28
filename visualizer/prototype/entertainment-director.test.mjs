@@ -53,16 +53,58 @@ test('journal counts distinct rendered occurrences only, survives reload, reject
  const data=new Map();let writes=0,time=123;
  const storage={getItem:k=>data.get(k),setItem(k,v){writes++;data.set(k,v);}};
  const j=createDiscoveryJournal({storage,clock:()=>time});
- assert.equal(j.snapshot().total,18);
+ assert.equal(j.snapshot().total,21);
  const row={id:'coffee',occurrence:'a',progress:.8};
  for(const b of [{preview:true},{visible:false},{progress:.1},{id:'fake'}])assert.equal(j.observe({...row,...b}),false);
  assert.equal(j.observe(row),true);assert.equal(j.observe(row),false);assert.equal(writes,1);time++;
  assert.equal(j.observe({...row,occurrence:'b'}),true);assert.equal(writes,2);
  assert.equal(createDiscoveryJournal({storage}).snapshot().entries.coffee.count,2);
  assert.deepEqual(decodeDiscovery('{"version":1,"entries":{"coffee":{"count":-1,"first":0,"last":0},"unknown":{"count":1,"first":0,"last":0}}}'),{});
- assert.equal(DISCOVERIES.length,18);assert.equal(new Set(DISCOVERIES.map(x=>x.id)).size,18);
+ assert.equal(DISCOVERIES.length,21);assert.equal(new Set(DISCOVERIES.map(x=>x.id)).size,21);
  assert.ok(data.get(DISCOVERY_KEY).length<24000);
 });
+test('desk moments require explicit desk eligibility and share one interruptible reservation',()=>{
+ const desk={...calm,windowAllowed:false,deskEligible:true};
+ const moments=[['desk-top',.66,'top'],['desk-keepsake',.83,'keepsake'],['wrist-check',.96,null]];
+ for(const [id,draw,prop] of moments){
+  const director=createEntertainmentDirector({...opts,random:()=>draw});
+  director.step(0,desk);
+  const picked=director.step(1000,desk);
+  assert.deepEqual(picked,{id,kind:id,channel:'desk',occurrence:'director-1'});
+  const entry=DISCOVERIES.find(e=>e.id===id);
+  assert.equal(entry.prop,prop);
+  assert.equal(entry.stage,'foreground');
+  assert.ok(entry.cooldownMs>=150000);
+  assert.equal(director.step(1001,{...desk,deskEligible:false}),null);
+  assert.equal(director.snapshot().reserved,null);
+  assert.equal(director.step(1250,desk),null);
+  assert.equal(director.step(1500,desk),null);
+  const ordinary=createEntertainmentDirector({...opts,random:()=>draw});
+  ordinary.step(0,calm);
+  assert.notEqual(ordinary.step(1000,calm)?.channel,'desk');
+ }
+});
+
+test('v1 journal keeps earlier entries and adds each visible natural desk moment once',()=>{
+ const data=new Map([[DISCOVERY_KEY,JSON.stringify({version:1,entries:{coffee:{count:7,first:2,last:13}}})]]);
+ const storage={getItem:key=>data.get(key),setItem:(key,value)=>data.set(key,value)};
+ const j=createDiscoveryJournal({storage,clock:()=>19});
+ let visible=true;
+ const tracker=createEncounterTracker({director:{note(){}},journal:j,isVisible:()=>visible});
+ for(const kind of ['desk-top','desk-keepsake','wrist-check']){
+  const frame={id:'natural-'+kind,progress:.75};
+  tracker.sample('desk',kind,{...frame,id:'manual-'+kind,preview:true},1000);
+  tracker.sample('desk',kind,{...frame,progress:.1},1300);
+  visible=false;tracker.sample('desk',kind,frame,1600);
+  assert.equal(j.snapshot().entries[kind],undefined);
+  visible=true;tracker.sample('desk',kind,frame,1900);
+  tracker.sample('desk',kind,frame,2200);
+ }
+ const saved=createDiscoveryJournal({storage}).snapshot().entries;
+ assert.deepEqual(saved.coffee,{count:7,first:2,last:13});
+ for(const id of ['desk-top','desk-keepsake','wrist-check'])assert.deepEqual(saved[id],{count:1,first:19,last:19});
+});
+
 test('denied storage degrades to session only; encounter tracker excludes previews and offscreen frames',()=>{
  const notes=[];let visible=false;
  const journal=createDiscoveryJournal({storage:{getItem(){throw Error('denied')},setItem(){throw Error('denied')}},clock:()=>1});

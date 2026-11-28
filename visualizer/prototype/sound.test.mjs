@@ -69,6 +69,35 @@ test('scene panning clamps, gains are bounded, voices detach and repeat takes re
   for(let i=0;i<20;i++){event('paper','p'+i);sources.at(-1).onended();}assert.ok(sound.snapshot().cached<=5);
 });
 
+test('desk contacts share the quiet budget, retain surface acoustics and yield to work',async()=>{
+ const {sound,event,advance,sources}=mockAudio();
+ assert.equal(event('top-contact','before-enable'),false);
+ await sound.setEnabled(true);
+ const material={desk:'slate',room:'study',x:610,intensity:.45};
+ assert.equal(event('top-contact','drop',material),true);
+ let row=sound.trace().at(-1);
+ assert.deepEqual([row.decorative,row.material,row.room,row.pan<0],[true,'slate','study',true]);
+ assert.equal(event('top-contact','drop',material),false);
+ sources.at(-1).onended();
+ advance(400);
+ assert.equal(event('keepsake-contact','too-early',material),false);
+ assert.equal(sound.trace().at(-1).disposition,'coalesced');
+ advance(400);
+ assert.equal(event('keepsake-contact','stow',{...material,desk:'maple'}),true);
+ assert.equal(sound.trace().at(-1).material,'maple');
+ sources.at(-1).onended();
+ advance(800);
+ assert.equal(event('joint-check','flex',{...material,character:'atlas'}),true);
+ row=sound.trace().at(-1);
+ assert.deepEqual([row.decorative,row.robotId,row.material,row.room],[true,'atlas',null,'study']);
+ const jointVoice=sources.at(-1);
+ assert.equal(event('scanner','intake'),true);
+ assert.ok(jointVoice.stopTime>0);
+ advance(900);
+ assert.equal(event('joint-check','motion-reduced',{reduced:true}),false);
+ assert.equal(sound.trace().at(-1).disposition,'reduced');
+});
+
 test('travel panning follows registered waypoints by cumulative distance',async()=>{
   const {sound,event,ctx,panners}=mockAudio();
   await sound.setEnabled(true);

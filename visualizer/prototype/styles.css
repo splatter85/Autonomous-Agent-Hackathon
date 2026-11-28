@@ -288,3 +288,9 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--green); }
 .desk-pop-count{font-size:10px;color:var(--muted);padding:5px 3px;opacity:.8}
 .office-preview{border-top:1px solid var(--line);padding-top:8px;margin-top:8px;font-size:12px}.office-preview summary{padding:8px 0}.office-preview p{margin-top:8px;color:var(--muted);line-height:1.5}
 .work-item[data-completion-quality="stale"] .work-icon{filter:saturate(.25);opacity:.75}
+
+/* The object itself is the temporary pointer/keyboard target. */
+.desk-object-action { position:absolute; width:44px; height:44px; min-width:44px; min-height:44px; padding:0; transform:translate(-50%,-50%); border:0; border-radius:50%; background:transparent; box-shadow:none; cursor:pointer; touch-action:manipulation; }
+.desk-object-action[hidden] { display:none; }
+.desk-object-action:hover { background:rgba(111,194,206,.08); outline:1px solid rgba(67,134,145,.35); }
+.desk-object-action:focus-visible { outline:3px solid #1c8095; outline-offset:3px; background:rgba(255,255,255,.14); }

@@ -18,7 +18,7 @@ export function characterProgress(character,t,{precision=false,reduced=false}={}
  }
 }
 const roles=new Set(['director','continuity']);
-const deskCues=new Set(['paper','pen','pen-tap','nib','stamp-thunk']);
+const deskCues=new Set(['paper','pen','pen-tap','nib','stamp-thunk','top-contact','keepsake-contact']);
 const tubeCues=new Set(['intake','outlet','valve-hiss']);
 const deskProfiles={
  original:{label:'walnut',cutoff:1450,body:1.06,edge:.87,delay:3.2,echo:.065},
