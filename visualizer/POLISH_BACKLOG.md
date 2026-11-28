@@ -66,3 +66,9 @@ Owner authorized P02, P05, P06 and P08 after the Small pass. Implemented togethe
 ### Atmospheric polish continuation (2026-11-28)
 
 Owner authorized P17, P18 and P19, especially moving sunset light through windows and dust illuminated within its shafts. Implemented and qualified on the isolated polish branch; [closeout](prototype/work-notes/polish-atmosphere-closeout.md). Default accelerated 18-minute day, optional browser local clock, simulated weather, and eight room-exclusive events. Sandbox Start/Stop remains separately blocked.
+
+### P41 ? Lightweight Entertainment Director (planned; not implemented)
+
+Owner direction: keep this deliberately simple and low-CPU. One local event/cooldown coordinator, evaluated from the existing animation tick at no more than 4 Hz (plus explicit source events). Use a small registry of eligible event IDs, last-played timestamps, one foreground reservation and a bounded recent history. Reuse the existing personality, office-life, atmosphere, and audio modules; no model, network calls, service, new continuous rendering loop, or heavy simulation. Work and confirmed source state take precedence. Pause/hidden/reduced-motion/Stop must clear pending optional work without catch-up bursts. Optional events may develop into short multi-stage stories with randomized quiet gaps; don't fake job progress or role signals. Prevent repetitions and overlapping foreground/sound moments. Keep music automatic and volume-only in normal use. Measure incremental CPU/frame cost against the current viewer before declaring it lightweight.
+
+The next authorized implementation package is P09 (individual motion styles), P25 (room acoustics), P27 (material-dependent sounds), P28 (robot voices), and P31 (musical punctuation). P41 remains a separate future item.
