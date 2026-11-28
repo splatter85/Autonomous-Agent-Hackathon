@@ -84,3 +84,22 @@ test('an explicitly queued demonstration arrival after a work stop never starts 
  assert.equal(s.phase,'idle');assert.equal(s.activeItem,null);assert.equal(s.paper,null);
  assert.deepEqual(s.queued,['paper-b']);assert.deepEqual(s.completed,[]);assert.deepEqual(s.dispatched,[]);
 });
+
+test('starting another sample retires only the interrupted work owner',()=>{
+ let state=createPreviewState();
+ state=applyPreviewEvent(state,event('first','intake'));
+ state=applyPreviewEvent(state,event('start','work.started'));
+ state=applyPreviewEvent(state,event('queue','intake',{item:'overlap',queued:true}));
+ state=applyPreviewEvent(state,event('entry','review.open',{item:'other',reviewId:'prior'}));
+ state=applyPreviewEvent(state,event('other-stop','sample.interrupted',{item:'unrelated'}));
+ assert.equal(state.activeItem,'paper-a');
+ state=applyPreviewEvent(state,event('stop','sample.interrupted'));
+ assert.equal(state.activeItem,null);assert.equal(state.paper,null);
+ assert.deepEqual(state.queued,['overlap']);assert.deepEqual(state.reviews,['prior']);
+ assert.deepEqual(state.received,['paper-a','overlap']);assert.deepEqual(state.completed,[]);
+ state=applyPreviewEvent(state,event('flag','intake',{item:'paper-b',flagged:true,reviewRoute:true,reviewId:'new'}));
+ state=applyPreviewEvent(state,event('file','review.open',{item:'paper-b',reviewId:'new'}));
+ assert.equal(state.activeItem,'paper-b');assert.equal(state.phase,'review');
+ assert.deepEqual(state.queued,['overlap']);assert.deepEqual(state.reviews,['prior','new']);
+ assert.deepEqual(state.history.map(e=>e.id),['first','start','queue','entry','other-stop','stop','flag','file']);
+});

@@ -273,8 +273,16 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
     getProp: name=>props[name],
     placeProp(name,parent=deskPropsLayer){const prop=props[name];if(prop&&prop.parentNode!==parent)parent.append(prop);},
     setPaperShape,
-    setInk(){inkPoints=[];ink.setAttribute('d','');},
-    addInkPoint(x,y,row=0){if(!Number.isFinite(x)||!Number.isFinite(y))return;const last=inkPoints.at(-1);if(last&&Math.hypot(last.x-x,last.y-y)<.4&&last.row===row)return;inkPoints.push({x,y,row});ink.setAttribute('d',inkPoints.map((p,i)=>`${!i||p.row!==inkPoints[i-1].row?'M':'L'}${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join(' '));},
+    setInk(){inkPoints=[];ink.setAttribute('d','');ink.removeAttribute('data-stroke-id');},
+    addInkPoint(x,y,row=0,strokeId){
+      if(!Number.isFinite(x)||!Number.isFinite(y))return;
+      const last=inkPoints.at(-1);
+      if(last&&Math.hypot(last.x-x,last.y-y)<.4&&last.row===row)return;
+      inkPoints.push({x,y,row});
+      ink.setAttribute('d',inkPoints.map((p,i)=>`${!i||p.row!==inkPoints[i-1].row?'M':'L'}${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join(' '));
+      if(strokeId)ink.setAttribute('data-stroke-id',strokeId);
+      else ink.removeAttribute('data-stroke-id');
+    },
     setCapsuleOpen(open){capsuleParts.closedCap.setAttribute('display',open?'none':'inline');},
     setCapsuleLoaded(progress) {
       const fraction=Math.max(0,Math.min(1,Number(progress)||0));

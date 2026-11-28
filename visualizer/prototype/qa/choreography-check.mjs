@@ -14,6 +14,8 @@ class Element extends EventTarget {
   constructor(tagName) {
     super();
     this.tagName = tagName;
+    this.localName = tagName;
+    this.textContent = '';
     this.children = [];
     this.attributes = new Map();
     this.dataset = {};
@@ -29,6 +31,23 @@ class Element extends EventTarget {
     }
   }
   getAttribute(name) { return this.attributes.get(name) ?? null; }
+  get src() { return new URL(this.getAttribute('src'),pageURL).href; }
+  set src(value) { this.setAttribute('src',value); }
+  matches(selector) {
+    if (selector.startsWith('#')) return this.id===selector.slice(1);
+    const attribute=/^\[([\w-]+)(?:="([^"]+)")?\]$/.exec(selector);
+    if (attribute) return attribute[2]===undefined ? this.attributes.has(attribute[1]) : this.getAttribute(attribute[1])===attribute[2];
+    return this.localName===selector;
+  }
+  closest(selector) { for(let el=this;el;el=el.parentNode)if(el.matches(selector))return el;return null; }
+  querySelectorAll(selector) {
+    return this.children.flatMap(child=>[...(child.matches(selector)?[child]:[]),...child.querySelectorAll(selector)]);
+  }
+  querySelector(selector) {
+    const [head,child]=selector.split(' ');
+    const first=this.querySelectorAll(head)[0];
+    return child?first?.querySelector(child):first;
+  }
   removeAttribute(name) { this.attributes.delete(name); }
   append(child) { this.insertBefore(child, null); }
   appendChild(child) { this.append(child); return child; }
@@ -49,8 +68,9 @@ class Element extends EventTarget {
   }
 }
 
-globalThis.document = {
+globalThis.document = Object.assign(new EventTarget(),{
   baseURI: pageURL.href,
+  hidden:false,
   createElement: name => new Element(name),
   createElementNS: (_, name) => new Element(name),
   querySelector(selector) {
@@ -62,7 +82,7 @@ globalThis.document = {
     assert.ok(match, 'Unimplemented selector in the fixture: ' + selector);
     return controls.filter(el => el.attributes.has(match[1]));
   }
-};
+});
 
 // Read the controls from the application itself; a missing ID fails startup.
 for (const tag of readFileSync(pageURL, 'utf8').matchAll(/<([\w-]+)\b([^<>]*)>/g)) {
@@ -70,11 +90,20 @@ for (const tag of readFileSync(pageURL, 'utf8').matchAll(/<([\w-]+)\b([^<>]*)>/g
   for (const attr of tag[2].matchAll(/([\w:-]+)(?:\s*=\s*"([^"]*)")?/g)) {
     el.setAttribute(attr[1], attr[2] ?? '');
   }
+  if(el.tagName==='img'&&controls.at(-1)?.tagName==='button')controls.at(-1).append(el);
   controls.push(el);
 }
 
 globalThis.window = {};
-globalThis.matchMedia = () => ({matches: false, addEventListener() {}});
+const media=Object.assign(new EventTarget(),{matches:false});
+globalThis.matchMedia=()=>media;
+const imageDecodes=new Map();
+globalThis.Image=class {
+  decode() {
+    const asset=new URL(this.src,pageURL).pathname.split('/').at(-1);
+    return imageDecodes.get(asset)?.()??Promise.resolve();
+  }
+};
 const frames = [];
 let elapsed = 0;
 globalThis.requestAnimationFrame = callback => frames.push(callback);
@@ -215,3 +244,6 @@ for (const reduced of [false,true]) {
   assert.notDeepEqual(app.getMotion().props.paper, stopped, 'Held paper failed to follow manual pose');
   console.log('Pause, resume, stop and manual held-paper movement passed in', reduced?'reduced motion.':'normal motion.');
 }
+
+const {checkPlaybackBoundaries}=await import('./playback-boundaries.mjs');
+await checkPlaybackBoundaries({app,control,click,start,tick,media,imageDecodes});

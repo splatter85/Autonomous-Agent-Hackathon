@@ -59,21 +59,62 @@ export function atlasTravel(weights, gazeX, gazeY) {
   return {x,y};
 }
 
-/** Crossfade the registered head layers. Cumulative alpha keeps their common
- * interior opaque; an intermediate pair of half-visible heads would dim it. */
-export function paintViews(layers, weights, view) {
-  const values = weights || oneView(view);
-  let below=0;
-  for (const [key,layer] of Object.entries(layers)) {
-    const w=values[key]||0;
-    below+=w;
-    const display=w>.00001?'inline':'none';
-    if (layer.getAttribute('display')!==display) layer.setAttribute('display',display);
-    if (display==='inline') {
-      const opacity=(w/below).toFixed(4);
-      if (layer.getAttribute('opacity')!==opacity) layer.setAttribute('opacity',opacity);
-    }
+function setAttribute(node, name, value) {
+  if (node.getAttribute(name)!==value) node.setAttribute(name,value);
+}
+
+// Standalone SVG renderers may lack CSS additive blending. Sum the same
+// premultiplied pixels using SVG filter primitives, with a direct path for
+// settled poses so the resting artwork retains its original rasterization.
+function installFilterBlend({defs,parent,layers,id,bounds}) {
+  const add=(host,tag,attrs)=>{
+    const node=host.ownerDocument.createElementNS('http://www.w3.org/2000/svg',tag);
+    for (const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+    return host.appendChild(node);
+  };
+  const x=Math.floor(bounds.x),y=Math.floor(bounds.y);
+  const region={x:0,y:0,width:Math.ceil(bounds.x+bounds.width)-x,height:Math.ceil(bounds.y+bounds.height)-y};
+  const output=add(parent,'g',{transform:'translate('+x+' '+y+')'});
+  const filter=add(defs,'filter',{id,...region,filterUnits:'userSpaceOnUse','color-interpolation-filters':'sRGB'});
+  for (const [index,[key,layer]] of Object.entries(layers).entries()) {
+    const layerId=id+'-'+key;
+    add(defs,'g',{id:layerId,transform:'translate('+(-x)+' '+(-y)+')'}).appendChild(layer);
+    add(filter,'feImage',{href:'#'+layerId,result:index?'next':'sum'});
+    if (index) add(filter,'feComposite',{in:'sum',in2:'next',operator:'arithmetic',k2:1,k3:1,result:'sum'});
   }
+  const mix=add(output,'rect',{...region,filter:'url(#'+id+')'});
+  const single=add(output,'use',{});
+  return (active,view)=>{
+    const blended=active.length>1;
+    setAttribute(mix,'display',blended?'inline':'none');
+    setAttribute(single,'display',blended?'none':'inline');
+    if (!blended) setAttribute(single,'href','#'+id+'-'+(active[0]||view));
+  };
+}
+
+/** Add weighted pose pixels inside an isolated head. Common solid interiors
+ * stay solid and each unmatched contour fades with the pose that owns it. */
+export function createViewBlend(options) {
+  const {parent,layers}=options;
+  let updateFilter;
+  if (globalThis.CSS?.supports?.('mix-blend-mode','plus-lighter')) {
+    parent.setAttribute('style','isolation:isolate');
+    for (const layer of Object.values(layers)) layer.setAttribute('style','mix-blend-mode:plus-lighter');
+  } else {
+    updateFilter=installFilterBlend(options);
+  }
+  return (weights,view)=>{
+    const values=weights||oneView(view),active=[];
+    for (const [key,layer] of Object.entries(layers)) {
+      const w=values[key]||0;
+      setAttribute(layer,'display',w>0?'inline':'none');
+      if (w>0) {
+        setAttribute(layer,'opacity',w.toFixed(5));
+        active.push(key);
+      }
+    }
+    updateFilter?.(active,view);
+  };
 }
 
 function mixView(from,to,t) {
@@ -135,6 +176,10 @@ export function createAwareness({character='pixel',seed=0}={}) {
     if (progress===1) turn=null;
     return weights;
   }
+  function penAngleAt(progress) {
+    if (!Number.isFinite(progress) || progress<=0 || progress>=1) return 0;
+    return penAmplitude*Math.sin(2*Math.PI*progress)*Math.sin(Math.PI*progress)**2;
+  }
   function sample({dtMs=0,base={},target=null,eyeFrame,working=false,cosmetic=true,reducedMotion=false,penHeld=false,penClear=false,penProgress=null}={}) {
     const result={pose:{},label:null,penAngle:0,cue:null};
     if (reducedMotion) { settle(); return result; }
@@ -191,8 +236,7 @@ export function createAwareness({character='pixel',seed=0}={}) {
     // lends rotation around the already-owned grip. At either contact end
     // the original prop transform is exact, regardless of scheduling.
     if (working && cosmetic && penHeld && penClear && Number.isFinite(penProgress)) {
-      const u=clamp(penProgress,0,1);
-      result.penAngle=u===0 || u===1 ? 0 : penAmplitude*Math.sin(2*Math.PI*u)*Math.sin(Math.PI*u)**2;
+      result.penAngle=penAngleAt(penProgress);
       result.label??='pen-adjust';
     }
     const alpha=-Math.expm1(-dt/profile.eye);
@@ -202,7 +246,7 @@ export function createAwareness({character='pixel',seed=0}={}) {
     if (working && cosmetic && now<blinkUntil && !reaction) result.pose.blink=true;
     return result;
   }
-  return {observe,sample,reset,idleSeconds:seconds=>Math.max(0,seconds)*idleRate};
+  return {observe,sample,reset,penAngleAt,idleSeconds:seconds=>Math.max(0,seconds)*idleRate};
 }
 
 // Move a small patch of the original photograph behind the stationary socket.

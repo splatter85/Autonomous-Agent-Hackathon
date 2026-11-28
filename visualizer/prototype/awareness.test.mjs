@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createAwareness,atlasTravel,eyeFrameAt,paintViews} from './awareness.js';
+import {createAwareness,atlasTravel,eyeFrameAt,createViewBlend} from './awareness.js';
 
 const robots=['pixel','nexus','atlas','aureus'];
 const frame={x:800,y:330,xx:1,xy:0,yx:0,yy:1};
@@ -118,12 +118,42 @@ test('reset and reduced motion discard reactions; long frame gaps cannot replay 
   a.reset();assert.equal(steps(a,1).label,null);
 });
 
-test('overlapping head photos stay opaque in their common interior and manual view restores exactly',()=>{
-  const layer=()=>({v:{},setAttribute(k,v){this.v[k]=v;},getAttribute(k){return this.v[k];}});
-  const layers={front:layer(),left:layer(),working:layer()};
-  paintViews(layers,{front:.2,left:.3,working:.5},'front');
-  assert.deepEqual(Object.values(layers).map(l=>l.v.opacity),['1.0000','0.6000','0.5000']);
-  paintViews(layers,null,'left');
-  assert.deepEqual(Object.values(layers).map(l=>l.v.display),['none','inline','none']);
-  assert.equal(layers.left.v.opacity,'1.0000');
+test('qualified pen window retains the initiating performer and returns to the ordinary grip at either end',()=>{
+  const a=createAwareness({character:'pixel',seed:57});
+  const b=createAwareness({character:'aureus',seed:57});
+  const initiated=a.penAngleAt;
+  assert.notEqual(initiated(.25),b.penAngleAt(.25));
+  const sample=steps(a,1,{cosmetic:true,penHeld:true,penClear:true,penProgress:.25});
+  assert.equal(initiated(.25),sample.penAngle);
+  for(const at of [null,NaN,Infinity,-1,0,1,2]) assert.equal(initiated(at),0);
+});
+
+test('head blend assigns weight to each registered silhouette and singles out the settled pose',()=>{
+  const doc={createElementNS:(_,tag)=>element(tag)};
+  function element(tag) {
+    const values=new Map();
+    return {tag,ownerDocument:doc,children:[],
+      getAttribute:name=>values.get(name),setAttribute:(name,value)=>values.set(name,String(value)),
+      appendChild(child){this.children.push(child);return child;}};
+  }
+  const parent=element('g'),defs=element('defs');
+  const layers={front:element('g'),left:element('g'),working:element('g')};
+  const paint=createViewBlend({defs,parent,layers,id:'head-blend',bounds:{x:-10,y:-10,width:20,height:20}});
+  paint({front:.2,left:.3,working:.5},'front');
+  const weights=Object.values(layers).map(layer=>Number(layer.getAttribute('opacity')));
+  assert.deepEqual(weights,[.2,.3,.5]);
+  const filter=defs.children.find(child=>child.tag==='filter');
+  const merges=filter.children.filter(child=>child.tag==='feComposite');
+  assert.equal(merges.length,2);
+  for (const merge of merges) {
+    assert.equal(merge.getAttribute('operator'),'arithmetic');
+    assert.equal(merge.getAttribute('k2'),'1');
+    assert.equal(merge.getAttribute('k3'),'1');
+  }
+  paint(null,'left');
+  assert.deepEqual(Object.values(layers).map(layer=>layer.getAttribute('display')),['none','inline','none']);
+  assert.equal(Number(layers.left.getAttribute('opacity')),1);
+  const single=parent.children[0].children.find(child=>child.tag==='use');
+  assert.equal(single.getAttribute('href'),'#head-blend-left');
+  assert.equal(single.getAttribute('display'),'inline');
 });

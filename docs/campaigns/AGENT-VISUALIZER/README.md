@@ -6,7 +6,7 @@ Document ID: `autonomous-agent-hackathon.doc.visualizer-campaign`. Native work I
 
 Continue the existing Operator's Workshop from C7 and its already-landed C8 transfer. Deliver the clean, working visualizer here, with read-only actual ETHOS observation when the contest Builder supplies its authoritative source. Preserve the rig, artwork and original provenance. Read [AGENTS](../../../AGENTS.md), [README](../../../visualizer/README.md), [checkpoints](../../../visualizer/CHECKPOINTS.md), [runtime contract](../../../visualizer/prototype/RUNTIME_INTERFACE.md) and the latest linked review. [Work items](../../WORK_ITEMS.md) owns current status/order. This document owns scope and acceptance.
 
-Rick authorized this campaign, continued implementation, local/GitHub integration, NAV and RAM closeouts on November 27, 2026. His final instruction selects three native GPT-6.2 Astra Ultra helpers. Root owns integration, shared geometry, interfaces, application state and Git writes. Helpers get disjoint files and cross-review other authors. The receiving-desk build campaign and ETHOS contracts remain separate.
+Rick authorized this campaign, continued implementation, local/GitHub integration, NAV and RAM closeouts on November 27, 2026. The sensory implementation used three native GPT-6.2 Astra Ultra helpers. For C13, Rick selected two new Astra Max reviewers and one Astra High planner, then authorized those three agents to repair the findings and save the AV16 connection plan without implementing it. Root owns integration, shared geometry, interfaces, application state and Git writes. Helpers get disjoint files and cross-review other authors. The receiving-desk build campaign and ETHOS contracts remain separate.
 
 ## Verified starting points
 
@@ -37,8 +37,8 @@ Historical stages are backfilled from preserved C0-C7 records. Their new board c
 | AV12 | Eye tracking and environmental awareness | completed in the independently qualified standalone scope | [Eye comparison and review](../../../visualizer/prototype/work-notes/awareness-av12-av13.md) |
 | AV13 | Personality and working micro-behaviors | completed in the independently qualified standalone scope | [Acting and contact review](../../../visualizer/prototype/work-notes/awareness-av12-av13.md) |
 | AV14 | Physical animation and cinematic polish | completed in the independently qualified fixed-camera scope | [Physical review](../../../visualizer/prototype/work-notes/cinematic-av14.md) |
-| AV15 | Full-cast audiovisual qualification | active; 64/64 and 8/8 verified, listening open | [Actual audiovisual evidence](../../../visualizer/prototype/evidence/av15/README.md) |
-| AV16 | Actual ETHOS agent connection and qualification | blocked | [Evidence](../../../visualizer/prototype/RUNTIME_INTERFACE.md) |
+| AV15 | Full-cast audiovisual qualification | active; C13 review repairs and requalification underway, listening open | [Review repairs](../../../visualizer/prototype/work-notes/review-repairs-c13.md); [prior audiovisual evidence](../../../visualizer/prototype/evidence/av15/README.md) |
+| AV16 | Actual ETHOS agent connection and qualification | blocked; connection plan saved, implementation deferred | [Connection plan](../../../visualizer/prototype/work-notes/AV16_CONNECTION_PLAN_20261127.md); [runtime contract](../../../visualizer/prototype/RUNTIME_INTERFACE.md) |
 | AV17 | Repair, regression and owner acceptance | planned | [Evidence](../../../visualizer/CHECKPOINTS.md) |
 
 AV0–AV4 are complete only within original prototype scope. AV3 includes the existing upper-body Aureus candidate and excludes future pen play/full cast finger articulation.
@@ -63,7 +63,7 @@ Additional fingers, seated Aureus support, consultation reactions, pen play and 
 
 ## Read-only producer and real qualification
 
-Rick and the contest coordinator confirmed on November 27 that the contest ETHOS runtime has not been built. The repository contains the static visualizer and setup, without an authoritative activity publisher or first Builder handoff. The [AV16 handoff (formerly AV11)](../../../visualizer/prototype/work-notes/runtime-handoff-av11.md) records the future producer-owned, sanitized snapshot requirements. APL rehearsal events, session existence, task board state and successful static-file fetches are not live contest activity.
+At the C9 handoff, Rick and the contest coordinator confirmed that the contest ETHOS runtime had not been built. The committed tree inspected at `761530fd41851874e441945b90fea1f652d5db53` contains the static visualizer and setup, without an authoritative activity publisher or first Builder handoff. Concurrent uncommitted Builder work has not been assessed. The [AV16 connection plan](../../../visualizer/prototype/work-notes/AV16_CONNECTION_PLAN_20261127.md) records the future committed-work projection and actual-source qualification; Rick explicitly deferred both connections during C13. The [AV16 handoff (formerly AV11)](../../../visualizer/prototype/work-notes/runtime-handoff-av11.md) records the future producer-owned, sanitized snapshot requirements. APL rehearsal events, session existence, task board state and successful static-file fetches are not live contest activity.
 
 Coordinate with the contest Builder for source/run/worker/queue identity, export schema version, source sequence and complete snapshot cut, authoritative facets, producer freshness/heartbeat, an authorized read-only transport and a sanitized trace. Use the existing runtime contract. Do not modify role contracts or start, stop or reconfigure Hermes.
 

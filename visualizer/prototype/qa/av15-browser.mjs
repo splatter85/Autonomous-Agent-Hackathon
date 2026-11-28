@@ -1,5 +1,5 @@
 // Run from the component with Node 22+ and an installed Chrome. No packages.
-// node qa/av15-browser.mjs --out /path/to/new/evidence [--jobs 3] [--only matrix|record|edges]
+// node qa/av15-browser.mjs --out /path/to/new/evidence [--jobs 3] [--only matrix|record|edges|repairs|heads]
 // Optional CHROME_PATH, or --chrome <path>. All network requests stay on loopback.
 import {createServer} from 'node:http';
 import {spawn} from 'node:child_process';
@@ -11,8 +11,10 @@ import {createHash} from 'node:crypto';
 import {setTimeout as sleep} from 'node:timers/promises';
 const here=path.dirname(fileURLToPath(import.meta.url)),root=path.resolve(here,'../..');
 const arg=k=>process.argv.includes(k)?process.argv[process.argv.indexOf(k)+1]:undefined;
-const out=path.resolve(arg('--out')||path.join(here,'../evidence/av15'));
+const runId=new Date().toISOString().replace(/[:.]/g,'-');
+const out=path.resolve(arg('--out')||path.join(here,'../evidence/qualification-'+runId));
 const jobs=Math.max(1,Math.min(8,Number(arg('--jobs'))||3)),only=arg('--only');
+if(process.argv.includes('--only')&&!['matrix','record','edges','repairs','heads'].includes(only))throw Error('Unknown qualification phase: '+only);
 const chromeCandidates=[arg('--chrome'),process.env.CHROME_PATH,
   ...['PROGRAMFILES','PROGRAMFILES(X86)','LOCALAPPDATA'].map(v=>process.env[v]&&path.join(process.env[v],'Google/Chrome/Application/chrome.exe')),
   '/usr/lib/chromium/chromium','/usr/bin/google-chrome','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'];
@@ -176,6 +178,8 @@ try{
   console.log('AV15 browser',version);
   if(!only||only==='record')failures+=await record();
   if(!only||only==='edges'){const {edges}=await import('./av15-edges.mjs');failures+=await edges({openTab,out,resultFile,version,sleep});}
+  if(!only||only==='repairs'){const {repairEdges}=await import('./c13-edges.mjs');failures+=await repairEdges({openTab,out,resultFile,version,sleep});}
+  if(!only||only==='heads'){const {headEdges}=await import('./c13-head-edges.mjs');failures+=await headEdges({openTab,out,resultFile,version});}
   if(!only||only==='matrix')failures+=Number(await matrix());
   if(failures)process.exitCode=1;
 }finally{

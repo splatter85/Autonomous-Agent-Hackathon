@@ -2281,15 +2281,15 @@
           "what": "All 64 native Chrome combinations, eight edge groups and 408 instrumented sound/frame pairs passed; actual VP8/Opus evidence was independently decoded. Human listening and subjective fatigue remain unverified.",
           "why": "Execute the authorized AV11-AV15 polish campaign from C9 while preserving factual source semantics and original art."
         },
-        "last_work_request": "3c5de4dfa6f5078e07a5728cf98ddcc1981ca570ba5c39548442bd59b9040bf5",
+        "last_work_request": "90c47d0560a1d3962391f913e527bb30f06ec6fb435c3966d2ec5a0eea1e0615",
         "progress": {
-          "basis": "Implementation and engineering verification are integrated; real listening remains an unmeasured acceptance gate.",
+          "basis": "The C12 matrix passed its examined scope. New independent review reproduced restart ownership, audio recovery/status, failed-art recovery, frozen-pen composition and audit completeness defects plus two cosmetic defects. Repair and requalification are now authorized; listening and actual source integration remain separate.",
           "percent": null,
           "updated_on": "2026-11-27"
         }
       },
       "id": "agent-visualizer-av-qualification",
-      "next_action": "Perform real audible sound-quality and long-work fatigue review; keep AV15 active until that result is recorded.",
+      "next_action": "Owner authorized C13 repairs for all five P2 findings, two P3 polish findings and live reduced-motion switching. Use two Astra Max implementers plus one Astra High implementer/planner, independent re-review and stronger browser qualification. Save the connection plan under AV16; do not connect repository work or runtime. Preserve the separate audible listening gate.",
       "parent_id": "agent-visualizer",
       "status": "active",
       "summary": "Independent normal/reduced-motion 64-case cast matrix, overlapping cues, cancel/reconnect/visibility, actual listening and regression evidence.",
@@ -2318,10 +2318,15 @@
           "events": [],
           "profile": "eutonos.work-attribution.v1"
         },
-        "last_work_request": "7cebff56977bc2960702fd8b0ee4989d7fb84b8380158a2bb35d8e112a9bf222"
+        "last_work_request": "df92d11836ab1562a81782f5ec0e09ad8e614d8603b25f3838309c473e8f328a",
+        "progress": {
+          "basis": "A reviewed future connection plan now exists. No repository-work or live-runtime reader has been implemented or qualified. Actual producer availability and owner authorization for attachment remain future stage boundaries.",
+          "percent": null,
+          "updated_on": "2026-11-27"
+        }
       },
       "id": "agent-visualizer-av11",
-      "next_action": "Wait for the contest build campaign first Builder handoff. Rick and the coordinator confirmed the runtime is not built; then coordinate a producer-owned sanitized read-only snapshot using runtime-handoff-av11.md. Do not start Hermes from this visualizer campaign.",
+      "next_action": "AV16 connection plan saved at visualizer/prototype/work-notes/AV16_CONNECTION_PLAN_20261127.md and linked from the campaign stage map. Rick explicitly deferred committed repository-work and actual runtime attachment during C13; his visual changes are next-chat work. Before future implementation, obtain the actual Builder handoff and authoritative sanitized source. Concurrent uncommitted runtime state is unknown. Do not start or change Hermes or role contracts.",
       "parent_id": "agent-visualizer",
       "status": "blocked",
       "summary": "Coordinate with the actual contest Builder. Receive an authorized sanitized publisher and stable source/run/worker/queue IDs with sequence/snapshot guarantees, then trace real input, work, review, completion and independent role events to screen. Never infer outcomes from session existence or demonstrations.",

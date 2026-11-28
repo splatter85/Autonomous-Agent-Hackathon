@@ -108,13 +108,69 @@ export function synthesizeCue(name, {variant = 0, character = 'pixel', sampleRat
 export function createWorkshopSound({contextFactory = () => new (globalThis.AudioContext || globalThis.webkitAudioContext)(),
   clock = () => performance.now()} = {}) {
   const gains = {...SOUND_GAINS}, buses = new Map(), buffers = new Map(), active = new Set(), seen = new Set(), last = new Map();
+  const releasing = new Set(), captures = new Set(), listeners = new Set();
   const log = [];
   let ctx, master, output, epoch = 0, wanted = false, paused = false, hidden = false, revision = 0, failure = '';
+  let lastStatus, stateListener;
+  function snapshot() {
+    return {epoch,enabled:wanted,paused,hidden,context:ctx?.state??'unopened',failure,
+      gains:{...gains},active:active.size,cached:buffers.size};
+  }
+  function notify() {
+    const state = snapshot();
+    if (lastStatus && ['enabled','context','failure','paused','hidden'].every(key => lastStatus[key] === state[key])) return;
+    lastStatus = state;
+    for (const listener of listeners) {
+      try { listener(snapshot()); }
+      catch (error) { globalThis.reportError?.(error); }
+    }
+  }
+  function subscribe(listener) {
+    listeners.add(listener);
+    listener(snapshot());
+    return () => listeners.delete(listener);
+  }
   function addTrace(row) { if (log.length === 512) log.shift(); log.push(row); }
+  function closeContext(context) {
+    if (context?.state !== 'closed') context?.close?.().catch(()=>{});
+  }
+  function discardGraph() {
+    const context = ctx;
+    if (!context) return;
+    ctx = null;
+    context.removeEventListener?.('statechange', stateListener);
+    stateListener = null;
+    for (const voice of [...active,...releasing]) {
+      try { voice.source.stop(); } catch { /* The disconnected device may have stopped it already. */ }
+      voice.cleanup();
+    }
+    for (const capture of captures) capture.release();
+    for (const bus of buses.values()) bus.disconnect();
+    master.disconnect(); output.disconnect();
+    buses.clear(); buffers.clear(); master = null; output = null;
+    closeContext(context);
+  }
+  function fail(error) {
+    ++revision;
+    wanted = false;
+    failure = error.name || 'AudioError';
+    discardGraph();
+    notify();
+  }
+  function onStateChange(candidate) {
+    if (candidate !== ctx) return;
+    if (ctx.state === 'closed') {
+      if (wanted) { fail(new DOMException('Audio context closed','InvalidStateError')); return; }
+      discardGraph();
+    } else if (ctx.state !== 'running') cancel();
+    notify();
+  }
   function build() {
     const candidate = contextFactory();
     // Publish only a fully connected graph. A device can fail while allocating a node.
     try {
+      // Every voice requires stereo panning. Validate it on the enabling gesture as well as at playback.
+      candidate.createStereoPanner().disconnect();
       const mix = candidate.createGain(); mix.gain.value = gains.master;
       const limiter = candidate.createDynamicsCompressor();
       limiter.threshold.value = -8; limiter.knee.value = 3; limiter.ratio.value = 12; limiter.attack.value = .003; limiter.release.value = .12;
@@ -126,20 +182,25 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
       for (const key of Object.keys(gains).filter(key => key !== 'master')) {
         const bus = candidate.createGain(); bus.gain.value = gains[key]; bus.connect(mix); connected.set(key,bus);
       }
-      candidate.addEventListener?.('statechange', () => { if (candidate === ctx && ctx.state !== 'running') cancel(); });
+      const listener = () => onStateChange(candidate);
+      candidate.addEventListener?.('statechange', listener);
+      stateListener = listener;
       ctx = candidate; master = mix; output = bounded;
       for (const [key, bus] of connected) buses.set(key,bus);
     } catch (error) {
-      candidate.close?.().catch(()=>{});
+      closeContext(candidate);
       throw error;
     }
   }
   function cancel() {
-    for (const voice of [...active]) {
+    // A suspension can freeze the audio clock inside a previous cancellation's fade.
+    const voices = ctx?.state === 'running' ? [...active] : [...active,...releasing];
+    for (const voice of voices) {
       active.delete(voice);
       const now = ctx.currentTime;
       voice.gate.gain.cancelScheduledValues(now);
       if (ctx.state === 'running') {
+        releasing.add(voice);
         voice.gate.gain.setValueAtTime(1, now);
         voice.gate.gain.linearRampToValueAtTime(0, now+.012);
         voice.source.stop(now+.013);
@@ -153,14 +214,18 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
   async function setEnabled(value) {
     const request = ++revision;
     wanted = !!value;
-    if (!wanted) { cancel(); return false; }
+    if (!wanted) { failure = ''; cancel(); notify(); return false; }
     try {
+      if (ctx?.state === 'closed') discardGraph();
       if (!ctx) build();
-      if (ctx.state !== 'running') await ctx.resume();
-      if (revision === request && ctx.state !== 'running') throw Error('Audio output is unavailable');
-      if (revision === request) failure = '';
+      const context = ctx;
+      failure = '';
+      notify();
+      if (context.state !== 'running') await context.resume();
+      if (revision === request && context.state !== 'running') throw Error('Audio output is unavailable');
+      if (revision === request) notify();
     } catch (error) {
-      if (revision === request) { wanted = false; failure = error.name || 'AudioError'; cancel(); }
+      if (revision === request) fail(error);
     }
     return wanted && ctx?.state === 'running';
   }
@@ -168,9 +233,12 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
     if (!Object.hasOwn(gains,key) || !Number.isFinite(value)) return;
     gains[key] = clamp(value,0,1);
     const node = key === 'master' ? master : buses.get(key);
-    if (node) node.gain.setTargetAtTime(gains[key], ctx.currentTime, .012);
+    if (node) {
+      try { node.gain.setTargetAtTime(gains[key], ctx.currentTime, .012); }
+      catch (error) { fail(error); }
+    }
   }
-  function reset(nextEpoch) { cancel(); epoch = nextEpoch; seen.clear(); last.clear(); paused = false; }
+  function reset(nextEpoch) { cancel(); epoch = nextEpoch; seen.clear(); last.clear(); paused = false; notify(); }
   function cue(name, {id, epoch: token, x = 768, endX = x, character = 'pixel', reduced = false, visualMs = clock()} = {}) {
     if (!Object.hasOwn(definitions,name) || token !== epoch || typeof id !== 'string' || !id.length) return false;
     const key = name+'|'+id;
@@ -179,6 +247,7 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
     const [category] = definitions[name], variant = cueVariant(name,id,token);
     const row = {epoch, id, name, category, visualMs, variant, pan:panAt(Number.isFinite(x)?x:768), endPan:panAt(Number.isFinite(endX)?endX:768)};
     const note = disposition => { addTrace({...row, disposition}); return false; };
+    if (wanted && ctx?.state === 'closed') onStateChange(ctx);
     if (!wanted || !ctx || ctx.state!=='running') return note('muted');
     if (paused || hidden) return note(paused?'paused':'hidden');
     if (reduced && category !== 'roles') return note('reduced');
@@ -188,30 +257,45 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
     if (now-(last.get(cohort)??-Infinity) < spacing || active.size>=12) return note('coalesced');
     const cast = category === 'robot' && Object.hasOwn(castFactors,character)?character:'pixel';
     const bufferKey = name+'/'+cast+'/'+variant;
+    let source, pan, gate;
     try {
       let buffer = buffers.get(bufferKey);
       if (!buffer) {
         const {samples,sampleRate} = synthesizeCue(name,{variant,character:cast});
         buffer = ctx.createBuffer(1,samples.length,sampleRate); buffer.copyToChannel(samples,0); buffers.set(bufferKey,buffer);
       }
-      const source = ctx.createBufferSource(), pan = ctx.createStereoPanner(), gate = ctx.createGain();
+      source = ctx.createBufferSource(); pan = ctx.createStereoPanner(); gate = ctx.createGain();
       const start = ctx.currentTime; source.buffer = buffer;
       pan.pan.setValueAtTime(row.pan,start); pan.pan.linearRampToValueAtTime(row.endPan,start+buffer.duration);
       source.connect(pan); pan.connect(gate); gate.connect(buses.get(category));
-      const voice = {source, gate, cleanup() { active.delete(voice); source.disconnect(); pan.disconnect(); gate.disconnect(); }};
+      const voice = {source, gate, cleanup() {
+        active.delete(voice); releasing.delete(voice); source.onended = null;
+        source.disconnect(); pan.disconnect(); gate.disconnect();
+      }};
       source.onended = voice.cleanup;
       source.start(start); active.add(voice); last.set(cohort,now);
       addTrace({...row, scheduledMs:clock(), audioTime:start, disposition:'played'});
       return true;
-    } catch (error) { failure = error.name || 'AudioError'; return note('unavailable'); }
+    } catch (error) {
+      if (source) source.onended = null;
+      source?.disconnect(); pan?.disconnect(); gate?.disconnect();
+      fail(error);
+      return note('unavailable');
+    }
   }
   function createCaptureStream() {
     if (!ctx || !wanted || ctx.state !== 'running') return null;
-    const sink = ctx.createMediaStreamDestination(); output.connect(sink); let released = false;
-    return {stream:sink.stream, release() { if(released)return; released=true; output.disconnect(sink); for (const t of sink.stream.getTracks()) t.stop(); }};
+    const sink = ctx.createMediaStreamDestination(), mixOutput = output;
+    mixOutput.connect(sink);
+    const capture = {stream:sink.stream, release() {
+      if (!captures.delete(capture)) return;
+      mixOutput.disconnect(sink);
+      for (const track of sink.stream.getTracks()) track.stop();
+    }};
+    captures.add(capture);
+    return capture;
   }
-  return {get enabled(){return wanted;}, setEnabled, setGain, cue, cancel, reset, createCaptureStream,
-    setPaused(value){paused=!!value;if(paused)cancel();}, setHidden(value){hidden=!!value;if(hidden)cancel();},
-    trace:()=>log.map(row=>({...row})),
-    snapshot:()=>({epoch,enabled:wanted,paused,hidden,context:ctx?.state??'unopened',failure,gains:{...gains},active:active.size,cached:buffers.size})};
+  return {get enabled(){return wanted;}, setEnabled, setGain, cue, cancel, reset, createCaptureStream, subscribe, snapshot,
+    setPaused(value){paused=!!value;if(paused)cancel();notify();}, setHidden(value){hidden=!!value;if(hidden)cancel();notify();},
+    trace:()=>log.map(row=>({...row}))};
 }
