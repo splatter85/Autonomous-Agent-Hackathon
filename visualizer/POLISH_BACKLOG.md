@@ -1,0 +1,60 @@
+# Operator's Workshop — polish and quality-of-life backlog
+
+Owner direction, 2026-11-28: preserve all forty proposals; implement all fourteen Small items first. Medium and Large items remain proposals, not authorization to implement. Build on C20's qualified runtime without disturbing C21 publication or changing ETHOS.
+
+| ID | Effort | Proposal | Acceptance / intended experience |
+|---|---|---|---|
+| P01 | Small | Anticipatory tube lights | Lights lead approaching capsules; eligible robot glances toward the incoming tube before arrival. |
+| P02 | Medium | Pneumatic pressure effects | Subtle air ripples, valve movements, condensation and pressure-release hiss. |
+| P03 | Small | Mechanical intake display | Small receiving/scanning/printing indicator driven by actual animation phases, quiet chirps. |
+| P04 | Medium | Paper inspection variations | Tilt or bring the sheet closer; contact-safe rustle. |
+| P05 | Medium | Mechanical rubber stamp | Disposition-backed stamping with satisfying synchronized mechanical impact. |
+| P06 | Medium | Visible document markings | Progressive generic marks/checks/diagrams, no private task contents. |
+| P07 | Small | Satisfying counter mechanisms | Mechanical flip/odometer motion and tiny click on verified increments only. |
+| P08 | Medium | Enhanced capsule physics | Rotation, easing, locking/catches and reflections along actual routes. |
+| P09 | Medium | Individual movement styles | Character-specific rhythms, posture, reaction and mechanical sound. |
+| P10 | Medium | Self-maintenance | Optic cleaning or inspecting/adjusting a joint. |
+| P11 | Medium | Desk toys | Contact-safe Newton's cradle, top or magnetic toy during fresh idle. |
+| P12 | Small | Music appreciation | Gentle beat-aligned head/finger motion when eligible; stoic gold robot excluded. |
+| P13 | Small | Impatient waiting | Brief clock/role-sign glance or finger drum during evidenced waiting, never fabricated progress. |
+| P14 | Small | Fourth-wall moments | Rare viewer glance/blink; no interruption of work, stoic gold robot excluded. |
+| P15 | Medium | Personal desk accessories | Individual toys, notebook or maintenance kit. |
+| P16 | Medium | Multi-part character gags | Recurring desk-object stories such as Pixel discovering and relocating a duck. |
+| P17 | Medium | Day/night cycles | Gradual lighting and reflection changes. |
+| P18 | Medium | Dynamic weather | Rain, snow, lightning, clouds, rainbows and corresponding sound. |
+| P19 | Medium | Room-exclusive events | Distinctive spacecraft, butterfly or other window events. |
+| P20 | Medium | Cleaning robot | Autonomous background vacuum with docking behavior. |
+| P21 | Medium | Colleague interactions | Passing colleague pauses, waves or exchanges chirps. |
+| P22 | Medium | Background delivery cart | Small package cart, wheel sound and gentle chime. |
+| P23 | Small | Living environmental details | Subtle plants/dust/steam/clock/equipment activity, adapted to registered scene. |
+| P24 | Medium | Recurring office comedy | Multi-stage background stories, e.g. crooked picture corrected with level. |
+| P25 | Medium | Room-specific acoustics | Distinct subtle acoustic response per room. |
+| P26 | Small | Randomized sound variations | Expand existing cue variation, controlled pitch/intensity differences without breaking contact timing. |
+| P27 | Medium | Material-dependent sounds | Desk/contact and tube resonance varies with materials. |
+| P28 | Medium | Robot vocal personalities | Original recognizable nonverbal robot vocabularies. |
+| P29 | Small | Environmental sound layers | Subtle room-specific wind, ventilation, birds or electronics, respecting mute. |
+| P30 | Small | Intelligent music ducking | Automatically attenuate DJ during significant cues, smoothly recover; volume-only normal control. |
+| P31 | Medium | Musical punctuation | Original short rare-event motifs compatible with soundtrack. |
+| P32 | Small | Audio fatigue management | Adapt optional cue frequency/intensity during sustained sessions; protect role/work cues. |
+| P33 | Small | Cinema mode | Larger stage, minimal chrome, accessible reveal/exit and responsive layout. |
+| P34 | Medium | Automatic cinematic close-ups | Gentle zoom/pan to meaningful actions and return, using current layers. |
+| P35 | Small | Continuous demonstration | Explicit opt-in authored fictional cycles and varying idle gaps, cancel on Stop/import/live/hidden; never real agent instructions. |
+| P36 | Medium | Discovery journal | Record encountered optional events separate from work facts. |
+| P37 | Medium | Interactive desk objects | Harmless idle reactions; no actual instructions. |
+| P38 | Large | Activity replay | Recent animation replay with corresponding event history, distinct from live activity. |
+| P39 | Small | Persistent preferences | Restore successful appearance/material and display choices, keep audio opt-in and existing DJ-volume persistence. |
+| P40 | Medium | Clickable physical status indicators | Open existing queue, review or role records from physical indicators. |
+
+## Design guardrails
+
+- Entertainment director: use local deterministic/stochastic scheduling, no inference. Illustrative cadence: micro-behaviors 5–20s, small environmental events 30–90s, character moments 2–5min, unusual events 8–20min, rare events 30–90min. Apply eligibility, cooldowns and the existing quiet budget; avoid simultaneous foreground vignettes.
+- Work, source truth, prop ownership and role signals always take priority. Missing/stale activity is not idle. Decorative events do not change facts. Keep authored demonstrations, saved observations and verified live facts distinct.
+- Use fixed-camera layered art and original sound synthesis; no new external music, model calls or broad renderer rewrite. Keep C-3PO restrained, use available safe rig geometry, preserve existing artwork and audio-only opt-in.
+- Keep normal DJ control volume-only. Reduced motion, hidden tab, Stop, pause, reset, import, mute and disposal must cancel inappropriate optional behavior.
+- Small scope: P01, P03, P07, P12, P13, P14, P23, P26, P29, P30, P32, P33, P35, P39. Check existing implementation before duplicating. Acceptance includes regression suite, actual-browser observations and rendered/audio graph checks as appropriate; human listening is separate.
+- Suggested first twelve priorities from the brainstorm: P35, P33, P17, P18, P24, P16, P28, P29, P05, P01, P19, P36. The owner's subsequent direction overrides the implementation order: Small first.
+- Multi-stage event example (future Medium scope): cleaner arrives with soft motor hum, bumps a chair and chirps, colleague nudges it clear, cleaner chirps happily and exits. No work-state effects.
+
+## Status
+
+Backlog recorded; implementation and acceptance tracked separately. Do not infer that a proposal is shipped from its inclusion here.
