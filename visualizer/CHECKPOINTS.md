@@ -247,3 +247,8 @@ Frozen qualified implementation `20df416e619ea2af52b154a5d484f70e668c67f5`; plan
 ### Polish-B owner-feedback follow-up — local / HOLD
 
 Runtime `0c137335e33e05548dd858afa8629903f2afbd98` follows local B candidate `362347a15681840326f7bd4ad13af7db1f1fb7d5`. Wider Aureus elbow projection at open rest (viewer-left elbow moves 45.9 scene px outward, viewer-right 42.2; grip and wrist unchanged), Atlas idle scan interval 7.8s vs 15.8s and travel limit ±30 vs ±21 source px, quieter rain gain .18 vs .40 with a half-second overlapped seamless loop and continuous storm/rain gain. Demo work admission preserves underlying weather audio. 183/183 tests, four before/after/gaze captures, five complete work regressions and eight authored source checks pass. [Evidence](prototype/evidence/polish-b-owner-feedback/). Opposite-arm choreography recorded in backlog; numerical reach probes show existing body positions cannot simply be reused. It remains unimplemented. Native agent review and owner listening remain pending; B is still HOLD, remote A unchanged.
+
+
+### Full-cast visual audit — capture complete / independent scrutiny OPEN
+
+Reusable capture and gallery tooling at `3d6a66a8427b20a03f6b3b1d188bce4611cac5bc`. [Audit receipt, concrete triage, and three-Sol reviewer assignments](prototype/work-notes/visual-audit-20261128.md). 72 quick-mode cases, 1,576 originals captured in 189.256s, 344 scene/detail sheets, 29 cross-cast comparisons, 62/62 source and 1,576/1,576 image hashes, zero browser errors. Durable Mac evidence `/Users/rickkaplan/agent-visualizer-visual-audits/20261128-full-cast/index.html`. Native Sol XHigh unavailable; no independent review or repairs claimed, no runtime change.
