@@ -2495,7 +2495,7 @@
           "events": [],
           "profile": "eutonos.work-attribution.v1"
         },
-        "last_work_request": "bd07cd178a57e887114e53ab7a3b73265656e26b4a48b47d63de1335d49b304b",
+        "last_work_request": "cd742a3a18c81afe177f5a2d9c0ea59d621102334ab89b7db846d13cd4b47351",
         "progress": {
           "basis": "Architecture and missing producer contract are concrete; actual role enrollment, Worker authority, publisher and live end-to-end qualification are not established.",
           "percent": null,
@@ -2503,7 +2503,7 @@
         }
       },
       "id": "agent-visualizer-av11",
-      "next_action": "The Builder records four reserved native sessions and candidate Intake scope but no ordinary qualified role turn, Worker objective transition or authorized publisher. Use the saved AV16 handoff after the Builder's ordinary setup and first actual job. Provenance, consistent cuts, per-facet freshness, replay/retention and real two-route/destination receipts remain required.",
+      "next_action": "Builder 06:00 UTC records one linked set of four native roles. Prompt 1 still needs the monitor runner, approved Intake/peer/monitor installs, real peer receipt and automatic wake. Follow visualizer/prototype/work-notes/c16-builder-handoff.md once a normal actual job yields an authorized consistent saved cut and passive publisher. Keep AV16 blocked for actual receiving/destination and maintained-source qualification.",
       "parent_id": "agent-visualizer",
       "status": "blocked",
       "summary": "Coordinate with the actual contest Builder. Receive an authorized sanitized publisher and stable source/run/worker/queue IDs with sequence/snapshot guarantees, then trace real input, work, review, completion and independent role events to screen. Never infer outcomes from session existence or demonstrations.",

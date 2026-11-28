@@ -18,3 +18,5 @@ The 05:33 UTC read-only review observed the Builder at `33d26c30cc5ad67440f2b42b
 [Builder handoff](builder-handoff-av16-c14.md) remains the next authorized producer interface. AV11/AV15 listening, AV16 actual-source trace and AV17 owner acceptance remain open.
 
 Native stage pickup batch `write-batch-7d84946c7dd3e40aa0a1ee65` read back AV17, AV18 and AV19 active, with AV16 still blocked. The runtime repair worker also owns the independent presentation regression fixture. The DJ worker owns its standalone browser qualification probe.
+
+At 05:48 UTC the [updated development handoff](c16-builder-handoff.md) records the Builder's four restored chat confirmations and the remaining actual-source boundary. The Prompt 1 handoff check and producer-owned publication are still the AV16 dependency.
