@@ -36,16 +36,16 @@
         },
         "checkpoint": {
           "checks": [
-            "Prepared the Prompt 2 source check only; no new Prompt 1 result is inferred."
+            "Four suit-source checks passed. Native Hermes context added the boundary on the fixture Worker alone. An isolated spool admitted one case, preserved original ticket and attachment bytes and ignored its second scan."
           ],
           "date": "2026-11-28",
-          "result": "Campaign stays active; the Builder owns Prompt 1 and Prompt 2 live acceptance depends on its verified handback.",
-          "what": "Prepared Prompt 2 in parallel with the Builder's work on Prompt 1.",
-          "why": "Separate the two workstreams while keeping the live acceptance dependency intact."
+          "result": "Prompt 2 preparation is verified. The native Prompt 1 Builder still owns the required live handoff.",
+          "what": "Recorded Prompt 2 preparation.",
+          "why": "Keep the working stages and live qualification evidence distinct."
         },
-        "last_work_request": "8aba9f6b7e03173c9dd6eaa7b833a179e5153fd8110c2a359ad1547571dfa1b1",
+        "last_work_request": "0a57fa42673db3c1e49ae482f296318d13367362c198cff0cda380445a3544ed",
         "progress": {
-          "basis": "No reliable total remaining effort has been measured.",
+          "basis": "Overall effort unknown while the live handoff, evaluation and target integration are open.",
           "percent": null,
           "updated_on": "2026-11-28"
         },
@@ -141,22 +141,22 @@
         },
         "checkpoint": {
           "checks": [
-            "Four source checks passed; no live Prompt 2 acceptance was run."
+            "Four suit-source checks passed. Native Hermes context added the boundary on the fixture Worker alone. An isolated spool admitted one case, preserved original ticket and attachment bytes and ignored its second scan."
           ],
           "date": "2026-11-28",
-          "result": "Source checks pass. The existing Worker was not changed; live acceptance waits for the verified Prompt 1 handoff.",
-          "what": "Prepared the checked Operator source on work/agentware-prompt-2 and relayed the owner direction to the Prompt 1 Builder.",
-          "why": "The owner requested parallel work without mixing the two changesets or preempting the running desk."
+          "result": "Prepared OP2-731 and passed fixture-only checks at local commit 2ed71cf3a8c5d8e7c5f60504cef13f9a0d1dbab2. The live Prompt 2 stage remains blocked on the Prompt 1 Builder handoff.",
+          "what": "Added the four inputs for OP2-731 and exercised the scoped loader and spool in separate temporary desks.",
+          "why": "Verify the Operator and a fresh synthetic case while preserving the live Worker and its pending dependency."
         },
-        "last_work_request": "d7c31eea1dd8193d2730b4a1fbb2b0c8f599a0783f044d6450dcdbba1f200f57",
+        "last_work_request": "ac60346b1f79159cd3e1f54610eff34626e0f1ddcbaaf7108df601bcaade4a0f",
         "progress": {
-          "basis": "The source milestone is checked; live stage effort and integration are not yet measured.",
+          "basis": "Source and case preparation verified; the remaining live dependency and integration effort are unmeasured.",
           "percent": null,
           "updated_on": "2026-11-28"
         }
       },
       "id": "agentware-contest-stage-2",
-      "next_action": "Prepare and check the Operator guide, task-boundary loader, skill menu, and procedures on the isolated Prompt 2 branch. Install on the existing Worker and run the synthetic acceptance only after the Builder verifies and hands back Prompt 1.",
+      "next_action": "After the verified Prompt 1 handoff, equip the enrolled Worker, admit OP2-731 once and observe Director advice, actual research, independently checked output and task close.",
       "parent_id": "agentware-contest-build",
       "status": "blocked",
       "summary": "The Builder equips the same Worker with orientation, skill discovery, lessons, Director advice and research, and arranges its first Operator test.",
@@ -2688,5 +2688,5 @@
 
 
 ```tokenslang-ram-links
-{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json","RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json"],"work_id":"agent-visualizer"},{"memories":["RAM/record-10675fcd1df1ffd2c48d74fbc64e6e3aa8e618f92f50568b62167a2808f69d65.json"],"work_id":"agentware-contest-stage-2"}],"profile":"eutonos.tokenslang.ram-links.v2"}
+{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json","RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json"],"work_id":"agent-visualizer"},{"memories":["RAM/record-10675fcd1df1ffd2c48d74fbc64e6e3aa8e618f92f50568b62167a2808f69d65.json","RAM/record-6d2e281711447b4dcd40c337866815c79d078be708980afb3c868495fda43070.json"],"work_id":"agentware-contest-stage-2"}],"profile":"eutonos.tokenslang.ram-links.v2"}
 ```
