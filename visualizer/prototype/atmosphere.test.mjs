@@ -59,10 +59,10 @@ test('eight room-exclusive events are scoped, interruptible, and do not mutate w
  const f=d.step({room:'bright',eventEligible:true,dt:43000});assert.equal(f.event.id,'balloon');
  assert.equal(d.step({room:'study',eventEligible:true,dt:1}).event,null);
 });
-test('weather sound beds are deterministic bounded original PCM with loop edge fades',()=>{
+test('weather sound beds are deterministic bounded original PCM with continuous rain and faded wind/snow',()=>{
  const beds=['rain','snow','wind'].map(kind=>synthesizeWeatherBed(kind));
- for(const samples of beds){
-  assert.equal(samples.length,144000);assert.equal(samples[0],0);assert.equal(samples.at(-1),0);
+ for(const [index,samples] of beds.entries()){
+  assert.equal(samples.length,144000);if(index!==0){assert.equal(samples[0],0);assert.equal(samples.at(-1),0);}
   assert.ok(samples.every(x=>Number.isFinite(x)&&Math.abs(x)<.55));
   assert.ok(samples.some(x=>Math.abs(x)>.01));
  }
@@ -84,7 +84,8 @@ test('weather bed honors sound opt-in, mute, pause, hidden and context disposal'
  const sound=createWorkshopSound({contextFactory:()=>ctx});
  assert.equal(sound.setWeather('rain',.8),false);assert.equal(sources.length,0);
  await sound.setEnabled(true);assert.equal(sound.setWeather('rain',.8),true);
- assert.equal(sound.weatherState().kind,'rain');assert.equal(sources.length,1);
+ assert.equal(sound.weatherState().kind,'rain');assert.equal(sound.weatherState().level,.8*.18);assert.equal(sources.length,1);
+ sound.reset(1,{preserveWeather:true});assert.equal(sound.weatherState().kind,'rain');assert.equal(sources.length,1);assert.equal(sources[0].stopped,undefined);
  sound.setWeather('rain',.6);assert.equal(sources.length,1);
  sound.setWeather('snow',.7);assert.equal(sources.length,2);assert.equal(sources[0].stopped,true);
  sound.setPaused(true);assert.equal(sound.weatherState(),null);assert.equal(sources[1].stopped,true);
@@ -93,4 +94,17 @@ test('weather bed honors sound opt-in, mute, pause, hidden and context disposal'
  sound.setHidden(false);sound.setWeather('rain',.8);
  await sound.setEnabled(false);assert.equal(sound.weatherState(),null);assert.equal(sources[3].stopped,true);
  sound.dispose();assert.equal(sound.setWeather('rain',1),false);
+});
+
+test('rain maintains energy across loop seam and storm-to-rain boundary',()=>{
+ const samples=synthesizeWeatherBed('rain'),rms=a=>Math.sqrt(a.reduce((s,v)=>s+v*v,0)/a.length);
+ const steady=rms(samples.subarray(12000,16000));
+ for(const slice of [samples.subarray(0,1200),samples.subarray(samples.length-1200)])assert.ok(rms(slice)>.75*steady);
+ let prior=null,found=false;
+ for(let t=0;t<1000000;t+=20){
+  const f=weatherAt(t,'bright');
+  if(prior?.kind==='storm'&&f.kind==='rain'){assert.ok(prior.soundStrength>.95&&f.soundStrength>.95);found=true;break;}
+  prior=f;
+ }
+ assert.ok(found);
 });

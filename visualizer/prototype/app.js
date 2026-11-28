@@ -358,7 +358,7 @@ function updateDemoEventControls(){const enabled=busy&&!observation&&state.phase
 function setBusy(value){busy=value;if(value)demoTransport='active';$('#preview-demo').disabled=value||!!attachedSource;$('#preview-demo').textContent=value?'Working…':attachedSource?'Preview a work cycle':observation?'Back to demonstration':'Preview a work cycle';$('#play-cycle').disabled=value||!!observation;$('#stop-cycle').disabled=!value;$('#pause-cycle').disabled=!value;$('#outcome').disabled=value||!!observation;$('#long-work').disabled=value||!!attachedSource;$('#clear-review').disabled=value||!!observation||!state.reviews.length;updateDemoEventControls();}
 function clearIdlePose(){if(!idleApplied)return;idleOverlay={};idleApplied=false;idleLabel='';renderRig();}
 function pauseMotion({preserveDesk=false,workInterrupt=false}={}){
- mechanical.clear();polish.clear();clearAtmosphere();microOverlay={};sound.setAmbientRoom(null);dj.clearDuck();
+ mechanical.clear();polish.clear();if(workInterrupt){atmosphereDirector.cancelEvent();encounter.sample('window',null,null,animationTime);}else clearAtmosphere();microOverlay={};sound.setAmbientRoom(null);dj.clearDuck();
  const wasBusy=busy;
  const idleWasActive=idleApplied||idlePerformance.ownsPen;
  idlePerformance.cancel();
@@ -374,7 +374,7 @@ function pauseMotion({preserveDesk=false,workInterrupt=false}={}){
  }
  if(held.pen&&penClear)held.pen.rotation+=cosmeticPenAngle;
  penClear=false;idleApplied=false;manualOverride=true;
- dj.observe(null);++epoch;++presentationClock;sound.reset(epoch);
+ dj.observe(null);++epoch;++presentationClock;sound.reset(epoch,{preserveWeather:workInterrupt});
  clearSensory();penProgress=null;penPerformer=null;extraIntakeBusy=false;paused=false;setBusy(false);
  if(wasBusy&&!observation){
   for(const role of ['director','continuity']){

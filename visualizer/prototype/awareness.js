@@ -54,8 +54,8 @@ function lookAt(point, frame) {
 export function atlasTravel(weights, gazeX, gazeY) {
   const side=limit((weights?.right||0)-(weights?.left||0));
   const down=clamp((weights?.working||0)+(weights?.thinking||0),0,1);
-  const x=21*(.48*side+(1-.48*Math.abs(side))*limit(gazeX));
-  const y=(8-2*Math.abs(x)/21)*(.40*down+(1-.40*down)*limit(gazeY));
+  const x=30*(.48*side+(1-.48*Math.abs(side))*limit(gazeX));
+  const y=(11-3*Math.abs(x)/30)*(.40*down+(1-.40*down)*limit(gazeY));
   return {x,y};
 }
 

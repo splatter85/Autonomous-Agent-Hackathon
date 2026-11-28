@@ -60,6 +60,9 @@ export function weatherAt(elapsed,room,{preview='auto',previewAge=0,light=lightA
  const strength=(wet[kind]||0)*startFade*endFade;
  const coverage=preview==='auto'?cloud[previous]+(cloud[original]-cloud[previous])*startFade:cloud[original];
  const rainbow=kind==='rainbow'?startFade*endFade:0;
+ const raining=k=>k==='rain'||k==='storm';
+ const nextKind=sequence[(index+1)%sequence.length][0];
+ const rainStrength=raining(kind)?(preview==='auto'?((raining(previous)?wet[previous]+(wet[kind]-wet[previous])*startFade:wet[kind]*startFade)*(raining(nextKind)?1:endFade)):wet[kind]):0;
  const thunderTimes=preview==='storm'?[4000]:kind==='storm'?[16000,73000]:[];
  let lightning=0,thunder=null;
  for(let i=0;i<thunderTimes.length;i++){
@@ -69,7 +72,7 @@ export function weatherAt(elapsed,room,{preview='auto',previewAge=0,light=lightA
  }
  return {kind,label:space&&kind==='cloudy'?'High cloud veil':labels[kind],age,strength,coverage:clamp(coverage),rainbow,lightning,thunder,
   key:cycle+':'+index+':'+original,sound:kind==='storm'||kind==='rain'?'rain':kind==='snow'?'snow':kind==='cloudy'?'wind':null,
-  soundStrength:kind==='cloudy'?coverage*.35:strength};
+  soundStrength:raining(kind)?rainStrength:kind==='cloudy'?coverage*.35:strength};
 }
 export function createAtmosphereDirector({random=Math.random}={}){
  let elapsed=0,room=null,roomElapsed=0,previewAge=0,eventClock=0,event=null,nextEventAt=null,manualEvent=null,serial=0;
@@ -120,12 +123,13 @@ export function createAtmosphereDirector({random=Math.random}={}){
  }
  return {step,setPreview,requestEvent,suspend,cancelEvent,getPreview:()=>({time:timePreview,weather:weatherPreview})};
 }
-// Original weather sound beds, short faded loop seam; no external recordings.
+// Original weather sound beds; rain uses a continuous overlapped loop seam.
 export function synthesizeWeatherBed(kind,rate=12000){
  if(!['rain','snow','wind'].includes(kind)||!Number.isInteger(rate)||rate<8000||rate>48000)throw new RangeError('Unsupported weather bed');
- const seconds=12,output=new Float32Array(rate*seconds);
+ const seconds=12,output=new Float32Array(rate*seconds),overlap=kind==='rain'?Math.round(rate*.5):0;
+ const raw=overlap?new Float32Array(output.length+overlap):output;
  let seed=kind==='rain'?4211:kind==='snow'?7399:12381,low=0,mid=0,drop=0;
- for(let i=0;i<output.length;i++){
+ for(let i=0;i<raw.length;i++){
   seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;
   const n=(seed>>>0)/2147483648-1,t=i/rate;
   low+=(kind==='snow'?.006:.018)*(n-low);mid+=.19*(n-mid);
@@ -134,9 +138,16 @@ export function synthesizeWeatherBed(kind,rate=12000){
   drop*=.986;
   let sample=kind==='rain'?(.15*(n-mid)+.16*mid+.12*low+drop*Math.sin(2*Math.PI*920*t)):
    kind==='snow'?(low*.23+mid*.018)*breeze:(low*.32+mid*.03)*breeze;
-  output[i]=sample*Math.min(1,t*3,(seconds-t)*3);
+  raw[i]=overlap?sample:sample*Math.min(1,t*3,(seconds-t)*3);
  }
- output[0]=0;output[output.length-1]=0;return output;
+ if(overlap){
+  output.set(raw.subarray(0,output.length));
+  for(let i=0;i<overlap;i++){
+   const u=i/(overlap-1),a=Math.cos(Math.PI*u/2),b=Math.sin(Math.PI*u/2);
+   output[i]=a*raw[output.length+i]+b*raw[i];
+  }
+ }else{output[0]=0;output[output.length-1]=0;}
+ return output;
 }
 // Window openings are registered to the original 1536 x 865 plates. Black
 // mullion masks preserve the photographic frames as the sun and events pass.

@@ -307,7 +307,12 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
       const handFrame=handMatrix(side,grip,restAngle);
       const wrist=project(handFrame,srcWrist);
       const [upper,lower]=armLengths(side);
-      const elbow=elbowBetween(shoulder,wrist,upper,lower,side);
+      // C-3PO's relaxed elbows need a little more projected link length
+      // to bend outward while the palms stay registered to the desk.
+      // Ease it away with the resting pose; all held-object reaches retain
+      // the original calibrated links and exact grip coordinates.
+      const relaxedLength=character==='aureus'&&!decorative?1+.15*restWeight:1;
+      const elbow=elbowBetween(shoulder,wrist,upper*relaxedLength,lower*relaxedLength,side);
       visibleGrips[side]={...grip};
       placeLink(arm.upper,srcShoulder,srcElbow,shoulder,elbow,spec.scale);
       placeLink(arm.fore,srcElbow,srcWrist,elbow,wrist,spec.scale);

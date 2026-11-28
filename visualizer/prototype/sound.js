@@ -247,7 +247,7 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
   function setWeather(kind,strength=0){
     if(!kind||!['rain','snow','wind'].includes(kind)||!Number.isFinite(strength)||strength<=.004||
        !wanted||paused||hidden||ctx?.state!=='running'||disposed){stopWeather();return false;}
-    const level=clamp(strength,0,1)*(kind==='rain'?.40:kind==='snow'?.38:.34);
+    const level=clamp(strength,0,1)*(kind==='rain'?.18:kind==='snow'?.38:.34);
     if(weatherVoice?.kind!==kind)stopWeather();
     if(!weatherVoice){
       let source,gain;
@@ -415,7 +415,7 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
       catch (error) { fail(error); }
     }
   }
-  function reset(nextEpoch) { cancel(); epoch = nextEpoch; seen.clear(); last.clear(); paused = false; notify(); }
+  function reset(nextEpoch,{preserveWeather=false}={}) { if(preserveWeather){cancelVoices(false);stopAmbient();}else cancel(); epoch = nextEpoch; seen.clear(); last.clear(); paused = false; notify(); }
   function cue(name, {id, epoch: token, position, x = position?.x ?? 768, endX = x, travelRoute, easedTravel=false,
     robotId, character = robotId ?? 'pixel', at, intensity=1, decorative=false, reduced=false, visualMs=clock(),room='bright',desk='original',tube='original'} = {}) {
     if (!Object.hasOwn(definitions,name) || token !== epoch || typeof id !== 'string' || !id.length) return false;
