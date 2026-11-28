@@ -1,7 +1,7 @@
 {
   "frozenSource": "20df416e619ea2af52b154a5d484f70e668c67f5",
   "files": {
-    "README.md": "7d884a5a1f924e0265926b3bdf46ca9aed66e9f2c3ee7b82818709766e44fbf8",
+    "README.md": "93a46eb7e5db7b39ad48e942d1b61b6284c3110ae55a87b33f966a00c4b340b8",
     "desk/atlas-desk-keepsake-empty-hand.jpg": "1492e591af7ecb6c696bcdd06d7035c52c5962bcc6f63083b01b400f6db204f7",
     "desk/atlas-desk-keepsake-grasp.jpg": "4de8c8140027e23bfd2369d6f225433104873c8a8017e6baadfeca04ae4e65fa",
     "desk/atlas-desk-keepsake-lift.jpg": "ccf1668827e0b5ca9f817971903c590e4a7c6b1bbeb7f8702b9852f95d4f2648",
@@ -90,7 +90,7 @@
     "performance/baseline-initial.json": "36a0a296f3491225696a2f355175794e963613da7a5678db43e804c7536ee655",
     "performance/frame-comparison.json": "ef16fbe8b03f4ec96596038dc5803a09c40ad95af83e6ee64eaacd84f09f9499",
     "performance/solo-frame-comparison.json": "b198e2ecd2ab7d6ac775ca0f55436223c69c5043a670b27be813db0f4cae0a1f",
-    "qualification-audit.json": "80e7c949ca5fe67525c138a893b4d9512f8d4521a50f2abe3db1035175e6d1d5",
+    "qualification-audit.json": "7d3585769d9ac0650c0e3b367cae810adeaf07b590a5da95cd272dd29bdc6f43",
     "review-archive-manifest.json": "9b66671feff153d5e7b064c49d11863bfe00a431eb4e13deb0d9a8d3c2dd557a",
     "review-before-repairs/pixel-desk-top-use.jpg": "2d716dd27acd6de324fe995e86796d0d6ab85888c4b72a9e539e808127852d96",
     "review-before-repairs/receipt.json": "c98ef9f7be2834858c97f9b12ce066870711b5957287bf77d2149ed9d51582fb",

@@ -27,7 +27,7 @@ Frozen result implementation: `20df416e619ea2af52b154a5d484f70e668c67f5` (initia
 - **26/26 desk-browser checks**: eight full prop sequences (both props on all four robots), responsive interaction, decorative input response, natural discovery persistence, preview exclusion and twelve cancellation paths. 61 retained rendered captures and 56 geometry samples, eight audio traces; zero reported errors.
 - **Five work-browser cases**: Pixel dispatch (interrupt), Sonny local, Atlas split, C-3PO review and C-3PO local; all settled with the expected factual outcomes. 19 retained renders, three reading variants, one inspection rustle per reading case; direct review uses the established route without the reading dwell. Current fixture idle admitted a natural event; role-only activity canceled an active optional audio voice, and active roles, unresolved review, unknown/stale roles, active work and expired evidence suppress admission. This is a maintained authored fixture, not real-source integration.
 - Independent visual reviewer examined 12 prop/maintenance sequences and five work cases, with 108 actual stage captures summarized in four retained contact sheets. Worst held SVG-origin/hand registration error 0.000154 scene pixels; worst measured rendered sheet pinch error 0.000135 scene pixels. These are registration measurements, not proof of photographic realism. All four cast/room pairings and representative desk/tube materials exercised. Two ordinary native-RAF muted recordings cover Pixel/top and C-3PO/duck; other detailed captures use a controlled 32 ms clock.
-- Source audit independently compared 646 source-hash entries (including overlapping inventories) against immutable Git objects, verified 82 retained desk/work/video hashes and four contact-sheet hashes, and matched the automated test log hash. See [evidence index](../evidence/polish-a/README.md) and [qualification audit](../evidence/polish-a/qualification-audit.json).
+- Independent source audit matches 48/48 desk and 40/40 work input hashes to the frozen Git blobs; additional review, native-video/audio and baseline/candidate performance inventories also match their pinned commits. All 80 final desk/work screenshots, both native videos, four retained contact sheets and the automated test log match their recorded hashes. These overlapping inventories are not added together as unique source files. See [evidence index](../evidence/polish-a/README.md) and [qualification audit](../evidence/polish-a/qualification-audit.json).
 
 Native-clock audio supplement: 7/7 contact beats played without coalescing across Pixel/top and C-3PO/duck; visual-to-Web-Audio scheduling offsets 0.1–4.0 ms. The host was muted; this is not speaker latency or listening evidence. The controlled-clock run correctly coalesces accelerated contact beats under the existing quiet budget. See [native audio receipt](../evidence/polish-a/native-video/native-audio.json).
 
@@ -50,7 +50,17 @@ The prop and UI reviewer was a non-author of those modules; the same reviewer au
 
 ## Performance and limits
 
-MacBook Air arm64, macOS 26.7.3, Chromium 151.0.7922.34, Node 26.8.1. Three interleaved repetitions per version/mode, baseline `295c7c361db8c4289a7c2f2e4d71ba5dcb106b79` vs frozen source. Native idle runs each sampled 120 frame intervals before entertainment admission; median wall frame interval 16.667 → 16.656 ms, median p95 18.3 → 18.2 ms, median main-thread task time 1.262 → 1.128 ms/frame, median script time 0.347 → 0.314 ms/frame. No interval over 25 ms in any native sample. Controlled 300-frame callback wall time median 0.148 → 0.133 ms/frame. A second isolated comparison (three native samples per build) showed median main-thread task time 1.284 → 1.482 ms/frame, and median p95 interval 18.3 → 18.4 ms. Both comparisons had zero intervals over 25 ms. Results vary between short runs: no observed frame-cadence degradation, but modest task-time overhead is possible. Neither proves a speedup, full CPU utilization, active-event cost or long-run/multi-device performance. Director remains bounded to 4 Hz and shares the existing render tick. No new continuous loop or model inference.
+The primary performance result is the [final isolated interleaved comparison](../evidence/polish-a/performance/solo-frame-comparison.json), SHA-256 `b198e2ecd2ab7d6ac775ca0f55436223c69c5043a670b27be813db0f4cae0a1f`. MacBook Air arm64, macOS 26.7.3, Chromium 151.0.7922.34, Node 26.8.1. Baseline `295c7c3` versus frozen `20df416`; three 300-frame controlled runs and three 120-frame native runs per version. Other browser matrices had finished. All 51 baseline and 54 candidate served-file hashes match the exact Git objects.
+
+| Median measurement | Baseline | Frozen result | Change |
+| --- | ---: | ---: | ---: |
+| Controlled callback wall time, ms/frame | 0.14233 | 0.14333 | +0.00100 |
+| Native main-thread task time, ms/frame | 1.28421 | 1.48158 | +0.19737 |
+| Native script time, ms/frame | 0.35085 | 0.41906 | +0.06821 |
+| Native frame interval, ms | 16.66583 | 16.65500 | -0.01083 |
+| Native p95 frame interval, ms | 18.3 | 18.4 | +0.1 |
+
+There were zero frame intervals above 25 ms in either set of 360 native intervals. This is short pre-event idle evidence on one machine, not a hardware CPU-utilization measurement, active-event benchmark or long soak. It shows a modest absolute main-thread increase while frame cadence stays stable. The [earlier comparison](../evidence/polish-a/performance/frame-comparison.json) is retained separately and is not pooled with the solo run; its variation does not establish a speedup. Director admission remains bounded to 4 Hz and shares the existing render tick. No new continuous loop or model inference.
 
 Remaining limitations: fixed-view layered 2D art, natural grip occlusion, authored fixture rather than actual ETHOS source, muted headless audio (scheduling/graph evidence only; human listening and visual acceptance outstanding), limited native-time recordings, and representative rather than exhaustive room/material combinations. Earlier naming/IP, sandbox, replay and C21 boundaries remain unresolved. The native workflow board was not edited. The two props (top and duck) and wrist/finger routine are the chosen minimal scope; no optic wipe or additional accessories were added.
 
@@ -59,3 +69,13 @@ Remaining limitations: fixed-view layered 2D art, natural grip occlusion, author
 ## Publication readback
 
 The qualified evidence commit `db0fc70def6f1d1a5b9a10570a6b17d61871d085` was pushed without force and the exact remote ref read back successfully. This follow-up reconciles a late reviewer record and additional receipts only; no runtime changes. The earlier unrelated untracked script remains untouched.
+
+
+### Final reproducibility supplement
+
+Observed branch publication `8dfd2785229444be2e355b664512d55e2bf42ba2` contains the qualified evidence and late receipts. The final supplement makes the isolated performance run primary and preserves `qa/polish-a-review-audio.mjs`. That portable script retains the exact two native-clock audio sequences and assertions used for the 7/7 receipt; post-run changes only replace temporary import/output paths with the committed helper and an output-directory argument. Its syntax is verified. No production file changed and no completed runtime matrix was repeated. The qualified source remains `20df416e619ea2af52b154a5d484f70e668c67f5`.
+
+
+## Local review
+
+A dedicated MacBook Air loopback preview is served at `http://127.0.0.1:56128/prototype/` (started with native Python PID 44470), and an open request was sent to Microsoft Edge. The page and all three new/changed choreography entry modules returned HTTP 200; served application and gesture/prop bytes match frozen `20df416`. The observer remains disabled by default. In Animation lab → Decorative previews, choose Hidden spinning top, Rubber duck keepsake or Wrist maintenance. These manual previews do not unlock discoveries; natural desk moments use the Director. The original sample work controls exercise paper inspection in the existing work cycle.
