@@ -100,6 +100,8 @@ Root and non-author reviewers inspected actual rendered captures. Sonny's finger
 
 ## Delivery boundary and next stage
 
-C19-C integrates this verified candidate through the sole Git owner, with a fresh remote-main check and a normal fast-forward/push. The owned main and C19 worktrees are left clean after delivery, while unrelated historical and Builder checkouts remain untouched. The visible loopback preview serves the C19 worktree and stays available on Splatter.
+C19-C publishes the verified C19 branch directly to GitHub main through the sole C19 Git owner, using a normal fast-forward push from the freshly checked remote C18 ref. The supplied local main checkout is clean at aa9a1d44764879978a4659b014f3df188baee357 and contains seven additional ETHOS Operator commits across nineteen non-visualizer paths that are not on the checked GitHub main. That concurrent local history is preserved unchanged; it is neither reset nor included in C19 publication. See the [publication boundary receipt](../evidence/c19/integration/publication-boundary.json).
+
+Both supplied main and isolated C19 worktrees are clean after delivery, but their branch tips intentionally differ. For C20, use the delivered GitHub revision or the isolated C19 branch; do not assume the supplied local main is the C19 tree. Other historical and Builder checkouts remain untouched. The visible loopback preview serves the C19 worktree and stays available on Splatter.
 
 **Next stage: C20 frozen-source comprehensive qualification on the delivered candidate. Stop after C19 delivery.** Do not infer authorization here to begin C20, C21 filing, live ETHOS integration or unrelated development. The engineering candidate is ready to enter C20; final contest/owner acceptance is still open.

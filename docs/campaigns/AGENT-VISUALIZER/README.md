@@ -193,3 +193,5 @@ The complete relevant suite passes 131/131. Targeted verification includes two r
 The functioning visible Splatter preview is http://127.0.0.1:55919/prototype/. The source reader remains disabled. Fixed-camera anatomy/paper limits, brief Sonny forearm occlusion, Pixel's handheld hat fallback, owner visual/music/listening acceptance and C-3PO/Sonny rights questions remain explicit. This is readiness to enter C20, not completion of qualification or contest clearance.
 
 **Next stage: C20 frozen-source comprehensive qualification on the delivered candidate.** C19 stops here. No C20 matrix, C21 native filing, live ETHOS connection or unrelated development was started. Submission deadline: November 30, 2026, noon CST.
+
+C20 pickup must use the delivered GitHub C19 revision or the isolated C19 branch. The supplied local main checkout retains seven separate ETHOS Operator commits and is intentionally preserved unchanged; C19 is published directly from its verified branch. [Publication boundary](../../../visualizer/prototype/evidence/c19/integration/publication-boundary.json).
