@@ -62,3 +62,7 @@ Backlog recorded; implementation and acceptance tracked separately. Do not infer
 ### Mechanical polish continuation (2026-11-28)
 
 Owner authorized P02, P05, P06 and P08 after the Small pass. Implemented together on the isolated polish branch; [closeout and qualification](prototype/work-notes/polish-mechanical-closeout.md). Remaining Medium/Large proposals are not authorized by this change. P35 remains an unconnected sandbox-control boundary.
+
+### Atmospheric polish continuation (2026-11-28)
+
+Owner authorized P17, P18 and P19, especially moving sunset light through windows and dust illuminated within its shafts. Implemented and qualified on the isolated polish branch; [closeout](prototype/work-notes/polish-atmosphere-closeout.md). Default accelerated 18-minute day, optional browser local clock, simulated weather, and eight room-exclusive events. Sandbox Start/Stop remains separately blocked.

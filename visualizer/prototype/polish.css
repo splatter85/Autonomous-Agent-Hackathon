@@ -15,3 +15,5 @@ main.workshop-cinema{max-width:none;min-height:100dvh;padding:8px;background:#1c
 .workshop-cinema .sandbox-control{color:#d6ded7}
 @media (pointer:coarse){.workshop-cinema .page-actions{opacity:1}}
 @media(prefers-reduced-motion:reduce){.workshop-cinema .page-actions{transition:none}}
+
+.atmosphere-controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.atmosphere-controls label{font-size:12px}.atmosphere-controls select,.atmosphere-controls button{font:inherit;font-size:12px;max-width:100%}#atmosphere-status{font-size:12px;color:var(--muted);margin:8px 0}

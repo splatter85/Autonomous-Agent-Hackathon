@@ -1,3 +1,4 @@
+import {synthesizeWeatherBed} from './atmosphere.mjs';
 import {travelTime} from './mechanical-polish.mjs';
 import {takeVariation,fatiguePolicy,synthesizeAmbience} from './polish.mjs';
 // Original Workshop Foley. Every sample is computed locally from these score recipes.
@@ -6,6 +7,7 @@ export const SOUND_GAINS = Object.freeze({master:.72, machinery:.82, foley:.8, r
 const definitions = {
   intake: ['machinery', 1.63, .50], outlet: ['machinery', 1.80, .48], impact: ['machinery', .19, .46],
   'counter-click':['machinery',.075,.25],
+  'weather-thunder':['machinery',1.8,.43], 'weather-birds':['foley',1.1,.29],
   'valve-hiss':['machinery',.53,.33], 'latch-click':['machinery',.13,.36], 'stamp-thunk':['foley',.23,.58],
   scanner: ['machinery', .19, .29], printer: ['machinery', .63, .50],
   paper: ['foley', .17, .48], roll: ['foley', .80, .50], nib: ['foley', .095, .39], pen: ['foley', .09, .38],
@@ -21,6 +23,7 @@ export const SOUND_CUES = Object.freeze(Object.keys(definitions));
 // Minimum real-time spacing within each family. Essential desk and role
 // cues bypass this decorative budget, including the independently gated nib.
 const quietFamily = {
+  'weather-thunder':['weather',8000], 'weather-birds':['weather',8000],
   thought:['thought',6000], hum:['thought',6000], 'pen-tap':['tap',260],
   'wake-soft':['wake',3500], 'wake-alarm':['wake',3500], 'wake-bird':['wake',3500],
   hat:['celebration',2500], fireworks:['celebration',2500], affirmation:['celebration',2500],
@@ -130,6 +133,16 @@ export function synthesizeCue(name, {variant = 0, character = 'pixel', sampleRat
           (t>.042?.15*exp(-rebound*48)*sin(tau*280*rebound*tune):0);
         break;
       }
+      case 'weather-thunder': {
+        const swell=Math.sin(Math.PI*u)**1.65;
+        y=swell*(.48*low+.21*mid+.31*sin(tau*tune*(34*t+11*t*t))+.12*sin(tau*57*t))*(.75+.25*sin(tau*2.7*t));
+        break;
+      }
+      case 'weather-birds': {
+        const q=t%(.34/tune), chirp=q<.19?sin(Math.PI*q/.19)**1.2:0;
+        y=chirp*(.58*sin(tau*tune*(1660*q+1690*q*q))+.16*sin(tau*2*tune*(1660*q+1690*q*q)));
+        break;
+      }
       case 'counter-click':
         y=.53*exp(-t*95)*sin(tau*740*t*tune)+.42*exp(-t*110)*mid;
         break;
@@ -202,6 +215,34 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
   let ctx, master, output, epoch = 0, wanted = false, paused = false, hidden = false, revision = 0, failure = '';
   let lastStatus, stateListener,disposed=false;
   let ambientRoom=null,ambientVoice=null,optionalCount=0,audibleSince=null;
+  let weatherVoice=null;const weatherBuffers=new Map();
+  function stopWeather(){
+    const voice=weatherVoice;weatherVoice=null;
+    if(!voice)return;
+    try{voice.source.stop();}catch{}
+    try{voice.source.disconnect();voice.gain.disconnect();}catch{}
+  }
+  function setWeather(kind,strength=0){
+    if(!kind||!['rain','snow','wind'].includes(kind)||!Number.isFinite(strength)||strength<=.004||
+       !wanted||paused||hidden||ctx?.state!=='running'||disposed){stopWeather();return false;}
+    const level=clamp(strength,0,1)*(kind==='rain'?.40:kind==='snow'?.38:.34);
+    if(weatherVoice?.kind!==kind)stopWeather();
+    if(!weatherVoice){
+      let source,gain;
+      try{
+        let buffer=weatherBuffers.get(kind);
+        if(!buffer){const data=synthesizeWeatherBed(kind);buffer=ctx.createBuffer(1,data.length,12000);buffer.copyToChannel(data,0);weatherBuffers.set(kind,buffer);}
+        source=ctx.createBufferSource();source.buffer=buffer;source.loop=true;gain=ctx.createGain();gain.gain.value=0;
+        source.connect(gain);gain.connect(buses.get('machinery'));source.start(ctx.currentTime);
+        weatherVoice={kind,source,gain,level:-1};
+      }catch{try{source?.disconnect();gain?.disconnect();}catch{}return false;}
+    }
+    if(Math.abs(weatherVoice.level-level)>.008){
+      weatherVoice.level=level;const param=weatherVoice.gain.gain;
+      if(param.setTargetAtTime)param.setTargetAtTime(level,ctx.currentTime,.30);else param.value=level;
+    }
+    return true;
+  }
   function stopAmbient(){
     const voice=ambientVoice;ambientVoice=null;
     if(!voice)return;
@@ -246,7 +287,7 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
   function discardGraph() {
     const context = ctx;
     if (!context) return;
-    stopAmbient();
+    stopAmbient();stopWeather();weatherBuffers.clear();
     ctx = null;
     context.removeEventListener?.('statechange', stateListener);
     stateListener = null;
@@ -322,7 +363,7 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
       }
     }
   }
-  function cancel() { cancelVoices(false); stopAmbient(); }
+  function cancel() { cancelVoices(false); stopAmbient();stopWeather(); }
   function cancelDecorative() { cancelVoices(true); }
   async function setEnabled(value) {
     if(disposed)return false;
@@ -446,8 +487,9 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
     captures.add(capture);
     return capture;
   }
-  return {get enabled(){return wanted;}, setEnabled, setGain, cue, cancel, cancelDecorative, reset, createCaptureStream, subscribe, snapshot,setAmbientRoom,
+  return {get enabled(){return wanted;}, setEnabled, setGain, cue, cancel, cancelDecorative, reset, createCaptureStream, subscribe, snapshot,setAmbientRoom,setWeather,
     dispose(){if(disposed)return;disposed=true;++revision;wanted=false;discardGraph();notify();listeners.clear();seen.clear();last.clear();},
     setPaused(value){paused=!!value;if(paused)cancel();notify();}, setHidden(value){hidden=!!value;if(hidden)cancel();notify();},
+    weatherState:()=>weatherVoice?{kind:weatherVoice.kind,level:weatherVoice.level}:null,
     trace:()=>log.map(row=>({...row}))};
 }

@@ -114,6 +114,18 @@
               </div>
             </details>
             <details class="office-preview"><summary>Decorative previews</summary><label for="life-kind">Vignette</label><select id="life-kind"><option value="thumbs">Approval gesture</option><option value="hat">Party hat</option><option value="popper">Party popper</option><option value="blower">Paper blower</option><option value="fireworks">Fireworks</option><option value="desk-pop">Fictional desk pop</option><option value="passer">Passing colleague</option><option value="coffee">Copier coffee</option><option value="birthday">Birthday gathering</option></select><button id="preview-life">Preview decoration</button><p id="life-preview-status">These previews are office fiction and do not change work facts.</p></details>
+            <details class="office-preview" id="atmosphere-settings">
+              <summary>Window, time &amp; weather</summary>
+              <label class="check-label"><input id="atmosphere-enabled" type="checkbox" checked> Animated sunlight and weather</label>
+              <div class="atmosphere-controls">
+                <label for="atmosphere-time">Time of day</label>
+                <select id="atmosphere-time"><option value="auto">Automatic · 18-minute day</option><option value="local">Local clock</option><option value="dawn">Dawn preview</option><option value="day">Daylight preview</option><option value="dusk">Sunset preview</option><option value="night">Night preview</option></select>
+                <label for="atmosphere-weather">Weather</label><select id="atmosphere-weather"><option value="auto">Automatic</option></select>
+                <label for="atmosphere-event">Room surprise</label><select id="atmosphere-event"></select><button id="preview-atmosphere-event" type="button" disabled>Preview event</button>
+              </div>
+              <p id="atmosphere-status" aria-live="off">Decorative atmosphere. Time and weather are simulated; work facts never change.</p>
+              <p class="control-hint">Sunlight moves across the actual window, with illuminated floating dust. Local clock uses this device's clock; weather is always fictional. Office life and reduced motion controls also govern the atmosphere.</p>
+            </details>
             <div class="cycle-footer"><span id="sample-note">Completion and sending are separate steps. Review slips stay until explicitly cleared.</span><button id="clear-review" class="text-button" disabled>Resolve one review slip</button></div>
             <details class="event-details"><summary>Sample event history <span id="event-count">0 events</span></summary><ol id="event-log"><li class="empty">Run a sample to see its events.</li></ol></details>
           </div>
