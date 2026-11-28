@@ -1,0 +1,70 @@
+{
+  "url": "http://127.0.0.1:55919/prototype/",
+  "headed": true,
+  "muteAudio": true,
+  "clock": "controlled 32 ms presentation frames",
+  "sourceHashes": {
+    "app.js": "652629ba79e1bff068bfda60492ce3b70ad2a76f4559ab5c7c38b3a92566e0c0",
+    "index.html": "0239a25e5328680ec237fe83c724e310e1e85fa23dc8443f408bc8b00401a0c8",
+    "styles.css": "2ba064d973a29c59fae2abac89f5c0889c2cf0f16c481c0403770fd5cec6e430",
+    "work-list.js": "b904f44a0aaff81252890956f508525a8014a7c878723648a559f80e7c900677",
+    "observations.js": "4f0ed99dc0bfa8dc8073434e2385f0f67b3dc2017b676ba96ecac96c24cee32a",
+    "living-workshop.mjs": "b353ed52a5bc1ad49101cc500cd13dce9bfef6dda6dc592e20c4d6d072ea523e"
+  },
+  "pageErrors": [],
+  "failedResources": [],
+  "chrome": "158.0.8127.37",
+  "keyboardPicker": {
+    "selected": "atlas",
+    "focusAfterCommit": "BODY",
+    "expanded": "false"
+  },
+  "visibilityInput": "controlled document.hidden and visibilitychange",
+  "pendingAfterVisibilityReturn": {
+    "character": "pixel",
+    "pending": "nexus",
+    "status": ""
+  },
+  "ledgerPage": {
+    "scrollTopBefore": 1526.4000244140625,
+    "nextPage": {
+      "scrollTop": 1452,
+      "first": "work:item-050"
+    },
+    "expansionRetained": true
+  },
+  "stopDecoration": {
+    "before": {
+      "base": "open",
+      "rendered": "thumbs-up"
+    },
+    "after": {
+      "base": "thumbs-up",
+      "rendered": "thumbs-up",
+      "foreground": null
+    },
+    "workFactsPreserved": true
+  },
+  "directorOverlap": [
+    {
+      "ms": 5920,
+      "label": "Demonstration Director consultation began",
+      "active": true
+    },
+    {
+      "ms": 7488,
+      "label": "Director activity observed on the separate review note",
+      "active": true
+    },
+    {
+      "ms": 7776,
+      "label": "Demonstration director activity ended",
+      "active": false
+    },
+    {
+      "ms": 13536,
+      "label": "One outbound dispatch observed at the tube release",
+      "active": null
+    }
+  ]
+}

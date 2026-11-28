@@ -1,0 +1,88 @@
+{
+  "sourceHashes": {
+    "app.js": "652629ba79e1bff068bfda60492ce3b70ad2a76f4559ab5c7c38b3a92566e0c0",
+    "sound.js": "9fea805b5c3c997731c6c0a0fc84b0c382f06b529e9f6a8a2eb13313531da0b3",
+    "c18-idle.mjs": "12e64793c929e8568e5b0f7d54b81993bd3becfaaf176e944eec19ebea041bde",
+    "automatic-dj.mjs": "31ff7b4f5881f1bf1ce74dca1fd4ef8327cb31b1cc0093db1a6bc08ebf9b58c1",
+    "automatic-dj-core.mjs": "12172ef735b98cefc98016d8aa4cae0e7d8d2a3c8905f7b3f450c09772b7dc89"
+  },
+  "harnessSha256": "44cd8508c820e2f4f211588d325b5a059fb6599cb4ce03e197f246dc29cbed0f",
+  "outputMuted": true,
+  "headed": true,
+  "errors": [],
+  "browser": "158.0.8127.37",
+  "maintainedIdleExit": {
+    "before": {
+      "cue": {
+        "epoch": 1,
+        "id": "idle-1-0-recline",
+        "name": "hum",
+        "category": "robot",
+        "visualMs": 2126.699999988079,
+        "variant": 0,
+        "decorative": true,
+        "intensity": 0.38,
+        "robotId": "pixel",
+        "sourceAt": 22016,
+        "pan": 0.003382575932990258,
+        "endPan": 0.003382575932990258,
+        "scheduledMs": 2130.5999999940395,
+        "audioTime": 1.6906666666666668,
+        "disposition": "played"
+      },
+      "audio": {
+        "epoch": 1,
+        "enabled": true,
+        "paused": false,
+        "hidden": false,
+        "context": "running",
+        "failure": "",
+        "gains": {
+          "master": 0.72,
+          "machinery": 0.82,
+          "foley": 0.8,
+          "robot": 0.58,
+          "roles": 0.85
+        },
+        "active": 1,
+        "cached": 1
+      },
+      "now": 2131.0999999940395
+    },
+    "after": {
+      "active": 1,
+      "now": 2135.5999999940395,
+      "afterFrame": 1,
+      "eligible": false,
+      "phase": "working"
+    },
+    "cueToAcceptedCutMs": 5.0,
+    "decorativeVoiceCancelled": false
+  },
+  "lateTrimHandoff": {
+    "control": {
+      "plan": {
+        "technique": "fade",
+        "at": 4.055,
+        "duration": 0.04,
+        "offset": 0,
+        "rate": 1
+      },
+      "trimmedOut": 4,
+      "postTrimPeak": 0
+    },
+    "planned": {
+      "plan": {
+        "technique": "fade",
+        "at": 4.055,
+        "duration": 0.04,
+        "offset": 0,
+        "rate": 1
+      },
+      "trimmedOut": 4,
+      "postTrimPeak": 0.23625697195529938
+    },
+    "trimmedAudioRemainedSilent": false
+  },
+  "stableSources": true
+}
