@@ -1,0 +1,734 @@
+import { createWorkloadEnergy, validateDjConfig, chooseTrack, planHandoff, DJ_AUDIO } from './automatic-dj-core.mjs';
+
+const configUrl = new URL('./automatic-dj.config.json', import.meta.url);
+const volumeKey = 'operator-workshop.music-volume.v1';
+const lockName = 'operator-workshop.automatic-dj.v1';
+const silenceRamp = .035;
+const mediaTypes = {
+  wav: 'audio/wav', mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac',
+  ogg: 'audio/ogg', opus: 'audio/ogg', flac: 'audio/flac'
+};
+const decodeAhead = 22;
+const naturalPlanAhead = 9;
+const retryDelay = 45000;
+const interruptedLease = 12000;
+const messages = {
+  loading: 'Checking music setup.',
+  unavailable: 'Music is unavailable until tracks are configured.',
+  invalid: 'Music setup could not be read.',
+  unsupported: 'Music playback ownership is unavailable in this browser.',
+  muted: '',
+  permission: 'Music is waiting for browser permission. Adjust volume to start.',
+  other: 'Music is active in another Workshop tab.',
+  preparing: 'Preparing music.',
+  interrupted: 'Music playback is interrupted.',
+  degraded: 'The current energy group is unavailable.',
+  missing: 'Selected music is unavailable.',
+  playing: ''
+};
+
+async function readResponse(fetchFile, url, maxBytes, signal) {
+  const response = await fetchFile(url, { signal, mode: 'same-origin', redirect: 'error', cache: 'no-store' });
+  if (!response.ok || Number(response.headers.get('Content-Length')) > maxBytes || !response.body) {
+    throw new Error('Music asset is unavailable or too large');
+  }
+  const reader = response.body.getReader();
+  const chunks = [];
+  let size = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > maxBytes) {
+        await reader.cancel();
+        throw new Error('Music asset is too large');
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const bytes = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.length;
+  }
+  return bytes;
+}
+
+function withDeadline(signal, ms) {
+  const controller = new AbortController();
+  const abort = () => controller.abort();
+  if (signal.aborted) abort();
+  signal.addEventListener('abort', abort, { once: true });
+  const timer = setTimeout(abort, ms);
+  return { signal: controller.signal, clear() {
+    clearTimeout(timer);
+    signal.removeEventListener('abort', abort);
+  } };
+}
+
+function inspectBrowserDuration(bytes, track, signal) {
+  return new Promise((resolve, reject) => {
+    if (signal.aborted) {
+      reject(new Error('Track inspection canceled'));
+      return;
+    }
+    const media = new Audio();
+    const type = mediaTypes[track.src.split('.').at(-1).toLowerCase()];
+    const url = URL.createObjectURL(new Blob([bytes], { type }));
+    function close() {
+      signal.removeEventListener('abort', fail);
+      media.onloadedmetadata = null;
+      media.onerror = null;
+      media.removeAttribute('src');
+      media.load();
+      URL.revokeObjectURL(url);
+    }
+    function fail() {
+      close();
+      reject(new Error('Track metadata is unavailable'));
+    }
+    signal.addEventListener('abort', fail, { once: true });
+    media.preload = 'metadata';
+    media.onloadedmetadata = () => {
+      const duration = media.duration;
+      close();
+      resolve(duration);
+    };
+    media.onerror = fail;
+    media.src = url;
+  });
+}
+
+function readVolume(storage) {
+  try {
+    const value = Number(storage?.getItem(volumeKey));
+    return Number.isFinite(value) && value >= 0 && value <= 1 ? value : 0;
+  } catch {
+    return 0;
+  }
+}
+
+function defaultContext() {
+  const Context = globalThis.AudioContext || globalThis.webkitAudioContext;
+  return new Context({ sampleRate: DJ_AUDIO.sampleRate });
+}
+
+function makeMusicBus(context) {
+  const headroom = context.createGain();
+  const guard = context.createDynamicsCompressor();
+  const master = context.createGain();
+  headroom.gain.value = DJ_AUDIO.headroom;
+  guard.threshold.value = -5;
+  guard.knee.value = 3;
+  guard.ratio.value = 12;
+  guard.attack.value = .003;
+  guard.release.value = .14;
+  master.gain.value = 0;
+  headroom.connect(guard).connect(master).connect(context.destination);
+  return { input: headroom, master: master.gain, disconnect() {
+    headroom.disconnect();
+    guard.disconnect();
+    master.disconnect();
+  } };
+}
+
+function makeDeck(context, bus, incoming, { at, offset, rate, initialGain, rateReturnAt = at, rateReturnSpan = 0 }) {
+  const source = context.createBufferSource();
+  const bass = context.createBiquadFilter();
+  const filter = context.createBiquadFilter();
+  const gain = context.createGain();
+  const nodes = [source, bass, filter, gain];
+  const { buffer, out, track, group } = incoming;
+  source.buffer = buffer;
+  source.playbackRate.value = rate;
+  bass.type = 'lowshelf';
+  bass.frequency.value = 175;
+  filter.type = 'lowpass';
+  filter.frequency.value = Math.min(20000, context.sampleRate * .47);
+  filter.Q.value = .1;
+  gain.gain.value = initialGain;
+  source.connect(bass).connect(filter).connect(gain).connect(bus.input);
+  const rateSettledAt = rateReturnAt + rateReturnSpan;
+
+  function positionAt(time) {
+    const held = Math.max(0, Math.min(time, rateReturnAt) - at);
+    const rampElapsed = Math.max(0, Math.min(time - rateReturnAt, rateReturnSpan));
+    const rampProgress = rateReturnSpan ? rampElapsed / rateReturnSpan : 0;
+    const tail = Math.max(0, time - rateSettledAt);
+    return offset + held * rate + rampElapsed * (rate + (1 - rate) * rampProgress / 2) + tail;
+  }
+
+  const remaining = out - positionAt(rateSettledAt);
+  const endAt = rateSettledAt + Math.max(0, remaining);
+  let disposed = false;
+  const deck = { source, bass: bass.gain, filter: filter.frequency, gain: gain.gain, nodes, buffer,
+    track, group, startAt: at, endAt, positionAt, rateSettledAt, ended: false,
+    close() {
+      if (disposed) return;
+      disposed = true;
+      source.onended = null;
+      try { source.stop(); } catch {}
+      for (const node of nodes) node.disconnect();
+      try { source.buffer = null; } catch {}
+    }
+  };
+  try {
+    if (rateReturnSpan) {
+      source.playbackRate.setValueAtTime(rate, rateReturnAt);
+      source.playbackRate.linearRampToValueAtTime(1, rateSettledAt);
+    }
+    source.start(at, offset);
+    source.stop(endAt);
+    return deck;
+  } catch (error) {
+    deck.close();
+    throw error;
+  }
+}
+
+function fadeEnd(deck, duration = .22) {
+  deck.gain.setValueAtTime(1, deck.endAt - duration);
+  deck.gain.linearRampToValueAtTime(0, deck.endAt);
+}
+
+function addEcho(context, bus, deck, plan) {
+  const delay = context.createDelay(1);
+  const wet = context.createGain();
+  const feedback = context.createGain();
+  deck.nodes.push(delay, wet, feedback);
+  delay.delayTime.value = plan.beatSeconds * .75;
+  feedback.gain.value = .16;
+  const end = plan.at + plan.duration;
+  wet.gain.value = 0;
+  wet.gain.setValueAtTime(0, end - plan.beatSeconds);
+  wet.gain.linearRampToValueAtTime(.14, end - plan.beatSeconds * .4);
+  wet.gain.linearRampToValueAtTime(0, end + plan.beatSeconds * 2);
+  deck.source.connect(delay);
+  delay.connect(wet).connect(bus.input);
+  delay.connect(feedback).connect(delay);
+  return end + plan.beatSeconds * 2;
+}
+
+export function scheduleHandoff(context, bus, from, incoming, plan) {
+  const { at, duration, offset, rate, technique } = plan;
+  const beatmix = technique !== 'fade';
+  const end = at + duration;
+  const to = makeDeck(context, bus, incoming, { at, offset, rate, initialGain: 0,
+    rateReturnAt: end, rateReturnSpan: rate === 1 ? 0 : plan.beatSeconds * 4 });
+  let tail = end;
+  const retainedNodes = from.nodes.length;
+  try {
+    if (technique === 'beat-eq-echo') tail = addEcho(context, bus, from, plan);
+    if (beatmix) {
+      const middle = at + duration * .5;
+      to.bass.value = -15;
+      to.bass.setValueAtTime(-15, at);
+      to.bass.linearRampToValueAtTime(0, at + duration * .73);
+      from.bass.setValueAtTime(0, at + duration * .15);
+      from.bass.linearRampToValueAtTime(-15, middle);
+      from.filter.setValueAtTime(from.filter.value, middle);
+      from.filter.exponentialRampToValueAtTime(1150, end);
+    }
+    // Complementary linear envelopes bound a fully correlated pair before EQ/echo.
+    from.gain.cancelScheduledValues(at);
+    from.gain.setValueAtTime(1, at);
+    from.gain.linearRampToValueAtTime(0, end);
+    to.gain.setValueAtTime(0, at);
+    to.gain.linearRampToValueAtTime(1, end);
+    fadeEnd(to);
+    from.source.stop(end);
+    return { to, at, end, tail, technique, offset, rate };
+  } catch (error) {
+    to.close();
+    for (const parameter of [from.gain, from.bass, from.filter]) {
+      try { parameter.cancelScheduledValues(at); } catch {}
+    }
+    if (from.endAt > at + .22) {
+      try { fadeEnd(from); } catch {}
+    }
+    const extras = from.nodes.splice(retainedNodes);
+    if (extras.length) {
+      try { from.source.disconnect(extras[0]); } catch {}
+      for (const node of extras) node.disconnect();
+    }
+    throw error;
+  }
+}
+
+function scheduleRepeat(context, bus, deck, incoming) {
+  const at = deck.endAt;
+  const to = makeDeck(context, bus, incoming, { at, offset: incoming.in, rate: 1, initialGain: 0 });
+  try {
+    to.gain.setValueAtTime(0, at);
+    to.gain.linearRampToValueAtTime(1, at + .8);
+    fadeEnd(to);
+    return { to, at, end: at, tail: at, technique: 'sequential-repeat', rate: 1 };
+  } catch (error) {
+    to.close();
+    throw error;
+  }
+}
+
+export function createAutomaticDj({
+  onStatus = () => {}, contextFactory = defaultContext, fetchFile = globalThis.fetch?.bind(globalThis),
+  locks = globalThis.navigator?.locks, browserDocument = globalThis.document, now = () => performance.now(),
+  random = Math.random, storage, tickInterval = 250, inspectDuration = inspectBrowserDuration
+} = {}) {
+  if (storage === undefined) {
+    try { storage = globalThis.localStorage; } catch {}
+  }
+  const lifetime = new AbortController();
+  const energy = createWorkloadEnergy();
+  const failed = new Map();
+  const recent = [];
+  let volume = readVolume(storage);
+  let pressure = energy.update(now());
+  let config;
+  let configError = false;
+  let configRequest;
+  let context;
+  let bus;
+  let lockRequest;
+  let releaseLock;
+  let lockError = false;
+  let resumeAttempt = -Infinity;
+  let gestureAttempt = -Infinity;
+  let cachedGroup;
+  let pageCached = false;
+  let graphError = false;
+  let blocked = false;
+  let everRunning = false;
+  let disposed = false;
+  let startRequested = false;
+  let loading;
+  let decoding = false;
+  let interruptedAt = null;
+  let standby;
+  let current;
+  let handoff;
+  let masterFadeEnd = 0;
+  let lastReport = '';
+
+  function status() {
+    if (disposed) return 'muted';
+    if (!config) return configError ? 'invalid' : 'loading';
+    if (!config.selected) return 'unavailable';
+    if (!volume) return 'muted';
+    if (lockError || !locks || graphError) return 'unsupported';
+    if (lockRequest && !releaseLock) return 'other';
+    if (context?.state !== 'running') return everRunning ? 'interrupted' : blocked ? 'permission' : 'preparing';
+    if (!current) return loading || standby ? 'preparing' : 'missing';
+    const at = context.currentTime;
+    const active = handoff?.at <= at ? handoff.to : current;
+    if (at < active.startAt || active.ended || at >= active.endAt) return 'preparing';
+    const requestedAvailable = config.groups[pressure.target].some(track => !failed.has(track.id));
+    return active.group === pressure.target || requestedAvailable ? 'playing' : 'degraded';
+  }
+
+  function getState() {
+    const code = status();
+    const presented = handoff?.at <= (context?.currentTime ?? -1) ? handoff.to : current;
+    return { status: code, message: messages[code], volume: config?.selected === false ? 0 : volume,
+      target: pressure.target, pressureReason: pressure.reason, mode: pressure.mode,
+      context: context?.state ?? 'none', ownsPlayback: Boolean(releaseLock), trackId: presented?.track.id ?? null,
+      planned: handoff ? { technique: handoff.technique, successorId: handoff.to.track.id,
+        startsAt: handoff.at, endsAt: handoff.end, rate: handoff.rate } : null };
+  }
+
+  function publish() {
+    const state = getState();
+    const report = JSON.stringify(state);
+    if (report === lastReport) return;
+    lastReport = report;
+    onStatus(state);
+  }
+
+  function setMaster() {
+    if (!bus || !context) return;
+    const at = context.currentTime;
+    const parameter = bus.master;
+    if (typeof parameter.cancelAndHoldAtTime === 'function') parameter.cancelAndHoldAtTime(at);
+    else {
+      const fraction = masterFadeEnd > at ? 1 - (masterFadeEnd - at) / silenceRamp : 1;
+      parameter.cancelScheduledValues(at);
+      parameter.setValueAtTime(masterFrom + (masterTo - masterFrom) * Math.max(0, fraction), at);
+    }
+    masterFrom += (masterTo - masterFrom) * Math.min(1, Math.max(0, 1 - (masterFadeEnd - at) / silenceRamp));
+    masterTo = volume;
+    parameter.linearRampToValueAtTime(volume, at + silenceRamp);
+    masterFadeEnd = at + silenceRamp;
+  }
+  let masterFrom = 0;
+  let masterTo = 0;
+
+  function onContextState() {
+    if (disposed) return;
+    if (context?.state === 'closed') {
+      discardDecks();
+      releaseOwnership();
+      context = null;
+      bus?.disconnect();
+      bus = null;
+      graphError = false;
+      blocked = true;
+    } else if (context?.state === 'running') {
+      everRunning = true;
+      blocked = false;
+      interruptedAt = null;
+      acquireOwnership();
+    } else if (everRunning && interruptedAt === null) {
+      interruptedAt = now();
+    }
+    tick();
+  }
+
+  function attemptResume(gesture) {
+    if (disposed || !volume || !locks || configError || config?.selected === false) return;
+    if (context?.state === 'running' || (gesture && now() - gestureAttempt < 120)) return;
+    if (!gesture && resumeAttempt !== -Infinity) return;
+    if (!context) {
+      let candidate;
+      try {
+        candidate = contextFactory();
+        const candidateBus = makeMusicBus(candidate);
+        context = candidate;
+        bus = candidateBus;
+        context.addEventListener('statechange', onContextState);
+        setMaster();
+      } catch {
+        void candidate?.close().catch(() => {});
+        graphError = true;
+        publish();
+        return;
+      }
+    }
+    graphError = false;
+    resumeAttempt = now();
+    if (gesture) gestureAttempt = resumeAttempt;
+    // Call resume within the original slider event. Some browsers keep the promise
+    // pending until allowed, so statechange also drives recovery.
+    blocked = context.state !== 'running';
+    try {
+      void Promise.resolve(context.resume()).then(onContextState, onContextState);
+    } catch {
+      publish();
+    }
+  }
+
+  function prepareConfig() {
+    if (configRequest || disposed) return;
+    const deadline = withDeadline(lifetime.signal, 8000);
+    configRequest = readResponse(fetchFile, configUrl, 48 * 1024, deadline.signal)
+      .then(bytes => validateDjConfig(JSON.parse(new TextDecoder().decode(bytes))))
+      .then(parsed => {
+        if (disposed) return;
+        config = parsed;
+        if (config.selected && startRequested && volume) {
+          acquireOwnership();
+          attemptResume(false);
+        } else if (!config.selected) {
+          context?.removeEventListener('statechange', onContextState);
+          void context?.close().catch(() => {});
+          bus?.disconnect();
+          context = null;
+          bus = null;
+        }
+        tick();
+      }).catch(() => {
+        if (!disposed) {
+          configError = true;
+          context?.removeEventListener('statechange', onContextState);
+          void context?.close().catch(() => {});
+          bus?.disconnect();
+          context = null;
+          bus = null;
+          publish();
+        }
+      }).finally(deadline.clear);
+  }
+
+  function discardDecks() {
+    loading?.controller.abort();
+    loading = null;
+    standby = null;
+    handoff?.to.close();
+    handoff = null;
+    current?.close();
+    current = null;
+  }
+
+  function releaseOwnership() {
+    lockRequest?.abort();
+    lockRequest = null;
+    releaseLock?.();
+    releaseLock = null;
+  }
+
+  function acquireOwnership() {
+    if (releaseLock || lockRequest || disposed || pageCached || !volume || !config?.selected || !locks ||
+        lockError || context?.state !== 'running') return;
+    const controller = new AbortController();
+    lockRequest = controller;
+    let request;
+    try {
+      request = locks.request(lockName, { signal: controller.signal }, async lock => {
+        if (!lock || controller.signal.aborted || disposed || !volume) return;
+        await new Promise(resolve => {
+          releaseLock = resolve;
+          tick();
+        });
+      });
+    } catch {
+      lockRequest = null;
+      lockError = true;
+      return;
+    }
+    void Promise.resolve(request).catch(() => {
+      if (!controller.signal.aborted) lockError = true;
+    }).finally(() => {
+      if (lockRequest === controller) lockRequest = null;
+      if (!disposed) publish();
+    });
+  }
+
+  function select() {
+    let retainedGroup = current?.group ?? cachedGroup;
+    if (retainedGroup && config.fallback[pressure.target].includes(retainedGroup)) retainedGroup = null;
+    const groups = new Set([pressure.target, ...config.fallback[pressure.target]]);
+    if (retainedGroup) groups.add(retainedGroup);
+    for (const group of groups) {
+      const track = chooseTrack(config.groups[group], { current: current?.track, recent, failed, random });
+      if (track) return { track, group };
+    }
+    return null;
+  }
+
+  async function load(selection, controller) {
+    const deadline = withDeadline(controller.signal, 10000);
+    const owner = context;
+    try {
+      const bytes = await readResponse(fetchFile, new URL(selection.track.src, configUrl), DJ_AUDIO.maxBytes, deadline.signal);
+      if (controller.signal.aborted || owner !== context || !releaseLock) return;
+      const duration = await inspectDuration(bytes, selection.track, deadline.signal);
+      if (controller.signal.aborted || owner !== context || !releaseLock) return;
+      if (!Number.isFinite(duration) || duration < 4 || duration > DJ_AUDIO.maxSeconds) {
+        throw new Error('Unsupported track duration');
+      }
+      decoding = true;
+      const buffer = await owner.decodeAudioData(bytes.buffer);
+      if (controller.signal.aborted || owner !== context || !releaseLock) return;
+      if (deadline.signal.aborted) throw new Error('Track preparation exceeded its time limit');
+      const out = selection.track.out ?? buffer.duration;
+      if (buffer.duration > DJ_AUDIO.maxSeconds || buffer.numberOfChannels > DJ_AUDIO.maxChannels ||
+          Math.abs(buffer.duration - duration) > 1 || out > buffer.duration + .005 || out - selection.track.in < 4) throw new Error('Unsupported decoded track bounds');
+      standby = { ...selection, ...{ in: selection.track.in, out: Math.min(out, buffer.duration), buffer } };
+    } catch {
+      if (!controller.signal.aborted) failed.set(selection.track.id, now() + retryDelay);
+    } finally {
+      deadline.clear();
+      decoding = false;
+      if (loading?.controller === controller) loading = null;
+      if (!disposed) tick();
+    }
+  }
+
+  function remember(deck) {
+    cachedGroup = deck.group;
+    const id = deck.track.id;
+    const previous = recent.indexOf(id);
+    if (previous >= 0) recent.splice(previous, 1);
+    recent.unshift(id);
+    recent.splice(5);
+  }
+
+  function startDeck(incoming, at) {
+    const deck = makeDeck(context, bus, incoming, { at, offset: incoming.in, rate: 1, initialGain: 0 });
+    try {
+      deck.gain.setValueAtTime(0, at);
+      deck.gain.linearRampToValueAtTime(1, at + Math.min(1.25, (deck.endAt - at) / 3));
+      fadeEnd(deck);
+    } catch (error) {
+      deck.close();
+      throw error;
+    }
+    current = deck;
+    remember(deck);
+    attachEnded(deck);
+  }
+
+  function attachEnded(deck) {
+    deck.source.onended = () => {
+      deck.ended = true;
+      tick();
+    };
+  }
+
+  function tickAudio() {
+    if (!releaseLock || !volume || context?.state !== 'running') return;
+    const at = context.currentTime;
+    if (handoff) {
+      if (at < handoff.tail) return;
+      current.close();
+      current = handoff.to;
+      handoff = null;
+      remember(current);
+    }
+    if (current && (current.ended || at >= current.endAt)) {
+      current.close();
+      current = null;
+    }
+    for (const [id, expires] of failed) {
+      if (now() >= expires) failed.delete(id);
+    }
+    const selection = select();
+    if (standby && standby.target !== pressure.target) {
+      if (!selection || standby.track.id !== selection.track.id) standby = null;
+      else standby = { ...standby, group: selection.group, target: pressure.target };
+    }
+
+    if (standby && !current) {
+      const incoming = standby;
+      standby = null;
+      try { startDeck(incoming, at + DJ_AUDIO.lead); }
+      catch { failed.set(incoming.track.id, now() + retryDelay); }
+      return;
+    }
+    const changing = selection && selection.group !== current?.group;
+    if (standby && current && standby.track.id === current.track.id) {
+      const remaining = current.endAt - at;
+      if (remaining <= naturalPlanAhead && remaining >= DJ_AUDIO.lead) {
+        const incoming = standby;
+        standby = null;
+        try {
+          handoff = scheduleRepeat(context, bus, current, incoming);
+          attachEnded(handoff.to);
+        } catch {
+          failed.set(incoming.track.id, now() + retryDelay);
+        }
+      }
+      return;
+    }
+    if (standby && current && (changing || current.endAt - at <= naturalPlanAhead)) {
+      const plan = planHandoff(current, standby, at, changing);
+      if (plan.at - at <= DJ_AUDIO.maxBoundaryWait) {
+        const incoming = standby;
+        standby = null;
+        try {
+          handoff = scheduleHandoff(context, bus, current, incoming, plan);
+          attachEnded(handoff.to);
+        } catch {
+          failed.set(incoming.track.id, now() + retryDelay);
+        }
+      }
+      return;
+    }
+    if (loading || decoding || standby || !selection) return;
+    if (!current || changing || current.endAt - at <= decodeAhead) {
+      if (current?.track.id === selection.track.id) {
+        standby = { ...selection, in: selection.track.in, out: selection.track.out ?? current.buffer.duration,
+          buffer: current.buffer, target: pressure.target };
+      } else {
+        const controller = new AbortController();
+        loading = { controller };
+        void load({ ...selection, target: pressure.target }, controller);
+      }
+    }
+  }
+
+  function tick() {
+    if (disposed) return;
+    pressure = energy.update(now());
+    acquireOwnership();
+    const interruptedTooLong = interruptedAt !== null && now() - interruptedAt >= interruptedLease;
+    if (releaseLock && (interruptedTooLong ||
+        (volume === 0 && (context?.state !== 'running' || context.currentTime >= masterFadeEnd)))) {
+      discardDecks();
+      releaseOwnership();
+    }
+    tickAudio();
+    publish();
+  }
+
+  function setVolume(value) {
+    if (!Number.isFinite(value) || disposed || config?.selected === false) return getState().volume;
+    const next = Math.min(1, Math.max(0, value));
+    if (next !== volume) {
+      volume = next;
+      try { storage?.setItem(volumeKey, String(volume)); } catch {}
+      setMaster();
+    }
+    if (volume) {
+      prepareConfig();
+      acquireOwnership();
+    } else if (!releaseLock) releaseOwnership();
+    tick();
+    return volume;
+  }
+
+  function unlock() {
+    if (disposed || !volume) return;
+    startRequested = true;
+    prepareConfig();
+    acquireOwnership();
+    attemptResume(true);
+    publish();
+  }
+
+  function start() {
+    if (disposed) return;
+    startRequested = true;
+    prepareConfig();
+    if (config) {
+      acquireOwnership();
+      attemptResume(false);
+    }
+    tick();
+  }
+
+  function pageHide(event) {
+    if (!event.persisted) return;
+    pageCached = true;
+    discardDecks();
+    releaseOwnership();
+  }
+  function pageShow() {
+    if (!pageCached) return;
+    pageCached = false;
+    tick();
+  }
+
+  const heartbeat = setInterval(tick, tickInterval);
+  heartbeat.unref?.();
+  browserDocument?.addEventListener('visibilitychange', tick);
+  browserDocument?.defaultView?.addEventListener('pagehide', pageHide);
+  browserDocument?.defaultView?.addEventListener('pageshow', pageShow);
+  return {
+    start, observe(value, options) {
+      if (disposed) return false;
+      const accepted = energy.observe(value, now(), options);
+      if (accepted) tick();
+      return accepted;
+    },
+    unlock, setVolume, getState, getVolume: () => getState().volume,
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      clearInterval(heartbeat);
+      browserDocument?.removeEventListener('visibilitychange', tick);
+      browserDocument?.defaultView?.removeEventListener('pagehide', pageHide);
+      browserDocument?.defaultView?.removeEventListener('pageshow', pageShow);
+      lifetime.abort();
+      discardDecks();
+      context?.removeEventListener('statechange', onContextState);
+      bus?.disconnect();
+      void context?.close().catch(() => {});
+      releaseOwnership();
+      context = null;
+      bus = null;
+    }
+  };
+}

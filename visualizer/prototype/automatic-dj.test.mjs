@@ -1,0 +1,372 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { setTimeout as wait } from 'node:timers/promises';
+import { createAutomaticDj } from './automatic-dj.mjs';
+import { createWorkloadEnergy, validateDjConfig, chooseTrack, planHandoff } from './automatic-dj-core.mjs';
+
+const scope = 'source/run/worker/queue';
+const observation = (sequence, pending, state = 'active', overrides = {}) => ({
+  version: 1, scope, sequence, pending, state, mode: 'demo', ttlMs: 60000, ...overrides
+});
+const timing = (bpm, overrides = {}) => ({
+  analysis: 'measured-constant-grid-v1', confidence: .96, bpm, downbeat: 0, phraseBeats: 8, ...overrides
+});
+const item = (id, bpm) => ({ id, src: 'music/' + id + '.wav', label: id, timing: timing(bpm) });
+const configured = () => ({
+  version: 1, tracks: [item('calm-a', 120), item('ramp-a', 123), item('high-a', 124)],
+  groups: { calm: ['calm-a'], ramp: ['ramp-a'], high: ['high-a'] }
+});
+const fixture = (bpm, periodic = true, duration = 40) => {
+  const sampleRate = 6000;
+  const samples = Float32Array.from({ length: sampleRate * duration }, (_, i) => {
+    const time = i / sampleRate;
+    const beatPhase = time % (60 / bpm);
+    const pulse = periodic && beatPhase < .07 ? .35 * Math.exp(-beatPhase * 40) : .006;
+    return pulse * Math.sin(2 * Math.PI * 94 * time);
+  });
+  return { sampleRate, duration, numberOfChannels: 1, getChannelData: () => samples };
+};
+
+test('pressure requires persistence, freshness and bounded dwell', () => {
+  const energy = createWorkloadEnergy();
+  const update = time => energy.update(time).target;
+  assert.equal(energy.observe(observation(1, 0, 'idle'), 0), true);
+  assert.equal(update(0), 'calm');
+  energy.observe(observation(2, 0), 200);
+  assert.equal(update(200), 'calm');
+  assert.equal(energy.observe(observation(2, 9), 6500), false);
+  assert.equal(energy.observe(observation(1, 9), 6501), false);
+  assert.equal(update(8199), 'calm');
+  assert.equal(update(8200), 'ramp');
+  energy.observe(observation(3, 4), 9000);
+  update(9000);
+  assert.equal(update(38199), 'ramp');
+  assert.equal(update(38200), 'high');
+  energy.observe(observation(4, 3), 40000);
+  assert.equal(update(42000), 'high');
+  energy.observe(observation(5, 2), 43000);
+  update(43000);
+  assert.equal(update(68199), 'high');
+  assert.equal(update(68200), 'ramp');
+  energy.observe(observation(6, 0, 'idle'), 70000);
+  update(70000);
+  assert.equal(update(98200), 'calm');
+});
+
+test('holes cannot accumulate pressure and scope change rebaselines without replay', () => {
+  const energy = createWorkloadEnergy();
+  assert.equal(energy.observe(observation(1, 7, 'active', { ttlMs: 6500 }), 0), true);
+  energy.update(0);
+  assert.equal(energy.update(7999).target, 'calm');
+  assert.equal(energy.update(7999).reason, 'stale');
+  assert.equal(energy.observe(observation(1, 7), 8000), false);
+  energy.observe(observation(2, 7), 9000);
+  energy.update(9000);
+  assert.equal(energy.update(17000).target, 'ramp');
+  energy.observe(observation(3, 7, 'paused'), 21000);
+  assert.equal(energy.update(21000).reason, 'paused');
+  assert.equal(energy.update(28999).target, 'ramp');
+  assert.equal(energy.update(29000).target, 'calm');
+  energy.observe(observation(1, 20, 'active', { scope: 'other/run/worker/queue' }), 30000);
+  assert.equal(energy.update(30001).target, 'calm');
+  assert.equal(energy.observe(observation(2, 10001), 31000), false);
+  assert.equal(energy.observe(observation(Number.MAX_SAFE_INTEGER + 1, 1), 31000), false);
+  assert.equal(energy.observe(observation(2, 10), 32000), false);
+  assert.equal(energy.observe(observation(4, 10), 32000), false);
+  assert.equal(energy.observe(observation(4, 10), 32000, { allowScopeReturn: true }), true);
+});
+
+test('manifest bounds local sources and accepts low analysis confidence as plain audio', () => {
+  const parsed = validateDjConfig(configured());
+  assert.equal(parsed.groups.calm[0].timing.bpm, 120);
+  for (const src of ['https://example.invalid/a.wav', '../music/a.wav', 'music/../private.wav', 'music/a%2ewav', 'music/a.js']) {
+    const config = configured();
+    config.tracks[1].src = src;
+    assert.throws(() => validateDjConfig(config));
+  }
+  const duplicate = configured();
+  duplicate.tracks[1].id = duplicate.tracks[0].id;
+  assert.throws(() => validateDjConfig(duplicate));
+  const malformed = configured();
+  malformed.tracks[0].label = '<img>';
+  assert.throws(() => validateDjConfig(malformed));
+  const invalidTiming = configured();
+  invalidTiming.tracks[0].timing = timing(120, { confidence: .71 });
+  assert.equal(validateDjConfig(invalidTiming).groups.calm[0].timing, null);
+});
+
+test('selection avoids immediate repeat and unqualified musical metadata cannot force an effect', () => {
+  const parsed = validateDjConfig(configured());
+  const track = parsed.groups.calm[0];
+  const next = parsed.groups.ramp[0];
+  assert.equal(chooseTrack([track, next], { current: track, recent: [], failed: new Set(), random: () => 0 }), next);
+  assert.equal(chooseTrack([track, next], { current: track, recent: [], failed: new Set([next.id]), random: () => 0 }), track);
+  const from = { track, group: 'high', startAt: 0, endAt: 40, rateSettledAt: 0,
+    positionAt: x => x, buffer: fixture(120) };
+  const to = { track: next, group: 'ramp', in: 0, out: 40, buffer: fixture(123) };
+  const aligned = planHandoff(from, to, 12.11, true);
+  assert.equal(aligned.technique, 'beat-eq');
+  assert.equal(aligned.at, 16);
+  assert.equal(aligned.offset, 0);
+  assert.equal(aligned.duration, 4);
+  assert.equal(aligned.rate, 120 / 123);
+  assert.equal(planHandoff({ ...from, track: { ...track, timing: { ...track.timing, echoExit: true } } },
+    to, 12.11, true).technique, 'beat-eq-echo');
+  assert.equal(planHandoff(from, { ...to, buffer: fixture(123, false) }, 12.11, true).technique, 'fade');
+  assert.equal(planHandoff(from, { ...to, track: { ...next, timing: { ...next.timing, bpm: 133 } } }, 12.11, true)
+    .technique, 'fade');
+});
+
+class AudioParameter {
+  value = 0;
+  events = [];
+  setValueAtTime(value, at) { this.events.push({ method: 'set', value, at }); }
+  linearRampToValueAtTime(value, at) { this.events.push({ method: 'ramp', value, at }); }
+  exponentialRampToValueAtTime(value, at) { this.events.push({ method: 'exp', value, at }); }
+  cancelScheduledValues(at) { this.events = this.events.filter(event => event.at < at); }
+  cancelAndHoldAtTime(at) { this.events.push({ method: 'hold', at }); }
+}
+class AudioNode {
+  gain = new AudioParameter();
+  frequency = new AudioParameter();
+  Q = new AudioParameter();
+  delayTime = new AudioParameter();
+  playbackRate = new AudioParameter();
+  threshold = new AudioParameter();
+  knee = new AudioParameter();
+  ratio = new AudioParameter();
+  attack = new AudioParameter();
+  release = new AudioParameter();
+  connect(node) { return node; }
+  disconnect() { this.disconnected = true; }
+  start(at, offset) { this.startedAt = at; this.offset = offset; }
+  stop(at) { this.stops ??= []; this.stops.push(at); }
+}
+class AudioContext extends EventTarget {
+  state = 'suspended';
+  sampleRate = 44100;
+  currentTime = 0;
+  resumeAttempts = 0;
+  destination = new AudioNode();
+  gains = [];
+  sources = [];
+  filters = [];
+  delays = [];
+  constructor(allowed = false) { super(); this.allowed = allowed; }
+  createGain() { const node = new AudioNode(); this.gains.push(node); return node; }
+  createDynamicsCompressor() { return new AudioNode(); }
+  createBiquadFilter() { const node = new AudioNode(); this.filters.push(node); return node; }
+  createDelay() { const node = new AudioNode(); this.delays.push(node); return node; }
+  createBufferSource() { const node = new AudioNode(); this.sources.push(node); return node; }
+  decodeAudioData(bytes) { return Promise.resolve(fixture(new Uint8Array(bytes)[0])); }
+  resume() {
+    this.resumeAttempts++;
+    if (!this.allowed) return Promise.reject(new Error('blocked'));
+    this.setState('running');
+    return Promise.resolve();
+  }
+  close() { this.setState('closed'); return Promise.resolve(); }
+  setState(state) {
+    this.state = state;
+    this.dispatchEvent(new Event('statechange'));
+  }
+}
+function singleLock() {
+  let queued = [];
+  let active = false;
+  function execute() {
+    if (active || !queued.length) return;
+    const { signal, callback, resolve } = queued.shift();
+    if (signal.aborted) {
+      resolve();
+      execute();
+      return;
+    }
+    active = true;
+    Promise.resolve(callback({ name: 'owner' })).finally(() => {
+      active = false;
+      resolve();
+      execute();
+    });
+  }
+  return { request(_name, { signal }, callback) {
+    return new Promise(resolve => { queued.push({ signal, callback, resolve }); execute(); });
+  } };
+}
+
+function fetchFixture(config, missing = new Set()) {
+  const frequencies = Object.fromEntries(config.tracks.map(entry => [entry.src, entry.timing.bpm]));
+  return async url => {
+    const filename = url.pathname.split('/').slice(-2).join('/');
+    if (url.pathname.endsWith('.json')) return new Response(JSON.stringify(config));
+    if (missing.has(filename)) return new Response('', { status: 404 });
+    return new Response(Uint8Array.of(frequencies[filename]));
+  };
+}
+
+async function until(check) {
+  for (let i = 0; i < 100; i++) {
+    if (check()) return;
+    await wait(5);
+  }
+  assert.fail('State did not settle');
+}
+
+test('audio owner resumes only when allowed, schedules EQ/tempo on audio time and honors zero during overlap', async () => {
+  const context = new AudioContext();
+  const reports = [];
+  const values = new Map([['operator-workshop.music-volume.v1', '.34']]);
+  const storage = { getItem: key => values.get(key), setItem: (key, value) => values.set(key, value) };
+  let now = 0;
+  const dj = createAutomaticDj({ now: () => now, storage, locks: singleLock(), contextFactory: () => context,
+    onStatus: state => reports.push(state),
+    fetchFile: fetchFixture(configured()), tickInterval: 5, inspectDuration: async () => 40 });
+  try {
+    dj.start();
+    await until(() => dj.getState().status === 'permission');
+    assert.equal(dj.getState().ownsPlayback, false);
+    assert.equal(context.resumeAttempts, 1);
+    context.allowed = true;
+    dj.unlock();
+    await until(() => context.sources.length === 1);
+    context.currentTime = 1;
+    await until(() => dj.getState().status === 'playing');
+    const master = context.gains[1].gain;
+    assert.equal(master.events.at(-1).value, .34);
+    dj.observe(observation(1, 1));
+    context.currentTime = 12.11;
+    now = 8001;
+    await until(() => dj.getState().planned?.technique === 'beat-eq');
+    const plan = dj.getState().planned;
+    assert.equal(dj.getState().status, 'playing');
+    assert.equal(plan.startsAt, 16.09);
+    assert.equal(context.sources[1].startedAt, plan.startsAt);
+    assert.equal(context.sources[0].stops.at(-1), plan.endsAt);
+    assert.ok(context.filters.some(node => node.frequency.events.some(event => event.method === 'exp')));
+    assert.ok(context.filters.some(node => node.gain.events.some(event => event.value === -15)));
+    assert.ok(context.sources[1].playbackRate.events.some(event => event.value === 1));
+    // Rapid newer pressure coalesces; completing the fade relies on context time.
+    dj.observe(observation(2, 10, 'active', { scope: 'new/run/worker/queue' }));
+    assert.deepEqual(dj.getState().planned, plan);
+    context.currentTime = plan.startsAt + 1;
+    dj.setVolume(0);
+    assert.deepEqual(master.events.at(-1), { method: 'ramp', at: context.currentTime + .035, value: 0 });
+    assert.equal(storage.getItem('operator-workshop.music-volume.v1'), '0');
+    context.currentTime += .04;
+    await until(() => !dj.getState().ownsPlayback);
+    assert.ok(context.sources.every(node => node.disconnected));
+    assert.equal(dj.getState().planned, null);
+    assert.equal(dj.getState().volume, 0);
+    dj.setVolume(.34);
+    dj.dispose();
+    const reportCount = reports.length;
+    dj.start();
+    dj.unlock();
+    assert.equal(dj.observe(observation(3, 12)), false);
+    assert.equal(reports.length, reportCount);
+  } finally {
+    dj.dispose();
+  }
+});
+
+test('two instances serialize ownership and missing assets leave another selected track available', async () => {
+  const locks = singleLock();
+  const config = configured();
+  config.groups.calm.push('ramp-a');
+  const fetchFile = fetchFixture(config, new Set(['music/calm-a.wav']));
+  const contexts = [new AudioContext(true), new AudioContext(true)];
+  const djs = contexts.map(context => createAutomaticDj({ contextFactory: () => context, locks, fetchFile,
+    tickInterval: 5, random: () => 0, storage: null, inspectDuration: async () => 40 }));
+  try {
+    for (const dj of djs) {
+      dj.start();
+      dj.setVolume(.5);
+      dj.unlock();
+    }
+    await until(() => djs[1].getState().status === 'other' && djs[0].getState().trackId === 'ramp-a');
+    assert.equal(contexts[1].sources.length, 0);
+    contexts[0].currentTime = 1;
+    djs[0].dispose();
+    await until(() => djs[1].getState().trackId === 'ramp-a');
+    assert.equal(djs[1].getState().ownsPlayback, true);
+    const end = contexts[1].sources[0].stops[0];
+    contexts[1].currentTime = end - 2;
+    await until(() => djs[1].getState().planned?.technique === 'sequential-repeat');
+    assert.equal(contexts[1].sources.length, 2);
+    assert.equal(contexts[1].sources[1].startedAt, end);
+    assert.equal(contexts[1].sources[0].stops[0], end);
+    contexts[1].currentTime = end + .05;
+    await until(() => djs[1].getState().planned === null);
+    assert.equal(contexts[1].sources.length, 2);
+  } finally {
+    djs.forEach(dj => dj.dispose());
+  }
+});
+
+test('empty selections keep the slider at zero and avoid constructing a context', async () => {
+  let contexts = 0;
+  const dj = createAutomaticDj({ storage: null, locks: singleLock(), fetchFile: fetchFixture({
+    version: 1, tracks: [], groups: { calm: [], ramp: [], high: [] }
+  }), contextFactory: () => { contexts++; }, tickInterval: 5 });
+  try {
+    dj.start();
+    await until(() => dj.getState().status === 'unavailable');
+    assert.equal(dj.setVolume(.5), 0);
+    dj.unlock();
+    assert.equal(contexts, 0);
+  } finally {
+    dj.dispose();
+  }
+});
+
+test('duration preflight rejects excessive media before decoding', async () => {
+  const context = new AudioContext(true);
+  context.decodeAudioData = () => assert.fail('Oversized duration reached the decoder');
+  let inspected = 0;
+  const dj = createAutomaticDj({ storage: null, locks: singleLock(), fetchFile: fetchFixture(configured()),
+    contextFactory: () => context, tickInterval: 5, inspectDuration: async () => { inspected++; return 7200; } });
+  try {
+    dj.start();
+    dj.setVolume(.5);
+    dj.unlock();
+    await until(() => inspected === 1 && dj.getState().status === 'missing');
+    assert.equal(context.sources.length, 0);
+    assert.equal(dj.getState().volume, .5);
+  } finally {
+    dj.dispose();
+  }
+});
+
+test('extended context interruption relinquishes ownership before the old page can resume', async () => {
+  const locks = singleLock();
+  const contexts = [new AudioContext(true), new AudioContext(true)];
+  let now = 0;
+  const djs = contexts.map(context => createAutomaticDj({
+    now: () => now, contextFactory: () => context, storage: null, locks,
+    fetchFile: fetchFixture(configured()), tickInterval: 5, inspectDuration: async () => 40
+  }));
+  try {
+    for (const dj of djs) {
+      dj.start();
+      dj.setVolume(.55);
+      dj.unlock();
+    }
+    await until(() => djs[0].getState().trackId && djs[1].getState().status === 'other');
+    contexts[0].setState('interrupted');
+    assert.equal(djs[0].getState().status, 'interrupted');
+    now = 11999;
+    await wait(12);
+    assert.equal(djs[0].getState().ownsPlayback, true);
+    assert.equal(contexts[1].sources.length, 0);
+    now = 12001;
+    await until(() => djs[1].getState().trackId);
+    assert.ok(contexts[0].sources.every(node => node.disconnected));
+    contexts[0].setState('running');
+    await until(() => djs[0].getState().status === 'other');
+    assert.equal(djs[0].getState().volume, .55);
+    assert.equal(djs[1].getState().ownsPlayback, true);
+    assert.equal(djs[0].getState().ownsPlayback, false);
+  } finally {
+    djs.forEach(dj => dj.dispose());
+  }
+});
