@@ -64,7 +64,21 @@ Supported NAV history planning, exact host reservation, start, next, report vali
 
 The targeted run `visualizer-sensory-labels-20261127` then corrected the preserved observation journey’s obsolete AV11 producer label to AV16 and reconciled the rig route with the updated C12 overview. Earlier run history was archived through the native interface. Final saved status has **12 records**, no active packet, no unresolved path/record, and both `sourceCurrent` and `mapsCurrent` true. Its source fingerprint is `c3a1a34a5e82d1b45f7a30eb2a7cae52b6aebeb71ab7a5539642010a2b2a4b5b`.
 
-The native `semanticAcceptance: unproven` marker is retained. Mechanical validation and a closed queue do not prove that every possible navigation question is covered. The source-defined post-commit reader queries address sound/Continuity timing, Atlas gaze with pen contact, and full-cast audiovisual evidence; their actual delivery readback is filed after the metadata commit.
+The native `semanticAcceptance: unproven` marker is retained. Mechanical validation and a closed queue do not prove that every possible navigation question is covered.
+
+### Committed reader readback
+
+The [preserved native reader results](../evidence/av15/nav-readback-c12.json) contain all three exact requests, response hashes, raw responses and the current NAV status. Each reader resolved the intended route at rank 1 on metadata commit `40aeb45675f853c2ff69fe3f69a2fb5ff1537aa9`:
+
+| Reader question | First route | Direct bindings |
+| --- | --- | --- |
+| Sound timing and quieter Continuity | `SRC-visualizer-sound` | 5 |
+| Atlas intake gaze during pen contact | `SRC-visualizer-awareness` | 6 |
+| Full-cast audiovisual evidence and listening boundary | `JRN-visualizer-av-qualification` | 8 |
+
+The common committed map-view fingerprint is `5f3fd42ec452569b29e3af03abead6e4feb208ea915fa695b02022a022686e7c`; this is the reader's map view, separate from the maintenance source fingerprint above. An independent agent recomputed all three response hashes and matched all 76 returned source bindings against the bytes of 32 distinct Git blobs at the exact commit. Each bounded search returned four of 12 lexical matches with a valid continuation. No broader semantic acceptance is inferred.
+
+The native working-tree status still reports `sourceCurrent: true`, `mapsCurrent: true`, no active packet and no unresolved path or record. The qualification route explicitly preserves the human-listening and actual-producer boundaries. This final receipt changes only excluded evidence/work notes; production source and the qualified NAV inputs are unchanged.
 
 ## Working owner preview
 

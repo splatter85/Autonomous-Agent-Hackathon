@@ -1,0 +1,1360 @@
+{
+  "profile": "visualizer.c12.native-nav-readback.v1",
+  "summary": {
+    "recorded_at_utc": "2026-11-28T02:05:16.830263+00:00",
+    "revision": "40aeb45675f853c2ff69fe3f69a2fb5ff1537aa9",
+    "queries": [
+      {
+        "query": "sound-continuity",
+        "request": {
+          "profile": "eutonos.tokenslang.nav-read.v1",
+          "operation": "search",
+          "query": "Workshop sound cue timing and quieter Continuity volume",
+          "limit": 4,
+          "max_bytes": 24576
+        },
+        "request_sha256": "37ceced69a9f7f276fe95ae093c1af9a7348e9b98e511b820ea330a29c2d6e7e",
+        "result_sha256": "9fe1765b255f4f797bd256e57a9b0fc95667529ad6e00775cb331398e90a5a08",
+        "exit_code": 0,
+        "outcome": "ok",
+        "source_view": {
+          "commit": "40aeb45675f853c2ff69fe3f69a2fb5ff1537aa9",
+          "fingerprint": "5f3fd42ec452569b29e3af03abead6e4feb208ea915fa695b02022a022686e7c"
+        },
+        "qualification": "Source routes, not semantic acceptance; live freshness unobserved.",
+        "expected_record": "SRC-visualizer-sound",
+        "expected_present": true,
+        "matches": [
+          {
+            "rank": 1,
+            "record_id": "SRC-visualizer-sound",
+            "title": "Local workshop sound and cue timing",
+            "source_bindings": [
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/sound.js",
+                "sha256": "d4dad4ed6aee5d7172d409b9d1483d6391340f5cdde978501906220da2ef95ab"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/sound.test.mjs",
+                "sha256": "edec88a4cc11f6a03d0880e892ecfc97522a07509f567953d2c4e7bf0ff86095"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/app.js",
+                "sha256": "ca8e5fc33d16f6cc7fd349ada153cdcd99596f1feb0ba200e145665a03a36e9c"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/qa/sound-evidence.mjs",
+                "sha256": "1e890b0ce2f97d77d67d47b64a4644c7015dd04f5936cd57219ab21e5d9f49b0"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/README.md",
+                "sha256": "72c81edff926bf59c2a98e41da194b9f092cfe94e9826e00ed838f81c8a43674"
+              }
+            ]
+          },
+          {
+            "rank": 2,
+            "record_id": "SURF-operators-workshop",
+            "title": "Operator's Workshop and Work list",
+            "source_bindings": [
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "README.md",
+                "sha256": "4155e379e0b8045393b514f2165960261a782f624b8616f90ce747ed61cde7ed"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/README.md",
+                "sha256": "72c81edff926bf59c2a98e41da194b9f092cfe94e9826e00ed838f81c8a43674"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/index.html",
+                "sha256": "7fd1f6221191edaca12d12704811d3e43911249f416c4496c32b7f41e44fa369"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/styles.css",
+                "sha256": "44e750a83c21dc2cac31d3b8b5d53c8515efc7729921a4d7a349b5cf0a7f54e1"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/app.js",
+                "sha256": "ca8e5fc33d16f6cc7fd349ada153cdcd99596f1feb0ba200e145665a03a36e9c"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/work-list.js",
+                "sha256": "96658dadb282e4ab6f2fe5ccd9579f63863fa62f8fb3dc3abd50e39a21158923"
+              }
+            ]
+          },
+          {
+            "rank": 3,
+            "record_id": "SRC-visualizer-campaign",
+            "title": "Visualizer campaign and verification",
+            "source_bindings": [
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "docs/campaigns/AGENT-VISUALIZER/README.md",
+                "sha256": "8ea3b8d7a27d5f062afe6b3b3389889aedfb0712cf3cfc178ef7afa1c4e1ad76"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/CHECKPOINTS.md",
+                "sha256": "2ac78586d3934133bb325c37a7d3353e536dad65093631137c404a4c454f632e"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/IMPLEMENTATION_PLAN.md",
+                "sha256": "75756916cb4a68fef4b5ac7c83ed2b3369450e8b3c1aa42743c270c1d6ba31a1"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "README.md",
+                "sha256": "4155e379e0b8045393b514f2165960261a782f624b8616f90ce747ed61cde7ed"
+              }
+            ]
+          },
+          {
+            "rank": 4,
+            "record_id": "JRN-visualizer-av-qualification",
+            "title": "Qualify full-cast audiovisual behavior",
+            "source_bindings": [
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/README.md",
+                "sha256": "72c81edff926bf59c2a98e41da194b9f092cfe94e9826e00ed838f81c8a43674"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/package.json",
+                "sha256": "beab931bca54272499cfdec9e175795e2a229b7c8a8e8a297d1b2fbb34129ed5"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/qa/av15-browser.mjs",
+                "sha256": "8b6868aeb8270ec3ba338e41d4fb360ad03a52c89ee220ea9833f1ed5900fc23"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/qa/av15-probe.js",
+                "sha256": "51a0c92004873f0aa34795fa8c25f4df4c1ba756c688d3da1bae8a5f7ef1b446"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/qa/av15-edges.mjs",
+                "sha256": "b688f146a95b0162f883269ba3456aa9d1f3055ca72e7eb2fc2527fd9d87741e"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/qa/av15-audit.mjs",
+                "sha256": "5331632bdde7464cd03108c06025ee5ab3094e2957e83c179080a9fc17c197a0"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/preview-state.js",
+                "sha256": "4a2209f83e62691c2ba1d0dc955022b01dc9f5901deb2189e83830499cd97726"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/preview-state.test.mjs",
+                "sha256": "b98eae6236b43b0f2b2951b6c875871f5615113e1f546ae7892240a7bdad0645"
+              }
+            ]
+          }
+        ],
+        "complete": false,
+        "total": 12,
+        "has_continuation": true
+      },
+      {
+        "query": "atlas-intake-pen",
+        "request": {
+          "profile": "eutonos.tokenslang.nav-read.v1",
+          "operation": "search",
+          "query": "Atlas sideways gaze at incoming intake while writing with pen nib contact",
+          "limit": 4,
+          "max_bytes": 24576
+        },
+        "request_sha256": "24b68f48e1e4fff3329d459f566907d3ea0d5a843404ba7d4543e56df8cebef5",
+        "result_sha256": "fee90987972a7a5bf48c8d6d3c770f44b8ef9a10e466cecaf2df6cbb62e51ed9",
+        "exit_code": 0,
+        "outcome": "ok",
+        "source_view": {
+          "commit": "40aeb45675f853c2ff69fe3f69a2fb5ff1537aa9",
+          "fingerprint": "5f3fd42ec452569b29e3af03abead6e4feb208ea915fa695b02022a022686e7c"
+        },
+        "qualification": "Source routes, not semantic acceptance; live freshness unobserved.",
+        "expected_record": "SRC-visualizer-awareness",
+        "expected_present": true,
+        "matches": [
+          {
+            "rank": 1,
+            "record_id": "SRC-visualizer-awareness",
+            "title": "Environmental gaze and working personality",
+            "source_bindings": [
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/awareness.js",
+                "sha256": "3c7c9436e2194c550456d86a796f95514e1bfd291203e146da779a75f1487728"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/awareness.test.mjs",
+                "sha256": "d61971d81c9169c886b8356e1e3d7269cab814a15dee59958bc17e359dd01d92"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/cast-rig.js",
+                "sha256": "3ded333c09b653fb56a1c26dc99106fe596bddec355e78830d060a8cefc145d5"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/pixel-head.js",
+                "sha256": "e936dbd08bc22b4fd993d1f27bae03ed4fe7df7b5aed009c33b756bd4448161a"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/personality.js",
+                "sha256": "adde1ab29133eee8e9357dfc923d41e2044f2c12496af6cf5644f9c3b6ca526a"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/app.js",
+                "sha256": "ca8e5fc33d16f6cc7fd349ada153cdcd99596f1feb0ba200e145665a03a36e9c"
+              }
+            ]
+          },
+          {
+            "rank": 2,
+            "record_id": "SURF-operators-workshop",
+            "title": "Operator's Workshop and Work list",
+            "source_bindings": [
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "README.md",
+                "sha256": "4155e379e0b8045393b514f2165960261a782f624b8616f90ce747ed61cde7ed"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/README.md",
+                "sha256": "72c81edff926bf59c2a98e41da194b9f092cfe94e9826e00ed838f81c8a43674"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/index.html",
+                "sha256": "7fd1f6221191edaca12d12704811d3e43911249f416c4496c32b7f41e44fa369"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/styles.css",
+                "sha256": "44e750a83c21dc2cac31d3b8b5d53c8515efc7729921a4d7a349b5cf0a7f54e1"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/app.js",
+                "sha256": "ca8e5fc33d16f6cc7fd349ada153cdcd99596f1feb0ba200e145665a03a36e9c"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/work-list.js",
+                "sha256": "96658dadb282e4ab6f2fe5ccd9579f63863fa62f8fb3dc3abd50e39a21158923"
+              }
+            ]
+          },
+          {
+            "rank": 3,
+            "record_id": "JRN-visualizer-av-qualification",
+            "title": "Qualify full-cast audiovisual behavior",
+            "source_bindings": [
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/README.md",
+                "sha256": "72c81edff926bf59c2a98e41da194b9f092cfe94e9826e00ed838f81c8a43674"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/package.json",
+                "sha256": "beab931bca54272499cfdec9e175795e2a229b7c8a8e8a297d1b2fbb34129ed5"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/qa/av15-browser.mjs",
+                "sha256": "8b6868aeb8270ec3ba338e41d4fb360ad03a52c89ee220ea9833f1ed5900fc23"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/qa/av15-probe.js",
+                "sha256": "51a0c92004873f0aa34795fa8c25f4df4c1ba756c688d3da1bae8a5f7ef1b446"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/qa/av15-edges.mjs",
+                "sha256": "b688f146a95b0162f883269ba3456aa9d1f3055ca72e7eb2fc2527fd9d87741e"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/qa/av15-audit.mjs",
+                "sha256": "5331632bdde7464cd03108c06025ee5ab3094e2957e83c179080a9fc17c197a0"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/preview-state.js",
+                "sha256": "4a2209f83e62691c2ba1d0dc955022b01dc9f5901deb2189e83830499cd97726"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/preview-state.test.mjs",
+                "sha256": "b98eae6236b43b0f2b2951b6c875871f5615113e1f546ae7892240a7bdad0645"
+              }
+            ]
+          },
+          {
+            "rank": 4,
+            "record_id": "SRC-visualizer-rig",
+            "title": "Robot rig, props and motion",
+            "source_bindings": [
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/README.md",
+                "sha256": "fb6ebeddc90c41c688c32af8145b55bcdce592df7a5480616012a68c1524c13f"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/README.md",
+                "sha256": "72c81edff926bf59c2a98e41da194b9f092cfe94e9826e00ed838f81c8a43674"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/scene.js",
+                "sha256": "6727d4b0881c4711f58cf307fbd44e94dabfed8ea3ba23c677e290a34acf9f07"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/scene-calibration.json",
+                "sha256": "785dffc0a4520eae255acb4142a988982611f39726b0db800cd06db6610e1b47"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/motion.js",
+                "sha256": "1736e317ed5a88640b7bcf111c19f0d9b4177886d0c7cd5ada832b87492fafb9"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/cast-registration.json",
+                "sha256": "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/cast-rig.js",
+                "sha256": "3ded333c09b653fb56a1c26dc99106fe596bddec355e78830d060a8cefc145d5"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/cinematic-rig.js",
+                "sha256": "c042745a544e69be16f988fbbb3bcc504d024de23a4b7896370054272095c146"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/scene-finishing.js",
+                "sha256": "c5c7eb79e425b6b50031776ca62d04d9a060f3f02067742193e39bf19d76ee88"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/cinematic.test.mjs",
+                "sha256": "047c5b337aea25a9a6b08e0cba484d8c0cce3d94d346aca4026ba6331435d538"
+              }
+            ]
+          }
+        ],
+        "complete": false,
+        "total": 12,
+        "has_continuation": true
+      },
+      {
+        "query": "audiovisual-qualification",
+        "request": {
+          "profile": "eutonos.tokenslang.nav-read.v1",
+          "operation": "search",
+          "query": "64-case audiovisual qualification browser recording cue audit and human listening boundary",
+          "limit": 4,
+          "max_bytes": 24576
+        },
+        "request_sha256": "7579c4413ee9b3f21ba950495ef5f4393a9b44a17869835b042078a220b97f87",
+        "result_sha256": "d8927d2fa7d9eb16e76ae948f62fb13658c0e63126caa63d1e4c5b689119c049",
+        "exit_code": 0,
+        "outcome": "ok",
+        "source_view": {
+          "commit": "40aeb45675f853c2ff69fe3f69a2fb5ff1537aa9",
+          "fingerprint": "5f3fd42ec452569b29e3af03abead6e4feb208ea915fa695b02022a022686e7c"
+        },
+        "qualification": "Source routes, not semantic acceptance; live freshness unobserved.",
+        "expected_record": "JRN-visualizer-av-qualification",
+        "expected_present": true,
+        "matches": [
+          {
+            "rank": 1,
+            "record_id": "JRN-visualizer-av-qualification",
+            "title": "Qualify full-cast audiovisual behavior",
+            "source_bindings": [
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/README.md",
+                "sha256": "72c81edff926bf59c2a98e41da194b9f092cfe94e9826e00ed838f81c8a43674"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/package.json",
+                "sha256": "beab931bca54272499cfdec9e175795e2a229b7c8a8e8a297d1b2fbb34129ed5"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/qa/av15-browser.mjs",
+                "sha256": "8b6868aeb8270ec3ba338e41d4fb360ad03a52c89ee220ea9833f1ed5900fc23"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/qa/av15-probe.js",
+                "sha256": "51a0c92004873f0aa34795fa8c25f4df4c1ba756c688d3da1bae8a5f7ef1b446"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/qa/av15-edges.mjs",
+                "sha256": "b688f146a95b0162f883269ba3456aa9d1f3055ca72e7eb2fc2527fd9d87741e"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/qa/av15-audit.mjs",
+                "sha256": "5331632bdde7464cd03108c06025ee5ab3094e2957e83c179080a9fc17c197a0"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/preview-state.js",
+                "sha256": "4a2209f83e62691c2ba1d0dc955022b01dc9f5901deb2189e83830499cd97726"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/preview-state.test.mjs",
+                "sha256": "b98eae6236b43b0f2b2951b6c875871f5615113e1f546ae7892240a7bdad0645"
+              }
+            ]
+          },
+          {
+            "rank": 2,
+            "record_id": "SRC-visualizer-sound",
+            "title": "Local workshop sound and cue timing",
+            "source_bindings": [
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/sound.js",
+                "sha256": "d4dad4ed6aee5d7172d409b9d1483d6391340f5cdde978501906220da2ef95ab"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/sound.test.mjs",
+                "sha256": "edec88a4cc11f6a03d0880e892ecfc97522a07509f567953d2c4e7bf0ff86095"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/app.js",
+                "sha256": "ca8e5fc33d16f6cc7fd349ada153cdcd99596f1feb0ba200e145665a03a36e9c"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/qa/sound-evidence.mjs",
+                "sha256": "1e890b0ce2f97d77d67d47b64a4644c7015dd04f5936cd57219ab21e5d9f49b0"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/README.md",
+                "sha256": "72c81edff926bf59c2a98e41da194b9f092cfe94e9826e00ed838f81c8a43674"
+              }
+            ]
+          },
+          {
+            "rank": 3,
+            "record_id": "SURF-operators-workshop",
+            "title": "Operator's Workshop and Work list",
+            "source_bindings": [
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "README.md",
+                "sha256": "4155e379e0b8045393b514f2165960261a782f624b8616f90ce747ed61cde7ed"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/README.md",
+                "sha256": "72c81edff926bf59c2a98e41da194b9f092cfe94e9826e00ed838f81c8a43674"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/index.html",
+                "sha256": "7fd1f6221191edaca12d12704811d3e43911249f416c4496c32b7f41e44fa369"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/styles.css",
+                "sha256": "44e750a83c21dc2cac31d3b8b5d53c8515efc7729921a4d7a349b5cf0a7f54e1"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/app.js",
+                "sha256": "ca8e5fc33d16f6cc7fd349ada153cdcd99596f1feb0ba200e145665a03a36e9c"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/prototype/work-list.js",
+                "sha256": "96658dadb282e4ab6f2fe5ccd9579f63863fa62f8fb3dc3abd50e39a21158923"
+              }
+            ]
+          },
+          {
+            "rank": 4,
+            "record_id": "SRC-visualizer-campaign",
+            "title": "Visualizer campaign and verification",
+            "source_bindings": [
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "docs/campaigns/AGENT-VISUALIZER/README.md",
+                "sha256": "8ea3b8d7a27d5f062afe6b3b3389889aedfb0712cf3cfc178ef7afa1c4e1ad76"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/CHECKPOINTS.md",
+                "sha256": "2ac78586d3934133bb325c37a7d3353e536dad65093631137c404a4c454f632e"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "visualizer/IMPLEMENTATION_PLAN.md",
+                "sha256": "75756916cb4a68fef4b5ac7c83ed2b3369450e8b3c1aa42743c270c1d6ba31a1"
+              },
+              {
+                "binding": "unchanged-from-run-baseline",
+                "path": "README.md",
+                "sha256": "4155e379e0b8045393b514f2165960261a782f624b8616f90ce747ed61cde7ed"
+              }
+            ]
+          }
+        ],
+        "complete": false,
+        "total": 12,
+        "has_continuation": true
+      }
+    ],
+    "scope": "Three committed native reader questions only; native semanticAcceptance remains unproven."
+  },
+  "raw_responses": {
+    "sound-continuity": {
+      "complete": false,
+      "continuation": {
+        "key": "f84ce5d76bb54e9c3f59a5d866038e25b4c28e6a044438c07c03d7da071b7e6f",
+        "offset": 4
+      },
+      "direct_map_sources": [],
+      "items": [
+        {
+          "direct_sources": [
+            "visualizer/prototype/sound.js",
+            "visualizer/prototype/sound.test.mjs",
+            "visualizer/prototype/app.js",
+            "visualizer/prototype/qa/sound-evidence.mjs",
+            "visualizer/prototype/README.md"
+          ],
+          "kind": "source-family",
+          "map_path": "NAV/SOURCE_FAMILIES.md",
+          "reference": {
+            "namespace": "autonomous-agent-hackathon.native",
+            "resource_id": "SRC-visualizer-sound",
+            "scope_id": "autonomous-agent-hackathon.local"
+          },
+          "related": [
+            "SURF-operators-workshop",
+            "JRN-visualizer-av-qualification"
+          ],
+          "review": "candidate",
+          "revision": "73c1540dea92fd15aae8f3145511e98750cf7bffce9db82b71f618dfb67fc73f",
+          "source_bindings": [
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/sound.js",
+              "sha256": "d4dad4ed6aee5d7172d409b9d1483d6391340f5cdde978501906220da2ef95ab"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/sound.test.mjs",
+              "sha256": "edec88a4cc11f6a03d0880e892ecfc97522a07509f567953d2c4e7bf0ff86095"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/app.js",
+              "sha256": "ca8e5fc33d16f6cc7fd349ada153cdcd99596f1feb0ba200e145665a03a36e9c"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/qa/sound-evidence.mjs",
+              "sha256": "1e890b0ce2f97d77d67d47b64a4644c7015dd04f5936cd57219ab21e5d9f49b0"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/README.md",
+              "sha256": "72c81edff926bf59c2a98e41da194b9f092cfe94e9826e00ed838f81c8a43674"
+            }
+          ],
+          "summary": "A sound gesture enables the original synthesized stereo mix. Physical draw hooks and explicit demonstration role events trigger cues; mute, pause, reset and hidden tabs cancel voices. Independent category gains keep frequent Continuity quieter. Source recipes and test/capture routes require no remote sound service; audible listening remains open.",
+          "title": "Local workshop sound and cue timing"
+        },
+        {
+          "direct_sources": [
+            "README.md",
+            "visualizer/prototype/README.md",
+            "visualizer/prototype/index.html",
+            "visualizer/prototype/styles.css",
+            "visualizer/prototype/app.js",
+            "visualizer/prototype/work-list.js"
+          ],
+          "kind": "surface",
+          "map_path": "NAV/SURFACES.md",
+          "reference": {
+            "namespace": "autonomous-agent-hackathon.native",
+            "resource_id": "SURF-operators-workshop",
+            "scope_id": "autonomous-agent-hackathon.local"
+          },
+          "related": [
+            "SRC-visualizer-sound",
+            "SRC-visualizer-awareness",
+            "JRN-visualizer-av-qualification"
+          ],
+          "review": "candidate",
+          "revision": "73c1540dea92fd15aae8f3145511e98750cf7bffce9db82b71f618dfb67fc73f",
+          "source_bindings": [
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "README.md",
+              "sha256": "4155e379e0b8045393b514f2165960261a782f624b8616f90ce747ed61cde7ed"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/README.md",
+              "sha256": "72c81edff926bf59c2a98e41da194b9f092cfe94e9826e00ed838f81c8a43674"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/index.html",
+              "sha256": "7fd1f6221191edaca12d12704811d3e43911249f416c4496c32b7f41e44fa369"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/styles.css",
+              "sha256": "44e750a83c21dc2cac31d3b8b5d53c8515efc7729921a4d7a349b5cf0a7f54e1"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/app.js",
+              "sha256": "ca8e5fc33d16f6cc7fd349ada153cdcd99596f1feb0ba200e145665a03a36e9c"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/work-list.js",
+              "sha256": "96658dadb282e4ab6f2fe5ccd9579f63863fa62f8fb3dc3abd50e39a21158923"
+            }
+          ],
+          "summary": "Preview a demonstration, choose a robot or room, or expand a Work row. Completion and unresolved review have separate indicators. The Sound toggle starts off; category volumes and long-work or extra-intake demonstrations stay in the collapsed lab. Saved observations remain explicitly not live.",
+          "title": "Operator's Workshop and Work list"
+        },
+        {
+          "direct_sources": [
+            "docs/campaigns/AGENT-VISUALIZER/README.md",
+            "visualizer/CHECKPOINTS.md",
+            "visualizer/IMPLEMENTATION_PLAN.md",
+            "README.md"
+          ],
+          "kind": "source-family",
+          "map_path": "NAV/SOURCE_FAMILIES.md",
+          "reference": {
+            "namespace": "autonomous-agent-hackathon.native",
+            "resource_id": "SRC-visualizer-campaign",
+            "scope_id": "autonomous-agent-hackathon.local"
+          },
+          "related": [
+            "SRC-visualizer-sound",
+            "SRC-visualizer-awareness",
+            "JRN-visualizer-av-qualification",
+            "JRN-visualizer-observations"
+          ],
+          "review": "candidate",
+          "revision": "73c1540dea92fd15aae8f3145511e98750cf7bffce9db82b71f618dfb67fc73f",
+          "source_bindings": [
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "docs/campaigns/AGENT-VISUALIZER/README.md",
+              "sha256": "8ea3b8d7a27d5f062afe6b3b3389889aedfb0712cf3cfc178ef7afa1c4e1ad76"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/CHECKPOINTS.md",
+              "sha256": "2ac78586d3934133bb325c37a7d3353e536dad65093631137c404a4c454f632e"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/IMPLEMENTATION_PLAN.md",
+              "sha256": "75756916cb4a68fef4b5ac7c83ed2b3369450e8b3c1aa42743c270c1d6ba31a1"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "README.md",
+              "sha256": "4155e379e0b8045393b514f2165960261a782f624b8616f90ce747ed61cde7ed"
+            }
+          ],
+          "summary": "Read the campaign and latest checkpoints for scope, integration and remaining gates. AV12-AV14 have qualified standalone implementation; AV11 and AV15 retain actual listening. AV16 requires the actual producer and AV17 owns integrated regression and owner acceptance. The campaign links to the native status board.",
+          "title": "Visualizer campaign and verification"
+        },
+        {
+          "direct_sources": [
+            "visualizer/prototype/README.md",
+            "visualizer/prototype/package.json",
+            "visualizer/prototype/qa/av15-browser.mjs",
+            "visualizer/prototype/qa/av15-probe.js",
+            "visualizer/prototype/qa/av15-edges.mjs",
+            "visualizer/prototype/qa/av15-audit.mjs",
+            "visualizer/prototype/preview-state.js",
+            "visualizer/prototype/preview-state.test.mjs"
+          ],
+          "kind": "journey",
+          "map_path": "NAV/JOURNEYS.md",
+          "reference": {
+            "namespace": "autonomous-agent-hackathon.native",
+            "resource_id": "JRN-visualizer-av-qualification",
+            "scope_id": "autonomous-agent-hackathon.local"
+          },
+          "related": [
+            "SRC-visualizer-campaign",
+            "SRC-visualizer-sound",
+            "SRC-visualizer-awareness",
+            "SRC-visualizer-rig"
+          ],
+          "review": "candidate",
+          "revision": "73c1540dea92fd15aae8f3145511e98750cf7bffce9db82b71f618dfb67fc73f",
+          "source_bindings": [
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/README.md",
+              "sha256": "72c81edff926bf59c2a98e41da194b9f092cfe94e9826e00ed838f81c8a43674"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/package.json",
+              "sha256": "beab931bca54272499cfdec9e175795e2a229b7c8a8e8a297d1b2fbb34129ed5"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/qa/av15-browser.mjs",
+              "sha256": "8b6868aeb8270ec3ba338e41d4fb360ad03a52c89ee220ea9833f1ed5900fc23"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/qa/av15-probe.js",
+              "sha256": "51a0c92004873f0aa34795fa8c25f4df4c1ba756c688d3da1bae8a5f7ef1b446"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/qa/av15-edges.mjs",
+              "sha256": "b688f146a95b0162f883269ba3456aa9d1f3055ca72e7eb2fc2527fd9d87741e"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/qa/av15-audit.mjs",
+              "sha256": "5331632bdde7464cd03108c06025ee5ab3094e2957e83c179080a9fc17c197a0"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/preview-state.js",
+              "sha256": "4a2209f83e62691c2ba1d0dc955022b01dc9f5901deb2189e83830499cd97726"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/preview-state.test.mjs",
+              "sha256": "b98eae6236b43b0f2b2951b6c875871f5615113e1f546ae7892240a7bdad0645"
+            }
+          ],
+          "summary": "Follow the prototype guide to run all 64 combinations into a fresh evidence directory, then audit cue coverage and six instrumented timing families. Check interruption and source cases, the representative actual Atlas video and the complete cue catalog. Human listening remains a separate gate; these demonstrations do not qualify an actual producer.",
+          "title": "Qualify full-cast audiovisual behavior"
+        }
+      ],
+      "namespace": "autonomous-agent-hackathon.native",
+      "outcome": "ok",
+      "profile": "eutonos.tokenslang.nav-read.v1",
+      "qualification": "Source routes, not semantic acceptance; live freshness unobserved.",
+      "scope_id": "autonomous-agent-hackathon.local",
+      "source_view": {
+        "commit": "40aeb45675f853c2ff69fe3f69a2fb5ff1537aa9",
+        "fingerprint": "5f3fd42ec452569b29e3af03abead6e4feb208ea915fa695b02022a022686e7c"
+      },
+      "total": 12
+    },
+    "atlas-intake-pen": {
+      "complete": false,
+      "continuation": {
+        "key": "8d0857f07f1a0a4aa6959043afff7db2ed55af1948fae0fed50f98547f230477",
+        "offset": 4
+      },
+      "direct_map_sources": [],
+      "items": [
+        {
+          "direct_sources": [
+            "visualizer/prototype/awareness.js",
+            "visualizer/prototype/awareness.test.mjs",
+            "visualizer/prototype/cast-rig.js",
+            "visualizer/prototype/pixel-head.js",
+            "visualizer/prototype/personality.js",
+            "visualizer/prototype/app.js"
+          ],
+          "kind": "source-family",
+          "map_path": "NAV/SOURCE_FAMILIES.md",
+          "reference": {
+            "namespace": "autonomous-agent-hackathon.native",
+            "resource_id": "SRC-visualizer-awareness",
+            "scope_id": "autonomous-agent-hackathon.local"
+          },
+          "related": [
+            "SRC-visualizer-rig",
+            "SRC-visualizer-sound",
+            "JRN-visualizer-av-qualification"
+          ],
+          "review": "candidate",
+          "revision": "73c1540dea92fd15aae8f3145511e98750cf7bffce9db82b71f618dfb67fc73f",
+          "source_bindings": [
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/awareness.js",
+              "sha256": "3c7c9436e2194c550456d86a796f95514e1bfd291203e146da779a75f1487728"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/awareness.test.mjs",
+              "sha256": "d61971d81c9169c886b8356e1e3d7269cab814a15dee59958bc17e359dd01d92"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/cast-rig.js",
+              "sha256": "3ded333c09b653fb56a1c26dc99106fe596bddec355e78830d060a8cefc145d5"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/pixel-head.js",
+              "sha256": "e936dbd08bc22b4fd993d1f27bae03ed4fe7df7b5aed009c33b756bd4448161a"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/personality.js",
+              "sha256": "adde1ab29133eee8e9357dfc923d41e2044f2c12496af6cf5644f9c3b6ca526a"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/app.js",
+              "sha256": "ca8e5fc33d16f6cc7fd349ada153cdcd99596f1feb0ba200e145665a03a36e9c"
+            }
+          ],
+          "summary": "Awareness projects tracked prop positions into supported eye frames and leads registered head turns. Seeded glances compose over primary contact choreography; pen adjustment is limited to a clear nib interval. Confirmed-work and idle gates prevent cosmetic acting from inventing agent events.",
+          "title": "Environmental gaze and working personality"
+        },
+        {
+          "direct_sources": [
+            "README.md",
+            "visualizer/prototype/README.md",
+            "visualizer/prototype/index.html",
+            "visualizer/prototype/styles.css",
+            "visualizer/prototype/app.js",
+            "visualizer/prototype/work-list.js"
+          ],
+          "kind": "surface",
+          "map_path": "NAV/SURFACES.md",
+          "reference": {
+            "namespace": "autonomous-agent-hackathon.native",
+            "resource_id": "SURF-operators-workshop",
+            "scope_id": "autonomous-agent-hackathon.local"
+          },
+          "related": [
+            "SRC-visualizer-sound",
+            "SRC-visualizer-awareness",
+            "JRN-visualizer-av-qualification"
+          ],
+          "review": "candidate",
+          "revision": "73c1540dea92fd15aae8f3145511e98750cf7bffce9db82b71f618dfb67fc73f",
+          "source_bindings": [
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "README.md",
+              "sha256": "4155e379e0b8045393b514f2165960261a782f624b8616f90ce747ed61cde7ed"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/README.md",
+              "sha256": "72c81edff926bf59c2a98e41da194b9f092cfe94e9826e00ed838f81c8a43674"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/index.html",
+              "sha256": "7fd1f6221191edaca12d12704811d3e43911249f416c4496c32b7f41e44fa369"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/styles.css",
+              "sha256": "44e750a83c21dc2cac31d3b8b5d53c8515efc7729921a4d7a349b5cf0a7f54e1"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/app.js",
+              "sha256": "ca8e5fc33d16f6cc7fd349ada153cdcd99596f1feb0ba200e145665a03a36e9c"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/work-list.js",
+              "sha256": "96658dadb282e4ab6f2fe5ccd9579f63863fa62f8fb3dc3abd50e39a21158923"
+            }
+          ],
+          "summary": "Preview a demonstration, choose a robot or room, or expand a Work row. Completion and unresolved review have separate indicators. The Sound toggle starts off; category volumes and long-work or extra-intake demonstrations stay in the collapsed lab. Saved observations remain explicitly not live.",
+          "title": "Operator's Workshop and Work list"
+        },
+        {
+          "direct_sources": [
+            "visualizer/prototype/README.md",
+            "visualizer/prototype/package.json",
+            "visualizer/prototype/qa/av15-browser.mjs",
+            "visualizer/prototype/qa/av15-probe.js",
+            "visualizer/prototype/qa/av15-edges.mjs",
+            "visualizer/prototype/qa/av15-audit.mjs",
+            "visualizer/prototype/preview-state.js",
+            "visualizer/prototype/preview-state.test.mjs"
+          ],
+          "kind": "journey",
+          "map_path": "NAV/JOURNEYS.md",
+          "reference": {
+            "namespace": "autonomous-agent-hackathon.native",
+            "resource_id": "JRN-visualizer-av-qualification",
+            "scope_id": "autonomous-agent-hackathon.local"
+          },
+          "related": [
+            "SRC-visualizer-campaign",
+            "SRC-visualizer-sound",
+            "SRC-visualizer-awareness",
+            "SRC-visualizer-rig"
+          ],
+          "review": "candidate",
+          "revision": "73c1540dea92fd15aae8f3145511e98750cf7bffce9db82b71f618dfb67fc73f",
+          "source_bindings": [
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/README.md",
+              "sha256": "72c81edff926bf59c2a98e41da194b9f092cfe94e9826e00ed838f81c8a43674"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/package.json",
+              "sha256": "beab931bca54272499cfdec9e175795e2a229b7c8a8e8a297d1b2fbb34129ed5"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/qa/av15-browser.mjs",
+              "sha256": "8b6868aeb8270ec3ba338e41d4fb360ad03a52c89ee220ea9833f1ed5900fc23"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/qa/av15-probe.js",
+              "sha256": "51a0c92004873f0aa34795fa8c25f4df4c1ba756c688d3da1bae8a5f7ef1b446"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/qa/av15-edges.mjs",
+              "sha256": "b688f146a95b0162f883269ba3456aa9d1f3055ca72e7eb2fc2527fd9d87741e"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/qa/av15-audit.mjs",
+              "sha256": "5331632bdde7464cd03108c06025ee5ab3094e2957e83c179080a9fc17c197a0"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/preview-state.js",
+              "sha256": "4a2209f83e62691c2ba1d0dc955022b01dc9f5901deb2189e83830499cd97726"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/preview-state.test.mjs",
+              "sha256": "b98eae6236b43b0f2b2951b6c875871f5615113e1f546ae7892240a7bdad0645"
+            }
+          ],
+          "summary": "Follow the prototype guide to run all 64 combinations into a fresh evidence directory, then audit cue coverage and six instrumented timing families. Check interruption and source cases, the representative actual Atlas video and the complete cue catalog. Human listening remains a separate gate; these demonstrations do not qualify an actual producer.",
+          "title": "Qualify full-cast audiovisual behavior"
+        },
+        {
+          "direct_sources": [
+            "visualizer/README.md",
+            "visualizer/prototype/README.md",
+            "visualizer/prototype/scene.js",
+            "visualizer/prototype/scene-calibration.json",
+            "visualizer/prototype/motion.js",
+            "visualizer/prototype/cast-registration.json",
+            "visualizer/prototype/cast-rig.js",
+            "visualizer/prototype/cinematic-rig.js",
+            "visualizer/prototype/scene-finishing.js",
+            "visualizer/prototype/cinematic.test.mjs"
+          ],
+          "kind": "source-family",
+          "map_path": "NAV/SOURCE_FAMILIES.md",
+          "reference": {
+            "namespace": "autonomous-agent-hackathon.native",
+            "resource_id": "SRC-visualizer-rig",
+            "scope_id": "autonomous-agent-hackathon.local"
+          },
+          "related": [
+            "SRC-visualizer-awareness",
+            "JRN-visualizer-av-qualification"
+          ],
+          "review": "candidate",
+          "revision": "c3a1a34a5e82d1b45f7a30eb2a7cae52b6aebeb71ab7a5539642010a2b2a4b5b",
+          "source_bindings": [
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/README.md",
+              "sha256": "fb6ebeddc90c41c688c32af8145b55bcdce592df7a5480616012a68c1524c13f"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/README.md",
+              "sha256": "72c81edff926bf59c2a98e41da194b9f092cfe94e9826e00ed838f81c8a43674"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/scene.js",
+              "sha256": "6727d4b0881c4711f58cf307fbd44e94dabfed8ea3ba23c677e290a34acf9f07"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/scene-calibration.json",
+              "sha256": "785dffc0a4520eae255acb4142a988982611f39726b0db800cd06db6610e1b47"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/motion.js",
+              "sha256": "1736e317ed5a88640b7bcf111c19f0d9b4177886d0c7cd5ada832b87492fafb9"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/cast-registration.json",
+              "sha256": "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/cast-rig.js",
+              "sha256": "3ded333c09b653fb56a1c26dc99106fe596bddec355e78830d060a8cefc145d5"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/cinematic-rig.js",
+              "sha256": "c042745a544e69be16f988fbbb3bcc504d024de23a4b7896370054272095c146"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/scene-finishing.js",
+              "sha256": "c5c7eb79e425b6b50031776ca62d04d9a060f3f02067742193e39bf19d76ee88"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/cinematic.test.mjs",
+              "sha256": "047c5b337aea25a9a6b08e0cba484d8c0cce3d94d346aca4026ba6331435d538"
+            }
+          ],
+          "summary": "Start at the C12 continuation, prototype guide and preserved scene calibration. The scene and contact solver preserve held paper, nib and carrier ownership; source-derived cast fingers and seated Aureus support retain those anchors. Scene finishing adds restrained shadows and tube reflections. Complete hidden anatomy remains outside the fixed-camera art.",
+          "title": "Robot rig, props and motion"
+        }
+      ],
+      "namespace": "autonomous-agent-hackathon.native",
+      "outcome": "ok",
+      "profile": "eutonos.tokenslang.nav-read.v1",
+      "qualification": "Source routes, not semantic acceptance; live freshness unobserved.",
+      "scope_id": "autonomous-agent-hackathon.local",
+      "source_view": {
+        "commit": "40aeb45675f853c2ff69fe3f69a2fb5ff1537aa9",
+        "fingerprint": "5f3fd42ec452569b29e3af03abead6e4feb208ea915fa695b02022a022686e7c"
+      },
+      "total": 12
+    },
+    "audiovisual-qualification": {
+      "complete": false,
+      "continuation": {
+        "key": "026e3939885e8754e92b26353d2181beefa8bf1efa46778398e4fca553757379",
+        "offset": 4
+      },
+      "direct_map_sources": [],
+      "items": [
+        {
+          "direct_sources": [
+            "visualizer/prototype/README.md",
+            "visualizer/prototype/package.json",
+            "visualizer/prototype/qa/av15-browser.mjs",
+            "visualizer/prototype/qa/av15-probe.js",
+            "visualizer/prototype/qa/av15-edges.mjs",
+            "visualizer/prototype/qa/av15-audit.mjs",
+            "visualizer/prototype/preview-state.js",
+            "visualizer/prototype/preview-state.test.mjs"
+          ],
+          "kind": "journey",
+          "map_path": "NAV/JOURNEYS.md",
+          "reference": {
+            "namespace": "autonomous-agent-hackathon.native",
+            "resource_id": "JRN-visualizer-av-qualification",
+            "scope_id": "autonomous-agent-hackathon.local"
+          },
+          "related": [
+            "SRC-visualizer-campaign",
+            "SRC-visualizer-sound",
+            "SRC-visualizer-awareness",
+            "SRC-visualizer-rig"
+          ],
+          "review": "candidate",
+          "revision": "73c1540dea92fd15aae8f3145511e98750cf7bffce9db82b71f618dfb67fc73f",
+          "source_bindings": [
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/README.md",
+              "sha256": "72c81edff926bf59c2a98e41da194b9f092cfe94e9826e00ed838f81c8a43674"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/package.json",
+              "sha256": "beab931bca54272499cfdec9e175795e2a229b7c8a8e8a297d1b2fbb34129ed5"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/qa/av15-browser.mjs",
+              "sha256": "8b6868aeb8270ec3ba338e41d4fb360ad03a52c89ee220ea9833f1ed5900fc23"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/qa/av15-probe.js",
+              "sha256": "51a0c92004873f0aa34795fa8c25f4df4c1ba756c688d3da1bae8a5f7ef1b446"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/qa/av15-edges.mjs",
+              "sha256": "b688f146a95b0162f883269ba3456aa9d1f3055ca72e7eb2fc2527fd9d87741e"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/qa/av15-audit.mjs",
+              "sha256": "5331632bdde7464cd03108c06025ee5ab3094e2957e83c179080a9fc17c197a0"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/preview-state.js",
+              "sha256": "4a2209f83e62691c2ba1d0dc955022b01dc9f5901deb2189e83830499cd97726"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/preview-state.test.mjs",
+              "sha256": "b98eae6236b43b0f2b2951b6c875871f5615113e1f546ae7892240a7bdad0645"
+            }
+          ],
+          "summary": "Follow the prototype guide to run all 64 combinations into a fresh evidence directory, then audit cue coverage and six instrumented timing families. Check interruption and source cases, the representative actual Atlas video and the complete cue catalog. Human listening remains a separate gate; these demonstrations do not qualify an actual producer.",
+          "title": "Qualify full-cast audiovisual behavior"
+        },
+        {
+          "direct_sources": [
+            "visualizer/prototype/sound.js",
+            "visualizer/prototype/sound.test.mjs",
+            "visualizer/prototype/app.js",
+            "visualizer/prototype/qa/sound-evidence.mjs",
+            "visualizer/prototype/README.md"
+          ],
+          "kind": "source-family",
+          "map_path": "NAV/SOURCE_FAMILIES.md",
+          "reference": {
+            "namespace": "autonomous-agent-hackathon.native",
+            "resource_id": "SRC-visualizer-sound",
+            "scope_id": "autonomous-agent-hackathon.local"
+          },
+          "related": [
+            "SURF-operators-workshop",
+            "JRN-visualizer-av-qualification"
+          ],
+          "review": "candidate",
+          "revision": "73c1540dea92fd15aae8f3145511e98750cf7bffce9db82b71f618dfb67fc73f",
+          "source_bindings": [
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/sound.js",
+              "sha256": "d4dad4ed6aee5d7172d409b9d1483d6391340f5cdde978501906220da2ef95ab"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/sound.test.mjs",
+              "sha256": "edec88a4cc11f6a03d0880e892ecfc97522a07509f567953d2c4e7bf0ff86095"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/app.js",
+              "sha256": "ca8e5fc33d16f6cc7fd349ada153cdcd99596f1feb0ba200e145665a03a36e9c"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/qa/sound-evidence.mjs",
+              "sha256": "1e890b0ce2f97d77d67d47b64a4644c7015dd04f5936cd57219ab21e5d9f49b0"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/README.md",
+              "sha256": "72c81edff926bf59c2a98e41da194b9f092cfe94e9826e00ed838f81c8a43674"
+            }
+          ],
+          "summary": "A sound gesture enables the original synthesized stereo mix. Physical draw hooks and explicit demonstration role events trigger cues; mute, pause, reset and hidden tabs cancel voices. Independent category gains keep frequent Continuity quieter. Source recipes and test/capture routes require no remote sound service; audible listening remains open.",
+          "title": "Local workshop sound and cue timing"
+        },
+        {
+          "direct_sources": [
+            "README.md",
+            "visualizer/prototype/README.md",
+            "visualizer/prototype/index.html",
+            "visualizer/prototype/styles.css",
+            "visualizer/prototype/app.js",
+            "visualizer/prototype/work-list.js"
+          ],
+          "kind": "surface",
+          "map_path": "NAV/SURFACES.md",
+          "reference": {
+            "namespace": "autonomous-agent-hackathon.native",
+            "resource_id": "SURF-operators-workshop",
+            "scope_id": "autonomous-agent-hackathon.local"
+          },
+          "related": [
+            "SRC-visualizer-sound",
+            "SRC-visualizer-awareness",
+            "JRN-visualizer-av-qualification"
+          ],
+          "review": "candidate",
+          "revision": "73c1540dea92fd15aae8f3145511e98750cf7bffce9db82b71f618dfb67fc73f",
+          "source_bindings": [
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "README.md",
+              "sha256": "4155e379e0b8045393b514f2165960261a782f624b8616f90ce747ed61cde7ed"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/README.md",
+              "sha256": "72c81edff926bf59c2a98e41da194b9f092cfe94e9826e00ed838f81c8a43674"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/index.html",
+              "sha256": "7fd1f6221191edaca12d12704811d3e43911249f416c4496c32b7f41e44fa369"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/styles.css",
+              "sha256": "44e750a83c21dc2cac31d3b8b5d53c8515efc7729921a4d7a349b5cf0a7f54e1"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/app.js",
+              "sha256": "ca8e5fc33d16f6cc7fd349ada153cdcd99596f1feb0ba200e145665a03a36e9c"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/prototype/work-list.js",
+              "sha256": "96658dadb282e4ab6f2fe5ccd9579f63863fa62f8fb3dc3abd50e39a21158923"
+            }
+          ],
+          "summary": "Preview a demonstration, choose a robot or room, or expand a Work row. Completion and unresolved review have separate indicators. The Sound toggle starts off; category volumes and long-work or extra-intake demonstrations stay in the collapsed lab. Saved observations remain explicitly not live.",
+          "title": "Operator's Workshop and Work list"
+        },
+        {
+          "direct_sources": [
+            "docs/campaigns/AGENT-VISUALIZER/README.md",
+            "visualizer/CHECKPOINTS.md",
+            "visualizer/IMPLEMENTATION_PLAN.md",
+            "README.md"
+          ],
+          "kind": "source-family",
+          "map_path": "NAV/SOURCE_FAMILIES.md",
+          "reference": {
+            "namespace": "autonomous-agent-hackathon.native",
+            "resource_id": "SRC-visualizer-campaign",
+            "scope_id": "autonomous-agent-hackathon.local"
+          },
+          "related": [
+            "SRC-visualizer-sound",
+            "SRC-visualizer-awareness",
+            "JRN-visualizer-av-qualification",
+            "JRN-visualizer-observations"
+          ],
+          "review": "candidate",
+          "revision": "73c1540dea92fd15aae8f3145511e98750cf7bffce9db82b71f618dfb67fc73f",
+          "source_bindings": [
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "docs/campaigns/AGENT-VISUALIZER/README.md",
+              "sha256": "8ea3b8d7a27d5f062afe6b3b3389889aedfb0712cf3cfc178ef7afa1c4e1ad76"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/CHECKPOINTS.md",
+              "sha256": "2ac78586d3934133bb325c37a7d3353e536dad65093631137c404a4c454f632e"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "visualizer/IMPLEMENTATION_PLAN.md",
+              "sha256": "75756916cb4a68fef4b5ac7c83ed2b3369450e8b3c1aa42743c270c1d6ba31a1"
+            },
+            {
+              "binding": "unchanged-from-run-baseline",
+              "path": "README.md",
+              "sha256": "4155e379e0b8045393b514f2165960261a782f624b8616f90ce747ed61cde7ed"
+            }
+          ],
+          "summary": "Read the campaign and latest checkpoints for scope, integration and remaining gates. AV12-AV14 have qualified standalone implementation; AV11 and AV15 retain actual listening. AV16 requires the actual producer and AV17 owns integrated regression and owner acceptance. The campaign links to the native status board.",
+          "title": "Visualizer campaign and verification"
+        }
+      ],
+      "namespace": "autonomous-agent-hackathon.native",
+      "outcome": "ok",
+      "profile": "eutonos.tokenslang.nav-read.v1",
+      "qualification": "Source routes, not semantic acceptance; live freshness unobserved.",
+      "scope_id": "autonomous-agent-hackathon.local",
+      "source_view": {
+        "commit": "40aeb45675f853c2ff69fe3f69a2fb5ff1537aa9",
+        "fingerprint": "5f3fd42ec452569b29e3af03abead6e4feb208ea915fa695b02022a022686e7c"
+      },
+      "total": 12
+    }
+  },
+  "working_tree_nav_status": {
+    "activePacket": null,
+    "closedSweeps": [
+      "C1-record-correction"
+    ],
+    "mapsCurrent": true,
+    "mode": "correction",
+    "outcome": "queue-complete",
+    "providerInvocations": "host-owned; not collected",
+    "records": 12,
+    "runID": "visualizer-sensory-labels-20261127",
+    "semanticAcceptance": "unproven",
+    "sourceCurrent": true,
+    "unresolvedPaths": [],
+    "unresolvedRecords": []
+  },
+  "independent_review": {
+    "reviewer": "native gpt-6.2-astra ultra cinematic_review agent",
+    "method": "Read preserved raw results, recompute their hashes, then independently read Git blobs at the exact metadata commit; no queries rerun and no repository writes.",
+    "returned_bindings_verified": 76,
+    "distinct_git_blobs_verified": 32,
+    "all_match": true,
+    "scope": "Three source-route questions, not global semantic acceptance or live-source qualification."
+  }
+}
