@@ -240,7 +240,7 @@ async function writePaper(token){
  for(let pass=0;pass<passes;pass++){
   phase('Considering the assignment with the pen clear of the paper');
   await reach({right:{x:800,y:564,angle:18}},{view:'thinking'},420,token);
-  penPerformer=awareness;penProgress=0;penClear=true;if($('#working-personality').checked&&pass%3===0)cue('thought',{x:768});await tween((passes>1?3800:700)/(1+workshopPressure*.55),t=>{penProgress=t;},token);
+  penPerformer=awareness;penProgress=0;penClear=true;if($('#working-personality').checked&&pass%3===0)cue('thought',{x:768});await tween((passes>1?3800:700)/Math.min(workPace({observation,feedCurrent:!!attachedSource&&feedStatus==='current',demoState:state}),1+workshopPressure*.55),t=>{penProgress=t;},token);
   penClear=false;penProgress=null;penPerformer=null;cosmeticPenAngle=0;syncHeld();
   phase('Writing with the nib on the paper');
   for(let row=0;row<3;row++){
@@ -253,7 +253,7 @@ async function writePaper(token){
     const x=720+stroke*7,nib={x,y:618+row*4+(stroke%2)*1.5};
     const strokeId=`nib-${pass}-${row}-${stroke}`;
     let priorNib={...propPoses.pen};
-    await reach({right:{x:nib.x-26*Math.cos(r),y:nib.y-26*Math.sin(r),angle:18}},{},125/(1+workshopPressure*.55),token,t=>{
+    await reach({right:{x:nib.x-26*Math.cos(r),y:nib.y-26*Math.sin(r),angle:18}},{},125/Math.min(workPace({observation,feedCurrent:!!attachedSource&&feedStatus==='current',demoState:state}),1+workshopPressure*.55),token,t=>{
      const nib=propPoses.pen,travel=Math.hypot(nib.x-priorNib.x,nib.y-priorNib.y);
      scene.addInkPoint(nib.x-A.writing.x,nib.y-A.writing.y,row,strokeId);
      if(travel>.02)cue('nib',{id:strokeId,x:nib.x});priorNib={...nib};
