@@ -36,16 +36,16 @@
         },
         "checkpoint": {
           "checks": [
-            "Four suit-source checks passed. Native Hermes context added the boundary on the fixture Worker alone. An isolated spool admitted one case, preserved original ticket and attachment bytes and ignored its second scan."
+            "Prompt 1 offline and disposable qualification passed. The live stage remains open."
           ],
           "date": "2026-11-28",
-          "result": "Prompt 2 preparation is verified. The native Prompt 1 Builder still owns the required live handoff.",
-          "what": "Recorded Prompt 2 preparation.",
-          "why": "Keep the working stages and live qualification evidence distinct."
+          "result": "The receiving desk campaign remains active. The live Prompt 1 handoff gates the enrolled Prompt 2 exercise.",
+          "what": "Preserved the Prompt 1 source milestone while the integrated Prompt 2 source waits for the same Worker handoff.",
+          "why": "Keep source integration and live handoffs individually identifiable."
         },
-        "last_work_request": "0a57fa42673db3c1e49ae482f296318d13367362c198cff0cda380445a3544ed",
+        "last_work_request": "8d42e0bf9a7dcc5677aaf29c1aa77ed3a8b4856f2922807c6353cd112e37687b",
         "progress": {
-          "basis": "Overall effort unknown while the live handoff, evaluation and target integration are open.",
+          "basis": "The remaining live qualification and later-stage effort is unknown.",
           "percent": null,
           "updated_on": "2026-11-28"
         },
@@ -107,12 +107,28 @@
           },
           "events": [],
           "profile": "eutonos.work-attribution.v1"
+        },
+        "checkpoint": {
+          "checks": [
+            "77 offline runtime tests passed. Native disposable file-tool dispatch verified repeat receipts, two definite refusal classes and a physical compression child refused under the same conversation root.",
+            "Native enrolled Worker snapshot: idle and no queued input or open prompt. The existing Director receipt was completed at generation 8."
+          ],
+          "date": "2026-11-28",
+          "result": "The source and disposable dispatch checks pass. The four installed protected enrollment notes still require their native one-operation approval and the live test is pending.",
+          "what": "Preserved the Prompt 1 source at local commit d7c2b42. Added scoped peer and receipt inspections, honored native approval prompts and tested the file-only Intake notice.",
+          "why": "Verify the intended route without exposing a shell or displacing the existing Worker dependency."
+        },
+        "last_work_request": "22c5f1d5f92cd2b3781d45cfb646aa297388daa74d92679d55a1f5cafb35faed",
+        "progress": {
+          "basis": "Protected live-note approval and a verified receiving handoff are outstanding; remaining effort is unknown.",
+          "percent": null,
+          "updated_on": "2026-11-28"
         }
       },
       "id": "agentware-contest-stage-1",
-      "next_action": "Read the first useful synthetic task and intake evidence, native messaging and run, stop and status handoff before Prompt 2.",
+      "next_action": "Approve the four protected peer sections, verify all nine published destinations, and observe the enrolled Intake notice, Director reply, Worker output and quiet standby.",
       "parent_id": "agentware-contest-build",
-      "status": "planned",
+      "status": "blocked",
       "summary": "The Builder establishes a separate persistent Worker, Director, Continuity and Intake, with their inbox, monitor, objective record and owner controls.",
       "title": "Set up ETHOS",
       "type": "stage"
@@ -2688,5 +2704,5 @@
 
 
 ```tokenslang-ram-links
-{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json","RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json"],"work_id":"agent-visualizer"},{"memories":["RAM/record-10675fcd1df1ffd2c48d74fbc64e6e3aa8e618f92f50568b62167a2808f69d65.json","RAM/record-6d2e281711447b4dcd40c337866815c79d078be708980afb3c868495fda43070.json"],"work_id":"agentware-contest-stage-2"}],"profile":"eutonos.tokenslang.ram-links.v2"}
+{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json","RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json"],"work_id":"agent-visualizer"},{"memories":["RAM/record-10675fcd1df1ffd2c48d74fbc64e6e3aa8e618f92f50568b62167a2808f69d65.json","RAM/record-6d2e281711447b4dcd40c337866815c79d078be708980afb3c868495fda43070.json"],"work_id":"agentware-contest-stage-2"},{"memories":["RAM/record-12eca2ff7fc9914ed6d125ba0e57ba87333240e147c774be1ebee97b63d8928d.json"],"work_id":"agentware-contest-stage-1"}],"profile":"eutonos.tokenslang.ram-links.v2"}
 ```

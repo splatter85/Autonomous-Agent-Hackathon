@@ -1,0 +1,169 @@
+"""Publish staged or explicitly qualified ETHOS notes from exact native bindings."""
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path
+
+from local_files import is_redirected, local_directory, regular_file, serialized
+from objectives import load
+
+ROLE_CONTRACTS = {
+    'worker': ('WORKER_RULES_V4.md', 'STOP_RULES_V2.md', 'OWNER_LIST_V1.md'),
+    'director': ('DIRECTOR_RULES_V3.md',),
+    'continuity': ('CONTINUITY_RULES_V4.md',),
+    'intake': ('INTAKE_RULES_V1.md', 'OWNER_LIST_V1.md'),
+}
+PEERS = {
+    'worker': ('director', 'continuity', 'intake'), 'director': ('worker', 'continuity'),
+    'continuity': ('worker', 'director', 'intake'), 'intake': ('worker',),
+}
+
+
+def validate_bindings(root: Path, routes: dict, bindings: dict) -> dict[str, Path]:
+    if (routes.get('schema'), routes.get('provider'), routes.get('source')) != (
+            'ethos.role-routes.v1', 'openai-api', 'cli'):
+        raise ValueError('expected the ordinary direct OpenAI v15 route plan')
+    if set(routes['roles']) != set(ROLE_CONTRACTS) or set(bindings) != set(ROLE_CONTRACTS):
+        raise ValueError('require exact bindings for the four ETHOS roles')
+    profiles = {role: spec['profile'] for role, spec in routes['roles'].items()}
+    if profiles['intake'] in {profiles[role] for role in ROLE_CONTRACTS if role != 'intake'}:
+        raise ValueError('Intake must use a separate profile')
+    dest = {}
+    seen_ids = set()
+    for role, spec in routes['roles'].items():
+        row = bindings[role]
+        profile, sid = spec['profile'], row['session_id']
+        cwd = local_directory(root if role == 'worker' else root / 'roles' / role)
+        expected = {**spec, 'provider': routes['provider'], 'source': routes['source']}
+        route_names = ('main', 'default') if profile == 'default' else (profile,)
+        if (not re.fullmatch(r'[a-z0-9-]+', profile) or not re.fullmatch('local-[0-9a-f]{64}', sid)
+                or sid in seen_ids
+                or any(row.get(k) != v for k, v in expected.items())
+                or row.get('route') not in {f'agent:{name}:local:dm:{sid}' for name in route_names}
+                or local_directory(Path(row['cwd']).absolute()) != cwd):
+            raise ValueError(f'{role} binding does not match its pinned ordinary route')
+        seen_ids.add(sid)
+        dest[role] = cwd
+    return dest
+
+
+PEER_HEADING = '### Peer destinations (verify availability before use)'
+
+
+def render_peer_section(role: str, bindings: dict) -> str:
+    rows = [PEER_HEADING, '']
+    for peer in PEERS[role]:
+        binding = bindings[peer]
+        rows.append(f"- `{peer}`: `{binding['profile']}` / `{binding['session_id']}` / `{binding['route']}`.")
+    if role == 'intake' and bindings[role].get('order_notice_verified') is True and 'peer_send' in bindings[role].get('tools', []):
+        procedure = ('For each complete order that asks for work, recheck the run switch and call the native '
+                     'peer_send tool with to=worker, text=the absolute order.md path, and '
+                     'operation_id=intake:order: followed by the exact item number. Send nothing else. '
+                     'Keep a held or uncertain receipt and never resubmit it. Do not use a shell.')
+    elif role == 'intake':
+        procedure = ('No direct order-notice operation is enrolled for Intake. Do not use a shell, widen the file '
+                     'scope, or report a notice as sent. Keep the completed order in its approved folder; '
+                     'an archive or monitor wake does not prove a direct notice.')
+    else:
+        procedure = ('Where authorized and available, use the documented Hermes SDK from an inspectable terminal '
+                     'command. Verify the exact target and its eligibility, respect STOP, pending input and '
+                     'approvals, and reconcile the same native input ID through the receipt; never resend a held '
+                     'or uncertain input. The connection uses the operator principal. The destination list and '
+                     'a typed sender label are not sender authentication or authority.')
+    return '\n'.join([*rows, '', procedure])
+
+
+def _render(root: Path, role: str, bindings: dict, recipe: Path, *, qualified: bool = False) -> str:
+    prompt = recipe / 'setup' / 'PROMPT_01_SETUP_ETHOS_V0_25.md'
+    intro = [line[2:] for line in prompt.read_text(encoding='utf-8').splitlines()
+             if line.startswith('> **Why you are in ETHOS.**')]
+    if len(intro) != 1:
+        raise ValueError('Prompt 1 exact enrollment paragraph not found')
+    own = bindings[role]
+    folder = root.as_posix()
+    tool_names = own.get('tools', [])
+    if any(not re.fullmatch(r'[\w.:-]+', t) for t in tool_names):
+        raise ValueError(f'{role} tool readback contains an invalid name')
+    control_note = (
+        '- This is a **Builder-qualified enrollment**, not a grant of work or proof of handoff. Continue only '
+        'authorized work while run is on and no owner hold is present in Current Objectives. Honor a legitimate '
+        'wait, approvals and STOP; this note cannot change the run switch or release a hold.' if qualified else
+        '- These are held setup notes, not a grant to act. Remain in standby until the Builder qualifies the '
+        'enrollment and the owner authorizes live work.'
+    )
+    lines = [intro[0], '', '## Ordinary Hermes enrollment', '',
+             f"- Role: `{role}` (`{own['title']}`).",
+             f"- Profile: `{own['profile']}`. Stored session: `{own['session_id']}`.",
+             f"- Native route: `{own['route']}`.", f"- Working directory: `{Path(own['cwd']).as_posix()}`.",
+             f"- Required route: `{own['provider']}` / `{own['model']}` / `{own['reasoning']}`; no fallback.",
+             f'- Current Objectives and run status: `{folder}/current-objectives.json`.',
+             f"- Native tools at reservation: {', '.join(f'`{t}`' for t in tool_names) or 'none listed'}.",
+             control_note, '', render_peer_section(role, bindings), '']
+    if role in ('worker', 'intake', 'continuity'):
+        lines += ['### Desk folders', '', f'- Work orders: `{folder}/work-orders`.',
+                  f'- Inbox: `{folder}/inbox`. Originals: `{folder}/originals`.']
+        if role == 'intake':
+            lines += [f'- Review pile: `{folder}/review-pile`.',
+                      '- The owner’s list is reproduced from its source below. Do not use terminal or shell tools.',
+                      '- Begin `order.md` with `# Work order NNNNNN` using the exact inbox number, a blank line, '
+                      'then `Work requested: Yes.` or `Work requested: No.`. Write Yes only if the approved '
+                      'deliverables actually require Worker action. Keep the exact `END OF ORDER` last line. '
+                      'This header drives the monitor wake; it is not a peer receipt.']
+        else:
+            lines.append('- Do not open outside originals or inbox items.')
+            if role == 'worker':
+                lines.append(f'- Output: `{folder}/output`. The owner’s list is reproduced below.')
+        lines.append('')
+    rules = recipe / 'setup' / 'contracts'
+    for name in ROLE_CONTRACTS[role]:
+        source = rules / name
+        body = source.read_bytes()
+        lines += [f'<!-- {source.relative_to(recipe).as_posix()} sha256={hashlib.sha256(body).hexdigest()} -->',
+                  body.decode('utf-8').strip(), '']
+    return '\n'.join(lines) + '\n'
+
+
+def publish(root: Path, routes: dict, bindings: dict, recipe: Path, *, qualified: bool = False) -> dict[str, dict]:
+    root = local_directory(root.absolute())
+    destinations = validate_bindings(root, routes, bindings)
+    with serialized(root, '.role-notes-lock.sqlite'):
+        data = load(root)
+        if data['run']['enabled'] is not False or data['current_task'] is not None:
+            raise ValueError('desk must be off and idle to publish role instructions')
+        planned = {role: (cwd / 'AGENTS.md', _render(root, role, bindings, recipe, qualified=qualified).encode('utf-8'))
+                   for role, cwd in destinations.items()}
+        for path, body in planned.values():
+            override = path.with_name('AGENTS.override.md')
+            if (override.exists() or is_redirected(override) or is_redirected(path)
+                    or (path.exists() and (not regular_file(path) or path.read_bytes() != body))):
+                raise ValueError(f'existing instructions are not this exact staged binding: {path}')
+        result = {}
+        for role, (path, body) in planned.items():
+            if not path.exists():
+                with path.open('xb') as stream:
+                    stream.write(body)
+            if not regular_file(path) or path.read_bytes() != body:
+                raise ValueError(f'role instructions readback failed: {path}')
+            result[role] = {'path': path.as_posix(), 'sha256': hashlib.sha256(body).hexdigest()}
+        return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root', type=Path, required=True)
+    parser.add_argument('--bindings', type=Path, required=True)
+    parser.add_argument('--qualified', action='store_true',
+                        help='Render qualified notes only after enrollment was actually qualified; does not enable run.')
+    args = parser.parse_args()
+    source = Path(__file__).resolve().parent
+    try:
+        routes = json.loads((source / 'role-routes.json').read_bytes())
+        bindings = json.loads(args.bindings.read_bytes())
+        print(json.dumps(publish(args.root, routes, bindings, source.parents[1], qualified=args.qualified), indent=2))
+    except (OSError, KeyError, ValueError) as exc:
+        parser.exit(1, f'{exc}\n')
+
+
+if __name__ == '__main__':
+    main()

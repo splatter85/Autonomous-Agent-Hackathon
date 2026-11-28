@@ -1,0 +1,11 @@
+{
+  "schema": "ethos.role-routes.v1",
+  "provider": "openai-api",
+  "source": "cli",
+  "roles": {
+    "worker": {"profile": "default", "title": "ETHOS Worker (v15)", "model": "gpt-6.2-sol", "reasoning": "xhigh"},
+    "director": {"profile": "default", "title": "ETHOS Director (v15)", "model": "gpt-6.2-astra", "reasoning": "high"},
+    "continuity": {"profile": "default", "title": "ETHOS Continuity (v15)", "model": "gpt-6.1-terra", "reasoning": "high"},
+    "intake": {"profile": "agentware-v15-work-intake", "title": "ETHOS Work Intake (v15)", "model": "gpt-6.1-terra", "reasoning": "high"}
+  }
+}

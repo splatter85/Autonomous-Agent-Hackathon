@@ -1,0 +1,69 @@
+{
+  "schema": "ethos.install.v1",
+  "status": "partially-applied",
+  "note": "Portable declarations and prior qualification status, not an executable installer. Resolve the checkout, desk path and exact Intake session from the operator-selected workspace and local role-bindings.json. Keep that binding and private provider configuration out of Git.",
+  "components": [
+    {
+      "id": "intake-scope",
+      "why": "Prompt 1 item 2 requires work intake's writes to be limited to the work-orders and review-pile folders, and forbids delete and move where the host allows it. The toolset alone cannot do it: a `file`-only catalog still accepts any path.",
+      "applied": "APPLIED 2026-11-27 to the intake profile 'agentware-v15-work-intake', which serves only the enrolled Intake session, so the hook's deny-all-for-other-sessions behaviour cannot reach another chat. `hermes -p agentware-v15-work-intake plugins enable ethos-intake-scope` reported 'Gateway reloaded plugins - active in the running gateway now: hooks'. Candidate remaining check: a real dispatch probe against the live enrolled session.",
+      "scope": "one exact session",
+      "source": "runtime/ethos/plugins/ethos-intake-scope",
+      "validated": "stock `hermes plugins validate` ok with no warnings; real tool-dispatch fixture allowed a scoped inbox read and an order write and refused outside writes, patch, wrong session and held-inbox reads (runtime/ethos/tests/native_intake_scope.py, runtime/ethos/tests/test_intake_scope.py)",
+      "settings": {
+        "plugins.entries.ethos-intake-scope.settings.desk_root": "<operator-selected desk root>",
+        "plugins.entries.ethos-intake-scope.settings.session_id": "<role-bindings.json roles.intake.session_id>",
+        "plugins.entries.ethos-intake-scope.settings.order_notice": false
+      },
+      "order_notice": "The candidate file-only plugin exposes one native order pointer when order_notice is explicitly true. The disposable named-profile dispatch fixture verified the host session and route and one pointer at a simulated gateway. The enrolled Intake has not been upgraded or qualified. Keep it disabled until protected enrollment repair is approved and the receiving Worker can take the notice.",
+      "apply": [
+        "install the plugin directory into the intake profile's plugins folder",
+        "hermes -p agentware-v15-work-intake config set plugins.entries.ethos-intake-scope.settings.desk_root '<desk root>'",
+        "hermes -p agentware-v15-work-intake config set plugins.entries.ethos-intake-scope.settings.session_id '<intake session id>'",
+        "hermes -p agentware-v15-work-intake plugins enable ethos-intake-scope",
+        "the plugin enable hot-reloads the hooks into the running gateway on v0.23.4 (the re-serve/restart step is only a fallback when no gateway answers)",
+        "verify with a real dispatch probe, not tools.show: tools.show returns the profile's full catalogue even for sessions the hook refuses, so it cannot show the boundary",
+        "use the exact argument sets the plugin allows - search_files is permitted only with {path, target=files, pattern='*'} and limit/offset, so the tool schema's output_mode, file_glob, context and order are refused"
+      ],
+      "verified": "disposable-profile dispatch probe, 39 checks: allowed the scoped reads, a filename listing and writes to work-orders and review-pile (including a new numbered folder); refused writes to output, inbox, originals, roles and the objective record, patch, an embedded delete operation, terminal rm/mv, an unbound or empty session id, absolute paths, ../ escapes and reserved DOS names. delete and move are forbidden. peer_send was policy-checked only (no peer tool installed to dispatch).",
+      "risk": "VERIFIED 2026-11-27 on a disposable profile: this hook is DENY-ALL for every session it is not bound to. Any other session id, and an empty one, gets 'not the enrolled Intake session' for every tool; a missing or malformed desk_root/session_id installs the same deny-all with no diagnostic naming the bad setting. Because the four role chats share the owner's working profile, enabling it there would strip every tool from every other chat in that profile, not just limit Intake. Do NOT enable this in the working profile; it is safe only on a profile that serves solely the subscribed session. The bound id must be exactly lowercase local-[0-9a-f]{64}.",
+      "remove": "Disable ethos-intake-scope in its own Intake profile and remove its plugin directory and configured settings. Retain the desk notice ledger for receipt reconciliation."
+    },
+    {
+      "id": "role-peer-messaging",
+      "why": "Prompt 1 item 3 allows direct model-callable native messaging OR the host's documented SDK from an inspectable terminal command. The SDK route is used, so this component is not required.",
+      "decision": "NOT INSTALLED 2026-11-27, owner-approved. The plugin as shipped binds one peer per PROFILE, so four roles sharing the working profile cannot each hold a live identity (verified: a second session in one profile sees the three tools and every call returns 'this Hermes turn is not enrolled'), and item 3 permits the documented SDK route instead. Kept declared as an optional upgrade for real per-peer keys.",
+      "scope": "one peer per PROFILE (verified on v0.23.4), not one per session",
+      "verified": "two disposable homes with one peer each: peer_send returned {ok, message_id, state pending, sender, recipient}; the recipient's turn received a signed envelope with a claim_token, answered peer_ack, and both sides then read state 'received' via peer_status. In one profile: a second session sees the three tools but every call returns 'this Hermes turn is not enrolled', and two plugin copies in one profile still yield exactly one live identity.",
+      "shared_profile_consequence": "The four role chats all live in the owner's working profile, so at most ONE role can hold live peer tools; the others would look capable and fail every send. Real peer identity for four roles needs four named profiles (one gateway each) or a plugin change to bind per session - it is not a configuration fix.",
+      "native_alternative_is_not_peer_auth": "gateway attach -> session.resume -> prompt.submit carries the connection's operator principal and yields an admission row plus a transcript row. That is transport mitigation: it removes the operator-as-relay failure mode but proves nothing about which peer sent the text, and any sender can forge it.",
+      "source": "hermes-peer-messaging v0.2.0 (separately reviewed; not bundled)",
+      "settings": {
+        "plugins.entries.hermes-peer-messaging.settings.peer": "one enrolled session id and route per role, taken from role-bindings.json"
+      },
+      "apply": [
+        "install the plugin into the working profile",
+        "bind one peer per role from role-bindings.json (send names the role, never a display title)",
+        "hermes plugins enable hermes-peer-messaging",
+        "exercise one real message and reconcile its receipt through acceptance, receipt and consumption"
+      ],
+      "risk": "peer sends are side-effecting; delivery identity must not be inferred from a typed label.",
+      "remove": "hermes plugins disable hermes-peer-messaging and delete its settings"
+    },
+    {
+      "id": "monitor",
+      "why": "Prompt 1 items 5 and 6 require a model-free monitor with per-role wake accounting and the retained attention thresholds.",
+      "scope": "one guarded supervisor and its one watcher",
+      "source": "runtime/ethos/monitor.py and runtime/ethos/monitor_policy.py",
+      "apply": [
+        "stop the legacy monitor and verify both owners are gone before starting the revised supervisor",
+        "start the documented supervisor with the selected desk root and verify both role routes using the local status command",
+        "verify one real wake against its native request identity and verify quiet standby; do not equate a queued wake with a start"
+      ],
+      "risk": "The process stop flag is not the owner hold. The monitor rechecks owner controls before admission, but an already accepted wake is an in-flight effect.",
+      "remove": "request cooperative process stop with --stop; confirm both OS guards are released with --status; retain the receipt state and evidence",
+      "applied": "Legacy monitor used for the earlier live Intake wake; revised monitor verified in an isolated, headless desk only, not cut over to the live desk.",
+      "remaining": "Complete the Worker's wake from an eligible new order, companion notices, and a live cutover with the separate Mailpit and desk-drop spool running."
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+ETHOS = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ETHOS))
+from role_notes import PEERS, publish, validate_bindings
+
+
+class RoleNotesTest(unittest.TestCase):
+    def setUp(self):
+        temp_root = Path(os.environ['TMPDIR']).resolve()
+        self.assertFalse(temp_root.is_relative_to(ETHOS.parents[1]))
+        scratch = tempfile.TemporaryDirectory(dir=temp_root)
+        self.addCleanup(scratch.cleanup)
+        self.root = Path(scratch.name)
+        self.routes = json.loads((ETHOS / 'role-routes.json').read_bytes())
+        self.bindings = {}
+        self.objectives(False)
+        for i, (role, spec) in enumerate(self.routes['roles'].items(), 1):
+            cwd = self.root if role == 'worker' else self.root / 'roles' / role
+            cwd.mkdir(exist_ok=True, parents=True)
+            sid = 'local-' + f'{i:064x}'
+            self.bindings[role] = {**spec, 'cwd': str(cwd), 'session_id': sid,
+                                   'route': f"agent:{spec['profile']}:local:dm:{sid}",
+                                   'provider': 'openai-api', 'source': 'cli', 'tools': ['read_file']}
+
+    def objectives(self, enabled):
+        (self.root / 'current-objectives.json').write_text(json.dumps({
+            'schema': 'ethos.current-objectives.v1', 'run': {'enabled': enabled}, 'current_task': None}))
+
+    def test_working_profile_shares_worker_director_and_continuity_but_not_intake(self):
+        for role in ('worker', 'director', 'continuity'):
+            self.assertEqual(self.routes['roles'][role]['profile'], 'default')
+        self.assertNotEqual(self.routes['roles']['intake']['profile'], 'default')
+        self.bindings['worker']['route'] = f"agent:main:local:dm:{self.bindings['worker']['session_id']}"
+        self.assertEqual(set(validate_bindings(self.root, self.routes, self.bindings)), set(self.bindings))
+        self.routes['roles']['intake']['profile'] = 'default'
+        intake = self.bindings['intake']
+        intake.update(profile='default', route=f"agent:main:local:dm:{intake['session_id']}")
+        with self.assertRaisesRegex(ValueError, 'Intake.*separate profile'):
+            validate_bindings(self.root, self.routes, self.bindings)
+
+    def test_exact_preface_and_role_owned_files(self):
+        saved = publish(self.root, self.routes, self.bindings, ETHOS.parents[1])
+        self.assertEqual(len(saved), 4)
+        prompt = (ETHOS.parents[1] / 'setup/PROMPT_01_SETUP_ETHOS_V0_25.md').read_text(encoding='utf-8')
+        opener = next(line[2:] for line in prompt.splitlines() if line.startswith('> **Why you are in ETHOS.**'))
+        worker = (self.root / 'AGENTS.md').read_text(encoding='utf-8')
+        intake = (self.root / 'roles/intake/AGENTS.md').read_text(encoding='utf-8')
+        self.assertTrue(worker.startswith(opener + '\n'))
+        self.assertTrue(intake.startswith(opener + '\n'))
+        self.assertIn('Worker end-of-turn rules (v2)', worker)
+        self.assertIn("The owner's list (v1)", intake)
+        self.assertNotIn('Worker end-of-turn rules', intake)
+        self.assertIn(self.bindings['worker']['session_id'], intake)
+        self.assertIn('`# Work order NNNNNN`', intake)
+        self.assertIn('`Work requested: Yes.` or `Work requested: No.`', intake)
+        self.assertEqual(saved, publish(self.root, self.routes, self.bindings, ETHOS.parents[1]))
+
+    def test_qualified_notes_are_run_governed_and_use_exact_peer_bindings(self):
+        publish(self.root, self.routes, self.bindings, ETHOS.parents[1], qualified=True)
+        count = 0
+        for role, own in self.bindings.items():
+            text = (Path(own['cwd']) / 'AGENTS.md').read_text(encoding='utf-8')
+            self.assertIn('Builder-qualified enrollment', text)
+            self.assertIn('while run is on and no owner hold is present', text)
+            self.assertNotIn('remain in standby', text)
+            self.assertNotIn('`peer_ack`', text)
+            self.assertNotIn('`peer_status`', text)
+            for peer in PEERS[role]:
+                b = self.bindings[peer]
+                line = f"- `{peer}`: `{b['profile']}` / `{b['session_id']}` / `{b['route']}`."
+                self.assertEqual(text.splitlines().count(line), 1)
+                count += 1
+            if role == 'intake':
+                self.assertIn('No direct order-notice operation is enrolled for Intake', text)
+                self.assertIn('Do not use a shell', text)
+                self.assertNotIn('inspectable terminal command', text)
+            else:
+                self.assertIn('operator principal', text)
+                self.assertIn('never resend a held or uncertain input', text)
+        self.assertEqual(count, 9)
+
+    def test_default_notes_do_not_qualify_the_desk(self):
+        publish(self.root, self.routes, self.bindings, ETHOS.parents[1])
+        text = (self.root / 'AGENTS.md').read_text(encoding='utf-8')
+        self.assertIn('held setup', text)
+        self.assertNotIn('Builder-qualified enrollment', text)
+        self.assertNotIn('`peer_ack`', text)
+        self.assertNotIn('`peer_status`', text)
+
+    def test_never_overwrite_existing_instructions_or_publish_others(self):
+        note = self.root / 'roles/intake/AGENTS.md'
+        note.write_text('Original owner instructions.')
+        with self.assertRaisesRegex(ValueError, 'existing instructions'):
+            publish(self.root, self.routes, self.bindings, ETHOS.parents[1])
+        self.assertEqual(note.read_text(), 'Original owner instructions.')
+        self.assertFalse((self.root / 'AGENTS.md').exists())
+
+    def test_wrong_route_or_active_desk_refused(self):
+        self.bindings['director']['reasoning'] = 'low'
+        with self.assertRaisesRegex(ValueError, 'binding'):
+            validate_bindings(self.root, self.routes, self.bindings)
+        self.bindings['director']['reasoning'] = 'high'
+        self.objectives(True)
+        with self.assertRaisesRegex(ValueError, 'off and idle'):
+            publish(self.root, self.routes, self.bindings, ETHOS.parents[1])
+
+if __name__ == '__main__':
+    unittest.main()
