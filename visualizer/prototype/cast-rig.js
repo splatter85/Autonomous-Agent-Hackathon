@@ -93,6 +93,7 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
     return e;
   }
 
+  const rearUpper=element(body,'g',{'data-cast-part':'rear-upper-arms'});
   const trunk=element(body,'g',{'data-cast-part':'seated-body'});
   installSeatedSupport({character,trunk,defs,sprite,uid});
   const face=element(trunk,'g',{'data-cast-part':character==='atlas'?'optic':'head'});
@@ -155,7 +156,8 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
   } else if (character==='atlas') {
     // The photographic white shell and black rim remain fixed. Only pixels
     // inside the machined opening can move. Keep the original brass lens ring.
-    const aperture='M501 319 Q570 310 643 320 Q656 354 647 393 L641 403 Q573 412 498 402 Q484 360 501 319Z';
+    const aperture='M495 311 Q570 300 649 312 Q666 354 654 398 L646 412 Q573 422 492 410 Q474 360 495 311Z';
+    element(face,'path',{d:aperture,fill:'#171a1d',stroke:'#777977','stroke-width':3.2});
     const clip=element(defs,'clipPath',{id:uid+'-aperture'});
     element(clip,'path',{d:aperture});
     const recess=element(face,'g',{'clip-path':'url(#'+uid+'-aperture)'});
@@ -164,7 +166,7 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
     const carrier=element(recess,'g',{'data-cast-part':'moving-lens'});
     element(carrier,'ellipse',{cx:572,cy:361,rx:56,ry:54,fill:metalFill,stroke:'#26221b','stroke-width':2});
     sprite(carrier,'optic');
-    const shutter=element(recess,'path',{d:'M482 311H660V360Q572 371 482 360ZM482 413H660V369Q572 359 482 369Z',fill:'#393b3a'});
+    const shutter=element(recess,'path',{d:'M470 295H670V360Q572 371 470 360ZM470 425H670V369Q572 359 470 369Z',fill:'#393b3a'});
     updateFace=pose=>{
       const {x,y}=atlasTravel(pose.viewWeights||{[pose.view]:1},pose.gazeX,pose.gazeY);
       const scale=pose.expression==='surprised'?1.12:pose.expression==='delighted'||pose.expression==='happy'?1.05:pose.expression==='determined'||pose.expression==='focused'?.94:1;
@@ -184,8 +186,11 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
       const pitch=(weights.thinking||0)+.68*(weights.working||0);
       track(pose.gazeX,pose.gazeY);
       const [nx,ny]=spec.neck;
-      const head=new DOMMatrix().translate(nx,ny).rotate(pose.tilt).translate(0,pitch*6)
-        .skewX(yaw*4).scale(1-.045*Math.abs(yaw),1-.065*pitch).translate(-nx,-ny);
+      const recline=Math.max(0,Math.min(1,pose.recline/18));
+      // Keep the head rigid: remove the trunk's recline foreshortening at
+      // the neck, then translate/tilt and allow only a subtle fixed-view yaw.
+      const head=new DOMMatrix().translate(nx,ny).scale(1/(1-.026*recline),1/(1-.095*recline))
+        .rotate(pose.tilt).translate(yaw*2,pitch*5).skewX(yaw*2).translate(-nx,-ny);
       transform(face,head);
       dim.setAttribute('display',pose.blink||pose.expression==='sleepy'?'inline':'none');
     };
@@ -196,7 +201,8 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
   const arms={};
   for(const side of SIDES){
     const group=element(front,'g',{'data-arm':side});
-    const upper=element(group,'g'), fore=element(group,'g'), palm=element(group,'g');
+    const splitUpper=character==='aureus'||character==='atlas';
+    const upper=element(splitUpper?rearUpper:group,'g',{'data-cast-link':side+'-upper'}), fore=element(group,'g',{'data-cast-link':side+'-fore'}), palm=element(group,'g');
     const propLayer=element(group,'g',{'data-grip-layer':side});
     const [gripX,gripY]=spec[side][3];
     const fingers=element(group,'g',{'data-grip-origin':side,'data-grip-x':gripX,'data-grip-y':gripY});
@@ -227,10 +233,12 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
     const bodyFrame=new DOMMatrix().translate(seat.x,seat.y).scale(spec.scale).translate(-sx,-sy)
       .translate(hx,hy).rotate(pose.lean).translate(-hx,-hy)
       .translate(sx,sy).scale(1-.026*pitch,1-.095*pitch).translate(-sx,-sy);
-    transform(trunk,bodyFrame);
+    // Atlas rides low at the desk, with arm arches retained above the shell.
+    const visibleBody=character==='atlas'?bodyFrame.translate(0,100):bodyFrame;
+    transform(trunk,visibleBody);
     updateFace(pose);
-    gazeFrame=eyeFrameAt(bodyFrame,...eyeCenter);
-    world.seat=seat;world.sceneNeck=project(bodyFrame,spec.neck);
+    gazeFrame=eyeFrameAt(visibleBody,...eyeCenter);
+    world.seat=seat;world.sceneNeck=project(visibleBody,spec.neck);
     for (const side of SIDES) {
       const arm=arms[side];
       const requestedDepth=next[side+'ArmDepth']??next.armDepth;
@@ -238,20 +246,27 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
       const depth=pose[side+'ArmDepth']==='behind'?behind:front;
       if(arm.group.parentNode!==depth)depth.append(arm.group);
       const [srcShoulder,srcElbow,srcWrist,srcGrip]=spec[side];
-      const shoulder=project(bodyFrame,srcShoulder),grip=driver.getGripPose(side);
-      const handFrame=new DOMMatrix().translate(grip.x,grip.y).rotate(grip.angle)
-        .scale(spec.scale).translate(-srcGrip[0],-srcGrip[1]);
+      const inward=side==='left'?1:-1;
+      const shoulderSource=character==='aureus'?[srcShoulder[0]+inward*15,srcShoulder[1]]:srcShoulder;
+      // Keep Atlas arches 40 px higher relative to its lowered shell.
+      const shoulder=project(character==='atlas'?bodyFrame.translate(0,20):bodyFrame,shoulderSource),grip=driver.getGripPose(side);
+      const mode=pose[side+'Grip']??'open';
+      const restWeight=mode==='open'?Math.max(0,1-(Math.abs(pose[side+'Shoulder']||0)+Math.abs(pose[side+'Elbow']||0)+Math.abs(pose[side+'Wrist']||0))/35):0;
+      const restAngle=character==='aureus'?-inward*58*restWeight:0;
+      const handScale=spec.scale*(character==='aureus'?.67:1);
+      const handFrame=new DOMMatrix().translate(grip.x,grip.y).rotate(grip.angle+restAngle)
+        .scale(handScale).translate(-srcGrip[0],-srcGrip[1]);
       const wrist=project(handFrame,srcWrist);
-      const elbow=elbowBetween(shoulder,wrist,distance(srcShoulder,srcElbow)*spec.scale,
-        distance(srcElbow,srcWrist)*spec.scale,side);
+      const linkScale=spec.scale*(character==='aureus'?.78:1);
+      const elbow=elbowBetween(shoulder,wrist,distance(srcShoulder,srcElbow)*linkScale,
+        distance(srcElbow,srcWrist)*linkScale,side);
       placeLink(arm.upper,srcShoulder,srcElbow,shoulder,elbow,spec.scale);
       placeLink(arm.fore,srcElbow,srcWrist,elbow,wrist,spec.scale);
       transform(arm.palm,handFrame);
       transform(arm.fingers,handFrame);
-      const mode=pose[side+'Grip']??'open';
       const amount=mode==='open'?0:Math.min(1,Math.max(0,pose[side+'GripAmount']??1));
       const [gx,gy]=srcGrip;
-      const bend={sheet:.28,pen:.48,capsule:.38}[mode]??0;
+      const bend=(character==='aureus'?{sheet:.16,pen:.25,capsule:.22}:{sheet:.28,pen:.48,capsule:.38})[mode]??0;
       const curlFrame=new DOMMatrix().translate(gx,gy).rotate(amount*(side==='left'?-5:5))
         .scale(1-.08*amount,1-bend*amount).translate(-gx,-gy);
       transform(arm.curl,curlFrame);

@@ -3,7 +3,7 @@ const views = ['front', 'left', 'right', 'working', 'thinking'];
 const profiles = {
   pixel:  {eye:46, lead:100, turn:225, glance:[4.8,10.6], hold:[650,1030], tilt:2.7, pen:14, quiet:1.00},
   nexus:  {eye:55, lead:128, turn:260, glance:[6.1,13.1], hold:[660,1250], tilt:1.65, pen:7, quiet:1.08},
-  atlas:  {eye:76, lead:110, turn:205, glance:[5.0,12.0], hold:[550,960], tilt:0, pen:8, quiet:0.95},
+  atlas:  {eye:38, lead:70, turn:145, glance:[5.0,12.0], hold:[550,960], tilt:0, pen:8, quiet:0.95},
   aureus: {eye:65, lead:135, turn:290, glance:[6.9,14.6], hold:[790,1350], tilt:1.25, pen:6, quiet:1.12}
 };
 const events = {

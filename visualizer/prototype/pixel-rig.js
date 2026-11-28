@@ -194,7 +194,7 @@ export function createPixelRig({ chairLayer, bodyLayer, armLayer, assetBase, idP
     }
     setNumber("recline", 0, 18);
     setNumber("lean", -10, 10);
-    setNumber("shiftX", -180, 180);
+    setNumber("shiftX", -280, 180);
     // A shared depth resets both arms. A side supplied on the same call wins.
     for (const side of Object.keys(ARMS)) {
       const key = side + "ArmDepth";

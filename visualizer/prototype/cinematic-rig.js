@@ -56,8 +56,9 @@ export function installCastFingers({character,side,curl,defs,sprite,uid,spec}) {
       // Narrow pen grips stagger more deeply than a broad cylindrical carrier.
       const outside=(side==='left'?segments.length-i-1:i)/(segments.length-1);
       const bend=(mode==='sheet'?.08:mode==='pen'?.25:.16)*value;
-      const turn=(side==='left'?-1:1)*bend*(2+outside*16);
-      const scale=1-bend*(.25+.75*outside);
+      const articulation=character==='aureus'&&mode==='pen'?1.6:1;
+      const turn=(side==='left'?-1:1)*bend*(2+outside*16)*articulation;
+      const scale=1-bend*(.25+.75*outside)*articulation;
       pivot.setAttribute('transform',`translate(${x} ${y}) rotate(${turn}) scale(1 ${scale}) translate(${-x} ${-y})`);
     }
   };

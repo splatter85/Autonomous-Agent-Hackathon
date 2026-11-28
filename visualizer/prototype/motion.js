@@ -15,11 +15,17 @@ export function pixelContact(pose,side){
   const angle=((pose[side+'Shoulder']||0)+(pose[side+'Elbow']||0)+(pose[side+'Wrist']||0))*rad;
   return{x:768+(pose.shiftX||0)+.48*(p[0]-543),y:177+.48*(p[1]+86*.095*recline*1.55),angle:Math.atan2(Math.sin(angle)*sy,Math.cos(angle)*sx)/rad+(pose.lean||0)};
 }
-export function solveContact(side,target,initial={}){
+export function solveContact(side,target,initial={},options={}){
   const keys=['Shoulder','Elbow','Wrist'].map(j=>side+j),limits=[135,145,95];
   const base={...initial,recline:0};
   const anchor=pixelContact(base,side),continuity=Math.hypot(anchor.x-target.x,anchor.y-target.y)<35?.005:0;
-  const cost=p=>{const g=pixelContact(p,side);const angle=Number.isFinite(target.angle)?((g.angle-target.angle+540)%360)-180:0;return(g.x-target.x)**2+(g.y-target.y)**2+angle**2*.015+(p[keys[2]]||0)**2*.00003+continuity*keys.reduce((sum,key)=>sum+((p[key]||0)-(base[key]||0))**2,0);};
+  const cost=p=>{const g=pixelContact(p,side);const angle=Number.isFinite(target.angle)?((g.angle-target.angle+540)%360)-180:0;
+    // A weak, bounded elbow preference chooses the outward alternative in
+    // desk-working poses without moving a registered fingertip off its prop.
+    const s=specs[side],elbow=turn(s.elbow,s.shoulder,p[keys[0]]||0);
+    const outward=(elbow[0]-s.shoulder[0])*(side==='left'?-1:1);
+    const elbowCost=options.preferElbowOut?Math.min(4,.003*Math.max(0,20-outward)**2):0;
+    return(g.x-target.x)**2+(g.y-target.y)**2+angle**2*.015+(p[keys[2]]||0)**2*.00003+continuity*keys.reduce((sum,key)=>sum+((p[key]||0)-(base[key]||0))**2,0)+elbowCost;};
   const candidates=[base,...[-65,65].map(elbow=>({...base,[keys[1]]:elbow,[keys[2]]:0})),...[-100,100].map(shoulder=>({...base,[keys[0]]:shoulder,[keys[1]]:0,[keys[2]]:0}))];
   let best=base,bestCost=Infinity;
   for(let p of candidates){p={...p};for(const k of keys)p[k]??=0;let score=cost(p);
