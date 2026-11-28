@@ -107,8 +107,8 @@ globalThis.Image=class {
 const frames = [];
 let elapsed = 0;
 globalThis.requestAnimationFrame = callback => frames.push(callback);
-async function tick() {
-  elapsed += 32;
+async function tick(frameMs=32) {
+  elapsed += frameMs;
   for (const callback of frames.splice(0)) callback(elapsed);
   await new Promise(resolve => setImmediate(resolve));
 }
@@ -247,3 +247,34 @@ for (const reduced of [false,true]) {
 
 const {checkPlaybackBoundaries}=await import('./playback-boundaries.mjs');
 await checkPlaybackBoundaries({app,control,click,start,tick,media,imageDecodes});
+
+// A row's initial SVG move positions the pen. A writing stroke must deposit a line of its own.
+const inkPath=props.get('active-paper').querySelector('[data-paper-shape="flat"]').children.at(-1);
+const strokeIds=Array.from({length:12},(_,i)=>`nib-0-${Math.floor(i/4)}-${i%4}`);
+for(const frameMs of [1000/60,32,43,60]){
+  start('local',false);
+  const epoch=app.sound.snapshot().epoch, lengths=new Map();
+  let previousPath='',previousPoint=null,frames=0;
+  while(app.getMotion().busy&&frames++<3000){
+    await tick(frameMs);
+    const path=inkPath.getAttribute('d');
+    if(!path||path===previousPath)continue;
+    const added=path.slice(previousPath.length);
+    const id=inkPath.getAttribute('data-stroke-id');
+    for(const [,command,x,y] of added.matchAll(/([ML])([-\d.]+) ([-\d.]+)/g)){
+      const point={x:Number(x),y:Number(y)};
+      if(command==='L'){
+        assert.ok(previousPoint&&id,'New ink must have a stroke identity');
+        lengths.set(id,(lengths.get(id)||0)+Math.hypot(point.x-previousPoint.x,point.y-previousPoint.y));
+      }else if(!added.includes('L'))assert.equal(id,null,'A move alone does not paint a stroke');
+      previousPoint=point;
+    }
+    previousPath=path;
+  }
+  assert.ok(frames<3000,'Writing cycle did not settle');
+  const cues=app.sound.trace().filter(row=>row.epoch===epoch&&row.name==='nib').map(row=>row.id);
+  assert.deepEqual(cues,strokeIds);
+  assert.deepEqual([...lengths.keys()],strokeIds);
+  for(const [id,travel] of lengths)assert.ok(travel>5,id+' must paint a substantial part of its 7 px stroke');
+  console.log('Twelve distinct visible lines and matching nib cues passed at '+frameMs.toFixed(2)+' ms per frame.');
+}

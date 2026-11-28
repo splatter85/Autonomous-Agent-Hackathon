@@ -280,7 +280,7 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
       if(last&&Math.hypot(last.x-x,last.y-y)<.4&&last.row===row)return;
       inkPoints.push({x,y,row});
       ink.setAttribute('d',inkPoints.map((p,i)=>`${!i||p.row!==inkPoints[i-1].row?'M':'L'}${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join(' '));
-      if(strokeId)ink.setAttribute('data-stroke-id',strokeId);
+      if(strokeId&&last&&last.row===row)ink.setAttribute('data-stroke-id',strokeId);
       else ink.removeAttribute('data-stroke-id');
     },
     setCapsuleOpen(open){capsuleParts.closedCap.setAttribute('display',open?'none':'inline');},

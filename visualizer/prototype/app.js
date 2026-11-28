@@ -199,7 +199,8 @@ async function writePaper(token){
   penClear=false;penProgress=null;penPerformer=null;cosmeticPenAngle=0;syncHeld();
   phase('Writing with the nib on the paper');
   for(let row=0;row<3;row++){
-   const nib={x:720,y:618+row*4},r=117*Math.PI/180,contact={x:nib.x-26*Math.cos(r),y:nib.y-26*Math.sin(r),angle:18};
+   // Land one stroke before the first endpoint so all four strokes move the nib.
+   const nib={x:713,y:618+row*4},r=117*Math.PI/180,contact={x:nib.x-26*Math.cos(r),y:nib.y-26*Math.sin(r),angle:18};
    await reach({left:{x:665,y:607,angle:0},right:contact},{shiftX:-40,lean:4,view:'working'},350,token,t=>{held.pen.rotation=lerp(held.pen.rotation,117,t);syncHeld();});
    for(let stroke=0;stroke<4;stroke++){
     const x=720+stroke*7,nib={x,y:618+row*4+(stroke%2)*1.5};
