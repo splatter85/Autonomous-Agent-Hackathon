@@ -1,0 +1,706 @@
+{
+  "headed": true,
+  "muted": true,
+  "errors": [],
+  "records": [
+    {
+      "file": "pixel-bright-rest.jpg",
+      "phase": "rest",
+      "motion": {
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "character": "pixel",
+        "room": "bright",
+        "held": {},
+        "props": {
+          "paper": {
+            "visible": false
+          },
+          "note": {
+            "visible": false
+          },
+          "cap": {
+            "visible": false
+          },
+          "incoming": {
+            "visible": false
+          },
+          "queued": {
+            "visible": false,
+            "x": 364,
+            "y": 577,
+            "rotation": 0,
+            "scale": 1
+          },
+          "pen": {
+            "visible": true,
+            "x": 816,
+            "y": 634,
+            "rotation": 131,
+            "scale": 1
+          },
+          "capsule": {
+            "visible": true,
+            "x": 894,
+            "y": 606,
+            "rotation": 0,
+            "scale": 1
+          }
+        }
+      }
+    },
+    {
+      "file": "pixel-bright-intake.jpg",
+      "phase": "intake",
+      "motion": {
+        "phase": "The intake prints a new assignment",
+        "busy": true,
+        "paused": false,
+        "character": "pixel",
+        "room": "bright",
+        "held": {},
+        "props": {
+          "paper": {
+            "visible": true,
+            "x": 356.79810878244405,
+            "y": 565.6827423724121,
+            "rotation": -12,
+            "scale": 1
+          },
+          "note": {
+            "visible": false
+          },
+          "cap": {
+            "visible": false
+          },
+          "incoming": {
+            "visible": false
+          },
+          "queued": {
+            "visible": false,
+            "x": 364,
+            "y": 577,
+            "rotation": 0,
+            "scale": 1
+          },
+          "pen": {
+            "visible": true,
+            "x": 816,
+            "y": 634,
+            "rotation": 131,
+            "scale": 1
+          },
+          "capsule": {
+            "visible": true,
+            "x": 894,
+            "y": 606,
+            "rotation": 0,
+            "scale": 1
+          }
+        }
+      }
+    },
+    {
+      "file": "pixel-bright-pickup.jpg",
+      "phase": "pickup",
+      "motion": {
+        "phase": "Reaching for the edge of the sheet",
+        "busy": true,
+        "paused": false,
+        "character": "pixel",
+        "room": "bright",
+        "held": {},
+        "props": {
+          "paper": {
+            "visible": true,
+            "x": 364,
+            "y": 577,
+            "rotation": -12,
+            "scale": 1
+          },
+          "note": {
+            "visible": false
+          },
+          "cap": {
+            "visible": false
+          },
+          "incoming": {
+            "visible": false
+          },
+          "queued": {
+            "visible": false,
+            "x": 364,
+            "y": 577,
+            "rotation": 0,
+            "scale": 1
+          },
+          "pen": {
+            "visible": true,
+            "x": 816,
+            "y": 634,
+            "rotation": 131,
+            "scale": 1
+          },
+          "capsule": {
+            "visible": true,
+            "x": 894,
+            "y": 606,
+            "rotation": 0,
+            "scale": 1
+          }
+        }
+      }
+    },
+    {
+      "file": "pixel-bright-reading.jpg",
+      "phase": "reading",
+      "motion": {
+        "phase": "Lifting and reading the assignment",
+        "busy": true,
+        "paused": false,
+        "character": "pixel",
+        "room": "bright",
+        "held": {
+          "paper": {
+            "side": "left",
+            "point": {
+              "x": -58,
+              "y": -18
+            },
+            "rotation": -12,
+            "scale": 1,
+            "followAngle": false
+          }
+        },
+        "props": {
+          "paper": {
+            "visible": true,
+            "x": 374.9355931661361,
+            "y": 572.482178145909,
+            "rotation": -12,
+            "scale": 1
+          },
+          "note": {
+            "visible": false
+          },
+          "cap": {
+            "visible": false
+          },
+          "incoming": {
+            "visible": false
+          },
+          "queued": {
+            "visible": false,
+            "x": 364,
+            "y": 577,
+            "rotation": 0,
+            "scale": 1
+          },
+          "pen": {
+            "visible": true,
+            "x": 816,
+            "y": 634,
+            "rotation": 131,
+            "scale": 1
+          },
+          "capsule": {
+            "visible": true,
+            "x": 894,
+            "y": 606,
+            "rotation": 0,
+            "scale": 1
+          }
+        }
+      }
+    },
+    {
+      "file": "pixel-bright-writing.jpg",
+      "phase": "writing",
+      "motion": {
+        "phase": "Writing with the nib on the paper",
+        "busy": true,
+        "paused": false,
+        "character": "pixel",
+        "room": "bright",
+        "held": {
+          "pen": {
+            "side": "right",
+            "point": {
+              "x": -26,
+              "y": 0
+            },
+            "rotation": 117.0026419781495,
+            "scale": 1,
+            "followAngle": false
+          }
+        },
+        "props": {
+          "paper": {
+            "visible": true,
+            "x": 716,
+            "y": 630,
+            "rotation": 0,
+            "scale": 1
+          },
+          "note": {
+            "visible": false
+          },
+          "cap": {
+            "visible": false
+          },
+          "incoming": {
+            "visible": false
+          },
+          "queued": {
+            "visible": false,
+            "x": 364,
+            "y": 577,
+            "rotation": 0,
+            "scale": 1
+          },
+          "pen": {
+            "visible": true,
+            "x": 715.8793483643483,
+            "y": 617.9177536021184,
+            "rotation": 117.0026419781495,
+            "scale": 1
+          },
+          "capsule": {
+            "visible": true,
+            "x": 894,
+            "y": 606,
+            "rotation": 0,
+            "scale": 1
+          }
+        }
+      }
+    },
+    {
+      "file": "pixel-bright-retrieve.jpg",
+      "phase": "retrieve",
+      "motion": {
+        "phase": "Retrieving the empty carrier from beneath the desk",
+        "busy": true,
+        "paused": false,
+        "character": "pixel",
+        "room": "bright",
+        "held": {},
+        "props": {
+          "paper": {
+            "visible": true,
+            "x": 716,
+            "y": 630,
+            "rotation": 0,
+            "scale": 1
+          },
+          "note": {
+            "visible": false
+          },
+          "cap": {
+            "visible": false
+          },
+          "incoming": {
+            "visible": false
+          },
+          "queued": {
+            "visible": false,
+            "x": 364,
+            "y": 577,
+            "rotation": 0,
+            "scale": 1
+          },
+          "pen": {
+            "visible": true,
+            "x": 816,
+            "y": 634,
+            "rotation": 131,
+            "scale": 1
+          },
+          "capsule": {
+            "visible": true,
+            "x": 894,
+            "y": 606,
+            "rotation": 0,
+            "scale": 1
+          }
+        }
+      }
+    },
+    {
+      "file": "pixel-bright-lift.jpg",
+      "phase": "lift",
+      "motion": {
+        "phase": "Lifting the empty carrier above the desk",
+        "busy": true,
+        "paused": false,
+        "character": "pixel",
+        "room": "bright",
+        "held": {
+          "capsule": {
+            "side": "right",
+            "point": {
+              "x": 14,
+              "y": 0
+            },
+            "rotation": 0,
+            "scale": 1,
+            "followAngle": false
+          }
+        },
+        "props": {
+          "paper": {
+            "visible": true,
+            "x": 716,
+            "y": 630,
+            "rotation": 0,
+            "scale": 1
+          },
+          "note": {
+            "visible": false
+          },
+          "cap": {
+            "visible": false
+          },
+          "incoming": {
+            "visible": false
+          },
+          "queued": {
+            "visible": false,
+            "x": 364,
+            "y": 577,
+            "rotation": 0,
+            "scale": 1
+          },
+          "pen": {
+            "visible": true,
+            "x": 816,
+            "y": 634,
+            "rotation": 131,
+            "scale": 1
+          },
+          "capsule": {
+            "visible": true,
+            "x": 858.6884269105933,
+            "y": 566.1018555590734,
+            "rotation": 0,
+            "scale": 1
+          }
+        }
+      }
+    },
+    {
+      "file": "pixel-bright-rolling.jpg",
+      "phase": "rolling",
+      "motion": {
+        "phase": "Folding and rolling the finished sheet",
+        "busy": true,
+        "paused": false,
+        "character": "pixel",
+        "room": "bright",
+        "held": {
+          "capsule": {
+            "side": "right",
+            "point": {
+              "x": 14,
+              "y": 0
+            },
+            "rotation": 0,
+            "scale": 1,
+            "followAngle": false
+          }
+        },
+        "props": {
+          "paper": {
+            "visible": true,
+            "x": 716,
+            "y": 630,
+            "rotation": 0,
+            "scale": 1
+          },
+          "note": {
+            "visible": false
+          },
+          "cap": {
+            "visible": true,
+            "x": 796,
+            "y": 603,
+            "rotation": 0,
+            "scale": 1
+          },
+          "incoming": {
+            "visible": false
+          },
+          "queued": {
+            "visible": false,
+            "x": 364,
+            "y": 577,
+            "rotation": 0,
+            "scale": 1
+          },
+          "pen": {
+            "visible": true,
+            "x": 816,
+            "y": 634,
+            "rotation": 131,
+            "scale": 1
+          },
+          "capsule": {
+            "visible": true,
+            "x": 873.1532086119016,
+            "y": 603.5107350231443,
+            "rotation": 0,
+            "scale": 1
+          }
+        }
+      }
+    },
+    {
+      "file": "pixel-bright-loading.jpg",
+      "phase": "loading",
+      "motion": {
+        "phase": "Sliding the result into the carrier",
+        "busy": true,
+        "paused": false,
+        "character": "pixel",
+        "room": "bright",
+        "held": {
+          "capsule": {
+            "side": "right",
+            "point": {
+              "x": 14,
+              "y": 0
+            },
+            "rotation": 0,
+            "scale": 1,
+            "followAngle": false
+          },
+          "paper": {
+            "side": "left",
+            "point": {
+              "x": -25,
+              "y": 0
+            },
+            "rotation": 0,
+            "scale": 1,
+            "followAngle": false
+          }
+        },
+        "props": {
+          "paper": {
+            "visible": true,
+            "x": 771.4167139653812,
+            "y": 555.7062941659638,
+            "rotation": 0,
+            "scale": 1
+          },
+          "note": {
+            "visible": false
+          },
+          "cap": {
+            "visible": true,
+            "x": 796,
+            "y": 603,
+            "rotation": 0,
+            "scale": 1
+          },
+          "incoming": {
+            "visible": false
+          },
+          "queued": {
+            "visible": false,
+            "x": 364,
+            "y": 577,
+            "rotation": 0,
+            "scale": 1
+          },
+          "pen": {
+            "visible": true,
+            "x": 816,
+            "y": 634,
+            "rotation": 131,
+            "scale": 1
+          },
+          "capsule": {
+            "visible": true,
+            "x": 818.047611279786,
+            "y": 550.2163753456692,
+            "rotation": 0,
+            "scale": 1
+          }
+        }
+      }
+    },
+    {
+      "file": "pixel-bright-outbound.jpg",
+      "phase": "outbound",
+      "motion": {
+        "phase": "Carrying the closed capsule to the outbound tube",
+        "busy": true,
+        "paused": false,
+        "character": "pixel",
+        "room": "bright",
+        "held": {
+          "capsule": {
+            "side": "right",
+            "point": {
+              "x": 14,
+              "y": 0
+            },
+            "rotation": -5.718789857476608,
+            "scale": 1,
+            "followAngle": false
+          }
+        },
+        "props": {
+          "paper": {
+            "visible": false
+          },
+          "note": {
+            "visible": false
+          },
+          "cap": {
+            "visible": false
+          },
+          "incoming": {
+            "visible": false
+          },
+          "queued": {
+            "visible": false,
+            "x": 364,
+            "y": 577,
+            "rotation": 0,
+            "scale": 1
+          },
+          "pen": {
+            "visible": true,
+            "x": 816,
+            "y": 634,
+            "rotation": 131,
+            "scale": 1
+          },
+          "capsule": {
+            "visible": true,
+            "x": 885.807484505384,
+            "y": 552.7162502580591,
+            "rotation": -5.718789857476608,
+            "scale": 1
+          }
+        }
+      }
+    },
+    {
+      "file": "pixel-bright-tube.jpg",
+      "phase": "tube",
+      "motion": {
+        "phase": "Capsule travelling inside the outbound tube",
+        "busy": true,
+        "paused": false,
+        "character": "pixel",
+        "room": "bright",
+        "held": {},
+        "props": {
+          "paper": {
+            "visible": false
+          },
+          "note": {
+            "visible": false
+          },
+          "cap": {
+            "visible": false
+          },
+          "incoming": {
+            "visible": false
+          },
+          "queued": {
+            "visible": false,
+            "x": 364,
+            "y": 577,
+            "rotation": 0,
+            "scale": 1
+          },
+          "pen": {
+            "visible": true,
+            "x": 816,
+            "y": 634,
+            "rotation": 131,
+            "scale": 1
+          },
+          "capsule": {
+            "visible": true,
+            "x": 1213.2646876142944,
+            "y": 378.2555272651726,
+            "rotation": -34.5085229876684,
+            "scale": 1
+          }
+        }
+      }
+    },
+    {
+      "case": "pixel-bright",
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "phases": [
+        "intake",
+        "lift",
+        "loading",
+        "outbound",
+        "pickup",
+        "reading",
+        "retrieve",
+        "rolling",
+        "tube",
+        "writing"
+      ],
+      "busy": false
+    },
+    {
+      "file": "pixel-bright-end.jpg",
+      "phase": "end",
+      "motion": {
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "character": "pixel",
+        "room": "bright",
+        "held": {},
+        "props": {
+          "paper": {
+            "visible": false
+          },
+          "note": {
+            "visible": false
+          },
+          "cap": {
+            "visible": false
+          },
+          "incoming": {
+            "visible": false
+          },
+          "queued": {
+            "visible": false,
+            "x": 364,
+            "y": 577,
+            "rotation": 0,
+            "scale": 1
+          },
+          "pen": {
+            "visible": true,
+            "x": 816,
+            "y": 634,
+            "rotation": 131,
+            "scale": 1
+          },
+          "capsule": {
+            "visible": false
+          }
+        }
+      }
+    }
+  ]
+}

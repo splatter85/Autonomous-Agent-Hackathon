@@ -1,0 +1,5 @@
+# C17 engineering checkpoint
+
+Runtime source: 0b66725217177c0f980ba51d0d803d10ac3d3cce. C17-R1, R2 and R3 candidate changes and targeted evidence are recorded in the three package receipts. The original C16 baseline is unchanged. The 8 split cases and three branch checks passed with the exact expected receipt/completion/dispatch/delivery/review counts and sampled held-prop contact assertions. Four contact sheets across both rooms were visually inspected. The capture labels indicate sampled phases rather than guaranteed peak contact frames.
+
+The initial native Ultra workers prepared suggestions before the remote outage; their exact detached handoffs were not available to this resumed session. The coordinator applied the retained worktree edits and completed the missing geometry dependencies directly. No new independent worker verification is claimed. No C18 features, live ETHOS changes or C19-C21 work. Owner visual acceptance and final qualification remain open. Native lifecycle filing and Git delivery must be verified separately.

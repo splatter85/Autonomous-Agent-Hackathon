@@ -204,3 +204,8 @@ Owner-approved sequence: AV11 sound; AV12 awareness; AV13 personality and workin
 - [C16 recovery closeout](prototype/work-notes/c16-recovery-closeout.md) records the combined candidate and scoped evidence. The [observation transport contract](prototype/RUNTIME_INTERFACE.md#c16-maintained-publication-reader) describes the default-disabled loopback reader and authored fixture. The [Builder readback](prototype/work-notes/c16-builder-handoff.md) records the running monitor and pending handoff.
 
 The pinned recovery candidate is `b0caa9f07d642a0e497d8e2977127eaf84909b97`. The final visible workshop probe passed 24 rendered cases. A subsequent test-only streaming boundary regression brought the Windows prototype suite to 114 passing tests. The [engineering receipt](prototype/work-notes/c16-recovery-closeout.md) separates the fixture, generated-signal DJ, native performance, simulated lifecycle, and owner checks. Rick's [deferred bored-idle ideas](../docs/campaigns/AGENT-VISUALIZER/README.md#deferred-av18-follow-up-requested-by-rick) remain planned for later.
+
+
+## C17 - bounded repair candidate (2026-11-28)
+
+Runtime 0b66725217177c0f980ba51d0d803d10ac3d3cce. [Package receipts and closeout](prototype/work-notes/c17-closeout.md); [focused evidence](prototype/evidence/c17-focused-20261128/README.md). 30 unit checks, 8 split cycles and 3 alternate outcomes passed in visible muted installed Chrome. R1-R3 repaired scene, cast and choreography; owner visual acceptance and full independent review/qualification remain pending. C18 is next only on owner assignment; no actual ETHOS source changes.
