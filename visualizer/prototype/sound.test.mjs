@@ -1,0 +1,80 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createWorkshopSound, SOUND_CUES, SOUND_GAINS, synthesizeCue} from './sound.js';
+
+function rms(samples) { return Math.sqrt(samples.reduce((sum,x)=>sum+x*x,0)/samples.length); }
+function mockAudio({initialState = 'running', resume} = {}) {
+  let clock = 10, contexts = 0;
+  const sources=[];
+  const parameter=()=>({value:1,setValueAtTime(value){this.value=value;},linearRampToValueAtTime(value){this.value=value;},cancelScheduledValues(){},setTargetAtTime(value){this.value=value;}});
+  const node=()=>({connect(){},disconnect(){}});
+  const ctx={state:initialState,currentTime:1,destination:node(),createWaveShaper:node,
+    createGain:()=>({...node(),gain:parameter()}),createStereoPanner:()=>({...node(),pan:parameter()}),
+    createDynamicsCompressor:()=>Object.fromEntries([...Object.entries(node()),...['threshold','knee','ratio','attack','release'].map(k=>[k,parameter()])]),
+    createBuffer:(_,frames,rate)=>({duration:frames/rate,copyToChannel(){}}),
+    createBufferSource(){const source={...node(),start(t){this.startTime=t;},stop(t){this.stopTime=t;}};sources.push(source);return source;},
+    async resume(){if(resume)await resume();this.state='running';},
+    createMediaStreamDestination:()=>({...node(),stream:{getTracks:()=>[]}})};
+  const sound=createWorkshopSound({contextFactory:()=>{contexts++;return ctx;},clock:()=>clock});
+  const event=(name,id,extra={})=>sound.cue(name,{epoch:0,id,...extra});
+  return {sound,event,ctx,sources,advance:ms=>clock+=ms,contexts:()=>contexts};
+}
+
+test('every published recipe has repeatable finite PCM, edge fades, and distinct alternate takes',()=>{
+  for(const name of SOUND_CUES){
+    const {samples}=synthesizeCue(name), other=synthesizeCue(name,{variant:1}).samples;
+    assert.deepEqual(samples,synthesizeCue(name).samples,name);
+    assert.notDeepEqual(samples,other,name); assert.ok(rms(samples)>.012,name);
+    assert.ok(samples.every(x=>Number.isFinite(x)&&Math.abs(x)<.81),name);
+    assert.equal(Math.abs(samples[0]),0,name);assert.ok(Math.abs(samples.at(-1))<.003,name);
+  }
+});
+test('voice recipes differentiate the cast and Continuity stays over 8 dB below Director',()=>{
+  const spectra=new Set(['pixel','nexus','atlas','aureus'].map(character=>synthesizeCue('thought',{character}).samples[1677]));
+  assert.equal(spectra.size,4);
+  for(let variant=0;variant<4;variant++){
+    const ratio=rms(synthesizeCue('continuity',{variant}).samples)/rms(synthesizeCue('director',{variant}).samples);
+    assert.ok(20*Math.log10(ratio)<-8);
+  }
+});
+test('silent on load and consumed muted/hidden/paused/old cues cannot replay',async()=>{
+  const {sound,event,contexts,sources}=mockAudio();
+  assert.equal(event('intake','a'),false);assert.equal(contexts(),0);assert.equal(sound.createCaptureStream(),null);
+  await sound.setEnabled(true);assert.equal(event('intake','a'),false);assert.equal(event('intake','b'),true);
+  sound.setPaused(true);assert.equal(sound.snapshot().active,0);assert.ok(sources[0].stopTime>1);
+  assert.equal(event('impact','p'),false);sound.setPaused(false);assert.equal(event('impact','p'),false);
+  sound.setHidden(true);assert.equal(event('pen','h'),false);sound.setHidden(false);assert.equal(event('pen','h'),false);
+  sound.reset(1);assert.equal(event('intake','b'),false);assert.equal(event('intake','b',{epoch:1}),true);
+  await sound.setEnabled(false);assert.equal(sound.snapshot().active,0);await sound.setEnabled(true);assert.equal(contexts(),1);
+});
+test('role bursts coalesce separately, reduced playback drops decorative bursts and rate-limits both roles',async()=>{
+  const {sound,event,advance}=mockAudio();await sound.setEnabled(true);
+  assert.equal(event('director','a'),true);assert.equal(event('director','b'),false);assert.equal(event('continuity','a'),true);
+  advance(1201);assert.equal(event('director','c'),true);
+  assert.equal(event('printer','print',{reduced:true}),false);assert.equal(event('director','r',{reduced:true}),true);
+  assert.equal(event('continuity','r',{reduced:true}),false);advance(851);assert.equal(event('continuity','s',{reduced:true}),true);
+});
+test('an in-flight gesture unlock cannot override mute; rejection returns a usable muted state',async()=>{
+  let release;const wait=new Promise(resolve=>release=resolve);const a=mockAudio({initialState:'suspended',resume:()=>wait});
+  const pending=a.sound.setEnabled(true);await a.sound.setEnabled(false);release();assert.equal(await pending,false);assert.equal(a.event('paper','i'),false);
+  const b=mockAudio({initialState:'suspended',resume:()=>{throw new DOMException('Denied','NotAllowedError');}});
+  assert.equal(await b.sound.setEnabled(true),false);assert.equal(b.sound.snapshot().failure,'NotAllowedError');assert.equal(b.sound.enabled,false);
+});
+test('scene panning clamps, gains are bounded, voices detach and repeat takes reuse buffers',async()=>{
+  const {sound,event,sources}=mockAudio();await sound.setEnabled(true);
+  assert.deepEqual(sound.snapshot().gains,SOUND_GAINS);sound.setGain('master',3);sound.setGain('roles',NaN);assert.equal(sound.snapshot().gains.master,1);
+  event('outlet','route',{x:1300,endX:1700});const [row]=sound.trace();assert.ok(row.endPan>row.pan&&row.endPan<1);assert.equal(row.disposition,'played');
+  sources[0].onended();assert.equal(sound.snapshot().active,0);const sink=sound.createCaptureStream();sink.release();sink.release();
+  for(let i=0;i<20;i++){event('paper','p'+i);sources.at(-1).onended();}assert.ok(sound.snapshot().cached<=5);
+});
+
+test('failure midway through building the graph closes it and a second gesture builds a complete graph',async()=>{
+  const first=mockAudio().ctx,second=mockAudio().ctx;
+  let closed=0,created=0;
+  first.createWaveShaper=()=>{throw new DOMException('Unavailable output','InvalidStateError');};
+  first.close=async()=>{closed++;};
+  const sound=createWorkshopSound({contextFactory:()=>++created===1?first:second,clock:()=>0});
+  assert.equal(await sound.setEnabled(true),false);assert.equal(closed,1);assert.equal(sound.snapshot().context,'unopened');
+  assert.equal(await sound.setEnabled(true),true);assert.equal(created,2);assert.equal(sound.snapshot().failure,'');
+  assert.equal(sound.cue('pen',{id:'retry',epoch:0}),true);assert.ok(sound.createCaptureStream());
+});

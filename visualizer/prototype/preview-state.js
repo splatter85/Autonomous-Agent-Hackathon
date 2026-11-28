@@ -1,6 +1,6 @@
 /** State for authored local fixtures only. This is not a live ETHOS adapter. */
 export function createPreviewState() {
-  return {received:[],completed:[],dispatched:[],delivered:[],departures:[],reviews:[],seen:[],history:[],phase:'idle',intake:'off',director:false,continuity:false,activeItem:null,paper:null,status:'Ready for work'};
+  return {received:[],queued:[],completed:[],dispatched:[],delivered:[],departures:[],reviews:[],seen:[],history:[],phase:'idle',intake:'off',director:false,continuity:false,activeItem:null,paper:null,status:'Ready for work'};
 }
 
 const validType = new Set(['intake','work.started','work.completed','dispatch','delivery','review.open','review.closed','role','idle']);
@@ -23,10 +23,13 @@ export function applyPreviewEvent(previous, event) {
   switch(event.type){
     case 'intake':{
       if(state.received.includes(event.item))break;
+      if(event.queued===true||(state.activeItem!==null&&state.activeItem!==event.item&&state.phase!=='idle')){
+        add('received',event.item);add('queued',event.item);state.intake=event.flagged?'red':'green';break;
+      }
       add('received',event.item);state.activeItem=event.item;state.paper='intake';state.phase='intake';state.intake=event.flagged?'red':'green';state.status=event.flagged?'Flagged paper received · review route':'Paper received at INTAKE';
       break;
     }
-    case 'work.started':state.activeItem=event.item;state.phase='working';state.paper='working';state.intake='off';state.status='Working on the paper';break;
+    case 'work.started':state.queued=state.queued.filter(id=>id!==event.item);state.activeItem=event.item;state.phase='working';state.paper='working';state.intake='off';state.status='Working on the paper';break;
     case 'work.completed':add('completed',event.item);if(affectsCurrent){state.phase='completed';state.paper='completed';state.intake='off';state.status='Completed locally · waiting to send';}break;
     case 'dispatch':{
       const first=!state.departures.includes(event.item);add('dispatched',event.item);add('departures',event.item);
@@ -40,7 +43,7 @@ export function applyPreviewEvent(previous, event) {
     case 'review.open':add('reviews',event.reviewId);if(affectsCurrent){state.phase='review';state.intake='off';if(!event.retainedNote)state.paper=null;state.status=event.retainedNote?'A separate review note remains on the desk':'Paper routed to the review tray';}break;
     case 'review.closed':state.reviews=state.reviews.filter(id=>id!==event.reviewId);state.status=state.reviews.length?'Review slip resolved · other slips remain':'Review slip resolved';break;
     case 'role':state[event.role]=event.active;break;
-    case 'idle':state.activeItem=null;state.phase='idle';state.intake='off';state.status=state.reviews.length?'At rest · review slips remain':'At rest';break;
+    case 'idle':state.activeItem=null;state.phase='idle';state.intake='off';state.status=state.queued.length?'At rest · received assignments await a work-start event':state.reviews.length?'At rest · review slips remain':'At rest';break;
   }
   return state;
 }

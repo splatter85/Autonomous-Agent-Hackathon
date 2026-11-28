@@ -1,4 +1,5 @@
 /** The recovered, chair-free room is the fixed camera for every scene layer. */
+import {installSceneFinishing} from './scene-finishing.js';
 const SVG = 'http://www.w3.org/2000/svg';
 
 export const SCENE_ANCHORS = Object.freeze({
@@ -238,9 +239,12 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   const note=node(deskPropsLayer,'g',{'data-prop':'review-note',display:'none'});
   paperFace(note,url('paper'));
   node(note,'path',{d:'M34 -25 h9 v10 h-9Z',fill:'#ae604b'});
+  const queued=node(deskPropsLayer,'g',{'data-prop':'queued-paper',display:'none'});
+  paperFace(queued,url('paper'));
   const incoming=node(propsLayer,'g',{'data-prop':'incoming-capsule',display:'none'});
   capsuleFace(incoming,url('brass'),url('glass'));
-  const props={paper,pen,capsule,cap,note,incoming};
+  const props={paper,pen,capsule,cap,note,incoming,queued};
+  const finishing=installSceneFinishing({defs,deskPropsLayer,propsLayer,props,id});
   const rims=layer('near-tray-lips');
   // Original glazing at partial opacity makes the carrier pass inside the glass.
   node(rims,'use',{href:'#'+id('plate'),'clip-path':url('tube-shells'),opacity:.3});
@@ -265,6 +269,7 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   }
   const methods={
     chairLayer, bodyLayer, armLayer, propsLayer, deskPropsLayer,
+    setPhysicalPresentation: finishing.update,
     getProp: name=>props[name],
     placeProp(name,parent=deskPropsLayer){const prop=props[name];if(prop&&prop.parentNode!==parent)parent.append(prop);},
     setPaperShape,
@@ -299,6 +304,7 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
     setIncoming: pose=>positionProp(incoming,pose),
     setCap: pose=>positionProp(cap,pose),
     setNote: pose=>positionProp(note,pose),
+    setQueued: pose=>positionProp(queued,pose),
     setGuides: visible=>guides.setAttribute('display',visible?'inline':'none'),
     destroy: ()=>tree.remove(),
   };
@@ -307,3 +313,4 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   methods.setPen({visible:true,...SCENE_ANCHORS.restingPen});
   return methods;
 }
+

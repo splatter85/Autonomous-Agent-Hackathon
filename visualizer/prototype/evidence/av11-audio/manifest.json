@@ -1,0 +1,2161 @@
+{
+  "generatedAt": "2026-11-28T00:54:53.080Z",
+  "execution": "win32 x64",
+  "source": "../../sound.js",
+  "sourceSha256": "d4dad4ed6aee5d7172d409b9d1483d6391340f5cdde978501906220da2ef95ab",
+  "recorder": "../../qa/sound-evidence.mjs",
+  "recorderSha256": "1e890b0ce2f97d77d67d47b64a4644c7015dd04f5936cd57219ab21e5d9f49b0",
+  "origin": "New procedural synthesis for the Workshop. No third-party sample inputs.",
+  "gains": {
+    "master": 0.72,
+    "machinery": 0.82,
+    "foley": 0.8,
+    "robot": 0.58,
+    "roles": 0.85
+  },
+  "exports": [
+    {
+      "file": "intake.wav",
+      "sha256": "e530a3a84ffc5ebb8c9bb063ea5d3efa767731629872f5586b069f7cdbf7406b",
+      "sampleRate": 24000,
+      "channels": 1,
+      "format": "PCM16 LE",
+      "variant": 0,
+      "character": "pixel",
+      "frames": 39120
+    },
+    {
+      "file": "outlet.wav",
+      "sha256": "cc820e1f637d3a9e3bf1c5c79eaf4b7e2efa7655fbec4efaae679aef83b1032c",
+      "sampleRate": 24000,
+      "channels": 1,
+      "format": "PCM16 LE",
+      "variant": 0,
+      "character": "pixel",
+      "frames": 43200
+    },
+    {
+      "file": "impact.wav",
+      "sha256": "064cce4fa735ad699548dbc41c8683d3739203e224635292ba29f9e762fc1049",
+      "sampleRate": 24000,
+      "channels": 1,
+      "format": "PCM16 LE",
+      "variant": 0,
+      "character": "pixel",
+      "frames": 4560
+    },
+    {
+      "file": "scanner.wav",
+      "sha256": "02be23474d5fd97d353cd434d33c786729ab3883951bf1f388f95a96f20f95ce",
+      "sampleRate": 24000,
+      "channels": 1,
+      "format": "PCM16 LE",
+      "variant": 0,
+      "character": "pixel",
+      "frames": 4560
+    },
+    {
+      "file": "printer.wav",
+      "sha256": "00fed42262fd57dd3e0a9f7605d00258d5030f62733372c7f909becaf18c096c",
+      "sampleRate": 24000,
+      "channels": 1,
+      "format": "PCM16 LE",
+      "variant": 0,
+      "character": "pixel",
+      "frames": 15120
+    },
+    {
+      "file": "paper.wav",
+      "sha256": "e63a898b4380ef2bd0d16345a2901cab83c4036edceecec75b9464613303ee7d",
+      "sampleRate": 24000,
+      "channels": 1,
+      "format": "PCM16 LE",
+      "variant": 0,
+      "character": "pixel",
+      "frames": 4081
+    },
+    {
+      "file": "roll.wav",
+      "sha256": "2dc2f601678e3e81cbd7fcef6a244f72e63d9dba45a7f320c249cc1d28c7790d",
+      "sampleRate": 24000,
+      "channels": 1,
+      "format": "PCM16 LE",
+      "variant": 0,
+      "character": "pixel",
+      "frames": 19200
+    },
+    {
+      "file": "nib.wav",
+      "sha256": "ee236bcc697772c81d4f96d122e6df6d8f8da513e7e2d0daad34e4cc60c8c139",
+      "sampleRate": 24000,
+      "channels": 1,
+      "format": "PCM16 LE",
+      "variant": 0,
+      "character": "pixel",
+      "frames": 2280
+    },
+    {
+      "file": "pen.wav",
+      "sha256": "a7b047067b9f4fab20b9d1860fb1f020cd65ca419a246dc62ad3f20c3c25a122",
+      "sampleRate": 24000,
+      "channels": 1,
+      "format": "PCM16 LE",
+      "variant": 0,
+      "character": "pixel",
+      "frames": 2160
+    },
+    {
+      "file": "servo.wav",
+      "sha256": "f6aee90a81a99600896af5c6be0f4fb16849d1de971a4053cb984577c3b99f3d",
+      "sampleRate": 24000,
+      "channels": 1,
+      "format": "PCM16 LE",
+      "variant": 0,
+      "character": "pixel",
+      "frames": 7200
+    },
+    {
+      "file": "thought.wav",
+      "sha256": "68d7b76bbccc0d6916039f25286558880a4f87a8d95eaa6a055e18020be3bc36",
+      "sampleRate": 24000,
+      "channels": 1,
+      "format": "PCM16 LE",
+      "variant": 0,
+      "character": "pixel",
+      "frames": 15600
+    },
+    {
+      "file": "hum.wav",
+      "sha256": "078f29c9deeb9babc49a8ad0ff3de17e68427f74d63c5a21b66e427107e661ae",
+      "sampleRate": 24000,
+      "channels": 1,
+      "format": "PCM16 LE",
+      "variant": 0,
+      "character": "pixel",
+      "frames": 18960
+    },
+    {
+      "file": "director.wav",
+      "sha256": "5a78a301cfa0855428a6357d586067f976ec45ab2d7ebb11f4f73fce238e1df2",
+      "sampleRate": 24000,
+      "channels": 1,
+      "format": "PCM16 LE",
+      "variant": 0,
+      "character": "pixel",
+      "frames": 8400
+    },
+    {
+      "file": "continuity.wav",
+      "sha256": "1a34215631af2cb54f822ae625ac4e9510a62d6f13f10a6cc830743665997031",
+      "sampleRate": 24000,
+      "channels": 1,
+      "format": "PCM16 LE",
+      "variant": 0,
+      "character": "pixel",
+      "frames": 8400
+    }
+  ],
+  "recording": {
+    "file": "browser-audition.webm",
+    "sha256": "29b0f84e6e0f9ffb0e77dd69bbd23f993347cbb0223f860ade54b7fc42e1e3c4",
+    "bytes": 1042392,
+    "route": "Enabled gesture → production sound graph → stereo MediaStreamAudioDestinationNode → real-time MediaRecorder. Isolated audition fixture, separate from the application choreography.",
+    "continuityRelativeDb": -9.29036357419475,
+    "mimeType": "audio/webm;codecs=opus",
+    "channelCount": 2,
+    "decodedHz": 48000,
+    "duration": 55.14,
+    "channels": [
+      {
+        "peak": 0.37439921498298645,
+        "rms": 0.05669204847757531
+      },
+      {
+        "peak": 0.383812814950943,
+        "rms": 0.05330049755292146
+      }
+    ],
+    "trials": [
+      {
+        "name": "intake",
+        "id": "audition-3",
+        "variant": 0,
+        "character": "pixel",
+        "start": 0.2532000000178814,
+        "channels": [
+          {
+            "peak": 0.3614533245563507,
+            "rms": 0.08623246688252592
+          },
+          {
+            "peak": 0.1134965568780899,
+            "rms": 0.02563083490645746
+          }
+        ]
+      },
+      {
+        "name": "impact",
+        "id": "audition-5",
+        "variant": 0,
+        "character": "pixel",
+        "start": 2.1235999999940396,
+        "channels": [
+          {
+            "peak": 0.30721166729927063,
+            "rms": 0.03152998899114959
+          },
+          {
+            "peak": 0.14198920130729675,
+            "rms": 0.014944916248833677
+          }
+        ]
+      },
+      {
+        "name": "scanner",
+        "id": "audition-9",
+        "variant": 0,
+        "character": "pixel",
+        "start": 2.5725999999940394,
+        "channels": [
+          {
+            "peak": 0.1827821135520935,
+            "rms": 0.05458114048557837
+          },
+          {
+            "peak": 0.0823683962225914,
+            "rms": 0.024445230425040446
+          }
+        ]
+      },
+      {
+        "name": "printer",
+        "id": "audition-10",
+        "variant": 0,
+        "character": "pixel",
+        "start": 3.0219000000059606,
+        "channels": [
+          {
+            "peak": 0.32453447580337524,
+            "rms": 0.05454324181040707
+          },
+          {
+            "peak": 0.14646697044372559,
+            "rms": 0.02506796994941491
+          }
+        ]
+      },
+      {
+        "name": "paper",
+        "id": "audition-12",
+        "variant": 0,
+        "character": "pixel",
+        "start": 3.9027000000178815,
+        "channels": [
+          {
+            "peak": 0.2245783507823944,
+            "rms": 0.03967877630650995
+          },
+          {
+            "peak": 0.19480647146701813,
+            "rms": 0.03492798683629044
+          }
+        ]
+      },
+      {
+        "name": "roll",
+        "id": "audition-13",
+        "variant": 0,
+        "character": "pixel",
+        "start": 4.324,
+        "channels": [
+          {
+            "peak": 0.16995230317115784,
+            "rms": 0.042432360782949305
+          },
+          {
+            "peak": 0.14584147930145264,
+            "rms": 0.036984597930797385
+          }
+        ]
+      },
+      {
+        "name": "pen",
+        "id": "audition-15",
+        "variant": 0,
+        "character": "pixel",
+        "start": 5.373700000017881,
+        "channels": [
+          {
+            "peak": 0.22727051377296448,
+            "rms": 0.01883191285154177
+          },
+          {
+            "peak": 0.2322302609682083,
+            "rms": 0.0191169349715536
+          }
+        ]
+      },
+      {
+        "name": "nib",
+        "id": "audition-17",
+        "variant": 0,
+        "character": "pixel",
+        "start": 5.71709999999404,
+        "channels": [
+          {
+            "peak": 0.13503438234329224,
+            "rms": 0.019372348424531532
+          },
+          {
+            "peak": 0.1256968080997467,
+            "rms": 0.01829624329436553
+          }
+        ]
+      },
+      {
+        "name": "servo",
+        "id": "audition-22",
+        "variant": 0,
+        "character": "pixel",
+        "start": 6.05840000000596,
+        "channels": [
+          {
+            "peak": 0.1298374980688095,
+            "rms": 0.03562727142591549
+          },
+          {
+            "peak": 0.11202719807624817,
+            "rms": 0.030807330127639428
+          }
+        ]
+      },
+      {
+        "name": "thought",
+        "id": "audition-26",
+        "variant": 0,
+        "character": "pixel",
+        "start": 6.601700000017882,
+        "channels": [
+          {
+            "peak": 0.208003431558609,
+            "rms": 0.07270429144704449
+          },
+          {
+            "peak": 0.20124517381191254,
+            "rms": 0.06989000104931874
+          }
+        ]
+      },
+      {
+        "name": "hum",
+        "id": "audition-27",
+        "variant": 0,
+        "character": "pixel",
+        "start": 7.51690000000596,
+        "channels": [
+          {
+            "peak": 0.1783580183982849,
+            "rms": 0.06946638422839357
+          },
+          {
+            "peak": 0.17489200830459595,
+            "rms": 0.0668153195265435
+          }
+        ]
+      },
+      {
+        "name": "outlet",
+        "id": "audition-28",
+        "variant": 0,
+        "character": "pixel",
+        "start": 8.56909999999404,
+        "channels": [
+          {
+            "peak": 0.10735833644866943,
+            "rms": 0.022667094231467674
+          },
+          {
+            "peak": 0.383812814950943,
+            "rms": 0.08320748920211712
+          }
+        ]
+      },
+      {
+        "name": "director",
+        "id": "audition-29",
+        "variant": 0,
+        "character": "pixel",
+        "start": 10.64790000000596,
+        "channels": [
+          {
+            "peak": 0.1779434084892273,
+            "rms": 0.06537234071996384
+          },
+          {
+            "peak": 0.1779434084892273,
+            "rms": 0.06537234036478339
+          }
+        ]
+      },
+      {
+        "name": "continuity",
+        "id": "audition-30",
+        "variant": 0,
+        "character": "pixel",
+        "start": 11.39259999999404,
+        "channels": [
+          {
+            "peak": 0.06370731443166733,
+            "rms": 0.02243240601524946
+          },
+          {
+            "peak": 0.06370731443166733,
+            "rms": 0.022432406015248943
+          }
+        ]
+      },
+      {
+        "name": "intake",
+        "id": "audition-33",
+        "variant": 1,
+        "character": "pixel",
+        "start": 12.138,
+        "channels": [
+          {
+            "peak": 0.3663811981678009,
+            "rms": 0.08561255979432028
+          },
+          {
+            "peak": 0.11016298830509186,
+            "rms": 0.025495358717075454
+          }
+        ]
+      },
+      {
+        "name": "impact",
+        "id": "audition-35",
+        "variant": 1,
+        "character": "pixel",
+        "start": 13.999,
+        "channels": [
+          {
+            "peak": 0.2801135182380676,
+            "rms": 0.031842156023388656
+          },
+          {
+            "peak": 0.12961457669734955,
+            "rms": 0.014771195349628702
+          }
+        ]
+      },
+      {
+        "name": "scanner",
+        "id": "audition-37",
+        "variant": 1,
+        "character": "pixel",
+        "start": 14.449900000005961,
+        "channels": [
+          {
+            "peak": 0.18395118415355682,
+            "rms": 0.054709803548999715
+          },
+          {
+            "peak": 0.08261015266180038,
+            "rms": 0.024517003206273487
+          }
+        ]
+      },
+      {
+        "name": "printer",
+        "id": "audition-39",
+        "variant": 1,
+        "character": "pixel",
+        "start": 14.90140000000596,
+        "channels": [
+          {
+            "peak": 0.3226042687892914,
+            "rms": 0.05502468595868044
+          },
+          {
+            "peak": 0.14381921291351318,
+            "rms": 0.02516365828975495
+          }
+        ]
+      },
+      {
+        "name": "paper",
+        "id": "audition-42",
+        "variant": 1,
+        "character": "pixel",
+        "start": 15.778400000005961,
+        "channels": [
+          {
+            "peak": 0.22424212098121643,
+            "rms": 0.04017747408374288
+          },
+          {
+            "peak": 0.2056635618209839,
+            "rms": 0.03565315858612686
+          }
+        ]
+      },
+      {
+        "name": "roll",
+        "id": "audition-45",
+        "variant": 1,
+        "character": "pixel",
+        "start": 16.197200000017883,
+        "channels": [
+          {
+            "peak": 0.1633520871400833,
+            "rms": 0.04259073309912249
+          },
+          {
+            "peak": 0.14349153637886047,
+            "rms": 0.03708045498223846
+          }
+        ]
+      },
+      {
+        "name": "pen",
+        "id": "audition-49",
+        "variant": 1,
+        "character": "pixel",
+        "start": 17.246200000017883,
+        "channels": [
+          {
+            "peak": 0.23919537663459778,
+            "rms": 0.019183417328658525
+          },
+          {
+            "peak": 0.24488867819309235,
+            "rms": 0.019572380749748798
+          }
+        ]
+      },
+      {
+        "name": "nib",
+        "id": "audition-50",
+        "variant": 1,
+        "character": "pixel",
+        "start": 17.57809999999404,
+        "channels": [
+          {
+            "peak": 0.12752768397331238,
+            "rms": 0.019114734814495698
+          },
+          {
+            "peak": 0.11893163621425629,
+            "rms": 0.01795910217172487
+          }
+        ]
+      },
+      {
+        "name": "servo",
+        "id": "audition-54",
+        "variant": 1,
+        "character": "pixel",
+        "start": 17.927099999994038,
+        "channels": [
+          {
+            "peak": 0.12793457508087158,
+            "rms": 0.035990497900715804
+          },
+          {
+            "peak": 0.1091148853302002,
+            "rms": 0.031185471032752227
+          }
+        ]
+      },
+      {
+        "name": "thought",
+        "id": "audition-58",
+        "variant": 1,
+        "character": "pixel",
+        "start": 18.46840000000596,
+        "channels": [
+          {
+            "peak": 0.21067653596401215,
+            "rms": 0.0732913341878413
+          },
+          {
+            "peak": 0.2014961540699005,
+            "rms": 0.07037503280834188
+          }
+        ]
+      },
+      {
+        "name": "hum",
+        "id": "audition-59",
+        "variant": 1,
+        "character": "pixel",
+        "start": 19.37740000000596,
+        "channels": [
+          {
+            "peak": 0.18054383993148804,
+            "rms": 0.06972118000253695
+          },
+          {
+            "peak": 0.17494310438632965,
+            "rms": 0.06702333321329282
+          }
+        ]
+      },
+      {
+        "name": "outlet",
+        "id": "audition-61",
+        "variant": 1,
+        "character": "pixel",
+        "start": 20.42290000000596,
+        "channels": [
+          {
+            "peak": 0.10147111117839813,
+            "rms": 0.02242861626490072
+          },
+          {
+            "peak": 0.3458961546421051,
+            "rms": 0.08275771021928324
+          }
+        ]
+      },
+      {
+        "name": "director",
+        "id": "audition-64",
+        "variant": 1,
+        "character": "pixel",
+        "start": 22.492599999994038,
+        "channels": [
+          {
+            "peak": 0.18304498493671417,
+            "rms": 0.06553131604002947
+          },
+          {
+            "peak": 0.18304498493671417,
+            "rms": 0.0655313157886887
+          }
+        ]
+      },
+      {
+        "name": "continuity",
+        "id": "audition-66",
+        "variant": 1,
+        "character": "pixel",
+        "start": 23.2345,
+        "channels": [
+          {
+            "peak": 0.06182682141661644,
+            "rms": 0.022479285808099568
+          },
+          {
+            "peak": 0.06182682141661644,
+            "rms": 0.022479285808096654
+          }
+        ]
+      },
+      {
+        "name": "intake",
+        "id": "audition-67",
+        "variant": 2,
+        "character": "pixel",
+        "start": 23.9755,
+        "channels": [
+          {
+            "peak": 0.35508477687835693,
+            "rms": 0.08633489990407833
+          },
+          {
+            "peak": 0.10960883647203445,
+            "rms": 0.025696870150959197
+          }
+        ]
+      },
+      {
+        "name": "impact",
+        "id": "audition-69",
+        "variant": 2,
+        "character": "pixel",
+        "start": 25.83380000001192,
+        "channels": [
+          {
+            "peak": 0.2975269854068756,
+            "rms": 0.03156321134937807
+          },
+          {
+            "peak": 0.14178502559661865,
+            "rms": 0.015197100942291755
+          }
+        ]
+      },
+      {
+        "name": "scanner",
+        "id": "audition-72",
+        "variant": 2,
+        "character": "pixel",
+        "start": 26.277800000011922,
+        "channels": [
+          {
+            "peak": 0.18357323110103607,
+            "rms": 0.054836721257993805
+          },
+          {
+            "peak": 0.08199916034936905,
+            "rms": 0.0244365988800325
+          }
+        ]
+      },
+      {
+        "name": "printer",
+        "id": "audition-74",
+        "variant": 2,
+        "character": "pixel",
+        "start": 26.72420000001788,
+        "channels": [
+          {
+            "peak": 0.33198121190071106,
+            "rms": 0.05639078931732985
+          },
+          {
+            "peak": 0.15100480616092682,
+            "rms": 0.025664992709302545
+          }
+        ]
+      },
+      {
+        "name": "paper",
+        "id": "audition-76",
+        "variant": 2,
+        "character": "pixel",
+        "start": 27.6065,
+        "channels": [
+          {
+            "peak": 0.20132073760032654,
+            "rms": 0.04005314882682278
+          },
+          {
+            "peak": 0.18879194557666779,
+            "rms": 0.03560290259411868
+          }
+        ]
+      },
+      {
+        "name": "roll",
+        "id": "audition-77",
+        "variant": 2,
+        "character": "pixel",
+        "start": 28.026700000017883,
+        "channels": [
+          {
+            "peak": 0.1704523265361786,
+            "rms": 0.042569198245484934
+          },
+          {
+            "peak": 0.14852437376976013,
+            "rms": 0.037123476003063156
+          }
+        ]
+      },
+      {
+        "name": "pen",
+        "id": "audition-79",
+        "variant": 2,
+        "character": "pixel",
+        "start": 29.08070000001788,
+        "channels": [
+          {
+            "peak": 0.2379292994737625,
+            "rms": 0.019043824774261992
+          },
+          {
+            "peak": 0.23958928883075714,
+            "rms": 0.019260866201891467
+          }
+        ]
+      },
+      {
+        "name": "nib",
+        "id": "audition-82",
+        "variant": 2,
+        "character": "pixel",
+        "start": 29.42270000001788,
+        "channels": [
+          {
+            "peak": 0.14295625686645508,
+            "rms": 0.019580112934916162
+          },
+          {
+            "peak": 0.13422498106956482,
+            "rms": 0.01863963121745413
+          }
+        ]
+      },
+      {
+        "name": "servo",
+        "id": "audition-86",
+        "variant": 2,
+        "character": "pixel",
+        "start": 29.766,
+        "channels": [
+          {
+            "peak": 0.12322607636451721,
+            "rms": 0.035803902674483384
+          },
+          {
+            "peak": 0.11028647422790527,
+            "rms": 0.03123700232295851
+          }
+        ]
+      },
+      {
+        "name": "thought",
+        "id": "audition-91",
+        "variant": 2,
+        "character": "pixel",
+        "start": 30.30790000000596,
+        "channels": [
+          {
+            "peak": 0.21060782670974731,
+            "rms": 0.07313294251939638
+          },
+          {
+            "peak": 0.20305006206035614,
+            "rms": 0.07070842023682816
+          }
+        ]
+      },
+      {
+        "name": "hum",
+        "id": "audition-94",
+        "variant": 2,
+        "character": "pixel",
+        "start": 31.21809999999404,
+        "channels": [
+          {
+            "peak": 0.17631618678569794,
+            "rms": 0.06943234866509844
+          },
+          {
+            "peak": 0.1754860281944275,
+            "rms": 0.06765382803257644
+          }
+        ]
+      },
+      {
+        "name": "outlet",
+        "id": "audition-97",
+        "variant": 2,
+        "character": "pixel",
+        "start": 32.25859999999404,
+        "channels": [
+          {
+            "peak": 0.10109347850084305,
+            "rms": 0.02244095314702799
+          },
+          {
+            "peak": 0.3597482740879059,
+            "rms": 0.08267743070412703
+          }
+        ]
+      },
+      {
+        "name": "director",
+        "id": "audition-100",
+        "variant": 2,
+        "character": "pixel",
+        "start": 34.32740000000596,
+        "channels": [
+          {
+            "peak": 0.18552911281585693,
+            "rms": 0.06552750392602553
+          },
+          {
+            "peak": 0.18552911281585693,
+            "rms": 0.06552750404208685
+          }
+        ]
+      },
+      {
+        "name": "continuity",
+        "id": "audition-102",
+        "variant": 2,
+        "character": "pixel",
+        "start": 35.06880000001192,
+        "channels": [
+          {
+            "peak": 0.061585891991853714,
+            "rms": 0.02242132735508567
+          },
+          {
+            "peak": 0.061585891991853714,
+            "rms": 0.022421327355085244
+          }
+        ]
+      },
+      {
+        "name": "intake",
+        "id": "audition-105",
+        "variant": 3,
+        "character": "pixel",
+        "start": 35.81340000000596,
+        "channels": [
+          {
+            "peak": 0.37439921498298645,
+            "rms": 0.08583383938900026
+          },
+          {
+            "peak": 0.11473292112350464,
+            "rms": 0.025388419654458854
+          }
+        ]
+      },
+      {
+        "name": "impact",
+        "id": "audition-107",
+        "variant": 3,
+        "character": "pixel",
+        "start": 37.67259999999404,
+        "channels": [
+          {
+            "peak": 0.2936980128288269,
+            "rms": 0.031653192049376264
+          },
+          {
+            "peak": 0.14004413783550262,
+            "rms": 0.0151638690805494
+          }
+        ]
+      },
+      {
+        "name": "scanner",
+        "id": "audition-109",
+        "variant": 3,
+        "character": "pixel",
+        "start": 38.12709999999404,
+        "channels": [
+          {
+            "peak": 0.1832433044910431,
+            "rms": 0.05482159241865296
+          },
+          {
+            "peak": 0.08242049068212509,
+            "rms": 0.02462047123649415
+          }
+        ]
+      },
+      {
+        "name": "printer",
+        "id": "audition-110",
+        "variant": 3,
+        "character": "pixel",
+        "start": 38.57370000001788,
+        "channels": [
+          {
+            "peak": 0.3686114549636841,
+            "rms": 0.055139173514487154
+          },
+          {
+            "peak": 0.16438178718090057,
+            "rms": 0.025188505163865418
+          }
+        ]
+      },
+      {
+        "name": "paper",
+        "id": "audition-112",
+        "variant": 3,
+        "character": "pixel",
+        "start": 39.45809999999404,
+        "channels": [
+          {
+            "peak": 0.21315036714076996,
+            "rms": 0.03992795804260706
+          },
+          {
+            "peak": 0.18959981203079224,
+            "rms": 0.03554832809183516
+          }
+        ]
+      },
+      {
+        "name": "roll",
+        "id": "audition-115",
+        "variant": 3,
+        "character": "pixel",
+        "start": 39.878,
+        "channels": [
+          {
+            "peak": 0.1707584708929062,
+            "rms": 0.042120568569965405
+          },
+          {
+            "peak": 0.1456381380558014,
+            "rms": 0.03675907568732246
+          }
+        ]
+      },
+      {
+        "name": "pen",
+        "id": "audition-119",
+        "variant": 3,
+        "character": "pixel",
+        "start": 40.92980000001192,
+        "channels": [
+          {
+            "peak": 0.23714908957481384,
+            "rms": 0.019018150492498744
+          },
+          {
+            "peak": 0.24316170811653137,
+            "rms": 0.019384870799731977
+          }
+        ]
+      },
+      {
+        "name": "nib",
+        "id": "audition-122",
+        "variant": 3,
+        "character": "pixel",
+        "start": 41.27020000001788,
+        "channels": [
+          {
+            "peak": 0.13800401985645294,
+            "rms": 0.01926595983962216
+          },
+          {
+            "peak": 0.13201133906841278,
+            "rms": 0.018259217061607665
+          }
+        ]
+      },
+      {
+        "name": "servo",
+        "id": "audition-126",
+        "variant": 3,
+        "character": "pixel",
+        "start": 41.61180000001192,
+        "channels": [
+          {
+            "peak": 0.12459718436002731,
+            "rms": 0.03551640988135991
+          },
+          {
+            "peak": 0.11227782815694809,
+            "rms": 0.030247318373091577
+          }
+        ]
+      },
+      {
+        "name": "thought",
+        "id": "audition-131",
+        "variant": 3,
+        "character": "pixel",
+        "start": 42.167099999994036,
+        "channels": [
+          {
+            "peak": 0.20718735456466675,
+            "rms": 0.07286870306377694
+          },
+          {
+            "peak": 0.2015167474746704,
+            "rms": 0.069894860438266
+          }
+        ]
+      },
+      {
+        "name": "hum",
+        "id": "audition-134",
+        "variant": 3,
+        "character": "pixel",
+        "start": 43.079200000017885,
+        "channels": [
+          {
+            "peak": 0.18068820238113403,
+            "rms": 0.06993228050650882
+          },
+          {
+            "peak": 0.17082569003105164,
+            "rms": 0.0671337918302592
+          }
+        ]
+      },
+      {
+        "name": "outlet",
+        "id": "audition-135",
+        "variant": 3,
+        "character": "pixel",
+        "start": 44.122,
+        "channels": [
+          {
+            "peak": 0.10499100387096405,
+            "rms": 0.022447347922068813
+          },
+          {
+            "peak": 0.3381327986717224,
+            "rms": 0.08256955060181768
+          }
+        ]
+      },
+      {
+        "name": "director",
+        "id": "audition-138",
+        "variant": 3,
+        "character": "pixel",
+        "start": 46.19530000001192,
+        "channels": [
+          {
+            "peak": 0.18472425639629364,
+            "rms": 0.06542407757926733
+          },
+          {
+            "peak": 0.18472425639629364,
+            "rms": 0.06542407756835934
+          }
+        ]
+      },
+      {
+        "name": "continuity",
+        "id": "audition-143",
+        "variant": 3,
+        "character": "pixel",
+        "start": 46.938,
+        "channels": [
+          {
+            "peak": 0.0604989118874073,
+            "rms": 0.02241913267793624
+          },
+          {
+            "peak": 0.0604989118874073,
+            "rms": 0.022419132677946804
+          }
+        ]
+      },
+      {
+        "name": "servo",
+        "id": "audition-145",
+        "variant": 0,
+        "character": "nexus",
+        "start": 47.68159999999404,
+        "channels": [
+          {
+            "peak": 0.12606139481067657,
+            "rms": 0.035880758685337334
+          },
+          {
+            "peak": 0.1074390634894371,
+            "rms": 0.03031300311768551
+          }
+        ]
+      },
+      {
+        "name": "thought",
+        "id": "audition-149",
+        "variant": 0,
+        "character": "nexus",
+        "start": 48.23090000000596,
+        "channels": [
+          {
+            "peak": 0.2077653706073761,
+            "rms": 0.07338283066323571
+          },
+          {
+            "peak": 0.2024192214012146,
+            "rms": 0.07068774963806929
+          }
+        ]
+      },
+      {
+        "name": "hum",
+        "id": "audition-153",
+        "variant": 0,
+        "character": "nexus",
+        "start": 49.13790000000596,
+        "channels": [
+          {
+            "peak": 0.17989304661750793,
+            "rms": 0.0695300550307855
+          },
+          {
+            "peak": 0.17646384239196777,
+            "rms": 0.06679807395452375
+          }
+        ]
+      },
+      {
+        "name": "servo",
+        "id": "audition-156",
+        "variant": 0,
+        "character": "atlas",
+        "start": 50.185,
+        "channels": [
+          {
+            "peak": 0.1323062777519226,
+            "rms": 0.03579151325076089
+          },
+          {
+            "peak": 0.1146593764424324,
+            "rms": 0.031314136527470865
+          }
+        ]
+      },
+      {
+        "name": "thought",
+        "id": "audition-163",
+        "variant": 0,
+        "character": "atlas",
+        "start": 50.72940000000596,
+        "channels": [
+          {
+            "peak": 0.21109639108181,
+            "rms": 0.07333935140208615
+          },
+          {
+            "peak": 0.20097990334033966,
+            "rms": 0.07057953623393176
+          }
+        ]
+      },
+      {
+        "name": "hum",
+        "id": "audition-166",
+        "variant": 0,
+        "character": "atlas",
+        "start": 51.632300000011924,
+        "channels": [
+          {
+            "peak": 0.17832045257091522,
+            "rms": 0.0701389102404452
+          },
+          {
+            "peak": 0.1713150143623352,
+            "rms": 0.06744695627594842
+          }
+        ]
+      },
+      {
+        "name": "servo",
+        "id": "audition-167",
+        "variant": 0,
+        "character": "aureus",
+        "start": 52.67470000001788,
+        "channels": [
+          {
+            "peak": 0.1310632824897766,
+            "rms": 0.03521363007806936
+          },
+          {
+            "peak": 0.11368091404438019,
+            "rms": 0.03085168495497555
+          }
+        ]
+      },
+      {
+        "name": "thought",
+        "id": "audition-170",
+        "variant": 0,
+        "character": "aureus",
+        "start": 53.21840000000596,
+        "channels": [
+          {
+            "peak": 0.21005010604858398,
+            "rms": 0.07344330213223133
+          },
+          {
+            "peak": 0.20308372378349304,
+            "rms": 0.07046798644074087
+          }
+        ]
+      },
+      {
+        "name": "hum",
+        "id": "audition-171",
+        "variant": 0,
+        "character": "aureus",
+        "start": 54.1225,
+        "channels": [
+          {
+            "peak": 0.17712843418121338,
+            "rms": 0.07090357439954816
+          },
+          {
+            "peak": 0.17198842763900757,
+            "rms": 0.06830037768669613
+          }
+        ]
+      }
+    ],
+    "initialSilence": [
+      {
+        "peak": 2.0345869483764863e-34,
+        "rms": 2.034586948376334e-34
+      },
+      {
+        "peak": 2.0345869483764863e-34,
+        "rms": 2.034586948376334e-34
+      }
+    ],
+    "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "trace": [
+      {
+        "epoch": 0,
+        "id": "audition-3",
+        "name": "intake",
+        "category": "machinery",
+        "visualMs": 473.5,
+        "variant": 0,
+        "pan": -0.8697916666666666,
+        "endPan": -0.4140625,
+        "scheduledMs": 478.69999998807907,
+        "audioTime": 0.2613333333333333,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-5",
+        "name": "impact",
+        "category": "machinery",
+        "visualMs": 2343.899999976158,
+        "variant": 0,
+        "pan": -0.4401041666666667,
+        "endPan": -0.4401041666666667,
+        "scheduledMs": 2345,
+        "audioTime": 2.12,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-9",
+        "name": "scanner",
+        "category": "machinery",
+        "visualMs": 2792.899999976158,
+        "variant": 0,
+        "pan": -0.4661458333333333,
+        "endPan": -0.4661458333333333,
+        "scheduledMs": 2794.0999999940395,
+        "audioTime": 2.570666666666667,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-10",
+        "name": "printer",
+        "category": "machinery",
+        "visualMs": 3242.199999988079,
+        "variant": 0,
+        "pan": -0.453125,
+        "endPan": -0.453125,
+        "scheduledMs": 3244.2999999821186,
+        "audioTime": 3.021333333333333,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-12",
+        "name": "paper",
+        "category": "foley",
+        "visualMs": 4123,
+        "variant": 0,
+        "pan": -0.07552083333333333,
+        "endPan": -0.07552083333333333,
+        "scheduledMs": 4123.799999982119,
+        "audioTime": 3.9013333333333335,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-13",
+        "name": "roll",
+        "category": "foley",
+        "visualMs": 4544.299999982119,
+        "variant": 0,
+        "pan": -0.08854166666666667,
+        "endPan": -0.08854166666666667,
+        "scheduledMs": 4546.399999976158,
+        "audioTime": 4.32,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-15",
+        "name": "pen",
+        "category": "foley",
+        "visualMs": 5594,
+        "variant": 0,
+        "pan": 0.009114583333333334,
+        "endPan": 0.009114583333333334,
+        "scheduledMs": 5594.799999982119,
+        "audioTime": 5.370666666666667,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-17",
+        "name": "nib",
+        "category": "foley",
+        "visualMs": 5937.399999976158,
+        "variant": 0,
+        "pan": -0.036458333333333336,
+        "endPan": -0.036458333333333336,
+        "scheduledMs": 5938,
+        "audioTime": 5.712,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-22",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 6278.699999988079,
+        "variant": 0,
+        "pan": -0.08854166666666667,
+        "endPan": -0.08854166666666667,
+        "scheduledMs": 6280.5999999940395,
+        "audioTime": 6.061333333333334,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-26",
+        "name": "thought",
+        "category": "robot",
+        "visualMs": 6822,
+        "variant": 0,
+        "pan": -0.0234375,
+        "endPan": -0.0234375,
+        "scheduledMs": 6825,
+        "audioTime": 6.6,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-27",
+        "name": "hum",
+        "category": "robot",
+        "visualMs": 7737.199999988079,
+        "variant": 0,
+        "pan": -0.0234375,
+        "endPan": -0.0234375,
+        "scheduledMs": 7740.299999982119,
+        "audioTime": 7.52,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-28",
+        "name": "outlet",
+        "category": "machinery",
+        "visualMs": 8789.399999976158,
+        "variant": 0,
+        "pan": 0.4322916666666667,
+        "endPan": 0.92,
+        "scheduledMs": 8795.199999988079,
+        "audioTime": 8.570666666666666,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-29",
+        "name": "director",
+        "category": "roles",
+        "visualMs": 10868.199999988079,
+        "variant": 0,
+        "pan": 0,
+        "endPan": 0,
+        "scheduledMs": 10870,
+        "audioTime": 10.650666666666666,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-30",
+        "name": "continuity",
+        "category": "roles",
+        "visualMs": 11612.899999976158,
+        "variant": 0,
+        "pan": 0,
+        "endPan": 0,
+        "scheduledMs": 11615.09999999404,
+        "audioTime": 11.392,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-33",
+        "name": "intake",
+        "category": "machinery",
+        "visualMs": 12358.299999982119,
+        "variant": 1,
+        "pan": -0.8697916666666666,
+        "endPan": -0.4140625,
+        "scheduledMs": 12362.299999982119,
+        "audioTime": 12.141333333333334,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-35",
+        "name": "impact",
+        "category": "machinery",
+        "visualMs": 14219.299999982119,
+        "variant": 1,
+        "pan": -0.4401041666666667,
+        "endPan": -0.4401041666666667,
+        "scheduledMs": 14219.799999982119,
+        "audioTime": 14,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-37",
+        "name": "scanner",
+        "category": "machinery",
+        "visualMs": 14670.199999988079,
+        "variant": 1,
+        "pan": -0.4661458333333333,
+        "endPan": -0.4661458333333333,
+        "scheduledMs": 14670.5,
+        "audioTime": 14.450666666666667,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-39",
+        "name": "printer",
+        "category": "machinery",
+        "visualMs": 15121.699999988079,
+        "variant": 1,
+        "pan": -0.453125,
+        "endPan": -0.453125,
+        "scheduledMs": 15122.399999976158,
+        "audioTime": 14.901333333333334,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-42",
+        "name": "paper",
+        "category": "foley",
+        "visualMs": 15998.699999988079,
+        "variant": 1,
+        "pan": -0.07552083333333333,
+        "endPan": -0.07552083333333333,
+        "scheduledMs": 15998.799999982119,
+        "audioTime": 15.781333333333333,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-45",
+        "name": "roll",
+        "category": "foley",
+        "visualMs": 16417.5,
+        "variant": 1,
+        "pan": -0.08854166666666667,
+        "endPan": -0.08854166666666667,
+        "scheduledMs": 16418.69999998808,
+        "audioTime": 16.2,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-49",
+        "name": "pen",
+        "category": "foley",
+        "visualMs": 17466.5,
+        "variant": 1,
+        "pan": 0.009114583333333334,
+        "endPan": 0.009114583333333334,
+        "scheduledMs": 17466.79999998212,
+        "audioTime": 17.24,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-50",
+        "name": "nib",
+        "category": "foley",
+        "visualMs": 17798.399999976158,
+        "variant": 1,
+        "pan": -0.036458333333333336,
+        "endPan": -0.036458333333333336,
+        "scheduledMs": 17798.59999999404,
+        "audioTime": 17.581333333333333,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-54",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 18147.399999976158,
+        "variant": 1,
+        "pan": -0.08854166666666667,
+        "endPan": -0.08854166666666667,
+        "scheduledMs": 18148.09999999404,
+        "audioTime": 17.92,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-58",
+        "name": "thought",
+        "category": "robot",
+        "visualMs": 18688.69999998808,
+        "variant": 1,
+        "pan": -0.0234375,
+        "endPan": -0.0234375,
+        "scheduledMs": 18690.19999998808,
+        "audioTime": 18.472,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-59",
+        "name": "hum",
+        "category": "robot",
+        "visualMs": 19597.69999998808,
+        "variant": 1,
+        "pan": -0.0234375,
+        "endPan": -0.0234375,
+        "scheduledMs": 19599.59999999404,
+        "audioTime": 19.381333333333334,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-61",
+        "name": "outlet",
+        "category": "machinery",
+        "visualMs": 20643.19999998808,
+        "variant": 1,
+        "pan": 0.4322916666666667,
+        "endPan": 0.92,
+        "scheduledMs": 20646.79999998212,
+        "audioTime": 20.421333333333333,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-64",
+        "name": "director",
+        "category": "roles",
+        "visualMs": 22712.899999976158,
+        "variant": 1,
+        "pan": 0,
+        "endPan": 0,
+        "scheduledMs": 22713.399999976158,
+        "audioTime": 22.490666666666666,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-66",
+        "name": "continuity",
+        "category": "roles",
+        "visualMs": 23454.79999998212,
+        "variant": 1,
+        "pan": 0,
+        "endPan": 0,
+        "scheduledMs": 23455.09999999404,
+        "audioTime": 23.232,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-67",
+        "name": "intake",
+        "category": "machinery",
+        "visualMs": 24195.79999998212,
+        "variant": 2,
+        "pan": -0.8697916666666666,
+        "endPan": -0.4140625,
+        "scheduledMs": 24199.09999999404,
+        "audioTime": 23.981333333333332,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-69",
+        "name": "impact",
+        "category": "machinery",
+        "visualMs": 26054.09999999404,
+        "variant": 2,
+        "pan": -0.4401041666666667,
+        "endPan": -0.4401041666666667,
+        "scheduledMs": 26054.5,
+        "audioTime": 25.832,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-72",
+        "name": "scanner",
+        "category": "machinery",
+        "visualMs": 26498.09999999404,
+        "variant": 2,
+        "pan": -0.4661458333333333,
+        "endPan": -0.4661458333333333,
+        "scheduledMs": 26498.399999976158,
+        "audioTime": 26.28,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-74",
+        "name": "printer",
+        "category": "machinery",
+        "visualMs": 26944.5,
+        "variant": 2,
+        "pan": -0.453125,
+        "endPan": -0.453125,
+        "scheduledMs": 26945.79999998212,
+        "audioTime": 26.72,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-76",
+        "name": "paper",
+        "category": "foley",
+        "visualMs": 27826.79999998212,
+        "variant": 2,
+        "pan": -0.07552083333333333,
+        "endPan": -0.07552083333333333,
+        "scheduledMs": 27827,
+        "audioTime": 27.6,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-77",
+        "name": "roll",
+        "category": "foley",
+        "visualMs": 28247,
+        "variant": 2,
+        "pan": -0.08854166666666667,
+        "endPan": -0.08854166666666667,
+        "scheduledMs": 28247.79999998212,
+        "audioTime": 28.021333333333335,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-79",
+        "name": "pen",
+        "category": "foley",
+        "visualMs": 29301,
+        "variant": 2,
+        "pan": 0.009114583333333334,
+        "endPan": 0.009114583333333334,
+        "scheduledMs": 29301.19999998808,
+        "audioTime": 29.08,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-82",
+        "name": "nib",
+        "category": "foley",
+        "visualMs": 29643,
+        "variant": 2,
+        "pan": -0.036458333333333336,
+        "endPan": -0.036458333333333336,
+        "scheduledMs": 29643.29999998212,
+        "audioTime": 29.421333333333333,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-86",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 29986.29999998212,
+        "variant": 2,
+        "pan": -0.08854166666666667,
+        "endPan": -0.08854166666666667,
+        "scheduledMs": 29986.899999976158,
+        "audioTime": 29.76,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-91",
+        "name": "thought",
+        "category": "robot",
+        "visualMs": 30528.19999998808,
+        "variant": 2,
+        "pan": -0.0234375,
+        "endPan": -0.0234375,
+        "scheduledMs": 30529.69999998808,
+        "audioTime": 30.312,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-94",
+        "name": "hum",
+        "category": "robot",
+        "visualMs": 31438.399999976158,
+        "variant": 2,
+        "pan": -0.0234375,
+        "endPan": -0.0234375,
+        "scheduledMs": 31440.29999998212,
+        "audioTime": 31.221333333333334,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-97",
+        "name": "outlet",
+        "category": "machinery",
+        "visualMs": 32478.899999976158,
+        "variant": 2,
+        "pan": 0.4322916666666667,
+        "endPan": 0.92,
+        "scheduledMs": 32482.59999999404,
+        "audioTime": 32.26133333333333,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-100",
+        "name": "director",
+        "category": "roles",
+        "visualMs": 34547.69999998808,
+        "variant": 2,
+        "pan": 0,
+        "endPan": 0,
+        "scheduledMs": 34548.29999998212,
+        "audioTime": 34.330666666666666,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-102",
+        "name": "continuity",
+        "category": "roles",
+        "visualMs": 35289.09999999404,
+        "variant": 2,
+        "pan": 0,
+        "endPan": 0,
+        "scheduledMs": 35289.69999998808,
+        "audioTime": 35.072,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-105",
+        "name": "intake",
+        "category": "machinery",
+        "visualMs": 36033.69999998808,
+        "variant": 3,
+        "pan": -0.8697916666666666,
+        "endPan": -0.4140625,
+        "scheduledMs": 36037.19999998808,
+        "audioTime": 35.81066666666667,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-107",
+        "name": "impact",
+        "category": "machinery",
+        "visualMs": 37892.89999997616,
+        "variant": 3,
+        "pan": -0.4401041666666667,
+        "endPan": -0.4401041666666667,
+        "scheduledMs": 37893.39999997616,
+        "audioTime": 37.672,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-109",
+        "name": "scanner",
+        "category": "machinery",
+        "visualMs": 38347.39999997616,
+        "variant": 3,
+        "pan": -0.4661458333333333,
+        "endPan": -0.4661458333333333,
+        "scheduledMs": 38347.79999998212,
+        "audioTime": 38.12,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-110",
+        "name": "printer",
+        "category": "machinery",
+        "visualMs": 38794,
+        "variant": 3,
+        "pan": -0.453125,
+        "endPan": -0.453125,
+        "scheduledMs": 38795.09999999404,
+        "audioTime": 38.57066666666667,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-112",
+        "name": "paper",
+        "category": "foley",
+        "visualMs": 39678.39999997616,
+        "variant": 3,
+        "pan": -0.07552083333333333,
+        "endPan": -0.07552083333333333,
+        "scheduledMs": 39678.69999998808,
+        "audioTime": 39.461333333333336,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-115",
+        "name": "roll",
+        "category": "foley",
+        "visualMs": 40098.29999998212,
+        "variant": 3,
+        "pan": -0.08854166666666667,
+        "endPan": -0.08854166666666667,
+        "scheduledMs": 40099.39999997616,
+        "audioTime": 39.88,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-119",
+        "name": "pen",
+        "category": "foley",
+        "visualMs": 41150.09999999404,
+        "variant": 3,
+        "pan": 0.009114583333333334,
+        "endPan": 0.009114583333333334,
+        "scheduledMs": 41150.29999998212,
+        "audioTime": 40.93066666666667,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-122",
+        "name": "nib",
+        "category": "foley",
+        "visualMs": 41490.5,
+        "variant": 3,
+        "pan": -0.036458333333333336,
+        "endPan": -0.036458333333333336,
+        "scheduledMs": 41490.69999998808,
+        "audioTime": 41.272,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-126",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 41832.09999999404,
+        "variant": 3,
+        "pan": -0.08854166666666667,
+        "endPan": -0.08854166666666667,
+        "scheduledMs": 41832.79999998212,
+        "audioTime": 41.61066666666667,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-131",
+        "name": "thought",
+        "category": "robot",
+        "visualMs": 42387.39999997616,
+        "variant": 3,
+        "pan": -0.0234375,
+        "endPan": -0.0234375,
+        "scheduledMs": 42388.89999997616,
+        "audioTime": 42.17066666666667,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-134",
+        "name": "hum",
+        "category": "robot",
+        "visualMs": 43299.5,
+        "variant": 3,
+        "pan": -0.0234375,
+        "endPan": -0.0234375,
+        "scheduledMs": 43301,
+        "audioTime": 43.08,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-135",
+        "name": "outlet",
+        "category": "machinery",
+        "visualMs": 44342.29999998212,
+        "variant": 3,
+        "pan": 0.4322916666666667,
+        "endPan": 0.92,
+        "scheduledMs": 44346,
+        "audioTime": 44.12,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-138",
+        "name": "director",
+        "category": "roles",
+        "visualMs": 46415.59999999404,
+        "variant": 3,
+        "pan": 0,
+        "endPan": 0,
+        "scheduledMs": 46416.09999999404,
+        "audioTime": 46.192,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-143",
+        "name": "continuity",
+        "category": "roles",
+        "visualMs": 47158.29999998212,
+        "variant": 3,
+        "pan": 0,
+        "endPan": 0,
+        "scheduledMs": 47158.69999998808,
+        "audioTime": 46.94133333333333,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-145",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 47901.89999997616,
+        "variant": 0,
+        "pan": -0.08854166666666667,
+        "endPan": -0.08854166666666667,
+        "scheduledMs": 47904,
+        "audioTime": 47.68,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-149",
+        "name": "thought",
+        "category": "robot",
+        "visualMs": 48451.19999998808,
+        "variant": 0,
+        "pan": -0.0234375,
+        "endPan": -0.0234375,
+        "scheduledMs": 48453.19999998808,
+        "audioTime": 48.232,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-153",
+        "name": "hum",
+        "category": "robot",
+        "visualMs": 49358.19999998808,
+        "variant": 0,
+        "pan": -0.0234375,
+        "endPan": -0.0234375,
+        "scheduledMs": 49360,
+        "audioTime": 49.141333333333336,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-156",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 50405.29999998212,
+        "variant": 0,
+        "pan": -0.08854166666666667,
+        "endPan": -0.08854166666666667,
+        "scheduledMs": 50406.19999998808,
+        "audioTime": 50.181333333333335,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-163",
+        "name": "thought",
+        "category": "robot",
+        "visualMs": 50949.69999998808,
+        "variant": 0,
+        "pan": -0.0234375,
+        "endPan": -0.0234375,
+        "scheduledMs": 50951.5,
+        "audioTime": 50.730666666666664,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-166",
+        "name": "hum",
+        "category": "robot",
+        "visualMs": 51852.59999999404,
+        "variant": 0,
+        "pan": -0.0234375,
+        "endPan": -0.0234375,
+        "scheduledMs": 51854.5,
+        "audioTime": 51.632,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-167",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 52895,
+        "variant": 0,
+        "pan": -0.08854166666666667,
+        "endPan": -0.08854166666666667,
+        "scheduledMs": 52895.69999998808,
+        "audioTime": 52.672,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-170",
+        "name": "thought",
+        "category": "robot",
+        "visualMs": 53438.69999998808,
+        "variant": 0,
+        "pan": -0.0234375,
+        "endPan": -0.0234375,
+        "scheduledMs": 53439.89999997616,
+        "audioTime": 53.221333333333334,
+        "disposition": "played"
+      },
+      {
+        "epoch": 0,
+        "id": "audition-171",
+        "name": "hum",
+        "category": "robot",
+        "visualMs": 54342.79999998212,
+        "variant": 0,
+        "pan": -0.0234375,
+        "endPan": -0.0234375,
+        "scheduledMs": 54344.5,
+        "audioTime": 54.12,
+        "disposition": "played"
+      }
+    ],
+    "snapshot": {
+      "epoch": 0,
+      "enabled": true,
+      "paused": false,
+      "hidden": false,
+      "context": "running",
+      "failure": "",
+      "gains": {
+        "master": 0.72,
+        "machinery": 0.82,
+        "foley": 0.8,
+        "robot": 0.58,
+        "roles": 0.85
+      },
+      "active": 0,
+      "cached": 65
+    }
+  }
+}

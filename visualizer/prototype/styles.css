@@ -56,6 +56,15 @@ button.primary:hover:not(:disabled) { background: #204e39; border-color: #204e39
 .page-title p { color: var(--muted); font-size: 13px; margin-bottom: 3px; }
 .page-title h1 { font-size: clamp(26px, 2.4vw, 38px); line-height: 1.12; letter-spacing: -.045em; font-weight: 670; }
 .page-actions { flex-wrap: wrap; justify-content: flex-end; gap: 13px; }
+.sound-toggle { min-width: 92px; font-size: 13px; }
+.sensory-settings { margin-top: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.sensory-settings > summary { font-size: 13px; font-weight: 650; }
+.sensory-settings p { margin: 12px 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
+.sound-mixer { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px 20px; }
+.sound-mixer label { font-size: 12px; }
+.sound-mixer input { display: block; width: 100%; margin-top: 6px; accent-color: var(--green); }
+.sensory-events { display: flex; flex-wrap: wrap; gap: 8px; }
+.sensory-events button { font-size: 12px; }
 .source-mode {
   display: inline-flex;
   align-items: center;

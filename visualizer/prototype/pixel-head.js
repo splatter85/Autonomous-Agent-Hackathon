@@ -1,3 +1,5 @@
+import {eyeFrameAt,installEyePatches,paintViews} from './awareness.js';
+
 /* Pixel's five registered head views. Geometry is in the original raster pixels. */
 const SVG = 'http://www.w3.org/2000/svg';
 const FRONT_FILE = 'pixel-front-expression-study-v1.png';
@@ -16,18 +18,22 @@ const EYE_CELLS = {
 const ANGLES = {
   left: {
     file: 'pixel-head-viewer-left-neutral-v2.png', size: [1086, 1448],
+    leds: [[363,517,88,61],[585,516,88,61]],
     crop: [143, 60, 830, 779], neck: [542.5, 785], width: 821
   },
   right: {
     file: 'pixel-head-viewer-right-neutral-v2.png', size: [1086, 1448],
+    leds: [[495,518,88,61],[717,518,84,61]],
     crop: [130, 69, 812, 756], neck: [544.5, 782], width: 791
   },
   working: {
     file: 'pixel-head-down-working-v1.png', size: [1055, 1491],
+    leds: [[421,568,83,48],[633,568,83,48]],
     crop: [147, 64, 761, 738], neck: [527, 748], width: 751
   },
   thinking: {
     file: 'pixel-head-down-thinking-hard-v1.png', size: [1055, 1491],
+    leds: [[424,574,83,40],[631,565,83,48]],
     crop: [145, 63, 764, 737], neck: [527, 748], width: 751
   }
 };
@@ -86,11 +92,17 @@ export function createPixelHead(parent, {
 
   // Use viewport crops for the angular images so the faint disconnected alpha
   // samples in their transparent canvas margins never enter the composition.
-  const angled = svg(host, 'g', { display: 'none' });
-  const angleWindow = svg(angled, 'svg', { overflow: 'hidden' });
-  const angleImage = svg(angleWindow, 'image');
+  const layers={front}, trackers={};
+  for (const [key,a] of Object.entries(ANGLES)) {
+    const layer=svg(host,'g',{display:'none',transform:'scale('+headWidth/a.width+') translate('+(-a.neck[0])+' '+(-a.neck[1])+')'});
+    const [x,y,width,height]=a.crop;
+    const window=svg(layer,'svg',{x,y,width,height,viewBox:a.crop.join(' '),overflow:'hidden'});
+    const imageId=id+'-'+key+'-image';
+    svg(window,'image',{id:imageId,width:a.size[0],height:a.size[1],href:source(a.file)});
+    trackers[key]=installEyePatches({defs,parent:window,id:id+'-'+key+'-leds',imageId,ellipses:a.leds,travel:[13,7]});
+    layers[key]=layer;
+  }
   const state = { view: 'front', expression: 'neutral', tilt: 0, gazeX: 0, gazeY: 0, blink: false };
-  let lastView;
   let lastCell;
   function setPose(pose = {}) {
     if (pose.view === 'front' || Object.hasOwn(ANGLES, pose.view)) state.view = pose.view;
@@ -101,24 +113,12 @@ export function createPixelHead(parent, {
     if ('blink' in pose) state.blink = Boolean(pose.blink);
     host.setAttribute('transform', 'translate(' + neck.x + ' ' + neck.y + ') rotate(' + state.tilt + ')');
     host.setAttribute('data-view', state.view);
-    if (state.view !== lastView) {
-      const facingFront = state.view === 'front';
-      front.setAttribute('display', facingFront ? 'inline' : 'none');
-      angled.setAttribute('display', facingFront ? 'none' : 'inline');
-      if (!facingFront) {
-        const a = ANGLES[state.view];
-        const [x, y, w, h] = a.crop;
-        angled.setAttribute('transform', 'scale(' + headWidth / a.width + ') translate(' + (-a.neck[0]) + ' ' + (-a.neck[1]) + ')');
-        for (const [key, value] of Object.entries({ x, y, width: w, height: h, viewBox: [x, y, w, h].join(' ') })) {
-          angleWindow.setAttribute(key, value);
-        }
-        angleImage.setAttribute('width', a.size[0]);
-        angleImage.setAttribute('height', a.size[1]);
-        angleImage.setAttribute('href', source(a.file));
-      }
-      lastView = state.view;
+    const weights=pose.viewWeights || {[state.view]:1};
+    paintViews(layers,weights,state.view);
+    for(const [key,track] of Object.entries(trackers)) {
+      if(weights[key]) track(state.gazeX,state.gazeY);
     }
-    if (state.view !== 'front') return;
+    if (!weights.front) return;
     const cellName = state.expression === 'blink' ? 'neutral' : state.expression;
     if (lastCell !== cellName) {
       const [cx, cy] = EYE_CELLS[cellName];
@@ -132,5 +132,12 @@ export function createPixelHead(parent, {
     eyeMotion.setAttribute('opacity', closed ? '0.65' : cellName === 'sleepy' ? '0.76' : '1');
   }
   setPose();
-  return { setPose, destroy() { host.remove(); } };
+  function getGazeFrame() {
+    const root=parent.ownerSVGElement;
+    const viewport=root?.getCTM?.(), body=parent.getCTM?.();
+    if (!viewport || !body) return null;
+    // The authored eye midpoint sits 127 source pixels above the neck.
+    return eyeFrameAt(viewport.inverse().multiply(body),neck.x,neck.y-127*frontScale);
+  }
+  return {setPose,getGazeFrame,destroy() { host.remove(); }};
 }

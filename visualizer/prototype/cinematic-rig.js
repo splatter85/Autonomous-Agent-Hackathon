@@ -1,0 +1,82 @@
+// Coordinates are in each existing finger crop. The dividing lines follow the
+// machined gaps at knuckle, middle joint and tip in the registered source atlas.
+const hands = {
+  nexus: {
+    left:  {rows:[[0,21,45,72],[31,38,69,91],[61,56,82,103],[93,67,91,108]], roots:[[17,29],[47,18],[68,13],[88,9]]},
+    right: {rows:[[0,52,79,103],[31,32,54,86],[61,21,41,68],[93,17,33,58]], roots:[[35,9],[56,13],[77,18],[107,29]]}
+  },
+  atlas: {
+    left:  {rows:[[0,25,50],[31,38,70],[77,55,83],[139,59,85]], roots:[[18,27],[47,17],[73,12]]},
+    right: {rows:[[0,53,74],[30,44,66],[74,31,54],[135,30,52]], roots:[[33,16],[54,23],[76,27]]}
+  },
+  aureus: {
+    left:  {rows:[[0,15,30,44],[35,20,37,50],[69,28,46,61],[105,36,59,78]], roots:[[9,17],[25,17],[39,13],[55,11]]},
+    right: {rows:[[0,46,54,68],[39,34,48,60],[79,19,36,52],[119,8,25,43]], roots:[[28,28],[42,31],[54,34],[70,34]]}
+  }
+};
+const ns='http://www.w3.org/2000/svg';
+function add(parent,tag,attrs) {
+  const el=document.createElementNS(ns,tag);
+  for(const [key,value] of Object.entries(attrs)) el.setAttribute(key,value);
+  parent.append(el);
+  return el;
+}
+function clipped(parent,defs,id,path) {
+  const clip=add(defs,'clipPath',{id,clipPathUnits:'userSpaceOnUse'});
+  add(clip,'path',{d:path});
+  return add(parent,'g',{'clip-path':'url(#'+id+')'});
+}
+
+export function installCastFingers({character,side,curl,defs,sprite,uid,spec}) {
+  const key=side+'Fingers';
+  const open=sprite(curl,key);
+  const articulated=add(curl,'g',{'data-articulated-digits':side,display:'none'});
+  const {rows,roots}=hands[character][side];
+  const [,,width,,sx,sy]=spec.atlas.sprites[key];
+  const segments=roots.map(([x,y],i)=>{
+    const left=rows.map(([v,...cuts])=>[sx+(i===0?-1:cuts[i-1]),sy+v]);
+    const right=rows.map(([v,...cuts])=>[sx+(i===roots.length-1?width+1:cuts[i]),sy+v]);
+    const band='M'+left.concat(right.reverse()).map(p=>p.join(' ')).join(' L')+' Z';
+    const pivot=add(articulated,'g',{'data-digit':i+1});
+    sprite(clipped(pivot,defs,uid+'-'+side+'-digit-'+i,band),key);
+    return {pivot,x:x+sx,y:y+sy};
+  });
+  let previous='';
+  return (mode,amount)=>{
+    const value=Number.isFinite(amount)?Math.min(1,Math.max(0,amount)):0;
+    const stamp=mode+'/'+value;
+    if(stamp===previous)return;
+    previous=stamp;
+    const active=value>0&&['sheet','pen','capsule'].includes(mode);
+    open.setAttribute('display',active?'none':'inline');
+    articulated.setAttribute('display',active?'inline':'none');
+    if(!active)return;
+    for(const [i,{pivot,x,y}] of segments.entries()){
+      // The index stays long on a sheet; outer fingers tuck toward the palm.
+      // Narrow pen grips stagger more deeply than a broad cylindrical carrier.
+      const outside=(side==='left'?segments.length-i-1:i)/(segments.length-1);
+      const bend=(mode==='sheet'?.08:mode==='pen'?.25:.16)*value;
+      const turn=(side==='left'?-1:1)*bend*(2+outside*16);
+      const scale=1-bend*(.25+.75*outside);
+      pivot.setAttribute('transform',`translate(${x} ${y}) rotate(${turn}) scale(1 ${scale}) translate(${-x} ${-y})`);
+    }
+  };
+}
+
+export function installSeatedSupport({character,trunk,defs,sprite,uid}) {
+  if(character!=='aureus'){sprite(trunk,'torso');return;}
+  // Use the existing hip shell and short inner-thigh panels. Bring the thighs
+  // forward about the two hip bearings and foreshorten them in the desk view.
+  // The desk itself continues to occlude the lap; its edge/seat are untouched.
+  const lap=add(trunk,'g',{'data-cast-part':'seated-lap'});
+  for(const [key,pivot,path,angle] of [
+    ['left',193,'M148 603 Q170 601 205 614 L235 648 225 720 147 720Z',33],
+    ['right',350,'M318 623 Q345 592 377 603 L377 720 313 720Z',-33]
+  ]){
+    const thigh=add(lap,'g',{transform:`translate(${pivot} 547) rotate(${angle}) scale(1.12 .50) translate(${-pivot} -607)`});
+    sprite(clipped(thigh,defs,uid+'-lap-'+key,path),'torso');
+  }
+  const hips=add(lap,'g',{transform:'translate(274 471) scale(1.055 .60) translate(-274 -470)'});
+  sprite(clipped(hips,defs,uid+'-pelvis','M144 467 H394 V621 Q380 637 344 646 Q285 696 245 663 L163 615Z'),'torso');
+  sprite(clipped(trunk,defs,uid+'-chest','M144 207 H408 V468 Q355 456 333 471 Q280 490 238 476 Q206 466 144 475Z'),'torso');
+}

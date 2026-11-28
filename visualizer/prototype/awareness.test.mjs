@@ -1,0 +1,129 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createAwareness,atlasTravel,eyeFrameAt,paintViews} from './awareness.js';
+
+const robots=['pixel','nexus','atlas','aureus'];
+const frame={x:800,y:330,xx:1,xy:0,yx:0,yy:1};
+const base=Object.freeze({view:'working',tilt:0,gazeX:0,gazeY:0,rightWrist:36,rightGrip:'pen'});
+const nib={x:730,y:633,view:'working'};
+const input={dtMs:16,base,eyeFrame:frame,target:nib,working:true,cosmetic:false};
+const intake={id:'demo-17',kind:'intake',point:{x:290,y:165}};
+function steps(a,n,extra={}) { let r; for(let i=0;i<n;i++)r=a.sample({...input,...extra}); return r; }
+
+test('moving targets are projected onto the current local eye axes',()=>{
+  const f=eyeFrameAt({a:0,b:2,c:-3,d:0,e:600,f:300},2,5);
+  assert.deepEqual(f,{x:585,y:304,xx:0,xy:1,yx:-1,yy:0});
+  const a=createAwareness({character:'atlas'});
+  const r=steps(a,80,{eyeFrame:f,target:{x:585,y:800}});
+  assert.ok(r.pose.gazeX>.9);
+  assert.equal(r.pose.gazeY,0);
+});
+
+test('eyes lead head turns, source priority wins, then eyes reacquire the moving nib for all robots',()=>{
+  for(const character of robots){
+    const a=createAwareness({character,seed:'replay'});
+    const original=steps(a,60);
+    assert.ok(original.pose.gazeY>.8);
+    assert.equal(a.observe(intake),true);
+    assert.equal(a.observe(intake),false);
+    assert.equal(a.observe({id:'continuity',kind:'continuity',point:nib}),false);
+    const first=steps(a,4);
+    assert.equal(first.label,'intake');
+    assert.ok(first.pose.gazeX<original.pose.gazeX-.18,character);
+    assert.equal(first.pose.viewWeights.working,1,character);
+    const turn=steps(a,12);
+    assert.ok((turn.pose.viewWeights.working||0)<1);
+    assert.ok(Object.values(turn.pose.viewWeights).every(w=>w>=0&&w<=1));
+    assert.ok(Math.abs(Object.values(turn.pose.viewWeights).reduce((sum,w)=>sum+w,0)-1)<1e-5);
+    assert.equal(steps(a,15).pose.viewWeights.left,1);
+    const reacquired=steps(a,72,{target:{...nib,x:870}});
+    assert.equal(reacquired.label,null);
+    assert.equal(reacquired.pose.viewWeights.working,1);
+    assert.ok(reacquired.pose.gazeX>.24 && reacquired.pose.gazeY>.8,character);
+    assert.equal(reacquired.penAngle,0);
+    assert.deepEqual(Object.keys(reacquired.pose).sort(),['gazeX','gazeY','tilt','viewWeights']);
+  }
+});
+
+test('Atlas blue lens tracks in side and down views without traversing the stationary opening',()=>{
+  for(const view of ['left','right','working','thinking','front']){
+    const weights={[view]:1};
+    for(let yi=0;yi<=10;yi++)for(let xi=0;xi<=10;xi++){
+      const x=(xi-5)/5,y=(yi-5)/5;
+      const travel=atlasTravel(weights,x,y);
+      assert.ok(Math.abs(travel.x)<=21&&Math.abs(travel.y)<=8);
+      // The dark pupil (radius ~12) and an uninterrupted 28 px blue core
+      // stay inside the narrower central aperture rectangle x501..641 y321..401.
+      assert.ok(571.5+travel.x-28>=501 && 571.5+travel.x+28<=641);
+      assert.ok(361.5+travel.y-28>=321 && 361.5+travel.y+28<=401);
+    }
+    assert.ok(atlasTravel(weights,1,0).x-atlasTravel(weights,-1,0).x>=21);
+    assert.ok(atlasTravel(weights,0,1).y-atlasTravel(weights,0,-1).y>=9);
+  }
+});
+
+test('role attention requires distinct accepted inputs, with short quiet Continuity and explicit consultation',()=>{
+  const a=createAwareness({});
+  assert.equal(a.observe({kind:'role',point:frame,id:'bad'}),false);
+  assert.equal(a.observe({kind:'consultation',point:{},id:'bad'}),false);
+  assert.equal(a.observe({kind:'continuity',point:frame,id:'c'}),true);
+  assert.equal(steps(a,20).label,'continuity');
+  assert.equal(steps(a,20).label,null);
+  assert.equal(a.observe({kind:'director',point:frame,id:'d'}),true);
+  assert.equal(steps(a,12).label,'director');
+  assert.equal(a.observe({kind:'consultation',point:frame,id:'q'}),true);
+  assert.equal(steps(a,60).label,'consultation');
+  assert.equal(steps(a,60).label,null);
+  assert.equal(steps(a,240,{cosmetic:false,working:false}).label,null);
+});
+
+test('seeded working cadence is reproducible, distinct across characters and runs, and independent of source events',()=>{
+  function trace(character,seed,working){
+    const a=createAwareness({character,seed}),timeline=[];
+    for(let i=0;i<1200;i++){
+      const r=a.sample({...input,working,cosmetic:true,dtMs:50});
+      if(r.label||r.pose.blink||r.cue)timeline.push([i,r.label,!!r.pose.blink,r.cue]);
+    }
+    return {timeline,idleRate:a.idleSeconds(1)};
+  }
+  const traces=robots.map(robot=>trace(robot,42,true));
+  for(const [i,robot] of robots.entries()){
+    assert.deepEqual(trace(robot,42,true),traces[i]);
+    assert.notDeepEqual(trace(robot,43,true),traces[i]);
+    assert.ok(traces[i].timeline.some(([,label])=>['look-up','thinking'].includes(label)));
+    assert.ok(traces[i].timeline.some(([,label,blink])=>blink&&!label));
+    assert.deepEqual(trace(robot,42,false).timeline,[]);
+  }
+  assert.equal(new Set(traces.map(t=>JSON.stringify(t))).size,4);
+});
+
+test('only a qualified free nib can play with the held pen and the transform settles exactly',()=>{
+  const a=createAwareness({character:'pixel',seed:57});
+  const pen={cosmetic:true,penClear:true,penHeld:true,penProgress:.25};
+  assert.ok(Math.abs(steps(a,1,pen).penAngle)>1);
+  for(const flags of [{penHeld:false},{penClear:false},{working:false},{cosmetic:false},
+    {penProgress:0},{penProgress:1},{reducedMotion:true}]){
+    assert.equal(steps(a,1,{...pen,...flags}).penAngle,0);
+  }
+});
+
+test('reset and reduced motion discard reactions; long frame gaps cannot replay a sequence',()=>{
+  const a=createAwareness({});
+  a.observe(intake);
+  assert.equal(steps(a,1).label,'intake');
+  assert.deepEqual(steps(a,1,{reducedMotion:true}),{pose:{},label:null,penAngle:0,cue:null});
+  assert.equal(steps(a,1).label,null);
+  a.reset();assert.ok(a.observe(intake));
+  assert.equal(steps(a,1,{dtMs:180000}).label,'intake');
+  a.reset();assert.equal(steps(a,1).label,null);
+});
+
+test('overlapping head photos stay opaque in their common interior and manual view restores exactly',()=>{
+  const layer=()=>({v:{},setAttribute(k,v){this.v[k]=v;},getAttribute(k){return this.v[k];}});
+  const layers={front:layer(),left:layer(),working:layer()};
+  paintViews(layers,{front:.2,left:.3,working:.5},'front');
+  assert.deepEqual(Object.values(layers).map(l=>l.v.opacity),['1.0000','0.6000','0.5000']);
+  paintViews(layers,null,'left');
+  assert.deepEqual(Object.values(layers).map(l=>l.v.display),['none','inline','none']);
+  assert.equal(layers.left.v.opacity,'1.0000');
+});

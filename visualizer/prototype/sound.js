@@ -1,0 +1,217 @@
+// Original Workshop Foley. Every sample is computed locally from these score recipes.
+// Durations are seconds. Gains are linear. No sampled recordings or network assets.
+export const SOUND_GAINS = Object.freeze({master:.72, machinery:.82, foley:.8, robot:.58, roles:.85});
+const definitions = {
+  intake: ['machinery', 1.63, .50], outlet: ['machinery', 1.80, .48], impact: ['machinery', .19, .46],
+  scanner: ['machinery', .19, .29], printer: ['machinery', .63, .50],
+  paper: ['foley', .17, .48], roll: ['foley', .80, .50], nib: ['foley', .095, .39], pen: ['foley', .09, .38],
+  servo: ['robot', .30, .34], thought: ['robot', .65, .51], hum: ['robot', .79, .44],
+  director: ['roles', .35, .35], continuity: ['roles', .35, .12]
+};
+export const SOUND_CUES = Object.freeze(Object.keys(definitions));
+const castFactors = {pixel:1, nexus:.84, atlas:.70, aureus:.60};
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+const panAt = x => clamp((x - 768) / 768, -.92, .92);
+const sin = Math.sin, exp = Math.exp, tau = Math.PI * 2;
+function hash(text) {
+  let value = 2166136261;
+  for (const ch of text) value = Math.imul(value ^ ch.charCodeAt(0), 16777619);
+  return value >>> 0;
+}
+export function cueVariant(name, id, epoch) { return hash(epoch + '/' + id + '/' + name) % 4; }
+function env(time, length, attack, release) {
+  return clamp(time / attack, 0, 1) * clamp((length - time) / release, 0, 1);
+}
+function pulse(time, period, width) {
+  const phase = time % period;
+  return phase < width ? sin(Math.PI * phase / width) ** 2 : 0;
+}
+
+// The same mono, 24 kHz PCM goes to the real-time Web Audio graph and the WAV exporter.
+// Four repeatable takes change motor tuning, paper grain and the formant-rich cast voices.
+export function synthesizeCue(name, {variant = 0, character = 'pixel', sampleRate = 24000} = {}) {
+  if (!Object.hasOwn(definitions, name)) throw new RangeError('Unknown Workshop sound ' + name);
+  if (!Number.isInteger(sampleRate) || sampleRate < 8000 || sampleRate > 96000) throw new RangeError('Unsupported sample rate');
+  const [category, length, level] = definitions[name];
+  const take = (variant >>> 0) % 4;
+  const cast = category === 'robot' && Object.hasOwn(castFactors, character) ? character : 'pixel';
+  let seed = hash(name + '/' + cast + '/' + take) || 1;
+  const tune = [1, .975, 1.036, .95][take], voice = castFactors[cast] * tune;
+  const samples = new Float32Array(Math.ceil(sampleRate * length));
+  const lowMix = 1 - exp(-tau * 400 / sampleRate), highMix = 1 - exp(-tau * 3100 / sampleRate);
+  let low = 0, high = 0;
+  for (let i = 0; i < samples.length; i++) {
+    seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5;
+    const noise = (seed >>> 0) / 2147483648 - 1;
+    low += lowMix * (noise - low);
+    high += highMix * (noise - high);
+    const mid = high - low, hiss = noise - high, t = i / sampleRate, u = t / length;
+    let y;
+    switch (name) {
+      case 'intake': case 'outlet': {
+        // A valve opens rapidly; pressure swells and the metal resonance slides as the carrier travels.
+        const inward = name === 'intake';
+        const pitchPhase = tune * (inward ? 145*t + 48*t*t : 214*t - 40*t*t);
+        const bell = sin(Math.PI * u) ** .72;
+        y = bell * ((.79 + .08*sin(tau*20*t))*mid + .33*low + .14*hiss + .14*sin(tau*pitchPhase))
+          + .29*exp(-t*32)*hiss + .10*bell*sin(tau*2.76*pitchPhase);
+        break;
+      }
+      case 'impact':
+        y = .70*exp(-t*36)*sin(tau*tune*(112*t-72*t*t)) + .36*exp(-t*50)*mid + .22*exp(-t*27)*sin(tau*465*t*tune);
+        break;
+      case 'scanner': {
+        const gate = env(t, .079, .011, .026) + .72*env(t-.087, .092, .012, .033);
+        y = gate * (.72*sin(tau*1120*t*tune) + .12*sin(tau*2240*t*tune));
+        break;
+      }
+      case 'printer': {
+        const tooth = pulse(t, .044/tune, .029);
+        y = (.24+.76*tooth)*(.56*mid + .25*sin(tau*(196*t+10*t*t)*tune)) + .21*low + .21*tooth*sin(tau*389*t*tune);
+        break;
+      }
+      case 'paper':
+        y = (.2+.8*env(t, .09, .019, .04)+.78*env(t-.085,.075,.017,.036))*(.65*hiss+.48*mid);
+        break;
+      case 'roll':
+        y = (.2 + .64*sin(Math.PI*u) + .28*pulse(t, .096/tune, .039)) * (.49*mid + .37*hiss + .19*low);
+        break;
+      case 'nib':
+        y = (.36+.56*sin(Math.PI*u))*(.66*hiss+.43*mid)*(.70+.30*pulse(t,.014/tune,.010));
+        break;
+      case 'pen':
+        y = exp(-t*81)*(.78*sin(tau*1380*t*tune)+.48*hiss) + .30*exp(-t*40)*sin(tau*322*t*tune);
+        break;
+      case 'servo': {
+        const rotor = tau*voice*(184*t + 170*t*t - 360*t*t*t);
+        y = sin(Math.PI*u)*(.43*sin(rotor + .8*sin(rotor*2)) + .26*mid + .18*sin(rotor*4.07));
+        break;
+      }
+      case 'hum': case 'thought': {
+        const thinking = name === 'thought';
+        const phase = tau*voice*((thinking?255:181)*t + (thinking?9:4)*sin(Math.PI*u) + .11*sin(tau*5.1*t));
+        const syllable = thinking ? .78*env(t,.31,.075,.095)+env(t-.30,.35,.07,.14) : sin(Math.PI*u)**.65;
+        y = syllable*(.57*sin(phase+.42*sin(2*phase)) + .21*sin(2*phase) + .10*sin(3*phase+.9) + .08*low);
+        break;
+      }
+      case 'director': case 'continuity': {
+        const director = name === 'director', first = (director?554:659)*tune, second = (director?740:554)*tune;
+        y = .70*env(t,.16,.016,.071)*sin(tau*first*t) + .74*env(t-.133,.206,.022,.11)*sin(tau*second*(t-.133));
+        break;
+      }
+    }
+    samples[i] = clamp(y, -1, 1) * level * env(t,length, name==='pen'?.0015:.005, .018);
+  }
+  return {samples,sampleRate};
+}
+
+export function createWorkshopSound({contextFactory = () => new (globalThis.AudioContext || globalThis.webkitAudioContext)(),
+  clock = () => performance.now()} = {}) {
+  const gains = {...SOUND_GAINS}, buses = new Map(), buffers = new Map(), active = new Set(), seen = new Set(), last = new Map();
+  const log = [];
+  let ctx, master, output, epoch = 0, wanted = false, paused = false, hidden = false, revision = 0, failure = '';
+  function addTrace(row) { if (log.length === 512) log.shift(); log.push(row); }
+  function build() {
+    const candidate = contextFactory();
+    // Publish only a fully connected graph. A device can fail while allocating a node.
+    try {
+      const mix = candidate.createGain(); mix.gain.value = gains.master;
+      const limiter = candidate.createDynamicsCompressor();
+      limiter.threshold.value = -8; limiter.knee.value = 3; limiter.ratio.value = 12; limiter.attack.value = .003; limiter.release.value = .12;
+      // A bounded output transfer also limits the first samples of coincident mechanical transients.
+      const bounded = candidate.createWaveShaper();
+      bounded.curve = Float32Array.from({length:1025}, (_,i) => clamp(2*i/1024-1, -.89, .89));
+      mix.connect(limiter); limiter.connect(bounded); bounded.connect(candidate.destination);
+      const connected = new Map();
+      for (const key of Object.keys(gains).filter(key => key !== 'master')) {
+        const bus = candidate.createGain(); bus.gain.value = gains[key]; bus.connect(mix); connected.set(key,bus);
+      }
+      candidate.addEventListener?.('statechange', () => { if (candidate === ctx && ctx.state !== 'running') cancel(); });
+      ctx = candidate; master = mix; output = bounded;
+      for (const [key, bus] of connected) buses.set(key,bus);
+    } catch (error) {
+      candidate.close?.().catch(()=>{});
+      throw error;
+    }
+  }
+  function cancel() {
+    for (const voice of [...active]) {
+      active.delete(voice);
+      const now = ctx.currentTime;
+      voice.gate.gain.cancelScheduledValues(now);
+      if (ctx.state === 'running') {
+        voice.gate.gain.setValueAtTime(1, now);
+        voice.gate.gain.linearRampToValueAtTime(0, now+.012);
+        voice.source.stop(now+.013);
+      } else {
+        voice.gate.gain.value = 0;
+        voice.source.stop(now);
+        voice.cleanup();
+      }
+    }
+  }
+  async function setEnabled(value) {
+    const request = ++revision;
+    wanted = !!value;
+    if (!wanted) { cancel(); return false; }
+    try {
+      if (!ctx) build();
+      if (ctx.state !== 'running') await ctx.resume();
+      if (revision === request && ctx.state !== 'running') throw Error('Audio output is unavailable');
+      if (revision === request) failure = '';
+    } catch (error) {
+      if (revision === request) { wanted = false; failure = error.name || 'AudioError'; cancel(); }
+    }
+    return wanted && ctx?.state === 'running';
+  }
+  function setGain(key, value) {
+    if (!Object.hasOwn(gains,key) || !Number.isFinite(value)) return;
+    gains[key] = clamp(value,0,1);
+    const node = key === 'master' ? master : buses.get(key);
+    if (node) node.gain.setTargetAtTime(gains[key], ctx.currentTime, .012);
+  }
+  function reset(nextEpoch) { cancel(); epoch = nextEpoch; seen.clear(); last.clear(); paused = false; }
+  function cue(name, {id, epoch: token, x = 768, endX = x, character = 'pixel', reduced = false, visualMs = clock()} = {}) {
+    if (!Object.hasOwn(definitions,name) || token !== epoch || typeof id !== 'string' || !id.length) return false;
+    const key = name+'|'+id;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    const [category] = definitions[name], variant = cueVariant(name,id,token);
+    const row = {epoch, id, name, category, visualMs, variant, pan:panAt(Number.isFinite(x)?x:768), endPan:panAt(Number.isFinite(endX)?endX:768)};
+    const note = disposition => { addTrace({...row, disposition}); return false; };
+    if (!wanted || !ctx || ctx.state!=='running') return note('muted');
+    if (paused || hidden) return note(paused?'paused':'hidden');
+    if (reduced && category !== 'roles') return note('reduced');
+    const now = clock();
+    const cohort = reduced ? 'reduced-role' : name;
+    const spacing = category === 'roles' ? (reduced?850:1200) : name === 'servo' ? 450 : 0;
+    if (now-(last.get(cohort)??-Infinity) < spacing || active.size>=12) return note('coalesced');
+    const cast = category === 'robot' && Object.hasOwn(castFactors,character)?character:'pixel';
+    const bufferKey = name+'/'+cast+'/'+variant;
+    try {
+      let buffer = buffers.get(bufferKey);
+      if (!buffer) {
+        const {samples,sampleRate} = synthesizeCue(name,{variant,character:cast});
+        buffer = ctx.createBuffer(1,samples.length,sampleRate); buffer.copyToChannel(samples,0); buffers.set(bufferKey,buffer);
+      }
+      const source = ctx.createBufferSource(), pan = ctx.createStereoPanner(), gate = ctx.createGain();
+      const start = ctx.currentTime; source.buffer = buffer;
+      pan.pan.setValueAtTime(row.pan,start); pan.pan.linearRampToValueAtTime(row.endPan,start+buffer.duration);
+      source.connect(pan); pan.connect(gate); gate.connect(buses.get(category));
+      const voice = {source, gate, cleanup() { active.delete(voice); source.disconnect(); pan.disconnect(); gate.disconnect(); }};
+      source.onended = voice.cleanup;
+      source.start(start); active.add(voice); last.set(cohort,now);
+      addTrace({...row, scheduledMs:clock(), audioTime:start, disposition:'played'});
+      return true;
+    } catch (error) { failure = error.name || 'AudioError'; return note('unavailable'); }
+  }
+  function createCaptureStream() {
+    if (!ctx || !wanted || ctx.state !== 'running') return null;
+    const sink = ctx.createMediaStreamDestination(); output.connect(sink); let released = false;
+    return {stream:sink.stream, release() { if(released)return; released=true; output.disconnect(sink); for (const t of sink.stream.getTracks()) t.stop(); }};
+  }
+  return {get enabled(){return wanted;}, setEnabled, setGain, cue, cancel, reset, createCaptureStream,
+    setPaused(value){paused=!!value;if(paused)cancel();}, setHidden(value){hidden=!!value;if(hidden)cancel();},
+    trace:()=>log.map(row=>({...row})),
+    snapshot:()=>({epoch,enabled:wanted,paused,hidden,context:ctx?.state??'unopened',failure,gains:{...gains},active:active.size,cached:buffers.size})};
+}

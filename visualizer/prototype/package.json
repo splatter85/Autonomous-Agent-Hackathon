@@ -1,1 +1,2 @@
-{"name":"agent-visualizer-pixel-prototype","private":true,"type":"module","scripts":{"test":"node --test preview-state.test.mjs observations.test.mjs motion.test.mjs personality.test.mjs work-list.test.mjs"}}
+{"name":"agent-visualizer-workshop","private":true,"type":"module","scripts":{"test":"node --test preview-state.test.mjs observations.test.mjs motion.test.mjs personality.test.mjs work-list.test.mjs awareness.test.mjs sound.test.mjs cinematic.test.mjs","qualify":"node qa/av15-browser.mjs --out evidence/av15"}}
+

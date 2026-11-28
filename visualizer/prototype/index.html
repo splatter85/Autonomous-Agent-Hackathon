@@ -16,6 +16,7 @@
       </div>
       <div class="page-actions">
         <span id="source-mode" class="source-mode">Demonstration · No live connection</span>
+        <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false" title="Enable local workshop sounds">Sound off</button>
         <button id="preview-demo" class="primary" type="button">
           <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="m4.5 2.8 8.2 5.2-8.2 5.2z" fill="currentColor"/></svg>
           Preview a work cycle
@@ -79,6 +80,25 @@
               <button id="reset-preview" class="quiet">Reset sample</button>
             </div>
             <p class="motion-status" id="motion-phase" aria-live="off">At rest</p>
+            <details class="sensory-settings">
+              <summary>Sound &amp; behavior</summary>
+              <p id="sound-status" role="status">Sound is off. Enable it when you want to hear the workshop.</p>
+              <div class="sound-mixer">
+                <label for="sound-master">Overall volume <input id="sound-master" data-sound-gain="master" type="range" min="0" max="100" value="72"></label>
+                <label for="sound-machinery">Tubes &amp; machinery <input id="sound-machinery" data-sound-gain="machinery" type="range" min="0" max="100" value="82"></label>
+                <label for="sound-foley">Paper &amp; pen <input id="sound-foley" data-sound-gain="foley" type="range" min="0" max="100" value="80"></label>
+                <label for="sound-robot">Robot voice &amp; movement <input id="sound-robot" data-sound-gain="robot" type="range" min="0" max="100" value="58"></label>
+                <label for="sound-roles">Director &amp; Continuity <input id="sound-roles" data-sound-gain="roles" type="range" min="0" max="100" value="85"></label>
+              </div>
+              <label class="check-label"><input id="working-personality" type="checkbox" checked> Working glances &amp; personality</label>
+              <label class="check-label"><input id="long-work" type="checkbox"> Extended work demonstration (one minute)</label>
+              <p>These controls create labeled demonstration events only. Saved observations remain still and silent.</p>
+              <div class="sensory-events">
+                <button id="demo-intake" disabled>Add incoming assignment</button>
+                <button id="demo-director" disabled>Preview Director consultation</button>
+                <button id="demo-continuity" disabled>Preview Continuity acknowledgment</button>
+              </div>
+            </details>
             <div class="cycle-footer"><span id="sample-note">Completion and sending are separate steps. Review slips stay until explicitly cleared.</span><button id="clear-review" class="text-button" disabled>Resolve one review slip</button></div>
             <details class="event-details"><summary>Sample event history <span id="event-count">0 events</span></summary><ol id="event-log"><li class="empty">Run a sample to see its events.</li></ol></details>
           </div>

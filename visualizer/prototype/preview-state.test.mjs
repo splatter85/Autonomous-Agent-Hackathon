@@ -64,3 +64,23 @@ test('explicit idle ends active worker correlation while preserving completed pa
  s=applyPreviewEvent(s,event('done','work.completed'));s=applyPreviewEvent(s,event('idle','idle'));
  assert.equal(s.activeItem,null);assert.equal(s.paper,'completed');assert.equal(s.completed.length,1);
 });
+
+test('a fresh incoming assignment during writing is queued without stealing the active paper',()=>{
+ let s=applyPreviewEvent(createPreviewState(),event('in','intake'));
+ s=applyPreviewEvent(s,event('start','work.started'));
+ const current={active:s.activeItem,phase:s.phase,paper:s.paper,status:s.status};
+ s=applyPreviewEvent(s,event('overlap','intake',{item:'paper-b'}));
+ assert.deepEqual({active:s.activeItem,phase:s.phase,paper:s.paper,status:s.status},current);
+ assert.deepEqual(s.queued,['paper-b']);assert.deepEqual(counters(s),{received:2,completed:0,reviewCount:0});
+ const seen=s;s=applyPreviewEvent(s,event('overlap','intake',{item:'paper-b'}));assert.equal(s,seen);
+ s=applyPreviewEvent(s,event('again','intake',{item:'paper-b'}));assert.deepEqual(s.queued,['paper-b']);
+ s=applyPreviewEvent(s,event('done','work.completed'));assert.deepEqual(s.completed,['paper-a']);
+ s=applyPreviewEvent(s,event('idle','idle'));assert.deepEqual(s.queued,['paper-b']);assert.equal(s.activeItem,null);
+ s=applyPreviewEvent(s,event('start-b','work.started',{item:'paper-b'}));assert.deepEqual(s.queued,[]);assert.equal(s.activeItem,'paper-b');
+});
+
+test('an explicitly queued demonstration arrival after a work stop never starts work or adds a completion',()=>{
+ let s=applyPreviewEvent(createPreviewState(),event('queued','intake',{item:'paper-b',queued:true}));
+ assert.equal(s.phase,'idle');assert.equal(s.activeItem,null);assert.equal(s.paper,null);
+ assert.deepEqual(s.queued,['paper-b']);assert.deepEqual(s.completed,[]);assert.deepEqual(s.dispatched,[]);
+});

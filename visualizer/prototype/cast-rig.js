@@ -1,4 +1,6 @@
 import { createPixelRig } from './pixel-rig.js';
+import {atlasTravel, eyeFrameAt, installEyePatches, paintViews} from './awareness.js';
+import {installCastFingers,installSeatedSupport} from './cinematic-rig.js';
 import registration from './cast-registration.json' with {type:'json'};
 
 const SVG = 'http://www.w3.org/2000/svg';
@@ -13,8 +15,8 @@ export const CAST_CAPABILITIES = Object.freeze({
     description: 'Coordinated silver face and registered head views.' },
   atlas: { expressions: false, gaze: true, blink: true, tilt: false, views: true,
     description: 'Blue optic travels within the fixed opening in the sphere.' },
-  aureus: { expressions: false, gaze: false, blink: true, tilt: true, views: true,
-    description: 'Rigid brass face, neck tilt and optical dimming. Direction poses use a fixed-view approximation.' }
+  aureus: { expressions: false, gaze: true, blink: true, tilt: true, views: true,
+    description: 'Brass mesh optics track within the sockets. Direction poses use a fixed-view neck approximation.' }
 });
 
 function element(parent, type, attrs = {}) {
@@ -92,17 +94,39 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
   }
 
   const trunk=element(body,'g',{'data-cast-part':'seated-body'});
-  sprite(trunk,'torso');
+  installSeatedSupport({character,trunk,defs,sprite,uid});
   const face=element(trunk,'g',{'data-cast-part':character==='atlas'?'optic':'head'});
   let updateFace;
   if (character==='nexus') {
-    const view=element(face,'svg',{overflow:'hidden'});
+    const frontFace=element(face,'g');
+    const view=element(frontFace,'svg',{overflow:'hidden'});
     element(view,'use',{href:'#'+uid+'-sheet'});
-    const eyes=element(face,'svg',{overflow:'hidden','data-cast-part':'gaze',display:'none'});
+    const eyes=element(frontFace,'svg',{overflow:'hidden','data-cast-part':'gaze',display:'none'});
     element(eyes,'use',{href:'#'+uid+'-sheet'});
+    const layers={front:frontFace}, trackers={};
+    // Ellipses lie inside the photographed lid openings, in atlas registration
+    // coordinates. Narrow travel on the downturned views keeps the lids intact.
+    const sockets={
+      left:[[434,122,9,4],[519,120,10,4]],
+      right:[[508,124,10,4],[587,123,9,4]],
+      working:[[465,156,9,3],[544,156,9,3]],
+      thinking:[[465,157,9,3],[544,157,9,3]]
+    };
+    for(const key of HEAD_VIEWS){
+      const layer=element(face,'g',{display:'none'});
+      sprite(layer,key);
+      trackers[key]=installEyePatches({defs,parent:layer,id:uid+'-nexus-'+key+'-sockets',draw:p=>sprite(p,key),
+        ellipses:sockets[key],travel:[2,1]});
+      layers[key]=layer;
+    }
     let currentKey, currentPatch;
     updateFace=pose=>{
-      const key=HEAD_VIEWS.includes(pose.view)?pose.view:pose.blink?'blink':
+      const weights=pose.viewWeights||{[pose.view]:1};
+      paintViews(layers,weights,pose.view);
+      for(const [viewName,track] of Object.entries(trackers)){
+        if(weights[viewName]) track(pose.gazeX,pose.gazeY);
+      }
+      const key=pose.blink?'blink':
         FRONT_FACES.includes(pose.expression)?pose.expression:'neutral';
       if(key!==currentKey){
         const [x,y,w,h,sx,sy]=spec.atlas.sprites[key];
@@ -138,18 +162,21 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
     sprite(carrier,'optic');
     const shutter=element(recess,'path',{d:'M482 311H660V360Q572 371 482 360ZM482 413H660V369Q572 359 482 369Z',fill:'#393b3a'});
     updateFace=pose=>{
-      const x=pose.view==='left'?-1:pose.view==='right'?1:pose.gazeX;
-      const y=['working','thinking'].includes(pose.view)?1:pose.gazeY;
-      carrier.setAttribute('transform','translate('+(x*20)+' '+(y*9)+')');
+      const {x,y}=atlasTravel(pose.viewWeights||{[pose.view]:1},pose.gazeX,pose.gazeY);
+      carrier.setAttribute('transform','translate('+x.toFixed(3)+' '+y.toFixed(3)+')');
       shutter.setAttribute('display',pose.blink||pose.expression==='sleepy'?'inline':'none');
     };
   } else {
     sprite(face,'head');
+    const track=installEyePatches({defs,parent:face,id:uid+'-gold-sockets',draw:p=>sprite(p,'head'),
+      ellipses:[[257.5,119,10.8,11],[306.5,117.5,11,10.8]],travel:[2.35,1.65]});
     const dim=element(face,'g',{fill:'#242117',opacity:'.8'});
     for(const x of [258,308]) element(dim,'ellipse',{cx:x,cy:119,rx:11,ry:12});
     updateFace=pose=>{
-      const yaw=pose.view==='left'?-1:pose.view==='right'?1:0;
-      const pitch=pose.view==='thinking'?1:pose.view==='working'?.68:0;
+      const weights=pose.viewWeights||{[pose.view]:1};
+      const yaw=(weights.right||0)-(weights.left||0);
+      const pitch=(weights.thinking||0)+.68*(weights.working||0);
+      track(pose.gazeX,pose.gazeY);
       const [nx,ny]=spec.neck;
       const head=new DOMMatrix().translate(nx,ny).rotate(pose.tilt).translate(0,pitch*6)
         .skewX(yaw*4).scale(1-.045*Math.abs(yaw),1-.065*pitch).translate(-nx,-ny);
@@ -173,14 +200,17 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
     sprite(fore,side+'Fore');
     drawBearing(palm,...w,character==='atlas'?15:13,metalFill);
     sprite(palm,side+'Palm');
-    sprite(curl,side+'Fingers');
-    arms[side]={group,upper,fore,palm,propLayer,fingers,curl};
+    const setDigits=installCastFingers({character,side,curl,defs,sprite,uid,spec});
+    arms[side]={group,upper,fore,palm,propLayer,fingers,curl,setDigits};
   }
 
   const pose={lean:0,recline:0,tilt:0,gazeX:0,gazeY:0,view:'front',expression:'neutral',blink:false};
   const world={};
+  let gazeFrame;
+  const eyeCenter={nexus:[504,124],atlas:[571.5,361.5],aureus:[282,118]}[character];
   function setPose(next={}) {
     Object.assign(pose,next);
+    pose.viewWeights=next.viewWeights||null;
     driver.setPose(next);
     const canonical=driver.getAnchors();
     const seat=canonical.seat;
@@ -191,6 +221,7 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
       .translate(sx,sy).scale(1-.026*pitch,1-.095*pitch).translate(-sx,-sy);
     transform(trunk,bodyFrame);
     updateFace(pose);
+    gazeFrame=eyeFrameAt(bodyFrame,...eyeCenter);
     world.seat=seat;world.sceneNeck=project(bodyFrame,spec.neck);
     for (const side of SIDES) {
       const arm=arms[side];
@@ -216,6 +247,7 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
       const curlFrame=new DOMMatrix().translate(gx,gy).rotate(amount*(side==='left'?-5:5))
         .scale(1-.08*amount,1-bend*amount).translate(-gx,-gy);
       transform(arm.curl,curlFrame);
+      arm.setDigits(mode,amount);
       arm.group.setAttribute('data-grip-mode',mode);
       arm.group.setAttribute('data-link-extension',elbow.stretch.toFixed(3));
       world[side+'Shoulder']=shoulder;world[side+'Elbow']={x:elbow.x,y:elbow.y};world[side+'Wrist']=wrist;
@@ -225,7 +257,7 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
   }
   setPose();
   return {
-    setPose,getGripPose:side=>driver.getGripPose(side),getGripLayer:side=>arms[side]?.propLayer,
+    setPose,getGazeFrame:()=>({...gazeFrame}),getGripPose:side=>driver.getGripPose(side),getGripLayer:side=>arms[side]?.propLayer,
     getAnchors:()=>({neck:{x:spec.neck[0],y:spec.neck[1]},...structuredClone(world)}),
     destroy(){driver.destroy();body.remove();front.remove();}
   };
