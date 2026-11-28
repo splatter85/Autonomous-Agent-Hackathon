@@ -1,0 +1,33 @@
+Γ£ö pressure requires persistence, freshness and bounded dwell (0.6001ms)
+Γ£ö holes cannot accumulate pressure and scope change rebaselines without replay (0.1177ms)
+Γ£ö manifest bounds local sources and accepts low analysis confidence as plain audio (0.6041ms)
+Γ£ö selection avoids immediate repeat and unqualified musical metadata cannot force an effect (26.8181ms)
+Γ£ö late handoffs leave the outgoing natural fade and trim stop intact (9.6398ms)
+Γ£ö audio owner resumes only when allowed, schedules EQ/tempo on audio time and honors zero during overlap (47.4309ms)
+Γ£ö two instances serialize ownership and missing assets leave another selected track available (62.8ms)
+Γ£ö empty selections keep the slider at zero and avoid constructing a context (14.8608ms)
+Γ£ö duration preflight rejects excessive media before decoding (15.4443ms)
+Γ£ö extended context interruption relinquishes ownership before the old page can resume (55.3549ms)
+Γ£ö owner setup estimates a pulse without fabricating phrase boundaries or echo eligibility (29.4979ms)
+Γ£ö silence, insufficient sample duration and changing tempo leave the ordinary fade available (17.748ms)
+Γ£ö denied optional browser storage falls back to the served configuration, corrupt local data fails closed (15.0151ms)
+Γ£ö every published recipe has repeatable finite PCM, edge fades, and distinct alternate takes (118.0659ms)
+Γ£ö voice recipes differentiate the cast and Continuity stays over 8 dB below Director (9.7044ms)
+Γ£ö silent on load and consumed muted/hidden/paused/old cues cannot replay (5.237ms)
+Γ£ö role bursts coalesce separately, reduced playback drops decorative bursts and rate-limits both roles (1.8902ms)
+Γ£ö an in-flight gesture unlock cannot override mute; rejection returns a usable muted state (0.3498ms)
+Γ£ö scene panning clamps, gains are bounded, voices detach and repeat takes reuse buffers (3.0928ms)
+Γ£ö travel panning follows registered waypoints by cumulative distance (2.3566ms)
+Γ£ö failure midway through building the graph closes it and a second gesture builds a complete graph (0.3071ms)
+Γ£ö late playback failure publishes a retryable status, disposes the graph and consumes the failed event (0.8448ms)
+Γ£ö temporary interruptions, restored output and terminal closure update subscribers without replay (0.4516ms)
+Γ£ö a replacement graph with the same panner failure stays unavailable on the retry gesture (0.2172ms)
+Γ£ö decorative contact cues use actual source position, occurrence identity and a shared quiet budget (1.3904ms)
+Γä╣ tests 25
+Γä╣ suites 0
+Γä╣ pass 25
+Γä╣ fail 0
+Γä╣ cancelled 0
+Γä╣ skipped 0
+Γä╣ todo 0
+Γä╣ duration_ms 289.8075

@@ -1,0 +1,41 @@
+{
+  "config": {
+    "robot": "aureus",
+    "room": "observatory",
+    "outcome": "dispatch",
+    "reduced": false,
+    "desk": "original",
+    "tube": "original",
+    "record": true
+  },
+  "source": "772670d8aa54e840163539c33cb600433c85f8c7",
+  "chrome": "158.0.8127.37",
+  "physicalAudioMuted": true,
+  "headed": true,
+  "viewport": {
+    "width": 1600,
+    "height": 1000
+  },
+  "deviceScaleFactor": 1,
+  "calibration": true,
+  "clock": "native",
+  "errors": [
+    "Error('Page.evaluate: Error: Appearance did not select\\n    at Module.select (http://127.0.0.1:56020/prototype/qa/av15-probe.js:23:47)\\n    at async <anonymous>:328:30')"
+  ],
+  "sourceURL": "http://127.0.0.1:56020/prototype/",
+  "servedRuntimeSHA256": {
+    "app.js": "b8b764181cd6ebd8b7ab022b33cf55dae56aa780e183b58ecd29b53fad054870",
+    "cast-rig.js": "7771339f653c4152f25ef3b5cb422e99c5ede48c73266c79e8a36719b38f535e",
+    "cinematic-rig.js": "a93f12935e7983255df3a5934185abae6fa25c8e1f5679a30bf3e5e255129eb8",
+    "grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+    "scene.js": "d192195a267369464793fe8b179c18ceccbf8b10dc769e936d06bce69f0eede3",
+    "living-workshop.mjs": "5cfd2824c52ec088a8d72d68ce5020170ce5bbad8474f89661ea121068508a91",
+    "c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+    "observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+    "qa/av15-probe.js": "ed99b10120abaf10d95861ec69a2978cea3c6575d16b6156761e49f1a228fafa"
+  },
+  "workingDiff": [
+    "cinematic-rig.js"
+  ],
+  "recordingSHA256": "1d9c1e97252dfea78176df85a2c7d09508cf503c8fc359f0ee2d17e78d9c7936"
+}

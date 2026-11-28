@@ -1,0 +1,280 @@
+{
+  "robot": "aureus",
+  "room": "bright",
+  "outcome": "review",
+  "reduced": false,
+  "timingVersion": 2,
+  "sync": [
+    {
+      "name": "intake",
+      "id": "intake-sample-19",
+      "frameMs": 304594.8000000119,
+      "scheduledMs": 304553.2000000179,
+      "deltaMs": -41.6
+    },
+    {
+      "name": "printer",
+      "id": "printer-sample-19",
+      "frameMs": 306303,
+      "scheduledMs": 306261.5,
+      "deltaMs": -41.5
+    }
+  ],
+  "startMs": 303807.8000000119,
+  "durationMs": 11079,
+  "frames": 266,
+  "counts": [
+    1,
+    0,
+    0,
+    0,
+    1
+  ],
+  "maxGripErrorPx": 1.1368683772161603e-13,
+  "maxRenderedGripErrorPx": 0.00005516262197272341,
+  "inkChanges": 0,
+  "heldProps": [
+    "paper"
+  ],
+  "closedAfterLoad": false,
+  "phases": [
+    {
+      "text": "At rest",
+      "ms": 37
+    },
+    {
+      "text": "Assignment capsule travelling into INTAKE",
+      "ms": 745
+    },
+    {
+      "text": "The intake prints a new assignment",
+      "ms": 2454
+    },
+    {
+      "text": "Reaching for the edge of the sheet",
+      "ms": 3162
+    },
+    {
+      "text": "Passing the flagged sheet directly to the other hand",
+      "ms": 4829
+    },
+    {
+      "text": "Carrying the sheet to review",
+      "ms": 7329
+    },
+    {
+      "text": "At rest",
+      "ms": 11079
+    }
+  ],
+  "distinctAtlasLensPositions": {
+    "writing": 0,
+    "inbound": 0,
+    "outbound": 0
+  },
+  "cues": [
+    {
+      "epoch": 38,
+      "id": "intake-sample-19",
+      "name": "intake",
+      "category": "machinery",
+      "visualMs": 304553.09999999404,
+      "variant": 2,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": -0.8697916666666666,
+      "endPan": -0.640625,
+      "scheduledMs": 304553.2000000179,
+      "audioTime": 302.112,
+      "disposition": "played"
+    },
+    {
+      "epoch": 38,
+      "id": "run-19-event-109",
+      "name": "impact",
+      "category": "machinery",
+      "visualMs": 306220.09999999404,
+      "variant": 0,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": -0.5260416666666666,
+      "endPan": -0.5260416666666666,
+      "scheduledMs": 306220.2000000179,
+      "audioTime": 303.78133333333335,
+      "disposition": "played"
+    },
+    {
+      "epoch": 38,
+      "id": "run-19-event-109",
+      "name": "scanner",
+      "category": "machinery",
+      "visualMs": 306220.3000000119,
+      "variant": 0,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": -0.5260416666666666,
+      "endPan": -0.5260416666666666,
+      "scheduledMs": 306220.3000000119,
+      "audioTime": 303.78133333333335,
+      "disposition": "played"
+    },
+    {
+      "epoch": 38,
+      "id": "printer-sample-19",
+      "name": "printer",
+      "category": "machinery",
+      "visualMs": 306261.5,
+      "variant": 0,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": -0.5260416666666666,
+      "endPan": -0.5260416666666666,
+      "scheduledMs": 306261.5,
+      "audioTime": 303.8213333333333,
+      "disposition": "played"
+    },
+    {
+      "epoch": 38,
+      "id": "cue-376",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 306928.2000000179,
+      "variant": 1,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": -0.6047851188506256,
+      "endPan": -0.6047851188506256,
+      "scheduledMs": 306928.3000000119,
+      "audioTime": 304.49066666666664,
+      "disposition": "played"
+    },
+    {
+      "epoch": 38,
+      "id": "cue-377",
+      "name": "paper",
+      "category": "foley",
+      "visualMs": 308595.09999999404,
+      "variant": 1,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": -0.5261646532433056,
+      "endPan": -0.5261646532433056,
+      "scheduledMs": 308595.2000000179,
+      "audioTime": 306.16,
+      "disposition": "played"
+    },
+    {
+      "epoch": 38,
+      "id": "cue-378",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 308595.2000000179,
+      "variant": 3,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": -0.125,
+      "endPan": -0.125,
+      "scheduledMs": 308595.2000000179,
+      "audioTime": 306.16,
+      "disposition": "played"
+    },
+    {
+      "epoch": 38,
+      "id": "cue-379",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 309887.2000000179,
+      "variant": 0,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": -0.010405310260082956,
+      "endPan": -0.010405310260082956,
+      "scheduledMs": 309887.40000000596,
+      "audioTime": 307.4506666666667,
+      "disposition": "played"
+    },
+    {
+      "epoch": 38,
+      "id": "cue-380",
+      "name": "paper",
+      "category": "foley",
+      "visualMs": 310803.8000000119,
+      "variant": 3,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": -0.049263616679623055,
+      "endPan": -0.049263616679623055,
+      "scheduledMs": 310803.90000000596,
+      "audioTime": 308.36,
+      "disposition": "played"
+    },
+    {
+      "epoch": 38,
+      "id": "cue-381",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 311096,
+      "variant": 3,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": 0.3841145833333333,
+      "endPan": 0.3841145833333333,
+      "scheduledMs": 311096.09999999404,
+      "audioTime": 308.66133333333335,
+      "disposition": "played"
+    },
+    {
+      "epoch": 38,
+      "id": "cue-382",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 312262.2000000179,
+      "variant": 2,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": 0.3841145833333333,
+      "endPan": 0.3841145833333333,
+      "scheduledMs": 312262.2000000179,
+      "audioTime": 309.8213333333333,
+      "disposition": "played"
+    },
+    {
+      "epoch": 38,
+      "id": "run-19-event-111",
+      "name": "director",
+      "category": "roles",
+      "visualMs": 312928.59999999404,
+      "variant": 1,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "aureus",
+      "pan": -0.4049479166666667,
+      "endPan": -0.4049479166666667,
+      "scheduledMs": 312928.59999999404,
+      "audioTime": 310.49066666666664,
+      "disposition": "played"
+    }
+  ],
+  "failures": [],
+  "run": {
+    "schemaVersion": 1,
+    "timingVersion": 2,
+    "id": "277e2c7c-d30e-4bd2-9ba4-18effdfdc33c",
+    "sourceCommit": "bdc87a2440fb0f05f5d13a0d3911d62a938601dd",
+    "sourceTree": "805dbcfd1251070f63db3fb1d9552d497e478c61",
+    "browser": "Chrome/158.0.8127.37",
+    "headed": true,
+    "muted": true
+  }
+}

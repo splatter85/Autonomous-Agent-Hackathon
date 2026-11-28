@@ -1,0 +1,58 @@
+"""Resume only missing extended matrix cases in a separate, exact a61 source server."""
+from datetime import datetime,timezone
+import hashlib,json,os,runpy,subprocess,sys,time
+from pathlib import Path
+from urllib.request import urlopen
+def utc():return datetime.now(timezone.utc).isoformat()
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+if __name__=='__main__':
+    root=Path.cwd(); visual=root/'evidence/c20/visual'; stage=visual/'extended-second-preflight'
+    clean=Path(r'C:\Users\splat\source\repos\autonomous-agent-hackathon-visualizer-c20-qa-a61fc64-20261128\visualizer\prototype')
+    frozen='a61fc64e13aa12c3a1a85e660ff3d617aae1cc92'
+    assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=clean,text=True).strip()==frozen
+    archive_existing=(stage/'preserved').resolve(); archive_existing.mkdir(exist_ok=False)
+    runner=root/'qa/c20-visual-chrome.py'; target=visual/'extended-final'
+    mod=runpy.run_path(str(runner)); scenarios={mod['key'](c):dict(c,record=False) for c in mod['matrix']()}
+    assert len(scenarios)==64
+    kept={};moved=[]
+    for d in sorted(target.iterdir()):
+        assert d.name in scenarios and d.is_dir()
+        p=d/'receipt.json'
+        if p.exists():
+            rec=json.loads(p.read_bytes())
+            assert rec['config']==scenarios[d.name] and rec['source']==frozen
+            if rec.get('result'):
+                assert not rec['errors'] and rec['servedRuntimeSHA256']
+                assert all(sha(clean/k)==v for k,v in rec['servedRuntimeSHA256'].items())
+                kept[d.name]=sha(p);continue
+            assert rec['errors']
+        d.rename(archive_existing/d.name);moved.append(d.name)
+    base='http://127.0.0.1:56022/prototype/'
+    cmd=[sys.executable,'-B','-u','-X','utf8',str(runner),'--group','matrix','--jobs','2','--resume-verified',
+        '--url',base,'--source-root',str(clean),'--source-commit',frozen,'--out',str(target)]
+    cmd_server=[sys.executable,'-B','-u','-m','http.server','56022','--bind','127.0.0.1','--directory',str(clean.parent)]
+    audit=[sys.executable,'-B','qa/c20-visual-audit.py',str(visual),'--classic','classic-final','--extended','extended-final','--report','matrix-audit.json']
+    j={'startUtc':utc(),'frozenSource':frozen,'sourceRoot':str(clean),'serverRoot':str(clean.parent),'url':base,
+      'runnerSha256':sha(runner),'driverSha256':sha(Path(__file__)),'command':cmd,'serverCommand':cmd_server,
+      'auditCommand':audit,'preservedCompleted':kept,'preservedIncomplete':moved,'pending':sorted(set(scenarios)-set(kept))}
+    def save():(stage/'resume-receipt.json').write_text(json.dumps(j,indent=2)+'\n',encoding='utf8')
+    save();print('previous complete',len(kept),'isolated unfinished',moved,'remaining',len(j['pending']),flush=True)
+    with (stage/'server.log').open('wb') as log:
+        server=subprocess.Popen(cmd_server,stdin=subprocess.DEVNULL,stdout=log,stderr=log)
+        j['serverPid']=server.pid
+        try:
+            for i in range(60):
+                if server.poll() is not None:raise RuntimeError('Private server failed to bind')
+                try:
+                    with urlopen(base+'app.js',timeout=3) as response:asset=response.read()
+                    assert hashlib.sha256(asset).hexdigest()==sha(clean/'app.js');break
+                except OSError:time.sleep(.1)
+            else:raise RuntimeError('Private server unreadable')
+            j['matrixExit']=subprocess.run(cmd,cwd=root).returncode
+        finally:
+            server.terminate();server.wait(timeout=10);j['serverClosedUtc']=utc();save()
+    j['originalsUnchanged']=all(sha(target/k/'receipt.json')==v for k,v in kept.items())
+    assert j['originalsUnchanged']
+    j['auditExit']=subprocess.run(audit,cwd=root).returncode
+    j['finishUtc']=utc();j['runnerStable']=j['runnerSha256']==sha(runner);save()
+    raise SystemExit(j['matrixExit'] or j['auditExit'] or int(not j['runnerStable']))

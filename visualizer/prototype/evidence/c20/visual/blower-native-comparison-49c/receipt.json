@@ -1,0 +1,4006 @@
+[
+ {
+  "cast": "aureus",
+  "paired": [
+   {
+    "variant": "stock",
+    "recordingSHA256": "33f04ba04a0d37b300cbeceb1015fbd2b442c1e07be1b2c637bc726639ae86c1",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     590,
+     336,
+     898,
+     616
+    ],
+    "frame": 44,
+    "pts": 1.76,
+    "state": 18,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 0.7769592916115223,
+    "index": 0
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "33f04ba04a0d37b300cbeceb1015fbd2b442c1e07be1b2c637bc726639ae86c1",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     590,
+     336,
+     898,
+     616
+    ],
+    "frame": 54,
+    "pts": 2.16,
+    "state": 27,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 1,
+    "index": 1
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "33f04ba04a0d37b300cbeceb1015fbd2b442c1e07be1b2c637bc726639ae86c1",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     590,
+     336,
+     898,
+     616
+    ],
+    "frame": 60,
+    "pts": 2.4,
+    "state": 33,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 1,
+    "index": 2
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "33f04ba04a0d37b300cbeceb1015fbd2b442c1e07be1b2c637bc726639ae86c1",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     590,
+     336,
+     898,
+     616
+    ],
+    "frame": 69,
+    "pts": 2.76,
+    "state": 42,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 1,
+    "index": 3
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "33f04ba04a0d37b300cbeceb1015fbd2b442c1e07be1b2c637bc726639ae86c1",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     590,
+     336,
+     898,
+     616
+    ],
+    "frame": 79,
+    "pts": 3.16,
+    "state": 51,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 1,
+    "index": 4
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "a04e29ca91d21277d694a3651ed1ed9329c8d4a184e7e92897081059bf2c8a08",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     590,
+     336,
+     898,
+     616
+    ],
+    "frame": 43,
+    "pts": 1.72,
+    "state": 18,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 0)",
+    "gripAmount": 0.23308778748345668,
+    "index": 0
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "a04e29ca91d21277d694a3651ed1ed9329c8d4a184e7e92897081059bf2c8a08",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     590,
+     336,
+     898,
+     616
+    ],
+    "frame": 53,
+    "pts": 2.12,
+    "state": 27,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 0)",
+    "gripAmount": 0.3,
+    "index": 1
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "a04e29ca91d21277d694a3651ed1ed9329c8d4a184e7e92897081059bf2c8a08",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     590,
+     336,
+     898,
+     616
+    ],
+    "frame": 59,
+    "pts": 2.36,
+    "state": 33,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 4.4823757585444755)",
+    "gripAmount": 0.5413586946908564,
+    "index": 2
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "a04e29ca91d21277d694a3651ed1ed9329c8d4a184e7e92897081059bf2c8a08",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     590,
+     336,
+     898,
+     616
+    ],
+    "frame": 68,
+    "pts": 2.72,
+    "state": 42,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 10.739950730527145)",
+    "gripAmount": 0.878305039336077,
+    "index": 3
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "a04e29ca91d21277d694a3651ed1ed9329c8d4a184e7e92897081059bf2c8a08",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     590,
+     336,
+     898,
+     616
+    ],
+    "frame": 78,
+    "pts": 3.12,
+    "state": 51,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 12.99699685789545)",
+    "gripAmount": 0.9998382923482165,
+    "index": 4
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "33f04ba04a0d37b300cbeceb1015fbd2b442c1e07be1b2c637bc726639ae86c1",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     590,
+     336,
+     898,
+     616
+    ],
+    "frame": 87,
+    "pts": 3.48,
+    "state": 59,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 1,
+    "index": 5
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "33f04ba04a0d37b300cbeceb1015fbd2b442c1e07be1b2c637bc726639ae86c1",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     590,
+     336,
+     898,
+     616
+    ],
+    "frame": 96,
+    "pts": 3.84,
+    "state": 68,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 1,
+    "index": 6
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "33f04ba04a0d37b300cbeceb1015fbd2b442c1e07be1b2c637bc726639ae86c1",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     590,
+     336,
+     898,
+     616
+    ],
+    "frame": 105,
+    "pts": 4.2,
+    "state": 76,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 1,
+    "index": 7
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "33f04ba04a0d37b300cbeceb1015fbd2b442c1e07be1b2c637bc726639ae86c1",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     590,
+     336,
+     898,
+     616
+    ],
+    "frame": 118,
+    "pts": 4.72,
+    "state": 89,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 0.3019416575268521,
+    "index": 8
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "33f04ba04a0d37b300cbeceb1015fbd2b442c1e07be1b2c637bc726639ae86c1",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     590,
+     336,
+     898,
+     616
+    ],
+    "frame": 183,
+    "pts": 7.32,
+    "state": 151,
+    "act": "blower-stop",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 1,
+    "index": 9
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "33f04ba04a0d37b300cbeceb1015fbd2b442c1e07be1b2c637bc726639ae86c1",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     590,
+     336,
+     898,
+     616
+    ],
+    "frame": 217,
+    "pts": 8.68,
+    "state": 161,
+    "act": "settled",
+    "owner": null,
+    "pressurePlate": null,
+    "gripAmount": 0,
+    "index": 10
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "a04e29ca91d21277d694a3651ed1ed9329c8d4a184e7e92897081059bf2c8a08",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     590,
+     336,
+     898,
+     616
+    ],
+    "frame": 86,
+    "pts": 3.44,
+    "state": 59,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 10.926460104706072)",
+    "gripAmount": 0.8883478517918653,
+    "index": 5
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "a04e29ca91d21277d694a3651ed1ed9329c8d4a184e7e92897081059bf2c8a08",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     590,
+     336,
+     898,
+     616
+    ],
+    "frame": 95,
+    "pts": 3.8,
+    "state": 68,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 4.799605928215415)",
+    "gripAmount": 0.5584403192115992,
+    "index": 6
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "a04e29ca91d21277d694a3651ed1ed9329c8d4a184e7e92897081059bf2c8a08",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     590,
+     336,
+     898,
+     616
+    ],
+    "frame": 104,
+    "pts": 4.16,
+    "state": 76,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 1.592040838891559e-15)",
+    "gripAmount": 0.3000000000000001,
+    "index": 7
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "a04e29ca91d21277d694a3651ed1ed9329c8d4a184e7e92897081059bf2c8a08",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     590,
+     336,
+     898,
+     616
+    ],
+    "frame": 117,
+    "pts": 4.68,
+    "state": 89,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 1.592040838891559e-15)",
+    "gripAmount": 0.09064088661998747,
+    "index": 8
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "a04e29ca91d21277d694a3651ed1ed9329c8d4a184e7e92897081059bf2c8a08",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     590,
+     336,
+     898,
+     616
+    ],
+    "frame": 182,
+    "pts": 7.28,
+    "state": 151,
+    "act": "blower-stop",
+    "owner": "right",
+    "pressurePlate": "translate(0 12.985466941172984)",
+    "gripAmount": 0.9992174506785452,
+    "index": 9
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "a04e29ca91d21277d694a3651ed1ed9329c8d4a184e7e92897081059bf2c8a08",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     590,
+     336,
+     898,
+     616
+    ],
+    "frame": 216,
+    "pts": 8.64,
+    "state": 161,
+    "act": "settled",
+    "owner": null,
+    "pressurePlate": null,
+    "gripAmount": 0,
+    "index": 10
+   }
+  ],
+  "receipts": [
+   {
+    "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+    "appAndModule": {
+     "app.js": "e34a4bd5168a9f7cfbda183f56310d3e4bd91de54899e0ae918a320c69c38b97",
+     "cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+     "living-workshop.mjs": "4b17bd773fcb4974a739fa43fd57ddb1e4ebcc966534571c19a697b1e943578e",
+     "c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+     "observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e"
+    },
+    "cueNamesAndIDs": [
+     [
+      "blower",
+      "life-preview-1795892015107-0.6325093874629752",
+      "played",
+      2249.9000000059605
+     ],
+     [
+      "blower",
+      "life-preview-1795892019323-0.8575705255349034",
+      "played",
+      6458.0999999940395
+     ]
+    ],
+    "recordedFramesWithStamp": 192,
+    "actualScreen": {
+     "pid": 40764,
+     "hwnd": 525588,
+     "rect": [
+      -7420,
+      36,
+      -4882,
+      1664
+     ],
+     "workArea": [
+      -7680,
+      0,
+      -3840,
+      2076
+     ],
+     "visible": true,
+     "minimized": false,
+     "allOnMonitor": true
+    },
+    "rasterCalibration": {
+     "stampWidthVideoPx": 160,
+     "stampCSSWidth": 144,
+     "stampScale": 1.1111111111111112,
+     "stampTerminalCounts": {
+      "160": 768
+     },
+     "photoEdgeSamples": [
+      [
+       45,
+       1303
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1303
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1302
+      ]
+     ],
+     "stageCSS": [
+      41,
+      191,
+      1130,
+      636
+     ],
+     "stageVideoPx": [
+      45,
+      213,
+      1258,
+      708
+     ],
+     "scaleCSS_to_video": 1.1132743362831858,
+     "firstMarkedFrame": 26,
+     "lastMarkedFrame": 217,
+     "numMapped": 192,
+     "encodedFrames": 218,
+     "monotone": true,
+     "notes": "Native video may enlarge a clipped desktop viewport. Marker width and both photo boundaries independently fitted to pixels. Each stored state id and actual encoded PTS validated from the painted bar."
+    }
+   },
+   {
+    "source": "49c6163f31981b0e672c352dedc6237a2a72ec69",
+    "appAndModule": {
+     "app.js": "e34a4bd5168a9f7cfbda183f56310d3e4bd91de54899e0ae918a320c69c38b97",
+     "cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+     "living-workshop.mjs": "0fe4c6a6f7c7af9c522f8ed42d7f94b492adaaa23ca267335880daf7e58c559c",
+     "c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+     "observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e"
+    },
+    "cueNamesAndIDs": [
+     [
+      "blower",
+      "life-preview-1795892770618-0.09233772128735096",
+      "played",
+      2241.4000000059605
+     ],
+     [
+      "blower",
+      "life-preview-1795892774843-0.9630761628469638",
+      "played",
+      6449.5
+     ]
+    ],
+    "recordedFramesWithStamp": 192,
+    "actualScreen": {
+     "pid": 84300,
+     "hwnd": 609555446,
+     "rect": [
+      -7420,
+      36,
+      -4882,
+      1664
+     ],
+     "workArea": [
+      -7680,
+      0,
+      -3840,
+      2076
+     ],
+     "visible": true,
+     "minimized": false,
+     "allOnMonitor": true
+    },
+    "rasterCalibration": {
+     "stampWidthVideoPx": 160,
+     "stampCSSWidth": 144,
+     "stampScale": 1.1111111111111112,
+     "stampTerminalCounts": {
+      "160": 768
+     },
+     "photoEdgeSamples": [
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1303
+      ]
+     ],
+     "stageCSS": [
+      41,
+      191,
+      1130,
+      636
+     ],
+     "stageVideoPx": [
+      45,
+      213,
+      1258,
+      708
+     ],
+     "scaleCSS_to_video": 1.1132743362831858,
+     "firstMarkedFrame": 25,
+     "lastMarkedFrame": 216,
+     "numMapped": 192,
+     "encodedFrames": 217,
+     "monotone": true,
+     "notes": "Native video may enlarge a clipped desktop viewport. Marker width and both photo boundaries independently fitted to pixels. Each stored state id and actual encoded PTS validated from the painted bar."
+    }
+   }
+  ]
+ },
+ {
+  "cast": "nexus",
+  "paired": [
+   {
+    "variant": "stock",
+    "recordingSHA256": "50f5ef101b14e9f981b7f17529c3346adafb685e987e36eef2bcc1a89e74d000",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     302,
+     898,
+     616
+    ],
+    "frame": 39,
+    "pts": 1.56,
+    "state": 17,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 0.7769592916115223,
+    "index": 0
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "50f5ef101b14e9f981b7f17529c3346adafb685e987e36eef2bcc1a89e74d000",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     302,
+     898,
+     616
+    ],
+    "frame": 48,
+    "pts": 1.92,
+    "state": 26,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 1,
+    "index": 1
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "50f5ef101b14e9f981b7f17529c3346adafb685e987e36eef2bcc1a89e74d000",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     302,
+     898,
+     616
+    ],
+    "frame": 55,
+    "pts": 2.2,
+    "state": 32,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 1,
+    "index": 2
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "50f5ef101b14e9f981b7f17529c3346adafb685e987e36eef2bcc1a89e74d000",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     302,
+     898,
+     616
+    ],
+    "frame": 64,
+    "pts": 2.56,
+    "state": 41,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 1,
+    "index": 3
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "50f5ef101b14e9f981b7f17529c3346adafb685e987e36eef2bcc1a89e74d000",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     302,
+     898,
+     616
+    ],
+    "frame": 73,
+    "pts": 2.92,
+    "state": 50,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 1,
+    "index": 4
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "6f11eb2613d582688f128b41dba68423115b986ca24d4311c339a55f3a884371",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     302,
+     898,
+     616
+    ],
+    "frame": 42,
+    "pts": 1.68,
+    "state": 17,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 0)",
+    "gripAmount": 0.23302778884358255,
+    "index": 0
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "6f11eb2613d582688f128b41dba68423115b986ca24d4311c339a55f3a884371",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     302,
+     898,
+     616
+    ],
+    "frame": 52,
+    "pts": 2.08,
+    "state": 26,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 0)",
+    "gripAmount": 0.3,
+    "index": 1
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "6f11eb2613d582688f128b41dba68423115b986ca24d4311c339a55f3a884371",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     302,
+     898,
+     616
+    ],
+    "frame": 58,
+    "pts": 2.32,
+    "state": 32,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 4.484393393273764)",
+    "gripAmount": 0.541467336560895,
+    "index": 2
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "6f11eb2613d582688f128b41dba68423115b986ca24d4311c339a55f3a884371",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     302,
+     898,
+     616
+    ],
+    "frame": 67,
+    "pts": 2.68,
+    "state": 41,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 10.738739441532708)",
+    "gripAmount": 0.8782398160825304,
+    "index": 3
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "6f11eb2613d582688f128b41dba68423115b986ca24d4311c339a55f3a884371",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     302,
+     898,
+     616
+    ],
+    "frame": 77,
+    "pts": 3.08,
+    "state": 50,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 12.99699685789545)",
+    "gripAmount": 0.9998382923482165,
+    "index": 4
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "50f5ef101b14e9f981b7f17529c3346adafb685e987e36eef2bcc1a89e74d000",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     302,
+     898,
+     616
+    ],
+    "frame": 82,
+    "pts": 3.28,
+    "state": 58,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 1,
+    "index": 5
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "50f5ef101b14e9f981b7f17529c3346adafb685e987e36eef2bcc1a89e74d000",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     302,
+     898,
+     616
+    ],
+    "frame": 91,
+    "pts": 3.64,
+    "state": 67,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 1,
+    "index": 6
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "50f5ef101b14e9f981b7f17529c3346adafb685e987e36eef2bcc1a89e74d000",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     302,
+     898,
+     616
+    ],
+    "frame": 100,
+    "pts": 4.0,
+    "state": 75,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 1,
+    "index": 7
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "50f5ef101b14e9f981b7f17529c3346adafb685e987e36eef2bcc1a89e74d000",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     302,
+     898,
+     616
+    ],
+    "frame": 113,
+    "pts": 4.52,
+    "state": 88,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 0.30213628873328957,
+    "index": 8
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "50f5ef101b14e9f981b7f17529c3346adafb685e987e36eef2bcc1a89e74d000",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     302,
+     898,
+     616
+    ],
+    "frame": 179,
+    "pts": 7.16,
+    "state": 151,
+    "act": "blower-stop",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 1,
+    "index": 9
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "50f5ef101b14e9f981b7f17529c3346adafb685e987e36eef2bcc1a89e74d000",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     302,
+     898,
+     616
+    ],
+    "frame": 213,
+    "pts": 8.52,
+    "state": 161,
+    "act": "settled",
+    "owner": null,
+    "pressurePlate": null,
+    "gripAmount": 0,
+    "index": 10
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "6f11eb2613d582688f128b41dba68423115b986ca24d4311c339a55f3a884371",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     302,
+     898,
+     616
+    ],
+    "frame": 85,
+    "pts": 3.4,
+    "state": 58,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 10.927624595318047)",
+    "gripAmount": 0.8884105551325101,
+    "index": 5
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "6f11eb2613d582688f128b41dba68423115b986ca24d4311c339a55f3a884371",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     302,
+     898,
+     616
+    ],
+    "frame": 94,
+    "pts": 3.76,
+    "state": 67,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 4.801603509962493)",
+    "gripAmount": 0.5585478813056727,
+    "index": 6
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "6f11eb2613d582688f128b41dba68423115b986ca24d4311c339a55f3a884371",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     302,
+     898,
+     616
+    ],
+    "frame": 103,
+    "pts": 4.12,
+    "state": 75,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 1.592040838891559e-15)",
+    "gripAmount": 0.3000000000000001,
+    "index": 7
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "6f11eb2613d582688f128b41dba68423115b986ca24d4311c339a55f3a884371",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     302,
+     898,
+     616
+    ],
+    "frame": 116,
+    "pts": 4.64,
+    "state": 88,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 1.592040838891559e-15)",
+    "gripAmount": 0.0906408866199869,
+    "index": 8
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "6f11eb2613d582688f128b41dba68423115b986ca24d4311c339a55f3a884371",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     302,
+     898,
+     616
+    ],
+    "frame": 182,
+    "pts": 7.28,
+    "state": 151,
+    "act": "blower-stop",
+    "owner": "right",
+    "pressurePlate": "translate(0 12.985466941172985)",
+    "gripAmount": 0.9992174506785454,
+    "index": 9
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "6f11eb2613d582688f128b41dba68423115b986ca24d4311c339a55f3a884371",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     302,
+     898,
+     616
+    ],
+    "frame": 216,
+    "pts": 8.64,
+    "state": 161,
+    "act": "settled",
+    "owner": null,
+    "pressurePlate": null,
+    "gripAmount": 0,
+    "index": 10
+   }
+  ],
+  "receipts": [
+   {
+    "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+    "appAndModule": {
+     "app.js": "e34a4bd5168a9f7cfbda183f56310d3e4bd91de54899e0ae918a320c69c38b97",
+     "cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+     "living-workshop.mjs": "4b17bd773fcb4974a739fa43fd57ddb1e4ebcc966534571c19a697b1e943578e",
+     "c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+     "observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e"
+    },
+    "cueNamesAndIDs": [
+     [
+      "blower",
+      "life-preview-1795892006923-0.01491262259583459",
+      "played",
+      2256
+     ],
+     [
+      "blower",
+      "life-preview-1795892011136-0.8453605837334405",
+      "played",
+      6505.9000000059605
+     ]
+    ],
+    "recordedFramesWithStamp": 193,
+    "actualScreen": {
+     "pid": 40764,
+     "hwnd": 132602,
+     "rect": [
+      -7420,
+      36,
+      -4882,
+      1664
+     ],
+     "workArea": [
+      -7680,
+      0,
+      -3840,
+      2076
+     ],
+     "visible": true,
+     "minimized": false,
+     "allOnMonitor": true
+    },
+    "rasterCalibration": {
+     "stampWidthVideoPx": 160,
+     "stampCSSWidth": 144,
+     "stampScale": 1.1111111111111112,
+     "stampTerminalCounts": {
+      "160": 772
+     },
+     "photoEdgeSamples": [
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1302
+      ]
+     ],
+     "stageCSS": [
+      41,
+      191,
+      1130,
+      636
+     ],
+     "stageVideoPx": [
+      45,
+      213,
+      1258,
+      708
+     ],
+     "scaleCSS_to_video": 1.1132743362831858,
+     "firstMarkedFrame": 21,
+     "lastMarkedFrame": 213,
+     "numMapped": 193,
+     "encodedFrames": 214,
+     "monotone": true,
+     "notes": "Native video may enlarge a clipped desktop viewport. Marker width and both photo boundaries independently fitted to pixels. Each stored state id and actual encoded PTS validated from the painted bar."
+    }
+   },
+   {
+    "source": "49c6163f31981b0e672c352dedc6237a2a72ec69",
+    "appAndModule": {
+     "app.js": "e34a4bd5168a9f7cfbda183f56310d3e4bd91de54899e0ae918a320c69c38b97",
+     "cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+     "living-workshop.mjs": "0fe4c6a6f7c7af9c522f8ed42d7f94b492adaaa23ca267335880daf7e58c559c",
+     "c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+     "observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e"
+    },
+    "cueNamesAndIDs": [
+     [
+      "blower",
+      "life-preview-1795892762443-0.13024293527105268",
+      "played",
+      2294.5999999940395
+     ],
+     [
+      "blower",
+      "life-preview-1795892766667-0.3158317087973672",
+      "played",
+      6544.399999976158
+     ]
+    ],
+    "recordedFramesWithStamp": 192,
+    "actualScreen": {
+     "pid": 84300,
+     "hwnd": 23857258,
+     "rect": [
+      -7420,
+      36,
+      -4882,
+      1664
+     ],
+     "workArea": [
+      -7680,
+      0,
+      -3840,
+      2076
+     ],
+     "visible": true,
+     "minimized": false,
+     "allOnMonitor": true
+    },
+    "rasterCalibration": {
+     "stampWidthVideoPx": 160,
+     "stampCSSWidth": 144,
+     "stampScale": 1.1111111111111112,
+     "stampTerminalCounts": {
+      "160": 768
+     },
+     "photoEdgeSamples": [
+      [
+       45,
+       1303
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1303
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1303
+      ]
+     ],
+     "stageCSS": [
+      41,
+      191,
+      1130,
+      636
+     ],
+     "stageVideoPx": [
+      45,
+      213,
+      1258,
+      708
+     ],
+     "scaleCSS_to_video": 1.1132743362831858,
+     "firstMarkedFrame": 25,
+     "lastMarkedFrame": 216,
+     "numMapped": 192,
+     "encodedFrames": 217,
+     "monotone": true,
+     "notes": "Native video may enlarge a clipped desktop viewport. Marker width and both photo boundaries independently fitted to pixels. Each stored state id and actual encoded PTS validated from the painted bar."
+    }
+   }
+  ]
+ },
+ {
+  "cast": "atlas",
+  "paired": [
+   {
+    "variant": "stock",
+    "recordingSHA256": "68383f79b4a46fdd4f07ab4ab94d66ce68d7f3a543cc17733d6e5e681aa72250",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     459,
+     898,
+     645
+    ],
+    "frame": 45,
+    "pts": 1.8,
+    "state": 18,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 0.7769592916115223,
+    "index": 0
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "68383f79b4a46fdd4f07ab4ab94d66ce68d7f3a543cc17733d6e5e681aa72250",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     459,
+     898,
+     645
+    ],
+    "frame": 55,
+    "pts": 2.2,
+    "state": 27,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 1,
+    "index": 1
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "68383f79b4a46fdd4f07ab4ab94d66ce68d7f3a543cc17733d6e5e681aa72250",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     459,
+     898,
+     645
+    ],
+    "frame": 61,
+    "pts": 2.44,
+    "state": 33,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 1,
+    "index": 2
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "68383f79b4a46fdd4f07ab4ab94d66ce68d7f3a543cc17733d6e5e681aa72250",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     459,
+     898,
+     645
+    ],
+    "frame": 70,
+    "pts": 2.8,
+    "state": 42,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 1,
+    "index": 3
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "68383f79b4a46fdd4f07ab4ab94d66ce68d7f3a543cc17733d6e5e681aa72250",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     459,
+     898,
+     645
+    ],
+    "frame": 80,
+    "pts": 3.2,
+    "state": 51,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 1,
+    "index": 4
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "e65a5a40a8ebe644203fa5c7afd02cb5b8b1e5c3ea0a7b659f4b5b802289d5b9",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     459,
+     898,
+     645
+    ],
+    "frame": 44,
+    "pts": 1.76,
+    "state": 18,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 0)",
+    "gripAmount": 0.23302778884358255,
+    "index": 0
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "e65a5a40a8ebe644203fa5c7afd02cb5b8b1e5c3ea0a7b659f4b5b802289d5b9",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     459,
+     898,
+     645
+    ],
+    "frame": 54,
+    "pts": 2.16,
+    "state": 27,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 0)",
+    "gripAmount": 0.3,
+    "index": 1
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "e65a5a40a8ebe644203fa5c7afd02cb5b8b1e5c3ea0a7b659f4b5b802289d5b9",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     459,
+     898,
+     645
+    ],
+    "frame": 60,
+    "pts": 2.4,
+    "state": 33,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 4.482375758544479)",
+    "gripAmount": 0.5413586946908565,
+    "index": 2
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "e65a5a40a8ebe644203fa5c7afd02cb5b8b1e5c3ea0a7b659f4b5b802289d5b9",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     459,
+     898,
+     645
+    ],
+    "frame": 69,
+    "pts": 2.76,
+    "state": 42,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 10.738739441532708)",
+    "gripAmount": 0.8782398160825304,
+    "index": 3
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "e65a5a40a8ebe644203fa5c7afd02cb5b8b1e5c3ea0a7b659f4b5b802289d5b9",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     459,
+     898,
+     645
+    ],
+    "frame": 79,
+    "pts": 3.16,
+    "state": 51,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 12.997042880636007)",
+    "gripAmount": 0.999840770495785,
+    "index": 4
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "68383f79b4a46fdd4f07ab4ab94d66ce68d7f3a543cc17733d6e5e681aa72250",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     459,
+     898,
+     645
+    ],
+    "frame": 88,
+    "pts": 3.52,
+    "state": 59,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 1,
+    "index": 5
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "68383f79b4a46fdd4f07ab4ab94d66ce68d7f3a543cc17733d6e5e681aa72250",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     459,
+     898,
+     645
+    ],
+    "frame": 97,
+    "pts": 3.88,
+    "state": 68,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 1,
+    "index": 6
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "68383f79b4a46fdd4f07ab4ab94d66ce68d7f3a543cc17733d6e5e681aa72250",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     459,
+     898,
+     645
+    ],
+    "frame": 106,
+    "pts": 4.24,
+    "state": 76,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 1,
+    "index": 7
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "68383f79b4a46fdd4f07ab4ab94d66ce68d7f3a543cc17733d6e5e681aa72250",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     459,
+     898,
+     645
+    ],
+    "frame": 119,
+    "pts": 4.76,
+    "state": 89,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 0.30213628873329146,
+    "index": 8
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "68383f79b4a46fdd4f07ab4ab94d66ce68d7f3a543cc17733d6e5e681aa72250",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     459,
+     898,
+     645
+    ],
+    "frame": 184,
+    "pts": 7.36,
+    "state": 151,
+    "act": "blower-stop",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 1,
+    "index": 9
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "68383f79b4a46fdd4f07ab4ab94d66ce68d7f3a543cc17733d6e5e681aa72250",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     459,
+     898,
+     645
+    ],
+    "frame": 218,
+    "pts": 8.72,
+    "state": 161,
+    "act": "settled",
+    "owner": null,
+    "pressurePlate": null,
+    "gripAmount": 0,
+    "index": 10
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "e65a5a40a8ebe644203fa5c7afd02cb5b8b1e5c3ea0a7b659f4b5b802289d5b9",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     459,
+     898,
+     645
+    ],
+    "frame": 87,
+    "pts": 3.48,
+    "state": 59,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 10.927624595318047)",
+    "gripAmount": 0.8884105551325101,
+    "index": 5
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "e65a5a40a8ebe644203fa5c7afd02cb5b8b1e5c3ea0a7b659f4b5b802289d5b9",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     459,
+     898,
+     645
+    ],
+    "frame": 97,
+    "pts": 3.88,
+    "state": 68,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 4.801603509962493)",
+    "gripAmount": 0.5585478813056727,
+    "index": 6
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "e65a5a40a8ebe644203fa5c7afd02cb5b8b1e5c3ea0a7b659f4b5b802289d5b9",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     459,
+     898,
+     645
+    ],
+    "frame": 105,
+    "pts": 4.2,
+    "state": 76,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 1.592040838891559e-15)",
+    "gripAmount": 0.3000000000000001,
+    "index": 7
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "e65a5a40a8ebe644203fa5c7afd02cb5b8b1e5c3ea0a7b659f4b5b802289d5b9",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     459,
+     898,
+     645
+    ],
+    "frame": 118,
+    "pts": 4.72,
+    "state": 89,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 1.592040838891559e-15)",
+    "gripAmount": 0.09064088661998747,
+    "index": 8
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "e65a5a40a8ebe644203fa5c7afd02cb5b8b1e5c3ea0a7b659f4b5b802289d5b9",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     459,
+     898,
+     645
+    ],
+    "frame": 183,
+    "pts": 7.32,
+    "state": 151,
+    "act": "blower-stop",
+    "owner": "right",
+    "pressurePlate": "translate(0 12.985263009457153)",
+    "gripAmount": 0.9992064697400005,
+    "index": 9
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "e65a5a40a8ebe644203fa5c7afd02cb5b8b1e5c3ea0a7b659f4b5b802289d5b9",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     585,
+     459,
+     898,
+     645
+    ],
+    "frame": 217,
+    "pts": 8.68,
+    "state": 161,
+    "act": "settled",
+    "owner": null,
+    "pressurePlate": null,
+    "gripAmount": 0,
+    "index": 10
+   }
+  ],
+  "receipts": [
+   {
+    "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+    "appAndModule": {
+     "app.js": "e34a4bd5168a9f7cfbda183f56310d3e4bd91de54899e0ae918a320c69c38b97",
+     "cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+     "living-workshop.mjs": "4b17bd773fcb4974a739fa43fd57ddb1e4ebcc966534571c19a697b1e943578e",
+     "c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+     "observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e"
+    },
+    "cueNamesAndIDs": [
+     [
+      "blower",
+      "life-preview-1795892023230-0.4090514073515177",
+      "played",
+      2221.5999999940395
+     ],
+     [
+      "blower",
+      "life-preview-1795892027445-0.5808011403965797",
+      "played",
+      6429.800000011921
+     ]
+    ],
+    "recordedFramesWithStamp": 193,
+    "actualScreen": {
+     "pid": 40764,
+     "hwnd": 263674,
+     "rect": [
+      -7420,
+      36,
+      -4882,
+      1664
+     ],
+     "workArea": [
+      -7680,
+      0,
+      -3840,
+      2076
+     ],
+     "visible": true,
+     "minimized": false,
+     "allOnMonitor": true
+    },
+    "rasterCalibration": {
+     "stampWidthVideoPx": 160,
+     "stampCSSWidth": 144,
+     "stampScale": 1.1111111111111112,
+     "stampTerminalCounts": {
+      "160": 772
+     },
+     "photoEdgeSamples": [
+      [
+       45,
+       1303
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1302
+      ]
+     ],
+     "stageCSS": [
+      41,
+      191,
+      1130,
+      636
+     ],
+     "stageVideoPx": [
+      45,
+      213,
+      1258,
+      708
+     ],
+     "scaleCSS_to_video": 1.1132743362831858,
+     "firstMarkedFrame": 26,
+     "lastMarkedFrame": 218,
+     "numMapped": 193,
+     "encodedFrames": 219,
+     "monotone": true,
+     "notes": "Native video may enlarge a clipped desktop viewport. Marker width and both photo boundaries independently fitted to pixels. Each stored state id and actual encoded PTS validated from the painted bar."
+    }
+   },
+   {
+    "source": "49c6163f31981b0e672c352dedc6237a2a72ec69",
+    "appAndModule": {
+     "app.js": "e34a4bd5168a9f7cfbda183f56310d3e4bd91de54899e0ae918a320c69c38b97",
+     "cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+     "living-workshop.mjs": "0fe4c6a6f7c7af9c522f8ed42d7f94b492adaaa23ca267335880daf7e58c559c",
+     "c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+     "observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e"
+    },
+    "cueNamesAndIDs": [
+     [
+      "blower",
+      "life-preview-1795892778744-0.7459515428462454",
+      "played",
+      2216
+     ],
+     [
+      "blower",
+      "life-preview-1795892782972-0.7920946261036801",
+      "played",
+      6424.0999999940395
+     ]
+    ],
+    "recordedFramesWithStamp": 193,
+    "actualScreen": {
+     "pid": 84300,
+     "hwnd": 23988330,
+     "rect": [
+      -7420,
+      36,
+      -4882,
+      1664
+     ],
+     "workArea": [
+      -7680,
+      0,
+      -3840,
+      2076
+     ],
+     "visible": true,
+     "minimized": false,
+     "allOnMonitor": true
+    },
+    "rasterCalibration": {
+     "stampWidthVideoPx": 160,
+     "stampCSSWidth": 144,
+     "stampScale": 1.1111111111111112,
+     "stampTerminalCounts": {
+      "160": 772
+     },
+     "photoEdgeSamples": [
+      [
+       45,
+       1303
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1302
+      ]
+     ],
+     "stageCSS": [
+      41,
+      191,
+      1130,
+      636
+     ],
+     "stageVideoPx": [
+      45,
+      213,
+      1258,
+      708
+     ],
+     "scaleCSS_to_video": 1.1132743362831858,
+     "firstMarkedFrame": 25,
+     "lastMarkedFrame": 217,
+     "numMapped": 193,
+     "encodedFrames": 218,
+     "monotone": true,
+     "notes": "Native video may enlarge a clipped desktop viewport. Marker width and both photo boundaries independently fitted to pixels. Each stored state id and actual encoded PTS validated from the painted bar."
+    }
+   }
+  ]
+ },
+ {
+  "cast": "pixel",
+  "paired": [
+   {
+    "variant": "stock",
+    "recordingSHA256": "76ac58ec6897d08f6b71fea0e67b3676b691efb0283964a09b76a74125b28a70",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     583,
+     427,
+     898,
+     616
+    ],
+    "frame": 41,
+    "pts": 1.64,
+    "state": 18,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 0.7769592916115223,
+    "index": 0
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "76ac58ec6897d08f6b71fea0e67b3676b691efb0283964a09b76a74125b28a70",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     583,
+     427,
+     898,
+     616
+    ],
+    "frame": 51,
+    "pts": 2.04,
+    "state": 27,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 1,
+    "index": 1
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "76ac58ec6897d08f6b71fea0e67b3676b691efb0283964a09b76a74125b28a70",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     583,
+     427,
+     898,
+     616
+    ],
+    "frame": 57,
+    "pts": 2.28,
+    "state": 33,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 1,
+    "index": 2
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "76ac58ec6897d08f6b71fea0e67b3676b691efb0283964a09b76a74125b28a70",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     583,
+     427,
+     898,
+     616
+    ],
+    "frame": 66,
+    "pts": 2.64,
+    "state": 42,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 1,
+    "index": 3
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "76ac58ec6897d08f6b71fea0e67b3676b691efb0283964a09b76a74125b28a70",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     583,
+     427,
+     898,
+     616
+    ],
+    "frame": 76,
+    "pts": 3.04,
+    "state": 51,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 1,
+    "index": 4
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "030de5e1f4317442b2d5d55631c1520fcd31ec6e7269bcf220efce60eead5e8e",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1259,
+     709
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     583,
+     427,
+     898,
+     616
+    ],
+    "frame": 43,
+    "pts": 1.72,
+    "state": 17,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 0)",
+    "gripAmount": 0.21847620556615555,
+    "index": 0
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "030de5e1f4317442b2d5d55631c1520fcd31ec6e7269bcf220efce60eead5e8e",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1259,
+     709
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     583,
+     427,
+     898,
+     616
+    ],
+    "frame": 52,
+    "pts": 2.08,
+    "state": 26,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 0)",
+    "gripAmount": 0.3,
+    "index": 1
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "030de5e1f4317442b2d5d55631c1520fcd31ec6e7269bcf220efce60eead5e8e",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1259,
+     709
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     583,
+     427,
+     898,
+     616
+    ],
+    "frame": 59,
+    "pts": 2.36,
+    "state": 32,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 4.009042823964105)",
+    "gripAmount": 0.5158715366749902,
+    "index": 2
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "030de5e1f4317442b2d5d55631c1520fcd31ec6e7269bcf220efce60eead5e8e",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1259,
+     709
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     583,
+     427,
+     898,
+     616
+    ],
+    "frame": 68,
+    "pts": 2.72,
+    "state": 41,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 10.448576268216428)",
+    "gripAmount": 0.8626156452116538,
+    "index": 3
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "030de5e1f4317442b2d5d55631c1520fcd31ec6e7269bcf220efce60eead5e8e",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1259,
+     709
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     583,
+     427,
+     898,
+     616
+    ],
+    "frame": 77,
+    "pts": 3.08,
+    "state": 50,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 12.998077962411378)",
+    "gripAmount": 0.9998965056683049,
+    "index": 4
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "76ac58ec6897d08f6b71fea0e67b3676b691efb0283964a09b76a74125b28a70",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     583,
+     427,
+     898,
+     616
+    ],
+    "frame": 84,
+    "pts": 3.36,
+    "state": 59,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 1,
+    "index": 5
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "76ac58ec6897d08f6b71fea0e67b3676b691efb0283964a09b76a74125b28a70",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     583,
+     427,
+     898,
+     616
+    ],
+    "frame": 93,
+    "pts": 3.72,
+    "state": 68,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 1,
+    "index": 6
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "76ac58ec6897d08f6b71fea0e67b3676b691efb0283964a09b76a74125b28a70",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     583,
+     427,
+     898,
+     616
+    ],
+    "frame": 102,
+    "pts": 4.08,
+    "state": 76,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 1,
+    "index": 7
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "76ac58ec6897d08f6b71fea0e67b3676b691efb0283964a09b76a74125b28a70",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     583,
+     427,
+     898,
+     616
+    ],
+    "frame": 115,
+    "pts": 4.6,
+    "state": 89,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 0.3019416575268521,
+    "index": 8
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "76ac58ec6897d08f6b71fea0e67b3676b691efb0283964a09b76a74125b28a70",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     583,
+     427,
+     898,
+     616
+    ],
+    "frame": 180,
+    "pts": 7.2,
+    "state": 151,
+    "act": "blower-stop",
+    "owner": "right",
+    "pressurePlate": null,
+    "gripAmount": 1,
+    "index": 9
+   },
+   {
+    "variant": "stock",
+    "recordingSHA256": "76ac58ec6897d08f6b71fea0e67b3676b691efb0283964a09b76a74125b28a70",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1258,
+     708
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     583,
+     427,
+     898,
+     616
+    ],
+    "frame": 214,
+    "pts": 8.56,
+    "state": 161,
+    "act": "settled",
+    "owner": null,
+    "pressurePlate": null,
+    "gripAmount": 0,
+    "index": 10
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "030de5e1f4317442b2d5d55631c1520fcd31ec6e7269bcf220efce60eead5e8e",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1259,
+     709
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     583,
+     427,
+     898,
+     616
+    ],
+    "frame": 86,
+    "pts": 3.44,
+    "state": 58,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 11.190740388087882)",
+    "gripAmount": 0.9025783285893474,
+    "index": 5
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "030de5e1f4317442b2d5d55631c1520fcd31ec6e7269bcf220efce60eead5e8e",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1259,
+     709
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     583,
+     427,
+     898,
+     616
+    ],
+    "frame": 95,
+    "pts": 3.8,
+    "state": 67,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 5.2633467140355625)",
+    "gripAmount": 0.5834109769096072,
+    "index": 6
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "030de5e1f4317442b2d5d55631c1520fcd31ec6e7269bcf220efce60eead5e8e",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1259,
+     709
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     583,
+     427,
+     898,
+     616
+    ],
+    "frame": 103,
+    "pts": 4.12,
+    "state": 75,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 1.592040838891559e-15)",
+    "gripAmount": 0.3000000000000001,
+    "index": 7
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "030de5e1f4317442b2d5d55631c1520fcd31ec6e7269bcf220efce60eead5e8e",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1259,
+     709
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     583,
+     427,
+     898,
+     616
+    ],
+    "frame": 117,
+    "pts": 4.68,
+    "state": 88,
+    "act": "blower",
+    "owner": "right",
+    "pressurePlate": "translate(0 1.592040838891559e-15)",
+    "gripAmount": 0.10455401436776789,
+    "index": 8
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "030de5e1f4317442b2d5d55631c1520fcd31ec6e7269bcf220efce60eead5e8e",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1259,
+     709
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     583,
+     427,
+     898,
+     616
+    ],
+    "frame": 183,
+    "pts": 7.32,
+    "state": 151,
+    "act": "blower-stop",
+    "owner": "right",
+    "pressurePlate": "translate(0 12.98536515282257)",
+    "gripAmount": 0.9992119697673691,
+    "index": 9
+   },
+   {
+    "variant": "pump",
+    "recordingSHA256": "030de5e1f4317442b2d5d55631c1520fcd31ec6e7269bcf220efce60eead5e8e",
+    "stageCSS": [
+     41,
+     191,
+     1130,
+     636
+    ],
+    "stageRaster": [
+     45,
+     213,
+     1259,
+     709
+    ],
+    "handCrop": [
+     679,
+     498,
+     894,
+     603
+    ],
+    "contextCrop": [
+     583,
+     427,
+     898,
+     616
+    ],
+    "frame": 217,
+    "pts": 8.68,
+    "state": 161,
+    "act": "settled",
+    "owner": null,
+    "pressurePlate": null,
+    "gripAmount": 0,
+    "index": 10
+   }
+  ],
+  "receipts": [
+   {
+    "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+    "appAndModule": {
+     "app.js": "e34a4bd5168a9f7cfbda183f56310d3e4bd91de54899e0ae918a320c69c38b97",
+     "cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+     "living-workshop.mjs": "4b17bd773fcb4974a739fa43fd57ddb1e4ebcc966534571c19a697b1e943578e",
+     "c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+     "observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e"
+    },
+    "cueNamesAndIDs": [
+     [
+      "blower",
+      "life-preview-1795892031321-0.9973707637601384",
+      "played",
+      2139.9000000059605
+     ],
+     [
+      "blower",
+      "life-preview-1795892035540-0.23370774918179182",
+      "played",
+      6348.0999999940395
+     ]
+    ],
+    "recordedFramesWithStamp": 194,
+    "actualScreen": {
+     "pid": 40764,
+     "hwnd": 329212,
+     "rect": [
+      -7420,
+      36,
+      -4882,
+      1664
+     ],
+     "workArea": [
+      -7680,
+      0,
+      -3840,
+      2076
+     ],
+     "visible": true,
+     "minimized": false,
+     "allOnMonitor": true
+    },
+    "rasterCalibration": {
+     "stampWidthVideoPx": 160,
+     "stampCSSWidth": 144,
+     "stampScale": 1.1111111111111112,
+     "stampTerminalCounts": {
+      "160": 776
+     },
+     "photoEdgeSamples": [
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1303
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1302
+      ]
+     ],
+     "stageCSS": [
+      41,
+      191,
+      1130,
+      636
+     ],
+     "stageVideoPx": [
+      45,
+      213,
+      1258,
+      708
+     ],
+     "scaleCSS_to_video": 1.1132743362831858,
+     "firstMarkedFrame": 21,
+     "lastMarkedFrame": 214,
+     "numMapped": 194,
+     "encodedFrames": 215,
+     "monotone": true,
+     "notes": "Native video may enlarge a clipped desktop viewport. Marker width and both photo boundaries independently fitted to pixels. Each stored state id and actual encoded PTS validated from the painted bar."
+    }
+   },
+   {
+    "source": "49c6163f31981b0e672c352dedc6237a2a72ec69",
+    "appAndModule": {
+     "app.js": "e34a4bd5168a9f7cfbda183f56310d3e4bd91de54899e0ae918a320c69c38b97",
+     "cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+     "living-workshop.mjs": "0fe4c6a6f7c7af9c522f8ed42d7f94b492adaaa23ca267335880daf7e58c559c",
+     "c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+     "observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e"
+    },
+    "cueNamesAndIDs": [
+     [
+      "blower",
+      "life-preview-1795892786851-0.06489854331399192",
+      "played",
+      2158
+     ],
+     [
+      "blower",
+      "life-preview-1795892791072-0.27091828583845834",
+      "played",
+      6366.300000011921
+     ]
+    ],
+    "recordedFramesWithStamp": 195,
+    "actualScreen": {
+     "pid": 84300,
+     "hwnd": 609686518,
+     "rect": [
+      -7420,
+      36,
+      -4882,
+      1664
+     ],
+     "workArea": [
+      -7680,
+      0,
+      -3840,
+      2076
+     ],
+     "visible": true,
+     "minimized": false,
+     "allOnMonitor": true
+    },
+    "rasterCalibration": {
+     "stampWidthVideoPx": 160,
+     "stampCSSWidth": 144,
+     "stampScale": 1.1111111111111112,
+     "stampTerminalCounts": {
+      "160": 780
+     },
+     "photoEdgeSamples": [
+      [
+       45,
+       1303
+      ],
+      [
+       45,
+       1303
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1302
+      ],
+      [
+       45,
+       1303
+      ],
+      [
+       45,
+       1303
+      ],
+      [
+       45,
+       1303
+      ]
+     ],
+     "stageCSS": [
+      41,
+      191,
+      1130,
+      636
+     ],
+     "stageVideoPx": [
+      45,
+      213,
+      1259,
+      709
+     ],
+     "scaleCSS_to_video": 1.1141592920353982,
+     "firstMarkedFrame": 23,
+     "lastMarkedFrame": 217,
+     "numMapped": 195,
+     "encodedFrames": 218,
+     "monotone": true,
+     "notes": "Native video may enlarge a clipped desktop viewport. Marker width and both photo boundaries independently fitted to pixels. Each stored state id and actual encoded PTS validated from the painted bar."
+    }
+   }
+  ]
+ }
+]

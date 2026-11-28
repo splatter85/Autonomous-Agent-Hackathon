@@ -1,0 +1,120 @@
+{
+ "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+ "videoSHA256": "f0dbd7f3472dc3a2c798faf7bff6d566ea5c8ea9c7455778fd083cdc16453c69",
+ "nativeCrop": [
+  673,
+  252,
+  945,
+  425
+ ],
+ "frames": [
+  {
+   "videoFrame": 1752,
+   "videoSeconds": 70.08,
+   "stateID": 1659,
+   "phase": "Idle \u00b7 Patient sitting",
+   "act": "fireworks",
+   "sheet": "sequence-062.jpg",
+   "tile": 0
+  },
+  {
+   "videoFrame": 1764,
+   "videoSeconds": 70.56,
+   "stateID": 1671,
+   "phase": "At rest",
+   "act": "fireworks",
+   "sheet": "sequence-062.jpg",
+   "tile": 3
+  },
+  {
+   "videoFrame": 1776,
+   "videoSeconds": 71.04,
+   "stateID": 1682,
+   "phase": "At rest",
+   "act": "fireworks",
+   "sheet": "sequence-062.jpg",
+   "tile": 6
+  },
+  {
+   "videoFrame": 1788,
+   "videoSeconds": 71.52,
+   "stateID": 1694,
+   "phase": "At rest",
+   "act": "fireworks",
+   "sheet": "sequence-062.jpg",
+   "tile": 9
+  },
+  {
+   "videoFrame": 1800,
+   "videoSeconds": 72.0,
+   "stateID": 1705,
+   "phase": "At rest",
+   "act": "fireworks",
+   "sheet": "sequence-063.jpg",
+   "tile": 2
+  },
+  {
+   "videoFrame": 1812,
+   "videoSeconds": 72.48,
+   "stateID": 1717,
+   "phase": "At rest",
+   "act": "fireworks",
+   "sheet": "sequence-063.jpg",
+   "tile": 5
+  },
+  {
+   "videoFrame": 1828,
+   "videoSeconds": 73.12,
+   "stateID": 1732,
+   "phase": "At rest",
+   "act": "fireworks",
+   "sheet": "sequence-063.jpg",
+   "tile": 9
+  },
+  {
+   "videoFrame": 1840,
+   "videoSeconds": 73.6,
+   "stateID": 1744,
+   "phase": "At rest",
+   "act": "fireworks",
+   "sheet": "sequence-064.jpg",
+   "tile": 2
+  },
+  {
+   "videoFrame": 1852,
+   "videoSeconds": 74.08,
+   "stateID": 1755,
+   "phase": "At rest",
+   "act": "fireworks",
+   "sheet": "sequence-064.jpg",
+   "tile": 5
+  },
+  {
+   "videoFrame": 1864,
+   "videoSeconds": 74.56,
+   "stateID": 1767,
+   "phase": "At rest",
+   "act": "fireworks",
+   "sheet": "sequence-064.jpg",
+   "tile": 8
+  },
+  {
+   "videoFrame": 1876,
+   "videoSeconds": 75.04,
+   "stateID": 1778,
+   "phase": "Idle \u00b7 Patient sitting",
+   "act": "fireworks",
+   "sheet": "sequence-065.jpg",
+   "tile": 1
+  },
+  {
+   "videoFrame": 1888,
+   "videoSeconds": 75.52,
+   "stateID": 1790,
+   "phase": "Idle \u00b7 Patient sitting",
+   "act": "fireworks",
+   "sheet": "sequence-065.jpg",
+   "tile": 4
+  }
+ ]
+}

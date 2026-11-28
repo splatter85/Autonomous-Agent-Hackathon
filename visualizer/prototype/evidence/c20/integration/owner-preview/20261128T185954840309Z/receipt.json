@@ -1,0 +1,191 @@
+{
+  "runtimeCommit": "49c6163f31981b0e672c352dedc6237a2a72ec69",
+  "checkoutCommit": "49c6163f31981b0e672c352dedc6237a2a72ec69",
+  "sourceHashes": {
+    "app.js": "e34a4bd5168a9f7cfbda183f56310d3e4bd91de54899e0ae918a320c69c38b97",
+    "index.html": "0239a25e5328680ec237fe83c724e310e1e85fa23dc8443f408bc8b00401a0c8",
+    "sound.js": "35a415fc8693b67f6c9a9bacac9939cba8a951fb30ddd22c898904da8bb07dc9",
+    "motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+    "scene-calibration.json": "28851ccd5ece7a3098a8560b8d72c1a5721d0e69342b402b62f4486704c35c8b",
+    "cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+    "cast-rig.js": "7771339f653c4152f25ef3b5cb422e99c5ede48c73266c79e8a36719b38f535e",
+    "grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+    "scene.js": "d192195a267369464793fe8b179c18ceccbf8b10dc769e936d06bce69f0eede3",
+    "pixel-rig.js": "016e56647a1dc9f93b327c5368d2119051d9511e795546268e5a5ee81aeaa19f",
+    "automatic-dj.mjs": "633544ec351476e6706f27e31c072453af67b510dcf84cded3e2b91007b33455",
+    "automatic-dj-core.mjs": "5f07c933453217238c3184c759c7094c98e8df7a1c994173dee5a4815ffe06d0",
+    "automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f",
+    "living-workshop.mjs": "0fe4c6a6f7c7af9c522f8ed42d7f94b492adaaa23ca267335880daf7e58c559c",
+    "observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e"
+  },
+  "harnessSha256": "35727b355656826c1f24462c1d6b4d142a25895ecbf3c020cbf4473898ce378e",
+  "url": "http://127.0.0.1:56020/prototype/",
+  "browser": "158.0.8127.37",
+  "pid": 20980,
+  "profile": "C:\\Users\\splat\\AppData\\Local\\Temp\\agent-visualizer-c20-owner-tzlk12zf",
+  "port": 56021,
+  "command": [
+    "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "--user-data-dir=C:\\Users\\splat\\AppData\\Local\\Temp\\agent-visualizer-c20-owner-tzlk12zf",
+    "--remote-debugging-port=56021",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--start-maximized",
+    "about:blank"
+  ],
+  "visible": "visible",
+  "headless": false,
+  "sourceBadge": "Demonstration \u00b7 No live connection",
+  "state": {
+    "received": [
+      "sample-1"
+    ],
+    "queued": [],
+    "completed": [
+      "sample-1"
+    ],
+    "dispatched": [
+      "sample-1"
+    ],
+    "delivered": [
+      "sample-1"
+    ],
+    "departures": [
+      "sample-1"
+    ],
+    "reviews": [],
+    "seen": [
+      "run-1-event-1",
+      "run-1-event-2",
+      "run-1-event-3",
+      "run-1-event-4",
+      "run-1-event-5",
+      "run-1-event-6"
+    ],
+    "history": [
+      {
+        "id": "run-1-event-1",
+        "type": "intake",
+        "label": "New assignment received at INTAKE",
+        "item": "sample-1",
+        "reviewId": "review-1"
+      },
+      {
+        "id": "run-1-event-2",
+        "type": "work.started",
+        "label": "Worker started reading the assignment",
+        "item": "sample-1"
+      },
+      {
+        "id": "run-1-event-3",
+        "type": "work.completed",
+        "label": "Work completed locally; sending is still separate",
+        "item": "sample-1"
+      },
+      {
+        "id": "run-1-event-4",
+        "type": "dispatch",
+        "label": "One outbound dispatch observed at the tube release",
+        "item": "sample-1"
+      },
+      {
+        "id": "run-1-event-5",
+        "type": "delivery",
+        "label": "Delivery separately confirmed; no second departure",
+        "item": "sample-1"
+      },
+      {
+        "id": "run-1-event-6",
+        "type": "idle",
+        "label": "Worker explicitly idle; outstanding review membership preserved"
+      }
+    ],
+    "phase": "idle",
+    "intake": "off",
+    "director": false,
+    "continuity": false,
+    "activeItem": null,
+    "paper": null,
+    "status": "At rest"
+  },
+  "motion": {
+    "phase": "At rest",
+    "busy": false,
+    "paused": false,
+    "character": "aureus",
+    "room": "bright",
+    "held": {},
+    "props": {
+      "paper": {
+        "visible": false
+      },
+      "note": {
+        "visible": false
+      },
+      "cap": {
+        "visible": false
+      },
+      "incoming": {
+        "visible": false
+      },
+      "queued": {
+        "visible": false,
+        "x": 364,
+        "y": 577,
+        "rotation": 0,
+        "scale": 1
+      },
+      "pen": {
+        "visible": true,
+        "x": 816,
+        "y": 634,
+        "rotation": 131,
+        "scale": 1
+      },
+      "capsule": {
+        "visible": false
+      }
+    }
+  },
+  "sound": {
+    "epoch": 1,
+    "enabled": false,
+    "paused": false,
+    "hidden": false,
+    "context": "unopened",
+    "failure": "",
+    "gains": {
+      "master": 0.72,
+      "machinery": 0.82,
+      "foley": 0.8,
+      "robot": 0.58,
+      "roles": 0.85
+    },
+    "active": 0,
+    "cached": 0
+  },
+  "music": {
+    "status": "unavailable",
+    "message": "Music is unavailable until tracks are configured.",
+    "volume": 0,
+    "target": "ramp",
+    "pressureReason": "idle",
+    "mode": "demo",
+    "context": "none",
+    "ownsPlayback": false,
+    "trackId": null,
+    "planned": null
+  },
+  "screenshot": "preview.jpg",
+  "screenshotSha256": "c5d2bdcff882734139bb8173cf8c2d8ebcf29071d19c951f7a5ffce40b793cde",
+  "pageErrors": [],
+  "failedResources": [],
+  "optionalFavicon": [
+    {
+      "url": "http://127.0.0.1:56020/favicon.ico",
+      "text": "Failed to load resource: the server responded with a status of 404 (File not found)"
+    }
+  ],
+  "openAfterDisconnect": true,
+  "recordedAt": "2026-11-28T19:00:30.876823+00:00"
+}

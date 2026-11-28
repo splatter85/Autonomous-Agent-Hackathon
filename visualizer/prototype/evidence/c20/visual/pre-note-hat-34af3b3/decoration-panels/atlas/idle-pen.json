@@ -1,0 +1,194 @@
+[
+ {
+  "videoFrame": 1296,
+  "videoSeconds": 51.84,
+  "stateID": 1222,
+  "phase": "Idle \u00b7 Relaxing",
+  "act": "idle",
+  "sheet": "sequence-041.jpg",
+  "tile": 4,
+  "elapsedMs": 30499.1,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1312,
+  "videoSeconds": 52.48,
+  "stateID": 1237,
+  "phase": "Idle \u00b7 Relaxing",
+  "act": "idle",
+  "sheet": "sequence-041.jpg",
+  "tile": 8,
+  "elapsedMs": 31124.1,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1346,
+  "videoSeconds": 53.84,
+  "stateID": 1270,
+  "phase": "Idle \u00b7 Reaching for the pen",
+  "act": "idle",
+  "sheet": "sequence-042.jpg",
+  "tile": 8,
+  "elapsedMs": 32499.1,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1368,
+  "videoSeconds": 54.72,
+  "stateID": 1291,
+  "phase": "Idle \u00b7 Tapping the pen",
+  "act": "idle",
+  "sheet": "sequence-043.jpg",
+  "tile": 9,
+  "elapsedMs": 33374.1,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1388,
+  "videoSeconds": 55.52,
+  "stateID": 1310,
+  "phase": "Idle \u00b7 Tapping the pen",
+  "act": "idle",
+  "sheet": "sequence-044.jpg",
+  "tile": 9,
+  "elapsedMs": 34165.7,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1404,
+  "videoSeconds": 56.16,
+  "stateID": 1325,
+  "phase": "Idle \u00b7 Tapping the pen",
+  "act": "idle",
+  "sheet": "sequence-045.jpg",
+  "tile": 7,
+  "elapsedMs": 34790.7,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1418,
+  "videoSeconds": 56.72,
+  "stateID": 1339,
+  "phase": "Idle \u00b7 Tapping the pen",
+  "act": "idle",
+  "sheet": "sequence-046.jpg",
+  "tile": 4,
+  "elapsedMs": 35374.0,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1436,
+  "videoSeconds": 57.44,
+  "stateID": 1356,
+  "phase": "Idle \u00b7 Tapping the pen",
+  "act": "idle",
+  "sheet": "sequence-047.jpg",
+  "tile": 3,
+  "elapsedMs": 36082.4,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1452,
+  "videoSeconds": 58.08,
+  "stateID": 1371,
+  "phase": "Idle \u00b7 Tapping the pen",
+  "act": "idle",
+  "sheet": "sequence-048.jpg",
+  "tile": 1,
+  "elapsedMs": 36707.3,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1466,
+  "videoSeconds": 58.64,
+  "stateID": 1385,
+  "phase": "Idle \u00b7 Tapping the pen",
+  "act": "idle",
+  "sheet": "sequence-048.jpg",
+  "tile": 8,
+  "elapsedMs": 37290.6,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1486,
+  "videoSeconds": 59.44,
+  "stateID": 1404,
+  "phase": "Idle \u00b7 Tapping the pen",
+  "act": "idle",
+  "sheet": "sequence-049.jpg",
+  "tile": 8,
+  "elapsedMs": 38084.3,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1520,
+  "videoSeconds": 60.8,
+  "stateID": 1437,
+  "phase": "Idle \u00b7 Returning the pen",
+  "act": "idle",
+  "sheet": "sequence-050.jpg",
+  "tile": 9,
+  "elapsedMs": 39457.2,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1,
+   "right": 1
+  }
+ }
+]

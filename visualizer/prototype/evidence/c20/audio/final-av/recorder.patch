@@ -1,0 +1,39 @@
+--- visualizer/prototype/qa/av15-browser.mjs
++++ C20 record-only runner
+@@ -18,9 +18,7 @@
+ const outputPath=path.resolve(outputOption||path.join(here,'../evidence/qualification-'+timestamp+'-'+id.slice(0,8)));
+ const gitRoot=path.dirname(root);
+ const git=(args,options={})=>execFileSync('git',args,{cwd:gitRoot,maxBuffer:32*1024*1024,...options});
+-const dirty=git(['status','--porcelain','--untracked-files=no','--','visualizer'],{encoding:'utf8'});
+-if(dirty.trim())throw Error('Commit the visualizer candidate before browser qualification');
+-const sourceCommit=git(['rev-parse','HEAD'],{encoding:'utf8'}).trim();
++const sourceCommit=process.env.C20_AUDIO_SOURCE;
+ const sourceTree=git(['rev-parse',sourceCommit+':visualizer'],{encoding:'utf8'}).trim();
+ const headed=process.argv.includes('--headed'),muted=process.argv.includes('--mute-audio');
+ const run={schemaVersion:1,timingVersion:currentTimingVersion,id,sourceCommit,sourceTree,browser:null,headed,muted};
+@@ -172,7 +170,7 @@
+   try{
+     const config={robot:'atlas',room:'study',outcome:'split',reduced:false};
+     await t.js(`avQA.select(${JSON.stringify(config)})`);
+-    await t.js('avQA.startRecording(864,640)',true);
++    const captureClock=await t.js("(async()=>{const before=performance.now();await avQA.startRecording(864,640);return {before,after:performance.now(),stage:document.querySelector('#workstation').getBoundingClientRect().toJSON(),viewport:[innerWidth,innerHeight]}})()",true);
+     const drop=t.listen('Page.screencastFrame',p=>{
+       t.send('Page.screencastFrameAck',{sessionId:p.sessionId}).catch(()=>{});
+       if(!active||writing){skipped++;return;}
+@@ -204,7 +202,7 @@
+     row.run=run;
+     const failures=[...row.failures,...t.errors];
+     if(media.frames<30||media.audio.activeSamples<100||media.audio.peak>=1)failures.push('Recording frame/signal check failed');
+-    await resultFile('recording.json',{run,utc:new Date().toISOString(),method:'Chrome compositor JPEG frames on a canvas track; post-master Web Audio stereo track; encoded together in Chrome. Decoded signal measured. No physical speaker or human audition.',sha256:createHash('sha256').update(bytes).digest('hex'),...media,stills,skippedCompositorFrames:skipped,run:row,failures});
++    await resultFile('recording.json',{run,utc:new Date().toISOString(),method:'Chrome compositor JPEG frames on a canvas track; post-master Web Audio stereo track; encoded together in Chrome. Decoded signal measured. No physical speaker or human audition.',sha256:createHash('sha256').update(bytes).digest('hex'),...media,captureClock,stills,skippedCompositorFrames:skipped,run:row,failures});
+     console.log('Recording',media.bytes,'bytes;',media.frames,'video frames;',media.audio.peak,'decoded peak;',failures.length,'findings');
+     return failures.length;
+   }finally{await t.close();}
+@@ -227,6 +225,7 @@
+   if(!only||only==='heads'){const {headEdges}=await import('./c13-head-edges.mjs');failures+=await headEdges({openTab,out,resultFile,version});}
+   if(!only||only==='matrix')failures+=Number(await matrix());
+   if(!only||only==='contact')failures+=await contactControl();
++  await resultFile('served-sources.json',Object.fromEntries([...files].map(([name,bytes])=>[name,hash(bytes)])));
+   await resultFile('run-manifest.json',{
+     run,phase:only??'all',failures,cases:Object.fromEntries([...caseHashes].sort(([a],[b])=>a.localeCompare(b)))
+   });

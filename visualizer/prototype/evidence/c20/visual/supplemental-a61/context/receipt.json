@@ -1,0 +1,2635 @@
+{
+ "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+ "served": {
+  "app.js": "e34a4bd5168a9f7cfbda183f56310d3e4bd91de54899e0ae918a320c69c38b97",
+  "living-workshop.mjs": "4b17bd773fcb4974a739fa43fd57ddb1e4ebcc966534571c19a697b1e943578e",
+  "cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede"
+ },
+ "window": {
+  "pid": 51784,
+  "hwnd": 75176472,
+  "rect": [
+   -3600,
+   36,
+   -1062,
+   1664
+  ],
+  "workArea": [
+   -3840,
+   0,
+   0,
+   2076
+  ],
+  "visible": true,
+  "minimized": false,
+  "allOnMonitor": true
+ },
+ "clock": "controlled 32ms presentation, fixed 1600x1000 DPR1",
+ "rows": [
+  {
+   "case": "birthday",
+   "ms": 1800,
+   "full": "birthday-01800.jpg",
+   "cropCSSpx": [
+    209,
+    242,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [
+    {
+     "kind": "walking",
+     "box": [
+      227.31956100463867,
+      331.3695526123047,
+      35.097084045410156,
+      74.58576965332031
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "rolling",
+     "box": [
+      302.77058029174805,
+      331.3695526123047,
+      35.09713363647461,
+      74.58576965332031
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "walking",
+     "box": [
+      810.6750297546387,
+      331.3695526123047,
+      34.282508850097656,
+      74.58576965332031
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "rolling",
+     "box": [
+      894.5462455749512,
+      331.3695526123047,
+      35.09716796875,
+      74.58576965332031
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "cake",
+     "box": [
+      -40.57143020629883,
+      -191.2857208251953,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    {
+     "kind": "birthday-banner",
+     "box": [
+      -40.57143020629883,
+      -191.2857208251953,
+      0,
+      0
+     ],
+     "display": "none"
+    }
+   ],
+   "blink": false,
+   "phase": "At rest",
+   "character": "pixel",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 1,
+    "pending": null,
+    "foreground": null,
+    "background": "birthday"
+   },
+   "counter": 0
+  },
+  {
+   "case": "birthday",
+   "ms": 7520,
+   "full": "birthday-07520.jpg",
+   "cropCSSpx": [
+    209,
+    242,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [
+    {
+     "kind": "walking",
+     "box": [
+      328.16547775268555,
+      331.3695526123047,
+      35.09709930419922,
+      74.58576965332031
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "rolling",
+     "box": [
+      416.4325981140137,
+      331.3695526123047,
+      35.09709930419922,
+      74.58576965332031
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "walking",
+     "box": [
+      693.1912040710449,
+      331.3695526123047,
+      34.282508850097656,
+      74.58576965332031
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "rolling",
+     "box": [
+      781.0124320983887,
+      331.3695526123047,
+      35.09716796875,
+      74.58576965332031
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "cake",
+     "box": [
+      718.0163383483887,
+      342.5868377685547,
+      35.30678176879883,
+      32.54848098754883
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "birthday-banner",
+     "box": [
+      -40.57143020629883,
+      -191.2857208251953,
+      0,
+      0
+     ],
+     "display": "none"
+    }
+   ],
+   "blink": false,
+   "phase": "At rest",
+   "character": "pixel",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 1,
+    "pending": null,
+    "foreground": null,
+    "background": "birthday"
+   },
+   "counter": 0
+  },
+  {
+   "case": "birthday",
+   "ms": 11008,
+   "full": "birthday-11008.jpg",
+   "cropCSSpx": [
+    548,
+    223,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [
+    {
+     "kind": "walking",
+     "box": [
+      328.16547775268555,
+      331.3695526123047,
+      34.28254318237305,
+      74.58576965332031
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "rolling",
+     "box": [
+      416.4325981140137,
+      331.3695526123047,
+      35.09709930419922,
+      74.58576965332031
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "walking",
+     "box": [
+      692.2674980163574,
+      331.3695526123047,
+      35.09709930419922,
+      74.58576965332031
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "rolling",
+     "box": [
+      777.6713066101074,
+      331.3695526123047,
+      34.28257751464844,
+      74.58576965332031
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "cake",
+     "box": [
+      717.9071464538574,
+      342.5868377685547,
+      35.30685043334961,
+      32.54848098754883
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "birthday-banner",
+     "box": [
+      348.6562309265137,
+      254.6366729736328,
+      431.7734069824219,
+      135.94541931152344
+     ],
+     "display": "inline"
+    }
+   ],
+   "blink": false,
+   "phase": "At rest",
+   "character": "pixel",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 1,
+    "pending": null,
+    "foreground": null,
+    "background": "birthday"
+   },
+   "counter": 0
+  },
+  {
+   "case": "birthday",
+   "ms": 14400,
+   "full": "birthday-14400.jpg",
+   "cropCSSpx": [
+    548,
+    223,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [
+    {
+     "kind": "walking",
+     "box": [
+      328.16547775268555,
+      331.3695526123047,
+      34.28254318237305,
+      74.58576965332031
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "rolling",
+     "box": [
+      416.4325981140137,
+      331.3695526123047,
+      35.09709930419922,
+      74.58576965332031
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "walking",
+     "box": [
+      692.2674980163574,
+      331.3695526123047,
+      35.09709930419922,
+      74.58576965332031
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "rolling",
+     "box": [
+      777.6713066101074,
+      331.3695526123047,
+      34.28257751464844,
+      74.58576965332031
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "cake",
+     "box": [
+      717.9071464538574,
+      342.5868377685547,
+      35.30685043334961,
+      32.54848098754883
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "birthday-banner",
+     "box": [
+      348.6562309265137,
+      190.50990295410156,
+      431.7734069824219,
+      200.07217407226562
+     ],
+     "display": "inline"
+    }
+   ],
+   "blink": false,
+   "phase": "At rest",
+   "character": "pixel",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 1,
+    "pending": null,
+    "foreground": null,
+    "background": "birthday"
+   },
+   "counter": 0
+  },
+  {
+   "case": "birthday",
+   "ms": 21120,
+   "full": "birthday-21120.jpg",
+   "cropCSSpx": [
+    548,
+    223,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [
+    {
+     "kind": "walking",
+     "box": [
+      328.16547775268555,
+      331.3695526123047,
+      34.28254318237305,
+      74.58576965332031
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "rolling",
+     "box": [
+      416.4325981140137,
+      331.3695526123047,
+      35.09709930419922,
+      74.58576965332031
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "walking",
+     "box": [
+      692.2674980163574,
+      331.3695526123047,
+      35.09709930419922,
+      74.58576965332031
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "rolling",
+     "box": [
+      777.6713066101074,
+      331.3695526123047,
+      34.28257751464844,
+      74.58576965332031
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "cake",
+     "box": [
+      717.9071464538574,
+      342.5868377685547,
+      35.30685043334961,
+      32.54848098754883
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "birthday-banner",
+     "box": [
+      348.6562309265137,
+      190.50990295410156,
+      431.7734069824219,
+      200.07217407226562
+     ],
+     "display": "inline"
+    }
+   ],
+   "blink": false,
+   "phase": "At rest",
+   "character": "pixel",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 1,
+    "pending": null,
+    "foreground": null,
+    "background": "birthday"
+   },
+   "counter": 0
+  },
+  {
+   "case": "birthday",
+   "ms": 31840,
+   "full": "birthday-31840.jpg",
+   "cropCSSpx": [
+    548,
+    223,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [
+    {
+     "kind": "walking",
+     "box": [
+      328.16547775268555,
+      331.3695526123047,
+      34.28254318237305,
+      74.58576965332031
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "rolling",
+     "box": [
+      416.4325981140137,
+      331.3695526123047,
+      35.09709930419922,
+      74.58576965332031
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "walking",
+     "box": [
+      692.2674980163574,
+      331.3695526123047,
+      35.09709930419922,
+      74.58576965332031
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "rolling",
+     "box": [
+      777.6713066101074,
+      331.3695526123047,
+      34.28257751464844,
+      74.58576965332031
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "cake",
+     "box": [
+      717.9071464538574,
+      342.5868377685547,
+      35.30685043334961,
+      32.54848098754883
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "birthday-banner",
+     "box": [
+      348.6562309265137,
+      271.8767852783203,
+      431.7734069824219,
+      118.70529174804688
+     ],
+     "display": "inline"
+    }
+   ],
+   "blink": false,
+   "phase": "At rest",
+   "character": "pixel",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 1,
+    "pending": null,
+    "foreground": null,
+    "background": "birthday"
+   },
+   "counter": 0
+  },
+  {
+   "case": "birthday",
+   "ms": 36256,
+   "full": "birthday-36256.jpg",
+   "cropCSSpx": [
+    548,
+    223,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [
+    {
+     "kind": "walking",
+     "box": [
+      328.16547775268555,
+      331.3695526123047,
+      35.09709930419922,
+      74.58576965332031
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "rolling",
+     "box": [
+      416.34101486206055,
+      331.3695526123047,
+      35.09709930419922,
+      74.58576965332031
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "walking",
+     "box": [
+      696.8399467468262,
+      331.3695526123047,
+      34.282508850097656,
+      74.58576965332031
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "rolling",
+     "box": [
+      792.6265678405762,
+      331.3695526123047,
+      35.09709930419922,
+      74.58576965332031
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "cake",
+     "box": [
+      721.6650810241699,
+      342.5868377685547,
+      35.30685043334961,
+      32.54848098754883
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "birthday-banner",
+     "box": [
+      -40.57143020629883,
+      -191.2857208251953,
+      0,
+      0
+     ],
+     "display": "none"
+    }
+   ],
+   "blink": false,
+   "phase": "At rest",
+   "character": "pixel",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 1,
+    "pending": null,
+    "foreground": null,
+    "background": "birthday"
+   },
+   "counter": 0
+  },
+  {
+   "case": "birthday",
+   "ms": 39744,
+   "full": "birthday-39744.jpg",
+   "cropCSSpx": [
+    548,
+    223,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [
+    {
+     "kind": "walking",
+     "box": [
+      244.02665328979492,
+      331.3695526123047,
+      35.09709930419922,
+      74.58576965332031
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "rolling",
+     "box": [
+      312.7661247253418,
+      331.3695526123047,
+      35.09709930419922,
+      74.58576965332031
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "walking",
+     "box": [
+      807.7744560241699,
+      331.3695526123047,
+      34.28257751464844,
+      74.58576965332031
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "rolling",
+     "box": [
+      894.5129203796387,
+      331.3695526123047,
+      35.09709930419922,
+      74.58576965332031
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "cake",
+     "box": [
+      832.5995903015137,
+      342.5868377685547,
+      35.30685043334961,
+      32.54848098754883
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "birthday-banner",
+     "box": [
+      -40.57143020629883,
+      -191.2857208251953,
+      0,
+      0
+     ],
+     "display": "none"
+    }
+   ],
+   "blink": false,
+   "phase": "At rest",
+   "character": "pixel",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 1,
+    "pending": null,
+    "foreground": null,
+    "background": "birthday"
+   },
+   "counter": 0
+  },
+  {
+   "case": "birthday",
+   "ms": 43168,
+   "full": "birthday-43168.jpg",
+   "cropCSSpx": [
+    548,
+    223,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [],
+   "blink": false,
+   "phase": "At rest",
+   "character": "pixel",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 1,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 0
+  },
+  {
+   "case": "coffee",
+   "ms": 1600,
+   "full": "coffee-01600.jpg",
+   "cropCSSpx": [
+    209,
+    242,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [
+    {
+     "kind": "copier",
+     "box": [
+      343.1395683288574,
+      340.56407165527344,
+      64.39826965332031,
+      62.52253341674805
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "walking",
+     "box": [
+      227.51682662963867,
+      326.4528045654297,
+      41.43331527709961,
+      80.15060424804688
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "rolling",
+     "box": [
+      478.1249809265137,
+      326.51841735839844,
+      43.86066818237305,
+      79.96732330322266
+     ],
+     "display": "inline"
+    }
+   ],
+   "blink": false,
+   "phase": "At rest",
+   "character": "pixel",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": "coffee"
+   },
+   "counter": 0
+  },
+  {
+   "case": "coffee",
+   "ms": 4416,
+   "full": "coffee-04416.jpg",
+   "cropCSSpx": [
+    209,
+    242,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [
+    {
+     "kind": "copier",
+     "box": [
+      343.1395683288574,
+      340.56407165527344,
+      64.39826965332031,
+      62.52253341674805
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "walking",
+     "box": [
+      295.3209037780762,
+      325.69004821777344,
+      61.749237060546875,
+      82.91452026367188
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "rolling",
+     "box": [
+      402.6408805847168,
+      325.81846618652344,
+      51.52267074584961,
+      81.55015563964844
+     ],
+     "display": "inline"
+    }
+   ],
+   "blink": false,
+   "phase": "At rest",
+   "character": "pixel",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": "coffee"
+   },
+   "counter": 0
+  },
+  {
+   "case": "coffee",
+   "ms": 7808,
+   "full": "coffee-07808.jpg",
+   "cropCSSpx": [
+    209,
+    242,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [
+    {
+     "kind": "copier",
+     "box": [
+      343.1395683288574,
+      340.56407165527344,
+      64.39826965332031,
+      62.52253341674805
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "walking",
+     "box": [
+      294.56733322143555,
+      325.6373748779297,
+      62.50282669067383,
+      82.9671859741211
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "rolling",
+     "box": [
+      402.6408805847168,
+      325.81846618652344,
+      51.52267074584961,
+      81.55015563964844
+     ],
+     "display": "inline"
+    }
+   ],
+   "blink": false,
+   "phase": "At rest",
+   "character": "pixel",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": "coffee"
+   },
+   "counter": 0
+  },
+  {
+   "case": "coffee",
+   "ms": 13600,
+   "full": "coffee-13600.jpg",
+   "cropCSSpx": [
+    209,
+    242,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [
+    {
+     "kind": "copier",
+     "box": [
+      343.1395683288574,
+      340.56407165527344,
+      64.39826965332031,
+      62.52253341674805
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "walking",
+     "box": [
+      295.3209037780762,
+      325.69004821777344,
+      61.749237060546875,
+      82.91452026367188
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "rolling",
+     "box": [
+      402.6408805847168,
+      325.7822723388672,
+      52.21327590942383,
+      81.58635711669922
+     ],
+     "display": "inline"
+    }
+   ],
+   "blink": false,
+   "phase": "At rest",
+   "character": "pixel",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": "coffee"
+   },
+   "counter": 0
+  },
+  {
+   "case": "coffee",
+   "ms": 20992,
+   "full": "coffee-20992.jpg",
+   "cropCSSpx": [
+    209,
+    242,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [
+    {
+     "kind": "copier",
+     "box": [
+      343.1395683288574,
+      340.56407165527344,
+      64.39826965332031,
+      62.52253341674805
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "walking",
+     "box": [
+      246.39643478393555,
+      326.2251434326172,
+      42.397377014160156,
+      80.6075668334961
+     ],
+     "display": "inline"
+    },
+    {
+     "kind": "rolling",
+     "box": [
+      458.5134086608887,
+      326.3148651123047,
+      44.58611297607422,
+      80.34309387207031
+     ],
+     "display": "inline"
+    }
+   ],
+   "blink": false,
+   "phase": "At rest",
+   "character": "pixel",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": "coffee"
+   },
+   "counter": 0
+  },
+  {
+   "case": "coffee",
+   "ms": 24416,
+   "full": "coffee-24416.jpg",
+   "cropCSSpx": [
+    209,
+    242,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [],
+   "blink": false,
+   "phase": "At rest",
+   "character": "pixel",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 0
+  },
+  {
+   "case": "passer-2",
+   "ms": 640,
+   "full": "passer-2-00640.jpg",
+   "cropCSSpx": [
+    209,
+    242,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [
+    {
+     "kind": "rolling",
+     "box": [
+      186.27004623413086,
+      328.4272918701172,
+      37.25690841674805,
+      79.1756820678711
+     ],
+     "display": "inline"
+    }
+   ],
+   "blink": false,
+   "phase": "At rest",
+   "character": "pixel",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 3,
+    "pending": null,
+    "foreground": null,
+    "background": "passer"
+   },
+   "counter": 0
+  },
+  {
+   "case": "passer-2",
+   "ms": 2080,
+   "full": "passer-2-02080.jpg",
+   "cropCSSpx": [
+    209,
+    242,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [
+    {
+     "kind": "rolling",
+     "box": [
+      357.97285079956055,
+      328.4272918701172,
+      37.25690841674805,
+      79.1756820678711
+     ],
+     "display": "inline"
+    }
+   ],
+   "blink": false,
+   "phase": "At rest",
+   "character": "pixel",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 3,
+    "pending": null,
+    "foreground": null,
+    "background": "passer"
+   },
+   "counter": 0
+  },
+  {
+   "case": "passer-2",
+   "ms": 3776,
+   "full": "passer-2-03776.jpg",
+   "cropCSSpx": [
+    209,
+    242,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [
+    {
+     "kind": "rolling",
+     "box": [
+      494.1770439147949,
+      326.7065887451172,
+      37.46114730834961,
+      80.89641571044922
+     ],
+     "display": "inline"
+    }
+   ],
+   "blink": false,
+   "phase": "At rest",
+   "character": "pixel",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 3,
+    "pending": null,
+    "foreground": null,
+    "background": "passer"
+   },
+   "counter": 0
+  },
+  {
+   "case": "passer-2",
+   "ms": 4896,
+   "full": "passer-2-04896.jpg",
+   "cropCSSpx": [
+    209,
+    242,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [
+    {
+     "kind": "rolling",
+     "box": [
+      573.2387504577637,
+      328.4272918701172,
+      37.25690841674805,
+      79.1756820678711
+     ],
+     "display": "inline"
+    }
+   ],
+   "blink": false,
+   "phase": "At rest",
+   "character": "pixel",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 3,
+    "pending": null,
+    "foreground": null,
+    "background": "passer"
+   },
+   "counter": 0
+  },
+  {
+   "case": "passer-2",
+   "ms": 6336,
+   "full": "passer-2-06336.jpg",
+   "cropCSSpx": [
+    209,
+    242,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [
+    {
+     "kind": "rolling",
+     "box": [
+      786.6874198913574,
+      328.4272918701172,
+      37.25690841674805,
+      79.1756820678711
+     ],
+     "display": "inline"
+    }
+   ],
+   "blink": false,
+   "phase": "At rest",
+   "character": "pixel",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 3,
+    "pending": null,
+    "foreground": null,
+    "background": "passer"
+   },
+   "counter": 0
+  },
+  {
+   "case": "passer-2",
+   "ms": 8000,
+   "full": "passer-2-08000.jpg",
+   "cropCSSpx": [
+    209,
+    242,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [],
+   "blink": false,
+   "phase": "At rest",
+   "character": "pixel",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 3,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 0
+  },
+  {
+   "case": "passer-3",
+   "ms": 640,
+   "full": "passer-3-00640.jpg",
+   "cropCSSpx": [
+    209,
+    242,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [
+    {
+     "kind": "walking",
+     "box": [
+      186.27004623413086,
+      327.2643280029297,
+      37.25690841674805,
+      79.17557525634766
+     ],
+     "display": "inline"
+    }
+   ],
+   "blink": false,
+   "phase": "At rest",
+   "character": "pixel",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": "passer"
+   },
+   "counter": 0
+  },
+  {
+   "case": "passer-3",
+   "ms": 2080,
+   "full": "passer-3-02080.jpg",
+   "cropCSSpx": [
+    209,
+    242,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [
+    {
+     "kind": "walking",
+     "box": [
+      357.97285079956055,
+      327.12510681152344,
+      37.25690841674805,
+      79.17557525634766
+     ],
+     "display": "inline"
+    }
+   ],
+   "blink": false,
+   "phase": "At rest",
+   "character": "pixel",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": "passer"
+   },
+   "counter": 0
+  },
+  {
+   "case": "passer-3",
+   "ms": 3776,
+   "full": "passer-3-03776.jpg",
+   "cropCSSpx": [
+    209,
+    242,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [
+    {
+     "kind": "walking",
+     "box": [
+      494.1770439147949,
+      326.7065887451172,
+      37.46114730834961,
+      80.89641571044922
+     ],
+     "display": "inline"
+    }
+   ],
+   "blink": false,
+   "phase": "At rest",
+   "character": "pixel",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": "passer"
+   },
+   "counter": 0
+  },
+  {
+   "case": "passer-3",
+   "ms": 4896,
+   "full": "passer-3-04896.jpg",
+   "cropCSSpx": [
+    209,
+    242,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [
+    {
+     "kind": "walking",
+     "box": [
+      573.2387504577637,
+      327.1809539794922,
+      37.25690841674805,
+      79.1756820678711
+     ],
+     "display": "inline"
+    }
+   ],
+   "blink": false,
+   "phase": "At rest",
+   "character": "pixel",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": "passer"
+   },
+   "counter": 0
+  },
+  {
+   "case": "passer-3",
+   "ms": 6336,
+   "full": "passer-3-06336.jpg",
+   "cropCSSpx": [
+    209,
+    242,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [
+    {
+     "kind": "walking",
+     "box": [
+      786.6874198913574,
+      327.06382751464844,
+      37.25690841674805,
+      79.17564392089844
+     ],
+     "display": "inline"
+    }
+   ],
+   "blink": false,
+   "phase": "At rest",
+   "character": "pixel",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": "passer"
+   },
+   "counter": 0
+  },
+  {
+   "case": "passer-3",
+   "ms": 8000,
+   "full": "passer-3-08000.jpg",
+   "cropCSSpx": [
+    209,
+    242,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [],
+   "blink": false,
+   "phase": "At rest",
+   "character": "pixel",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 0
+  },
+  {
+   "case": "aureus-blink",
+   "ms": 0,
+   "full": "aureus-blink-00000.jpg",
+   "cropCSSpx": [
+    390,
+    51,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [],
+   "blink": true,
+   "phase": "Manual pose",
+   "character": "aureus",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 0
+  },
+  {
+   "case": "aureus-blink",
+   "ms": 64,
+   "full": "aureus-blink-00064.jpg",
+   "cropCSSpx": [
+    390,
+    51,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [],
+   "blink": true,
+   "phase": "Manual pose",
+   "character": "aureus",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 0
+  },
+  {
+   "case": "aureus-blink",
+   "ms": 160,
+   "full": "aureus-blink-00160.jpg",
+   "cropCSSpx": [
+    390,
+    51,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [],
+   "blink": true,
+   "phase": "Manual pose",
+   "character": "aureus",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 0
+  },
+  {
+   "case": "aureus-blink",
+   "ms": 224,
+   "full": "aureus-blink-00224.jpg",
+   "cropCSSpx": [
+    390,
+    51,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [],
+   "blink": false,
+   "phase": "Manual pose",
+   "character": "aureus",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 0
+  },
+  {
+   "case": "aureus-blink",
+   "ms": 320,
+   "full": "aureus-blink-00320.jpg",
+   "cropCSSpx": [
+    390,
+    51,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [],
+   "blink": false,
+   "phase": "Manual pose",
+   "character": "aureus",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 0
+  },
+  {
+   "case": "aureus-blink",
+   "ms": 544,
+   "full": "aureus-blink-00544.jpg",
+   "cropCSSpx": [
+    390,
+    51,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [],
+   "blink": false,
+   "phase": "Manual pose",
+   "character": "aureus",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 0
+  },
+  {
+   "case": "nexus-blink",
+   "ms": 0,
+   "full": "nexus-blink-00000.jpg",
+   "cropCSSpx": [
+    390,
+    57,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [],
+   "blink": true,
+   "phase": "Manual pose",
+   "character": "nexus",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 0
+  },
+  {
+   "case": "nexus-blink",
+   "ms": 64,
+   "full": "nexus-blink-00064.jpg",
+   "cropCSSpx": [
+    390,
+    57,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [],
+   "blink": true,
+   "phase": "Manual pose",
+   "character": "nexus",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 0
+  },
+  {
+   "case": "nexus-blink",
+   "ms": 160,
+   "full": "nexus-blink-00160.jpg",
+   "cropCSSpx": [
+    390,
+    57,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [],
+   "blink": true,
+   "phase": "Manual pose",
+   "character": "nexus",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 0
+  },
+  {
+   "case": "nexus-blink",
+   "ms": 224,
+   "full": "nexus-blink-00224.jpg",
+   "cropCSSpx": [
+    390,
+    57,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [],
+   "blink": false,
+   "phase": "Manual pose",
+   "character": "nexus",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 0
+  },
+  {
+   "case": "nexus-blink",
+   "ms": 320,
+   "full": "nexus-blink-00320.jpg",
+   "cropCSSpx": [
+    390,
+    57,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [],
+   "blink": false,
+   "phase": "Manual pose",
+   "character": "nexus",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 0
+  },
+  {
+   "case": "nexus-blink",
+   "ms": 544,
+   "full": "nexus-blink-00544.jpg",
+   "cropCSSpx": [
+    390,
+    57,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [],
+   "blink": false,
+   "phase": "Manual pose",
+   "character": "nexus",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 0
+  },
+  {
+   "case": "atlas-blink",
+   "ms": 0,
+   "full": "atlas-blink-00000.jpg",
+   "cropCSSpx": [
+    390,
+    172,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [],
+   "blink": true,
+   "phase": "Manual pose",
+   "character": "atlas",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 0
+  },
+  {
+   "case": "atlas-blink",
+   "ms": 64,
+   "full": "atlas-blink-00064.jpg",
+   "cropCSSpx": [
+    390,
+    172,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [],
+   "blink": true,
+   "phase": "Manual pose",
+   "character": "atlas",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 0
+  },
+  {
+   "case": "atlas-blink",
+   "ms": 160,
+   "full": "atlas-blink-00160.jpg",
+   "cropCSSpx": [
+    390,
+    172,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [],
+   "blink": true,
+   "phase": "Manual pose",
+   "character": "atlas",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 0
+  },
+  {
+   "case": "atlas-blink",
+   "ms": 224,
+   "full": "atlas-blink-00224.jpg",
+   "cropCSSpx": [
+    390,
+    172,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [],
+   "blink": false,
+   "phase": "Manual pose",
+   "character": "atlas",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 0
+  },
+  {
+   "case": "atlas-blink",
+   "ms": 320,
+   "full": "atlas-blink-00320.jpg",
+   "cropCSSpx": [
+    390,
+    172,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [],
+   "blink": false,
+   "phase": "Manual pose",
+   "character": "atlas",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 0
+  },
+  {
+   "case": "atlas-blink",
+   "ms": 544,
+   "full": "atlas-blink-00544.jpg",
+   "cropCSSpx": [
+    390,
+    172,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [],
+   "blink": false,
+   "phase": "Manual pose",
+   "character": "atlas",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 0
+  },
+  {
+   "case": "pixel-blink",
+   "ms": 0,
+   "full": "pixel-blink-00000.jpg",
+   "cropCSSpx": [
+    390,
+    102,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [],
+   "blink": true,
+   "phase": "Manual pose",
+   "character": "pixel",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 0
+  },
+  {
+   "case": "pixel-blink",
+   "ms": 64,
+   "full": "pixel-blink-00064.jpg",
+   "cropCSSpx": [
+    390,
+    102,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [],
+   "blink": true,
+   "phase": "Manual pose",
+   "character": "pixel",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 0
+  },
+  {
+   "case": "pixel-blink",
+   "ms": 160,
+   "full": "pixel-blink-00160.jpg",
+   "cropCSSpx": [
+    390,
+    102,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [],
+   "blink": true,
+   "phase": "Manual pose",
+   "character": "pixel",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 0
+  },
+  {
+   "case": "pixel-blink",
+   "ms": 224,
+   "full": "pixel-blink-00224.jpg",
+   "cropCSSpx": [
+    390,
+    102,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [],
+   "blink": false,
+   "phase": "Manual pose",
+   "character": "pixel",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 0
+  },
+  {
+   "case": "pixel-blink",
+   "ms": 320,
+   "full": "pixel-blink-00320.jpg",
+   "cropCSSpx": [
+    390,
+    102,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [],
+   "blink": false,
+   "phase": "Manual pose",
+   "character": "pixel",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 0
+  },
+  {
+   "case": "pixel-blink",
+   "ms": 544,
+   "full": "pixel-blink-00544.jpg",
+   "cropCSSpx": [
+    390,
+    102,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [],
+   "blink": false,
+   "phase": "Manual pose",
+   "character": "pixel",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 4,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 0
+  },
+  {
+   "case": "atlas-bird",
+   "ms": 82880,
+   "full": "atlas-bird-82880.jpg",
+   "cropCSSpx": [
+    401,
+    108,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [],
+   "blink": true,
+   "phase": "Idle \u00b7 Dozing",
+   "character": "atlas",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 6,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 1
+  },
+  {
+   "case": "atlas-bird",
+   "ms": 83840,
+   "full": "atlas-bird-83840.jpg",
+   "cropCSSpx": [
+    571,
+    39,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [
+    {
+     "kind": "bird",
+     "box": [
+      735.7643241882324,
+      127.50120544433594,
+      22.06682586669922,
+      13.507847785949707
+     ],
+     "display": "inline"
+    }
+   ],
+   "blink": true,
+   "phase": "Idle \u00b7 Dozing",
+   "character": "atlas",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 6,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 1
+  },
+  {
+   "case": "atlas-bird",
+   "ms": 84352,
+   "full": "atlas-bird-84352.jpg",
+   "cropCSSpx": [
+    599,
+    49,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [
+    {
+     "kind": "bird",
+     "box": [
+      763.0784111022949,
+      138.21189880371094,
+      22.06682586669922,
+      13.331194877624512
+     ],
+     "display": "inline"
+    }
+   ],
+   "blink": true,
+   "phase": "Idle \u00b7 Dozing",
+   "character": "atlas",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 6,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 1
+  },
+  {
+   "case": "atlas-bird",
+   "ms": 85056,
+   "full": "atlas-bird-85056.jpg",
+   "cropCSSpx": [
+    633,
+    62,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [
+    {
+     "kind": "bird",
+     "box": [
+      797.7138481140137,
+      149.37220764160156,
+      22.06682586669922,
+      15.554130554199219
+     ],
+     "display": "inline"
+    }
+   ],
+   "blink": false,
+   "phase": "Idle \u00b7 Waking",
+   "character": "atlas",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 6,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 1
+  },
+  {
+   "case": "atlas-bird",
+   "ms": 85568,
+   "full": "atlas-bird-85568.jpg",
+   "cropCSSpx": [
+    606,
+    46,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [
+    {
+     "kind": "bird",
+     "box": [
+      769.9769706726074,
+      134.03138732910156,
+      22.066755294799805,
+      15.362200736999512
+     ],
+     "display": "inline"
+    }
+   ],
+   "blink": false,
+   "phase": "Idle \u00b7 Waking",
+   "character": "atlas",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 6,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 1
+  },
+  {
+   "case": "atlas-bird",
+   "ms": 87232,
+   "full": "atlas-bird-87232.jpg",
+   "cropCSSpx": [
+    401,
+    108,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [],
+   "blink": false,
+   "phase": "Idle \u00b7 Waking",
+   "character": "atlas",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 6,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 1
+  },
+  {
+   "case": "nexus-alarm",
+   "ms": 97920,
+   "full": "nexus-alarm-97920.jpg",
+   "cropCSSpx": [
+    401,
+    108,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [],
+   "blink": true,
+   "phase": "Idle \u00b7 Dozing",
+   "character": "nexus",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 8,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 1
+  },
+  {
+   "case": "nexus-alarm",
+   "ms": 98912,
+   "full": "nexus-alarm-98912.jpg",
+   "cropCSSpx": [
+    231,
+    342,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [
+    {
+     "kind": "alarm",
+     "box": [
+      396.2837028503418,
+      430.30235290527344,
+      19.492328643798828,
+      13.975586891174316
+     ],
+     "display": "inline"
+    }
+   ],
+   "blink": true,
+   "phase": "Idle \u00b7 Dozing",
+   "character": "nexus",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 8,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 1
+  },
+  {
+   "case": "nexus-alarm",
+   "ms": 99520,
+   "full": "nexus-alarm-99520.jpg",
+   "cropCSSpx": [
+    231,
+    342,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [
+    {
+     "kind": "alarm",
+     "box": [
+      396.2837028503418,
+      430.30235290527344,
+      19.492328643798828,
+      13.975586891174316
+     ],
+     "display": "inline"
+    }
+   ],
+   "blink": true,
+   "phase": "Idle \u00b7 Dozing",
+   "character": "nexus",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 8,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 1
+  },
+  {
+   "case": "nexus-alarm",
+   "ms": 100160,
+   "full": "nexus-alarm-100160.jpg",
+   "cropCSSpx": [
+    231,
+    342,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [
+    {
+     "kind": "alarm",
+     "box": [
+      396.2837028503418,
+      430.30235290527344,
+      19.492328643798828,
+      13.975586891174316
+     ],
+     "display": "inline"
+    }
+   ],
+   "blink": false,
+   "phase": "Idle \u00b7 Waking",
+   "character": "nexus",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 8,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 1
+  },
+  {
+   "case": "nexus-alarm",
+   "ms": 100672,
+   "full": "nexus-alarm-100672.jpg",
+   "cropCSSpx": [
+    231,
+    342,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [
+    {
+     "kind": "alarm",
+     "box": [
+      396.2837028503418,
+      430.30235290527344,
+      19.492328643798828,
+      13.975586891174316
+     ],
+     "display": "inline"
+    }
+   ],
+   "blink": false,
+   "phase": "Idle \u00b7 Waking",
+   "character": "nexus",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 8,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 1
+  },
+  {
+   "case": "nexus-alarm",
+   "ms": 102240,
+   "full": "nexus-alarm-102240.jpg",
+   "cropCSSpx": [
+    401,
+    108,
+    350,
+    190
+   ],
+   "stage": [
+    1129.821533203125,
+    636.2589721679688
+   ],
+   "art": [],
+   "blink": false,
+   "phase": "Idle \u00b7 Waking",
+   "character": "nexus",
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": true,
+    "seen": 8,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "counter": 1
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+# C20 consolidated checkpoint — qualification in progress
+
+This document is a working consolidation. The final readiness decision will be recorded after the frozen browser matrix, sustained-operation runs, evidence audit and branch publication. Pending rows are not successful tests.
+
+## Codex recovery checkpoint
+
+- Read back C20 at a61fc64 with only qualification documents, scripts and evidence pending in Git. All three original jobs matched their recorded command lines. No replacement of those original live jobs was launched.
+- Three additional native Codex agents independently inspect the visual, runtime and audio lanes. The visual reviewer uses Terra xhigh. Runtime and audio use Sol high. The lead retains shared files and Git.
+- Built the evidence README, HTML index and four robot pages. The index carries the actual ten previous-source and six final-source video receipts. Selected sheets stay linked with the complete frame metadata.
+- Recovered all 64 original final-source receipts and independently checked their hashes. The legacy assertion reported thirteen thought misses. Each had an actual coalesced request with a preceding played same-family witness from the same epoch within 6,000 ms. Four negative controls restore failure when the request or witness is invalid. The first final-source extended run stopped during startup and provides no case credit.
+- The original final audio analysis still has measurable painted-state timing gaps. Recovery preserves the failed native autoplay attempts and the full capture timing trail.
+
+## Candidate and preserved boundaries
+
+- Frozen runtime candidate: `a61fc64e13aa12c3a1a85e660ff3d617aae1cc92`.
+- Dedicated branch: `work/agent-visualizer-c20-20261128`.
+- Published-main base: `bdc87a2440fb0f05f5d13a0d3911d62a938601dd`; historical C19 tested runtime: `553296fb34b8d8a57b7b8bff8295b37a9b578755`.
+- [Recursive candidate manifest](../evidence/c20/integration/candidate-3/source-manifest.json):150 inputs, SHA-256 `2c6f518d98b692778a749d152b1b6b9666cab775b91064873df66d1328ef180a`.
+- Full package suite:131 passed, zero failed/cancelled/skipped/todo;421.5885ms on Node26.13.0.
+- Runtime source remains standalone, with observation reader disabled and no shipped owner music. Live ETHOS was not connected.
+- Root is sole Git owner. Three native GPT-6.2 Astra Ultra agents qualified visual/runtime/audio domains and rotated into nonauthor verification. A service-tier selector was unavailable; no tier is claimed.
+- The differing local main/ETHOS history, concurrent Builder and C19 worktrees remain outside this branch. Main integration and consolidated EUTONOS lifecycle filing are reserved for C21.
+
+## Evidence navigation
+
+[Visual evidence index](../evidence/c20/index.html) · [Evidence README](../evidence/c20/README.md) · [Owner request reconciliation](c20-owner-reconciliation.md) · [Defect register](c20-defect-register.md).
+
+| Robot | All outcomes, phase navigation and native recordings |
+| --- | --- |
+| C-3PO | [Sequential sheets](../evidence/c20/robots/aureus.md) · [Local viewer](../evidence/c20/robots/aureus.html) |
+| Sonny | [Sequential sheets](../evidence/c20/robots/nexus.md) · [Local viewer](../evidence/c20/robots/nexus.html) |
+| Atlas | [Sequential sheets](../evidence/c20/robots/atlas.md) · [Local viewer](../evidence/c20/robots/atlas.html) |
+| Pixel | [Sequential sheets](../evidence/c20/robots/pixel.md) · [Local viewer](../evidence/c20/robots/pixel.html) |
+
+Every recording identifies its actual runtime, Chrome version, room/material settings, motion preference, frame timestamps and state/held-object identities. Native-time videos are distinct from controlled presentation-clock tests. Ten unchanged native paths remain labeled34af3b3; six affected/missing paths were captured on a61fc64. They are not sixteen fresh recordings on one revision. The final128-case numerical matrix will be entirely on a61fc64.
+
+## Bounded repairs and commits
+
+| Commit | Confirmed findings | Scope |
+| --- | --- | --- |
+| `772670d8aa54e840163539c33cb600433c85f8c7` | C20-01/02, P2 | Asset/material error recovery and actionable current-cast retry; facts and selection preference preserved. |
+| `34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc` | C20-03, P2 | C-3PO sheet-only finger closure through contact and release. |
+| `a61fc64e13aa12c3a1a85e660ff3d617aae1cc92` | C20-04/05, P2 | Separate staged split stationery and clearer Sonny crown wrist path. |
+
+The [register](c20-defect-register.md) preserves original defects, rejected calibrations and independent verification. No renderer replacement or asset redesign was performed. Only app.js, cinematic-rig.js and living-workshop.mjs change production behavior; cinematic.test.mjs changes the focused articulated-finger assertions.
+
+## Qualification inventory
+
+| Scope | Current result | Source and evidence |
+| --- | --- | --- |
+| Full package suite |131/131 passed | a61fc64; candidate3 manifest/raw TAP |
+| Original and extended browser matrix | Pending final128 | a61fc64; two64-case groups |
+| Native work/outcome recordings | 16 source-attributed recordings and full 1× playback receipts. Sequential review covers the visible work phases | Ten at 34af3b3 and six at a61fc64. [Independent review](c20-independent-review.md) |
+| Rooms/materials and additional acts | 36/36 combinations, 60/60 gestures and 150/150 idle/gaze assertions recovered | [Surfaces](../evidence/c20/visual/supplemental-a61/surfaces/receipt.json) · [Gestures](../evidence/c20/visual/supplemental-a61/gestures/receipt.json) · [Idle](../evidence/c20/visual/supplemental-a61/idle/receipt.json) |
+| State/reducer scope |3 final groups passed; unchanged reducer receipts corroborate | [Runtime impact](../evidence/c20/runtime/final-a61fc64/impact.json) |
+| UI/assets/visibility/backlog/rotation | 6/6 final control checks and native visibility passed. Final ledger/import scoped retry remains pending | [Controls](../evidence/c20/runtime/final-a61fc64/controls/receipt.json) · [Visibility](../evidence/c20/runtime/final-a61fc64/external-visibility/receipt.json) |
+| Runtime sustained operation | 720-second target passed, 752.53 seconds wall and 41 complete cycles | [Runtime soak](../evidence/c20/runtime/final-a61fc64/native-soak-r3/receipt.json) |
+| Synthesized cue catalog |100/100 finite cue/variant trials on final source | Audio final-signal-a61fc64 |
+| Focused audio/rig/workshop units |37/37 on final source, subset of package scope | Do not add to131 as unique tests |
+| Actual stereo A/V and DJ lifecycle | Configured autoplay, real Web Lock, mute and disposal passed. Hidden successor resumed when visible. Encoded picture timing remains open | [Native DJ](../evidence/c20/audio/final-raw-dj-r6/receipt.json) · [Audio results](c20-audio-qualification.md) |
+| Music sustained operation | 600.124 seconds wall with 2,400 visible playing samples and zero silent or missing post-master quanta | [Audio soak](../evidence/c20/audio/final-soak/receipt.json) |
+| Evidence/links/source and publication | Pending final audit | Root-owned integration records |
+
+## Preliminary realism findings
+
+The C-3PO repair changes a visibly open/dangling paper hold into an opposing articulated pinch. Dense contact and release sheets show progressive closure/opening, and the final split sequence keeps the separate note visible on the desk through writing and pickup. The dark pen shaft remains partly hidden by the fingers, with nib/marks visible.
+
+Sonny's separate review note now moves continuously from exposed desk to the holder while the inked result remains on the mat. His hat hand holds the same brim location while the revised forearm route exposes the center of the face. A brief far-eye overlap remains. The uncapping reach uses up to1.131 projected limb scale: side-by-side frames reveal modest stretch, while elbow bearings and wrist rings remain connected and neighboring frames move continuously. This is a fixed-camera artwork limitation, not volumetric anatomy validation.
+
+Atlas's optic remains clear in the recorded reading pose; the arched mechanical arms stay attached and meet paper/carrier contacts. Pixel's smaller arms meet the visible nib and sheet edge, and direct-review/outbound paths retain separate counts and object ownership. Pixel's worn-hat request remains partial because the existing reachable gesture holds the hat in hand.
+
+Final per-robot and supplemental verdicts will be updated from the independent reports after all reviewed images and native playback are indexed.
+
+## Audiovisual boundary
+
+The original numeric matrix uses an80ms scheduler/frame tolerance with a documented quiet-budget witness rule. It must not be conflated with first visible pixel timing in recorded video. Source34af3b3 all-frame analysis found retained compositor states and37 first-painted-state cue distances above80ms. A separate quiet unrecorded Pixel probe found a visible-sized paper DOM update+0.20ms and the next real RAF39.5–39.6ms. The actual final recording still shows a later first visible sheet, with coarse variable video cadence and intake masking under investigation. Universal optical80ms or physical speaker latency is not established.
+
+Owner visual acceptance, choice of music, physical headphone/speaker listening and fatigue are separate gates. No C-3PO/Sonny artwork or name permission, organizer approval, live ETHOS integration or unattended contest completion is claimed.
+
+## C21 readiness and delivery
+
+Pending completion of the frozen scopes and final audit. C20 publication is limited to the dedicated branch. C21 will own final main integration and comprehensive native administration.

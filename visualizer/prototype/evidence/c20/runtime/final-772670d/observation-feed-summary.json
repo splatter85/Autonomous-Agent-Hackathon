@@ -1,0 +1,26 @@
+{
+  "commit": "772670d8aa54e840163539c33cb600433c85f8c7",
+  "appSha256": "b8b764181cd6ebd8b7ab022b33cf55dae56aa780e183b58ecd29b53fad054870",
+  "node": "v26.13.0",
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "observation-feed.test.mjs"
+  ],
+  "exitCode": 0,
+  "counts": [
+    "# tests 7",
+    "# pass 7",
+    "# fail 0"
+  ],
+  "tests": [
+    "ok 1 - disabled setup stays inert on a remote origin and endpoint is a fixed loopback GET",
+    "ok 2 - retained contradictions reject an entire polled batch and a covering snapshot quietly recovers",
+    "ok 3 - heartbeat repeats cannot extend original expiry and mismatched provenance can never attach",
+    "ok 4 - timeout, stop and restart never overlap a request or accept its late response",
+    "ok 5 - oversize streamed bodies, HTTP failure and invalid UTF-8 cannot replace accepted facts",
+    "ok 6 - streamed valid JSON at the byte limit is accepted and one byte over is rejected atomically",
+    "ok 7 - newer response times cannot refresh a rollback or replace the initial snapshot"
+  ]
+}

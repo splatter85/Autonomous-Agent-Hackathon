@@ -1,0 +1,47 @@
+{
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "vp8",
+        "width": 1600,
+        "height": 1000,
+        "r_frame_rate": "25/1"
+      }
+    ],
+    "format": {
+      "duration": "13.560000"
+    }
+  },
+  "decodedFrames": 339,
+  "decodedEvenFrames": 170,
+  "stampedEvenFrames": 159,
+  "repeatedStampCount": 14,
+  "invalidOrReversedAfterFirst": [],
+  "cadenceMs": {
+    "160": 27,
+    "80": 98
+  },
+  "chronologicalShots": 126,
+  "phases": {
+    "work / At rest": 4,
+    "work / Assignment capsule travelling into INTAKE": 11,
+    "work / The intake prints a new assignment": 4,
+    "work / Reaching for the edge of the sheet": 20,
+    "work / Passing the flagged sheet directly to the other hand": 32,
+    "work / Carrying the sheet to review": 47,
+    "settled / At rest": 8
+  },
+  "source": "nexus-conservatory-review-normal",
+  "sourceSHA256": "33e18184ceadf53342ff5ef4a7ee6fd483de0c7a06719b89b44d6a954b761d19",
+  "stageNativePixels": [
+    1129,
+    636
+  ],
+  "nativeCropPixels": [
+    300,
+    151
+  ],
+  "transport": "Actual WebM playback timestamps and visual 16-bit frame ID painted outside the stage."
+}

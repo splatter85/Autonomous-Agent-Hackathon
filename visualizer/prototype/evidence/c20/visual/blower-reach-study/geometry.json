@@ -1,0 +1,133 @@
+{
+ "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+ "servedHashes": {
+  "app.js": "e34a4bd5168a9f7cfbda183f56310d3e4bd91de54899e0ae918a320c69c38b97",
+  "cast-rig.js": "7771339f653c4152f25ef3b5cb422e99c5ede48c73266c79e8a36719b38f535e",
+  "cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+  "grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+  "scene.js": "d192195a267369464793fe8b179c18ceccbf8b10dc769e936d06bce69f0eede3",
+  "living-workshop.mjs": "4b17bd773fcb4974a739fa43fd57ddb1e4ebcc966534571c19a697b1e943578e",
+  "c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+  "observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+  "qa/av15-probe.js": "ed99b10120abaf10d95861ec69a2978cea3c6575d16b6156761e49f1a228fafa"
+ },
+ "videoSHA256": "869a53e7b476b6af36cd9b88a39b2bfcfa90be3e00354c13352264fdc401dfd9",
+ "mouthRegistration": [
+  504,
+  192
+ ],
+ "sourceScale": 0.54,
+ "mouthAtNeutral": [
+  769.6200022697449,
+  221.27998206615447
+ ],
+ "gripTargetForToyMouthpiece": [
+  793.6200022697449,
+  221.27998206615447
+ ],
+ "existingToyMouthpieceOffset": [
+  -24,
+  0
+ ],
+ "tolerance": 2,
+ "nativeFrames": [
+  {
+   "videoFrame": 1764,
+   "videoSeconds": 70.56,
+   "stateID": 1672,
+   "phase": "At rest",
+   "act": "blower",
+   "sheet": "sequence-068.jpg",
+   "tile": 1,
+   "approximateGapCSSpx": 209.19575774946836
+  },
+  {
+   "videoFrame": 1780,
+   "videoSeconds": 71.2,
+   "stateID": 1687,
+   "phase": "At rest",
+   "act": "blower",
+   "sheet": "sequence-068.jpg",
+   "tile": 5,
+   "approximateGapCSSpx": 151.38980457372736
+  },
+  {
+   "videoFrame": 1792,
+   "videoSeconds": 71.68,
+   "stateID": 1699,
+   "phase": "At rest",
+   "act": "blower",
+   "sheet": "sequence-068.jpg",
+   "tile": 8,
+   "approximateGapCSSpx": 151.38980457372736
+  },
+  {
+   "videoFrame": 1804,
+   "videoSeconds": 72.16,
+   "stateID": 1710,
+   "phase": "At rest",
+   "act": "blower",
+   "sheet": "sequence-069.jpg",
+   "tile": 1,
+   "approximateGapCSSpx": 151.38980457372736
+  },
+  {
+   "videoFrame": 1816,
+   "videoSeconds": 72.64,
+   "stateID": 1722,
+   "phase": "At rest",
+   "act": "blower",
+   "sheet": "sequence-069.jpg",
+   "tile": 4,
+   "approximateGapCSSpx": 151.38980457372736
+  },
+  {
+   "videoFrame": 1832,
+   "videoSeconds": 73.28,
+   "stateID": 1737,
+   "phase": "At rest",
+   "act": "blower",
+   "sheet": "sequence-069.jpg",
+   "tile": 8,
+   "approximateGapCSSpx": 160.69273113391282
+  }
+ ],
+ "reachTests": [
+  {
+   "endpointAngle": 40,
+   "peakMiss": 11.12014586823463,
+   "endpointMiss": 0
+  },
+  {
+   "endpointAngle": 60,
+   "peakMiss": 8.502864354558824,
+   "endpointMiss": 0
+  },
+  {
+   "endpointAngle": 80,
+   "peakMiss": 4.495511243525229,
+   "endpointMiss": 0
+  },
+  {
+   "endpointAngle": 100,
+   "peakMiss": 0.3202009816838256,
+   "endpointMiss": 0
+  },
+  {
+   "endpointAngle": 120,
+   "peakMiss": 0.3202009816838256,
+   "endpointMiss": 0
+  },
+  {
+   "endpointAngle": 145,
+   "peakMiss": 0.3202009816838256,
+   "endpointMiss": 0
+  },
+  {
+   "endpointAngle": 160,
+   "peakMiss": 0.3202009816838256,
+   "endpointMiss": 0
+  }
+ ],
+ "scope": "Neutral front-face registration projected at captured scene neck. Mathematical endpoint/path reach does not test clearance or silhouette of an alternative."
+}

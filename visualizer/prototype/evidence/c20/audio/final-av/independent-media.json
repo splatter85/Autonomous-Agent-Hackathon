@@ -1,0 +1,42 @@
+{
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "originalRecorderSha256": "a50943bee89ff769b750bb970c20ffe6d93ce8b44169fdcfbe37c088f9b33f43",
+  "adaptedRecorderSha256": "932f898f7423a557de1deedcdfc16c474338972ef970e61a9165f1b2cd529f7a",
+  "wrapperSha256": "a3f2855a81c91913878b9bd7190ab9e37165d85428ecae4c9e6891c22d9d353c",
+  "coverageGitSha256": "31a8c98e0723d894f61996f23106aebc547a87c9530c1db978d4301444a445b1",
+  "coverageWorkingSha256": "31a8c98e0723d894f61996f23106aebc547a87c9530c1db978d4301444a445b1",
+  "excludedWorkingChanges": [
+    "visualizer/prototype/work-notes/c20-defect-register.md"
+  ],
+  "exitCode": 0,
+  "verifiedServedFiles": 51,
+  "videoSha256": "5d94e15f8c27385f8f01ec68fb807a71c733356fd6ebc81dfe4a3fdd102441e9",
+  "ffprobe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "vp8",
+        "codec_type": "video",
+        "width": 864,
+        "height": 640,
+        "start_time": "0.000000",
+        "nb_read_frames": "417"
+      },
+      {
+        "codec_name": "opus",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "start_time": "0.033000",
+        "nb_read_frames": "596"
+      }
+    ],
+    "format": {
+      "size": "3145386"
+    }
+  },
+  "integratedLufs": -22.8,
+  "truePeakDbfs": -6.3,
+  "decodedStereoRms": 0.03608396449413474
+}

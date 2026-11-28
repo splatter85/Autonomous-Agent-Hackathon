@@ -1,0 +1,243 @@
+{
+  "robot": "pixel",
+  "room": "bright",
+  "outcome": "review",
+  "reduced": true,
+  "timingVersion": 2,
+  "sync": [],
+  "startMs": 25646.09999999404,
+  "durationMs": 4225,
+  "frames": 102,
+  "counts": [
+    1,
+    0,
+    0,
+    0,
+    1
+  ],
+  "maxGripErrorPx": 0,
+  "maxRenderedGripErrorPx": 0.00004154130512842638,
+  "inkChanges": 0,
+  "heldProps": [
+    "paper"
+  ],
+  "closedAfterLoad": false,
+  "phases": [
+    {
+      "text": "At rest",
+      "ms": 18
+    },
+    {
+      "text": "Assignment capsule travelling into INTAKE",
+      "ms": 267
+    },
+    {
+      "text": "The intake prints a new assignment",
+      "ms": 517
+    },
+    {
+      "text": "Reaching for the edge of the sheet",
+      "ms": 767
+    },
+    {
+      "text": "Passing the flagged sheet directly to the other hand",
+      "ms": 1268
+    },
+    {
+      "text": "Carrying the sheet to review",
+      "ms": 2267
+    },
+    {
+      "text": "At rest",
+      "ms": 4224
+    }
+  ],
+  "distinctAtlasLensPositions": {
+    "writing": 0,
+    "inbound": 0,
+    "outbound": 0
+  },
+  "cues": [
+    {
+      "epoch": 6,
+      "id": "intake-sample-3",
+      "name": "intake",
+      "category": "machinery",
+      "visualMs": 25913.30000001192,
+      "variant": 0,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.8697916666666666,
+      "endPan": -0.640625,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 6,
+      "id": "run-3-event-11",
+      "name": "impact",
+      "category": "machinery",
+      "visualMs": 26122,
+      "variant": 2,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.5260416666666666,
+      "endPan": -0.5260416666666666,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 6,
+      "id": "run-3-event-11",
+      "name": "scanner",
+      "category": "machinery",
+      "visualMs": 26122,
+      "variant": 2,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.5260416666666666,
+      "endPan": -0.5260416666666666,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 6,
+      "id": "printer-sample-3",
+      "name": "printer",
+      "category": "machinery",
+      "visualMs": 26163.59999999404,
+      "variant": 0,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.5260416666666666,
+      "endPan": -0.5260416666666666,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 6,
+      "id": "cue-45",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 26371.30000001192,
+      "variant": 1,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.6047851188506256,
+      "endPan": -0.6047851188506256,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 6,
+      "id": "cue-46",
+      "name": "paper",
+      "category": "foley",
+      "visualMs": 26872.30000001192,
+      "variant": 3,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.5261646532433056,
+      "endPan": -0.5261646532433056,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 6,
+      "id": "cue-47",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 26872.40000000596,
+      "variant": 3,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.125,
+      "endPan": -0.125,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 6,
+      "id": "cue-48",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 27121.69999998808,
+      "variant": 2,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.010405310260082956,
+      "endPan": -0.010405310260082956,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 6,
+      "id": "cue-49",
+      "name": "paper",
+      "category": "foley",
+      "visualMs": 27621.59999999404,
+      "variant": 2,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.049263616679623055,
+      "endPan": -0.049263616679623055,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 6,
+      "id": "cue-50",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 27871.80000001192,
+      "variant": 3,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": 0.3841145833333333,
+      "endPan": 0.3841145833333333,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 6,
+      "id": "cue-51",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 28122,
+      "variant": 0,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": 0.3841145833333333,
+      "endPan": 0.3841145833333333,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 6,
+      "id": "run-3-event-13",
+      "name": "director",
+      "category": "roles",
+      "visualMs": 28622.40000000596,
+      "variant": 2,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.4049479166666667,
+      "endPan": -0.4049479166666667,
+      "scheduledMs": 28624.5,
+      "audioTime": 25.952,
+      "disposition": "played"
+    }
+  ],
+  "failures": [],
+  "run": {
+    "schemaVersion": 1,
+    "timingVersion": 2,
+    "id": "0fea85e0-3838-4c8b-9ef6-a8ca21698b65",
+    "sourceCommit": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+    "sourceTree": "aeb959f338e9e2bdf80368be42a4d5e9604cf010",
+    "browser": "Chrome/158.0.8127.37",
+    "headed": true,
+    "muted": true
+  }
+}

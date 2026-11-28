@@ -1,0 +1,539 @@
+{
+ "case": "nexus-observatory-split-normal",
+ "before": {
+  "head": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "files": {
+   "app.js": "b8b764181cd6ebd8b7ab022b33cf55dae56aa780e183b58ecd29b53fad054870",
+   "cast-rig.js": "7771339f653c4152f25ef3b5cb422e99c5ede48c73266c79e8a36719b38f535e",
+   "cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+   "grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+   "scene.js": "d192195a267369464793fe8b179c18ceccbf8b10dc769e936d06bce69f0eede3",
+   "living-workshop.mjs": "5cfd2824c52ec088a8d72d68ce5020170ce5bbad8474f89661ea121068508a91",
+   "c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+   "observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+   "qa/av15-probe.js": "ed99b10120abaf10d95861ec69a2978cea3c6575d16b6156761e49f1a228fafa"
+  },
+  "videoSHA256": "acbedf07d6c799ae5ba86d2130f888670dc04998189644a35b243348ae75fafe"
+ },
+ "after": {
+  "head": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "files": {
+   "app.js": "e34a4bd5168a9f7cfbda183f56310d3e4bd91de54899e0ae918a320c69c38b97",
+   "cast-rig.js": "7771339f653c4152f25ef3b5cb422e99c5ede48c73266c79e8a36719b38f535e",
+   "cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+   "grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+   "scene.js": "d192195a267369464793fe8b179c18ceccbf8b10dc769e936d06bce69f0eede3",
+   "living-workshop.mjs": "4b17bd773fcb4974a739fa43fd57ddb1e4ebcc966534571c19a697b1e943578e",
+   "c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+   "observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+   "qa/av15-probe.js": "ed99b10120abaf10d95861ec69a2978cea3c6575d16b6156761e49f1a228fafa"
+  },
+  "videoSHA256": "44d674e44a48cafa8000864354eaf1af6393b68021d2fcac0232b16fc464cae1"
+ },
+ "pairs": [
+  [
+   {
+    "label": "initial intake setup",
+    "pts": 2.08,
+    "id": 27,
+    "phase": "Assignment capsule travelling into INTAKE",
+    "held": {},
+    "hat": null,
+    "counts": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     442,
+     547,
+     864,
+     723
+    ]
+   },
+   {
+    "label": "initial intake setup",
+    "pts": 2.08,
+    "id": 27,
+    "phase": "Assignment capsule travelling into INTAKE",
+    "held": {},
+    "hat": null,
+    "counts": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     442,
+     547,
+     864,
+     723
+    ]
+   }
+  ],
+  [
+   {
+    "label": "edge secured",
+    "pts": 6.8,
+    "id": 141,
+    "phase": "Lifting and reading the assignment",
+    "held": {
+     "paper": "left"
+    },
+    "hat": null,
+    "counts": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     442,
+     547,
+     864,
+     723
+    ]
+   },
+   {
+    "label": "edge secured",
+    "pts": 6.88,
+    "id": 142,
+    "phase": "Lifting and reading the assignment",
+    "held": {
+     "paper": "left"
+    },
+    "hat": null,
+    "counts": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     442,
+     547,
+     864,
+     723
+    ]
+   }
+  ],
+  [
+   {
+    "label": "paper set down",
+    "pts": 9.6,
+    "id": 208,
+    "phase": "Lowering the sheet onto the work mat",
+    "held": {
+     "paper": "left"
+    },
+    "hat": null,
+    "counts": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     442,
+     547,
+     864,
+     723
+    ]
+   },
+   {
+    "label": "paper set down",
+    "pts": 9.68,
+    "id": 209,
+    "phase": "Lowering the sheet onto the work mat",
+    "held": {
+     "paper": "left"
+    },
+    "hat": null,
+    "counts": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     442,
+     547,
+     864,
+     723
+    ]
+   }
+  ],
+  [
+   {
+    "label": "writing",
+    "pts": 14.72,
+    "id": 331,
+    "phase": "Writing with the nib on the paper",
+    "held": {
+     "pen": "right"
+    },
+    "hat": null,
+    "counts": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     442,
+     547,
+     864,
+     723
+    ]
+   },
+   {
+    "label": "writing",
+    "pts": 14.88,
+    "id": 334,
+    "phase": "Writing with the nib on the paper",
+    "held": {
+     "pen": "right"
+    },
+    "hat": null,
+    "counts": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     442,
+     547,
+     864,
+     723
+    ]
+   }
+  ],
+  [
+   {
+    "label": "pen returned",
+    "pts": 17.28,
+    "id": 392,
+    "phase": "Returning the pen to its resting place",
+    "held": {},
+    "hat": null,
+    "counts": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     442,
+     547,
+     864,
+     723
+    ]
+   },
+   {
+    "label": "pen returned",
+    "pts": 17.44,
+    "id": 395,
+    "phase": "Returning the pen to its resting place",
+    "held": {},
+    "hat": null,
+    "counts": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     442,
+     547,
+     864,
+     723
+    ]
+   }
+  ],
+  [
+   {
+    "label": "rear edge approach",
+    "pts": 17.6,
+    "id": 400,
+    "phase": "Taking the sheet by its rear edge",
+    "held": {},
+    "hat": null,
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     442,
+     547,
+     864,
+     723
+    ]
+   },
+   {
+    "label": "rear edge approach",
+    "pts": 17.76,
+    "id": 403,
+    "phase": "Taking the sheet by its rear edge",
+    "held": {},
+    "hat": null,
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     442,
+     547,
+     864,
+     723
+    ]
+   }
+  ],
+  [
+   {
+    "label": "grip closing",
+    "pts": 18.4,
+    "id": 419,
+    "phase": "Taking the sheet by its rear edge",
+    "held": {},
+    "hat": null,
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     442,
+     547,
+     864,
+     723
+    ]
+   },
+   {
+    "label": "grip closing",
+    "pts": 18.56,
+    "id": 422,
+    "phase": "Taking the sheet by its rear edge",
+    "held": {},
+    "hat": null,
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     442,
+     547,
+     864,
+     723
+    ]
+   }
+  ],
+  [
+   {
+    "label": "note now hand-held",
+    "pts": 18.8,
+    "id": 429,
+    "phase": "Carrying the sheet to review",
+    "held": {
+     "note": "right"
+    },
+    "hat": null,
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     442,
+     547,
+     864,
+     723
+    ]
+   },
+   {
+    "label": "note now hand-held",
+    "pts": 18.96,
+    "id": 431,
+    "phase": "Carrying the sheet to review",
+    "held": {
+     "note": "right"
+    },
+    "hat": null,
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     442,
+     547,
+     864,
+     723
+    ]
+   }
+  ],
+  [
+   {
+    "label": "visible separation",
+    "pts": 19.2,
+    "id": 438,
+    "phase": "Carrying the sheet to review",
+    "held": {
+     "note": "right"
+    },
+    "hat": null,
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     442,
+     547,
+     864,
+     723
+    ]
+   },
+   {
+    "label": "visible separation",
+    "pts": 19.36,
+    "id": 441,
+    "phase": "Carrying the sheet to review",
+    "held": {
+     "note": "right"
+    },
+    "hat": null,
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     442,
+     547,
+     864,
+     723
+    ]
+   }
+  ],
+  [
+   {
+    "label": "at review pile",
+    "pts": 20.32,
+    "id": 465,
+    "phase": "Carrying the sheet to review",
+    "held": {},
+    "hat": null,
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     442,
+     547,
+     864,
+     723
+    ]
+   },
+   {
+    "label": "at review pile",
+    "pts": 20.48,
+    "id": 468,
+    "phase": "Carrying the sheet to review",
+    "held": {},
+    "hat": null,
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     442,
+     547,
+     864,
+     723
+    ]
+   }
+  ],
+  [
+   {
+    "label": "result still on desk",
+    "pts": 21.44,
+    "id": 492,
+    "phase": "Retrieving the empty carrier from beneath the desk",
+    "held": {},
+    "hat": null,
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     1
+    ],
+    "crop": [
+     442,
+     547,
+     864,
+     723
+    ]
+   },
+   {
+    "label": "result still on desk",
+    "pts": 21.6,
+    "id": 495,
+    "phase": "Retrieving the empty carrier from beneath the desk",
+    "held": {},
+    "hat": null,
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     1
+    ],
+    "crop": [
+     442,
+     547,
+     864,
+     723
+    ]
+   }
+  ]
+ ]
+}

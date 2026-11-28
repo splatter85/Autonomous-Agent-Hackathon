@@ -1,0 +1,39 @@
+{
+  "schema": "c20-isolated-delivery-boundary.v1",
+  "recorded_utc": "2026-11-28T19:07:29Z",
+  "main_at_pickup": "bdc87a2440fb0f05f5d13a0d3911d62a938601dd",
+  "shared_worktree": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-c20-20261128",
+  "shared_branch": "work/agent-visualizer-c20-20261128",
+  "observation": "A separate Codex coordinator wrote recovery summaries and committed the accepted pump change in the shared C20 tree. Those writes were not made by this orchestrator or its three Astra Ultra reviewers.",
+  "observed_commit": "49c6163f31981b0e672c352dedc6237a2a72ec69",
+  "commit_title": "C20: show the hand operating the party blower pump",
+  "production_delta": {
+    "base": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+    "paths": [
+      "visualizer/prototype/living-workshop.mjs"
+    ],
+    "insertions": 14,
+    "deletions": 4,
+    "sha256": "0fe4c6a6f7c7af9c522f8ed42d7f94b492adaaa23ca267335880daf7e58c559c",
+    "assessment": "Exact bytes of the bounded visible bellows/grip candidate independently reviewed by the lead, visual, runtime and audio Astra team. Reviewed and adopted; this lead does not claim authorship of the external commit."
+  },
+  "new_worktree": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-c20-qualified-20261128",
+  "new_branch": "work/agent-visualizer-c20-qualified-20261128",
+  "frozen_runtime": "49c6163f31981b0e672c352dedc6237a2a72ec69",
+  "origin": "http://127.0.0.1:56024/prototype/",
+  "preservation": "Shared C20 checkout and external jobs left intact. No reset, force push, cleanup of external jobs, local-main modification, Builder edit, C19 edit or external message sent. Final publication is exclusively from the new qualified branch.",
+  "migration": "Existing C20 evidence, qa/c20-* scripts and c20-*.md reports copied without deletion. Final migration finished 19:01:27Z; subsequent lane work uses only new root. Selected missing helpers may be copied individually with review.",
+  "evidence_credit": "External *-codex receipts and recovery assertions remain ancillary and uncredited. The final closeout and qualification counts use the three requested Astra Ultra sessions and their independently checked actual receipts.",
+  "agent_configuration": {
+    "model": "gpt-6.2-astra",
+    "reasoning": "ultra",
+    "agents": [
+      "visual",
+      "runtime",
+      "audio"
+    ],
+    "service_tier": "No native selector exposed; no tier selected or asserted."
+  },
+  "fresh_validation": "candidate-4-qualified:131 passing tests;150 recursive input pins;110 served source/asset/config/fixture responses match;HEAD and disk stable.",
+  "delivery_boundary": "C21 owns main integration and comprehensive EUTONOS lifecycle filing."
+}

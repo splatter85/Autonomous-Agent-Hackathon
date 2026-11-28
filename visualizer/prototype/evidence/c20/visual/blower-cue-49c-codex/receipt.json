@@ -1,0 +1,15 @@
+{
+  "moduleSHA256": "0fe4c6a6f7c7af9c522f8ed42d7f94b492adaaa23ca267335880daf7e58c559c",
+  "harnessSHA256": "dde85104c3f5954f830bc0cd4bc25e9569ee54abdd33dc28ffe7826d7b13918c",
+  "headless": false,
+  "physicalAudioMuted": true,
+  "scope": "native normal-clock app timing and DOM changes",
+  "cases": [
+    {
+      "name": "normal",
+      "errors": [],
+      "httpErrors": []
+    }
+  ],
+  "chrome": "158.0.8127.37"
+}

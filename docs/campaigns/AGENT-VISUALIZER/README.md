@@ -2,6 +2,8 @@
 
 Document ID: `autonomous-agent-hackathon.doc.visualizer-campaign`. Native work ID: `agent-visualizer`.
 
+**Latest pickup:** [C20 qualified release candidate](../../../visualizer/prototype/work-notes/c20-closeout.md), runtime `49c6163f31981b0e672c352dedc6237a2a72ec69`, branch `work/agent-visualizer-c20-qualified-20261128`. C21 final integration and native administration are next. Earlier pickup and stage prose below is historical; the C20 entry at the end records current qualification and open owner gates.
+
 ## Outcome and pickup
 
 Continue the existing Operator's Workshop from the [C16 recovery checkpoint](../../../visualizer/prototype/work-notes/c16-recovery-closeout.md), using the C14 findings and preserving the published C12 baseline and recovered local C13 work. Deliver the clean, working visualizer here, with read-only actual ETHOS observation when the contest Builder supplies its authoritative source. Preserve the rig, artwork and original provenance. Read [AGENTS](../../../AGENTS.md), [README](../../../visualizer/README.md), [checkpoints](../../../visualizer/CHECKPOINTS.md), [runtime contract](../../../visualizer/prototype/RUNTIME_INTERFACE.md) and the latest linked review. [Work items](../../WORK_ITEMS.md) owns current status/order. This document owns scope and acceptance.
@@ -195,3 +197,21 @@ The functioning visible Splatter preview is http://127.0.0.1:55919/prototype/. T
 **Next stage: C20 frozen-source comprehensive qualification on the delivered candidate.** C19 stops here. No C20 matrix, C21 native filing, live ETHOS connection or unrelated development was started. Submission deadline: November 30, 2026, noon CST.
 
 C20 pickup must use the delivered GitHub C19 revision or the isolated C19 branch. The supplied local main checkout retains seven separate ETHOS Operator commits and is intentionally preserved unchanged; C19 is published directly from its verified branch. [Publication boundary](../../../visualizer/prototype/evidence/c19/integration/publication-boundary.json).
+
+## C20 delivered — comprehensive qualification and visual realism (2026-11-28)
+
+**Current pickup: C21 final integration and owner acceptance review, within the standalone fixture scope.** Qualified runtime: `49c6163f31981b0e672c352dedc6237a2a72ec69`. Dedicated delivery branch: `work/agent-visualizer-c20-qualified-20261128`. The [C20 consolidated checkpoint](../../../visualizer/prototype/work-notes/c20-closeout.md) is authoritative for exact source applicability, counts, repairs and limitations.
+
+Three native GPT-6.2 Astra Ultra agents qualified independent visual/runtime/audio lanes and rotated into nonauthor review. Service-tier selection was unavailable. C18/C19 were preserved; six new confirmed P2 findings were boundedly repaired, including actual paper-grip, split-stationery, Sonny crown and visible blower-actuation defects. No confirmed P0/P1 remains. [Defect register](../../../visualizer/prototype/work-notes/c20-defect-register.md) · [Independent review](../../../visualizer/prototype/work-notes/c20-independent-review.md).
+
+The final49c package suite passes131/131;150 recursive source inputs and110 served-byte checks agree. The matrix passes128/128 on a61fc64 (original64 plus64 C18-room cases), with816 scheduler/frame pairs. Sixteen normal-speed work movies total663.88s with6,558 timestamped samples and exact20-phase mapping. Ten movies retain34af3b3 and six a61fc64; the final blower delta has four matched native49c clips, independent image/motion review and actual graph/Stop checks. These scopes are not misrepresented as one all-new49c execution.
+
+[Owner visual index](../../../visualizer/prototype/evidence/c20/README.md) · [C-3PO](../../../visualizer/prototype/evidence/c20/robots/aureus.md) · [Sonny](../../../visualizer/prototype/evidence/c20/robots/nexus.md) · [Atlas](../../../visualizer/prototype/evidence/c20/robots/atlas.md) · [Pixel](../../../visualizer/prototype/evidence/c20/robots/pixel.md) · [Feature-by-feature original request reconciliation](../../../visualizer/prototype/work-notes/c20-owner-reconciliation.md).
+
+Runtime qualification includes41 full cycles over752.53s, actual failure/recovery, factual provenance/queues, responsive ledger/keyboard, native visibility and disposal. Music ran600.124s across75 natural fades without missing or silent post-master quanta.100 waveform trials, stereo/beat/lifecycle and fresh native autoplay/lock evidence are preserved. The decoded video audit retains39 first-painted-state distances above80ms; universal optical/physical latency is not asserted.
+
+The visible isolated preview is **http://127.0.0.1:56024/prototype/**; its [evidence viewer](http://127.0.0.1:56024/prototype/evidence/c20/index.html) provides direct robot/outcome/phase navigation. Source reader remains disabled, shipped music empty and initial audio off/zero.
+
+The original shared C20 checkout acquired concurrent Codex writes and an external commit of the exact reviewed pump candidate. Final verification/publication moved to a new isolated qualified worktree, preserving that checkout and all protected ETHOS/C19/Builder history. [Isolation and adoption receipt](../../../visualizer/prototype/evidence/c20/integration/isolated-delivery-boundary.json). This branch alone is the C20 delivery; main integration and comprehensive native lifecycle filing remain C21.
+
+Remaining limits include the fixed-camera rig, Pixel handheld hat, brief Sonny far-eye overlap, partly hidden C-3PO pen shaft, captured optical timing exceptions and unestablished background audible DJ takeover. Owner visual/music/physical listening/fatigue acceptance and C-3PO/Sonny artwork/name rights remain open. No organizer clearance, live ETHOS integration or unattended contest completion is claimed. C20 stops after branch delivery and preview; submission deadline is November30,2026,noon CST.

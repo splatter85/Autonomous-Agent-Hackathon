@@ -1,0 +1,218 @@
+{
+ "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+ "clock": "controlled presentation RAF, 32 ms steps",
+ "headed": true,
+ "mute": true,
+ "errors": [],
+ "samples": [],
+ "assertions": [],
+ "chrome": "158.0.8127.37",
+ "hatReachStudy": {
+  "pixel": {
+   "crown": {
+    "x": 768.0000100433826,
+    "y": 206.7999942600727
+   },
+   "target": {
+    "x": 802.0000100433826,
+    "y": 206.7999942600727
+   },
+   "endpointThreshold": 4,
+   "endpointAngle": 35,
+   "samples": [
+    {
+     "shiftX": 0,
+     "angle": -20,
+     "error": 93.59847214371347
+    },
+    {
+     "shiftX": 0,
+     "angle": 0,
+     "error": 93.59143136067902
+    },
+    {
+     "shiftX": 0,
+     "angle": 20,
+     "error": 93.58543665046662
+    },
+    {
+     "shiftX": 0,
+     "angle": 35,
+     "error": 93.58191068550367
+    },
+    {
+     "shiftX": 0,
+     "angle": 50,
+     "error": 93.57889165951795
+    },
+    {
+     "shiftX": 0,
+     "angle": 70,
+     "error": 93.57538497018977
+    },
+    {
+     "shiftX": 0,
+     "angle": 90,
+     "error": 93.57301548005788
+    },
+    {
+     "shiftX": 25,
+     "angle": -20,
+     "error": 101.97929415942514
+    },
+    {
+     "shiftX": 25,
+     "angle": 0,
+     "error": 101.97354051964639
+    },
+    {
+     "shiftX": 25,
+     "angle": 20,
+     "error": 101.9685173554569
+    },
+    {
+     "shiftX": 25,
+     "angle": 35,
+     "error": 101.96628522868109
+    },
+    {
+     "shiftX": 25,
+     "angle": 50,
+     "error": 101.96376191483782
+    },
+    {
+     "shiftX": 25,
+     "angle": 70,
+     "error": 101.9617637191174
+    },
+    {
+     "shiftX": 25,
+     "angle": 90,
+     "error": 101.95931448200945
+    },
+    {
+     "shiftX": 65,
+     "angle": -20,
+     "error": 121.34573843557476
+    },
+    {
+     "shiftX": 65,
+     "angle": 0,
+     "error": 121.34251254102074
+    },
+    {
+     "shiftX": 65,
+     "angle": 20,
+     "error": 121.33957159077316
+    },
+    {
+     "shiftX": 65,
+     "angle": 35,
+     "error": 121.33789819581584
+    },
+    {
+     "shiftX": 65,
+     "angle": 50,
+     "error": 121.33602803822181
+    },
+    {
+     "shiftX": 65,
+     "angle": 70,
+     "error": 121.33454202871333
+    },
+    {
+     "shiftX": 65,
+     "angle": 90,
+     "error": 121.3336883820668
+    }
+   ]
+  },
+  "nexus": {
+   "crown": {
+    "x": 769.6200022697449,
+    "y": 130.67998206615448
+   },
+   "target": {
+    "x": 803.6200022697449,
+    "y": 130.67998206615448
+   },
+   "threshold": 2,
+   "probesPerPath": 73,
+   "tests": [
+    {
+     "label": "shipped",
+     "dx": 0,
+     "dy": 0,
+     "peakMiss": 0.32017558867769935,
+     "registeredLandmarksBehindOpaqueForearm": {
+      "leftEye": 4,
+      "rightEye": 12,
+      "nose": 10,
+      "mouth": 9
+     }
+    },
+    {
+     "label": "outward20",
+     "dx": 20,
+     "dy": 0,
+     "peakMiss": 0.32017558867769935,
+     "registeredLandmarksBehindOpaqueForearm": {
+      "leftEye": 4,
+      "rightEye": 11,
+      "nose": 10,
+      "mouth": 9
+     }
+    },
+    {
+     "label": "outward40",
+     "dx": 40,
+     "dy": 0,
+     "peakMiss": 0.32017558867769935,
+     "registeredLandmarksBehindOpaqueForearm": {
+      "leftEye": 4,
+      "rightEye": 11,
+      "nose": 9,
+      "mouth": 8
+     }
+    },
+    {
+     "label": "up20",
+     "dx": 0,
+     "dy": -20,
+     "peakMiss": 0.32017558867769935,
+     "registeredLandmarksBehindOpaqueForearm": {
+      "leftEye": 4,
+      "rightEye": 12,
+      "nose": 11,
+      "mouth": 9
+     }
+    },
+    {
+     "label": "out20up20",
+     "dx": 20,
+     "dy": -20,
+     "peakMiss": 0.32017558867769935,
+     "registeredLandmarksBehindOpaqueForearm": {
+      "leftEye": 4,
+      "rightEye": 12,
+      "nose": 10,
+      "mouth": 9
+     }
+    },
+    {
+     "label": "out40up20",
+     "dx": 40,
+     "dy": -20,
+     "peakMiss": 0.32017558867769935,
+     "registeredLandmarksBehindOpaqueForearm": {
+      "leftEye": 4,
+      "rightEye": 11,
+      "nose": 9,
+      "mouth": 8
+     }
+    }
+   ],
+   "scope": "fixed neutral body, registered front-face landmark sample against original forearm alpha, not a full silhouette score"
+  }
+ }
+}

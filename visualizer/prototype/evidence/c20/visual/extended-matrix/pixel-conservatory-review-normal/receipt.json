@@ -1,0 +1,397 @@
+{
+  "config": {
+    "robot": "pixel",
+    "room": "conservatory",
+    "outcome": "review",
+    "reduced": false,
+    "desk": "slate",
+    "tube": "nickel",
+    "record": true
+  },
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "chrome": "158.0.8127.37",
+  "physicalAudioMuted": true,
+  "headed": true,
+  "viewport": {
+    "width": 1600,
+    "height": 1000
+  },
+  "deviceScaleFactor": 1,
+  "calibration": false,
+  "clock": "native",
+  "errors": [],
+  "sourceURL": "http://127.0.0.1:56020/prototype/",
+  "servedRuntimeSHA256": {
+    "app.js": "b8b764181cd6ebd8b7ab022b33cf55dae56aa780e183b58ecd29b53fad054870",
+    "cast-rig.js": "7771339f653c4152f25ef3b5cb422e99c5ede48c73266c79e8a36719b38f535e",
+    "cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+    "grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+    "scene.js": "d192195a267369464793fe8b179c18ceccbf8b10dc769e936d06bce69f0eede3",
+    "living-workshop.mjs": "5cfd2824c52ec088a8d72d68ce5020170ce5bbad8474f89661ea121068508a91",
+    "c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+    "observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+    "qa/av15-probe.js": "ed99b10120abaf10d95861ec69a2978cea3c6575d16b6156761e49f1a228fafa"
+  },
+  "workingDiff": [],
+  "appearance": {
+    "room": "conservatory",
+    "desk": "slate",
+    "tube": "nickel",
+    "viewBox": "0 0 1536 865",
+    "plates": [
+      {
+        "kind": "room",
+        "href": "http://127.0.0.1:56020/assets/c18-environments/conservatory.webp",
+        "display": null
+      },
+      {
+        "kind": "desk",
+        "href": "http://127.0.0.1:56020/assets/c18-environments/slate.webp",
+        "display": "inline"
+      },
+      {
+        "kind": "tube",
+        "href": "http://127.0.0.1:56020/assets/c18-environments/nickel.webp",
+        "display": "inline"
+      }
+    ],
+    "anchors": {
+      "neck": {
+        "x": 543,
+        "y": 535
+      },
+      "headWidth": 555,
+      "sceneNeck": {
+        "x": 768.0000100433826,
+        "y": 433.7999942600727
+      },
+      "seat": {
+        "x": 768.0000100433826,
+        "y": 608.9999903440475
+      },
+      "leftShoulder": {
+        "x": 696.9600116312504,
+        "y": 456.3599937558174
+      },
+      "leftElbow": {
+        "x": 642.2400128543377,
+        "y": 524.5199922323227
+      },
+      "leftWrist": {
+        "x": 663.3600123822689,
+        "y": 570.1199912130833
+      },
+      "leftGrip": {
+        "x": 678.240012049675,
+        "y": 593.1599906980991
+      },
+      "leftFingertip": {
+        "x": 683.0400119423866,
+        "y": 608.0399903655052
+      },
+      "rightShoulder": {
+        "x": 838.0800084769726,
+        "y": 456.3599937558174
+      },
+      "rightElbow": {
+        "x": 892.8000072538853,
+        "y": 524.5199922323227
+      },
+      "rightWrist": {
+        "x": 879.8400075435638,
+        "y": 570.1199912130833
+      },
+      "rightGrip": {
+        "x": 864.0000078976154,
+        "y": 593.1599906980991
+      },
+      "rightFingertip": {
+        "x": 858.7200080156326,
+        "y": 608.0399903655052
+      }
+    }
+  },
+  "result": {
+    "robot": "pixel",
+    "room": "conservatory",
+    "outcome": "review",
+    "reduced": false,
+    "desk": "slate",
+    "tube": "nickel",
+    "record": true,
+    "timingVersion": 2,
+    "sync": [
+      {
+        "name": "intake",
+        "id": "intake-sample-1",
+        "frameMs": 1962.5,
+        "scheduledMs": 1927.2000000178814,
+        "deltaMs": -35.3
+      },
+      {
+        "name": "printer",
+        "id": "printer-sample-1",
+        "frameMs": 3671.2000000178814,
+        "scheduledMs": 3632.4000000059605,
+        "deltaMs": -38.8
+      }
+    ],
+    "startMs": 1189.800000011921,
+    "durationMs": 11065,
+    "frames": 266,
+    "counts": [
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "maxGripErrorPx": 1.1368683772161603e-13,
+    "maxRenderedGripErrorPx": 8.247769124392785e-05,
+    "inkChanges": 0,
+    "heldProps": [
+      "paper"
+    ],
+    "closedAfterLoad": false,
+    "phases": [
+      {
+        "text": "At rest",
+        "ms": 23
+      },
+      {
+        "text": "Assignment capsule travelling into INTAKE",
+        "ms": 731
+      },
+      {
+        "text": "The intake prints a new assignment",
+        "ms": 2440
+      },
+      {
+        "text": "Reaching for the edge of the sheet",
+        "ms": 3148
+      },
+      {
+        "text": "Passing the flagged sheet directly to the other hand",
+        "ms": 4815
+      },
+      {
+        "text": "Carrying the sheet to review",
+        "ms": 7315
+      },
+      {
+        "text": "At rest",
+        "ms": 11065
+      }
+    ],
+    "distinctAtlasLensPositions": {
+      "writing": 0,
+      "inbound": 0,
+      "outbound": 0
+    },
+    "cues": [
+      {
+        "epoch": 3,
+        "id": "intake-sample-1",
+        "name": "intake",
+        "category": "machinery",
+        "visualMs": 1921.0999999940395,
+        "variant": 3,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.8697916666666666,
+        "endPan": -0.640625,
+        "scheduledMs": 1927.2000000178814,
+        "audioTime": 1.0906666666666667,
+        "disposition": "played"
+      },
+      {
+        "epoch": 3,
+        "id": "run-1-event-1",
+        "name": "impact",
+        "category": "machinery",
+        "visualMs": 3589.5999999940395,
+        "variant": 0,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.5260416666666666,
+        "endPan": -0.5260416666666666,
+        "scheduledMs": 3591.0999999940395,
+        "audioTime": 2.752,
+        "disposition": "played"
+      },
+      {
+        "epoch": 3,
+        "id": "run-1-event-1",
+        "name": "scanner",
+        "category": "machinery",
+        "visualMs": 3591.0999999940395,
+        "variant": 0,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.5260416666666666,
+        "endPan": -0.5260416666666666,
+        "scheduledMs": 3592.2000000178814,
+        "audioTime": 2.752,
+        "disposition": "played"
+      },
+      {
+        "epoch": 3,
+        "id": "printer-sample-1",
+        "name": "printer",
+        "category": "machinery",
+        "visualMs": 3629.9000000059605,
+        "variant": 3,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.5260416666666666,
+        "endPan": -0.5260416666666666,
+        "scheduledMs": 3632.4000000059605,
+        "audioTime": 2.792,
+        "disposition": "played"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-1",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 4296.300000011921,
+        "variant": 2,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.6047851188506256,
+        "endPan": -0.6047851188506256,
+        "scheduledMs": 4298.200000017881,
+        "audioTime": 3.461333333333333,
+        "disposition": "played"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-2",
+        "name": "paper",
+        "category": "foley",
+        "visualMs": 5963.300000011921,
+        "variant": 0,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.5261646532433056,
+        "endPan": -0.5261646532433056,
+        "scheduledMs": 5964.0999999940395,
+        "audioTime": 5.1306666666666665,
+        "disposition": "played"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-3",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 5964.200000017881,
+        "variant": 0,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.125,
+        "endPan": -0.125,
+        "scheduledMs": 5965.5999999940395,
+        "audioTime": 5.1306666666666665,
+        "disposition": "played"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-4",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 7254.5,
+        "variant": 1,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.010405310260082956,
+        "endPan": -0.010405310260082956,
+        "scheduledMs": 7255.300000011921,
+        "audioTime": 6.421333333333333,
+        "disposition": "played"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-5",
+        "name": "paper",
+        "category": "foley",
+        "visualMs": 8171.300000011921,
+        "variant": 1,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.049263616679623055,
+        "endPan": -0.049263616679623055,
+        "scheduledMs": 8171.700000017881,
+        "audioTime": 7.330666666666667,
+        "disposition": "played"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-6",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 8462.90000000596,
+        "variant": 3,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": 0.3841145833333333,
+        "endPan": 0.3841145833333333,
+        "scheduledMs": 8463.59999999404,
+        "audioTime": 7.621333333333333,
+        "disposition": "played"
+      },
+      {
+        "epoch": 3,
+        "id": "cue-7",
+        "name": "servo",
+        "category": "robot",
+        "visualMs": 9629.59999999404,
+        "variant": 0,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": 0.3841145833333333,
+        "endPan": 0.3841145833333333,
+        "scheduledMs": 9629.800000011921,
+        "audioTime": 8.792,
+        "disposition": "played"
+      },
+      {
+        "epoch": 3,
+        "id": "run-1-event-3",
+        "name": "director",
+        "category": "roles",
+        "visualMs": 10297.09999999404,
+        "variant": 0,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.4049479166666667,
+        "endPan": -0.4049479166666667,
+        "scheduledMs": 10299.300000011921,
+        "audioTime": 9.461333333333334,
+        "disposition": "played"
+      }
+    ],
+    "failures": []
+  },
+  "telemetryFrames": 280,
+  "stageAtWork": [
+    41,
+    190,
+    1129,
+    636
+  ],
+  "hiddenSamples": 0,
+  "telemetrySHA256": "d5886dc7e6f5f7f2e98fdf3c8399f90d8f438c5dbf5136c4f9215c2bfd2ff41a",
+  "recordingSHA256": "ec04e255fe95423c3721442c10f5ea3dc3a04eafee1f90c828ecf97c5227442c"
+}

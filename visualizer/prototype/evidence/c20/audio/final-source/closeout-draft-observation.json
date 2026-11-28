@@ -1,0 +1,12 @@
+{
+  "observedAtUtc": "2026-11-28T18:45:54.122590Z",
+  "path": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-c20-20261128\\visualizer\\prototype\\work-notes\\c20-closeout.md",
+  "sha256": "d1f7dd7eccdb2c00a1dc5567d27e7843ee1ff96e5de0785da083035fe4099edf",
+  "method": "Python Path.read_bytes with UTF-8 decoding inside the existing isolated C20 worktree; no writing to the observed file.",
+  "lines": {
+    "5": "## Codex recovery checkpoint",
+    "8": "- Three additional native Codex agents independently inspect the visual, runtime and audio lanes. The visual reviewer uses Terra xhigh. Runtime and audio use Sol high. The lead retains shared files and Git.",
+    "21": "- Root is sole Git owner. Three native GPT-6.2 Astra Ultra agents qualified visual/runtime/audio domains and rotated into nonauthor verification. A service-tier selector was unavailable; no tier is claimed."
+  },
+  "interpretation": "Conflicting draft statements identified and reported to the sole integration owner. The origin of the disputed paragraph was not identified by this read."
+}

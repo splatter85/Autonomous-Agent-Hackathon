@@ -1,0 +1,21 @@
+{
+  "passed": false,
+  "scope": "Window-placement preflight before playing any media",
+  "requestedOrigin": [
+    -1950,
+    20
+  ],
+  "measuredChromeBounds": [
+    -1950,
+    20,
+    1577,
+    1059
+  ],
+  "emulatedDisplayArea": [
+    0,
+    0,
+    1536,
+    1000
+  ],
+  "cause": "The fixed Playwright viewport supplies a synthetic display origin. The preflight stopped before loading the media. The corrected attempt uses Chrome's real viewport and screen area."
+}

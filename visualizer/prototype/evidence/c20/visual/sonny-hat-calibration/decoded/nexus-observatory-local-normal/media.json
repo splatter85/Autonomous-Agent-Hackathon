@@ -1,0 +1,66 @@
+{
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "vp8",
+        "width": 1600,
+        "height": 1000,
+        "r_frame_rate": "25/1"
+      }
+    ],
+    "format": {
+      "duration": "77.680000"
+    }
+  },
+  "decodedFrames": 1942,
+  "decodedEvenFrames": 971,
+  "stampedEvenFrames": 966,
+  "repeatedStampCount": 41,
+  "invalidOrReversedAfterFirst": [],
+  "cadenceMs": {
+    "160": 214,
+    "80": 534
+  },
+  "chronologicalShots": 749,
+  "phases": {
+    "work / At rest": 6,
+    "work / Assignment capsule travelling into INTAKE": 10,
+    "work / The intake prints a new assignment": 5,
+    "work / Reaching for the edge of the sheet": 21,
+    "work / Lifting and reading the assignment": 30,
+    "work / Lowering the sheet onto the work mat": 19,
+    "work / Picking up the pen": 20,
+    "work / Considering the assignment with the pen clear of the paper": 8,
+    "work / Writing with the nib on the paper": 44,
+    "work / Returning the pen to its resting place": 6,
+    "work / Taking the sheet by its rear edge": 16,
+    "work / Placing the completed result in the holding area": 28,
+    "settled / At rest": 2,
+    "idle / At rest": 12,
+    "idle / Idle \u00b7 Patient sitting": 98,
+    "idle / Idle \u00b7 Chin in hand": 113,
+    "idle / Idle \u00b7 Relaxing": 36,
+    "idle / Idle \u00b7 Reaching for the pen": 17,
+    "idle / Idle \u00b7 Tapping the pen": 65,
+    "idle / Idle \u00b7 Returning the pen": 8,
+    "hat / At rest": 103,
+    "hat / Idle \u00b7 Patient sitting": 4,
+    "blower / At rest": 24,
+    "blower / Idle \u00b7 Patient sitting": 1,
+    "hat-stop-before / At rest": 29,
+    "hat-stop-after / At rest": 24
+  },
+  "source": "nexus-observatory-local-normal",
+  "sourceSHA256": "68db1eae6c171ef5499060441dde70325b20702b3a5b9bf4e83f993e16612c2e",
+  "stageNativePixels": [
+    1129,
+    636
+  ],
+  "nativeCropPixels": [
+    300,
+    151
+  ],
+  "transport": "Actual WebM playback timestamps and visual 16-bit frame ID painted outside the stage."
+}

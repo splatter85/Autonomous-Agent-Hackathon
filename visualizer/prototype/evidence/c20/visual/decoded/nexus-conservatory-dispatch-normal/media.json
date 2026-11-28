@@ -1,0 +1,62 @@
+{
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "vp8",
+        "width": 1600,
+        "height": 1000,
+        "r_frame_rate": "25/1"
+      }
+    ],
+    "format": {
+      "duration": "35.320000"
+    }
+  },
+  "decodedFrames": 883,
+  "decodedEvenFrames": 442,
+  "stampedEvenFrames": 430,
+  "repeatedStampCount": 24,
+  "invalidOrReversedAfterFirst": [],
+  "cadenceMs": {
+    "160": 43,
+    "80": 338
+  },
+  "chronologicalShots": 382,
+  "phases": {
+    "work / At rest": 4,
+    "work / Assignment capsule travelling into INTAKE": 11,
+    "work / The intake prints a new assignment": 4,
+    "work / Reaching for the edge of the sheet": 21,
+    "work / Lifting and reading the assignment": 31,
+    "work / Lowering the sheet onto the work mat": 19,
+    "work / Picking up the pen": 19,
+    "work / Considering the assignment with the pen clear of the paper": 8,
+    "work / Writing with the nib on the paper": 45,
+    "work / Returning the pen to its resting place": 7,
+    "work / Retrieving the empty carrier from beneath the desk": 15,
+    "work / Lifting the empty carrier above the desk": 9,
+    "work / Holding the carrier and unscrewing its cap": 22,
+    "work / Setting the cap on the desk": 13,
+    "work / Folding and rolling the finished sheet": 36,
+    "work / Aligning the rolled result with the open carrier": 11,
+    "work / Sliding the result into the carrier": 15,
+    "work / Picking up the cap": 11,
+    "work / Closing the carrier": 14,
+    "work / Carrying the closed capsule to the outbound tube": 22,
+    "work / Capsule travelling inside the outbound tube": 36,
+    "settled / At rest": 9
+  },
+  "source": "nexus-conservatory-dispatch-normal",
+  "sourceSHA256": "618b97fd6b8f5b0f36c2bbe5895391530829d0f77b530906b3e20a02747c1497",
+  "stageNativePixels": [
+    1129,
+    636
+  ],
+  "nativeCropPixels": [
+    300,
+    151
+  ],
+  "transport": "Actual WebM playback timestamps and visual 16-bit frame ID painted outside the stage."
+}
