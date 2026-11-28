@@ -1,0 +1,154 @@
+{
+  "runtimeCommit": "8df30fd4bc0f9026de38c4f11eca343f0e066dfd",
+  "url": "http://127.0.0.1:55818/prototype/",
+  "browser": "158.0.8127.37",
+  "headless": false,
+  "profile": "C:/Users/splat/AppData/Local/Temp/agent-visualizer-c18-preview-20261128",
+  "sourceBadge": "Demonstration \u00b7 No live connection",
+  "motion": {
+    "phase": "At rest",
+    "busy": false,
+    "paused": false,
+    "character": "pixel",
+    "room": "observatory",
+    "held": {},
+    "props": {
+      "paper": {
+        "visible": false
+      },
+      "note": {
+        "visible": false
+      },
+      "cap": {
+        "visible": false
+      },
+      "incoming": {
+        "visible": false
+      },
+      "queued": {
+        "visible": false,
+        "x": 364,
+        "y": 577,
+        "rotation": 0,
+        "scale": 1
+      },
+      "pen": {
+        "visible": true,
+        "x": 816,
+        "y": 634,
+        "rotation": 131,
+        "scale": 1
+      },
+      "capsule": {
+        "visible": false
+      }
+    }
+  },
+  "state": {
+    "received": [
+      "sample-1"
+    ],
+    "queued": [],
+    "completed": [
+      "sample-1"
+    ],
+    "dispatched": [
+      "sample-1"
+    ],
+    "delivered": [
+      "sample-1"
+    ],
+    "departures": [
+      "sample-1"
+    ],
+    "reviews": [],
+    "seen": [
+      "run-1-event-1",
+      "run-1-event-2",
+      "run-1-event-3",
+      "run-1-event-4",
+      "run-1-event-5",
+      "run-1-event-6"
+    ],
+    "history": [
+      {
+        "id": "run-1-event-1",
+        "type": "intake",
+        "label": "New assignment received at INTAKE",
+        "item": "sample-1",
+        "reviewId": "review-1"
+      },
+      {
+        "id": "run-1-event-2",
+        "type": "work.started",
+        "label": "Worker started reading the assignment",
+        "item": "sample-1"
+      },
+      {
+        "id": "run-1-event-3",
+        "type": "work.completed",
+        "label": "Work completed locally; sending is still separate",
+        "item": "sample-1"
+      },
+      {
+        "id": "run-1-event-4",
+        "type": "dispatch",
+        "label": "One outbound dispatch observed at the tube release",
+        "item": "sample-1"
+      },
+      {
+        "id": "run-1-event-5",
+        "type": "delivery",
+        "label": "Delivery separately confirmed; no second departure",
+        "item": "sample-1"
+      },
+      {
+        "id": "run-1-event-6",
+        "type": "idle",
+        "label": "Worker explicitly idle; outstanding review membership preserved"
+      }
+    ],
+    "phase": "idle",
+    "intake": "off",
+    "director": false,
+    "continuity": false,
+    "activeItem": null,
+    "paper": null,
+    "status": "At rest"
+  },
+  "sound": {
+    "epoch": 1,
+    "enabled": false,
+    "paused": false,
+    "hidden": false,
+    "context": "unopened",
+    "failure": "",
+    "gains": {
+      "master": 0.72,
+      "machinery": 0.82,
+      "foley": 0.8,
+      "robot": 0.58,
+      "roles": 0.85
+    },
+    "active": 0,
+    "cached": 0
+  },
+  "music": {
+    "status": "unavailable",
+    "message": "Music is unavailable until tracks are configured.",
+    "volume": 0,
+    "target": "ramp",
+    "pressureReason": "idle",
+    "mode": "demo",
+    "context": "none",
+    "ownsPlayback": false,
+    "trackId": null,
+    "planned": null
+  },
+  "pageErrors": [],
+  "failedResources": [],
+  "visible": "visible",
+  "appSha256": "652629ba79e1bff068bfda60492ce3b70ad2a76f4559ab5c7c38b3a92566e0c0",
+  "screenshot": "preview-delivery.jpg",
+  "recordedAt": "2026-11-28T09:05:30.991588+00:00"
+}

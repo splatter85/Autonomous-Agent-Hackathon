@@ -1,0 +1,95 @@
+{
+  "contacts": [
+    {
+      "row": {
+        "epoch": 1,
+        "id": "idle-1-0-tap-0",
+        "name": "pen-tap",
+        "category": "foley",
+        "visualMs": 1799.5999999940395,
+        "variant": 1,
+        "decorative": true,
+        "intensity": 0.48,
+        "robotId": "pixel",
+        "sourceAt": 43072,
+        "pan": 0.009243292288988828,
+        "endPan": 0.009243292288988828,
+        "scheduledMs": 1801.199999988079,
+        "audioTime": 0.16,
+        "disposition": "played"
+      },
+      "point": [
+        775.0988656276135,
+        607.0030163489
+      ],
+      "distance": 0.09891163068158698,
+      "duplicate": false,
+      "owner": "right"
+    },
+    {
+      "row": {
+        "epoch": 1,
+        "id": "idle-1-0-tap-1",
+        "name": "pen-tap",
+        "category": "foley",
+        "visualMs": 2310,
+        "variant": 2,
+        "decorative": true,
+        "intensity": 0.48,
+        "robotId": "pixel",
+        "sourceAt": 43776,
+        "pan": 0.009243292288988828,
+        "endPan": 0.009243292288988828,
+        "scheduledMs": 2310.300000011921,
+        "audioTime": 0.672,
+        "disposition": "played"
+      },
+      "point": [
+        775.0988656276135,
+        607.0030163489
+      ],
+      "distance": 0.09891163068158698,
+      "duplicate": false,
+      "owner": "right"
+    },
+    {
+      "row": {
+        "epoch": 1,
+        "id": "idle-1-0-tap-2",
+        "name": "pen-tap",
+        "category": "foley",
+        "visualMs": 2669,
+        "variant": 3,
+        "decorative": true,
+        "intensity": 0.48,
+        "robotId": "pixel",
+        "sourceAt": 44768,
+        "pan": 0.009243292288988828,
+        "endPan": 0.009243292288988828,
+        "scheduledMs": 2669.9000000059605,
+        "audioTime": 1.032,
+        "disposition": "played"
+      },
+      "point": [
+        775.0988656276135,
+        607.0030163489
+      ],
+      "distance": 0.09891163068158698,
+      "duplicate": false,
+      "owner": "right"
+    }
+  ],
+  "audioPeak": 0.07382458448410034,
+  "errors": [],
+  "browser": "158.0.8127.37",
+  "sha256": {
+    "app.js": "652629ba79e1bff068bfda60492ce3b70ad2a76f4559ab5c7c38b3a92566e0c0",
+    "c18-idle.mjs": "12e64793c929e8568e5b0f7d54b81993bd3becfaaf176e944eec19ebea041bde",
+    "sound.js": "9fea805b5c3c997731c6c0a0fc84b0c382f06b529e9f6a8a2eb13313531da0b3",
+    "qa/c18-audio-chrome.py": "79e5c66428b504f35f27b1cfe91367661d94041f40ef414a872295f1a0fb1544"
+  },
+  "frames": [
+    "pixel-chin.png",
+    "pixel-tap.png"
+  ]
+}

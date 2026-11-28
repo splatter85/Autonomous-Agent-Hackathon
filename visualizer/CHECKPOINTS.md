@@ -209,3 +209,12 @@ The pinned recovery candidate is `b0caa9f07d642a0e497d8e2977127eaf84909b97`. The
 ## C17 - bounded repair candidate (2026-11-28)
 
 Runtime 0b66725217177c0f980ba51d0d803d10ac3d3cce. [Package receipts and closeout](prototype/work-notes/c17-closeout.md); [focused evidence](prototype/evidence/c17-focused-20261128/README.md). 30 unit checks, 8 split cycles and 3 alternate outcomes passed in visible muted installed Chrome. R1-R3 repaired scene, cast and choreography; owner visual acceptance and full independent review/qualification remain pending. C18 is next only on owner assignment; no actual ETHOS source changes.
+
+
+## C18 — all-six-package implementation and consolidated verification (2026-11-28)
+
+Final runtime: 8df30fd4bc0f9026de38c4f11eca343f0e066dfd, continuing published C17 6433849b32484074039a9bc8571b69b413c9f991. [The consolidated C18 checkpoint](prototype/work-notes/c18-closeout.md) owns package outcomes, source pins, changed paths, 126 passing focused tests, 45 combined browser checks, rendered captures, audio/music fixture evidence, final targeted repairs and remaining limits. Three native Astra XHigh helpers worked under one Git integration owner; an explicit service tier was not selectable.
+
+F1 adds two generated rooms and independently selectable desk/tube finishes; F2 adds supported idle acts, pen taps, wake events, safe rotation and evidenced work pace; F3 adds bounded provenance-aware rows and requested display labels; F4 refines celebrations, office activity and circular selection; A1 extends synchronized original sound and quiet cancellation; A2 adds owner music setup to the independent automatic DJ. The dedicated visible Splatter preview is http://127.0.0.1:55818/prototype/.
+
+This is focused C18 engineering acceptance. Human visual/music/listening acceptance, naming/IP clearance, C17 residual anatomy/articulation, C19 independent review, C20 frozen qualification, C21 native filing and actual ETHOS integration remain separate. No full 64-case matrix or C19-C21 work was started.

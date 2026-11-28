@@ -1,6 +1,6 @@
 # The Operator’s Workshop — animated agent prototype
 
-Four selectable robots work at one calibrated desk in the bright studio or dark teal study. The application runs entirely in the browser and needs no installed packages. Its work cycles are explicitly authored demonstrations. A separate observation inspector accepts sanitized exports and displays their settled facts. **No live ETHOS or Hermes runtime is connected.**
+Four selectable robots work at one calibrated desk in Bright studio, Teal study, Orbit observatory or Glasshouse atelier, with independent desk and tube finishes. The application runs entirely in the browser and needs no installed packages. Its work cycles are explicitly authored demonstrations. A separate observation inspector accepts sanitized exports and displays their settled facts. **No live ETHOS or Hermes runtime is connected.**
 
 ## Open it
 
@@ -16,9 +16,9 @@ Then open `http://127.0.0.1:8000/prototype/`. For the retained APL archive, firs
 ## The workstation and Work list
 
 1. Choose **Preview a work cycle**. An assignment appears in **Work** as the robot receives it through the left tube. The preview button becomes **Working…** while the robot handles the sheet.
-2. Expand an assignment to read its recorded steps. The row shows a **green check** when completion is recorded and an **amber warning triangle** when it has an unresolved review. A completed result with a separate pending note shows both marks. Status words accompany the symbols. Click the row again to collapse it, or focus its summary and use Enter or Space.
+2. Expand an assignment to read its recorded steps. The row shows a **green check** when completion is recorded and an **amber warning triangle** when it has an unresolved review. A completed result with a separate pending note shows both marks. Redundant subtitles stay collapsed; status and source details remain accessible on expansion. The compact ledger scrolls within a bounded height. Click the row again to collapse it, or focus its summary and use Enter or Space.
 3. Preview another cycle to add another assignment. The examples cycle through sending a completed result, flagging intake directly for review, sending a safe result with a retained review note, and keeping a completed result on the desk. Review entries stay in the list and on the physical pile until explicitly resolved.
-4. Use the robot portrait to change characters and the room thumbnails to switch between the bright studio and the teal study. Selections preserve the work list, paper pile and current gesture, including objects held in the robot’s hands. On a narrow screen, **Work** sits below the desk.
+4. Use the circular robot portrait to open the other headshots and the room thumbnails to select a setting. Desk and tube finishes are independent. A manual robot choice waits for a safe boundary when work owns a prop and disables automatic rotation. The Sound & behavior preference can re-enable rotation between completed cycles. Appearance never changes worker identity or factual work. On a narrow screen, **Work** sits below the desk.
 5. Select **Sound off** to enable the workshop’s local sound. It starts muted on every page load. Tube travel follows the left/right position of the carrier; printing, paper, nib and mechanical cues follow the actual demonstration. Director has a distinct two-note buzzer and Continuity is substantially quieter. The label and pressed state show whether sound is enabled; an unavailable audio device leaves the visual preview usable.
 
 The source badge identifies **Demonstration · No live connection** on initial load. Received, Completed and Needs review appear on the workstation. The review count stays exact after the visible stack reaches eight sheets. The work history records completion, dispatch and delivery separately.
@@ -28,18 +28,24 @@ The source badge identifies **Demonstration · No live connection** on initial l
 **Animation lab** starts closed beneath the workspace. Open it for testing and inspection.
 
 - **Sample controls** let you pick a specific outcome, pause and resume a cycle, stop a sample, or reset the demonstration. **Resolve one review slip** closes one identified demonstration note.
-- **Pose**, **Head direction**, **Expression** and **Move the arms** expose the presets, head and chair adjustments, shoulder/elbow/wrist sliders and arm depth. Available controls depend on the robot. Pixel uses cyan eyes, Nexus coordinates its eyes and mouth, and Atlas moves its optic in the fixed opening.
-- **Quiet idle personality** permits cosmetic gaze, settling, dozing and waking after the demonstration explicitly establishes idle. **Reduced motion** suppresses those movements and shortens task transitions. **Show placement guides** and **Hide character art** support visual checks.
+- **Pose**, **Head direction**, **Expression** and **Move the arms** expose the presets, head and chair adjustments, shoulder/elbow/wrist sliders and arm depth. Available controls depend on the robot. Pixel uses cyan eyes, Sonny coordinates his eyes and mouth, and Atlas moves its optic in the fixed opening.
+- **Quiet idle personality** permits cosmetic gaze, recline, hand-supported resting where reachable, pen taps, dozing and waking after explicit idle with an empty evidenced queue. Stop and new work return decorative props. Saved imports remain static; an authorized maintained fixture or producer must supply current idle evidence. **Reduced motion** suppresses those movements and shortens task transitions. **Show placement guides** and **Hide character art** support visual checks.
 - **Sound & behavior** contains separate master, machinery, foley, robot and role volumes. **Working personality** controls optional glances, thoughtful vocalizations, humming and small pen adjustments. **Long work** extends an explicitly labeled demonstration to expose the working behaviors. The three **Demo** event buttons insert a simulated queued assignment or role signal; they never represent an actual connected agent.
 - **Inspect saved observations** loads the synthetic example or a sanitized export. In this mode the badge reads **Saved observations · Not live**, work details show the imported facts, and any last-known or unavailable values are labeled. Absolute totals without item IDs appear as a summary. **Back to demonstration** returns to the normal preview. [Observation file format](RUNTIME_INTERFACE.md)
 
 ## Awareness and local sound
 
-Eyes lead registered head turns toward the intake, held page, work surface and outgoing capsule. Atlas’s optic moves independently inside its fixed aperture in front, sideways and downward views. A queued demonstration arrival can attract the robot’s gaze while the current nib remains on the page. The active sheet and work owner stay unchanged. Pixel is the most playful, Nexus more measured, Atlas led by its optic, and Aureus the most restrained.
+Eyes lead registered head turns toward the intake, held page, work surface and outgoing capsule. Atlas’s optic moves independently inside its fixed aperture in front, sideways and downward views. A queued demonstration arrival can attract the robot’s gaze while the current nib remains on the page. The active sheet and work owner stay unchanged. Pixel is the most playful, Sonny more measured, Atlas led by its optic, and C-3PO the most restrained. Stable internal rig IDs remain pixel/nexus/atlas/aureus.
 
 Primary choreography owns hands and objects. Environmental reactions affect head and gaze; optional acting is composed over that pose. Pen play is permitted only during a lifted-nib interval and returns to the original grip before writing resumes. Confirmed idle retains the existing relaxation, doze and wake behavior. Neither a cosmetic glance nor a hum emits a receipt, completion, consultation or other factual event. Imported observations remain settled and silent. No live producer has been added.
 
-All fourteen sound families are original, seeded synthesis in `sound.js`, with four variants and cast-specific robot voices. They require no downloads, paid service, model API or ongoing connection. [Sound provenance and reproducible recordings](work-notes/sound-av11.md) preserve source hashes, authoring details, recipes and measured levels. Pause, stop, reset, appearance changes and browser visibility changes cancel or fade active sound without a replay backlog. Reduced motion suppresses decorative cue bursts while preserving explicit role indicators.
+The sound families are original, seeded synthesis in `sound.js`, with four variants and cast-specific robot voices. They require no downloads, paid service, model API or ongoing connection. [Sound provenance and reproducible recordings](work-notes/sound-av11.md) preserve source hashes, authoring details, recipes and measured levels. Pause, stop, reset, appearance changes and browser visibility changes cancel or fade active sound without a replay backlog. Reduced motion suppresses decorative cue bursts while preserving explicit role indicators.
+
+## Automatic soundtrack
+
+Open **Animation lab → Sound & behavior → Choose calm, ramp and high-energy music**. Select your own files for the three collections, save, then reload the Workshop at the same address and in the same browser profile. The normal runtime control is **Music volume**. A deliberate nonzero adjustment also recovers browser autoplay permission.
+
+Music stays in browser storage; the repository contains no chosen owner tracks. Empty collections keep the soundtrack silent. A reliable measured pulse permits a compatible beat-aligned transition; unsuitable timing falls back to a smooth fade. Current workload evidence controls energy and expires with its source heartbeat. Saved exports never drive music. [Setup details and measured limits](work-notes/c18-a2.md).
 
 ## Modules and measurements
 
@@ -52,11 +58,12 @@ All fourteen sound families are original, seeded synthesis in `sound.js`, with f
 | `pixel-rig.js`, `grips.js` | Separate chair/body/limbs, source-shell fingers, wrist contacts and palm/prop/finger ordering |
 | `pixel-head.js`, `head-registration.json` | Seven frontal expressions, neutral side heads and two downward heads |
 | `cast-rig.js`, `cast-registration.json` | Source-derived Nexus, Atlas and Aureus rigs and supported anatomy |
-| `environment.js` | Registered dark background behind the common desk and tube foreground |
+| `environment.js` | Four registered rooms and independent compatible desk/tube materials |
 | `motion.js` | Contact inverse kinematics, grip-relative transforms and distance-based route interpolation |
-| `personality.js` | Deterministic cosmetic idle samples gated by confirmed eligibility |
+| `personality.js`, `c18-idle.mjs` | Gated idle poses, decorative pen ownership, wake events, work pace and cast rotation |
 | `awareness.js` | Seeded working reactions, target projection, eye-first head blending and grip-safe pen adjustment |
-| `sound.js` | Original cue synthesis, stereo buses, envelopes, deduplication, cancellation and audio failure recovery |
+| `sound.js` | Original cue synthesis, stereo buses, envelopes, deduplication, quiet budget, cancellation and audio failure recovery |
+| Automatic DJ and C18 setup modules | Automatic soundtrack, workload evidence, track transitions, tab ownership and browser-local owner music setup |
 | `cinematic-rig.js`, `scene-finishing.js` | Source-derived cast fingers, seated Aureus support, restrained desk shadows and tube reflections |
 | `preview-state.js` | Separate demonstration receipt, completion, dispatch, delivery, review identities and role activity |
 | `observations.js`, `RUNTIME_INTERFACE.md` | Strict read-only export reducer, source scope, sequencing and availability contract |
@@ -75,6 +82,8 @@ npm test
 ```
 
 These focused tests cover source semantics, unknown/stale state, replay and contradictory input, kinematic contacts, route interpolation, idle eligibility and the identities, marks and details shown in the work list. They do not certify a live provider.
+
+Current C18 focused results and carried limitations are consolidated in [the C18 checkpoint](work-notes/c18-closeout.md). The full 64-case qualification remains C20 work and was not repeated for C18.
 
 The frozen C16 runtime passed 113 tests, and the later test-only streaming regression brought the suite to 114/114. See the [final C16 qualification index](evidence/c16-recovery-qualification/README.md). The historical C12 AV11-AV15 source had 62 focused cases, including sound permission/graph recovery, cancellation, cue coalescing, gaze bounds, event priority, independent working behavior and cast finger projection. The browser qualification driver uses Node 22+ and an installed Chrome executable, with an isolated temporary profile and loopback server. Supply `CHROME_PATH` or `--chrome` if Chrome is not found automatically. Use a fresh output directory to preserve earlier evidence:
 

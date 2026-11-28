@@ -1,0 +1,78 @@
+{
+  "sourceHashes": {
+    "app.js": "652629ba79e1bff068bfda60492ce3b70ad2a76f4559ab5c7c38b3a92566e0c0",
+    "automatic-dj.mjs": "22afa223daf60457325549c6bc82bd111d77071eaf929b238a95c3da1831900e",
+    "automatic-dj-core.mjs": "12172ef735b98cefc98016d8aa4cae0e7d8d2a3c8905f7b3f450c09772b7dc89",
+    "observations.js": "4f0ed99dc0bfa8dc8073434e2385f0f67b3dc2017b676ba96ecac96c24cee32a",
+    "observation-feed.mjs": "e2f1bf00d7411836529e606d0dc7976fa6ffe02808e1fa3be4347d2b6158e787",
+    "observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e"
+  },
+  "authoredFixture": true,
+  "headed": true,
+  "physicalAudioMuted": true,
+  "errors": [],
+  "harnessSha256": "84cbd3b9bc6a51909915b9c42892f507715a344aa980eb5c3895dbecb5d4e3a3",
+  "browser": "158.0.8127.37",
+  "fresh": {
+    "status": "unavailable",
+    "message": "Music is unavailable until tracks are configured.",
+    "volume": 0,
+    "target": "calm",
+    "pressureReason": "workload",
+    "mode": "replay",
+    "context": "none",
+    "ownsPlayback": false,
+    "trackId": null,
+    "planned": null
+  },
+  "ramp": {
+    "status": "unavailable",
+    "message": "Music is unavailable until tracks are configured.",
+    "volume": 0,
+    "target": "ramp",
+    "pressureReason": "workload",
+    "mode": "replay",
+    "context": "none",
+    "ownsPlayback": false,
+    "trackId": null,
+    "planned": null
+  },
+  "expired": {
+    "status": "unavailable",
+    "message": "Music is unavailable until tracks are configured.",
+    "volume": 0,
+    "target": "ramp",
+    "pressureReason": "stale",
+    "mode": null,
+    "context": "none",
+    "ownsPlayback": false,
+    "trackId": null,
+    "planned": null
+  },
+  "quietAfterGrace": {
+    "status": "unavailable",
+    "message": "Music is unavailable until tracks are configured.",
+    "volume": 0,
+    "target": "calm",
+    "pressureReason": "stale",
+    "mode": null,
+    "context": "none",
+    "ownsPlayback": false,
+    "trackId": null,
+    "planned": null
+  },
+  "recoveredIdle": {
+    "status": "unavailable",
+    "message": "Music is unavailable until tracks are configured.",
+    "volume": 0,
+    "target": "calm",
+    "pressureReason": "idle",
+    "mode": "replay",
+    "context": "none",
+    "ownsPlayback": false,
+    "trackId": null,
+    "planned": null
+  },
+  "sourceMode": "Observation fixture \u00b7 Current",
+  "sourceStable": true
+}

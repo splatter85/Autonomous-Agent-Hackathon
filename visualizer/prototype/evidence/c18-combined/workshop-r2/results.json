@@ -1,0 +1,577 @@
+{
+  "headed": true,
+  "muted": true,
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "clock": "controlled 32 ms presentation frames; not physical audio latency",
+  "sourceHashes": {
+    "app.js": "652629ba79e1bff068bfda60492ce3b70ad2a76f4559ab5c7c38b3a92566e0c0",
+    "appearance.js": "a1d63b7119f29aa0fffda2edc46ce518629a2c22b29edcb0f0162bead9594782",
+    "automatic-dj-core.mjs": "12172ef735b98cefc98016d8aa4cae0e7d8d2a3c8905f7b3f450c09772b7dc89",
+    "automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f",
+    "automatic-dj.mjs": "22afa223daf60457325549c6bc82bd111d77071eaf929b238a95c3da1831900e",
+    "automatic-dj.test.mjs": "dd2e2274269717882564eb4efe96ad1bda374897ee58c8c43d7949bcffc2c94d",
+    "av15-coverage.test.mjs": "5347554b932f13d15684a763a099d201bf37acd1f0fcf493079d3e4a0c0434ee",
+    "awareness.js": "494fcc8e79835911e2467db1f00c515ad68917cf879032f1e8c9210538031a60",
+    "awareness.test.mjs": "0d6bec6e586f16e23ad2b3b509edac1d134e44bf4d4fbd6968d100f298d25ace",
+    "c18-controls.css": "b985f6cbb88d378f1806a68ae670cc022a1adbb4596f93c50a498e1c8b298eb0",
+    "c18-dj-library.mjs": "4af1a0e2daf7d8d9c5a30efcfab05f3444d0215bdef05448436fbd136ecf13d9",
+    "c18-dj-prepare.mjs": "65555e35fcc00537073d0fdf95140599eafcdd1da7c2d327f5781bb4e6fa64fe",
+    "c18-dj-setup.mjs": "420bbe4a62a0e17372b6213a208c64ef354b27aeb6ec757c9e67a5bf2b40a83d",
+    "c18-dj.test.mjs": "bac90c7e4d8a2c343f83ce1ffd805f4cd2ad52eed11e9f507257da3d20b47da5",
+    "c18-idle.mjs": "7ab8e986aed60985cf278e036b8eb0f5d8feb9ccea913fb7ca9eb39366e03dfb",
+    "c18-idle.test.mjs": "1f708dfbd67ddd37348b4470a697a07278c70d54d52e2f3d9eece8b9ccc56973",
+    "c18-ledger.css": "e6369775253251d2bf03e6f14bec2e7d592261defd2248cd9ffe270b40219d97",
+    "c18-ledger.test.mjs": "466a8c4c9c1c111b082c6ebf4acd15df5098f12885c897a4eb83be856aa6904f",
+    "cast-registration.json": "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26",
+    "cast-rig.js": "11111d190e6fee384dcee1322f46a5d374b2d2775da3207ec075614eb52769a4",
+    "checkpoint.json": "a498f09b9f407b1ae3d0f5ee043fab97d020a44254afc5c88c13348ebb9ef182",
+    "cinematic-rig.js": "0e39bf0b524ea96179417c685242452aea2a2e1bd143e7734ca0109bd757f07e",
+    "cinematic.test.mjs": "047c5b337aea25a9a6b08e0cba484d8c0cce3d94d346aca4026ba6331435d538",
+    "continuation-checkpoint.json": "163734edf38cbf86252585183a0d9ab7c02f5f33c6095d0efe683c5f28d8a888",
+    "environment.js": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+    "grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+    "head-registration.json": "d1c5ded37adc8236527f99e7ed913fe199045a90bba0e9b83e836d0dad68f019",
+    "index.html": "0239a25e5328680ec237fe83c724e310e1e85fa23dc8443f408bc8b00401a0c8",
+    "living-workshop.mjs": "0bdd96ae73e49768ba3e62758da3487bb4fbf83ad39bed94dc220985c2b703f1",
+    "living-workshop.test.mjs": "c14f9ce6af0494f11ecdf4c2f91250af1789a91c431d7ac84c26d9593c0cb6be",
+    "motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+    "motion.test.mjs": "b14c9733f6b47446fad6da7f09fed46eae71ef32cfdcf909b4410ef107edc674",
+    "music-setup.html": "a131ecb3343f501e2cd31665e4352c8301c7b8228385f384132e9046dd76cf32",
+    "observation-feed.mjs": "e2f1bf00d7411836529e606d0dc7976fa6ffe02808e1fa3be4347d2b6158e787",
+    "observation-feed.test.mjs": "ac2f5a090d02d1b2d72c76c4161f19ed3b92da973ebd81839ce11277d096763f",
+    "observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+    "observations.js": "4f0ed99dc0bfa8dc8073434e2385f0f67b3dc2017b676ba96ecac96c24cee32a",
+    "observations.test.mjs": "4ddbe8b97e4ae1325be0e19abbe5891db9bb14e28f9fdcbe2e69f1cc643ea691",
+    "package.json": "5d7ea22072e987469a164f7922d5cf7faf2549308dde8b22093d223eb8e6d10b",
+    "personality.js": "adde1ab29133eee8e9357dfc923d41e2044f2c12496af6cf5644f9c3b6ca526a",
+    "personality.test.mjs": "2ff2e8c1b162d92fab0c8b808ff9a979f310ade19a5d7072f27952144f35439c",
+    "pixel-head.js": "5fc75c454c3f5f588bf1ecdcc9d211216ec62deda99255a5ccda253d50655f10",
+    "pixel-rig.js": "016e56647a1dc9f93b327c5368d2119051d9511e795546268e5a5ee81aeaa19f",
+    "preview-state.js": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+    "preview-state.test.mjs": "4f8c4d55aaabbfe13ca1c1b7013c30f1f33e927a38ad463ff6c73437188865b0",
+    "scene-calibration.json": "28851ccd5ece7a3098a8560b8d72c1a5721d0e69342b402b62f4486704c35c8b",
+    "scene-finishing.js": "4ce864d7c875451bec87d37d2d9809fd1ec5b132ae2e780434ddd765ee9caad1",
+    "scene.js": "d192195a267369464793fe8b179c18ceccbf8b10dc769e936d06bce69f0eede3",
+    "sound.js": "9fea805b5c3c997731c6c0a0fc84b0c382f06b529e9f6a8a2eb13313531da0b3",
+    "sound.test.mjs": "6a7b058bfafa85b5e41fdf81aefc44c935408b52789d13a454336480df3b428e",
+    "styles.css": "2ba064d973a29c59fae2abac89f5c0889c2cf0f16c481c0403770fd5cec6e430",
+    "work-list.js": "b904f44a0aaff81252890956f508525a8014a7c878723648a559f80e7c900677",
+    "work-list.test.mjs": "bee611c81db703d2a8ab0414164d32ac146ac8d6c706fcd3f3b3852191e90aa3"
+  },
+  "checks": [
+    {
+      "name": "starts with four compatible rooms",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "stable IDs display requested names",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "new idle requires explicit evidence",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "normal DJ has one volume input",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "picker current portrait is circular",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "picker closes on Escape",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "captures": [
+    {
+      "file": "circular-picker.jpg",
+      "motion": {
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "character": "pixel",
+        "room": "bright",
+        "held": {},
+        "props": {
+          "paper": {
+            "visible": false
+          },
+          "note": {
+            "visible": false
+          },
+          "cap": {
+            "visible": false
+          },
+          "incoming": {
+            "visible": false
+          },
+          "queued": {
+            "visible": false,
+            "x": 364,
+            "y": 577,
+            "rotation": 0,
+            "scale": 1
+          },
+          "pen": {
+            "visible": true,
+            "x": 816,
+            "y": 634,
+            "rotation": 131,
+            "scale": 1
+          },
+          "capsule": {
+            "visible": true,
+            "x": 894,
+            "y": 606,
+            "rotation": 0,
+            "scale": 1
+          }
+        }
+      },
+      "idle": {
+        "ownsPen": false,
+        "eligible": false,
+        "pendingCharacter": null,
+        "appearanceLoading": false,
+        "pressure": 0
+      }
+    },
+    {
+      "file": "scene-pixel-observatory.jpg",
+      "motion": {
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "character": "pixel",
+        "room": "observatory",
+        "held": {},
+        "props": {
+          "paper": {
+            "visible": false
+          },
+          "note": {
+            "visible": false
+          },
+          "cap": {
+            "visible": false
+          },
+          "incoming": {
+            "visible": false
+          },
+          "queued": {
+            "visible": false,
+            "x": 364,
+            "y": 577,
+            "rotation": 0,
+            "scale": 1
+          },
+          "pen": {
+            "visible": true,
+            "x": 816,
+            "y": 634,
+            "rotation": 131,
+            "scale": 1
+          },
+          "capsule": {
+            "visible": true,
+            "x": 894,
+            "y": 606,
+            "rotation": 0,
+            "scale": 1
+          }
+        }
+      },
+      "idle": {
+        "ownsPen": false,
+        "eligible": false,
+        "pendingCharacter": null,
+        "appearanceLoading": false,
+        "pressure": 0
+      }
+    },
+    {
+      "file": "scene-pixel-conservatory.jpg",
+      "motion": {
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "character": "pixel",
+        "room": "conservatory",
+        "held": {},
+        "props": {
+          "paper": {
+            "visible": false
+          },
+          "note": {
+            "visible": false
+          },
+          "cap": {
+            "visible": false
+          },
+          "incoming": {
+            "visible": false
+          },
+          "queued": {
+            "visible": false,
+            "x": 364,
+            "y": 577,
+            "rotation": 0,
+            "scale": 1
+          },
+          "pen": {
+            "visible": true,
+            "x": 816,
+            "y": 634,
+            "rotation": 131,
+            "scale": 1
+          },
+          "capsule": {
+            "visible": true,
+            "x": 894,
+            "y": 606,
+            "rotation": 0,
+            "scale": 1
+          }
+        }
+      },
+      "idle": {
+        "ownsPen": false,
+        "eligible": false,
+        "pendingCharacter": null,
+        "appearanceLoading": false,
+        "pressure": 0
+      }
+    },
+    {
+      "file": "scene-nexus-observatory.jpg",
+      "motion": {
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "character": "nexus",
+        "room": "observatory",
+        "held": {},
+        "props": {
+          "paper": {
+            "visible": false
+          },
+          "note": {
+            "visible": false
+          },
+          "cap": {
+            "visible": false
+          },
+          "incoming": {
+            "visible": false
+          },
+          "queued": {
+            "visible": false,
+            "x": 364,
+            "y": 577,
+            "rotation": 0,
+            "scale": 1
+          },
+          "pen": {
+            "visible": true,
+            "x": 816,
+            "y": 634,
+            "rotation": 131,
+            "scale": 1
+          },
+          "capsule": {
+            "visible": true,
+            "x": 894,
+            "y": 606,
+            "rotation": 0,
+            "scale": 1
+          }
+        }
+      },
+      "idle": {
+        "ownsPen": false,
+        "eligible": false,
+        "pendingCharacter": null,
+        "appearanceLoading": false,
+        "pressure": 0
+      }
+    },
+    {
+      "file": "scene-nexus-conservatory.jpg",
+      "motion": {
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "character": "nexus",
+        "room": "conservatory",
+        "held": {},
+        "props": {
+          "paper": {
+            "visible": false
+          },
+          "note": {
+            "visible": false
+          },
+          "cap": {
+            "visible": false
+          },
+          "incoming": {
+            "visible": false
+          },
+          "queued": {
+            "visible": false,
+            "x": 364,
+            "y": 577,
+            "rotation": 0,
+            "scale": 1
+          },
+          "pen": {
+            "visible": true,
+            "x": 816,
+            "y": 634,
+            "rotation": 131,
+            "scale": 1
+          },
+          "capsule": {
+            "visible": true,
+            "x": 894,
+            "y": 606,
+            "rotation": 0,
+            "scale": 1
+          }
+        }
+      },
+      "idle": {
+        "ownsPen": false,
+        "eligible": false,
+        "pendingCharacter": null,
+        "appearanceLoading": false,
+        "pressure": 0
+      }
+    },
+    {
+      "file": "scene-atlas-observatory.jpg",
+      "motion": {
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "character": "atlas",
+        "room": "observatory",
+        "held": {},
+        "props": {
+          "paper": {
+            "visible": false
+          },
+          "note": {
+            "visible": false
+          },
+          "cap": {
+            "visible": false
+          },
+          "incoming": {
+            "visible": false
+          },
+          "queued": {
+            "visible": false,
+            "x": 364,
+            "y": 577,
+            "rotation": 0,
+            "scale": 1
+          },
+          "pen": {
+            "visible": true,
+            "x": 816,
+            "y": 634,
+            "rotation": 131,
+            "scale": 1
+          },
+          "capsule": {
+            "visible": true,
+            "x": 894,
+            "y": 606,
+            "rotation": 0,
+            "scale": 1
+          }
+        }
+      },
+      "idle": {
+        "ownsPen": false,
+        "eligible": false,
+        "pendingCharacter": null,
+        "appearanceLoading": false,
+        "pressure": 0
+      }
+    },
+    {
+      "file": "scene-atlas-conservatory.jpg",
+      "motion": {
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "character": "atlas",
+        "room": "conservatory",
+        "held": {},
+        "props": {
+          "paper": {
+            "visible": false
+          },
+          "note": {
+            "visible": false
+          },
+          "cap": {
+            "visible": false
+          },
+          "incoming": {
+            "visible": false
+          },
+          "queued": {
+            "visible": false,
+            "x": 364,
+            "y": 577,
+            "rotation": 0,
+            "scale": 1
+          },
+          "pen": {
+            "visible": true,
+            "x": 816,
+            "y": 634,
+            "rotation": 131,
+            "scale": 1
+          },
+          "capsule": {
+            "visible": true,
+            "x": 894,
+            "y": 606,
+            "rotation": 0,
+            "scale": 1
+          }
+        }
+      },
+      "idle": {
+        "ownsPen": false,
+        "eligible": false,
+        "pendingCharacter": null,
+        "appearanceLoading": false,
+        "pressure": 0
+      }
+    },
+    {
+      "file": "scene-aureus-observatory.jpg",
+      "motion": {
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "character": "aureus",
+        "room": "observatory",
+        "held": {},
+        "props": {
+          "paper": {
+            "visible": false
+          },
+          "note": {
+            "visible": false
+          },
+          "cap": {
+            "visible": false
+          },
+          "incoming": {
+            "visible": false
+          },
+          "queued": {
+            "visible": false,
+            "x": 364,
+            "y": 577,
+            "rotation": 0,
+            "scale": 1
+          },
+          "pen": {
+            "visible": true,
+            "x": 816,
+            "y": 634,
+            "rotation": 131,
+            "scale": 1
+          },
+          "capsule": {
+            "visible": true,
+            "x": 894,
+            "y": 606,
+            "rotation": 0,
+            "scale": 1
+          }
+        }
+      },
+      "idle": {
+        "ownsPen": false,
+        "eligible": false,
+        "pendingCharacter": null,
+        "appearanceLoading": false,
+        "pressure": 0
+      }
+    },
+    {
+      "file": "scene-aureus-conservatory.jpg",
+      "motion": {
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "character": "aureus",
+        "room": "conservatory",
+        "held": {},
+        "props": {
+          "paper": {
+            "visible": false
+          },
+          "note": {
+            "visible": false
+          },
+          "cap": {
+            "visible": false
+          },
+          "incoming": {
+            "visible": false
+          },
+          "queued": {
+            "visible": false,
+            "x": 364,
+            "y": 577,
+            "rotation": 0,
+            "scale": 1
+          },
+          "pen": {
+            "visible": true,
+            "x": 816,
+            "y": 634,
+            "rotation": 131,
+            "scale": 1
+          },
+          "capsule": {
+            "visible": true,
+            "x": 894,
+            "y": 606,
+            "rotation": 0,
+            "scale": 1
+          }
+        }
+      },
+      "idle": {
+        "ownsPen": false,
+        "eligible": false,
+        "pendingCharacter": null,
+        "appearanceLoading": false,
+        "pressure": 0
+      }
+    }
+  ],
+  "cycles": [],
+  "pageErrors": [],
+  "failedResources": [],
+  "failure": "TimeoutError('Page.select_option: Timeout 30000ms exceeded.\\nCall log:\\n  - waiting for locator(\"#outcome\")\\n    - locator resolved to <select id=\"outcome\">\u2026</select>\\n  - attempting select option action\\n    2 \u00d7 waiting for element to be visible and enabled\\n      - element is not visible\\n    - retrying select option action\\n    - waiting 20ms\\n    2 \u00d7 waiting for element to be visible and enabled\\n      - element is not visible\\n    - retrying select option action\\n      - waiting 100ms\\n    59 \u00d7 waiting for element to be visible and enabled\\n       - element is not visible\\n     - retrying select option action\\n       - waiting 500ms\\n')",
+  "passed": false
+}

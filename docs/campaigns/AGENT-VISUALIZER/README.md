@@ -171,3 +171,12 @@ Add C18-F4 (Living Workshop and cast selection), dependent on R2/R3, and C18-A (
 - A2 automatic DJ: owner-selected calm/ramp/high tracks at setup, workload-responsive automatic track selection, beat-matched transitions and fallback fades, volume-only normal UI; preserve independently written source, no copied EUTONOS code or private music. Verify autoplay recovery, single-tab ownership, beat timing, smooth mute, bounded echo, cleanup and actual owner music audition. Empty music groups remain a setup gate, not a technical failure.
 
 A1/A2 own audio changes exclusively; F2/F4 own visual triggers and coordinate a shared cue contract. Run targeted audio tests within C18-A, then include affected audiovisual checks in the single C20 frozen regression. Human listening and visual acceptance remain separate; no automatic claim of preference. No new implementation is authorized by this planning edit.
+
+
+## C18 delivered — consolidated owner-assigned execution (2026-11-28)
+
+Rick's current C18 assignment supersedes the historical per-package testing/publication order above: all six packages were implemented first, then one consolidated testing/repair pass, then C18 integration and GitHub publication. Native lifecycle administration stays in C21. C17 was not reopened.
+
+Runtime 8df30fd4bc0f9026de38c4f11eca343f0e066dfd contains F1/F2/F3/F4/A1/A2 and the discovered targeted repairs. [The consolidated checkpoint](../../../visualizer/prototype/work-notes/c18-closeout.md) records the 126-test final source, 45 combined Chrome checks, actual rendered captures, graph and music fixtures, remaining limits and dedicated visible preview. All automated Chrome checks were visible and isolated; physical audio was muted for measurement. No C19 independent combined review, C20 qualification, C21 final administration or actual ETHOS connection was performed.
+
+Next boundary: C19 on a separate owner assignment. The requested C-3PO and Sonny display labels retain stable internal IDs; submission rights remain unresolved and explicitly reported. Human visual acceptance and listening remain open. The package and evidence receipts preserve initial attempts and subsequent corrections without relabeling historical results.

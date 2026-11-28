@@ -1,0 +1,130 @@
+{
+  "contacts": [
+    {
+      "row": {
+        "epoch": 1,
+        "id": "idle-1-0-tap-0",
+        "name": "pen-tap",
+        "category": "foley",
+        "visualMs": 1668.5,
+        "variant": 1,
+        "decorative": true,
+        "intensity": 0.48,
+        "robotId": "pixel",
+        "sourceAt": 43072,
+        "pan": 0.046849945746165,
+        "endPan": 0.046849945746165,
+        "scheduledMs": 1670,
+        "audioTime": 0.16,
+        "disposition": "played"
+      },
+      "point": [
+        803.9808407355316,
+        632.7343363493868
+      ],
+      "distance": 0.2663536233507957,
+      "duplicate": false,
+      "owner": "right"
+    },
+    {
+      "row": {
+        "epoch": 1,
+        "id": "idle-1-0-tap-1",
+        "name": "pen-tap",
+        "category": "foley",
+        "visualMs": 2180.2000000178814,
+        "variant": 2,
+        "decorative": true,
+        "intensity": 0.48,
+        "robotId": "pixel",
+        "sourceAt": 43776,
+        "pan": 0.046849945746165,
+        "endPan": 0.046849945746165,
+        "scheduledMs": 2180.5,
+        "audioTime": 0.672,
+        "disposition": "played"
+      },
+      "point": [
+        803.9808407355316,
+        632.7343363493868
+      ],
+      "distance": 0.2663536233507957,
+      "duplicate": false,
+      "owner": "right"
+    },
+    {
+      "row": {
+        "epoch": 1,
+        "id": "idle-1-0-tap-2",
+        "name": "pen-tap",
+        "category": "foley",
+        "visualMs": 2538.9000000059605,
+        "variant": 3,
+        "decorative": true,
+        "intensity": 0.48,
+        "robotId": "pixel",
+        "sourceAt": 44768,
+        "pan": 0.046849945746165,
+        "endPan": 0.046849945746165,
+        "scheduledMs": 2539.800000011921,
+        "audioTime": 1.032,
+        "disposition": "played"
+      },
+      "point": [
+        803.9808407355316,
+        632.7343363493868
+      ],
+      "distance": 0.2663536233507957,
+      "duplicate": false,
+      "owner": "right"
+    }
+  ],
+  "audioPeak": 0.07377654314041138,
+  "voiceBoundary": {
+    "thought": true,
+    "crowded": false,
+    "paper": true,
+    "active": 1,
+    "reduced": false,
+    "stopped": 0
+  },
+  "parked": {
+    "owns": false,
+    "pen": {
+      "visible": true,
+      "x": 816,
+      "y": 634,
+      "rotation": 131,
+      "scale": 1
+    },
+    "hand": null
+  },
+  "errors": [],
+  "observations": {
+    "provenance": "loopback-fixture",
+    "freshPhase": "idle",
+    "staleInterrupted": {
+      "owns": false,
+      "eligible": false,
+      "pen": {
+        "visible": true,
+        "x": 816,
+        "y": 634,
+        "rotation": 131,
+        "scale": 1
+      }
+    },
+    "reviewingSuppressed": true
+  },
+  "browser": "158.0.8127.37",
+  "sha256": {
+    "app.js": "652629ba79e1bff068bfda60492ce3b70ad2a76f4559ab5c7c38b3a92566e0c0",
+    "c18-idle.mjs": "7ab8e986aed60985cf278e036b8eb0f5d8feb9ccea913fb7ca9eb39366e03dfb",
+    "sound.js": "9fea805b5c3c997731c6c0a0fc84b0c382f06b529e9f6a8a2eb13313531da0b3",
+    "qa/c18-audio-chrome.py": "6e70740c152495c2e0b46229cc36ef17e3b83f6279b4e73275ca2b3f5d322e80"
+  },
+  "frames": [
+    "pixel-chin.png",
+    "pixel-tap.png"
+  ]
+}

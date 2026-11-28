@@ -1,0 +1,108 @@
+{
+  "muted": true,
+  "headed": true,
+  "chrome": "158.0.8127.37",
+  "baseCommit": "e404d909b0b358c4d14e14f07e0ff8ba538c72e0",
+  "runtimeSHA256": {
+    "app.js": "652629ba79e1bff068bfda60492ce3b70ad2a76f4559ab5c7c38b3a92566e0c0",
+    "index.html": "0239a25e5328680ec237fe83c724e310e1e85fa23dc8443f408bc8b00401a0c8",
+    "styles.css": "2ba064d973a29c59fae2abac89f5c0889c2cf0f16c481c0403770fd5cec6e430",
+    "scene.js": "d192195a267369464793fe8b179c18ceccbf8b10dc769e936d06bce69f0eede3",
+    "scene-finishing.js": "4ce864d7c875451bec87d37d2d9809fd1ec5b132ae2e780434ddd765ee9caad1",
+    "environment.js": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+    "scene-calibration.json": "28851ccd5ece7a3098a8560b8d72c1a5721d0e69342b402b62f4486704c35c8b",
+    "living-workshop.mjs": "e838d9a15467eb566ea918d82e9c5d00276ea392d93bf332cc64fb293289d6bc",
+    "cast-rig.js": "c6276c3e725fe2d4417846d1af11c947db7225e36647c4a59ba9b73ba7dc5efa",
+    "cinematic-rig.js": "61ff1c3dee9e171f997747aeb395d137dfadd44a5688c4cb22c09220c41e0c16"
+  },
+  "errors": [],
+  "captures": [
+    {
+      "cast": "nexus",
+      "opposedTipOffsetCSSPixels": {
+        "dx": -11.808272065712458,
+        "dy": -22.697948783030256
+      }
+    },
+    {
+      "capture": "nexus-salute.jpg",
+      "room": "observatory",
+      "desk": "slate",
+      "tube": "nickel"
+    },
+    {
+      "cast": "atlas",
+      "opposedTipOffsetCSSPixels": {
+        "dx": -19.605505752926888,
+        "dy": -23.102037490894304
+      }
+    },
+    {
+      "capture": "atlas-salute.jpg",
+      "room": "observatory",
+      "desk": "slate",
+      "tube": "nickel"
+    },
+    {
+      "cast": "aureus",
+      "opposedTipOffsetCSSPixels": {
+        "dx": -7.535110342631697,
+        "dy": -20.25280400588821
+      }
+    },
+    {
+      "capture": "aureus-salute.jpg",
+      "room": "observatory",
+      "desk": "slate",
+      "tube": "nickel"
+    },
+    {
+      "capture": "observatory-fireworks.jpg",
+      "room": "observatory",
+      "desk": "slate",
+      "tube": "nickel"
+    },
+    {
+      "animation": "observatory-fireworks.webp",
+      "frame_ms": 160,
+      "encodedFrames": 27,
+      "sampledFrames": 31
+    },
+    {
+      "capture": "aureus-hat.jpg",
+      "room": "observatory",
+      "desk": "slate",
+      "tube": "nickel"
+    },
+    {
+      "capture": "aureus-popper.jpg",
+      "room": "observatory",
+      "desk": "slate",
+      "tube": "nickel"
+    },
+    {
+      "capture": "aureus-blower.jpg",
+      "room": "observatory",
+      "desk": "slate",
+      "tube": "nickel"
+    },
+    {
+      "capture": "observatory-coffee.jpg",
+      "room": "observatory",
+      "desk": "slate",
+      "tube": "nickel"
+    },
+    {
+      "capture": "birthday-setup.jpg",
+      "room": "observatory",
+      "desk": "slate",
+      "tube": "nickel"
+    },
+    {
+      "capture": "birthday-teardown.jpg",
+      "room": "observatory",
+      "desk": "slate",
+      "tube": "nickel"
+    }
+  ]
+}

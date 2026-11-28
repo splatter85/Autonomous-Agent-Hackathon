@@ -1,0 +1,116 @@
+{
+  "muted": true,
+  "headed": true,
+  "errors": [],
+  "captures": [
+    {
+      "capture": "observatory-slate-nickel.jpg",
+      "room": "observatory",
+      "desk": "slate",
+      "tube": "nickel"
+    },
+    {
+      "capture": "conservatory-maple-copper.jpg",
+      "room": "conservatory",
+      "desk": "maple",
+      "tube": "copper"
+    },
+    {
+      "capture": "study-maple-nickel.jpg",
+      "room": "study",
+      "desk": "maple",
+      "tube": "nickel"
+    },
+    {
+      "capture": "bright-original-original.jpg",
+      "room": "bright",
+      "desk": "original",
+      "tube": "original"
+    },
+    {
+      "capture": "nexus-salute.jpg",
+      "room": "observatory",
+      "desk": "slate",
+      "tube": "nickel"
+    },
+    {
+      "capture": "atlas-salute.jpg",
+      "room": "observatory",
+      "desk": "slate",
+      "tube": "nickel"
+    },
+    {
+      "capture": "aureus-salute.jpg",
+      "room": "observatory",
+      "desk": "slate",
+      "tube": "nickel"
+    },
+    {
+      "capture": "observatory-fireworks.jpg",
+      "room": "observatory",
+      "desk": "slate",
+      "tube": "nickel"
+    },
+    {
+      "animation": "observatory-fireworks.webp",
+      "frames": 31,
+      "frame_ms": 160
+    },
+    {
+      "capture": "rolling-colleague.jpg",
+      "room": "observatory",
+      "desk": "slate",
+      "tube": "nickel"
+    },
+    {
+      "capture": "walking-colleague.jpg",
+      "room": "observatory",
+      "desk": "slate",
+      "tube": "nickel"
+    }
+  ],
+  "runtimeBase": "e404d909b0b358c4d14e14f07e0ff8ba538c72e0",
+  "runtimeAtEvidenceInspection": {
+    "scene.js": {
+      "sha256": "d192195a267369464793fe8b179c18ceccbf8b10dc769e936d06bce69f0eede3",
+      "matchesBaseLF": true
+    },
+    "environment.js": {
+      "sha256": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+      "matchesBaseLF": true
+    },
+    "scene-finishing.js": {
+      "sha256": "4ce864d7c875451bec87d37d2d9809fd1ec5b132ae2e780434ddd765ee9caad1",
+      "matchesBaseLF": true
+    },
+    "scene-calibration.json": {
+      "sha256": "28851ccd5ece7a3098a8560b8d72c1a5721d0e69342b402b62f4486704c35c8b",
+      "matchesBaseLF": true
+    },
+    "cast-rig.js": {
+      "sha256": "11111d190e6fee384dcee1322f46a5d374b2d2775da3207ec075614eb52769a4",
+      "matchesBaseLF": true
+    },
+    "cinematic-rig.js": {
+      "sha256": "0e39bf0b524ea96179417c685242452aea2a2e1bd143e7734ca0109bd757f07e",
+      "matchesBaseLF": true
+    },
+    "living-workshop.mjs": {
+      "sha256": "0bdd96ae73e49768ba3e62758da3487bb4fbf83ad39bed94dc220985c2b703f1",
+      "matchesBaseLF": true
+    },
+    "app.js": {
+      "sha256": "652629ba79e1bff068bfda60492ce3b70ad2a76f4559ab5c7c38b3a92566e0c0",
+      "matchesBaseLF": true
+    },
+    "index.html": {
+      "sha256": "0239a25e5328680ec237fe83c724e310e1e85fa23dc8443f408bc8b00401a0c8",
+      "matchesBaseLF": true
+    },
+    "styles.css": {
+      "sha256": "2ba064d973a29c59fae2abac89f5c0889c2cf0f16c481c0403770fd5cec6e430",
+      "matchesBaseLF": true
+    }
+  },
+  "browserExecutable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+}
