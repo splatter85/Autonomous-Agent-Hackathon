@@ -106,3 +106,8 @@ All five authorized IDs implemented and scoped-qualified at `20df416e619ea2af52b
 - Atlas: more frequent and wider horizontal/elevated idle scans within the existing optic aperture; implemented locally.
 - Rain: quieter continuous overlapping loop, retain bed across storm/rain and work admission; implemented locally.
 - **Open — alternative-hand work choreography:** evaluate viewer-right hand for intake pickup and viewer-left hand for outbound tube placement (anatomical right/left are reversed from viewer labels). Owner phrased this as a tentative change. Existing near-side choreography remains intact pending a focused reach, handoff, grip/contact, occlusion and full-cast rendered qualification pass. Do not merely swap side labels. No Package C/D expansion.
+
+
+### Independent visual audit and desk-pop ceiling impact (2026-11-28)
+
+Three native GPT-6.2 Sol XHigh reviewers have now saved [independent reports and a reconciled defect register](prototype/work-notes/visual-audit-review-20261128.md). Confirmed arm layering/clearance and capsule depth-transfer defects are in repair; approval-pose readability is also assigned. Owner explicitly requests drywall chips/dust falling from the ceiling where the fictional desk-pop shot hits. This is a bounded extension of the existing event with synchronized original sound, no lasting clutter, and normal work interruption/cleanup. B remains HOLD pending repairs, non-author verification and consolidated qualification. No general Package C/D authorization is inferred.

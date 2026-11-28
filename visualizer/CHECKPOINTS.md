@@ -252,3 +252,8 @@ Runtime `0c137335e33e05548dd858afa8629903f2afbd98` follows local B candidate `36
 ### Full-cast visual audit — capture complete / independent scrutiny OPEN
 
 Reusable capture and gallery tooling at `3d6a66a8427b20a03f6b3b1d188bce4611cac5bc`. [Audit receipt, concrete triage, and three-Sol reviewer assignments](prototype/work-notes/visual-audit-20261128.md). 72 quick-mode cases, 1,576 originals captured in 189.256s, 344 scene/detail sheets, 29 cross-cast comparisons, 62/62 source and 1,576/1,576 image hashes, zero browser errors. Durable Mac evidence `/Users/rickkaplan/agent-visualizer-visual-audits/20261128-full-cast/index.html`. Native Sol XHigh unavailable; no independent review or repairs claimed, no runtime change.
+
+
+### Independent full-cast visual review — reports saved / repairs IN PROGRESS
+
+The owner's retry successfully launched three native GPT-6.2 Sol XHigh reviewers. Each wrote and read back its own report; [reconciled findings and exclusive repair scopes](prototype/work-notes/visual-audit-review-20261128.md). Independent pixel review confirmed shared capsule layer cuts, Atlas/C-3PO fixture seams, Atlas's bare-tabletop elbow seam and raised desk-pop arm detachment, and weak approval gestures. Source e1162a22852d42e673f78b2171e22d7e5d5b5418; original 1,576-image evidence unchanged. The owner additionally authorized a localized ceiling hit with falling drywall/dust during the existing fictional desk-pop event. Repairs are assigned by exclusive file ownership, with later non-author review and consolidated qualification. No runtime PASS or remote promotion at this checkpoint; B remains HOLD, C/D and main integration remain unstarted.

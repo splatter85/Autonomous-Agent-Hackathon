@@ -248,3 +248,8 @@ Result runtime `20df416e619ea2af52b154a5d484f70e668c67f5`, planning parent `daa1
 ### Polish-B candidate checkpoint (2026-11-28)
 
 Local runtime `1c40ee098e548599a9fbc7e38c20f458a4f75cce` implements P20/P21/P22. [Candidate closeout](../../../visualizer/prototype/work-notes/polish-b-candidate.md) and [evidence](../../../visualizer/prototype/evidence/polish-b/README.md) retain 181 passing unit tests, twelve rendered sequences, existing A regressions and eight native audio cues. HOLD: no native helpers were exposed; independent review, floor/docking visibility and final qualification remain open. No C/D or main integration.
+
+
+### Independent screenshot review and owner-requested desk-pop effect (2026-11-28)
+
+The owner retried native spawning and three GPT-6.2 Sol XHigh agents completed independent non-author visual reviews, now [saved individually and reconciled](../../../visualizer/prototype/work-notes/visual-audit-review-20261128.md). This supersedes the earlier no-helpers review blocker, but confirmed visual defects still require repair and qualification. The owner explicitly added a localized ceiling impact with falling drywall/dust to the existing fictional desk pop. Preserve original work semantics, the fixed scene, quiet Director/cancellation rules and clean rest. Implement this bounded addition with the confirmed arm/ownership repairs, obtain non-author rendered verification, and qualify the frozen combined candidate before promotion. Package C/D, replay, sandbox control and main integration remain outside this work.

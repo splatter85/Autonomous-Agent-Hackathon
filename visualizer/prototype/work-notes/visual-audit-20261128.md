@@ -1,4 +1,6 @@
-# Full-cast visual audit — capture complete, independent review OPEN
+# Full-cast visual audit — capture complete; independent review recorded
+
+Update on the owner's retry: three native GPT-6.2 Sol XHigh reviewers launched successfully and each saved findings in this repo. [Reconciled review, reports and repair checkpoint](visual-audit-review-20261128.md). The earlier unavailable/OPEN language below records the capture-only checkpoint; independent review is now complete, confirmed repairs and the owner's added desk-pop ceiling effect are in progress.
 
 ## Reproduction
 The actual assembled Chromium viewer is driven through public controls under a controlled presentation clock. The harness inventories work phases at 96 ms, repeats at the same cadence, captures planned phase positions plus actual phase entries/grip changes and retains the actual per-frame state. A replay mismatch is a triage fact, not an inferred screenshot label. Quick mode exercises split, local and flagged review, plus every 14 office-preview option and a long explicit idle episode, for each of four robots. Full mode additionally includes standalone dispatch and denser decorative samples. The split outcome covers shared capsule loading and outbound motion in quick mode.
