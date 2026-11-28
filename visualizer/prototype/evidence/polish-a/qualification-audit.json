@@ -13,7 +13,11 @@
     "unit-source": 48,
     "desk-captures": 61,
     "work-captures": 19,
-    "native-video-captures": 2
+    "native-video-captures": 2,
+    "solo-base": 51,
+    "solo-current": 54,
+    "native-audio-base": 0,
+    "native-audio-current": 58
   },
   "performanceMedians": {
     "controlled-32ms": {
@@ -45,5 +49,26 @@
       }
     }
   },
-  "errors": []
+  "errors": [],
+  "soloNativeMedians": {
+    "base": {
+      "mainThreadTaskMsPerFrame": 1.2842083333333332,
+      "scriptMsPerFrame": 0.35085000000000005,
+      "p95FrameIntervalMs": 18.299999999999955,
+      "wallMsPerFrame": 16.665833333333335,
+      "over25ms": 0
+    },
+    "current": {
+      "mainThreadTaskMsPerFrame": 1.4815833333333333,
+      "scriptMsPerFrame": 0.4190583333333333,
+      "p95FrameIntervalMs": 18.40000000000009,
+      "wallMsPerFrame": 16.654999999999998,
+      "over25ms": 0
+    }
+  },
+  "nativeAudio": {
+    "played": 7,
+    "minScheduleOffsetMs": 0.10000002384185791,
+    "maxScheduleOffsetMs": 4.0
+  }
 }
