@@ -80,3 +80,18 @@ Owner authorized P09, P25, P27, P28 and P31. Implemented and qualified; [closeou
 ### Entertainment director and discovery journal continuation (2026-11-28)
 
 Owner authorized P41 and P36. Implemented and qualified together; [closeout](prototype/work-notes/polish-entertainment-closeout.md). The existing animation loop admits automatic office/window events through a shared lightweight policy; 18 decorative discoveries are saved independently from work state. Sandbox Start/Stop remains separate.
+
+### Harder-feature campaign — owner-approved order (2026-11-28)
+
+The [native campaign scope and acceptance](../docs/campaigns/AGENT-VISUALIZER/README.md#post-c20-polish-continuation--harder-feature-campaign-owner-approved-2026-11-28) now defines the ordered continuation from implementation checkpoint `295c7c361db8c4289a7c2f2e4d71ba5dcb106b79`. The earlier Small-first and P41-planned language records historical decisions; P41 and P36 are implemented. Current approval is:
+
+| Order | Package | IDs | Status |
+|---|---|---|---|
+| 1 | Polish-A — Desk personality | P04, P10, P11, P15, P37 | Ready for implementation |
+| 2 | Polish-B — Background characters | P20, P21, P22 | Planned after A |
+| 3 | Polish-C — Animated storytelling | P16, P24 | Planned after B |
+| Deferred | Polish-D — Presentation | P34, P40 | Separate approval |
+| Separate | Activity replay / sandbox control | P38 / P35 | Outstanding; separate scope |
+
+**Owner constraint:** the desk remains work-focused. One optional toy and one personal keepsake at most, normally hidden under the desk/in side storage; only one recreational item out at a time. Retrieve, handle or briefly play, then physically put it away. No permanent toy display, work obstruction, or stranded props. New entertainment uses the existing lightweight director, quiet audio and discovery journal. See the campaign for complete physical, source-truth, performance and acceptance requirements. The next implementation session owns A only.
+
