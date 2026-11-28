@@ -119,3 +119,36 @@ The [C16 recovery and decisions record](../../../visualizer/prototype/work-notes
 When a robot is genuinely idle, Rick wants occasional signs of boredom: rest its chin or the side of its head in one hand, pick up a pen and tap it with a quiet sound synchronized to contact, or doze and wake spontaneously or after a small alarm, a bird bumping the window, or a similarly minor event. This is planned for later. C16 contains no implementation or scheduled date for these additions.
 
 A later design must respect each cast member's reachable hand, head and pen geometry, keep Aureus stoic, and skip poses the rig cannot support. Use the shared quiet budget and existing mute/volume, Stop and reduced-motion behavior. An observed robot needs fresh, explicit idle evidence. Unknown, stale, busy or reviewing activity must not trigger an idle scene. New work interrupts the scene and returns all props safely. Wake and tap cues are decoration and never change queue, work or completion facts.
+
+
+## C17 onward — owner visual corrections and feature campaign (2026-11-28)
+
+This is the current standalone pickup, superseding historical C14/C15 next-action prose. C16 qualified runtime b0caa9f07d642a0e497d8e2977127eaf84909b97 and published payload dbc7b80657a0dbdc1635acedb690f6c1ac0667d4 (114 tests, 64/64 matrix, 24/24 rendered checks). Owner feedback is new work, not a reason to repeat C16. Preserve AV0–AV19 and all historical evidence. The following package IDs are campaign-local planning identifiers, not replacements for native stage IDs.
+
+| Package | Scope and exit gate | Dependencies |
+| --- | --- | --- |
+| C17-R1 | Shared scene layers, masks and paper geometry; targeted screenshots | C16 |
+| C17-R2 | Cast rig corrections; per-robot contact and pose checks | C16; coordinate layer contract with R1 |
+| C17-R3 | Paper and capsule choreography; targeted full work cycles | R1/R2 |
+| C18-F1 | Additional backgrounds and desk/tube style variants; calibrated anchors and provenance | R1 |
+| C18-F2 | Idle personality and wake behaviors; interruption and quiet-budget checks | R2/R3 |
+| C18-F3 | Compact ledger, source attribution and display names; focused UI/reducer tests | C16 |
+| C19 | One independent combined code and rendered visual review; fix findings and freeze exact commit | R1–R3 and F1–F3 |
+| C20 | One scripted final qualification on frozen source; consolidate receipts | C19 |
+| C21 | One integration owner merges, publishes and files consolidated native closeout | C20 |
+| AV16 | Actual ETHOS publisher and independent receiving trace; separate dependency-gated work | Builder authorization and producer readiness |
+
+### Owner feedback inventory
+
+Source: owner document “Can we make more backgrounds.docx”, five pages with screenshots. Preserve these page references for visual comparison.
+
+- R1 (pp. 1–3, 5): move Needs Review sign in front of/below paper stack, clear of arms; intake lamp/button behind arms and paper above machine/desk; tubes behind arms; mask exit mouth so capsule enters behind rim; align review stack and intake sheets to holder perspective; correct intake bottom/tray occlusion; hands render in front of held paper and cylinder where physically appropriate.
+- R2 (pp. 1–3, 5): Aureus smaller hands rotated upward at rest, upper arms behind torso and forearms/hands above desk, natural pen grip, shoulders closer to torso, elbows extend farther for insertion; eliminate head squashing, allow subtle side tilt and faint left/right looks, retain stoic personality. Atlas upper arms behind torso, raise arm arches to match p. 4 reference, lower body so eye moves halfway toward desk, enlarge eye opening and use snappier gaze. Pixel upper arm lower ends extend outward naturally during work.
+- R3 (pp. 1–2, 5): all rigs pick up intake paper by its left edge, improve awkward review placement and completed-tube movements, retrieve outbound capsule from below/behind desk with robot's left arm (viewer right), finish paper rolling reliably for dispatch outcomes, maintain correct hand/cylinder occlusion. Local completion must not fabricate dispatch.
+- F1 (p. 1): more backgrounds and additional desk/tube styles; preserve existing art, independently selectable compatible styles, calibrated masks/anchors. Exact count and aesthetics remain owner choices.
+- F2 (p. 1 and earlier owner feedback): more idle fidgets and left/right glances; chin or side of head resting in hand, pen tapping with quiet synchronized contact sound, doze and spontaneous/alarm/bird-at-window waking. Fresh explicit idle only for observed activity; stop/arrival interrupts, reduced motion and quiet budget respected.
+- F3 (pp. 1, 4–5): rename Aureus display name to C-3PO and humanoid Nexus to Sonny; preserve internal stable IDs. Check contest IP/name eligibility before public submission; do not silently substitute names. Ledger bounded to screenshot's indicated height, vertical scrollbar, one line per collapsed assignment, green check/amber triangle instead of redundant subtitle, detail on expansion. Show email or actual sender/source when evidenced; unknown remains unknown; no invented provenance. Coordinate additive producer field with AV16 without blocking UI fixture implementation.
+
+### Execution discipline
+
+Parallelize only disjoint file ownership; one integration owner resolves shared geometry and state contracts. Each package produces a compact receipt: ID, base/result commit, changed paths, focused checks, evidence path, blockers and next dependency. Commit each useful package; resume from receipt, not full campaign history. Do not run the full matrix during implementation. C19 reviews once and freezes; C20 runs full matrix once on exact frozen source, visible isolated Chrome with physical output muted; if a repair is needed, rerun impacted checks and any affected qualification scope, retaining earlier receipts. Do not add features after freeze. Keep owner listening/visual acceptance separate. C21 performs one consolidated board/NAV/RAM/publication closeout, not one administrative campaign per package. Prioritize contest readiness; defer optional expansion if it threatens November 30 noon CST deadline. AV16 remains independent and cannot block standalone delivery. No changes to concurrent Builder checkout.
