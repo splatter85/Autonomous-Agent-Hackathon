@@ -78,7 +78,9 @@ function makePenPlan(base,restingPen) {
   // Keep the same elbow branch throughout a tap. Registered endpoints and a
   // short dwell let sound follow the first frame that really reaches the desk.
   const tapAngle=117;
-  const surface=scenePoint(restingPen.x-12,restingPen.y-1);
+  // The local result can remain on the mat. The exposed strip behind the
+  // result leaves clearance for the nib between the sheet and the keyboard.
+  const surface=scenePoint(restingPen.x-41,restingPen.y-27);
   const down=solveContact('right',pinchAtNib(surface,tapAngle),parked.pose);
   const up=solveContact('right',pinchAtNib({...surface,y:surface.y-14},tapAngle),down.pose);
   if (Math.max(parked.error,up.error,down.error)>2) return null;
@@ -137,7 +139,7 @@ function wakeDrawing(scene,kind) {
       group.setAttribute('opacity',String(.75*ease((t+1.2)/.22)*ease((1.35-t)/.25)));
     }};
   }
-  const clock=add(group,'g',{transform:'translate(894 594)'});
+  const clock=add(group,'g',{transform:'translate(552 598)'});
   add(clock,'ellipse',{cx:0,cy:3,rx:11,ry:3,fill:'#403a31',opacity:.3});
   add(clock,'circle',{cx:0,cy:-5,r:8,fill:'#d5c6a3',stroke:'#695e4c','stroke-width':2});
   add(clock,'path',{d:'M0 -10 V-5 H4',fill:'none',stroke:'#554d41','stroke-width':1.4});
@@ -223,14 +225,20 @@ export function createIdlePerformance({scene,restingPen,putPen,onCue=()=>{}}) {
         result.label=state.held?'Tapping the pen':t-idlePenStart>6.5?'Returning the pen':'Reaching for the pen';
       }
     } else returnPen();
+    // A quiet vocalization on selected reclines shares the same admission and
+    // audio budget as the hand work. Each source episode can emit it only once.
+    const humTime={pixel:22,nexus:29,atlas:26,aureus:25}[character];
+    if ((pass+cast.indexOf(character))%3===0 && t>=humTime && t<humTime+.25) {
+      emit(character==='aureus'?'thought':'hum','recline',neck??scenePoint(768,425),.38);
+    }
     const kind=['spontaneous','alarm','bird'][(pass+cast.indexOf(character))%3];
     if(waking && kind!=='spontaneous' && !blocked.has('wake')) {
       wake??=wakeDrawing(scene,kind);
       wake?.draw(wakeTime);
       if(wakeTime>=0) {
-        const position=kind==='bird'?scenePoint(1100,220):scenePoint(894,589);
+        const position=kind==='bird'?scenePoint(1100,220):scenePoint(552,593);
         emit('wake-'+kind,'wake',position,.45);
-        pose.gazeX=.48*windowWeight(wakeTime,-.1,.23,1.35);
+        pose.gazeX=(kind==='bird'?.48:-.48)*windowWeight(wakeTime,-.1,.23,1.35);
       }
     } else clearWake();
     if(wakeTime>=0 && wakeTime<.85 && kind==='spontaneous' && !blocked.has('wake'))

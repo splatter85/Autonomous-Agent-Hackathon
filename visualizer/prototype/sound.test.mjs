@@ -136,3 +136,26 @@ test('a replacement graph with the same panner failure stays unavailable on the 
   assert.equal(await sound.setEnabled(true),false);
   assert.equal(builds,2);assert.equal(sound.enabled,false);assert.equal(sound.snapshot().failure,'NotSupportedError');
 });
+
+test('decorative contact cues use actual source position, occurrence identity and a shared quiet budget', async()=>{
+  const {sound,event,advance,sources}=mockAudio();
+  await sound.setEnabled(true);
+  assert.equal(event('pen-tap','beat-1',{position:{x:832},at:2800,intensity:.46,robotId:'nexus'}),true);
+  const row=sound.trace().at(-1);
+  assert.ok(row.pan>0);assert.equal(row.intensity,.46);assert.equal(row.robotId,'nexus');
+  assert.equal(row.sourceAt,2800);assert.equal(row.decorative,true);
+  assert.equal(event('pen-tap','beat-1'),false);
+  assert.equal(event('hum','overlap'),false);
+  advance(290);
+  assert.equal(event('pen-tap','beat-2'),true);
+  assert.equal(event('nib','stroke'),true);
+  sound.cancelDecorative();
+  assert.equal(sound.snapshot().active,1);
+  assert.equal(sources.at(-1).stopTime,undefined);
+  advance(350);
+  assert.equal(event('wake-alarm','wake-1',{reduced:true}),false);
+  assert.equal(event('wake-alarm','wake-1'),false);
+  assert.equal(event('fireworks','spark'),true);
+  assert.equal(event('director','signal'),true);
+  assert.equal(sources.at(-2).stopTime,1.013);
+});

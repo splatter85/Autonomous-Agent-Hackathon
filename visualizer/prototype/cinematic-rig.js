@@ -58,9 +58,10 @@ export function installCastFingers({character,side,curl,defs,sprite,uid,spec}) {
       // Oppose the innermost digit while the remaining digits fold into
       // their registered knuckles. Atlas uses its three-finger gripper.
       if(mode==='thumbs-up'){
-        const opposed=outside===0,sign=side==='right'?-1:1;
-        const turn=sign*(opposed?126:-(8+12*outside))*value;
-        const length=1-(opposed ? .13 : .54+.12*outside)*value;
+        const opposed=character!=='aureus'&&outside===0,sign=side==='right'?-1:1;
+        const turn=sign*(opposed?176:-(22+16*outside))*value;
+        const closedLength=opposed?(character==='atlas'?.78:1.03):.31-.05*outside;
+        const length=1+(closedLength-1)*value;
         pivot.setAttribute('transform',`translate(${x} ${y}) rotate(${turn}) scale(1 ${length}) translate(${-x} ${-y})`);
         continue;
       }

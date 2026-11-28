@@ -1,0 +1,89 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createCastRotation,createIdlePerformance,idleEvidence,workPace} from './c18-idle.mjs';
+import {pixelContact} from './motion.js';
+
+const parking={x:816,y:634,rotation:131};
+const necks={pixel:[768,434],nexus:[770,281],atlas:[770,473],aureus:[776,322]};
+
+function stage() {
+  const events=[],moves=[],scene={deskPropsLayer:{},placeProp(name,layer){this.owner=layer;}};
+  const act=createIdlePerformance({scene,restingPen:parking,putPen:p=>moves.push(p),onCue:e=>events.push(e)});
+  const gripLayer={};
+  function frame(time,character='pixel',flags={}) {
+    const [x,y]=necks[character];
+    const sample=act.sample({time,character,scope:'test',eligible:true,quiet:true,neck:{x,y},...flags});
+    if(sample) act.updateContact(pixelContact(sample.pose,'right'),gripLayer);
+    return sample;
+  }
+  return {frame,act,scene,events,moves,gripLayer};
+}
+
+test('fresh explicit idle, review, saved exports and verified queue sizes have separate meanings',()=>{
+  const observation={quality:{activity:'current'},phase:'idle',activeItem:null,
+    workload:{pendingQuality:'current',pending:0},reviewCount:3};
+  assert.equal(idleEvidence({observation,feedCurrent:true}),true);
+  assert.equal(idleEvidence({observation,feedCurrent:false}),false);
+  for(const phase of ['reviewing','working',null,'waiting','stopped'])
+    assert.equal(idleEvidence({observation:{...observation,phase},feedCurrent:true}),false);
+  assert.equal(idleEvidence({observation:{...observation,quality:{activity:'stale'}},feedCurrent:true}),false);
+  for(const pendingQuality of ['stale','unavailable']) {
+    const workload={pendingQuality,pending:4};
+    assert.equal(idleEvidence({observation:{...observation,workload},feedCurrent:true}),false);
+    assert.equal(workPace({observation:{...observation,phase:'working',activeItem:'item',workload},feedCurrent:true}),1);
+  }
+  const working={...observation,phase:'working',activeItem:'item',workload:{pendingQuality:'current',pending:4}};
+  assert.equal(workPace({observation:working,feedCurrent:true}),1.55);
+  assert.equal(workPace({observation:working}),1);
+  assert.equal(idleEvidence({demoState:{phase:'idle',activeItem:null,queued:[],history:[]}}),false);
+});
+
+test('rendered grip controls pen ownership and each contact fires once per rig',()=>{
+  for(const character of Object.keys(necks)) {
+    const s=stage();
+    s.frame(0,character);
+    for(const ms of [32000,33400,34870,34920,35600,35640,36570,36600]) s.frame(ms,character);
+    assert.equal(s.scene.owner,s.gripLayer);
+    assert.equal(s.events.length,3);
+    assert.equal(new Set(s.events.map(e=>e.id)).size,3);
+    for(const event of s.events) {
+      assert.equal(event.robotId,character);assert.equal(event.decorative,true);
+      assert.equal(event.cue,'pen-tap');
+      assert.ok(Math.hypot(event.position.x-775,event.position.y-607)<=2);
+    }
+    s.frame(39000,character);
+    assert.equal(s.act.ownsPen,false);assert.equal(s.scene.owner,s.scene.deskPropsLayer);
+    assert.deepEqual(s.moves.at(-1),{visible:true,...parking,scale:1});
+  }
+});
+
+test('interruptions park a borrowed pen and suppress the remainder of the interrupted phrase',()=>{
+  const s=stage();s.frame(0);s.frame(33600);assert.equal(s.act.ownsPen,true);
+  assert.equal(s.frame(34000,'pixel',{quiet:false}),null);assert.equal(s.act.ownsPen,false);
+  s.frame(34880);assert.equal(s.events.length,0);assert.equal(s.act.ownsPen,false);
+  s.frame(40000,'pixel',{eligible:false});s.frame(80000);
+  assert.equal(s.act.ownsPen,false);assert.equal(s.events.length,0);
+  s.frame(113600);assert.equal(s.act.ownsPen,true);
+  s.act.cancel();assert.equal(s.scene.owner,s.scene.deskPropsLayer);
+});
+
+test('support uses registered reach and a shuffled rotation never immediately repeats',()=>{
+  for(const [id,supported] of [['pixel',true],['nexus',false],['atlas',true],['aureus',false]]) {
+    const s=stage();s.frame(0,id);assert.equal(/hand/.test(s.frame(11000,id).label),supported);
+  }
+  let current='pixel';const draw=createCastRotation({random:()=>.61}),seen=new Set();
+  for(let i=0;i<3;i++){const next=draw.next(current);assert.notEqual(next,current);seen.add(next);current=next;}
+  assert.equal(seen.size,3);
+});
+
+test('wake cue coincides with the opening frame and is consumed once',()=>{
+  for(const [id,wake,cue] of [['pixel',85000,'wake-soft'],['nexus',100000,'wake-alarm'],['atlas',85000,'wake-bird']]) {
+    const s=stage();s.frame(0,id);
+    assert.equal(s.frame(wake-500,id).pose.blink,true);
+    const opened=s.frame(wake+16,id);
+    assert.equal(opened.label,'Waking');assert.equal(opened.pose.blink,false);
+    if(cue==='wake-alarm') assert.ok(opened.pose.gazeX<0);
+    if(cue==='wake-bird') assert.ok(opened.pose.gazeX>0);
+    s.frame(wake+80,id);assert.deepEqual(s.events.map(e=>e.cue),[cue]);
+  }
+});

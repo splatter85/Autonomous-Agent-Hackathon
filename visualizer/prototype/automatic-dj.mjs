@@ -427,7 +427,13 @@ export function createAutomaticDj({
     if (configRequest || disposed) return;
     const deadline = withDeadline(lifetime.signal, 8000);
     configRequest = Promise.resolve().then(async () => {
-      const local = await readLocalManifest(deadline.signal);
+      let local = null;
+      try {
+        local = await readLocalManifest(deadline.signal);
+      } catch (error) {
+        // Browsers with site storage disabled can still use the owner's served manifest.
+        if (!['SecurityError', 'InvalidStateError', 'NotAllowedError'].includes(error?.name)) throw error;
+      }
       deadline.signal.throwIfAborted();
       if (local !== null) {
         const parsed = validateDjConfig(local);

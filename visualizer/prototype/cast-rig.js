@@ -213,9 +213,32 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
     drawBearing(fore,...e,character==='atlas'?15:17,metalFill);
     sprite(fore,side+'Fore');
     drawBearing(palm,...w,character==='atlas'?15:13,metalFill);
-    sprite(palm,side+'Palm');
+    let setPalmThumb=null;
+    if(character==='aureus'&&side==='right'){
+      // His thumb is photographed on the palm sprite. Mask its actual outline
+      // and pivot it at the basal joint while the four separate fingers fold.
+      const thumbPath='M319 701 L322 674 L343 646 L362 635 L374 636 L380 644 L375 654 L358 674 L337 702Z';
+      const thumbClip=element(defs,'clipPath',{id:uid+'-thumb-outline',clipPathUnits:'userSpaceOnUse'});
+      element(thumbClip,'path',{d:thumbPath});
+      const palmClip=element(defs,'clipPath',{id:uid+'-palm-outline',clipPathUnits:'userSpaceOnUse'});
+      element(palmClip,'path',{d:'M320 590 H460 V710 H320Z '+thumbPath,'clip-rule':'evenodd'});
+      const palmFace=element(palm,'g');
+      sprite(palmFace,'rightPalm');
+      const thumb=element(palm,'g',{display:'none','data-cast-thumb':'right'});
+      drawBearing(thumb,365,649,8,metalFill);
+      const articulation=element(thumb,'g');
+      sprite(element(articulation,'g',{'clip-path':'url(#'+uid+'-thumb-outline)'}),'rightPalm');
+      setPalmThumb=(mode,amount)=>{
+        const raised=mode==='thumbs-up'&&amount>0;
+        thumb.setAttribute('display',raised?'inline':'none');
+        if(raised){
+          palmFace.setAttribute('clip-path','url(#'+uid+'-palm-outline)');
+          articulation.setAttribute('transform',`rotate(${158*amount} 365 649)`);
+        } else palmFace.removeAttribute('clip-path');
+      };
+    }else sprite(palm,side+'Palm');
     const setDigits=installCastFingers({character,side,curl,defs,sprite,uid,spec});
-    arms[side]={group,upper,fore,palm,propLayer,fingers,curl,setDigits};
+    arms[side]={group,upper,fore,palm,propLayer,fingers,curl,setDigits,setPalmThumb};
   }
 
   const pose={lean:0,recline:0,tilt:0,gazeX:0,gazeY:0,view:'front',expression:'neutral',blink:false};
@@ -274,6 +297,7 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
         .scale(1-.08*amount,1-bend*amount).translate(-gx,-gy);
       transform(arm.curl,curlFrame);
       arm.setDigits(mode,amount);
+      arm.setPalmThumb?.(mode,amount);
       arm.group.setAttribute('data-grip-mode',mode);
       arm.group.setAttribute('data-link-extension',elbow.stretch.toFixed(3));
       world[side+'Shoulder']=shoulder;world[side+'Elbow']={x:elbow.x,y:elbow.y};world[side+'Wrist']=wrist;

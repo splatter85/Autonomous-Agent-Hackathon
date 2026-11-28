@@ -208,12 +208,17 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},seed=14741}={}){
    node(g,'path',{d:'M-19 -31 L18 -36 M-25 -16 L25 -22',stroke:'#517b6c','stroke-width':8});
    node(g,'circle',{cx:0,cy:-76,r:6,fill:'#d4e0c2'});
   }else if(kind==='blower'){
-   node(g,'path',{d:'M-24 -5 L0 -5 V5 H-24Z',fill:'#8ba18c',stroke:'#506451','stroke-width':1.5});
-   node(g,'path',{'data-blower':true,d:'M0 0 Q30 -14 38 0',fill:'none',stroke:'#d6bd79','stroke-width':8,'stroke-linecap':'round'});
+   node(g,'path',{d:'M-24 -4 L-2 -7 L3 -5 V5 L-2 7 L-24 4Z',fill:'#65b7a4',stroke:'#2e514f','stroke-width':2});
+   for(const [stroke,width] of [['#5c3b34',11],['#f4c38d',7.5],['#fff0c9',2]]){
+    node(g,'path',{'data-blower-ribbon':true,...(width===7.5?{'data-blower':true}:{}),d:'M0 0 Q12 -4 25 -9',fill:'none',stroke,'stroke-width':width,'stroke-linecap':'round'});
+   }
+   node(g,'path',{d:'M-5 -7 L-1 -7 L1 6 L-3 7Z',fill:'#f5dcad'});
   }else if(kind==='popper'){
    node(g,'path',{d:'M-12 24 L-10 -42 L14 -42 L11 24Z',fill:'#c6a66b',stroke:'#6b5e43','stroke-width':2});
    node(g,'ellipse',{cx:2,cy:-42,rx:12,ry:4,fill:'#587b67',stroke:'#d1bf8d','stroke-width':2});
-   for(let i=0;i<7;i++)node(g,'path',{'data-confetti':i,d:'M0 -44 l5 -3',stroke:['#7ea892','#c4a270','#b8c6ac'][i%3],'stroke-width':3,fill:'none'});
+   node(g,'path',{d:'M-10 -23 L14 -34 M-11 -8 L13 -19',stroke:'#607e74','stroke-width':5});
+   for(let i=0;i<12;i++)node(g,'path',{'data-confetti':i,d:'M0 -44 q4 -6 9 -3',
+    stroke:['#f5d591','#a5dfd2','#efaaa0'][i%3],'stroke-width':3.8,'stroke-linecap':'round',fill:'none'});
   }else if(kind==='desk-pop'){
    node(g,'path',{d:'M-6 14 L-10 -4 L-8 -30 H3 V-1 L11 3 L12 12 L4 12 L4 26 H-4Z',fill:'#53675e',stroke:'#c5bc9c','stroke-width':2});
    node(g,'path',{'data-pop-puff':true,d:'M-3 -37 Q-18 -44 -5 -51 Q5 -63 15 -49 Q27 -46 15 -36Z',fill:'#d9d6bb',opacity:0});
@@ -223,7 +228,7 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},seed=14741}={}){
     for(let i=0;i<12;i++){
      const angle=(i+burst/3)*Math.PI/6,dx=Math.cos(angle),dy=Math.sin(angle);
      node(shell,'path',{d:`M${dx*12} ${dy*10} Q${dx*38} ${dy*30-4} ${dx*68} ${dy*55+10}`,
-      fill:'none',stroke:['#f1ca80','#98c8b0','#ebccce'][(i+burst)%3],'stroke-width':2.3,'stroke-linecap':'round'});
+      fill:'none',stroke:['#ffe5a1','#a6f4d6','#ffd5e5'][(i+burst)%3],'stroke-width':3.9,'stroke-linecap':'round'});
     }
    }
   }
@@ -269,19 +274,28 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},seed=14741}={}){
   if(kind!=='thumbs'){
    show(prop,visible);
    if(kind==='fireworks'){
-    const origins=[[1050,233],[1146,192],[1009,168]];
+    const origins=[[1026,248],[1110,203],[967,178]];
     for(const shell of prop.children){
      const i=Number(shell.getAttribute('data-firework-burst')),u=clamp((t-.15-i*.19)/.44);
      const [x,y]=origins[i];
-     move(shell,x,y+20*u*u,.12+.86*(1-(1-u)**2));
-     shell.setAttribute('opacity',Math.sin(u*Math.PI)*.85);
+     move(shell,x,y+20*u*u,.16+1.12*(1-(1-u)**2));
+     shell.setAttribute('opacity',Math.sin(u*Math.PI)**.67*.96);
     }
    }else {
     // Attached after final rig composition in updateContacts(), never screen-guessed.
     prop.setAttribute('data-hand-owned',hatOnHead?'head':'right');
     if(hatOnHead)move(prop,hatOnHead.x,hatOnHead.y,1,0);
-    if(kind==='blower'){const path=prop.querySelector('[data-blower]'),length=12+Math.sin(Math.PI*clamp((t-.24)/.5))*78;path.setAttribute('d',`M0 0 Q${length*.5} -5 ${length} 0`);}
-    if(kind==='popper')for(const piece of prop.querySelectorAll('[data-confetti]')){const i=Number(piece.getAttribute('data-confetti')),u=clamp((t-.4)/.5);move(piece,Math.sin(i*1.9)*u*80,-u*100+u*u*110);piece.setAttribute('opacity',t>.4?1-u:0);}
+    if(kind==='blower'){
+     const open=Math.sin(Math.PI*clamp((t-.24)/.5)),length=25+76*open,rise=9+23*open,curl=12-8*open;
+     const shape=`M0 0 Q${length*.34} -2 ${length} ${-rise} q${curl} ${-curl} 0 ${-curl*1.4} q${-curl} -1 ${-curl*.7} ${curl*.6}`;
+     for(const ribbon of prop.querySelectorAll('[data-blower-ribbon]'))ribbon.setAttribute('d',shape);
+    }
+    if(kind==='popper')for(const piece of prop.querySelectorAll('[data-confetti]')){
+     const i=Number(piece.getAttribute('data-confetti')),u=clamp((t-.4)/.5);
+     const spread=Math.sin(i*2.4)*u*132;
+     const rise=-Math.sin(Math.PI*u)*72+(i%3-1)*u*24+u*u*37;
+     move(piece,spread,rise);piece.setAttribute('opacity',t>.4?1-u*.86:0);
+    }
     if(kind==='desk-pop'){const puff=prop.querySelector('[data-pop-puff]'),u=clamp((t-.4625)/.27);puff.setAttribute('opacity',t>.4625?(1-u)*.65:0);puff.setAttribute('transform',`translate(0 ${-u*23}) scale(${1+u*.45})`);}
    }
   }
