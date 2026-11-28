@@ -48,18 +48,36 @@ a claim that every file in a directory shares one owner.
 
 ### `SRC-visualizer-campaign` Visualizer campaign and verification
 - Kind: source-family
-- Aliases: visualizer work items; AV0-AV12; Operator's Workshop campaign
-- Summary: Read the campaign for stage scope, producer dependency and qualification. The checkpoint ledger records reviewed prototype observations and the earlier APL-to-Hackathon transfer. The campaign links to the native work board for stage status.
-- Evidence: docs/campaigns/AGENT-VISUALIZER/README.md; visualizer/CHECKPOINTS.md; README.md
-- Related: none
+- Aliases: visualizer work items; AV0-AV17; Operator's Workshop campaign
+- Summary: Read the campaign and latest checkpoints for scope, integration and remaining gates. AV12-AV14 have qualified standalone implementation; AV11 and AV15 retain actual listening. AV16 requires the actual producer and AV17 owns integrated regression and owner acceptance. The campaign links to the native status board.
+- Evidence: docs/campaigns/AGENT-VISUALIZER/README.md; visualizer/CHECKPOINTS.md; visualizer/IMPLEMENTATION_PLAN.md; README.md
+- Related: SRC-visualizer-sound; SRC-visualizer-awareness; JRN-visualizer-av-qualification; JRN-visualizer-observations
 - Review: candidate
-- Revision: 6d461072c49b8d792277a8e39ce1acd3b5a3e72f03a472dc9c32568a66216176
+- Revision: 73c1540dea92fd15aae8f3145511e98750cf7bffce9db82b71f618dfb67fc73f
 
 ### `SRC-visualizer-rig` Robot rig, props and motion
 - Kind: source-family
-- Aliases: Pixel rig; paper curl; capsule; work choreography; room registration
-- Summary: Start with the rig guide and scene calibration. The scene handles visible props and paper shape, while the motion module drives contacts for the shared workstation. Cast registration identifies the alternative character and room assets.
-- Evidence: visualizer/README.md; visualizer/prototype/scene.js; visualizer/prototype/scene-calibration.json; visualizer/prototype/motion.js; visualizer/prototype/cast-registration.json
-- Related: none
+- Aliases: Pixel rig; paper curl; capsule; work choreography; room registration; Aureus seated; finger articulation; contact shadows
+- Summary: Start at the C12 continuation, prototype guide and preserved scene calibration. The scene and contact solver preserve held paper, nib and carrier ownership; source-derived cast fingers and seated Aureus support retain those anchors. Scene finishing adds restrained shadows and tube reflections. Complete hidden anatomy remains outside the fixed-camera art.
+- Evidence: visualizer/README.md; visualizer/prototype/README.md; visualizer/prototype/scene.js; visualizer/prototype/scene-calibration.json; visualizer/prototype/motion.js; visualizer/prototype/cast-registration.json; visualizer/prototype/cast-rig.js; visualizer/prototype/cinematic-rig.js; visualizer/prototype/scene-finishing.js; visualizer/prototype/cinematic.test.mjs
+- Related: SRC-visualizer-awareness; JRN-visualizer-av-qualification
 - Review: candidate
-- Revision: 6d461072c49b8d792277a8e39ce1acd3b5a3e72f03a472dc9c32568a66216176
+- Revision: c3a1a34a5e82d1b45f7a30eb2a7cae52b6aebeb71ab7a5539642010a2b2a4b5b
+
+### `SRC-visualizer-awareness` Environmental gaze and working personality
+- Kind: source-family
+- Aliases: Atlas sideways eye; gaze while writing; working glances; pen adjustment; eye-first turn
+- Summary: Awareness projects tracked prop positions into supported eye frames and leads registered head turns. Seeded glances compose over primary contact choreography; pen adjustment is limited to a clear nib interval. Confirmed-work and idle gates prevent cosmetic acting from inventing agent events.
+- Evidence: visualizer/prototype/awareness.js; visualizer/prototype/awareness.test.mjs; visualizer/prototype/cast-rig.js; visualizer/prototype/pixel-head.js; visualizer/prototype/personality.js; visualizer/prototype/app.js
+- Related: SRC-visualizer-rig; SRC-visualizer-sound; JRN-visualizer-av-qualification
+- Review: candidate
+- Revision: 73c1540dea92fd15aae8f3145511e98750cf7bffce9db82b71f618dfb67fc73f
+
+### `SRC-visualizer-sound` Local workshop sound and cue timing
+- Kind: source-family
+- Aliases: Workshop sounds; cue timing; Director and Continuity volumes; original foley; printer sound
+- Summary: A sound gesture enables the original synthesized stereo mix. Physical draw hooks and explicit demonstration role events trigger cues; mute, pause, reset and hidden tabs cancel voices. Independent category gains keep frequent Continuity quieter. Source recipes and test/capture routes require no remote sound service; audible listening remains open.
+- Evidence: visualizer/prototype/sound.js; visualizer/prototype/sound.test.mjs; visualizer/prototype/app.js; visualizer/prototype/qa/sound-evidence.mjs; visualizer/prototype/README.md
+- Related: SURF-operators-workshop; JRN-visualizer-av-qualification
+- Review: candidate
+- Revision: 73c1540dea92fd15aae8f3145511e98750cf7bffce9db82b71f618dfb67fc73f

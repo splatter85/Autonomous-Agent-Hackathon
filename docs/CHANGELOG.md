@@ -9,6 +9,31 @@ Derived from closeout results; agents write each result once.
 ```tokenslang-change
 {
   "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-ec12c9ebf1ec4a3be243",
+  "title": "Eye tracking and environmental awareness",
+  "summary": "Independent eye travel, aperture constraints, eye-first turns and target reacquisition are implemented across all supported robots and views; qualified source is integrated into main.",
+  "status": "completed",
+  "date": "2026-11-27",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "agent-visualizer-awareness",
+    "why": "Execute the authorized AV11-AV15 polish campaign from C9 while preserving factual source semantics and original art.",
+    "checks": [
+      "20 actual-rig view comparisons changed visible eyes with zero hand-grip displacement.",
+      "64 actual Chrome cases passed; 18 Atlas ink/arrival frames retained zero grip drift.",
+      "Native main and GitHub main verified at f54ec4bdbe6b333e499c030a173024849af596d9."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
   "id": "work-e31fd2142f8939eca22e",
   "title": "Observation scaffold correctness review",
   "summary": "KEEP the source-scoped scaffold. Forty-two focused tests, 36 real-browser import cases and additional author enumeration passed. Actual producer qualification is deferred to AV11 because Rick and the coordinator confirm the runtime has not been built.",
@@ -135,6 +160,31 @@ Derived from closeout results; agents write each result once.
 ```tokenslang-change
 {
   "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-351ad1cc80b6d2bf0d6e",
+  "title": "Personality and working micro-behaviors",
+  "summary": "Distinct seeded working glances, thinking, hums, safe lifted-nib pen adjustment and queued-intake reactions compose without creating factual agent events; qualified source is integrated into main.",
+  "status": "completed",
+  "date": "2026-11-27",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "agent-visualizer-acting",
+    "why": "Execute the authorized AV11-AV15 polish campaign from C9 while preserving factual source semantics and original art.",
+    "checks": [
+      "Eight awareness tests plus full 62-test suite passed.",
+      "Independent 128-run sweep: 230400 samples, no cosmetic pen rotation during nib contact.",
+      "Long-work and role-burst browser checks passed; imported observations remain settled and silent."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
   "id": "work-2563b1ecdc7b44f02629",
   "title": "Set up EUTONOS for the contest repository",
   "summary": "Project registration, Docs, delegation, dashboard, native board, NAV and RAM are ready on the existing runtime.",
@@ -176,6 +226,31 @@ Derived from closeout results; agents write each result once.
     "why": "Continue existing implementation and artwork from verified evidence.",
     "checks": [
       "visualizer/prototype/work-notes/c7-native-review-c8.md: independent AV5 KEEP disposition and native screenshots"
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-01f50b89ec94770ef644",
+  "title": "Physical animation and cinematic polish",
+  "summary": "Twenty-two additional source-derived finger bands, seated Aureus waist/upper-thigh support, smooth return poses and restrained shadows/reflections are integrated; original artwork and calibration are unchanged.",
+  "status": "completed",
+  "date": "2026-11-27",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "agent-visualizer-cinematic",
+    "why": "Execute the authorized AV11-AV15 polish campaign from C9 while preserving factual source semantics and original art.",
+    "checks": [
+      "Three cinematic tests and independent non-author render/image review passed.",
+      "Final 64 cases maximum projected grip error 1.6078e-13 scene pixels.",
+      "All 78 prior media files, complete setup tree and runtime interface match C9; below-desk Aureus anatomy remains outside source coverage."
     ]
   }
 }

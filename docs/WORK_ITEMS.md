@@ -863,16 +863,19 @@
         },
         "checkpoint": {
           "checks": [
-            "42 focused Node tests; independent Windows Chrome cast, room, keyboard, narrow, normal and reduced-motion coverage; final owner smoke 1 received / 1 completed / 0 review; 105 code/config/media paths unchanged from audited8993426; setup tree48905561 preserved; native NAV and adoption verified; normal GitHub main push and ls-remote readback passed."
+            "62 focused tests passed on native Windows and the staging runtime.",
+            "64/64 actual Chrome cases, eight edge groups, and 408 timing pairs within 80 ms.",
+            "Independent code, source-art, exact media hash and stored-recording review completed; no role contract or Hermes process changed.",
+            "Native main and GitHub main verified at f54ec4bdbe6b333e499c030a173024849af596d9."
           ],
           "date": "2026-11-27",
-          "result": "C9 standalone visualizer is integrated and published on GitHub main e5176b7da53e844d768ba054a0680fa00936be02. The owner checkout is clean at that commit; its loopback preview passed a real normal Chrome work cycle. Native NAV resolves nine committed routes and all 36 bindings, preserving the existing receiving-desk records and contracts.",
-          "what": "C9 standalone visualizer is integrated and published on GitHub main e5176b7da53e844d768ba054a0680fa00936be02. The owner checkout is clean at that commit; its loopback preview passed a real normal Chrome work cycle. Native NAV resolves nine committed routes and all 36 bindings, preserving the existing receiving-desk records and contracts.",
-          "why": "Continue verified C7/C8 without recreating artwork, repair observed transfer details and paper rolling, and preserve a durable native campaign and honest runtime boundary."
+          "result": "AV12-AV14 meet standalone implementation scope. AV11 and AV15 retain the real listening/fatigue gate. AV16 remains blocked on the actual ETHOS producer; AV17 remains planned for integrated regression and owner acceptance.",
+          "what": "Integrated the verified AV11-AV15 sensory implementation and full-cast evidence into GitHub main.",
+          "why": "The owner requested autonomous implementation, independent review, safe integration and a local preview."
         },
-        "last_work_request": "93e510316655d144aef0921aed20a41de5e638866c374025af6c6a4a4d2e1852",
+        "last_work_request": "ee93659ad030e9579da90affb28012aa42f81b9ebeca96d168500d4d3f3b6089",
         "progress": {
-          "basis": "AV0-AV10 complete in standalone scope; five new polish stages planned, actual producer and owner acceptance remain open. Overall effort unknown.",
+          "basis": "AV0-AV10 and AV12-AV14 are complete in their scoped implementation; AV11/AV15 listening, actual producer integration and final owner acceptance remain. Overall remaining effort is unknown and is not averaged from stage counts.",
           "percent": null,
           "updated_on": "2026-11-27"
         },
@@ -1022,7 +1025,7 @@
         }
       },
       "id": "agent-visualizer",
-      "next_action": "Implement AV11-AV15 sensory and cinematic polish from the saved research; AV16 actual source qualification remains blocked on the Builder and AV17 requires real-source regression and owner acceptance.",
+      "next_action": "Complete owner sound audition on the local preview, then wait for the authorized actual producer before AV16. Maintain NAV/RAM and exact publication readback.",
       "status": "active",
       "summary": "Continue the existing visualizer from C7/C8, preserve artwork/provenance, integrate with the contest repository and EUTONOS, refine observed defects and qualify a read-only connection to actual ETHOS activity. The original receiving-desk campaign and role contracts remain owned by the contest Builder.",
       "title": "Agent Visualizer contest integration",
@@ -1734,18 +1737,72 @@
             "kind": "created",
             "recorded_at": "2026-11-28T00:38:50.040564+00:00"
           },
-          "events": [],
+          "events": [
+            {
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": null,
+                "session": null
+              },
+              "decision": "DEFER",
+              "event_id": "c19b3c5f-baf1-5b21-ba9d-9e912826a31b",
+              "evidence": [
+                "Three native gpt-6.2-astra Ultra helpers performed disjoint authoring and rotated non-author review; coordinator files their exact receipts.",
+                "Fourteen original sound families, four variations, cast voices, stereo buses and cancellation are implemented. Real recordings passed signal, headroom and timing checks; actual listening remains open.",
+                "Seven sound-specific tests passed, including partial graph failure and retry.",
+                "65 actual browser trials; Continuity 9.29 dB below Director; no third-party samples acquired.",
+                "Source and capture hashes in visualizer/prototype/evidence/av11-audio/manifest.json.",
+                "Review scope and open gates: visualizer/prototype/evidence/av15/README.md."
+              ],
+              "human": null,
+              "kind": "reviewed",
+              "recorded_at": "2026-11-28T01:20:00.326110+00:00",
+              "reviewed_revision": "105b897bf344be304656b31948524ca82db88408e44a1808c55f16549cb63a6f",
+              "source_commit": "f54ec4bdbe6b333e499c030a173024849af596d9"
+            },
+            {
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": null,
+                "session": null
+              },
+              "event_id": "a655682b-6837-55a5-af9f-42daa93e64fb",
+              "evidence": [
+                "Normal atomic push published main and work/agent-visualizer-20261127; git ls-remote and local refs both read f54ec4bdbe6b333e499c030a173024849af596d9.",
+                "The isolated main worktree was clean before fast-forward; the separate dirty owner checkout was not edited. Integration does not certify open listening or actual-source gates."
+              ],
+              "human": null,
+              "kind": "integrated",
+              "recorded_at": "2026-11-28T01:20:02.197660+00:00",
+              "source_commit": "f54ec4bdbe6b333e499c030a173024849af596d9",
+              "target_commit": "f54ec4bdbe6b333e499c030a173024849af596d9",
+              "target_ref": "refs/heads/main",
+              "verification": "raw-git-ancestry",
+              "verified": true
+            }
+          ],
           "profile": "eutonos.work-attribution.v1"
         },
-        "last_work_request": "c926fa08a55a9497658d84180d689a836953562d7a4f3903a078491599944d00",
+        "checkpoint": {
+          "checks": [
+            "Seven sound-specific tests passed, including partial graph failure and retry.",
+            "65 actual browser trials; Continuity 9.29 dB below Director; no third-party samples acquired.",
+            "Source and capture hashes in visualizer/prototype/evidence/av11-audio/manifest.json."
+          ],
+          "date": "2026-11-27",
+          "result": "Fourteen original sound families, four variations, cast voices, stereo buses and cancellation are implemented. Real recordings passed signal, headroom and timing checks; actual listening remains open.",
+          "what": "Fourteen original sound families, four variations, cast voices, stereo buses and cancellation are implemented. Real recordings passed signal, headroom and timing checks; actual listening remains open.",
+          "why": "Execute the authorized AV11-AV15 polish campaign from C9 while preserving factual source semantics and original art."
+        },
+        "last_work_request": "35f502c695a81cabdc9264f44a725a8936de95f215b377768b52212e33856ae6",
         "progress": {
-          "basis": "Implementation in progress; qualification and native integration not yet complete.",
+          "basis": "Implementation and engineering verification are integrated; real listening remains an unmeasured acceptance gate.",
           "percent": null,
           "updated_on": "2026-11-27"
         }
       },
       "id": "agent-visualizer-sound",
-      "next_action": "Implement and independently qualify original local sound engine and synchronized visual integration under the AV11-AV15 owner assignment.",
+      "next_action": "Audition the saved 65-trial catalog and long work with headphones or speakers before completing AV11.",
       "parent_id": "agent-visualizer",
       "status": "active",
       "summary": "Local event-synchronized Web Audio, original or verified eligible foley, opt-in, mixer, stereo, distinct Director and quieter Continuity; trace cue timing and cancellation.",
@@ -1771,20 +1828,115 @@
             "kind": "created",
             "recorded_at": "2026-11-28T00:38:50.040564+00:00"
           },
-          "events": [],
+          "events": [
+            {
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": null,
+                "session": null
+              },
+              "decision": "KEEP",
+              "event_id": "2dcd279b-fbe9-5ec9-aef8-c389468e8878",
+              "evidence": [
+                "Three native gpt-6.2-astra Ultra helpers performed disjoint authoring and rotated non-author review; coordinator files their exact receipts.",
+                "Independent eye travel, aperture constraints, eye-first turns and target reacquisition are implemented across all supported robots and views; qualified source is integrated into main.",
+                "20 actual-rig view comparisons changed visible eyes with zero hand-grip displacement.",
+                "64 actual Chrome cases passed; 18 Atlas ink/arrival frames retained zero grip drift.",
+                "Native main and GitHub main verified at f54ec4bdbe6b333e499c030a173024849af596d9.",
+                "Review scope and open gates: visualizer/prototype/evidence/av15/README.md."
+              ],
+              "human": null,
+              "kind": "reviewed",
+              "recorded_at": "2026-11-28T01:20:04.957328+00:00",
+              "reviewed_revision": "aa29568b527c30087e68394a1c2de11176472fadbfb678431b56cc9c68466aa6",
+              "source_commit": "f54ec4bdbe6b333e499c030a173024849af596d9"
+            },
+            {
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": null,
+                "session": null
+              },
+              "event_id": "2128b178-1657-54e1-b4da-957e8d517625",
+              "evidence": [
+                "Normal atomic push published main and work/agent-visualizer-20261127; git ls-remote and local refs both read f54ec4bdbe6b333e499c030a173024849af596d9.",
+                "The isolated main worktree was clean before fast-forward; the separate dirty owner checkout was not edited. Integration does not certify open listening or actual-source gates."
+              ],
+              "human": null,
+              "kind": "integrated",
+              "recorded_at": "2026-11-28T01:20:07.439840+00:00",
+              "source_commit": "f54ec4bdbe6b333e499c030a173024849af596d9",
+              "target_commit": "f54ec4bdbe6b333e499c030a173024849af596d9",
+              "target_ref": "refs/heads/main",
+              "verification": "raw-git-ancestry",
+              "verified": true
+            },
+            {
+              "completed_revision": "a92eaa2a84dc266b1291bc185c36d0cf8b450bb591e023b74610eeebdae84c61",
+              "context": {
+                "app": null,
+                "model": null,
+                "session": "minted-27db349d6d0c406bb0e6a04b74915c1d"
+              },
+              "event_id": "e72afeb1-4a39-594a-b179-1255a20b7be2",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-28T01:24:48.536541+00:00",
+              "work_event_id": "work-ec12c9ebf1ec4a3be243"
+            }
+          ],
           "profile": "eutonos.work-attribution.v1"
         },
-        "last_work_request": "5dec029d820215b0dc30304b01545d8d2ca0bc7309f70efac5e006edc5d2c8b6",
+        "last_work_request": "2803177ac6cd82871bc44255d964e2def9b1d22043427f717a13c1dba6473877",
         "progress": {
-          "basis": "Parallel implementation and qualification underway; no completion is claimed.",
-          "percent": null,
+          "basis": "Independent eye travel, aperture constraints, eye-first turns and target reacquisition are implemented across all supported robots and views; qualified source is integrated into main.",
+          "percent": 100,
           "updated_on": "2026-11-27"
-        }
+        },
+        "stage_assessment": {
+          "affected_stage_ids": [],
+          "basis": "Engineering findings were repaired; AV11/AV15 listening remains open and AV16/AV17 retain their independent source/owner boundaries.",
+          "changes": [],
+          "disposition": "unchanged"
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "a92eaa2a84dc266b1291bc185c36d0cf8b450bb591e023b74610eeebdae84c61",
+              "context": {
+                "app": null,
+                "model": null,
+                "session": "minted-27db349d6d0c406bb0e6a04b74915c1d"
+              },
+              "event_id": "e72afeb1-4a39-594a-b179-1255a20b7be2",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-28T01:24:48.536541+00:00",
+              "work_event_id": "work-ec12c9ebf1ec4a3be243"
+            },
+            "checks": [
+              "20 actual-rig view comparisons changed visible eyes with zero hand-grip displacement.",
+              "64 actual Chrome cases passed; 18 Atlas ink/arrival frames retained zero grip drift.",
+              "Native main and GitHub main verified at f54ec4bdbe6b333e499c030a173024849af596d9."
+            ],
+            "date": "2026-11-27",
+            "id": "work-ec12c9ebf1ec4a3be243",
+            "result": "Independent eye travel, aperture constraints, eye-first turns and target reacquisition are implemented across all supported robots and views; qualified source is integrated into main.",
+            "stage_assessment": {
+              "affected_stage_ids": [],
+              "basis": "Engineering findings were repaired; AV11/AV15 listening remains open and AV16/AV17 retain their independent source/owner boundaries.",
+              "changes": [],
+              "disposition": "unchanged"
+            },
+            "status": "completed",
+            "what": "Independent eye travel, aperture constraints, eye-first turns and target reacquisition are implemented across all supported robots and views; qualified source is integrated into main.",
+            "why": "Execute the authorized AV11-AV15 polish campaign from C9 while preserving factual source semantics and original art."
+          }
+        ]
       },
       "id": "agent-visualizer-awareness",
-      "next_action": "Implement and independently qualify the assigned AV11-AV15 sensory polish scope. Preserve C9 artwork, actual-source boundary and concurrent contest work.",
       "parent_id": "agent-visualizer",
-      "status": "active",
+      "status": "completed",
       "summary": "Atlas independent clipped optic in sideways and downward views, target tracking, incoming/outgoing anticipation, preserve rig contacts.",
       "title": "Eye tracking and environmental awareness",
       "type": "stage"
@@ -1808,20 +1960,115 @@
             "kind": "created",
             "recorded_at": "2026-11-28T00:38:50.040564+00:00"
           },
-          "events": [],
+          "events": [
+            {
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": null,
+                "session": null
+              },
+              "decision": "KEEP",
+              "event_id": "6b0732ff-fdc7-5b33-89d6-e398ca13752c",
+              "evidence": [
+                "Three native gpt-6.2-astra Ultra helpers performed disjoint authoring and rotated non-author review; coordinator files their exact receipts.",
+                "Distinct seeded working glances, thinking, hums, safe lifted-nib pen adjustment and queued-intake reactions compose without creating factual agent events; qualified source is integrated into main.",
+                "Eight awareness tests plus full 62-test suite passed.",
+                "Independent 128-run sweep: 230400 samples, no cosmetic pen rotation during nib contact.",
+                "Long-work and role-burst browser checks passed; imported observations remain settled and silent.",
+                "Review scope and open gates: visualizer/prototype/evidence/av15/README.md."
+              ],
+              "human": null,
+              "kind": "reviewed",
+              "recorded_at": "2026-11-28T01:20:10.413713+00:00",
+              "reviewed_revision": "1a7a231c666a9a511844943ac5ea79e1b3a691696d81de82966a9c13d851c339",
+              "source_commit": "f54ec4bdbe6b333e499c030a173024849af596d9"
+            },
+            {
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": null,
+                "session": null
+              },
+              "event_id": "38d74d1f-d10b-568d-a664-089efef8cb46",
+              "evidence": [
+                "Normal atomic push published main and work/agent-visualizer-20261127; git ls-remote and local refs both read f54ec4bdbe6b333e499c030a173024849af596d9.",
+                "The isolated main worktree was clean before fast-forward; the separate dirty owner checkout was not edited. Integration does not certify open listening or actual-source gates."
+              ],
+              "human": null,
+              "kind": "integrated",
+              "recorded_at": "2026-11-28T01:20:12.538804+00:00",
+              "source_commit": "f54ec4bdbe6b333e499c030a173024849af596d9",
+              "target_commit": "f54ec4bdbe6b333e499c030a173024849af596d9",
+              "target_ref": "refs/heads/main",
+              "verification": "raw-git-ancestry",
+              "verified": true
+            },
+            {
+              "completed_revision": "3ca135903d6a6f5ef78a3677f5d180ec104aee20b1b2a3727861ccf2716f4477",
+              "context": {
+                "app": null,
+                "model": null,
+                "session": "minted-27db349d6d0c406bb0e6a04b74915c1d"
+              },
+              "event_id": "37ef046c-370a-5a65-9150-58be3420903d",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-28T01:24:48.536541+00:00",
+              "work_event_id": "work-351ad1cc80b6d2bf0d6e"
+            }
+          ],
           "profile": "eutonos.work-attribution.v1"
         },
-        "last_work_request": "47d670dd92b6385b9b7119d6ddb974af623af7883f535a2877f7d562d171555a",
+        "last_work_request": "32b4c53bbb2b924f7d5b216eaf4b8912d347b4483cec051d0e885404bda9e923",
         "progress": {
-          "basis": "Parallel implementation and qualification underway; no completion is claimed.",
-          "percent": null,
+          "basis": "Distinct seeded working glances, thinking, hums, safe lifted-nib pen adjustment and queued-intake reactions compose without creating factual agent events; qualified source is integrated into main.",
+          "percent": 100,
           "updated_on": "2026-11-27"
-        }
+        },
+        "stage_assessment": {
+          "affected_stage_ids": [],
+          "basis": "Engineering findings were repaired; AV11/AV15 listening remains open and AV16/AV17 retain their independent source/owner boundaries.",
+          "changes": [],
+          "disposition": "unchanged"
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "3ca135903d6a6f5ef78a3677f5d180ec104aee20b1b2a3727861ccf2716f4477",
+              "context": {
+                "app": null,
+                "model": null,
+                "session": "minted-27db349d6d0c406bb0e6a04b74915c1d"
+              },
+              "event_id": "37ef046c-370a-5a65-9150-58be3420903d",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-28T01:24:48.536541+00:00",
+              "work_event_id": "work-351ad1cc80b6d2bf0d6e"
+            },
+            "checks": [
+              "Eight awareness tests plus full 62-test suite passed.",
+              "Independent 128-run sweep: 230400 samples, no cosmetic pen rotation during nib contact.",
+              "Long-work and role-burst browser checks passed; imported observations remain settled and silent."
+            ],
+            "date": "2026-11-27",
+            "id": "work-351ad1cc80b6d2bf0d6e",
+            "result": "Distinct seeded working glances, thinking, hums, safe lifted-nib pen adjustment and queued-intake reactions compose without creating factual agent events; qualified source is integrated into main.",
+            "stage_assessment": {
+              "affected_stage_ids": [],
+              "basis": "Engineering findings were repaired; AV11/AV15 listening remains open and AV16/AV17 retain their independent source/owner boundaries.",
+              "changes": [],
+              "disposition": "unchanged"
+            },
+            "status": "completed",
+            "what": "Distinct seeded working glances, thinking, hums, safe lifted-nib pen adjustment and queued-intake reactions compose without creating factual agent events; qualified source is integrated into main.",
+            "why": "Execute the authorized AV11-AV15 polish campaign from C9 while preserving factual source semantics and original art."
+          }
+        ]
       },
       "id": "agent-visualizer-acting",
-      "next_action": "Implement and independently qualify the assigned AV11-AV15 sensory polish scope. Preserve C9 artwork, actual-source boundary and concurrent contest work.",
       "parent_id": "agent-visualizer",
-      "status": "active",
+      "status": "completed",
       "summary": "Layer primary motions, actual event reactions and seeded cosmetic glances; look up/down while working, glance left on incoming work, character-specific acting.",
       "title": "Personality and working micro-behaviors",
       "type": "stage"
@@ -1845,20 +2092,115 @@
             "kind": "created",
             "recorded_at": "2026-11-28T00:38:50.040564+00:00"
           },
-          "events": [],
+          "events": [
+            {
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": null,
+                "session": null
+              },
+              "decision": "KEEP",
+              "event_id": "5468884a-2297-5d4e-8a5b-dae8be1c522f",
+              "evidence": [
+                "Three native gpt-6.2-astra Ultra helpers performed disjoint authoring and rotated non-author review; coordinator files their exact receipts.",
+                "Twenty-two additional source-derived finger bands, seated Aureus waist/upper-thigh support, smooth return poses and restrained shadows/reflections are integrated; original artwork and calibration are unchanged.",
+                "Three cinematic tests and independent non-author render/image review passed.",
+                "Final 64 cases maximum projected grip error 1.6078e-13 scene pixels.",
+                "All 78 prior media files, complete setup tree and runtime interface match C9; below-desk Aureus anatomy remains outside source coverage.",
+                "Review scope and open gates: visualizer/prototype/evidence/av15/README.md."
+              ],
+              "human": null,
+              "kind": "reviewed",
+              "recorded_at": "2026-11-28T01:20:15.140207+00:00",
+              "reviewed_revision": "dc4825bba877c0a30741fa0cacab918ada9c94d628282acf1a0dd7821e15774f",
+              "source_commit": "f54ec4bdbe6b333e499c030a173024849af596d9"
+            },
+            {
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": null,
+                "session": null
+              },
+              "event_id": "883b0f6d-78a2-50a5-8976-f50359554958",
+              "evidence": [
+                "Normal atomic push published main and work/agent-visualizer-20261127; git ls-remote and local refs both read f54ec4bdbe6b333e499c030a173024849af596d9.",
+                "The isolated main worktree was clean before fast-forward; the separate dirty owner checkout was not edited. Integration does not certify open listening or actual-source gates."
+              ],
+              "human": null,
+              "kind": "integrated",
+              "recorded_at": "2026-11-28T01:20:16.988740+00:00",
+              "source_commit": "f54ec4bdbe6b333e499c030a173024849af596d9",
+              "target_commit": "f54ec4bdbe6b333e499c030a173024849af596d9",
+              "target_ref": "refs/heads/main",
+              "verification": "raw-git-ancestry",
+              "verified": true
+            },
+            {
+              "completed_revision": "10beb4c2eabf98553dbabb65fa1b1226ae669cbe678d6c502022571c72876320",
+              "context": {
+                "app": null,
+                "model": null,
+                "session": "minted-27db349d6d0c406bb0e6a04b74915c1d"
+              },
+              "event_id": "62808a8f-7a24-53b8-8e97-a3543855891c",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-28T01:24:48.536541+00:00",
+              "work_event_id": "work-01f50b89ec94770ef644"
+            }
+          ],
           "profile": "eutonos.work-attribution.v1"
         },
-        "last_work_request": "b6d71010e42c9ddaabe60537d80bc59a9118277a6319da3af98f2e6d89361242",
+        "last_work_request": "c21c46dcbccb431aa613a11fbfbfb52bf1b64669291b868ec8338bd2aff7112b",
         "progress": {
-          "basis": "Parallel implementation and qualification underway; no completion is claimed.",
-          "percent": null,
+          "basis": "Twenty-two additional source-derived finger bands, seated Aureus waist/upper-thigh support, smooth return poses and restrained shadows/reflections are integrated; original artwork and calibration are unchanged.",
+          "percent": 100,
           "updated_on": "2026-11-27"
-        }
+        },
+        "stage_assessment": {
+          "affected_stage_ids": [],
+          "basis": "Engineering findings were repaired; AV11/AV15 listening remains open and AV16/AV17 retain their independent source/owner boundaries.",
+          "changes": [],
+          "disposition": "unchanged"
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "10beb4c2eabf98553dbabb65fa1b1226ae669cbe678d6c502022571c72876320",
+              "context": {
+                "app": null,
+                "model": null,
+                "session": "minted-27db349d6d0c406bb0e6a04b74915c1d"
+              },
+              "event_id": "62808a8f-7a24-53b8-8e97-a3543855891c",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-28T01:24:48.536541+00:00",
+              "work_event_id": "work-01f50b89ec94770ef644"
+            },
+            "checks": [
+              "Three cinematic tests and independent non-author render/image review passed.",
+              "Final 64 cases maximum projected grip error 1.6078e-13 scene pixels.",
+              "All 78 prior media files, complete setup tree and runtime interface match C9; below-desk Aureus anatomy remains outside source coverage."
+            ],
+            "date": "2026-11-27",
+            "id": "work-01f50b89ec94770ef644",
+            "result": "Twenty-two additional source-derived finger bands, seated Aureus waist/upper-thigh support, smooth return poses and restrained shadows/reflections are integrated; original artwork and calibration are unchanged.",
+            "stage_assessment": {
+              "affected_stage_ids": [],
+              "basis": "Engineering findings were repaired; AV11/AV15 listening remains open and AV16/AV17 retain their independent source/owner boundaries.",
+              "changes": [],
+              "disposition": "unchanged"
+            },
+            "status": "completed",
+            "what": "Twenty-two additional source-derived finger bands, seated Aureus waist/upper-thigh support, smooth return poses and restrained shadows/reflections are integrated; original artwork and calibration are unchanged.",
+            "why": "Execute the authorized AV11-AV15 polish campaign from C9 while preserving factual source semantics and original art."
+          }
+        ]
       },
       "id": "agent-visualizer-cinematic",
-      "next_action": "Implement and independently qualify the assigned AV11-AV15 sensory polish scope. Preserve C9 artwork, actual-source boundary and concurrent contest work.",
       "parent_id": "agent-visualizer",
-      "status": "active",
+      "status": "completed",
       "summary": "Improve cast grips, seating, props, paper/pen/capsule, restrained lighting, original artwork preserved.",
       "title": "Physical animation and cinematic polish",
       "type": "stage"
@@ -1882,18 +2224,72 @@
             "kind": "created",
             "recorded_at": "2026-11-28T00:38:50.040564+00:00"
           },
-          "events": [],
+          "events": [
+            {
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": null,
+                "session": null
+              },
+              "decision": "DEFER",
+              "event_id": "c41736b4-378f-5372-a3e7-62af75b0dcba",
+              "evidence": [
+                "Three native gpt-6.2-astra Ultra helpers performed disjoint authoring and rotated non-author review; coordinator files their exact receipts.",
+                "All 64 native Chrome combinations, eight edge groups and 408 instrumented sound/frame pairs passed; actual VP8/Opus evidence was independently decoded. Human listening and subjective fatigue remain unverified.",
+                "64 unique cases; 19172 browser frames; maximum instrumented sound/frame difference 44.0 ms, target 80 ms.",
+                "All eight interruption/source/failure groups passed; initial failed receipts preserved.",
+                "Actual 34.44-second stereo recording and 364 decoded frames; listening is unsupported in this conversation runtime.",
+                "Review scope and open gates: visualizer/prototype/evidence/av15/README.md."
+              ],
+              "human": null,
+              "kind": "reviewed",
+              "recorded_at": "2026-11-28T01:20:19.589854+00:00",
+              "reviewed_revision": "51d42ccefb378f74dc46743f52e087e2929bd88999154063f569ec714b444d43",
+              "source_commit": "f54ec4bdbe6b333e499c030a173024849af596d9"
+            },
+            {
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": null,
+                "session": null
+              },
+              "event_id": "44f08fac-b256-5659-987c-c53db8420379",
+              "evidence": [
+                "Normal atomic push published main and work/agent-visualizer-20261127; git ls-remote and local refs both read f54ec4bdbe6b333e499c030a173024849af596d9.",
+                "The isolated main worktree was clean before fast-forward; the separate dirty owner checkout was not edited. Integration does not certify open listening or actual-source gates."
+              ],
+              "human": null,
+              "kind": "integrated",
+              "recorded_at": "2026-11-28T01:20:21.555919+00:00",
+              "source_commit": "f54ec4bdbe6b333e499c030a173024849af596d9",
+              "target_commit": "f54ec4bdbe6b333e499c030a173024849af596d9",
+              "target_ref": "refs/heads/main",
+              "verification": "raw-git-ancestry",
+              "verified": true
+            }
+          ],
           "profile": "eutonos.work-attribution.v1"
         },
-        "last_work_request": "89a5e0d35d08990396545b76b59ebe23cdb8702604e10455de4ca153bb389127",
+        "checkpoint": {
+          "checks": [
+            "64 unique cases; 19172 browser frames; maximum instrumented sound/frame difference 44.0 ms, target 80 ms.",
+            "All eight interruption/source/failure groups passed; initial failed receipts preserved.",
+            "Actual 34.44-second stereo recording and 364 decoded frames; listening is unsupported in this conversation runtime."
+          ],
+          "date": "2026-11-27",
+          "result": "All 64 native Chrome combinations, eight edge groups and 408 instrumented sound/frame pairs passed; actual VP8/Opus evidence was independently decoded. Human listening and subjective fatigue remain unverified.",
+          "what": "All 64 native Chrome combinations, eight edge groups and 408 instrumented sound/frame pairs passed; actual VP8/Opus evidence was independently decoded. Human listening and subjective fatigue remain unverified.",
+          "why": "Execute the authorized AV11-AV15 polish campaign from C9 while preserving factual source semantics and original art."
+        },
+        "last_work_request": "3c5de4dfa6f5078e07a5728cf98ddcc1981ca570ba5c39548442bd59b9040bf5",
         "progress": {
-          "basis": "Parallel implementation and qualification underway; no completion is claimed.",
+          "basis": "Implementation and engineering verification are integrated; real listening remains an unmeasured acceptance gate.",
           "percent": null,
           "updated_on": "2026-11-27"
         }
       },
       "id": "agent-visualizer-av-qualification",
-      "next_action": "Implement and independently qualify the assigned AV11-AV15 sensory polish scope. Preserve C9 artwork, actual-source boundary and concurrent contest work.",
+      "next_action": "Perform real audible sound-quality and long-work fatigue review; keep AV15 active until that result is recorded.",
       "parent_id": "agent-visualizer",
       "status": "active",
       "summary": "Independent normal/reduced-motion 64-case cast matrix, overlapping cues, cancel/reconnect/visibility, actual listening and regression evidence.",
@@ -1970,5 +2366,5 @@
 
 
 ```tokenslang-ram-links
-{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json"],"work_id":"agent-visualizer"}],"profile":"eutonos.tokenslang.ram-links.v2"}
+{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json"],"work_id":"agent-visualizer"}],"profile":"eutonos.tokenslang.ram-links.v2"}
 ```

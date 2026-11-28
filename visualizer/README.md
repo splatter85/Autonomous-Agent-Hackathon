@@ -6,11 +6,15 @@ Choose one of four robots and two rooms, then select **Preview a work cycle**. T
 
 Rick approved the [implementation game plan](IMPLEMENTATION_PLAN.md). Three native Astra xhigh helpers worked on the November 27 APL continuation. Its branch, `work/agent-visualizer-motion-20261127`, started from merged APL main `ff7db7d67c25ff83ce9d997a640260e4e1bf2ea9`. The preserved art baseline is recovery commit `3ee4aa375084efa877ef305ff91bf30b61235f2d`. The [checkpoint ledger](CHECKPOINTS.md) records progress, exact sources and open work.
 
-## Current continuation — C9
+## Current continuation — C12
 
-The [C9 checkpoint](CHECKPOINTS.md) and [native campaign](../docs/campaigns/AGENT-VISUALIZER/README.md) are the current pickup route. The reviewed candidate adds explicit imported dispatch/delivery details and continuous paper curling, with 42 passing focused tests and independent Windows Chrome review. Three additional native GPT-6.2 Astra Ultra helpers supported this continuation. Original artwork and motion evidence remain preserved. See the [integration receipt](prototype/work-notes/integration-closeout-c9.md) for exact Git/NAV/RAM delivery and local launch status.
+Continue from the [C10–C12 checkpoints](CHECKPOINTS.md), [native campaign](../docs/campaigns/AGENT-VISUALIZER/README.md) and [sensory integration receipt](prototype/work-notes/integration-closeout-c12.md). The qualified source and actual audiovisual evidence are integrated into GitHub main at [f54ec4b](https://github.com/splatter85/Autonomous-Agent-Hackathon/commit/f54ec4bdbe6b333e499c030a173024849af596d9); subsequent native records are metadata-only. Existing artwork, calibration and original creation history are preserved. Do not restart the design/build prompts below.
 
-Rick and the contest coordinator confirmed that the contest ETHOS runtime has not been built. The [future source handoff](prototype/work-notes/runtime-handoff-av11.md) keeps actual-agent qualification separate from the working demonstration and saved-export importer.
+Local sound, independently constrained optics, layered working glances and pen adjustments, additional cast fingers, seated Aureus support and passive scene lighting extend the C9 workshop. The repaired source passed 62 focused tests, 64 actual-browser combinations, eight interruption/failure groups and 408 instrumented sound/frame comparisons within 80 ms. Three native GPT-6.2 Astra Ultra helpers authored disjoint pieces and rotated into independent review. The [prototype guide](prototype/README.md) explains the clean sound toggle, collapsed settings and explicitly labeled demonstrations.
+
+AV12–AV14 are completed within their independently qualified standalone scope. AV11 and AV15 remain active for actual headphone/speaker audition and subjective sound fatigue: the conversation runtime could record and decode audio but could not listen. AV16 still needs the Builder's authorized actual ETHOS producer; AV17 owns integrated regression, repairs and Rick's acceptance. No Hermes lifecycle or role contract was changed.
+
+The historical [C9 receipt](prototype/work-notes/integration-closeout-c9.md) retains its 42-test paper-curl and saved-observation checkpoint. The [future source handoff](prototype/work-notes/runtime-handoff-av11.md), whose historical filename is retained, describes the actual-source boundary now labeled AV16.
 
 ## Design packet baseline
 

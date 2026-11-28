@@ -34,9 +34,9 @@ Historical stages are backfilled from preserved C0-C7 records. Their new board c
 | AV9 | Final assembled implementation review | completed | [Evidence](../../../visualizer/prototype/README.md) |
 | AV10 | Repository and EUTONOS integration | completed | [Evidence](../../../AGENTS.md) |
 | AV11 | Sound engine and sound assets | active; implementation and signal checks verified, listening open | [Sound and provenance](../../../visualizer/prototype/work-notes/sound-av11.md) |
-| AV12 | Eye tracking and environmental awareness | active; independently qualified for integration | [Eye comparison and review](../../../visualizer/prototype/work-notes/awareness-av12-av13.md) |
-| AV13 | Personality and working micro-behaviors | active; independently qualified for integration | [Acting and contact review](../../../visualizer/prototype/work-notes/awareness-av12-av13.md) |
-| AV14 | Physical animation and cinematic polish | active; independently qualified for integration | [Physical review](../../../visualizer/prototype/work-notes/cinematic-av14.md) |
+| AV12 | Eye tracking and environmental awareness | completed in the independently qualified standalone scope | [Eye comparison and review](../../../visualizer/prototype/work-notes/awareness-av12-av13.md) |
+| AV13 | Personality and working micro-behaviors | completed in the independently qualified standalone scope | [Acting and contact review](../../../visualizer/prototype/work-notes/awareness-av12-av13.md) |
+| AV14 | Physical animation and cinematic polish | completed in the independently qualified fixed-camera scope | [Physical review](../../../visualizer/prototype/work-notes/cinematic-av14.md) |
 | AV15 | Full-cast audiovisual qualification | active; 64/64 and 8/8 verified, listening open | [Actual audiovisual evidence](../../../visualizer/prototype/evidence/av15/README.md) |
 | AV16 | Actual ETHOS agent connection and qualification | blocked | [Evidence](../../../visualizer/prototype/RUNTIME_INTERFACE.md) |
 | AV17 | Repair, regression and owner acceptance | planned | [Evidence](../../../visualizer/CHECKPOINTS.md) |
