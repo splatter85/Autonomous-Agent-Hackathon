@@ -133,7 +133,9 @@ This is the current standalone pickup, superseding historical C14/C15 next-actio
 | C18-F1 | Additional backgrounds and desk/tube style variants; calibrated anchors and provenance | R1 |
 | C18-F2 | Idle personality and wake behaviors; interruption and quiet-budget checks | R2/R3 |
 | C18-F3 | Compact ledger, source attribution and display names; focused UI/reducer tests | C16 |
-| C19 | One independent combined code and rendered visual review; fix findings and freeze exact commit | R1–R3 and F1–F3 |
+| C18-F4 | Living Workshop, expressions, celebrations and cast selection | R2/R3 |
+| C18-A | Dedicated sound design (A1) and automatic DJ (A2) | C16; shared cue contract with F2/F4 |
+| C19 | One independent combined code and rendered visual review; fix findings and freeze exact commit | R1–R3 and F1–F4 and A1/A2 |
 | C20 | One scripted final qualification on frozen source; consolidate receipts | C19 |
 | C21 | One integration owner merges, publishes and files consolidated native closeout | C20 |
 | AV16 | Actual ETHOS publisher and independent receiving trace; separate dependency-gated work | Builder authorization and producer readiness |
@@ -152,3 +154,20 @@ Source: owner document “Can we make more backgrounds.docx”, five pages with 
 ### Execution discipline
 
 Parallelize only disjoint file ownership; one integration owner resolves shared geometry and state contracts. Each package produces a compact receipt: ID, base/result commit, changed paths, focused checks, evidence path, blockers and next dependency. Commit each useful package; resume from receipt, not full campaign history. Do not run the full matrix during implementation. C19 reviews once and freezes; C20 runs full matrix once on exact frozen source, visible isolated Chrome with physical output muted; if a repair is needed, rerun impacted checks and any affected qualification scope, retaining earlier receipts. Do not add features after freeze. Keep owner listening/visual acceptance separate. C21 performs one consolidated board/NAV/RAM/publication closeout, not one administrative campaign per package. Prioritize contest readiness; defer optional expansion if it threatens November 30 noon CST deadline. AV16 remains independent and cannot block standalone delivery. No changes to concurrent Builder checkout.
+
+### Expanded owner acceptance and dedicated audio stage
+
+Add C18-F4 (Living Workshop and cast selection), dependent on R2/R3, and C18-A (Audio and Automatic DJ), a separate stage with A1 effects and A2 music packages. C19 depends on F4 and A1/A2 in addition to the original packages. Preserve existing implementations and qualify before changing; repair only demonstrated shortcomings.
+
+- R2 additions: natural finger articulation and gripping; improve Aureus seated anatomy including below-desk geometry where needed.
+- R3 additions: realistic paper bending and curling during handling.
+- F1 additions: lighting and contact shadows around robots, hands and props.
+- F2 additions: natural idle recline, randomized automatic robot rotation (safe between work cycles), occasional thoughtful humming/robot noises (audio implementation owned by A1), looking up then returning to work, glancing toward incoming messages while continuing the current assignment, visibly faster work under large verified intake backlog without changing factual state.
+- F4 celebrations: fireworks, party hats, noise poppers, party blowers, thumbs-up and existing desk-pop counter; preserve Aureus stoicism and physical reach, interrupt on work and respect reduced motion.
+- F4 background activity: robots walking or rolling past, coffee trips, birthday decoration setup and teardown; verify frequency, occlusion and cleanup.
+- F4 expressions: surprised, thinking hard, working and directional gaze; verify natural transitions per rig.
+- F4 selection: circular expandable headshot picker, manual selection and safe automatic rotation coordinated with F2.
+- A1 sound design: vacuum tube, scanner, printer, paper shuffle, pen writing/tapping, mechanical movement, thoughtful robot sounds/humming, celebration and wake cues; Director buzzer medium, Continuity quieter. Verify contact synchronization, quiet budget, cancellation, mute, reduced-motion policy, no overlapping duplicate cues and owner listening/fatigue.
+- A2 automatic DJ: owner-selected calm/ramp/high tracks at setup, workload-responsive automatic track selection, beat-matched transitions and fallback fades, volume-only normal UI; preserve independently written source, no copied EUTONOS code or private music. Verify autoplay recovery, single-tab ownership, beat timing, smooth mute, bounded echo, cleanup and actual owner music audition. Empty music groups remain a setup gate, not a technical failure.
+
+A1/A2 own audio changes exclusively; F2/F4 own visual triggers and coordinate a shared cue contract. Run targeted audio tests within C18-A, then include affected audiovisual checks in the single C20 frozen regression. Human listening and visual acceptance remain separate; no automatic claim of preference. No new implementation is authorized by this planning edit.
