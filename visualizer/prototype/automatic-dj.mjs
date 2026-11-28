@@ -123,6 +123,7 @@ function makeMusicBus(context) {
   const headroom = context.createGain();
   const guard = context.createDynamicsCompressor();
   const master = context.createGain();
+  const duck=context.createGain();duck.gain.value=1;
   headroom.gain.value = DJ_AUDIO.headroom;
   guard.threshold.value = -5;
   guard.knee.value = 3;
@@ -130,11 +131,11 @@ function makeMusicBus(context) {
   guard.attack.value = .003;
   guard.release.value = .14;
   master.gain.value = 0;
-  headroom.connect(guard).connect(master).connect(context.destination);
-  return { input: headroom, master: master.gain, disconnect() {
+  headroom.connect(guard).connect(master).connect(duck).connect(context.destination);
+  return { input: headroom, master: master.gain, duck:duck.gain, disconnect() {
     headroom.disconnect();
     guard.disconnect();
-    master.disconnect();
+    master.disconnect();duck.disconnect();
   } };
 }
 
@@ -316,6 +317,7 @@ export function createAutomaticDj({
   let handoff;
   let masterFadeEnd = 0;
   let lastReport = '';
+  let duckUntil=-Infinity,duckAmount=1;
 
   function status() {
     if (disposed) return 'muted';
@@ -659,8 +661,31 @@ export function createAutomaticDj({
     }
   }
 
+  function setDuck(value){
+    if(duckAmount===value)return;
+    duckAmount=value;
+    if(bus&&context){
+      const parameter=bus.duck;
+      if(parameter.setTargetAtTime)parameter.setTargetAtTime(value,context.currentTime,value<1?.045:.24);
+      else parameter.value=value;
+    }
+  }
+  function duckFor(ms){
+    if(disposed||!Number.isFinite(ms)||ms<=0||!volume||!releaseLock)return;
+    duckUntil=Math.max(duckUntil,now()+Math.min(ms,4000));setDuck(.58);
+  }
+  function clearDuck(){duckUntil=-Infinity;setDuck(1);}
+  function getBeatPhase(){
+    if(!volume||!releaseLock||context?.state!=='running'||handoff||!current||!current.track.timing)return null;
+    const at=context.currentTime;
+    if(at<current.startAt||at>=current.endAt||current.ended)return null;
+    const {bpm,downbeat}=current.track.timing;
+    const beats=(current.positionAt(at)-downbeat)*bpm/60;
+    return {phase:((beats%1)+1)%1,bpm,trackId:current.track.id};
+  }
   function tick() {
     if (disposed) return;
+    if(now()>=duckUntil)clearDuck();
     pressure = energy.update(now());
     acquireOwnership();
     const interruptedTooLong = interruptedAt !== null && now() - interruptedAt >= interruptedLease;
@@ -733,7 +758,7 @@ export function createAutomaticDj({
       if (accepted) tick();
       return accepted;
     },
-    unlock, setVolume, getState, getVolume: () => getState().volume,
+    unlock, setVolume, getState, getVolume: () => getState().volume,duckFor,clearDuck,getBeatPhase,
     dispose() {
       if (disposed) return;
       disposed = true;

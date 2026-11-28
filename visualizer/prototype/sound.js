@@ -1,8 +1,10 @@
+import {takeVariation,fatiguePolicy,synthesizeAmbience} from './polish.mjs';
 // Original Workshop Foley. Every sample is computed locally from these score recipes.
 // Durations are seconds. Gains are linear. No sampled recordings or network assets.
 export const SOUND_GAINS = Object.freeze({master:.72, machinery:.82, foley:.8, robot:.58, roles:.85});
 const definitions = {
   intake: ['machinery', 1.63, .50], outlet: ['machinery', 1.80, .48], impact: ['machinery', .19, .46],
+  'counter-click':['machinery',.075,.25],
   scanner: ['machinery', .19, .29], printer: ['machinery', .63, .50],
   paper: ['foley', .17, .48], roll: ['foley', .80, .50], nib: ['foley', .095, .39], pen: ['foley', .09, .38],
   servo: ['robot', .30, .34], thought: ['robot', .65, .51], hum: ['robot', .79, .44],
@@ -112,6 +114,9 @@ export function synthesizeCue(name, {variant = 0, character = 'pixel', sampleRat
       case 'pen':
         y = exp(-t*81)*(.78*sin(tau*1380*t*tune)+.48*hiss) + .30*exp(-t*40)*sin(tau*322*t*tune);
         break;
+      case 'counter-click':
+        y=.53*exp(-t*95)*sin(tau*740*t*tune)+.42*exp(-t*110)*mid;
+        break;
       case 'pen-tap':
         // A hard nib against wood gives a short bright onset and a lower knock.
         y=.55*exp(-t*90)*sin(tau*890*t*tune)+.36*exp(-t*46)*sin(tau*282*t*tune)+.32*exp(-t*122)*mid;
@@ -180,6 +185,25 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
   const log = [];
   let ctx, master, output, epoch = 0, wanted = false, paused = false, hidden = false, revision = 0, failure = '';
   let lastStatus, stateListener,disposed=false;
+  let ambientRoom=null,ambientVoice=null,optionalCount=0,audibleSince=null;
+  function stopAmbient(){
+    const voice=ambientVoice;ambientVoice=null;
+    if(!voice)return;
+    try{voice.source.stop();}catch{}
+    try{voice.source.disconnect();voice.gain.disconnect();}catch{}
+  }
+  function setAmbientRoom(room){
+    if(room!==ambientRoom){stopAmbient();ambientRoom=room;}
+    if(!room||!wanted||paused||hidden||ctx?.state!=='running'||disposed){stopAmbient();return false;}
+    if(ambientVoice)return true;
+    let source,gain;
+    try{
+      const samples=synthesizeAmbience(room),buffer=ctx.createBuffer(1,samples.length,12000);
+      buffer.copyToChannel(samples,0);source=ctx.createBufferSource();gain=ctx.createGain();
+      source.buffer=buffer;source.loop=true;gain.gain.value=.12;source.connect(gain);gain.connect(buses.get('machinery'));
+      source.start(ctx.currentTime);ambientVoice={source,gain};return true;
+    }catch{try{source?.disconnect();gain?.disconnect();}catch{}return false;}
+  }
   function snapshot() {
     return {epoch,enabled:wanted,paused,hidden,context:ctx?.state??'unopened',failure,
       gains:{...gains},active:active.size,cached:buffers.size};
@@ -206,6 +230,7 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
   function discardGraph() {
     const context = ctx;
     if (!context) return;
+    stopAmbient();
     ctx = null;
     context.removeEventListener?.('statechange', stateListener);
     stateListener = null;
@@ -281,13 +306,13 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
       }
     }
   }
-  function cancel() { cancelVoices(false); }
+  function cancel() { cancelVoices(false); stopAmbient(); }
   function cancelDecorative() { cancelVoices(true); }
   async function setEnabled(value) {
     if(disposed)return false;
     const request = ++revision;
     wanted = !!value;
-    if (!wanted) { failure = ''; cancel(); notify(); return false; }
+    if (!wanted) { failure = ''; cancel(); optionalCount=0;audibleSince=null;notify(); return false; }
     try {
       if (ctx?.state === 'closed') discardGraph();
       if (!ctx) build();
@@ -296,7 +321,7 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
       notify();
       if (context.state !== 'running') await context.resume();
       if (revision === request && context.state !== 'running') throw Error('Audio output is unavailable');
-      if (revision === request) notify();
+      if (revision === request) {audibleSince??=clock();notify();}
     } catch (error) {
       if (revision === request) fail(error);
     }
@@ -334,7 +359,8 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
     if (reduced && category !== 'roles') return note('reduced');
     const now = clock();
     const cohort = budget?'quiet-'+budget[0]:reduced?'reduced-role':name;
-    const spacing = budget?budget[1]:category==='roles'?(reduced?850:1200):name==='servo'?450:0;
+    const fatigue=optional&&['thought','hum','surprise'].includes(name)?fatiguePolicy(optionalCount,now-(audibleSince??now)):{gain:1,spacing:1};
+    const spacing = budget?budget[1]*fatigue.spacing:category==='roles'?(reduced?850:1200):name==='servo'?450:0;
     if (level===0 || gains.master===0 || gains[category]===0) return note('muted');
     if (now-(last.get(cohort)??-Infinity)<spacing || active.size>=12) return note('coalesced');
     if (optional && (now-(last.get('decoration')??-Infinity)<230 ||
@@ -350,7 +376,10 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
         buffer = ctx.createBuffer(1,samples.length,sampleRate); buffer.copyToChannel(samples,0); buffers.set(bufferKey,buffer);
       }
       source = ctx.createBufferSource(); pan = ctx.createStereoPanner(); gate = ctx.createGain();
-      const start = ctx.currentTime; source.buffer = buffer; gate.gain.value=level;
+      const variation=takeVariation(name,id,token);
+      const appliedLevel=Math.min(1,level*variation.gain*fatigue.gain);
+      const start = ctx.currentTime; source.buffer = buffer; gate.gain.value=appliedLevel;
+      if(source.detune&&variation.cents)source.detune.value=variation.cents;
       pan.pan.setValueAtTime(row.pan,start);
       if (routeStops) {
         const durationPerUnit = buffer.duration / routeStops.at(-1).distance;
@@ -361,14 +390,14 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
         pan.pan.linearRampToValueAtTime(row.endPan,start+buffer.duration);
       }
       source.connect(pan); pan.connect(gate); gate.connect(buses.get(category));
-      const voice = {source,gate,level,decorative:optional,until:now+buffer.duration*1000,cleanup() {
+      const voice = {source,gate,level:appliedLevel,decorative:optional,until:now+buffer.duration*1000,cleanup() {
         active.delete(voice); releasing.delete(voice); source.onended = null;
         source.disconnect(); pan.disconnect(); gate.disconnect();
       }};
       source.onended = voice.cleanup;
       source.start(start); active.add(voice); last.set(cohort,now);
-      if(optional) last.set('decoration',now);
-      addTrace({...row, scheduledMs:clock(), audioTime:start, disposition:'played'});
+      if(optional){last.set('decoration',now);optionalCount++;}
+      addTrace({...row, appliedIntensity:appliedLevel,pitchCents:variation.cents,scheduledMs:clock(), audioTime:start, disposition:'played'});
       return true;
     } catch (error) {
       if (source) source.onended = null;
@@ -389,7 +418,7 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
     captures.add(capture);
     return capture;
   }
-  return {get enabled(){return wanted;}, setEnabled, setGain, cue, cancel, cancelDecorative, reset, createCaptureStream, subscribe, snapshot,
+  return {get enabled(){return wanted;}, setEnabled, setGain, cue, cancel, cancelDecorative, reset, createCaptureStream, subscribe, snapshot,setAmbientRoom,
     dispose(){if(disposed)return;disposed=true;++revision;wanted=false;discardGraph();notify();listeners.clear();seen.clear();last.clear();},
     setPaused(value){paused=!!value;if(paused)cancel();notify();}, setHidden(value){hidden=!!value;if(hidden)cancel();notify();},
     trace:()=>log.map(row=>({...row}))};

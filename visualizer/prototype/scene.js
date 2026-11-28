@@ -291,8 +291,11 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   const armLayer=layer('foreground-arms');
   const labels=layer('indicators');
   const received=counter(labels,180,35,'RECEIVED',142,'#283731',url('brass'));
+  received.setAttribute("data-polish-count","received");
   const completed=counter(labels,1207,35,'COMPLETED',153,'#283731',url('brass'));
+  completed.setAttribute("data-polish-count","completed");
   const review=counter(labels,954,716,'NEEDS REVIEW',158,'#37403a',url('brass'));
+  review.setAttribute("data-polish-count","reviewCount");
   const pendingLabel=node(labels,'g',{'data-indicator':'pending-label'});
   node(pendingLabel,'rect',{x:286,y:649,width:166,height:29,rx:5,fill:'#253730',opacity:.94});
   const pendingText=node(pendingLabel,'text',{x:369,y:668,'text-anchor':'middle','font-size':13,fill:'#fff4da'},'PENDING —');
