@@ -1,0 +1,76 @@
+{
+  "headed": true,
+  "muted": true,
+  "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "errors": [],
+  "sourceHashes": {
+    "app.js": "a7d48178e990db56d9e39cad7baa1002fc942e35c2b3ebfc4e936e47d50b28a5",
+    "automatic-dj.mjs": "98246404e5800bacb8a69cecb4829eac65f7a2db8b02f77ebf8c643c217a45b0",
+    "automatic-dj-core.mjs": "6d222b7bb8cd2ae1363fac25376886807100b2945feda2219fe79f6952c96179",
+    "automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f"
+  },
+  "fetchedFixtureTracks": [
+    "/prototype/music/calm.wav",
+    "/prototype/music/ramp.wav",
+    "/prototype/music/calm.wav"
+  ],
+  "harnessSha256": "ef331f2946ee31f647ebe139b827fde89aa7c33c3446b70f777e7fc719c19db1",
+  "browserVersion": "158.0.8127.37",
+  "autoplayBeforeGesture": {
+    "status": "permission",
+    "message": "Music is waiting for browser permission. Adjust volume to start.",
+    "volume": 0.45,
+    "target": "calm",
+    "pressureReason": "idle",
+    "mode": "demo",
+    "context": "suspended",
+    "ownsPlayback": false,
+    "trackId": null,
+    "planned": null
+  },
+  "calm": {
+    "status": "playing",
+    "message": "",
+    "volume": 0.46,
+    "target": "calm",
+    "pressureReason": "idle",
+    "mode": "demo",
+    "context": "running",
+    "ownsPlayback": true,
+    "trackId": "calm",
+    "planned": null
+  },
+  "ramp": {
+    "status": "playing",
+    "message": "",
+    "volume": 0.46,
+    "target": "ramp",
+    "pressureReason": "workload",
+    "mode": "demo",
+    "context": "running",
+    "ownsPlayback": true,
+    "trackId": "ramp",
+    "planned": {
+      "technique": "beat-eq",
+      "successorId": "ramp",
+      "startsAt": 12.191587301587301,
+      "endsAt": 16.1915873015873,
+      "rate": 0.975609756097561
+    }
+  },
+  "riseSeconds": 8.095703899976797,
+  "stoppedCalmSeconds": 8.185985999996774,
+  "disposed": {
+    "status": "muted",
+    "message": "",
+    "volume": 0,
+    "target": "calm",
+    "pressureReason": "stopped",
+    "mode": "demo",
+    "context": "none",
+    "ownsPlayback": false,
+    "trackId": null,
+    "planned": null
+  },
+  "sourceUnchanged": true
+}

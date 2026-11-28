@@ -76,10 +76,10 @@ npm test
 
 These focused tests cover source semantics, unknown/stale state, replay and contradictory input, kinematic contacts, route interpolation, idle eligibility and the identities, marks and details shown in the work list. They do not certify a live provider.
 
-The AV11–AV15 source has 62 focused cases, including sound permission/graph recovery, cancellation, cue coalescing, gaze bounds, event priority, independent working behavior and cast finger projection. The browser qualification driver uses Node 22+ and an installed Chrome executable, with an isolated temporary profile and loopback server. Supply `CHROME_PATH` or `--chrome` if Chrome is not found automatically. Use a fresh output directory to preserve earlier evidence:
+The frozen C16 runtime passed 113 tests, and the later test-only streaming regression brought the suite to 114/114. See the [final C16 qualification index](evidence/c16-recovery-qualification/README.md). The historical C12 AV11-AV15 source had 62 focused cases, including sound permission/graph recovery, cancellation, cue coalescing, gaze bounds, event priority, independent working behavior and cast finger projection. The browser qualification driver uses Node 22+ and an installed Chrome executable, with an isolated temporary profile and loopback server. Supply `CHROME_PATH` or `--chrome` if Chrome is not found automatically. Use a fresh output directory to preserve earlier evidence:
 
 ```sh
-node qa/av15-browser.mjs --jobs 4 --out evidence/av15-new-run
+node qa/av15-browser.mjs --headed --mute-audio --jobs 4 --out evidence/av15-new-run
 node qa/av15-audit.mjs evidence/av15-new-run
 ```
 
@@ -105,6 +105,10 @@ For exact verified scope, source hashes, independent review, browser results and
 
 ### Source-pinned C16 browser qualification
 
-Run `node qa/av15-browser.mjs --out PATH_TO_NEW_DIRECTORY` from the committed prototype. The runner serves the selected Git revision's visualizer files to Chrome over loopback. It stamps each case with run, browser, source commit/tree and version, and records the case SHA-256s in `run-manifest.json`. A current run applies the same 80 ms cue-to-frame limit in the matrix and recorded case. The grip test measures actual rendered prop and finger-layer transforms and runs a deliberate translated-layer control. `--only contact` runs that control alone.
+Run `node qa/av15-browser.mjs --headed --mute-audio --out PATH_TO_NEW_DIRECTORY` from the committed prototype. This opens isolated visible Chrome and mutes physical audio output during automated measurements. The runner serves the selected Git revision's visualizer files to Chrome over loopback. It stamps each case with run, browser, source commit/tree and version, and records the case SHA-256s in `run-manifest.json`. A current run applies the same 80 ms cue-to-frame limit in the matrix and recorded case. The grip test measures actual rendered prop and finger-layer transforms and runs a deliberate translated-layer control. `--only contact` runs that control alone.
 
 Recheck a complete new matrix with `node qa/av15-audit.mjs EVIDENCE_DIRECTORY`. Use `--write` only to create a new audit file in the chosen directory. Recheck the read-only C12 archive explicitly with `node qa/av15-audit.mjs evidence/av15 --historical`. The historical archive and the partial [C13 first attempt](evidence/c13-review-repairs-initial/) remain separate from current qualification. Encoded browser media and timing measurements leave listening/fatigue and owner acceptance open.
+
+### Maintained observation setup
+
+The optional maintained reader starts disabled. Enable the operator-pinned configuration on the workshop's numeric loopback origin. It reads one configured producer and scope, labels authored fixture provenance and retains last-known values after an expired or rejected publication. The checked-in fixture carries fixed original timestamps for automated checks. Actual ETHOS receiving and destination qualification remains open. [Observation transport contract](RUNTIME_INTERFACE.md#c16-maintained-publication-reader)

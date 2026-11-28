@@ -6,15 +6,21 @@ Choose one of four robots and two rooms, then select **Preview a work cycle**. T
 
 Rick approved the [implementation game plan](IMPLEMENTATION_PLAN.md). Three native Astra xhigh helpers worked on the November 27 APL continuation. Its branch, `work/agent-visualizer-motion-20261127`, started from merged APL main `ff7db7d67c25ff83ce9d997a640260e4e1bf2ea9`. The preserved art baseline is recovery commit `3ee4aa375084efa877ef305ff91bf30b61235f2d`. The [checkpoint ledger](CHECKPOINTS.md) records progress, exact sources and open work.
 
-## Current continuation — C15 living workshop and automatic DJ planning
+## Current continuation - C16 recovery
 
-The [C15 plan](prototype/work-notes/living-workshop-plan-c15.md) adds two planned stages: AV18 for truthful intake accumulation, expressions, celebrations and restrained office life; AV19 for an automatic soundtrack and bounded workload pace. Three native GPT-6.1 Terra agents researched the ideas alongside the primary. Aureus stays stoic; existing art and capsule appearance are preserved. The [detailed DJ prompt](prototype/work-notes/automatic-dj-implementation-prompt-c15.md) specifies an original implementation inspired by EUTONOS behavior, owner-selected music at setup and only a volume slider at runtime. No EUTONOS code/player/private music is reused. No new feature is implemented by this planning checkpoint. [Delivery](prototype/work-notes/integration-closeout-c15.md).
+C16 recovered the preserved C13 prototype over C15 and addressed the C14 findings. The workshop adds a bounded pending-work presentation, restrained character and office activity, and an independent automatic DJ with music chosen during setup and a runtime volume slider. [C16 recovery and decisions](prototype/work-notes/c16-recovery-closeout.md)
+
+The observation inspector accepts saved cuts. The optional maintained reader ships disabled and has a separately named authored fixture. Actual receiving and destination qualification still needs the Builder's authorized producer. [Reader contract](prototype/RUNTIME_INTERFACE.md#c16-maintained-publication-reader) · [Builder handoff](prototype/work-notes/c16-builder-handoff.md)
+
+## C15 living workshop and automatic DJ planning
+
+The [C15 research](prototype/work-notes/living-workshop-plan-c15.md) defines the original AV18 scope. The [independent DJ prompt](prototype/work-notes/automatic-dj-implementation-prompt-c15.md) defines AV19. That planning checkpoint and its authorship are preserved in the [C15 delivery receipt](prototype/work-notes/integration-closeout-c15.md).
 
 ## C14 review and integration planning
 
 Read the [independent findings and repair sequence](prototype/work-notes/independent-review-c14.md), [actual ETHOS architecture](prototype/work-notes/ethos-architecture-c14.md), [Builder handoff](prototype/work-notes/builder-handoff-av16-c14.md) and [C14 delivery receipt](prototype/work-notes/integration-closeout-c14.md). Two native Astra Max reviewers and one native Astra High architect worked alongside the primary review. Seven P2 and two P3 defects have proposed corrections; this checkpoint changes documentation only.
 
-C12 `761530f` was the published source at review pickup. Local C13 `50cc3a8` contains earlier repairs and incomplete qualification, preserved separately. The running Splatter preview serves that local candidate. Do not infer GitHub publication or actual ETHOS activity from the preview. Builder inbox/objectives/monitor primitives now exist locally, but a qualified activity publisher is still missing. See the [recovery record](prototype/work-notes/recovered-c13-review-c14.md).
+C12 `761530f` was the published source at review pickup. Local C13 `50cc3a8` contains earlier repairs and incomplete qualification, preserved separately. The Splatter preview at C14 review time served that local candidate. See the [C16 qualification index](prototype/evidence/c16-recovery-qualification/README.md) for the later candidate. Do not infer GitHub publication or actual ETHOS activity from the preview. Builder inbox/objectives/monitor primitives now exist locally, but a qualified activity publisher is still missing. See the [recovery record](prototype/work-notes/recovered-c13-review-c14.md).
 
 ### Historical C12 implementation and qualification
 

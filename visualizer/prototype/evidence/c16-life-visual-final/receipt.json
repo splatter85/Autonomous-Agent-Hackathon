@@ -1,0 +1,651 @@
+{
+  "schemaVersion": 1,
+  "kind": "muted-native-chromium-visual-fixture",
+  "url": "http://127.0.0.1:55716/prototype/",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "source": {
+    "app.js": "a03559e876e4ada6cec86c3859a4d5d65b868354b0657770524381adab636e17",
+    "appearance.js": "e032cecb2806ef54e048acd5cf1ef0a18d63787b10635dc87d5de1bb019ae829",
+    "automatic-dj-core.mjs": "6d222b7bb8cd2ae1363fac25376886807100b2945feda2219fe79f6952c96179",
+    "automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f",
+    "automatic-dj.mjs": "98246404e5800bacb8a69cecb4829eac65f7a2db8b02f77ebf8c643c217a45b0",
+    "automatic-dj.test.mjs": "dd2e2274269717882564eb4efe96ad1bda374897ee58c8c43d7949bcffc2c94d",
+    "av15-coverage.test.mjs": "5347554b932f13d15684a763a099d201bf37acd1f0fcf493079d3e4a0c0434ee",
+    "awareness.js": "f7296e35405a1a33d896905719198c031a1a08dcc1a0f72c2f52eb91c46277cb",
+    "awareness.test.mjs": "0d6bec6e586f16e23ad2b3b509edac1d134e44bf4d4fbd6968d100f298d25ace",
+    "cast-registration.json": "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26",
+    "cast-rig.js": "e948c25cd54a146ea82fe45aba1f60ab056efc8cf4d1f65f287466e803dc2818",
+    "checkpoint.json": "a498f09b9f407b1ae3d0f5ee043fab97d020a44254afc5c88c13348ebb9ef182",
+    "cinematic-rig.js": "c042745a544e69be16f988fbbb3bcc504d024de23a4b7896370054272095c146",
+    "cinematic.test.mjs": "047c5b337aea25a9a6b08e0cba484d8c0cce3d94d346aca4026ba6331435d538",
+    "continuation-checkpoint.json": "163734edf38cbf86252585183a0d9ab7c02f5f33c6095d0efe683c5f28d8a888",
+    "environment.js": "3ec48a491b36af1f7ea4aed5a44ac4746a2f5784cd56365b2119d38c512b5d66",
+    "grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+    "head-registration.json": "d1c5ded37adc8236527f99e7ed913fe199045a90bba0e9b83e836d0dad68f019",
+    "index.html": "b9258c739d5b70b64a31e1cec1204f14d5029f2e104b37405bf919c17876ce73",
+    "living-workshop.mjs": "b2b4aff83cb8460e2e8d068a7b04c6609eb520e602514f0bef427e1988d51a04",
+    "living-workshop.test.mjs": "c14f9ce6af0494f11ecdf4c2f91250af1789a91c431d7ac84c26d9593c0cb6be",
+    "motion.js": "1736e317ed5a88640b7bcf111c19f0d9b4177886d0c7cd5ada832b87492fafb9",
+    "motion.test.mjs": "b14c9733f6b47446fad6da7f09fed46eae71ef32cfdcf909b4410ef107edc674",
+    "observations.js": "2c400147805a1a288c97c36dd8bd21687e1705c21d932fa61d293bba57937018",
+    "observations.test.mjs": "18507f98ab3f1e8510b6e16cc071f10fdf0fe7201e47c953005b43541115daa3",
+    "package.json": "5b33f46178017a062eb4b89ceccb547d789d1fb33031020f758ff2e7c72db53b",
+    "personality.js": "adde1ab29133eee8e9357dfc923d41e2044f2c12496af6cf5644f9c3b6ca526a",
+    "personality.test.mjs": "2ff2e8c1b162d92fab0c8b808ff9a979f310ade19a5d7072f27952144f35439c",
+    "pixel-head.js": "5fc75c454c3f5f588bf1ecdcc9d211216ec62deda99255a5ccda253d50655f10",
+    "pixel-rig.js": "413402fedbf5183a56abe71c374fea0b1e2191907413b1218694c9e50641950d",
+    "preview-state.js": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+    "preview-state.test.mjs": "4f8c4d55aaabbfe13ca1c1b7013c30f1f33e927a38ad463ff6c73437188865b0",
+    "scene-calibration.json": "785dffc0a4520eae255acb4142a988982611f39726b0db800cd06db6610e1b47",
+    "scene-finishing.js": "c5c7eb79e425b6b50031776ca62d04d9a060f3f02067742193e39bf19d76ee88",
+    "scene.js": "2df677a0334ef75b8a561649d40c5fe5f45f6f0e18b1ceb936895e589f5720c7",
+    "sound.js": "b740893168e38d8faa4d494753091a060bdfbd57594609a6a350cc1b2a8f2ff4",
+    "sound.test.mjs": "8ba590f73b48c0c190b0b1dc20f5047a8c18c8484adbf6d90c7582a8f3c11e6f",
+    "styles.css": "2ba064d973a29c59fae2abac89f5c0889c2cf0f16c481c0403770fd5cec6e430",
+    "work-list.js": "96c4f9f338ba79eccefb1a28b6988f69b95a46fc3e0b15f1028f0b419b2893de",
+    "work-list.test.mjs": "bee611c81db703d2a8ab0414164d32ac146ac8d6c706fcd3f3b3852191e90aa3"
+  },
+  "sourceUnchanged": true,
+  "results": [
+    {
+      "case": "pixel-bright-thumbs",
+      "life": {
+        "deskPops": 0,
+        "birthdayUsed": false,
+        "seen": 1,
+        "pending": null,
+        "foreground": "thumbs",
+        "background": null
+      },
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blink": false
+      }
+    },
+    {
+      "case": "pixel-study-thumbs",
+      "life": {
+        "deskPops": 0,
+        "birthdayUsed": false,
+        "seen": 2,
+        "pending": null,
+        "foreground": "thumbs",
+        "background": null
+      },
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blink": false
+      }
+    },
+    {
+      "case": "nexus-bright-thumbs",
+      "life": {
+        "deskPops": 0,
+        "birthdayUsed": false,
+        "seen": 3,
+        "pending": null,
+        "foreground": "thumbs",
+        "background": null
+      },
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blink": false
+      }
+    },
+    {
+      "case": "nexus-study-thumbs",
+      "life": {
+        "deskPops": 0,
+        "birthdayUsed": false,
+        "seen": 4,
+        "pending": null,
+        "foreground": "thumbs",
+        "background": null
+      },
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blink": false
+      }
+    },
+    {
+      "case": "atlas-bright-thumbs",
+      "life": {
+        "deskPops": 0,
+        "birthdayUsed": false,
+        "seen": 5,
+        "pending": null,
+        "foreground": "thumbs",
+        "background": null
+      },
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blink": false
+      }
+    },
+    {
+      "case": "atlas-study-thumbs",
+      "life": {
+        "deskPops": 0,
+        "birthdayUsed": false,
+        "seen": 6,
+        "pending": null,
+        "foreground": "thumbs",
+        "background": null
+      },
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blink": false
+      }
+    },
+    {
+      "case": "aureus-bright-thumbs",
+      "life": {
+        "deskPops": 0,
+        "birthdayUsed": false,
+        "seen": 7,
+        "pending": null,
+        "foreground": "thumbs",
+        "background": null
+      },
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blink": false
+      }
+    },
+    {
+      "case": "aureus-study-thumbs",
+      "life": {
+        "deskPops": 0,
+        "birthdayUsed": false,
+        "seen": 8,
+        "pending": null,
+        "foreground": "thumbs",
+        "background": null
+      },
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blink": false
+      }
+    },
+    {
+      "case": "hat",
+      "life": {
+        "deskPops": 0,
+        "birthdayUsed": false,
+        "seen": 9,
+        "pending": null,
+        "foreground": "hat",
+        "background": null
+      },
+      "work": {
+        "received": [],
+        "queued": [],
+        "completed": [],
+        "dispatched": [],
+        "delivered": [],
+        "departures": [],
+        "reviews": [],
+        "seen": [],
+        "history": [],
+        "phase": "idle",
+        "intake": "off",
+        "director": false,
+        "continuity": false,
+        "activeItem": null,
+        "paper": null,
+        "status": "Ready for work"
+      }
+    },
+    {
+      "case": "popper",
+      "life": {
+        "deskPops": 0,
+        "birthdayUsed": false,
+        "seen": 10,
+        "pending": null,
+        "foreground": "popper",
+        "background": null
+      },
+      "work": {
+        "received": [],
+        "queued": [],
+        "completed": [],
+        "dispatched": [],
+        "delivered": [],
+        "departures": [],
+        "reviews": [],
+        "seen": [],
+        "history": [],
+        "phase": "idle",
+        "intake": "off",
+        "director": false,
+        "continuity": false,
+        "activeItem": null,
+        "paper": null,
+        "status": "Ready for work"
+      }
+    },
+    {
+      "case": "blower",
+      "life": {
+        "deskPops": 0,
+        "birthdayUsed": false,
+        "seen": 11,
+        "pending": null,
+        "foreground": "blower",
+        "background": null
+      },
+      "work": {
+        "received": [],
+        "queued": [],
+        "completed": [],
+        "dispatched": [],
+        "delivered": [],
+        "departures": [],
+        "reviews": [],
+        "seen": [],
+        "history": [],
+        "phase": "idle",
+        "intake": "off",
+        "director": false,
+        "continuity": false,
+        "activeItem": null,
+        "paper": null,
+        "status": "Ready for work"
+      }
+    },
+    {
+      "case": "fireworks",
+      "life": {
+        "deskPops": 0,
+        "birthdayUsed": false,
+        "seen": 12,
+        "pending": null,
+        "foreground": "fireworks",
+        "background": null
+      },
+      "work": {
+        "received": [],
+        "queued": [],
+        "completed": [],
+        "dispatched": [],
+        "delivered": [],
+        "departures": [],
+        "reviews": [],
+        "seen": [],
+        "history": [],
+        "phase": "idle",
+        "intake": "off",
+        "director": false,
+        "continuity": false,
+        "activeItem": null,
+        "paper": null,
+        "status": "Ready for work"
+      }
+    },
+    {
+      "case": "desk-pop",
+      "life": {
+        "deskPops": 1,
+        "birthdayUsed": false,
+        "seen": 13,
+        "pending": null,
+        "foreground": "desk-pop",
+        "background": null
+      },
+      "work": {
+        "received": [],
+        "queued": [],
+        "completed": [],
+        "dispatched": [],
+        "delivered": [],
+        "departures": [],
+        "reviews": [],
+        "seen": [],
+        "history": [],
+        "phase": "idle",
+        "intake": "off",
+        "director": false,
+        "continuity": false,
+        "activeItem": null,
+        "paper": null,
+        "status": "Ready for work"
+      }
+    },
+    {
+      "case": "passer",
+      "life": {
+        "deskPops": 1,
+        "birthdayUsed": false,
+        "seen": 14,
+        "pending": null,
+        "foreground": null,
+        "background": "passer"
+      },
+      "work": {
+        "received": [],
+        "queued": [],
+        "completed": [],
+        "dispatched": [],
+        "delivered": [],
+        "departures": [],
+        "reviews": [],
+        "seen": [],
+        "history": [],
+        "phase": "idle",
+        "intake": "off",
+        "director": false,
+        "continuity": false,
+        "activeItem": null,
+        "paper": null,
+        "status": "Ready for work"
+      }
+    },
+    {
+      "case": "coffee",
+      "life": {
+        "deskPops": 1,
+        "birthdayUsed": false,
+        "seen": 15,
+        "pending": null,
+        "foreground": null,
+        "background": "coffee"
+      },
+      "work": {
+        "received": [],
+        "queued": [],
+        "completed": [],
+        "dispatched": [],
+        "delivered": [],
+        "departures": [],
+        "reviews": [],
+        "seen": [],
+        "history": [],
+        "phase": "idle",
+        "intake": "off",
+        "director": false,
+        "continuity": false,
+        "activeItem": null,
+        "paper": null,
+        "status": "Ready for work"
+      }
+    },
+    {
+      "case": "birthday",
+      "life": {
+        "deskPops": 1,
+        "birthdayUsed": true,
+        "seen": 16,
+        "pending": null,
+        "foreground": null,
+        "background": "birthday"
+      },
+      "work": {
+        "received": [],
+        "queued": [],
+        "completed": [],
+        "dispatched": [],
+        "delivered": [],
+        "departures": [],
+        "reviews": [],
+        "seen": [],
+        "history": [],
+        "phase": "idle",
+        "intake": "off",
+        "director": false,
+        "continuity": false,
+        "activeItem": null,
+        "paper": null,
+        "status": "Ready for work"
+      }
+    },
+    {
+      "case": "five-pending",
+      "work": {
+        "received": [
+          "sample-1",
+          "overlap-1-1",
+          "overlap-1-2",
+          "overlap-1-3",
+          "overlap-1-4",
+          "overlap-1-5"
+        ],
+        "queued": [
+          "overlap-1-1",
+          "overlap-1-2",
+          "overlap-1-3",
+          "overlap-1-4",
+          "overlap-1-5"
+        ],
+        "completed": [],
+        "dispatched": [],
+        "delivered": [],
+        "departures": [],
+        "reviews": [],
+        "seen": [
+          "run-1-event-1",
+          "run-1-event-2",
+          "run-1-event-3",
+          "run-1-event-4",
+          "run-1-event-5",
+          "run-1-event-6",
+          "run-1-event-7"
+        ],
+        "history": [
+          {
+            "id": "run-1-event-1",
+            "type": "intake",
+            "label": "New assignment received at INTAKE",
+            "item": "sample-1",
+            "reviewId": "review-1"
+          },
+          {
+            "id": "run-1-event-2",
+            "type": "work.started",
+            "label": "Worker started reading the assignment",
+            "item": "sample-1"
+          },
+          {
+            "id": "run-1-event-3",
+            "type": "intake",
+            "label": "Additional demonstration assignment received while the current paper remains in progress",
+            "item": "overlap-1-1"
+          },
+          {
+            "id": "run-1-event-4",
+            "type": "intake",
+            "label": "Additional demonstration assignment received while the current paper remains in progress",
+            "item": "overlap-1-2"
+          },
+          {
+            "id": "run-1-event-5",
+            "type": "intake",
+            "label": "Additional demonstration assignment received while the current paper remains in progress",
+            "item": "overlap-1-3"
+          },
+          {
+            "id": "run-1-event-6",
+            "type": "intake",
+            "label": "Additional demonstration assignment received while the current paper remains in progress",
+            "item": "overlap-1-4"
+          },
+          {
+            "id": "run-1-event-7",
+            "type": "intake",
+            "label": "Additional demonstration assignment received while the current paper remains in progress",
+            "item": "overlap-1-5"
+          }
+        ],
+        "phase": "working",
+        "intake": "green",
+        "director": false,
+        "continuity": false,
+        "activeItem": "sample-1",
+        "paper": "working",
+        "status": "Working on the paper"
+      }
+    }
+  ],
+  "errors": [],
+  "humanListening": false
+}

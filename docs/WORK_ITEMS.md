@@ -996,20 +996,18 @@
         },
         "checkpoint": {
           "checks": [
-            "Three native GPT-6.1 Terra researchers performed online research alongside the primary; two reviewed the consolidated draft and clarifications were incorporated.",
-            "Native documentation preimages and expected output hashes verified; native batch write-batch-7937aa57c6481d50cd606402 created two planned stages; stage order has 20 rows, no errors/warnings, with AV0-AV17 unchanged.",
-            "Primary sources and pinned EUTONOS Music behavioral docs checked; rich transition options remain independent proposed behavior, not copied implementation or physical listening qualification."
+            "Fixed loopback fixture verified 5 source hashes; native real-time and offline generated DJ signals, short real stability and one simulated hour verified separately."
           ],
-          "date": "2026-11-27",
-          "result": "C15 research and two planned stages saved: AV18 truthful intake, expression and restrained office life; AV19 automatic background DJ with only volume at runtime, owner-selected groups and independent implementation without EUTONOS code/player reuse. No product implementation.",
-          "what": "C15 research and two planned stages saved: AV18 truthful intake, expression and restrained office life; AV19 automatic background DJ with only volume at runtime, owner-selected groups and independent implementation without EUTONOS code/player reuse. No product implementation.",
-          "why": "The owner requested research/planning and two stages, including the final volume-only automatic DJ correction."
+          "date": "2026-11-28",
+          "result": "C16 bounded standalone engineering passed on b0caa9f. All nine C14 findings and the mixed same-sequence reducer defect were repaired. Visible Chrome passed 64/64, and AV16 remains fixture-qualified with its actual-source gate blocked.",
+          "what": "C16 bounded standalone engineering passed on b0caa9f. All nine C14 findings and the mixed same-sequence reducer defect were repaired. Visible Chrome passed 64/64, and AV16 remains fixture-qualified with its actual-source gate blocked.",
+          "why": "Preserve the candidate, exact engineering evidence, deferred scope and genuine owner and producer gates for the next session."
         },
-        "last_work_request": "f13e38916755045eef9f844a28298aac11d4f9edd467a4a7847d69911ab5af29",
+        "last_work_request": "ef5782160b79876795d6f710ee15f99fa05d9e74abe75fbfbb601d932f98c783",
         "progress": {
-          "basis": "C16 recovered the C13 application onto C15. Repair, browser qualification, actual producer, auditory review and owner acceptance remain unmeasured.",
+          "basis": "Bounded standalone engineering completed. Overall effort remains unknown pending the authorized producer, owner tracks, physical listening and owner acceptance.",
           "percent": null,
-          "updated_on": "2026-11-27"
+          "updated_on": "2026-11-28"
         },
         "stage_order": {
           "history": [
@@ -1202,7 +1200,7 @@
         }
       },
       "id": "agent-visualizer",
-      "next_action": "C16 authorized implementation is active. Repair and re-qualify the recovered C13 candidate, deliver bounded AV18/AV19 slices, and seek the Builder-owned actual producer. Keep AV11/AV15 listening, AV16 real trace and AV17 owner acceptance open until verified.",
+      "next_action": "Use the standalone preview for AV11/AV15 listening and AV17 owner review. Resume AV16 with an authorized cut, publisher and independent receiving trace. Deferred bored-idle behavior is recorded for later.",
       "status": "active",
       "summary": "Continue the existing visualizer from C7/C8, preserve artwork/provenance, integrate with the contest repository and EUTONOS, refine observed defects and qualify a read-only connection to actual ETHOS activity. The original receiving-desk campaign and role contracts remain owned by the contest Builder.",
       "title": "Agent Visualizer contest integration",
@@ -1962,24 +1960,22 @@
         },
         "checkpoint": {
           "checks": [
-            "Seven sound-specific tests passed, including partial graph failure and retry.",
-            "65 actual browser trials; Continuity 9.29 dB below Director; no third-party samples acquired.",
-            "Source and capture hashes in visualizer/prototype/evidence/av11-audio/manifest.json."
+            "C16 focused and headed engineering records in visualizer/prototype/work-notes/c16-recovery-closeout.md."
           ],
-          "date": "2026-11-27",
-          "result": "Fourteen original sound families, four variations, cast voices, stereo buses and cancellation are implemented. Real recordings passed signal, headroom and timing checks; actual listening remains open.",
-          "what": "Fourteen original sound families, four variations, cast voices, stereo buses and cancellation are implemented. Real recordings passed signal, headroom and timing checks; actual listening remains open.",
-          "why": "Execute the authorized AV11-AV15 polish campaign from C9 while preserving factual source semantics and original art."
+          "date": "2026-11-28",
+          "result": "Workshop cue engineering exercised in C16. Physical headphone and speaker audition and repeated-cue fatigue are open.",
+          "what": "Reviewed and exercised C16 workshop audio transport and cancellation under the recovered visualizer.",
+          "why": "The C14 findings separated browser timing and audio engine behavior from actual listening."
         },
-        "last_work_request": "35f502c695a81cabdc9264f44a725a8936de95f215b377768b52212e33856ae6",
+        "last_work_request": "0b3527edad75beec876411fb8c117a330ab6c9697bd13be3a38da87a8f7b5ac0",
         "progress": {
-          "basis": "Implementation and engineering verification are integrated; real listening remains an unmeasured acceptance gate.",
+          "basis": "Remaining owner listening and fatigue effort has no estimate.",
           "percent": null,
-          "updated_on": "2026-11-27"
+          "updated_on": "2026-11-28"
         }
       },
       "id": "agent-visualizer-sound",
-      "next_action": "Audition the saved 65-trial catalog and long work with headphones or speakers before completing AV11.",
+      "next_action": "Listen to representative intake, nib, transport, Director and repeated Continuity cues on headphones and speakers. Record quality and fatigue before closing AV11.",
       "parent_id": "agent-visualizer",
       "status": "active",
       "summary": "Local event-synchronized Web Audio, original or verified eligible foley, opt-in, mixer, stereo, distinct Director and quieter Continuity; trace cue timing and cancellation.",
@@ -2449,24 +2445,22 @@
         },
         "checkpoint": {
           "checks": [
-            "64 unique cases; 19172 browser frames; maximum instrumented sound/frame difference 44.0 ms, target 80 ms.",
-            "All eight interruption/source/failure groups passed; initial failed receipts preserved.",
-            "Actual 34.44-second stereo recording and 364 decoded frames; listening is unsupported in this conversation runtime."
+            "64/64 visible Chrome configurations, 112169 native frames, zero case findings, 408 measured timing pairs with 25.0 ms maximum absolute offset and zero above 80 ms. All 64 raw SHA-256s and per-case run fields independently verified."
           ],
-          "date": "2026-11-27",
-          "result": "All 64 native Chrome combinations, eight edge groups and 408 instrumented sound/frame pairs passed; actual VP8/Opus evidence was independently decoded. Human listening and subjective fatigue remain unverified.",
-          "what": "All 64 native Chrome combinations, eight edge groups and 408 instrumented sound/frame pairs passed; actual VP8/Opus evidence was independently decoded. Human listening and subjective fatigue remain unverified.",
-          "why": "Execute the authorized AV11-AV15 polish campaign from C9 while preserving factual source semantics and original art."
+          "date": "2026-11-28",
+          "result": "Current source-pinned C16 engineering evidence is filed. Physical audition and fatigue checks remain open.",
+          "what": "Qualified the exact C16 audiovisual browser candidate within the recorded engineering evidence.",
+          "why": "C13's earlier partial qualification did not cover the combined recovery and bounded new presentation."
         },
-        "last_work_request": "3c5de4dfa6f5078e07a5728cf98ddcc1981ca570ba5c39548442bd59b9040bf5",
+        "last_work_request": "ce4e8880f98717948d8bd825c0c35215a8481f13267ee4085a892700ff3ee6ea",
         "progress": {
-          "basis": "Implementation and engineering verification are integrated; real listening remains an unmeasured acceptance gate.",
+          "basis": "Engineering measured separately from physical listening and fatigue, remaining effort unknown.",
           "percent": null,
-          "updated_on": "2026-11-27"
+          "updated_on": "2026-11-28"
         }
       },
       "id": "agent-visualizer-av-qualification",
-      "next_action": "Perform real audible sound-quality and long-work fatigue review; keep AV15 active until that result is recorded.",
+      "next_action": "Complete physical listening and fatigue checks on the qualified C16 candidate. Preserve original C12/C13 evidence and close only the measured scope.",
       "parent_id": "agent-visualizer",
       "status": "active",
       "summary": "Independent normal/reduced-motion 64-case cast matrix, overlapping cues, cancel/reconnect/visibility, actual listening and regression evidence.",
@@ -2495,15 +2489,25 @@
           "events": [],
           "profile": "eutonos.work-attribution.v1"
         },
-        "last_work_request": "cd742a3a18c81afe177f5a2d9c0ea59d621102334ab89b7db846d13cd4b47351",
+        "checkpoint": {
+          "checks": [
+            "Seven maintained-reader tests and a source-pinned browser receipt.",
+            "Builder checkpoint and runtime sources inspected read-only. Actual data never derived from the board or monitor."
+          ],
+          "date": "2026-11-28",
+          "result": "The pinned GET fixture passed browser attachment, expiry, last-known facts, quiet recovery and disposal. No authorized actual observation cut, publisher or independently verified receiving destination appeared.",
+          "what": "Built and qualified a default-disabled maintained observation consumer using an authored fixture. Rechecked the Builder handoff read-only.",
+          "why": "The maintained reader can be verified now while actual queue, result and destination evidence require the authorized Builder."
+        },
+        "last_work_request": "691d202a3d3c6c14ebf157f24d44c43aaae2af95c1dc1ac90b8444b7180fbeee",
         "progress": {
-          "basis": "Architecture and missing producer contract are concrete; actual role enrollment, Worker authority, publisher and live end-to-end qualification are not established.",
+          "basis": "Consumer contract and fixture verification are complete. The first live trace and producer qualification remain blocked, with unknown remaining effort.",
           "percent": null,
-          "updated_on": "2026-11-27"
+          "updated_on": "2026-11-28"
         }
       },
       "id": "agent-visualizer-av11",
-      "next_action": "Builder 06:00 UTC records one linked set of four native roles. Prompt 1 still needs the monitor runner, approved Intake/peer/monitor installs, real peer receipt and automatic wake. Follow visualizer/prototype/work-notes/c16-builder-handoff.md once a normal actual job yields an authorized consistent saved cut and passive publisher. Keep AV16 blocked for actual receiving/destination and maintained-source qualification.",
+      "next_action": "After the Builder's normal receiving test, obtain the exact authorized publisher endpoint and sanitized consistent saved cut and verify one Worker admission, state, work result and independent destination. Qualify each observed facet and maintained reconnect against the Builder evidence.",
       "parent_id": "agent-visualizer",
       "status": "blocked",
       "summary": "Coordinate with the actual contest Builder. Receive an authorized sanitized publisher and stable source/run/worker/queue IDs with sequence/snapshot guarantees, then trace real input, work, review, completion and independent role events to screen. Never infer outcomes from session existence or demonstrations.",
@@ -2532,10 +2536,24 @@
           "events": [],
           "profile": "eutonos.work-attribution.v1"
         },
-        "last_work_request": "1986fefcc537537361c4c2880e2a4051c8b9be594c25b57ddc08150ecf07cea9"
+        "checkpoint": {
+          "checks": [
+            "Exact C16 scope, tests, visible browser evidence and preservation checks in visualizer/prototype/work-notes/c16-recovery-closeout.md."
+          ],
+          "date": "2026-11-28",
+          "result": "C16 engineering evidence is filed for the combined version. Rick's acceptance and the actual-source aspect remain open.",
+          "what": "Repaired the recovered visualizer and independently reviewed the combined source, observation reader, workshop and independent music behavior.",
+          "why": "The C14 findings and C13 evidence gaps required new checks on the combined candidate."
+        },
+        "last_work_request": "870434c95c3c7fc50c645f9796c3f37eb6132101ab5831e6306493247b8b4d1f",
+        "progress": {
+          "basis": "Browser engineering and owner acceptance are separately evidenced. Owner acceptance effort remains unknown.",
+          "percent": null,
+          "updated_on": "2026-11-28"
+        }
       },
       "id": "agent-visualizer-av12",
-      "next_action": "Qualify the exact combined C16 candidate with focused regressions, its browser matrix and independent evidence. Keep actual-source and Rick's acceptance gates open until their evidence is available.",
+      "next_action": "Use the visible C16 workshop preview to review the intended judge experience and record Rick's acceptance. Qualify actual-source behavior when AV16 evidence lands.",
       "parent_id": "agent-visualizer",
       "status": "active",
       "summary": "Fix findings from actual-agent end-to-end runs; re-test disconnect/reconnect, replay/gaps, mixed completion/review, cancellation and reduced motion. Obtain Rick's visual acceptance and resolve artwork eligibility before packaging the truthful submission handoff.",
@@ -2564,13 +2582,28 @@
           "events": [],
           "profile": "eutonos.work-attribution.v1"
         },
-        "last_work_request": "3a3aae9a733c1e71ee78ec3c123def914a3cdf623ab2c64f1ba1970442a096d8"
+        "checkpoint": {
+          "checks": [
+            "24 rendered browser workshop checks across four rigs and two rooms, pending, contact, Stop, reduced motion and birthday behavior; zero observed JS errors in the probe.",
+            "Maintained browser fixture stayed settled and exposed only evidenced pending work."
+          ],
+          "date": "2026-11-28",
+          "result": "Demonstration and authored observation fixture routes passed the bounded visual and source checks. The actual Worker queue presentation still depends on AV16.",
+          "what": "Implemented and verified the bounded C16 workshop, pending presentation and authored background behavior.",
+          "why": "The display must preserve queue and work identities while keeping the desk scene restrained and interruptible."
+        },
+        "last_work_request": "48397a6c3bfcf612554c27cd904760c489c1a7785f5a7fec7102e5157915a1d7",
+        "progress": {
+          "basis": "Bounded C16 demo and fixture work passed. Actual-source use and owner review remain open.",
+          "percent": null,
+          "updated_on": "2026-11-28"
+        }
       },
       "id": "agent-visualizer-living-workshop",
-      "next_action": "Implement the bounded C16 queue/result presentation and workshop behavior. Qualify supported cast and source combinations under AV17. Actual pressure and live input stay dependent on AV16.",
+      "next_action": "Owner review of bounded C16, then comparison with an authorized actual Worker queue when AV16 is ready. Preserve the deferred bored-idle follow-up without scheduling or implementing it.",
       "parent_id": "agent-visualizer",
       "status": "active",
-      "summary": "Owner-requested research/planning for truthful pending intake pile, expressive non-Aureus faces, restrained stoic Aureus, thumbs-up, rare original celebrations including fictional desk-pop counter, generic background robots, copier coffee and complete birthday setup/teardown under shared quiet budget. Implementation and AV17 acceptance remain pending; see visualizer/prototype/work-notes/living-workshop-plan-c15.md.",
+      "summary": "C16 bounded workshop and pending presentation passed 24 rendered cases. Rick deferred the chin/head-in-hand, synchronized pen-tap and doze/wake ideas for later. Physical contact, cast reach, reduced motion and confirmed idle activity govern future work. See docs/campaigns/AGENT-VISUALIZER/README.md.",
       "title": "Living workshop: intake, expression and office life",
       "type": "stage"
     },
@@ -2596,13 +2629,29 @@
           "events": [],
           "profile": "eutonos.work-attribution.v1"
         },
-        "last_work_request": "a1404a6d67420ad8ca4ead79cbea8732d92e80bc3aaadfdcb07631c22ec0b20a"
+        "checkpoint": {
+          "checks": [
+            "Chrome 158 engineering probe reported 2.04 ms residual (<20 ms strict threshold) and zero JavaScript errors.",
+            "No EUTONOS player code or private tracks were used.",
+            "Composed visible app reached ramp in 8.10 s and returned to calm 8.19 s after Stop. Muted browser output; generated media only."
+          ],
+          "date": "2026-11-28",
+          "result": "The generated-input Chrome engineering probe exercised real-time handoff, beat/EQ, fallback, clean silence and bounded echo. Track groups ship empty pending owner selection. Actual-source workload remains open.",
+          "what": "Implemented an independent automatic music engine with setup-only track selection and a volume-only runtime control.",
+          "why": "Rick approved automatic operation and owner-selected calm, ramp and high groups with independently written playback behavior."
+        },
+        "last_work_request": "67ceb3b379c27de4bacc6619112b1c3104a39a5466c24ee716e6b4251c428a00",
+        "progress": {
+          "basis": "Bounded engine and demo workload passed. Owner tracks, physical listening and real-source workload have unknown remaining effort.",
+          "percent": null,
+          "updated_on": "2026-11-28"
+        }
       },
       "id": "agent-visualizer-adaptive-music",
-      "next_action": "Implement and verify independent setup-selected groups, automatic operation and one runtime volume control. Qualify only the measured transition/lifecycle tier, and retain owner listening and actual-workload dependency.",
+      "next_action": "Configure Rick's chosen tracks, evaluate the real listening/fatigue experience and verify actual-source workload only after AV16 supplies authorized queue evidence.",
       "parent_id": "agent-visualizer",
       "status": "active",
-      "summary": "Independently implement automatic background DJ behavior inspired by EUTONOS Music, without copying/reusing its code/assets/player, owner-selected calm/ramp/high music at setup, ONLY volume slider at runtime; genuine queue pressure affects musical transitions and bounded robot hurry. Detailed prompt visualizer/prototype/work-notes/automatic-dj-implementation-prompt-c15.md; actual producer and qualification still pending.",
+      "summary": "Independent automatic soundtrack and bounded workload pace implemented for demonstration and fixture engineering. Owner picks calm/ramp/high music during setup. Only the volume slider appears at runtime. Actual producer workload and physical listening are still open.",
       "title": "Automatic soundtrack and workload pace",
       "type": "stage"
     }
@@ -2613,5 +2662,5 @@
 
 
 ```tokenslang-ram-links
-{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json"],"work_id":"agent-visualizer"}],"profile":"eutonos.tokenslang.ram-links.v2"}
+{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json","RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json"],"work_id":"agent-visualizer"}],"profile":"eutonos.tokenslang.ram-links.v2"}
 ```

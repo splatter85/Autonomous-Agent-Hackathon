@@ -1,0 +1,15 @@
+{
+  "run": {
+    "schemaVersion": 1,
+    "timingVersion": 2,
+    "id": "4baec69a-472c-4236-8f56-88a03d1cc7d5",
+    "sourceCommit": "b0caa9f07d642a0e497d8e2977127eaf84909b97",
+    "sourceTree": "1f601c1257381cd84e114d8469254daf07bc74be",
+    "browser": "Chrome/158.0.8127.37",
+    "headed": true,
+    "muted": true
+  },
+  "phase": "heads",
+  "failures": 0,
+  "cases": {}
+}

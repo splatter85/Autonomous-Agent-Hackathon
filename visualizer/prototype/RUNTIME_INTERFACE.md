@@ -63,3 +63,23 @@ Version 2 adds one optional Worker queue facet to the same scoped envelope. Vers
 - `queue.enter`, `queue.leave` and `queue.claim` use the original sequence and carry `queueKind: "worker"`, `queueId`, `submission`, `item` and `revision`.
 - Entry of a new submission adds one pending item. An evidenced revision of the same pending submission updates it in place. A leave or claim removes the matching pending entry. Current-work admission, completion and role activity still need their own evidence.
 - Saved-file views settle from the accepted facts. Any demonstration inputs retain their demonstration identity. Attachment, heartbeat, freshness, producer semantics and actual receiving/destination qualification still depend on the Builder's authorized AV16 handoff.
+
+## C16 maintained publication reader
+
+The workshop ships with [observation source setup](observation-source.json) disabled. Enable it for one authorized publisher on the same numeric loopback origin as the workshop. The operator pins the producer identity and exact observation scope in that setup file. The [authored fixture](fixtures/maintained-observation-fixture.json) has provenance `fixture` and historical timestamps. Actual ETHOS use requires the Builder-owned handoff and an independent destination trace. [Builder dependency](work-notes/c16-builder-handoff.md)
+
+An enabled setup object contains these exact fields.
+
+```json
+{"enabled":true,"endpoint":"/prototype/fixtures/maintained-observation-fixture.json","provenance":"fixture","producer":"fixture-publisher","version":2,"scope":{"source":"fixture-source","run":"fixture-run","worker":"fixture-worker","queue":"fixture-review"}}
+```
+
+The disabled object is `{"enabled":false}`. The fixed endpoint is a root-relative path without query, fragment or encoded components. The reader performs only same-origin GET, omits credentials and referrer, rejects redirects and bypasses caches. Use a server that returns `application/json` and publishes each completed response atomically. The browser checks the configured identity and scope. Authority to bind an actual producer belongs to the operator and Builder.
+
+The exact publication envelope includes `profile: "agent-visualizer.observation-publication.v1"`, `provenance` (`fixture` or `producer`), `producer`, `version`, `scope`, `generatedAt`, `expiresAt`, `recheckpoint` and `packets`. Use original UTC timestamps with whole seconds or up to three fractional digits. Expiry must follow generation by at most five minutes, and generation may lead the reader's clock by at most five seconds. A repeated generation timestamp must preserve the same decoded JSON text. Only the producer can issue a new heartbeat. A long-running producer should publish before the prior expiry and after any material evidence change.
+
+The first usable publication supplies a baseline snapshot. HTTP error, timeout, rejection or expiry preserves previously accepted facts as last known. A valid batch with a late sequence gap can advance its contiguous prefix and settle those accepted facts as last known. Follow a disconnect with a covering snapshot that refreshes each supported facet. Set `recheckpoint` to true only when the first packet is a newer covering snapshot intended to establish a retained replay floor. The reader validates the checkpoint and entire accompanying batch before exposing it. Later publications replay only at or above that floor. Pending, roles, results, review and transfers retain their original evidence semantics. Unknown facets remain unavailable or last known. The maintained reader settles observations without playing catch-up animation or claiming a delivery.
+
+Polling is sequential with one two-second wait between completed requests and a four-second request deadline. The reader enforces the 2 MB body limit while streaming. It rejects changes to the configured producer, scope, packet version or provenance. Use a newly authorized setup for a new source scope. The checked-in fixture intentionally expires. The focused tests inject its authored clock without changing its identity [maintained feed tests](observation-feed.test.mjs).
+
+The first response starts with a snapshot. A new response must cover the reader's highest required evidence watermark before its generation and expiry are accepted. Later publication of an older cut cannot refresh the retained display, even when its claims are consistent. After a gap, the source must publish a snapshot at or above the highest observed sequence to refresh facts.

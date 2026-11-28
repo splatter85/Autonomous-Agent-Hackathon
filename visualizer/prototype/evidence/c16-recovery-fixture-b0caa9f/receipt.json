@@ -1,0 +1,236 @@
+{
+  "fixture": true,
+  "headed": true,
+  "muted": true,
+  "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "errors": [],
+  "sourceHashes": {
+    "app.js": "a7d48178e990db56d9e39cad7baa1002fc942e35c2b3ebfc4e936e47d50b28a5",
+    "index.html": "b9258c739d5b70b64a31e1cec1204f14d5029f2e104b37405bf919c17876ce73",
+    "observations.js": "3ba540a95a1939898da0a6871f56b62465530ae54f7809446c0893a848d86e5d",
+    "observation-feed.mjs": "e2f1bf00d7411836529e606d0dc7976fa6ffe02808e1fa3be4347d2b6158e787",
+    "observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e"
+  },
+  "browserVersion": "158.0.8127.37",
+  "defaultDisabled": true,
+  "currentFixture": {
+    "facts": {
+      "source": "fixture-origin",
+      "scope": {
+        "source": "fixture-origin",
+        "run": "fixture-run",
+        "worker": "fixture-worker",
+        "queue": "fixture-queue"
+      },
+      "cursor": 10,
+      "availability": "current",
+      "quality": {
+        "received": "current",
+        "completed": "unavailable",
+        "reviews": "unavailable",
+        "dispatched": "unavailable",
+        "delivered": "unavailable",
+        "director": "unavailable",
+        "continuity": "unavailable",
+        "activity": "current",
+        "workerQueue": "current"
+      },
+      "asOf": {
+        "received": 10,
+        "completed": null,
+        "reviews": null,
+        "dispatched": null,
+        "delivered": null,
+        "director": null,
+        "continuity": null,
+        "activity": 10,
+        "workerQueue": 10
+      },
+      "received": 1,
+      "completed": null,
+      "receivedItems": [
+        "active"
+      ],
+      "completedItems": null,
+      "itemEvidence": {
+        "received": {
+          "items": [
+            {
+              "id": "active",
+              "quality": "current"
+            }
+          ],
+          "complete": true
+        },
+        "completed": {
+          "items": [],
+          "complete": false
+        }
+      },
+      "transferEvidence": [],
+      "reviewCount": null,
+      "reviews": null,
+      "dispatched": null,
+      "delivered": null,
+      "director": null,
+      "continuity": null,
+      "activity": "Working",
+      "activeItem": "active",
+      "phase": "working",
+      "pending": [
+        {
+          "submission": "s0",
+          "item": "i0",
+          "revision": 1
+        },
+        {
+          "submission": "s1",
+          "item": "i1",
+          "revision": 1
+        },
+        {
+          "submission": "s2",
+          "item": "i2",
+          "revision": 1
+        },
+        {
+          "submission": "s3",
+          "item": "i3",
+          "revision": 1
+        },
+        {
+          "submission": "s4",
+          "item": "i4",
+          "revision": 1
+        }
+      ],
+      "workload": {
+        "pending": 5,
+        "pendingQuality": "current",
+        "active": 1,
+        "activeQuality": "current"
+      }
+    },
+    "pose": {
+      "leftShoulder": -35.8,
+      "leftElbow": 41.5,
+      "leftWrist": -0.5,
+      "rightShoulder": 9,
+      "rightElbow": -4,
+      "rightWrist": 4,
+      "recline": 0,
+      "lean": -2,
+      "shiftX": 0,
+      "armDepth": "front",
+      "leftArmDepth": "front",
+      "rightArmDepth": "front",
+      "leftGrip": "open",
+      "rightGrip": "open",
+      "leftGripAmount": 0,
+      "rightGripAmount": 0,
+      "view": "working",
+      "expression": "focused",
+      "tilt": 0,
+      "gazeX": 0,
+      "gazeY": 0,
+      "blink": false
+    },
+    "motion": {
+      "phase": "Settled source observations",
+      "busy": false,
+      "paused": false,
+      "character": "pixel",
+      "room": "bright",
+      "held": {},
+      "props": {
+        "paper": {
+          "visible": false
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      }
+    },
+    "music": {
+      "status": "unavailable",
+      "message": "Music is unavailable until tracks are configured.",
+      "volume": 0,
+      "target": "calm",
+      "pressureReason": "stale",
+      "mode": null,
+      "context": "none",
+      "ownsPlayback": false,
+      "trackId": null,
+      "planned": null
+    },
+    "life": {
+      "deskPops": 0,
+      "birthdayUsed": false,
+      "seen": 0,
+      "pending": null,
+      "foreground": null,
+      "background": null
+    },
+    "source": "Observation fixture \u00b7 Current"
+  },
+  "invalidProducerRetainsStale": {
+    "work": {
+      "pending": 5,
+      "pendingQuality": "stale",
+      "active": 1,
+      "activeQuality": "stale"
+    },
+    "pose": "front",
+    "source": "Observation fixture \u00b7 Last known"
+  },
+  "validHigherWatermarkRecovered": true,
+  "pollingStopped": true,
+  "requests": [
+    {
+      "method": "GET",
+      "cookie": null,
+      "referer": null,
+      "at": 214673.7713656
+    },
+    {
+      "method": "GET",
+      "cookie": null,
+      "referer": null,
+      "at": 214675.7989319
+    },
+    {
+      "method": "GET",
+      "cookie": null,
+      "referer": null,
+      "at": 214677.8070276
+    }
+  ],
+  "sourceUnchanged": true
+}

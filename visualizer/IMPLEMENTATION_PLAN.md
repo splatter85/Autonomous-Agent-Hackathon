@@ -2,15 +2,19 @@
 
 Approved by Rick on November 27, 2026: “Alright save this gameplan in the repo. As we do work and hit checkpoints record the progress. Work with 3 Astra high agents to start doing everything we need.”
 
-## Resume from here
+## Resume from C16
+
+Use the [current native campaign](../docs/campaigns/AGENT-VISUALIZER/README.md), [final C16 engineering index](prototype/evidence/c16-recovery-qualification/README.md) and [current Builder handoff](prototype/work-notes/c16-builder-handoff.md). The standalone build is qualified within its recorded scope. AV11 and AV15 retain listening and fatigue checks, AV16 needs an authorized producer and independent destination, and AV17 retains owner acceptance.
+
+## Original APL pickup, November 27
 
 Read [CHECKPOINTS.md](CHECKPOINTS.md) for the latest verified result, exact source and next action. The artwork is already preserved in [ASSET_REGISTER.md](ASSET_REGISTER.md) and [assets/ASSET_MANIFEST_20261127.json](assets/ASSET_MANIFEST_20261127.json). The preceding recovery/art session is [WORK_SESSION_20261127.md](WORK_SESSION_20261127.md). Do not regenerate or hunt for those files because the chat ended.
 
-Work branch: `work/agent-visualizer-prototype-20261127`, initially based on recovery commit `3ee4aa375084efa877ef305ff91bf30b61235f2d` of `splatter85/Autonomous-Profit-Lab`. Root owns integration and branch updates. Each helper writes its own evidence and ownership notes. A saved checkpoint is a Git commit plus its verified outcome, rather than an assertion that everything was finished.
+Historical APL work branch: `work/agent-visualizer-prototype-20261127`, initially based on recovery commit `3ee4aa375084efa877ef305ff91bf30b61235f2d` of `splatter85/Autonomous-Profit-Lab`. Root owns integration and branch updates. Each helper writes its own evidence and ownership notes. A saved checkpoint is a Git commit plus its verified outcome, rather than an assertion that everything was finished.
 
 ### November 27 continuation
 
-The first implementation was merged through PR #123 at `ff7db7d67c25ff83ce9d997a640260e4e1bf2ea9`. The continuation branch is `work/agent-visualizer-motion-20261127`; the original assignments and measurements below describe that earlier phase. Current helpers are `astra_grips`, `astra_cast_rooms` and `astra_runtime_review`, each requested as native `gpt-6.2-astra` / `xhigh`. Root remains the only integration owner. C4 onward records bounded ownership and the new calibrated contacts.
+The first implementation was merged through PR #123 at `ff7db7d67c25ff83ce9d997a640260e4e1bf2ea9`. The continuation branch is `work/agent-visualizer-motion-20261127`; the original assignments and measurements below describe that earlier phase. The APL continuation helpers were `astra_grips`, `astra_cast_rooms` and `astra_runtime_review`, each requested as native `gpt-6.2-astra` / `xhigh`. Root remains the only integration owner. C4 onward records bounded ownership and the new calibrated contacts.
 
 ## First usable result
 
@@ -92,7 +96,7 @@ AV16 still requires the Builder’s actual authorized ETHOS producer, snapshots,
 
 ## C14 — review-led continuation
 
-The [C14 independent review](prototype/work-notes/independent-review-c14.md) supersedes older pickup instructions. Published C12 `761530f` and recovered local C13 `50cc3a8` are distinct; local repairs and partial evidence are preserved. C14 uses two native Astra Max reviewers and one native Astra High integration architect alongside the primary reviewer. This assignment is review/planning and documentation/native/Git delivery, not unrestricted code correction.
+The [C14 independent review](prototype/work-notes/independent-review-c14.md) superseded the earlier pickup instructions at C14. The C16 pickup above is current. Published C12 `761530f` and recovered local C13 `50cc3a8` are distinct; local repairs and partial evidence are preserved. C14 uses two native Astra Max reviewers and one native Astra High integration architect alongside the primary reviewer. This assignment is review/planning and documentation/native/Git delivery, not unrestricted code correction.
 
 Read the saved [repair sequence and exact regressions](prototype/work-notes/independent-review-c14.md) before implementation: protect qualification/evidence integrity, repair contradictory observation handling and capacity, then fix transport clocks and reduced-motion/Stop boundaries. Integrate and freshly qualify the exact combined candidate; retain original artwork and failed evidence. Do not reopen the completed sensory campaign or infer acceptance from historical results.
 
@@ -100,8 +104,12 @@ The [AV16 architecture](prototype/work-notes/ethos-architecture-c14.md) and [Bui
 
 Current gates: AV11/AV15 actual listening and fatigue; AV16 qualified producer and end-to-end actual trace; AV17 integrated regression and Rick's acceptance. AV12–AV14 remain complete only within their historical qualified scope. Reliability, live source truth and a simple judge launch take priority over new art/refactoring before November 30, 2026 noon CST. [Native/Git closeout](prototype/work-notes/integration-closeout-c14.md).
 
-## C15 — current research and future feature plan
+## C15 — historical research and feature plan
 
 Read the [Living Workshop plan](prototype/work-notes/living-workshop-plan-c15.md) and [automatic DJ implementation prompt](prototype/work-notes/automatic-dj-implementation-prompt-c15.md). Three native GPT-6.1 Terra researchers worked alongside the primary agent. AV18 adds truthful pending intake, expressive non-Aureus faces, restrained gestures, complete original celebrations and sparse background office life. AV19 adds an independently implemented automatic soundtrack and bounded workload pace. The only runtime DJ control is volume; owner music selection happens in setup. No EUTONOS code/player/assets/private music is copied or reused. Earlier manual-DJ/embed suggestions are superseded.
 
 Both stages are planned, with no implementation in this checkpoint. Keep all AV0–AV17 labels/IDs and prior evidence; AV17 qualifies whichever new features are included in the contest build. Follow the C14 repair sequence first, obtain the actual producer, then take small independently reviewed slices. Preserve the running application and artwork. [C15 native/Git receipt](prototype/work-notes/integration-closeout-c15.md).
+
+## C16 recovery and qualification
+
+C16 combines the recovered C13 source and C15 planning history. The [recovery and decisions record](prototype/work-notes/c16-recovery-closeout.md) tracks the bounded workshop, independent DJ, maintained observer fixture and remaining acceptance checks. Use the [Builder handoff](prototype/work-notes/c16-builder-handoff.md) for the authorized actual cut and destination trace.

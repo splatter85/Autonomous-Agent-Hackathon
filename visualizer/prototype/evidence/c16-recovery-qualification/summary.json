@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "b0caa9f07d642a0e497d8e2977127eaf84909b97",
+  "visualizerTree": "1f601c1257381cd84e114d8469254daf07bc74be",
+  "chrome": "Chrome/158.0.8127.37",
+  "headed": true,
+  "mutedAtBrowserOutput": true,
+  "scopes": {
+    "nativeMatrix": {
+      "cases": 64,
+      "normal": 32,
+      "reduced": 32,
+      "frames": 112169,
+      "failures": [],
+      "runnerWallSeconds": 942.85,
+      "caseDurationMsTotal": 937313,
+      "maxRenderedContactErrorCssPx": 0.00012821036645884888,
+      "synchronization": {
+        "count": 408,
+        "maxAbsMs": 25,
+        "outlierCount": 0,
+        "outliers": []
+      },
+      "manifestCaseHashesVerified": 64
+    },
+    "rendered": {
+      "cases": 24,
+      "errors": [],
+      "renderedContactCssPx": {
+        "pixel-bright-hat": 3.0446973107494378e-05,
+        "pixel-bright-popper": 8.044215422319499e-05,
+        "pixel-bright-blower": 2.8314619523578502e-05
+      },
+      "servedSha256": {
+        "index.html": "b9258c739d5b70b64a31e1cec1204f14d5029f2e104b37405bf919c17876ce73",
+        "app.js": "a7d48178e990db56d9e39cad7baa1002fc942e35c2b3ebfc4e936e47d50b28a5",
+        "living-workshop.mjs": "b2b4aff83cb8460e2e8d068a7b04c6609eb520e602514f0bef427e1988d51a04",
+        "grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+        "observation-feed.mjs": "e2f1bf00d7411836529e606d0dc7976fa6ffe02808e1fa3be4347d2b6158e787"
+      },
+      "sourceUnchanged": true
+    },
+    "maintainedFixture": {
+      "requestCount": 3,
+      "errors": [],
+      "sourceUnchanged": true,
+      "readOnlyGetWithoutCookiesOrReferrer": true,
+      "initialPending": 5,
+      "lastKnownPending": 5,
+      "pollingStopped": true
+    },
+    "nativeContactAndFrames": {
+      "nativeFramesWhileWorking": {
+        "total": 1801,
+        "medianMs": 8.300000000001091,
+        "p95Ms": 8.400000000001455,
+        "maxMs": 16.700000000000728,
+        "gapsOver50Ms": 0
+      },
+      "negativeControl": {
+        "clean": 1.2719915571058359e-05,
+        "shifted": 9.942490153017387,
+        "restored": 1.2719915571058359e-05,
+        "failures": []
+      },
+      "sourceUnchanged": true,
+      "errors": []
+    },
+    "warmedStability": {
+      "realCycles": 32,
+      "elapsedSeconds": 26.872174999996787,
+      "checkpoints": [
+        {
+          "label": "after warm-up, 8 casts / rooms",
+          "seconds": 2.518688200012548,
+          "documents": 1,
+          "nodes": 1493,
+          "jsEventListeners": 104,
+          "heapBytes": 3463240,
+          "audioContexts": [
+            "running"
+          ],
+          "composedDomNodes": 836,
+          "decorationRoots": 2,
+          "decorationChildren": 0
+        },
+        {
+          "label": "round 1, steady application",
+          "seconds": 9.805067400011467,
+          "documents": 1,
+          "nodes": 1493,
+          "jsEventListeners": 104,
+          "heapBytes": 3558408,
+          "audioContexts": [
+            "running"
+          ],
+          "composedDomNodes": 836,
+          "decorationRoots": 2,
+          "decorationChildren": 0
+        },
+        {
+          "label": "round 2, steady application",
+          "seconds": 17.07915960001992,
+          "documents": 1,
+          "nodes": 1494,
+          "jsEventListeners": 104,
+          "heapBytes": 3643288,
+          "audioContexts": [
+            "running"
+          ],
+          "composedDomNodes": 836,
+          "decorationRoots": 2,
+          "decorationChildren": 0
+        },
+        {
+          "label": "round 3, steady application",
+          "seconds": 24.36265429999912,
+          "documents": 1,
+          "nodes": 1494,
+          "jsEventListeners": 104,
+          "heapBytes": 3651392,
+          "audioContexts": [
+            "running"
+          ],
+          "composedDomNodes": 836,
+          "decorationRoots": 2,
+          "decorationChildren": 0
+        },
+        {
+          "label": "after disposal",
+          "seconds": 25.13759550001123,
+          "documents": 1,
+          "nodes": 1492,
+          "jsEventListeners": 27,
+          "heapBytes": 3648568,
+          "audioContexts": [
+            "closed"
+          ],
+          "composedDomNodes": 834,
+          "decorationRoots": 0,
+          "decorationChildren": 0
+        }
+      ],
+      "animationClockStopped": true,
+      "sourceUnchanged": true,
+      "errors": []
+    },
+    "workshopLifecycle": {
+      "longSimulation": {
+        "simulatedMinutes": 60,
+        "steps": 14401,
+        "gatedSteps": 480,
+        "maxDecorationNodes": 96,
+        "automaticBirthdays": 1,
+        "activeKinds": [
+          "birthday",
+          "coffee",
+          "desk-pop",
+          "fireworks",
+          "passer",
+          "popper",
+          "thumbs"
+        ],
+        "cues": 30,
+        "elapsedMs": 42.69999998807907
+      },
+      "pageErrors": []
+    },
+    "automaticDjModule": {
+      "actualAudioClock": true,
+      "pressureClockControlled": true,
+      "autoplay": "permission",
+      "volume": 0.46,
+      "firstOwnerRms": 0.03244172540862031,
+      "initialSecondaryRms": 0,
+      "recoveredSecondaryRms": 0.02035816078078127,
+      "zeroElapsedSeconds": 0.06965986394557788,
+      "liveBeatEq": {
+        "technique": "beat-eq",
+        "successorId": "ramp",
+        "startsAt": 12.150952380952383,
+        "endsAt": 16.150952380952383,
+        "rate": 0.975609756097561
+      },
+      "highOverlapFallback": {
+        "technique": "fade",
+        "successorId": "high",
+        "startsAt": 24.150952380952383,
+        "endsAt": 28.150952380952383,
+        "rate": 1
+      },
+      "maxAbsOfflineBeatResidualMs": 2.0408163265308588,
+      "boundedEcho": "beat-eq-echo",
+      "bothDisposed": true,
+      "errors": [],
+      "sourceHashes": {
+        "automatic-dj.mjs": "98246404e5800bacb8a69cecb4829eac65f7a2db8b02f77ebf8c643c217a45b0",
+        "automatic-dj-core.mjs": "6d222b7bb8cd2ae1363fac25376886807100b2945feda2219fe79f6952c96179",
+        "automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f",
+        "automatic-dj.test.mjs": "dd2e2274269717882564eb4efe96ad1bda374897ee58c8c43d7949bcffc2c94d"
+      }
+    },
+    "automaticDjThroughWorkshop": {
+      "realPressureAndAudioClocks": true,
+      "riseSeconds": 8.095703899976797,
+      "stoppedCalmSeconds": 8.185985999996774,
+      "sourceUnchanged": true,
+      "errors": []
+    },
+    "heads": {
+      "comparisons": 16,
+      "failures": []
+    },
+    "repairEdges": {
+      "cases": 4,
+      "manifestFailures": 0,
+      "receipts": [
+        "c13-playback-edges.json"
+      ]
+    }
+  },
+  "cleanup": {
+    "verifiedUtc": "2026-11-28T06:42:23.9472633Z",
+    "matrixNodeProcessId": 76040,
+    "matrixChromeProcessId": 67040,
+    "matrixNodeAlive": false,
+    "matrixChromeAlive": false,
+    "matrixTemporaryProfile": "av15-chrome-hYWmYB",
+    "matrixProfileExists": false,
+    "remainingQualificationChrome": [],
+    "interruptedHeadlessChromeProcessIds": [
+      63860,
+      65416,
+      51576,
+      25632,
+      48848,
+      40192,
+      38544,
+      20412,
+      75828,
+      63060
+    ],
+    "interruptedHeadlessTreeAlive": false,
+    "ownerPreviewProcessId": 6560,
+    "ownerPreviewAlive": false,
+    "ownerPreviewURL": "http://127.0.0.1:55716/prototype/",
+    "ownerPreviewWindowTitle": null,
+    "serverOwningProcessId": 53320
+  },
+  "rawReceipts": {
+    "c16-recovery-matrix-b0caa9f/run-manifest.json": "b1c4065d53f6fbbf15912c8bb5a9314305763840dd8626becf790afebbc1c49b",
+    "c16-recovery-matrix-b0caa9f/matrix.json": "e3daa68cc327fa9d816a2af46c986379d41ae57ea8e06032752bfcf3bbb3fe77",
+    "c16-recovery-rendered-b0caa9f-v3/receipt.json": "4bdc02eb252804033985c452538ef8ae808a58944ccac8a1fa02506c04685331",
+    "c16-recovery-fixture-b0caa9f/receipt.json": "72356dfe493703e5250df010738d3fab1b551fe53c3a0a2416f7a26b6d608667",
+    "c16-recovery-native-b0caa9f/receipt.json": "105601241dc0a74fefec1ceb41260255b1b6811895672efb74b5f30b5a6fd4c4",
+    "c16-recovery-stability-b0caa9f/receipt.json": "e52cc531dfd2c706d32357deed7b864642e9f6d6dfbdbc27fd2ba274c2e71106",
+    "c16-recovery-app-dj-b0caa9f/receipt.json": "387dae631d82848f0492cc4c7a790946fb7cbfdc654d5e4888f45bfa771285d9",
+    "c16-recovery-dj-headed-v2/dj.log": "3360acca2764c1edaf31f14c51fe6968e95304748cb8f5f6d8f9a259d222cc3b",
+    "c16-recovery-lifecycle-b0caa9f/lifecycle.log": "cdcebde0534e1cb308fd99bea5e0a770a91fe74aa0f1e6f43b49006ad0238623",
+    "c16-recovery-heads-b0caa9f/head-crossfade.json": "baff2c191ad267d2d66ff6421a70340828ac4de91ee07724c676def4fe4b67d3",
+    "c16-recovery-heads-b0caa9f/run-manifest.json": "ee4712c2ce63335d3d6003ee2fa4cc70abe2e87bff151092b33db546ba080854",
+    "c16-recovery-repairs-b0caa9f/run-manifest.json": "41b33cc2006ea223463828abb54e9d381beac5fc3bccc9f1bb4c5a5df3c41683"
+  },
+  "harnessSha256": {
+    "c16-recovery-app-dj-chrome.py": "ef331f2946ee31f647ebe139b827fde89aa7c33c3446b70f777e7fc719c19db1",
+    "c16-recovery-fixture-chrome.py": "3f8c65cf5040ec3c44236a28616ce20a1c1017514100eaa2099585559fcf61d2",
+    "c16-recovery-headed-probes.py": "09d5da891eeeed2616530e22416336fce76953f42e71859ac99c67fd14f5f913",
+    "c16-recovery-native-chrome.py": "3ce4e3889e8fdc75062292002aea7b62aedcbbc828431347a4c8d9fa817cbd66",
+    "c16-recovery-rendered-chrome.py": "7175c09bb4e1f31d5d79e3c29ef4d007bc77f16c11ff92865abcf0bf96814bbb"
+  },
+  "historicalAttempts": {
+    "detachedProvisional": "bf4df71 source differed. Chrome exited and the prior runner was emitting 130 s timeouts. Exact stalled runner stopped; 53 historical rows remain in its original temporary evidence directory.",
+    "headlessBaseline": "3c2f751 had six completed native matrix rows, then its exact runner and Chrome tree were stopped at the owner?s request for visible Chrome. Early lifecycle baseline had already finished.",
+    "renderedHarness": "Early headed visual attempts used an unsupported all-rig thumb assumption, an Aureus manual-surprise action, a Pixel crown action supported only by Atlas, or a selector that matched both room button and SVG. The frozen v3 rerun qualified the supported behavior.",
+    "djHarness": "First headed DJ attempt demanded beat-EQ during a timing-dependent high transition. Instrumented rerun subsequently proved deterministic measured-grid beat-EQ, fallback fade, analyser signal, and echo separately."
+  },
+  "acceptanceBoundary": {
+    "actualEthosProducer": false,
+    "humanAudioOrVisualAcceptance": false
+  }
+}

@@ -1,0 +1,538 @@
+{
+  "run": {
+    "schemaVersion": 1,
+    "timingVersion": 2,
+    "id": "9df83132-d5de-420a-9d54-6b0eb4149bde",
+    "sourceCommit": "b0caa9f07d642a0e497d8e2977127eaf84909b97",
+    "sourceTree": "1f601c1257381cd84e114d8469254daf07bc74be",
+    "browser": "Chrome/158.0.8127.37",
+    "headed": true,
+    "muted": true
+  },
+  "utc": "2026-11-28T06:40:50.249Z",
+  "expected": 64,
+  "unique": 64,
+  "normal": 32,
+  "reduced": 32,
+  "failures": [],
+  "synchronization": {
+    "count": 408,
+    "maxAbsMs": 25,
+    "outlierCount": 0,
+    "outliers": []
+  },
+  "rows": [
+    {
+      "case": "atlas-bright-dispatch-normal",
+      "durationMs": 28032,
+      "contactError": 0.00008172893574129778,
+      "frames": 3344,
+      "cues": 42,
+      "failures": []
+    },
+    {
+      "case": "atlas-bright-dispatch-reduced",
+      "durationMs": 9671,
+      "contactError": 0.00003636819852339123,
+      "frames": 1161,
+      "cues": 42,
+      "failures": []
+    },
+    {
+      "case": "atlas-bright-local-normal",
+      "durationMs": 18005,
+      "contactError": 0.00008172893574129778,
+      "frames": 2161,
+      "cues": 29,
+      "failures": []
+    },
+    {
+      "case": "atlas-bright-local-reduced",
+      "durationMs": 6447,
+      "contactError": 0.00003636819852339123,
+      "frames": 774,
+      "cues": 28,
+      "failures": []
+    },
+    {
+      "case": "atlas-bright-review-normal",
+      "durationMs": 10314,
+      "contactError": 0.00007113193389995786,
+      "frames": 1238,
+      "cues": 11,
+      "failures": []
+    },
+    {
+      "case": "atlas-bright-review-reduced",
+      "durationMs": 3222,
+      "contactError": 0.00004378780338960721,
+      "frames": 387,
+      "cues": 11,
+      "failures": []
+    },
+    {
+      "case": "atlas-bright-split-normal",
+      "durationMs": 30781,
+      "contactError": 0.00008172893574129778,
+      "frames": 3694,
+      "cues": 47,
+      "failures": []
+    },
+    {
+      "case": "atlas-bright-split-reduced",
+      "durationMs": 10446,
+      "contactError": 0.000039842775896174976,
+      "frames": 1254,
+      "cues": 46,
+      "failures": []
+    },
+    {
+      "case": "atlas-study-dispatch-normal",
+      "durationMs": 27977,
+      "contactError": 0.00007996221711235092,
+      "frames": 3358,
+      "cues": 43,
+      "failures": []
+    },
+    {
+      "case": "atlas-study-dispatch-reduced",
+      "durationMs": 9704,
+      "contactError": 0.00003636819852339123,
+      "frames": 1165,
+      "cues": 42,
+      "failures": []
+    },
+    {
+      "case": "atlas-study-local-normal",
+      "durationMs": 18030,
+      "contactError": 0.00007606532880706191,
+      "frames": 2164,
+      "cues": 28,
+      "failures": []
+    },
+    {
+      "case": "atlas-study-local-reduced",
+      "durationMs": 6430,
+      "contactError": 0.00003636819852339123,
+      "frames": 772,
+      "cues": 28,
+      "failures": []
+    },
+    {
+      "case": "atlas-study-review-normal",
+      "durationMs": 10323,
+      "contactError": 0.00006982799856379558,
+      "frames": 1239,
+      "cues": 11,
+      "failures": []
+    },
+    {
+      "case": "atlas-study-review-reduced",
+      "durationMs": 3222,
+      "contactError": 0.00004378780338960721,
+      "frames": 387,
+      "cues": 11,
+      "failures": []
+    },
+    {
+      "case": "atlas-study-split-normal",
+      "durationMs": 30840,
+      "contactError": 0.00008020008165123595,
+      "frames": 3701,
+      "cues": 46,
+      "failures": []
+    },
+    {
+      "case": "atlas-study-split-reduced",
+      "durationMs": 10462,
+      "contactError": 0.000039842775896174976,
+      "frames": 1256,
+      "cues": 46,
+      "failures": []
+    },
+    {
+      "case": "aureus-bright-dispatch-normal",
+      "durationMs": 28000,
+      "contactError": 0.00009407345582907387,
+      "frames": 3360,
+      "cues": 43,
+      "failures": []
+    },
+    {
+      "case": "aureus-bright-dispatch-reduced",
+      "durationMs": 9721,
+      "contactError": 0.00006669083499596495,
+      "frames": 1162,
+      "cues": 42,
+      "failures": []
+    },
+    {
+      "case": "aureus-bright-local-normal",
+      "durationMs": 19706,
+      "contactError": 0.00007852040024888755,
+      "frames": 2156,
+      "cues": 29,
+      "failures": []
+    },
+    {
+      "case": "aureus-bright-local-reduced",
+      "durationMs": 6404,
+      "contactError": 0.00006669083499596495,
+      "frames": 769,
+      "cues": 28,
+      "failures": []
+    },
+    {
+      "case": "aureus-bright-review-normal",
+      "durationMs": 10306,
+      "contactError": 0.00007280859909801734,
+      "frames": 1237,
+      "cues": 11,
+      "failures": []
+    },
+    {
+      "case": "aureus-bright-review-reduced",
+      "durationMs": 3221,
+      "contactError": 0.000023278229976677106,
+      "frames": 387,
+      "cues": 11,
+      "failures": []
+    },
+    {
+      "case": "aureus-bright-split-normal",
+      "durationMs": 30832,
+      "contactError": 0.0000818240322592575,
+      "frames": 3700,
+      "cues": 47,
+      "failures": []
+    },
+    {
+      "case": "aureus-bright-split-reduced",
+      "durationMs": 10444,
+      "contactError": 0.00006669083499596495,
+      "frames": 1254,
+      "cues": 46,
+      "failures": []
+    },
+    {
+      "case": "aureus-study-dispatch-normal",
+      "durationMs": 28043,
+      "contactError": 0.00012821036645884888,
+      "frames": 3366,
+      "cues": 42,
+      "failures": []
+    },
+    {
+      "case": "aureus-study-dispatch-reduced",
+      "durationMs": 9679,
+      "contactError": 0.00006669083499596495,
+      "frames": 1162,
+      "cues": 42,
+      "failures": []
+    },
+    {
+      "case": "aureus-study-local-normal",
+      "durationMs": 18039,
+      "contactError": 0.00007211680629856635,
+      "frames": 2165,
+      "cues": 29,
+      "failures": []
+    },
+    {
+      "case": "aureus-study-local-reduced",
+      "durationMs": 6421,
+      "contactError": 0.00006669083499596495,
+      "frames": 771,
+      "cues": 28,
+      "failures": []
+    },
+    {
+      "case": "aureus-study-review-normal",
+      "durationMs": 10322,
+      "contactError": 0.00007891160024850077,
+      "frames": 1239,
+      "cues": 11,
+      "failures": []
+    },
+    {
+      "case": "aureus-study-review-reduced",
+      "durationMs": 3222,
+      "contactError": 0.000023278229976677106,
+      "frames": 387,
+      "cues": 11,
+      "failures": []
+    },
+    {
+      "case": "aureus-study-split-normal",
+      "durationMs": 30823,
+      "contactError": 0.00009606341178976455,
+      "frames": 3687,
+      "cues": 46,
+      "failures": []
+    },
+    {
+      "case": "aureus-study-split-reduced",
+      "durationMs": 10445,
+      "contactError": 0.00006669083499596495,
+      "frames": 1254,
+      "cues": 46,
+      "failures": []
+    },
+    {
+      "case": "nexus-bright-dispatch-normal",
+      "durationMs": 28057,
+      "contactError": 0.00009924894541604802,
+      "frames": 3360,
+      "cues": 42,
+      "failures": []
+    },
+    {
+      "case": "nexus-bright-dispatch-reduced",
+      "durationMs": 9671,
+      "contactError": 0.00007447989662387614,
+      "frames": 1161,
+      "cues": 42,
+      "failures": []
+    },
+    {
+      "case": "nexus-bright-local-normal",
+      "durationMs": 18039,
+      "contactError": 0.0001025822714101469,
+      "frames": 2165,
+      "cues": 28,
+      "failures": []
+    },
+    {
+      "case": "nexus-bright-local-reduced",
+      "durationMs": 6405,
+      "contactError": 0.00007447989662387614,
+      "frames": 769,
+      "cues": 28,
+      "failures": []
+    },
+    {
+      "case": "nexus-bright-review-normal",
+      "durationMs": 10322,
+      "contactError": 0.00010027869703494265,
+      "frames": 1239,
+      "cues": 11,
+      "failures": []
+    },
+    {
+      "case": "nexus-bright-review-reduced",
+      "durationMs": 3214,
+      "contactError": 0.000035777849118260554,
+      "frames": 386,
+      "cues": 11,
+      "failures": []
+    },
+    {
+      "case": "nexus-bright-split-normal",
+      "durationMs": 30806,
+      "contactError": 0.00009782390541071593,
+      "frames": 3697,
+      "cues": 47,
+      "failures": []
+    },
+    {
+      "case": "nexus-bright-split-reduced",
+      "durationMs": 10471,
+      "contactError": 0.00007447989662387614,
+      "frames": 1257,
+      "cues": 46,
+      "failures": []
+    },
+    {
+      "case": "nexus-study-dispatch-normal",
+      "durationMs": 28002,
+      "contactError": 0.0001025822714101469,
+      "frames": 3358,
+      "cues": 42,
+      "failures": []
+    },
+    {
+      "case": "nexus-study-dispatch-reduced",
+      "durationMs": 9696,
+      "contactError": 0.00007447989662387614,
+      "frames": 1164,
+      "cues": 42,
+      "failures": []
+    },
+    {
+      "case": "nexus-study-local-normal",
+      "durationMs": 18030,
+      "contactError": 0.0001025822714101469,
+      "frames": 2161,
+      "cues": 29,
+      "failures": []
+    },
+    {
+      "case": "nexus-study-local-reduced",
+      "durationMs": 6430,
+      "contactError": 0.00007447989662387614,
+      "frames": 772,
+      "cues": 28,
+      "failures": []
+    },
+    {
+      "case": "nexus-study-review-normal",
+      "durationMs": 10305,
+      "contactError": 0.00010027869703494265,
+      "frames": 1237,
+      "cues": 11,
+      "failures": []
+    },
+    {
+      "case": "nexus-study-review-reduced",
+      "durationMs": 3214,
+      "contactError": 0.000035777849118260554,
+      "frames": 386,
+      "cues": 11,
+      "failures": []
+    },
+    {
+      "case": "nexus-study-split-normal",
+      "durationMs": 30823,
+      "contactError": 0.0001025822714101469,
+      "frames": 3697,
+      "cues": 46,
+      "failures": []
+    },
+    {
+      "case": "nexus-study-split-reduced",
+      "durationMs": 10437,
+      "contactError": 0.00007447989662387614,
+      "frames": 1250,
+      "cues": 46,
+      "failures": []
+    },
+    {
+      "case": "pixel-bright-dispatch-normal",
+      "durationMs": 28019,
+      "contactError": 0.00008347125848774408,
+      "frames": 3303,
+      "cues": 43,
+      "failures": []
+    },
+    {
+      "case": "pixel-bright-dispatch-reduced",
+      "durationMs": 9695,
+      "contactError": 0.000051368039631778145,
+      "frames": 1161,
+      "cues": 42,
+      "failures": []
+    },
+    {
+      "case": "pixel-bright-local-normal",
+      "durationMs": 18013,
+      "contactError": 0.00006658377415444476,
+      "frames": 2162,
+      "cues": 28,
+      "failures": []
+    },
+    {
+      "case": "pixel-bright-local-reduced",
+      "durationMs": 6430,
+      "contactError": 0.000051368039631778145,
+      "frames": 772,
+      "cues": 28,
+      "failures": []
+    },
+    {
+      "case": "pixel-bright-review-normal",
+      "durationMs": 10306,
+      "contactError": 0.0000884517046516267,
+      "frames": 1237,
+      "cues": 11,
+      "failures": []
+    },
+    {
+      "case": "pixel-bright-review-reduced",
+      "durationMs": 3222,
+      "contactError": 0.000020121487835371145,
+      "frames": 387,
+      "cues": 11,
+      "failures": []
+    },
+    {
+      "case": "pixel-bright-split-normal",
+      "durationMs": 30822,
+      "contactError": 0.00008473125322048297,
+      "frames": 3699,
+      "cues": 47,
+      "failures": []
+    },
+    {
+      "case": "pixel-bright-split-reduced",
+      "durationMs": 10454,
+      "contactError": 0.000051368039631778145,
+      "frames": 1255,
+      "cues": 46,
+      "failures": []
+    },
+    {
+      "case": "pixel-study-dispatch-normal",
+      "durationMs": 28034,
+      "contactError": 0.00008422247370090941,
+      "frames": 3365,
+      "cues": 43,
+      "failures": []
+    },
+    {
+      "case": "pixel-study-dispatch-reduced",
+      "durationMs": 9663,
+      "contactError": 0.000051368039631778145,
+      "frames": 1160,
+      "cues": 42,
+      "failures": []
+    },
+    {
+      "case": "pixel-study-local-normal",
+      "durationMs": 17981,
+      "contactError": 0.00006658377415444476,
+      "frames": 2154,
+      "cues": 29,
+      "failures": []
+    },
+    {
+      "case": "pixel-study-local-reduced",
+      "durationMs": 6414,
+      "contactError": 0.000051368039631778145,
+      "frames": 770,
+      "cues": 28,
+      "failures": []
+    },
+    {
+      "case": "pixel-study-review-normal",
+      "durationMs": 10305,
+      "contactError": 0.00007680208474286439,
+      "frames": 1237,
+      "cues": 11,
+      "failures": []
+    },
+    {
+      "case": "pixel-study-review-reduced",
+      "durationMs": 3222,
+      "contactError": 0.000020121487835371145,
+      "frames": 387,
+      "cues": 11,
+      "failures": []
+    },
+    {
+      "case": "pixel-study-split-normal",
+      "durationMs": 30831,
+      "contactError": 0.0000820877717853942,
+      "frames": 3696,
+      "cues": 47,
+      "failures": []
+    },
+    {
+      "case": "pixel-study-split-reduced",
+      "durationMs": 10446,
+      "contactError": 0.000051368039631778145,
+      "frames": 1254,
+      "cues": 46,
+      "failures": []
+    }
+  ]
+}

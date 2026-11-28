@@ -1,0 +1,196 @@
+{
+  "robot": "aureus",
+  "room": "study",
+  "outcome": "review",
+  "reduced": true,
+  "timingVersion": 2,
+  "sync": [],
+  "startMs": 895585.8000000119,
+  "durationMs": 3222,
+  "frames": 387,
+  "counts": [
+    1,
+    0,
+    0,
+    0,
+    1
+  ],
+  "maxGripErrorPx": 0,
+  "maxRenderedGripErrorPx": 0.000023278229976677106,
+  "inkChanges": 0,
+  "heldProps": [
+    "paper"
+  ],
+  "closedAfterLoad": false,
+  "phases": [
+    {
+      "text": "At rest",
+      "ms": 5
+    },
+    {
+      "text": "Assignment capsule travelling into INTAKE",
+      "ms": 197
+    },
+    {
+      "text": "The intake prints a new assignment",
+      "ms": 388
+    },
+    {
+      "text": "Reaching for the edge of the sheet",
+      "ms": 580
+    },
+    {
+      "text": "Passing the flagged sheet directly to the other hand",
+      "ms": 964
+    },
+    {
+      "text": "Carrying the sheet to review",
+      "ms": 1730
+    },
+    {
+      "text": "At rest",
+      "ms": 3222
+    }
+  ],
+  "distinctAtlasLensPositions": {
+    "writing": 0,
+    "inbound": 0,
+    "outbound": 0
+  },
+  "cues": [
+    {
+      "epoch": 124,
+      "id": "intake-sample-62",
+      "name": "intake",
+      "category": "machinery",
+      "visualMs": 895782.599999994,
+      "variant": 0,
+      "pan": -0.8697916666666666,
+      "endPan": -0.5260416666666666,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 124,
+      "id": "run-62-event-362",
+      "name": "impact",
+      "category": "machinery",
+      "visualMs": 895966.099999994,
+      "variant": 1,
+      "pan": -0.5260416666666666,
+      "endPan": -0.5260416666666666,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 124,
+      "id": "run-62-event-362",
+      "name": "scanner",
+      "category": "machinery",
+      "visualMs": 895966.099999994,
+      "variant": 3,
+      "pan": -0.5260416666666666,
+      "endPan": -0.5260416666666666,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 124,
+      "id": "printer-sample-62",
+      "name": "printer",
+      "category": "machinery",
+      "visualMs": 895974.2000000179,
+      "variant": 2,
+      "pan": -0.5260416666666666,
+      "endPan": -0.5260416666666666,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 124,
+      "id": "cue-1089",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 896157.400000006,
+      "variant": 1,
+      "pan": -0.46484375,
+      "endPan": -0.46484375,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 124,
+      "id": "cue-1090",
+      "name": "paper",
+      "category": "foley",
+      "visualMs": 896541.2000000179,
+      "variant": 0,
+      "pan": -0.5261383629136936,
+      "endPan": -0.5261383629136936,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 124,
+      "id": "cue-1091",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 896541.2000000179,
+      "variant": 0,
+      "pan": -0.006510416666666667,
+      "endPan": -0.006510416666666667,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 124,
+      "id": "cue-1092",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 896733.2000000179,
+      "variant": 1,
+      "pan": -0.028645833333333332,
+      "endPan": -0.028645833333333332,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 124,
+      "id": "cue-1093",
+      "name": "paper",
+      "category": "foley",
+      "visualMs": 897116.400000006,
+      "variant": 1,
+      "pan": -0.06771452581921356,
+      "endPan": -0.06771452581921356,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 124,
+      "id": "cue-1094",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 897308.8000000119,
+      "variant": 3,
+      "pan": 0.3841145833333333,
+      "endPan": 0.3841145833333333,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 124,
+      "id": "run-62-event-364",
+      "name": "director",
+      "category": "roles",
+      "visualMs": 897691.400000006,
+      "variant": 1,
+      "pan": -0.4049479166666667,
+      "endPan": -0.4049479166666667,
+      "scheduledMs": 897691.5,
+      "audioTime": 894.48,
+      "disposition": "played"
+    }
+  ],
+  "failures": [],
+  "run": {
+    "schemaVersion": 1,
+    "timingVersion": 2,
+    "id": "9df83132-d5de-420a-9d54-6b0eb4149bde",
+    "sourceCommit": "b0caa9f07d642a0e497d8e2977127eaf84909b97",
+    "sourceTree": "1f601c1257381cd84e114d8469254daf07bc74be",
+    "browser": "Chrome/158.0.8127.37",
+    "headed": true,
+    "muted": true
+  }
+}

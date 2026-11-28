@@ -3,6 +3,7 @@ import {readFile} from 'node:fs/promises';
 import {setImmediate as settle} from 'node:timers/promises';
 import test from 'node:test';
 import {createObservationFeed, loadObservationSource} from './observation-feed.mjs';
+import {MAX_OBSERVATION_BYTES} from './observations.js';
 
 const fixture = JSON.parse(await readFile(new URL('./fixtures/maintained-observation-fixture.json', import.meta.url)));
 const origin = 'http://127.0.0.1:8000';
@@ -168,6 +169,51 @@ test('oversize streamed bodies, HTTP failure and invalid UTF-8 cannot replace ac
   assert.equal(feed.getState().view.workload.pending, 1);
   assert.equal(feed.getState().view.workload.pendingQuality, 'stale');
   feed.stop();
+});
+
+test('streamed valid JSON at the byte limit is accepted and one byte over is rejected atomically', async () => {
+  const atLimit = report(100, [{kind: 'snapshot', seq: 11, facts: {completed: ['first']}}]);
+  const overLimit = report(200, [{kind: 'snapshot', seq: 12, facts: {completed: ['first', 'second']}}]);
+  function stream(publication, size) {
+    const text = JSON.stringify(publication).padEnd(size, ' ');
+    assert.deepEqual(JSON.parse(text), publication);
+    const bytes = new TextEncoder().encode(text);
+    assert.equal(bytes.length, size);
+    const response = new Response(new ReadableStream({
+      start(controller) {
+        controller.enqueue(bytes.subarray(0, 128));
+        controller.enqueue(bytes.subarray(128));
+        controller.close();
+      }
+    }), {headers: {'content-type': 'application/json'}});
+    assert.equal(response.headers.has('content-length'), false);
+    return response;
+  }
+
+  const replies = [json(fixture), stream(atLimit, MAX_OBSERVATION_BYTES),
+    stream(overLimit, MAX_OBSERVATION_BYTES + 1)];
+  const {feed, advance} = harness(index => replies[index - 1]);
+  feed.start();
+  try {
+    await settle();
+    await advance(100);
+    const accepted = feed.getState();
+    assert.equal(accepted.status, 'current');
+    assert.equal(accepted.view.cursor, 11);
+    assert.deepEqual(accepted.view.completedItems, ['first']);
+    assert.equal(accepted.expiresAt, atLimit.expiresAt);
+
+    await advance(100);
+    const stale = feed.getState();
+    assert.equal(stale.status, 'stale');
+    assert.equal(stale.view.cursor, accepted.view.cursor);
+    assert.deepEqual(stale.view.completedItems, accepted.view.completedItems);
+    assert.equal(stale.view.quality.completed, 'stale');
+    assert.equal(stale.generatedAt, accepted.generatedAt);
+    assert.equal(stale.expiresAt, accepted.expiresAt);
+  } finally {
+    feed.stop();
+  }
 });
 
 test('newer response times cannot refresh a rollback or replace the initial snapshot', async () => {

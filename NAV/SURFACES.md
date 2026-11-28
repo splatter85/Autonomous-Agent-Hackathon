@@ -11,9 +11,9 @@ meaningful interactions belong here. Decorative labels do not.
 <!-- Add SURF-* and INT-* records using SCHEMA.md. -->
 ### `SURF-operators-workshop` Operator's Workshop and Work list
 - Kind: surface
-- Aliases: workstation preview; robot and room pickers; completion check; review triangle; Animation lab; Sound on; extra intake while writing
-- Summary: Preview a demonstration, choose a robot or room, or expand a Work row. Completion and unresolved review have separate indicators. The Sound toggle starts off; category volumes and long-work or extra-intake demonstrations stay in the collapsed lab. Saved observations remain explicitly not live.
+- Aliases: workstation preview; robot and room pickers; completion check; review triangle; Animation lab; Sound on; extra intake while writing; pending assignments; fixture badge; maintained observations; music volume
+- Summary: Choose a robot, room or demonstration and expand a work row. C16 presents pending count and work history independently from completion, review and transfers. The collapsed lab can inspect a saved export. Maintained fixtures retain an explicit badge and last-known values. The automated DJ exposes only a volume slider; original workshop sound has its own mute control.
 - Evidence: README.md; visualizer/prototype/README.md; visualizer/prototype/index.html; visualizer/prototype/styles.css; visualizer/prototype/app.js; visualizer/prototype/work-list.js
 - Related: SRC-visualizer-sound; SRC-visualizer-awareness; JRN-visualizer-av-qualification
 - Review: candidate
-- Revision: 73c1540dea92fd15aae8f3145511e98750cf7bffce9db82b71f618dfb67fc73f
+- Revision: ab1006d1a5d234caa6a8b8aa6b2c56e31eae9b4dc0973e2f61ff7c0421eb5073
