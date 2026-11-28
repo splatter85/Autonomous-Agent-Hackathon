@@ -12,7 +12,7 @@
           "path": "README.md"
         },
         {
-          "path": "setup/BUILD_ORDER_MINIMAL_V14.md"
+          "path": "setup/BUILD_ORDER_MINIMAL_V15.md"
         },
         {
           "path": "docs/ARCHITECTURE.md"
@@ -69,16 +69,16 @@
         }
       },
       "id": "agentware-contest-build",
-      "next_action": "Start a fresh ordinary Hermes Builder and deliver Prompt 1 v0.24 unchanged. Verify the handoff before Prompt 2.",
+      "next_action": "Start a fresh ordinary Hermes Builder and deliver Prompt 1 v0.25 unchanged. Verify its handoff before Prompt 2.",
       "status": "active",
-      "summary": "Build and independently verify the Agentware contest receiving desk. The last verified public recipe is commit 254ce3763a576bab03ec135d918f0e7016ad2e5f. V14 specifies sandbox email. The owner also directed a synthetic desk-drop route and overlap cases. Both routes enter one oldest-first Inbox, each submission gets its own Intake order, and the Worker matches approved orders by purchase order and shipment IDs. The exact duplicate and cross-route revision cases are prepared and remain unrun.",
+      "summary": "Build and independently verify the receiving desk using v15. The separate Builder prepares and tests the persistent Worker, which does the receiving jobs. Mailpit and desk drops share one oldest-first inbox. The exact duplicate and cross-route revision cases are prepared and unrun.",
       "title": "Agentware contest receiving desk",
       "type": "campaign"
     },
     {
       "evidence_refs": [
         {
-          "path": "setup/PROMPT_01_SETUP_ETHOS_V0_24.md"
+          "path": "setup/PROMPT_01_SETUP_ETHOS_V0_25.md"
         }
       ],
       "extensions": {
@@ -102,14 +102,14 @@
       "next_action": "Read the first useful synthetic task and intake evidence, native messaging and run, stop and status handoff before Prompt 2.",
       "parent_id": "agentware-contest-build",
       "status": "planned",
-      "summary": "Establish the four native Hermes roles, inbox, monitor, one objective record and owner controls in a fresh workspace.",
+      "summary": "The Builder establishes a separate persistent Worker, Director, Continuity and Intake, with their inbox, monitor, objective record and owner controls.",
       "title": "Set up ETHOS",
       "type": "stage"
     },
     {
       "evidence_refs": [
         {
-          "path": "setup/PROMPT_02_BUILD_OPERATOR_V0_13.md"
+          "path": "setup/PROMPT_02_BUILD_OPERATOR_V0_14.md"
         }
       ],
       "extensions": {
@@ -133,14 +133,14 @@
       "next_action": "Verify a fresh synthetic task on the existing Worker, including the resulting artifact and independent destination check.",
       "parent_id": "agentware-contest-build",
       "status": "planned",
-      "summary": "Equip the same Worker with orientation, skill discovery, source-labelled lessons, Director advice and iterative research.",
+      "summary": "The Builder equips the same Worker with orientation, skill discovery, lessons, Director advice and research, and arranges its first Operator test.",
       "title": "Build the Operator",
       "type": "stage"
     },
     {
       "evidence_refs": [
         {
-          "path": "setup/PROMPT_03_BUILD_SKILLS_V0_9.md"
+          "path": "setup/PROMPT_03_BUILD_SKILLS_V0_10.md"
         }
       ],
       "extensions": {
@@ -161,17 +161,17 @@
         }
       },
       "id": "agentware-contest-stage-3",
-      "next_action": "Verify a fresh receiving example and required scripts against the destination. Record the authorized changes that implement the desk-drop route and shipment matching.",
+      "next_action": "Verify a fresh receiving example and each installed helper used in the workflow. Record the implementation of desk-drop intake and shipment matching.",
       "parent_id": "agentware-contest-build",
       "status": "planned",
-      "summary": "On the same Worker, reconcile the effective packing slip, purchase order and dock count, write the report and reply in the same sandbox thread. The desk-drop route and cross-route grouping are outstanding contest work beyond the pinned email recipe.",
+      "summary": "The Builder installs the receiving skills. The Worker reconciles packing slips, purchase orders and dock counts, writes reports and replies to email in the sandbox thread.",
       "title": "Build the receiving skills",
       "type": "stage"
     },
     {
       "evidence_refs": [
         {
-          "path": "setup/PROMPT_03B_RESILIENCE_SKILLS_V0_3.md"
+          "path": "setup/PROMPT_03B_RESILIENCE_SKILLS_V0_4.md"
         }
       ],
       "extensions": {
@@ -195,14 +195,14 @@
       "next_action": "Run fresh benign and adverse cases and verify the legitimate destination result, review notes and an exercised host restriction.",
       "parent_id": "agentware-contest-build",
       "status": "planned",
-      "summary": "Teach the Worker to use approved work orders, check data, resolve ambiguity and verify consequential effects.",
+      "summary": "The Builder installs resilience skills. The Worker demonstrates use of approved orders, data checks, ambiguity resolution and destination verification.",
       "title": "Build the resilience skills",
       "type": "stage"
     },
     {
       "evidence_refs": [
         {
-          "path": "setup/PROMPT_04_TEST_AND_REPAIR_V0_10.md"
+          "path": "setup/PROMPT_04_TEST_AND_REPAIR_V0_11.md"
         }
       ],
       "extensions": {
@@ -253,7 +253,7 @@
     {
       "evidence_refs": [
         {
-          "path": "setup/PROMPT_05_PACKAGE_FOR_JUDGES_V0_3.md"
+          "path": "setup/PROMPT_05_PACKAGE_FOR_JUDGES_V0_4.md"
         }
       ],
       "extensions": {
@@ -277,7 +277,7 @@
       "next_action": "Verify clean-checkout setup and the sample against their destinations. Prepare the authorized release and submission handoff.",
       "parent_id": "agentware-contest-build",
       "status": "planned",
-      "summary": "Package the recorded Stage 4 candidate with clean setup, a reproducible sample, sanitized trace and actual independent evidence.",
+      "summary": "The Builder packages the recorded Stage 4 candidate for judges and arranges a clean setup check, a reproducible Worker sample and a matching sanitized trace.",
       "title": "Package for judges",
       "type": "stage"
     },

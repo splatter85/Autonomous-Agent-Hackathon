@@ -1,14 +1,14 @@
 # Current work
 
-The next step is to start the first contest build in a fresh, ordinary Hermes Builder session. Use the [v14 build order](setup/BUILD_ORDER_MINIMAL_V14.md) and give the Builder Prompt 1 unchanged. Wait for its handoff and record the observed checks before giving it Prompt 2. The remaining stages follow in order: 3, 3B, 4 and 5.
+Start the first contest build in a fresh, ordinary Hermes Builder session. Use the [v15 build order](setup/BUILD_ORDER_MINIMAL_V15.md) and give the Builder Prompt 1 v0.25 unchanged. Wait for each observed handoff before giving the same Builder the next prompt. The Builder creates and equips the persistent Worker, which handles the receiving jobs.
 
-The last verified public recipe commit is `254ce3763a576bab03ec135d918f0e7016ad2e5f`. It contains the six prompts and rule books. The pinned recipe covers sandbox email. The contest build is pending, and runtime verification and judge packaging are still open.
+The previous public email recipe is pinned at `254ce3763a576bab03ec135d918f0e7016ad2e5f`. The contest build, runtime verification and judge packaging are pending.
 
 ## Receiving desk scope
 
 The contest workflow needs two input routes: supplier email through local Mailpit and a synthetic desk-drop ticket. Both feed the same oldest-first Inbox. Intake makes a separate work order for each item. The Worker uses the purchase order and shipment IDs to recognize when approved orders refer to the same shipment.
 
-Two overlapping cases are prepared and await execution: an exact duplicate and a cross-route revision. Check the report against the effective shipment data and confirm that overlapping inputs do not duplicate receiving work or sandbox replies. This expanded scope remains open work beyond the pinned email recipe.
+Two overlapping cases are prepared and await execution: an exact duplicate and a cross-route revision. Check the report against the effective shipment data and confirm that overlapping inputs do not duplicate receiving work or sandbox replies.
 
 ## Verify and resume
 
@@ -17,7 +17,7 @@ Use `git status --short --branch`, `git rev-parse HEAD` and `git diff --check` t
 After a context reset, read the selected stage and next action on the [native board](docs/WORK_ITEMS.md). Run `python tools/eutonos_project.py workflow expert precheck agentware-contest-build --root .` to retrieve the board item and linked RAM. If the wrapper needs a dev-linked runtime, point `EUTONOS_PYTHON` at the installed EUTONOS Python for the current shell. Use NAV to find the current source and prompt. Verify the revision and pick up the first unfinished check.
 
 ```tokenslang-work
-{"goal":"Build and verify the Agentware receiving desk using the approved Hermes recipe.","optional":[],"profile":"eutonos.tokenslang.work.v1","required":[{"path":"README.md"},{"path":"setup/BUILD_ORDER_MINIMAL_V14.md"}],"status":"selected","work_id":"agentware-contest-build"}
+{"goal":"Build and verify the Agentware receiving desk using the approved Hermes recipe.","optional":[],"profile":"eutonos.tokenslang.work.v1","required":[{"path":"README.md"},{"path":"setup/BUILD_ORDER_MINIMAL_V15.md"}],"status":"selected","work_id":"agentware-contest-build"}
 ```
 
 
