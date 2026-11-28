@@ -521,25 +521,64 @@ for(const choice of ROOM_CHOICES){
  const button=document.createElement('button');button.type='button';button.dataset.room=choice.id;button.setAttribute('aria-pressed','false');
  const image=document.createElement('img');image.src=environment.imageURL(choice.id);image.alt='';const label=document.createElement('span');label.textContent=choice.label;button.append(image,label);$('.room-picker').append(button);
 }
+const materialNames={};
 for(const [kind,choices]of [['desk',DESK_CHOICES],['tube',TUBE_CHOICES]]){
- const select=$('#'+kind+'-style');for(const choice of choices){const option=document.createElement('option');option.value=choice.id;option.textContent=choice.label;select.append(option);}
- listen(select,'change',()=>{idlePerformance.cancel();cancelLife();sound.cancelDecorative();environment[kind==='desk'?'setDesk':'setTube'](select.value);trace('material',{kind,value:select.value});});
+ const select=$('#'+kind+'-style');
+ const setMaterial=kind==='desk'?environment.setDesk:environment.setTube;
+ const imageURL=kind==='desk'?environment.deskURL:environment.tubeURL;
+ materialNames[kind]=Object.fromEntries(choices.map(choice=>[choice.id,choice.label]));
+ for(const choice of choices){const option=document.createElement('option');option.value=choice.id;option.textContent=choice.label;select.append(option);}
+ let latestRequest=0;
+ listen(select,'change',async()=>{
+  const selection=select.value,request=++latestRequest;
+  try{
+   const url=imageURL(selection);
+   if(url)await preloadArtwork([url]);
+   if(disposed||request!==latestRequest)return;
+   idlePerformance.cancel();cancelLife();sound.cancelDecorative();
+   setMaterial(selection);artworkStatus(kind);trace('material',{kind,value:selection});
+  }catch{
+   if(disposed||request!==latestRequest)return;
+   select.value=svg.getAttribute('data-'+kind);
+   artworkStatus(kind,selection);
+  }
+ });
 }
 const artworkWarnings=new Map();
 const missingActiveArtwork=new Set();
+const artworkFallback=$('#media-fallback'),artworkMessage=document.createElement('span');
+const retryActiveCast=document.createElement('button');
+retryActiveCast.type='button';retryActiveCast.hidden=true;
+artworkFallback.replaceChildren(artworkMessage,' ',retryActiveCast);
+let pendingArtworkRetry=null;
+listen(retryActiveCast,'click',()=>selectCharacter(character,{retryArtwork:true}));
 function artworkStatus(kind,selection){
  if(selection)artworkWarnings.set(kind,selection);else artworkWarnings.delete(kind);
- const fallback=$('#media-fallback');
- fallback.hidden=artworkWarnings.size===0;
- fallback.textContent=[...artworkWarnings].map(([scope,key])=>{
-  const name=(scope==='character'?names:roomNames)[key];
+ const canRetryCast=artworkWarnings.get('character')===character&&missingActiveArtwork.has('character');
+ if(!canRetryCast&&document.activeElement===retryActiveCast)$('#character-toggle').focus();
+ retryActiveCast.hidden=!canRetryCast;
+ if(canRetryCast)retryActiveCast.textContent='Retry '+names[character]+' artwork';
+ artworkMessage.textContent=[...artworkWarnings].map(([scope,key])=>{
+  const name=(scope==='character'?names:scope==='room'?roomNames:materialNames[scope])[key];
+  if(scope==='character'&&canRetryCast)return name+' artwork could not load.';
   return name+' artwork could not load. Select '+name+' to retry.';
  }).join(' ');
+ artworkFallback.hidden=artworkWarnings.size===0;
 }
 listen(svg,'error',event=>{
  const image=event.target;
  if(image.localName!=='image')return;
  if(image.parentNode.localName==='defs'&&image.id&&![...svg.querySelectorAll('use')].some(use=>use.getAttribute('href')==='#'+image.id))return;
+ const material=image.getAttribute('data-environment-plate');
+ if(material==='desk'||material==='tube'){
+  const selection=svg.getAttribute('data-'+material);
+  if(selection!=='original'){
+   (material==='desk'?environment.setDesk:environment.setTube)('original');
+   $('#'+material+'-style').value='original';
+   artworkStatus(material,selection);
+  }
+  return;
+ }
  const scope=image.closest('[data-layer]')?'character':'room';
  missingActiveArtwork.add(scope);
  artworkStatus(scope,scope==='character'?character:room);
@@ -568,10 +607,15 @@ listen($('.character-picker'),'keydown',event=>{
   event.preventDefault();choices[next]?.focus();
  }
 });
-async function selectCharacter(selected,{automatic=false}={}){
+async function selectCharacter(selected,{automatic=false,retryArtwork=false}={}){
  const b=$('[data-character="'+selected+'"]');if(!b)return false;
- if(!automatic){$('#auto-rotate').checked=false;pendingCharacter=selected;}
- if(!characterSafe()){if(!automatic)selectionStatus(names[selected]+' will take the next safe turn.');closePicker();return false;}
+ if(retryArtwork&&(selected!==character||pendingCharacter||appearanceLoading))return false;
+ if(!automatic&&!retryArtwork){pendingArtworkRetry=null;$('#auto-rotate').checked=false;pendingCharacter=selected;}
+ if(!characterSafe()){
+  if(retryArtwork)pendingArtworkRetry=selected;
+  if(!automatic)selectionStatus(names[selected]+' will take the next safe turn.');
+  closePicker();return false;
+ }
  const request=++appearanceRequest;appearanceLoading=true;
  if(selected===character&&!missingActiveArtwork.has('character')){pendingCharacter=null;appearanceLoading=false;artworkStatus('character');selectionStatus();closePicker();return true;}
  let candidate;
@@ -582,6 +626,7 @@ async function selectCharacter(selected,{automatic=false}={}){
   const portrait=b.querySelector('img').src;await preloadArtwork([...candidate.images,portrait]);
   if(request!==appearanceRequest||disposed)return false;
   if(!characterSafe()){
+   if(retryArtwork)pendingArtworkRetry=selected;
    if(!automatic){
     selectionStatus(names[selected]+' will take the next safe turn.');
     closePicker();
@@ -608,7 +653,11 @@ async function settleCharacterChoice(cycleFinished=false){
  if(appearanceLoading||!characterSafe())return;
  if(pendingCharacter){await selectCharacter(pendingCharacter);return;}
  if(cycleFinished&&$('#auto-rotate').checked&&!observation&&!manualOverride&&demoTransport==='idle'&&state.phase==='idle'&&lastRotationCycle!==runNumber){
-  lastRotationCycle=runNumber;await selectCharacter(castRotation.next(character),{automatic:true});
+  pendingArtworkRetry=null;lastRotationCycle=runNumber;await selectCharacter(castRotation.next(character),{automatic:true});return;
+ }
+ if(pendingArtworkRetry===character){
+  pendingArtworkRetry=null;
+  if(missingActiveArtwork.has('character'))await selectCharacter(character,{retryArtwork:true});
  }
 }
 for(const b of all('[data-character]'))listen(b,'click',()=>selectCharacter(b.dataset.character));
