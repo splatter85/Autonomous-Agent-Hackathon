@@ -1,0 +1,78 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createEntertainmentDirector,createDiscoveryJournal,createEncounterTracker,DISCOVERIES,DIRECTOR_INTERVAL,DISCOVERY_KEY,decodeDiscovery} from './entertainment-director.mjs';
+import {createLifePolicy} from './living-workshop.mjs';
+import {createAtmosphereDirector} from './atmosphere.mjs';
+const calm={enabled:true,idle:true,handsFree:true,scope:'demo-1|bright|pixel',room:'bright',windowAllowed:true,daylight:1,night:0,weather:'clear'};
+const opts={random:()=>0,firstGap:[1000,1000],gap:[2000,2000],rareAfter:180000};
+test('director throttles selection to 4 Hz with a single reservation',()=>{
+ const d=createEntertainmentDirector(opts);let selected=[];
+ for(let t=0;t<2000;t+=16) {const p=d.step(t,calm);if(p)selected.push(p);}
+ assert.equal(selected.length,1);assert.equal(selected[0].id,'passer-rolling');
+ assert.ok(d.snapshot().evaluations<=Math.ceil(2000/DIRECTOR_INTERVAL));
+ assert.equal(d.snapshot().reserved,'passer-rolling');
+});
+test('work, reduced motion, hidden or stale context clears reservations and waits fresh gap',()=>{
+ for(const block of [{busy:true},{hidden:true},{paused:true},{reduced:true},{stopped:true},{stale:true},{handsFree:false},{enabled:false}]){
+  const d=createEntertainmentDirector(opts);d.step(0,calm);assert.ok(d.step(1000,calm));assert.equal(d.step(1001,{...calm,...block}),null);
+  assert.equal(d.snapshot().reserved,null);
+  assert.equal(d.step(90000,calm),null);assert.equal(d.step(90500,calm),null);assert.ok(d.step(91000,calm));
+ }
+});
+test('room switches and occupied or pending gestures suppress auto admission',()=>{
+ const d=createEntertainmentDirector(opts);d.step(0,calm);
+ assert.equal(d.step(1200,{...calm,occupied:true}),null);
+ assert.equal(d.step(10000,{...calm,pending:true}),null);
+ assert.equal(d.step(11000,calm),null);assert.ok(d.step(13000,calm));
+ assert.equal(d.step(13001,{...calm,scope:'new'}),null);assert.equal(d.snapshot().reserved,null);
+});
+test('recent actual events cannot immediately repeat; window events obey room and light',()=>{
+ const d=createEntertainmentDirector(opts);d.step(0,calm);
+ const first=d.step(1000,calm);d.note(first.id,1000);
+ const next=d.step(3000,calm);assert.equal(next.id,'coffee');
+ d.note(next.id,3000);const third=d.step(5000,calm);assert.equal(third.channel,'window');assert.ok(['balloon','birds'].includes(third.id));
+ const night={...calm,scope:'night',room:'observatory',night:1,daylight:0,weather:'clear'};
+ const other=createEntertainmentDirector({...opts,random:()=>.999});
+ other.step(0,night);assert.equal(other.step(1000,night).kind,'satellite');
+ const day={...night,night:0,daylight:1};
+ other.interrupt();other.step(200000,day);assert.notEqual(other.step(201000,day)?.kind,'meteor');
+});
+test('legacy renderer auto paths can be disabled and requested previews are marked',()=>{
+ const l=createLifePolicy(),state={...calm,character:'pixel',automatic:false,admit:true,pressure:0,fresh:true};
+ assert.equal(l.step(90000,state).background,null);
+ l.request('coffee','director-1');assert.equal(l.step(90001,{...state,admit:false}).background,null);
+ const started=l.step(90002,state).background;assert.equal(started.kind,'coffee');assert.equal(started.preview,false);
+ assert.equal(l.step(90003,{...state,busy:true}).background,null);
+ l.request('hat','manual',{preview:true});assert.equal(l.step(90004,state).foreground.preview,true);
+ const a=createAtmosphereDirector({random:()=>0});let f=a.step({room:'bright',eventEligible:true,dt:60000,automatic:false});assert.equal(f.event,null);
+ a.setPreview({time:'day',weather:'clear'});a.requestEvent('balloon',{preview:false});f=a.step({room:'bright',eventEligible:true,dt:16,automatic:false});
+ assert.equal(f.event.id,'balloon');assert.equal(f.event.preview,false);
+ a.cancelEvent();a.requestEvent('birds');f=a.step({room:'bright',eventEligible:true,dt:16,automatic:false});assert.equal(f.event.preview,true);
+});
+test('journal counts distinct rendered occurrences only, survives reload, rejects bad data',()=>{
+ const data=new Map();let writes=0,time=123;
+ const storage={getItem:k=>data.get(k),setItem(k,v){writes++;data.set(k,v);}};
+ const j=createDiscoveryJournal({storage,clock:()=>time});
+ assert.equal(j.snapshot().total,18);
+ const row={id:'coffee',occurrence:'a',progress:.8};
+ for(const b of [{preview:true},{visible:false},{progress:.1},{id:'fake'}])assert.equal(j.observe({...row,...b}),false);
+ assert.equal(j.observe(row),true);assert.equal(j.observe(row),false);assert.equal(writes,1);time++;
+ assert.equal(j.observe({...row,occurrence:'b'}),true);assert.equal(writes,2);
+ assert.equal(createDiscoveryJournal({storage}).snapshot().entries.coffee.count,2);
+ assert.deepEqual(decodeDiscovery('{"version":1,"entries":{"coffee":{"count":-1,"first":0,"last":0},"unknown":{"count":1,"first":0,"last":0}}}'),{});
+ assert.equal(DISCOVERIES.length,18);assert.equal(new Set(DISCOVERIES.map(x=>x.id)).size,18);
+ assert.ok(data.get(DISCOVERY_KEY).length<24000);
+});
+test('denied storage degrades to session only; encounter tracker excludes previews and offscreen frames',()=>{
+ const notes=[];let visible=false;
+ const journal=createDiscoveryJournal({storage:{getItem(){throw Error('denied')},setItem(){throw Error('denied')}},clock:()=>1});
+ const tracker=createEncounterTracker({director:{note:(id,t)=>notes.push([id,t])},journal,isVisible:()=>visible});
+ tracker.sample('office','coffee',{id:'a',progress:.3},0);
+ tracker.sample('office','coffee',{id:'a',progress:.7},250);
+ assert.equal(journal.snapshot().discovered,0);visible=true;
+ tracker.sample('office','coffee',{id:'a',progress:.7},500);
+ tracker.sample('office','coffee',{id:'a',progress:.9},750);
+ tracker.sample('window','balloon',{id:'balloon',serial:1,preview:true,progress:.9},1000);
+ assert.equal(journal.snapshot().entries.coffee.count,1);assert.equal(journal.snapshot().discovered,1);
+ assert.equal(journal.snapshot().persistent,false);assert.equal(notes.length,2);
+});

@@ -35,19 +35,19 @@ export function createLifePolicy({seed=14741}={}){
   if(reaction&&now>=reaction.end)reaction=null;
   if(foreground&&(context.busy||!context.handsFree)){foreground=null;nextOffice=now+45000;}
   if(foreground&&now-foreground.start>=DURATIONS[foreground.kind]){foreground=null;nextOffice=now+45000;}
-  if(background&&(pressure>=.5||now-background.start>=DURATIONS[background.kind])){background=null;nextOffice=Math.max(nextOffice,now+45000);}
+  if(background&&(pressure>=.5||now-background.start>=DURATIONS[background.kind]||(context.automatic===false&&(context.busy||!context.handsFree)))){background=null;nextOffice=Math.max(nextOffice,now+45000);}
   if(pending&&now-pending.created>45000)pending=null;
-  if(pending&&!foreground&&!background&&!reaction){
+  if(pending&&!foreground&&!background&&!reaction&&context.admit!==false){
    const {kind,id,preview}=pending,isBackground=BACKGROUND.has(kind),isMajor=MAJOR.includes(kind);
-   const safe=isBackground?pressure<.5:!context.busy&&context.handsFree;
+   const safe=isBackground?pressure<.5&&(context.automatic!==false||(!context.busy&&context.handsFree)):!context.busy&&context.handsFree;
    if(safe&&(preview||now-lastMedium>=30000)&&(!isMajor||preview||now-lastMajor>=300000)){
-    const task={kind,id,start:now,popCounted:false};
-    if(isBackground){background=task;if(kind==='birthday')birthdayUsed=true;}
+    const task={kind,id,start:now,popCounted:false,preview};
+    if(isBackground){background=task;if(kind==='birthday'&&!preview)birthdayUsed=true;}
     else {foreground=task;lastMedium=now;if(isMajor)lastMajor=now;}
     pending=null;
    }
   }
-  if(!foreground&&!background&&!pending&&!reaction&&pressure<.5&&now>=nextOffice){
+  if(context.automatic!==false&&!foreground&&!background&&!pending&&!reaction&&pressure<.5&&now>=nextOffice){
    const kind=!birthdayUsed&&now>=300000&&random()<.14?'birthday':random()<.68?'passer':'coffee';
    background={kind,id:'ambient-'+(++serial),start:now,popCounted:false};
    if(kind==='birthday')birthdayUsed=true;
@@ -63,7 +63,7 @@ export function createLifePolicy({seed=14741}={}){
   const view=task=>task?{...task,progress:clamp((now-task.start)/DURATIONS[task.kind])}:null;
   return {foreground:view(foreground),background:view(background),reaction:context.character==='aureus'?null:reaction,deskPops,pop,pressure,pace:context.busy?1+pressure*.15:1};
  }
- return {request,step,cancel(){finish();lastContext=null;},dispose(){disposed=true;finish();seen.clear();},snapshot:()=>({deskPops,birthdayUsed,seen:seen.size,pending:pending?.kind??null})};
+ return {request,step,cancel(){finish();lastContext=null;},dispose(){disposed=true;finish();seen.clear();},snapshot:()=>({deskPops,birthdayUsed,seen:seen.size,pending:pending?.kind??null,nextPasserWalking:Boolean(passers%2)})};
 }
 
 function node(parent,tag,attrs={},text){
@@ -384,7 +384,7 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},seed=14741}={}){
   updateContacts(grip,gripLayer){if(disposed)return;if(prop){const handOwned=prop.getAttribute('data-hand-owned')==='right';const parent=handOwned&&gripLayer?gripLayer:front;if(prop.parentNode!==parent)parent.append(prop);if(handOwned&&grip){const kind=prop.getAttribute('data-celebration');const at=propAtGrip(grip,{point:kind==='hat'?{x:34,y:0}:kind==='popper'?{x:0,y:18}:{x:0,y:0},rotation:['hat','blower','popper'].includes(kind)?0:grip.angle+70});move(prop,at.x,at.y,1,at.rotation);}}const target=hatLow?scene.bodyLayer:scene.propsLayer;if(front.parentNode!==target)target.append(front);},
   preview(kind){return policy.request(kind,'preview-'+Date.now()+'-'+Math.random(),{preview:true});},
   cancel(){if(disposed)return;policy.cancel();clearRear();clearFront();latest={...latest,foreground:null,background:null,reaction:null};},
-  snapshot:()=>({...policy.snapshot(),foreground:latest.foreground?.kind??null,background:latest.background?.kind??null}),
+  snapshot:()=>({...policy.snapshot(),foreground:latest.foreground?.kind??null,background:latest.background?.kind??null,reaction:latest.reaction?.kind??null}),
   dispose(){if(disposed)return;disposed=true;policy.dispose();clearFront();rear.remove();front.remove();latest={...latest,foreground:null,background:null,reaction:null};}
  };
 }

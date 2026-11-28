@@ -76,3 +76,7 @@ The next authorized implementation package is P09 (individual motion styles), P2
 ### Character and audio polish continuation (2026-11-28)
 
 Owner authorized P09, P25, P27, P28 and P31. Implemented and qualified; [closeout](prototype/work-notes/polish-character-audio-closeout.md). P41 lightweight Entertainment Director remains planned, not implemented. Sandbox Start/Stop remains separately blocked.
+
+### Entertainment director and discovery journal continuation (2026-11-28)
+
+Owner authorized P41 and P36. Implemented and qualified together; [closeout](prototype/work-notes/polish-entertainment-closeout.md). The existing animation loop admits automatic office/window events through a shared lightweight policy; 18 decorative discoveries are saved independently from work state. Sandbox Start/Stop remains separate.

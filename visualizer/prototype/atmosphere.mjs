@@ -81,9 +81,9 @@ export function createAtmosphereDirector({random=Math.random}={}){
   if(WEATHER_PRESETS.includes(weather))weatherPreview=weather;
   previewAge=0;previewSerial++;lastThunder='';
  }
- function requestEvent(id){if(!room||!ROOM_EVENTS[room]?.some(e=>e.id===id))return false;manualEvent=id;return true;}
+ function requestEvent(id,{preview=true}={}){if(!room||!ROOM_EVENTS[room]?.some(e=>e.id===id))return false;manualEvent={id,preview};return true;}
  function suspend(){if(event||manualEvent)cancelEvent(false);lastThunder='';wasEnabled=false;}
- function step({dt=0,room:nextRoom,enabled=true,eventEligible=false,localHour=13}={}){
+ function step({dt=0,room:nextRoom,enabled=true,eventEligible=false,localHour=13,automatic=true}={}){
   const delta=Number.isFinite(dt)?clamp(dt,0,60000):0;
   if(room!==nextRoom){room=nextRoom;roomElapsed=0;previewAge=0;cancelEvent(true);lastThunder='';}
   if(!enabled||!ROOM_EVENTS[room]){suspend();return null;}
@@ -102,11 +102,12 @@ export function createAtmosphereDirector({random=Math.random}={}){
   else{
    eventClock+=delta;
    if(event){event.age+=delta;if(event.age>=event.spec.ms)cancelEvent(false);}
-   if(!event&&(manualEvent||eventClock>=nextEventAt)){
+   if(!event&&(manualEvent||(automatic&&eventClock>=nextEventAt))){
     const choices=ROOM_EVENTS[room].filter(e=>!e.light||(e.light==='night'?light.night>.43:light.daylight>.42));
-    const spec=manualEvent?ROOM_EVENTS[room].find(e=>e.id===manualEvent):choices[Math.min(choices.length-1,Math.floor(clamp(random(),0,.999999)*choices.length))];
+    const requested=manualEvent,available=requested?.preview?ROOM_EVENTS[room]:choices;
+    const spec=requested?available.find(e=>e.id===requested.id):choices[Math.min(choices.length-1,Math.floor(clamp(random(),0,.999999)*choices.length))];
     manualEvent=null;
-    if(spec){event={spec,age:0,id:++serial,cued:false};}
+    if(spec){event={spec,age:0,id:++serial,cued:false,preview:requested?.preview===true};}
     else cancelEvent(false);
    }
    if(event&&!event.cued&&event.age>=event.spec.ms*.26){
@@ -115,7 +116,7 @@ export function createAtmosphereDirector({random=Math.random}={}){
    }
   }
   return {elapsed,roomElapsed,room,light,weather,preview:timePreview!=='auto'||weatherPreview!=='auto',
-   event:event?{id:event.spec.id,label:event.spec.label,progress:clamp(event.age/event.spec.ms),serial:event.id}:null,cues};
+   event:event?{id:event.spec.id,label:event.spec.label,progress:clamp(event.age/event.spec.ms),serial:event.id,preview:event.preview}:null,cues};
  }
  return {step,setPreview,requestEvent,suspend,cancelEvent,getPreview:()=>({time:timePreview,weather:weatherPreview})};
 }
@@ -285,13 +286,13 @@ export function createAtmosphereRenderer(svg){
   delete svg.dataset.atmosphere;delete svg.dataset.atmosphereTime;delete svg.dataset.atmosphereWeather;
  }
  function draw(frame){
-  if(!frame){clear();return;}
+  if(!frame){clear();return false;}
   snapshot=frame;
   const {room,light,weather:wx,event,elapsed}=frame,w=WINDOWS[room];
   if(room!==lastRoom){outside.setAttribute('mask',url(room));lastRoom=room;lastFilter='';lastFrame=-Infinity;resetEvent();}
   // Filters and particle transforms are rate limited, avoiding hundreds of
   // mutations per RAF. Independent work animations keep their own clock.
-  if(elapsed-lastFrame<38)return;
+  if(elapsed-lastFrame<38&&(event?event.id+':'+event.serial:null)===lastEvent)return false;
   lastFrame=elapsed;
   svg.dataset.atmosphere='on';svg.dataset.atmosphereTime=light.label;svg.dataset.atmosphereWeather=wx.kind;
   const dim=1-wx.coverage*.12-wx.strength*.07,lightning=wx.lightning*.07;
@@ -348,6 +349,7 @@ export function createAtmosphereRenderer(svg){
   });
   show(lamps,light.night>.04&&w.lamps.length>0);
   lampGlows.forEach((n,i)=>{const point=w.lamps[i];show(n,!!point);if(point)set(n,{cx:point[0],cy:point[1],opacity:light.night*.78});});
+  return true;
  }
  function dispose(){clear();for(const n of [outside,rays,lamps,desktop,defs])n.remove();}
  return {draw,clear,dispose,snapshot:()=>snapshot};
