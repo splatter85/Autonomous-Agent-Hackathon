@@ -23,7 +23,9 @@ test('six cast hands retain the exact original at rest, and articulate each regi
     const [original,group]=curl.children;
     assert.equal(original.sprite,side+'Fingers');
     assert.equal(group.children.length,character==='atlas'?3:4);
-    assert.equal(defs.children.length,group.children.length);
+    const brass=character==='aureus';
+    // Each brass digit adds two partial plate clips for the sheet-only hinge.
+    assert.equal(defs.children.length,group.children.length*(brass?3:1));
     assert.equal(new Set(defs.children.map(n=>n.attrs.id)).size,defs.children.length);
     for(const mode of ['sheet','pen','capsule']){
       update(mode,.7);
@@ -31,10 +33,52 @@ test('six cast hands retain the exact original at rest, and articulate each regi
       assert.equal(original.attrs.display,'none');
       const folds=group.children.map(n=>n.attrs.transform.match(/scale\(1 ([^)]*)\)/)[1]);
       assert.equal(new Set(folds).size,folds.length);
-      assert.ok(folds.every(f=>Number(f)>.65&&Number(f)<1));
+      if(brass && mode==='sheet'){
+        assert.ok(folds.every(f=>Number(f)>.58&&Number(f)<.75));
+        for(const digit of group.children){
+          assert.equal(digit.children[1].attrs.display,'inline');
+          assert.equal(digit.children[0].children[0].attrs.display,'none');
+        }
+      } else {
+        assert.ok(folds.every(f=>Number(f)>.65&&Number(f)<1));
+        if(brass)for(const digit of group.children){
+          assert.equal(digit.children[1].attrs.display,'none');
+          assert.equal(digit.children[0].children[0].attrs.display,'inline');
+        }
+      }
       update(mode,0);
       assert.equal(original.attrs.display,'inline');
       assert.equal(group.attrs.display,'none');
+    }
+    if(brass){
+      const descendants=n=>[n,...n.children.flatMap(descendants)];
+      const installed=[...descendants(curl),...descendants(defs)];
+      const draw=amount=>{
+        update('sheet',amount);
+        return group.children.map(d=>{
+          const m=d.children[1].children[0].attrs.transform;
+          const [,hx,hy,angle,length,nx,ny]=m.match(/translate\(([-.\d]+) ([-.\d]+)\) rotate\(([-.\d]+)\) scale\(1 ([-.\d]+)\) translate\(([-.\d]+) ([-.\d]+)\)/).map(Number);
+          assert.equal(hx,-nx);assert.equal(hy,-ny);
+          return {hx,hy,angle,length};
+        });
+      };
+      const half=draw(.5),closed=draw(1),opening=draw(.5);
+      assert.deepEqual(half,opening);
+      const inside=side==='left'?closed.at(-1):closed[0];
+      const outside=side==='left'?closed[0]:closed.at(-1);
+      assert.ok(Math.abs(inside.angle)<70 && Math.abs(outside.angle)>100);
+      for(const [i,f] of closed.entries()){
+        assert.equal(f.hx,half[i].hx);assert.equal(f.hy,half[i].hy);
+        assert.equal(f.angle,2*half[i].angle);
+        assert.ok(f.length>.5 && f.length<1);
+        assert.ok(Math.abs((1-f.length)-2*(1-half[i].length))<1e-8);
+      }
+      update('sheet',0);assert.equal(original.attrs.display,'inline');
+      update('capsule',1);update('thumbs-up',1);
+      assert.ok(group.children.every(d=>d.children[1].attrs.display==='none'));
+      const finalNodes=[...descendants(curl),...descendants(defs)];
+      assert.equal(installed.length,finalNodes.length);
+      assert.ok(installed.every((node,i)=>node===finalNodes[i]));
     }
   }
 });
