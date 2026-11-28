@@ -313,4 +313,3 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   methods.setPen({visible:true,...SCENE_ANCHORS.restingPen});
   return methods;
 }
-

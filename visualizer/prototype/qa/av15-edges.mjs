@@ -1,13 +1,19 @@
 // Each test operates the visible page controls or a documented browser failure.
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import path from 'node:path';
 
-export async function edges({openTab,resultFile,version,sleep}) {
-  const rows=[];
+export async function edges({openTab,out,resultFile,version,sleep}) {
+  const filter=process.argv.includes('--edge')?process.argv[process.argv.indexOf('--edge')+1]:null;
+  const prior=filter?JSON.parse(await readFile(path.join(out,'edges.json'),'utf8')).rows:[];
+  const rows=prior.filter(r=>!r.name.includes(filter));
+  const attempts=prior.filter(r=>r.name.includes(filter));
   async function check(name,fn){
+    if(filter&&!name.includes(filter))return;
     const row={name,startUTC:new Date().toISOString()};
     try{row.evidence=await fn();row.pass=true;}catch(e){row.pass=false;row.finding=e.message;}
     rows.push(row);console.log('Edge',row.pass?'PASS':'FINDING',name);
-    await resultFile('edges.json',{browser:version,rows});
+    await resultFile('edges.json',{browser:version,rows,previousAttempts:attempts});
   }
   const tabs=[];
   const open=async(options)=>{const t=await openTab(options);tabs.push(t);return t;};
@@ -64,7 +70,7 @@ export async function edges({openTab,resultFile,version,sleep}) {
     await check('real browser hidden and visible transition, without replay',async()=>{
       const t=await open();await select(t,demo);await click(t,'play-cycle');
       await t.poll("pixelPreview.getMotion().phase.includes('travelling into')",12000);
-      await t.js("window.avVisibility=[];document.addEventListener('visibilitychange',()=>avVisibility.push([document.visibilityState,performance.now()]));window.avCover=window.open('about:blank','av15-cover')",true);
+      await t.js("window.avVisibility=[];document.addEventListener('visibilitychange',()=>avVisibility.push([document.visibilityState,performance.now()]));window.avCover=window.open('about:blank','av15-cover');true",true);
       let minimized;
       try{
         if(!await t.js('document.hidden')){
@@ -102,6 +108,25 @@ export async function edges({openTab,resultFile,version,sleep}) {
       assert.equal(results.played,0);assert.equal(results.active,0);
       assert.ok(results.cuts.every(c=>c.source.includes('Saved observations')));
       return results;
+    });
+    await check('queue arrival is removed when importing unknown saved state',async()=>{
+      const t=await open();await select(t,demo);await click(t,'play-cycle');
+      await t.poll("!document.querySelector('#demo-intake').disabled",20000);
+      await click(t,'demo-intake');
+      await t.poll("pixelPreview.getMotion().props.queued?.visible===true",10000);
+      const before=await motion(t);
+      const result=await t.js(`(async()=>{
+        const file=await(await fetch('./fixtures/observations-example.json')).json();
+        file.packets=[{kind:'snapshot',seq:0,facts:{}}];
+        document.querySelector('#observation-json').value=JSON.stringify(file);
+        document.querySelector('#load-observations').click();
+        const el=document.querySelector('[data-prop="queued-paper"]');
+        return {unknown:pixelPreview.getObservation().received,queuedVisible:pixelPreview.getMotion().props.queued?.visible,
+          renderedDisplay:el?.getAttribute('display'),source:document.querySelector('#source-mode').textContent};
+      })()`);
+      assert.equal(result.unknown,null);assert.equal(result.queuedVisible,false);assert.equal(result.renderedDisplay,'none');
+      assert.ok(result.source.includes('Saved observations'));
+      return {visibleBeforeImport:before.props.queued.visible,...result};
     });
     await check('audio context denied; visual cycle still completes',async()=>{
       const t=await open({sound:false,intercept:async t=>t.send('Page.addScriptToEvaluateOnNewDocument',{source:"window.AudioContext=class{constructor(){throw new DOMException('QA simulated policy denial','NotAllowedError')}};"})});

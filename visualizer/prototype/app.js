@@ -167,7 +167,7 @@ function contactPose(targets,body={}){
 async function reach(targets,body,duration,token,draw){if(!motion.startsWith('Writing'))cue('servo',{x:Object.values(targets)[0]?.x});return movePose(contactPose(targets,body),duration,token,draw);}
 async function closeGrip(side,mode,token){await movePose({[side+'Grip']:mode,[side+'GripAmount']:1},220,token);}
 async function openGrip(side,token){await movePose({[side+'GripAmount']:0},220,token);showPose({[side+'Grip']:'open'});}
-function deskReset(){for(const n of Object.keys(held))detach(n);held={};hide('paper');hide('note');hide('cap');hide('incoming');put('queued',{visible:!!state.queued.length,...A.intake,rotation:0,scale:1});scene.setPaperShape(0);scene.setInk(0);scene.setCapsuleOpen(false);scene.setCapsuleLoaded(false);put('pen',{visible:true,...A.restingPen,scale:1});put('capsule',{visible:true,...A.capsuleDock,rotation:0,scale:1});}
+function deskReset(){for(const n of Object.keys(held))detach(n);held={};hide('paper');hide('note');hide('cap');hide('incoming');put('queued',{visible:!observation&&!!state.queued.length,...A.intake,rotation:0,scale:1});scene.setPaperShape(0);scene.setInk(0);scene.setCapsuleOpen(false);scene.setCapsuleLoaded(false);put('pen',{visible:true,...A.restingPen,scale:1});put('capsule',{visible:true,...A.capsuleDock,rotation:0,scale:1});}
 function pointOnProp(name,point){const p=propPoses[name],r=p.rotation*Math.PI/180;return{x:p.x+p.scale*(point.x*Math.cos(r)-point.y*Math.sin(r)),y:p.y+p.scale*(point.x*Math.sin(r)+point.y*Math.cos(r))};}
 const intakePinch={x:47,y:-22},rightPinch={x:30,y:-31},penPinch={x:-26,y:0};
 async function layPaper(token){phase('Lowering the sheet onto the work mat');await reach({left:{x:A.writing.x+intakePinch.x,y:A.writing.y+intakePinch.y,angle:0}},{shiftX:40,lean:8,view:'working'},1150,token,t=>{held.paper.rotation=lerp(held.paper.startRotation??-12,0,t);syncHeld();});detach('paper');put('paper',{visible:true,...A.writing,rotation:0,scale:1});await openGrip('left',token);}
@@ -186,7 +186,7 @@ async function writePaper(token){
  for(let pass=0;pass<passes;pass++){
   phase('Considering the assignment with the pen clear of the paper');
   await reach({right:{x:800,y:564,angle:18}},{view:'thinking'},420,token);
-  penClear=true;if($('#working-personality').checked)cue('thought',{x:768});await tween(passes>1?3800:700,t=>{penProgress=t;},token);
+  penClear=true;if($('#working-personality').checked&&pass%3===0)cue('thought',{x:768});await tween(passes>1?3800:700,t=>{penProgress=t;},token);
   penClear=false;penProgress=null;cosmeticPenAngle=0;syncHeld();
   phase('Writing with the nib on the paper');
   for(let row=0;row<3;row++){
@@ -242,7 +242,7 @@ async function loadCapsule(token) {
    {shiftX:20,lean:0,view:'working'},850,token);
  await closeGrip('left','sheet',token);
  const finishedRoll={x:A.writing.x+rollPinch.x,y:A.writing.y,angle:0};
- cue('roll',{x:A.writing.x});await reach({left:finishedRoll,right:support},{shiftX:15,lean:-10},850,token,t=>scene.setPaperShape(t));
+ let rollSound=false;await reach({left:finishedRoll,right:support},{shiftX:15,lean:-10},850,token,t=>{scene.setPaperShape(t);if(t>0&&!rollSound){rollSound=true;cue('roll',{x:A.writing.x});}});
  await openGrip('left',token);
  await closeGrip('left','capsule',token);
  hold('paper','left',rollPinch);
@@ -281,8 +281,11 @@ async function playCycle(){
  try{
   if(state.director)record('role',{role:'director',active:false,label:'Previous demonstration Director activity ended'});
   if(state.continuity)record('role',{role:'continuity',active:false,label:'Previous demonstration Continuity activity ended'});
-  await movePose(presets.rest,650,token);phase('Assignment capsule travelling into INTAKE');detach('incoming',scene.propsLayer);cue('intake',{x:A.intakeRoute[0][0],endX:A.intake.x});await tween(1700,t=>put('incoming',{visible:t<1,...routePoint(A.intakeRoute,t),scale:1}),token,{linear:true});hide('incoming');phase('The intake prints a new assignment');record('intake',{item,flagged:outcome==='review',reviewRoute:outcome==='review',reviewId,label:outcome==='review'?'Flagged intake observed with an established review route':'New assignment received at INTAKE'});cue('printer',{x:A.intake.x});
-  await tween(650,t=>put('paper',{visible:true,x:A.intake.x,y:A.intake.y-22*(1-t),rotation:0,scale:1}),token);
+  await movePose(presets.rest,650,token);phase('Assignment capsule travelling into INTAKE');detach('incoming',scene.propsLayer);
+  let intakeSound=false,printerSound=false;
+  await tween(1700,t=>{put('incoming',{visible:t<1,...routePoint(A.intakeRoute,t),scale:1});if(!intakeSound){intakeSound=true;cue('intake',{id:`intake-${item}`,x:A.intakeRoute[0][0],endX:A.intake.x});}},token,{linear:true});
+  hide('incoming');phase('The intake prints a new assignment');record('intake',{item,flagged:outcome==='review',reviewRoute:outcome==='review',reviewId,label:outcome==='review'?'Flagged intake observed with an established review route':'New assignment received at INTAKE'});
+  await tween(650,t=>{put('paper',{visible:true,x:A.intake.x,y:A.intake.y-22*(1-t),rotation:0,scale:1});if(!printerSound){printerSound=true;cue('printer',{id:`printer-${item}`,x:A.intake.x});}},token);
   phase('Reaching for the edge of the sheet');await reach({left:{x:A.intake.x+47,y:A.intake.y-22,angle:20}},{shiftX:-180,lean:-8,view:'left'},1300,token);
   await closeGrip('left','sheet',token);hold('paper','left',intakePinch,0);
   if(outcome==='review'){
@@ -300,8 +303,9 @@ async function playCycle(){
     await loadCapsule(token);phase('Carrying the closed capsule to the outbound tube');
     await reach({right:{...supportAt(A.outlet,-39),angle:-40}},{shiftX:180,lean:8,view:'right'},1600,token,t=>{held.capsule.rotation=-39*t;syncHeld();});
     detach('capsule',scene.propsLayer);put('capsule',{visible:true,...A.outlet,rotation:-39,scale:1});await openGrip('right',token);
-    record('dispatch',{item,label:'One outbound dispatch observed at the tube release'});phase('Capsule travelling inside the outbound tube');cue('outlet',{x:A.outlet.x,endX:A.outboundRoute.at(-1)[0]});
-    const departurePose={...pose};await tween(1900,t=>{put('capsule',{visible:t<1,...routePoint(A.outboundRoute,t),scale:1});if(t>.16){const k=smoothstep(Math.min(1,(t-.16)/.84));const returned={...departurePose,view:'right'};for(const key of Object.keys(presets.rest))if(typeof presets.rest[key]==='number'&&!['gazeX','gazeY','tilt'].includes(key))returned[key]=lerp(departurePose[key]??0,presets.rest[key],k);showPose(returned,false);}},token,{linear:true});hide('capsule');record('delivery',{item,label:'Delivery separately confirmed; no second departure'});
+    record('dispatch',{item,label:'One outbound dispatch observed at the tube release'});phase('Capsule travelling inside the outbound tube');
+    const departurePose={...pose};let outletSound=false;
+    await tween(1900,t=>{put('capsule',{visible:t<1,...routePoint(A.outboundRoute,t),scale:1});if(!outletSound){outletSound=true;cue('outlet',{id:`outlet-${item}`,x:A.outlet.x,endX:A.outboundRoute.at(-1)[0]});}if(t>.16){const k=smoothstep(Math.min(1,(t-.16)/.84));const returned={...departurePose,view:'right'};for(const key of Object.keys(presets.rest))if(typeof presets.rest[key]==='number'&&!['gazeX','gazeY','tilt'].includes(key))returned[key]=lerp(departurePose[key]??0,presets.rest[key],k);showPose(returned,false);}},token,{linear:true});hide('capsule');record('delivery',{item,label:'Delivery separately confirmed; no second departure'});
    }
    if(state.director)record('role',{role:'director',active:false,label:'Director activity ended independently'});
    await movePose(presets.rest,950,token);
@@ -361,11 +365,11 @@ async function demoIncoming(){
  if(!busy||paused||observation||state.phase!=='working'||extraIntakeBusy)return;
  const token=epoch,item=`overlap-${runNumber}-${++extraIntakeNumber}`;extraIntakeBusy=true;updateDemoEventControls();
  try{
-  cue('intake',{x:100,endX:A.intake.x});
-  await tween(1700,t=>put('incoming',{visible:t<1,...routePoint(A.intakeRoute,t),scale:1}),token,{linear:true});hide('incoming');
+  let intakeSound=false,printerSound=false;
+  await tween(1700,t=>{put('incoming',{visible:t<1,...routePoint(A.intakeRoute,t),scale:1});if(!intakeSound){intakeSound=true;cue('intake',{id:`intake-${item}`,x:100,endX:A.intake.x});}},token,{linear:true});hide('incoming');
   demoTitles.set('work:'+item,'Incoming assignment '+extraIntakeNumber);
-  record('intake',{item,queued:true,label:'Additional demonstration assignment received while the current paper remains in progress'});cue('printer',{x:A.intake.x});
-  await tween(650,t=>put('queued',{visible:true,x:A.intake.x,y:A.intake.y-22*(1-t),rotation:0,scale:1}),token);
+  record('intake',{item,queued:true,label:'Additional demonstration assignment received while the current paper remains in progress'});
+  await tween(650,t=>{put('queued',{visible:true,x:A.intake.x,y:A.intake.y-22*(1-t),rotation:0,scale:1});if(!printerSound){printerSound=true;cue('printer',{id:`printer-${item}`,x:A.intake.x});}},token);
  }catch(error){if(error!==cancelled)console.error(error);}finally{if(token===epoch){extraIntakeBusy=false;updateDemoEventControls();}}
 }
 async function demoRole(role){

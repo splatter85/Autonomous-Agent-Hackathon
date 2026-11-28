@@ -5,6 +5,22 @@ const wait=t=>new Promise(r=>setTimeout(r,t));
 const expected={dispatch:[1,1,1,1,0],local:[1,1,0,0,0],review:[1,0,0,0,1],split:[1,1,1,1,1]};
 const names={paper:'active-paper',note:'review-note',pen:'pen',cap:'capsule-cap',capsule:'capsule'};
 
+export function cueCoverage({outcome,reduced},trace){
+  const played=trace.filter(row=>row.disposition==='played');
+  const audible=new Set(played.map(row=>row.name)),findings=[];
+  if(reduced){
+    if(played.some(row=>row.category!=='roles'))findings.push('Reduced cycle played decorative audio');
+  } else {
+    const needed=['intake','impact','scanner','printer','paper','servo'];
+    if(outcome!=='review')needed.push('nib','pen','thought');
+    if(outcome==='split'||outcome==='dispatch')needed.push('roll','outlet');
+    if(outcome==='review'||outcome==='split')needed.push('director');
+    for(const cue of needed)if(!audible.has(cue))findings.push('Missing scheduled '+cue);
+  }
+  if((outcome==='review'||outcome==='local')&&(audible.has('outlet')||audible.has('roll')))findings.push('Local/review outcome played dispatch audio');
+  return findings;
+}
+
 export async function select({robot,room,outcome,reduced}){
   $('#reset-preview').click();
   $('#idle-motion').checked=false;
@@ -108,7 +124,8 @@ export async function runCase(config){
   if(!$('#media-fallback').hidden)errors.add('Missing artwork');
   const trace=host.sound.trace().filter(e=>e.visualMs>=start);
   const scheduled=trace.filter(e=>e.disposition==='scheduled'||e.disposition==='played');
-  if(!config.reduced&&!scheduled.length)errors.add('No scheduled sound in enabled normal run');
+  for(const reason of cueCoverage(config,trace))errors.add(reason);
+  if(optic&&!config.reduced&&(atlasInbound.size<2||(send&&atlasOutbound.size<2)||(config.outcome!=='review'&&atlasWriting.size<2)))errors.add('Atlas optic did not vary during a tracked visual phase');
   // An independent rAF reader saw the displayed prop, first ink geometry or
   // outbound status on these frames. The audio scheduler and source clock are
   // reported separately. Negative deltas mean the scheduler ran first.
@@ -167,7 +184,7 @@ export async function finishRecording(){
     audio={channels:buffer.numberOfChannels,seconds:buffer.duration,rate:buffer.sampleRate,peak,
       rms:Math.sqrt(sum/(buffer.length*buffer.numberOfChannels)),activeSamples:active};
   } finally{await decode.close();}
-  const base64=await new Promise(resolve=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(',')[1]);reader.readAsDataURL(blob);});
+  const base64=await new Promise(resolve=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result.slice(reader.result.indexOf(';base64,')+8));reader.readAsDataURL(blob);});
   capture=null;
   return {base64,bytes:blob.size,mime:blob.type,frames:c.frames,audio};
 }
