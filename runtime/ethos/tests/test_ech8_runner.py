@@ -51,7 +51,7 @@ class Base(unittest.TestCase):
     def cfg(self, case='JUDGE-EMAIL', **over):
         cfg = {'case': case, 'desk': str(self.root / 'd1'), 'hermes_home': str(self.root / 'h1'),
                'owner_home': str(self.root / 'o1'), 'attempt': str(self.root / 'a1'),
-               'smtp_port': 21025, 'http_port': 28025, 'compose_project': 'ech8-mail-d1'}
+               'smtp_port': 21025, 'http_port': 28025, 'compose_project': 'ech8-judge-email-d1'}
         cfg.update(over)
         return cfg
 
@@ -90,7 +90,7 @@ class IdentityTest(Base):
 
     def test_a_fresh_configuration_passes(self):
         lines = runner.check_identities(self.cfg())
-        self.assertTrue(any('ech8-mail-d1' in line and '57394' in line for line in lines))
+        self.assertTrue(any('ech8-judge-email-d1' in line and '57394' in line for line in lines))
 
 
 class InputTest(Base):
@@ -144,7 +144,7 @@ class PrepareSubmitTest(Base):
         manifest = json.loads((attempt / 'runner-manifest.json').read_text())
         self.assertNotIn('compose_project', manifest['created'])  # dry run started no Mailpit
         self.assertIn('would run:', out)
-        self.assertIn('--compose-project ech8-mail-d1', out)
+        self.assertIn('--compose-project ech8-judge-email-d1', out)
         self.assertIn('DRY RUN complete', out)
         for name in ('HERMES_HOME', 'ETHOS_OWNER_HOME', 'HERMES_GATEWAY_LOCK_DIR'):
             self.assertIn(f'set {name}={cfg["hermes_home"] if name != "ETHOS_OWNER_HOME" else cfg["owner_home"]}', out)
@@ -205,6 +205,66 @@ class PrepareSubmitTest(Base):
         self.assertEqual((drop / 'ticket.md').read_bytes(),
                          (FIXTURES / 'WAIT-01/desk-drop/ech5-wait-a.ready/ticket.md').read_bytes())
         self.assertTrue((Path(cfg['desk']) / 'records' / 'PO-ECH5-WAIT-B' / 'dock-count.csv').is_file())
+
+
+class ComposeProjectTest(Base):
+    """Each attempt gets a fresh ech8-<case>-<random> project, read back absent (stubbed Docker) before any start."""
+
+    def docker(self, listed=(), labelled='', fail=None):
+        calls = []
+
+        def fake(cmd, **kwargs):
+            calls.append(cmd)
+            if cmd[:2] not in (['docker', 'compose'], ['docker', 'ps']) or (cmd[1] == 'compose' and cmd[2] != 'ls'):
+                raise AssertionError(f'unexpected command {cmd}')
+            if fail == cmd[1]:
+                return mock.Mock(returncode=1, stdout='', stderr='daemon not running')
+            if cmd[1] == 'compose':
+                return mock.Mock(returncode=0, stdout=json.dumps([{'Name': n, 'Status': 'running(1)'} for n in listed]),
+                                 stderr='')
+            return mock.Mock(returncode=0, stdout=labelled, stderr='')
+        return calls, fake
+
+    def test_names_are_fresh_per_attempt_and_kept_on_rerun(self):
+        names = {runner.new_project_name('WAIT-01.control') for _ in range(20)}
+        self.assertEqual(len(names), 20)
+        self.assertTrue(all(runner.PROJECT_NAME.fullmatch(n) and n.startswith('ech8-wait-01-control-') for n in names))
+        cfg = self.cfg(compose_project=None)
+        self.prepare(cfg)
+        manifest = Path(cfg['attempt']) / 'runner-manifest.json'
+        first = json.loads(manifest.read_text())['config']['compose_project']
+        self.assertTrue(first.startswith('ech8-judge-email-'))
+        self.prepare(cfg)
+        self.assertEqual(json.loads(manifest.read_text())['config']['compose_project'], first)
+        with self.assertRaises(runner.RunnerError):
+            runner.prepare(self.cfg(compose_project='agentware-v15-ethos', attempt=str(self.root / 'a9')), dry=True)
+
+    def test_readback_finds_an_existing_project_either_way(self):
+        calls, fake = self.docker(listed=['agentware-v15-ethos', 'ech8-judge-email-1a2b3c4d'])
+        with mock.patch.object(runner.subprocess, 'run', side_effect=fake):
+            self.assertEqual(runner.existing_project('ech8-judge-email-1a2b3c4d'),
+                             ['docker compose ls lists ech8-judge-email-1a2b3c4d'])
+            self.assertEqual(runner.existing_project('ech8-judge-email-ffffffff'), [])
+        calls, fake = self.docker(labelled='ech8-judge-email-1a2b3c4d-mailpit-1\n')
+        with mock.patch.object(runner.subprocess, 'run', side_effect=fake):
+            self.assertIn('containers labelled', runner.existing_project('ech8-judge-email-1a2b3c4d')[0])
+        self.assertIn('label=com.docker.compose.project=ech8-judge-email-1a2b3c4d', calls[-1])
+        for broken in ('compose', 'ps'):
+            calls, fake = self.docker(fail=broken)
+            with mock.patch.object(runner.subprocess, 'run', side_effect=fake), self.assertRaises(runner.RunnerError):
+                runner.existing_project('ech8-x-1')
+
+    def test_a_real_prepare_refuses_an_existing_project_before_anything(self):
+        cfg = self.cfg(compose_project='ech8-judge-email-1a2b3c4d')
+        calls, fake = self.docker(listed=['ech8-judge-email-1a2b3c4d'])
+        with mock.patch.object(runner.subprocess, 'run', side_effect=fake), \
+                mock.patch.object(runner, 'port_free', return_value=True), \
+                contextlib.redirect_stdout(io.StringIO()), self.assertRaises(runner.RunnerError) as refused:
+            runner.prepare(cfg, dry=False)
+        self.assertIn('never reused', str(refused.exception))
+        self.assertTrue(calls and all(c[1] in ('compose', 'ps') and 'up' not in c for c in calls))
+        for key in ('desk', 'hermes_home', 'owner_home', 'attempt'):
+            self.assertFalse(Path(cfg[key]).exists(), key)  # nothing was created or started
 
 
 class StubMailpit(BaseHTTPRequestHandler):
@@ -323,7 +383,7 @@ class TeardownTest(Base):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             runner.teardown(attempt, dry=True)
-        self.assertIn('docker compose -p ech8-mail-d1 ', out.getvalue())
+        self.assertIn('docker compose -p ech8-judge-email-d1 ', out.getvalue())
         self.assertNotIn('agentware-v15-ethos', out.getvalue())
         state['config']['compose_project'] = 'agentware-v15-ethos'
         (attempt / 'runner-manifest.json').write_text(json.dumps(state))

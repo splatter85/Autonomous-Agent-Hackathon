@@ -1,7 +1,7 @@
 """ECH-8 runner: one frozen ECH-5 case on a disposable desk on this PC, then the attempt bundle. Stdlib only.
 
     python -B ech8_run.py prepare  --case CASE --desk D --hermes-home H --owner-home O --attempt A
-                                   --smtp-port N --http-port N [--compose-project NAME] [--dry-run]
+                                   --smtp-port N --http-port N [--compose-project ech8-NAME] [--dry-run]
     python -B ech8_run.py submit   --attempt A [--dry-run]          the case's next input (SMTP or desk drop)
     python -B ech8_run.py bundle   --attempt A                      collect what ech5_eval.py reads into A
     python -B ech8_run.py teardown --attempt A [--dry-run]          stop only what prepare recorded as its own
@@ -26,6 +26,8 @@ import datetime
 import hashlib
 import json
 import os
+import re
+import secrets
 import shutil
 import smtplib
 import socket
@@ -276,6 +278,41 @@ def check_identities(cfg: dict, created: dict | None = None) -> list:
             f'attempt folder    {attempt}']
 
 
+PROJECT_NAME = re.compile(r'ech8-[a-z0-9][a-z0-9_-]{0,50}')
+
+
+def new_project_name(case: str) -> str:
+    """A fresh Compose project for one attempt: ech8-<case>-<random>."""
+    slug = re.sub(r'[^a-z0-9]+', '-', case.lower()).strip('-')
+    return f'ech8-{slug}-{secrets.token_hex(4)}'
+
+
+def existing_project(name: str) -> list:
+    """Read-only Docker readback: why NAME already exists (empty list: it does not). Refuses if unreadable."""
+    found = []
+    checks = ((['docker', 'compose', 'ls', '--all', '--format', 'json'], 'docker compose ls'),
+              (['docker', 'ps', '-a', '--filter', f'label=com.docker.compose.project={name}', '--format', '{{.Names}}'],
+               'docker ps label'))
+    for command, label in checks:
+        try:
+            done = subprocess.run(command, capture_output=True, text=True, timeout=60)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raise RunnerError(f'cannot read Docker projects ({label}: {exc}); nothing was started') from None
+        if done.returncode:
+            raise RunnerError(f'cannot read Docker projects ({label} failed: {done.stderr.strip()[-200:]}); '
+                              'nothing was started')
+        if label == 'docker compose ls':
+            try:
+                projects = json.loads(done.stdout or '[]')
+            except ValueError:
+                raise RunnerError('cannot read the docker compose ls output; nothing was started') from None
+            if any(isinstance(p, dict) and str(p.get('Name', '')).casefold() == name.casefold() for p in projects):
+                found.append(f'docker compose ls lists {name}')
+        elif done.stdout.strip():
+            found.append(f'containers labelled {name}: {", ".join(done.stdout.split())}')
+    return found
+
+
 def mail_json(cfg: dict) -> dict:
     return {'smtp_host': '127.0.0.1', 'smtp_port': cfg['smtp_port'],
             'mailpit_http': f'http://127.0.0.1:{cfg["http_port"]}'}
@@ -413,8 +450,13 @@ def load(attempt: Path) -> dict:
 def prepare(cfg: dict, dry: bool) -> int:
     attempt = Path(cfg['attempt'])
     previous = {}
-    if (attempt / 'runner-manifest.json').is_file():
-        old = load(attempt)
+    old = load(attempt) if (attempt / 'runner-manifest.json').is_file() else None
+    if not cfg.get('compose_project'):
+        cfg = dict(cfg, compose_project=old['config']['compose_project'] if old else new_project_name(cfg['case']))
+    if not PROJECT_NAME.fullmatch(cfg['compose_project']):
+        raise RunnerError(f'Compose project {cfg["compose_project"]!r} must be a fresh ech8-... name '
+                          '(lower-case letters, digits, - or _)')
+    if old:
         if old['config'] != cfg:
             raise RunnerError('this attempt folder was prepared with another configuration; use a fresh one')
         previous = old.get('created', {})
@@ -423,10 +465,18 @@ def prepare(cfg: dict, dry: bool) -> int:
     print('\n[1] Identities (all disposable; each checked against the live desk):')
     for line in check_identities(cfg, created):
         print('      ' + line)
-    if not dry:
+    if dry:
+        print(f'      (Compose project {cfg["compose_project"]}: the real prepare first reads back, read-only, that '
+              'docker compose ls and docker ps list no such project)')
+    elif 'compose_project' not in created:
         for name in ('smtp_port', 'http_port'):
-            if 'compose_project' not in created and not port_free(cfg[name]):
+            if not port_free(cfg[name]):
                 raise RunnerError(f'{name} {cfg[name]} is in use on 127.0.0.1; choose a free port')
+        found = existing_project(cfg['compose_project'])
+        if found:
+            raise RunnerError(f'Compose project {cfg["compose_project"]} already exists ({"; ".join(found)}); '
+                              'a pre-existing project is never reused. Nothing was started.')
+        print(f'      Compose project {cfg["compose_project"]}: none exists (docker compose ls, docker ps label)')
     case = CASES[cfg['case']]
     if case['key'] is None:
         print(f'\n    {case["note"]}. attempt.json records evaluation "no key".')
@@ -696,6 +746,8 @@ def teardown(attempt: Path, dry: bool) -> int:
     cmd = commands(cfg)
     steps = [('stop the watcher (this desk only)', cmd['watcher_stop']),
              ('stop the monitor (this desk only)', cmd['monitor_stop'])]
+    if created.get('compose_project') not in (None, cfg['compose_project']):
+        raise RunnerError('refused: the project the manifest created differs from its configured one')
     if 'compose_project' in created:
         steps.append((f'remove its own Mailpit (project {cfg["compose_project"]}, created by prepare)',
                       cmd['compose_down']))
@@ -722,7 +774,8 @@ def main(argv=None) -> int:
         prep.add_argument(name, required=True, type=Path)
     prep.add_argument('--smtp-port', required=True, type=int)
     prep.add_argument('--http-port', required=True, type=int)
-    prep.add_argument('--compose-project', default=None, help='default: ech8-mail-<desk folder name>')
+    prep.add_argument('--compose-project', default=None,
+                      help='default: a fresh ech8-<case>-<random> name per attempt (kept in the manifest on reruns)')
     prep.add_argument('--dry-run', action='store_true')
     for name in ('submit', 'bundle', 'teardown'):
         command = sub.add_parser(name)
@@ -738,8 +791,7 @@ def main(argv=None) -> int:
             cfg = {'case': args.case, 'desk': os.path.abspath(args.desk), 'hermes_home': os.path.abspath(args.hermes_home),
                    'owner_home': os.path.abspath(args.owner_home), 'attempt': os.path.abspath(args.attempt),
                    'smtp_port': args.smtp_port, 'http_port': args.http_port,
-                   'compose_project': args.compose_project or ('ech8-mail-' + ''.join(
-                       c if c.isalnum() else '-' for c in args.desk.name.lower()))}
+                   'compose_project': args.compose_project}
             return prepare(cfg, args.dry_run)
         attempt = Path(os.path.abspath(args.attempt))
         if args.command == 'submit':
