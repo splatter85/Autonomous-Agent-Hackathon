@@ -1673,6 +1673,16 @@ class ReplyTest(DeskCase):
         self.assertEqual(self.retry(transport=lambda *a: self.fail('never resent'))['status'], 'already-accepted')
         self.assertEqual(len(self.smtp.messages), 1)
 
+    def test_recorded_proof_refuses_a_send_whatever_the_state(self):
+        """A retry whose SMTP fails before DATA after check recorded proof leaves not-sent with proven_delivery and
+        no settlement; send must still refuse, since the proof outlasts the later state."""
+        for state in ('not-sent', 'pending', 'none'):
+            with self.subTest(state=state):
+                done = reply._already('000001', {'state': state, 'reply_message_id': '<r@x>',
+                                                 'proven_delivery': {'proven': 1}})
+                self.assertEqual(done['status'], 'already-delivered')
+        self.assertIsNone(reply._already('000001', {'state': 'not-sent', 'reply_message_id': '<r@x>'}))
+
     def test_a_new_reservation_archives_every_per_attempt_record(self):
         record = {'attempt': 'a1', 'reply_message_id': '<r@x>', 'state': 'not-sent', 'settled_from': 'accepted',
                   'settled_by_owner': 'owner', 'check_flags': ['f'], 'destination': {'status': 'none'},

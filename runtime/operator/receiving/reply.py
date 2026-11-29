@@ -444,6 +444,9 @@ def _already(order: str, reply: dict) -> dict | None:
     if state == 'accepted':
         return {'status': 'already-accepted', 'order': order, 'message_id': message_id,
                 'note': 'the SMTP server accepted this reply; run check to verify it at the destination. Never resend'}
+    if reply.get('proven_delivery'):   # recorded proof outlasts any later state, e.g. a pre-DATA refusal of a retry
+        return {'status': 'already-delivered', 'order': order, 'message_id': message_id,
+                'note': f'check once proved this attempt delivered (state now {state}); flagged for the owner. Never resend'}
     return None
 
 
