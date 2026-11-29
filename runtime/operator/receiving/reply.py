@@ -257,8 +257,16 @@ def send(root: Path, *, order: str, to: str, from_address: str | None = None, sm
               'in_reply_to': reply['message_id'], 'copy': copy.relative_to(root).as_posix(),
               'body': draft.relative_to(root).as_posix()}
     if dry_run:
-        write_text(draft, body)
-        write_bytes(copy, data)
+        # Under the lock and re-checked, so a dry run never overwrites the copy of a reservation made meanwhile.
+        with ledger_module.locked(root):
+            state = ledger_module.find(ledger_module.load(root), order)[1]['reply']['state']
+            if state == 'sent':
+                return {'status': 'already-sent', 'order': order, 'message_id': reply['reply_message_id']}
+            if state == 'pending':
+                raise Uncertain(f'another reply for order {order} is in progress or has an unknown outcome; '
+                                'run check before any retry')
+            write_text(draft, body)
+            write_bytes(copy, data)
         return dict(result, status='dry-run')
     # The reservation: under the ledger lock, re-read the ledger and record the reply as pending before any
     # SMTP. A second sender then finds it pending and refuses; a crash leaves it pending for the owner.
@@ -301,7 +309,9 @@ def _record_state(root: Path, order: str, state: str, attempt: str) -> None:
     with ledger_module.locked(root):
         ledger = ledger_module.load(root)
         reply = ledger_module.find(ledger, order)[1]['reply']
-        if reply.get('attempt') == attempt:
+        # Only a still-pending reservation takes its own outcome: once check has proven it sent (or the owner
+        # settled it), a late result is noted, never applied, so a proven send is never undone and resent.
+        if reply.get('attempt') == attempt and reply['state'] == 'pending':
             reply['state'] = state
         else:
             reply.setdefault('late_outcomes', []).append({'attempt': attempt, 'state': state})

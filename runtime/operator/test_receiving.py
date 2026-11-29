@@ -1020,6 +1020,38 @@ class ReplyTest(DeskCase):
         self.assertEqual(stored['state'], 'pending')   # not not-sent: the retry's outcome is still unknown
         self.assertEqual([late['state'] for late in stored['late_outcomes']], ['not-sent'])
 
+    def test_a_late_refusal_never_undoes_a_proven_send(self):
+        # check proved the message delivered while SMTP was still running; a late refusal for the same
+        # attempt must not turn it back to not-sent, or the next send would deliver a second copy.
+        def proven_then_refused(*_):
+            with ledger.locked(self.root):
+                stored = ledger.load(self.root)
+                ledger.find(stored, '000001')[1]['reply']['state'] = 'sent'
+                ledger.save(self.root, stored)
+            raise ConnectionRefusedError('refused, late')
+        with self.assertRaises(desk.DeskError):
+            self.send(transport=proven_then_refused)
+        stored = ledger.find(ledger.load(self.root), '000001')[1]['reply']
+        self.assertEqual(stored['state'], 'sent')
+        self.assertEqual([late['state'] for late in stored['late_outcomes']], ['not-sent'])
+        self.assertEqual(self.send(transport=lambda *a: self.fail('never resent'))['status'], 'already-sent')
+
+    def test_a_dry_run_never_overwrites_the_copy_of_a_reservation_made_meanwhile(self):
+        draft = reply.draft_body
+        reserved = {}
+
+        def drafting_while_another_sender_reserves(*args):
+            if not reserved:
+                reserved['reply'] = True
+                reserved['reply'] = self.pending_reply()
+                reserved['copy'] = (self.root / reserved['reply']['copy']).read_bytes()
+            return draft(*args)
+        with mock.patch.object(reply, 'draft_body', drafting_while_another_sender_reserves):
+            with self.assertRaises(reply.Uncertain):
+                self.send(dry_run=True)
+        self.assertEqual((self.root / reserved['reply']['copy']).read_bytes(), reserved['copy'])
+        self.assertEqual(ledger.find(ledger.load(self.root), '000001')[1]['reply']['state'], 'pending')
+
     def test_check_evidence_for_an_earlier_attempt_never_settles_a_retry(self):
         first = self.pending_reply()
         sent = (self.root / first['copy']).read_bytes()
