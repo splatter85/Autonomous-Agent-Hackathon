@@ -466,6 +466,90 @@ class LedgerTest(DeskCase):
             self.register('000002', path, email=True, po='PO-OTHER')
 
 
+class UnitsTest(DeskCase):
+    """H-01: a unit is part of a line's identity; quantities in different units are never compared or added."""
+    SLIP = 'purchase_order,shipment,sku,shipped_units,uom\n'
+
+    def owner_records(self, ordered: str, counted: str) -> None:
+        """ORDERED and COUNTED are 'QTY UNIT' for TAG-02, the only item."""
+        records = self.root / 'records/PO-OP2-731'
+        (records / 'purchase-order.csv').write_text(
+            'purchase_order,sku,ordered_units,uom\nPO-OP2-731,TAG-02,{},{}\n'.format(*ordered.split()), encoding='utf-8')
+        (records / 'dock-count.csv').write_text(
+            'purchase_order,shipment,sku,counted_units,uom\nPO-OP2-731,SH-OP2-731,TAG-02,{},{}\n'.format(*counted.split()),
+            encoding='utf-8')
+
+    def slip(self, *lines: str) -> bytes:
+        return (self.SLIP + ''.join('PO-OP2-731,SH-OP2-731,TAG-02,{},{}\n'.format(*line.split())
+                                    for line in lines)).encode()
+
+    def test_a_unit_only_change_is_a_revision_not_a_duplicate(self):
+        self.assertEqual(self.register('000001', self.order('000001', self.slip('6 PK')))['status'], 'new')
+        again = self.register('000002', self.order('000002', self.slip('6 EA')))
+        self.assertEqual((again['status'], again['current'], again['supersedes']), ('revision', '000002', '000001'))
+        # A slip that gives no units keeps the fingerprint it always had, so registered shipments still verify.
+        legacy = json.dumps(['PO-1', 'SH-1', [['A', 1]], [['A', ['1']]]], separators=(',', ':'))
+        self.assertEqual(desk.fingerprint('PO-1', 'SH-1', {'A': 1}, {'A': ['1']}),
+                         hashlib.sha256(legacy.encode('utf-8')).hexdigest())
+
+    def assert_units_flagged_not_compared(self, ordered: str, shipped: str, counted: str) -> None:
+        self.owner_records(ordered, counted)
+        self.register('000001', self.order('000001', self.slip(shipped)))
+        result = self.reconcile()
+        line = by_sku(result)['TAG-02']
+        for check in ('slip_vs_po', 'dock_vs_slip'):
+            self.assertEqual(line[check]['flag'], 'units', check)
+            self.assertNotIn('by', line[check])
+        self.assertIsNone(line['dock_vs_po'])     # dock and PO agree in EA
+        self.assertEqual(result['flagged'], ['TAG-02'])
+        self.assertNotIn('990', reconcile.markdown(result))
+        self.assertIn('| units differ; not compared | units differ; not compared | matches |',
+                      reconcile.markdown(result))
+
+    def test_equal_quantities_in_different_units_do_not_match(self):
+        self.assert_units_flagged_not_compared('6 EA', '6 PK', '6 EA')
+
+    def test_quantities_in_different_units_are_never_subtracted(self):
+        self.assert_units_flagged_not_compared('1000 EA', '10 PK', '1000 EA')
+
+    def test_verify_report_rejects_matches_across_units(self):
+        self.owner_records('6 EA', '6 EA')
+        self.register('000001', self.order('000001', self.slip('6 PK')))
+        name = self.write_report()
+        report = self.root / name
+        text = re.sub(r'(?m)^\| TAG-02 \|.*$', '| TAG-02 | 6 | 6 | 6 | matches | matches | matches |',
+                      report.read_text(encoding='utf-8'))
+        report.write_text(text, encoding='utf-8')
+        self.assertTrue(any(p.startswith('table row for TAG-02') for p in self.verify(name)))
+
+    def test_repeated_lines_in_different_units_are_never_added(self):
+        self.owner_records('10 EA', '10 EA')
+        self.register('000001', self.order('000001', self.slip('5 PK', '5 EA')))
+        result = self.reconcile()
+        line = by_sku(result)['TAG-02']
+        self.assertIsNone(line['shipped'])               # never 10
+        self.assertEqual(line['slip_vs_po']['flag'], 'units')
+        self.assertTrue(any('different units' in issue for issue in result['issues']))
+        self.assertIn('| TAG-02 | 10 | mixed units | 10 |', reconcile.markdown(result))
+
+    def test_repeated_lines_in_the_same_unit_are_still_added(self):
+        self.owner_records('10 EA', '10 EA')
+        self.register('000001', self.order('000001', self.slip('5 EA', '5 ea')))
+        self.assertEqual(by_sku(self.reconcile())['TAG-02']['shipped'], 10)
+
+    def test_the_report_and_the_drafted_reply_agree_on_units(self):
+        self.owner_records('6 EA', '6 EA')
+        self.register('000001', self.order('000001', self.slip('6 PK'), email=True), email=True)
+        self.record_verified_report()
+        report = (self.root / 'output/receiving-report-PO-OP2-731.md').read_text(encoding='utf-8')
+        self.assertIn('| TAG-02 | 6 | 6 | 6 | units differ; not compared | units differ; not compared | matches |',
+                      report)
+        sent = reply.send(self.root, order='000001', to=SENDER, from_address=DESK_ADDRESS, smtp_host='127.0.0.1',
+                          smtp_port=1025, dry_run=True)
+        body = (self.root / sent['body']).read_text(encoding='utf-8')
+        self.assertIn('- TAG-02: slip 6 PK, counted 6 EA, ordered 6 EA (units differ)\n', body)
+
+
 class PathGuardTest(DeskCase):
     def test_outside_material_and_outside_paths_are_refused(self):
         (self.root / 'inbox' / 'slip.csv').write_text('sku,qty\nA,1\n')

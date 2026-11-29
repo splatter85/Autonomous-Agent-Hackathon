@@ -191,15 +191,35 @@ def read_table(path: Path, kind: str, overrides: dict | None = None) -> dict:
     return {'path': path, 'columns': chosen, 'rows': out, 'issues': issues}
 
 
+def unit_set(units) -> set:
+    """The distinct units in a list as written, compared regardless of case and outer spaces."""
+    return {unit.strip().upper() for unit in units or ()}
+
+
+def units_agree(left, right) -> bool:
+    """False when two sources give different units, or either gives more than one; a source with no
+    unit is no conflict. Quantities whose units do not agree are never compared, added or converted."""
+    left, right = unit_set(left), unit_set(right)
+    return len(left) <= 1 and len(right) <= 1 and (not left or not right or left == right)
+
+
 def add_line(totals: dict, issues: list, label: str, row: dict, units: dict | None = None) -> None:
     """Add one row to per-item totals; a repeated item is added and noted, never silently merged.
 
-    UNITS, when given, collects each item's units as the rows write them ({sku: [unit, ...]}).
+    UNITS collects each item's units as the rows write them ({sku: [unit, ...]}); pass the same dict
+    for every row of a table. A repeated item whose lines give different units is never added: its
+    total becomes None (shown as "mixed units") and the lines are noted.
     """
     key = sku_key(row['sku'])
-    if units is not None and row.get('unit') and row['unit'] not in units.setdefault(key, []):
+    units = {} if units is None else units
+    if row.get('unit') and row['unit'] not in units.setdefault(key, []):
         units[key].append(row['unit'])
     if key in totals:
+        if len(unit_set(units.get(key))) > 1:
+            issues.append(f'{label}: {row["sku"]} appears on more than one line in different units; '
+                          'lines not added')
+            totals[key] = None
+            return
         issues.append(f'{label}: {row["sku"]} appears on more than one line; lines added')
         totals[key] = None if totals[key] is None or row['qty'] is None else totals[key] + row['qty']
     else:
@@ -214,6 +234,7 @@ def slip_lines(table: dict, po: str, shipment: str, units: dict | None = None) -
     given, collects the units of the lines used (see add_line).
     """
     lines, issues, raw = {}, list(table['issues']), {}
+    units = {} if units is None else units
     name = table['path'].name
     for row in table['rows']:
         if row['po'] and norm_id(row['po']) != norm_id(po):
@@ -227,9 +248,15 @@ def slip_lines(table: dict, po: str, shipment: str, units: dict | None = None) -
     return lines, issues, raw
 
 
-def fingerprint(po: str, shipment: str, lines: dict, raw: dict) -> str:
-    body = json.dumps([norm_id(po), norm_id(shipment), sorted((k, v) for k, v in lines.items()),
-                       sorted((k, sorted(v)) for k, v in raw.items())], separators=(',', ':'))
+def fingerprint(po: str, shipment: str, lines: dict, raw: dict, units: dict | None = None) -> str:
+    """The identity of a slip's lines for one shipment. UNITS ({sku: [unit as written]}) are part of it,
+    so 6 PK and 6 EA differ; a slip that gives no units keeps the fingerprint it had before units counted."""
+    parts = [norm_id(po), norm_id(shipment), sorted((k, v) for k, v in lines.items()),
+             sorted((k, sorted(v)) for k, v in raw.items())]
+    named = sorted((k, sorted(v)) for k, v in (units or {}).items() if v)
+    if named:
+        parts.append(named)
+    body = json.dumps(parts, separators=(',', ':'))
     return hashlib.sha256(body.encode('utf-8')).hexdigest()
 
 

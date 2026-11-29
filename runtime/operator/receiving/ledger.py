@@ -15,9 +15,9 @@ somewhere (prose is fine), and any labelled `From:` / `Message-ID:` line must ma
 (address case-insensitively, Message-ID exactly). No other address in the order is ever used.
 
 register prints one JSON result. "status" is new, revision, duplicate, stale or already-registered.
-A submission is a duplicate only when its lines, including the raw text of every quantity, equal
-the shipment's current slip and every quantity is readable; a slip with an unreadable quantity is
-never a duplicate. A duplicate needs no work only when the current order's report is recorded and
+A submission is a duplicate only when its lines, including the raw text of every quantity and the
+unit each line gives, equal the shipment's current slip and every quantity is readable; a slip with
+an unreadable quantity is never a duplicate. A duplicate needs no work only when the current order's report is recorded and
 still verifies; otherwise "work" is true and the current order's work is finished first. "reply" is
 "send" only for new or revised information that arrived by email. Re-running register for the same
 order is a no-op. Purchase order and shipment IDs match regardless of case and spacing.
@@ -155,22 +155,26 @@ def register(root: Path, *, order: str, slip, po: str, shipment: str, route: str
                         'register it with --route email, even when no reply is due: the ledger records how it arrived, '
                         'and a duplicate or superseded email order is simply never answered')
     slip_path = inside(root, slip)
-    lines, issues, raw = slip_lines(read_table(slip_path, 'slip', (columns or {}).get('slip')), po, shipment)
+    units = {}
+    lines, issues, raw = slip_lines(read_table(slip_path, 'slip', (columns or {}).get('slip')), po, shipment,
+                                    units)
     if not lines:
         raise DeskError(f'{slip_path.name} has no lines for {po} / {shipment}')
-    digest = fingerprint(po, shipment, lines, raw)
+    digest = fingerprint(po, shipment, lines, raw, units)
     unreadable = any(qty is None for qty in lines.values())
+    legacy = fingerprint(po, shipment, lines, raw)   # what an entry registered before units counted holds
     ledger = load(root)
     if order in ledger['orders']:
         record, entry = find(ledger, order)
-        if entry['fingerprint'] != digest or (record['po'], record['shipment']) != (po, shipment):
+        if entry['fingerprint'] != (digest if 'units' in entry else legacy) \
+                or (record['po'], record['shipment']) != (po, shipment):
             raise DeskError(f'order {order} is already registered with different content; check the order')
         return _result(record, entry, 'already-registered')
     record = ledger['shipments'].setdefault(shipment_key(po, shipment), {'po': po, 'shipment': shipment,
                                                                          'current': None, 'submissions': []})
     entry = {'order': order, 'route': route, 'slip': slip_path.relative_to(root).as_posix(),
-             'fingerprint': digest, 'lines': lines, 'raw': raw, 'unreadable': unreadable, 'issues': issues,
-             'reply': reply, 'registered_at': now or datetime.now(timezone.utc).isoformat()}
+             'fingerprint': digest, 'lines': lines, 'raw': raw, 'units': units, 'unreadable': unreadable,
+             'issues': issues, 'reply': reply, 'registered_at': now or datetime.now(timezone.utc).isoformat()}
     current = next((e for e in record['submissions'] if e['order'] == record['current']), None)
     if current is None:
         entry['status'] = 'new'
@@ -213,7 +217,7 @@ def current(root: Path, po: str) -> list[dict]:
         (entry,) = [e for e in record['submissions'] if e['order'] == record['current']]
         out.append({'po': record['po'], 'shipment': record['shipment'], 'order': entry['order'],
                     'slip': entry['slip'], 'fingerprint': entry['fingerprint'],
-                    'registered_at': entry['registered_at'],
+                    'fingerprint_has_units': 'units' in entry, 'registered_at': entry['registered_at'],
                     'superseded': [e['order'] for e in record['submissions']
                                    if e['status'] in ('new', 'revision') and e['order'] != entry['order']]})
     return sorted(out, key=lambda item: item['shipment'])

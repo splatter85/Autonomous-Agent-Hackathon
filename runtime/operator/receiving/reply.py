@@ -44,7 +44,7 @@ from urllib.parse import urlencode, urlsplit
 
 import ledger as ledger_module
 import reconcile
-from desk import DeskError, complete_order_text, desk_root, inside, write_text
+from desk import DeskError, complete_order_text, desk_root, inside, unit_set, write_text
 
 # .local is special-use (RFC 6762): never resolved by global DNS. The desk's own Mailpit mailbox uses it.
 TEST_SUFFIXES = ('.test', '.invalid', '.localhost', '.local', '.example', '.example.com', '.example.net',
@@ -157,8 +157,8 @@ def _reply_id(order: str, original: str, from_address: str) -> str:
 # The figures a reply states, in order: (reconcile line field, presence flag, units source, label).
 FIGURES = (('shipped', 'on_slip', 'slip', 'slip'), ('counted', 'counted_at_dock', 'dock', 'counted'),
            ('ordered', 'on_po', 'po', 'ordered'))
-# reconcile's three checks and the two sources each one compares.
-CHECKS = (('slip_vs_po', 'slip', 'po'), ('dock_vs_slip', 'dock', 'slip'), ('dock_vs_po', 'dock', 'po'))
+# reconcile's three checks. Their flags decide the marks, so the reply says what the verified report says.
+CHECKS = ('slip_vs_po', 'dock_vs_slip', 'dock_vs_po')
 # Cells from the supplier's slip (and the owner's records) reach the mail only if they look like a code:
 # no spaces, no line breaks, short. Anything else is replaced by a placeholder, never printed.
 SHOWN_ID = re.compile(r'[A-Z0-9][A-Z0-9._/-]{0,23}')     # item, PO and shipment IDs (already upper case)
@@ -169,17 +169,11 @@ def _shown(value: str, pattern: re.Pattern, placeholder: str) -> str:
     return value if pattern.fullmatch(value) else placeholder
 
 
-def _same_units(line: dict, a: str, b: str) -> bool:
-    """False when sources A and B give different units (or one gives two); a source with no unit is no conflict."""
-    left, right = ({unit.strip().upper() for unit in line['units'][source]} for source in (a, b))
-    return len(left) <= 1 and len(right) <= 1 and (not left or not right or left == right)
-
-
 def _figure(line: dict, field: str, present: str, source: str) -> str:
     if not line[present]:
         return 'not listed'
-    if line[field] is None:
-        return 'unreadable'
+    if line[field] is None:   # as the report's cell reads: lines in different units are never added
+        return 'mixed units' if len(unit_set(line['units'][source])) > 1 else 'unreadable'
     units = [_shown(unit, SHOWN_UNIT, '(unit not shown)') for unit in line['units'][source]]
     return f'{line[field]} {" / ".join(units)}' if units else str(line[field])
 
@@ -203,8 +197,9 @@ def draft_body(root: Path, record: dict, entry: dict) -> str:
     for line in result['lines']:
         figures = ', '.join(f'{label} {_figure(line, field, present, source)}'
                             for field, present, source, label in FIGURES)
-        units = any(not _same_units(line, a, b) for _, a, b in CHECKS)
-        differs = any(line[check] is not None and _same_units(line, a, b) for check, a, b in CHECKS)
+        flags = [line[check]['flag'] for check in CHECKS if line[check] is not None]
+        units = 'units' in flags
+        differs = any(flag != 'units' for flag in flags)
         marks = ['differs'] * differs + ['units differ'] * units
         any_units |= units
         out.append(f'- {_shown(line["sku"], SHOWN_ID, "(item code not shown)")}: {figures}' + (f' ({"; ".join(marks)})' if marks else ''))

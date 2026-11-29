@@ -12,7 +12,9 @@ against ordered). Over, short, wrong-item, unlisted, not-listed and unreadable l
 item missing from one source is reported as not listed there, never as a computed shortfall, and
 nothing is invented for an unreadable value. A repeated item line in any source is added and noted.
 Each line also carries the units its sources write (a uom/unit column), as written and never converted.
-Judgment about what a difference means stays with the Worker.
+Two sources that give different units are never compared: the check reads "units differ; not compared"
+and the item is flagged for the owner. Repeated lines in different units are never added ("mixed
+units"). Judgment about what a difference means stays with the Worker.
 
 The Markdown section this prints (or writes with --out) is machine-checkable: its table has one row
 per item and its Sources lines carry the full SHA-256 of every file used. Keep that section unchanged
@@ -31,7 +33,7 @@ from pathlib import Path
 
 import ledger as ledger_module
 from desk import (DeskError, add_line, desk_root, fingerprint, inside, norm_id, parse_columns, read_table,
-                  sha256_file, slip_lines, write_text)
+                  sha256_file, slip_lines, unit_set, units_agree, write_text)
 
 TABLE_HEADER = ['Item', 'Ordered (PO)', 'Shipped (slip)', 'Counted (dock)', 'Slip vs PO (paperwork)',
                 'Dock vs slip (physical)', 'Dock vs PO']
@@ -54,11 +56,16 @@ def _totals(table: dict, po: str, shipments: set | None, label: str,
     return totals, issues
 
 
-def _compare(left, right, has_left: bool, has_right: bool, names: tuple) -> dict | None:
+UNITS_DIFFER = 'units differ; not compared'
+
+
+def _compare(left, right, has_left: bool, has_right: bool, names: tuple, same_units: bool = True) -> dict | None:
     """Compare LEFT (e.g. shipped) with RIGHT (e.g. ordered).
 
     NAMES = (over text, short text, flag and text for an item on the left only, text for an item on
-    the right only). An item missing from one side is never treated as a quantity of zero.
+    the right only). An item missing from one side is never treated as a quantity of zero. When the
+    two sides give different units (SAME_UNITS false) nothing is compared, subtracted or converted:
+    the line is flagged "units" for the owner.
     """
     over, short, left_only_flag, left_only_text, right_only_text = names
     if has_left and not has_right:
@@ -67,6 +74,8 @@ def _compare(left, right, has_left: bool, has_right: bool, names: tuple) -> dict
         return {'flag': 'not-listed', 'text': right_only_text}
     if not has_left:
         return None
+    if not same_units:
+        return {'flag': 'units', 'text': UNITS_DIFFER}
     if left is None or right is None:
         return {'flag': 'unreadable', 'text': 'quantity unreadable; check the source'}
     if left > right:
@@ -84,7 +93,8 @@ def reconcile(root: Path, *, po: str, purchase_order, dock_count, slips=None, fr
     sources = []
     if from_ledger:
         for item in ledger_module.current(root, po):
-            sources.append((item['shipment'], item['slip'], item['order'], item['fingerprint']))
+            sources.append((item['shipment'], item['slip'], item['order'], item['fingerprint'],
+                            item['fingerprint_has_units']))
         if not sources:
             raise DeskError(f'the ledger has no registered shipment for {po}')
     else:
@@ -92,7 +102,7 @@ def reconcile(root: Path, *, po: str, purchase_order, dock_count, slips=None, fr
             shipment, sep, path = value.partition('=')
             if not sep or not shipment.strip() or not path:
                 raise DeskError(f'--slip expects SHIPMENT=PATH, got {value!r}')
-            sources.append((norm_id(shipment), path, None, None))
+            sources.append((norm_id(shipment), path, None, None, True))
     names = [s[0] for s in sources]
     repeated = sorted({n for n in names if names.count(n) > 1})
     if repeated:
@@ -100,15 +110,22 @@ def reconcile(root: Path, *, po: str, purchase_order, dock_count, slips=None, fr
                         '(the ledger knows which) so the shipment is not counted twice')
     shipped, issues, used = {}, [], []
     units = {'slip': {}, 'po': {}, 'dock': {}}  # {source: {sku: [unit as written]}}; never converted
-    for shipment, path, order, expected in sources:
+    for shipment, path, order, expected, with_units in sources:
         slip_path = inside(root, path)
+        slip_units = {}
         lines, slip_issues, raw = slip_lines(read_table(slip_path, 'slip', columns.get('slip')), po, shipment,
-                                             units['slip'])
-        if expected and fingerprint(po, shipment, lines, raw) != expected:
+                                             slip_units)
+        if expected and fingerprint(po, shipment, lines, raw, slip_units if with_units else None) != expected:
             raise DeskError(f'{path} changed since order {order} was registered; register the change instead')
         issues += slip_issues
+        for key, found in slip_units.items():
+            known = units['slip'].setdefault(key, [])
+            known += [unit for unit in found if unit not in known]
         for key, qty in lines.items():
-            if key in shipped:
+            if key in shipped and len(unit_set(units['slip'].get(key))) > 1:
+                issues.append(f'{key} is on more than one slip in different units; not added')
+                shipped[key] = None
+            elif key in shipped:
                 shipped[key] = None if shipped[key] is None or qty is None else shipped[key] + qty
             else:
                 shipped[key] = qty
@@ -124,18 +141,21 @@ def reconcile(root: Path, *, po: str, purchase_order, dock_count, slips=None, fr
     for sku in sorted(set(ordered) | set(shipped) | set(counted)):
         o, s, c = ordered.get(sku), shipped.get(sku), counted.get(sku)
         in_po, in_slip, in_dock = sku in ordered, sku in shipped, sku in counted
+        given = {source: found.get(sku, []) for source, found in units.items()}
         checks = {
             'slip_vs_po': _compare(s, o, in_slip, in_po, ('over-shipped', 'short-shipped', 'wrong-item',
-                                                          'wrong item: on slip, not on PO', 'not on slip')),
+                                                          'wrong item: on slip, not on PO', 'not on slip'),
+                                   units_agree(given['slip'], given['po'])),
             'dock_vs_slip': _compare(c, s, in_dock, in_slip, ('dock over slip', 'dock short of slip', 'unlisted',
-                                                               'received but not on slip', 'not in dock count')),
+                                                               'received but not on slip', 'not in dock count'),
+                                     units_agree(given['dock'], given['slip'])),
             'dock_vs_po': _compare(c, o, in_dock, in_po, ('over-received', 'short-received', 'wrong-item',
-                                                           'wrong item received: not on PO', 'not in dock count')),
+                                                           'wrong item received: not on PO', 'not in dock count'),
+                                   units_agree(given['dock'], given['po'])),
         }
         lines.append({'sku': sku, 'ordered': o if in_po else None, 'shipped': s if in_slip else None,
                       'counted': c if in_dock else None, 'on_po': in_po, 'on_slip': in_slip, 'counted_at_dock': in_dock,
-                      'units': {source: found.get(sku, []) for source, found in units.items()},
-                      **checks, 'flagged': any(checks.values())})
+                      'units': given, **checks, 'flagged': any(checks.values())})
     return {'po': po, 'slips': used,
             'purchase_order': {'path': po_path.relative_to(root).as_posix(), 'sha256': sha256_file(po_path)},
             'dock_count': {'path': dock_path.relative_to(root).as_posix(), 'sha256': sha256_file(dock_path)},
@@ -143,15 +163,19 @@ def reconcile(root: Path, *, po: str, purchase_order, dock_count, slips=None, fr
 
 
 def _row_cells(line: dict) -> list[str]:
-    def cell(value, present):
-        return 'not listed' if not present else ('unreadable' if value is None else str(value))
+    def cell(value, present, source):
+        if not present:
+            return 'not listed'
+        if value is None:   # lines in different units are never added; otherwise the quantity is unreadable
+            return 'mixed units' if len(unit_set(line['units'][source])) > 1 else 'unreadable'
+        return str(value)
 
     def check(value):
         return 'matches' if value is None else value['text']
 
-    return [line['sku'], cell(line['ordered'], line['on_po']), cell(line['shipped'], line['on_slip']),
-            cell(line['counted'], line['counted_at_dock']), check(line['slip_vs_po']), check(line['dock_vs_slip']),
-            check(line['dock_vs_po'])]
+    return [line['sku'], cell(line['ordered'], line['on_po'], 'po'), cell(line['shipped'], line['on_slip'], 'slip'),
+            cell(line['counted'], line['counted_at_dock'], 'dock'), check(line['slip_vs_po']),
+            check(line['dock_vs_slip']), check(line['dock_vs_po'])]
 
 
 def markdown(result: dict) -> str:
