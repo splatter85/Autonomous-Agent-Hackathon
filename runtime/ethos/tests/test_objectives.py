@@ -131,6 +131,33 @@ class ObjectivesTest(unittest.TestCase):
         self.assertIn('verified owner continuation', refused)
         self.assertEqual(self.run_cli('status'), prior)
 
+    def test_owner_release_needs_a_hold_and_an_owner_receipt(self):
+        import objectives
+        receipt = {'channel': 'hermes-desktop:worker-chat', 'admission_id': 'a' * 32, 'message_id': 7}
+        with self.assertRaisesRegex(ValueError, 'no owner hold'):
+            objectives.owner_release(self.root, receipt)
+        stopped = objectives.stop(self.root, 'Owner STOP', receipt=receipt)
+        self.assertEqual((stopped['run']['owner_hold'], stopped['run']['set_by'], stopped['run']['owner_input']),
+                         (True, 'owner:hermes-desktop:worker-chat', receipt))
+        for forged in ({'channel': 'crosstalk'}, {'channel': 'email'}, None):
+            with self.assertRaisesRegex(ValueError, 'verified owner route'):
+                objectives.owner_release(self.root, forged)
+        released = objectives.owner_release(self.root, receipt)
+        self.assertEqual(released['revision'], stopped['revision'] + 1)
+        self.assertEqual((released['run']['enabled'], released['run']['owner_hold'], released['run']['set_by']),
+                         (True, False, 'owner:hermes-desktop:worker-chat'))
+        self.assertEqual(released['run']['owner_input'], receipt)
+
+    def test_no_cli_path_releases_an_owner_hold(self):
+        session_id = self.bind()
+        self.run_cli('stop', '--reason', 'Owner paused fixture')
+        held = self.run_cli('status')
+        for args in (('owner-release',), ('release',), ('start',),
+                     ('run', '--reason', 'go', '--owner-input', 'hermes-desktop:worker-chat'),
+                     ('run', '--reason', 'go', '--session', session_id)):
+            self.run_cli(*args, ok=False)
+        self.assertEqual(self.run_cli('status'), held)
+
     def test_task_transition_records_then_closes_with_evidence(self):
         out = self.run_cli('task', '--id', 'task-000001', '--order', 'work-orders/000001/order.md',
                            '--state', 'open', '--evidence', 'output/report.md')

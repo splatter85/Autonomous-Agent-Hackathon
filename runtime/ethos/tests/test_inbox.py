@@ -33,6 +33,25 @@ class InboxTest(unittest.TestCase):
         os.utime(directory, (timestamp, timestamp))
         return directory
 
+    def test_watch_stops_cooperatively_and_clears_its_record(self):
+        import time
+        self.assertEqual(self.run_inbox('stop')['detail'], 'no watcher recorded')
+        watcher = subprocess.Popen([sys.executable, '-B', str(SCRIPT), '--root', str(self.root), 'watch'],
+                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        self.addCleanup(lambda: watcher.poll() is None and watcher.kill())
+        record = self.root / '.inbox-watch.json'
+        for _ in range(100):
+            if record.exists():
+                break
+            time.sleep(0.1)
+        self.assertEqual(json.loads(record.read_text())['pid'], watcher.pid)
+        self.assertEqual(self.run_inbox('status')['watcher']['pid'], watcher.pid)
+        self.assertTrue(self.run_inbox('stop')['stopped'])
+        self.assertEqual(watcher.wait(timeout=10), 0)
+        self.assertFalse(record.exists())
+        self.assertFalse((self.root / '.inbox-stop').exists())
+        self.assertIsNone(self.run_inbox('status')['watcher'])
+
     def test_desk_drops_preserve_bytes_and_get_stable_oldest_first_numbers(self):
         self.ticket('later.ready', 110)
         oldest = self.ticket('oldest.ready', 100)

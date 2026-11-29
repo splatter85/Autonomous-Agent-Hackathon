@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from contextlib import closing
 from pathlib import Path
+from unittest.mock import patch
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -47,6 +48,11 @@ class MonitorTest(unittest.TestCase):
         scratch = tempfile.TemporaryDirectory(dir=Path(os.environ['TMPDIR']).resolve())
         self.addCleanup(scratch.cleanup)
         self.root = Path(scratch.name)
+        owner_dir = tempfile.TemporaryDirectory(dir=Path(os.environ['TMPDIR']).resolve())
+        self.addCleanup(owner_dir.cleanup)
+        env = patch.dict(os.environ, {'ETHOS_OWNER_HOME': owner_dir.name})  # never the real owner folder
+        env.start()
+        self.addCleanup(env.stop)
         (self.root / 'role-bindings.json').write_text(json.dumps(
             {'schema': 'ethos.role-bindings.v1',
              'roles': {'worker': {'session_id': WORKER}, 'intake': {'session_id': INTAKE},
@@ -167,6 +173,26 @@ class MonitorTest(unittest.TestCase):
         self.assertEqual(record['action'], 'wait')
         self.assertEqual(gw.submits, [])
 
+    def test_owner_ledger_stop_blocks_admission_even_when_the_desk_is_hand_opened(self):
+        self.desk()
+        self.item()
+        case = self
+
+        class LedgerStopsDuringResume(FakeGateway):
+            async def rpc(self, method, **params):
+                if method == 'session.resume':
+                    case.ledger_stop = True  # owner STOP lands in the external ledger mid-observation
+                return await super().rpc(method, **params)
+
+        self.ledger_stop = False
+        real = monitor.owner_controls.ledger_stopped
+        with patch.object(monitor.owner_controls, 'ledger_stopped',
+                          side_effect=lambda root, ledger_dir=None: self.ledger_stop or real(root, ledger_dir)):
+            gw, record = self.once('intake', gw=LedgerStopsDuringResume())
+        self.assertEqual(record['action'], 'wait')
+        self.assertIn('admission boundary', record['reason'])
+        self.assertEqual(gw.submits, [])
+
     def test_missing_approval_snapshot_prevents_admission(self):
         self.desk()
         self.item()
@@ -256,9 +282,97 @@ class MonitorTest(unittest.TestCase):
             self.admission(f'adm-{number}', gw.submits[0][1]['input_id'], 'terminal', 'completed', number)
         gw, record = self.once('intake')
         self.assertEqual(record['action'], 'notify_exhausted')
-        self.assertEqual(gw.submits, [])
+        self.assertNotIn(INTAKE, {c[1]['session_id'] for c in gw.submits})  # no eleventh wake
         self.assertEqual(self.receipts()['intake:000001']['attempts'], 10)
-        self.assertFalse(self.receipts()['intake:000001'].get('notified', False))
+        notices = self.receipts()['intake:000001']['notified']
+        self.assertEqual(sorted(notices), ['continuity', 'director'])
+
+    # --- companion notice on exhaustion ----------------------------------------
+
+    DIRECTOR, CONTINUITY = 'local-' + 'c' * 64, 'local-' + 'd' * 64
+
+    def exhaust(self):
+        self.desk()
+        self.item()
+        for number in range(1, 11):
+            gw, _ = self.once('intake', gw=FakeGateway(admission_id=f'adm-{number}'))
+            self.admission(f'adm-{number}', gw.submits[0][1]['input_id'], 'terminal', 'completed', number)
+
+    def test_exhaustion_notifies_each_companion_exactly_once_across_restarts(self):
+        self.exhaust()
+        gw, record = self.once('intake', gw=FakeGateway(admission_id='note'))
+        self.assertEqual(record['action'], 'notify_exhausted')
+        self.assertEqual({c[1]['session_id'] for c in gw.submits}, {self.DIRECTOR, self.CONTINUITY})
+        self.assertEqual(len(gw.submits), 2)
+        for call in gw.submits:
+            self.assertIn('monitor.py --status', call[1]['text'])
+            self.assertNotIn('fixture', call[1]['text'])
+        notices = self.receipts()['intake:000001']['notified']
+        for target, session in (('director', self.DIRECTOR), ('continuity', self.CONTINUITY)):
+            call = next(c for c in gw.submits if c[1]['session_id'] == session)
+            self.assertEqual(notices[target]['input_id'], call[1]['input_id'])
+            self.assertEqual((notices[target]['state'], notices[target]['admission_id']), ('sent', 'note'))
+        gw2, again = self.once('intake')  # a fresh call re-reads state.json, as after a restart
+        self.assertEqual((again['action'], gw2.submits), ('wait', []))
+
+    def test_notice_submit_failure_records_unavailable_and_is_not_resent(self):
+        self.exhaust()
+
+        class Refuses(FakeGateway):
+            async def rpc(self, method, **params):
+                if method == 'prompt.submit':
+                    return None, {'code': 4009, 'message': 'busy'}
+                return await super().rpc(method, **params)
+
+        self.once('intake', gw=Refuses())
+        notices = self.receipts()['intake:000001']['notified']
+        self.assertEqual({n['state'] for n in notices.values()}, {'unavailable'})
+        self.assertIn('busy', notices['director']['reason'])
+        self.assertEqual(self.once('intake')[0].submits, [])
+
+    def test_unknown_notice_reconciles_from_the_request_id_without_resend(self):
+        self.exhaust()
+
+        class Lost(FakeGateway):
+            async def rpc(self, method, **params):
+                if method == 'prompt.submit':
+                    raise ConnectionError('reply lost')
+                return await super().rpc(method, **params)
+
+        self.once('intake', gw=Lost())
+        notices = self.receipts()['intake:000001']['notified']
+        self.assertEqual({n['state'] for n in notices.values()}, {'unknown'})
+        self.admission('note-1', notices['director']['input_id'], 'started', generation=1, session=self.DIRECTOR)
+        gw, _ = self.once('intake')
+        self.assertEqual(gw.submits, [])
+        notices = self.receipts()['intake:000001']['notified']
+        self.assertEqual((notices['director']['state'], notices['director']['admission_id']), ('started', 'note-1'))
+        self.assertEqual(notices['continuity']['state'], 'unknown')
+
+    def test_no_notice_under_owner_hold_then_sent_once_released(self):
+        self.exhaust()
+        self.desk(hold=True)
+        gw, _ = self.once('intake')
+        self.assertEqual(gw.submits, [])
+        self.assertNotIn('notified', self.receipts()['intake:000001'])
+        self.desk(run=False)
+        self.assertEqual(self.once('intake')[0].submits, [])
+        self.desk()
+        self.assertEqual(len(self.once('intake')[0].submits), 2)
+
+    def test_external_owner_ledger_stop_closes_controls_and_companion_notices(self):
+        import owner_controls
+        self.exhaust()
+        self.desk()  # the desk record alone says open
+        ledger_dir = owner_controls.default_ledger_dir(self.root)
+        ledger_dir.mkdir(parents=True)
+        (ledger_dir / 'controls.json').write_text(json.dumps({
+            'schema': owner_controls.SCHEMA, 'desk_root': owner_controls._norm(self.root), 'stopped': True,
+            'cursors': {}, 'applied': [], 'refused': [], 'nonces': {}}))
+        self.assertFalse(monitor.controls_open(self.root, self.root / '.monitor'))
+        gw, record = self.once('intake')
+        self.assertEqual(gw.submits, [])
+        self.assertIn('owner controls closed', record['reason'])
 
     def test_wrong_shape_of_existing_state_does_not_discard_receipts(self):
         self.desk()

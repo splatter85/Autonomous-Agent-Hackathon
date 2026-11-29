@@ -45,12 +45,40 @@ def prepare(root: Path, objective: str, mode: str) -> dict:
         return data
 
 
-def stop(root: Path, reason: str) -> dict:
+OWNER_CHANNELS = ('hermes-desktop:worker-chat', 'visualizer')
+
+
+def owner_channel(receipt) -> str:
+    """The owner routes are verified by owner_controls.py; this only checks the receipt it hands over."""
+    channel = receipt.get('channel') if isinstance(receipt, dict) else None
+    if channel not in OWNER_CHANNELS:
+        raise ValueError('an owner control receipt from a verified owner route is required')
+    return channel
+
+
+def stop(root: Path, reason: str, receipt: dict | None = None) -> dict:
     if not reason.strip():
         raise ValueError('a STOP reason is required')
+    run = {'enabled': False, 'owner_hold': True, 'set_by': 'local-operator', 'reason': reason}
+    if receipt is not None:
+        run.update(set_by=f'owner:{owner_channel(receipt)}', owner_input=receipt)
     with serialized(root, '.objectives-lock.sqlite'):
         data = load(root)
-        data['run'] = {'enabled': False, 'owner_hold': True, 'set_by': 'local-operator', 'reason': reason}
+        data['run'] = run
+        data['revision'] += 1
+        write_json(root / RECORD, data, replace=True)
+        return data
+
+
+def owner_release(root: Path, receipt: dict) -> dict:
+    """Release an owner hold from a verified owner input. Library only: no CLI path reaches this."""
+    channel = owner_channel(receipt)
+    with serialized(root, '.objectives-lock.sqlite'):
+        data = load(root)
+        if data['run'].get('owner_hold') is not True:
+            raise ValueError('no owner hold in force; nothing to release')
+        data['run'] = {'enabled': True, 'owner_hold': False, 'set_by': f'owner:{channel}',
+                       'reason': f'Owner start via {channel}', 'owner_input': receipt}
         data['revision'] += 1
         write_json(root / RECORD, data, replace=True)
         return data

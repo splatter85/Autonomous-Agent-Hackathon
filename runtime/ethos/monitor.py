@@ -30,6 +30,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from local_files import has_complete_order, is_redirected, local_directory, write_json  # noqa: E402
 from monitor_policy import Observation, choose  # noqa: E402
+import owner_controls  # noqa: E402
 
 HERMES = os.environ.get('HERMES_BIN', 'hermes')
 STATE_DIR = '.monitor'
@@ -38,6 +39,7 @@ WATCH_GUARD, SUPERVISOR_GUARD = 'watch.sqlite', 'supervisor.sqlite'
 SUPERVISOR_LOCK = 'supervisor.lock'  # pre-upgrade metadata; never use it to terminate a process
 SUPERVISOR, CHILD = 'supervisor.json', 'monitor.json'
 POLL_SECONDS, MAX_RESTARTS, BACKOFF_BASE = 45, 5, 10
+OWNER_POLL_SECONDS = 3
 WAKE_TEXTS = {
     'worker': ("Monitor wake: the run switch is on. Recheck the current objective, the owner's controls "
                "and pending inputs. If no task is active, check the oldest completed Work Intake order "
@@ -227,6 +229,99 @@ def reconcile_wakes(state, role, binding, db) -> bool:
             receipt.update(updated)
             changed = True
     return changed
+
+
+COMPANIONS = ('director', 'continuity')
+
+
+def notice_text(role, identity):
+    return (f'Monitor notice: wake limit reached for {role} ({identity}). The monitor will not wake it again '
+            'for this identity. Run monitor.py --status for the record. This notice carries no item content '
+            'and grants no authorization.')
+
+
+def reconcile_notices(state, root, home) -> bool:
+    """Settle companion notices from the original request id; never resubmit one."""
+    changed = False
+    for receipt in state['receipts'].values():
+        for target, entry in (receipt.get('notified') or {}).items():
+            if not isinstance(entry, dict) or entry.get('state') not in ('sending', 'sent', 'unknown'):
+                continue
+            binding = role_binding(root, target)
+            if not entry.get('input_id') or not binding or entry.get('session_id') != binding['session_id']:
+                continue
+            try:
+                rows = store_rows(role_db(root, target, home), 'select admission_id, status, outcome, generation '
+                                  'from session_admissions where target_session_id=? and request_id=?',
+                                  (binding['session_id'], entry['input_id']))
+            except RuntimeError:
+                continue
+            if len(rows) != 1:
+                if entry['state'] == 'sending':
+                    entry['state'], changed = 'unknown', True
+                continue
+            admission, status, outcome, generation = rows[0]
+            started = status in ('started', 'terminal') and type(generation) is int and generation > 0
+            new = ('started' if started else 'failed' if status == 'terminal' and outcome == 'rejected'
+                   else 'sent' if status in ('queued', 'started', 'terminal') else entry['state'])
+            if (new, admission) != (entry['state'], entry.get('admission_id')):
+                entry.update(state=new, admission_id=admission)
+                changed = True
+    return changed
+
+
+def controls_open(root: Path, directory: Path, ledger_dir: Path | None = None) -> bool:
+    """Closed if the desk record or the owner's external ledger says stopped; a desk hand-edit cannot open it."""
+    desk = read_json(root / 'current-objectives.json', {})
+    run = desk.get('run') if isinstance(desk, dict) else None
+    return (isinstance(run, dict) and run.get('enabled') is True and run.get('owner_hold') is False
+            and not (directory / STOP).exists() and not owner_controls.ledger_stopped(root, ledger_dir))
+
+
+async def notify_companions(root, role, identity, receipt, state, path, directory, gw, gateway_for) -> list:
+    """Send one fixed notice to each companion, recording each receipt before it can cross the gateway."""
+    if not controls_open(root, directory):
+        return []
+    notices = receipt['notified'] = {}
+    plan = []
+    for target in COMPANIONS:
+        binding = role_binding(root, target)
+        if not binding:
+            notices[target] = {'state': 'unavailable', 'reason': 'no enrolled role binding'}
+            continue
+        notices[target] = {'state': 'sending', 'input_id': str(uuid.uuid4()),
+                           'session_id': binding['session_id'], 'at': time.time()}
+        plan.append((target, binding))
+    write_json(path, state, replace=True)  # all notice receipts land before any request is sent
+    for target, binding in plan:
+        entry = notices[target]
+        try:
+            if not controls_open(root, directory) or role_binding(root, target) != binding:
+                entry.update(state='unavailable', reason='owner controls or target changed before send')
+            else:
+                profile = binding.get('profile')
+                tgt = gw
+                if profile != (role_binding(root, role) or {}).get('profile'):
+                    try:
+                        tgt = await gateway_for(profile) if gateway_for else None
+                    except Exception:
+                        tgt = None
+                if tgt is None:
+                    entry.update(state='unavailable', reason='no gateway for the companion profile')
+                else:
+                    result, error = await tgt.rpc('prompt.submit', session_id=binding['session_id'],
+                                                  text=notice_text(role, identity), input_id=entry['input_id'])
+                    aid = result.get('admission_id') if isinstance(result, dict) else None
+                    if isinstance(aid, str) and aid and error is None:
+                        entry.update(state='sent', admission_id=aid)
+                    elif isinstance(error, dict):
+                        entry.update(state='unavailable', reason=f"submit refused: {error.get('message', 'error')}")
+                    else:
+                        entry['state'] = 'unknown'  # no verified receipt: reconcile, never resend
+        except Exception:  # transport lost mid-send: the request may have crossed
+            entry['state'] = 'unknown'
+        write_json(path, state, replace=True)
+    return [dict(entry, target=target) for target, entry in notices.items()]
 
 
 def outstanding_wakes(state, role):
@@ -475,13 +570,15 @@ async def observe(root: Path, role: str, gw: Gateway, home: Path, state: dict) -
     )
 
 
-async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool) -> dict:
+async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool, gateway_for=None) -> dict:
     directory = root / STATE_DIR if dry_run else dir_state(root)
     path = directory / STATE
     state = read_wake_state(path)
     binding = role_binding(root, role)
-    if binding and reconcile_wakes(state, role, binding, role_db(root, role, home)) and not dry_run:
-        write_json(path, state, replace=True)
+    changed = bool(binding) and reconcile_wakes(state, role, binding, role_db(root, role, home))
+    if reconcile_notices(state, root, home) or changed:
+        if not dry_run:
+            write_json(path, state, replace=True)
     observation = await observe(root, role, gw, home, state)
     if observation.quiet_recovery_origin and not dry_run:
         origin = state['receipts'][observation.quiet_recovery_origin]
@@ -497,8 +594,12 @@ async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool
         # This gateway drains its FIFO itself; its submit RPC cannot schedule an existing head.
         return dict(record, action='wait', reason='native input is already queued; no separate head scheduler')
     if decision.action == 'notify_exhausted':
-        # Do not claim delivery, or send over the watched role's operator connection, as a peer.
-        return dict(record, reason='wake limit reached; verified companion notice transport is not configured')
+        if dry_run or not identity or identity not in state['receipts']:
+            return dict(record, reason='wake limit reached; companion notice not sent')
+        notices = await notify_companions(root, role, identity, state['receipts'][identity], state, path,
+                                          directory, gw, gateway_for)
+        return dict(record, reason='wake limit reached; companion notices recorded' if notices
+                    else 'wake limit reached; owner controls closed, no notice sent', notices=notices)
     if dry_run or decision.action != 'propose_wake' or not (binding and identity):
         return record
 
@@ -519,7 +620,8 @@ async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool
     state['receipts'][identity] = receipt
     write_json(path, state, replace=True)  # must land before any request can cross the gateway
     owner = read_json(root / 'current-objectives.json', {})
-    if ((directory / STOP).exists() or not isinstance(owner, dict) or type(latest.desk_revision) is not int
+    if ((directory / STOP).exists() or owner_controls.ledger_stopped(root)
+            or not isinstance(owner, dict) or type(latest.desk_revision) is not int
             or owner.get('revision') != latest.desk_revision or role_binding(root, role) != binding
             or not isinstance(owner.get('run'), dict) or owner['run'].get('enabled') is not True
             or owner['run'].get('owner_hold') is not False):
@@ -564,9 +666,15 @@ async def watch_locked(root: Path, directory: Path, role: str, home: Path) -> in
     try:
         while not stop_flag.exists():
             records = {}
+            # Owner STOP/start (Worker chat, signed visualizer control) lands before any role is observed.
+            owner = owner_controls.apply_safely(root, home)
             for watched in WATCHED:
                 if stop_flag.exists():
                     break
+                if not owner['ok']:  # unreadable owner controls fail closed for this cycle
+                    records[watched] = {'role': watched, 'action': 'wait', 'execution': 'unknown',
+                                        'submitted': False, 'reason': owner['reason']}
+                    continue
                 binding = role_binding(root, watched)
                 if binding is None:
                     records[watched] = {'role': watched, 'action': 'wait', 'execution': 'unknown',
@@ -577,7 +685,12 @@ async def watch_locked(root: Path, directory: Path, role: str, home: Path) -> in
                     if profile not in gateways:
                         gateways[profile] = await Gateway.open(profile)
                     gw = gateways[profile]
-                    records[watched] = await run_once(root, watched, gw, home, dry_run=False)
+                    async def gateway_for(other):
+                        if other not in gateways:
+                            gateways[other] = await Gateway.open(other)
+                        return gateways[other]
+                    records[watched] = await run_once(root, watched, gw, home, dry_run=False,
+                                                      gateway_for=gateway_for)
                     if gw.transport_failed:
                         records[watched]['route_health'] = 'transport degraded; will reconnect'
                         await gateways.pop(profile).close()
@@ -590,11 +703,16 @@ async def watch_locked(root: Path, directory: Path, role: str, home: Path) -> in
                         with suppress(Exception):
                             await dead.close()
             write_json(directory / CHILD, {'state': 'running', 'guarded': True, 'pid': os.getpid(),
-                                           'watched': list(WATCHED), 'at': time.time(), 'records': records},
-                       replace=True)
+                                           'watched': list(WATCHED), 'at': time.time(), 'records': records,
+                                           'owner_controls': owner}, replace=True)
             deadline = time.monotonic() + POLL_SECONDS
+            next_owner_check = time.monotonic() + OWNER_POLL_SECONDS
             while not stop_flag.exists() and time.monotonic() < deadline:
                 await asyncio.sleep(min(0.5, max(0, deadline - time.monotonic())))
+                if time.monotonic() >= next_owner_check:
+                    next_owner_check = time.monotonic() + OWNER_POLL_SECONDS
+                    if owner_controls.apply_safely(root, home).get('applied'):
+                        break  # an owner STOP or start landed: run the next cycle now
         write_json(directory / CHILD, {'state': 'stopped', 'guarded': True, 'pid': os.getpid(), 'role': role,
                                        'reason': 'stop-requested', 'at': time.time()}, replace=True)
         return 0

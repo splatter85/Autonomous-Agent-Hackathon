@@ -3,6 +3,7 @@ import argparse
 import http.client
 import ipaddress
 import json
+import os
 import re
 import shutil
 import sys
@@ -191,17 +192,56 @@ def scan(root: Path, mail: Mailpit | None) -> dict:
                 'waiting': [p.name for p in numbered_items(inbox)]}
 
 
+STOP_MARKER = '.inbox-stop'
+WATCH_RECORD = '.inbox-watch.json'
+
+
+def request_stop(root: Path, timeout: float = 15.0) -> int:
+    """Cooperative stop for a running watcher: leave a marker, wait for the watcher to clear it."""
+    record = root / WATCH_RECORD
+    if not regular_file(record):
+        print(json.dumps({'stopped': True, 'detail': 'no watcher recorded'}))
+        return 0
+    (root / STOP_MARKER).write_text('stop requested\n', encoding='utf-8')
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if not record.exists():
+            print(json.dumps({'stopped': True}))
+            return 0
+        time.sleep(0.5)
+    print(json.dumps({'stopped': False, 'detail': 'watcher still recorded; recheck status',
+                      'watcher': json.loads(record.read_bytes())}))
+    return 5
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, required=True)
     parser.add_argument('--mailpit')
     parser.add_argument('--mailbox', default='receiving@ourshop.test.invalid')
-    parser.add_argument('action', choices=('scan', 'watch'))
+    parser.add_argument('action', choices=('scan', 'watch', 'stop', 'status'))
     args = parser.parse_args()
     try:
         mail = Mailpit(args.mailpit, args.mailbox) if args.mailpit else None
         root = local_directory(args.root.absolute())
+        if args.action == 'stop':
+            sys.exit(request_stop(root))
+        if args.action == 'status':
+            record = root / WATCH_RECORD
+            print(json.dumps({'watcher': json.loads(record.read_bytes()) if regular_file(record) else None,
+                              'stop_requested': (root / STOP_MARKER).exists()}))
+            return
+        if args.action == 'watch':
+            (root / STOP_MARKER).unlink(missing_ok=True)
+            write_json(root / WATCH_RECORD, {'pid': os.getpid(), 'mailpit': args.mailpit,
+                                             'mailbox': args.mailbox if args.mailpit else None,
+                                             'started_utc': datetime.now(timezone.utc).isoformat()})
         while True:
+            if args.action == 'watch' and (root / STOP_MARKER).exists():
+                (root / STOP_MARKER).unlink(missing_ok=True)
+                (root / WATCH_RECORD).unlink(missing_ok=True)
+                print(json.dumps({'stopped': True}), flush=True)
+                return
             try:
                 result = scan(root, mail)
                 if args.action == 'scan' or result['saved'] or result['archived'] or result['failed']:
