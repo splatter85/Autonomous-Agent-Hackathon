@@ -23,6 +23,7 @@ STOP and start are not available from the page. They are signed owner commands
 from __future__ import annotations
 
 import argparse
+import hashlib
 import http.server
 import ipaddress
 import json
@@ -301,6 +302,19 @@ def _reviews(desk, facts, counts, state):
     counts['reviews'] = len(reviews)
 
 
+def _unique_proof(desk, number, destination) -> bool:
+    """As run_report: a reply counts as sent only with a current unique destination record whose raw
+    destination copy (saved by reply.py check) is still the file it recorded."""
+    destination = _dict(destination)
+    path = f'output/replies/{number}-destination.eml'
+    if destination.get('unique') is not True or destination.get('copy') != path:
+        return False
+    try:
+        return hashlib.sha256((desk / path).read_bytes()).hexdigest() == destination.get('sha256')
+    except OSError:
+        return False
+
+
 def _ledger(desk, facts, counts, state):
     ledger = _json(desk, 'output/receiving-ledger.json')
     if not isinstance(ledger, dict):
@@ -318,10 +332,10 @@ def _ledger(desk, facts, counts, state):
         reply = _dict(entry.get('reply'))
         receipt = reply.get('reply_message_id')
         receipt = receipt.strip().strip('<>').strip() if isinstance(receipt, str) else ''
-        if reply.get('state') == 'sent' and receipt:
+        if reply.get('state') == 'sent' and receipt and _unique_proof(desk, number, reply.get('destination')):
             replies[number] = receipt
             states['sent'] += 1
-        elif reply.get('state') in ('sent', 'accepted', 'duplicate'):   # SMTP-accepted or duplicated: not proven
+        elif reply.get('state') in ('sent', 'accepted', 'duplicate'):   # not proven unique at the destination now
             states['uncertain'] += 1
         elif reply.get('state') in ('pending', 'not-sent'):
             states[reply['state']] += 1
