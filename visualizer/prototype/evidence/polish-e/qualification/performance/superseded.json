@@ -1,0 +1,84 @@
+{
+  "candidate": "515c11bee03316e70a1b672f1e9bc67442d552c7",
+  "baseline": "209e63fbbed8e6f86a84b002697a8c5020e38887",
+  "status": "interrupted at coordinator request after route-specific vent defect found",
+  "runnerProcess": 40832,
+  "nodeChild": 81300,
+  "elapsedSeconds": 95.82,
+  "lastExitCode": 1,
+  "windowsPrinted": [
+    {
+      "scenario": "idle",
+      "version": "base",
+      "ordinal": 1,
+      "frames": 397
+    },
+    {
+      "scenario": "idle",
+      "version": "current",
+      "ordinal": 2,
+      "frames": 397
+    },
+    {
+      "scenario": "idle",
+      "version": "current",
+      "ordinal": 3,
+      "frames": 397
+    },
+    {
+      "scenario": "idle",
+      "version": "base",
+      "ordinal": 4,
+      "frames": 397
+    },
+    {
+      "scenario": "settled-import",
+      "version": "base",
+      "ordinal": 1,
+      "frames": 397
+    },
+    {
+      "scenario": "settled-import",
+      "version": "current",
+      "ordinal": 2,
+      "frames": 397
+    },
+    {
+      "scenario": "settled-import",
+      "version": "current",
+      "ordinal": 3,
+      "frames": 397
+    },
+    {
+      "scenario": "settled-import",
+      "version": "base",
+      "ordinal": 4,
+      "frames": 397
+    },
+    {
+      "scenario": "duck",
+      "version": "base",
+      "ordinal": 1,
+      "frames": 397
+    },
+    {
+      "scenario": "duck",
+      "version": "current",
+      "ordinal": 2,
+      "frames": 397
+    },
+    {
+      "scenario": "duck",
+      "version": "current",
+      "ordinal": 3,
+      "frames": 397
+    },
+    {
+      "scenario": "duck",
+      "version": "base",
+      "ordinal": 4,
+      "frames": 397
+    }
+  ],
+  "committedToFinalComparison": false
+}

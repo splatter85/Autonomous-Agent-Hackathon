@@ -1,0 +1,1332 @@
+{
+  "sources": {
+    "visualizer/prototype/index.html": "fcc28736aa8c4be8504b56f019965f4fbc90ff3335d6137cb0c100a373cb821a",
+    "visualizer/prototype/styles.css": "121bd00603557d1479dc177e7c271614fafdc91fddfaedb47859c5cc0139a9d2",
+    "visualizer/prototype/c18-ledger.css": "e6369775253251d2bf03e6f14bec2e7d592261defd2248cd9ffe270b40219d97",
+    "visualizer/prototype/polish.css": "b87302f28e691e579e809a4574c0274247dff0c8d3920462505d5cd526cc1e1d",
+    "visualizer/prototype/c18-controls.css": "b985f6cbb88d378f1806a68ae670cc022a1adbb4596f93c50a498e1c8b298eb0",
+    "visualizer/prototype/app.js": "6ab707dbb637704a56bef8ba9b0520cfe8e41fa4b07811de02f62c69b50757f4",
+    "visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg": "37007858b0f0e36d354ac445a2b4fc9e5947586a6bab405c5f12906eb2bdb260",
+    "visualizer/assets/continuation-20261127/cast-and-room/nexus-portrait.png": "af2d55e7e593f955115bc4948e2ea132df88b6284a0e93d926bc3c19f509a85c",
+    "visualizer/assets/continuation-20261127/cast-and-room/atlas-portrait.png": "dee9899ddaff9d29508afbff26ab0188030f75279517062899a769e845ccccf8",
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-portrait.png": "667e356ae5de76f8930555f7642e8fb45392ee745389c59b691718368d610602",
+    "visualizer/assets/recovered-20261127/bright-room-intake-role-panels.jpeg": "b907612aa28c3250a91790ffc324681e897fb3bce7ea6a79fe16d2dd60af7495",
+    "visualizer/assets/continuation-20261127/cast-and-room/study-registered.png": "d96df1b2865fddd1baae6c87cdcfc156165e4a883a3a069ee7e8344a3534e775",
+    "visualizer/prototype/receiving-equipment.mjs": "ef204cd773910675f543e16c93074ab86bd0da467b9a8877e63ead90f893774d",
+    "visualizer/prototype/receiving-arrivals.mjs": "65362e340e307105e6a17a804094f40d36abd612076e84b512af748375d512d1",
+    "visualizer/prototype/receiving-delivery.mjs": "9375911226ddac0f886d588bc11765ce0d8d50b8ad6b06f491946f87d73e3415",
+    "visualizer/prototype/receiving-couriers.mjs": "33daa318efcccee27bee1d910f17dde79d0d0d812ae3b07ef896244b6a86f2ef",
+    "visualizer/prototype/entertainment-director.mjs": "18c4be5a8ff7dcfd6d7d389dbeae61233674dc2037c7f569ebdea015e97e02a2",
+    "visualizer/prototype/desk-props.mjs": "59db17ab824ed8e778b5238761dedfa2b3134e826db3eff734c2511472182a74",
+    "visualizer/prototype/presentation-camera.mjs": "fdad4ed7e36b722dd6b3734ccd994bbb154c64a8a549f7d1e8b760b8cfc099f3",
+    "visualizer/prototype/physical-status.mjs": "d24f0d33db336cf2e808b5e72f92e7bc7b27bb08f98bc919985b1ef61c5ea412",
+    "visualizer/prototype/presentation-shots.mjs": "818b669d1cdcad361610b8c7bd4d8f2566fac661ea86a602882c14effdbb1b14",
+    "visualizer/prototype/desk-gestures.mjs": "4f2f94e17526b2bdd62a9756bdedf79945e88e1ae9d8014a9f6713959e784e9d",
+    "visualizer/prototype/character-audio-polish.mjs": "db6a7e2a55889fcfe384d9905c1ef7e1e22cf41d06ca6e765ebb86d57a6ebcfc",
+    "visualizer/prototype/desk-policy.mjs": "25eeedb5ee3a2055d2998aff71fe1adfbf953fbb493458d9dd9dd35264aaa260",
+    "visualizer/prototype/mechanical-polish.mjs": "5e40f9ce3e13ad2aeb329ccbd787b596c1144530ecacafc8c40975ec5a6221eb",
+    "visualizer/prototype/polish.mjs": "4b1250eaf92c8cd4310bcb95f4af86eadce774e218f3406b158de11c4a8948f4",
+    "visualizer/prototype/atmosphere.mjs": "4afa4678227fee4025aec00af0c84df3085cda674f241f84b5108b24a59b0d1c",
+    "visualizer/prototype/sandbox-control.mjs": "ac29502f5a003a8d69041bc001c7c03edb59875c6106ea9c99552c44f540e416",
+    "visualizer/prototype/scene.js": "622edc6ff767573e8752720ea5de5178b3bfb3ec702e87703024ab777d631c37",
+    "visualizer/prototype/pixel-rig.js": "016e56647a1dc9f93b327c5368d2119051d9511e795546268e5a5ee81aeaa19f",
+    "visualizer/prototype/pixel-head.js": "5fc75c454c3f5f588bf1ecdcc9d211216ec62deda99255a5ccda253d50655f10",
+    "visualizer/prototype/preview-state.js": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+    "visualizer/prototype/motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+    "visualizer/prototype/observations.js": "12359961cd6e3a15856dcc6bb28bc70b1e6e7304a169123a122a3024cc7832e0",
+    "visualizer/prototype/c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+    "visualizer/prototype/sound.js": "1d1ef20118da0fa960dfb85badfce76ca64d6fb2a2eaebaa92f99b6117186ba9",
+    "visualizer/prototype/work-list.js": "4d5a463aaaec82de5c545cc5629232ebcd460eda492b0efe4fd07307c88f9867",
+    "visualizer/prototype/awareness.js": "5ba2fde585a049042530a2526a55d46f1ba46325906350eb70731f59790ad2f6",
+    "visualizer/prototype/appearance.js": "a1d63b7119f29aa0fffda2edc46ce518629a2c22b29edcb0f0162bead9594782",
+    "visualizer/prototype/environment.js": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+    "visualizer/prototype/living-workshop.mjs": "2f025cdc9acd1f81b1abecd5723d7859b9c95fab4aa16084e954c8a9285df479",
+    "visualizer/prototype/observation-feed.mjs": "6da8772c84637e7874b97c2ccccea7deb67aec53ead41aacf54518b6dbc0a351",
+    "visualizer/prototype/automatic-dj.mjs": "27506f978d80404b27af6620e00913b4ccc13b1da43a89a5a1f0780396d786a4",
+    "visualizer/prototype/office-comedy.mjs": "235aa21d90e2e9dba623b289cf00a455247bb7004c8e146372c31df55c761ec4",
+    "visualizer/prototype/grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+    "visualizer/prototype/scene-finishing.js": "d8f306b10af3f3e4d8e4b9c595a387db855d9e35e046b0f3c4c33e5412204ce5",
+    "visualizer/prototype/personality.js": "f720e6b83cac30c24237280c8ca4164566eea296ff503652e5f48b1709ef8e68",
+    "visualizer/prototype/colleague-exchange.mjs": "18c69722d546e14481a2345825dd4c9bbcd4301449cba84903f4b66fd07f9697",
+    "visualizer/prototype/office-vehicles.mjs": "734349a2e6ef132eed973135299e311779f111c86e8dd98c2ba05bac1eee6d31",
+    "visualizer/prototype/ceiling-impact.mjs": "aa869271b3c5657459c8aee886d3930c13065adead02476f5a47bb7200a7a3c2",
+    "visualizer/prototype/automatic-dj-core.mjs": "5f07c933453217238c3184c759c7094c98e8df7a1c994173dee5a4815ffe06d0",
+    "visualizer/prototype/c18-dj-library.mjs": "4af1a0e2daf7d8d9c5a30efcfab05f3444d0215bdef05448436fbd136ecf13d9",
+    "visualizer/prototype/observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+    "visualizer/assets/recovered-20261127/pixel-armless-body-with-head.jpeg": "3604581b82be629799e0c212685472a920ffa1a3b24e224378cca194d649e9df",
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-right.png": "ca3bcd08ff47c57b3fb74ac4013757015d201f7ae9b37cb54dd2289236261793",
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-left.png": "3d4e5c65d9d708cd02d3375abcb791d6091858de30369924947010a850e242ad",
+    "visualizer/assets/recovered-20261127/shared-chair-brown-brass.png": "4de5eed93e13c081d090036dc3629d4e2ae0e2a61b3a5bdc528162d758eacd31",
+    "visualizer/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png": "602f74cbaa99d31900fde944689c68670679f3929cf732fabec39d3576cb77c8",
+    "visualizer/assets/generated-20261127/pixel-front-expression-study-v1.png": "7c909f869336b3947e0ee03195f4c9ca2d1489e65a0bebbe76413025c4c5c991",
+    "visualizer/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png": "c949e0868ca369909d9d06911ce68cee62169ad057f657013c9a1514a98e9ef6",
+    "visualizer/assets/generated-20261127/pixel-head-down-working-v1.png": "cfbdaf40fd1a31207af854e5565d2ddecab4f325a3c63c81c4d8f740eac210ef",
+    "visualizer/assets/generated-20261127/pixel-head-down-thinking-hard-v1.png": "e41b7e989dd7b411fb2d3fa14d988d5c2a86382b77faeca9f0102b344ebe7db6",
+    "visualizer/assets/c18-environments/observatory.webp": "44b64d0e09eac0a5bda3d28358e710aa9a2ab380125555cab0cc7db6c6d0ce95",
+    "visualizer/assets/c18-environments/conservatory.webp": "8eda962797984c8649e928561df8705a82fb9afdc586a7580b2b13fc73a8a40d",
+    "visualizer/prototype/automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f"
+  },
+  "rows": [
+    {
+      "mode": "full",
+      "t": 0.15,
+      "progress": 0.15,
+      "phase": "tube",
+      "owner": "hatch",
+      "grip": {
+        "x": 188,
+        "y": 468
+      },
+      "paper": {
+        "tip": {
+          "x": 249,
+          "y": 445
+        },
+        "angle": -17,
+        "visible": false,
+        "length": 0,
+        "feed": 0,
+        "owner": "hatch"
+      },
+      "paint": "none",
+      "jaw": "none",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "full",
+      "t": 0.34,
+      "progress": 0.34,
+      "phase": "hatch",
+      "owner": "hatch",
+      "grip": {
+        "x": 188,
+        "y": 468
+      },
+      "paper": {
+        "tip": {
+          "x": 249,
+          "y": 445
+        },
+        "angle": -17,
+        "visible": true,
+        "length": 0,
+        "feed": 0,
+        "owner": "hatch"
+      },
+      "paint": "inline",
+      "jaw": "inline",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "full",
+      "t": 0.385,
+      "progress": 0.385,
+      "phase": "hatch",
+      "owner": "hatch",
+      "grip": {
+        "x": 193.54443301014155,
+        "y": 467.1088057937487
+      },
+      "paper": {
+        "tip": {
+          "x": 249,
+          "y": 445
+        },
+        "angle": -17,
+        "visible": true,
+        "length": 17.08593749999999,
+        "feed": 0,
+        "owner": "hatch"
+      },
+      "paint": "inline",
+      "jaw": "inline",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "full",
+      "t": 0.44,
+      "progress": 0.44,
+      "phase": "hatch",
+      "owner": "hatch",
+      "grip": {
+        "x": 211.90526064162077,
+        "y": 464.1575458223101
+      },
+      "paper": {
+        "tip": {
+          "x": 249,
+          "y": 445
+        },
+        "angle": -17,
+        "visible": true,
+        "length": 49.999999999999986,
+        "feed": 0,
+        "owner": "hatch"
+      },
+      "paint": "inline",
+      "jaw": "inline",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "full",
+      "t": 0.47,
+      "progress": 0.47,
+      "phase": "transfer",
+      "owner": "gripper",
+      "grip": {
+        "x": 209.85512092749184,
+        "y": 464.4393285193401
+      },
+      "paper": {
+        "tip": {
+          "x": 246.99533459688004,
+          "y": 445.37009207442213
+        },
+        "angle": -16.86368275258784,
+        "visible": true,
+        "length": 54,
+        "feed": 0,
+        "owner": "gripper"
+      },
+      "paint": "inline",
+      "jaw": "inline",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "full",
+      "t": 0.505,
+      "progress": 0.505,
+      "phase": "transfer",
+      "owner": "gripper",
+      "grip": {
+        "x": 175.7048672523968,
+        "y": 469.12189882530924
+      },
+      "paper": {
+        "tip": {
+          "x": 213.5720950575886,
+          "y": 451.54053629706056
+        },
+        "angle": -14.590902463916024,
+        "visible": true,
+        "length": 54,
+        "feed": 0,
+        "owner": "gripper"
+      },
+      "paint": "inline",
+      "jaw": "inline",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "full",
+      "t": 0.558,
+      "progress": 0.5583333333333333,
+      "phase": "transfer",
+      "owner": "gripper",
+      "grip": {
+        "x": 80.00766671820264,
+        "y": 482.49683908017397
+      },
+      "paper": {
+        "tip": {
+          "x": 119.63049899294249,
+          "y": 469.3415202878438
+        },
+        "angle": -8.052815171199777,
+        "visible": true,
+        "length": 54,
+        "feed": 0,
+        "owner": "gripper"
+      },
+      "paint": "inline",
+      "jaw": "inline",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "full",
+      "t": 0.6,
+      "progress": 0.6,
+      "phase": "transfer",
+      "owner": "gripper",
+      "grip": {
+        "x": 109.22704592908303,
+        "y": 495.27303822534725
+      },
+      "paper": {
+        "tip": {
+          "x": 149.8692229187928,
+          "y": 485.72082908101277
+        },
+        "angle": -2.9122321038052252,
+        "visible": true,
+        "length": 54,
+        "feed": 0,
+        "owner": "gripper"
+      },
+      "paint": "inline",
+      "jaw": "inline",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "full",
+      "t": 0.655,
+      "progress": 0.655,
+      "phase": "contact",
+      "owner": "gripper",
+      "grip": {
+        "x": 125.925,
+        "y": 502.475
+      },
+      "paper": {
+        "tip": {
+          "x": 167,
+          "y": 495
+        },
+        "angle": 0,
+        "visible": true,
+        "length": 54,
+        "feed": 0,
+        "owner": "gripper"
+      },
+      "paint": "inline",
+      "jaw": "inline",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "full",
+      "t": 0.695,
+      "progress": 0.695,
+      "phase": "release",
+      "owner": "rollers",
+      "grip": {
+        "x": 129.07305597295263,
+        "y": 500.726643501127
+      },
+      "paper": {
+        "tip": {
+          "x": 168.40687970690004,
+          "y": 495
+        },
+        "angle": 0,
+        "visible": true,
+        "length": 54,
+        "feed": 0.021982495420313195,
+        "owner": "rollers"
+      },
+      "paint": "inline",
+      "jaw": "inline",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "full",
+      "t": 0.75,
+      "progress": 0.75,
+      "phase": "release",
+      "owner": "rollers",
+      "grip": {
+        "x": 169.34485349361378,
+        "y": 478.3606311044328
+      },
+      "paper": {
+        "tip": {
+          "x": 190.61734174638713,
+          "y": 495
+        },
+        "angle": 0,
+        "visible": true,
+        "length": 54,
+        "feed": 0.36902096478729884,
+        "owner": "rollers"
+      },
+      "paint": "inline",
+      "jaw": "inline",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "full",
+      "t": 0.815,
+      "progress": 0.815,
+      "phase": "release",
+      "owner": "rollers",
+      "grip": {
+        "x": 188,
+        "y": 468
+      },
+      "paper": {
+        "tip": {
+          "x": 223.97862812945246,
+          "y": 495
+        },
+        "angle": 0,
+        "visible": true,
+        "length": 54,
+        "feed": 0.8902910645226947,
+        "owner": "rollers"
+      },
+      "paint": "inline",
+      "jaw": "inline",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "full",
+      "t": 0.88,
+      "progress": 0.88,
+      "phase": "scan",
+      "owner": "intake",
+      "grip": {
+        "x": 188,
+        "y": 468
+      },
+      "paper": {
+        "tip": {
+          "x": 231,
+          "y": 495
+        },
+        "angle": 0,
+        "visible": false,
+        "length": 54,
+        "feed": 1,
+        "owner": "intake"
+      },
+      "paint": "none",
+      "jaw": "inline",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "full",
+      "t": 0.95,
+      "progress": 0.95,
+      "phase": "scan",
+      "owner": "intake",
+      "grip": {
+        "x": 188,
+        "y": 468
+      },
+      "paper": {
+        "tip": {
+          "x": 231,
+          "y": 495
+        },
+        "angle": 0,
+        "visible": false,
+        "length": 54,
+        "feed": 1,
+        "owner": "intake"
+      },
+      "paint": "none",
+      "jaw": "none",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "full-industrial",
+      "t": 0.15,
+      "progress": 0.15,
+      "phase": "tube",
+      "owner": "hatch",
+      "grip": {
+        "x": 188,
+        "y": 468
+      },
+      "paper": {
+        "tip": {
+          "x": 249,
+          "y": 445
+        },
+        "angle": -17,
+        "visible": false,
+        "length": 0,
+        "feed": 0,
+        "owner": "hatch"
+      },
+      "paint": "none",
+      "jaw": "none",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "full-industrial",
+      "t": 0.34,
+      "progress": 0.34,
+      "phase": "hatch",
+      "owner": "hatch",
+      "grip": {
+        "x": 188,
+        "y": 468
+      },
+      "paper": {
+        "tip": {
+          "x": 249,
+          "y": 445
+        },
+        "angle": -17,
+        "visible": true,
+        "length": 0,
+        "feed": 0,
+        "owner": "hatch"
+      },
+      "paint": "inline",
+      "jaw": "inline",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "full-industrial",
+      "t": 0.385,
+      "progress": 0.385,
+      "phase": "hatch",
+      "owner": "hatch",
+      "grip": {
+        "x": 193.54443301014155,
+        "y": 467.1088057937487
+      },
+      "paper": {
+        "tip": {
+          "x": 249,
+          "y": 445
+        },
+        "angle": -17,
+        "visible": true,
+        "length": 17.08593749999999,
+        "feed": 0,
+        "owner": "hatch"
+      },
+      "paint": "inline",
+      "jaw": "inline",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "full-industrial",
+      "t": 0.44,
+      "progress": 0.44,
+      "phase": "hatch",
+      "owner": "hatch",
+      "grip": {
+        "x": 211.90526064162077,
+        "y": 464.1575458223101
+      },
+      "paper": {
+        "tip": {
+          "x": 249,
+          "y": 445
+        },
+        "angle": -17,
+        "visible": true,
+        "length": 49.999999999999986,
+        "feed": 0,
+        "owner": "hatch"
+      },
+      "paint": "inline",
+      "jaw": "inline",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "full-industrial",
+      "t": 0.47,
+      "progress": 0.47,
+      "phase": "transfer",
+      "owner": "gripper",
+      "grip": {
+        "x": 209.85512092749184,
+        "y": 464.4393285193401
+      },
+      "paper": {
+        "tip": {
+          "x": 246.99533459688004,
+          "y": 445.37009207442213
+        },
+        "angle": -16.86368275258784,
+        "visible": true,
+        "length": 54,
+        "feed": 0,
+        "owner": "gripper"
+      },
+      "paint": "inline",
+      "jaw": "inline",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "full-industrial",
+      "t": 0.505,
+      "progress": 0.505,
+      "phase": "transfer",
+      "owner": "gripper",
+      "grip": {
+        "x": 175.7048672523968,
+        "y": 469.12189882530924
+      },
+      "paper": {
+        "tip": {
+          "x": 213.5720950575886,
+          "y": 451.54053629706056
+        },
+        "angle": -14.590902463916024,
+        "visible": true,
+        "length": 54,
+        "feed": 0,
+        "owner": "gripper"
+      },
+      "paint": "inline",
+      "jaw": "inline",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "full-industrial",
+      "t": 0.558,
+      "progress": 0.5583333333333333,
+      "phase": "transfer",
+      "owner": "gripper",
+      "grip": {
+        "x": 80.00766671820264,
+        "y": 482.49683908017397
+      },
+      "paper": {
+        "tip": {
+          "x": 119.63049899294249,
+          "y": 469.3415202878438
+        },
+        "angle": -8.052815171199777,
+        "visible": true,
+        "length": 54,
+        "feed": 0,
+        "owner": "gripper"
+      },
+      "paint": "inline",
+      "jaw": "inline",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "full-industrial",
+      "t": 0.6,
+      "progress": 0.6,
+      "phase": "transfer",
+      "owner": "gripper",
+      "grip": {
+        "x": 109.22704592908303,
+        "y": 495.27303822534725
+      },
+      "paper": {
+        "tip": {
+          "x": 149.8692229187928,
+          "y": 485.72082908101277
+        },
+        "angle": -2.9122321038052252,
+        "visible": true,
+        "length": 54,
+        "feed": 0,
+        "owner": "gripper"
+      },
+      "paint": "inline",
+      "jaw": "inline",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "full-industrial",
+      "t": 0.655,
+      "progress": 0.655,
+      "phase": "contact",
+      "owner": "gripper",
+      "grip": {
+        "x": 125.925,
+        "y": 502.475
+      },
+      "paper": {
+        "tip": {
+          "x": 167,
+          "y": 495
+        },
+        "angle": 0,
+        "visible": true,
+        "length": 54,
+        "feed": 0,
+        "owner": "gripper"
+      },
+      "paint": "inline",
+      "jaw": "inline",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "full-industrial",
+      "t": 0.695,
+      "progress": 0.695,
+      "phase": "release",
+      "owner": "rollers",
+      "grip": {
+        "x": 129.07305597295263,
+        "y": 500.726643501127
+      },
+      "paper": {
+        "tip": {
+          "x": 168.40687970690004,
+          "y": 495
+        },
+        "angle": 0,
+        "visible": true,
+        "length": 54,
+        "feed": 0.021982495420313195,
+        "owner": "rollers"
+      },
+      "paint": "inline",
+      "jaw": "inline",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "full-industrial",
+      "t": 0.75,
+      "progress": 0.75,
+      "phase": "release",
+      "owner": "rollers",
+      "grip": {
+        "x": 169.34485349361378,
+        "y": 478.3606311044328
+      },
+      "paper": {
+        "tip": {
+          "x": 190.61734174638713,
+          "y": 495
+        },
+        "angle": 0,
+        "visible": true,
+        "length": 54,
+        "feed": 0.36902096478729884,
+        "owner": "rollers"
+      },
+      "paint": "inline",
+      "jaw": "inline",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "full-industrial",
+      "t": 0.815,
+      "progress": 0.815,
+      "phase": "release",
+      "owner": "rollers",
+      "grip": {
+        "x": 188,
+        "y": 468
+      },
+      "paper": {
+        "tip": {
+          "x": 223.97862812945246,
+          "y": 495
+        },
+        "angle": 0,
+        "visible": true,
+        "length": 54,
+        "feed": 0.8902910645226947,
+        "owner": "rollers"
+      },
+      "paint": "inline",
+      "jaw": "inline",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "full-industrial",
+      "t": 0.88,
+      "progress": 0.88,
+      "phase": "scan",
+      "owner": "intake",
+      "grip": {
+        "x": 188,
+        "y": 468
+      },
+      "paper": {
+        "tip": {
+          "x": 231,
+          "y": 495
+        },
+        "angle": 0,
+        "visible": false,
+        "length": 54,
+        "feed": 1,
+        "owner": "intake"
+      },
+      "paint": "none",
+      "jaw": "inline",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "full-industrial",
+      "t": 0.95,
+      "progress": 0.95,
+      "phase": "scan",
+      "owner": "intake",
+      "grip": {
+        "x": 188,
+        "y": 468
+      },
+      "paper": {
+        "tip": {
+          "x": 231,
+          "y": 495
+        },
+        "angle": 0,
+        "visible": false,
+        "length": 54,
+        "feed": 1,
+        "owner": "intake"
+      },
+      "paint": "none",
+      "jaw": "none",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "reduced",
+      "t": 0.15,
+      "progress": 0.15,
+      "phase": "contact",
+      "owner": "feeder",
+      "grip": {
+        "x": 188,
+        "y": 468
+      },
+      "paper": {
+        "tip": {
+          "x": 167,
+          "y": 495
+        },
+        "angle": 0,
+        "visible": true,
+        "length": 54,
+        "feed": 0,
+        "owner": "feeder"
+      },
+      "paint": "inline",
+      "jaw": "none",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "reduced",
+      "t": 0.34,
+      "progress": 0.34,
+      "phase": "contact",
+      "owner": "feeder",
+      "grip": {
+        "x": 188,
+        "y": 468
+      },
+      "paper": {
+        "tip": {
+          "x": 167,
+          "y": 495
+        },
+        "angle": 0,
+        "visible": true,
+        "length": 54,
+        "feed": 0,
+        "owner": "feeder"
+      },
+      "paint": "inline",
+      "jaw": "none",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "reduced",
+      "t": 0.385,
+      "progress": 0.385,
+      "phase": "contact",
+      "owner": "feeder",
+      "grip": {
+        "x": 188,
+        "y": 468
+      },
+      "paper": {
+        "tip": {
+          "x": 167,
+          "y": 495
+        },
+        "angle": 0,
+        "visible": true,
+        "length": 54,
+        "feed": 0,
+        "owner": "feeder"
+      },
+      "paint": "inline",
+      "jaw": "none",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "reduced",
+      "t": 0.44,
+      "progress": 0.44,
+      "phase": "contact",
+      "owner": "feeder",
+      "grip": {
+        "x": 188,
+        "y": 468
+      },
+      "paper": {
+        "tip": {
+          "x": 167,
+          "y": 495
+        },
+        "angle": 0,
+        "visible": true,
+        "length": 54,
+        "feed": 0,
+        "owner": "feeder"
+      },
+      "paint": "inline",
+      "jaw": "none",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "reduced",
+      "t": 0.47,
+      "progress": 0.47,
+      "phase": "contact",
+      "owner": "feeder",
+      "grip": {
+        "x": 188,
+        "y": 468
+      },
+      "paper": {
+        "tip": {
+          "x": 167,
+          "y": 495
+        },
+        "angle": 0,
+        "visible": true,
+        "length": 54,
+        "feed": 0,
+        "owner": "feeder"
+      },
+      "paint": "inline",
+      "jaw": "none",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "reduced",
+      "t": 0.505,
+      "progress": 0.505,
+      "phase": "release",
+      "owner": "feeder",
+      "grip": {
+        "x": 188,
+        "y": 468
+      },
+      "paper": {
+        "tip": {
+          "x": 167,
+          "y": 495
+        },
+        "angle": 0,
+        "visible": true,
+        "length": 54,
+        "feed": 0,
+        "owner": "feeder"
+      },
+      "paint": "inline",
+      "jaw": "none",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "reduced",
+      "t": 0.558,
+      "progress": 0.56,
+      "phase": "release",
+      "owner": "rollers",
+      "grip": {
+        "x": 188,
+        "y": 468
+      },
+      "paper": {
+        "tip": {
+          "x": 167.299008,
+          "y": 495
+        },
+        "angle": 0,
+        "visible": true,
+        "length": 54,
+        "feed": 0.004672000000000009,
+        "owner": "rollers"
+      },
+      "paint": "inline",
+      "jaw": "none",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "reduced",
+      "t": 0.6,
+      "progress": 0.6,
+      "phase": "release",
+      "owner": "rollers",
+      "grip": {
+        "x": 188,
+        "y": 468
+      },
+      "paper": {
+        "tip": {
+          "x": 173.65599999999998,
+          "y": 495
+        },
+        "angle": 0,
+        "visible": true,
+        "length": 54,
+        "feed": 0.10399999999999976,
+        "owner": "rollers"
+      },
+      "paint": "inline",
+      "jaw": "none",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "reduced",
+      "t": 0.655,
+      "progress": 0.655,
+      "phase": "release",
+      "owner": "rollers",
+      "grip": {
+        "x": 188,
+        "y": 468
+      },
+      "paper": {
+        "tip": {
+          "x": 191.385536,
+          "y": 495
+        },
+        "angle": 0,
+        "visible": true,
+        "length": 54,
+        "feed": 0.3810239999999999,
+        "owner": "rollers"
+      },
+      "paint": "inline",
+      "jaw": "none",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "reduced",
+      "t": 0.695,
+      "progress": 0.695,
+      "phase": "release",
+      "owner": "rollers",
+      "grip": {
+        "x": 188,
+        "y": 468
+      },
+      "paper": {
+        "tip": {
+          "x": 206.61446399999997,
+          "y": 495
+        },
+        "angle": 0,
+        "visible": true,
+        "length": 54,
+        "feed": 0.6189759999999995,
+        "owner": "rollers"
+      },
+      "paint": "inline",
+      "jaw": "none",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "reduced",
+      "t": 0.75,
+      "progress": 0.75,
+      "phase": "release",
+      "owner": "rollers",
+      "grip": {
+        "x": 188,
+        "y": 468
+      },
+      "paper": {
+        "tip": {
+          "x": 224.344,
+          "y": 495
+        },
+        "angle": 0,
+        "visible": true,
+        "length": 54,
+        "feed": 0.8959999999999998,
+        "owner": "rollers"
+      },
+      "paint": "inline",
+      "jaw": "none",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "reduced",
+      "t": 0.815,
+      "progress": 0.815,
+      "phase": "scan",
+      "owner": "intake",
+      "grip": {
+        "x": 188,
+        "y": 468
+      },
+      "paper": {
+        "tip": {
+          "x": 231,
+          "y": 495
+        },
+        "angle": 0,
+        "visible": false,
+        "length": 54,
+        "feed": 1,
+        "owner": "intake"
+      },
+      "paint": "none",
+      "jaw": "none",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "reduced",
+      "t": 0.88,
+      "progress": 0.88,
+      "phase": "scan",
+      "owner": "intake",
+      "grip": {
+        "x": 188,
+        "y": 468
+      },
+      "paper": {
+        "tip": {
+          "x": 231,
+          "y": 495
+        },
+        "angle": 0,
+        "visible": false,
+        "length": 54,
+        "feed": 1,
+        "owner": "intake"
+      },
+      "paint": "none",
+      "jaw": "none",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    },
+    {
+      "mode": "reduced",
+      "t": 0.95,
+      "progress": 0.95,
+      "phase": "scan",
+      "owner": "intake",
+      "grip": {
+        "x": 188,
+        "y": 468
+      },
+      "paper": {
+        "tip": {
+          "x": 231,
+          "y": 495
+        },
+        "angle": 0,
+        "visible": false,
+        "length": 54,
+        "feed": 1,
+        "owner": "intake"
+      },
+      "paint": "none",
+      "jaw": "none",
+      "clip": {
+        "x": 107.95419075144507,
+        "y": 543.067196531792,
+        "width": 199.55039739884393,
+        "height": 144.77185693641604
+      }
+    }
+  ],
+  "errors": []
+}

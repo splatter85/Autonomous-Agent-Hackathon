@@ -349,3 +349,13 @@ Published qualified payload `f13641fc72c032ce7b12eba3bca5175ee5d7c563` matches r
 ## AV20 / Package E — owner-approved planning (2026-11-29)
 
 New stage agent-visualizer-receiving-delivery, planned. Read [the E1–E6 specification](prototype/work-notes/polish-e-specification.md). C21 is preserved; the new isolated branch begins from verified main e2e6111283b52a4a11ff9691445823747d830bde. Implementation is assigned to the successor, not begun here.
+
+## AV20 / Package E — receiving expansion engineering PASS (2026-11-29)
+
+Frozen runtime a85f798ef000934022b64dcfaba782e4e99552e2 on work/agent-visualizer-polish-e-20261129. Three requested native GPT-6.2 Astra Ultra helpers were available, with exclusive files and non-author render/motion/source/audio reviews; root alone integrates Git. Windows Splatter only. Pickup209e63f and verified main e2e6111 retain C21 and all qualified A–D.
+
+Email uses authoritative capture evidence for pneumatic arrival and a visible gripper/feeder handoff. Physical receiving uses Bolt, Reginald, Tank or Zip and twelve complete routines. Three independent machine families and three inbound/outlet pipe families share fixed contacts. Unknown/replay/stale/imported evidence cannot invent arrivals or idle/role activity. Source counts advance independently of the bounded visual queue. Original synthesized footsteps/feeder cues, safe glances/camera visits and lifecycle cleanup reuse the existing infrastructure.
+
+252 tests pass. Final actual 27-equipment/12-delivery matrix,21 email positions,four native films,all-cast source/UI/lifecycle checks and independently retested defects pass. Matched same-PC ABBA has7,940 intervals,~60FPS,p95 16.7–16.8ms,max16.8ms,none>25ms. Active Tank adds.556ms task/interval against baseline idle; existing scenarios add-.009 to.090ms. Added resources and bounded heap behavior are reported without universal performance claims. The canonical export has79 payloads/13,361,575 bytes (+81,689), all hash-verified;12 fresh/no-op/tamper/refresh/config/race/backup checks pass. Separate Hermes/Codex copies are staged, not deployed.
+
+[Closeout](prototype/work-notes/polish-e-closeout.md), [independent qualification](prototype/evidence/polish-e/qualification/README.md), [exact target/native/NAV/RAM and handoff receipt](prototype/evidence/polish-e/delivery.md). Existing AV16 consistent-cut/coverage/restart and owner visual/listening/fatigue acceptance remain separate. No live desk mutation, separate backup deployment or contest submission.

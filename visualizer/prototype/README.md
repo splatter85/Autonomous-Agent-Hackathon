@@ -165,3 +165,11 @@ Known empty, unavailable, last-known and totals without named items remain disti
 The source projector is `work-list.js`; physical bounds and projection are in `physical-status.mjs`. The existing animation loop and a resize observer update placement only when the camera/layout changes. There is no added renderer, polling source, animation loop or backend command. Native HTML controls are outside the SVG image's accessibility subtree. Browser qualification includes emulated touch; assistive-technology speech and physical-device audition remain separate.
 
 [Package D engineering closeout](work-notes/polish-d-closeout.md) · [D2/D3 evidence](evidence/polish-d3/README.md) · [Independent input review](work-notes/polish-d2-qa.md). Reproduce scoped inputs with `node qa/polish-d2-browser.mjs ABSOLUTE_OUTPUT`; combined visuals with `qa/polish-d3-visual.mjs`; native recordings or isolated paired timing with `qa/polish-d3-native.mjs`. Follow each driver's usage and keep timing runs separate from other qualification loads.
+
+## Receiving and delivery — Package E
+
+Use the Intake, Incoming pipe and Outgoing pipe selectors to choose equipment independently; legacy designs remain available. The arrival selector chooses email or a physical desk drop for the demonstration work cycle. Animation Lab can preview either route, an explicitly unknown route, or any of the twelve named courier variants without adding work facts.
+
+Actual maintained receipts animate only when a new accepted source occurrence includes qualified original capture evidence. Snapshots, imports and reconnects remain quiet; unavailable route data stays neutral. Delivery presentation is bounded and cannot delay source counters or change Worker/review/destination facts. The default source stays disabled. Reduced motion and Stop remain respected.
+
+[Package E implementation and limits](work-notes/polish-e-closeout.md) · [Actual rendered/motion qualification](evidence/polish-e/qualification/README.md) · [Runtime source contract](RUNTIME_INTERFACE.md#av20--package-e-optional-original-capture-evidence) · [Pinned distribution](../RUNTIME_DISTRIBUTION.md).

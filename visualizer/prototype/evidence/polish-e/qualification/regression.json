@@ -1,0 +1,18 @@
+﻿{
+    "pin":  "a85f798ef000934022b64dcfaba782e4e99552e2",
+    "command":  "npm test",
+    "node":  "v26.13.0",
+    "npm":  "11.20.0",
+    "exitCode":  0,
+    "summary":  {
+                    "tests":  252,
+                    "suites":  0,
+                    "pass":  252,
+                    "fail":  0,
+                    "cancelled":  0,
+                    "skipped":  0,
+                    "todo":  0,
+                    "duration_ms":  898.3492
+                },
+    "logSha256":  "ef5db06b43d67ef2b4321e5e63db6d2ee18c57a2732ee16d5a4d55864bb1fa1f"
+}
