@@ -352,6 +352,30 @@ class ObjectivesTest(unittest.TestCase):
         (order.parent / 'counts.txt').write_text('count=10\n')
         self.assertEqual(self.run_cli('resume-parked', '--session', worker, '--id', 'a')['current_task']['id'], 'a')
 
+    def test_admission_and_resume_refuse_a_missing_invalid_or_mismatched_source_json(self):
+        worker = self.bind()
+        cases = {'missing': None, 'invalid JSON': '{not json',
+                 'wrong number': '{"number": "000009", "source": "desk-drop", "source_id": "x"}'}
+        expected = {'missing': 'held: archived item source.json is missing, linked or redirected'}
+        for number, (label, text) in zip(('000001', '000002', '000003'), cases.items()):
+            self.archive(number)
+            source = self.root / 'originals' / number / 'source.json'
+            source.unlink() if text is None else source.write_text(text)
+            with self.subTest(case=label):
+                self.assertIn(expected.get(label, 'held: archived item source.json is unreadable or does not '
+                                                  'name this item'),
+                              self.run_cli('task', '--id', f't{number}', '--order', number, '--state', 'open',
+                                           ok=False))
+        self.assertIsNone(self.run_cli('status')['current_task'])
+        # a parked task whose archived source.json goes bad is not resumed either
+        self.archive('000004')
+        self.run_cli('task', '--id', 'p', '--order', '000004', '--state', 'waiting', '--dependency', 'reply')
+        self.run_cli('park', '--session', worker, '--id', 'p')
+        (self.root / 'originals/000004/source.json').write_text('{not json')
+        self.assertIn('held: archived item source.json is unreadable or does not name this item',
+                      self.run_cli('resume-parked', '--session', worker, '--id', 'p', ok=False))
+        self.assertIsNone(self.run_cli('status')['current_task'])
+
     def test_stop_survives_a_reader_briefly_holding_the_record(self):
         import threading
         import time

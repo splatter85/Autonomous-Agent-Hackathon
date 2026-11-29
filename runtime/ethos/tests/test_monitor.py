@@ -794,6 +794,22 @@ class MonitorTest(unittest.TestCase):
         self.assertEqual([(f['number'], f['hold']) for f in shown], [('000002', True), ('000003', True),
                                                                       ('000004', True)])
 
+    def test_an_archived_source_json_that_is_missing_invalid_or_mismatched_is_a_hold_at_offer(self):
+        self.desk()
+        cases = {'missing': None, 'invalid JSON': '{not json',
+                 'wrong number': '{"number": "000009", "source": "desk-drop", "source_id": "x"}'}
+        for number, (label, text) in zip(('000001', '000002', '000003'), cases.items()):
+            self.archive_through_the_spool(number)
+            source = self.root / 'originals' / number / 'source.json'
+            source.unlink() if text is None else source.write_text(text, encoding='utf-8')
+        nxt, flags = monitor.worker_order_scan(self.root, {})
+        self.assertIsNone(nxt)
+        self.assertEqual([(f['number'], f['reason'], f.get('hold')) for f in flags], [
+            ('000001', 'held: archived item source.json is missing, linked or redirected', True),
+            ('000002', 'held: archived item source.json is unreadable or does not name this item', True),
+            ('000003', 'held: archived item source.json is unreadable or does not name this item', True),
+        ])
+
     def test_a_closed_order_is_not_readmitted(self):
         self.desk()
         close = self.archived_order('000001', 'Yes')

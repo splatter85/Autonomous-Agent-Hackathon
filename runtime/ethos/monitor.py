@@ -781,7 +781,8 @@ def worker_order_scan(root: Path, desk: dict, parked=frozenset()) -> tuple[str |
     changed, unbound (legacy), incomplete or "No" order in originals/ is flagged with a stable hold
     text (`hold: true`) and not offered; the Worker's task admission applies the same check.
     The scan covers every archived order, so flags after the first ready order are reported too;
-    the first ready order is still the one offered. A missing or redirected source.json is a hold.
+    the first ready order is still the one offered. A missing, linked, unreadable or mismatched
+    source.json is a hold (publication.source_hold).
     """
     originals = root / 'originals'
     orders = root / 'work-orders'
@@ -801,25 +802,18 @@ def worker_order_scan(root: Path, desk: dict, parked=frozenset()) -> tuple[str |
         manifest = originals / number / 'source.json'
         order = root / relative
         try:
-            if is_redirected(manifest) or not manifest.is_file() or manifest.stat().st_nlink != 1:
-                flags.append({'number': number, 'reason': publication.HOLD_SOURCE, 'hold': True})
-                continue
             if (is_redirected(order.parent) or is_redirected(order)
                     or order.exists() and (not order.is_file() or order.stat().st_nlink != 1)):
                 flags.append({'number': number, 'hold': True,
                               'reason': f'{publication.HOLD_CHANGED} (a package entry is missing, linked or unreadable)'})
                 continue
-            source = read_json(manifest, {})
-            if not isinstance(source, dict) or source.get('number') != number or source.get('source') not in ('mailpit', 'desk-drop'):
-                flags.append({'number': number, 'reason': 'archived item manifest does not match its number'})
-                continue
-            if has_complete_order(order) and order_predates_capture(order, manifest):
-                flags.append({'number': number, 'reason': 'order was written before its item was captured'})
-                continue
+            # source.json, package, completeness and header: the same check as task admission
             hold, _ = publication.admission_hold(root, number)
             if hold:
                 flags.append({'number': number, 'reason': hold,
                               **({'hold': True} if hold.startswith(HOLD_PREFIXES) else {})})
+            elif order_predates_capture(order, manifest):
+                flags.append({'number': number, 'reason': 'order was written before its item was captured'})
             elif number in parked:
                 flags.append({'number': number, 'reason': 'parked by the monitor after repeated wakes',
                               'parked': True})
