@@ -1604,26 +1604,76 @@ class ReplyTest(DeskCase):
         self.assertEqual(self.send(transport=lambda *a: self.fail('never resent'))['status'], 'already-delivered')
         self.assertEqual(len(self.smtp.messages), 1)
 
-    def test_mixed_unknown_or_absent_evidence_on_a_settled_attempt_keeps_the_release(self):
-        """Mismatch or unknown: not-sent stays and the release stays, but it is flagged for the owner. Absent:
-        the settlement is the evidence the owner gave, unchanged and unflagged."""
+    def test_a_proven_copy_beside_a_mismatch_revokes_a_settled_release(self):
+        """Any proven copy of the settled attempt means it was delivered: the release is revoked and the reply
+        returns to accepted (no unique proof, so not sent), which send never resends."""
         wire, reply_id, row = self.settled_with_report()
         wrong = wire.replace(b'Receiving result', b'We accept the surcharge. Receiving result')
-        cases = {'mismatch': ([('m1', reply_id, wire), ('m2', reply_id, wrong)], True),
-                 'unknown': ([('m1', reply_id, ConnectionResetError('dropped'))], True),
-                 'absent': ([], False)}
-        for proof, (messages, flagged) in cases.items():
-            with self.subTest(proof):
-                result = self.check(self.mailbox(messages))
-                self.assertEqual((result['state'], result['current_proof']), ('not-sent', proof))
-                self.assertEqual(result['found'], None if flagged else 0)
-                stored = self.stored_reply()
-                self.assertEqual((stored['state'], stored['settled_from']), ('not-sent', 'accepted'))
-                self.assertNotIn('settlement_revoked', stored)
-                self.assertEqual('owner release' in ' '.join(stored.get('check_flags', [])), flagged, stored)
-                self.assertEqual(row(), ('not-sent', ''))
-        self.assertEqual(self.send()['status'], 'accepted')     # the owner's release still allows one resend
+        result = self.check(self.mailbox([('m1', reply_id, wire), ('m2', reply_id, wrong)]))
+        self.assertEqual((result['state'], result['current_proof'], result['found'], result['proven']),
+                         ('accepted', 'mismatch', None, 1))
+        self.assertNotIn('destination_copy', result)
+        stored = self.stored_reply()
+        self.assertNotIn('settled_from', stored)
+        self.assertEqual((stored['settlement_revoked']['settled_from'], stored['settlement_revoked']['evidence']),
+                         ('accepted', 'mismatch'))
+        self.assertIn('revoked', ' '.join(stored['check_flags']))
+        self.assertEqual(row(), ('accepted', ''))
+        self.assertEqual(self.send(transport=lambda *a: self.fail('never resent'))['status'], 'already-accepted')
+        with self.assertRaisesRegex(desk.DeskError, 'proven'):
+            reply.settle_not_sent(self.root, order='000001', owner_confirmed=True, reference='owner chat: again')
+        self.assertEqual(len(self.smtp.messages), 1)
+
+    def test_unknown_evidence_contests_a_settled_release_until_the_owner_settles_again(self):
+        wire, reply_id, row = self.settled_with_report()
+        unknown = self.check(self.mailbox([('m1', reply_id, ConnectionResetError('dropped'))]))
+        self.assertEqual((unknown['state'], unknown['current_proof'], unknown['found']), ('not-sent', 'unknown', None))
+        stored = self.stored_reply()
+        self.assertEqual((stored['state'], stored['settled_from']), ('not-sent', 'accepted'))
+        self.assertNotIn('settlement_revoked', stored)
+        contested = stored['release_contested']
+        self.assertEqual((contested['current_proof'], contested['proven'], contested['matched']), ('unknown', 0, None))
+        self.assertTrue(contested['at'])
+        self.assertEqual(row(), ('not-sent', ''))
+        absent = self.check(self.mailbox([]))             # a later clean "absent" never clears the contest
+        self.assertEqual(absent['current_proof'], 'absent')
+        self.assertEqual(self.stored_reply()['release_contested'], contested)
+        with self.assertRaisesRegex(desk.DeskError, 'settle'):
+            self.send(transport=lambda *a: self.fail('never sent while contested'))
+        self.assertEqual(len(self.smtp.messages), 1)
+        reply.settle_not_sent(self.root, order='000001', owner_confirmed=True, reference='owner chat: still missing')
+        stored = self.stored_reply()
+        self.assertNotIn('release_contested', stored)
+        self.assertEqual(stored['settled_by_owner'], 'owner chat: still missing')
+        self.assertEqual(self.send()['status'], 'accepted')     # the fresh release allows one resend
         self.assertEqual(len(self.smtp.messages), 2)
+
+    def test_absent_evidence_leaves_a_settled_release_unchanged(self):
+        wire, reply_id, row = self.settled_with_report()
+        result = self.check(self.mailbox([]))
+        self.assertEqual((result['state'], result['current_proof'], result['found'], result['flags']),
+                         ('not-sent', 'absent', 0, []))
+        stored = self.stored_reply()
+        self.assertEqual(stored['settled_from'], 'accepted')
+        for field in ('settlement_revoked', 'release_contested', 'check_flags'):
+            self.assertNotIn(field, stored)
+        self.assertEqual(self.send()['status'], 'accepted')
+        self.assertEqual(len(self.smtp.messages), 2)
+
+    def test_a_legacy_owner_release_without_settled_from_is_revoked_by_proof(self):
+        """A pre-ECH-6 owner release recorded only settled_by_owner; it is still a settlement."""
+        wire, reply_id, row = self.settled_with_report()
+        with ledger.locked(self.root):
+            book = ledger.load(self.root)
+            del ledger.find(book, '000001')[1]['reply']['settled_from']
+            ledger.save(self.root, book)
+        result = self.check(self.mailbox([('m1', reply_id, wire)]))
+        self.assertEqual((result['state'], result['current_proof']), ('sent', 'verified'))
+        stored = self.stored_reply()
+        self.assertNotIn('settled_by_owner', stored)
+        self.assertEqual(stored['settlement_revoked']['settled_by_owner'], 'owner chat: never arrived')
+        self.assertEqual(row(), ('sent', 'output/replies/000001-destination.eml'))
+        self.assertEqual(self.send(transport=lambda *a: self.fail('never resent'))['status'], 'already-sent')
 
     def test_a_refusal_before_data_is_not_reopened_by_check(self):
         """A not-sent with no owner settlement is a definite refusal: check never changes it."""

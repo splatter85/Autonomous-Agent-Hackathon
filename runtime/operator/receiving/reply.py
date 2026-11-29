@@ -41,8 +41,10 @@ output/replies/ORDER-destination.eml. Finding nothing, or a message it cannot re
 is. A mismatch in any header or the body is flagged for the owner and never proves anything; more than one
 proven copy is "duplicate", flagged. check writes only the ledger and the destination copy. Only the owner
 can release a pending or accepted reply for one resend: settle --not-sent --owner-confirmed --reference.
-Until that resend, check still reads the destination for the settled attempt: one proven copy revokes the
-release (sent; two are duplicate), keeping the settlement under settlement_revoked, so it is never resent.
+Until that resend, check still reads the destination for the settled attempt. Any proven copy revokes the
+release (sent; two are duplicate; one beside a mismatching copy is accepted), keeping the settlement under
+settlement_revoked, so it is never resent or released again. A destination that cannot rule delivery out
+records release_contested, which later checks never clear: send refuses until the owner settles again.
 """
 import argparse
 import hashlib
@@ -54,6 +56,7 @@ import smtplib
 import sys
 import time
 import uuid
+from datetime import datetime, timezone
 from email import message_from_bytes, policy
 from email.message import EmailMessage
 from email.utils import formatdate, getaddresses
@@ -356,7 +359,8 @@ def _verify_after_send(root: Path, order: str, result: dict, mailpit, get) -> di
 # What belongs to one attempt only: archived under previous_attempts when the owner-released reply is reserved
 # again, so the retry starts with no settlement, late outcome, flag or destination evidence of its own.
 PER_ATTEMPT = ('attempt', 'reply_message_id', 'subject_sent', 'from_sent', 'body_sha256', 'copy', 'state',
-               'settled_from', 'settled_by_owner', 'late_outcomes', 'check_flags', 'destination')
+               'settled_from', 'settled_by_owner', 'late_outcomes', 'check_flags', 'destination',
+               'settlement_revoked', 'release_contested', 'resolved_contests')
 
 
 def _archive_attempt(reply: dict) -> None:
@@ -364,13 +368,17 @@ def _archive_attempt(reply: dict) -> None:
         return    # nothing was attempted before
     previous = {field: reply[field] for field in PER_ATTEMPT if field in reply}
     reply.setdefault('previous_attempts', []).append(previous)
-    for field in ('settled_from', 'settled_by_owner', 'late_outcomes', 'check_flags', 'destination'):
+    for field in PER_ATTEMPT[PER_ATTEMPT.index('settled_from'):]:
         reply.pop(field, None)
 
 
 def _already(order: str, reply: dict) -> dict | None:
-    """The result for a reply that must never be sent again, or None when a send may go ahead."""
+    """The result for a reply that must never be sent again, or None when a send may go ahead. A release that
+    check has contested is refused outright until the owner settles it again."""
     state, message_id = reply['state'], reply.get('reply_message_id')
+    if state == 'not-sent' and reply.get('release_contested'):
+        raise DeskError(f'the owner release of order {order} is contested: the destination could not rule out '
+                        'delivery. Nothing is resent until the owner settles it again')
     if state == 'sent':
         return {'status': 'already-sent', 'order': order, 'message_id': message_id}
     if state == 'duplicate':
@@ -701,22 +709,39 @@ def check(root: Path, *, order: str, mailpit: str | None = None, get=None) -> di
                                                  'none': 'the reply is no longer found'}[status])
                          + '; the reply is not reported as sent until a check proves it again')
         # An owner settlement of this same attempt rests on "not delivered" (re-reservation archives it, so a
-        # settlement here is always this attempt's). Proof of delivery revokes the release; anything short of
-        # proof leaves the owner's decision standing, flagged when the destination casts doubt on it.
-        settled = current and reply['state'] == 'not-sent' and bool(reply.get('settled_from'))
-        if settled and status in ('mismatch', 'held'):
-            flags.append('the owner release of this reply may rest on a premise the destination now contradicts: '
-                         + (evidence['held'] or "a copy with this reply's Message-ID was delivered")
-                         + '; the release stays, but confirm with the owner before any resend')
-        changed = current and reply.get('check_flags', []) != flags
+        # settlement here is always this attempt's; a pre-ECH-6 release recorded only settled_by_owner). Once
+        # any copy of the attempt is proven delivered, nothing is resent: the release is revoked, to sent or
+        # duplicate, or to accepted when a proven copy sits beside a mismatching one (no unique proof). When the
+        # destination cannot rule delivery out (unknown, or only mismatching copies) the release is contested:
+        # a lasting record that later checks never clear, and send refuses until the owner settles again.
+        settled = current and reply['state'] == 'not-sent' and bool(reply.get('settled_from')
+                                                                    or reply.get('settled_by_owner'))
+        contest = False
+        if settled and status == 'mismatch' and proven:
+            outcome = 'accepted'
+        elif settled and status in ('mismatch', 'held'):
+            flags.append('the owner release of this reply is contested: '
+                         + (evidence['held']
+                            or "a copy with this reply's Message-ID was delivered with other content")
+                         + '; nothing is resent until the owner settles it again')
+            contest = 'release_contested' not in reply
+            if contest:
+                reply['release_contested'] = {'current_proof': CURRENT_PROOF[status], 'proven': len(proven),
+                                              'matched': evidence['found'],
+                                              'at': datetime.now(timezone.utc).isoformat(timespec='seconds')}
+        changed = current and (contest or reply.get('check_flags', []) != flags)
         already = reply['state'] == 'sent' and before.get('unique')
         if current and outcome and (reply['state'] in CHECKABLE or settled) and not (outcome == 'sent' and already):
             if settled:
-                reply['settlement_revoked'] = {'settled_from': reply.pop('settled_from'),
+                reply['settlement_revoked'] = {'settled_from': reply.pop('settled_from', None),
                                                'settled_by_owner': reply.pop('settled_by_owner', None),
-                                               'evidence': status}
+                                               'evidence': status, 'proven': len(proven),
+                                               'matched': evidence['found']}
+                if 'release_contested' in reply:
+                    reply['settlement_revoked']['release_contested'] = reply.pop('release_contested')
                 flags.append('the owner release of this reply is revoked: the destination shows this attempt '
-                             + ('delivered once' if outcome == 'sent' else f'delivered {len(proven)} times')
+                             + {'sent': 'delivered once', 'duplicate': f'delivered {len(proven)} times',
+                                'accepted': 'delivered, beside a copy with other content'}[outcome]
                              + '; never resend')
             destination = {'unique': outcome == 'sent', 'count': len(proven), 'status': status,
                            'mailpit_ids': [row.get('ID') for row, _ in proven]}
@@ -793,9 +818,17 @@ def settle_not_sent(root: Path, *, order: str, owner_confirmed: bool = False, re
         ledger = ledger_module.load(root)
         _, entry = ledger_module.find(ledger, order)
         reply = entry.get('reply') or {}
-        if reply.get('state') not in ('pending', 'accepted'):
+        if reply.get('settlement_revoked'):
+            raise DeskError(f'order {order} reply: a copy of this attempt was proven delivered after an earlier '
+                            'release, so it is never released again')
+        contested = reply.get('state') == 'not-sent' and reply.get('release_contested')
+        if reply.get('state') not in ('pending', 'accepted') and not contested:
             raise DeskError(f'order {order} reply is {reply.get("state", "none")}, not pending or accepted')
-        reply['settled_from'] = reply['state']
+        if contested:   # the owner settles again after the contest: it is kept as history, then cleared
+            reply.setdefault('resolved_contests', []).append(dict(reply.pop('release_contested'),
+                                                                  settled_by_owner=reply.get('settled_by_owner')))
+        else:
+            reply['settled_from'] = reply['state']
         reply['state'] = 'not-sent'
         reply['settled_by_owner'] = reference.strip()
         ledger_module.save(root, ledger)
