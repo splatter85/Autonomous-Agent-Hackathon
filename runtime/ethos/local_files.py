@@ -3,6 +3,7 @@ import json
 import os
 import sqlite3
 import re
+import stat
 import tempfile
 import time
 from contextlib import contextmanager
@@ -10,7 +11,17 @@ from pathlib import Path
 
 
 def is_redirected(path: Path) -> bool:
-    return path.is_symlink() or path.is_junction()
+    if path.is_symlink():
+        return True
+    junction = getattr(path, 'is_junction', None)
+    if junction:
+        return junction()
+    # Path.is_junction is Python 3.12+. The Hermes host that loads the role-scope plugin (and through
+    # it owner_controls) runs 3.11, so read the reparse-point flag directly there.
+    try:
+        return bool(getattr(path.lstat(), 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT)
+    except OSError:
+        return False
 
 
 def local_directory(path: Path, *, create: bool = False) -> Path:

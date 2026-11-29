@@ -1,0 +1,6 @@
+name: ethos-role-scope
+version: '0.1.0'
+description: Hold the enrolled ETHOS Worker, Director and Continuity sessions to their desk tool boundary; every other session passes through.
+kind: standalone
+provides_hooks:
+  - pre_tool_call
