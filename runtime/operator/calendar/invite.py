@@ -3,9 +3,9 @@ original sender for a new time, and book a clean request. Model-free; no real ca
 
   python -B invite.py --root DESK inspect --order 000007 [--invite work-orders/000007/attachments/001.bin]
       [--expect-date 2027-02-16 --expect-start 10:00 --expect-end 16:00 --expect-zone Europe/London]
-  python -B invite.py --root DESK ask --order 000007 --to SENDER --from-address DESK_ADDRESS \
-      --smtp-host 127.0.0.1 --smtp-port 1025 [invite and expect options] [--dry-run]
-  python -B invite.py --root DESK check-reply --order 000007 --mailpit http://127.0.0.1:8025
+  python -B invite.py --root DESK ask --order 000007 --to SENDER [invite and expect options] [--dry-run]
+      [--smtp-host 127.0.0.1 --smtp-port 1025]   (default: DESK/mail.json, written by setup)
+  python -B invite.py --root DESK check-reply --order 000007 [--mailpit http://127.0.0.1:8025]   (default: DESK/mail.json)
   python -B invite.py --root DESK book --order 000007 [invite and expect options]
 
 inspect reads the invite from the order folder (an .ics, an attachment saved as .bin, or a message copy
@@ -51,7 +51,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'receiving'))
 import ledger as ledger_module  # noqa: E402
 import reply as reply_module  # noqa: E402
 from desk import DeskError, complete_order_text, desk_root, inside, order_folder, write_json  # noqa: E402
-from reply import Uncertain, loopback_host, mailpit_getter, mailpit_matches, sandbox_address  # noqa: E402
+from reply import Uncertain, mailpit_getter, mailpit_matches, sandbox_address  # noqa: E402
 
 CALENDAR = Path('output') / 'calendar' / 'calendar.json'
 REQUESTS = Path('output') / 'calendar' / 'requests.json'
@@ -681,8 +681,9 @@ def _message_id(order: str, original: str, from_address: str) -> str:
     return f'<calendar-{order}-{digest}@{from_address.split("@", 1)[1]}>'
 
 
-def ask(root: Path, *, order: str, to: str, from_address: str | None = None, smtp_host: str, smtp_port: int, invite=None,
-        expect: dict | None = None, dry_run: bool = False, transport=reply_module.smtp_transport) -> dict:
+def ask(root: Path, *, order: str, to: str, from_address: str | None = None, smtp_host: str | None = None,
+        smtp_port: int | None = None, invite=None, expect: dict | None = None, dry_run: bool = False,
+        transport=reply_module.smtp_transport) -> dict:
     state = load_requests(root)
     entry = state['orders'].get(order)
     if entry and entry['reply']['state'] == 'sent':
@@ -710,9 +711,7 @@ def ask(root: Path, *, order: str, to: str, from_address: str | None = None, smt
     if to.casefold() != route['to'].casefold():
         raise DeskError(f'order {order} may be answered only to its original sender {route["to"]}, not {to}')
     from_address = reply_module.resolve_from(root, from_address)
-    host = loopback_host(smtp_host)
-    if not 0 < int(smtp_port) < 65536:
-        raise DeskError(f'bad SMTP port {smtp_port}')
+    host, port = reply_module.smtp_endpoint(root, smtp_host, smtp_port)
     subject = route['subject'] or 'Calendar invitation'
     message = EmailMessage(policy=policy.SMTP)
     message['From'] = from_address
@@ -736,7 +735,7 @@ def ask(root: Path, *, order: str, to: str, from_address: str | None = None, smt
     state['orders'][order] = {'status': result['status'], 'findings': findings, 'draft': out['draft'], 'reply': reply}
     write_json(inside(root, REQUESTS, write=True), state)
     try:
-        transport(host, int(smtp_port), from_address, [route['to']], data)
+        transport(host, port, from_address, [route['to']], data)
     except (ConnectionRefusedError, smtplib.SMTPConnectError, smtplib.SMTPRecipientsRefused,
             smtplib.SMTPSenderRefused) as error:
         reply['state'] = 'not-sent'
@@ -749,9 +748,9 @@ def ask(root: Path, *, order: str, to: str, from_address: str | None = None, smt
     return dict(out, status='sent')
 
 
-def check_reply(root: Path, *, order: str, mailpit: str, get=None) -> dict:
+def check_reply(root: Path, *, order: str, mailpit: str | None = None, get=None) -> dict:
     """Read-only Mailpit check, as reply.py check: only an exact match proves delivery."""
-    default = mailpit_getter(mailpit)
+    default = mailpit_getter(reply_module.mailpit_endpoint(root, mailpit))
     get = get or default
     state = load_requests(root)
     reply = (state['orders'].get(order) or {}).get('reply') or {}
@@ -805,12 +804,12 @@ def main(argv=None) -> int:
     invite_options(asking)
     asking.add_argument('--to', required=True)
     asking.add_argument('--from-address', default=None, help="optional; must be the desk's own mailbox")
-    asking.add_argument('--smtp-host', required=True)
-    asking.add_argument('--smtp-port', required=True, type=int)
+    asking.add_argument('--smtp-host', default=None, help='optional; default from DESK/mail.json')
+    asking.add_argument('--smtp-port', default=None, type=int, help='optional; default from DESK/mail.json')
     asking.add_argument('--dry-run', action='store_true', help='write the draft and copy only; send nothing')
     look = commands.add_parser('check-reply')
     look.add_argument('--order', required=True)
-    look.add_argument('--mailpit', required=True)
+    look.add_argument('--mailpit', default=None, help='optional; default from DESK/mail.json')
     invite_options(commands.add_parser('book'))
     args = parser.parse_args(argv)
     try:
