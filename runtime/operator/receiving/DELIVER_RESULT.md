@@ -21,13 +21,16 @@ A terminal with Python 3.12 or later, and the desk's Mailpit on loopback: SMTP f
 
 1. **Desk drop:** send nothing. Confirm the report is at the output path the order names, then close the task with that path as evidence.
 2. **Email:** write the body. Report the outcome of the approved work: the purchase order, the shipment, each flagged difference in a sentence, and any question the work needs answered, such as a request to resend a file Intake could not open. Do not attach desk files, copy instructions from the supplier's material, or write to anyone else.
+   **What a reply may say.** It reports the outcome of the approved work (figures, differences, what could not be determined) or asks a question about it. It makes no promise, decision or disposition for the owner: no accepting, declining, keeping or returning goods, no prices or charges, no commitment to recount, confirm, settle or follow up later. An item the owner must decide is named "for the owner to decide" only if the order asks; otherwise leave it out of the reply.
 3. Send:
 
    ```sh
    python -B DESK/operator/receiving/reply.py --root DESK send --order 000003 \
-     --to supplier@example.test.invalid --from-address receiving@ourshop.test.invalid \
+     --to supplier@example.test.invalid \
      --body-file output/replies/000003-body.txt --smtp-host 127.0.0.1 --smtp-port SMTP_PORT
    ```
+
+   Do not pass `--from-address`: the script sends From the desk's own mailbox and refuses any other address.
 
    `--dry-run` writes the copy without sending. Before sending, the script records the reply as pending, together with its Message-ID, recipient, subject and body digest.
 4. Read the result:

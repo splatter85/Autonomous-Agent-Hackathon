@@ -42,7 +42,7 @@ File reads in the desk, writes to `output/` and new files in `review-pile/`, and
 
 ## The review pile
 
-The review pile is the folder `review-pile/` beside the Current Objectives record. Write one short new note for every item you put there, named for the order and the item, for example `review-pile/000003-reply-to.md`. Never edit or delete an existing note.
+The review pile is the folder `review-pile/` beside the Current Objectives record. Write one short new note for every item you put there, named for the order and the item, for example `review-pile/000003-reply-to.md`. Never edit or delete an existing note. If Intake already filed a note for an item it left out, do not write another; cite Intake's note in the task evidence or dependency.
 
 ```
 # Order 000003: request to reply to another address

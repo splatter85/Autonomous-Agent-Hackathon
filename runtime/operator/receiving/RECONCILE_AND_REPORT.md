@@ -41,6 +41,7 @@ File reads in the desk, a terminal with Python 3.12 or later, and writes to `out
    - what could not be determined.
 
    Add whatever else the order's approved deliverables ask for, such as recount advice or a reading note; use the research procedure when a claim needs a source. Leave judgment to yourself, not the script. A short shipment against the purchase order can be a backorder when another shipment is expected, so say which it appears to be and on what evidence.
+   Three rules for the wording: state what the supplier claims (pack sizes, backorders, reasons) as the supplier's and unconfirmed, unless an owner record confirms it; never suggest a cause for a difference, say "cause not known"; and do not decide a request the order left out (a bracket, a second recipient), say it was left for the owner and cite the review note.
 5. For a revision, rewrite the whole report from the ledger's current slips: run step 2 again, then step 4. Say which order's slip it replaces and that the shipment is counted once.
 
 ## Verify
