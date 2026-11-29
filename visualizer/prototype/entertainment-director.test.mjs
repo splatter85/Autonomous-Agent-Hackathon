@@ -53,14 +53,14 @@ test('journal counts distinct rendered occurrences only, survives reload, reject
  const data=new Map();let writes=0,time=123;
  const storage={getItem:k=>data.get(k),setItem(k,v){writes++;data.set(k,v);}};
  const j=createDiscoveryJournal({storage,clock:()=>time});
- assert.equal(j.snapshot().total,23);
+ assert.equal(j.snapshot().total,25);
  const row={id:'coffee',occurrence:'a',progress:.8};
  for(const b of [{preview:true},{visible:false},{progress:.1},{id:'fake'}])assert.equal(j.observe({...row,...b}),false);
  assert.equal(j.observe(row),true);assert.equal(j.observe(row),false);assert.equal(writes,1);time++;
  assert.equal(j.observe({...row,occurrence:'b'}),true);assert.equal(writes,2);
  assert.equal(createDiscoveryJournal({storage}).snapshot().entries.coffee.count,2);
  assert.deepEqual(decodeDiscovery('{"version":1,"entries":{"coffee":{"count":-1,"first":0,"last":0},"unknown":{"count":1,"first":0,"last":0}}}'),{});
- assert.equal(DISCOVERIES.length,23);assert.equal(new Set(DISCOVERIES.map(x=>x.id)).size,23);
+ assert.equal(DISCOVERIES.length,25);assert.equal(new Set(DISCOVERIES.map(x=>x.id)).size,25);
  assert.ok(data.get(DISCOVERY_KEY).length<24000);
 });
 test('desk moments require explicit desk eligibility and share one interruptible reservation',()=>{
@@ -117,4 +117,37 @@ test('denied storage degrades to session only; encounter tracker excludes previe
  tracker.sample('window','balloon',{id:'balloon',serial:1,preview:true,progress:.9},1000);
  assert.equal(journal.snapshot().entries.coffee.count,1);assert.equal(journal.snapshot().discovered,1);
  assert.equal(journal.snapshot().persistent,false);assert.equal(notes.length,2);
+});
+
+test('comedy shares the existing reservation and requires affirmative work-safe eligibility',()=>{
+ const context={...calm,windowAllowed:false,deskEligible:true,peripheralEligible:true,comedyEligible:true};
+ const director=createEntertainmentDirector({...opts,random:()=>.999,rareAfter:0});
+ director.step(0,context);
+ const selected=director.step(1000,context);
+ assert.equal(selected.id,'cart-double-take');
+ assert.equal(selected.channel,'office');
+ assert.equal(director.step(1001,{...context,busy:true}),null);
+ assert.equal(director.snapshot().reserved,null);
+ const blocked=createEntertainmentDirector({...opts,random:()=>.999,rareAfter:0});
+ blocked.step(0,{...context,comedyEligible:false});
+ const ordinary=blocked.step(1000,{...context,comedyEligible:false});
+ assert.ok(ordinary&&!DISCOVERIES.find(e=>e.id===ordinary.id).story);
+});
+
+test('story recurrence advances only after a visible natural rendered payoff and survives reload',()=>{
+ const data=new Map(),storage={getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)};
+ const journal=createDiscoveryJournal({storage,clock:()=>123});
+ const tracker=createEncounterTracker({director:{note(){}},journal});
+ for(const id of ['duck-squeak','cart-double-take']){
+  const task={id:'natural-'+id,progress:.8,visible:true,payoff:false};
+  tracker.sample('comedy',id,task,0);
+  assert.equal(journal.snapshot().entries[id],undefined,'elapsed time alone is not a rendered payoff');
+  tracker.sample('comedy',id,{...task,payoff:true,visible:false},250);
+  tracker.sample('comedy',id,{...task,id:'preview-'+id,payoff:true,preview:true},500);
+  assert.equal(journal.snapshot().entries[id],undefined);
+  tracker.sample('comedy',id,{...task,payoff:true},750);
+  tracker.sample('comedy',id,{...task,payoff:true},1000);
+  assert.equal(journal.snapshot().entries[id].count,1);
+  assert.equal(createDiscoveryJournal({storage}).snapshot().entries[id].count,1);
+ }
 });

@@ -1,4 +1,5 @@
 // Original rear-aisle actors. The existing desk mask owns floor occlusion.
+import {CART_STORY, cartComedyFrame} from './office-comedy.mjs';
 const NS='http://www.w3.org/2000/svg',clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x);};
 export const VEHICLE_DURATION=Object.freeze({cleaner:14000,'delivery-cart':14500});
 export const VEHICLE_KINDS=Object.freeze(Object.keys(VEHICLE_DURATION));
@@ -50,12 +51,27 @@ const cues={
  cleaner:[[.055,.13,'cleaner-motor','out',1380],[.625,.70,'cleaner-motor','return',1588],[.96,.99,'cleaner-dock','dock']],
  'delivery-cart':[[.065,.15,'cart-roll','entry',515],[.45,.55,'cart-chime','arrival'],[.60,.67,'cart-roll','exit',1610]]
 };
+const cartStoryCues=[
+ [.065,.15,'cart-roll','entry',515],
+ [.37,.44,'cart-chime','arrival'],
+ [.71,.78,'cart-roll','exit',1610]
+];
 export function mountOfficeVehicle(parent,kind,{onCue=()=>{}}={}){
+ const story=kind===CART_STORY, beats=story?cartStoryCues:cues[kind];
  const actor=kind==='cleaner'?cleaner(parent):cart(parent),played=new Set();let finished=false,last=null;
- return {sample(task){
-  const f=vehicleFrame(kind,task.progress);last=f;actor.g.setAttribute('transform','translate('+f.x+' '+f.y+')');actor.g.setAttribute('data-vehicle-phase',f.phase);actor.body.setAttribute('transform','scale('+f.width+' 1)');
+ let stoppedInView=false,reversedInView=false;
+ if(story)actor.g.setAttribute('data-office-story',CART_STORY);
+ return {sample(task,context={}){
+  const f=story?cartComedyFrame(task.progress,task.variant,context.character,context.pose):vehicleFrame(kind,task.progress);
+  last=f;actor.g.setAttribute('transform','translate('+f.x+' '+f.y+')');actor.g.setAttribute('data-vehicle-phase',f.phase);actor.body.setAttribute('transform','scale('+f.width+' 1)');
   for(const w of actor.wheels)w.setAttribute('transform','rotate('+f.wheel+')');if(actor.sensor)actor.sensor.setAttribute('cx',f.facing*5);if(actor.brush)actor.brush.setAttribute('cx',f.facing*19);
-  for(const [at,until,name,key,endX]of cues[kind])if(!played.has(key)&&task.progress>=at&&task.progress<until){played.add(key);onCue(name,{id:'vehicle-'+task.id+'-'+key,x:f.x,endX:endX??f.x,intensity:.5,decorative:true});}
+  for(const [at,until,name,key,endX]of beats)if(!played.has(key)&&task.progress>=at&&task.progress<until){played.add(key);onCue(name,{id:'vehicle-'+task.id+'-'+key,x:f.x,endX:endX??f.x,intensity:.5,decorative:true});}
+  if(story){
+   if(f.phase==='stop'&&f.visible)stoppedInView=true;
+   if(f.phase==='reverse'&&f.visible&&f.x<=538)reversedInView=true;
+   f.payoff&&=stoppedInView&&reversedInView;
+   actor.g.setAttribute('data-story-variant',f.variant);
+  }
   finished=f.complete;return f;
  },needsCancel:()=>played.size>0&&!finished,
  retire(parent,now){

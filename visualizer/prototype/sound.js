@@ -17,6 +17,7 @@ const definitions = {
   affirmation:['robot',.42,.32],surprise:['robot',.38,.27],
   'cleaner-motor':['machinery',3.5,.16], 'cleaner-dock':['foley',.19,.19], 'cart-roll':['foley',4.6,.18], 'cart-chime':['foley',.48,.21],
   'top-contact':['foley',.15,.28], 'keepsake-contact':['foley',.12,.27], 'joint-check':['robot',.14,.26],
+  'duck-squeak':['foley',.27,.18],
   'pen-tap':['foley',.105,.31], 'wake-soft':['robot',.34,.24],
   'wake-alarm':['machinery',.42,.25], 'wake-bird':['foley',.24,.26],
   hat:['foley',.18,.26], fireworks:['foley',.54,.25],
@@ -32,6 +33,7 @@ const quietFamily = {
   'weather-thunder':['weather',8000], 'weather-birds':['weather',8000],
   'motif-success':['motif',75000], 'motif-wonder':['motif',75000], 'motif-rhythm':['motif',75000],
   'top-contact':['desk-personality',750], 'keepsake-contact':['desk-personality',750], 'joint-check':['desk-personality',750],
+  'duck-squeak':['desk-personality',750],
   thought:['thought',6000], hum:['thought',6000], 'pen-tap':['tap',260],
   'wake-soft':['wake',3500], 'wake-alarm':['wake',3500], 'wake-bird':['wake',3500],
   hat:['celebration',2500], fireworks:['celebration',2500], affirmation:['celebration',2500],
@@ -79,7 +81,7 @@ export function synthesizeCue(name, {variant = 0, character = 'pixel', sampleRat
   if (!Number.isInteger(sampleRate) || sampleRate < 8000 || sampleRate > 96000) throw new RangeError('Unsupported sample rate');
   const [category, length, level] = definitions[name];
   const take = (variant >>> 0) % 4;
-  const cast = category === 'robot' && Object.hasOwn(castFactors, character) ? character : 'pixel';
+  const cast = (category === 'robot' || name === 'duck-squeak') && Object.hasOwn(castFactors, character) ? character : 'pixel';
   let seed = hash(name + '/' + cast + '/' + take) || 1;
   const tune = [1, .975, 1.036, .95][take], voice = castFactors[cast] * tune;
   const samples = new Float32Array(Math.ceil(sampleRate * length));
@@ -186,6 +188,15 @@ export function synthesizeCue(name, {variant = 0, character = 'pixel', sampleRat
         // Soft rubber damps the bright contact noise almost immediately.
         y=.64*exp(-t*45)*sin(tau*tune*(161*t-80*t*t))+.29*exp(-t*66)*low+.13*exp(-t*100)*mid;
         break;
+      case 'duck-squeak': {
+        // Original rubber reed: each character's squeeze changes the contour,
+        // while the fixed contact and the renderer own occurrence/timing.
+        const profile={pixel:[790,240,.72],nexus:[700,130,1.0],atlas:[630,80,1.25],aureus:[740,60,1.6]}[cast];
+        const reed=tau*tune*(profile[0]*t+profile[1]*t*t/length);
+        const squeeze=sin(Math.PI*u)**profile[2];
+        y=squeeze*(.67*sin(reed+.35*sin(reed*2))+.12*sin(reed*3)+.08*mid);
+        break;
+      }
       case 'joint-check':
         // One short ratchet settling. It follows the wrist and never rings the desk.
         y=exp(-t*37)*(.47*sin(tau*voice*405*t)+.33*mid)+.22*exp(-t*63)*sin(tau*voice*870*t);
@@ -458,7 +469,7 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
     if (optional && (now-(last.get('decoration')??-Infinity)<230 ||
         [...active].some(voice=>voice.decorative && voice.until>now))) return note('coalesced');
     if (name==='intake'||name==='scanner'||category==='roles') cancelDecorative();
-    const cast = category === 'robot' && Object.hasOwn(castFactors,character)?character:'pixel';
+    const cast = (category === 'robot' || name === 'duck-squeak') && Object.hasOwn(castFactors,character)?character:'pixel';
     const bufferKey = name+'/'+cast+'/'+variant+'/'+acoustics.key;
     let source, pan, gate;
     try {

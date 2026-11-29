@@ -18,12 +18,14 @@ export const DISCOVERIES=Object.freeze([
  item('satellite','Passing satellite','Orbit observatory',.44,2),item('meteor','Shooting star','Orbit observatory',.44,1,true),
  item('butterfly','Fluttering butterfly','Glasshouse atelier',.43,2),item('dragonfly','Dragonfly by the glass','Glasshouse atelier',.43,3),
  item('cleaner','A quiet cleaning round','Workshop',.34,1,true),
- item('delivery-cart','A passing delivery cart','Workshop',.40,1,true)
+ item('delivery-cart','A passing delivery cart','Workshop',.40,1,true),
+ Object.freeze({...deskMoment('duck-squeak','A confidential squeak',.47,'keepsake'),story:true,rare:true,weight:.65,cooldownMs:300000}),
+ Object.freeze({...item('cart-double-take','The cart has second thoughts','Workshop',.66,.65,true),story:true,cooldownMs:360000})
 ]);
 const catalog=new Map(DISCOVERIES.map(e=>[e.id,e]));
 const roomGroup={bright:'Bright studio',study:'Teal study',observatory:'Orbit observatory',conservatory:'Glasshouse atelier'};
 const windowIds=new Set(DISCOVERIES.filter(e=>e.group!=='Workshop').map(e=>e.id));
-const officeAuto=new Set(['passer-rolling','passer-walking','coffee','birthday','cleaner','delivery-cart']);
+const officeAuto=new Set(['passer-rolling','passer-walking','coffee','birthday','cleaner','delivery-cart','cart-double-take']);
 export const DIRECTOR_INTERVAL=250;
 export const DISCOVERY_KEY='operator-workshop.discovery.v1';
 export function officeDiscovery(task){
@@ -49,6 +51,7 @@ export function createEntertainmentDirector({random=Math.random,firstGap=[30000,
   if(!safe){if(safeBefore||reservation)interrupt();return null;}
   if(scope!==c.scope){interrupt();scope=c.scope;}
   if(reservation?.channel==='desk'&&c.deskEligible!==true)interrupt();
+  if(catalog.get(reservation?.id)?.story&&c.comedyEligible!==true)interrupt();
   // Immediate invalidation; selection and history scans at most four times/sec.
   if(now-lastEvaluation<DIRECTOR_INTERVAL)return null;
   lastEvaluation=now;evaluations++;
@@ -63,11 +66,12 @@ export function createEntertainmentDirector({random=Math.random,firstGap=[30000,
   if(now<nextAt)return null;
   const visibleRoom=roomGroup[c.room],windowAllowed=c.windowAllowed===true&&c.weather!=='storm';
   const candidates=DISCOVERIES.filter(e=>{
+   if(e.story&&c.comedyEligible!==true)return false;
    if(e.channel==='desk'){
     if(c.deskEligible!==true)return false;
    }else if(e.group==='Workshop'){
     if(!officeAuto.has(e.id))return false;
-    if(['cleaner','delivery-cart'].includes(e.id)&&c.peripheralEligible!==true)return false;
+    if(['cleaner','delivery-cart','cart-double-take'].includes(e.id)&&c.peripheralEligible!==true)return false;
     if(e.id.startsWith('passer-')&&e.id!==(c.nextPasserWalking?'passer-walking':'passer-rolling'))return false;
     if(e.id==='birthday'&&c.birthdayUsed)return false;
    }else{
@@ -135,7 +139,7 @@ export function createEncounterTracker({director,journal,isVisible=()=>true}={})
    channels.set(channel,active);
    director.note(id,now);
   }
-  if(active.done||task.visible===false||task.progress<catalog.get(id).threshold||now<active.nextCheck)return;
+  if(active.done||task.visible===false||(catalog.get(id).story&&task.payoff!==true)||task.progress<catalog.get(id).threshold||now<active.nextCheck)return;
   active.nextCheck=now+DIRECTOR_INTERVAL;
   if(isVisible()){
    journal.observe({id,occurrence:channel+'/'+occurrence,progress:task.progress,preview:task.preview===true,visible:true});

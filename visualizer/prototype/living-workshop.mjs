@@ -2,6 +2,7 @@
 import {solveContact,pixelContact,propAtGrip,smoothstep} from './motion.js';
 import {colleagueFrame} from './colleague-exchange.mjs';
 import {VEHICLE_DURATION,VEHICLE_KINDS,mountOfficeVehicle} from './office-vehicles.mjs';
+import {CART_STORY,CART_STORY_DURATION,storyVariant} from './office-comedy.mjs';
 import {CEILING_IMPACT_DELAY_MS,ceilingAim,ceilingHit,mountCeilingImpact} from './ceiling-impact.mjs';
 
 const NS='http://www.w3.org/2000/svg';
@@ -14,8 +15,9 @@ const APPROVAL_TARGETS={
  atlas:{x:941,y:505,angle:0},
  aureus:{x:942,y:543,angle:-42}
 };
-const DURATIONS={thumbs:2800,hat:8200,popper:3400,blower:3800,fireworks:4800,'desk-pop':DESK_POP_DURATION_MS,passer:7600,coffee:23000,birthday:42000,...VEHICLE_DURATION};
-const BACKGROUND=new Set(['passer','coffee','birthday',...VEHICLE_KINDS]);
+const DURATIONS={thumbs:2800,hat:8200,popper:3400,blower:3800,fireworks:4800,'desk-pop':DESK_POP_DURATION_MS,passer:7600,coffee:23000,birthday:42000,...VEHICLE_DURATION,[CART_STORY]:CART_STORY_DURATION};
+const OFFICE_VEHICLES=new Set([...VEHICLE_KINDS,CART_STORY]);
+const BACKGROUND=new Set(['passer','coffee','birthday',...OFFICE_VEHICLES]);
 const MAJOR=['hat','popper','blower','fireworks','desk-pop'];
 const randomFrom=seed=>()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return(seed>>>0)/4294967296;};
 
@@ -25,7 +27,7 @@ export function createLifePolicy({seed=14741}={}){
  let now=0,foreground=null,background=null,reaction=null,pending=null,lastMedium=-Infinity,lastMajor=-Infinity;
  let nextOffice=45000,birthdayUsed=false,deskPops=0,serial=0,passers=0,lastContext=null,disposed=false;
  const finish=()=>{foreground=null;background=null;reaction=null;pending=null;nextOffice=now+45000;};
- function request(kind,id,{major=false,preview=false}={}){
+ function request(kind,id,{major=false,preview=false,variant=0}={}){
   if(disposed||typeof id!=='string'||!id||seen.has(id))return false;
   if(!['arrival','completion','blocked',...Object.keys(DURATIONS)].includes(kind))return false;
   seen.add(id);if(seen.size>2048)seen.delete(seen.values().next().value);
@@ -33,6 +35,7 @@ export function createLifePolicy({seed=14741}={}){
    reaction={id,kind,start:now,end:now+1250};foreground=null;background=null;nextOffice=now+45000;return true;
   }
   pending={kind:kind==='completion'?(major?MAJOR[Math.floor(random()*MAJOR.length)]:'thumbs'):kind,id,preview,created:now};
+  if(kind===CART_STORY)pending.variant=storyVariant(variant);
   return true;
  }
  function step(time,context={}){
@@ -47,12 +50,13 @@ export function createLifePolicy({seed=14741}={}){
   if(foreground&&(context.busy||!context.handsFree)){foreground=null;nextOffice=now+45000;}
   if(foreground&&now-foreground.start>=DURATIONS[foreground.kind]){foreground=null;nextOffice=now+45000;}
   if(background&&(pressure>=.5||now-background.start>=DURATIONS[background.kind]||(context.automatic===false&&(context.busy||!context.handsFree)))){background=null;nextOffice=Math.max(nextOffice,now+45000);}
-  if(pending&&(now-pending.created>45000||((pending.kind==='passer'||VEHICLE_KINDS.includes(pending.kind))&&context.automatic===false&&(context.busy||!context.handsFree))))pending=null;
+  if(pending&&(now-pending.created>45000||((pending.kind==='passer'||OFFICE_VEHICLES.has(pending.kind))&&context.automatic===false&&(context.busy||!context.handsFree))))pending=null;
   if(pending&&!foreground&&!background&&!reaction&&context.admit!==false){
    const {kind,id,preview}=pending,isBackground=BACKGROUND.has(kind),isMajor=MAJOR.includes(kind);
    const safe=isBackground?pressure<.5&&(context.automatic!==false||(!context.busy&&context.handsFree)):!context.busy&&context.handsFree;
    if(safe&&(preview||now-lastMedium>=30000)&&(!isMajor||preview||now-lastMajor>=300000)){
     const task={kind,id,start:now,popCounted:false,preview};
+    if(kind===CART_STORY)task.variant=pending.variant;
     if(isBackground){background=task;if(kind==='birthday'&&!preview)birthdayUsed=true;}
     else {foreground=task;lastMedium=now;if(isMajor)lastMajor=now;}
     pending=null;
@@ -125,7 +129,7 @@ function copier(parent){
 function sceneBackground(parent,task,onCue){
  const {kind}=task;
  const actors=[];let machine=null,banner=null,cake=null,table=null;
- if(VEHICLE_KINDS.includes(kind))return {vehicle:mountOfficeVehicle(parent,kind,{onCue})};
+ if(OFFICE_VEHICLES.has(kind))return {vehicle:mountOfficeVehicle(parent,kind,{onCue})};
  if(kind==='passer')actors.push(extra(parent,{walking:task.walking,tone:task.walking?'#a5afbe':'#9ba9a4'}));
  if(kind==='coffee'){machine=copier(parent);move(machine,509,548,.85);actors.push(extra(parent,{walking:true}),extra(parent,{tone:'#bba786'}));}
  if(kind==='birthday'){
@@ -197,7 +201,11 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
  function updateRear(task,context){
   if(!task){if(backgroundId)clearRear({retire:context.busy&&!context.hidden&&!context.paused&&!context.reduced&&context.enabled!==false&&context.fresh!==false});return;}
   if(backgroundId!==task.id){clearRear();backgroundId=task.id;background=sceneBackground(rear,task,onCue);}
-  if(background.vehicle){const frame=background.vehicle.sample(task);task.visible=frame.visible;return;}
+  if(background.vehicle){
+   const frame=background.vehicle.sample(task,context);task.visible=frame.visible;
+   if(task.kind===CART_STORY){task.phase=frame.phase;task.payoff=frame.payoff;return frame.pose;}
+   return;
+  }
   const {actors,banner,cake,table}=background,t=task.progress;
   if(task.kind==='passer'){
    const actor=actors[0],f=colleagueFrame(t,context.character,actor.walking,context.pose);
@@ -476,9 +484,14 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
   if(front.parentNode!==target)target.append(front);
  }
  return {sample,observe:policy.request,updateContacts,
-  preview(kind){return policy.request(kind,'preview-'+Date.now()+'-'+Math.random(),{preview:true});},
+  preview(kind,{variant=0}={}){return policy.request(kind,'preview-'+Date.now()+'-'+Math.random(),{preview:true,variant});},
   cancel({retire=false}={}){if(disposed)return;policy.cancel();clearRear({retire});clearFront();latest={...latest,foreground:null,background:null,reaction:null};},
-  snapshot:()=>({...policy.snapshot(),foreground:latest.foreground?.kind??null,background:latest.background?.kind??null,reaction:latest.reaction?.kind??null,retiring:!!retirement}),
+  snapshot(){
+   const task=latest.background;
+   return {...policy.snapshot(),foreground:latest.foreground?.kind??null,background:task?.kind??null,
+    reaction:latest.reaction?.kind??null,retiring:!!retirement,
+    ...(task?.kind===CART_STORY?{backgroundTask:{...task}}:{})};
+  },
   dispose(){if(disposed)return;disposed=true;clearRear();policy.dispose();clearFront();rear.remove();front.remove();latest={...latest,foreground:null,background:null,reaction:null};}
  };
 }

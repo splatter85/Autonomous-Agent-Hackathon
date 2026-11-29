@@ -98,6 +98,21 @@ test('desk contacts share the quiet budget, retain surface acoustics and yield t
  assert.equal(sound.trace().at(-1).disposition,'reduced');
 });
 
+test('quiet squeeze has cast-specific PCM, one occurrence, room response and work cancellation',async()=>{
+ const casts=['pixel','nexus','atlas','aureus'];
+ const signatures=casts.map(character=>synthesizeCue('duck-squeak',{character}).samples);
+ for(let i=1;i<signatures.length;i++)assert.notDeepEqual(signatures[0],signatures[i]);
+ assert.notDeepEqual(synthesizeCue('duck-squeak',{room:'study'}).samples,synthesizeCue('duck-squeak',{room:'conservatory'}).samples);
+ const {sound,event,sources,advance}=mockAudio();await sound.setEnabled(true);
+ assert.equal(event('duck-squeak','squeeze-1',{character:'atlas',x:940,intensity:.45}),true);
+ assert.equal(event('duck-squeak','squeeze-1',{character:'atlas'}),false);
+ assert.equal(sound.trace().at(-1).robotId,'atlas');
+ const voice=sources.at(-1);assert.equal(event('scanner','new-work'),true);assert.ok(voice.stopTime>0);
+ advance(900);sound.setHidden(true);assert.equal(event('duck-squeak','hidden'),false);
+ sound.setHidden(false);assert.equal(event('duck-squeak','hidden'),false);
+ assert.equal(event('duck-squeak','reduced',{reduced:true}),false);
+});
+
 test('travel panning follows registered waypoints by cumulative distance',async()=>{
   const {sound,event,ctx,panners}=mockAudio();
   await sound.setEnabled(true);

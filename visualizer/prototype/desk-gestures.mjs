@@ -23,18 +23,19 @@ const casts = {
 
 /** Overlay the pose captured at the reading grip. The bend hinges about the
  * existing sheet pinch. Its world position always follows the visible hand. */
-export function samplePaperInspection({character, sequence=0, progress, basePose={}}) {
+export function samplePaperInspection({character, sequence=0, progress, basePose={}, side='left'}) {
   const cast = casts[character] ?? casts.pixel;
   const index = Number.isSafeInteger(sequence) && sequence >= 0 ? sequence % 3 : 0;
   const beat = inspections[(index + cast.offset) % inspections.length];
   const t = Number.isFinite(progress) ? progress : 0;
   const weight = smooth(t / .4) * smooth((1 - t) / .4) * cast.paperScale;
+  const direction=side==='right'?-1:1;
   return {
     variant:beat.variant,
     pose:{
-      leftShoulder:(basePose.leftShoulder ?? 0) + beat.shoulder * weight,
-      leftElbow:(basePose.leftElbow ?? 0) + beat.elbow * weight,
-      leftWrist:(basePose.leftWrist ?? 0) + beat.wrist * weight
+      [side+'Shoulder']:(basePose[side+'Shoulder'] ?? 0) + direction * beat.shoulder * weight,
+      [side+'Elbow']:(basePose[side+'Elbow'] ?? 0) + direction * beat.elbow * weight,
+      [side+'Wrist']:(basePose[side+'Wrist'] ?? 0) + direction * beat.wrist * weight
     },
     rotation:-12 + beat.rotation * weight,
     bend:.7 + beat.bend * weight

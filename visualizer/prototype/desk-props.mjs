@@ -1,4 +1,5 @@
 import {pixelContact, smoothstep} from './motion.js';
+import {DUCK_STORY, duckComedyFrame, storyVariant} from './office-comedy.mjs';
 
 // Original 1536 × 865 workshop registrations. These are ordinary right-arm
 // joints shared by all four installed rigs. No per-frame IK is necessary.
@@ -22,6 +23,8 @@ const SURFACE = pixelContact(SET_DOWN, 'right');
 const TIP = 27;
 const RIM_Y = 530;
 const EMPTY = Object.freeze({});
+const DUCK_HEAD='M-22 -2 Q-26 -4 -25 -10 Q-25 -17 -18 -18 Q-10 -19 -8 -12 Q-7 -8 -10 -5';
+const DUCK_BODY=DUCK_HEAD+' Q-1 -3 6 -8 Q9 -5 6 2 Q3 11 -11 11 Q-24 11 -27 5 Q-29 1 -22 -2Z';
 const clamp = t => Math.max(0, Math.min(1, t));
 const last = list => list[list.length - 1];
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -125,13 +128,24 @@ function drawProp(scene, kind) {
   }
   // A worn yellow rubber duck, facing out of the palm. Origin is its
   // near flank. The beak and face project clear of the front fingers.
-  element(art,'path',{d:'M-22 -2 Q-26 -4 -25 -10 Q-25 -17 -18 -18 Q-10 -19 -8 -12 Q-7 -8 -10 -5 Q-1 -3 6 -8 Q9 -5 6 2 Q3 11 -11 11 Q-24 11 -27 5 Q-29 1 -22 -2Z',fill:'#d9af4c',stroke:'#785c34','stroke-width':1.45});
+  const body=element(art,'path',{d:DUCK_BODY,fill:'#d9af4c',stroke:'#785c34','stroke-width':1.45});
   element(art,'path',{d:'M-24 -10 Q-28 -9 -34 -10 Q-33 -5 -24 -5Z',fill:'#c77942',stroke:'#825338','stroke-width':1.1});
-  element(art,'path',{d:'M-14 0 Q-6 -3 1 -4 Q-1 4 -10 5 Q-15 5 -15 3',fill:'#e8c667',stroke:'#b68a3f','stroke-width':1.1});
+  const wing=element(art,'path',{d:'M-14 0 Q-6 -3 1 -4 Q-1 4 -10 5 Q-15 5 -15 3',fill:'#e8c667',stroke:'#b68a3f','stroke-width':1.1});
   element(art,'path',{d:'M-22 -13 Q-21 -15 -18 -15',fill:'none',stroke:'#f7df85','stroke-linecap':'round','stroke-width':1.4});
   element(art,'circle',{cx:-21,cy:-11.1,r:1.65,fill:'#453e31'});
   element(art,'circle',{cx:-21.4,cy:-11.6,r:.45,fill:'#fff6da'});
-  return {prop, art, shadow};
+  return {prop, art, shadow, body, wing};
+}
+
+function squeezeDuck({body,wing}, pressure) {
+  // The scene grip stays at (0,0). Keep the head, eye and beak registered
+  // while the finger pressure folds the hollow tail and belly inward.
+  const tail=1-.64*pressure, belly=1-.48*pressure;
+  const shape=pressure===0 ? DUCK_BODY : DUCK_HEAD+
+    ` Q-1 -3 ${6*tail} ${-8*tail} Q${9*tail} ${-5*tail} ${6*tail} ${2*belly}`+
+    ` Q${3*tail} ${11*belly} -11 ${11*belly} Q-24 ${11*belly} -27 ${5*belly} Q-29 1 -22 -2Z`;
+  body.setAttribute('d',shape);
+  wing.setAttribute('transform',`scale(${1-.28*pressure} ${belly})`);
 }
 
 export function createDeskProps({scene, onCue = () => {}}) {
@@ -144,14 +158,18 @@ export function createDeskProps({scene, onCue = () => {}}) {
     active = null;
   }
 
-  function begin(kind, now, {id, preview=false, character, basePose=neutral} = {}) {
-    if (active || !['desk-top','desk-keepsake'].includes(kind) ||
+  function begin(kind, now, {id, preview=false, character, basePose=neutral, variant=0} = {}) {
+    if (active || !['desk-top','desk-keepsake',DUCK_STORY].includes(kind) ||
         !['pixel','nexus','atlas','aureus'].includes(character) || !Number.isFinite(now)) return false;
     const base = Object.fromEntries(FRAME.map(key => [key, Number(basePose[key]) || 0]));
     const sequence = normalSequence(kind, base, character);
     active = {kind,id,preview,character,base,sequence,start:now,art:drawProp(scene,kind),
       queuedCue:null,reactedAt:null,interrupted:false,progress:0,
       frame:readSequence(sequence,0),position:{...STOWED},visible:false,canInteract:false};
+    if (kind===DUCK_STORY) {
+      active.story={variant:storyVariant(variant),basePose,squeaks:new Set(),payoff:false};
+      active.art.prop.setAttribute('data-story-variant',active.story.variant);
+    }
     active.art.prop.setAttribute('transform',`translate(${STOWED.x} ${STOWED.y})`);
     return true;
   }
@@ -162,6 +180,10 @@ export function createDeskProps({scene, onCue = () => {}}) {
     active.interrupted = true;
     active.canInteract = false;
     active.queuedCue = null;
+    if (active.story) {
+      active.story.stowPressure=active.story.frame?.pressure??0;
+      active.story.stowRotation=active.story.frame?.wrist??0;
+    }
     active.start = now;
     active.art.prop.setAttribute('pointer-events','none');
     return true;
@@ -179,19 +201,28 @@ export function createDeskProps({scene, onCue = () => {}}) {
       if (previous.owner === 'hand' && frame.owner === 'desk') active.queuedCue='placement';
       if (previous.owner === 'hand' && frame.owner === 'storage') active.queuedCue='return';
     }
+    const story=active.story;
+    if (story&&!active.interrupted) {
+      story.frame=duckComedyFrame(time,active.character,story.variant,story.basePose);
+      if (story.frame.beat) {
+        frame.pose.rightWrist+=story.frame.wrist;
+        frame.grip=1-.25*smoothstep(clamp((time-3520)/220))*
+          (1-smoothstep(clamp((time-7380)/230)))*(1-story.frame.pressure);
+      }
+    }
     active.frame = frame;
     active.now = now;
-    active.canInteract = !active.interrupted && ['play','inspect'].includes(frame.stage) && active.reactedAt === null;
+    active.canInteract = !story && !active.interrupted && ['play','inspect'].includes(frame.stage) && active.reactedAt === null;
     // Only the right arm remains owned during a work interrupt.
     const overlay = active.interrupted
       ? Object.fromEntries(ARM.map(key=>[key,frame.pose[key]]))
-      : {...frame.pose, gazeX:.24, gazeY:.34};
+      : {...frame.pose,...(story?story.frame.pose:{gazeX:.24,gazeY:.34})};
     return {...overlay,rightGrip:frame.grip>0?'capsule':'open',rightGripAmount:frame.grip,rightArmDepth:frame.depth};
   }
 
   function updateContact(grip, gripLayer) {
     if (!active || !grip || !gripLayer) return;
-    const {kind,frame,art} = active;
+    const {kind,frame,art,story} = active;
     const isTop = kind === 'desk-top', inHand = frame.owner === 'hand';
     const anchor = inHand ? grip : frame.owner === 'desk' ? SURFACE : STOWED;
     const behind = frame.owner === 'storage' || (inHand && frame.depth === 'behind');
@@ -200,7 +231,7 @@ export function createDeskProps({scene, onCue = () => {}}) {
     active.position = {x:anchor.x, y:anchor.y};
     active.visible = !behind || anchor.y - (isTop ? 4 : 19) < RIM_Y;
     art.prop.setAttribute('data-owner',frame.owner);
-    art.prop.setAttribute('data-stage',frame.stage);
+    art.prop.setAttribute('data-stage',(!active.interrupted&&story?.frame?.beat)||frame.stage);
     art.prop.setAttribute('pointer-events',active.canInteract ? 'all' : 'none');
 
     const elapsed = Math.max(0,(active.now || active.start)-active.start);
@@ -224,6 +255,21 @@ export function createDeskProps({scene, onCue = () => {}}) {
       art.art.setAttribute('transform',inHand ? `rotate(${active.carryAngle || 0})` : `rotate(${wobble} 0 ${TIP})`);
       art.inlay.setAttribute('cx',String(-7*Math.cos(spin)));
       art.inlay.setAttribute('cy',String(8+2*Math.sin(spin)));
+    } else if (story) {
+      const comedy=story.frame;
+      const relax=1-smoothstep(clamp(elapsed/130));
+      const pressure=active.interrupted ? story.stowPressure*relax : comedy?.pressure??0;
+      squeezeDuck(art,pressure);
+      const wrist=active.interrupted ? story.stowRotation*relax : comedy?.wrist??0;
+      art.art.setAttribute('transform',`rotate(${wrist})`);
+      if (inHand&&active.visible&&!active.interrupted&&comedy) {
+        if (comedy.cue&&!story.squeaks.has(comedy.cue)) {
+          story.squeaks.add(comedy.cue);
+          onCue(DUCK_STORY,{id:active.id+'-squeak-'+comedy.cue,x:anchor.x,
+            intensity:comedy.cue===1?.45:.28,decorative:true});
+        }
+        if (comedy.payoff&&story.squeaks.has(1)) story.payoff=true;
+      }
     } else {
       const inspect = frame.stage === 'inspect' && !active.interrupted;
       const u = clamp((elapsed-3520)/(7610-3520));
@@ -264,9 +310,11 @@ export function createDeskProps({scene, onCue = () => {}}) {
 
   function snapshot() {
     if (!active) return null;
-    const {id,kind,preview,character,progress,visible,canInteract,interrupted,position,frame}=active;
-    return {id,kind,preview,character,stage:frame.stage,progress,visible,canInteract,
-      interrupted,owner:frame.owner,depth:frame.depth,position:{...position}};
+    const {id,kind,preview,character,progress,visible,canInteract,interrupted,position,frame,story}=active;
+    const stage=(!interrupted&&story?.frame?.beat)||frame.stage;
+    return {id,kind,preview,character,stage,progress,visible,canInteract,
+      interrupted,owner:frame.owner,depth:frame.depth,position:{...position},
+      ...(story?{variant:story.variant,payoff:story.payoff}:{})};
   }
 
   return {begin,sample,updateContact,interact,interrupt,cancel,snapshot,dispose:cancel};
