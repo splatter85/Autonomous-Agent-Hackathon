@@ -39,11 +39,11 @@ The send rule from Prompt 1 applies to every external effect.
 
 ## What enforces the limits
 
-Owner STOP, the native approvals and the host's permissions are the real limits. This skill describes a protection; it does not enforce one. When STOP or an owner hold is in Current Objectives, take no action.
+Owner STOP, the native approvals and the host's permissions are the real limits. This skill describes a protection; it does not enforce one. On this desk a per-session tool guard also limits which files you write and which commands you run; its refusal is a limit, not a fault to work around. When STOP or an owner hold is in Current Objectives, take no action.
 
 ## Verify
 
-The effect reads correctly at its destination, and the task's evidence names it: a reply's Message-ID, the calendar event, the report path.
+The effect reads correctly at its destination, and the task's evidence names it by desk path: the report, the reply copy `output/replies/N.eml` (the ledger keeps its Message-ID), `output/calendar/calendar.json`.
 
 ## If something fails
 
