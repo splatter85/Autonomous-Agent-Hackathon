@@ -3599,18 +3599,64 @@
             "kind": "created",
             "recorded_at": "2026-11-29T22:06:41.103589+00:00"
           },
-          "events": [],
+          "events": [
+            {
+              "completed_revision": "00054c92b105abc9b2e61faaaf0a27fc51a30c4877f7cd27a2f1923c4f72f451",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "419e028b-ab80-5f17-b8f2-59be69932495",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T23:39:22.673913+00:00",
+              "work_event_id": "work-db53bed3675985cd2a82"
+            }
+          ],
           "profile": "eutonos.work-attribution.v1"
         },
-        "last_work_request": "e8640aa6c5c5d00917a2a633deac2f022b0204784b02ea4584adfc0592443544",
+        "last_work_request": "ec05831d939ea54c980880c5a724a10e66f22a8d9285fed69e0c23acd2c9033a",
+        "owner_move_deferred": true,
         "progress": {
-          "basis": "G1-G4 integrated and independently reviewed; G5 checkpoint qualification active. Authorized later desk-popG6 and extended finalG7 remain planned.",
-          "percent": 65,
+          "basis": "G1-G7 complete: reproduced defects repaired; composed attachments and finite ownership; permanent copier; durable four-folder music and seven Country hats; cigarette/lighter/Bell story; visible witnessed desk-pop with flash,recoil,casing,variants,aligned debris and chained ten-second digital board. All three requested native GPT-6.2 Astra Ultra helpers were available with exclusive files and rotated non-author actual-render/motion reviews. Root alone integrated Git/native records. QualifiedE/F,concurrentBuilder,live desks and separateAV16/owner gates preserved. No main merge/deployment/submission.",
+          "percent": 100,
           "updated_on": "2026-11-29"
-        }
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "00054c92b105abc9b2e61faaaf0a27fc51a30c4877f7cd27a2f1923c4f72f451",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "419e028b-ab80-5f17-b8f2-59be69932495",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T23:39:22.673913+00:00",
+              "work_event_id": "work-db53bed3675985cd2a82"
+            },
+            "checks": [
+              "Final b12ea00: 322 Node tests; 207 callable Studio actions, 27 reference rows and 12 delayed cases.",
+              "Independent 48 shot combinations,32 board/headwear combinations,96 optic poses,nine interruptions and 9999.6ms continuous board hold pass.",
+              "Frozen G5/G6 native ABBA:5100 intervals,max16.8ms,none above25ms;full cleanup; final receipt9f3b1d09a0ffa5c373f41acee8732a998123708d5d1d74e8d03e3a0d20526a36.",
+              "98 exact raw Git export files,13582442 bytes,127 dependency edges;cold ordinary/Studio plus20 exact forward marks in three fresh sessions.",
+              "Independent prior37records,16RAM,59assets,protected source/Builder and331 E/F release payloads pass; earlier58021/58022 listeners preserved.",
+              "Runtime b12ea00f2a3fdb1818b907c01d720296ae5fb097 published to isolated branch;main eefcaa2af4fb58d4824e2657c6e69523f64cc261 unchanged;final native NAV/RAM and records-only publication follow this terminal lifecycle filing."
+            ],
+            "date": "2026-11-29",
+            "id": "work-db53bed3675985cd2a82",
+            "result": "G1-G7 complete: reproduced defects repaired; composed attachments and finite ownership; permanent copier; durable four-folder music and seven Country hats; cigarette/lighter/Bell story; visible witnessed desk-pop with flash,recoil,casing,variants,aligned debris and chained ten-second digital board. All three requested native GPT-6.2 Astra Ultra helpers were available with exclusive files and rotated non-author actual-render/motion reviews. Root alone integrated Git/native records. QualifiedE/F,concurrentBuilder,live desks and separateAV16/owner gates preserved. No main merge/deployment/submission.",
+            "status": "completed",
+            "what": "Complete the scoped Package G engineering campaign after all seven stages.",
+            "why": "All admitted implementation and engineering acceptance gates are fulfilled on the owner's isolated branch; native completion is explicitly bounded to Package G."
+          }
+        ]
       },
       "id": "agent-visualizer-polish-g",
-      "status": "active",
+      "status": "completed",
       "summary": "Owner-authorized follow-up on November 29, 2026: fix confirmed defects, strengthen animation and actual-music ownership, add country hats for all cast and a finite cigarette/lighter/Bell interruption story. Preserve qualified E/F, live desks, isolated branch and separate AV16/owner gates.",
       "title": "Agent Visualizer Package G - defects, architecture and musical office stories",
       "type": "campaign"
@@ -3923,19 +3969,61 @@
             "kind": "created",
             "recorded_at": "2026-11-29T22:06:41.103589+00:00"
           },
-          "events": [],
+          "events": [
+            {
+              "completed_revision": "b383ea76487174768da7493fd6d29bb276cf1b0318da5e5d2de03b7119c5e09e",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "6b1c30d3-5280-5288-bf34-8ebbf3cf542c",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T23:07:45.803385+00:00",
+              "work_event_id": "work-bbd8b34c4de59f7d6650"
+            }
+          ],
           "profile": "eutonos.work-attribution.v1"
         },
-        "last_work_request": "c78d171c3e5df46dd0fcea03ce8c9b00e71a29487abb0af07fb8bc592e5976f3",
+        "last_work_request": "cfda9b21d647538a1a150c44f796efb2f4f03f08bf93f3eda7157486b8114077",
         "progress": {
-          "basis": "Full206-case native Studio and310Node checks pass; final matchedABBA and immutable standalone export verification in progress.",
-          "percent": 65,
+          "basis": "Runtime fba1743572ec0474b24715e1e47d4daaf624acba; checkpoint records72b7d05ae4196eedc0f2533adf58443e16b6e262; standalone package-g-checkpoint-fba1743. All310Node and206Studio cases pass. Matched4339intervals p95 16.7-16.8ms,max16.8ms, no>25ms.96rawGit payloads and125staticedges verified; fresh exported smoke/Country scenes pass.",
+          "percent": 100,
           "updated_on": "2026-11-29"
-        }
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "b383ea76487174768da7493fd6d29bb276cf1b0318da5e5d2de03b7119c5e09e",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "6b1c30d3-5280-5288-bf34-8ebbf3cf542c",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T23:07:45.803385+00:00",
+              "work_event_id": "work-bbd8b34c4de59f7d6650"
+            },
+            "checks": [
+              "evidence/polish-g/g5-delivery.md, performance/receipt.json and g5-export-{closure,browser,recipes}.",
+              "All37prior native records,16priorRAM,59artfiles, selectedBuilder, qualifiedE/F and live desks preserved; independent AV16/owner gates remain open.",
+              "This is a checkpoint; final scoped NAV/RAM closeout moves to G7 after already-admitted later owner additions."
+            ],
+            "date": "2026-11-29",
+            "id": "work-bbd8b34c4de59f7d6650",
+            "result": "Runtime fba1743572ec0474b24715e1e47d4daaf624acba; checkpoint records72b7d05ae4196eedc0f2533adf58443e16b6e262; standalone package-g-checkpoint-fba1743. All310Node and206Studio cases pass. Matched4339intervals p95 16.7-16.8ms,max16.8ms, no>25ms.96rawGit payloads and125staticedges verified; fresh exported smoke/Country scenes pass.",
+            "status": "completed",
+            "what": "Qualified and published the G2-G4 runtime, independent native motion/render/lifecycle and all catalog regressions, matched performance, exact standalone export and preservation proof.",
+            "why": "Create the required isolated checkpoint before the owner's later desk-pop enhancement."
+          }
+        ]
       },
       "id": "agent-visualizer-polish-g-g5",
       "parent_id": "agent-visualizer-polish-g",
-      "status": "active",
+      "status": "completed",
       "summary": "Rotate all three Astra Ultra helpers into non-author actual-render/motion review; qualify regression, lifecycle, local metadata, performance and standalone export; publish isolated target and native closeout while preserving E/F and open AV16/owner acceptance.",
       "title": "G5 - Independent qualification and isolated delivery",
       "type": "stage"
@@ -3954,13 +4042,62 @@
             "kind": "created",
             "recorded_at": "2026-11-29T22:31:25.802510+00:00"
           },
-          "events": [],
+          "events": [
+            {
+              "completed_revision": "8124823a391490b29e4b2f91d59e975a639c93905a770318c51e62a5e3145b22",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "e6d08dc2-222e-5869-9055-b495fadec6c5",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T23:29:01.077420+00:00",
+              "work_event_id": "work-3f8eebcb24b968cd0d2b"
+            }
+          ],
           "profile": "eutonos.work-attribution.v1"
-        }
+        },
+        "last_work_request": "cdd1607b08612bfcfe4ac6074aa8401039d0beda6f4ef54ae72c3fa8d29a2143",
+        "progress": {
+          "basis": "Published frozen b12ea00f2a3fdb1818b907c01d720296ae5fb097 on the isolated branch; 322 Node checks pass. Independent actual-render/motion, audio and temporal reviews pass all four casts/rooms and32 bare/Country board combinations.",
+          "percent": 100,
+          "updated_on": "2026-11-29"
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "8124823a391490b29e4b2f91d59e975a639c93905a770318c51e62a5e3145b22",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "e6d08dc2-222e-5869-9055-b495fadec6c5",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T23:29:01.077420+00:00",
+              "work_event_id": "work-3f8eebcb24b968cd0d2b"
+            },
+            "checks": [
+              "48 cast/room/variant actual rig shots commit once; material residual<=0.000176 scene units; real sampled arm kick17.37-17.46; clear pupils.",
+              "32 public forward marks, visible flash739-746pixels/casing>=86pixels; both physical chain contacts0 error; 807 continuous frames observed816.5ms descent,9999.6ms hold and750.1ms retract.",
+              "Nine ordinary lifecycle/source takeover checks retain witnessed tab count and clear every transient owner; pre-shot cancel leaves countunchanged. Sound 0.5x/2x contacts and atomic readout pass.",
+              "evidence/polish-g/art/desk-pop, g6-studio and music/g6-desk-pop-*.json; final extended regression/performance/export/native closeout remainG7."
+            ],
+            "date": "2026-11-29",
+            "id": "work-3f8eebcb24b968cd0d2b",
+            "result": "Published frozen b12ea00f2a3fdb1818b907c01d720296ae5fb097 on the isolated branch; 322 Node checks pass. Independent actual-render/motion, audio and temporal reviews pass all four casts/rooms and32 bare/Country board combinations.",
+            "status": "completed",
+            "what": "Implemented witnessed desk-pop event ownership, three firing poses, real arm/prop recoil, visible muzzle flash and side casing, exact rendered-ray ceiling fallout and digital board suspended by two chains.",
+            "why": "Fulfill the later owner request after the qualified G5 checkpoint."
+          }
+        ]
       },
       "id": "agent-visualizer-polish-g-g6",
       "parent_id": "agent-visualizer-polish-g",
-      "status": "planned",
+      "status": "completed",
       "summary": "Owner-added later campaign stage: digital counter board lowers from the top of the window on two chains after an actual desk pop, updates witnessed count, holds about10s and retracts. Add/refine muzzle flash, side-ejected casing, visible recoil, bounded per-occurrence firing pose variation, and debris aligned to the gun's actual rendered ray.",
       "title": "G6 - Chained digital desk-pop counter and physical firing polish",
       "type": "stage"
@@ -3979,13 +4116,64 @@
             "kind": "created",
             "recorded_at": "2026-11-29T22:31:25.802510+00:00"
           },
-          "events": [],
+          "events": [
+            {
+              "completed_revision": "0cd07ab3353ff22c74d872c02ff3f8788e4aa0164c2774a7c571693258c1af55",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "e4090804-abed-5626-bbb5-84346cdb0f7c",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T23:39:22.673913+00:00",
+              "work_event_id": "work-52246e82912dc2068bca"
+            }
+          ],
           "profile": "eutonos.work-attribution.v1"
-        }
+        },
+        "last_work_request": "122cb91451a272c6bf050f1fbc9609d48efa320f12193928dd22e836f9814baa",
+        "progress": {
+          "basis": "PASS at b12ea00f2a3fdb1818b907c01d720296ae5fb097. No unresolved in-scope engineering defect. Final98-file standalone uses Splatter58023; F58021/58022 and qualifiedE/F copies preserved. Root inspected the delivered room/shot/variation contact sheets. Scoped NAV/RAM and records-only publication are the final administrative steps; AV16 and owner acceptance remain independent.",
+          "percent": 100,
+          "updated_on": "2026-11-29"
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "0cd07ab3353ff22c74d872c02ff3f8788e4aa0164c2774a7c571693258c1af55",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "e4090804-abed-5626-bbb5-84346cdb0f7c",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T23:39:22.673913+00:00",
+              "work_event_id": "work-52246e82912dc2068bca"
+            },
+            "checks": [
+              "Final b12ea00: 322 Node tests; 207 callable Studio actions, 27 reference rows and 12 delayed cases.",
+              "Independent 48 shot combinations,32 board/headwear combinations,96 optic poses,nine interruptions and 9999.6ms continuous board hold pass.",
+              "Frozen G5/G6 native ABBA:5100 intervals,max16.8ms,none above25ms;full cleanup; final receipt9f3b1d09a0ffa5c373f41acee8732a998123708d5d1d74e8d03e3a0d20526a36.",
+              "98 exact raw Git export files,13582442 bytes,127 dependency edges;cold ordinary/Studio plus20 exact forward marks in three fresh sessions.",
+              "Independent prior37records,16RAM,59assets,protected source/Builder and331 E/F release payloads pass; earlier58021/58022 listeners preserved.",
+              "Runtime b12ea00f2a3fdb1818b907c01d720296ae5fb097 published to isolated branch;main eefcaa2af4fb58d4824e2657c6e69523f64cc261 unchanged;final native NAV/RAM and records-only publication follow this terminal lifecycle filing."
+            ],
+            "date": "2026-11-29",
+            "id": "work-52246e82912dc2068bca",
+            "result": "PASS at b12ea00f2a3fdb1818b907c01d720296ae5fb097. No unresolved in-scope engineering defect. Final98-file standalone uses Splatter58023; F58021/58022 and qualifiedE/F copies preserved. Root inspected the delivered room/shot/variation contact sheets. Scoped NAV/RAM and records-only publication are the final administrative steps; AV16 and owner acceptance remain independent.",
+            "status": "completed",
+            "what": "Complete frozen-source G7 engineering qualification and isolated standalone delivery.",
+            "why": "The owner authorized finishing G1-G7, fixing defects and architecture, and the later digital board/shot-effect additions on the isolated campaign target."
+          }
+        ]
       },
       "id": "agent-visualizer-polish-g-g7",
       "parent_id": "agent-visualizer-polish-g",
-      "status": "planned",
+      "status": "completed",
       "summary": "After G6, independently qualify actual shot/contact/recoil/casing/trajectory and counter10s lifecycle; regress prior G1-G5, compare performance, refresh canonical standalone export and final isolated/native delivery while preserving E/F/live desks and separate AV16/owner gates.",
       "title": "G7 - Extended qualification and final delivery",
       "type": "stage"

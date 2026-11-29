@@ -1,0 +1,147 @@
+{
+  "baseline": "549cf6dfe5836e69bce1c2f53b00c274fa135f1d",
+  "listeners": [
+    {
+      "address": "127.0.0.1",
+      "commandLine": "\"C:\\Program Files\\Python314\\python.exe\" -B -m http.server 58021 --bind 127.0.0.1 --directory C:\\Users\\splat\\agent-visualizer-releases\\package-f-ed7107d",
+      "executable": "python.exe",
+      "pid": 7316,
+      "port": 58021,
+      "verifiedServingRoot": "C:\\Users\\splat\\agent-visualizer-releases\\package-f-ed7107d"
+    },
+    {
+      "address": "127.0.0.1",
+      "commandLine": "\"C:\\Program Files\\Python314\\python.exe\" -B -m http.server 58022 --bind 127.0.0.1 --directory C:\\Users\\splat\\agent-visualizer-releases\\package-f-f388f79",
+      "executable": "python.exe",
+      "pid": 15964,
+      "port": 58022,
+      "verifiedServingRoot": "C:\\Users\\splat\\agent-visualizer-releases\\package-f-f388f79"
+    }
+  ],
+  "method": "Independent raw Git object bytes, versioned allowlist, manifest-field digest, recursive regular-file enumeration and SHA-256 on each protected release; local socket and process command-line reads; existing G preservation comparator plus independent Builder and selected-work JSON checks. No HTTP or browser activity.",
+  "native": {
+    "addedIds": [
+      "agent-visualizer-polish-g",
+      "agent-visualizer-polish-g-g1",
+      "agent-visualizer-polish-g-g2",
+      "agent-visualizer-polish-g-g3",
+      "agent-visualizer-polish-g-g4",
+      "agent-visualizer-polish-g-g5",
+      "agent-visualizer-polish-g-g6",
+      "agent-visualizer-polish-g-g7"
+    ],
+    "builderRecordIds": [
+      "agentware-contest-build",
+      "agentware-contest-stage-1",
+      "agentware-contest-stage-2",
+      "agentware-contest-stage-3",
+      "agentware-contest-stage-3b",
+      "agentware-contest-stage-4",
+      "agentware-contest-stage-5"
+    ],
+    "builderRecordsDigest": "d4fc53d8bc9b46dbabc67808c1f434f0ce294f9383ffa90d79dec07896abba42",
+    "changedHistoricalEorF": [],
+    "changedOldRecords": [],
+    "changedProtectedFiles": [],
+    "comparatorSourceSha256": "f35cb6efd305498be0e5c8e8809cf2846383bbde580a301f16f30594ec793186",
+    "existingComparator": "visualizer/prototype/qa/polish-g-preservation.py",
+    "oldRecordCount": 37,
+    "oldRecordOrderPreserved": true,
+    "priorRecordsDigest": "699d766667a2cbd7ebdf22d5c4c24b302333132a66e04579b6e05dc9c9e5cb1e",
+    "protectedFilesDigest": "27f5d247ac6656480c87a2b164040e73e9d1aa41b401d37e5a97ff7034ab2f78",
+    "protectedRuntimePaths": [
+      "visualizer/prototype/observations.js",
+      "visualizer/prototype/observation-feed.mjs",
+      "visualizer/prototype/observation-source.json",
+      "visualizer/prototype/receiving-arrivals.mjs",
+      "visualizer/prototype/receiving-couriers.mjs",
+      "visualizer/prototype/receiving-delivery.mjs",
+      "visualizer/prototype/receiving-equipment.mjs",
+      "visualizer/prototype/sandbox-control.mjs"
+    ],
+    "selectedTaskBlockDigest": "dfaa4aaf5189cff5f6c7a6d5c6cc2494a000c9b0e986353e4c976994d1e6a46e",
+    "stringComparison": "CRLF-normalized for JSON/JS/MJS/Markdown protected checkout files; native record blocks compared structurally; standalones and binary art compared as exact bytes.",
+    "unchangedArtFiles": 59,
+    "unchangedRamFiles": 16,
+    "workOrderAfter": {
+      "current": [
+        "agentware-contest-build",
+        "agent-visualizer",
+        "agent-visualizer-polish-g"
+      ],
+      "next": [],
+      "profile": "eutonos.work-order.v1"
+    },
+    "workOrderBefore": {
+      "current": [
+        "agentware-contest-build",
+        "agent-visualizer"
+      ],
+      "next": [],
+      "profile": "eutonos.work-order.v1"
+    }
+  },
+  "observedUtc": "2026-11-29T23:31:50.514645+00:00",
+  "passed": true,
+  "standalones": {
+    "frozenF": {
+      "allowlistBlob": "b687146a7939356898b1cdbd92d6bdafd34589c0",
+      "disabledSource": true,
+      "exporterBlob": "881b3bc16e7124f194dea644efdc631e27c29c0c",
+      "filesCompared": 88,
+      "inventoryDigest": "cc406ead80880dacd633778261daa8924641675f13d792aa2e5d28e72cb4d4cb",
+      "linksOrJunctions": [],
+      "manifestFieldsSha256": "57752076b76cff53a3d4c7639e7c38bd59371ca03af9f54f4945c8a899804441",
+      "manifestSha256": "a420cfdc12cebe52f5a05f104a642e75cefb5719a11c35550f387fcd626a809d",
+      "path": "C:\\Users\\splat\\agent-visualizer-releases\\package-f-f388f79",
+      "payloadBytes": 13485726,
+      "pin": "f388f7965dcf217788f050db7e75ed5bad653961",
+      "unmanagedFilesAndDirectories": []
+    },
+    "originalF1F2": {
+      "allowlistBlob": "35ef595beca18b6253ec633aa7ec06c3fb634574",
+      "disabledSource": true,
+      "exporterBlob": "881b3bc16e7124f194dea644efdc631e27c29c0c",
+      "filesCompared": 85,
+      "inventoryDigest": "d4595bd7bc4be7effb2f19d9a26c26739dff8ca790bc2f6f50ec06f85fa08d68",
+      "linksOrJunctions": [],
+      "manifestFieldsSha256": "32c7ddba0f302dc84f5da4a5c804fade4eb992c4c4186206eb16ce548fc6864d",
+      "manifestSha256": "ef83a920a80980f56bacad0c10bf066659be36af99c1936100656af9fb091ce7",
+      "path": "C:\\Users\\splat\\agent-visualizer-releases\\package-f-ed7107d",
+      "payloadBytes": 13443533,
+      "pin": "ed7107de5d7f3f5db958f51934bb4f55f0b716b4",
+      "unmanagedFilesAndDirectories": []
+    },
+    "qualifiedEAdapters": [
+      {
+        "allowlistBlob": "466698573d6b068db1336ab3ad0989679e54c81e",
+        "disabledSource": true,
+        "exporterBlob": "881b3bc16e7124f194dea644efdc631e27c29c0c",
+        "filesCompared": 79,
+        "inventoryDigest": "3c2cf2c1aeafa342f981e15712b1fdf458d382b68b0133d4ee16d80efa560399",
+        "linksOrJunctions": [],
+        "manifestFieldsSha256": "c11699274e0120ed5f17a0381677a6050ab08fb86e5cc1782104088d032c0d32",
+        "manifestSha256": "db5599394352062ab07d655da50ea8441196189f1a50059a048c6a53b4e6957c",
+        "path": "C:\\Users\\splat\\agent-visualizer-releases\\av20-a85f798\\codex",
+        "payloadBytes": 13361575,
+        "pin": "a85f798ef000934022b64dcfaba782e4e99552e2",
+        "unmanagedFilesAndDirectories": []
+      },
+      {
+        "allowlistBlob": "466698573d6b068db1336ab3ad0989679e54c81e",
+        "disabledSource": true,
+        "exporterBlob": "881b3bc16e7124f194dea644efdc631e27c29c0c",
+        "filesCompared": 79,
+        "inventoryDigest": "3c2cf2c1aeafa342f981e15712b1fdf458d382b68b0133d4ee16d80efa560399",
+        "linksOrJunctions": [],
+        "manifestFieldsSha256": "c11699274e0120ed5f17a0381677a6050ab08fb86e5cc1782104088d032c0d32",
+        "manifestSha256": "db5599394352062ab07d655da50ea8441196189f1a50059a048c6a53b4e6957c",
+        "path": "C:\\Users\\splat\\agent-visualizer-releases\\av20-a85f798\\hermes",
+        "payloadBytes": 13361575,
+        "pin": "a85f798ef000934022b64dcfaba782e4e99552e2",
+        "unmanagedFilesAndDirectories": []
+      }
+    ]
+  },
+  "worktreeHead": "b12ea00f2a3fdb1818b907c01d720296ae5fb097"
+}

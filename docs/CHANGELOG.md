@@ -9,6 +9,34 @@ Derived from closeout results; agents write each result once.
 ```tokenslang-change
 {
   "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-db53bed3675985cd2a82",
+  "title": "Agent Visualizer Package G - defects, architecture and musical office stories",
+  "summary": "G1-G7 complete: reproduced defects repaired; composed attachments and finite ownership; permanent copier; durable four-folder music and seven Country hats; cigarette/lighter/Bell story; visible witnessed desk-pop with flash,recoil,casing,variants,aligned debris and chained ten-second digital board. All three requested native GPT-6.2 Astra Ultra helpers were available with exclusive files and rotated non-author actual-render/motion reviews. Root alone integrated Git/native records. QualifiedE/F,concurrentBuilder,live desks and separateAV16/owner gates preserved. No main merge/deployment/submission.",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "agent-visualizer-polish-g",
+    "why": "All admitted implementation and engineering acceptance gates are fulfilled on the owner's isolated branch; native completion is explicitly bounded to Package G.",
+    "checks": [
+      "Final b12ea00: 322 Node tests; 207 callable Studio actions, 27 reference rows and 12 delayed cases.",
+      "Independent 48 shot combinations,32 board/headwear combinations,96 optic poses,nine interruptions and 9999.6ms continuous board hold pass.",
+      "Frozen G5/G6 native ABBA:5100 intervals,max16.8ms,none above25ms;full cleanup; final receipt9f3b1d09a0ffa5c373f41acee8732a998123708d5d1d74e8d03e3a0d20526a36.",
+      "98 exact raw Git export files,13582442 bytes,127 dependency edges;cold ordinary/Studio plus20 exact forward marks in three fresh sessions.",
+      "Independent prior37records,16RAM,59assets,protected source/Builder and331 E/F release payloads pass; earlier58021/58022 listeners preserved.",
+      "Runtime b12ea00f2a3fdb1818b907c01d720296ae5fb097 published to isolated branch;main eefcaa2af4fb58d4824e2657c6e69523f64cc261 unchanged;final native NAV/RAM and records-only publication follow this terminal lifecycle filing."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
   "id": "work-d47e101004ad40d0426d",
   "title": "G3 - Country cowboy wardrobe",
   "summary": "Integrated and published isolated target fba1743572ec0474b24715e1e47d4daaf624acba. GitHub readback matches; main remains eefcaa2af4fb58d4824e2657c6e69523f64cc261. 310 Node checks and206/206 full Studio cases pass. G5 combined performance/export checkpoint and laterG6/G7 remain.",
@@ -78,6 +106,31 @@ Derived from closeout results; agents write each result once.
       "12 deferred assertions, real-time Pause/Resume, visual speed, hide/reset, zero residual sound loops, responsive desktop/mobile screens and runtime-failure recovery independently verified.",
       "Cold standalone export: all 85 paths/lengths/SHA256/Git blobs match; zero missing or external requests; actual courier contact and idle pen rendered.",
       "Twelve export/refresh boundary checks pass from preserved E a85f798 to F ed7107, including byte-exact entry configuration preservation."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-bbd8b34c4de59f7d6650",
+  "title": "G5 - Independent qualification and isolated delivery",
+  "summary": "Runtime fba1743572ec0474b24715e1e47d4daaf624acba; checkpoint records72b7d05ae4196eedc0f2533adf58443e16b6e262; standalone package-g-checkpoint-fba1743. All310Node and206Studio cases pass. Matched4339intervals p95 16.7-16.8ms,max16.8ms, no>25ms.96rawGit payloads and125staticedges verified; fresh exported smoke/Country scenes pass.",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "agent-visualizer-polish-g-g5",
+    "why": "Create the required isolated checkpoint before the owner's later desk-pop enhancement.",
+    "checks": [
+      "evidence/polish-g/g5-delivery.md, performance/receipt.json and g5-export-{closure,browser,recipes}.",
+      "All37prior native records,16priorRAM,59artfiles, selectedBuilder, qualifiedE/F and live desks preserved; independent AV16/owner gates remain open.",
+      "This is a checkpoint; final scoped NAV/RAM closeout moves to G7 after already-admitted later owner additions."
     ]
   }
 }
@@ -270,6 +323,34 @@ Derived from closeout results; agents write each result once.
 ```tokenslang-change
 {
   "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-52246e82912dc2068bca",
+  "title": "G7 - Extended qualification and final delivery",
+  "summary": "PASS at b12ea00f2a3fdb1818b907c01d720296ae5fb097. No unresolved in-scope engineering defect. Final98-file standalone uses Splatter58023; F58021/58022 and qualifiedE/F copies preserved. Root inspected the delivered room/shot/variation contact sheets. Scoped NAV/RAM and records-only publication are the final administrative steps; AV16 and owner acceptance remain independent.",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "agent-visualizer-polish-g-g7",
+    "why": "The owner authorized finishing G1-G7, fixing defects and architecture, and the later digital board/shot-effect additions on the isolated campaign target.",
+    "checks": [
+      "Final b12ea00: 322 Node tests; 207 callable Studio actions, 27 reference rows and 12 delayed cases.",
+      "Independent 48 shot combinations,32 board/headwear combinations,96 optic poses,nine interruptions and 9999.6ms continuous board hold pass.",
+      "Frozen G5/G6 native ABBA:5100 intervals,max16.8ms,none above25ms;full cleanup; final receipt9f3b1d09a0ffa5c373f41acee8732a998123708d5d1d74e8d03e3a0d20526a36.",
+      "98 exact raw Git export files,13582442 bytes,127 dependency edges;cold ordinary/Studio plus20 exact forward marks in three fresh sessions.",
+      "Independent prior37records,16RAM,59assets,protected source/Builder and331 E/F release payloads pass; earlier58021/58022 listeners preserved.",
+      "Runtime b12ea00f2a3fdb1818b907c01d720296ae5fb097 published to isolated branch;main eefcaa2af4fb58d4824e2657c6e69523f64cc261 unchanged;final native NAV/RAM and records-only publication follow this terminal lifecycle filing."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
   "id": "work-48aae1bb9288225d57b8",
   "title": "F3 - Inspection and capture tools",
   "summary": "F3 qualified and published to isolated origin/work/agent-visualizer-polish-f-20261129 at b733657d1ad338779aa5154d78f5f29ca23aa941. Main remains eefcaa2. E release and source/owner gates preserved.",
@@ -288,6 +369,32 @@ Derived from closeout results; agents write each result once.
       "18 exact bookmarks across six continuous recipes froze for 960 ms and retained prop ownership; native/export image comparison below 0.3 of 255 mean absolute error per channel.",
       "Independent native browser verifies repeat, loading/Stop guards, batch cancellation/pagehide/replacement, zero source/music requests, manual work pause and matching actual/status/PNG phase.",
       "Actual desktop/mobile capture UI reviewed by author and lead. Three confirmed defects repaired and independently rechecked."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-3f8eebcb24b968cd0d2b",
+  "title": "G6 - Chained digital desk-pop counter and physical firing polish",
+  "summary": "Published frozen b12ea00f2a3fdb1818b907c01d720296ae5fb097 on the isolated branch; 322 Node checks pass. Independent actual-render/motion, audio and temporal reviews pass all four casts/rooms and32 bare/Country board combinations.",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "agent-visualizer-polish-g-g6",
+    "why": "Fulfill the later owner request after the qualified G5 checkpoint.",
+    "checks": [
+      "48 cast/room/variant actual rig shots commit once; material residual<=0.000176 scene units; real sampled arm kick17.37-17.46; clear pupils.",
+      "32 public forward marks, visible flash739-746pixels/casing>=86pixels; both physical chain contacts0 error; 807 continuous frames observed816.5ms descent,9999.6ms hold and750.1ms retract.",
+      "Nine ordinary lifecycle/source takeover checks retain witnessed tab count and clear every transient owner; pre-shot cancel leaves countunchanged. Sound 0.5x/2x contacts and atomic readout pass.",
+      "evidence/polish-g/art/desk-pop, g6-studio and music/g6-desk-pop-*.json; final extended regression/performance/export/native closeout remainG7."
     ]
   }
 }

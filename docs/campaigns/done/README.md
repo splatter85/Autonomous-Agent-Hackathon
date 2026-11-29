@@ -5,3 +5,4 @@ Filed campaigns retain their stages, evidence and stable IDs.
 | Work | State | Progress |
 | --- | --- | --- |
 | [agent-visualizer-polish-f · Package F - Animation Test Studio and Supporting Cast](../../WORK_ITEMS.md) | completed | Complete |
+| [agent-visualizer-polish-g · Agent Visualizer Package G - defects, architecture and musical office stories](../../WORK_ITEMS.md) | completed | Complete |

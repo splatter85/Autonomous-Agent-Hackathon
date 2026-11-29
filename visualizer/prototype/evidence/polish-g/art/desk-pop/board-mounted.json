@@ -1,0 +1,1455 @@
+{
+ "method": "Actual native 1536x865 public pose.view-front per Worker and room, bare and wearing individually mounted production cowboy hats. Production board on original office-life layer. Paint masks use RGB difference >12 for board-only vs empty room, and Worker+headwear vs empty room, on the same frozen frame. Their intersection tests true cast/board overlap.",
+ "served": {
+  "app.js": "c5da24b69d1a4323b05bca0e3e3b286be83a56546fbffc34c6de385a890c7713",
+  "scene.js": "622edc6ff767573e8752720ea5de5178b3bfb3ec702e87703024ab777d631c37",
+  "pixel-head.js": "f480127fe1b6ce77d4f7aab919dc45104f92c51c842180b08f7d25a0e81f27a7",
+  "desk-pop-board.mjs": "f12e0fbedc62eaec5c1038aaa798b7609b6b8204573db400155c084b012aa150",
+  "cast-rig.js": "bb7fe9cbb44b9577f4fd4660356d7030834aefd033fe8182c852bc763162a3b3"
+ },
+ "cases": [
+  {
+   "room": "bright",
+   "worker": "pixel",
+   "countryHat": false,
+   "count": 1,
+   "displayed": "1",
+   "boardPaintPixels": 4866,
+   "silhouetteIntersectionPixels": 0,
+   "changedRolePanelPixels": [
+    0,
+    0
+   ],
+   "litDigitPixels": 392,
+   "chainToLugError": [
+    0.0,
+    0.0
+   ],
+   "roof": [
+    [
+     682,
+     0
+    ],
+    [
+     754,
+     0
+    ]
+   ],
+   "lug": [
+    [
+     682,
+     32
+    ],
+    [
+     754,
+     32
+    ]
+   ]
+  },
+  {
+   "room": "bright",
+   "worker": "pixel",
+   "countryHat": true,
+   "count": 1,
+   "displayed": "1",
+   "boardPaintPixels": 4866,
+   "silhouetteIntersectionPixels": 0,
+   "changedRolePanelPixels": [
+    0,
+    0
+   ],
+   "litDigitPixels": 392,
+   "chainToLugError": [
+    0.0,
+    0.0
+   ],
+   "roof": [
+    [
+     682,
+     0
+    ],
+    [
+     754,
+     0
+    ]
+   ],
+   "lug": [
+    [
+     682,
+     32
+    ],
+    [
+     754,
+     32
+    ]
+   ]
+  },
+  {
+   "room": "bright",
+   "worker": "nexus",
+   "countryHat": false,
+   "count": 1,
+   "displayed": "1",
+   "boardPaintPixels": 4866,
+   "silhouetteIntersectionPixels": 0,
+   "changedRolePanelPixels": [
+    0,
+    0
+   ],
+   "litDigitPixels": 392,
+   "chainToLugError": [
+    0.0,
+    0.0
+   ],
+   "roof": [
+    [
+     682,
+     0
+    ],
+    [
+     754,
+     0
+    ]
+   ],
+   "lug": [
+    [
+     682,
+     32
+    ],
+    [
+     754,
+     32
+    ]
+   ]
+  },
+  {
+   "room": "bright",
+   "worker": "nexus",
+   "countryHat": true,
+   "count": 1,
+   "displayed": "1",
+   "boardPaintPixels": 4866,
+   "silhouetteIntersectionPixels": 0,
+   "changedRolePanelPixels": [
+    0,
+    0
+   ],
+   "litDigitPixels": 392,
+   "chainToLugError": [
+    0.0,
+    0.0
+   ],
+   "roof": [
+    [
+     682,
+     0
+    ],
+    [
+     754,
+     0
+    ]
+   ],
+   "lug": [
+    [
+     682,
+     32
+    ],
+    [
+     754,
+     32
+    ]
+   ]
+  },
+  {
+   "room": "bright",
+   "worker": "atlas",
+   "countryHat": false,
+   "count": 1,
+   "displayed": "1",
+   "boardPaintPixels": 4866,
+   "silhouetteIntersectionPixels": 0,
+   "changedRolePanelPixels": [
+    0,
+    0
+   ],
+   "litDigitPixels": 392,
+   "chainToLugError": [
+    0.0,
+    0.0
+   ],
+   "roof": [
+    [
+     682,
+     0
+    ],
+    [
+     754,
+     0
+    ]
+   ],
+   "lug": [
+    [
+     682,
+     32
+    ],
+    [
+     754,
+     32
+    ]
+   ]
+  },
+  {
+   "room": "bright",
+   "worker": "atlas",
+   "countryHat": true,
+   "count": 1,
+   "displayed": "1",
+   "boardPaintPixels": 4866,
+   "silhouetteIntersectionPixels": 0,
+   "changedRolePanelPixels": [
+    0,
+    0
+   ],
+   "litDigitPixels": 392,
+   "chainToLugError": [
+    0.0,
+    0.0
+   ],
+   "roof": [
+    [
+     682,
+     0
+    ],
+    [
+     754,
+     0
+    ]
+   ],
+   "lug": [
+    [
+     682,
+     32
+    ],
+    [
+     754,
+     32
+    ]
+   ]
+  },
+  {
+   "room": "bright",
+   "worker": "aureus",
+   "countryHat": false,
+   "count": 1,
+   "displayed": "1",
+   "boardPaintPixels": 4866,
+   "silhouetteIntersectionPixels": 0,
+   "changedRolePanelPixels": [
+    0,
+    0
+   ],
+   "litDigitPixels": 392,
+   "chainToLugError": [
+    0.0,
+    0.0
+   ],
+   "roof": [
+    [
+     682,
+     0
+    ],
+    [
+     754,
+     0
+    ]
+   ],
+   "lug": [
+    [
+     682,
+     32
+    ],
+    [
+     754,
+     32
+    ]
+   ]
+  },
+  {
+   "room": "bright",
+   "worker": "aureus",
+   "countryHat": true,
+   "count": 1,
+   "displayed": "1",
+   "boardPaintPixels": 4866,
+   "silhouetteIntersectionPixels": 0,
+   "changedRolePanelPixels": [
+    0,
+    0
+   ],
+   "litDigitPixels": 392,
+   "chainToLugError": [
+    0.0,
+    0.0
+   ],
+   "roof": [
+    [
+     682,
+     0
+    ],
+    [
+     754,
+     0
+    ]
+   ],
+   "lug": [
+    [
+     682,
+     32
+    ],
+    [
+     754,
+     32
+    ]
+   ]
+  },
+  {
+   "room": "study",
+   "worker": "pixel",
+   "countryHat": false,
+   "count": 18,
+   "displayed": "18",
+   "boardPaintPixels": 5296,
+   "silhouetteIntersectionPixels": 0,
+   "changedRolePanelPixels": [
+    0,
+    0
+   ],
+   "litDigitPixels": 400,
+   "chainToLugError": [
+    0.0,
+    0.0
+   ],
+   "roof": [
+    [
+     594,
+     80.0526351928711
+    ],
+    [
+     666,
+     27.55172348022461
+    ]
+   ],
+   "lug": [
+    [
+     594,
+     116
+    ],
+    [
+     666,
+     116
+    ]
+   ]
+  },
+  {
+   "room": "study",
+   "worker": "pixel",
+   "countryHat": true,
+   "count": 18,
+   "displayed": "18",
+   "boardPaintPixels": 5296,
+   "silhouetteIntersectionPixels": 0,
+   "changedRolePanelPixels": [
+    0,
+    0
+   ],
+   "litDigitPixels": 400,
+   "chainToLugError": [
+    0.0,
+    0.0
+   ],
+   "roof": [
+    [
+     594,
+     80.0526351928711
+    ],
+    [
+     666,
+     27.55172348022461
+    ]
+   ],
+   "lug": [
+    [
+     594,
+     116
+    ],
+    [
+     666,
+     116
+    ]
+   ]
+  },
+  {
+   "room": "study",
+   "worker": "nexus",
+   "countryHat": false,
+   "count": 18,
+   "displayed": "18",
+   "boardPaintPixels": 5296,
+   "silhouetteIntersectionPixels": 0,
+   "changedRolePanelPixels": [
+    0,
+    0
+   ],
+   "litDigitPixels": 400,
+   "chainToLugError": [
+    0.0,
+    0.0
+   ],
+   "roof": [
+    [
+     594,
+     80.0526351928711
+    ],
+    [
+     666,
+     27.55172348022461
+    ]
+   ],
+   "lug": [
+    [
+     594,
+     116
+    ],
+    [
+     666,
+     116
+    ]
+   ]
+  },
+  {
+   "room": "study",
+   "worker": "nexus",
+   "countryHat": true,
+   "count": 18,
+   "displayed": "18",
+   "boardPaintPixels": 5296,
+   "silhouetteIntersectionPixels": 0,
+   "changedRolePanelPixels": [
+    0,
+    0
+   ],
+   "litDigitPixels": 400,
+   "chainToLugError": [
+    0.0,
+    0.0
+   ],
+   "roof": [
+    [
+     594,
+     80.0526351928711
+    ],
+    [
+     666,
+     27.55172348022461
+    ]
+   ],
+   "lug": [
+    [
+     594,
+     116
+    ],
+    [
+     666,
+     116
+    ]
+   ]
+  },
+  {
+   "room": "study",
+   "worker": "atlas",
+   "countryHat": false,
+   "count": 18,
+   "displayed": "18",
+   "boardPaintPixels": 5296,
+   "silhouetteIntersectionPixels": 0,
+   "changedRolePanelPixels": [
+    0,
+    0
+   ],
+   "litDigitPixels": 400,
+   "chainToLugError": [
+    0.0,
+    0.0
+   ],
+   "roof": [
+    [
+     594,
+     80.0526351928711
+    ],
+    [
+     666,
+     27.55172348022461
+    ]
+   ],
+   "lug": [
+    [
+     594,
+     116
+    ],
+    [
+     666,
+     116
+    ]
+   ]
+  },
+  {
+   "room": "study",
+   "worker": "atlas",
+   "countryHat": true,
+   "count": 18,
+   "displayed": "18",
+   "boardPaintPixels": 5296,
+   "silhouetteIntersectionPixels": 0,
+   "changedRolePanelPixels": [
+    0,
+    0
+   ],
+   "litDigitPixels": 400,
+   "chainToLugError": [
+    0.0,
+    0.0
+   ],
+   "roof": [
+    [
+     594,
+     80.0526351928711
+    ],
+    [
+     666,
+     27.55172348022461
+    ]
+   ],
+   "lug": [
+    [
+     594,
+     116
+    ],
+    [
+     666,
+     116
+    ]
+   ]
+  },
+  {
+   "room": "study",
+   "worker": "aureus",
+   "countryHat": false,
+   "count": 18,
+   "displayed": "18",
+   "boardPaintPixels": 5296,
+   "silhouetteIntersectionPixels": 0,
+   "changedRolePanelPixels": [
+    0,
+    0
+   ],
+   "litDigitPixels": 400,
+   "chainToLugError": [
+    0.0,
+    0.0
+   ],
+   "roof": [
+    [
+     594,
+     80.0526351928711
+    ],
+    [
+     666,
+     27.55172348022461
+    ]
+   ],
+   "lug": [
+    [
+     594,
+     116
+    ],
+    [
+     666,
+     116
+    ]
+   ]
+  },
+  {
+   "room": "study",
+   "worker": "aureus",
+   "countryHat": true,
+   "count": 18,
+   "displayed": "18",
+   "boardPaintPixels": 5296,
+   "silhouetteIntersectionPixels": 0,
+   "changedRolePanelPixels": [
+    0,
+    0
+   ],
+   "litDigitPixels": 400,
+   "chainToLugError": [
+    0.0,
+    0.0
+   ],
+   "roof": [
+    [
+     594,
+     80.0526351928711
+    ],
+    [
+     666,
+     27.55172348022461
+    ]
+   ],
+   "lug": [
+    [
+     594,
+     116
+    ],
+    [
+     666,
+     116
+    ]
+   ]
+  },
+  {
+   "room": "observatory",
+   "worker": "pixel",
+   "countryHat": false,
+   "count": 237,
+   "displayed": "237",
+   "boardPaintPixels": 5355,
+   "silhouetteIntersectionPixels": 0,
+   "changedRolePanelPixels": [
+    0,
+    0
+   ],
+   "litDigitPixels": 369,
+   "chainToLugError": [
+    0.0,
+    0.0
+   ],
+   "roof": [
+    [
+     594,
+     63.84000015258789
+    ],
+    [
+     666,
+     50.89285659790039
+    ]
+   ],
+   "lug": [
+    [
+     594,
+     119
+    ],
+    [
+     666,
+     119
+    ]
+   ]
+  },
+  {
+   "room": "observatory",
+   "worker": "pixel",
+   "countryHat": true,
+   "count": 237,
+   "displayed": "237",
+   "boardPaintPixels": 5355,
+   "silhouetteIntersectionPixels": 0,
+   "changedRolePanelPixels": [
+    0,
+    0
+   ],
+   "litDigitPixels": 369,
+   "chainToLugError": [
+    0.0,
+    0.0
+   ],
+   "roof": [
+    [
+     594,
+     63.84000015258789
+    ],
+    [
+     666,
+     50.89285659790039
+    ]
+   ],
+   "lug": [
+    [
+     594,
+     119
+    ],
+    [
+     666,
+     119
+    ]
+   ]
+  },
+  {
+   "room": "observatory",
+   "worker": "nexus",
+   "countryHat": false,
+   "count": 237,
+   "displayed": "237",
+   "boardPaintPixels": 5355,
+   "silhouetteIntersectionPixels": 0,
+   "changedRolePanelPixels": [
+    0,
+    0
+   ],
+   "litDigitPixels": 369,
+   "chainToLugError": [
+    0.0,
+    0.0
+   ],
+   "roof": [
+    [
+     594,
+     63.84000015258789
+    ],
+    [
+     666,
+     50.89285659790039
+    ]
+   ],
+   "lug": [
+    [
+     594,
+     119
+    ],
+    [
+     666,
+     119
+    ]
+   ]
+  },
+  {
+   "room": "observatory",
+   "worker": "nexus",
+   "countryHat": true,
+   "count": 237,
+   "displayed": "237",
+   "boardPaintPixels": 5355,
+   "silhouetteIntersectionPixels": 0,
+   "changedRolePanelPixels": [
+    0,
+    0
+   ],
+   "litDigitPixels": 369,
+   "chainToLugError": [
+    0.0,
+    0.0
+   ],
+   "roof": [
+    [
+     594,
+     63.84000015258789
+    ],
+    [
+     666,
+     50.89285659790039
+    ]
+   ],
+   "lug": [
+    [
+     594,
+     119
+    ],
+    [
+     666,
+     119
+    ]
+   ]
+  },
+  {
+   "room": "observatory",
+   "worker": "atlas",
+   "countryHat": false,
+   "count": 237,
+   "displayed": "237",
+   "boardPaintPixels": 5355,
+   "silhouetteIntersectionPixels": 0,
+   "changedRolePanelPixels": [
+    0,
+    0
+   ],
+   "litDigitPixels": 369,
+   "chainToLugError": [
+    0.0,
+    0.0
+   ],
+   "roof": [
+    [
+     594,
+     63.84000015258789
+    ],
+    [
+     666,
+     50.89285659790039
+    ]
+   ],
+   "lug": [
+    [
+     594,
+     119
+    ],
+    [
+     666,
+     119
+    ]
+   ]
+  },
+  {
+   "room": "observatory",
+   "worker": "atlas",
+   "countryHat": true,
+   "count": 237,
+   "displayed": "237",
+   "boardPaintPixels": 5355,
+   "silhouetteIntersectionPixels": 0,
+   "changedRolePanelPixels": [
+    0,
+    0
+   ],
+   "litDigitPixels": 369,
+   "chainToLugError": [
+    0.0,
+    0.0
+   ],
+   "roof": [
+    [
+     594,
+     63.84000015258789
+    ],
+    [
+     666,
+     50.89285659790039
+    ]
+   ],
+   "lug": [
+    [
+     594,
+     119
+    ],
+    [
+     666,
+     119
+    ]
+   ]
+  },
+  {
+   "room": "observatory",
+   "worker": "aureus",
+   "countryHat": false,
+   "count": 237,
+   "displayed": "237",
+   "boardPaintPixels": 5355,
+   "silhouetteIntersectionPixels": 0,
+   "changedRolePanelPixels": [
+    0,
+    0
+   ],
+   "litDigitPixels": 369,
+   "chainToLugError": [
+    0.0,
+    0.0
+   ],
+   "roof": [
+    [
+     594,
+     63.84000015258789
+    ],
+    [
+     666,
+     50.89285659790039
+    ]
+   ],
+   "lug": [
+    [
+     594,
+     119
+    ],
+    [
+     666,
+     119
+    ]
+   ]
+  },
+  {
+   "room": "observatory",
+   "worker": "aureus",
+   "countryHat": true,
+   "count": 237,
+   "displayed": "237",
+   "boardPaintPixels": 5355,
+   "silhouetteIntersectionPixels": 0,
+   "changedRolePanelPixels": [
+    0,
+    0
+   ],
+   "litDigitPixels": 369,
+   "chainToLugError": [
+    0.0,
+    0.0
+   ],
+   "roof": [
+    [
+     594,
+     63.84000015258789
+    ],
+    [
+     666,
+     50.89285659790039
+    ]
+   ],
+   "lug": [
+    [
+     594,
+     119
+    ],
+    [
+     666,
+     119
+    ]
+   ]
+  },
+  {
+   "room": "conservatory",
+   "worker": "pixel",
+   "countryHat": false,
+   "count": 10037,
+   "displayed": "9999+",
+   "boardPaintPixels": 5000,
+   "silhouetteIntersectionPixels": 0,
+   "changedRolePanelPixels": [
+    0,
+    0
+   ],
+   "litDigitPixels": 488,
+   "chainToLugError": [
+    0.0,
+    0.0
+   ],
+   "roof": [
+    [
+     594,
+     92.5882339477539
+    ],
+    [
+     666,
+     74.33333587646484
+    ]
+   ],
+   "lug": [
+    [
+     594,
+     117
+    ],
+    [
+     666,
+     117
+    ]
+   ]
+  },
+  {
+   "room": "conservatory",
+   "worker": "pixel",
+   "countryHat": true,
+   "count": 10037,
+   "displayed": "9999+",
+   "boardPaintPixels": 5000,
+   "silhouetteIntersectionPixels": 0,
+   "changedRolePanelPixels": [
+    0,
+    0
+   ],
+   "litDigitPixels": 488,
+   "chainToLugError": [
+    0.0,
+    0.0
+   ],
+   "roof": [
+    [
+     594,
+     92.5882339477539
+    ],
+    [
+     666,
+     74.33333587646484
+    ]
+   ],
+   "lug": [
+    [
+     594,
+     117
+    ],
+    [
+     666,
+     117
+    ]
+   ]
+  },
+  {
+   "room": "conservatory",
+   "worker": "nexus",
+   "countryHat": false,
+   "count": 10037,
+   "displayed": "9999+",
+   "boardPaintPixels": 5000,
+   "silhouetteIntersectionPixels": 0,
+   "changedRolePanelPixels": [
+    0,
+    0
+   ],
+   "litDigitPixels": 488,
+   "chainToLugError": [
+    0.0,
+    0.0
+   ],
+   "roof": [
+    [
+     594,
+     92.5882339477539
+    ],
+    [
+     666,
+     74.33333587646484
+    ]
+   ],
+   "lug": [
+    [
+     594,
+     117
+    ],
+    [
+     666,
+     117
+    ]
+   ]
+  },
+  {
+   "room": "conservatory",
+   "worker": "nexus",
+   "countryHat": true,
+   "count": 10037,
+   "displayed": "9999+",
+   "boardPaintPixels": 5000,
+   "silhouetteIntersectionPixels": 0,
+   "changedRolePanelPixels": [
+    0,
+    0
+   ],
+   "litDigitPixels": 488,
+   "chainToLugError": [
+    0.0,
+    0.0
+   ],
+   "roof": [
+    [
+     594,
+     92.5882339477539
+    ],
+    [
+     666,
+     74.33333587646484
+    ]
+   ],
+   "lug": [
+    [
+     594,
+     117
+    ],
+    [
+     666,
+     117
+    ]
+   ]
+  },
+  {
+   "room": "conservatory",
+   "worker": "atlas",
+   "countryHat": false,
+   "count": 10037,
+   "displayed": "9999+",
+   "boardPaintPixels": 5000,
+   "silhouetteIntersectionPixels": 0,
+   "changedRolePanelPixels": [
+    0,
+    0
+   ],
+   "litDigitPixels": 488,
+   "chainToLugError": [
+    0.0,
+    0.0
+   ],
+   "roof": [
+    [
+     594,
+     92.5882339477539
+    ],
+    [
+     666,
+     74.33333587646484
+    ]
+   ],
+   "lug": [
+    [
+     594,
+     117
+    ],
+    [
+     666,
+     117
+    ]
+   ]
+  },
+  {
+   "room": "conservatory",
+   "worker": "atlas",
+   "countryHat": true,
+   "count": 10037,
+   "displayed": "9999+",
+   "boardPaintPixels": 5000,
+   "silhouetteIntersectionPixels": 0,
+   "changedRolePanelPixels": [
+    0,
+    0
+   ],
+   "litDigitPixels": 488,
+   "chainToLugError": [
+    0.0,
+    0.0
+   ],
+   "roof": [
+    [
+     594,
+     92.5882339477539
+    ],
+    [
+     666,
+     74.33333587646484
+    ]
+   ],
+   "lug": [
+    [
+     594,
+     117
+    ],
+    [
+     666,
+     117
+    ]
+   ]
+  },
+  {
+   "room": "conservatory",
+   "worker": "aureus",
+   "countryHat": false,
+   "count": 10037,
+   "displayed": "9999+",
+   "boardPaintPixels": 5000,
+   "silhouetteIntersectionPixels": 0,
+   "changedRolePanelPixels": [
+    0,
+    0
+   ],
+   "litDigitPixels": 488,
+   "chainToLugError": [
+    0.0,
+    0.0
+   ],
+   "roof": [
+    [
+     594,
+     92.5882339477539
+    ],
+    [
+     666,
+     74.33333587646484
+    ]
+   ],
+   "lug": [
+    [
+     594,
+     117
+    ],
+    [
+     666,
+     117
+    ]
+   ]
+  },
+  {
+   "room": "conservatory",
+   "worker": "aureus",
+   "countryHat": true,
+   "count": 10037,
+   "displayed": "9999+",
+   "boardPaintPixels": 5000,
+   "silhouetteIntersectionPixels": 0,
+   "changedRolePanelPixels": [
+    0,
+    0
+   ],
+   "litDigitPixels": 488,
+   "chainToLugError": [
+    0.0,
+    0.0
+   ],
+   "roof": [
+    [
+     594,
+     92.5882339477539
+    ],
+    [
+     666,
+     74.33333587646484
+    ]
+   ],
+   "lug": [
+    [
+     594,
+     117
+    ],
+    [
+     666,
+     117
+    ]
+   ]
+  }
+ ],
+ "timelines": {
+  "bright": [
+   [
+    0,
+    "descending",
+    false,
+    0
+   ],
+   [
+    160,
+    "descending",
+    false,
+    0
+   ],
+   [
+    400,
+    "descending",
+    true,
+    3437
+   ],
+   [
+    600,
+    "descending",
+    true,
+    4731
+   ],
+   [
+    800,
+    "holding",
+    true,
+    4866
+   ],
+   [
+    10799,
+    "holding",
+    true,
+    4866
+   ],
+   [
+    10800,
+    "retracting",
+    true,
+    4866
+   ],
+   [
+    11180,
+    "retracting",
+    true,
+    3437
+   ],
+   [
+    11560,
+    "absent",
+    false,
+    0
+   ]
+  ],
+  "study": [
+   [
+    0,
+    "descending",
+    false,
+    0
+   ],
+   [
+    160,
+    "descending",
+    false,
+    0
+   ],
+   [
+    400,
+    "descending",
+    true,
+    2544
+   ],
+   [
+    600,
+    "descending",
+    true,
+    4931
+   ],
+   [
+    800,
+    "holding",
+    true,
+    5295
+   ],
+   [
+    10799,
+    "holding",
+    true,
+    5295
+   ],
+   [
+    10800,
+    "retracting",
+    true,
+    5295
+   ],
+   [
+    11180,
+    "retracting",
+    true,
+    2544
+   ],
+   [
+    11560,
+    "absent",
+    false,
+    0
+   ]
+  ],
+  "observatory": [
+   [
+    0,
+    "descending",
+    false,
+    0
+   ],
+   [
+    160,
+    "descending",
+    false,
+    0
+   ],
+   [
+    400,
+    "descending",
+    true,
+    2060
+   ],
+   [
+    600,
+    "descending",
+    true,
+    5007
+   ],
+   [
+    800,
+    "holding",
+    true,
+    5355
+   ],
+   [
+    10799,
+    "holding",
+    true,
+    5355
+   ],
+   [
+    10800,
+    "retracting",
+    true,
+    5355
+   ],
+   [
+    11180,
+    "retracting",
+    true,
+    2060
+   ],
+   [
+    11560,
+    "absent",
+    false,
+    0
+   ]
+  ],
+  "conservatory": [
+   [
+    0,
+    "descending",
+    false,
+    0
+   ],
+   [
+    160,
+    "descending",
+    false,
+    0
+   ],
+   [
+    400,
+    "descending",
+    true,
+    149
+   ],
+   [
+    600,
+    "descending",
+    true,
+    4564
+   ],
+   [
+    800,
+    "holding",
+    true,
+    5004
+   ],
+   [
+    10799,
+    "holding",
+    true,
+    5004
+   ],
+   [
+    10800,
+    "retracting",
+    true,
+    5004
+   ],
+   [
+    11180,
+    "retracting",
+    true,
+    149
+   ],
+   [
+    11560,
+    "absent",
+    false,
+    0
+   ]
+  ]
+ },
+ "errors": []
+}

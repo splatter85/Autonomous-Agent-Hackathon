@@ -1,0 +1,992 @@
+{
+ "method": "Independent native public Studio observation of the existing fictional visual effect; same-frame paint hiding counts visible colors changed over 12 levels. Each of four real Worker/room pairs runs continuously from preparation through complete board removal.",
+ "served": {
+  "app.js": "c5da24b69d1a4323b05bca0e3e3b286be83a56546fbffc34c6de385a890c7713",
+  "scene.js": "622edc6ff767573e8752720ea5de5178b3bfb3ec702e87703024ab777d631c37",
+  "pixel-head.js": "f480127fe1b6ce77d4f7aab919dc45104f92c51c842180b08f7d25a0e81f27a7",
+  "living-workshop.mjs": "660d8bb073af5cf1a467f49aa3501bb7950e3d1b0675d631a42342a9c35cf5bc",
+  "desk-pop-shot.mjs": "ab4d494666a85bd5f66ef14296c3c65cfc8839d908a46d91bc4be85add7a4edb",
+  "desk-pop-board.mjs": "f12e0fbedc62eaec5c1038aaa798b7609b6b8204573db400155c084b012aa150",
+  "ceiling-impact.mjs": "aa869271b3c5657459c8aee886d3930c13065adead02476f5a47bb7200a7a3c2",
+  "cast-rig.js": "bb7fe9cbb44b9577f4fd4660356d7030834aefd033fe8182c852bc763162a3b3"
+ },
+ "cases": [
+  {
+   "flashPixels": 743,
+   "variant": 0,
+   "atFlashGrip": [
+    925.9966701724088,
+    398.07159414022556
+   ],
+   "firstShell": [
+    930.95263671875,
+    364.8987121582031
+   ],
+   "origin": [
+    924.3246540334442,
+    345.0979513715174
+   ],
+   "target": {
+    "x": 914.0000347199227,
+    "y": 18
+   },
+   "recoilGrip": [
+    933.0355773639884,
+    413.8952847744141
+   ],
+   "recoilSceneDistance": 17.3186,
+   "casingEarlyPixels": 94,
+   "dustPixels": 366,
+   "impactGroupOffset": 0.0,
+   "chipsStart": [
+    [
+     898.04860496521,
+     22.34894895553589
+    ],
+    [
+     907.3932647705078,
+     20.461047172546387
+    ],
+    [
+     919.0680222511292,
+     21.107078790664673
+    ],
+    [
+     929.2039442062378,
+     22.171387672424316
+    ],
+    [
+     916.0000610351562,
+     20
+    ]
+   ],
+   "casingPixels": 96,
+   "laterShell": [
+    960.1834106445312,
+    353.47222900390625
+   ],
+   "sideTravel": 29.23,
+   "chipsLater": [
+    [
+     863.0000610351562,
+     255
+    ],
+    [
+     883.0000610351562,
+     280
+    ],
+    [
+     940.0000610351562,
+     235
+    ],
+    [
+     970.0000610351562,
+     264
+    ],
+    [
+     912.0000610351562,
+     220
+    ]
+   ],
+   "chipDownward": true,
+   "rows": [
+    [
+     1808,
+     1792,
+     null,
+     "Hold the pose",
+     "absent"
+    ],
+    [
+     1840,
+     1824,
+     null,
+     "Hold the pose",
+     "absent"
+    ],
+    [
+     1856,
+     1840,
+     null,
+     "Hold the pose",
+     "absent"
+    ],
+    [
+     1872,
+     1856,
+     0,
+     "Flash and recoil",
+     "descending"
+    ],
+    [
+     1888,
+     1872,
+     16,
+     "Flash and recoil",
+     "descending"
+    ],
+    [
+     1904,
+     1888,
+     32,
+     "Flash and recoil",
+     "descending"
+    ],
+    [
+     1920,
+     1904,
+     48,
+     "Flash and recoil",
+     "descending"
+    ],
+    [
+     1952,
+     1936,
+     80,
+     "Flash and recoil",
+     "descending"
+    ],
+    [
+     1968,
+     1952,
+     96,
+     "Flash and recoil",
+     "descending"
+    ],
+    [
+     1984,
+     1968,
+     112,
+     "Flash and recoil",
+     "descending"
+    ],
+    [
+     2000,
+     1984,
+     128,
+     "Recover as the ceiling flakes",
+     "descending"
+    ],
+    [
+     2048,
+     2032,
+     176,
+     "Recover as the ceiling flakes",
+     "descending"
+    ],
+    [
+     2080,
+     2064,
+     208,
+     "Recover as the ceiling flakes",
+     "descending"
+    ],
+    [
+     2144,
+     2128,
+     272,
+     "Recover as the ceiling flakes",
+     "descending"
+    ],
+    [
+     2176,
+     2160,
+     304,
+     "Recover as the ceiling flakes",
+     "descending"
+    ],
+    [
+     2240,
+     2224,
+     368,
+     "Recover as the ceiling flakes",
+     "descending"
+    ],
+    [
+     2336,
+     2320,
+     464,
+     "Watch the falling chips",
+     "descending"
+    ],
+    [
+     2464,
+     2448,
+     592,
+     "Watch the falling chips",
+     "descending"
+    ],
+    [
+     2640,
+     2624,
+     768,
+     "Watch the falling chips",
+     "descending"
+    ],
+    [
+     2992,
+     2976,
+     1120,
+     "Lower the prop",
+     "holding"
+    ],
+    [
+     3312,
+     3296,
+     1440,
+     "Lower the prop",
+     "holding"
+    ],
+    [
+     4208,
+     null,
+     null,
+     null,
+     "holding"
+    ],
+    [
+     14240,
+     null,
+     null,
+     null,
+     "absent"
+    ]
+   ],
+   "worker": "pixel",
+   "room": "bright"
+  },
+  {
+   "flashPixels": 746,
+   "variant": 1,
+   "atFlashGrip": [
+    934,
+    390
+   ],
+   "firstShell": [
+    938.2149047851562,
+    356.724853515625
+   ],
+   "origin": [
+    931.1470083743014,
+    337.0768363690352
+   ],
+   "target": {
+    "x": 914.0000093935396,
+    "y": 19
+   },
+   "recoilGrip": [
+    940.9677974093113,
+    405.9263940784258
+   ],
+   "recoilSceneDistance": 17.3839,
+   "casingEarlyPixels": 90,
+   "dustPixels": 527,
+   "impactGroupOffset": 0.0,
+   "chipsStart": [
+    [
+     898.0485439300537,
+     23.34894895553589
+    ],
+    [
+     907.3932037353516,
+     21.461047172546387
+    ],
+    [
+     919.0679612159729,
+     22.107078790664673
+    ],
+    [
+     929.2038831710815,
+     23.171387672424316
+    ],
+    [
+     916,
+     21
+    ]
+   ],
+   "casingPixels": 95,
+   "laterShell": [
+    970.953369140625,
+    345.2983703613281
+   ],
+   "sideTravel": 32.74,
+   "chipsLater": [
+    [
+     863,
+     256
+    ],
+    [
+     883,
+     281
+    ],
+    [
+     940,
+     236
+    ],
+    [
+     970,
+     265
+    ],
+    [
+     912,
+     221
+    ]
+   ],
+   "chipDownward": true,
+   "rows": [
+    [
+     1808,
+     1792,
+     null,
+     "Hold the pose",
+     "absent"
+    ],
+    [
+     1840,
+     1824,
+     null,
+     "Hold the pose",
+     "absent"
+    ],
+    [
+     1856,
+     1840,
+     null,
+     "Hold the pose",
+     "absent"
+    ],
+    [
+     1872,
+     1856,
+     0,
+     "Flash and recoil",
+     "descending"
+    ],
+    [
+     1888,
+     1872,
+     16,
+     "Flash and recoil",
+     "descending"
+    ],
+    [
+     1904,
+     1888,
+     32,
+     "Flash and recoil",
+     "descending"
+    ],
+    [
+     1920,
+     1904,
+     48,
+     "Flash and recoil",
+     "descending"
+    ],
+    [
+     1952,
+     1936,
+     80,
+     "Flash and recoil",
+     "descending"
+    ],
+    [
+     1968,
+     1952,
+     96,
+     "Flash and recoil",
+     "descending"
+    ],
+    [
+     1984,
+     1968,
+     112,
+     "Flash and recoil",
+     "descending"
+    ],
+    [
+     2000,
+     1984,
+     128,
+     "Recover as the ceiling flakes",
+     "descending"
+    ],
+    [
+     2048,
+     2032,
+     176,
+     "Recover as the ceiling flakes",
+     "descending"
+    ],
+    [
+     2080,
+     2064,
+     208,
+     "Recover as the ceiling flakes",
+     "descending"
+    ],
+    [
+     2144,
+     2128,
+     272,
+     "Recover as the ceiling flakes",
+     "descending"
+    ],
+    [
+     2176,
+     2160,
+     304,
+     "Recover as the ceiling flakes",
+     "descending"
+    ],
+    [
+     2240,
+     2224,
+     368,
+     "Recover as the ceiling flakes",
+     "descending"
+    ],
+    [
+     2336,
+     2320,
+     464,
+     "Watch the falling chips",
+     "descending"
+    ],
+    [
+     2464,
+     2448,
+     592,
+     "Watch the falling chips",
+     "descending"
+    ],
+    [
+     2640,
+     2624,
+     768,
+     "Watch the falling chips",
+     "descending"
+    ],
+    [
+     2992,
+     2976,
+     1120,
+     "Lower the prop",
+     "holding"
+    ],
+    [
+     3312,
+     3296,
+     1440,
+     "Lower the prop",
+     "holding"
+    ],
+    [
+     4208,
+     null,
+     null,
+     null,
+     "holding"
+    ],
+    [
+     14240,
+     null,
+     null,
+     null,
+     "absent"
+    ]
+   ],
+   "worker": "nexus",
+   "room": "study"
+  },
+  {
+   "flashPixels": 739,
+   "variant": 2,
+   "atFlashGrip": [
+    946.8776500580666,
+    472.9480856704372
+   ],
+   "firstShell": [
+    951.1979370117188,
+    439.68646240234375
+   ],
+   "origin": [
+    944.1922725638365,
+    420.01615776761537
+   ],
+   "target": {
+    "x": 923.9999837141507,
+    "y": 22
+   },
+   "recoilGrip": [
+    953.7480531845235,
+    488.81655490535303
+   ],
+   "recoilSceneDistance": 17.2919,
+   "casingEarlyPixels": 89,
+   "dustPixels": 505,
+   "impactGroupOffset": 0.0,
+   "chipsStart": [
+    [
+     908.0485439300537,
+     26.34894895553589
+    ],
+    [
+     917.3932037353516,
+     24.461047172546387
+    ],
+    [
+     929.0679612159729,
+     25.107078790664673
+    ],
+    [
+     939.2038831710815,
+     26.171387672424316
+    ],
+    [
+     926,
+     24
+    ]
+   ],
+   "casingPixels": 92,
+   "laterShell": [
+    988.2235717773438,
+    428.2599792480469
+   ],
+   "sideTravel": 37.03,
+   "chipsLater": [
+    [
+     873,
+     259
+    ],
+    [
+     893,
+     284
+    ],
+    [
+     950,
+     239
+    ],
+    [
+     980,
+     268
+    ],
+    [
+     922,
+     224
+    ]
+   ],
+   "chipDownward": true,
+   "rows": [
+    [
+     1808,
+     1792,
+     null,
+     "Hold the pose",
+     "absent"
+    ],
+    [
+     1840,
+     1824,
+     null,
+     "Hold the pose",
+     "absent"
+    ],
+    [
+     1856,
+     1840,
+     null,
+     "Hold the pose",
+     "absent"
+    ],
+    [
+     1872,
+     1856,
+     0,
+     "Flash and recoil",
+     "descending"
+    ],
+    [
+     1888,
+     1872,
+     16,
+     "Flash and recoil",
+     "descending"
+    ],
+    [
+     1904,
+     1888,
+     32,
+     "Flash and recoil",
+     "descending"
+    ],
+    [
+     1920,
+     1904,
+     48,
+     "Flash and recoil",
+     "descending"
+    ],
+    [
+     1952,
+     1936,
+     80,
+     "Flash and recoil",
+     "descending"
+    ],
+    [
+     1968,
+     1952,
+     96,
+     "Flash and recoil",
+     "descending"
+    ],
+    [
+     1984,
+     1968,
+     112,
+     "Flash and recoil",
+     "descending"
+    ],
+    [
+     2000,
+     1984,
+     128,
+     "Recover as the ceiling flakes",
+     "descending"
+    ],
+    [
+     2048,
+     2032,
+     176,
+     "Recover as the ceiling flakes",
+     "descending"
+    ],
+    [
+     2080,
+     2064,
+     208,
+     "Recover as the ceiling flakes",
+     "descending"
+    ],
+    [
+     2144,
+     2128,
+     272,
+     "Recover as the ceiling flakes",
+     "descending"
+    ],
+    [
+     2176,
+     2160,
+     304,
+     "Recover as the ceiling flakes",
+     "descending"
+    ],
+    [
+     2240,
+     2224,
+     368,
+     "Recover as the ceiling flakes",
+     "descending"
+    ],
+    [
+     2336,
+     2320,
+     464,
+     "Watch the falling chips",
+     "descending"
+    ],
+    [
+     2464,
+     2448,
+     592,
+     "Watch the falling chips",
+     "descending"
+    ],
+    [
+     2640,
+     2624,
+     768,
+     "Watch the falling chips",
+     "descending"
+    ],
+    [
+     2992,
+     2976,
+     1120,
+     "Lower the prop",
+     "holding"
+    ],
+    [
+     3312,
+     3296,
+     1440,
+     "Lower the prop",
+     "holding"
+    ],
+    [
+     4208,
+     null,
+     null,
+     null,
+     "holding"
+    ],
+    [
+     14240,
+     null,
+     null,
+     null,
+     "absent"
+    ]
+   ],
+   "worker": "atlas",
+   "room": "observatory"
+  },
+  {
+   "flashPixels": 741,
+   "variant": 0,
+   "atFlashGrip": [
+    926,
+    398
+   ],
+   "firstShell": [
+    931.325439453125,
+    364.8844299316406
+   ],
+   "origin": [
+    924.9186049979102,
+    345.0110219425837
+   ],
+   "target": {
+    "x": 919.0000130267731,
+    "y": 55
+   },
+   "recoilGrip": [
+    932.9677974093113,
+    413.9263940784258
+   ],
+   "recoilSceneDistance": 17.3839,
+   "casingEarlyPixels": 93,
+   "dustPixels": 482,
+   "impactGroupOffset": 0.0,
+   "chipsStart": [
+    [
+     903.0485439300537,
+     59.34894895553589
+    ],
+    [
+     912.3932037353516,
+     57.46104717254639
+    ],
+    [
+     924.0679612159729,
+     58.10707879066467
+    ],
+    [
+     934.2038831710815,
+     59.171387672424316
+    ],
+    [
+     921,
+     57
+    ]
+   ],
+   "casingPixels": 89,
+   "laterShell": [
+    960.5562133789062,
+    353.45794677734375
+   ],
+   "sideTravel": 29.23,
+   "chipsLater": [
+    [
+     868,
+     292
+    ],
+    [
+     888,
+     317
+    ],
+    [
+     945,
+     272
+    ],
+    [
+     975,
+     301
+    ],
+    [
+     917,
+     257
+    ]
+   ],
+   "chipDownward": true,
+   "rows": [
+    [
+     1808,
+     1792,
+     null,
+     "Hold the pose",
+     "absent"
+    ],
+    [
+     1840,
+     1824,
+     null,
+     "Hold the pose",
+     "absent"
+    ],
+    [
+     1856,
+     1840,
+     null,
+     "Hold the pose",
+     "absent"
+    ],
+    [
+     1872,
+     1856,
+     0,
+     "Flash and recoil",
+     "descending"
+    ],
+    [
+     1888,
+     1872,
+     16,
+     "Flash and recoil",
+     "descending"
+    ],
+    [
+     1904,
+     1888,
+     32,
+     "Flash and recoil",
+     "descending"
+    ],
+    [
+     1920,
+     1904,
+     48,
+     "Flash and recoil",
+     "descending"
+    ],
+    [
+     1952,
+     1936,
+     80,
+     "Flash and recoil",
+     "descending"
+    ],
+    [
+     1968,
+     1952,
+     96,
+     "Flash and recoil",
+     "descending"
+    ],
+    [
+     1984,
+     1968,
+     112,
+     "Flash and recoil",
+     "descending"
+    ],
+    [
+     2000,
+     1984,
+     128,
+     "Recover as the ceiling flakes",
+     "descending"
+    ],
+    [
+     2048,
+     2032,
+     176,
+     "Recover as the ceiling flakes",
+     "descending"
+    ],
+    [
+     2080,
+     2064,
+     208,
+     "Recover as the ceiling flakes",
+     "descending"
+    ],
+    [
+     2144,
+     2128,
+     272,
+     "Recover as the ceiling flakes",
+     "descending"
+    ],
+    [
+     2176,
+     2160,
+     304,
+     "Recover as the ceiling flakes",
+     "descending"
+    ],
+    [
+     2240,
+     2224,
+     368,
+     "Recover as the ceiling flakes",
+     "descending"
+    ],
+    [
+     2336,
+     2320,
+     464,
+     "Watch the falling chips",
+     "descending"
+    ],
+    [
+     2464,
+     2448,
+     592,
+     "Watch the falling chips",
+     "descending"
+    ],
+    [
+     2640,
+     2624,
+     768,
+     "Watch the falling chips",
+     "descending"
+    ],
+    [
+     2992,
+     2976,
+     1120,
+     "Lower the prop",
+     "holding"
+    ],
+    [
+     3312,
+     3296,
+     1440,
+     "Lower the prop",
+     "holding"
+    ],
+    [
+     4208,
+     null,
+     null,
+     null,
+     "holding"
+    ],
+    [
+     14240,
+     null,
+     null,
+     null,
+     "absent"
+    ]
+   ],
+   "worker": "aureus",
+   "room": "conservatory"
+  }
+ ],
+ "errors": []
+}

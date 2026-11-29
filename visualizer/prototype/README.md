@@ -4,6 +4,8 @@ Four selectable robots work at one calibrated desk in Bright studio, Teal study,
 
 ## Current delivery and entry packaging
 
+**Current isolated engineering release: Package G, runtime `b12ea00f2a3fdb1818b907c01d720296ae5fb097`.** [Final closeout](work-notes/polish-g-closeout.md) and [delivery receipt](evidence/polish-g/delivery-final.md) cover defects, animation ownership, four music folders, Country hats, the smoking/Bell story and the chained digital desk-pop board. On Windows Splatter, use http://127.0.0.1:58023/prototype/ or its [Studio](http://127.0.0.1:58023/prototype/test-studio.html). Qualified E/F copies and existing live desks retain their own releases; AV16 and owner acceptance remain separate.
+
 C21 preserves the qualified Package D runtime and adds independently verified packaging. The [current closeout](work-notes/c21-closeout.md) and [evidence index](evidence/c21/README.md) distinguish engineering qualification, native filing, publication, actual destination checks and remaining acceptance. Use the [distribution guide](../RUNTIME_DISTRIBUTION.md) to export a commit-pinned viewer for either entry. Runtime and animation changes remain canonical; each desk's read-only adapter stays with that entry. A release copy can be served independently and does not depend on the canonical checkout at run time.
 
 The actual Hermes Stage4 destination has been independently checked. The later Hermes adapter passed a bounded real source-to-screen check and poll recovery; [coverage, consistent-cut and restart qualification](work-notes/c21-adapter-qualification.md) remain open. The default static observation configuration remains disabled.
@@ -49,7 +51,7 @@ The sound families are original, seeded synthesis in `sound.js`, with four varia
 
 ## Automatic soundtrack
 
-Open **Animation lab → Sound & behavior → Choose calm, ramp and high-energy music**. Select your own files for the three collections, save, then reload the Workshop at the same address and in the same browser profile. The normal runtime control is **Music volume**. A deliberate nonzero adjustment also recovers browser autoplay permission.
+Open **Animation lab → Sound & behavior → Choose Idle, Work ramping up, Working hard and Country folders**, or [music-setup.html](music-setup.html). The first three folders control workload pace. Country tags songs by their content identity; a song can also belong to a workload folder. Country-only songs rotate in after two ordinary songs at an eligible workload, or immediately if that workload has no playable tracks. Choose eligibility during setup, save, then reload the Workshop at the same address and browser profile. The normal runtime control remains **Music volume**. A deliberate nonzero adjustment also recovers browser autoplay permission. Music is stored as local byte-backed blobs and does not depend on the original folder remaining in place. Cowboy hats follow an actually audible Country track, with physical dressing and safe hand ownership.
 
 Music stays in browser storage; the repository contains no chosen owner tracks. Empty collections keep the soundtrack silent. Package F measures repeated bass attacks in the playing soundtrack to add small head movements during eligible quiet idle and head-down work. Pixel, Sonny and C-3PO move at the neck; Atlas moves its optic within the fixed shell. The working response is smaller. No BPM tags are required. Sustained bass and treble-only passages do not run a nod on a timer. Music volume zero, pause, Stop, hidden pages, reduced motion, manual posing and higher-priority interactions clear the response; stale, unknown and imported source activity never supplies eligibility. Workshop effects and Music volume remain independent. A reliable measured pulse permits a compatible beat-aligned transition; unsuitable timing falls back to a smooth fade. Current workload evidence controls energy and expires with its source heartbeat. Saved exports never drive music. [Setup details and measured limits](work-notes/c18-a2.md).
 
@@ -177,8 +179,8 @@ Actual maintained receipts animate only when a new accepted source occurrence in
 ## Animation Test Studio (Package F)
 
 Open [test-studio.html](test-studio.html) for the searchable, nine-module rehearsal page.
-It uses this same canonical renderer in explicitly isolated synthetic mode, with 200 direct controls
-and 27 documented coupled/source conditions. Select a case, choose scene settings, then Play or Replay.
+It uses this same canonical renderer in explicitly isolated synthetic mode, with 207 direct controls
+and 27 documented coupled/source conditions after Package G. Select a case, choose scene settings, then Play or Replay.
 Pause/Resume and 0.5x/1x/2x affect visual playback; sound auditions retain natural timing.
 Stop and Reset clear the synthetic run. Source attachment, sandbox jobs and automatic DJ are disabled.
 Normal viewer settings and discovery history are untouched.
@@ -187,7 +189,11 @@ Use **Inspect** to switch between the full scene, Worker, receiving, office and 
 
 The office scenes now use three original supporting colleagues: tall plated **Lark**, broad wheeled **Spool**, and compact single-iris **Pip**. A Spool service variant keeps the fourth birthday station. The coffee and birthday performances retain their established timing, with visible cups, reachable copier contacts, unobstructed banner grips and physical table handling.
 
-[Complete inventory](work-notes/polish-f-event-inventory.md),
+Package G adds `office.country-hat` and `office.smoke-break`, and extends `office.desk-pop` with continuous forward bookmarks through the flash, recoil/casing, impact, falling chips, lowered board, ten-second hold, retraction and full stow. Studio keeps its soundtrack and source disabled; these rehearsals do not change saved owner music or the normal counter. The copier remains in every ordinary room independently of temporary office scenes.
+
+[Current Package G closeout](work-notes/polish-g-closeout.md),
+[Package G delivery](evidence/polish-g/delivery-final.md),
+[original F inventory](work-notes/polish-f-event-inventory.md),
 [Package F closeout](work-notes/polish-f-closeout.md),
 [final delivery](evidence/polish-f/delivery-final.md), and
 [historical F1/F2 handoff](work-notes/polish-f-handoff.md).

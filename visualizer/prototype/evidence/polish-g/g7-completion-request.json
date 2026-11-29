@@ -1,0 +1,54 @@
+{
+  "profile": "eutonos.tokenslang.write-batch.v1",
+  "operation_id": "package-g-final-completion-20261129",
+  "operations": [
+    {
+      "kind": "work",
+      "request": {
+        "item_id": "agent-visualizer-polish-g-g7",
+        "expected_revision": "5c8c87dad044fa7d6469ab4476da593b12cd8f188e1fc01c1494a148300ce1dc",
+        "operation": "complete",
+        "what": "Complete frozen-source G7 engineering qualification and isolated standalone delivery.",
+        "why": "The owner authorized finishing G1-G7, fixing defects and architecture, and the later digital board/shot-effect additions on the isolated campaign target.",
+        "result": "PASS at b12ea00f2a3fdb1818b907c01d720296ae5fb097. No unresolved in-scope engineering defect. Final98-file standalone uses Splatter58023; F58021/58022 and qualifiedE/F copies preserved. Root inspected the delivered room/shot/variation contact sheets. Scoped NAV/RAM and records-only publication are the final administrative steps; AV16 and owner acceptance remain independent.",
+        "checks": [
+          "Final b12ea00: 322 Node tests; 207 callable Studio actions, 27 reference rows and 12 delayed cases.",
+          "Independent 48 shot combinations,32 board/headwear combinations,96 optic poses,nine interruptions and 9999.6ms continuous board hold pass.",
+          "Frozen G5/G6 native ABBA:5100 intervals,max16.8ms,none above25ms;full cleanup; final receipt9f3b1d09a0ffa5c373f41acee8732a998123708d5d1d74e8d03e3a0d20526a36.",
+          "98 exact raw Git export files,13582442 bytes,127 dependency edges;cold ordinary/Studio plus20 exact forward marks in three fresh sessions.",
+          "Independent prior37records,16RAM,59assets,protected source/Builder and331 E/F release payloads pass; earlier58021/58022 listeners preserved.",
+          "Runtime b12ea00f2a3fdb1818b907c01d720296ae5fb097 published to isolated branch;main eefcaa2af4fb58d4824e2657c6e69523f64cc261 unchanged;final native NAV/RAM and records-only publication follow this terminal lifecycle filing."
+        ],
+        "progress": {
+          "percent": 100,
+          "basis": "All implementation, actual-render/motion, regression, native performance, export, cold startup and preservation checks passed on the published frozen runtime."
+        }
+      }
+    },
+    {
+      "kind": "work",
+      "request": {
+        "item_id": "agent-visualizer-polish-g",
+        "expected_revision": "2f704be7bba7ef1eee28ac0d833754f5361b38788d023839efec41381b3150a4",
+        "operation": "complete",
+        "acceptance_confirmed": true,
+        "defer_owner_move": true,
+        "what": "Complete the scoped Package G engineering campaign after all seven stages.",
+        "why": "All admitted implementation and engineering acceptance gates are fulfilled on the owner's isolated branch; native completion is explicitly bounded to Package G.",
+        "result": "G1-G7 complete: reproduced defects repaired; composed attachments and finite ownership; permanent copier; durable four-folder music and seven Country hats; cigarette/lighter/Bell story; visible witnessed desk-pop with flash,recoil,casing,variants,aligned debris and chained ten-second digital board. All three requested native GPT-6.2 Astra Ultra helpers were available with exclusive files and rotated non-author actual-render/motion reviews. Root alone integrated Git/native records. QualifiedE/F,concurrentBuilder,live desks and separateAV16/owner gates preserved. No main merge/deployment/submission.",
+        "checks": [
+          "Final b12ea00: 322 Node tests; 207 callable Studio actions, 27 reference rows and 12 delayed cases.",
+          "Independent 48 shot combinations,32 board/headwear combinations,96 optic poses,nine interruptions and 9999.6ms continuous board hold pass.",
+          "Frozen G5/G6 native ABBA:5100 intervals,max16.8ms,none above25ms;full cleanup; final receipt9f3b1d09a0ffa5c373f41acee8732a998123708d5d1d74e8d03e3a0d20526a36.",
+          "98 exact raw Git export files,13582442 bytes,127 dependency edges;cold ordinary/Studio plus20 exact forward marks in three fresh sessions.",
+          "Independent prior37records,16RAM,59assets,protected source/Builder and331 E/F release payloads pass; earlier58021/58022 listeners preserved.",
+          "Runtime b12ea00f2a3fdb1818b907c01d720296ae5fb097 published to isolated branch;main eefcaa2af4fb58d4824e2657c6e69523f64cc261 unchanged;final native NAV/RAM and records-only publication follow this terminal lifecycle filing."
+        ],
+        "progress": {
+          "percent": 100,
+          "basis": "Every admitted G stage is terminal after the exact final frozen qualification; actual-source and owner acceptance belong to the separate parent campaign and are not claimed here."
+        }
+      }
+    }
+  ]
+}
