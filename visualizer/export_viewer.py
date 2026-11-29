@@ -18,6 +18,7 @@ MANIFEST = 'viewer-release.json'
 CONFIG = 'prototype/observation-source.json'
 PROFILE = 'agent-visualizer.static-release.v1'
 TOOL_VERSION = 1
+LEGACY_EXPORTER_BLOB = '029b2e37abff8211c872f56d2e3d9ad4dca0843b'
 
 
 class ExportError(Exception):
@@ -37,11 +38,16 @@ def encoded(obj):
     return (json.dumps(obj, sort_keys=True, indent=2) + '\n').encode('utf-8')
 
 
-def payload(revision):
-    if not re.fullmatch(r'[0-9a-f]{40}', revision):
+def verify_commit(revision):
+    if not isinstance(revision, str) or not re.fullmatch(r'[0-9a-f]{40}', revision):
         raise ExportError('Use a full lowercase 40-character Git commit ID.')
     if git('cat-file', '-t', revision).strip() != b'commit':
         raise ExportError('The revision must identify a commit.')
+    return revision
+
+
+def payload(revision):
+    verify_commit(revision)
     listing = git('cat-file', 'blob', revision + ':visualizer/release-files.txt')
     names = listing.decode('utf-8').splitlines()
     if not names or len(set(p.casefold() for p in names)) != len(names):
@@ -81,15 +87,60 @@ def payload(revision):
                       'releaseListSha256': digest(listing), 'files': files}
 
 
+def exporter_forms(tool_commit):
+    verify_commit(tool_commit)
+    blob = git('rev-parse', '--verify', tool_commit + ':visualizer/export_viewer.py').decode().strip()
+    source = git('cat-file', 'blob', blob)
+    forms = {'git': digest(source)}
+    lf = source.replace(b'\r\n', b'\n')
+    crlf = lf.replace(b'\n', b'\r\n')
+    if b'\r' not in lf and source in (lf, crlf):
+        if lf != source:
+            forms['lf'] = digest(lf)
+        if crlf != source:
+            forms['crlf'] = digest(crlf)
+    return blob, forms
+
+
+def running_exporter():
+    commit = git('rev-parse', '--verify', 'HEAD^{commit}').decode().strip()
+    blob, forms = exporter_forms(commit)
+    actual = digest(Path(__file__).read_bytes())
+    for form, checksum in forms.items():
+        if checksum == actual:
+            return {'exporterVersion': TOOL_VERSION, 'exporterSourceCommit': commit,
+                    'exporterGitBlob': blob, 'exporterCheckoutForm': form, 'exporterSha256': actual}
+    raise ExportError('The running exporter differs from the committed tool. Use a committed checkout.')
+
+
+def release_manifest(base, tool):
+    result = dict(base, **tool)
+    if 'exporterSourceCommit' in tool:
+        result['manifestFieldsSha256'] = digest(encoded(result))
+    return result
+
+
 def supported_manifest(raw):
     obj = json.loads(raw)
     if not isinstance(obj, dict) or obj.get('profile') != PROFILE or obj.get('exporterVersion') != TOOL_VERSION:
         raise ExportError('Destination does not contain a supported release manifest.')
-    if not isinstance(obj.get('exporterSha256'), str) or not re.fullmatch('[0-9a-f]{64}', obj['exporterSha256']):
-        raise ExportError('Destination exporter fingerprint is invalid.')
     _, base = payload(obj['sourceCommit'])
-    if raw != encoded(dict(base, exporterVersion=TOOL_VERSION, exporterSha256=obj['exporterSha256'])):
-        raise ExportError('Destination manifest differs from its pinned release list or file records.')
+    if 'exporterSourceCommit' in obj:
+        commit = obj['exporterSourceCommit']
+        blob, forms = exporter_forms(commit)
+        form = obj.get('exporterCheckoutForm')
+        if form not in forms:
+            raise ExportError('Unrecognized exporter checkout form.')
+        tool = {'exporterVersion': TOOL_VERSION, 'exporterSourceCommit': commit,
+                'exporterGitBlob': blob, 'exporterCheckoutForm': form, 'exporterSha256': forms[form]}
+    else:
+        # The first v1 candidate predates a separate tool pin. Its exact source blob is known.
+        blob, forms = exporter_forms(obj['sourceCommit'])
+        if blob != LEGACY_EXPORTER_BLOB or obj.get('exporterSha256') not in forms.values():
+            raise ExportError('Legacy exporter fingerprint differs from its known source.')
+        tool = {'exporterVersion': TOOL_VERSION, 'exporterSha256': obj['exporterSha256']}
+    if raw != encoded(release_manifest(base, tool)):
+        raise ExportError('Destination manifest differs from its pinned tool, release list or file records.')
     return obj
 
 
@@ -164,7 +215,7 @@ def export(revision, requested, refresh):
     if requested.name in ('', '.', '..') or destination == ROOT or destination.is_relative_to(source) or source.is_relative_to(destination):
         raise ExportError('Choose a separate release directory outside the canonical viewer.')
     contents, base = payload(revision)
-    manifest = dict(base, exporterVersion=TOOL_VERSION, exporterSha256=digest(Path(__file__).read_bytes()))
+    manifest = release_manifest(base, running_exporter())
     manifest_bytes = encoded(manifest)
     old = None
     config = contents[CONFIG]
