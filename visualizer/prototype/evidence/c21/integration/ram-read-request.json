@@ -1,0 +1,14 @@
+{
+  "profile": "eutonos.tokenslang.ram-read.v1",
+  "operation": "get",
+  "identity": {
+    "issuer_id": "root",
+    "memory_id": "closeout-acf5f020f88f5c4bd11a",
+    "session_id": "minted-fe2d1d44007d47e49e14b0fe329381be",
+    "work_id": "agent-visualizer"
+  },
+  "revision": 1,
+  "include_archived": false,
+  "max_bytes": 131072,
+  "limit": 1
+}

@@ -1,0 +1,88 @@
+{
+  "source_payload": "87456d05411ae08ce5564bd2744d9ff1b51f6dcc",
+  "native_closeout": {
+    "operation": "closeout-cli-75c5c25f0128ba9bebb278ab",
+    "session": "minted-fe2d1d44007d47e49e14b0fe329381be",
+    "state": "landed",
+    "request_ids": [
+      "write-batch-b13138eaa2ee52c87a137719"
+    ],
+    "attention": [],
+    "total_closeout_seconds": 106.155,
+    "timing_scope": "Complete native workflow; each bounded Git source read retains its original 30-second limit. This is distinct from the original 68-source planning benchmark."
+  },
+  "ram": {
+    "path": "RAM/record-13315a2346aa384bfcf2582431ba45003478e174833fa3e31596ed01fa511926.json",
+    "memory_id": "closeout-acf5f020f88f5c4bd11a",
+    "revision": 1,
+    "bytes": 29772,
+    "sha256": "e972a29c55cffac52364aec9bed4334841664e942bd7683f3ca40ba9e84d636f",
+    "sources": 91,
+    "verified_source_bytes": 8846303,
+    "original_sources_retained": 68,
+    "additional_c21_sources": 23,
+    "separate_work_owner_verified": true,
+    "independent_receipt": "integration/c21-native-readback.json",
+    "native_read_request": "integration/ram-read-request.json",
+    "native_read_command": "python -B -X utf8 tools/eutonos_project.py workflow expert ram read --request visualizer/prototype/evidence/c21/integration/ram-read-request.json",
+    "friendly_show_limit_bytes": 32768,
+    "verified_exact_get_budget_bytes": 131072,
+    "verified_exact_get_response_bytes": 41983,
+    "line_endings": "All91 immutable Git pins verified. Three current Windows checkout labels differ solely by standard CRLF; raw Git references remain exact and Git reports the files clean."
+  },
+  "work_statuses": {
+    "agent-visualizer": "active",
+    "agent-visualizer-av11": "blocked",
+    "agent-visualizer-av12": "active"
+  },
+  "owner_acceptance_claimed": false,
+  "attribution_events": [
+    {
+      "binding_scope": "native-content",
+      "context": {
+        "app": "ChatGPT Desktop Commander",
+        "model": "gpt-6.2-astra",
+        "session": null
+      },
+      "current": true,
+      "decision": "KEEP",
+      "event_id": "af51a840-62af-5313-a118-a74a17351e83",
+      "evidence": [
+        "KEEP bounded Package D and C21 engineering/distribution at this exact payload. Independent D2 input/source and actual four-cast/native media review, exporter provenance repair review, RAM repair/readback and C20 tree reconciliation are preserved in visualizer/prototype/evidence/c21/README.md.",
+        "Three native GPT-6.2 Astra Ultra helpers rotated through disjoint author/non-author reviews. All75 runtime files match qualified D;213 viewer tests,13 export boundary checks plus independent concurrency/rollback/legacy provenance and actual separate-bundle browser checks passed.",
+        "Actual Hermes transport and one client-poll recovery passed on a stable desk. Six historical rows, four effective reports and three independently verified destination messages are distinct. Full AV16 coverage/consistent-cut/restart/facet meaning and owner visual/listening/fatigue acceptance remain OPEN; this KEEP does not qualify those gates.",
+        "Native NAV source-bound routes passed; all29 board IDs/statuses/order,26 unrelated records and20 stage rows preserved. Full91-source C21 native RAM capture landed; independent readback is a separate final receipt."
+      ],
+      "human": null,
+      "kind": "reviewed",
+      "recorded_at": "2026-11-29T16:43:31.707558+00:00",
+      "reviewed_revision": "bd88d815b64ad49c12a37bb5c4a4894f53fac0f6d6e1225295c34efdd270ae9c",
+      "source_commit": "87456d05411ae08ce5564bd2744d9ff1b51f6dcc",
+      "source_status": "recorded"
+    },
+    {
+      "context": {
+        "app": "ChatGPT Desktop Commander",
+        "model": "gpt-6.2-astra",
+        "session": null
+      },
+      "event_id": "5168c244-dce5-5bf8-bbeb-4c103fd7176f",
+      "evidence": [
+        "Normal atomic Git publication verified GitHub refs/heads/main and refs/heads/work/agent-visualizer-c21-20261129 at 87456d05411ae08ce5564bd2744d9ff1b51f6dcc. The local integration proof uses verified refs/remotes/origin/main; the protected dirty primary local-main checkout is preserved.",
+        "The payload includes qualified D f17219fc, authoritative C20 119aed1c, and latest upstream2766a13 Hermes adapter/bundle source. Viewer, entry-adapter transport and full AV16 semantic/owner acceptance retain their separate qualification scopes.",
+        "Evidence: visualizer/prototype/evidence/c21/publication.json, nav-filing.json and preservation.json. All318 originally dirty/untracked paths in the four protected worktrees retained bytes; backup inspected read-only and no deployment."
+      ],
+      "human": null,
+      "kind": "integrated",
+      "recorded_at": "2026-11-29T16:43:34.446033+00:00",
+      "source_commit": "87456d05411ae08ce5564bd2744d9ff1b51f6dcc",
+      "target_commit": "87456d05411ae08ce5564bd2744d9ff1b51f6dcc",
+      "target_ref": "refs/remotes/origin/main",
+      "target_status": "not-rechecked",
+      "verification": "raw-git-ancestry",
+      "verification_status": "recorded",
+      "verified": true
+    }
+  ],
+  "qualification_limits": "KEEP is bounded engineering/distribution and observed actual transport only. AV16 source coverage, consistency, freshness meaning, restart history and facet semantics remain open; Codex adapter/deployment and owner listening/visual/fatigue remain separate."
+}

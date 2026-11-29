@@ -1032,22 +1032,61 @@
               "target_ref": "refs/heads/main",
               "verification": "raw-git-ancestry",
               "verified": true
+            },
+            {
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "decision": "KEEP",
+              "event_id": "af51a840-62af-5313-a118-a74a17351e83",
+              "evidence": [
+                "KEEP bounded Package D and C21 engineering/distribution at this exact payload. Independent D2 input/source and actual four-cast/native media review, exporter provenance repair review, RAM repair/readback and C20 tree reconciliation are preserved in visualizer/prototype/evidence/c21/README.md.",
+                "Three native GPT-6.2 Astra Ultra helpers rotated through disjoint author/non-author reviews. All75 runtime files match qualified D;213 viewer tests,13 export boundary checks plus independent concurrency/rollback/legacy provenance and actual separate-bundle browser checks passed.",
+                "Actual Hermes transport and one client-poll recovery passed on a stable desk. Six historical rows, four effective reports and three independently verified destination messages are distinct. Full AV16 coverage/consistent-cut/restart/facet meaning and owner visual/listening/fatigue acceptance remain OPEN; this KEEP does not qualify those gates.",
+                "Native NAV source-bound routes passed; all29 board IDs/statuses/order,26 unrelated records and20 stage rows preserved. Full91-source C21 native RAM capture landed; independent readback is a separate final receipt."
+              ],
+              "human": null,
+              "kind": "reviewed",
+              "recorded_at": "2026-11-29T16:43:31.707558+00:00",
+              "reviewed_revision": "bd88d815b64ad49c12a37bb5c4a4894f53fac0f6d6e1225295c34efdd270ae9c",
+              "source_commit": "87456d05411ae08ce5564bd2744d9ff1b51f6dcc"
+            },
+            {
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "5168c244-dce5-5bf8-bbeb-4c103fd7176f",
+              "evidence": [
+                "Normal atomic Git publication verified GitHub refs/heads/main and refs/heads/work/agent-visualizer-c21-20261129 at 87456d05411ae08ce5564bd2744d9ff1b51f6dcc. The local integration proof uses verified refs/remotes/origin/main; the protected dirty primary local-main checkout is preserved.",
+                "The payload includes qualified D f17219fc, authoritative C20 119aed1c, and latest upstream2766a13 Hermes adapter/bundle source. Viewer, entry-adapter transport and full AV16 semantic/owner acceptance retain their separate qualification scopes.",
+                "Evidence: visualizer/prototype/evidence/c21/publication.json, nav-filing.json and preservation.json. All318 originally dirty/untracked paths in the four protected worktrees retained bytes; backup inspected read-only and no deployment."
+              ],
+              "human": null,
+              "kind": "integrated",
+              "recorded_at": "2026-11-29T16:43:34.446033+00:00",
+              "source_commit": "87456d05411ae08ce5564bd2744d9ff1b51f6dcc",
+              "target_commit": "87456d05411ae08ce5564bd2744d9ff1b51f6dcc",
+              "target_ref": "refs/remotes/origin/main",
+              "verification": "raw-git-ancestry",
+              "verified": true
             }
           ],
           "profile": "eutonos.work-attribution.v1"
         },
         "checkpoint": {
           "checks": [
-            "213/213 viewer tests; integrated four-cast/source captures; unchanged D Windows ABBA/native-film qualification.",
-            "75/75 standalone runtime hashes; 13 author export checks plus independent provenance/concurrency/rollback; original 68-source RAM plan passes unchanged budget.",
-            "Six historical order/task joins, four effective reports, three independently matched Mailpit receipts; actual adapter Current/Last known/Current with 39 desk files and all 75 viewer payloads unchanged."
+            "213 viewer tests; all 75 runtime blobs unchanged D; inherited 24 Windows ABBA windows and native movies; 13 exporter checks plus independent provenance/rollback review; actual read-only adapter Current-Last-known-Current and 39 source files/75 viewer files preserved; independent native NAV routes; C20 tree and 44-member ancillary archive verified; EUTONOS 68-source plan now 13.806s under unchanged 30s budget."
           ],
           "date": "2026-11-29",
-          "result": "A-D engineering complete; authoritative C20 reconciled and all 75 viewer payloads equal D. Exporter provenance and Cinema QA timing repaired and independently retested. EUTONOS RAM repair/capture published. Late upstream Hermes transport exercised against actual desk with independently reviewed real-browser recovery; AV16 source semantics and owner acceptance remain open.",
-          "what": "C21 cumulative engineering, C20 provenance, actual historical destination and pinned release distribution qualified on Windows Splatter.",
-          "why": "Owner authorized all five follow-ups and canonical viewer/per-entry adapter architecture after Package D."
+          "result": "C21 engineering integration delivered: cumulative qualified A-D, authoritative C20 archive, immutable standalone viewer distribution and latest upstream main preserved. EUTONOS RAM tree-read repair is published and actual native capture independently verified. Supplied Hermes adapter passed a real stable-desk browser and interrupted-poll recovery; six historical Stage4 rows, four effective reports and three independent destination receipts remain distinct. Full AV16 source coverage, consistent cut, restart history and facet meaning remain blocked; owner visual/listening/fatigue acceptance remains open.",
+          "what": "C21 engineering integration delivered: cumulative qualified A-D, authoritative C20 archive, immutable standalone viewer distribution and latest upstream main preserved. EUTONOS RAM tree-read repair is published and actual native capture independently verified. Supplied Hermes adapter passed a real stable-desk browser and interrupted-poll recovery; six historical Stage4 rows, four effective reports and three independent destination receipts remain distinct. Full AV16 source coverage, consistent cut, restart history and facet meaning remain blocked; owner visual/listening/fatigue acceptance remains open.",
+          "why": "Close the owner-authorized five follow-ups and preserve source-pinned continuity after the new per-entry adapter/canonical viewer direction, without implying whole-campaign acceptance."
         },
-        "last_work_request": "df010cbbc31b61d7af5caa403b2effdc33110a48b75d25000bffed747cf3d0a7",
+        "last_work_request": "0873236e80b3fa27637eab8fab3800366183d967572f8769df767ccddee1f334",
         "progress": {
           "basis": "Bounded engineering follow-up complete; overall campaign effort remains unknown because maintained source and owner acceptance are open.",
           "percent": null,
@@ -2708,5 +2747,5 @@
 
 
 ```tokenslang-ram-links
-{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json","RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json"],"work_id":"agent-visualizer"},{"memories":["RAM/record-10675fcd1df1ffd2c48d74fbc64e6e3aa8e618f92f50568b62167a2808f69d65.json","RAM/record-6d2e281711447b4dcd40c337866815c79d078be708980afb3c868495fda43070.json"],"work_id":"agentware-contest-stage-2"},{"memories":["RAM/record-12eca2ff7fc9914ed6d125ba0e57ba87333240e147c774be1ebee97b63d8928d.json"],"work_id":"agentware-contest-stage-1"}],"profile":"eutonos.tokenslang.ram-links.v2"}
+{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json","RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json","RAM/record-13315a2346aa384bfcf2582431ba45003478e174833fa3e31596ed01fa511926.json"],"work_id":"agent-visualizer"},{"memories":["RAM/record-12eca2ff7fc9914ed6d125ba0e57ba87333240e147c774be1ebee97b63d8928d.json"],"work_id":"agentware-contest-stage-1"},{"memories":["RAM/record-10675fcd1df1ffd2c48d74fbc64e6e3aa8e618f92f50568b62167a2808f69d65.json","RAM/record-6d2e281711447b4dcd40c337866815c79d078be708980afb3c868495fda43070.json"],"work_id":"agentware-contest-stage-2"}],"profile":"eutonos.tokenslang.ram-links.v2"}
 ```

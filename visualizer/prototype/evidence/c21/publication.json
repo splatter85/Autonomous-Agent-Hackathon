@@ -1,0 +1,15 @@
+{
+  "qualified_payload_commit": "87456d05411ae08ce5564bd2744d9ff1b51f6dcc",
+  "remote_refs_verified": [
+    "87456d05411ae08ce5564bd2744d9ff1b51f6dcc\trefs/heads/main",
+    "87456d05411ae08ce5564bd2744d9ff1b51f6dcc\trefs/heads/work/agent-visualizer-c21-20261129"
+  ],
+  "upstream_main_before_integration": "2766a13ae79be767aee4ee53823f7bfcdc59641e",
+  "includes_qualified_d": "f17219fc8d28c741bf6d2f402f6cd41ac39ac812",
+  "includes_authoritative_c20": "119aed1c28cf104459035ccce24920ea83e65137",
+  "includes_new_adapter": "2766a13ae79be767aee4ee53823f7bfcdc59641e",
+  "delivery": "Normal atomic fast-forward publication of branch and main; final native RAM/attribution record follows as a descendant.",
+  "working_tree_status": "",
+  "native_filing": "native-filing.json",
+  "final_records_note": "The commit containing this receipt adds the verified native RAM/attribution/readback to the already-published qualified payload. Final exact ref is independently read after that commit is pushed; the payload pin above remains its immutable qualification source."
+}
