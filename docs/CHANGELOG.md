@@ -155,6 +155,29 @@ Derived from closeout results; agents write each result once.
 ```tokenslang-change
 {
   "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-373add7fb65cbd33f550",
+  "title": "ECH-7 — Cross-review and repair",
+  "summary": "Hermes closeout b9e3b37 (RAM closeout-ffeda5629d19d6a9acff, raw SHA-256 0901eea2499f776727146a9c00d54cd215a56f3b5d835afb1efed9d3065e0082), runtime 0f4704a; Codex master b26ee54ae70ffe5acd6eca141d88d774b1eb3ee3 on codex/agentware-prompt-5 (Complete paired ECH-7 and activate ECH-8), paired RAM RAM/record-042813809dad018283ae5a2bf08884bef3b0a3fdfa1a123e347fd3cca84f06fc.json, SHA-256 e8e427b5bc082d252d48b114ef1e1b1c268cff21455bcbb7eefb34fa3791109d, closeout-143cd081822e289928cf; it links b9e3b37 and closeout-ffeda5629d19d6a9acff.",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "ethos-convergence-hardening-7",
+    "why": "ECH-7 joint completion requires two separately attributed, mutually verified local closeouts; both are now recorded.",
+    "checks": [
+      "No code or runtime changed in this step; suites 403/193 recorded at 0f4704a in the Hermes closeout."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
   "id": "work-ec12c9ebf1ec4a3be243",
   "title": "Eye tracking and environmental awareness",
   "summary": "Independent eye travel, aperture constraints, eye-first turns and target reacquisition are implemented across all supported robots and views; qualified source is integrated into main.",
