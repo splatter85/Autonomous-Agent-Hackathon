@@ -2,6 +2,8 @@
 
 **Scoped engineering PASS.** Final production: `84c62e1db61b2fe5ac478c86b396002331c5f73c`. Final executed QA: `8d626e5b4b24ef30c3f0ecf34d8cc70a1771f929` (one QA-only successor; runtime identical). Published comparison baseline: Package A `131a18320923a142a9b9e89d87d1c3b8784120ee`.
 
+Published qualified result: `e2d21e97167e876658683902d081546bc05e6bf4`; [exact remote readback](publication.json).
+
 [Complete closeout, exact source history and limits](../../work-notes/polish-b-closeout.md) · [Reconciled defect register](../../work-notes/visual-audit-review-20261128.md) · [Archive manifest](archive-manifest.json)
 
 The three native GPT-6.2 Sol XHigh reviewers saved their findings and non-author verification in the [paper report](../../work-notes/visual-audit-review-paper-20261128.md), [capsule report](../../work-notes/visual-audit-review-capsule-20261128.md) and [personality report](../../work-notes/visual-audit-review-personality-20261128.md). Their reviewed-image counts overlap. They inspected actual pixels and separately used geometry/state receipts; this was independent, not blinded, review.

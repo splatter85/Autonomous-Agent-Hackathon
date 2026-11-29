@@ -1,6 +1,6 @@
 # Polish-B and full-cast visual repairs — qualified implementation
 
-**Scoped engineering qualification: PASS.** The verified result is ready for publication to the isolated polish branch. This continues the already published Package A and the owner's subsequently authorized Package B. It does not reopen completed campaigns or implement general Package C/D, activity replay, sandbox Start/Stop, C21 administration or main-branch integration.
+**Scoped engineering qualification: PASS.** The qualified result was pushed to the isolated polish branch and its remote commit was read back exactly; [publication receipt](../evidence/visual-audit-repair/publication.json). This continues the already published Package A and the owner's subsequently authorized Package B. It does not reopen completed campaigns or implement general Package C/D, activity replay, sandbox Start/Stop, C21 administration or main-branch integration.
 
 ## Exact source history
 
@@ -15,8 +15,9 @@
 | Paper-contact QA coordinate correction | `229cbf878865d1c5875abb0658fb5fd70678a56f` |
 | Final production implementation, including Atlas tray follow-up | `84c62e1db61b2fe5ac478c86b396002331c5f73c` |
 | Final executed QA checkout; product unchanged from the preceding row | `8d626e5b4b24ef30c3f0ecf34d8cc70a1771f929` |
+| Qualified implementation/evidence result, published and verified | `e2d21e97167e876658683902d081546bc05e6bf4` |
 
-The qualification/evidence result commit is recorded after this file and the receipts are committed. Root is the sole Git integration owner. Work stayed in the isolated Mac checkout and `work/agent-visualizer-polish-small-20261128`; the pre-existing untracked `apply-entertainment-local.py` and concurrent work were preserved.
+The published result above contains the complete qualification and reports. This source/result pinning receipt is a documentation-only successor. Root is the sole Git integration owner. Work stayed in the isolated Mac checkout and `work/agent-visualizer-polish-small-20261128`; the pre-existing untracked `apply-entertainment-local.py` and concurrent work were preserved.
 
 ## Delivered scope
 
