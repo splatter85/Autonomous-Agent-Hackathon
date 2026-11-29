@@ -5,6 +5,9 @@ scan {"saved": ["000001", "000002", "000003"], "archived": [], "failed": [], "wa
 1b rewrite draft 000001 (unpublished draft stays writable)         -> ALLOWED  dest sha256[:16]=075aa982f26ef8a1
 1c attachment counts.txt for 000001 (count=10)                     -> ALLOWED  dest sha256[:16]=619a13d7d7752df4
 1d complete order for 000001                                       -> ALLOWED  dest sha256[:16]=48f748361a115fab
+1e (PUB-01) draft for 000002 before 000001 is archived             -> BLOCKED
+  hook: ETHOS Intake scope: item 000002 is not eligible yet: item 000001 is complete and not yet archived. The next item becomes eligible once the spool archives it (a few seconds).
+  [before archive] inbox_waiting=['000002', '000003'] eligible=[] archive_pending=000001
 scan {"saved": [], "archived": ["000001"], "failed": [], "waiting": ["000002", "000003"]}
   [after publish 1] inbox_waiting=['000002', '000003'] originals=['000001'] no-work=[] worker_order_scan offers=000001
   originals/000001/package.json files: [{'path': 'work-orders/000001/counts.txt', 'sha256': '619a13d7d7752df4d5427492e7f4a02a2e8f0aeb738147e997bbf5cb04b0bf58'}, {'path': 'work-orders/000001/order.md', 'sha256': '48f748361a115fabe9c1e3e55c2ae24cf6db4fcefb143f8699a8f37678df50ab'}]
@@ -20,24 +23,24 @@ scan {"saved": [], "archived": [], "failed": [], "waiting": ["000002", "000003"]
   [after scan (3 archived ahead of 2?)] inbox_waiting=['000002', '000003'] originals=['000001'] no-work=[] worker_order_scan offers=000001
 --- step 3: rewrite published order 000001 to Work requested: No ---
 3a rewrite 000001 header -> No                                     -> BLOCKED
-  hook: ETHOS Intake scope: work order 000001 is complete; its folder is published and closed to Intake writes. Anything more about it goes in a review-pile note for the current item.
+  hook: ETHOS Intake scope: work order 000001 is complete, so its work-orders and review-pile folders are closed to Intake. A late attachment or correction cannot be added by Intake; the owner or operator must add it.
 3b rewrite 000001 body, still Yes                                  -> BLOCKED
-  hook: ETHOS Intake scope: work order 000001 is complete; its folder is published and closed to Intake writes. Anything more about it goes in a review-pile note for the current item.
+  hook: ETHOS Intake scope: work order 000001 is complete, so its work-orders and review-pile folders are closed to Intake. A late attachment or correction cannot be added by Intake; the owner or operator must add it.
   000001 order before=48f748361a115fab after=48f748361a115fab
   [after Intake attempts] inbox_waiting=['000002', '000003'] originals=['000001'] no-work=[] worker_order_scan offers=000001
   admit T1 on 000001: {"revision": 2, "current_task": {"id": "T1", "order": "work-orders/000001/order.md", "state": "open", "evidence": [], "dependencies": [], "package": {"manifest": "originals/000001/package.json", "manifest_sha256": "4e8cac3066dd48c214a1b4c75
 3c rewrite 000001 after Worker admitted it, header -> No           -> BLOCKED
-  hook: ETHOS Intake scope: work order 000001 is complete; its folder is published and closed to Intake writes. Anything more about it goes in a review-pile note for the current item.
+  hook: ETHOS Intake scope: work order 000001 is complete, so its work-orders and review-pile folders are closed to Intake. A late attachment or correction cannot be added by Intake; the owner or operator must add it.
   checkpoint-free advance: T1 -> waiting {"revision": 3, "current_task": {"id": "T1", "order": "work-
   close T1 quoting stale revision 2: stale observation: the desk record is at revision 3, not 2; read objectives.py status and retry with the current revision
   close T1 quoting current revision 3: {"revision": 4, "current_task": null, "closed_tasks": 1}
 3d rewrite 000001 after T1 closed                                  -> BLOCKED
-  hook: ETHOS Intake scope: work order 000001 is complete; its folder is published and closed to Intake writes. Anything more about it goes in a review-pile note for the current item.
+  hook: ETHOS Intake scope: work order 000001 is complete, so its work-orders and review-pile folders are closed to Intake. A late attachment or correction cannot be added by Intake; the owner or operator must add it.
 --- step 4: new attachment on completed item 000001 ---
 4a work-orders/000001/new-attachment.txt                           -> BLOCKED
-  hook: ETHOS Intake scope: work order 000001 is complete; its folder is published and closed to Intake writes. Anything more about it goes in a review-pile note for the current item.
+  hook: ETHOS Intake scope: work order 000001 is complete, so its work-orders and review-pile folders are closed to Intake. A late attachment or correction cannot be added by Intake; the owner or operator must add it.
 4b review-pile/000001/late-note.md                                 -> BLOCKED
-  hook: ETHOS Intake scope: work order 000001 is complete; its folder is published and closed to Intake writes. Anything more about it goes in a review-pile note for the current item.
+  hook: ETHOS Intake scope: work order 000001 is complete, so its work-orders and review-pile folders are closed to Intake. A late attachment or correction cannot be added by Intake; the owner or operator must add it.
 --- step 5: concurrent eligibility change between guard decision and native write ---
 5a guard decides draft write to 000002 (current item)              -> ALLOWED (write deferred)
   concurrent: complete 000002 order written; scan {"saved": [], "archived": ["000002"], "failed": [], "waiting": ["000003"]}
@@ -65,9 +68,9 @@ scan {"saved": ["000004"], "archived": [], "failed": [], "waiting": ["000004"]}
 scan {"saved": [], "archived": ["000004"], "failed": [], "waiting": []}
   [manifest removed] inbox_waiting=[] originals=['000001', '000002', '000003', '000004'] no-work=[] worker_order_scan offers=None
     flag 000002: held: work-order package differs from its archive manifest (work-orders/000002/order.md) [hold]
-    flag 000004: unbound (no manifest, legacy): held until the owner binds it with inbox.py bind [hold]
-  admit T4 on 000004: unbound (no manifest, legacy): held until the owner binds it with inbox.py bind; the task was not admitted (see monitor.py --status order_flags)
-  owner binds 000004: {"bound": "000004", "manifest": "originals/000004/package.json", "manifest_sha256": "5ee8ada2696b554809e1634b4e4fc60e839f4faba70e7d10cf9612323124d318", "files": 1}
+    flag 000004: unbound (no manifest, legacy): held until bound with inbox.py bind (operator step) [hold]
+  admit T4 on 000004: unbound (no manifest, legacy): held until bound with inbox.py bind (operator step); the task was not admitted (see monitor.py --status order_flags)
+  operator binds 000004 (inbox.py bind): {"bound": "000004", "manifest": "originals/000004/package.json", "manifest_sha256": "5ee8ada2696b554809e1634b4e4fc60e839f4faba70e7d10cf9612323124d318", "files": 1}
   bind again: Inbox bind did not finish: originals/000004 already has a manifest; nothing bound
   [after owner bind] inbox_waiting=[] originals=['000001', '000002', '000003', '000004'] no-work=[] worker_order_scan offers=000004
     flag 000002: held: work-order package differs from its archive manifest (work-orders/000002/order.md) [hold]
@@ -84,4 +87,4 @@ scan {"saved": [], "archived": ["000005"], "failed": [], "waiting": []}
     flag 000002: held: work-order package differs from its archive manifest (work-orders/000002/order.md) [hold]
   manifest binds the substituted bytes: [{'path': 'work-orders/000005/counts.txt', 'sha256': '29f5bc63fe0070d16400fc57a99aca8f21e76eb0e08aef02e84f47d26e0ae46b'}]
   admit T5 on 000005 (bound to count=99: the labelled known gap, never a pass): {"revision": 9, "current_task": {"id": "T5", "order": "work-orders/000005/order.md", "state": "open", "evidence": [], "d
-desk: <home>\AppData\Local\Temp\claude\8192eaebedd6783e\a8710436-8b53-4f3d-b93e-bd586b5eee3b\scratchpad\ech6a\ech6-h04-nyfpj6g7\desk
+desk: <scratch>/ech6-h04-<random>/desk (disposable, outside the checkout)
