@@ -5,6 +5,7 @@ import hashlib
 import json
 import ntpath
 import re
+import time
 from pathlib import Path, PureWindowsPath
 
 from local_files import canonical_order, is_redirected, local_directory, regular_file, serialized, write_json
@@ -56,10 +57,13 @@ def owner_channel(receipt) -> str:
     return channel
 
 
-def stop(root: Path, reason: str, receipt: dict | None = None) -> dict:
+def stop(root: Path, reason: str, receipt: dict | None = None, at: float | None = None) -> dict:
+    """Place an owner hold. `at` is when the STOP was given (default now); a start older than it
+    can never release it."""
     if not reason.strip():
         raise ValueError('a STOP reason is required')
-    run = {'enabled': False, 'owner_hold': True, 'set_by': 'local-operator', 'reason': reason}
+    run = {'enabled': False, 'owner_hold': True, 'set_by': 'local-operator', 'reason': reason,
+           'at': time.time() if at is None else at}
     if receipt is not None:
         run.update(set_by=f'owner:{owner_channel(receipt)}', owner_input=receipt)
     with serialized(root, '.objectives-lock.sqlite'):
@@ -71,20 +75,23 @@ def stop(root: Path, reason: str, receipt: dict | None = None) -> dict:
 
 
 class Superseded(ValueError):
-    """The desk changed after the owner start was recorded; a newer STOP wins."""
+    """A STOP given after this owner start is in force; the most recent owner action wins."""
 
 
-def owner_release(root: Path, receipt: dict, expected_revision: int | None = None) -> dict:
+def owner_release(root: Path, receipt: dict, given_at: float | None = None) -> dict:
     """Release an owner hold from a verified owner input. Library only: no CLI path reaches this.
 
-    With expected_revision the release happens only if the record is still at that revision,
-    checked under the same lock that writes it, so a STOP landing in between is never cleared.
+    With given_at (when the owner typed or signed the start) the hold is released only if it was
+    placed before that moment, checked under the same lock that writes the release, so a STOP given
+    later always wins however the two interleave. A hold with no recorded time predates this rule.
     """
     channel = owner_channel(receipt)
     with serialized(root, '.objectives-lock.sqlite'):
         data = load(root)
-        if expected_revision is not None and data.get('revision') != expected_revision:
-            raise Superseded('the desk changed after this owner start was recorded')
+        held_at = data['run'].get('at')
+        if (given_at is not None and type(held_at) in (int, float) and data['run'].get('owner_hold') is True
+                and held_at >= given_at):
+            raise Superseded('a STOP given after this owner start is in force')
         if data['run'].get('owner_hold') is not True:
             raise ValueError('no owner hold in force; nothing to release')
         data['run'] = {'enabled': True, 'owner_hold': False, 'set_by': f'owner:{channel}',
