@@ -1,0 +1,131 @@
+{
+  "profile": "agent-visualizer.polish-bc.publication.v1",
+  "recordedAt": "2026-11-29T02:39:45.276958+00:00",
+  "branch": "work/agent-visualizer-polish-small-20261128",
+  "pickup": "595dc209617004336c2da67698267ed306fb63a0",
+  "qualifiedBBaseline": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+  "production": "e1e17ee0df071a55c2392aa8092db85de3897df5",
+  "regressionVisualNativeQA": "70d9266d1b762c7bb0d256bf4d1c4b018526b4a2",
+  "performanceQA": "cd096526c2342b7c8f4eb9cdb48a16861433705c",
+  "qualifiedPayloadPublication": {
+    "at": "2026-11-29T02:14:24.730310+00:00",
+    "branch": "work/agent-visualizer-polish-small-20261128",
+    "remoteBefore": "595dc209617004336c2da67698267ed306fb63a0",
+    "qualifiedResult": "a1f082c1fdc7126324b29f2e504ecb0852e93887",
+    "pushExit": 0,
+    "pushStdout": "",
+    "pushStderr": "To https://github.com/splatter85/Autonomous-Agent-Hackathon.git\n   595dc20..a1f082c  HEAD -> work/agent-visualizer-polish-small-20261128\n",
+    "production": "e1e17ee0df071a55c2392aa8092db85de3897df5",
+    "regressionVisualNativeQA": "70d9266d1b762c7bb0d256bf4d1c4b018526b4a2",
+    "performanceQA": "cd096526c2342b7c8f4eb9cdb48a16861433705c",
+    "remoteReadback": "a1f082c1fdc7126324b29f2e504ecb0852e93887"
+  },
+  "nativeRecordPublication": {
+    "at": "2026-11-29T02:35:22.483046+00:00",
+    "qualifiedPayload": "a1f082c1fdc7126324b29f2e504ecb0852e93887",
+    "nativeRecordCommit": "e839e6d1ebd7869813da8aa39d2d1a787fe4bf41",
+    "branch": "refs/heads/work/agent-visualizer-polish-small-20261128",
+    "stagedPaths": [
+      "RAM/record-81b7413b3798b5b784d9ba0c178afa46c589c24c59a85236cebce0fc4c7b9ca3.json",
+      "docs/WORK_ITEMS.md",
+      "visualizer/prototype/evidence/polish-bc/native-filing/board-readback.json",
+      "visualizer/prototype/evidence/polish-bc/native-filing/original-native-receipts.zip",
+      "visualizer/prototype/evidence/polish-bc/native-filing/summary.json"
+    ],
+    "commitOutput": "[detached HEAD e839e6d] File scoped B/C native checkpoint and verified memory receipt",
+    "pushExit": 0,
+    "pushStdout": "",
+    "pushStderr": "To https://github.com/splatter85/Autonomous-Agent-Hackathon.git\n   a1f082c..e839e6d  HEAD -> work/agent-visualizer-polish-small-20261128\n",
+    "remoteReadback": "e839e6d1ebd7869813da8aa39d2d1a787fe4bf41",
+    "postPushWorktreeReadback": {
+      "status": "clean",
+      "stagedDelta": 0,
+      "treeDelta": 0,
+      "explanation": "The publication driver's final status assertion initially saw six CRLF/stat-cache entries. Git diff had no content change. Refreshing only those generated entries in the index produced no staged changes and a clean worktree at the same commit."
+    }
+  },
+  "macNativeReadback": {
+    "head": "e839e6d1ebd7869813da8aa39d2d1a787fe4bf41",
+    "remote": "e839e6d1ebd7869813da8aa39d2d1a787fe4bf41",
+    "nativeOriginalArchiveEntriesVerified": 10,
+    "nativeRAMSHA256": "370be47df286caf9561956f45efea507e6e20af1da50e4601d74341b328345b3"
+  },
+  "nativeOperation": "closeout-cli-f0f935652c5d799219eee9b3",
+  "nativeMemory": "closeout-7d05e35e346bf9013016",
+  "retainedManifest": {
+    "path": "retained-file-manifest.json",
+    "sha256": "27d759bcb8becb3f3c532663d3b01f6a5a820f02fe60230ca8159c0849ff54ad",
+    "files": 254,
+    "bytes": 62319145
+  },
+  "successorPolicy": "This receipt and final closeout wording are committed in a documentation/evidence successor. Their own future commit ID cannot be included without a circular hash. The final exact remote readback is saved separately at the durable local path below and reported by the lead. Production and executed QA pins above remain unchanged.",
+  "finalRemoteReadbackPath": "/Users/rickkaplan/agent-visualizer-visual-audits/20261129-polish-bc-final/publication/final-remote-readback.json",
+  "scope": "Isolated polish branch only. No main merge, C21, Package D, actual ETHOS qualification or human subjective acceptance.",
+  "independentManifestAudit": {
+    "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261129-polish-bc-final/publication/independent-final-manifest.json",
+    "sourceSha256": "3e0d018854abd6e12a3632d054322a703de79269000a02ef1d7dcd54e941ef03",
+    "report": {
+      "profile": "agent-visualizer.polish-bc.independent-final-manifest.v1",
+      "verifiedAt": "2026-11-29T02:42:33.663981+00:00",
+      "verified": true,
+      "manifest": {
+        "path": "retained-file-manifest.json",
+        "sha256": "27d759bcb8becb3f3c532663d3b01f6a5a820f02fe60230ca8159c0849ff54ad",
+        "files": 254,
+        "bytes": 62319145,
+        "fullEvidenceDirectoryCoverageExceptDeclaredExclusions": true
+      },
+      "publicationObservedSha256": "10ec7994e4f8df8ec6ca12b8c2fda14bc37477b99345f8f4e760cfe90e10d1de",
+      "publicationReceiptReferenceMatches": true,
+      "sourceRuntime": "e1e17ee0df071a55c2392aa8092db85de3897df5",
+      "appSha256": "4bbb4cb83ea428c53b6c42509fc3bf2d375288e072e42aca31b9037e236f9920",
+      "qualifiedPayload": "a1f082c1fdc7126324b29f2e504ecb0852e93887",
+      "localHead": "e839e6d1ebd7869813da8aa39d2d1a787fe4bf41",
+      "remoteRef": "refs/heads/work/agent-visualizer-polish-small-20261128",
+      "independentRemoteReadback": "e839e6d1ebd7869813da8aa39d2d1a787fe4bf41",
+      "nativeRecord": {
+        "commit": "e839e6d1ebd7869813da8aa39d2d1a787fe4bf41",
+        "changes": [
+          "RAM/record-81b7413b3798b5b784d9ba0c178afa46c589c24c59a85236cebce0fc4c7b9ca3.json",
+          "docs/WORK_ITEMS.md",
+          "visualizer/prototype/evidence/polish-bc/native-filing/board-readback.json",
+          "visualizer/prototype/evidence/polish-bc/native-filing/original-native-receipts.zip",
+          "visualizer/prototype/evidence/polish-bc/native-filing/summary.json"
+        ],
+        "ramSha256": "370be47df286caf9561956f45efea507e6e20af1da50e4601d74341b328345b3",
+        "archiveSha256": "e5208cc37fc377baaaec3755519726b097373722dadc63ff1c8dded61a8bc803",
+        "archivedRowsVerified": 10,
+        "archiveCRCPassed": true
+      },
+      "scope": {
+        "pendingPublicationChanges": [
+          "docs/campaigns/AGENT-VISUALIZER/README.md",
+          "visualizer/CHECKPOINTS.md",
+          "visualizer/POLISH_BACKLOG.md",
+          "visualizer/prototype/evidence/polish-bc/README.md",
+          "visualizer/prototype/evidence/polish-bc/publication.json",
+          "visualizer/prototype/evidence/polish-bc/retained-file-manifest.json",
+          "visualizer/prototype/work-notes/polish-bc-closeout.md",
+          "visualizer/prototype/work-notes/polish-bc-contract-20261129.md",
+          "visualizer/prototype/work-notes/polish-bc-evidence-review-20261129.md"
+        ],
+        "stagedChanges": [
+          "docs/campaigns/AGENT-VISUALIZER/README.md",
+          "visualizer/CHECKPOINTS.md",
+          "visualizer/POLISH_BACKLOG.md",
+          "visualizer/prototype/evidence/polish-bc/README.md",
+          "visualizer/prototype/evidence/polish-bc/publication.json",
+          "visualizer/prototype/evidence/polish-bc/retained-file-manifest.json",
+          "visualizer/prototype/work-notes/polish-bc-closeout.md",
+          "visualizer/prototype/work-notes/polish-bc-contract-20261129.md",
+          "visualizer/prototype/work-notes/polish-bc-evidence-review-20261129.md"
+        ],
+        "checkScopeIncludesWorktreeAndIndex": true,
+        "preExistingUntracked": [
+          "apply-entertainment-local.py"
+        ]
+      },
+      "method": "Read every retained file and each native ZIP member. Compare bytes and SHA-256 to receipts. Check Git pins and perform a read-only remote ref query. The publication receipt is excluded from the retained-file manifest and its observed SHA records the pre-addendum snapshot."
+    }
+  }
+}

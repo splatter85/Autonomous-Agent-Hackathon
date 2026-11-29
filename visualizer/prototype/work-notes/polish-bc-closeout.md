@@ -1,6 +1,6 @@
 # Polish-B completion and Polish-C closeout
 
-**Scoped engineering qualification: PASS.** Remaining B choreography decisions and both authorized C stories are implemented and independently reviewed. Native checkpoint filing and isolated-branch publication are the remaining delivery steps at this document's preparation.
+**Scoped engineering qualification: PASS.** Remaining B choreography decisions and both authorized C stories are implemented and independently reviewed. The qualified implementation/evidence payload is published at `a1f082c1fdc7126324b29f2e504ecb0852e93887`; the native checkpoint and its memory record have landed. Publication receipts distinguish this qualified payload from later documentation/record successors.
 
 ## Scope and exact source
 
@@ -120,4 +120,12 @@ The implementation team chose the two strongest concepts after independent criti
 
 Package D is a separately scoped next implementation campaign after this delivery. Its automatic closeups and physical status interaction are not implemented. Activity replay, sandbox Start/Stop, shifts, general camera/room redesign, final C21 integration and main-branch merging remain outside this delivery. Actual ETHOS producer qualification and Rick's visual, listening and fatigue acceptance remain separate. No substantive new visual repair is left open in the reviewed source; inherited fixed-camera and subtle-gesture limits remain documented.
 
-Native checkpoint filing and exact isolated-branch publication/readback will be recorded here when completed.
+## Native filing and publication
+
+The qualified implementation/evidence result **`a1f082c1fdc7126324b29f2e504ecb0852e93887`** was pushed to `work/agent-visualizer-polish-small-20261128` after verifying the previous remote `595dc209617004336c2da67698267ed306fb63a0`. Exact remote readback matched. The [publication receipt](../evidence/polish-bc/publication.json) records the published payload and subsequent native-record delivery separately.
+
+Supported EUTONOS checkpoint **`closeout-cli-f0f935652c5d799219eee9b3`** filed once on the isolated Windows worktree. Native status reports recorded/landed, with a green queue and no pending writes. The parent `agent-visualizer` remains active with unknown overall progress; all 28 other board items are semantically unchanged. The corresponding memory **`closeout-7d05e35e346bf9013016`** was independently read back at revision 1, nonhistorical and `current_verified: true` at filing. Its actual file SHA-256 matches the native receipt. That memory is bound to the published payload, not a claim that later documentation edits reran qualification.
+
+The [native filing summary](../evidence/polish-bc/native-filing/summary.json), [board readback](../evidence/polish-bc/native-filing/board-readback.json), and compressed original receipts preserve the actual record. The workflow used a fresh supported host for the exact isolated worktree. It did not alter the canonical host admission or write to the concurrent canonical/Builder checkouts. Two read-only host-resolution refusals are retained distinctly from the successful filing.
+
+The [retained-file manifest](../evidence/polish-bc/retained-file-manifest.json) binds the delivered evidence, reports and campaign records. Later commits contain native records, evidence or documentation only; tested production remains `e1e17ee0df071a55c2392aa8092db85de3897df5`. Root owns all Git integration and verifies the final remote successor separately. Main and C21 remain untouched.

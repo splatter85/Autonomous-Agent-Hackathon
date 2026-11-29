@@ -1,0 +1,1285 @@
+{
+  "profile": "agent-visualizer.polish-bc.retained-files.v1",
+  "createdAt": "2026-11-29T02:39:45.248940+00:00",
+  "sourceRuntime": "e1e17ee0df071a55c2392aa8092db85de3897df5",
+  "qualifiedPayload": "a1f082c1fdc7126324b29f2e504ecb0852e93887",
+  "nativeRecordCommit": "e839e6d1ebd7869813da8aa39d2d1a787fe4bf41",
+  "coverage": "All delivered B/C evidence files, B/C author/review/closeout notes, current campaign/backlog/checkpoint/prototype README, native work owner and the new RAM record. Large raw image galleries remain indexed separately.",
+  "exclusions": [
+    "visualizer/prototype/evidence/polish-bc/publication.json",
+    "visualizer/prototype/evidence/polish-bc/retained-file-manifest.json"
+  ],
+  "exclusionReason": "Avoid self-reference and the publication receipt that records this manifest hash.",
+  "files": [
+    {
+      "path": "RAM/record-81b7413b3798b5b784d9ba0c178afa46c589c24c59a85236cebce0fc4c7b9ca3.json",
+      "bytes": 7848,
+      "sha256": "370be47df286caf9561956f45efea507e6e20af1da50e4601d74341b328345b3"
+    },
+    {
+      "path": "docs/WORK_ITEMS.md",
+      "bytes": 120703,
+      "sha256": "e7894d33190ce4ba175c2426d692fd5998bb512d63faaa3ea5d0e1b875692a3c"
+    },
+    {
+      "path": "docs/campaigns/AGENT-VISUALIZER/README.md",
+      "bytes": 48812,
+      "sha256": "5ac2e5f131b8b38bb780229ef7ec97e8f00fde642b30ad2397387bd9c8d57ba6"
+    },
+    {
+      "path": "visualizer/CHECKPOINTS.md",
+      "bytes": 67305,
+      "sha256": "364c6e3042f320cf83222512dfd193af5ba7f79ded732b559b4214daf9126ad7"
+    },
+    {
+      "path": "visualizer/POLISH_BACKLOG.md",
+      "bytes": 18366,
+      "sha256": "da8eaa6dd77bcfedac769131b1d7fe31bccdeec31e180cc8a30e762d3381dfa4"
+    },
+    {
+      "path": "visualizer/prototype/README.md",
+      "bytes": 19237,
+      "sha256": "372d1a1105ea33ee79505c5c7c5b11b083aeef799c9ade81269b9010fb43348d"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/README.md",
+      "bytes": 11212,
+      "sha256": "023d115067a06700b79520b04c1b60fec14a55a8f9d060fcbcf17579c0cf92c8"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/assemble-evidence.py",
+      "bytes": 17212,
+      "sha256": "15a7e9c1bf9f6e8bdddefd7424c7aca06edee3e9b5a3f74ac5308c68c22d38f2"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/comparisons/capsule/atlas-comparison.jpg",
+      "bytes": 289285,
+      "sha256": "66ce140ce4b7141218c70fedc1ac79fdbfc81f36c8d4f8d70ba6cf2c53824c08"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/comparisons/capsule/atlas-direct-lean5/atlas-direct-comparison.jpg",
+      "bytes": 154593,
+      "sha256": "38028b51ff7e99a12525af4d234bbfcb3033991fdb448aca5e6b57e20462002f"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/comparisons/capsule/atlas-direct/atlas-direct-comparison.jpg",
+      "bytes": 229835,
+      "sha256": "a5541d5532b2d2fb32d68051552c21c77fe2aab790c2d51a3c78514f27c4c865"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/comparisons/capsule/aureus-comparison.jpg",
+      "bytes": 324082,
+      "sha256": "de501c2e12142e357b9d67e7cf7c207284d5c5b5cba53bdbd6d30ce2b819b0b7"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/comparisons/capsule/nexus-comparison.jpg",
+      "bytes": 329085,
+      "sha256": "d3b12ac6cfd8ecf1feecfe06be6dd1b4e0a0bedf29af23a17f466e12baac15f2"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/comparisons/capsule/pixel-comparison.jpg",
+      "bytes": 281273,
+      "sha256": "760f492664f7e4ce14f25042de2cda43d5acb173300ca42e95784db964b30d91"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/comparisons/paper/atlas-1.jpg",
+      "bytes": 450260,
+      "sha256": "9cb709fbdaca631f8f15c48b5126a09492963861fb170e17bfcfabe0e85eac2c"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/comparisons/paper/aureus-final-1.jpg",
+      "bytes": 509887,
+      "sha256": "fae5b2b24bce837d4c39ad25f288d2c2aae0564a3e03f9a748dde2c59b5b6f05"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/comparisons/paper/nexus-final-1.jpg",
+      "bytes": 514582,
+      "sha256": "0ace49447448dc429fdf32d9ebd8dbf3d8dd14468b7a558a479d030292c9936b"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/comparisons/paper/nexus-final-2.jpg",
+      "bytes": 378089,
+      "sha256": "791be91ba4cafaeca377ce8d22da6182cce49d766c2b93d6d2d3368259f80e16"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/comparisons/paper/pixel-final-1.jpg",
+      "bytes": 436187,
+      "sha256": "7b40cc39058a7f5bc19daf2fd575b45b210fb01c5ae5d06397f79e837b274b0c"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/comparisons/paper/pixel-final-2.jpg",
+      "bytes": 323380,
+      "sha256": "c4306da05f029753ebd3d234572272c9c17ef95a688c17bab3d4ff6b93a2840a"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/complete-run-index.json.gz",
+      "bytes": 1501560,
+      "sha256": "475d8b6b94a4aa22fdfaea5e14bbf6dd2d368d2ae1317d25e263c98d7517afd6"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/historical-tooling/baseline-presentation.log",
+      "bytes": 953,
+      "sha256": "f560d8ccf411258ff212041d72f960fd79103eb44b7ded977e1a45f802838b19"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/historical-tooling/receipt.json",
+      "bytes": 887,
+      "sha256": "5c749715a1578baa3a9c45a48191aa75c668e36855706ea4f89a6c06b663ae1c"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native-filing/board-readback.json",
+      "bytes": 2461,
+      "sha256": "5372d99d03e466f44b569b926638c4e08948a6796df64a5ad62e1f8e343d5057"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native-filing/original-native-receipts.zip",
+      "bytes": 195119,
+      "sha256": "e5208cc37fc377baaaec3755519726b097373722dadc63ff1c8dded61a8bc803"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native-filing/summary.json",
+      "bytes": 6014,
+      "sha256": "fca8217b7d4fe4dca18368f41976867934a3013486dbc4465d348c9ef3460f52"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/b-native/cleaner-native.webm",
+      "bytes": 1524081,
+      "sha256": "9787ce080aa949466d3360eae45602ad138304cdeb316d1a92824664cd691243"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/b-native/delivery-cart-native.webm",
+      "bytes": 1594574,
+      "sha256": "fc15f9be7232592eb8d668ded10125da3472f26205522a246d30117478a74467"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/b-native/native-audio.json",
+      "bytes": 14775,
+      "sha256": "349eb17f3c8d12aa9bee9f7bee69c2fa5589c0a82edcc17b9c0192ff67351337"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/b-native/passer-native.webm",
+      "bytes": 889336,
+      "sha256": "fd8efcac4da0c07fb5a7e2c70682ac7b78ac473a5eda00b54f8daa24b507914e"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/c-native/atlas-cart-double-take-audio.webm",
+      "bytes": 277538,
+      "sha256": "090ac03cf69e7670c30431bed01e53c50b2ce488b8b30850bef68d7a7ec9abec"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/c-native/atlas-cart-double-take-native.webm",
+      "bytes": 1731556,
+      "sha256": "7b07a60aa7f04c65bc85717385b8d22ab74055472567defec2eb830caf4b08b5"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/c-native/atlas-cart-double-take-trace.json",
+      "bytes": 188375,
+      "sha256": "bef2ca7bd97ab4b13f1c11188235e96207917043cb448b20a8299ec4ef87d17e"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/c-native/atlas-duck-squeak-audio.webm",
+      "bytes": 182870,
+      "sha256": "4b69b5a1dfc851d81d75c7c36300cc8eceb55eee5754677e47b069fc3a73a80b"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/c-native/atlas-duck-squeak-native.webm",
+      "bytes": 1405699,
+      "sha256": "746dceaeea71add80949fc09536de1bbc4afc59082890dcd7bf4958d48080ef1"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/c-native/atlas-duck-squeak-trace.json",
+      "bytes": 230455,
+      "sha256": "9783217b038387427dcb57566f8919728cc3fcb55d977cea540b3285f944346d"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/c-native/aureus-cart-double-take-audio.webm",
+      "bytes": 278504,
+      "sha256": "790e8a82ba9cf261a7903cca1398e600458d68ccc034afa740b539aa41dea028"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/c-native/aureus-cart-double-take-native.webm",
+      "bytes": 1829110,
+      "sha256": "3b6fbd7d40d6a3e659740672170fe0f5dd9d18af916e980fe515cd126782b547"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/c-native/aureus-cart-double-take-trace.json",
+      "bytes": 197210,
+      "sha256": "8a74d39ee15ed486856185cc55bd4614d313b1817dddf98184e4cad54379b8ad"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/c-native/aureus-duck-squeak-audio.webm",
+      "bytes": 182870,
+      "sha256": "e43911ac695ea93fd834c9e999dbf903b0b768256f7c9829fe8933e41ffadf66"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/c-native/aureus-duck-squeak-native.webm",
+      "bytes": 1455584,
+      "sha256": "4dc5f5f0b118b2f40bcead6159dd0ad63499f530d4ff82e3c66136ac462191f5"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/c-native/aureus-duck-squeak-trace.json",
+      "bytes": 234370,
+      "sha256": "a0015ea1532872d20b8452811c26e7ed2b8091adfa3b8d609b4493bb13a69f30"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/c-native/encoded-audio-verification.json",
+      "bytes": 3494,
+      "sha256": "d2e83606cdc71224be94b24ee99ec6e60216e00db52c3b25df4e394e7ef4e47b"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/c-native/native-stories.json",
+      "bytes": 28424,
+      "sha256": "65247e8ee6078ea76e4f9222094fc090141b33a748e7f8d1f24f54f7a7900dd1"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/c-native/nexus-cart-double-take-audio.webm",
+      "bytes": 278504,
+      "sha256": "e356b4311d280062ce6e4e65d8596014ae303883c3bc769a065ed213b59f10e8"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/c-native/nexus-cart-double-take-native.webm",
+      "bytes": 1804629,
+      "sha256": "9b207ee3a59c07ecfe2c8fb68bae29add5097bb202ab9c53dd6579e4d00c1de8"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/c-native/nexus-cart-double-take-trace.json",
+      "bytes": 197567,
+      "sha256": "213ff4055bcef89064997f65195d3a7d3156d7abf6cc00d81e35fb2156eccc9a"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/c-native/nexus-duck-squeak-audio.webm",
+      "bytes": 181904,
+      "sha256": "f8eb4219acadb447c2cdb8e73296c9a548d04025fe00770421ad11becdd5bf27"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/c-native/nexus-duck-squeak-native.webm",
+      "bytes": 1422463,
+      "sha256": "fb4bdae6a07d0c60336cc5eb209c4996eeede0a19d9bf5f0145c2792f473bbfc"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/c-native/nexus-duck-squeak-trace.json",
+      "bytes": 232277,
+      "sha256": "e25567127a8ba98cf89a8386ad129693ebc2fe237a67c676c5e9dc78b162c329"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/c-native/pixel-cart-double-take-audio.webm",
+      "bytes": 277538,
+      "sha256": "20f5e1017a3f60c545fd27a2977891de1115bec63e7345593d9f131a3d5e25cd"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/c-native/pixel-cart-double-take-native.webm",
+      "bytes": 1843397,
+      "sha256": "3e4aa0159a48dece0aa7ad1503fca4578339cbcd145d3fba4ef7389fb89b7196"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/c-native/pixel-cart-double-take-trace.json",
+      "bytes": 193027,
+      "sha256": "26c8b79f9e785a0e79ab2cd407a78f2c281cf5a8d80f045120448e4117b08e25"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/c-native/pixel-duck-squeak-audio.webm",
+      "bytes": 182870,
+      "sha256": "2a91405d59b1bbfdf9b7e82aa08d05d0c5249480569c6cff22d65d449b39c751"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/c-native/pixel-duck-squeak-native.webm",
+      "bytes": 1357676,
+      "sha256": "6f8dac10631b7decb5c273a71ee2511b2dcc7057483f10eef2c1ebfcac3ff43c"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/c-native/pixel-duck-squeak-trace.json",
+      "bytes": 237853,
+      "sha256": "d8bd9454ad36e6be491d56020d069eddccb0070589f13d05c82d8b3ee6546de3"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/ceiling-native/atlas-desk-pop-native.webm",
+      "bytes": 866515,
+      "sha256": "888dbc8138130573d3d1d33e2adf037827d0c7893d1b47a00d582d232a311d1a"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/ceiling-native/atlas-impact.jpg",
+      "bytes": 197073,
+      "sha256": "8104ff0e894e45adf6b9f5f79265b2f3376e6e006c1fcf8047fba53bb6acd872"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/ceiling-native/aureus-desk-pop-native.webm",
+      "bytes": 890986,
+      "sha256": "01f2d946ff355177c5cf18ff38732822c0a2c1d4a5cdc81f9ceaa5d86733cf2a"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/ceiling-native/aureus-impact.jpg",
+      "bytes": 240739,
+      "sha256": "3e43711c7c4855bf46964790657428d77a4e618e1fed041f96f99a18a52254d8"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/ceiling-native/native-ceiling.json",
+      "bytes": 18633,
+      "sha256": "d5f597aae2d43d3b973a19c4d6bdb296e1fa8d72928d7f65e11dabc5452ca354"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/ceiling-native/nexus-desk-pop-native.webm",
+      "bytes": 903983,
+      "sha256": "8c42daf574a7147356835b4752ba5e8c4754378b5cef7197e10287d0aaa527d5"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/ceiling-native/nexus-impact.jpg",
+      "bytes": 192768,
+      "sha256": "a14abdc09743b6278583e07c8c36e98351a24778fc1875406a495f181f3fb732"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/ceiling-native/pixel-desk-pop-native.webm",
+      "bytes": 806413,
+      "sha256": "c9091f79d589914622a2feac84f8370c30918f7bfa2ac4f597c2a176a2c74104"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/ceiling-native/pixel-impact.jpg",
+      "bytes": 184618,
+      "sha256": "fb264dab7d5e355a23a3daa34e48e629438ef9b0c9fd63de07838cfa677c77f2"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/native-run.json",
+      "bytes": 31077,
+      "sha256": "87e503fafd8806ff1a29c0af2173c0a4a1510a9cbf5a674fc4f95bde1e194ccc"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/paper-native/native-paper.json",
+      "bytes": 9893,
+      "sha256": "0c25f56853aa4a99b67f15613656e0a25274c1104c8ff99569caf1096eee365c"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/paper-native/nexus-independent-video-frames.jpg",
+      "bytes": 474531,
+      "sha256": "be815165bd66e265a8dd9a944b1d1c3751df1884b2babad959151fdc74ddc98c"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/paper-native/nexus-paper-native-trace.json",
+      "bytes": 1115484,
+      "sha256": "13589d7a85396c6fe4e608a46914ae7df23775217059518c484823d36dd5698f"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/paper-native/nexus-paper-native.webm",
+      "bytes": 2865938,
+      "sha256": "35e173216e2560f89852ee0135fb554b679f1d8464180b9cba12850edf612125"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/paper-native/pixel-independent-video-frames.jpg",
+      "bytes": 400562,
+      "sha256": "9b2c327378fbadae57746d290225585072a2db56f0f1509b2335814008d90b43"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/paper-native/pixel-paper-native-trace.json",
+      "bytes": 1111213,
+      "sha256": "4c4f685c2208cfcc31b7805dd0dd57fc86713579534a9f6300dfe6a1632e32f4"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/native/paper-native/pixel-paper-native.webm",
+      "bytes": 2961987,
+      "sha256": "a9f9997e86d470503d1ce5d0cf35cd2e2bced174a3ae3045748eee8dc150cb33"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/development/c-browser-c01-v2/receipt.json",
+      "bytes": 497464,
+      "sha256": "707e6a111edec4f8d5dc800f4918da1d1f469d5ed84608a688bd612fcecbad62"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/development/c-browser-c01-v2/run.log",
+      "bytes": 96,
+      "sha256": "9d8aa704f789b31622f1cbbb7e6d4091d771cb23b1c89b184305d7ca8f704933"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/development/c-browser-v1.log",
+      "bytes": 75,
+      "sha256": "353397e83cb7a3cb8769608056b0b2df9bb48e9400740e2296fbbc2a33b30c4b"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/development/c-browser-v1/receipt.json",
+      "bytes": 496476,
+      "sha256": "4f4cdbf5ccb3f1bf44e4ff1cdd7f2800a92a951e741a860cef4b99d23131304e"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/development/c01-independent-recheck/active-audio.json",
+      "bytes": 1017,
+      "sha256": "f2ff673211eef5145ab1f94ea6f035b0f4bb4266ba0e3ad144c10e56162679d8"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/development/c01-independent-recheck/b-preservation.json",
+      "bytes": 1163,
+      "sha256": "68b3019eb1634adfd5d860fd5cfd20b508d35b6bc69c25e2648bf7b8edf2ed0f"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/development/c01-independent-recheck/probe.json",
+      "bytes": 1352,
+      "sha256": "9e4c67c60bdf96c1e199b260ba8b7015cedec8af144b68d8000825c0d52b73f1"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/dispatch-study/atlas-direct-lean5.patch",
+      "bytes": 483,
+      "sha256": "0c6e826b24c042bf852d6d130b5c5a53f847f73fb4209cda51f8d63086a13ee1"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/dispatch-study/atlas-direct-lean5/study.json",
+      "bytes": 7976,
+      "sha256": "7aea7e6324cfb579f343a07f7f56f1397eab23747a99b4e410fd4e71f847bd01"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/dispatch-study/atlas-direct.patch",
+      "bytes": 3232,
+      "sha256": "801d429848a3f70804bd9d6d3f73b88442f8b55878a86b942e3265027b855745"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/dispatch-study/atlas-direct/study.json",
+      "bytes": 7976,
+      "sha256": "4540ad9699d6f88c3cbd5b1dc45b2f7e57e0c066478026991fd0030733a89df7"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/dispatch-study/candidate-hashes.json",
+      "bytes": 538,
+      "sha256": "54ff0b568e0a4973ee1ef071f9f7ce1d892fd83a9e587dbc0042508de09b3b12"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/dispatch-study/candidate.patch",
+      "bytes": 11702,
+      "sha256": "2024f002f46184de1a4400b92822d0f59bb147fed24c9017fcddf71a5232df19"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/dispatch-study/comparisons.jsonl",
+      "bytes": 6548,
+      "sha256": "2d0b8e3fc509b1bd97befb6d154de50512e1c15fe390ef5124af581d25cda9b8"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/dispatch-study/integrity-verification.json",
+      "bytes": 580,
+      "sha256": "0f23f15cc5be94f75c54f60e37ccdeff2a9ad9f8c8103a6882915bc838758a25"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/dispatch-study/study.json",
+      "bytes": 16898,
+      "sha256": "04d0732a7152185def7e404d86821c9c840b92d83014c173ac0e89413586ce5c"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/failed-attempts/performance-v1/c-performance.log",
+      "bytes": 576,
+      "sha256": "cedeb23489b51339141744fbf4f48d719d34d56391a22e7860b99feccbbbb6ae"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/failed-attempts/performance-v1/performance-run.json",
+      "bytes": 15600,
+      "sha256": "2306f320c34c25ee687b9cc7711b6feac178c38ffb0b919cdc207fa1a0547c91"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/failed-attempts/performance-v1/performance/performance.json",
+      "bytes": 8323,
+      "sha256": "67c690ee594aead1fd95aeddef1e387a282711b531ae49acb28c1b0268fdc81b"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/failed-attempts/regression-ui-v1/receipt.json",
+      "bytes": 9221,
+      "sha256": "4df071617458dbad24ad14a038a95bc9877d9fe3aa46d0d05fcd706cd025697d"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/full-cast/audit.json",
+      "bytes": 18636,
+      "sha256": "bbb15ede91d6e0f0d741d8ed1bf307a47ff5f5010d939e1dbb144e036d057317"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/full-cast/sheet-index.json",
+      "bytes": 12141,
+      "sha256": "de1f457ff81eae9d0f596b3a60713e1cf6add687c0f1d0a99a90026cd470e0ad"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/full-cast/triage.json",
+      "bytes": 28747,
+      "sha256": "66c2d7ebb70952ea0d1d3830ba80b9809fa1576fd5795be618cfa05491b8fd78"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/native-run.json",
+      "bytes": 31077,
+      "sha256": "87e503fafd8806ff1a29c0af2173c0a4a1510a9cbf5a674fc4f95bde1e194ccc"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/native/b-native.log",
+      "bytes": 85,
+      "sha256": "b932cb91f93c6506609ab80fbbb8adbed5451b688cdbb92e11f644253678f8db"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/native/c-native.log",
+      "bytes": 423,
+      "sha256": "1188d05b0236c159015d651696d3ab9b80f674f55e0149dc12ea0a3f7eec0844"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/native/ceiling-native.log",
+      "bytes": 189,
+      "sha256": "7cb371e7789f18c2380b7367881520ab9dd8d735c8986c419e351178b4d8a4ce"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/native/paper-native.log",
+      "bytes": 88,
+      "sha256": "20cf0e5aae884b1827076c272ff98e4dd91bea69019a7fd4cbf22d9383b165e7"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/performance-run.json",
+      "bytes": 29994,
+      "sha256": "8c15beb387615ff2d639a83140e9f32c1d0dbcca241459c34c9523a2d8f53a8b"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/performance/c-performance.log",
+      "bytes": 13744,
+      "sha256": "d636d8e7dee34ed4cd1fcf1f6288ec71ca91741e1009e7f32d6981f478757db9"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/performance/performance-run.json",
+      "bytes": 29994,
+      "sha256": "8c15beb387615ff2d639a83140e9f32c1d0dbcca241459c34c9523a2d8f53a8b"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/performance/performance/performance.json",
+      "bytes": 34820,
+      "sha256": "b7cdcb01575f87d5434b14e82c5053a735b936c8493ab4a13bcfbfe956a69cfb"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/performance/performance/summary.json",
+      "bytes": 3568,
+      "sha256": "a5c372b6202009b2e9c1cf22904dc570d0606c4ae6690151e4d203106e58c102"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/recurring/audit.json",
+      "bytes": 9681,
+      "sha256": "1a790d38ccff5e1b63035678900c66865ec026260f2b3259fdbc7aa9dc4ddfbf"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/recurring/sheet-index.json",
+      "bytes": 1303,
+      "sha256": "42a5b76fdb2dfe7762d36c461f69250dc607bcf52608e83522f0f8cd1e18b656"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/recurring/triage.json",
+      "bytes": 2795,
+      "sha256": "d81a0908cbc9c1830634f7a9a86389512aac8a7622dafbc4fe7dc4859e26336b"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/regression-run.json",
+      "bytes": 32976,
+      "sha256": "aab435893af5dacf8df419fe0c7ebd741b7341e8d27e2ae6ef69d88f5e78b262"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/regression-ui/receipt.json",
+      "bytes": 15539,
+      "sha256": "bedbeea663e47e418cb688ce3cfcf91ee328e858ac4e9b6dcfc02c6b39357a5e"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/regression/a-desk.log",
+      "bytes": 2372,
+      "sha256": "964ae374327a416953649498c41e423cccf9742005fbcad3830c455b4ff2043d"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/regression/a-desk/receipt.json",
+      "bytes": 91265,
+      "sha256": "c8b726e64e99aa7c5fb2a8d06c78accb2fa98c0ec28abe2b160fcd822e228e6f"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/regression/a-work.log",
+      "bytes": 54,
+      "sha256": "0185521c6ab5e19cc84379ed81563a8ffb73784cad53e23355b9dc51ab16a720"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/regression/a-work/receipt.json",
+      "bytes": 17560,
+      "sha256": "be68b3bd57328539313c137198fe0d102482fe18e5c6ca92b953b918dc8d1e6f"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/regression/b-colleague.log",
+      "bytes": 45,
+      "sha256": "efad53ae589a2a1ba4927f73c5ec95b0a4a9aef2ccf43e95f2819bb91d894a94"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/regression/b-colleague/receipt.json",
+      "bytes": 65549,
+      "sha256": "7cd6652d6bebad3bb9f5e4d7f05a5331cbd1d0d12a2a9ad4e20cbdbb749c6018"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/regression/b-vehicles.log",
+      "bytes": 178,
+      "sha256": "519c34cd2fc018b8c9a260b0dc7feff45f9ad3a5ec97079dd6a1937960ad74f6"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/regression/b-vehicles/receipt.json",
+      "bytes": 132585,
+      "sha256": "f42109dffeecabe55a246599698fb089212c4d9ce428201ab1ec4a0fc392428c"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/regression/c-browser.log",
+      "bytes": 96,
+      "sha256": "9d8aa704f789b31622f1cbbb7e6d4091d771cb23b1c89b184305d7ca8f704933"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/regression/c-browser/receipt.json",
+      "bytes": 497464,
+      "sha256": "ab2d58535c50328eac7cc6119812b760028aa2f16448db292d0569a2832e6b5b"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/regression/ceiling.log",
+      "bytes": 134,
+      "sha256": "bc58ae7d946ede88688b5f07aad6abb41fc0770d532fdf684ff3f74a29ef3f07"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/regression/ceiling/atlas/desk-pop/receipt.json",
+      "bytes": 89044,
+      "sha256": "e27f9572b7f518d970309c74cdbb7d93da1cf9bcce32de1b294ac7921b278886"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/regression/ceiling/atlas/thumbs/receipt.json",
+      "bytes": 30020,
+      "sha256": "d673ccab8e2a4476ac3cf3f01a34cde479459228fe358d58d3d35a597ea642fc"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/regression/ceiling/aureus/desk-pop/receipt.json",
+      "bytes": 88407,
+      "sha256": "b2dffd45f4f4d883782b539409a0f3659087f59c27bd27b1e1bd9600295f1233"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/regression/ceiling/aureus/thumbs/receipt.json",
+      "bytes": 29752,
+      "sha256": "30c92251be71e4470569d451cd14915bb37b722db8b3b81aaa436eba7380d1c8"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/regression/ceiling/nexus/desk-pop/receipt.json",
+      "bytes": 89222,
+      "sha256": "c38127d2439fc47c27d13b4b75a57e84a20206a278e7efb6fa09ec0373859f12"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/regression/ceiling/nexus/thumbs/receipt.json",
+      "bytes": 30271,
+      "sha256": "c00df864bb0ebd373a5a6e7247a693bf5e3fcf6df79f2ff8ad2c7fd322a96f1e"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/regression/ceiling/pixel/desk-pop/receipt.json",
+      "bytes": 89728,
+      "sha256": "00fbbb8563767ceb17f9cfe1e559b3521c465d7c5a1ffbbea891d7158c9819cf"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/regression/ceiling/pixel/thumbs/receipt.json",
+      "bytes": 30034,
+      "sha256": "06d7e7eda6f2164029fbd430895aea48d20413851f4a7fff264860ef1c5084a7"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/regression/ceiling/verification.json",
+      "bytes": 13083,
+      "sha256": "98a535782171a1179dff6663b0d94388f080fa7773bd0b113a54d40622f805c1"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/regression/owner-feedback.log",
+      "bytes": 54,
+      "sha256": "6e63bd71b9bfc83a40235308a8b144d8c439b4c4ea81231358bbbeedbe7306a4"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/regression/owner-feedback/receipt.json",
+      "bytes": 104166,
+      "sha256": "5620c7b60ebb97e8fea69634df2562a20a497740d592b864c0828bb1e92df19d"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/regression/regression-run.json",
+      "bytes": 32976,
+      "sha256": "aab435893af5dacf8df419fe0c7ebd741b7341e8d27e2ae6ef69d88f5e78b262"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/regression/unit.log",
+      "bytes": 19856,
+      "sha256": "9128fac7e0f2139daa231f1b4ff4df23ffb6d49dea1faed6fbddeb0faae0819f"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/regression/vehicle-disposal.log",
+      "bytes": 94,
+      "sha256": "4ce81cdc7bfda5232c29feb179490416082741e064ee036d525d08e27b01c0b4"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/regression/vehicle-disposal/receipt.json",
+      "bytes": 9757,
+      "sha256": "11dac704b66fddb766a3bfa8734d03403a767afdd0805116064bd80219fd19a6"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/visual-run.json",
+      "bytes": 31969,
+      "sha256": "de492da8bf70e85235f627531f6f9cb11039be4cbf2af60d573f83563779f77c"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/visual/contact-sheets.log",
+      "bytes": 63,
+      "sha256": "ffba4fc2b1fbe732ac0783c5293201bba71935a0b112062e73fb55bc4bbb0e3f"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/visual/full-cast.log",
+      "bytes": 2585,
+      "sha256": "0b40979cc5e48894e507aab35f289f26b0d42272cdb09142945cb54d8570d745"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/visual/gallery.log",
+      "bytes": 60,
+      "sha256": "61f7dee134929ae5b58e4f71fcbcf8d31dfa8e77f748306a54fc42e3d0cabcc8"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/visual/recurring-gallery.log",
+      "bytes": 57,
+      "sha256": "933ac5737d5e64a5c048140b8c2e56d9c7ffc25b50fbba9710601654925459db"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/visual/recurring-sheets.log",
+      "bytes": 60,
+      "sha256": "05fdef8b0a00b659dba75858021eb75102fca13176868ce1bb119c85df5bcbce"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/receipts/visual/recurring.log",
+      "bytes": 318,
+      "sha256": "e53121ac7c5ee65b1b44d3914f895c48fbf5d8b2d65e3e7b99b28dad5b1dbcb8"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/atlas/decor-cart-double-take/0222.jpg",
+      "bytes": 191079,
+      "sha256": "4c561375277442aac45772229fc252545ab74ef021fe425d22da794ac8652197"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/atlas/decor-cart-double-take/0327.jpg",
+      "bytes": 191016,
+      "sha256": "cb4e58eb4600f9a7544762e780233de470bd8c36383e94afbaa0cbf87e0f1e07"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/atlas/decor-cart-double-take/0363.jpg",
+      "bytes": 191069,
+      "sha256": "00de9b1a0c7569e7c6f312f410483f862d38a31fbca0f6aefc0ab36ab00bf284"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/atlas/decor-duck-squeak/0129.jpg",
+      "bytes": 190539,
+      "sha256": "14ccd0540a32b8bf26400a01d4e2398cf0e740145de5fd231259802644d490d6"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/atlas/decor-duck-squeak/0161.jpg",
+      "bytes": 190502,
+      "sha256": "8fc9438aa54a95ee81541fc13201761410d6c62bbacdbc09c37bc8a234229032"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/atlas/decor-duck-squeak/0279.jpg",
+      "bytes": 191051,
+      "sha256": "0de69aee3d992aff2098e3d71fdbd187c2300e83977046706f5f2a51c6da6092"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/atlas/work-dispatch/0693.jpg",
+      "bytes": 190905,
+      "sha256": "d6f9008a17e116f6c41c4f5b5574153b7d41b6b8a66aaef0d85778ff45be40c8"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/atlas/work-dispatch/0694.jpg",
+      "bytes": 190397,
+      "sha256": "9dd585f1647f13a13ad3fa70a282973596d58b5f2f9f9525bce8d42cc353e71a"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/atlas/work-dispatch/1040.jpg",
+      "bytes": 189763,
+      "sha256": "cb953c856f9618d313e4962570af5280405142e01a22a90a7fa8c3b704eec469"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/atlas/work-dispatch/1041.jpg",
+      "bytes": 189791,
+      "sha256": "05cc670ebf218260fd036a27dfef29656b54ce5f2c2dd11f0dda33203b50785e"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/atlas/work-local/0199.jpg",
+      "bytes": 189699,
+      "sha256": "9aa80e6935f2da3a8542a2260e3647eded73eb27e194c97ebfde4b9134f04fdb"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/atlas/work-local/0273.jpg",
+      "bytes": 190459,
+      "sha256": "34a3aee2560ecb570e9f9a004a7497e1b1214f99f9f83a9967debbc6b44ddce5"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/atlas/work-split/0853.jpg",
+      "bytes": 192174,
+      "sha256": "81494a787745de6464bb0e1cfbbd115a61703094165bec675af9cab23089d765"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/atlas/work-split/0854.jpg",
+      "bytes": 192231,
+      "sha256": "ec2af5af1d10f6cc5a1c515f5af2e388c19ffb2cbe5640ed9b933d0a05f5fa43"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/atlas/work-split/1143.jpg",
+      "bytes": 191292,
+      "sha256": "fd348547ba787a365ccc6d7c58cbd04488a97edb838204b1d5975423d9b9e881"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/atlas/work-split/1144.jpg",
+      "bytes": 191280,
+      "sha256": "83b12d55f5acbc691d19909e02fb954282182291a9f35fb6c6ce2bc1db38002e"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/atlas/work-split/1271.jpg",
+      "bytes": 191739,
+      "sha256": "c2f54702e4b286891e4bbfe89bc747080802a6923f2974c85700a9ee4a456100"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/atlas/work-split/1272.jpg",
+      "bytes": 191766,
+      "sha256": "b5d28c38ba8c35b0a6dad2f735b6843b6abfe390b35ff74f6b7ac284b4d41d9a"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/aureus/decor-cart-double-take/0222.jpg",
+      "bytes": 232608,
+      "sha256": "d5cb3282e6d8354db4a93ee5f73b4cfadd2e37bf8894d745c69130bd0acbfb88"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/aureus/decor-cart-double-take/0327.jpg",
+      "bytes": 232538,
+      "sha256": "28f7d5f6f59259eb400f92ed96560cb8b27d9b222c5e4c38411d80230d10d1b9"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/aureus/decor-cart-double-take/0363.jpg",
+      "bytes": 232678,
+      "sha256": "f11026116d80a0965ba03aafe7bf19137b9619a4bbc537eebdb088534657afbc"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/aureus/decor-duck-squeak/0129.jpg",
+      "bytes": 232229,
+      "sha256": "0d210eb3947e38fe423b23fcef660ff16ddb3351af135a5132f30adf9fc7d0d3"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/aureus/decor-duck-squeak/0162.jpg",
+      "bytes": 232553,
+      "sha256": "f83b10f12535f631c80a3b58818d962313767c93de8a5a1d29c5a47609b58564"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/aureus/decor-duck-squeak/0279.jpg",
+      "bytes": 233296,
+      "sha256": "3b20ecc8bae405ee0442dec528a12f90e529a6be0e077cd2f3b3f941b934e849"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/aureus/work-dispatch/0693.jpg",
+      "bytes": 231151,
+      "sha256": "303cf26379c68fc19432dc598b88ec8880369998a39d62671d3379483ec7f4d2"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/aureus/work-dispatch/0694.jpg",
+      "bytes": 231041,
+      "sha256": "78ce01c9c432f043d5a14415ace41370a93840b0dfec47b5ca6a6df843076d2c"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/aureus/work-dispatch/1025.jpg",
+      "bytes": 228910,
+      "sha256": "0b515c78bf083da16c7c5f6d38cc2be9d3a115f11f9ecda9204c44c2a376d401"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/aureus/work-dispatch/1026.jpg",
+      "bytes": 228834,
+      "sha256": "3f88a3d1b4b11bfde16b5134f698c3e9c1a4bb3319edafa85e336d523f55038d"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/aureus/work-local/0199.jpg",
+      "bytes": 230734,
+      "sha256": "bcb12b815156f906bf9f8743797b0f9777740960e65f9441d02e7d4927791312"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/aureus/work-local/0273.jpg",
+      "bytes": 233221,
+      "sha256": "2e5e632da15bd44e06d5a7b636126ea70d38b15c9519878c0b4dbc98e3ea01df"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/aureus/work-split/0841.jpg",
+      "bytes": 232925,
+      "sha256": "8a628bf943c3fc74dd0b7ddac399e870a848bb14f6a9b1ef8cc13f4225cf9de5"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/aureus/work-split/0842.jpg",
+      "bytes": 233037,
+      "sha256": "b5b0d5295dd7b9a55cefefb574918a8426a1125e818cefe709dee5a9bc2ef0f1"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/aureus/work-split/1131.jpg",
+      "bytes": 233407,
+      "sha256": "9ea7364a3073050b451b0be596775bb2d92cf91b2ca676f023d108662fbf3e95"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/aureus/work-split/1132.jpg",
+      "bytes": 233371,
+      "sha256": "e182509081e0ed97cd60710a86a2e4ae2541e463121bcda154122c64dad48936"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/aureus/work-split/1244.jpg",
+      "bytes": 230714,
+      "sha256": "288268cad8e1b5b50cee9d62afc4d9f70687b7cfa04f44df32c95a2258ea1510"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/aureus/work-split/1245.jpg",
+      "bytes": 230687,
+      "sha256": "afd32dfded2feb01e2a25347fb30c463eed7c8fd5a8c670a5f2568c2ff424a8f"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/nexus/decor-cart-double-take/0222.jpg",
+      "bytes": 204964,
+      "sha256": "31e77ec92ed939b0a5c52ceaf00ac04ae4106d75d615751c7454bf9eb7998a2c"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/nexus/decor-cart-double-take/0327.jpg",
+      "bytes": 204950,
+      "sha256": "8209a2c0a87e5046f46e6a7ca4de8685227a816e54c096376a61723d72b27c99"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/nexus/decor-cart-double-take/0363.jpg",
+      "bytes": 204965,
+      "sha256": "0a411c749cdf3e9ad84bb86031c174390eee4bb40bad9e3a87148a58cc7268e0"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/nexus/decor-duck-squeak/0129.jpg",
+      "bytes": 204406,
+      "sha256": "9b8a9ed04de363c956f049405aeda83826c4532f5c26087ccdc8eaef8b95e164"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/nexus/decor-duck-squeak/0161.jpg",
+      "bytes": 204462,
+      "sha256": "a0cca9e636fa023e04fe073181cd87f648912bf0bedec283aa8c8f425a817728"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/nexus/decor-duck-squeak/0279.jpg",
+      "bytes": 204519,
+      "sha256": "5de6c62fcd9e49f09e4a5de23bd708f10f6dc6ba77ce97aa9bb457fb47f4363d"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/nexus/work-dispatch/0728.jpg",
+      "bytes": 204900,
+      "sha256": "ae40080ed61a45e2fcf30b077e4f6a9b52fcb736c754f2d1ea9bdc3af45e0657"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/nexus/work-dispatch/0729.jpg",
+      "bytes": 204957,
+      "sha256": "a39fba13d41de47d604131344ff934cfb7111c6e12295bc9a4e97e7505dbbb2b"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/nexus/work-dispatch/1060.jpg",
+      "bytes": 204441,
+      "sha256": "ed82c4c5bf943dbaf7a60b04076bb20afc6216c72bace9c79dc74a864a43bb1b"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/nexus/work-dispatch/1061.jpg",
+      "bytes": 204443,
+      "sha256": "fe26f2e1554be019f829c54e2ec45f3b0fed37b09fda026d2c09c32509107cb2"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/nexus/work-local/0230.jpg",
+      "bytes": 204773,
+      "sha256": "81eae20b2541e57b0acd19a955186d0be054900f80bb55ec732e54736078d97d"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/nexus/work-local/0298.jpg",
+      "bytes": 205156,
+      "sha256": "3080c5ba2d4fe6db141bd803bbc8c150885952a65102b8abd7906c068471fa61"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/nexus/work-split/0876.jpg",
+      "bytes": 205928,
+      "sha256": "b28c6058914479dfdc33a23c5a2a981c790675cccc88c9a3ce5f445357435828"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/nexus/work-split/0877.jpg",
+      "bytes": 205958,
+      "sha256": "83759a6eb4dcdec840a88f97c2fabc3dc474ddb32fd3eafe8d767b7d86aa4cb9"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/nexus/work-split/1166.jpg",
+      "bytes": 205978,
+      "sha256": "138ad9a235ea5ffd1d068ac3b925c2bb2233e8eedd4edd9e05aa57c71fbd4d19"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/nexus/work-split/1167.jpg",
+      "bytes": 205988,
+      "sha256": "dbc2b05190e3bcc51d314b0b00289ac02f37b341201d82b8f9feac1429f5465a"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/nexus/work-split/1279.jpg",
+      "bytes": 206485,
+      "sha256": "208a529a0f970eee23dda1872e86aecf034b2fe46587dd96fd7f6aae6d110965"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/nexus/work-split/1280.jpg",
+      "bytes": 206434,
+      "sha256": "8b9ada13a4c7da362de7d47c963262f350812129a6d136dce2e080776a1c104f"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/pixel/decor-cart-double-take/0222.jpg",
+      "bytes": 175802,
+      "sha256": "edebac5405936fa4a34f8cee2eed1b695b114adfb2fdce9bc53d1368870432a3"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/pixel/decor-cart-double-take/0327.jpg",
+      "bytes": 176200,
+      "sha256": "4f9c23223af5ee898765128fecea01aec867b211f0357fcb47c2b4c84a2d0295"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/pixel/decor-cart-double-take/0363.jpg",
+      "bytes": 176161,
+      "sha256": "785d19698d801d1d2495d48dc08005828ac3c55502215c20ccada78abea81856"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/pixel/decor-duck-squeak/0129.jpg",
+      "bytes": 175383,
+      "sha256": "262005e2fb00a843ee5d5114270330ed375d836677d8a71d9825bdaa1f5da5c8"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/pixel/decor-duck-squeak/0161.jpg",
+      "bytes": 175453,
+      "sha256": "f69732f7e83badbfceede893c44e6276ec37028d0e3383f2bca7691f1456ed3c"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/pixel/decor-duck-squeak/0279.jpg",
+      "bytes": 175285,
+      "sha256": "a804c5c5ecaa87f21c46536c81a4b8d5d7d564986ff110a79af9ec8a6929109f"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/pixel/work-dispatch/0728.jpg",
+      "bytes": 176967,
+      "sha256": "f6aee90039ca3c37e1cdfb3c954e4967e1d7a590681f683da8c5f24a58956f5f"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/pixel/work-dispatch/0729.jpg",
+      "bytes": 176954,
+      "sha256": "0183da2c9bf58dfb90e8c9419d874a4c81d2b5b4c7b3770f68582a409023aa6f"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/pixel/work-dispatch/1060.jpg",
+      "bytes": 176620,
+      "sha256": "8d41f52a42dbad3bbe68fca349961490898f5378da75f9c8b0c8a8a6e4280c06"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/pixel/work-dispatch/1061.jpg",
+      "bytes": 176634,
+      "sha256": "8b0dee46720fa7490259c94c78591506a3cea1c4e4d19d679074e67db1c46b14"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/pixel/work-local/0230.jpg",
+      "bytes": 175016,
+      "sha256": "27d2db85972bfcf3533e493d1bd000cf14f36c692dd020f9dd297280304a55e2"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/pixel/work-local/0298.jpg",
+      "bytes": 175815,
+      "sha256": "3f9c32cabfa5f167e354a73312abeeb0f029b050b8897411b0f5bb88539f2aaf"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/pixel/work-split/0876.jpg",
+      "bytes": 178028,
+      "sha256": "fba70ea3c386d7f176731421e3e46f585f717c73e9007643f8d014da92c70d73"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/pixel/work-split/0877.jpg",
+      "bytes": 178079,
+      "sha256": "bfbdbe50ecdfd5781b496a32d0c5a91a2915f4bb05fa3d5c8bf1fd0f7bc310e4"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/pixel/work-split/1166.jpg",
+      "bytes": 177654,
+      "sha256": "d2b944502f2d420c039ff71dc25ccc4d36ed1cd1b4ae96ee98e24d4ee2d8368e"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/pixel/work-split/1167.jpg",
+      "bytes": 177674,
+      "sha256": "264368d977f198b419069d3f5e8606335fa733afe1b4df897e0a493022ab5e23"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/pixel/work-split/1279.jpg",
+      "bytes": 178633,
+      "sha256": "a66d0d62b883543a28e5514013822e16ddf382f604485d9fc14418e39d351ad6"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/full-cast/pixel/work-split/1280.jpg",
+      "bytes": 178634,
+      "sha256": "ec828cf7143e6776e3f7c0a0f0eaae75b48e7d4a579ff14b726a12e47531e73c"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/index.json",
+      "bytes": 45514,
+      "sha256": "116922eefafc3dee05f2a541d78fb21c5f85b90f54d9fb4ea7570ce7006c2480"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/recurring/atlas/decor-cart-double-take-v1/0231.jpg",
+      "bytes": 191063,
+      "sha256": "cce1649f4722b071dbdd0bf87c03cafe298f798901b3a9697576562f33674b86"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/recurring/atlas/decor-cart-double-take-v1/0290.jpg",
+      "bytes": 191038,
+      "sha256": "a04c5ba439e205824539b0e93ee787e2d8ab869015ca87870f4cc34c6fab4b31"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/recurring/atlas/decor-cart-double-take-v1/0344.jpg",
+      "bytes": 191038,
+      "sha256": "8a84b245cf00b232fe030b096a797240844cc6f8e39bffa73dfa6361ba37da5d"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/recurring/atlas/decor-duck-squeak-v1/0139.jpg",
+      "bytes": 190543,
+      "sha256": "7242454887a18554057ba368e0ab947b06cd8076cd13768cf51698f7e27ae14a"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/recurring/atlas/decor-duck-squeak-v1/0170.jpg",
+      "bytes": 190483,
+      "sha256": "3d80a88790c75eb01670c1e5179f00d67e448321e8c13b8453c4880ece886f3a"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/recurring/atlas/decor-duck-squeak-v1/0280.jpg",
+      "bytes": 191034,
+      "sha256": "02aec2fa5eb9d5b3870bdfcaa4a374e15e2cb9729de7958b70233ac70da15e7d"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/recurring/aureus/decor-cart-double-take-v1/0231.jpg",
+      "bytes": 232608,
+      "sha256": "82a53a6603ac75c537b2519139358254be36014eaedb36c7efe76072eb225050"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/recurring/aureus/decor-cart-double-take-v1/0290.jpg",
+      "bytes": 232543,
+      "sha256": "f48192965814817faee82f4d788d55bb796c2709a05f28f92390e36af9a76216"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/recurring/aureus/decor-cart-double-take-v1/0344.jpg",
+      "bytes": 232625,
+      "sha256": "b84c45b7331f2d6e0faaf017c5f90ce527038ebca0452843af9df7a51efef04c"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/recurring/aureus/decor-duck-squeak-v1/0139.jpg",
+      "bytes": 232251,
+      "sha256": "ad013b2d115fc1efc8ae3004629af2613eadeebc031ae6c395190230a24c428e"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/recurring/aureus/decor-duck-squeak-v1/0171.jpg",
+      "bytes": 232586,
+      "sha256": "413181bf0868ac916836f01ba3d112469ded850562017845cf83e32ffba0e7ed"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/recurring/aureus/decor-duck-squeak-v1/0280.jpg",
+      "bytes": 233343,
+      "sha256": "e3da3ad533d7eb6d4e4cb1b0184b3cb6d79ad1dfc48d2755624648f47e30081d"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/recurring/nexus/decor-cart-double-take-v1/0231.jpg",
+      "bytes": 204845,
+      "sha256": "6beb1f025f46e9cffeb8a7bf59a9df4fa4a707d6604cde7958b9e6c6fc1f551d"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/recurring/nexus/decor-cart-double-take-v1/0290.jpg",
+      "bytes": 204906,
+      "sha256": "13ff50de8a321d8499538573a9b304eb0446382c25192a9b853fd29654d26c86"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/recurring/nexus/decor-cart-double-take-v1/0344.jpg",
+      "bytes": 205017,
+      "sha256": "0e7959c67dc60ce0ff4b822474926565ae57713bc8862e071fcf9c75b6558131"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/recurring/nexus/decor-duck-squeak-v1/0139.jpg",
+      "bytes": 204453,
+      "sha256": "665f85f6450607cb8c36959fb39546298bdd766ed0b12d1c2294119e5217a8fc"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/recurring/nexus/decor-duck-squeak-v1/0168.jpg",
+      "bytes": 204441,
+      "sha256": "3016b7cc3b68c856dece7b67725a859513e9a3496cc3e6287f7304ff62cf8ee0"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/recurring/nexus/decor-duck-squeak-v1/0280.jpg",
+      "bytes": 204473,
+      "sha256": "d26666fdcd95c96e22be3dbbfc31938998475d013d6bf486f4096bd0ee7b8fda"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/recurring/pixel/decor-cart-double-take-v1/0231.jpg",
+      "bytes": 175772,
+      "sha256": "008bf518996e6cf63ac00ffbe105e4e965aea760a9ae161bc999d19d98406f4f"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/recurring/pixel/decor-cart-double-take-v1/0290.jpg",
+      "bytes": 176168,
+      "sha256": "189f2cf38b6b33eb5270a3b0096eed0625c05d61aaa073d633a50c3e5daef206"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/recurring/pixel/decor-cart-double-take-v1/0344.jpg",
+      "bytes": 176139,
+      "sha256": "d62ef0130b8719f234434ba71452e953c7504994efb43cce44944f58f9f9e123"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/recurring/pixel/decor-duck-squeak-v1/0139.jpg",
+      "bytes": 175380,
+      "sha256": "4b4cf98ccaa03137086c96fa673101f18adc3babd3fc536d76a32a55ceabdc7f"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/recurring/pixel/decor-duck-squeak-v1/0165.jpg",
+      "bytes": 175327,
+      "sha256": "495229cfcae9ac8f751b878fd2da8733afc23dfbff4026ed30b781662ea2b7e6"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/selected/recurring/pixel/decor-duck-squeak-v1/0280.jpg",
+      "bytes": 175290,
+      "sha256": "627902a3d873ddfee974728b551b44eb8cb25a3950a1b941a8241cd469ad38a1"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/ui-boundaries.mjs",
+      "bytes": 11371,
+      "sha256": "36e25bc968c83e91eb8047245af6fe216d8d191800c3046416a309a01987e723"
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-bc/verification.json",
+      "bytes": 10227,
+      "sha256": "e0e5c377ef65a7458025f3e77a764e4a44585a605f2774a0c44972c2292d9ace"
+    },
+    {
+      "path": "visualizer/prototype/work-notes/polish-bc-capsule-20261129.md",
+      "bytes": 6700,
+      "sha256": "99dd581995ab46b71229ecbba795ea9748542cfa295e7e0cac6c9fd1413dd24c"
+    },
+    {
+      "path": "visualizer/prototype/work-notes/polish-bc-closeout.md",
+      "bytes": 20943,
+      "sha256": "ecf923f6e29dabdaf919c01d5706cad3548085c47c5d0c9d17e9c95f1fea98c3"
+    },
+    {
+      "path": "visualizer/prototype/work-notes/polish-bc-contract-20261129.md",
+      "bytes": 8193,
+      "sha256": "37627309de8c5510d0a2e937d76ccbd20b8e4d0423fd34e55d00deb0c7d170dc"
+    },
+    {
+      "path": "visualizer/prototype/work-notes/polish-bc-defects-20261129.md",
+      "bytes": 8293,
+      "sha256": "14b256bb4204e4013ae4ba1877a86b8b4df0ab0e88a736af828053bd47b5ef62"
+    },
+    {
+      "path": "visualizer/prototype/work-notes/polish-bc-evidence-review-20261129.md",
+      "bytes": 13097,
+      "sha256": "4690b04ca9d78dc610e79a11b7a3f8f59c50a8369946d568ce6c752c111ca9a1"
+    },
+    {
+      "path": "visualizer/prototype/work-notes/polish-bc-paper-20261129.md",
+      "bytes": 7456,
+      "sha256": "286a6be299e1a27bf95ed45b716f44126756fbbe53fd52e7725e1f0811f8a276"
+    },
+    {
+      "path": "visualizer/prototype/work-notes/polish-bc-performance-review-20261129.md",
+      "bytes": 8343,
+      "sha256": "57b9bcdd34182ec8753343cc9ffe14c1a33a2555c0a02901953b2ccc65b692e9"
+    },
+    {
+      "path": "visualizer/prototype/work-notes/polish-bc-review-comedy-20261129.md",
+      "bytes": 13874,
+      "sha256": "7525ffa7856c4f9a3b649ac1b5182fa5c1f2cd2c9b36103618e8e73d3d44cb94"
+    },
+    {
+      "path": "visualizer/prototype/work-notes/polish-bc-review-mechanical-20261129.md",
+      "bytes": 18790,
+      "sha256": "48cfbcfac409e2b9a502f8e0b2ce279fdf663ed63fdc6514c01a812981159a64"
+    },
+    {
+      "path": "visualizer/prototype/work-notes/polish-bc-review-paper-20261129.md",
+      "bytes": 8051,
+      "sha256": "72ae0404b70290cb2d9ed2c850b24ec7c970891cd5b76c8d6bc9552ecf7cdbac"
+    },
+    {
+      "path": "visualizer/prototype/work-notes/polish-c-concepts-20261129.md",
+      "bytes": 8398,
+      "sha256": "4ff21f095240e511d01461b7fb90630037841588132dddba88764eeda408b551"
+    }
+  ]
+}

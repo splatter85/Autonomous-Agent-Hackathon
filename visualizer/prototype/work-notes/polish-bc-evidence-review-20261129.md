@@ -36,3 +36,21 @@ The final tables agree with the retained receipts. The 16 public work paths cont
 I requested four wording corrections during independent review. The audio claim should name exact trace-frame alignment and report the later Web Audio scheduling delay separately. The first UI attempt retains its failed receipt and recorded script hash. The successful invocation's script is present. The direct Atlas studies retain derived grids and their study receipts, with individual originals in the durable raw study directories. The separate mute/reopen observation is recorded in the mechanical review. The packager retains direct machine receipts for C01 same-clock cancellation, active audio and the preservation comparisons.
 
 I verified all four corrections on the Mac. All 38 closeout and index links, all three defect-ledger links, and both raw gallery entry points resolve. The review ties the closeout claims to the retained source, rendered evidence and measured results.
+
+
+## Native host registration addendum
+
+The published engineering commit `a1f082c1fdc7126324b29f2e504ecb0852e93887` was checked out in a clean isolated Windows worktree for native filing. The installed EUTONOS source validates host admissions against the exact checkout root and its local identity. The canonical host correctly refused the distinct worktree identity. Both closeout preflight attempts stopped without filing.
+
+The supported narrow route is `host_cli enroll` with the exact isolated checkout, a new external host path and the installed default actor label `eutonos-agent`. The admission records that root, its identity, the actor and the current Git commit. For the subsequent closeout, an explicit host path and omitted actor flag make the wrapper read the actor from the new admission. `--client "ChatGPT Desktop Commander"` mints a session with recorded client provenance when the process has no inherited native session ID.
+
+The lead observed a successful enrollment at `C:\Users\splat\.eutonos\hosts\agent-visualizer-polish-bc-20261129` bound to the isolated checkout at `a1f082c1fdc7126324b29f2e504ecb0852e93887`. The checkout was clean before and after, and the existing canonical admission stayed intact. This records host enrollment. Native filing and RAM readback are separate evidence.
+
+
+## Native checkpoint and RAM readback addendum
+
+**Independent readback passed.** The isolated Windows checkout at published engineering commit `a1f082c1fdc7126324b29f2e504ecb0852e93887` contains the filed checkpoint `closeout-cli-f0f935652c5d799219eee9b3`. The execution exited 0 and the subsequent status receipt reports `recorded` with receipt state `landed` and a green queue. Session provenance is `minted-for-client`, with actor read from the fresh host admission.
+
+I reopened the actual `docs/WORK_ITEMS.md` in that checkout and independently compared normalized hashes for all 29 items. The Mac comparator's CRLF byte hash `64c91057b5745cdcd836370ff10d943a512962a5d5cf466f0235789e5bbf8fdf` matches the pre-write digest recorded in the Windows native dry run. The after-file SHA-256 is `1ea2cf886bc3a59d8a66dcccf3a64428edab4b1709f82cd13ed8f81ca8fad8ac`. Only `agent-visualizer` changed. The parent remains `active` with unknown overall progress. The checkpoint cites only B/C engineering qualification, the exact published engineering commit, production `e1e17ee0df071a55c2392aa8092db85de3897df5`, main executed QA `70d9266d1b762c7bb0d256bf4d1c4b018526b4a2` and performance QA `cd096526c2342b7c8f4eb9cdb48a16861433705c`. Its next action preserves the owner visual, listening and fatigue acceptance, actual ETHOS producer qualification, separately assigned Package D, C21 and main integration boundaries.
+
+The operation landed RAM request `closeout-7d05e35e346bf9013016` at `RAM/record-81b7413b3798b5b784d9ba0c178afa46c589c24c59a85236cebce0fc4c7b9ca3.json`. The actual 7,848-byte revision 1 record has SHA-256 `370be47df286caf9561956f45efea507e6e20af1da50e4601d74341b328345b3`. This matches both the capture and nonhistorical readback in the native receipt, which reports `current_verified: true`. This readback covers native filing and current RAM in the isolated checkout. Git delivery of the resulting native records is tracked separately.

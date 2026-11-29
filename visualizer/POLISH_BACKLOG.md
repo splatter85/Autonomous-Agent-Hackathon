@@ -134,3 +134,5 @@ The owner authorized the remaining alternate-arm evaluation and all P16/P24 work
 - **Performance:** about 59.98 FPS for both versions; one 33.3 ms rain/cart interval per version in this run. The largest added native task cost is about 0.138 ms/frame for the duck; no material pacing regression observed in measured windows.
 
 This supersedes the earlier open alternate-hand and planned-C status. D, replay, sandbox control, shifts, general camera/room redesign, C21 and main integration remain outside this delivery. Human listening/visual acceptance and actual ETHOS producer qualification stay separate.
+
+Qualified payload `a1f082c1fdc7126324b29f2e504ecb0852e93887` is published on the isolated branch. The scoped native checkpoint and memory are filed, with the parent active and other stages unchanged. [Publication receipt](prototype/evidence/polish-bc/publication.json).

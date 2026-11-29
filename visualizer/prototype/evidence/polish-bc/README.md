@@ -11,6 +11,7 @@ This is the incremental engineering qualification for the owner's B/C continuati
 | New production | `e1e17ee0df071a55c2392aa8092db85de3897df5` |
 | Executed regression, visual and native tools | `70d9266d1b762c7bb0d256bf4d1c4b018526b4a2` |
 | Successful performance retry | `cd096526c2342b7c8f4eb9cdb48a16861433705c` |
+| Published qualified payload | `a1f082c1fdc7126324b29f2e504ecb0852e93887` |
 
 The performance successor changes only controlled-clock readiness polling. Runtime bytes remain at the production pin. The UI supplement records its executed script/helper SHA-256 and checks 44 served runtime files against production. Documentation and evidence commits do not broaden the tested runtime.
 
@@ -69,7 +70,7 @@ The final 17 C cues matched the expected animation-frame trace at 0 ms frame ske
 
 ## Integrity and retained failed attempts
 
-[Verification receipt](verification.json) records exact case-set/frame-count reconciliation, 5,127 checked original image hashes, 361 unique Git blob checks, selected-image identity and originating native-media hashes. The complete index was read back against all 198 raw JSON records. The independent evidence review separately checked retained media and source pins. A final retained-file manifest accompanies publication.
+[Verification receipt](verification.json) records exact case-set/frame-count reconciliation, 5,127 checked original image hashes, 361 unique Git blob checks, selected-image identity and originating native-media hashes. The complete index was read back against all 198 raw JSON records. The independent evidence review separately checked retained media and source pins. The [retained-file manifest](retained-file-manifest.json) binds the delivered evidence, reports and campaign records. Its explicit exclusions avoid hashing itself or the publication receipt that records its hash.
 
 Rejected alternate-arm studies remain under their dated paper and capsule directories, with source hashes, candidate patches and independent reports. Direct Atlas trial receipts and derived labeled comparisons are retained with the dispatch study; their untouched originals remain in the durable raw study directories. Available C01 fixed-callback, active-audio and B-preservation proof is retained separately from final tests. The mechanical review documents the mute check; there is no separate retained mute JSON receipt.
 
@@ -79,6 +80,12 @@ Historical failures are explicit:
 - The UI supplement initially expected too few existing row labels. Its failed receipt and original script hash are retained; the accepted script checks the complete existing row content. The failed script bytes remain in the durable raw `regression-ui/failed-ui-boundaries.mjs` and are not included in this Git package.
 - The [legacy Node presentation fixture](historical-tooling/) fails before app startup on both B and C because its old DOM mock lacks `prepend`. It is not counted as a passing test; actual-browser checks cover the requested behavior.
 - Early paper replay images with mixed names were moved aside, then recaptured into disjoint folders. Only the corrected hash-matching study is accepted. No failed attempt was relabeled as a passing receipt.
+
+## Native filing and delivery
+
+[Publication receipt](publication.json) separates the qualified implementation/evidence publication from subsequent native-record and documentation commits. [Native summary](native-filing/summary.json) and [board readback](native-filing/board-readback.json) record the one successful checkpoint operation `closeout-cli-f0f935652c5d799219eee9b3`. The parent stays active, overall progress stays unknown and all 28 other board records are unchanged. Memory `closeout-7d05e35e346bf9013016` was independently verified against its actual file at filing, with source `a1f082c` and no human acceptance or live producer claim.
+
+[Original native receipts](native-filing/original-native-receipts.zip) preserve exact original bytes, including line endings, with entry hashes in the summary. The archive distinguishes two read-only host-resolution refusals, fresh supported exact-root enrollment, successful preparation, one actual execution, native status and board readback. No existing host admission, canonical/Builder checkout, stage status or main branch was changed by the filing.
 
 ## Reproduction
 
