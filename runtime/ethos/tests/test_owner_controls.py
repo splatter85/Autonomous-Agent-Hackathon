@@ -198,6 +198,25 @@ class ChatControls(OwnerControlsBase):
         self.assertEqual(self.apply()['applied'], [])  # applied once, no new STOP adopted
         self.assertFalse(self.run_state()['owner_hold'])
 
+    def test_a_newer_stop_after_a_crashed_start_wins_over_the_pending_start(self):
+        from unittest.mock import patch
+        self.held()
+        self.desktop('start')
+        with patch.object(owner_controls.objectives, 'owner_release', side_effect=OSError('crash')):
+            with self.assertRaises(OSError):
+                self.apply()
+        self.assertIn('pending_start', self.ledger())
+        owner_controls.objectives.stop(self.root, 'new owner STOP after start crash')
+        result = self.apply()
+        self.assertEqual(result['applied'], [])
+        self.assertIn('superseded', result['refused'][0]['reason'])
+        run = self.run_state()
+        self.assertEqual((run['enabled'], run['owner_hold']), (False, True))
+        self.assertTrue(self.ledger()['stopped'])
+        self.assertNotIn('pending_start', self.ledger())
+        self.assertEqual(self.apply()['applied'], [])  # the old start is never replayed
+        self.assertTrue(self.run_state()['owner_hold'])
+
     def test_a_stop_interrupted_before_the_desk_changes_is_reasserted(self):
         from unittest.mock import patch
         self.apply()

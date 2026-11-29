@@ -422,13 +422,24 @@ def apply_owner_inputs(root: Path, hermes_home: Path, ledger_dir: Path | None = 
 
     # A start interrupted between the ledger and the desk finishes before anything else reads the
     # desk, so its still-present hold is never adopted as a new STOP or re-asserted.
+    # A newer STOP placed after the crash (the desk revision moved while still held) wins: the old
+    # start is abandoned and recorded, never replayed over it.
     pending = ledger.get('pending_start')
     if isinstance(pending, dict):
-        if desk['run'].get('owner_hold') is True:
-            objectives.owner_release(root, pending)
-        finish_start(ledger, ledger_dir, pending)
-        summary['applied'].append(dict(pending, recovered=True))
-        desk = objectives.load(root)
+        held = desk['run'].get('owner_hold') is True
+        if held and desk.get('revision') != pending.get('desk_revision'):
+            ledger.pop('pending_start', None)
+            ledger['stopped'] = True
+            entry = dict(pending, refused_at=now, reason='superseded by a later STOP before it finished')
+            ledger['refused'].append(entry)
+            summary['refused'].append(entry)
+            save_ledger(ledger_dir, ledger)
+        else:
+            if held:
+                objectives.owner_release(root, pending)
+            finish_start(ledger, ledger_dir, pending)
+            summary['applied'].append(dict(pending, recovered=True))
+            desk = objectives.load(root)
 
     # An owner hold placed by any route is adopted, so a later hand-edit of the desk cannot lift it.
     if desk['run'].get('owner_hold') is not False and not ledger['stopped']:
@@ -472,7 +483,7 @@ def apply_owner_inputs(root: Path, hermes_home: Path, ledger_dir: Path | None = 
             else:
                 # The ledger stays stopped with the start pending until the desk is released; a
                 # crash in between is finished by the next pass (see pending_start above).
-                ledger['pending_start'] = receipt
+                ledger['pending_start'] = dict(receipt, desk_revision=objectives.load(root).get('revision'))
                 save_ledger(ledger_dir, ledger)
                 objectives.owner_release(root, receipt)
                 finish_start(ledger, ledger_dir, receipt)
