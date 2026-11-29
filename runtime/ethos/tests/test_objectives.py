@@ -386,6 +386,64 @@ class ObjectivesTest(unittest.TestCase):
             'manifest_sha256': hashlib.sha256((self.root / 'originals/000003/package.json').read_bytes()).hexdigest()})
         self.assertEqual(self.run_cli('status')['current_task']['package'], resumed['package'])
 
+    def assert_refused_unchanged(self, needle, *args):
+        before = (self.root / 'current-objectives.json').read_bytes()
+        self.assertIn(needle, self.run_cli(*args, ok=False))
+        self.assertEqual((self.root / 'current-objectives.json').read_bytes(), before)
+
+    def owner_restart(self):
+        import objectives
+        objectives.owner_release(self.root, {'channel': 'hermes-desktop:worker-chat',
+                                             'admission_id': 'a' * 32, 'message_id': 7})
+
+    def test_owner_stop_refuses_a_new_admission_and_restart_reopens_it(self):
+        """CTRL-01/02: zero new admissions under an owner STOP (ECH-7)."""
+        self.archive('000001')
+        self.run_cli('stop', '--reason', 'Owner STOP')
+        revision = self.run_cli('status')['revision']
+        new = ('task', '--id', 'a', '--state', 'open', '--order', 'work-orders/000001/order.md')
+        self.assert_refused_unchanged('owner STOP', *new)
+        self.assert_refused_unchanged('owner STOP', *new, '--expect-revision', str(revision))
+        self.assert_refused_unchanged('owner STOP', 'task', '--id', 'a', '--state', 'open')
+        # a stale observation is refused (as stale or as hold) and changes nothing either way
+        self.assert_refused_unchanged('revision', *new, '--expect-revision', str(revision - 1))
+        self.assertIsNone(self.run_cli('status')['current_task'])
+        self.assertEqual(self.run_cli('status')['revision'], revision)
+        self.owner_restart()
+        admitted = self.run_cli(*new)['current_task']
+        self.assertEqual((admitted['id'], admitted['order']), ('a', 'work-orders/000001/order.md'))
+
+    def test_owner_stop_lets_the_admitted_task_finish_on_its_order_only(self):
+        self.archive('000001')
+        self.archive('000002')
+        order = 'work-orders/000001/order.md'
+        self.run_cli('task', '--id', 'a', '--state', 'open', '--order', order)
+        self.run_cli('stop', '--reason', 'Owner STOP')
+        self.assert_refused_unchanged('owner STOP', 'task', '--id', 'a', '--state', 'open',
+                                      '--order', 'work-orders/000002/order.md')
+        checkpoint = self.run_cli('task', '--id', 'a', '--state', 'waiting', '--order', order,
+                                  '--evidence', 'output/report.md')['current_task']
+        self.assertEqual((checkpoint['state'], checkpoint['order']), ('waiting', order))
+        self.assertIn('package', checkpoint)
+        self.run_cli('task', '--id', 'a', '--state', 'open')
+        closed = self.run_cli('task', '--id', 'a', '--close')
+        self.assertIsNone(closed['current_task'])
+        self.assertTrue(self.run_cli('status')['run']['owner_hold'])
+        self.assert_refused_unchanged('owner STOP', 'task', '--id', 'b', '--state', 'open',
+                                      '--order', 'work-orders/000002/order.md')
+        self.owner_restart()
+        self.run_cli('task', '--id', 'b', '--state', 'open', '--order', 'work-orders/000002/order.md')
+
+    def test_owner_stop_allows_park_and_refuses_resume_parked(self):
+        self.archive('000001')
+        worker = self.bind()
+        self.run_cli('task', '--id', 'a', '--state', 'waiting', '--order', 'work-orders/000001/order.md')
+        self.run_cli('stop', '--reason', 'Owner STOP')
+        self.run_cli('park', '--session', worker, '--id', 'a')
+        self.assert_refused_unchanged('owner hold', 'resume-parked', '--session', worker, '--id', 'a')
+        self.owner_restart()
+        self.assertEqual(self.run_cli('resume-parked', '--session', worker, '--id', 'a')['current_task']['state'], 'open')
+
     def test_resuming_a_parked_task_rechecks_its_package(self):
         worker = self.bind()
         order = self.archive('000001', attachments={'counts.txt': 'count=10\n'})
