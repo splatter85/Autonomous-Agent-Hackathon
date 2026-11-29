@@ -1,0 +1,80 @@
+{
+  "profile": "eutonos.tokenslang.write-batch.v1",
+  "operation_id": "package-f-f3-complete-f4-f5-start-20261129",
+  "operations": [
+    {
+      "kind": "work",
+      "request": {
+        "operation": "complete",
+        "item_id": "agent-visualizer-polish-f-f3",
+        "expected_revision": "bd83b2a13f5f756b79a479eb499958f52ca3dd1e2d5a3134834aeb3c20337626",
+        "what": "Added canonical close-up/solo inspection, forward continuous timed captures, bounded batch review, PNG/contact-sheet/detail downloads and silent repeat for supported finite scenes.",
+        "why": "Inspect actual prop ownership and supporting art before expanding it; arbitrary timer seeks would invalidate contact state.",
+        "result": "F3 qualified and published to isolated origin/work/agent-visualizer-polish-f-20261129 at b733657d1ad338779aa5154d78f5f29ca23aa941. Main remains eefcaa2. E release and source/owner gates preserved.",
+        "checks": [
+          "265 existing Node tests plus 3 capture-clock tests pass.",
+          "18 exact bookmarks across six continuous recipes froze for 960 ms and retained prop ownership; native/export image comparison below 0.3 of 255 mean absolute error per channel.",
+          "Independent native browser verifies repeat, loading/Stop guards, batch cancellation/pagehide/replacement, zero source/music requests, manual work pause and matching actual/status/PNG phase.",
+          "Actual desktop/mobile capture UI reviewed by author and lead. Three confirmed defects repaired and independently rechecked."
+        ],
+        "progress": {
+          "percent": 100,
+          "basis": "Assigned F3 engineering scope implemented, independently reviewed and published to isolated campaign target."
+        },
+        "stage_assessment": {
+          "disposition": "unchanged",
+          "basis": "F4 supporting art begins next; independent owner-requested F5 music implementation may proceed concurrently, with F5 closeout after F4 review. F6 remains final qualification.",
+          "affected_stage_ids": [],
+          "changes": []
+        }
+      }
+    },
+    {
+      "kind": "work",
+      "request": {
+        "operation": "update",
+        "item_id": "agent-visualizer-polish-f-f4",
+        "expected_revision": "76cbf7f81c657ffc3e369003ca1942e083f76620209222d1c1d99179b3670b30",
+        "changes": {
+          "status": "active",
+          "next_action": "Implement and independently review Lark, Spool and Pip supporting rigs in actual full/solo bright/study scenes, preserving prior choreography."
+        },
+        "progress": {
+          "percent": null,
+          "basis": "Original art implemented in assigned files; actual-render/motion review underway."
+        }
+      }
+    },
+    {
+      "kind": "work",
+      "request": {
+        "operation": "update",
+        "item_id": "agent-visualizer-polish-f-f5",
+        "expected_revision": "c38d5e55d0372633d343611a957fa1ce81da146a5534acf2f04eb9edd46cac34",
+        "changes": {
+          "status": "active",
+          "next_action": "Implement independent actual-music head motion while F4 is reviewed; repair confirmed coffee/cup and birthday-pole occlusion after F4, then qualify the combined supporting refinements."
+        },
+        "progress": {
+          "percent": null,
+          "basis": "Music addition can proceed independently; scene refinements depend on F4 actual renders."
+        }
+      }
+    },
+    {
+      "kind": "work",
+      "request": {
+        "operation": "update",
+        "item_id": "agent-visualizer-polish-f",
+        "expected_revision": "aaaee956576824263089bc8216ad3d32c750e69f8a0711a19e4cbfefdd910884",
+        "changes": {
+          "next_action": "F3 is published/qualified at b733657. Finish original colleague art and independent review; complete supporting prop fixes and music-synchronous idle/working response; then F6 consolidated qualification and isolated publication."
+        },
+        "progress": {
+          "percent": null,
+          "basis": "F1-F3 engineering scope delivered; F4/F5 implementation/review active; remaining F6 effort not estimated."
+        }
+      }
+    }
+  ]
+}

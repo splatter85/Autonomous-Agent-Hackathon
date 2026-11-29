@@ -1,6 +1,7 @@
 // Original fixed-camera office fiction. This module never writes work facts.
 import {solveContact,pixelContact,propAtGrip,smoothstep} from './motion.js';
 import {colleagueFrame} from './colleague-exchange.mjs';
+import {mountColleague} from './background-colleagues.mjs';
 import {VEHICLE_DURATION,VEHICLE_KINDS,mountOfficeVehicle} from './office-vehicles.mjs';
 import {CART_STORY,CART_STORY_DURATION,storyVariant} from './office-comedy.mjs';
 import {CEILING_IMPACT_DELAY_MS,ceilingAim,ceilingHit,mountCeilingImpact} from './ceiling-impact.mjs';
@@ -89,35 +90,10 @@ function node(parent,tag,attrs={},text){
 }
 const show=(el,on)=>el.setAttribute('display',on?'inline':'none');
 const move=(el,x,y,scale=1,angle=0)=>el.setAttribute('transform',`translate(${x} ${y}) rotate(${angle}) scale(${scale})`);
-function gait(actor,time,moving){
- const step=moving?Math.sin(time/150):0;
- actor.legs.forEach((leg,i)=>{const x=i?14:-14,swing=step*(i?1:-1);leg.setAttribute('d',`M${x} -39 Q${x+swing*5} -22 ${x+swing*14} ${-5-Math.max(0,swing)*7}`);});
-}
+// Convert a physical stage contact into the rotated upper rig's local frame.
 function handTo(actor,side,world,origin){
  const a=-origin.angle*Math.PI/180,dx=(world.x-origin.x)/origin.scale,dy=(world.y-origin.y)/origin.scale;
- const x=dx*Math.cos(a)-dy*Math.sin(a),y=dx*Math.sin(a)+dy*Math.cos(a),sign=side==='right'?1:-1;
- actor[side].setAttribute('d',`M${sign*26} -91 Q${sign*40} ${(-91+y)/2} ${x} ${y}`);
-}
-
-// New vector cast: rear-room scale, distinct from the four actual Worker skins.
-function extra(parent,{walking=false,tone='#9ba9a4'}={}){
- const g=node(parent,'g',{'data-office-extra':walking?'walking':'rolling'});
- node(g,'ellipse',{cx:0,cy:0,rx:35,ry:6,fill:'#162422',opacity:.17});
- const legs=[-14,14].map(x=>node(g,'path',{d:`M${x} -39 L${x} -5`,stroke:'#3c4948','stroke-width':12,'stroke-linecap':'round'}));
- if(!walking)for(const x of [-22,22])node(g,'circle',{cx:x,cy:-8,r:12,fill:'#273332',stroke:'#adb8ad','stroke-width':4});
- node(g,'path',{d:'M-28 -102 Q0 -118 28 -102 L24 -41 Q0 -27 -24 -41Z',fill:tone,stroke:'#586961','stroke-width':2});
- node(g,'path',{d:'M-23 -98 Q-10 -107 4 -104 L0 -44 Q-13 -43 -21 -48Z',fill:'#e2e5d8',opacity:.55});
- const head=node(g,'g');
- node(head,'rect',{x:-31,y:-150,width:62,height:51,rx:19,fill:tone,stroke:'#53625c','stroke-width':2});
- node(head,'path',{d:'M-22 -142 Q0 -154 22 -142',stroke:'#e8eadc','stroke-width':3,fill:'none',opacity:.7});
- node(head,'rect',{x:-23,y:-135,width:46,height:23,rx:9,fill:'#183632'});
- for(const x of [-11,11])node(head,'ellipse',{cx:x,cy:-123,rx:4,ry:5,fill:'#a5e2d2'});
- const left=node(g,'path',{d:'M-26 -91 Q-43 -69 -33 -49',stroke:tone,'stroke-width':11,'stroke-linecap':'round',fill:'none'});
- const right=node(g,'path',{d:'M26 -91 Q43 -69 33 -49',stroke:tone,'stroke-width':11,'stroke-linecap':'round',fill:'none'});
- const cup=node(g,'g',{display:'none'});
- node(cup,'path',{d:'M-8 -10 H8 L6 8 H-6Z',fill:'#eee2c5',stroke:'#877e66','stroke-width':1.5});
- node(cup,'path',{d:'M8 -7 Q19 -6 9 3',stroke:'#eee2c5','stroke-width':3,fill:'none'});
- return {g,head,left,right,legs,cup,walking};
+ actor.arm(side,{x:dx*Math.cos(a)-dy*Math.sin(a),y:dx*Math.sin(a)+dy*Math.cos(a)},'grip');
 }
 function copier(parent){
  const g=node(parent,'g',{'data-office-prop':'copier'});
@@ -132,10 +108,10 @@ function sceneBackground(parent,task,onCue){
  const {kind}=task;
  const actors=[];let machine=null,banner=null,cake=null,table=null;
  if(OFFICE_VEHICLES.has(kind))return {vehicle:mountOfficeVehicle(parent,kind,{onCue})};
- if(kind==='passer')actors.push(extra(parent,{walking:task.walking,tone:task.walking?'#a5afbe':'#9ba9a4'}));
- if(kind==='coffee'){machine=copier(parent);move(machine,509,548,.85);actors.push(extra(parent,{walking:true}),extra(parent,{tone:'#bba786'}));}
+ if(kind==='passer')actors.push(mountColleague(parent,task.walking?'lark':'spool'));
+ if(kind==='coffee'){machine=copier(parent);move(machine,509,548,.85);actors.push(mountColleague(parent,'pip'),mountColleague(parent,'spool'));}
  if(kind==='birthday'){
-  for(let i=0;i<4;i++)actors.push(extra(parent,{walking:i%2===0,tone:['#a7b7ac','#baa98b','#8fa9aa','#b0a4b3'][i]}));
+  ['lark','spool','pip','spool'].forEach((design,i)=>actors.push(mountColleague(parent,design,{service:i===3})));
   table=node(parent,'g');
   node(table,'path',{d:'M-48 0 V47 M48 0 V47',stroke:'#4c695b','stroke-width':7});
   for(const x of [-48,48])node(table,'circle',{cx:x,cy:47,r:4,fill:'#33463c'});
@@ -211,12 +187,12 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
   const {actors,banner,cake,table}=background,t=task.progress;
   if(task.kind==='passer'){
    const actor=actors[0],f=colleagueFrame(t,context.character,actor.walking,context.pose);
-   const bob=actor.walking&&f.moving?Math.abs(Math.sin(t*DURATIONS.passer/150))*2:0;
-   move(actor.g,f.x,550-bob,.69);
+   move(actor.g,f.x,550,.69);
    actor.g.setAttribute('opacity',f.opacity);
-   if(actor.walking)gait(actor,t*DURATIONS.passer,f.moving);
-   actor.head.setAttribute('transform',`rotate(${f.headTilt} 0 -98)`);
-   actor.right.setAttribute('d',`M26 -91 Q45 -70 ${f.waveX} ${f.waveY}`);
+   const from=t<.34?180:515,to=t>.66?1356:515;
+   actor.drive(f.x,from,to,.69);
+   actor.tiltHead(f.headTilt);
+   actor.arm('right',{x:f.waveX,y:f.waveY},f.waveY<-78?'wave':'relax');
    if(!exchange)exchange={greet:false,respond:false,finished:false};
    if(!exchange.greet&&t>=f.greetingAt&&t<.49){
     exchange.greet=true;onCue('wake-soft',{id:'colleague-'+task.id+'-greeting',x:f.x,character:f.voice,intensity:.55,decorative:true});
@@ -232,15 +208,16 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
    actors.forEach((actor,i)=>{
     const x=(i?585:430)+(i?1:-1)*145*(1-enter+leave);
     const settled=enter===1&&leave===0,angle=(i?-3:4)*enter*(1-leave);
-    move(actor.g,x,548,.69,angle);gait(actor,t*DURATIONS.coffee,actor.walking&&!settled);
+    const mark=i?585:430,entry=mark+(i?1:-1)*145;
+    move(actor.g,x,548,.69);
+    actor.drive(x,enter<1?entry:mark,leave>0?entry:mark,.69,angle);
     // The near hand stays on the copier's top; the other hand owns the cup.
     const contactSide=i?'left':'right';
     if(settled)handTo(actor,contactSide,i?{x:549,y:477}:{x:483,y:483},{x,y:548,scale:.69,angle});
-    else actor[contactSide].setAttribute('d',i?'M-26 -91 Q-43 -69 -33 -49':'M26 -91 Q43 -69 33 -49');
+    else actor.arm(contactSide);
     const sip=clamp((t-(i?.50:.28))/.035)-clamp((t-(i?.59:.37))/.035);
-    const hand={x:i?33:-33,y:-58-61*sip};
-    actor[i?'right':'left'].setAttribute('d',`M${i?26:-26} -91 Q${i?44:-44} -85 ${hand.x} ${hand.y}`);
-    show(actor.cup,true);move(actor.cup,hand.x,hand.y,1,(i?-1:1)*sip*12);
+    const hand={x:(i?1:-1)*(33-10*sip),y:-57+(actor.mouthY+7+57)*sip};
+    actor.arm(i?'right':'left',hand,'cup',sip);
    });return;
   }
   // Enter -> table/cake -> erect banner -> quiet party -> lower -> remove -> exit.
@@ -250,14 +227,16 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
    const target=[470,590,965,1080][i],direction=i<2?-1:1;
    const stagger=clamp((t-i*.018)/.15),leave=clamp((t-.83-(3-i)*.014)/.12);
    const x=target+direction*160*(1-smoothstep(stagger)+smoothstep(leave));
-   move(actor.g,x,548,.65);gait(actor,t*DURATIONS.birthday+i*180,actor.walking&&(stagger<1||leave>0));
+   move(actor.g,x,548,.65);
+   const entry=target+direction*160;
+   actor.drive(x,stagger<1?entry:target,leave>0?entry:target,.65);
    if(i===0||i===3){const side=i===0?'right':'left';
     if(t>=.18&&t<=.83)handTo(actor,side,{x:i===0?474:1061,y:489},{x,y:548,scale:.65,angle:0});
-    else actor[side].setAttribute('d',i===0?'M26 -91 Q43 -69 33 -49':'M-26 -91 Q-43 -69 -33 -49');
+    else actor.arm(side);
    }
    if(i===2){
     if(t<.20||t>.82)handTo(actor,'left',{x:946+(1-entering+leaving)*160,y:484.5},{x,y:548,scale:.65,angle:0});
-    else actor.left.setAttribute('d','M-26 -91 Q-43 -69 -33 -49');
+    else actor.arm('left');
    }
   });
   show(table,t>.06&&t<.97);move(table,1000+(1-entering+leaving)*160,510,.75);

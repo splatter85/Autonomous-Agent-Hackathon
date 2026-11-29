@@ -2944,9 +2944,9 @@
           "what": "F1 and F2 are complete and independently qualified on Windows Splatter. Published isolated stage target 8f259f35824f0f731833ac27002af7388cae19ca contains frozen runtime ed7107de5d7f3f5db958f51934bb4f55f0b716b4, 227 catalog entries, 200 direct controls, 27 references and verified 85-file standalone studio. Parent campaign active; F3-F6 planned. Main remains eefcaa2; no main promotion or live entry deployment.",
           "why": "Owner assigned Package F campaign and F1/F2 here, with three original supporting colleagues and remaining stages reserved for a new instance."
         },
-        "last_work_request": "c3e3a949d38fa193513177dfacb793986d5885507c362a91d601fe04a6f4359c",
+        "last_work_request": "9c4306a03af76a97aa45229e2a904aeaf5bebb8af3b5c5bc5d3619ab111f7f20",
         "progress": {
-          "basis": "F1/F2 complete; assigned remaining implementation and review effort is not estimated.",
+          "basis": "F1-F3 engineering scope delivered; F4/F5 implementation/review active; remaining F6 effort not estimated.",
           "percent": null,
           "updated_on": "2026-11-29"
         },
@@ -3018,7 +3018,7 @@
         }
       },
       "id": "agent-visualizer-polish-f",
-      "next_action": "Implement and qualify F3 inspector/capture first, then F4 colleagues, F5 supporting polish including owner-requested music response, and F6 independent review/export/native closeout. Root sole Git/native integration owner; three native GPT-6.2 Astra Ultra helpers with exclusive files.",
+      "next_action": "F3 is published/qualified at b733657. Finish original colleague art and independent review; complete supporting prop fixes and music-synchronous idle/working response; then F6 consolidated qualification and isolated publication.",
       "status": "active",
       "summary": "Owner assigned continuation F3 through F6 on Windows Splatter from published 769ce04. Build inspector/capture, three original supporting colleagues, confirmed scene refinements and consolidated qualification. Add actual music/bass-responsive head motion during eligible idle and head-down work. Preserve qualified E, isolated F target, live desks, AV16 and separate owner acceptance.",
       "title": "Package F - Animation Test Studio and Supporting Cast",
@@ -3209,20 +3209,74 @@
             "kind": "created",
             "recorded_at": "2026-11-29T19:18:46.206072+00:00"
           },
-          "events": [],
+          "events": [
+            {
+              "completed_revision": "fda6ee3c2148523b0a95f79a7288b4e872df9e53fa0244ad7ca1e65fcea8bd37",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "69c41be6-c688-5a7c-8d62-589f350fcd9b",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T21:08:40.470704+00:00",
+              "work_event_id": "work-48aae1bb9288225d57b8"
+            }
+          ],
           "profile": "eutonos.work-attribution.v1"
         },
-        "last_work_request": "2f46ee9eececb073bf22b330dbb19daa884bf5ffb334de1d2ef4352c3d088001",
+        "last_work_request": "f6cb58f5c2fb05b25e3afa732bdeb86c15f736a109de7ced58dcba5424e46b0e",
         "progress": {
-          "basis": "Implementation beginning after current remote refs and native precheck; F1/F2 preserved.",
-          "percent": null,
+          "basis": "F3 qualified and published to isolated origin/work/agent-visualizer-polish-f-20261129 at b733657d1ad338779aa5154d78f5f29ca23aa941. Main remains eefcaa2. E release and source/owner gates preserved.",
+          "percent": 100,
           "updated_on": "2026-11-29"
-        }
+        },
+        "stage_assessment": {
+          "affected_stage_ids": [],
+          "basis": "F4 supporting art begins next; independent owner-requested F5 music implementation may proceed concurrently, with F5 closeout after F4 review. F6 remains final qualification.",
+          "changes": [],
+          "disposition": "unchanged"
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "fda6ee3c2148523b0a95f79a7288b4e872df9e53fa0244ad7ca1e65fcea8bd37",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "69c41be6-c688-5a7c-8d62-589f350fcd9b",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T21:08:40.470704+00:00",
+              "work_event_id": "work-48aae1bb9288225d57b8"
+            },
+            "checks": [
+              "265 existing Node tests plus 3 capture-clock tests pass.",
+              "18 exact bookmarks across six continuous recipes froze for 960 ms and retained prop ownership; native/export image comparison below 0.3 of 255 mean absolute error per channel.",
+              "Independent native browser verifies repeat, loading/Stop guards, batch cancellation/pagehide/replacement, zero source/music requests, manual work pause and matching actual/status/PNG phase.",
+              "Actual desktop/mobile capture UI reviewed by author and lead. Three confirmed defects repaired and independently rechecked."
+            ],
+            "date": "2026-11-29",
+            "id": "work-48aae1bb9288225d57b8",
+            "result": "F3 qualified and published to isolated origin/work/agent-visualizer-polish-f-20261129 at b733657d1ad338779aa5154d78f5f29ca23aa941. Main remains eefcaa2. E release and source/owner gates preserved.",
+            "stage_assessment": {
+              "affected_stage_ids": [],
+              "basis": "F4 supporting art begins next; independent owner-requested F5 music implementation may proceed concurrently, with F5 closeout after F4 review. F6 remains final qualification.",
+              "changes": [],
+              "disposition": "unchanged"
+            },
+            "status": "completed",
+            "what": "Added canonical close-up/solo inspection, forward continuous timed captures, bounded batch review, PNG/contact-sheet/detail downloads and silent repeat for supported finite scenes.",
+            "why": "Inspect actual prop ownership and supporting art before expanding it; arbitrary timer seeks would invalidate contact state."
+          }
+        ]
       },
       "id": "agent-visualizer-polish-f-f3",
-      "next_action": "Add qualified close-up/solo, forward continuous phase capture and bounded batch review; validate clock, prop ownership and lifecycle.",
       "parent_id": "agent-visualizer-polish-f",
-      "status": "active",
+      "status": "completed",
       "summary": "Add qualified close-up/solo inspection, deterministic phase capture and batch visual review tools; exact timing and stateful replay only where supported.",
       "title": "F3 - Inspection and capture tools",
       "type": "stage"
@@ -3243,11 +3297,18 @@
           },
           "events": [],
           "profile": "eutonos.work-attribution.v1"
+        },
+        "last_work_request": "3f50e2b25a4f5a406a5ede8bb755ae124ea2a3480fa54dc22f2fa9bc59aee2ea",
+        "progress": {
+          "basis": "Original art implemented in assigned files; actual-render/motion review underway.",
+          "percent": null,
+          "updated_on": "2026-11-29"
         }
       },
       "id": "agent-visualizer-polish-f-f4",
+      "next_action": "Implement and independently review Lark, Spool and Pip supporting rigs in actual full/solo bright/study scenes, preserving prior choreography.",
       "parent_id": "agent-visualizer-polish-f",
-      "status": "planned",
+      "status": "active",
       "summary": "Design and implement a few distinct original supporting robots with above-average materials, silhouettes, gait and contact; simpler hands than the main Worker; preserve established office choreography.",
       "title": "F4 - Original background colleagues",
       "type": "stage"
@@ -3269,16 +3330,17 @@
           "events": [],
           "profile": "eutonos.work-attribution.v1"
         },
-        "last_work_request": "dc4e7e47ad9e18db88419bcbacf36f2d4e0cc1aac6f8a40ba0b79fdaf811e7a7",
+        "last_work_request": "6f96cdf1debdb1e8fca8ca0a0f4e9abcc34f44a23f71d6d62ba1c353f1e5de8f",
         "progress": {
-          "basis": "Owner admitted addition; implement after F3/F4, with separate listening acceptance.",
+          "basis": "Music addition can proceed independently; scene refinements depend on F4 actual renders.",
           "percent": null,
           "updated_on": "2026-11-29"
         }
       },
       "id": "agent-visualizer-polish-f-f5",
+      "next_action": "Implement independent actual-music head motion while F4 is reviewed; repair confirmed coffee/cup and birthday-pole occlusion after F4, then qualify the combined supporting refinements.",
       "parent_id": "agent-visualizer-polish-f",
-      "status": "planned",
+      "status": "active",
       "summary": "Repair confirmed supporting scene/prop/contact/occlusion shortcomings from F3/F4. Owner addition: music-driven head bobbing on bass/beat accents during safe idle and head-down work, using actual music signal and respecting mute, pause, hidden, reduced motion and source truth.",
       "title": "F5 - Supporting scene visual polish",
       "type": "stage"

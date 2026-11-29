@@ -85,3 +85,4 @@ prototype/test-studio-performers.mjs
 prototype/test-studio-runtime.mjs
 
 prototype/test-studio-inspector.mjs
+prototype/background-colleagues.mjs

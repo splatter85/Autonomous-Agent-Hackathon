@@ -60,6 +60,32 @@ Derived from closeout results; agents write each result once.
 ```tokenslang-change
 {
   "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-48aae1bb9288225d57b8",
+  "title": "F3 - Inspection and capture tools",
+  "summary": "F3 qualified and published to isolated origin/work/agent-visualizer-polish-f-20261129 at b733657d1ad338779aa5154d78f5f29ca23aa941. Main remains eefcaa2. E release and source/owner gates preserved.",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "agent-visualizer-polish-f-f3",
+    "why": "Inspect actual prop ownership and supporting art before expanding it; arbitrary timer seeks would invalidate contact state.",
+    "checks": [
+      "265 existing Node tests plus 3 capture-clock tests pass.",
+      "18 exact bookmarks across six continuous recipes froze for 960 ms and retained prop ownership; native/export image comparison below 0.3 of 255 mean absolute error per channel.",
+      "Independent native browser verifies repeat, loading/Stop guards, batch cancellation/pagehide/replacement, zero source/music requests, manual work pause and matching actual/status/PNG phase.",
+      "Actual desktop/mobile capture UI reviewed by author and lead. Three confirmed defects repaired and independently rechecked."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
   "id": "work-09e7ba852fdb273664de",
   "title": "Receiving & Delivery Expansion (Package E)",
   "summary": "AV20 E1-E6 implemented, independently qualified on Windows Splatter and integrated to GitHub main at 1776a1fc7a8f494cbc1a1cebed5294e1b6b3ca46. Frozen runtime a85f798; 252 tests, 27 equipment combinations, 12 courier routines, four native films, 7940 native intervals and 79-file export/refresh passed. Entry copies staged, no live deployment.",
