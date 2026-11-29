@@ -348,6 +348,22 @@ class StartTest(unittest.TestCase):
         run = objectives.load(self.desk)['run']
         self.assertEqual((run['enabled'], run['owner_hold'], run['reason']), (False, True, start.SETUP_HOLD))
 
+    def test_an_enrollment_that_failed_after_its_notes_is_held_on_rerun(self):
+        whole = self.fake_enroll
+        calls = []
+
+        def late_failure(instance, extra):
+            calls.append(extra)
+            code = whole(instance, extra)
+            return 1 if len(calls) == 1 else code  # notes published, then the last step (refresh) failed
+        self.fake_enroll = late_failure
+        self.assertEqual(self.run_start()[0], 1)
+        code, out = self.run_start()
+        self.assertEqual(code, 0, out)
+        self.assertIn('placed the setup hold', out)
+        run = objectives.load(self.desk)['run']
+        self.assertEqual((run['enabled'], run['owner_hold'], run['reason']), (False, True, start.SETUP_HOLD))
+
     def held_notes(self):
         for role in ROLES:
             folder = self.desk if role == 'worker' else self.desk / 'roles' / role

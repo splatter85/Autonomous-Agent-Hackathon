@@ -379,7 +379,7 @@ class RoleCannotTouchTheTimer(OwnerControlsBase):
 
     def test_a_non_finite_deadline_is_no_timer(self):
         run = self.timed(minutes=1)
-        for bad in (float('inf'), float('-inf'), float('nan')):
+        for bad in (float('inf'), float('-inf'), float('nan'), 1e20, 253402300799, -5):
             with self.subTest(bad=bad):
                 data = objectives.load(self.root)
                 data['run']['timer']['deadline'] = bad

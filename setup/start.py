@@ -286,6 +286,11 @@ class Start:
         complete = all(p.is_file() for p in notes) and receipt.is_file()
         if complete and not held:
             self.note('existing enrollment reused (role-bindings.json, qualified notes and task boundary present)')
+            progress = self.progress()
+            if progress.get('enroll_started') and not progress.get('enrolled'):
+                # This setup began the enrollment and enroll.py failed after publishing the notes (its last
+                # step): the enrollment is ours, so hold() may still place the setup hold.
+                self.save_progress(enrolled=time.time())
             return
         record = self.desk_record()
         if record['run'].get('enabled') is not False or record.get('current_task') is not None:

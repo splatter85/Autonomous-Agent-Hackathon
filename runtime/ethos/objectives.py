@@ -133,8 +133,10 @@ def timer_state(run, now: float | None = None) -> dict:
     now = time.time() if now is None else now
     timer = run.get('timer') if isinstance(run, dict) else None
     deadline = timer.get('deadline') if isinstance(timer, dict) else None
+    # A sane deadline is finite and before 2096 (a signed one is at most a week out); anything else,
+    # hand-edited, is no timer rather than a crash in the monitor cycle.
     if (not isinstance(timer, dict) or type(deadline) not in (int, float) or not math.isfinite(deadline)
-            or run.get('owner_hold') is not False or not isinstance(run.get('run_id'), str)):
+            or not 0 < deadline < 4e9 or run.get('owner_hold') is not False or not isinstance(run.get('run_id'), str)):
         return {'state': 'none'}
     view = {'run_id': run['run_id'], 'minutes': timer.get('minutes'), 'deadline_utc': timer.get('deadline_utc'),
             'remaining_seconds': max(0, int(deadline - now)),
