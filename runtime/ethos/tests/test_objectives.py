@@ -104,6 +104,27 @@ class ObjectivesTest(unittest.TestCase):
         self.assertFalse(paused['run']['enabled'])
         self.assertFalse(paused['run']['owner_hold'])
 
+    def test_worker_parks_only_a_waiting_task_and_resumes_it_when_the_slot_is_free(self):
+        worker = self.bind()
+        self.run_cli('task', '--id', 'first', '--order', '000001', '--state', 'open')
+        self.assertIn('state waiting', self.run_cli('park', '--session', worker, '--id', 'first', ok=False))
+        self.run_cli('task', '--id', 'first', '--state', 'waiting', '--dependency', 'supplier reply')
+        self.assertIn('park it', self.run_cli('task', '--id', 'second', '--state', 'open', ok=False))
+        parked = self.run_cli('park', '--session', worker, '--id', 'first')
+        self.assertIsNone(parked['current_task'])
+        self.assertEqual(parked['parked_tasks'][0]['dependencies'], ['supplier reply'])
+        self.assertIn('resume-parked', self.run_cli('task', '--id', 'first', '--state', 'open', ok=False))
+        self.run_cli('task', '--id', 'second', '--order', '000002', '--state', 'open')
+        self.assertIn('close or park', self.run_cli('resume-parked', '--session', worker, '--id', 'first', ok=False))
+        self.assertEqual([t['id'] for t in self.run_cli('task')['parked_tasks']], ['first'])
+        self.run_cli('task', '--id', 'second', '--close')
+        resumed = self.run_cli('resume-parked', '--session', worker, '--id', 'first')
+        self.assertEqual((resumed['current_task']['id'], resumed['current_task']['state'],
+                          resumed['current_task']['order']), ('first', 'open', 'work-orders/000001/order.md'))
+        self.assertEqual(resumed['parked_tasks'], [])
+        other = self.bind(role='director')
+        self.assertIn('only the enrolled Worker', self.run_cli('park', '--session', other, '--id', 'first', ok=False))
+
     def test_nonworker_cannot_pause_or_checkpoint(self):
         other = self.bind(role='director')
         before = self.run_cli('status')

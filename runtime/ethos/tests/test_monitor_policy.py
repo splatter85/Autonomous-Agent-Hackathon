@@ -39,6 +39,18 @@ class MonitorPolicyTest(unittest.TestCase):
         self.assertEqual(choose(replace(state, idle_seconds=600)).action, 'assess_continuity')
         self.assertEqual(choose(replace(state, completed_tool_items=300)).action, 'assess_continuity')
 
+    def test_open_approval_or_interrupted_turn_past_the_threshold_is_assessed_not_woken(self):
+        stale = replace(self.base, idle_seconds=600)
+        for changes, kind in (({'approval_open': True}, 'approval'), ({'turn_end': 'unclassified'}, 'interrupted'),
+                              ({'execution': 'unknown'}, 'interrupted'), ({'execution': 'active'}, 'hung')):
+            with self.subTest(changes=changes):
+                result = choose(replace(stale, **changes))
+                self.assertEqual((result.action, result.reference), ('assess_continuity', kind))
+                self.assertEqual(choose(replace(stale, **dict(changes, idle_seconds=599))).action, 'wait')
+                self.assertEqual(choose(replace(stale, **dict(changes, owner_hold=True))).action, 'wait')
+        self.assertEqual(choose(replace(stale, approval_open=None)).action, 'wait', 'unobserved is not a stall')
+        self.assertEqual(choose(replace(stale, execution='waiting_reply')).action, 'wait')
+
     def test_wait_for_needed_reply_is_not_an_automatic_wake(self):
         self.assertEqual(choose(replace(self.base, execution='waiting_reply')).action, 'wait')
 

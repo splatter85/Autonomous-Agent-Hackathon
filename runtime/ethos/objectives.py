@@ -206,6 +206,43 @@ def checkpoint(root: Path, task_id: str, next_step: str, session_id: str) -> dic
         return data
 
 
+def park(root: Path, task_id: str, session_id: str) -> dict:
+    """Worker-only: set the waiting current task aside, still open, so a new order can be admitted.
+
+    One task stays active; parked tasks are a list, each kept with its dependencies.
+    """
+    with serialized(root, '.objectives-lock.sqlite'):
+        identity = worker_identity(root, session_id)
+        data = load(root)
+        current = data.get('current_task')
+        if not isinstance(current, dict) or current.get('id') != task_id or current.get('state') != 'waiting':
+            raise ValueError('park requires the matching current task in state waiting')
+        data['parked_tasks'] = [*(data.get('parked_tasks') or []), dict(current, parked_by=identity)]
+        data['current_task'] = None
+        data['revision'] += 1
+        write_json(root / RECORD, data, replace=True)
+        return data
+
+
+def resume_parked(root: Path, task_id: str, session_id: str) -> dict:
+    """Worker-only: make a parked task the active task again once no other task is active."""
+    with serialized(root, '.objectives-lock.sqlite'):
+        identity = worker_identity(root, session_id)
+        data = load(root)
+        parked = data.get('parked_tasks') or []
+        match = [task for task in parked if task.get('id') == task_id]
+        if not match:
+            raise ValueError('no parked task with that id')
+        if data.get('current_task'):
+            raise ValueError(f"task {data['current_task'].get('id')} is active; close or park it first")
+        task = {key: value for key, value in match[0].items() if key != 'parked_by'}
+        data['current_task'] = dict(task, state='open', resumed_by=identity)
+        data['parked_tasks'] = [task for task in parked if task.get('id') != task_id]
+        data['revision'] += 1
+        write_json(root / RECORD, data, replace=True)
+        return data
+
+
 def valid_relative_parts(parts: list[str]) -> bool:
     return all(re.fullmatch(r'[A-Za-z0-9_. -]+', part) and part not in ('.', '..')
                and not part.endswith((' ', '.')) and not reserved_name(part) for part in parts)
@@ -243,7 +280,9 @@ def set_task(root: Path, task_id: str, order: str | None, state: str | None,
                 return {'revision': data['revision'], 'current_task': current, 'closed_tasks': len(closed_tasks)}
             raise ValueError('task is already closed; use a new id for new work')
         if current and current.get('id') != task_id:
-            raise ValueError(f"task {current.get('id')} is still open; close it first")
+            raise ValueError(f"task {current.get('id')} is still open; close it first, or park it if it is waiting")
+        if not current and any(task.get('id') == task_id for task in data.get('parked_tasks') or []):
+            raise ValueError('task is parked; use resume-parked to make it active again')
         if close and current is None:
             raise ValueError('no matching open task to close')
         previous = current or {}
@@ -317,6 +356,11 @@ def main():
     save_checkpoint.add_argument('--id', required=True)
     save_checkpoint.add_argument('--next-step', required=True)
     save_checkpoint.add_argument('--session', required=True, help='enrolled native Worker session id')
+    for name, text in (('park', 'set the waiting current task aside so a new order can be admitted'),
+                       ('resume-parked', 'make a parked task the active task again')):
+        command = actions.add_parser(name, help=text)
+        command.add_argument('--id', required=True)
+        command.add_argument('--session', required=True, help='enrolled native Worker session id')
     actions.add_parser('stop').add_argument('--reason', required=True)
     actions.add_parser('hash').add_argument('path')
     args = parser.parse_args()
@@ -334,10 +378,13 @@ def main():
                 else:
                     data = load(root)
                     result = {'revision': data['revision'], 'current_task': data['current_task'],
+                              'parked_tasks': data.get('parked_tasks') or [],
                               'closed_tasks': len(data.get('closed_tasks') or [])}
             case 'stop': result = stop(root, args.reason)
             case 'pause': result = pause(root, args.reason, args.session)
             case 'checkpoint': result = checkpoint(root, args.id, args.next_step, args.session)
+            case 'park': result = park(root, args.id, args.session)
+            case 'resume-parked': result = resume_parked(root, args.id, args.session)
             case 'hash': result = file_hash(root, args.path)
             case 'run': result = resume(root, args.reason, args.session, args.owner_input)
         print(json.dumps(result))

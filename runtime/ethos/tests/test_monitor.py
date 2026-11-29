@@ -13,6 +13,7 @@ from unittest.mock import patch
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import monitor  # noqa: E402
+import monitor_policy  # noqa: E402
 import objectives  # noqa: E402
 
 WORKER = 'local-' + 'a' * 64
@@ -408,7 +409,8 @@ class MonitorTest(unittest.TestCase):
             return companion
         record = asyncio.run(monitor.run_once(self.root, 'intake', FakeGateway(), self.home, dry_run=False,
                                               gateway_for=gateway_for))
-        self.assertEqual(record['action'], 'notify_exhausted')
+        # The item was parked at exhaustion; its refused notices are still retried.
+        self.assertEqual(record['parked_items'], ['intake:000001'])
         self.assertEqual(len(companion.submits), 2)
         self.assertEqual({n['state'] for n in self.receipts()['intake:000001']['notified'].values()}, {'sent'})
 
@@ -621,12 +623,34 @@ class MonitorTest(unittest.TestCase):
         next_gw, _ = self.once('worker')
         self.assertEqual(next_gw.submits, [])
 
-    def test_waiting_worker_remains_quiet_even_with_a_new_approved_order(self):
-        self.desk(task={'id': 'pending', 'state': 'waiting'})
-        self.archived_order('000001', 'Yes')
+    def test_a_waiting_task_does_not_hold_back_a_new_order_and_can_be_parked(self):
+        own = self.archived_order('000001', 'Yes')
+        self.archived_order('000002', 'Yes')
+        self.desk(task={'id': 'pending', 'state': 'waiting', 'order': own, 'dependencies': ['supplier reply']})
         gw, record = self.once('worker')
-        self.assertEqual(record['action'], 'wait')
-        self.assertEqual(gw.submits, [])
+        self.assertEqual(record['identity'], 'worker:order:000002', 'never its own order again')
+        self.assertTrue(record['submitted'])
+        text = gw.submits[0][1]['text']
+        self.assertIn('objectives.py park', text)
+        self.assertNotIn('supplier', text)
+        # The Worker's own commands move the task; the monitor only woke it.
+        self.assertEqual(objectives.load(self.root)['current_task']['state'], 'waiting')
+        objectives.park(self.root, 'pending', WORKER)
+        objectives.set_task(self.root, 'next', 'work-orders/000002/order.md', 'open', [], [], False)
+        data = objectives.load(self.root)
+        self.assertEqual(data['current_task']['id'], 'next')
+        self.assertEqual([(t['id'], t['state'], t['dependencies']) for t in data['parked_tasks']],
+                         [('pending', 'waiting', ['supplier reply'])])
+        objectives.set_task(self.root, 'next', None, None, [], [], True)
+        self.assertEqual(monitor.worker_order_scan(self.root, objectives.load(self.root)), (None, []),
+                         'a parked task order is not offered again')
+        objectives.resume_parked(self.root, 'pending', WORKER)
+        self.assertEqual(objectives.load(self.root)['current_task']['state'], 'open')
+
+    def test_a_waiting_task_with_no_new_order_stays_quiet(self):
+        self.desk(task={'id': 'pending', 'state': 'waiting', 'order': self.archived_order('000001', 'Yes')})
+        gw, record = self.once('worker')
+        self.assertEqual((record['action'], record['execution'], gw.submits), ('wait', 'waiting_reply', []))
 
     def test_a_closed_order_is_not_readmitted(self):
         self.desk()
@@ -831,6 +855,158 @@ class MonitorTest(unittest.TestCase):
         data['receipts']['worker:task:t1']['settled_at'] -= monitor.FAIL_BACKOFF_SECONDS + 1
         path.write_text(json.dumps(data))
         self.assertTrue(self.once('worker')[1]['submitted'])
+
+    # --- one stuck item never stalls the desk ------------------------------------
+
+    def test_exhausted_intake_item_is_parked_with_one_note_and_the_next_item_is_woken(self):
+        self.exhaust()
+        self.item('000002')
+        gw, record = self.once('intake', gw=FakeGateway(admission_id='note'))
+        self.assertEqual(record['action'], 'notify_exhausted')
+        self.assertEqual(len(gw.submits), 2, 'the companion notices only; no wake in the same cycle')
+        self.assertEqual(record['parked']['identity'], 'intake:000001')
+        note = self.root / record['parked']['note']
+        text = note.read_text(encoding='utf-8')
+        self.assertIn('intake:000001', text)
+        self.assertNotIn('fixture', text)  # no item content
+        gw, record = self.once('intake')
+        self.assertEqual(record['identity'], 'intake:000002')
+        self.assertTrue(record['submitted'])
+        wake = gw.submits[0][1]['text']
+        self.assertIn('Pass over items 000001', wake)
+        self.assertNotIn('fixture', wake)
+        self.assertEqual(self.receipts()['intake:000001']['attempts'], 10, 'the parked item is not woken again')
+        self.assertEqual(len(list((self.root / 'review-pile').glob('monitor-parked-*'))), 1)
+
+    def test_parked_item_is_retried_with_a_fresh_count_only_when_something_changes(self):
+        self.exhaust()
+        self.once('intake', gw=FakeGateway(admission_id='note'))
+        for _ in range(2):
+            gw, record = self.once('intake')
+            self.assertEqual((gw.submits, record['parked_items']), ([], ['intake:000001']))
+        order = self.root / 'work-orders' / '000001' / 'order.md'
+        order.parent.mkdir(parents=True)
+        order.write_text('# Work order 000001\n', encoding='utf-8')  # Intake's order for it changed
+        gw, record = self.once('intake')
+        self.assertEqual(record['released'], ['intake:000001'])
+        self.assertTrue(record['submitted'])
+        receipt = self.receipts()['intake:000001']
+        self.assertEqual((receipt['attempts'], receipt['parks']), (0, 1))
+        self.assertNotIn('notified', receipt)
+
+    def test_new_owner_input_releases_a_parked_item(self):
+        import owner_controls
+        self.exhaust()
+        self.once('intake', gw=FakeGateway(admission_id='note'))
+        ledger_dir = owner_controls.default_ledger_dir(self.root)
+        ledger_dir.mkdir(parents=True)
+        (ledger_dir / 'controls.json').write_text(json.dumps({
+            'schema': owner_controls.SCHEMA, 'desk_root': owner_controls._norm(self.root), 'stopped': False,
+            'cursors': {}, 'applied': [{'action': 'start', 'applied_at': 1.0}], 'refused': [], 'nonces': {}}))
+        gw, record = self.once('intake')
+        self.assertEqual(record['released'], ['intake:000001'])
+        self.assertTrue(record['submitted'])
+
+    def test_no_parking_or_note_under_an_owner_hold(self):
+        self.exhaust()
+        self.desk(hold=True)
+        gw, record = self.once('intake')
+        self.assertEqual(gw.submits, [])
+        self.assertNotIn('parked', self.receipts()['intake:000001'])
+        self.assertFalse((self.root / 'review-pile').exists())
+
+    def test_exhausted_worker_order_is_parked_and_the_next_order_is_offered(self):
+        self.desk()
+        self.archived_order('000001', 'Yes')
+        self.archived_order('000002', 'Yes')
+        with patch.object(monitor, 'FAIL_BACKOFF_SECONDS', 0):
+            for number in range(1, 11):
+                gw, record = self.once('worker', gw=FakeGateway(admission_id=f'w{number}'))
+                self.assertEqual(record['identity'], 'worker:order:000001')
+                self.admission(f'w{number}', gw.submits[0][1]['input_id'], 'terminal', 'failed', number,
+                               session=WORKER)  # each turn fails before admitting the order
+            _, record = self.once('worker', gw=FakeGateway(admission_id='note'))
+        self.assertEqual(record['parked']['identity'], 'worker:order:000001')
+        gw, record = self.once('worker')
+        self.assertEqual(record['identity'], 'worker:order:000002')
+        self.assertTrue(record['submitted'])
+        self.assertIn('Pass over orders 000001', gw.submits[0][1]['text'])
+        self.assertEqual([f['number'] for f in record['order_flags'] if f.get('parked')], ['000001'])
+
+    # --- a hung turn, open approval or interrupted turn is told, never answered ----
+
+    def stale_session(self, session=INTAKE, seconds=700):
+        with closing(sqlite3.connect(self.db)) as conn, conn:
+            conn.execute('DELETE FROM sessions WHERE id=?', (session,))
+            conn.execute('INSERT INTO sessions VALUES (?, ?)', (session, time.time() - seconds))
+
+    def test_open_approval_with_no_progress_tells_the_companions_once(self):
+        self.desk()
+        self.item()
+        self.stale_session(seconds=monitor_policy.INACTIVITY_SECONDS - 60)
+        gw, record = self.once('intake', gw=FakeGateway(prompts=[{'kind': 'approval'}]))
+        self.assertEqual((record['action'], gw.submits), ('wait', []), 'below the threshold: quiet')
+        self.stale_session(seconds=700)
+        gw, record = self.once('intake', gw=FakeGateway(prompts=[{'kind': 'approval'}], admission_id='note'))
+        self.assertEqual(record['action'], 'assess_continuity')
+        self.assertEqual({c[1]['session_id'] for c in gw.submits}, {self.DIRECTOR, self.CONTINUITY})
+        self.assertNotIn(INTAKE, {c[1]['session_id'] for c in gw.submits}, 'never answered, never woken')
+        self.assertEqual({m for m, _ in gw.calls}, {'session.resume', 'prompt.submit'})
+        self.assertIn('approval prompt is open', gw.submits[0][1]['text'])
+        self.assertEqual(record['attention'][0]['notices'], {'director': 'sent', 'continuity': 'sent'})
+        gw, again = self.once('intake', gw=FakeGateway(prompts=[{'kind': 'approval'}]))
+        self.assertEqual((again['action'], gw.submits), ('assess_continuity', []), 'the same stall is told once')
+        self.assertIn('attention', again)
+
+    def test_hung_and_interrupted_turns_are_told_once_and_stop_blocks_the_notice(self):
+        self.item()
+        self.stale_session()
+        for case, gateway, admission in (('hung', dict(running=True), None),
+                                         ('interrupted', {}, ('x', 'r', 'terminal', 'interrupted', 1))):
+            with self.subTest(case=case):
+                (self.root / '.monitor' / 'state.json').unlink(missing_ok=True)
+                if admission:
+                    self.admission(*admission)
+                self.desk(hold=True)
+                gw, record = self.once('intake', gw=FakeGateway(**gateway))
+                self.assertEqual((record['action'], gw.submits), ('wait', []))
+                self.desk()
+                gw, record = self.once('intake', gw=FakeGateway(**gateway))
+                self.assertEqual((record['action'], record['reference']), ('assess_continuity', case))
+                self.assertEqual(len(gw.submits), 2)
+                self.assertEqual(self.once('intake', gw=FakeGateway(**gateway))[0].submits, [])
+
+    def test_supervisor_exhaustion_shows_in_monitor_json_status_and_one_note(self):
+        import io
+        from contextlib import redirect_stdout
+        directory = self.root / '.monitor'
+        directory.mkdir()
+
+        class Child:
+            pid = 4242
+
+            def __init__(self, *_args, **_kwargs):
+                pass
+
+            def wait(self):
+                return 1  # exits at once, every time
+
+        clock = [1000.0]
+
+        def sleep(seconds):
+            clock[0] += seconds
+
+        with patch.object(monitor.subprocess, 'Popen', Child), patch.object(monitor.time, 'sleep', sleep), \
+                patch.object(monitor.time, 'monotonic', lambda: clock[0]):
+            self.assertEqual(monitor.supervise_locked(self.root, directory, 'worker', self.home), 4)
+        child = json.loads((directory / 'monitor.json').read_text())
+        self.assertEqual(child['reason'], 'supervisor-exhausted')
+        note = self.root / child['supervisor_exhausted']['note']
+        self.assertIn('stopped restarting', note.read_text(encoding='utf-8'))
+        out = io.StringIO()
+        with redirect_stdout(out):
+            monitor.status(self.root)
+        self.assertIn('supervisor restart limit', json.loads(out.getvalue())['attention'][0]['issue'])
 
     def test_dry_run_submits_nothing_and_writes_no_state(self):
         self.desk(run=True)
