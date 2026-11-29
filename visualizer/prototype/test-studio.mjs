@@ -1,3 +1,4 @@
+import {CAPTURE_RECIPES, INSPECTION_VIEWS} from './test-studio-inspector.mjs';
 import {STUDIO_EVENTS, STUDIO_MODULES} from './test-studio-catalog.mjs';
 import {CHARACTER_DISPLAY_NAMES} from './appearance.js';
 import {ROOM_CHOICES} from './environment.js';
@@ -30,6 +31,12 @@ let visualSpeed = 1;
 let catalogLocked = null;
 let connectionError = false;
 let commandError = false;
+let captureJob=null, bookmarkId=null;
+const captures=[];
+const maxFrames=24;
+const batches={office:['office.passer-walking','office.passer-rolling','office.coffee','office.birthday'],
+  contact:['worker.idle-pen','receiving.bolt-normal']};
+for(const [key,view] of Object.entries(INSPECTION_VIEWS))$('inspection-view').add(new Option(view.label,key));
 
 function textElement(tag, text, className) {
   const element = document.createElement(tag);
@@ -180,15 +187,15 @@ function renderStatus() {
   const active = eventsById.get(state.activeId);
   syncSceneFields(state);
   const locked = !bridge || pending;
-  $('transport').disabled = locked;
+  $('transport').disabled = !bridge || (pending&&!captureJob);
   $('context').disabled = locked;
   $('play').disabled = locked || !entry || !supported.has(entry.id);
   setText($('play'), entry && entry.id === state.activeId ? 'Replay' : 'Play');
   const pauseAction = state.paused ? 'resume' : 'pause';
   $('pause').disabled = locked || !capabilities[pauseAction] || (!state.paused && !state.running);
   setText($('pause'), state.paused ? 'Resume' : 'Pause');
-  $('stop').disabled = locked || !capabilities.stop;
-  $('reset').disabled = locked || !capabilities.reset;
+  $('stop').disabled = !bridge || (pending&&!captureJob) || !capabilities.stop;
+  $('reset').disabled = !bridge || (pending&&!captureJob) || !capabilities.reset;
   const speeds = active?.action === 'audio' ? [] : speedOptions(capabilities.speed);
   const nextSpeedKey = speeds.join(',');
   if (speedKey !== nextSpeedKey) {
@@ -210,6 +217,7 @@ function renderStatus() {
   if (!speeds.length && entry) unavailable.push('speed');
   if (!capabilities.repeat) unavailable.push('repeat');
   setText($('transport-note'), bridge && unavailable.length ? 'Unavailable here · ' + unavailable.join(', ') + '.' : '');
+  renderInspector(state);
   const badge = connectionError || commandError || state.error ? 'Error' : !bridge ? 'Loading' : pending ? 'Preparing' :
     state.paused ? 'Paused' : state.running ? 'Playing' : 'Ready';
   setText($('transport-state'), badge);
@@ -245,6 +253,7 @@ function acceptStatus(state) {
 }
 
 function failConnection(reason) {
+  cancelCapture(false);
   ++operation;
   connectionError = true;
   pending = false;
@@ -290,6 +299,7 @@ function readFrame() {
 }
 
 function loadFrame() {
+  cancelCapture(false);
   ++operation;
   bridge = null;
   snapshot = null;
@@ -365,7 +375,10 @@ $('clear-filters').addEventListener('click', () => {
 });
 $('play').addEventListener('click', () => void perform('play'));
 $('pause').addEventListener('click', () => void perform(snapshot?.paused ? 'resume' : 'pause'));
-for (const action of ['stop', 'reset']) $(action).addEventListener('click', () => void perform(action));
+for (const action of ['stop', 'reset']) $(action).addEventListener('click', () => {
+  cancelCapture(false);
+  void perform(action);
+});
 $('speed').addEventListener('change', () => void perform('speed', Number($('speed').value)));
 $('repeat').addEventListener('change', () => void perform('repeat', $('repeat').checked));
 $('retry-viewer').addEventListener('click', loadFrame);
@@ -374,13 +387,159 @@ function startPolling() {
   clearInterval(timer);
   timer = setInterval(readFrame, 250);
 }
-window.addEventListener('pagehide', () => clearInterval(timer));
+window.addEventListener('pagehide', () => {clearInterval(timer);cancelCapture(true);});
 window.addEventListener('pageshow', startPolling);
 document.addEventListener('visibilitychange', () => {
+  if(document.hidden)cancelCapture(true);
   if (!document.hidden) {
     if (!bridge && !connectionError) connectionDeadline = Date.now() + 30000;
     readFrame();
   }
+});
+function batchIds(){
+  return $('batch-set').value==='selected'?(CAPTURE_RECIPES[selectedId]?[selectedId]:[]):batches[$('batch-set').value]??[];
+}
+function renderInspector(state){
+  const available=!!bridge&&typeof bridge.capture==='function';
+  const locked=!available||pending;
+  const inspection=state.inspection??{view:'scene',solo:false};
+  $('inspection-view').disabled=locked;
+  $('inspection-view').value=inspection.view;
+  $('inspection-solo').checked=inspection.solo;
+  $('inspection-solo').disabled=locked||inspection.view==='scene';
+  const marks=CAPTURE_RECIPES[selectedId]??[];
+  if(bookmarkId!==selectedId){
+    bookmarkId=selectedId;
+    const choices=marks.length?marks.map(mark=>new Option(mark.label+' · '+(mark.ms/1000)+' s',String(mark.ms))):[new Option('Current frame only','')];
+    $('capture-bookmark').replaceChildren(...choices);
+  }
+  $('capture-bookmark').disabled=locked||!marks.length;
+  $('capture-phase').disabled=locked||!marks.length;
+  $('capture-current').disabled=locked||!state.activeId||!!state.error||(!state.running&&!state.capabilities?.capture);
+  $('batch-set').disabled=locked;
+  $('capture-batch').disabled=locked||!batchIds().length;
+  $('cancel-batch').hidden=!captureJob;
+  $('capture-downloads').hidden=!captures.length;
+}
+function cancelCapture(stop){
+  if(!captureJob)return;
+  ++operation;captureJob=null;pending=false;
+  if(stop&&bridge)bridge.command('stop');
+  setText($('capture-feedback'),'Capture canceled. Completed frames are available below.');
+  renderStatus();
+}
+function guardCapture(job){
+  if(job!==captureJob||job.token!==operation)throw new Error('Capture canceled.');
+}
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function waitBookmark(job,run){
+  const deadline=Date.now()+110000;
+  while(true){
+    guardCapture(job);
+    const state=bridge.status();
+    if(run.generation!==state.generation||!state.running||state.error)throw new Error(state.error||'The animation ended before its capture phase.');
+    if(state.capture?.reached&&state.paused)return;
+    if(Date.now()>deadline)throw new Error('The animation did not reach its capture phase.');
+    await sleep(60);
+  }
+}
+function filename(metadata,index){
+  return String(index+1).padStart(2,'0')+'-'+metadata.eventId+'-'+Math.round(metadata.elapsedMs)+'ms-'+metadata.room+'-'+metadata.inspection.view+'.png';
+}
+function pinFrame(frame){
+  const {blob,metadata}=frame;
+  const name=filename(metadata,captures.length),url=URL.createObjectURL(blob);
+  const figure=document.createElement('figure'),img=new Image();
+  const label=(metadata.bookmark??metadata.phase)+' · '+(metadata.elapsedMs/1000).toFixed(2)+' s';
+  img.alt=eventsById.get(metadata.eventId).label+' · '+label;img.src=url;
+  const link=textElement('a','Download PNG');link.download=name;link.href=url;
+  const caption=textElement('figcaption',eventsById.get(metadata.eventId).label+' · '+label);
+  figure.append(img,caption,link);$('capture-gallery').append(figure);
+  captures.push({name,url,img,metadata});
+}
+async function captureFrames(kind){
+  if(!bridge||pending)return;
+  const ids=kind==='batch'?batchIds():[selectedId];
+  const amount=kind==='batch'?ids.reduce((sum,id)=>sum+CAPTURE_RECIPES[id].length,0):1;
+  if(!amount||captures.length+amount>maxFrames){
+    setText($('capture-feedback'),'Clear captured frames before adding more. The tray holds '+maxFrames+'.');return;
+  }
+  const job={token:++operation}, settings={...context(),sound:false};
+  captureJob=job;pending=true;commandError=false;
+  const previousFocus=document.activeElement;
+  renderStatus();
+  try{
+    if(kind==='current'){
+      if(bridge.status().running&&!bridge.status().paused)bridge.command('pause');
+      setText($('capture-feedback'),'Saving the paused frame…');
+      const frame=await bridge.capture();guardCapture(job);pinFrame(frame);
+    }else{
+      if($('sound').checked)stagedFields.add('sound');
+      for(const id of ids){
+        if(id!==selectedId){selectedId=id;renderSelection();renderStatus();}
+        const marks=kind==='batch'?CAPTURE_RECIPES[id]:[CAPTURE_RECIPES[id].find(m=>m.ms===Number($('capture-bookmark').value))];
+        for(const [i,mark] of marks.entries()){
+          guardCapture(job);
+          const state=bridge.status();
+          setText($('capture-feedback'),eventsById.get(id).label+' · '+mark.label+'…');
+          // Batches always replay the first sample. Only later samples in their
+          // own run reuse that state so cups, paper and pen travel continuously.
+          const forward=i>0;
+          const run=forward?bridge.command('capture-next',mark.ms):await bridge.run(id,{...settings,captureAtMs:mark.ms});
+          await waitBookmark(job,run);
+          const frame=await bridge.capture();guardCapture(job);pinFrame(frame);
+        }
+      }
+    }
+    setText($('capture-feedback'),amount+' '+(amount===1?'frame':'frames')+' captured.');
+  }catch(err){
+    if(captureJob===job){
+      if(bridge)bridge.command('stop');
+      setText($('capture-feedback'),err.message||'The frame could not be captured.');
+    }
+  }finally{
+    if(captureJob===job){
+      pending=false;captureJob=null;
+      if(bridge)acceptStatus(bridge.status());
+      if(document.activeElement===document.body&&previousFocus instanceof HTMLElement&&previousFocus.isConnected&&!previousFocus.matches(':disabled'))previousFocus.focus({preventScroll:true});
+    }
+  }
+}
+function download(blob,name){
+  const link=document.createElement('a'),url=URL.createObjectURL(blob);link.href=url;link.download=name;
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+async function downloadSheet(){
+  const frames=captures.slice();if(!frames.length)return;
+  const button=$('download-sheet');button.disabled=true;
+  try{
+    const cols=Math.min(3,frames.length),w=512,h=354;
+    const canvas=document.createElement('canvas');canvas.width=w*cols;canvas.height=h*Math.ceil(frames.length/cols);
+    const ctx=canvas.getContext('2d');ctx.fillStyle='#fffefa';ctx.fillRect(0,0,canvas.width,canvas.height);
+    await Promise.all(frames.map(({img})=>img.decode()));
+    frames.forEach(({img,metadata},index)=>{
+      const x=w*(index%cols),y=h*Math.floor(index/cols);
+      ctx.drawImage(img,x+5,y+5,w-10,283);
+      ctx.fillStyle='#25332e';ctx.font='bold 15px Arial';ctx.fillText(eventsById.get(metadata.eventId).label,x+8,y+308,w-16);
+      ctx.font='13px Arial';ctx.fillText((metadata.bookmark??metadata.phase)+' · '+(metadata.elapsedMs/1000).toFixed(2)+' s',x+8,y+327,w-16);
+      ctx.fillText(metadata.room+' · '+INSPECTION_VIEWS[metadata.inspection.view].label+(metadata.inspection.solo?' · solo':''),x+8,y+344,w-16);
+    });
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+    if(!blob)throw new Error('The contact sheet could not be encoded.');
+    download(blob,'studio-contact-sheet.png');
+  }catch(error){setText($('capture-feedback'),error.message);}finally{button.disabled=false;}
+}
+$('inspection-view').addEventListener('change',()=>void perform('inspect',{view:$('inspection-view').value,solo:$('inspection-solo').checked}));
+$('inspection-solo').addEventListener('change',()=>void perform('inspect',{view:$('inspection-view').value,solo:$('inspection-solo').checked}));
+$('batch-set').addEventListener('change',()=>renderInspector(snapshot??{}));
+for(const [id,kind] of [['capture-phase','phase'],['capture-current','current'],['capture-batch','batch']])$(id).addEventListener('click',()=>void captureFrames(kind));
+$('cancel-batch').addEventListener('click',()=>{cancelCapture(true);if(bridge)acceptStatus(bridge.status());});
+$('download-sheet').addEventListener('click',()=>void downloadSheet());
+$('download-record').addEventListener('click',()=>download(new Blob([JSON.stringify({version:1,source:'synthetic-only',frames:captures.map(({name,metadata})=>({name,...metadata}))},null,2)],{type:'application/json'}),'studio-frames.json'));
+$('clear-captures').addEventListener('click',()=>{
+  for(const item of captures)URL.revokeObjectURL(item.url);captures.length=0;
+  $('capture-gallery').replaceChildren();setText($('capture-feedback'),'Frames cleared.');renderInspector(snapshot??{});
 });
 if (matchMedia('(max-width: 840px)').matches) document.querySelector('.context-card').open = false;
 loadFrame();

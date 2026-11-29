@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import fs from 'node:fs/promises';
+import {pathToFileURL} from 'node:url';
+import {createHash} from 'node:crypto';
+const {setup}=await import(pathToFileURL(path.resolve('visualizer/prototype/qa/polish-a-review-browser.mjs')));
+const h=await setup();const r={start:new Date(),checks:[]};
+try {
+ const {page,context}=await h.pageFor('current',{controlled:false});
+ let unexpected=[];page.on('request',q=>{if(/observation-source|automatic-dj\.config/.test(q.url()))unexpected.push(q.url());});await page.goto(new URL('test-studio.html',page.url()).href,{waitUntil:'networkidle'});
+ await page.waitForFunction(()=>document.querySelector('iframe')?.contentWindow?.visualizerStudio?.status().ready);
+ const f=page.frames().find(frame=>frame!==page.mainFrame());
+ const wait=q=>f.waitForFunction(q,null,{polling:30,timeout:25000});
+ const state=()=>f.evaluate(()=>{const s=visualizerStudio.status();return {phase:s.phase,id:s.activeId,capture:s.capture,elapsed:pixelPreview.getSensory().animationTime,held:pixelPreview.getMotion().held,props:pixelPreview.getMotion().props,pose:pixelPreview.getSensory().renderedPose};});
+ const loading=await f.evaluate(async()=>{const pending=visualizerStudio.run('pose.view-working',{character:'nexus',speed:2,sound:false});await Promise.resolve();const s=visualizerStudio.status();let rejected=false;try{await visualizerStudio.capture();}catch{rejected=true;}await pending;const done=visualizerStudio.status();return {phase:s.phase,rejected,capable:s.capabilities.capture,donePhase:done.phase,doneCapable:done.capabilities.capture};});assert.ok(loading.rejected&&!loading.capable&&loading.doneCapable);r.checks.push({id:'loading-and-settled',loading});
+ await f.evaluate(()=>visualizerStudio.command('reset'));
+ await page.locator('[data-event-id="office.coffee"]').evaluate(e=>e.click());
+ await wait(()=>visualizerStudio.status().activeId==='office.coffee');
+ await page.locator('#batch-set').evaluate(e=>e.closest('details').open=true); await page.locator('#batch-set').selectOption('selected');
+ await page.locator('#capture-batch').click();await wait(()=>!!visualizerStudio.status().capture);
+ await page.locator('#cancel-batch').click(); await page.waitForTimeout(350);assert.equal(await page.locator('#capture-gallery figure').count(),0);
+ assert.equal(await f.evaluate(()=>visualizerStudio.status().running),false);
+ r.checks.push({id:'native-public-batch-cancel',gallery:0});
+ await page.locator('#capture-batch').click();await wait(()=>!!visualizerStudio.status().capture);
+ await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true})));
+ await page.waitForTimeout(300);assert.equal(await f.evaluate(()=>visualizerStudio.status().running),false);assert.equal(await page.locator('#capture-gallery figure').count(),0);
+ r.checks.push({id:'pagehide-batch',gallery:0});
+ await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true})));
+ await f.evaluate(async()=>{await visualizerStudio.run('office.birthday',{speed:2,sound:false,captureAtMs:7600});return visualizerStudio.run('worker.idle-pen',{speed:2,sound:false,captureAtMs:1400});});
+ await wait(()=>visualizerStudio.status().paused);await page.waitForTimeout(300);
+ assert.equal((await state()).id,'worker.idle-pen');assert.ok(Math.abs((await state()).capture.elapsedMs-1400)<1e-6);
+ assert.equal(await f.locator('[data-office-prop="birthday-banner"]').count(),0);r.checks.push({id:'rapid-replacement',target:1400});
+ assert.deepEqual(unexpected,[]);r.checks.push({id:'source-guard',unexpected});await context.close();assert.deepEqual(h.errors,[]);r.complete=true;
+}finally{r.served=h.sources.current;r.finish=new Date();r.driverSha=createHash('sha256').update(await fs.readFile(new URL(import.meta.url))).digest('hex');await fs.writeFile(process.argv[2],JSON.stringify(r,null,2));console.log(r.checks.map(x=>x.id));await h.close();}

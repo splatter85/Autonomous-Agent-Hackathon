@@ -1,0 +1,53 @@
+{
+  "profile": "eutonos.tokenslang.write-batch.v1",
+  "operation_id": "package-f-f3-f6-pickup-20261129",
+  "operations": [
+    {
+      "kind": "work",
+      "request": {
+        "operation": "update",
+        "item_id": "agent-visualizer-polish-f",
+        "expected_revision": "418231e6ffe78f92c53eea103e8caf92ce9cc2bd56ff3772e3e8ae47df22bd92",
+        "changes": {
+          "summary": "Owner assigned continuation F3 through F6 on Windows Splatter from published 769ce04. Build inspector/capture, three original supporting colleagues, confirmed scene refinements and consolidated qualification. Add actual music/bass-responsive head motion during eligible idle and head-down work. Preserve qualified E, isolated F target, live desks, AV16 and separate owner acceptance.",
+          "next_action": "Implement and qualify F3 inspector/capture first, then F4 colleagues, F5 supporting polish including owner-requested music response, and F6 independent review/export/native closeout. Root sole Git/native integration owner; three native GPT-6.2 Astra Ultra helpers with exclusive files."
+        },
+        "progress": {
+          "percent": null,
+          "basis": "F1/F2 complete; assigned remaining implementation and review effort is not estimated."
+        }
+      }
+    },
+    {
+      "kind": "work",
+      "request": {
+        "operation": "update",
+        "item_id": "agent-visualizer-polish-f-f3",
+        "expected_revision": "6bfe5f81b1ff2bd7df35cd4b20a57d9ee42a6438eb8c410a9bdb16ba3d400e0d",
+        "changes": {
+          "status": "active",
+          "next_action": "Add qualified close-up/solo, forward continuous phase capture and bounded batch review; validate clock, prop ownership and lifecycle."
+        },
+        "progress": {
+          "percent": null,
+          "basis": "Implementation beginning after current remote refs and native precheck; F1/F2 preserved."
+        }
+      }
+    },
+    {
+      "kind": "work",
+      "request": {
+        "operation": "update",
+        "item_id": "agent-visualizer-polish-f-f5",
+        "expected_revision": "2d829b774e1cb59a912e216ab94a0971cd6b8c79ec2c5c58fd5c3e4f174f6080",
+        "changes": {
+          "summary": "Repair confirmed supporting scene/prop/contact/occlusion shortcomings from F3/F4. Owner addition: music-driven head bobbing on bass/beat accents during safe idle and head-down work, using actual music signal and respecting mute, pause, hidden, reduced motion and source truth."
+        },
+        "progress": {
+          "percent": null,
+          "basis": "Owner admitted addition; implement after F3/F4, with separate listening acceptance."
+        }
+      }
+    }
+  ]
+}

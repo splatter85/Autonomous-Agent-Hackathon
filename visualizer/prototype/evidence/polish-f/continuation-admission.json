@@ -1,0 +1,82 @@
+{
+  "kind": "batch",
+  "outcome": "complete",
+  "profile": "eutonos.write-retry.v1",
+  "request_id": "write-batch-932c60b4d3e86578f4d726b7",
+  "result": {
+    "actor": "chatgpt-visualizer-f36-lead",
+    "attempt": "write-batch-932c60b4d3e86578f4d726b7",
+    "complete": true,
+    "generation": 2,
+    "git_delivery": {
+      "automatic": false,
+      "state": "manual",
+      "status_basis": "Snapshot at native save/recovery; inspect delivery for current transport state."
+    },
+    "observed_by": {
+      "actor": "chatgpt-visualizer-f36-lead",
+      "attempt": "write-batch-932c60b4d3e86578f4d726b7"
+    },
+    "operation_id": "package-f-f3-f6-pickup-20261129",
+    "operations": [
+      {
+        "index": 0,
+        "kind": "work",
+        "outcome": "complete",
+        "paths": [
+          "docs/WORK_ITEMS.md"
+        ]
+      },
+      {
+        "index": 1,
+        "kind": "work",
+        "outcome": "complete",
+        "paths": [
+          "docs/WORK_ITEMS.md"
+        ]
+      },
+      {
+        "index": 2,
+        "kind": "work",
+        "outcome": "complete",
+        "paths": [
+          "docs/WORK_ITEMS.md"
+        ]
+      }
+    ],
+    "outcome": "complete",
+    "paths": [
+      "docs/WORK_ITEMS.md"
+    ],
+    "profile": "eutonos.tokenslang.write-batch.v1",
+    "readback": "verified",
+    "records": [
+      {
+        "created": false,
+        "id": "agent-visualizer-polish-f",
+        "order": 30,
+        "owner_path": "docs/WORK_ITEMS.md",
+        "revision": "aaaee956576824263089bc8216ad3d32c750e69f8a0711a19e4cbfefdd910884"
+      },
+      {
+        "created": false,
+        "id": "agent-visualizer-polish-f-f3",
+        "order": 33,
+        "owner_path": "docs/WORK_ITEMS.md",
+        "revision": "bd83b2a13f5f756b79a479eb499958f52ca3dd1e2d5a3134834aeb3c20337626"
+      },
+      {
+        "created": false,
+        "id": "agent-visualizer-polish-f-f5",
+        "order": 35,
+        "owner_path": "docs/WORK_ITEMS.md",
+        "revision": "c38d5e55d0372633d343611a957fa1ce81da146a5534acf2f04eb9edd46cac34"
+      }
+    ],
+    "requested_by": null,
+    "retired_grants": [],
+    "work_order_revision": null,
+    "writes": 1
+  },
+  "state": "complete"
+}

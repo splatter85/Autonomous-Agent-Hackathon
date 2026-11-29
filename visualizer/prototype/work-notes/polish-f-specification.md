@@ -16,7 +16,9 @@ Qualified Package E release remains a85f798ef000934022b64dcfaba782e4e99552e2.
 | F5 | Supporting scene polish | Repair confirmed supporting prop, vehicle, material, lighting, contact and occlusion shortcomings identified during F3/F4 review. |
 | F6 | Consolidated qualification | Non-author actual render/motion review, regressions, Windows performance comparison and canonical standalone export/refresh qualification. |
 
-Only F1/F2 implementation is assigned to this instance. F3-F6 stay planned in the native board.
+The initial instance completed F1/F2. The owner assigned continuation F3-F6 on November 29, 2026,
+from published 769ce0471a2e3a2acfc2e6ba23af1bf3c433e12c. Implement and qualify F3 before F4,
+then supporting F5 refinements and the consolidated F6 review. The isolated F branch remains the target.
 No AV16 producer qualification or owner visual/listening/fatigue gate is closed by this campaign.
 
 ## F1 - Inventory contract
@@ -91,3 +93,28 @@ Update the canonical runtime allowlist if F2 introduces exported dependencies an
 Do not replace the qualified pinned E entry copies with an unqualified F candidate.
 Contest deadline: November 30, 2026 at noon CST. Preserve a usable qualified release; optional art never
 holds submission. No submission, live entry deployment or adapter contract change is included.
+
+
+## F3-F6 continuation and music addition
+
+The continuation uses three native GPT-6.2 Astra Ultra helpers. Root alone owns Git/native integration,
+app.js, release allowlist, test script integration and campaign records. The studio helper owns the
+studio UI/runtime/inspector. The art helper owns living-workshop.mjs and background-colleagues.mjs.
+The music helper owns the music detector/DJ and cast head rendering. Helpers rotate into non-author
+actual-render/motion reviews and record exact coverage. These assignments supersede the F1/F2 ownership
+rows for the continuation only.
+
+F3 capture targets belong to continuous sampler-owned scenes and are reached by forward playback with
+all intermediate frames. The final positive delta may be capped at a supported bookmark; no past state
+is reconstructed by a timer jump. Work tweens retain ordinary playback and honest manual pause/capture.
+Inspector crops/solo layers are separate from production camera compositions and geometry. Downloads
+retain synthetic provenance, selected context, observed phase, elapsed time and available prop ownership.
+
+F5 additionally implements the owner's request to bob to music during idle and head-down work. Read
+low-frequency accents from actual music playback, without microphone input, new media or a second
+soundtrack. Quiet or non-rhythmic passages should not cause a free-running nod. Keep the working nod
+smaller than idle, respect each cast's physical head/optic, and preserve hand/pen/paper contacts.
+Actual-source eligibility requires current explicit activity; unknown/stale/replay never implies idle.
+Pause, Stop, mute/zero music volume, hidden/pagehide, reduced motion and unsupported poses clear the
+response. The studio remains source-disabled and starts no automatic soundtrack. Signal/graph checks
+and visual motion evidence do not close the owner's listening or visual acceptance gates.

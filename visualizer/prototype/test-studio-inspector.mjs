@@ -1,0 +1,127 @@
+// Synthetic studio views and capture recipes use the canonical scene's coordinate system.
+const passage = [[1500,'Approach'],[3400,'Greeting'],[4450,'Worker reply']];
+export const CAPTURE_RECIPES = Object.freeze(Object.fromEntries(Object.entries({
+  'office.passer-walking': passage,
+  'office.passer-rolling': passage,
+  'office.coffee': [[4800,'Copier contact'],[7700,'First sip'],[12700,'Second sip']],
+  'office.birthday': [[7600,'Cake arrival'],[10800,'Raising banner'],[15800,'Gathering']],
+  'receiving.bolt-normal': [[3000,'Carrying sheet'],[4920,'Feeder contact'],[5500,'Roller release']],
+  'worker.idle-pen': [[1400,'Reach and grip'],[3200,'Pen taps'],[6100,'Lower pen']]
+}).map(([id,items])=>[id,Object.freeze(items.map(([ms,label])=>Object.freeze({ms,label}))) ])));
+
+export const INSPECTION_VIEWS = Object.freeze({
+  scene:     {label:'Production camera', box:null},
+  worker:    {label:'Worker and desk', box:'345 170 830 467.42'},
+  receiving: {label:'Feeder and courier', box:'0 345 490 275.95'},
+  office:    {label:'Passer and copier', box:'222 362 545 306.92'},
+  gathering: {label:'Birthday gathering', box:'330 185 900 506.84'}
+});
+
+export function bookmark(id,ms) {
+  const point = CAPTURE_RECIPES[id]?.find(item=>item.ms===ms);
+  if (!point) throw new RangeError('Choose a listed phase for this animation.');
+  return point;
+}
+
+// Only the final increment can shorten. Every preceding native frame runs both
+// the original animation policy and its renderer, including all grip transitions.
+export function createCaptureClock() {
+  let origin=null, current=null, target=null, reached=false;
+  return {
+    clear(){origin=null;current=null;target=null;reached=false;},
+    arm(ms,start=null){target=ms;origin=start;current=start;reached=false;},
+    next(ms){
+      if(!reached||ms<=target)throw new RangeError('Choose a later phase in this run.');
+      target=ms;reached=false;
+    },
+    limit(dt){
+      if(target===null||current===null||reached)return dt;
+      return Math.min(dt,Math.max(0,origin+target-current));
+    },
+    observe(now){
+      if(target===null||reached)return false;
+      if(origin===null)origin=now;
+      current=now;
+      if(now+0.000001<origin+target)return false;
+      reached=true;
+      return true;
+    },
+    get state(){return target===null?null:{targetMs:target,elapsedMs:current===null?0:current-origin,reached};}
+  };
+}
+
+const allowedLayers={
+  worker:['[data-layer="chair"]','[data-layer="robot-body"]','[data-layer="foreground-arms"]','[data-layer="desk-props"]','[data-layer="props"]','[data-layer="intake-paper"]'],
+  receiving:['[data-layer="office-life"]','[data-receiving-layer]'],
+  office:['[data-layer="office-life"]'], gathering:['[data-layer="office-life"]']
+};
+
+// Keeping definitions in place preserves masks and filters used by the visible
+// layers. The override changes display only; original DOM and contact owners stay live.
+export function createInspector(svg) {
+  let current={view:'scene',solo:false}, canonical=svg.getAttribute('viewBox');
+  const soloBackground='#182421', originalBackground=svg.style.backgroundColor;
+  const ns='http://www.w3.org/2000/svg';
+  const sheet=svg.ownerDocument.createElementNS(ns,'style');
+  sheet.setAttribute('data-studio-inspection-style','');
+  svg.append(sheet);
+  const inlineAssets=new Map();
+
+  function viewBox(canonicalBox){
+    canonical=canonicalBox;
+    return INSPECTION_VIEWS[current.view].box??canonical;
+  }
+  function set({view,solo=false}={}){
+    if(!Object.hasOwn(INSPECTION_VIEWS,view))throw new RangeError('Choose an inspection view.');
+    current={view,solo:!!solo&&view!=='scene'};
+    svg.setAttribute('data-studio-view',view);
+    svg.setAttribute('data-studio-solo',String(current.solo));
+    svg.style.backgroundColor=current.solo?soloBackground:originalBackground;
+    const layers=allowedLayers[view]??[];
+    sheet.textContent=current.solo?
+      '[data-scene] > :not(defs):not(style)'+layers.map(selector=>':not('+selector+')').join('')+'{display:none!important}':'';
+    svg.setAttribute('viewBox',viewBox(canonical));
+    return {...current};
+  }
+
+  async function inline(href){
+    const url=new URL(href,svg.baseURI);
+    if(url.origin!==new URL(svg.baseURI).origin)throw new Error('External artwork cannot be captured.');
+    if(!inlineAssets.has(url.href)){
+      const pending=fetch(url.href,{credentials:'same-origin'}).then(async response=>{
+        if(!response.ok)throw new Error('Could not read captured artwork ('+response.status+').');
+        const blob=await response.blob();
+        return new Promise((resolve,reject)=>{
+          const reader=new FileReader();
+          reader.onload=()=>resolve(reader.result);
+          reader.onerror=()=>reject(new Error('Could not read the captured artwork.'));
+          reader.readAsDataURL(blob);
+        });
+      }).catch(error=>{inlineAssets.delete(url.href);throw error;});
+      inlineAssets.set(url.href,pending);
+    }
+    return inlineAssets.get(url.href);
+  }
+  async function capture(){
+    // Clone before any await; a download always describes the same observed instant.
+    const copy=svg.cloneNode(true);
+    const background=current.solo?soloBackground:getComputedStyle(svg.parentElement).backgroundColor;
+    copy.setAttribute('width','1536');copy.setAttribute('height','865');
+    const attrNS='http://www.w3.org/1999/xlink';
+    await Promise.all(Array.from(copy.querySelectorAll('image'),async element=>{
+      const href=element.getAttribute('href')||element.getAttributeNS(attrNS,'href');
+      if(!href||href.startsWith('#')||href.startsWith('data:'))return;
+      const data=await inline(href);
+      element.setAttribute('href',data);element.removeAttributeNS(attrNS,'href');
+    }));
+    const source=new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml;charset=utf-8'});
+    const url=URL.createObjectURL(source);
+    try{
+      const image=new Image();image.src=url;await image.decode();
+      const canvas=svg.ownerDocument.createElement('canvas');canvas.width=1536;canvas.height=865;
+      const ctx=canvas.getContext('2d');ctx.fillStyle=background;ctx.fillRect(0,0,1536,865);ctx.drawImage(image,0,0);
+      return await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Could not encode the frame.')),'image/png'));
+    }finally{URL.revokeObjectURL(url);}
+  }
+  return {viewBox,set,capture,get state(){return {...current};}};
+}

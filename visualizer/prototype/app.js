@@ -205,8 +205,9 @@ function syncPresentationControl(){
  button.title=reduced?'Automatic closeups pause for reduced motion.':autoCinematics?'Occasional closeups. Turn off to keep the wide view.':'Turn on occasional closeups during work and quiet desk moments.';
 }
 function applyPresentation(frame){
- const changed=svg.getAttribute('viewBox')!==frame.viewBox;
- if(changed)svg.setAttribute('viewBox',frame.viewBox);
+ const viewBox=STUDIO_MODE&&studioRuntime?studioRuntime.viewBox(frame.viewBox):frame.viewBox;
+ const changed=svg.getAttribute('viewBox')!==viewBox;
+ if(changed)svg.setAttribute('viewBox',viewBox);
  if(svg.dataset.cameraPhase!==frame.phase||svg.dataset.cameraShot!==(frame.shot??'')){
   svg.dataset.cameraPhase=frame.phase;svg.dataset.cameraShot=frame.shot??'';
   trace('camera.phase',{phase:frame.phase,shot:frame.shot,occurrence:frame.occurrence,reason:frame.reason});
@@ -1330,11 +1331,12 @@ listen($('#demo-continuity'),'click',()=>demoRole('continuity'));
 // Imported files remain settled: a saved idle observation is not fresh runtime proof.
 function idleFrame(now){
  if(disposed)return;
- const dt=(lastFrame===null?0:Math.min(60,Math.max(0,now-lastFrame)))*studioTransport.speed;lastFrame=now;
+ let dt=(lastFrame===null?0:Math.min(60,Math.max(0,now-lastFrame)))*studioTransport.speed;lastFrame=now;
+ if(STUDIO_MODE&&studioRuntime)dt=studioRuntime.limitDelta(dt);
  if(STUDIO_MODE&&studioTransport.paused){requestAnimationFrame(idleFrame);return;}
  if(paused||document.hidden){interruptPresentation(paused?'paused':'hidden');idlePerformance.cancel();cancelLife();mechanical.clear();polish.clear();clearAtmosphere();microOverlay={};sound.setAmbientRoom(null);dj.clearDuck();requestAnimationFrame(idleFrame);return;}
  animationTime+=dt;
- if(STUDIO_MODE&&studioRuntime?.frame(animationTime,dt)){renderRig();requestAnimationFrame(idleFrame);return;}
+ if(STUDIO_MODE&&studioRuntime?.frame(animationTime,dt)){renderRig();studioRuntime.afterFrame(animationTime);requestAnimationFrame(idleFrame);return;}
  const reduced=$('#reduced-motion').checked,decorativeAllowed=(!STUDIO_MODE||studioRuntime?.allowsAmbience())&&$('#office-life').checked&&!manualOverride&&demoTransport!=='stopped'&&(!observation||(!!attachedSource&&feedStatus==='current'&&observation.quality.activity==='current'));
  polish.tick(animationTime,room,{visible:!document.hidden,reduced,environment:decorativeAllowed&&!$('#atmosphere-enabled').checked});mechanical.tick(animationTime,reduced);
  sound.setAmbientRoom(decorativeAllowed&&!reduced?room:null);
@@ -1399,8 +1401,8 @@ function idleFrame(now){
  }else if(!eligible){microOverlay=microActing({time:animationTime,eligible:false});if(previousMicro)renderRig();}
  const sample=idlePerformance.sample({time:animationTime,character,scope:observation?JSON.stringify(observation.scope):'demo-'+demoGeneration,eligible:eligible&&!$('#reduced-motion').checked,quiet,basePose:pose,neck,resolveContact:rig.solveDecorativeContact});
  $('#stop-cycle').disabled=!receivingSample&&!busy&&!deskActive&&!sample&&!lifeSample.foreground&&!lifeSample.background&&!lifeSample.reaction&&!atmosphere.snapshot()?.event;
- if(!busy&&!eligible){if(Object.keys(sensoryOverlay).length||idleApplied){const keepMicro=microOverlay;clearSensory();microOverlay=keepMicro;if(Object.keys(microOverlay).length)renderRig();}if(motion.startsWith('Idle ·'))phase(observation?'Settled source observations':'At rest');requestAnimationFrame(idleFrame);return;}
- if((observation&&!eligible)||manualOverride||(!busy&&(!eligible||$('#reduced-motion').checked)&&!Object.keys(sensoryOverlay).length&&!idleApplied)){requestAnimationFrame(idleFrame);return;}
+ if(!busy&&!eligible){if(Object.keys(sensoryOverlay).length||idleApplied){const keepMicro=microOverlay;clearSensory();microOverlay=keepMicro;if(Object.keys(microOverlay).length)renderRig();}if(motion.startsWith('Idle ·'))phase(observation?'Settled source observations':'At rest');if(STUDIO_MODE)studioRuntime?.afterFrame(animationTime);requestAnimationFrame(idleFrame);return;}
+ if((observation&&!eligible)||manualOverride||(!busy&&(!eligible||$('#reduced-motion').checked)&&!Object.keys(sensoryOverlay).length&&!idleApplied)){if(STUDIO_MODE)studioRuntime?.afterFrame(animationTime);requestAnimationFrame(idleFrame);return;}
  idleOverlay=sample?.pose??{};
  if(sample){idleApplied=true;if(idleLabel!==sample.label){idleLabel=sample.label;phase('Idle · '+sample.label);}}
  else if(idleApplied){idleApplied=false;idleLabel='';if(motion.startsWith('Idle ·'))phase('At rest');}
@@ -1414,6 +1416,7 @@ function idleFrame(now){
  if(behaviorLabel!==(sensory.label??'')){behaviorLabel=sensory.label??'';svg.dataset.behavior=behaviorLabel;trace('behavior',{behavior:behaviorLabel});}
  if(sensory.cue)cue(sensory.cue,{x:768});
  renderRig();
+ if(STUDIO_MODE)studioRuntime?.afterFrame(animationTime);
  requestAnimationFrame(idleFrame);
 }
 function updateWorkload(){
@@ -1537,7 +1540,8 @@ if(STUDIO_MODE)void import('./test-studio-runtime.mjs').then(({createStudioRunti
   userPose(next);
  };
  studioRuntime=createStudioRuntime({
-  transport:studioTransport,time:()=>animationTime,snapshot,reset:resetStudio,prepare,
+  svg,transport:studioTransport,time:()=>animationTime,snapshot,reset:resetStudio,prepare,
+  ownership:()=>({held:Object.keys(held),idlePen:idlePerformance.ownsPen,receivingPaper:receivingSample?.paper?.owner??null}),
   initialize:async()=>{
    resetStudio();await preloadArtwork([...new Set([...svg.querySelectorAll('image')].map(node=>node.getAttribute('href')).filter(url=>url&&!url.startsWith('#')))]);
   },

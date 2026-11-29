@@ -83,3 +83,5 @@ prototype/test-studio.mjs
 prototype/test-studio-catalog.mjs
 prototype/test-studio-performers.mjs
 prototype/test-studio-runtime.mjs
+
+prototype/test-studio-inspector.mjs

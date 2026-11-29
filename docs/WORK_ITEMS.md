@@ -2944,9 +2944,9 @@
           "what": "F1 and F2 are complete and independently qualified on Windows Splatter. Published isolated stage target 8f259f35824f0f731833ac27002af7388cae19ca contains frozen runtime ed7107de5d7f3f5db958f51934bb4f55f0b716b4, 227 catalog entries, 200 direct controls, 27 references and verified 85-file standalone studio. Parent campaign active; F3-F6 planned. Main remains eefcaa2; no main promotion or live entry deployment.",
           "why": "Owner assigned Package F campaign and F1/F2 here, with three original supporting colleagues and remaining stages reserved for a new instance."
         },
-        "last_work_request": "50750d47bf81c887eec1dac7dadca8d06f164781293c88437deabbba424d3f0c",
+        "last_work_request": "c3e3a949d38fa193513177dfacb793986d5885507c362a91d601fe04a6f4359c",
         "progress": {
-          "basis": "Not estimated in this closeout.",
+          "basis": "F1/F2 complete; assigned remaining implementation and review effort is not estimated.",
           "percent": null,
           "updated_on": "2026-11-29"
         },
@@ -3018,9 +3018,9 @@
         }
       },
       "id": "agent-visualizer-polish-f",
-      "next_action": "Start F3 in a new Windows Splatter instance. Read visualizer/prototype/work-notes/polish-f-handoff.md and delivery.md, verify current GitHub main and F target, enroll a fresh native host, then implement inspector/capture before F4 original colleagues. Preserve qualified E, AV16 and owner acceptance gates.",
+      "next_action": "Implement and qualify F3 inspector/capture first, then F4 colleagues, F5 supporting polish including owner-requested music response, and F6 independent review/export/native closeout. Root sole Git/native integration owner; three native GPT-6.2 Astra Ultra helpers with exclusive files.",
       "status": "active",
-      "summary": "Owner approved 2026-11-29. Related to agent-visualizer; implement F1/F2 here, F3-F6 in a new instance with handoff. Windows Splatter only, canonical rendering and synthetic test state. Three original supporting colleague designs planned. Preserve qualified A-E/C21, AV16 and owner acceptance.",
+      "summary": "Owner assigned continuation F3 through F6 on Windows Splatter from published 769ce04. Build inspector/capture, three original supporting colleagues, confirmed scene refinements and consolidated qualification. Add actual music/bass-responsive head motion during eligible idle and head-down work. Preserve qualified E, isolated F target, live desks, AV16 and separate owner acceptance.",
       "title": "Package F - Animation Test Studio and Supporting Cast",
       "type": "campaign"
     },
@@ -3211,11 +3211,18 @@
           },
           "events": [],
           "profile": "eutonos.work-attribution.v1"
+        },
+        "last_work_request": "2f46ee9eececb073bf22b330dbb19daa884bf5ffb334de1d2ef4352c3d088001",
+        "progress": {
+          "basis": "Implementation beginning after current remote refs and native precheck; F1/F2 preserved.",
+          "percent": null,
+          "updated_on": "2026-11-29"
         }
       },
       "id": "agent-visualizer-polish-f-f3",
+      "next_action": "Add qualified close-up/solo, forward continuous phase capture and bounded batch review; validate clock, prop ownership and lifecycle.",
       "parent_id": "agent-visualizer-polish-f",
-      "status": "planned",
+      "status": "active",
       "summary": "Add qualified close-up/solo inspection, deterministic phase capture and batch visual review tools; exact timing and stateful replay only where supported.",
       "title": "F3 - Inspection and capture tools",
       "type": "stage"
@@ -3261,12 +3268,18 @@
           },
           "events": [],
           "profile": "eutonos.work-attribution.v1"
+        },
+        "last_work_request": "dc4e7e47ad9e18db88419bcbacf36f2d4e0cc1aac6f8a40ba0b79fdaf811e7a7",
+        "progress": {
+          "basis": "Owner admitted addition; implement after F3/F4, with separate listening acceptance.",
+          "percent": null,
+          "updated_on": "2026-11-29"
         }
       },
       "id": "agent-visualizer-polish-f-f5",
       "parent_id": "agent-visualizer-polish-f",
       "status": "planned",
-      "summary": "Refine confirmed background prop, vehicle, lighting and occlusion shortcomings after F4 review; retain common geometry and avoid unrelated optional expansion.",
+      "summary": "Repair confirmed supporting scene/prop/contact/occlusion shortcomings from F3/F4. Owner addition: music-driven head bobbing on bass/beat accents during safe idle and head-down work, using actual music signal and respecting mute, pause, hidden, reduced motion and source truth.",
       "title": "F5 - Supporting scene visual polish",
       "type": "stage"
     },

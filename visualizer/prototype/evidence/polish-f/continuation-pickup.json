@@ -1,0 +1,22 @@
+{
+    "recordedAt":  "2026-11-29T21:02:34.9366312Z",
+    "device":  "Windows Splatter",
+    "worktree":  "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129",
+    "branch":  "work/agent-visualizer-polish-f-20261129",
+    "head":  "769ce0471a2e3a2acfc2e6ba23af1bf3c433e12c",
+    "githubRefs":  [
+                       "eefcaa2af4fb58d4824e2657c6e69523f64cc261\trefs/heads/main",
+                       "769ce0471a2e3a2acfc2e6ba23af1bf3c433e12c\trefs/heads/work/agent-visualizer-polish-f-20261129"
+                   ],
+    "preservedERuntime":  "a85f798ef000934022b64dcfaba782e4e99552e2",
+    "nativeHost":  "C:\\Users\\splat\\.eutonos\\hosts\\chatgpt-visualizer-f36-20261129",
+    "nativeActor":  "chatgpt-visualizer-f36-lead",
+    "nativeAdmission":  "write-batch-932c60b4d3e86578f4d726b7",
+    "helpers":  [
+                    "studio_inspection: gpt-6.2-astra ultra",
+                    "colleague_art: gpt-6.2-astra ultra",
+                    "music_motion: gpt-6.2-astra ultra"
+                ],
+    "integrationTarget":  "origin/work/agent-visualizer-polish-f-20261129",
+    "boundary":  "No main merge, live desk/adapter change, release-copy replacement, AV16 or owner-acceptance closure."
+}

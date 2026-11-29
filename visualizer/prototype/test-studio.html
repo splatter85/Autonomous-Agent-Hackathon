@@ -56,6 +56,37 @@
             <label for="repeat"><input type="checkbox" id="repeat" disabled> Repeat</label>
             <p id="transport-note"></p>
           </div>
+          <details class="inspection-panel" id="inspection-panel">
+            <summary>Inspection and capture</summary>
+            <div class="inspection-controls">
+              <div class="inspection-pair">
+                <label>View <select id="inspection-view" disabled></select></label>
+                <label class="solo-control"><input id="inspection-solo" type="checkbox" disabled> Solo subject layers</label>
+              </div>
+              <div class="inspection-pair">
+                <label>Capture phase <select id="capture-bookmark" disabled></select></label>
+                <div class="capture-buttons">
+                  <button type="button" id="capture-phase" disabled>Capture phase</button>
+                  <button type="button" id="capture-current" disabled>Capture current frame</button>
+                </div>
+              </div>
+              <div class="inspection-pair">
+                <label>Batch <select id="batch-set"><option value="selected">Selected animation</option><option value="office">Supporting cast · 4 scenes</option><option value="contact">Pen and feeder · 2 scenes</option></select></label>
+                <div class="capture-buttons">
+                  <button type="button" id="capture-batch" disabled>Capture batch</button>
+                  <button type="button" id="cancel-batch" hidden>Cancel capture</button>
+                </div>
+              </div>
+              <p class="capture-hint">Timed phases run silently from the beginning or a previous phase. A current-frame capture pauses playback.</p>
+              <p id="capture-feedback" role="status" aria-live="polite"></p>
+              <div id="capture-gallery" class="capture-gallery" aria-label="Captured frames"></div>
+              <div id="capture-downloads" class="capture-buttons" hidden>
+                <button type="button" id="download-sheet">Download contact sheet</button>
+                <button type="button" id="download-record">Download frame details</button>
+                <button type="button" id="clear-captures">Clear frames</button>
+              </div>
+            </div>
+          </details>
           <a class="browse-link" href="#catalog-heading">Browse animations</a>
           <details id="event-details" hidden>
             <summary>Event details</summary>

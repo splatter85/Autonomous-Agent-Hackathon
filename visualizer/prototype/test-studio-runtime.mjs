@@ -1,6 +1,7 @@
 // Package F rehearsal orchestration. Rendering and motion remain in their canonical owners.
 import {STUDIO_EVENTS} from './test-studio-catalog.mjs';
 import {createStudioPerformers} from './test-studio-performers.mjs';
+import {bookmark, CAPTURE_RECIPES, createCaptureClock, createInspector} from './test-studio-inspector.mjs';
 
 const registry = new Map(STUDIO_EVENTS.map(item => [item.id,item]));
 const actions = new Set(['work','receiving','life','desk','idle','awareness','outdoor','environment','audio','camera','pose']);
@@ -9,27 +10,41 @@ const speeds = Object.freeze([.5,1,2]);
 export function createStudioRuntime(env) {
   let ready=false, activeId=null, phase='Preparing the workshop', running=false, error=null;
   let generation=0, mode=null, started=0, intervention=null, seenActive=false;
+  const inspector=createInspector(env.svg), captureClock=createCaptureClock();
+  let repeat=false, admitted=false, iteration=1, runContext={};
+  const canRepeat=()=>!!CAPTURE_RECIPES[activeId]&&!captureClock.state&&!env.snapshot().sound;
   const performers=createStudioPerformers({
     idlePerformance:env.idlePerformance,
     getContext:env.performerContext,
     onPose:env.setOverlay,
-    onPhase(value){phase=value;if(value.startsWith('Finished')){running=false;mode=null;}},
+    onPhase(value){phase=value;if(value.startsWith('Finished'))finish(value);},
     onCue:env.cue
   });
   const supportedIds=Object.freeze(STUDIO_EVENTS.filter(item=>actions.has(item.action)).map(item=>item.id));
   function status() {
     const context=env.snapshot();
-    return {version:1,ready,activeId,phase,running,paused:env.transport.paused,
+    // Work tweens can render after the idle callback in the same native frame.
+    const observedPhase=running&&mode==='work'?context.phase:phase;
+    return {version:1,ready,activeId,phase:observedPhase,running,paused:env.transport.paused,
       character:context.character,room:context.room,styles:context.styles,
       sound:context.sound,reducedMotion:context.reducedMotion,speed:env.transport.speed,
-      capabilities:{pause:running,resume:running&&env.transport.paused,stop:true,reset:true,speed:registry.get(activeId)?.action==='audio'?false:speeds},
+      generation,inspection:inspector.state,capture:captureClock.state?{...captureClock.state,generation}:null,
+      repeat,iteration,
+      capabilities:{repeat:running&&canRepeat(),capture:admitted&&registry.get(activeId)?.action!=='audio'&&(env.transport.paused||!running)&&!error,pause:running,resume:running&&env.transport.paused,stop:true,reset:true,speed:registry.get(activeId)?.action==='audio'?false:speeds},
       supportedIds,error,source:'synthetic-only'};
   }
   function clean(label) {
-    performers.clear();mode=null;intervention=null;seenActive=false;running=false;
+    admitted=false;captureClock.clear();performers.clear();mode=null;intervention=null;seenActive=false;running=false;
     env.transport.paused=false;env.setPaused(false);env.reset();phase=label;
   }
-  function finish(label='Finished') {running=false;mode=null;phase=label;}
+  function finish(label='Finished') {
+    running=false;mode=null;phase=label;
+    if(!repeat)return;
+    const token=generation;
+    queueMicrotask(()=>{
+      if(guard(token)&&repeat&&canRepeat())startRun(activeId,runContext,true).catch(()=>{});
+    });
+  }
   function guard(token) {return token===generation;}
   async function work(args,token) {
     mode='work';running=true;
@@ -44,7 +59,7 @@ export function createStudioRuntime(env) {
   function fail(reason,token) {
     if(!guard(token))return;
     const message=reason?.message??String(reason);
-    clean('Could not play this case');error=message;
+    repeat=false;clean('Could not play this case');error=message;
   }
   async function launch(item,token) {
     const a=item.args??{};
@@ -124,11 +139,14 @@ export function createStudioRuntime(env) {
       default:throw new Error('This entry describes a coupled effect. Read its conditions.');
     }
   }
-  async function run(id,context={}) {
+  async function startRun(id,context={},loop=false) {
     await initialized;
     const item=registry.get(id);
     if(!item||!actions.has(item.action))throw new Error('This entry has no independent playback action.');
+    const point=context.captureAtMs===undefined?null:bookmark(id,context.captureAtMs);
+    if(point&&(context.sound??env.snapshot().sound))throw new Error('Turn Preview sound off for a timed capture.');
     const token=++generation;
+    repeat=loop;iteration=loop?iteration+1:1;runContext={...context};
     clean('Loading - '+item.label);activeId=id;error=null;
     try {
       // Configuration belongs to this one synthetic child. A newer command wins.
@@ -139,6 +157,10 @@ export function createStudioRuntime(env) {
       if(!guard(token))return status();
       started=env.time();phase='Playing - '+item.label;
       await launch(item,token);
+      if(guard(token)){
+        admitted=true;
+        if(point)captureClock.arm(point.ms,item.action==='idle'?started:null);
+      }
       return status();
     }catch(reason){
       if(guard(token)){fail(reason,token);throw reason;}
@@ -146,14 +168,26 @@ export function createStudioRuntime(env) {
     }
   }
   function command(name,value) {
-    if(name==='speed'){
+    if(name==='inspect'){
+      inspector.set(value);
+    }else if(name==='capture-next'){
+      const point=bookmark(activeId,value);
+      if(!running||!env.transport.paused)throw new Error('Freeze a phase first.');
+      captureClock.next(point.ms);
+      env.transport.paused=false;env.setPaused(false);
+    }else if(name==='repeat'){
+      if(value&&(!running||!canRepeat()))throw new Error('Repeat needs a silent, running animation with capture phases.');
+      repeat=!!value;
+    }else if(name==='speed'){
       if(!speeds.includes(Number(value)))throw new RangeError('Choose 0.5x, 1x or 2x speed.');
-      env.transport.speed=Number(value);
+      env.transport.speed=Number(value);runContext={...runContext,speed:env.transport.speed};
     }else if(name==='pause'||name==='resume'){
       if(!running)throw new Error('No running sequence to '+name+'.');
+      if(name==='resume')captureClock.clear();
       env.transport.paused=name==='pause';env.setPaused(env.transport.paused);
     }else if(name==='stop'||name==='reset'){
-      ++generation;clean(name==='stop'?'Stopped - scene cleared':'Ready');error=null;
+      ++generation;repeat=false;iteration=1;
+      inspector.set({view:'scene'});clean(name==='stop'?'Stopped - scene cleared':'Ready');error=null;
       if(name==='reset')activeId=null;
     }else throw new Error('Unsupported studio command: '+name);
     return status();
@@ -162,7 +196,7 @@ export function createStudioRuntime(env) {
     if(!ready||!running)return false;
     if(mode==='performer'){
       const owns=performers.frame(time,dt);
-      if(!owns)finish('Finished - '+(registry.get(activeId)?.label??'worker behavior'));
+      if(!owns&&running)finish('Finished - '+(registry.get(activeId)?.label??'worker behavior'));
       return owns;
     }
     const s=env.snapshot();
@@ -185,11 +219,34 @@ export function createStudioRuntime(env) {
     }else if(mode==='audio'&&time-started>4800)finish('Finished - '+registry.get(activeId).label);
     return false;
   }
-  const api=Object.freeze({version:1,run,command,status});
+  function afterFrame(time) {
+    if(!running||env.transport.paused||!captureClock.state)return;
+    const state=env.snapshot();
+    if(mode==='receiving'&&!state.receiving||mode==='life'&&!state.life.background)return;
+    if(!captureClock.observe(time))return;
+    if(mode==='receiving')phase=state.receiving.stage;
+    if(mode==='life')phase=state.life.background;
+    env.transport.paused=true;env.setPaused(true);
+  }
+  async function capture(){
+    const state=status(), token=generation;
+    if(!state.capabilities.capture)throw new Error('Pause the animation before capturing a frame.');
+    const point=state.capture?.reached?bookmark(activeId,state.capture.targetMs):null;
+    const metadata={version:1,source:state.source,eventId:activeId,phase:state.phase,
+      bookmark:point?.label??null,targetMs:point?.ms??null,
+      elapsedMs:state.capture?.elapsedMs??Math.max(0,env.time()-started),generation,
+      character:state.character,room:state.room,styles:{...state.styles},sound:state.sound,
+      reducedMotion:state.reducedMotion,speed:state.speed,inspection:state.inspection,
+      viewBox:env.svg.getAttribute('viewBox'),width:1536,height:865,ownership:env.ownership()};
+    const blob=await inspector.capture();
+    if(!guard(token))throw new Error('Capture interrupted by another run.');
+    return {blob,metadata};
+  }
+  const api=Object.freeze({version:1,run:(id,context)=>startRun(id,context),command,status,capture});
   const initialized=Promise.resolve().then(()=>env.initialize()).then(()=>{
     ready=true;phase='Ready';
   }).catch(reason=>{error=reason.message;phase='Workshop could not load';throw reason;});
   // Keep a rejected boot visible in status without an unhandled rejection.
   initialized.catch(()=>{});
-  return {api,frame,allowsAmbience:()=>running&&mode!=='performer'&&mode!=='audio'};
+  return {api,frame,afterFrame,viewBox:inspector.viewBox,limitDelta:captureClock.limit,allowsAmbience:()=>running&&mode!=='performer'&&mode!=='audio'};
 }
