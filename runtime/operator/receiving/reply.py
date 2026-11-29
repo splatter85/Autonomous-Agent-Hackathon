@@ -26,9 +26,10 @@ recipient, subject, body digest) in the ledger before sending, so a second send 
 The reply is reserved as "pending" in the ledger, under the ledger lock, before SMTP is called, so a
 second sender finds it and refuses. A send whose outcome is unknown stays "pending" and is never retried
 automatically. check (read-only, numeric-loopback Mailpit over plain HTTP, no redirect) marks it sent
-only when a message matches the reply's Message-ID AND recipient AND subject; finding nothing leaves it
-uncertain. Only the owner can release a pending reply for a resend: settle --not-sent --owner-confirmed
---reference.
+only when a message matches the reply's Message-ID AND recipient AND subject and its body, read from
+Mailpit's raw message, hashes to the recorded body digest; finding nothing, or a body it cannot read,
+leaves it uncertain. A different body or more than one delivery is flagged for the owner. Only the
+owner can release a pending reply for a resend: settle --not-sent --owner-confirmed --reference.
 """
 import argparse
 import hashlib
@@ -38,11 +39,11 @@ import json
 import re
 import smtplib
 import sys
-from email import policy
+from email import message_from_bytes, policy
 from email.message import EmailMessage
 from email.utils import formatdate
 from pathlib import Path
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import quote, urlencode, urlsplit
 
 import ledger as ledger_module
 import reconcile
@@ -325,7 +326,13 @@ def mailpit_getter(endpoint: str):
 def mailpit_matches(get, reply: dict) -> tuple[int, int]:
     """(exact, partial): Mailpit messages matching the reply's Message-ID AND recipient AND subject, and
     messages with only the Message-ID (which prove nothing)."""
-    wanted, exact, partial, start = reply['reply_message_id'].strip('<>'), 0, 0, 0
+    exact, partial = mailpit_rows(get, reply)
+    return len(exact), partial
+
+
+def mailpit_rows(get, reply: dict) -> tuple[list, int]:
+    """mailpit_matches with the exact rows themselves, so check can read each one's body."""
+    wanted, exact, partial, start = reply['reply_message_id'].strip('<>'), [], 0, 0
     while True:
         page = json.loads(get('/api/v1/messages?' + urlencode({'start': start, 'limit': 200})))
         rows = page.get('messages') or []
@@ -334,7 +341,7 @@ def mailpit_matches(get, reply: dict) -> tuple[int, int]:
                 continue
             to = [(a.get('Address') or '').casefold() for a in (row.get('To') or [])]
             if to == [reply['to'].casefold()] and row.get('Subject') == reply.get('subject_sent'):
-                exact += 1
+                exact.append(row)
             else:
                 partial += 1
         start += len(rows)
@@ -342,28 +349,57 @@ def mailpit_matches(get, reply: dict) -> tuple[int, int]:
             return exact, partial
 
 
+def mailpit_body_sha256(get, row: dict) -> str | None:
+    """The SHA-256 of the text body Mailpit holds for ROW, read from its raw message (the message-detail route
+    /api/v1/message/ID/raw, as the inbox reads it), with line ends as drafted. None when it cannot be read."""
+    row_id = row.get('ID')
+    if not isinstance(row_id, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,64}', row_id):
+        return None
+    try:
+        raw = get('/api/v1/message/' + quote(row_id, safe='') + '/raw')
+        body = message_from_bytes(raw, policy=policy.default).get_content()
+    except (DeskError, OSError, http.client.HTTPException, LookupError, ValueError, TypeError, AttributeError):
+        return None
+    if not isinstance(body, str):
+        return None
+    return hashlib.sha256(body.replace('\r\n', '\n').encode('utf-8')).hexdigest()
+
+
 def check(root: Path, *, order: str, mailpit: str | None = None, get=None) -> dict:
     """Read-only destination check. Only an exact match proves delivery; no match proves nothing."""
     default = mailpit_getter(mailpit_endpoint(root, mailpit))  # validates the endpoint even when a test supplies GET
     get = get or default
-    ledger = ledger_module.load(root)
-    _, entry = ledger_module.find(ledger, order)
+    _, entry = ledger_module.find(ledger_module.load(root), order)
     reply = entry.get('reply') or {}
     if not reply.get('reply_message_id'):
         return {'order': order, 'state': reply.get('state', 'none'), 'found': 0, 'note': 'no reply was attempted'}
-    exact, partial = mailpit_matches(get, reply)
-    if exact and reply['state'] == 'pending':
-        with ledger_module.locked(root):
-            ledger = ledger_module.load(root)
-            reply = ledger_module.find(ledger, order)[1]['reply']
-            if reply['state'] == 'pending':
-                reply['state'] = 'sent'
-                ledger_module.save(root, ledger)
-    result = {'order': order, 'message_id': reply['reply_message_id'], 'found': exact, 'partial': partial,
-              'state': reply['state']}
+    exact, partial = mailpit_rows(get, reply)
+    expected, digests = reply.get('body_sha256'), [mailpit_body_sha256(get, row) for row in exact]
+    flags = []
+    if any(digest is not None and digest != expected for digest in digests):
+        flags.append('a message with this reply\'s Message-ID, recipient and subject has a different body')
+    if len(exact) > 1:
+        flags.append(f'the reply was delivered {len(exact)} times')
+    # Sent only when every matching message is readable and carries the body that was drafted.
+    proven = bool(exact and expected) and all(digest == expected for digest in digests)
+    with ledger_module.locked(root):
+        ledger = ledger_module.load(root)
+        reply = ledger_module.find(ledger, order)[1]['reply']
+        changed = reply.get('check_flags', []) != flags
+        if proven and reply['state'] == 'pending':
+            reply['state'], changed = 'sent', True
+        if changed:
+            reply['check_flags'] = flags
+            ledger_module.save(root, ledger)
+    result = {'order': order, 'message_id': reply['reply_message_id'], 'found': len(exact), 'partial': partial,
+              'body_verified': sum(bool(expected) and digest == expected for digest in digests),
+              'state': reply['state'], 'flags': flags}
     if reply['state'] == 'pending':
-        result['note'] = ('delivery is still uncertain: not finding the reply does not prove it was not sent. '
-                          'Do not resend; record a dependency for the Director or the owner')
+        result['note'] = ('delivery is still uncertain: not finding the reply, or not being able to read its body, '
+                          'does not prove it was not sent. Do not resend; record a dependency for the Director or '
+                          'the owner')
+    if flags:
+        result['note'] = ' '.join(filter(None, [result.get('note'), 'Flagged for the owner: ' + '; '.join(flags) + '.']))
     return result
 
 

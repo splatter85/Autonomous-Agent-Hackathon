@@ -669,15 +669,16 @@ class ReplyTest(DeskCase):
         with self.assertRaises(reply.Uncertain):
             self.send(transport=lambda *a: (_ for _ in ()).throw(TimeoutError('lost')))
         entry = ledger.find(ledger.load(self.root), '000001')[1]['reply']
-        listing = json.dumps({'messages': [{'MessageID': entry['reply_message_id'].strip('<>'),
+        listing = json.dumps({'messages': [{'ID': 'm1', 'MessageID': entry['reply_message_id'].strip('<>'),
                                             'To': [{'Address': SENDER}], 'Subject': entry['subject_sent']}],
                               'total': 1}).encode()
+        raw = (self.root / entry['copy']).read_bytes()   # the message as drafted, which Mailpit would hold
 
         class Handler(http.server.BaseHTTPRequestHandler):
             def do_GET(self):
                 self.send_response(200)
                 self.end_headers()
-                self.wfile.write(listing)
+                self.wfile.write(raw if self.path == '/api/v1/message/m1/raw' else listing)
 
             def log_message(self, *_):
                 pass
@@ -770,7 +771,9 @@ class ReplyTest(DeskCase):
             with self.subTest(label):
                 partial = reply.check(self.root, order='000001', mailpit='http://127.0.0.1:8025', get=page([row]))
                 self.assertEqual((partial['found'], partial['partial'], partial['state']), (0, 1, 'pending'))
-        found = reply.check(self.root, order='000001', mailpit='http://127.0.0.1:8025', get=page([same_id]))
+        recorded = ledger.find(ledger.load(self.root), '000001')[1]['reply']
+        found = reply.check(self.root, order='000001', mailpit='http://127.0.0.1:8025',
+                            get=self.mailpit(recorded, {'m1': (self.root / recorded['copy']).read_bytes()}))
         self.assertEqual((found['found'], found['state']), (1, 'sent'))
         self.assertEqual(self.send()['status'], 'already-sent')
 
@@ -837,7 +840,6 @@ class ReplyTest(DeskCase):
         self.assertEqual(released['state'], 'not-sent')
         self.assertEqual(self.send()['status'], 'sent')
         self.assertEqual(len(self.smtp.messages), 1)
-
 
     # H-03: concurrent ledger writers and senders.
 
@@ -927,6 +929,64 @@ class ReplyTest(DeskCase):
             thread.join(60)
         self.assertEqual(errors, [])
         self.assertEqual([p.name for p in target.parent.iterdir()], ['shared.json'])  # no temporary file left
+
+    # H-05: the destination check compares the body and flags duplicates.
+
+    def pending_reply(self) -> dict:
+        with self.assertRaises(reply.Uncertain):
+            self.send(transport=lambda *a: (_ for _ in ()).throw(TimeoutError('lost after DATA')))
+        return ledger.find(ledger.load(self.root), '000001')[1]['reply']
+
+    def mailpit(self, recorded: dict, messages: dict):
+        """A Mailpit stand-in: MESSAGES maps a Mailpit ID to its raw bytes (or an exception for the raw route)."""
+        rows = [{'ID': key, 'MessageID': recorded['reply_message_id'].strip('<>'), 'To': [{'Address': SENDER}],
+                 'Subject': recorded['subject_sent']} for key in messages]
+
+        def get(path):
+            if path.startswith('/api/v1/messages?'):
+                return json.dumps({'messages': rows if 'start=0' in path else [], 'total': len(rows)}).encode()
+            for key, raw in messages.items():
+                if path == f'/api/v1/message/{key}/raw':
+                    if isinstance(raw, Exception):
+                        raise raw
+                    return raw
+            raise desk.DeskError('Mailpit returned HTTP 404; nothing was followed')
+        return get
+
+    def check(self, get) -> dict:
+        return reply.check(self.root, order='000001', mailpit='http://127.0.0.1:8025', get=get)
+
+    def test_check_marks_sent_only_when_the_body_is_the_one_sent(self):
+        recorded = self.pending_reply()
+        sent = (self.root / recorded['copy']).read_bytes()
+        other = sent.replace(b'Receiving result', b'We accept the surcharge. Receiving result')
+        self.assertNotEqual(other, sent)
+        changed = self.check(self.mailpit(recorded, {'m1': other}))
+        self.assertEqual((changed['found'], changed['state']), (1, 'pending'))
+        self.assertIn('body', ' '.join(changed['flags']))
+        same = self.check(self.mailpit(recorded, {'m1': sent}))
+        self.assertEqual((same['found'], same['state'], same['flags']), (1, 'sent', []))
+
+    def test_check_stays_pending_when_the_body_cannot_be_read(self):
+        recorded = self.pending_reply()
+        for label, raw in (('404', desk.DeskError('Mailpit returned HTTP 404; nothing was followed')),
+                           ('dropped', ConnectionResetError('dropped'))):
+            with self.subTest(label):
+                result = self.check(self.mailpit(recorded, {'m1': raw}))
+                self.assertEqual((result['found'], result['state']), (1, 'pending'))
+                self.assertIn('Do not resend', result['note'])
+        bad_id = self.check(self.mailpit(recorded, {'../m1': (self.root / recorded['copy']).read_bytes()}))
+        self.assertEqual(bad_id['state'], 'pending')
+
+    def test_check_flags_two_deliveries_for_the_owner(self):
+        recorded = self.pending_reply()
+        sent = (self.root / recorded['copy']).read_bytes()
+        result = self.check(self.mailpit(recorded, {'m1': sent, 'm2': sent}))
+        self.assertEqual((result['found'], result['state']), (2, 'sent'))
+        self.assertTrue(any('delivered 2 times' in flag for flag in result['flags']), result)
+        self.assertIn('owner', result['note'])
+        stored = ledger.find(ledger.load(self.root), '000001')[1]['reply']
+        self.assertEqual(stored['check_flags'], result['flags'])
 
 
 class DraftedReplyTest(DeskCase):
