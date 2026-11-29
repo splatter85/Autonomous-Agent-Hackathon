@@ -198,6 +198,35 @@ class RoleScopeTest(unittest.TestCase):
         for extra in ({'background': True}, {'pty': True}, {'workdir': str(self.root / 'output')}):
             self.assertEqual(self.sh(allowed[0], **extra)['action'], 'block', extra)
 
+    def peer(self, rest):
+        return f'python -B {(ROOT / "peer_send.py").as_posix()} --root {self.root.as_posix()} {rest}'
+
+    def test_each_role_may_use_the_reviewed_peer_sender_as_itself_only(self):
+        ok = [(WORKER, f'--from-session {WORKER} --to director --text-file output/ask.md --operation-id w-1'),
+              (WORKER, f'--from-session {WORKER} --to continuity --text-file {self.root.as_posix()}/output/a.md '
+                       '--operation-id w-2'),
+              (DIRECTOR, f'--from-session {DIRECTOR} --to worker --text-file roles/director/reply.md --operation-id d-1'),
+              (CONTINUITY, f'--from-session {CONTINUITY} --to director --text-file roles/continuity/n.md '
+                           '--operation-id c-1'),
+              (DIRECTOR, '--check w-1')]
+        for sid, rest in ok:
+            self.assertIsNone(self.sh(self.peer(rest), sid=sid), rest)
+        bad = [(WORKER, f'--from-session {DIRECTOR} --to worker --text-file output/a.md --operation-id x'),
+               (WORKER, f'--from-session {WORKER} --to worker --text-file output/a.md --operation-id x'),
+               (WORKER, f'--from-session {WORKER} --to intake --text-file output/a.md --operation-id x'),
+               (DIRECTOR, f'--from-session {DIRECTOR} --to intake --text-file roles/director/a.md --operation-id x'),
+               (WORKER, f'--from-session {WORKER} --to director --text-file inbox/000001/ticket.md --operation-id x'),
+               (WORKER, f'--from-session {WORKER} --to director --text-file current-objectives.json --operation-id x'),
+               (DIRECTOR, f'--from-session {DIRECTOR} --to worker --text-file output/ask.md --operation-id x'),
+               (WORKER, f'--from-session {WORKER} --to director --text-file output/a.md'),
+               (WORKER, f'--from-session {WORKER} --to director --text-file output/a.md --operation-id x --check x'),
+               (WORKER, f'--from {WORKER} --to director --text-file output/a.md --operation-id x')]
+        for sid, rest in bad:
+            self.assertEqual((self.sh(self.peer(rest), sid=sid) or {}).get('action'), 'block', rest)
+        self.state(False, owner_hold=True)
+        self.assertEqual(self.sh(self.peer(ok[0][1]))['action'], 'block')
+        self.assertIsNone(self.sh(self.peer('--check w-1')))
+
     # --- owner STOP ----------------------------------------------------------------------------
 
     def ledger_record(self, stopped):

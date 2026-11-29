@@ -66,7 +66,12 @@ def native_checks(source, desk, home):
     refused('terminal', {'command': f'echo hit > {canary.as_posix()}'})
     refused('terminal', {'command': f'{objectives} status ; echo hit > {canary.as_posix()}'})
     refused('terminal', {'command': f"{objectives} run --reason 'go'"})
-    checks.append('Worker refused: inbox read, record/sender-record/order writes, V4A patch, shell, chained and run commands')
+    # Never run an allowed send here: it would attach to whatever Hermes gateway is on PATH.
+    sender = f'python -B {(ETHOS / "peer_send.py").as_posix()} --root {desk.as_posix()}'
+    refused('terminal', {'command': f'{sender} --from-session {DIRECTOR} --to worker '
+                                    f'--text-file output/x.md --operation-id forged-1'})
+    checks.append('Worker refused: inbox read, record/sender-record/order writes, V4A patch, shell, chained and run '
+                  'commands, and a peer send forged as the Director')
 
     child = '20261129_010203_abcdef'
     refused('write_file', {'path': str(record), 'content': '{}'}, sid=child, conversation=WORKER)

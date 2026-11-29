@@ -86,11 +86,17 @@ SPECS = {
                   '--smtp-port': 1, '--dry-run': 0}, 0),
         'check': ({'--order': 1, '--mailpit': 1}, 0),
     },
+    # The reviewed role-to-role sender; it resolves identity and destination from role-bindings.json.
+    'peer_send': {
+        None: ({'--from-session': 1, '--to': 1, '--text-file': 1, '--operation-id': 1, '--check': 1}, 0),
+    },
 }
+COMPANION_COMMANDS = {('objectives', 'status'), ('objectives', 'peer-status'), ('objectives', 'receipt'),
+                      ('peer_send', None)}
 COMMANDS = {
     'worker': {(script, sub) for script, subs in SPECS.items() for sub in subs},
-    'director': {('objectives', 'status'), ('objectives', 'peer-status'), ('objectives', 'receipt')},
-    'continuity': {('objectives', 'status'), ('objectives', 'peer-status'), ('objectives', 'receipt')},
+    'director': COMPANION_COMMANDS,
+    'continuity': COMPANION_COMMANDS,
 }
 READ_ONLY_COMMANDS = {('objectives', 'status'), ('objectives', 'peer-status'), ('objectives', 'receipt'),
                       ('objectives', 'hash'), ('ledger', 'current'), ('ledger', 'show')}
@@ -312,7 +318,7 @@ class RoleScope:
     # --- terminal ----------------------------------------------------------------------------------
 
     def _scripts(self, role):
-        scripts = {'objectives': self.runtime / 'objectives.py'}
+        scripts = {'objectives': self.runtime / 'objectives.py', 'peer_send': self.runtime / 'peer_send.py'}
         if role == 'worker':
             for name in ('ledger', 'reconcile', 'reply'):
                 scripts[name] = self.root / 'operator' / 'receiving' / f'{name}.py'
@@ -393,7 +399,17 @@ class RoleScope:
         if script == 'reply' and sub == 'send':
             body = values.get('--body-file', [''])[0]
             self._writable('worker', self._desk_file(body))
-        return script, sub
+        if script == 'peer_send':
+            if seen == {'--check'}:
+                return True  # reads back one receipt
+            if seen != {'--from-session', '--to', '--text-file', '--operation-id'}:
+                raise Refused('peer_send takes --from-session, --to, --text-file and --operation-id, or --check alone')
+            if values['--from-session'] != [self.own[role]]:
+                raise Refused('--from-session must be this role\'s enrolled session')
+            if values['--to'][0] not in PEERS[role] or values['--to'][0] == 'intake':
+                raise Refused('--to must be one of this role\'s peers')
+            self._writable(role, self._desk_file(values['--text-file'][0]))
+        return (script, sub) in READ_ONLY_COMMANDS or (script, sub) in STOP_COMMANDS
 
     def _terminal(self, role, args):
         if args.get('background') or args.get('pty') or args.get('persist_on_release'):
@@ -402,8 +418,7 @@ class RoleScope:
         cwd = self.root if role == 'worker' else self.root / 'roles' / role
         if workdir not in (None, '') and not _same(workdir, cwd):
             raise Refused('workdir must be this role\'s working directory')
-        command = self._command(role, shell_words(args.get('command')))
-        if command not in READ_ONLY_COMMANDS and command not in STOP_COMMANDS:
+        if not self._command(role, shell_words(args.get('command'))):
             self._open()
 
     # --- dispatch ----------------------------------------------------------------------------------
