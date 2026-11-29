@@ -18,7 +18,7 @@ WORKER, DIRECTOR, CONTINUITY, INTAKE = ('local-' + c * 64 for c in 'abcd')
 
 class PeerSendTest(unittest.TestCase):
     def setUp(self):
-        scratch = tempfile.TemporaryDirectory(dir=Path(os.environ['TMPDIR']).resolve())
+        scratch = tempfile.TemporaryDirectory(dir=Path((os.environ.get('TMPDIR') or tempfile.gettempdir())).resolve())
         self.addCleanup(scratch.cleanup)
         base = Path(scratch.name)
         self.root, self.home, owner = base / 'desk', base / 'home', base / 'owner'

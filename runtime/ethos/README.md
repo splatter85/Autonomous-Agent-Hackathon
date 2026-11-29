@@ -149,7 +149,7 @@ Rotating Hermes compaction assigns the running agent a physical child ID in the 
 
 ## Verification
 
-On Windows, set `$env:TMPDIR = $env:TEMP` in PowerShell first. The tests create disposable desks under that directory outside the checkout. On other shells, set `TMPDIR` to an existing local scratch directory.
+The unit tests create disposable desks under `TMPDIR`, or under the system temp folder when `TMPDIR` is not set (stock Windows), outside the checkout; they need no setup. The scripts named `native_*.py` and `live_mailpit.py` are not run by `unittest discover`: they need the installed Hermes Python (the native ones) or an isolated Mailpit, and the native ones still require an explicit disposable `TMPDIR`. Run them by hand as described below; the default test counts in this repository do not include them.
 
 ```sh
 python -B -m unittest discover -s runtime/ethos/tests -v

@@ -13,7 +13,7 @@ from role_notes import PEERS, publish, validate_bindings
 
 class RoleNotesTest(unittest.TestCase):
     def setUp(self):
-        temp_root = Path(os.environ['TMPDIR']).resolve()
+        temp_root = Path((os.environ.get('TMPDIR') or tempfile.gettempdir())).resolve()
         self.assertFalse(temp_root.is_relative_to(ETHOS.parents[1]))
         scratch = tempfile.TemporaryDirectory(dir=temp_root)
         self.addCleanup(scratch.cleanup)
