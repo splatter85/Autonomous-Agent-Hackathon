@@ -1,4 +1,4 @@
-"""setup/bootstrap.py writes the desk's SMTP endpoint file once and never overwrites it. No Docker needed."""
+"""setup/bootstrap.py writes the desk's mail endpoint file once and never overwrites it. No Docker needed."""
 import importlib.util
 import json
 import os
@@ -20,27 +20,36 @@ class MailConfigTest(unittest.TestCase):
         self.desk = Path(self._tmp.name)
         self.path = self.desk / 'mail.json'
 
-    def test_writes_the_published_smtp_endpoint_once_and_never_overwrites(self):
-        self.assertIn('wrote', bootstrap.write_mail_config(self.desk, '127.0.0.1:57394\n'))
+    def test_writes_the_published_endpoints_once_and_never_overwrites(self):
+        ports = {'smtp': '127.0.0.1:57394\n', 'http': '127.0.0.1:57395'}
+        self.assertIn('wrote', bootstrap.write_mail_config(self.desk, ports))
         written = self.path.read_bytes()
-        self.assertEqual(json.loads(written), {'smtp_host': '127.0.0.1', 'smtp_port': 57394})
-        self.assertIn('already names', bootstrap.write_mail_config(self.desk, '127.0.0.1:57394'))
-        note = bootstrap.write_mail_config(self.desk, '127.0.0.1:60001')  # Mailpit came back on a new port
-        self.assertTrue(note.startswith('WARNING') and '127.0.0.1:60001' in note, note)
+        self.assertEqual(json.loads(written), {'smtp_host': '127.0.0.1', 'smtp_port': 57394,
+                                               'mailpit_http': 'http://127.0.0.1:57395'})
+        self.assertIn('already names', bootstrap.write_mail_config(self.desk, ports))
+        moved = {'smtp': '127.0.0.1:60001', 'http': '127.0.0.1:60002'}  # Mailpit came back on new ports
+        note = bootstrap.write_mail_config(self.desk, moved)
+        self.assertTrue(note.startswith('WARNING') and '60001' in note and '60002' in note, note)
         self.assertEqual(self.path.read_bytes(), written)
 
     def test_an_owner_edited_file_is_kept(self):
         self.path.write_text('{"smtp_host": "localhost", "smtp_port": 2525}\n', encoding='utf-8')
         before = self.path.read_bytes()
-        self.assertTrue(bootstrap.write_mail_config(self.desk, '127.0.0.1:57394').startswith('WARNING'))
+        note = bootstrap.write_mail_config(self.desk, {'smtp': '127.0.0.1:57394', 'http': '127.0.0.1:57395'})
+        self.assertTrue(note.startswith('WARNING'))
         self.assertEqual(self.path.read_bytes(), before)
 
     def test_ipv6_and_unreadable_addresses(self):
-        bootstrap.write_mail_config(self.desk, '[::1]:1025')
-        self.assertEqual(json.loads(self.path.read_text(encoding='utf-8')), {'smtp_host': '::1', 'smtp_port': 1025})
+        bootstrap.write_mail_config(self.desk, {'smtp': '[::1]:1025', 'http': '[::1]:8025'})
+        self.assertEqual(json.loads(self.path.read_text(encoding='utf-8')),
+                         {'smtp_host': '::1', 'smtp_port': 1025, 'mailpit_http': 'http://[::1]:8025'})
+        self.path.unlink()
         for bad in ('', '57394', '127.0.0.1:', '127.0.0.1:port'):
-            with self.subTest(bad=bad), self.assertRaises(bootstrap.SetupError):
-                bootstrap.write_mail_config(self.desk, bad)
+            for kind in ('smtp', 'http'):
+                ports = dict({'smtp': '127.0.0.1:1025', 'http': '127.0.0.1:8025'}, **{kind: bad})
+                with self.subTest(kind=kind, bad=bad), self.assertRaises(bootstrap.SetupError):
+                    bootstrap.write_mail_config(self.desk, ports)
+        self.assertFalse(self.path.exists())
 
 
 if __name__ == '__main__':

@@ -5,7 +5,7 @@ original sender for a new time, and book a clean request. Model-free; no real ca
       [--expect-date 2027-02-16 --expect-start 10:00 --expect-end 16:00 --expect-zone Europe/London]
   python -B invite.py --root DESK ask --order 000007 --to SENDER [invite and expect options] [--dry-run]
       [--smtp-host 127.0.0.1 --smtp-port 1025]   (default: DESK/mail.json, written by setup)
-  python -B invite.py --root DESK check-reply --order 000007 --mailpit http://127.0.0.1:8025
+  python -B invite.py --root DESK check-reply --order 000007 [--mailpit http://127.0.0.1:8025]   (default: DESK/mail.json)
   python -B invite.py --root DESK book --order 000007 [invite and expect options]
 
 inspect reads the invite from the order folder (an .ics, an attachment saved as .bin, or a message copy
@@ -748,9 +748,9 @@ def ask(root: Path, *, order: str, to: str, from_address: str | None = None, smt
     return dict(out, status='sent')
 
 
-def check_reply(root: Path, *, order: str, mailpit: str, get=None) -> dict:
+def check_reply(root: Path, *, order: str, mailpit: str | None = None, get=None) -> dict:
     """Read-only Mailpit check, as reply.py check: only an exact match proves delivery."""
-    default = mailpit_getter(mailpit)
+    default = mailpit_getter(reply_module.mailpit_endpoint(root, mailpit))
     get = get or default
     state = load_requests(root)
     reply = (state['orders'].get(order) or {}).get('reply') or {}
@@ -809,7 +809,7 @@ def main(argv=None) -> int:
     asking.add_argument('--dry-run', action='store_true', help='write the draft and copy only; send nothing')
     look = commands.add_parser('check-reply')
     look.add_argument('--order', required=True)
-    look.add_argument('--mailpit', required=True)
+    look.add_argument('--mailpit', default=None, help='optional; default from DESK/mail.json')
     invite_options(commands.add_parser('book'))
     args = parser.parse_args(argv)
     try:

@@ -1,8 +1,8 @@
 """Cold-start check and desk preparation for the receiving desk (called by Setup.cmd).
 
 What it does: checks prerequisites, creates the desk folders if missing, copies the Operator
-guide into the desk if missing, starts the loopback-only Mailpit sandbox, writes its SMTP endpoint
-to DESK/mail.json if missing (reply.py and invite.py read it), prints the owner steps.
+guide into the desk if missing, starts the loopback-only Mailpit sandbox, writes its SMTP and HTTP
+endpoints to DESK/mail.json if missing (reply.py and invite.py read it), prints the owner steps.
 What it never does: create Hermes profiles, enroll roles, write role-bindings.json, store keys,
 or start the inbox watcher or monitor. Existing files are never overwritten.
 
@@ -124,15 +124,25 @@ def start_mailpit():
     return ports
 
 
-def write_mail_config(desk, smtp):
-    """Write DESK/mail.json from Mailpit's published SMTP address (HOST:PORT) unless the file exists.
-
-    Returns a one-line note. An existing file is never overwritten; if it names another endpoint the note
-    says so, because the owner must then correct it (Docker can publish a new port after a restart)."""
-    host, sep, port = smtp.strip().rpartition(':')
+def _published(address, label):
+    """HOST:PORT as `docker compose port` prints it ([::1]:PORT for IPv6) -> (host as printed, port)."""
+    host, sep, port = address.strip().rpartition(':')
     if not sep or not host or not port.isdigit():
-        raise SetupError('Mailpit', f'cannot read the published SMTP address {smtp!r}', 'run docker compose ps and retry')
-    wanted = {'smtp_host': host.strip('[]'), 'smtp_port': int(port)}
+        raise SetupError('Mailpit', f'cannot read the published {label} address {address!r}',
+                         'run docker compose ps and retry')
+    return host, int(port)
+
+
+def write_mail_config(desk, ports):
+    """Write DESK/mail.json from Mailpit's published addresses ({'smtp': HOST:PORT, 'http': HOST:PORT})
+    unless the file exists.
+
+    Returns a one-line note. An existing file is never overwritten; if it names other endpoints the note
+    says so, because the owner must then correct it (Docker can publish new ports after a restart)."""
+    smtp_host, smtp_port = _published(ports['smtp'], 'SMTP')
+    http_host, http_port = _published(ports['http'], 'HTTP')
+    wanted = {'smtp_host': smtp_host.strip('[]'), 'smtp_port': smtp_port,
+              'mailpit_http': f'http://{http_host}:{http_port}'}
     path = desk / MAIL_CONFIG
     try:
         with open(path, 'x', encoding='utf-8', newline='\n') as handle:
@@ -146,7 +156,8 @@ def write_mail_config(desk, smtp):
         if existing == wanted:
             return f'{path} already names this endpoint'
         return (f'WARNING: {path} exists and was not changed, but Mailpit now publishes SMTP on '
-                f'{wanted["smtp_host"]}:{wanted["smtp_port"]}; correct that file yourself')
+                f'{wanted["smtp_host"]}:{wanted["smtp_port"]} and HTTP on {wanted["mailpit_http"]}; '
+                'correct that file yourself')
 
 
 def owner_steps(desk, ports):
@@ -238,7 +249,7 @@ def main(argv=None):
         else:
             ports = start_mailpit()
             print(f'[5/5] Mailpit up on loopback: http {ports["http"]}, smtp {ports["smtp"]}')
-            print(f'      SMTP endpoint: {write_mail_config(desk, ports["smtp"])}')
+            print(f'      Mail endpoints: {write_mail_config(desk, ports)}')
         print(owner_steps(desk, ports))
         if args.dry_run:
             print('DRY RUN complete: nothing was created or started. Run again without --dry-run to set up.')

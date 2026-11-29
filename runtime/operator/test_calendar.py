@@ -371,6 +371,17 @@ class AskSenderTest(CalendarDesk):
         mail.write_text(json.dumps({'smtp_host': '127.0.0.1', 'smtp_port': self.smtp.port}), encoding='utf-8')
         self.assertEqual(self.ask('000023', smtp_host=None, smtp_port=None)['status'], 'sent')
         self.assertEqual(len(self.smtp.messages), 1)
+        # check-reply: the Mailpit address too comes from the file, loopback only; the option wins.
+        empty = lambda path: b'{"messages": [], "total": 0}'  # noqa: E731
+        with self.assertRaisesRegex(DeskError, r'no Mailpit address: DESK/mail\.json'):
+            invite.check_reply(self.root, order='000023', get=empty)
+        mail.write_text(json.dumps({'mailpit_http': 'http://192.0.2.10:8025'}), encoding='utf-8')
+        with self.assertRaisesRegex(DeskError, 'numeric loopback'):
+            invite.check_reply(self.root, order='000023', get=empty)
+        self.assertEqual(invite.check_reply(self.root, order='000023', mailpit='http://127.0.0.1:8025',
+                                            get=empty)['state'], 'sent')
+        mail.write_text(json.dumps({'mailpit_http': 'http://127.0.0.1:8025'}), encoding='utf-8')
+        self.assertEqual(invite.check_reply(self.root, order='000023', get=empty)['state'], 'sent')
 
     def test_alarm_and_organizer_addresses_are_never_mailed(self):
         hostile = (FIXTURES / 'team-review-london.ics').read_bytes().replace(

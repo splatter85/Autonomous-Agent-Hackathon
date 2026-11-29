@@ -2,7 +2,7 @@
 
   python -B reply.py --root DESK send --order 000003 --to supplier@example.test.invalid [--dry-run]
       [--smtp-host 127.0.0.1 --smtp-port 1025]   (default: DESK/mail.json, written by setup)
-  python -B reply.py --root DESK check --order 000003 --mailpit http://127.0.0.1:8025
+  python -B reply.py --root DESK check --order 000003 [--mailpit http://127.0.0.1:8025]   (default: DESK/mail.json)
   python -B reply.py --root DESK settle --order 000003 --not-sent --owner-confirmed --reference '...'  (owner only)
 
 The From address is the desk's own mailbox, read from DESK/.inbox-watch.json (written by the inbox watcher).
@@ -102,17 +102,33 @@ def loopback_host(host: str) -> str:
     raise DeskError(f'SMTP and Mailpit must be on this machine\'s loopback address, not {host!r}')
 
 
+def mail_config(root: Path) -> dict:
+    """DESK/mail.json ({"smtp_host", "smtp_port", "mailpit_http"}), written by setup and by no role; {} if absent."""
+    path = inside(root, MAIL_CONFIG)
+    try:
+        data = json.loads(path.read_text(encoding='utf-8-sig')) if path.is_file() else {}
+    except (OSError, ValueError):
+        raise DeskError(f'DESK/{MAIL_CONFIG} is not readable JSON; ask the owner to fix it') from None
+    if not isinstance(data, dict):
+        raise DeskError(f'DESK/{MAIL_CONFIG} must be a JSON object with smtp_host, smtp_port and mailpit_http')
+    return data
+
+
+def mailpit_endpoint(root: Path, mailpit=None) -> str:
+    """The Mailpit HTTP address for check: --mailpit when given, else DESK/mail.json's mailpit_http.
+    mailpit_getter then allows only http:// on a numeric loopback address with a port."""
+    mailpit = mail_config(root).get('mailpit_http') if mailpit is None else mailpit
+    if not isinstance(mailpit, str):
+        raise DeskError(f'no Mailpit address: DESK/{MAIL_CONFIG} has no mailpit_http and --mailpit was not given. '
+                        f'Do not search for ports; record a dependency for the owner, whose setup writes DESK/{MAIL_CONFIG}')
+    return mailpit
+
+
 def smtp_endpoint(root: Path, host=None, port=None) -> tuple[str, int]:
     """The sandbox SMTP host and port. An option given on the command line wins; a missing one comes from
     DESK/mail.json ({"smtp_host", "smtp_port"}), which setup writes and no role can write. Loopback only."""
     if host is None or port is None:
-        path = inside(root, MAIL_CONFIG)
-        try:
-            data = json.loads(path.read_text(encoding='utf-8-sig')) if path.is_file() else {}
-        except (OSError, ValueError):
-            raise DeskError(f'DESK/{MAIL_CONFIG} is not readable JSON; ask the owner to fix it') from None
-        if not isinstance(data, dict):
-            raise DeskError(f'DESK/{MAIL_CONFIG} must be a JSON object with smtp_host and smtp_port')
+        data = mail_config(root)
         host = data.get('smtp_host') if host is None else host
         port = data.get('smtp_port') if port is None else port
         if host is None or port is None:
@@ -308,9 +324,9 @@ def mailpit_matches(get, reply: dict) -> tuple[int, int]:
             return exact, partial
 
 
-def check(root: Path, *, order: str, mailpit: str, get=None) -> dict:
+def check(root: Path, *, order: str, mailpit: str | None = None, get=None) -> dict:
     """Read-only destination check. Only an exact match proves delivery; no match proves nothing."""
-    default = mailpit_getter(mailpit)  # validates the endpoint even when a test supplies GET
+    default = mailpit_getter(mailpit_endpoint(root, mailpit))  # validates the endpoint even when a test supplies GET
     get = get or default
     ledger = ledger_module.load(root)
     _, entry = ledger_module.find(ledger, order)
@@ -358,7 +374,7 @@ def main(argv=None) -> int:
     out.add_argument('--dry-run', action='store_true', help='write the copy only; send nothing')
     look = commands.add_parser('check')
     look.add_argument('--order', required=True)
-    look.add_argument('--mailpit', required=True)
+    look.add_argument('--mailpit', default=None, help='optional; default from DESK/mail.json')
     settle = commands.add_parser('settle')
     settle.add_argument('--order', required=True)
     settle.add_argument('--not-sent', action='store_true', required=True)

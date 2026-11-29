@@ -171,6 +171,7 @@ class RoleScopeTest(unittest.TestCase):
                               '--smtp-port 1025 --dry-run'),
             self.cmd('reply', 'send --order 000001 --to sam@supplier.example.com'),  # endpoint from mail.json
             self.cmd('reply', 'check --order 000001 --mailpit http://127.0.0.1:8025'),
+            self.cmd('reply', 'check --order 000001'),  # Mailpit address from DESK/mail.json
             'python -X utf8 -B "{}" --root "{}" status'.format(ROOT / 'objectives.py', self.root),
         ]
         for line in allowed:
@@ -254,7 +255,8 @@ class RoleScopeTest(unittest.TestCase):
                      'ask --order 000001 --to a@x.test --from-address d@x.test --smtp-host 127.0.0.1 '
                      '--smtp-port 1025 --dry-run',
                      'ask --order 000001 --to a@x.test',  # SMTP endpoint from DESK/mail.json
-                     'check-reply --order 000001 --mailpit http://127.0.0.1:8025'):
+                     'check-reply --order 000001 --mailpit http://127.0.0.1:8025',
+                     'check-reply --order 000001'):  # Mailpit address from DESK/mail.json
             self.assertIsNone(self.sh(f'{base} {rest}'), rest)
         for rest in ('inspect --order 000001 --invite inbox/000001/ticket.md',
                      'book --order 000001 --calendar output/x.json', 'delete --order 000001'):

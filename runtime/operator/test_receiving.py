@@ -580,6 +580,43 @@ class ReplyTest(DeskCase):
                     self.send(smtp_host=None, smtp_port=None)
         self.assertEqual(self.smtp.connections, 0)
 
+    def test_check_takes_the_mailpit_address_from_the_mail_file(self):
+        with self.assertRaises(reply.Uncertain):
+            self.send(transport=lambda *a: (_ for _ in ()).throw(TimeoutError('lost')))
+        entry = ledger.find(ledger.load(self.root), '000001')[1]['reply']
+        listing = json.dumps({'messages': [{'MessageID': entry['reply_message_id'].strip('<>'),
+                                            'To': [{'Address': SENDER}], 'Subject': entry['subject_sent']}],
+                              'total': 1}).encode()
+
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_response(200)
+                self.end_headers()
+                self.wfile.write(listing)
+
+            def log_message(self, *_):
+                pass
+
+        server = http.server.HTTPServer(('127.0.0.1', 0), Handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        live = f'http://127.0.0.1:{server.server_port}'
+        with self.assertRaisesRegex(desk.DeskError, r'no Mailpit address: DESK/mail\.json'):
+            reply.check(self.root, order='000001')
+        for url in ('http://mail.example.com:8025', 'http://192.0.2.10:8025', 'https://127.0.0.1:8025'):
+            with self.subTest(url=url):
+                self.mail_config(mailpit_http=url)
+                with self.assertRaisesRegex(desk.DeskError, 'numeric loopback'):
+                    reply.check(self.root, order='000001')
+        self.mail_config(mailpit_http='http://127.0.0.1:1')  # nothing listens there: the given option wins
+        self.assertEqual(reply.check(self.root, order='000001', mailpit=live)['found'], 1)
+        self.mail_config(mailpit_http=live)
+        run = subprocess.run([sys.executable, '-B', str(RECEIVING / 'reply.py'), '--root', str(self.root), 'check',
+                              '--order', '000001'], capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertEqual((json.loads(run.stdout)['found'], json.loads(run.stdout)['state']), (1, 'sent'))
+
     def test_sandbox_addresses_are_reserved_or_special_use_domains_only(self):
         for ok in ('receiving-desk@agentware.local', 'a@x.test', 'b@example.com', 'c@sub.example.org'):
             self.assertEqual(reply.sandbox_address(ok, 'x'), ok)
