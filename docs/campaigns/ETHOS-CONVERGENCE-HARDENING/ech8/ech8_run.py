@@ -3,8 +3,14 @@
     python -B ech8_run.py prepare  --case CASE --desk D --hermes-home H --owner-home O --attempt A
                                    --smtp-port N --http-port N [--compose-project ech8-NAME] [--dry-run]
     python -B ech8_run.py submit   --attempt A [--dry-run]          the case's next input (SMTP or desk drop)
-    python -B ech8_run.py bundle   --attempt A                      collect what ech5_eval.py reads into A
-    python -B ech8_run.py teardown --attempt A [--dry-run]          stop only what prepare recorded as its own
+    python -B ech8_run.py exec     --attempt A [--stdout NAME] -- COMMAND ...   one owner step, disposable env
+    python -B ech8_run.py bundle   --attempt A                      collect what ech5_eval.py reads into A/bundle
+    python -B ech8_run.py teardown --attempt A [--dry-run] [--force]  stop only what prepare recorded as its own
+
+Every owner step runs through `exec`: it re-checks the identities and starts COMMAND with this attempt's
+HERMES_HOME, ETHOS_OWNER_HOME and HERMES_GATEWAY_LOCK_DIR, whatever the calling shell holds (a PowerShell
+session on this PC carries the live HERMES_HOME). Run the runner from a shell that does not set them to this
+attempt's folders: those values, as seen when the runner starts, count as live.
 
 Everything this runner uses is disposable and its own: a fresh short-path desk, its own HERMES_HOME and
 ETHOS_OWNER_HOME, its own Mailpit (own Compose project and loopback ports), and an attempt folder outside the
@@ -24,6 +30,7 @@ attempt.json records the case's EXPECTED evidence class (from the ECH-8 classifi
 import argparse
 import datetime
 import hashlib
+import http.client
 import json
 import os
 import re
@@ -57,6 +64,10 @@ LIVE_HERMES_HOME = HOME / 'AppData' / 'Local' / 'hermes'
 LIVE_OWNER_HOME = HOME / '.ethos-owner'
 LIVE_PROJECT = 'agentware-v15-ethos'
 LIVE_PORTS = (57394, 57395)
+# The calling shell's own homes, as seen when the runner starts, count as live too (PowerShell carries them).
+START_HOMES = [(Path(value), label) for value, label in (
+    (os.environ.get('HERMES_HOME'), "the starting shell's HERMES_HOME"),
+    (os.environ.get('ETHOS_OWNER_HOME'), "the starting shell's ETHOS_OWNER_HOME")) if value]
 MAX_DESK_PATH = 48  # a short desk path keeps records/<PO>/... and roles/*/AGENTS.md far below 260 characters
 
 PO = 'PO-P3-JUDGE-SAMPLE-EMAIL'
@@ -141,8 +152,25 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def strip_extended(text: str) -> str:
+    if text.startswith('\\\\?\\UNC\\'):
+        return '\\\\' + text[8:]
+    return text[4:] if text.startswith(('\\\\?\\', '\\\\.\\')) else text
+
+
 def norm(path) -> str:
-    return os.path.normcase(os.path.abspath(str(path)))
+    """The real location: the extended-length prefix stripped, the deepest existing ancestor resolved through junctions, links and
+    8.3 short names (os.path.realpath), the not-yet-existing rest appended, case folded."""
+    full = os.path.abspath(strip_extended(str(path)))
+    head, rest = full, []
+    while not os.path.exists(head):
+        parent = os.path.dirname(head)
+        if parent == head:
+            break
+        rest.append(os.path.basename(head))
+        head = parent
+    real = strip_extended(os.path.realpath(head))
+    return os.path.normcase(os.path.join(real, *reversed(rest)))
 
 
 def inside(child, base) -> bool:
@@ -180,10 +208,12 @@ def pinned_bytes(rel: str, pins: dict) -> bytes:
 
 def pinned_tree(rel: str, pins: dict) -> dict:
     """{fixture-relative path: bytes} for every file under a fixture folder, each checked against MANIFEST."""
-    files = {p.relative_to(FIXTURES).as_posix(): None for p in sorted((FIXTURES / rel).rglob('*')) if p.is_file()}
-    if not files:
-        raise RunnerError(f'fixture folder {rel} is empty or missing')
-    return {name: pinned_bytes(name, pins) for name in files}
+    on_disk = {p.relative_to(FIXTURES).as_posix() for p in (FIXTURES / rel).rglob('*') if p.is_file()}
+    pinned = {name for name in pins if name.startswith(rel.rstrip('/') + '/')}
+    if not pinned or on_disk != pinned:
+        raise RunnerError(f'fixture folder {rel} differs from MANIFEST.sha256: missing {sorted(pinned - on_disk)}, '
+                          f'unpinned {sorted(on_disk - pinned)}')
+    return {name: pinned_bytes(name, pins) for name in sorted(pinned)}
 
 
 def composed_email(slip: bytes) -> bytes:
@@ -200,6 +230,11 @@ def composed_email(slip: bytes) -> bytes:
 def case_inputs(case_id: str, pins: dict) -> list:
     """[{index, method, fixture, sha256, manifest_sha256, bytes|files, name}] in submit order."""
     out = []
+    if any('compose_slip' in spec for spec in CASES[case_id]['inputs']):
+        slip = pinned_bytes('common/slips/packing-slip.csv', pins)
+        if composed_email(slip) != pinned_bytes(JUDGE_MAIL, pins):
+            raise RunnerError('composing the common slip no longer reproduces the pinned hermes-source.eml; '
+                              'composed inputs would not be "like hermes-source.eml"')
     for index, spec in enumerate(CASES[case_id]['inputs'], 1):
         entry = {'index': index, 'method': spec['method']}
         if 'compose_slip' in spec:
@@ -247,7 +282,7 @@ def check_identities(cfg: dict, created: dict | None = None) -> list:
     created = created or {}
     desk, hh, oh, attempt = (Path(cfg[k]) for k in ('desk', 'hermes_home', 'owner_home', 'attempt'))
     problems = []
-    if cfg['compose_project'] == LIVE_PROJECT:
+    if str(cfg['compose_project']).casefold() == LIVE_PROJECT.casefold():
         problems.append(f'Compose project {LIVE_PROJECT} is the live desk\'s Mailpit')
     for name in ('smtp_port', 'http_port'):
         if cfg[name] in LIVE_PORTS:
@@ -259,7 +294,7 @@ def check_identities(cfg: dict, created: dict | None = None) -> list:
     if desk.name.casefold() == LIVE_DESK.name.casefold():
         problems.append(f'the desk folder name {desk.name} is the live desk\'s (its owner ledger would be shared)')
     live = [(LIVE_DESK, 'the live desk'), (LIVE_HERMES_HOME, 'the live Hermes home'),
-            (LIVE_OWNER_HOME, 'the live owner folder'), (REPO, 'this repository')]
+            (LIVE_OWNER_HOME, 'the live owner folder'), (REPO, 'this repository'), *START_HOMES]
     mine = [(desk, 'desk'), (hh, 'HERMES_HOME'), (oh, 'ETHOS_OWNER_HOME'), (attempt, 'attempt folder')]
     for path, label in mine:
         if not path.is_absolute():
@@ -297,7 +332,17 @@ def new_project_name(case: str) -> str:
     return f'ech8-{slug}-{secrets.token_hex(4)}'
 
 
-def existing_project(name: str) -> list:
+def check_project(cfg: dict, created: dict) -> None:
+    """The manifest's project must be an ech8- name, never the live one, and the one prepare created."""
+    name = str(cfg.get('compose_project') or '')
+    if name.casefold() == LIVE_PROJECT.casefold() or not PROJECT_NAME.fullmatch(name):
+        raise RunnerError(f'refused: Compose project {name!r} is not an ech8- project of this runner')
+    mine = created.get('compose_project')
+    if mine is not None and str(mine).casefold() != name.casefold():
+        raise RunnerError('refused: the project the manifest created differs from its configured one')
+
+
+def existing_project(name: str, cfg: dict | None = None) -> list:
     """Read-only Docker readback: why NAME already exists (empty list: it does not). Refuses if unreadable."""
     found = []
     checks = ((['docker', 'compose', 'ls', '--all', '--format', 'json'], 'docker compose ls'),
@@ -305,7 +350,8 @@ def existing_project(name: str) -> list:
                'docker ps label'))
     for command, label in checks:
         try:
-            done = subprocess.run(command, capture_output=True, text=True, timeout=60)
+            done = subprocess.run(command, capture_output=True, text=True, timeout=60,
+                                  **({'env': env_for(cfg)} if cfg else {}))
         except (OSError, subprocess.TimeoutExpired) as exc:
             raise RunnerError(f'cannot read Docker projects ({label}: {exc}); nothing was started') from None
         if done.returncode:
@@ -346,12 +392,18 @@ def isolated_env(cfg: dict) -> dict:
     sit in one per-OS-user folder (~/.local/state/hermes/...) unless HERMES_GATEWAY_LOCK_DIR moves them
     (gateway/status.py _get_lock_dir). The disposable gateway gets its own, so it never meets the live host."""
     return {'HERMES_HOME': cfg['hermes_home'], 'ETHOS_OWNER_HOME': cfg['owner_home'],
-            'HERMES_GATEWAY_LOCK_DIR': str(Path(cfg['hermes_home']) / 'gateway-locks'),
-            'AGENTWARE_COMPOSE_PROJECT': cfg['compose_project']}
+            'HERMES_GATEWAY_LOCK_DIR': str(Path(cfg['hermes_home']) / 'gateway-locks')}
 
 
 def env_for(cfg: dict) -> dict:
-    return dict(os.environ, **isolated_env(cfg))
+    env = dict(os.environ, **isolated_env(cfg))
+    env.pop('AGENTWARE_COMPOSE_PROJECT', None)  # Setup gets --compose-project; never the shell's choice
+    return env
+
+
+def run(cfg: dict, cmd, **kwargs):
+    """Every child process of the runner: always this attempt's disposable environment."""
+    return subprocess.run([str(c) for c in cmd], env=env_for(cfg), **kwargs)
 
 
 def py(*parts) -> list:
@@ -384,7 +436,15 @@ def commands(cfg: dict) -> dict:
         'monitor_stop': py(ETHOS / 'monitor.py', '--root', desk, '--stop'),
         'watcher_stop': py(ETHOS / 'inbox.py', '--root', desk, 'stop'),
         'compose_down': ['docker', 'compose', '-p', cfg['compose_project'], '-f', str(COMPOSE), 'down', '-v'],
+        'gateway_stop': ['hermes', 'gateway', 'stop'],
+        'gateway_stop_intake': ['hermes', '-p', 'agentware-v15-work-intake', 'gateway', 'stop'],
     }
+
+
+def via_exec(cfg: dict, argv, stdout: str | None = None) -> list:
+    """An owner step as `ech8_run.py exec`, so it runs with this attempt's environment in any shell."""
+    return py(HERE / 'ech8_run.py', 'exec', '--attempt', cfg['attempt'],
+              *(['--stdout', stdout] if stdout else []), '--', *argv)
 
 
 def copy_records(desk: Path, case: dict, pins: dict, dry: bool) -> list:
@@ -420,9 +480,9 @@ def copy_fixture_evidence(attempt: Path, case_id: str, inputs: list, pins: dict)
             target.write_bytes(entry['bytes'])
 
 
-def git_head() -> str | None:
+def git_head(cfg: dict) -> str | None:
     try:
-        out = subprocess.run(['git', '-C', str(REPO), 'rev-parse', 'HEAD'], capture_output=True, text=True, timeout=30)
+        out = run(cfg, ['git', '-C', str(REPO), 'rev-parse', 'HEAD'], capture_output=True, text=True, timeout=30)
         return out.stdout.strip() or None
     except (OSError, subprocess.TimeoutExpired):
         return None
@@ -457,6 +517,8 @@ def attempt_record(cfg: dict, inputs: list) -> dict:
         'case_id': cfg['case'].split('.')[0],
         'run': cfg['case'],
         'expected_class': case['expected'],
+        'expected_class_source': 'the ECH-8 scout classification (native / assisted / scripted), not case.json '
+                                 'evidence_class',
         'label': None,
         'exposure': None,
         'label_note': 'label (actual evidence class: native, assisted, scripted, ...) and exposure are filled in '
@@ -464,7 +526,7 @@ def attempt_record(cfg: dict, inputs: list) -> dict:
         'key': case['key'],
         'evaluation': 'ech5_eval.py with the private key' if case['key'] else 'no key',
         **({'case_note': case['note']} if case.get('note') else {}),
-        'source_revision': git_head(),
+        'source_revision': git_head(cfg),
         'evaluator_revision': sha256((ECH5 / 'ech5_eval.py').read_bytes()),
         'inputs': [{k: v for k, v in i.items() if k not in ('bytes', 'files')} for i in inputs],
         'mailpit': {'compose_project': cfg['compose_project'], **mail_json(cfg)},
@@ -506,11 +568,12 @@ def prepare(cfg: dict, dry: bool) -> int:
         for name in ('smtp_port', 'http_port'):
             if not port_free(cfg[name]):
                 raise RunnerError(f'{name} {cfg[name]} is in use on 127.0.0.1; choose a free port')
-        found = existing_project(cfg['compose_project'])
+        found = existing_project(cfg['compose_project'], cfg)
         if found:
             raise RunnerError(f'Compose project {cfg["compose_project"]} already exists ({"; ".join(found)}); '
                               'a pre-existing project is never reused. Nothing was started.')
         print(f'      Compose project {cfg["compose_project"]}: none exists (docker compose ls, docker ps label)')
+        created['compose_project'] = cfg['compose_project']  # recorded before Setup, so teardown can remove it
     case = CASES[cfg['case']]
     if case['key'] is None:
         print(f'\n    {case["note"]}. attempt.json records evaluation "no key".')
@@ -557,7 +620,7 @@ def prepare(cfg: dict, dry: bool) -> int:
     if key.exists():
         print(f'      kept {key}')
     else:
-        done = subprocess.run(cmd['owner_key'], env=env_for(cfg), capture_output=True, text=True, timeout=60)
+        done = run(cfg, cmd['owner_key'], capture_output=True, text=True, timeout=60)
         if done.returncode:
             raise RunnerError('init-owner-key failed: ' + done.stderr.strip()[-300:])
         print(f'      created {key}')
@@ -565,19 +628,22 @@ def prepare(cfg: dict, dry: bool) -> int:
     if dry:
         print('      would run: ' + shown(cmd['setup']))
     else:
-        done = subprocess.run(cmd['setup'], env=env_for(cfg), capture_output=True, text=True, timeout=900)
+        try:
+            done = run(cfg, cmd['setup'], capture_output=True, text=True, timeout=900)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raise RunnerError(f'Setup did not finish ({exc}); its project stays recorded for teardown') from None
         print('      ' + '\n      '.join(done.stdout.strip().splitlines()[:9]))
         if done.returncode or 'WARNING' in done.stdout:
             raise RunnerError('Setup failed or mail.json disagrees: ' + (done.stderr or done.stdout).strip()[-400:])
-        created['compose_project'] = cfg['compose_project']
-        write_json(attempt / 'runner-manifest.json', {'config': cfg, 'created': created,
-                                                  'sender_policy': sender_policy_record(cfg['case'])})
         check_mail_json(desk, cfg)
     print('\n[7] Enroll the four roles in the disposable HERMES_HOME (starts its own Hermes gateway):')
     if dry:
         print('      would run: ' + shown(cmd['enroll']))
     else:
-        done = subprocess.run(cmd['enroll'], env=env_for(cfg), timeout=1800)
+        try:
+            done = run(cfg, cmd['enroll'], timeout=1800)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raise RunnerError(f'enroll.py did not finish ({exc}); enroll.py --resume finishes a partial run') from None
         if done.returncode:
             raise RunnerError('enroll.py failed; read its output above (enroll.py --resume finishes a partial run)')
         created['hermes_gateway'] = cfg['hermes_home']
@@ -591,32 +657,52 @@ def prepare(cfg: dict, dry: bool) -> int:
 
 
 def print_sequence(cfg: dict) -> None:
-    cmd, case = commands(cfg), CASES[cfg['case']]
-    env = [f'set {name}={value}' for name, value in isolated_env(cfg).items()]
-    print('\nThen, in every terminal for this attempt (never the live desk\'s terminals):')
-    for line in env:
-        print('      ' + line)
-    rows = [('owner: model key for the working profile', cmd['model_worker']),
-            ('owner: model key for the Intake profile', cmd['model_intake']),
-            ('owner: Run on (fresh desk is held)', cmd['run_on']),
-            ('terminal A: watcher, output kept as evidence',
-             cmd['watcher'] + ['>', str(Path(cfg['attempt']) / 'inbox.jsonl')]),
-            ('terminal B: monitor, output kept as evidence',
-             cmd['monitor'] + ['>', str(Path(cfg['attempt']) / 'monitor.jsonl')])]
-    for entry in CASES[cfg['case']]['inputs']:
+    cmd, case, attempt = commands(cfg), CASES[cfg['case']], Path(cfg['attempt'])
+    print('\nThen, owner steps in order. Each runs through `exec`, which gives it this attempt\'s HERMES_HOME, '
+          'ETHOS_OWNER_HOME and HERMES_GATEWAY_LOCK_DIR in any shell (PowerShell shown; in cmd.exe drop the "& "):')
+    rows = [('owner: model key for the working profile', via_exec(cfg, cmd['model_worker'])),
+            ('owner: model key for the Intake profile', via_exec(cfg, cmd['model_intake'])),
+            ('owner: Run on (fresh desk is held)', via_exec(cfg, cmd['run_on'])),
+            ('terminal A: watcher, output kept in the attempt folder', via_exec(cfg, cmd['watcher'], 'inbox.jsonl')),
+            ('terminal B: monitor, output kept in the attempt folder', via_exec(cfg, cmd['monitor'], 'monitor.jsonl'))]
+    for entry in case['inputs']:
         what = entry.get('compose_slip') or entry['fixture']
         rows.append((f'submit input ({entry["method"]} {what})', cmd['submit']))
     rows += [('no operator action until the report and reply exist or the cutoff passes', None),
-             ('STOP the desk', cmd['stop']), ('collect the bundle', cmd['bundle']),
-             ('tear down only what prepare created', cmd['teardown'])]
+             ('STOP the desk', via_exec(cfg, cmd['stop'])),
+             ('stop the watcher', via_exec(cfg, cmd['watcher_stop'])),
+             ('stop the monitor', via_exec(cfg, cmd['monitor_stop'])),
+             ('collect the bundle (A\\bundle)', cmd['bundle']),
+             ('stop the disposable Hermes gateway (working profile)', via_exec(cfg, cmd['gateway_stop'])),
+             ('stop the disposable Hermes gateway (Intake profile)', via_exec(cfg, cmd['gateway_stop_intake'])),
+             ('tear down only what prepare created (needs a clean bundle)', cmd['teardown'])]
     for number, (text, command) in enumerate(rows, 8):
-        print(f'[{number}] {text}' + (f':\n      {shown(command)}' if command else ''))
+        print(f'[{number}] {text}' + (f':\n      & {shown(command)}' if command else ''))
     if case.get('note'):
         print(f'\nCase note: {case["note"]}')
     key = case['key']
     print('\nEvaluation (a separate evaluator, not the runner author): ' +
-          (f'python -I {ECH5 / "ech5_eval.py"} --bundle "{cfg["attempt"]}" --key <ech5-keys>/keys/{key}' if key
+          (f'python -I {ECH5 / "ech5_eval.py"} --bundle "{attempt / "bundle"}" --key <ech5-keys>/keys/{key}' if key
            else 'none: this case has no answer key ("no key").'))
+
+
+def exec_step(attempt: Path, argv: list, stdout: str | None = None) -> int:
+    """One owner step with this attempt's disposable environment, after the identity checks."""
+    state = load(attempt)
+    cfg, created = state['config'], state.get('created', {})
+    check_project(cfg, created)
+    check_identities(cfg, created)
+    argv = argv[1:] if argv[:1] == ['--'] else argv
+    if not argv:
+        raise RunnerError('exec needs a command after --')
+    if stdout is not None and (not stdout or Path(stdout).name != stdout or stdout in ('.', '..')):
+        raise RunnerError('--stdout takes a plain file name, kept in the attempt folder')
+    handle = open(attempt / stdout, 'ab') if stdout else None
+    try:
+        return run(cfg, argv, stdout=handle).returncode
+    finally:
+        if handle:
+            handle.close()
 
 
 def submit(attempt: Path, dry: bool) -> int:
@@ -644,10 +730,21 @@ def submit(attempt: Path, dry: bool) -> int:
         print(f'{"would send" if dry else "sending"} input {entry["index"]} by SMTP to {where}: '
               f'{entry["fixture"]} sha256 {entry["sha256"]}, from {sender} to {", ".join(recipients)}')
         if not dry:
-            with smtplib.SMTP(mail['smtp_host'], mail['smtp_port'], timeout=30) as client:
-                refused = client.sendmail(sender, recipients, entry['bytes'])
-            log_step(attempt, 'submit', input=entry['index'], method='smtp', fixture=entry['fixture'],
-                     sha256=entry['sha256'], endpoint=where, outcome='accepted' if not refused else 'refused')
+            try:
+                client = smtplib.SMTP(mail['smtp_host'], mail['smtp_port'], timeout=30)
+            except (OSError, smtplib.SMTPException) as exc:
+                raise RunnerError(f'could not connect to {where} ({exc}); nothing was sent, submit may be retried') from None
+            row = dict(input=entry['index'], method='smtp', fixture=entry['fixture'], sha256=entry['sha256'],
+                       endpoint=where)
+            try:
+                with client:
+                    refused = client.sendmail(sender, recipients, entry['bytes'])
+            except (OSError, smtplib.SMTPException) as exc:
+                # it may have been delivered: the input counts as done and is never resent
+                log_step(attempt, 'submit', outcome='uncertain', error=f'{type(exc).__name__}: {exc}', **row)
+                print(f'SMTP failed after connecting ({type(exc).__name__}); recorded as uncertain, never resent')
+                return 1
+            log_step(attempt, 'submit', outcome='accepted' if not refused else 'refused', **row)
     else:
         target = desk / 'desk-drop' / entry['name']
         if target.exists():
@@ -733,75 +830,114 @@ def turns_readback(desk: Path, hermes_home: Path) -> list:
     return rows
 
 
+def last_bundle_outcome(attempt: Path) -> str | None:
+    rows = [row for row in read_steps(attempt) if row.get('step') == 'bundle']
+    return rows[-1].get('outcome') if rows else None
+
+
 def bundle(attempt: Path) -> int:
+    """Build A/bundle.tmp, then rename it to A/bundle (what ech5_eval.py --bundle reads). A clean bundle is
+    written once; an incomplete one is shelved as bundle.incomplete-N and may be retried."""
     state = load(attempt)
-    cfg = state['config']
+    cfg, created = state['config'], state.get('created', {})
+    check_project(cfg, created)
+    check_identities(cfg, created)
     desk, owner_home, hermes_home = Path(cfg['desk']), Path(cfg['owner_home']), Path(cfg['hermes_home'])
-    if (attempt / 'desk').exists() or (attempt / 'mail').exists():
-        raise RunnerError(f'{attempt} already holds a bundle; bundles are written once')
+    final, tmp = attempt / 'bundle', attempt / 'bundle.tmp'
+    if final.exists():
+        if last_bundle_outcome(attempt) == 'clean':
+            raise RunnerError(f'{final} is a clean bundle; bundles are written once')
+        number = 1
+        while (attempt / f'bundle.incomplete-{number}').exists():
+            number += 1
+        final.rename(attempt / f'bundle.incomplete-{number}')
+    if tmp.exists():
+        shutil.rmtree(tmp)  # a crashed earlier run's leftovers: never a valid bundle
     check_mail_json(desk, cfg)
+    tmp.mkdir()
     report = {}
-    shutil.copytree(desk, attempt / 'desk', ignore=shutil.ignore_patterns('*.sqlite-journal', '*.sqlite-wal'))
+    shutil.copytree(desk, tmp / 'desk', ignore=shutil.ignore_patterns('*.sqlite-journal', '*.sqlite-wal'))
     report['desk'] = 'copied'
     try:
-        report['mail'] = export_mailpit(f'http://127.0.0.1:{cfg["http_port"]}', attempt / 'mail')
-    except (OSError, ValueError, KeyError) as exc:
-        report['mail'] = f'FAILED: {exc}'
+        report['mail'] = export_mailpit(f'http://127.0.0.1:{cfg["http_port"]}', tmp / 'mail')
+    except (OSError, ValueError, KeyError, http.client.HTTPException) as exc:
+        shutil.rmtree(tmp / 'mail', ignore_errors=True)
+        (tmp / 'mail').mkdir()
+        (tmp / 'mail' / 'UNAVAILABLE').write_text(f'Mailpit export failed: {exc}\n', encoding='utf-8')
+        report['mail'] = f'UNAVAILABLE: {exc}'
     ledger = owner_home / desk.name / 'controls.json'
     if ledger.is_file():
-        shutil.copyfile(ledger, attempt / 'owner-ledger.json')
+        shutil.copyfile(ledger, tmp / 'owner-ledger.json')
         report['owner-ledger.json'] = 'copied'
     else:
         report['owner-ledger.json'] = 'absent (no owner control was applied)'
     turns = turns_readback(desk, hermes_home)
-    with open(attempt / 'turns.jsonl', 'w', encoding='utf-8', newline='\n') as handle:
+    with open(tmp / 'turns.jsonl', 'w', encoding='utf-8', newline='\n') as handle:
         for row in turns:
             handle.write(json.dumps(row, default=str) + '\n')
     report['turns.jsonl'] = f'{len(turns)} rows'
     if (desk / 'current-objectives.json').is_file():
-        shutil.copyfile(desk / 'current-objectives.json', attempt / 'objectives-final.json')
-    done = subprocess.run(py(REPO / 'tools' / 'run_report.py', '--root', desk, '--out', attempt / 'run-report.csv'),
-                          capture_output=True, text=True, timeout=300)
-    report['run-report.csv'] = 'written' if done.returncode == 0 and (attempt / 'run-report.csv').is_file() else \
-        f'FAILED: {(done.stderr or done.stdout).strip()[-200:]}'
+        shutil.copyfile(desk / 'current-objectives.json', tmp / 'objectives-final.json')
+    try:
+        done = run(cfg, py(REPO / 'tools' / 'run_report.py', '--root', desk, '--out', tmp / 'run-report.csv'),
+                   capture_output=True, text=True, timeout=300)
+        ok, why = done.returncode == 0 and (tmp / 'run-report.csv').is_file(), (done.stderr or done.stdout).strip()
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        ok, why = False, str(exc)
+    report['run-report.csv'] = 'written' if ok else f'FAILED: {why[-200:]}'
     for name in ('inbox.jsonl', 'monitor.jsonl'):
         report[name] = 'present' if (attempt / name).is_file() else 'absent (capture the watcher/monitor output)'
+    outcome = 'incomplete' if any(str(v).startswith(('FAILED', 'UNAVAILABLE')) for v in report.values()) else 'clean'
     record = json.loads((attempt / 'attempt.json').read_text(encoding='utf-8'))
-    record['bundled_at'], record['bundle'] = now(), report
+    record['bundled_at'], record['bundle'], record['bundle_outcome'] = now(), report, outcome
     write_json(attempt / 'attempt.json', record)
-    log_step(attempt, 'bundle', **{k.replace('.', '_'): v for k, v in report.items()})
-    print(json.dumps(report, indent=2))
-    failed = [k for k, v in report.items() if str(v).startswith('FAILED')]
-    return 1 if failed else 0
+    log_step(attempt, 'bundle', outcome=outcome, **{k.replace('.', '_'): v for k, v in report.items()})
+    for name in ('attempt.json', 'steps.jsonl', 'inbox.jsonl', 'monitor.jsonl'):
+        if (attempt / name).is_file():
+            shutil.copyfile(attempt / name, tmp / name)
+    shutil.copytree(attempt / 'fixture', tmp / 'fixture')
+    tmp.rename(final)
+    print(json.dumps({'bundle': str(final), 'outcome': outcome, **report}, indent=2))
+    return 0 if outcome == 'clean' else 1
 
 
 # --- teardown --------------------------------------------------------------------------------------------
 
-def teardown(attempt: Path, dry: bool) -> int:
+def teardown(attempt: Path, dry: bool, force: bool = False) -> int:
     state = load(attempt)
     cfg, created = state['config'], state.get('created', {})
-    if cfg['compose_project'] == LIVE_PROJECT:
-        raise RunnerError('refused: the live Compose project is never torn down by this runner')
+    check_project(cfg, created)
+    check_identities(cfg, created)
     cmd = commands(cfg)
     steps = [('stop the watcher (this desk only)', cmd['watcher_stop']),
              ('stop the monitor (this desk only)', cmd['monitor_stop'])]
-    if created.get('compose_project') not in (None, cfg['compose_project']):
-        raise RunnerError('refused: the project the manifest created differs from its configured one')
     if 'compose_project' in created:
+        if last_bundle_outcome(attempt) != 'clean' and not force:
+            raise RunnerError('refused: no clean bundle yet, and `down -v` deletes the Mailpit mailbox it needs. '
+                              'Run bundle first, or pass --force to discard it')
         steps.append((f'remove its own Mailpit (project {cfg["compose_project"]}, created by prepare)',
                       cmd['compose_down']))
+    code = 0
     for text, command in steps:
         print(f'{"would run" if dry else "run"}: {text}\n      {shown(command)}')
         if not dry:
-            done = subprocess.run(command, env=env_for(cfg), capture_output=True, text=True, timeout=300)
-            log_step(attempt, 'teardown', action=text, returncode=done.returncode)
+            try:
+                done = run(cfg, command, capture_output=True, text=True, timeout=300)
+                returncode, error = done.returncode, (done.stderr or '').strip()[-200:]
+            except (OSError, subprocess.TimeoutExpired) as exc:
+                returncode, error = -1, str(exc)
+            log_step(attempt, 'teardown', action=text, returncode=returncode)
+            if returncode and command is cmd['compose_down']:
+                print(f'      FAILED ({returncode}): {error}')
+                code = 1
     if 'hermes_gateway' in created:
-        print(f'owner: stop the disposable Hermes gateway (HERMES_HOME={cfg["hermes_home"]}) with Hermes\'s own '
-              'gateway stop command; the live gateway is not touched')
+        print('owner: stop the disposable Hermes gateways (the live gateway is not touched):')
+        for name in ('gateway_stop', 'gateway_stop_intake'):
+            print(f'      & {shown(via_exec(cfg, cmd[name]))}')
     folders = [v for k, v in created.items() if k in ('desk', 'HERMES_HOME', 'ETHOS_OWNER_HOME')]
     if folders:
         print('kept (evidence; delete by hand once the bundle is evaluated): ' + ', '.join(folders))
-    return 0
+    return code
 
 
 def main(argv=None) -> int:
@@ -816,11 +952,15 @@ def main(argv=None) -> int:
     prep.add_argument('--compose-project', default=None,
                       help='default: a fresh ech8-<case>-<random> name per attempt (kept in the manifest on reruns)')
     prep.add_argument('--dry-run', action='store_true')
-    for name in ('submit', 'bundle', 'teardown'):
+    for name in ('submit', 'bundle', 'teardown', 'exec'):
         command = sub.add_parser(name)
         command.add_argument('--attempt', required=True, type=Path)
-        if name != 'bundle':
+        if name in ('submit', 'teardown'):
             command.add_argument('--dry-run', action='store_true')
+    sub.choices['teardown'].add_argument('--force', action='store_true',
+                                         help='remove the Mailpit project even without a clean bundle')
+    sub.choices['exec'].add_argument('--stdout', default=None, help='append the output to this file in the attempt')
+    sub.choices['exec'].add_argument('argv', nargs=argparse.REMAINDER)
     args = parser.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, 'reconfigure'):
@@ -837,7 +977,9 @@ def main(argv=None) -> int:
             return submit(attempt, args.dry_run)
         if args.command == 'bundle':
             return bundle(attempt)
-        return teardown(attempt, args.dry_run)
+        if args.command == 'exec':
+            return exec_step(attempt, args.argv, args.stdout)
+        return teardown(attempt, args.dry_run, args.force)
     except RunnerError as exc:
         print(f'ECH-8 runner: {exc}', file=sys.stderr)
         return 2

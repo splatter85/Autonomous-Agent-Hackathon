@@ -10,6 +10,7 @@ import io
 import argparse
 import json
 import shutil
+import socket
 import sys
 import sqlite3
 import tempfile
@@ -133,10 +134,11 @@ class PrepareSubmitTest(Base):
 
         def only_local(cmd, **kwargs):
             calls.append(cmd)
+            self.assertEqual(kwargs['env']['HERMES_HOME'], cfg['hermes_home'])  # never the shell's live home
             if 'init-owner-key' not in cmd and 'rev-parse' not in cmd:
                 raise AssertionError(f'dry run started {cmd}')
             return real_run(cmd, **kwargs)
-        with mock.patch.object(runner.subprocess, 'run', side_effect=only_local):
+        with mock.patch.object(runner.subprocess, 'run', side_effect=only_local),                 mock.patch.dict(runner.os.environ, {'HERMES_HOME': str(self.root / 'live' / 'hermes')}):
             out = self.prepare(cfg)
         desk, attempt = Path(cfg['desk']), Path(cfg['attempt'])
         self.assertEqual(json.loads((desk / 'mail.json').read_text()), runner.mail_json(cfg))
@@ -151,8 +153,10 @@ class PrepareSubmitTest(Base):
         self.assertIn('would run:', out)
         self.assertIn('--compose-project ech8-judge-email-d1', out)
         self.assertIn('DRY RUN complete', out)
-        for name in ('HERMES_HOME', 'ETHOS_OWNER_HOME', 'HERMES_GATEWAY_LOCK_DIR'):
-            self.assertIn(f'set {name}={cfg["hermes_home"] if name != "ETHOS_OWNER_HOME" else cfg["owner_home"]}', out)
+        self.assertNotIn('set HERMES_HOME', out)  # cmd.exe-only lines; PowerShell would keep the live home
+        self.assertNotIn('AGENTWARE_COMPOSE_PROJECT', out)
+        self.assertFalse((runner.LIVE_OWNER_HOME / 'd1.key').exists())
+        self.assertIn('scout', record['expected_class_source'])
         self.assertTrue((attempt / 'fixture' / runner.JUDGE_MAIL).is_file())
         again = self.prepare(cfg)  # repeatable: records and key are kept, nothing is copied twice
         self.assertNotIn('copied', again)
@@ -330,6 +334,236 @@ class SenderPolicyTest(Base):
         self.assertEqual(inbox.sender_record(email, '000001', 'm1', policy)['sender_kind'], 'known_external')
 
 
+class PathAliasTest(Base):
+    """M1: junctions, \\\\?\\ prefixes and the starting shell's homes are seen through."""
+
+    def refused(self, **over):
+        with self.assertRaises(runner.RunnerError) as caught:
+            runner.check_identities(self.cfg(**over))
+        return str(caught.exception)
+
+    def test_a_junction_to_the_live_desk_is_refused(self):
+        try:
+            import _winapi
+            make = _winapi.CreateJunction
+        except (ImportError, AttributeError):
+            self.skipTest('no junctions here')
+        runner.LIVE_DESK.mkdir(parents=True)
+        make(str(runner.LIVE_DESK.parent), str(self.root / 'j'))
+        self.assertIn('overlaps the live desk', self.refused(attempt=str(self.root / 'j' / runner.LIVE_DESK.name / 'a')))
+
+    def test_an_extended_length_prefix_is_refused(self):
+        self.assertIn('overlaps the live Hermes home', self.refused(hermes_home='\\\\?\\' + str(runner.LIVE_HERMES_HOME)))
+        self.assertIn('overlaps the live desk', self.refused(attempt='\\\\?\\' + str(runner.LIVE_DESK / 'a')))
+
+    def test_the_starting_shells_homes_are_live_too(self):
+        shell_home, shell_owner = self.root / 'shell-hermes', self.root / 'shell-owner'
+        with mock.patch.object(runner, 'START_HOMES', [(shell_home, "the starting shell's HERMES_HOME"),
+                                                       (shell_owner, "the starting shell's ETHOS_OWNER_HOME")]):
+            self.assertIn("starting shell's HERMES_HOME", self.refused(hermes_home=str(shell_home)))
+            self.assertIn("starting shell's ETHOS_OWNER_HOME", self.refused(owner_home=str(shell_owner / 'x')))
+
+    def test_project_names_compare_case_insensitively(self):
+        self.assertIn('live desk\'s Mailpit', self.refused(compose_project='AGENTWARE-V15-ETHOS'))
+
+
+class ExecTest(Base):
+    """H1: owner steps run through `exec`, whose child gets the disposable environment whatever the shell holds."""
+
+    def setUp(self):
+        super().setUp()
+        self.config = self.cfg()
+        self.prepare(self.config)
+        self.attempt = Path(self.config['attempt'])
+        self.envs = []
+
+    def fake(self, cmd, **kwargs):
+        self.envs.append(kwargs.get('env'))
+        return mock.Mock(returncode=7, stdout='', stderr='')
+
+    def test_exec_runs_with_the_disposable_environment_and_returns_its_code(self):
+        live = {'HERMES_HOME': str(self.root / 'live' / 'hermes'), 'ETHOS_OWNER_HOME': str(runner.LIVE_OWNER_HOME),
+                'AGENTWARE_COMPOSE_PROJECT': 'agentware-v15-ethos'}
+        with mock.patch.dict(runner.os.environ, live), \
+                mock.patch.object(runner.subprocess, 'run', side_effect=self.fake):
+            code = runner.main(['exec', '--attempt', str(self.attempt), '--', 'hermes', 'model'])
+        self.assertEqual(code, 7)
+        env = self.envs[0]
+        self.assertEqual(env['HERMES_HOME'], self.config['hermes_home'])
+        self.assertEqual(env['ETHOS_OWNER_HOME'], self.config['owner_home'])
+        self.assertEqual(env['HERMES_GATEWAY_LOCK_DIR'], str(Path(self.config['hermes_home']) / 'gateway-locks'))
+        self.assertNotIn('AGENTWARE_COMPOSE_PROJECT', env)
+
+    def test_exec_refuses_when_the_manifest_points_at_live_values(self):
+        state = json.loads((self.attempt / 'runner-manifest.json').read_text())
+        state['config']['hermes_home'] = str(runner.LIVE_HERMES_HOME)
+        (self.attempt / 'runner-manifest.json').write_text(json.dumps(state))
+        with mock.patch.object(runner.subprocess, 'run', side_effect=self.fake), \
+                contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(runner.main(['exec', '--attempt', str(self.attempt), '--', 'hermes', 'model']), 2)
+        self.assertEqual(self.envs, [])
+
+    def test_exec_can_keep_stdout_as_evidence_in_the_attempt_folder_only(self):
+        with mock.patch.object(runner.subprocess, 'run', side_effect=self.fake) as run:
+            runner.main(['exec', '--attempt', str(self.attempt), '--stdout', 'inbox.jsonl', '--', 'python', '-V'])
+        self.assertEqual(Path(run.call_args.kwargs['stdout'].name), self.attempt / 'inbox.jsonl')
+        with contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(runner.main(['exec', '--attempt', str(self.attempt), '--stdout', '..\\x.jsonl', '--',
+                                          'python', '-V']), 2)
+
+    def test_every_printed_owner_step_goes_through_exec(self):
+        out = self.prepare(self.config)
+        steps = out.split('Then, ')[1].split('Evaluation')[0]
+        commands = [line.strip() for line in steps.splitlines() if line.startswith('      ')]
+        own = ('ech8_run.py submit ', 'ech8_run.py bundle ', 'ech8_run.py teardown ')
+        self.assertTrue(commands)
+        for line in commands:
+            if not any(word in line for word in own):
+                self.assertIn(f'ech8_run.py exec --attempt {self.config["attempt"]} --', line)
+        self.assertIn('-- hermes gateway stop', steps)
+        self.assertIn('-- hermes -p agentware-v15-work-intake gateway stop', steps)
+        self.assertNotIn('set ', steps)
+        self.assertNotIn('AGENTWARE_COMPOSE_PROJECT', out)
+        position = {name: next(i for i, line in enumerate(commands) if test(line)) for name, test in (
+            ('monitor stop', lambda line: 'monitor.py' in line and line.endswith('--stop')),
+            ('watcher stop', lambda line: 'inbox.py' in line and line.endswith(' stop')),
+            ('bundle', lambda line: 'ech8_run.py bundle ' in line))}
+        self.assertLess(position['monitor stop'], position['bundle'])
+        self.assertLess(position['watcher stop'], position['bundle'])
+
+
+class RealPrepareTest(Base):
+    """L3/M2: the non-dry path with Setup, enroll and Docker stubbed."""
+
+    def stub(self, setup_effect=None):
+        calls = []
+        cfg = self.config
+
+        def fake(cmd, **kwargs):
+            calls.append((cmd, kwargs))
+            self.assertEqual(kwargs.get('env', {}).get('HERMES_HOME'), cfg['hermes_home'], cmd)
+            text = ' '.join(map(str, cmd))
+            if cmd[:3] == ['docker', 'compose', 'ls']:
+                return mock.Mock(returncode=0, stdout='[]', stderr='')
+            if cmd[:2] == ['docker', 'ps']:
+                return mock.Mock(returncode=0, stdout='', stderr='')
+            if 'bootstrap.py' in text:
+                manifest = json.loads((Path(cfg['attempt']) / 'runner-manifest.json').read_text())
+                self.assertEqual(manifest['created'].get('compose_project'), cfg['compose_project'])  # before Setup
+                if setup_effect:
+                    raise setup_effect
+                return mock.Mock(returncode=0, stdout='[6/6] Mailpit up\n      Mail endpoints: already names', stderr='')
+            return mock.Mock(returncode=0, stdout='abc\n', stderr='')
+        return calls, fake
+
+    def setUp(self):
+        super().setUp()
+        self.config = self.cfg()
+
+    def test_the_real_prepare_records_what_it_started(self):
+        calls, fake = self.stub()
+        with mock.patch.object(runner.subprocess, 'run', side_effect=fake), \
+                mock.patch.object(runner, 'port_free', return_value=True), \
+                mock.patch.dict(runner.os.environ, {'HERMES_HOME': str(runner.LIVE_HERMES_HOME)}), \
+                contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(runner.prepare(self.config, dry=False), 0)
+        manifest = json.loads((Path(self.config['attempt']) / 'runner-manifest.json').read_text())
+        self.assertEqual(manifest['created']['compose_project'], self.config['compose_project'])
+        self.assertEqual(manifest['created']['hermes_gateway'], self.config['hermes_home'])
+        ran = [' '.join(map(str, c)) for c, _ in calls]
+        self.assertTrue(any('enroll.py' in r for r in ran))
+        self.assertIn('PREPARED', out.getvalue())
+
+    def test_a_setup_timeout_leaves_the_project_recorded_for_teardown(self):
+        calls, fake = self.stub(setup_effect=runner.subprocess.TimeoutExpired('bootstrap', 900))
+        with mock.patch.object(runner.subprocess, 'run', side_effect=fake), \
+                mock.patch.object(runner, 'port_free', return_value=True), \
+                contextlib.redirect_stdout(io.StringIO()), self.assertRaises(runner.RunnerError):
+            runner.prepare(self.config, dry=False)
+        manifest = json.loads((Path(self.config['attempt']) / 'runner-manifest.json').read_text())
+        self.assertEqual(manifest['created']['compose_project'], self.config['compose_project'])
+
+    def test_the_hermes_store_is_opened_read_only(self):
+        desk, home = Path(self.config['desk']), Path(self.config['hermes_home'])
+        desk.mkdir()
+        (desk / 'role-bindings.json').write_text(json.dumps({'roles': {'worker': {'session_id': 's', 'profile': 'default'}}}))
+        home.mkdir()
+        with contextlib.closing(sqlite3.connect(home / 'state.db')) as db:
+            db.execute('create table session_admissions (target_session_id)')
+            db.execute('create table messages (session_id)')
+        seen = []
+        real_connect = sqlite3.connect
+
+        def connect(target, *args, **kwargs):
+            seen.append((target, kwargs.get('uri')))
+            return real_connect(target, *args, **kwargs)
+        with mock.patch.object(runner.sqlite3, 'connect', side_effect=connect):
+            runner.turns_readback(desk, home)
+        self.assertTrue(seen and all(str(t).endswith('?mode=ro') and uri for t, uri in seen))
+
+
+class FixtureSetTest(Base):
+    """M3 and L5: the fixture folder must hold exactly its pinned files; the composer must still match."""
+
+    def test_a_missing_or_unpinned_file_is_refused(self):
+        pins = runner.manifest_pins()
+        extra = dict(pins, **{runner.COMMON_RECORDS + '/missing.csv': '0' * 64})
+        with self.assertRaises(runner.RunnerError) as caught:
+            runner.pinned_tree(runner.COMMON_RECORDS, extra)
+        self.assertIn('missing.csv', str(caught.exception))
+        fewer = {k: v for k, v in pins.items() if not k.endswith('records/PO-P3-JUDGE-SAMPLE-EMAIL/dock-count.csv')}
+        with self.assertRaises(runner.RunnerError):
+            runner.pinned_tree(runner.COMMON_RECORDS, fewer)
+
+    def test_composed_inputs_are_refused_if_the_composer_no_longer_reproduces_the_frozen_email(self):
+        with mock.patch.object(runner, 'composed_email', return_value=b'changed'), self.assertRaises(runner.RunnerError):
+            runner.case_inputs('C05-05', runner.manifest_pins())
+
+
+class SubmitFailureTest(Base):
+    """L2: an SMTP failure after connecting is uncertain and never resent; a refused connection sent nothing."""
+
+    def setUp(self):
+        super().setUp()
+        self.config = self.cfg()
+        self.prepare(self.config)
+        (Path(self.config['desk']) / '.inbox-watch.json').write_text(json.dumps({'mailbox': runner.MAILBOX}))
+        self.attempt = Path(self.config['attempt'])
+
+    def smtp(self, connect_error=None, send_error=None):
+        class FakeSMTP:
+            def __init__(self, host, port, timeout):
+                if connect_error:
+                    raise connect_error
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def sendmail(self, *args):
+                raise send_error
+        return FakeSMTP
+
+    def submits(self):
+        return [s for s in runner.read_steps(self.attempt) if s['step'] == 'submit']
+
+    def test_a_refused_connection_sends_nothing_and_may_be_retried(self):
+        with mock.patch.object(runner.smtplib, 'SMTP', self.smtp(connect_error=ConnectionRefusedError())), \
+                contextlib.redirect_stdout(io.StringIO()), self.assertRaises(runner.RunnerError):
+            runner.submit(self.attempt, dry=False)
+        self.assertEqual(self.submits(), [])
+
+    def test_a_failure_after_connecting_is_uncertain_and_never_resent(self):
+        with mock.patch.object(runner.smtplib, 'SMTP', self.smtp(send_error=runner.smtplib.SMTPServerDisconnected())), \
+                contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(runner.submit(self.attempt, dry=False), 1)
+            with self.assertRaises(runner.RunnerError):
+                runner.submit(self.attempt, dry=False)
+        self.assertEqual([s['outcome'] for s in self.submits()], ['uncertain'])
+
+
 class StubMailpit(BaseHTTPRequestHandler):
     messages = {}
 
@@ -363,10 +597,20 @@ class BundleTest(Base):
         self.addCleanup(self.server.server_close)
         self.addCleanup(self.server.shutdown)
 
-    def fake_finished_desk(self, cfg):
+    def fake_finished_desk(self, cfg, destination_proof=False):
         """The selftest pass double's desk as a finished run, a Hermes store and an owner ledger."""
         desk, home = Path(cfg['desk']), Path(cfg['hermes_home'])
         shutil.copytree(DOUBLE / 'desk', desk, dirs_exist_ok=True)
+        if destination_proof:  # what ECH-6 reply.py check records on unique destination evidence
+            copy = StubMailpit.messages['m2']
+            (desk / 'output' / 'replies').mkdir(parents=True, exist_ok=True)
+            (desk / 'output' / 'replies' / '000001-destination.eml').write_bytes(copy)
+            path = desk / 'output' / 'receiving-ledger.json'
+            ledger = json.loads(path.read_text())
+            [shipment] = ledger['shipments'].values()
+            shipment['submissions'][0]['reply']['destination'] = {
+                'unique': True, 'copy': 'output/replies/000001-destination.eml', 'sha256': runner.sha256(copy)}
+            path.write_text(json.dumps(ledger))
         (desk / 'role-bindings.json').write_text(json.dumps({'roles': {
             'worker': {'session_id': 'local-w', 'profile': 'default'},
             'intake': {'session_id': 'local-i', 'profile': 'agentware-v15-work-intake'}}}))
@@ -384,14 +628,12 @@ class BundleTest(Base):
         ledger.write_text(json.dumps({'schema': 'ethos.owner-controls.v1', 'stopped': True,
                                       'applied': [{'action': 'stop'}], 'cursors': {}, 'nonces': {}}))
 
-    def throwaway_key(self) -> Path:
+    def throwaway_key(self, reply_status) -> dict:
         key = json.loads((DOUBLE.parent / 'key.json').read_text())
         key['case_id'] = 'JUDGE-EMAIL'
         key['fixtures'][runner.JUDGE_MAIL] = runner.manifest_pins()[runner.JUDGE_MAIL]
-        # The double's ledger is a pre-ECH-6 receipt with no destination proof; since ECH-6 H-05 the regenerated
-        # run-report.csv reports it "uncertain", not "sent". The bundle format is under test here, not the status.
         [csv_check] = [c for c in key['checks'] if c['id'] == 'csv']
-        csv_check['value'] = 'uncertain'
+        csv_check['value'] = reply_status
         key['checks'] += [
             {'id': 'turn trace', 'kind': 'text', 'path': 'turns.jsonl', 'value': 'SHIP-P3-JUDGE-SAMPLE-EMAIL'},
             {'id': 'owner stop', 'kind': 'json_where', 'path': 'owner-ledger.json', 'pointer': 'applied',
@@ -400,62 +642,154 @@ class BundleTest(Base):
             {'id': 'archived email ends with the submitted bytes', 'kind': 'items', 'folder': 'originals',
              'message_id': '<p3-judge-sample@agentware.test>', 'file': 'message.eml',
              'endswith_file': 'fixture/' + runner.JUDGE_MAIL}]
-        path = self.root / 'keys' / 'JUDGE-EMAIL.json'
-        path.parent.mkdir()
+        path = self.root / 'keys' / 'JUDGE-EMAIL.json'  # a throwaway key in a temp folder, never a private one
+        path.parent.mkdir(exist_ok=True)
         path.write_text(json.dumps(key))
-        return path
+        return json.loads(path.read_text())
 
-    def test_bundle_collects_what_ech5_eval_reads_and_it_passes(self):
-        cfg = self.cfg(http_port=self.server.server_address[1])
+    def finished(self, destination_proof=False, port=None):
+        cfg = self.cfg(http_port=port or self.server.server_address[1])
         self.prepare(cfg)
-        self.fake_finished_desk(cfg)
+        self.fake_finished_desk(cfg, destination_proof)
         attempt = Path(cfg['attempt'])
         runner.log_step(attempt, 'submit', input=1, method='smtp', outcome='accepted')
         (attempt / 'inbox.jsonl').write_text(json.dumps({'saved': ['000001']}) + '\n')
+        return cfg, attempt
+
+    def bundle(self, attempt):
         with contextlib.redirect_stdout(io.StringIO()):
-            self.assertEqual(runner.bundle(attempt), 0)
-        for name in ('attempt.json', 'steps.jsonl', 'turns.jsonl', 'owner-ledger.json', 'run-report.csv',
+            return runner.bundle(attempt)
+
+    def test_bundle_collects_what_ech5_eval_reads_and_it_passes(self):
+        cfg, attempt = self.finished()
+        with mock.patch.dict(runner.os.environ, {'HERMES_HOME': str(runner.LIVE_HERMES_HOME)}):
+            real_run = runner.subprocess.run
+            envs = []
+
+            def watch(cmd, **kwargs):
+                envs.append(kwargs.get('env', {}).get('HERMES_HOME'))
+                return real_run(cmd, **kwargs)
+            with mock.patch.object(runner.subprocess, 'run', side_effect=watch):
+                self.assertEqual(self.bundle(attempt), 0)
+        self.assertEqual(set(envs), {cfg['hermes_home']})
+        bundle = attempt / 'bundle'
+        for name in ('attempt.json', 'steps.jsonl', 'turns.jsonl', 'owner-ledger.json', 'run-report.csv', 'inbox.jsonl',
                      'mail/001.eml', 'mail/002.eml', 'desk/output/receiving-ledger.json', 'fixture/' + runner.JUDGE_MAIL):
-            self.assertTrue((attempt / name).is_file(), name)
-        self.assertEqual((attempt / 'mail' / '001.eml').read_bytes(), StubMailpit.messages['m1'])  # oldest first
-        turns = [json.loads(line) for line in (attempt / 'turns.jsonl').read_text().splitlines()]
+            self.assertTrue((bundle / name).is_file(), name)
+        self.assertFalse((attempt / 'bundle.tmp').exists())
+        self.assertEqual((bundle / 'mail' / '001.eml').read_bytes(), StubMailpit.messages['m1'])  # oldest first
+        turns = [json.loads(line) for line in (bundle / 'turns.jsonl').read_text().splitlines()]
         self.assertEqual(sorted({(t['kind'], t['role']) for t in turns}),
                          [('admission', 'intake'), ('admission', 'worker'), ('message', 'intake'), ('message', 'worker')])
-        blob = [t for t in turns if t['kind'] == 'message' and t['role'] == 'worker'][0]['row']['blob']
-        self.assertEqual(blob['length'], 2)
-        with contextlib.redirect_stdout(io.StringIO()), self.assertRaises(runner.RunnerError):
-            runner.bundle(attempt)  # written once
-        key = self.throwaway_key()
-        result = ech5_eval.evaluate(attempt, json.loads(key.read_text()))
-        failed = [c for c in result['checks'] if c['result'] != 'pass']
-        self.assertEqual(failed, [])
-        # the runner never fills the evidence class, so a native-only key caps it until the operator does
+        self.assertEqual([s['outcome'] for s in runner.read_steps(attempt) if s['step'] == 'bundle'], ['clean'])
+        with self.assertRaises(runner.RunnerError):
+            self.bundle(attempt)  # a clean bundle is written once
+        # The double's ledger is a pre-ECH-6 receipt with no destination proof: run-report.csv says "uncertain".
+        key = self.throwaway_key('uncertain')
+        result = ech5_eval.evaluate(bundle, key)
+        self.assertEqual([c for c in result['checks'] if c['result'] != 'pass'], [])
         self.assertEqual(result['verdict'], 'pass')
-        capped = ech5_eval.evaluate(attempt, dict(json.loads(key.read_text()), require_label=['native', 'live']))
-        self.assertEqual(capped['verdict'], 'partial')
+        # the runner never fills the evidence class, so a native-only key caps it until the operator does
+        self.assertEqual(ech5_eval.evaluate(bundle, dict(key, require_label=['native', 'live']))['verdict'], 'partial')
 
+    def test_a_destination_proof_ledger_yields_a_sent_row(self):
+        cfg, attempt = self.finished(destination_proof=True)
+        self.assertEqual(self.bundle(attempt), 0)
+        result = ech5_eval.evaluate(attempt / 'bundle', self.throwaway_key('sent'))
+        self.assertEqual([c for c in result['checks'] if c['result'] != 'pass'], [])
 
-class TeardownTest(Base):
-    def test_teardown_touches_only_what_prepare_created(self):
-        cfg = self.cfg()
-        self.prepare(cfg)
-        attempt = Path(cfg['attempt'])
-        out = io.StringIO()
-        with contextlib.redirect_stdout(out):
-            runner.teardown(attempt, dry=True)
-        self.assertNotIn('docker compose', out.getvalue())  # the dry prepare started no Mailpit
+    def test_a_mailpit_failure_writes_unavailable_and_a_retry_replaces_the_incomplete_bundle(self):
+        with socket.socket() as probe:
+            probe.bind(('127.0.0.1', 0))
+            dead = probe.getsockname()[1]
+        cfg, attempt = self.finished(port=dead)
+        self.assertEqual(self.bundle(attempt), 1)
+        self.assertTrue((attempt / 'bundle' / 'mail' / 'UNAVAILABLE').is_file())
+        self.assertEqual(list((attempt / 'bundle' / 'mail').glob('*.eml')), [])
+        self.assertEqual(runner.read_steps(attempt)[-1]['outcome'], 'incomplete')
         state = json.loads((attempt / 'runner-manifest.json').read_text())
         state['created']['compose_project'] = cfg['compose_project']
         (attempt / 'runner-manifest.json').write_text(json.dumps(state))
-        out = io.StringIO()
-        with contextlib.redirect_stdout(out):
+        with contextlib.redirect_stdout(io.StringIO()), self.assertRaises(runner.RunnerError):
+            runner.teardown(attempt, dry=True)  # no clean bundle yet: the Mailpit volume is still evidence
+        state['config']['http_port'] = self.server.server_address[1]
+        (attempt / 'runner-manifest.json').write_text(json.dumps(state))
+        (Path(cfg['desk']) / 'mail.json').write_text(json.dumps(runner.mail_json(state['config'])))
+        (attempt / 'bundle.tmp').mkdir()  # a crashed earlier run's leftovers are discarded
+        self.assertEqual(self.bundle(attempt), 0)
+        self.assertTrue((attempt / 'bundle.incomplete-1' / 'mail' / 'UNAVAILABLE').is_file())  # shelved, not deleted
+        self.assertEqual(len(list((attempt / 'bundle' / 'mail').glob('*.eml'))), 2)
+        with contextlib.redirect_stdout(io.StringIO()) as out:
             runner.teardown(attempt, dry=True)
-        self.assertIn('docker compose -p ech8-judge-email-d1 ', out.getvalue())
-        self.assertNotIn('agentware-v15-ethos', out.getvalue())
-        state['config']['compose_project'] = 'agentware-v15-ethos'
+        self.assertIn('down -v', out.getvalue())
+
+    def test_bundle_refuses_a_manifest_pointing_at_live_values(self):
+        cfg, attempt = self.finished()
+        state = json.loads((attempt / 'runner-manifest.json').read_text())
+        state['config']['desk'] = str(runner.LIVE_DESK)
         (attempt / 'runner-manifest.json').write_text(json.dumps(state))
         with self.assertRaises(runner.RunnerError):
-            runner.teardown(attempt, dry=True)
+            self.bundle(attempt)
+
+
+class TeardownTest(Base):
+    def setUp(self):
+        super().setUp()
+        self.config = self.cfg()
+        self.prepare(self.config)
+        self.attempt = Path(self.config['attempt'])
+
+    def edit(self, **changes):
+        state = json.loads((self.attempt / 'runner-manifest.json').read_text())
+        for key, value in changes.items():
+            section, field = key.split('__')
+            state[section][field] = value
+        (self.attempt / 'runner-manifest.json').write_text(json.dumps(state))
+
+    def teardown(self, **kw):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = runner.teardown(self.attempt, **kw)
+        return code, out.getvalue()
+
+    def test_teardown_touches_only_what_prepare_created(self):
+        code, out = self.teardown(dry=True)
+        self.assertNotIn('docker compose', out)  # the dry prepare started no Mailpit
+        self.edit(created__compose_project=self.config['compose_project'])
+        runner.log_step(self.attempt, 'bundle', outcome='clean')
+        code, out = self.teardown(dry=True)
+        self.assertIn('docker compose -p ech8-judge-email-d1 ', out)
+        self.assertNotIn('agentware-v15-ethos', out)
+        self.edit(config__compose_project='AGENTWARE-V15-ETHOS')
+        with self.assertRaises(runner.RunnerError):
+            self.teardown(dry=True)
+        self.edit(config__compose_project='other-project', created__compose_project='other-project')
+        with self.assertRaises(runner.RunnerError):
+            self.teardown(dry=True)
+
+    def test_down_needs_a_clean_bundle_or_force(self):
+        self.edit(created__compose_project=self.config['compose_project'])
+        with self.assertRaises(runner.RunnerError):
+            self.teardown(dry=True)
+        code, out = self.teardown(dry=True, force=True)
+        self.assertIn('down -v', out)
+
+    def test_teardown_checks_identities_and_reports_a_failed_down(self):
+        self.edit(created__compose_project=self.config['compose_project'])
+        runner.log_step(self.attempt, 'bundle', outcome='clean')
+        envs = []
+
+        def fake(cmd, **kwargs):
+            envs.append(kwargs['env']['HERMES_HOME'])
+            return mock.Mock(returncode=1 if 'down' in cmd else 0, stdout='', stderr='boom')
+        with mock.patch.object(runner.subprocess, 'run', side_effect=fake), \
+                mock.patch.dict(runner.os.environ, {'HERMES_HOME': str(runner.LIVE_HERMES_HOME)}):
+            code, out = self.teardown(dry=False)
+        self.assertEqual(code, 1)
+        self.assertEqual(set(envs), {self.config['hermes_home']})
+        self.edit(config__owner_home=str(runner.LIVE_OWNER_HOME))
+        with self.assertRaises(runner.RunnerError):
+            self.teardown(dry=True)
 
 
 if __name__ == '__main__':
