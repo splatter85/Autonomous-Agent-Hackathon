@@ -1106,7 +1106,7 @@ class ReplyTest(DeskCase):
         other = sent.replace(b'Receiving result', b'We accept the surcharge. Receiving result')
         self.assertNotEqual(other, sent)
         changed = self.check(self.mailpit(recorded, {'m1': other}))
-        self.assertEqual((changed['found'], changed['state']), (1, 'pending'))
+        self.assertEqual((changed['found'], changed['matched'], changed['state']), (0, 1, 'pending'))
         self.assertIn('body', ' '.join(changed['flags']))
         same = self.check(self.mailpit(recorded, {'m1': sent}))
         self.assertEqual((same['found'], same['state'], same['flags']), (1, 'sent', []))
@@ -1458,6 +1458,63 @@ class ReplyTest(DeskCase):
         self.assertEqual(self.stored_reply()['destination']['status'], 'unknown')
         self.assert_demoted_not_resendable(row)
 
+    # ECH-7: a missing or broken DESK/mail.json after a proof demotes it like any other unreadable destination.
+
+    def test_a_missing_or_invalid_mail_file_demotes_the_proof_before_it_is_reported(self):
+        wire, reply_id, row = self.proven_with_report()
+        good = self.mailbox([('m1', reply_id, wire)])
+        cases = {'mail.json missing': None,
+                 'mail.json not JSON': '{not json',
+                 'mail.json not loopback': json.dumps({'mailpit_http': 'http://mail.example.com:8025'})}
+        for label, content in cases.items():
+            with self.subTest(label):
+                path = self.root / reply.MAIL_CONFIG
+                if content is None:
+                    path.unlink(missing_ok=True)
+                else:
+                    path.write_text(content, encoding='utf-8')
+                with self.assertRaises(desk.DeskError):
+                    reply.check(self.root, order='000001', get=good)
+                self.assertEqual(self.stored_reply()['destination']['status'], 'unknown')
+                self.assert_demoted_not_resendable(row)
+                # The owner restores the file; a clean check proves the reply again.
+                self.mail_config(mailpit_http='http://127.0.0.1:8025')
+                restored = reply.check(self.root, order='000001', get=good)
+                self.assertEqual((restored['state'], restored['current_proof']), ('sent', 'verified'))
+                self.assertEqual(row(), ('sent', 'output/replies/000001-destination.eml'))
+
+    def test_a_malformed_mailpit_option_is_refused_without_touching_the_ledger(self):
+        wire, reply_id, row = self.proven_with_report()
+        before = (self.root / desk.LEDGER).read_bytes()
+        for bad in ('http://mail.example.com:8025', 'https://127.0.0.1:8025', 'http://127.0.0.1'):
+            with self.subTest(bad=bad), self.assertRaisesRegex(desk.DeskError, 'numeric loopback'):
+                reply.check(self.root, order='000001', mailpit=bad, get=self.mailbox([('m1', reply_id, wire)]))
+        self.assertEqual((self.root / desk.LEDGER).read_bytes(), before)
+        self.assertEqual(row(), ('sent', 'output/replies/000001-destination.eml'))
+
+    def test_check_states_the_current_proof_explicitly(self):
+        """found counts only proven copies; matched counts every copy with the reply's Message-ID; current_proof
+        names what the destination shows now. A legacy sent whose only copy has another body is never proof."""
+        self.send()
+        wire, reply_id = self.wire_copy(), self.stored_reply()['reply_message_id'].strip('<>')
+        with ledger.locked(self.root):
+            book = ledger.load(self.root)
+            ledger.find(book, '000001')[1]['reply']['state'] = 'sent'     # a legacy receipt: no destination record
+            ledger.save(self.root, book)
+        wrong = wire.replace(b'Receiving result', b'We accept the surcharge. Receiving result')
+        legacy = self.check(self.mailbox([('m1', reply_id, wrong)]))
+        self.assertEqual((legacy['state'], legacy['found'], legacy['matched'], legacy['verified'],
+                          legacy['current_proof']), ('sent', 0, 1, 0, 'mismatch'))
+        self.assertEqual(self.send(transport=lambda *a: self.fail('never resent'))['status'], 'already-sent')
+        expected = {'verified': [('m1', reply_id, wire)], 'absent': [],
+                    'unknown': [('m1', reply_id, ConnectionResetError('dropped'))],
+                    'duplicate': [('m1', reply_id, wire), ('m2', reply_id, wire)]}
+        for proof, messages in expected.items():
+            with self.subTest(proof):
+                result = self.check(self.mailbox(messages))
+                self.assertEqual(result['current_proof'], proof)
+                self.assertEqual(result['found'], {'verified': 1, 'absent': 0, 'unknown': None, 'duplicate': 2}[proof])
+
     def test_a_neighbour_with_a_damaged_header_block_or_a_stray_reply_id_is_unclassifiable(self):
         """Only a cleanly parsed message with one, different Message-ID is unrelated. A header-block defect, or
         the reply's Message-ID appearing where it is not the parsed Message-ID, could hide a second copy."""
@@ -1488,7 +1545,8 @@ class ReplyTest(DeskCase):
         wire, reply_id = self.wire_copy(), self.stored_reply()['reply_message_id'].strip('<>')
         wrong = wire.replace(b'Receiving result', b'We accept the surcharge. Receiving result')
         result = self.check(self.mailbox([('m1', reply_id, wire), ('m2', reply_id, wrong)]))
-        self.assertEqual((result['state'], result['verified'], result['found']), ('accepted', 1, 2))
+        self.assertEqual((result['state'], result['verified'], result['found'], result['matched']),
+                         ('accepted', 1, 1, 2))
         self.assertIn('body', ' '.join(result['flags']))
 
     def test_a_sent_reply_becomes_a_duplicate_when_a_second_copy_appears(self):
