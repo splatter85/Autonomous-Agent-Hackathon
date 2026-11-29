@@ -43,6 +43,8 @@ Use a Command Prompt (`cmd`) in the repository root. In PowerShell, type `.\Setu
 - Stop Mailpit: `docker compose -p agentware-v15-ethos -f runtime\ethos\compose.yaml down`.
 - Remove the guards: `hermes plugins disable ethos-role-scope` and `hermes -p agentware-v15-work-intake plugins disable ethos-intake-scope`. The role-scope guard acts only on the three enrolled role sessions; your other chats pass through it.
 
+After a reboot, run `hermes gateway ensure` and `hermes -p agentware-v15-work-intake gateway ensure` (or open Hermes Desktop) before starting the monitor. If Docker gives Mailpit new ports, `Setup.cmd` warns, and you must correct `<desk>\mail.json` yourself.
+
 `Setup.cmd --verify` changes nothing. It checks Python, the packages, the repository files and the Hermes version, reports what the desk holds, and runs both unit suites.
 
 **More:**
