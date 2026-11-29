@@ -68,6 +68,10 @@ def stop(root: Path, reason: str, receipt: dict | None = None, at: float | None 
         run.update(set_by=f'owner:{owner_channel(receipt)}', owner_input=receipt)
     with serialized(root, '.objectives-lock.sqlite'):
         data = load(root)
+        current = data['run']
+        newer = current.get('at') if isinstance(current, dict) and current.get('owner_hold') is True else None
+        if type(newer) in (int, float) and newer > run['at']:
+            return data  # a newer STOP already holds the desk; an older one never replaces it
         data['run'] = run
         data['revision'] += 1
         write_json(root / RECORD, data, replace=True)
