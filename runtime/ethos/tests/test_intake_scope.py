@@ -72,6 +72,16 @@ class IntakeScopeTest(unittest.TestCase):
         self.assertIn('`# Work order 000001`', message)
         self.assertIn('`Work requested: Yes.` or `Work requested: No.`', message)
         self.assertIn('belongs in the body', message)
+        # lines are split as the readers split them: other line breaks do not end the header line
+        for content in ('# Work order 000001\n\nWork requested: Yes.\x0c\n\nEND OF ORDER\n',
+                        '# Work order 000001\r\rWork requested: Yes.\r\rbody\nEND OF ORDER\n',
+                        '# Work order 000001\n\nWork requested: Yes.\x85\n\nEND OF ORDER\n'):
+            self.assertEqual(write(content)['action'], 'block', repr(content))
+        # the last line is exactly END OF ORDER, as has_complete_order reads it
+        for content in ('# Work order 000001\n\nWork requested: Yes.\n\n  END OF ORDER\n',
+                        '# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n\n'):
+            self.assertIn('END OF ORDER', write(content)['message'], repr(content))
+        self.assertIsNone(write('# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER'))
         # review notes are not orders
         self.assertIsNone(write('free text\n\nEND OF ORDER\n', self.root / 'review-pile/000001.md'))
 

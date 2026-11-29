@@ -35,9 +35,14 @@ class OrderHeader(ValueError):
 
 
 def _check_order_header(number, content):
-    lines = content.splitlines()
+    # Split exactly as the readers do: on LF, one trailing CR removed (no other line breaks).
+    lines = [line[:-1] if line.endswith(chr(13)) else line for line in content.split(chr(10))]
     if not any(line.strip() for line in lines) or [l for l in lines if l.strip()][-1].strip() != 'END OF ORDER':
         return  # an unfinished draft may use any header
+    exact = lines[:-1] if lines[-1] == '' else lines
+    if exact[-1] != 'END OF ORDER':
+        raise OrderHeader('a finished order ends with the line `END OF ORDER` exactly: no spaces around it and '
+                          'no blank line after it.')
     if lines[:2] != [f'# Work order {number}', ''] or len(lines) < 3 or lines[2] not in HEADER_LINES:
         raise OrderHeader(
             f'a finished order must start with the lines `# Work order {number}`, a blank line, and exactly '

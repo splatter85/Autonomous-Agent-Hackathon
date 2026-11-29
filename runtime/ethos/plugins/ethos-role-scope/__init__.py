@@ -514,7 +514,7 @@ class RoleScope:
 
     def hint(self, role):
         """Where the role's allowed commands live on this desk, shown after a refused command."""
-        peers = ','.join(p for p in PEERS[role] if p != 'intake')
+        peers = '|'.join(p for p in PEERS[role] if p != 'intake')  # one of these
         runtime, desk = self.runtime, self.root
         lines = [f'Allowed commands, run with the terminal tool: python -B {runtime / "objectives.py"} --root {desk} '
                  f'status|task|... ; to message a peer role: python -B {runtime / "peer_send.py"} --root {desk} '
@@ -533,7 +533,10 @@ class RoleScope:
         except Refused as exc:
             reason = str(exc)
             if tool_name == 'terminal' or tool_name not in ALLOWED[role]:
-                reason = f'{reason}. {self.hint(role)}'
+                try:
+                    reason = f'{reason}. {self.hint(role)}'
+                except Exception:
+                    pass  # the block stands without the hint
             return _block(role, reason)
         except Exception:
             return _block(role, 'path, run state or arguments do not meet the desk policy')

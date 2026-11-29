@@ -417,8 +417,8 @@ class RoleScopeTest(unittest.TestCase):
 
 
     def test_refused_commands_and_tools_carry_a_routing_hint_naming_the_real_scripts(self):
-        peers = {WORKER: ('director,continuity', 'worker'), DIRECTOR: ('worker,continuity', 'director'),
-                 CONTINUITY: ('worker,director', 'continuity')}
+        peers = {WORKER: ('director|continuity', 'worker'), DIRECTOR: ('worker|continuity', 'director'),
+                 CONTINUITY: ('worker|director', 'continuity')}
         for sid, (to, role) in peers.items():
             for result in (self.sh('python -c "import hermes"', sid=sid), self.call('execute_code', sid=sid, code='x'),
                            self.call('a_future_tool', sid=sid)):
