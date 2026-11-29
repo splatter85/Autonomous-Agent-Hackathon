@@ -3,7 +3,7 @@ services:
     image: axllent/mailpit:v1.27.4@sha256:df6c2541907e1be6fac21f509927cf6ed771617a1f4b361ef66d97bd05593d2d
     command: [--disable-version-check, --database, /data/mailpit.db, --max, '0']
     ports:
-      - '127.0.0.1::8025'
+      - '127.0.0.1:${AGENTWARE_HTTP_PORT:-}:8025'  # Setup.cmd --http-port N pins it; empty: Docker picks
       - '127.0.0.1:${AGENTWARE_SMTP_PORT:-}:1025'  # Setup.cmd --smtp-port N pins it; empty: Docker picks
     volumes:
       - mailbox:/data
