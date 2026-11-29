@@ -996,16 +996,16 @@
         },
         "checkpoint": {
           "checks": [
-            "193/193 package tests; 26 A desk checks; five work routes/eight source gates; 12 B sequences/two disposals; eight ceiling actions/ten lifecycle checks; 64 C work interrupts/18 lifecycle cases/two recurrence reloads/six source gates/four same-clock cuts; six UI controls. Three native Sol XHigh non-author reviews. Full audit 84 cases/4563 originals plus eight recurrences/564 originals; 5127 original hashes, 361 source checks. 17 native videos; 17 C cues, eight B cues, four ceiling cases. Interleaved 32-sample comparison ~59.98 FPS both, one 33.3 ms interval each. C01 source-callback repair independently verified. Retained receipts and limits in evidence/polish-bc."
+            "205/205 tests; 9 sequences/45 stills; 16 core +6 lifecycle/mobile +4 defect checks; 4 native videos/435 camera changes; 67 runtime hashes; 160 archive files/48827574 bytes individually verified. Paired Windows ABBA:2164 intervals about60FPS max16.8ms zero>25ms; task/frame1.153 to1.382ms. Four product findings and QA01 independently closed. Exact receipts and limits in visualizer/prototype/evidence/polish-d1."
           ],
-          "date": "2026-11-28",
-          "result": "Polish-B completion and Polish-C P16/P24 scoped engineering PASS. Published isolated result a1f082c1fdc7126324b29f2e504ecb0852e93887; production e1e17ee0df071a55c2392aa8092db85de3897df5; regression/visual/native QA 70d9266d1b762c7bb0d256bf4d1c4b018526b4a2; successful performance QA cd096526c2342b7c8f4eb9cdb48a16861433705c.",
-          "what": "Polish-B completion and Polish-C P16/P24 scoped engineering PASS. Published isolated result a1f082c1fdc7126324b29f2e504ecb0852e93887; production e1e17ee0df071a55c2392aa8092db85de3897df5; regression/visual/native QA 70d9266d1b762c7bb0d256bf4d1c4b018526b4a2; successful performance QA cd096526c2342b7c8f4eb9cdb48a16861433705c.",
-          "why": "Complete the owner's authorized alternate-arm choreography and two character comedy stories while preserving actual-work authority, lightweight rendering and previously qualified A/B behavior."
+          "date": "2026-11-29",
+          "result": "D1/P34 automatic cinematic closeups are scoped engineering PASS at e949f395d94d4e6e2480f21168985d2266be42d3 on Windows Splatter. 205 tests, 9 four-cast rendered sequences/45 originals, 26 browser/edge checks, four native recordings and independent repair reviews pass. No existing stage status changes; the parent remains active.",
+          "what": "D1/P34 automatic cinematic closeups are scoped engineering PASS at e949f395d94d4e6e2480f21168985d2266be42d3 on Windows Splatter. 205 tests, 9 four-cast rendered sequences/45 originals, 26 browser/edge checks, four native recordings and independent repair reviews pass. No existing stage status changes; the parent remains active.",
+          "why": "Complete the owner-authorized D1 slice with three native GPT-6.2 Astra Ultra helpers, preserving A/B/C, source authority, physical interaction and the Windows-only contest worktree."
         },
-        "last_work_request": "a977e4bcf78d4cf37f894d9c5761d2c1510cd68f1e0e2d81007e88d991b18a1d",
+        "last_work_request": "653f535dbfd8f1152ddafae611d568f0fb3c26dc930a2dbc6d9e5d86a563996f",
         "progress": {
-          "basis": "D1/P34 is active with accepted scope; D2/P40, combined D3, actual producer and owner acceptance remain separate. Overall campaign effort is unknown.",
+          "basis": "D1/P34 complete; D2/P40, combined D3, actual producer and owner listening/fatigue/acceptance remain open. Overall campaign effort is unknown.",
           "percent": null,
           "updated_on": "2026-11-29"
         },
@@ -1200,7 +1200,7 @@
         }
       },
       "id": "agent-visualizer",
-      "next_action": "Owner authorized D1/P34 automatic cinematic closeups on Windows Splatter with three native GPT-6.2 Astra Ultra helpers and one Git integration owner. Implement and independently verify restrained safe shots, preference/reduced-motion controls, input interruption and same-PC regression/performance, then publish the isolated branch. D2/P40 and combined D3 qualification remain later work; preserve qualified A/B/C and no C21/main integration.",
+      "next_action": "D2/P40 truthful clickable physical status indicators, then D3 consolidated Package D qualification. Preserve D1 and A/B/C; no replay, sandbox controls, shifts, scheduling, C21 or main merge. Actual producer and owner listening/fatigue/acceptance remain separate.",
       "status": "active",
       "summary": "Continue the existing visualizer from C7/C8, preserve artwork/provenance, integrate with the contest repository and EUTONOS, refine observed defects and qualify a read-only connection to actual ETHOS activity. The original receiving-desk campaign and role contracts remain owned by the contest Builder.",
       "title": "Agent Visualizer contest integration",
@@ -2662,5 +2662,5 @@
 
 
 ```tokenslang-ram-links
-{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json","RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json","RAM/record-81b7413b3798b5b784d9ba0c178afa46c589c24c59a85236cebce0fc4c7b9ca3.json"],"work_id":"agent-visualizer"}],"profile":"eutonos.tokenslang.ram-links.v2"}
+{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json","RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json","RAM/record-81b7413b3798b5b784d9ba0c178afa46c589c24c59a85236cebce0fc4c7b9ca3.json","RAM/record-a678d9e8534a2ee56ccfc52b39df306e38171c21429162ab1cb0336da2b508b4.json"],"work_id":"agent-visualizer"}],"profile":"eutonos.tokenslang.ram-links.v2"}
 ```

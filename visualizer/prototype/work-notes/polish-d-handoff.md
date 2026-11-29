@@ -23,3 +23,9 @@ Use three additional native GPT-6.2 Astra Ultra helpers if available; disclose l
 - Update campaign records, RAM, backlog, checkpoints, docs and evidence. Commit and publish only the isolated branch; verify remote tip. Do not merge main or execute C21. No replay, sandbox controls, shifts or scheduling.
 
 Keep the concurrent Builder and other worktrees untouched; preserve existing local helpers and evidence. If the PC is unavailable, report the blocker rather than silently switching machines.
+
+## Published D1 pickup
+
+Qualified source/evidence: e949f395d94d4e6e2480f21168985d2266be42d3, with the following records-only successor on the same remote branch. Read the current remote ref before editing. Native checkpoint and exact RAM byte verification are in [native-filing.json](../evidence/polish-d1/native-filing.json). Local PC preview: http://127.0.0.1:8813/prototype/ (loopback, isolated worktree). Continue D2/P40 without repeating D1 or the archive migration.
+
+[Final D1 delivery and preview](../evidence/polish-d1/delivery.md) retain publication, native filing and RAM details separately.
