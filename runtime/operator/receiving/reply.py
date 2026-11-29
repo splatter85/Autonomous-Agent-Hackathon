@@ -344,7 +344,7 @@ def _verify_after_send(root: Path, order: str, result: dict, mailpit, get) -> di
             checked = check(root, order=order, mailpit=endpoint, get=get)
         except (DeskError, OSError, http.client.HTTPException, ValueError) as error:
             return dict(accepted, check_error=str(error))
-        if checked['state'] != 'accepted' or checked['flags'] or (checked['found'] or 0) > 0:
+        if checked['state'] != 'accepted' or checked['flags'] or (checked.get('matched') or 0) > 0:
             break      # settled, flagged, or found but not provable: more waiting will not help
     if checked['state'] == 'sent' and checked.get('destination_copy'):
         return dict(result, status='sent', destination_copy=checked['destination_copy'])
@@ -554,12 +554,6 @@ def destination_checks(raw: bytes, reply: dict, expected_from: str | None) -> di
         return None
 
 
-DESTINATION_COPY = 'output/replies/{order}-destination.eml'
-# States check may settle from destination evidence. "sent" with no destination record is a reply recorded
-# sent before ECH-6 (SMTP acceptance only): check may add proof to it, never take it back to resendable.
-CHECKABLE = ('pending', 'accepted', 'sent')
-
-
 HEADER_LINE = re.compile(rb'[!-9;-~]+:.*|[ \t].*', re.DOTALL)   # "Name: value", or a folded continuation
 THREAD_HEADERS = ('In-Reply-To', 'References')
 
@@ -645,6 +639,10 @@ DESTINATION_COPY = 'output/replies/{order}-destination.eml'
 CHECKABLE = ('pending', 'accepted', 'sent')
 
 
+CURRENT_PROOF = {'unique': 'verified', 'duplicate': 'duplicate', 'mismatch': 'mismatch', 'none': 'absent',
+                 'held': 'unknown'}
+
+
 def check(root: Path, *, order: str, mailpit: str | None = None, get=None) -> dict:
     """Destination check. Only exactly one message proven by its actual headers and body, in a complete
     listing where every message could be identified, records "sent"; two proven copies are a duplicate; a
@@ -653,13 +651,29 @@ def check(root: Path, *, order: str, mailpit: str | None = None, get=None) -> di
     The ledger state is history (what SMTP and earlier checks established; it never becomes resendable).
     reply.destination is the latest evidence: a later check that contradicts an earlier unique proof, or
     cannot read the destination, replaces it with a non-unique record and flags it for the owner."""
-    default = mailpit_getter(mailpit_endpoint(root, mailpit))  # validates the endpoint even when a test supplies GET
+    # An explicit --mailpit is the operator's own argument: a malformed one is refused before anything is read.
+    # The configured default (DESK/mail.json) is part of the destination: if it is missing or invalid, an
+    # earlier proof can no longer be confirmed, so it is demoted like any other unreadable destination.
+    default, endpoint_error = None, None
+    if mailpit is not None:
+        default = mailpit_getter(mailpit)   # validates the endpoint even when a test supplies GET
+    else:
+        try:
+            default = mailpit_getter(mailpit_endpoint(root, None))
+        except DeskError as error:
+            endpoint_error = error
     get = get or default
     _, entry = ledger_module.find(ledger_module.load(root), order)
     reply = entry.get('reply') or {}
     if not reply.get('reply_message_id'):
-        return {'order': order, 'state': reply.get('state', 'none'), 'found': 0, 'note': 'no reply was attempted'}
+        if endpoint_error:
+            raise endpoint_error
+        return {'order': order, 'state': reply.get('state', 'none'), 'found': 0, 'matched': 0,
+                'current_proof': 'absent', 'note': 'no reply was attempted'}
     observed = _attempt(reply)   # the attempt this evidence is about
+    if endpoint_error:
+        _demote_on_error(root, order, observed, endpoint_error)   # recorded first; the error still reaches the caller
+        raise endpoint_error
     expected_from = reply.get('from_sent') or desk_mailbox(root)   # a pre-ECH-6 reservation recorded no From
     try:
         evidence = destination_evidence(get, reply, expected_from)
@@ -703,7 +717,11 @@ def check(root: Path, *, order: str, mailpit: str | None = None, get=None) -> di
         if changed:
             reply['check_flags'] = flags
             ledger_module.save(root, ledger)
-    result = {'order': order, 'message_id': reply['reply_message_id'], 'found': evidence['found'],
+    # found counts only copies proven now (None when the count is unknown); matched counts every copy with the
+    # reply's Message-ID; current_proof names what the destination shows now, whatever the (historical) state.
+    result = {'order': order, 'message_id': reply['reply_message_id'],
+              'found': None if evidence['held'] else len(proven), 'matched': evidence['found'],
+              'current_proof': CURRENT_PROOF[status],
               'partial': len(evidence['mismatched']), 'body_verified': evidence['body_verified'],
               'verified': len(proven), 'unclassified': evidence['unclassified'], 'held': bool(evidence['held']),
               'state': reply['state'], 'flags': flags}
@@ -723,7 +741,8 @@ def check(root: Path, *, order: str, mailpit: str | None = None, get=None) -> di
         result['note'] = ' '.join(notes)
     if not current:
         result.pop('destination_copy', None)
-        result.update(found=None, partial=0, body_verified=0, verified=0, unclassified=0, held=True, flags=[], note=(
+        result.update(found=None, matched=None, current_proof='unknown', partial=0, body_verified=0, verified=0,
+                      unclassified=0, held=True, flags=[], note=(
             'the reply was reserved again while Mailpit was read, so this evidence was about an earlier attempt and '
             'was not applied. Run check again; do not resend'))
     return result
