@@ -10,12 +10,12 @@ After the report is written and verified, for an order that [Match the shipment]
 
 ## Inputs and outputs
 
-- **In:** the order number; the verified report recorded in the ledger, from which the script drafts the reply body itself; the original sender, exactly as registered from the model-free sender record `DESK/sender-records/N.json`, which the order must agree with (see [Match the shipment](MATCH_SHIPMENT.md)); the desk's own sandbox address (the mailbox the inbox reads); the loopback SMTP host and port of the desk's Mailpit.
+- **In:** the order number; the verified report recorded in the ledger, from which the script drafts the reply body itself; the original sender, exactly as registered from the model-free sender record `DESK/sender-records/N.json`, which the order must agree with (see [Match the shipment](MATCH_SHIPMENT.md)); the desk's own sandbox address (the mailbox the inbox reads). The script reads the Mailpit SMTP endpoint from `DESK/mail.json`, which setup writes.
 - **Out:** for email, one message with `In-Reply-To` and `References` set to the original Message-ID, the drafted body at `output/replies/N-body.txt`, a copy at `output/replies/N.eml`, and the reply state in the ledger. For a desk drop, the report at its output path and nothing sent.
 
 ## Needs
 
-A terminal with Python 3.12 or later, and the desk's Mailpit on loopback: SMTP for sending and HTTP for checking. The desk setup publishes both, and the Prompt 1 README shows the `compose ... port mailpit` commands. The script is [reply.py](reply.py).
+A terminal with Python 3.12 or later, and the desk's Mailpit on loopback: SMTP for sending and HTTP for checking. The desk setup publishes both and writes the SMTP endpoint to `DESK/mail.json`. The script is [reply.py](reply.py).
 
 ## Procedure
 
@@ -24,11 +24,10 @@ A terminal with Python 3.12 or later, and the desk's Mailpit on loopback: SMTP f
 3. Send, once the report is verified (`reconcile.py --verify-report` records it in the ledger). The script re-verifies without `--columns`, so a report that needed `--columns` cannot be replied to: record a dependency for the Director.
 
    ```sh
-   python -B DESK/operator/receiving/reply.py --root DESK send --order 000003 \
-     --to supplier@example.test.invalid --smtp-host 127.0.0.1 --smtp-port SMTP_PORT
+   python -B DESK/operator/receiving/reply.py --root DESK send --order 000003 --to supplier@example.test.invalid
    ```
 
-   Do not pass `--from-address`: the script sends From the desk's own mailbox and refuses any other address.
+   Do not pass `--from-address`: the script sends From the desk's own mailbox and refuses any other address. Do not pass `--smtp-host` or `--smtp-port`, and never probe for ports: the script reads them from `DESK/mail.json`. If it reports no SMTP endpoint, record a dependency for the owner.
 
    `--dry-run` writes the drafted body and the copy without sending; read them there. The body is sent exactly as drafted, and a body file written by anyone else is overwritten. Before sending, the script records the reply as pending, together with its Message-ID, recipient, subject and body digest.
 4. Read the result:

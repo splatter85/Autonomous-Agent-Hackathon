@@ -539,6 +539,47 @@ class ReplyTest(DeskCase):
             reply.send(self.root, order='000001', to=SENDER, smtp_host='127.0.0.1', smtp_port=self.smtp.port)
         self.assertEqual(self.smtp.connections, 0)
 
+    def mail_config(self, **endpoint):
+        (self.root / reply.MAIL_CONFIG).write_text(json.dumps(endpoint), encoding='utf-8')
+
+    def test_smtp_endpoint_defaults_to_the_desk_mail_file(self):
+        self.mail_config(smtp_host='127.0.0.1', smtp_port=self.smtp.port)
+        self.record_mailbox()
+        run = subprocess.run([sys.executable, '-B', str(RECEIVING / 'reply.py'), '--root', str(self.root), 'send',
+                              '--order', '000001', '--to', SENDER], capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertEqual(json.loads(run.stdout)['status'], 'sent')
+        self.assertEqual(len(self.smtp.messages), 1)
+
+    def test_a_command_line_option_overrides_the_mail_file(self):
+        self.mail_config(smtp_host='127.0.0.1', smtp_port=1)  # nothing listens there
+        self.assertEqual(self.send(smtp_host=None)['status'], 'sent')  # the given port wins, the host is the file's
+        self.assertEqual(len(self.smtp.messages), 1)
+        self.assertEqual(reply.smtp_endpoint(self.root, 'localhost', None), ('localhost', 1))
+
+    def test_a_mail_file_naming_another_host_is_refused(self):
+        for host in ('smtp.example.com', '192.0.2.10', '0.0.0.0'):
+            with self.subTest(host=host):
+                self.mail_config(smtp_host=host, smtp_port=self.smtp.port)
+                with self.assertRaisesRegex(desk.DeskError, 'loopback'):
+                    self.send(smtp_host=None, smtp_port=None, transport=lambda *a: self.fail('must not connect'))
+        for bad in ({'smtp_host': '127.0.0.1', 'smtp_port': 'x'}, {'smtp_host': '127.0.0.1', 'smtp_port': 70000},
+                    {'smtp_host': '127.0.0.1', 'smtp_port': True}):
+            with self.subTest(bad=bad):
+                self.mail_config(**bad)
+                with self.assertRaisesRegex(desk.DeskError, 'bad SMTP'):
+                    self.send(smtp_host=None, smtp_port=None)
+        self.assertEqual(self.smtp.connections, 0)
+
+    def test_no_mail_file_and_no_option_is_refused_naming_the_file(self):
+        for endpoint in (None, {'smtp_host': '127.0.0.1'}):
+            with self.subTest(endpoint=endpoint):
+                if endpoint:
+                    self.mail_config(**endpoint)
+                with self.assertRaisesRegex(desk.DeskError, r'no SMTP endpoint: DESK/mail\.json'):
+                    self.send(smtp_host=None, smtp_port=None)
+        self.assertEqual(self.smtp.connections, 0)
+
     def test_sandbox_addresses_are_reserved_or_special_use_domains_only(self):
         for ok in ('receiving-desk@agentware.local', 'a@x.test', 'b@example.com', 'c@sub.example.org'):
             self.assertEqual(reply.sandbox_address(ok, 'x'), ok)

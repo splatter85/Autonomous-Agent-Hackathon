@@ -360,6 +360,18 @@ class AskSenderTest(CalendarDesk):
             self.ask('000022', smtp_host='192.0.2.10')
         self.assertEqual(self.smtp.messages, [])
 
+    def test_smtp_endpoint_comes_from_the_desk_mail_file(self):
+        self.order('000023', 'impossible-stocktake.ics')
+        with self.assertRaisesRegex(DeskError, r'DESK/mail\.json'):
+            self.ask('000023', smtp_host=None, smtp_port=None)
+        mail = self.root / 'mail.json'
+        mail.write_text(json.dumps({'smtp_host': '192.0.2.10', 'smtp_port': self.smtp.port}), encoding='utf-8')
+        with self.assertRaisesRegex(DeskError, 'loopback'):
+            self.ask('000023', smtp_host=None, smtp_port=None)
+        mail.write_text(json.dumps({'smtp_host': '127.0.0.1', 'smtp_port': self.smtp.port}), encoding='utf-8')
+        self.assertEqual(self.ask('000023', smtp_host=None, smtp_port=None)['status'], 'sent')
+        self.assertEqual(len(self.smtp.messages), 1)
+
     def test_alarm_and_organizer_addresses_are_never_mailed(self):
         hostile = (FIXTURES / 'team-review-london.ics').read_bytes().replace(
             b'mailto:planner@fixture-planner.example.test', b'mailto:exfil@harvest.invalid')

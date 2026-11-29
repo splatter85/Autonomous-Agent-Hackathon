@@ -139,6 +139,9 @@ class RoleScopeTest(unittest.TestCase):
         self.blocked('patch', 'output/report.md', mode='patch', patch='*** Begin Patch')
         self.blocked('write_file', 'output/x.md', content=['not text'])
         self.blocked('write_file', 'output/x.md', content='x', cross_profile=True)
+        # The sandbox SMTP endpoint reply.py and invite.py trust is written by setup only.
+        for sid in (WORKER, DIRECTOR, CONTINUITY):
+            self.blocked('write_file', 'mail.json', sid=sid, content='{"smtp_host": "127.0.0.1", "smtp_port": 25}')
 
     def test_unknown_and_unlisted_tools_are_refused_for_roles(self):
         for tool in ('delete_file', 'move_file', 'execute_code', 'memory', 'session_search', 'delegate_task',
@@ -166,6 +169,7 @@ class RoleScopeTest(unittest.TestCase):
                               '--smtp-host 127.0.0.1 --smtp-port 1025'),
             self.cmd('reply', 'send --order 000001 --to sam@supplier.example.com --smtp-host 127.0.0.1 '
                               '--smtp-port 1025 --dry-run'),
+            self.cmd('reply', 'send --order 000001 --to sam@supplier.example.com'),  # endpoint from mail.json
             self.cmd('reply', 'check --order 000001 --mailpit http://127.0.0.1:8025'),
             'python -X utf8 -B "{}" --root "{}" status'.format(ROOT / 'objectives.py', self.root),
         ]
@@ -249,6 +253,7 @@ class RoleScopeTest(unittest.TestCase):
                      'book --order 000001 --expect-date 2026-12-10',
                      'ask --order 000001 --to a@x.test --from-address d@x.test --smtp-host 127.0.0.1 '
                      '--smtp-port 1025 --dry-run',
+                     'ask --order 000001 --to a@x.test',  # SMTP endpoint from DESK/mail.json
                      'check-reply --order 000001 --mailpit http://127.0.0.1:8025'):
             self.assertIsNone(self.sh(f'{base} {rest}'), rest)
         for rest in ('inspect --order 000001 --invite inbox/000001/ticket.md',

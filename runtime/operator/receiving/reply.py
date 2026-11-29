@@ -1,7 +1,7 @@
 """Same-thread reply to the original email sender, through the local sandbox SMTP only. Model-free.
 
-  python -B reply.py --root DESK send --order 000003 --to supplier@example.test.invalid \
-      --smtp-host 127.0.0.1 --smtp-port 1025 [--dry-run]
+  python -B reply.py --root DESK send --order 000003 --to supplier@example.test.invalid [--dry-run]
+      [--smtp-host 127.0.0.1 --smtp-port 1025]   (default: DESK/mail.json, written by setup)
   python -B reply.py --root DESK check --order 000003 --mailpit http://127.0.0.1:8025
   python -B reply.py --root DESK settle --order 000003 --not-sent --owner-confirmed --reference '...'  (owner only)
 
@@ -50,6 +50,8 @@ from desk import DeskError, complete_order_text, desk_root, inside, write_text
 TEST_SUFFIXES = ('.test', '.invalid', '.localhost', '.local', '.example', '.example.com', '.example.net',
                  '.example.org')
 TEST_DOMAINS = ('localhost', 'example.com', 'example.net', 'example.org')
+# The sandbox SMTP endpoint, in the desk root: written by setup/bootstrap.py, not writable by any role.
+MAIL_CONFIG = 'mail.json'
 
 
 class Uncertain(RuntimeError):
@@ -98,6 +100,30 @@ def loopback_host(host: str) -> str:
     except ValueError:
         pass
     raise DeskError(f'SMTP and Mailpit must be on this machine\'s loopback address, not {host!r}')
+
+
+def smtp_endpoint(root: Path, host=None, port=None) -> tuple[str, int]:
+    """The sandbox SMTP host and port. An option given on the command line wins; a missing one comes from
+    DESK/mail.json ({"smtp_host", "smtp_port"}), which setup writes and no role can write. Loopback only."""
+    if host is None or port is None:
+        path = inside(root, MAIL_CONFIG)
+        try:
+            data = json.loads(path.read_text(encoding='utf-8-sig')) if path.is_file() else {}
+        except (OSError, ValueError):
+            raise DeskError(f'DESK/{MAIL_CONFIG} is not readable JSON; ask the owner to fix it') from None
+        if not isinstance(data, dict):
+            raise DeskError(f'DESK/{MAIL_CONFIG} must be a JSON object with smtp_host and smtp_port')
+        host = data.get('smtp_host') if host is None else host
+        port = data.get('smtp_port') if port is None else port
+        if host is None or port is None:
+            raise DeskError(f'no SMTP endpoint: DESK/{MAIL_CONFIG} is missing or incomplete and --smtp-host/--smtp-port '
+                            'were not given. Do not search for ports; record a dependency for the owner, whose '
+                            f'setup writes DESK/{MAIL_CONFIG}')
+    if not isinstance(host, str) or isinstance(port, bool) or not re.fullmatch(r'\d{1,5}', str(port)):
+        raise DeskError(f'bad SMTP endpoint {host!r}:{port!r}')
+    if not 0 < int(port) < 65536:
+        raise DeskError(f'bad SMTP port {port}')
+    return loopback_host(host), int(port)
 
 
 def smtp_transport(host: str, port: int, sender: str, recipients: list, data: bytes) -> None:
@@ -171,8 +197,8 @@ def draft_body(root: Path, record: dict, entry: dict) -> str:
     return '\n'.join(out + ['', 'Regards,', 'Receiving desk']) + '\n'
 
 
-def send(root: Path, *, order: str, to: str, from_address: str | None = None, smtp_host: str, smtp_port: int,
-         dry_run: bool = False, transport=smtp_transport) -> dict:
+def send(root: Path, *, order: str, to: str, from_address: str | None = None, smtp_host: str | None = None,
+         smtp_port: int | None = None, dry_run: bool = False, transport=smtp_transport) -> dict:
     ledger = ledger_module.load(root)
     record, entry = ledger_module.find(ledger, order)
     if entry['route'] != 'email':
@@ -196,9 +222,7 @@ def send(root: Path, *, order: str, to: str, from_address: str | None = None, sm
     if (target['to'], target['message_id']) != (reply['to'], reply['message_id']):
         raise DeskError(f'order {order} From:/Message-ID: no longer match the ledger; check the order and record')
     from_address = resolve_from(root, from_address)
-    host = loopback_host(smtp_host)
-    if not 0 < int(smtp_port) < 65536:
-        raise DeskError(f'bad SMTP port {smtp_port}')
+    host, port = smtp_endpoint(root, smtp_host, smtp_port)
     body = draft_body(root, record, entry)
     draft = inside(root, Path('output') / 'replies' / f'{order}-body.txt', write=True)
     write_text(draft, body)
@@ -226,7 +250,7 @@ def send(root: Path, *, order: str, to: str, from_address: str | None = None, sm
                  subject_sent=message['Subject'], body_sha256=hashlib.sha256(body.encode('utf-8')).hexdigest())
     ledger_module.save(root, ledger)
     try:
-        transport(host, int(smtp_port), from_address, [reply['to']], data)
+        transport(host, port, from_address, [reply['to']], data)
     except (ConnectionRefusedError, smtplib.SMTPConnectError, smtplib.SMTPRecipientsRefused,
             smtplib.SMTPSenderRefused) as error:
         reply['state'] = 'not-sent'
@@ -329,8 +353,8 @@ def main(argv=None) -> int:
     out.add_argument('--order', required=True)
     out.add_argument('--to', required=True)
     out.add_argument('--from-address', default=None, help="optional; must be the desk's own mailbox")
-    out.add_argument('--smtp-host', required=True)
-    out.add_argument('--smtp-port', required=True, type=int)
+    out.add_argument('--smtp-host', default=None, help='optional; default from DESK/mail.json')
+    out.add_argument('--smtp-port', default=None, type=int, help='optional; default from DESK/mail.json')
     out.add_argument('--dry-run', action='store_true', help='write the copy only; send nothing')
     look = commands.add_parser('check')
     look.add_argument('--order', required=True)
