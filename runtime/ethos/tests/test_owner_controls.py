@@ -241,6 +241,29 @@ class ChatControls(OwnerControlsBase):
         self.assertEqual(self.apply()['applied'], [])
         self.assertTrue(self.run_state()['owner_hold'])
 
+    def test_a_stop_given_after_the_start_was_typed_wins_wherever_it_lands(self):
+        from unittest.mock import patch
+        self.held()
+        self.desktop('start')
+        real_events = owner_controls.chat_events
+
+        def read_then_stop(*args, **kwargs):
+            events = real_events(*args, **kwargs)
+            owner_controls.objectives.stop(self.root, 'owner STOP after the start was read')
+            return events
+
+        with patch.object(owner_controls, 'chat_events', side_effect=read_then_stop):
+            result = self.apply()
+        self.assertEqual(result['applied'], [])
+        self.assertIn('superseded', result['refused'][-1]['reason'])
+        run = self.run_state()
+        self.assertEqual((run['enabled'], run['owner_hold']), (False, True))
+        self.assertTrue(self.ledger()['stopped'])
+        self.desktop('start')  # a start typed after that STOP releases it
+        result = self.apply()
+        self.assertEqual([r['action'] for r in result['applied']], ['start'])
+        self.assertFalse(self.run_state()['owner_hold'])
+
     def test_a_stop_interrupted_before_the_desk_changes_is_reasserted(self):
         from unittest.mock import patch
         self.apply()
