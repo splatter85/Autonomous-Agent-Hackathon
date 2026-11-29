@@ -170,7 +170,8 @@ def main(argv=None) -> int:
     ap.add_argument('--check', action='store_true', help='read-only progress report')
     args = ap.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):  # Hermes prints symbols a cp1252 console cannot show
-        stream.reconfigure(errors='replace')
+        if hasattr(stream, 'reconfigure'):
+            stream.reconfigure(errors='replace')
     desk = args.desk.absolute()
     try:
         if not (desk / 'current-objectives.json').is_file():

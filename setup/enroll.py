@@ -37,6 +37,7 @@ import sqlite3
 import subprocess
 import sys
 import uuid
+from contextlib import closing
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -266,7 +267,7 @@ class Enrollment:
         home = self.profile_home(profile)
         route = None
         try:
-            with sqlite3.connect(f'file:{(home / "state.db").as_posix()}?mode=ro', uri=True, timeout=10) as db:
+            with closing(sqlite3.connect(f'file:{(home / "state.db").as_posix()}?mode=ro', uri=True, timeout=10)) as db:
                 found = db.execute('select session_key from sessions where id=?', (sid,)).fetchone()
                 route = found[0] if found else None
         except sqlite3.Error as exc:
@@ -405,7 +406,8 @@ def main(argv=None):
     ap.add_argument('--dry-run', action='store_true', help='print every command and file; change nothing')
     args = ap.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):  # Hermes prints symbols a cp1252 console cannot show
-        stream.reconfigure(errors='replace')
+        if hasattr(stream, 'reconfigure'):
+            stream.reconfigure(errors='replace')
     if not re.fullmatch(r'[a-z0-9][a-z0-9-]*', args.intake_profile) or args.intake_profile == 'default':
         ap.error('--intake-profile must be a lowercase profile name other than default')
     if not re.fullmatch(r'[a-z0-9][a-z0-9_-]*', args.provider):

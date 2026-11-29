@@ -340,7 +340,8 @@ def main(argv=None):
     ap.add_argument('--verify', action='store_true', help='check everything and run both unit suites; change nothing')
     args = ap.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):  # Hermes prints symbols a cp1252 console cannot show
-        stream.reconfigure(errors='replace')
+        if hasattr(stream, 'reconfigure'):
+            stream.reconfigure(errors='replace')
     step = 'Python'
     try:
         desk = Path(args.desk)
