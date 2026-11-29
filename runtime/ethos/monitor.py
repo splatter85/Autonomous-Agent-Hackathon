@@ -29,8 +29,8 @@ from contextlib import contextmanager, suppress
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from local_files import (canonical_order, has_complete_order, is_redirected, local_directory, order_header,  # noqa: E402
-                         order_predates_capture, write_json)
+from local_files import (canonical_order, has_complete_order, is_redirected, local_directory,  # noqa: E402
+                         order_predates_capture, publication, write_json)
 from monitor_policy import DRIFT_TOOL_ITEMS, WAKE_ATTEMPTS, Observation, choose  # noqa: E402
 import objectives  # noqa: E402
 import owner_controls  # noqa: E402
@@ -759,26 +759,16 @@ def ingest_backlog(root: Path, stale_seconds: float = 60.0) -> int:
 
 
 def inbox_waiting(root: Path) -> list[str]:
-    """Numbers of captured inbox items whose work order is not complete yet.
+    """Numbers of captured inbox items whose work order is not complete yet (publication.inbox_waiting).
 
-    An order written before its item was captured is not about that item: Intake is woken for it.
-    A numbered folder without a manifest is not a captured item; the spool sets it aside.
+    One rule for the monitor's Intake wake and Intake's write guard, which allows numbered writes
+    only for the first eligible item (publication.current_item: not parked, and no older item
+    complete but still unarchived, frozen PUB-01).
     """
-    waiting = []
-    inbox = root / 'inbox'
-    if not inbox.is_dir():
-        return waiting
-    for item in sorted(inbox.iterdir()):
-        if not (item.is_dir() and item.name.isdigit()) or not (item / 'source.json').is_file():
-            continue
-        order = root / 'work-orders' / item.name / 'order.md'
-        try:
-            done = has_complete_order(order) and not order_predates_capture(order, item / 'source.json')
-        except OSError:
-            done = False
-        if not done:
-            waiting.append(item.name)
-    return waiting
+    return publication.inbox_waiting(root)
+
+
+HOLD_PREFIXES = ('held:', 'unbound')
 
 
 def worker_order_scan(root: Path, desk: dict, parked=frozenset()) -> tuple[str | None, list[dict]]:
@@ -787,10 +777,16 @@ def worker_order_scan(root: Path, desk: dict, parked=frozenset()) -> tuple[str |
     The header signals work availability, not authorization. Nothing unreadable is dropped silently.
     Orders already recorded as closed, parked or current are not offered; an order number in
     `parked` (the monitor parked it after its wake limit) is passed over and flagged.
+    ECH-6: the package is recomputed against its archive manifest (publication.admission_hold). A
+    changed, unbound (legacy), incomplete or "No" order in originals/ is flagged with a stable hold
+    text (`hold: true`) and not offered; the Worker's task admission applies the same check.
+    The scan covers every archived order, so flags after the first ready order are reported too;
+    the first ready order is still the one offered. A missing or redirected source.json is a hold.
     """
     originals = root / 'originals'
     orders = root / 'work-orders'
     flags: list[dict] = []
+    first = None
     if not originals.is_dir() or not orders.is_dir() or is_redirected(originals) or is_redirected(orders):
         return None, flags
     recorded = [*(desk.get('closed_tasks') or []), *(desk.get('parked_tasks') or []), desk.get('current_task')]
@@ -805,31 +801,34 @@ def worker_order_scan(root: Path, desk: dict, parked=frozenset()) -> tuple[str |
         manifest = originals / number / 'source.json'
         order = root / relative
         try:
-            if (is_redirected(manifest) or not manifest.is_file() or manifest.stat().st_nlink != 1
-                    or is_redirected(order.parent) or is_redirected(order) or not order.is_file()
-                    or order.stat().st_nlink != 1):
+            if is_redirected(manifest) or not manifest.is_file() or manifest.stat().st_nlink != 1:
+                flags.append({'number': number, 'reason': publication.HOLD_SOURCE, 'hold': True})
+                continue
+            if (is_redirected(order.parent) or is_redirected(order)
+                    or order.exists() and (not order.is_file() or order.stat().st_nlink != 1)):
+                flags.append({'number': number, 'hold': True,
+                              'reason': f'{publication.HOLD_CHANGED} (a package entry is missing, linked or unreadable)'})
                 continue
             source = read_json(manifest, {})
             if not isinstance(source, dict) or source.get('number') != number or source.get('source') not in ('mailpit', 'desk-drop'):
                 flags.append({'number': number, 'reason': 'archived item manifest does not match its number'})
                 continue
-            if not has_complete_order(order):
-                continue
-            if order_predates_capture(order, manifest):
+            if has_complete_order(order) and order_predates_capture(order, manifest):
                 flags.append({'number': number, 'reason': 'order was written before its item was captured'})
                 continue
-            answer, problem = order_header(order, number)
-            if problem:
-                flags.append({'number': number, 'reason': problem})
-            elif answer == 'yes' and number in parked:
+            hold, _ = publication.admission_hold(root, number)
+            if hold:
+                flags.append({'number': number, 'reason': hold,
+                              **({'hold': True} if hold.startswith(HOLD_PREFIXES) else {})})
+            elif number in parked:
                 flags.append({'number': number, 'reason': 'parked by the monitor after repeated wakes',
                               'parked': True})
-            elif answer == 'yes':
-                return number, flags
+            elif first is None:
+                first = number  # offered; later ready orders simply wait their turn
         except OSError:
             flags.append({'number': number, 'reason': 'order could not be read'})
             continue
-    return None, flags
+    return first, flags
 
 
 # --- gateway client ------------------------------------------------------------------------------
@@ -906,7 +905,9 @@ async def observe(root: Path, role: str, gw: Gateway, home: Path, state: dict) -
     if role == 'intake':
         waiting = [] if no_new_work else inbox_waiting(root)
         backlog = ingest_backlog(root)
-        ready = [number for number in waiting if not is_parked(state, f'intake:{number}')]
+        parked = {number for number in waiting if is_parked(state, f'intake:{number}')}
+        # ready[0] is publication.current_item: a later item waits until older completed items are archived
+        ready = [] if no_new_work else publication.eligible_items(root, parked)
         passed_over = tuple(number for number in waiting if ready and int(number) < int(ready[0]))
         current_work = bool(ready) or running
         trigger = ready[0] if ready else None
@@ -916,7 +917,8 @@ async def observe(root: Path, role: str, gw: Gateway, home: Path, state: dict) -
         # and the Worker may park the waiting task (objectives.py park) to admit it.
         if not running and (not task or task_waiting) and not no_new_work:
             trigger, flags = worker_order_scan(root, desk, parked_orders(state))
-            passed_over = tuple(f['number'] for f in flags if f.get('parked')) if trigger else ()
+            passed_over = (tuple(f['number'] for f in flags if f.get('parked') and int(f['number']) < int(trigger))
+                           if trigger else ())
         current_work = (bool(task) and not task_waiting) or trigger is not None
     waiting_for_owner = task_waiting and trigger is None
     execution = ('active' if running else
@@ -1043,6 +1045,10 @@ async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool
         record['released'] = released  # parked identities retried after a change
     if progressed:
         record['progress_reset'] = progressed  # the task moved forward: its wake count starts again
+    if role == 'intake':
+        pending = publication.archive_pending(root)
+        if pending:
+            record['archive_pending'] = pending  # later items wait for its archive (PUB-01); see inbox.py held
     if role == 'worker':
         desk = read_json(root / 'current-objectives.json', {})
         flags = worker_order_scan(root, desk if isinstance(desk, dict) else {}, parked_orders(state))[1]

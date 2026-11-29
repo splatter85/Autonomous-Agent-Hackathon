@@ -10,7 +10,8 @@ import time
 import uuid
 from pathlib import Path, PureWindowsPath
 
-from local_files import canonical_order, is_redirected, local_directory, regular_file, serialized, write_json
+from local_files import (canonical_order, is_redirected, local_directory, publication, regular_file, serialized,
+                         write_json)
 
 RECORD = 'current-objectives.json'
 BINDINGS = 'role-bindings.json'
@@ -370,11 +371,12 @@ def park(root: Path, task_id: str, session_id: str) -> dict:
         return data
 
 
-def resume_parked(root: Path, task_id: str, session_id: str) -> dict:
+def resume_parked(root: Path, task_id: str, session_id: str, expected_revision: int | None = None) -> dict:
     """Worker-only: make a parked task the active task again once no other task is active."""
     with serialized(root, '.objectives-lock.sqlite'):
         identity = worker_identity(root, session_id)
         data = load(root)
+        check_revision(data, expected_revision)
         if data['run'].get('owner_hold') is not False:
             raise ValueError('owner hold in force or unknown; a parked task is not resumed under it')
         if timer_blocks_new_work(data.get('run')):
@@ -387,6 +389,7 @@ def resume_parked(root: Path, task_id: str, session_id: str) -> dict:
         if data.get('current_task'):
             raise ValueError(f"task {data['current_task'].get('id')} is active; close or park it first")
         task = {key: value for key, value in match[0].items() if key != 'parked_by'}
+        recheck_package(root, task)
         data['current_task'] = dict(task, state='open', resumed_by=identity)
         data['parked_tasks'] = [task for task in parked if task.get('id') != task_id]
         data['revision'] += 1
@@ -426,8 +429,47 @@ def previous_order(task) -> str | None:
     return task.get('order') if isinstance(task, dict) else None
 
 
+def check_revision(data: dict, expected: int | None) -> None:
+    """TASK-STALE-01: a transition quoting an older revision is a stale observation and changes nothing.
+
+    The token is optional (a call without it behaves as before). `objectives.py status` and the output
+    of every task command give the current revision; the monitor's wake text does not.
+    """
+    if expected is not None and data.get('revision') != expected:
+        raise ValueError(f"stale observation: the desk record is at revision {data.get('revision')}, not "
+                         f'{expected}; read objectives.py status and retry with the current revision')
+
+
+def recheck_package(root: Path, task: dict) -> None:
+    """Resuming a parked task re-runs the admission check for a task that recorded a package binding:
+    a changed package, or a manifest that is no longer the one bound at admission, is held."""
+    bound = task.get('package')
+    if not isinstance(bound, dict) or not isinstance(task.get('order'), str):
+        return
+    evidence = admit_package(root, task['order'])
+    if evidence.get('manifest_sha256') != bound.get('manifest_sha256'):
+        raise ValueError(f'{publication.HOLD_CHANGED} (the archive manifest is not the one bound at admission); '
+                         'the parked task was not resumed')
+
+
+def admit_package(root: Path, order: str) -> dict:
+    """ECH-6 consume boundary: recompute the archived package and bind its manifest digest to the task.
+
+    A changed, unbound (legacy), incomplete, "No", no-work or unarchived order is held: the
+    admission is refused with the publication hold text and nothing is recorded.
+    """
+    match = re.fullmatch(r'work-orders/([0-9]{6,})/order\.md', order)
+    if not match:
+        raise ValueError('a task admits only a numbered work order (work-orders/NNNNNN/order.md)')
+    hold, evidence = publication.admission_hold(root, match.group(1))
+    if hold:
+        raise ValueError(f'{hold}; the task was not admitted (see monitor.py --status order_flags)')
+    return evidence
+
+
 def set_task(root: Path, task_id: str, order: str | None, state: str | None,
-             evidence: list[str], dependencies: list[str], close: bool, no_order: bool = False) -> dict:
+             evidence: list[str], dependencies: list[str], close: bool, no_order: bool = False,
+             expected_revision: int | None = None) -> dict:
     """Worker-owned task transition on the one Current Objectives record.
 
     A work-order path is recorded in one spelling (work-orders/NNNNNN/order.md), and a close must
@@ -444,6 +486,7 @@ def set_task(root: Path, task_id: str, order: str | None, state: str | None,
     evidence = [relative_value(item, 'evidence') for item in evidence]
     with serialized(root, '.objectives-lock.sqlite'):
         data = load(root)
+        check_revision(data, expected_revision)
         current = data.get('current_task')
         closed_tasks = data.get('closed_tasks') or []
         already_closed = any(task.get('id') == task_id for task in closed_tasks)
@@ -465,6 +508,9 @@ def set_task(root: Path, task_id: str, order: str | None, state: str | None,
                              'different work order until the owner starts a new run')
         if order:
             refuse_second_task(data, task_id, order, root)
+        package = None
+        if order and not close and order != previous_order(current):
+            package = admit_package(root, order)
         previous = current or {}
         task = {'id': task_id, 'order': order or previous.get('order'), 'state': 'closed' if close else state,
                 'evidence': list(dict.fromkeys([*previous.get('evidence', []), *evidence])),
@@ -476,6 +522,10 @@ def set_task(root: Path, task_id: str, order: str | None, state: str | None,
             task['no_order'] = True
         if 'checkpoint' in previous and task['order'] == previous.get('order'):
             task['checkpoint'] = previous['checkpoint']
+        if package is not None:
+            task['package'] = package  # binding evidence recorded at admission
+        elif 'package' in previous and task['order'] == previous.get('order'):
+            task['package'] = previous['package']
         if close:
             data['closed_tasks'] = closed_tasks + [task]
             data['current_task'] = None
@@ -543,6 +593,8 @@ def main():
     task.add_argument('--dependency', action='append', default=[])
     task.add_argument('--close', action='store_true')
     task.add_argument('--no-order', action='store_true', help='close a task that came from no work order')
+    task.add_argument('--expect-revision', type=int,
+                      help='refuse the transition unless the desk record is still at this revision')
     run = actions.add_parser('run')
     run.add_argument('--reason', required=True)
     run.add_argument('--session', help='enrolled native role session id setting run for authorized work')
@@ -559,6 +611,9 @@ def main():
         command = actions.add_parser(name, help=text)
         command.add_argument('--id', required=True)
         command.add_argument('--session', required=True, help='enrolled native Worker session id')
+        if name == 'resume-parked':
+            command.add_argument('--expect-revision', type=int,
+                                 help='refuse unless the desk record is still at this revision')
     actions.add_parser('stop').add_argument('--reason', required=True)
     actions.add_parser('hash').add_argument('path')
     args = parser.parse_args()
@@ -575,8 +630,8 @@ def main():
             case 'receipt': result = asyncio.run(inspect_peer(root, args.role, args.admission_id))
             case 'task':
                 if args.id:
-                    result = set_task(root, args.id, args.order, args.state,
-                                      args.evidence, args.dependency, args.close, args.no_order)
+                    result = set_task(root, args.id, args.order, args.state, args.evidence, args.dependency,
+                                      args.close, args.no_order, args.expect_revision)
                     if not args.close:
                         result = with_task_boundary(root, result)
                 else:
@@ -588,7 +643,8 @@ def main():
             case 'pause': result = pause(root, args.reason, args.session)
             case 'checkpoint': result = checkpoint(root, args.id, args.next_step, args.session)
             case 'park': result = park(root, args.id, args.session)
-            case 'resume-parked': result = with_task_boundary(root, resume_parked(root, args.id, args.session))
+            case 'resume-parked':
+                result = with_task_boundary(root, resume_parked(root, args.id, args.session, args.expect_revision))
             case 'hash': result = file_hash(root, args.path)
             case 'run': result = resume(root, args.reason, args.session, args.owner_input)
         print(json.dumps(result))

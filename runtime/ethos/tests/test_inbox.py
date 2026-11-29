@@ -423,6 +423,62 @@ class InboxTest(unittest.TestCase):
         self.assertEqual(self.run_inbox('scan')['saved'], ['000003'])
         self.assertTrue((filed / 'ticket.md').exists(), 'no-work is never emptied')
 
+    # ECH-6 H-04: the archive records the published package where Intake cannot write.
+
+    def test_archive_records_a_package_manifest_of_the_order_and_every_attachment(self):
+        import hashlib
+        self.ticket('wanted.ready', 100)
+        self.ticket('unwanted.ready', 200)
+        self.run_inbox('scan')
+        files = {'000001': {'order.md': '# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n',
+                            'counts.txt': 'count=10\n', 'notes/detail.txt': 'nested\n'},
+                 '000002': {'order.md': '# Work order 000002\n\nWork requested: No.\n\nEND OF ORDER\n'}}
+        for number, named in files.items():
+            for name, text in named.items():
+                path = self.root / 'work-orders' / number / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(text.encode())
+        result = self.run_inbox('scan')
+        self.assertEqual((result['archived'], result['no_work']), (['000001'], ['000002']))
+        for folder, number in (('originals', '000001'), ('no-work', '000002')):
+            manifest = json.loads((self.root / folder / number / 'package.json').read_text())
+            self.assertEqual(manifest['schema'], 'ethos.work-order-package.v1')
+            self.assertEqual(manifest['number'], number)
+            expected = sorted(({'path': f'work-orders/{number}/{name}',
+                                'sha256': hashlib.sha256(text.encode()).hexdigest()}
+                               for name, text in files[number].items()), key=lambda row: row['path'])
+            self.assertEqual(manifest['files'], expected)
+        self.assertFalse((self.root / 'inbox' / '000001').exists())
+
+    def test_a_package_with_a_linked_attachment_is_held_not_archived(self):
+        self.ticket('wanted.ready', 100)
+        self.run_inbox('scan')
+        folder = self.root / 'work-orders' / '000001'
+        folder.mkdir(parents=True)
+        os.link(self.root / 'inbox/000001/ticket.md', folder / 'borrowed.md')
+        (folder / 'order.md').write_text('# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n')
+        result = self.run_inbox('scan')
+        self.assertEqual(result['archived'], [])
+        self.assertIn('package', result['held'][0]['reason'])
+        self.assertTrue((self.root / 'inbox' / '000001').is_dir())
+
+    def test_the_owner_binds_a_legacy_archive_once(self):
+        self.ticket('wanted.ready', 100)
+        self.run_inbox('scan')
+        order = self.root / 'work-orders' / '000001' / 'order.md'
+        order.parent.mkdir(parents=True)
+        order.write_text('# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n')
+        self.run_inbox('scan')
+        manifest = self.root / 'originals' / '000001' / 'package.json'
+        manifest.unlink()  # a pre-ECH-6 archive
+        bound = self.run_inbox('bind', '000001')
+        self.assertEqual(bound['bound'], '000001')
+        self.assertEqual(json.loads(manifest.read_text())['files'][0]['path'], 'work-orders/000001/order.md')
+        again = subprocess.run([sys.executable, '-B', str(SCRIPT), '--root', str(self.root), 'bind', '000001'],
+                               capture_output=True, text=True)
+        self.assertNotEqual(again.returncode, 0)
+        self.assertIn('already has a manifest', again.stderr)
+
     # 3J: each captured email's sender gets a model-free sender_kind.
 
     def capture_fixtures(self, names):

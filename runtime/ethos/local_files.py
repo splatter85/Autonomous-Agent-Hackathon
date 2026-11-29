@@ -10,6 +10,27 @@ from contextlib import contextmanager
 from pathlib import Path
 
 
+def _load_publication():
+    """The publication rules live with the Intake plugin, which is copied alone into its profile;
+    the checkout's spool, monitor and objectives load that one file so they share its rules."""
+    import importlib.util
+    import sys
+    name = 'ethos_intake_publication'
+    if name not in sys.modules:
+        source = Path(__file__).resolve().parent / 'plugins' / 'ethos-intake-scope' / 'publication.py'
+        spec = importlib.util.spec_from_file_location(name, source)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        sys.modules[name] = module
+    return sys.modules[name]
+
+
+publication = _load_publication()
+has_complete_order = publication.has_complete_order
+order_predates_capture = publication.order_predates_capture
+order_header = publication.order_header
+
+
 def is_redirected(path: Path) -> bool:
     if path.is_symlink():
         return True
@@ -36,55 +57,6 @@ def local_directory(path: Path, *, create: bool = False) -> Path:
 
 def regular_file(path: Path) -> bool:
     return not is_redirected(path) and path.is_file()
-
-
-def has_complete_order(path: Path) -> bool:
-    if is_redirected(path.parent) or not regular_file(path):
-        return False
-    last = b''
-    with path.open('rb') as stream:
-        for last in stream:
-            pass
-    return last.rstrip(b'\r\n') == b'END OF ORDER'
-
-
-def order_predates_capture(order: Path, manifest: Path) -> bool:
-    """An order last written before its item was captured cannot be about that item.
-
-    The spool writes source.json just before it publishes an item; a role's later write of the
-    order always carries a newer modification time. A missing manifest fails closed.
-    """
-    try:
-        return order.stat().st_mtime_ns < manifest.stat().st_mtime_ns
-    except OSError:
-        return True
-
-
-def _header_words(line: bytes) -> str:
-    text = line.decode('utf-8', errors='replace').lstrip('﻿').replace('*', '').strip()
-    return ' '.join(text.split()).casefold()
-
-
-def order_header(order: Path, number: str) -> tuple[str | None, str | None]:
-    """('yes'|'no', None) for a readable header, else (None, reason).
-
-    Tolerates trivial slips (case, bold, a missing or doubled full stop, spacing, extra blank
-    lines); a wrong item number or a missing Work requested line is a flag, not a guess.
-    """
-    with order.open('rb') as stream:
-        lines = [stream.readline(256) for _ in range(8)]
-    content = [_header_words(line) for line in lines if line.strip()]
-    if len(content) < 2:
-        return None, 'order header is incomplete'
-    heading = re.fullmatch(r'#*\s*work order\s+([0-9]{6,})\.*', content[0])
-    if not heading:
-        return None, 'first line is not "# Work order NNNNNN"'
-    if heading.group(1) != number:
-        return None, f'header names item {heading.group(1)}, not {number}'
-    marker = re.fullmatch(r'work requested\s*:\s*(yes|no)\s*\.*', content[1])
-    if not marker:
-        return None, 'no "Work requested: Yes." or "Work requested: No." line after the heading'
-    return marker.group(1), None
 
 
 @contextmanager
