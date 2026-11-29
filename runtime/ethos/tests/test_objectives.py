@@ -340,6 +340,52 @@ class ObjectivesTest(unittest.TestCase):
         closed = self.run_cli('task', '--id', 'a', '--close', '--expect-revision', str(resumed['revision']))
         self.assertIsNone(closed['current_task'])
 
+    def legacy_parked(self, task_id, number):
+        """A task parked before ECH-6: a numbered order, no recorded package binding."""
+        record = self.root / 'current-objectives.json'
+        data = json.loads(record.read_text())
+        data.setdefault('parked_tasks', []).append({'id': task_id, 'order': f'work-orders/{number}/order.md',
+                                                    'state': 'waiting', 'evidence': [], 'dependencies': ['reply']})
+        record.write_text(json.dumps(data))
+
+    def resumer(self):
+        worker = self.bind()
+        return lambda task_id, **kw: self.run_cli('resume-parked', '--session', worker, '--id', task_id, **kw)
+
+    def test_resuming_a_legacy_parked_task_without_an_archive_is_held(self):
+        resume = self.resumer()
+        self.legacy_parked('none', '000001')
+        self.assertIn('held: order is not archived in originals yet', resume('none', ok=False))
+        self.assertIsNone(self.run_cli('status')['current_task'])
+
+    def test_resuming_a_legacy_parked_task_without_a_manifest_is_unbound_until_bound(self):
+        import hashlib
+        resume = self.resumer()
+        self.archive('000002')
+        manifest = self.root / 'originals/000002/package.json'
+        manifest.unlink()
+        self.legacy_parked('legacy', '000002')
+        self.assertIn('unbound (no manifest, legacy): held until bound with inbox.py bind (operator step)',
+                      resume('legacy', ok=False))
+        self.assertIsNone(self.run_cli('status')['current_task'])
+        bound = subprocess.run([sys.executable, '-B', str(SCRIPT.parent / 'inbox.py'), '--root', str(self.root),
+                                'bind', '000002'], capture_output=True, text=True)
+        self.assertEqual(bound.returncode, 0, bound.stderr)
+        resumed = resume('legacy')['current_task']
+        self.assertEqual((resumed['id'], resumed['state']), ('legacy', 'open'))
+        self.assertEqual(resumed['package']['manifest_sha256'], hashlib.sha256(manifest.read_bytes()).hexdigest())
+
+    def test_resuming_a_legacy_parked_task_with_a_valid_archive_records_its_binding(self):
+        import hashlib
+        resume = self.resumer()
+        self.archive('000003')
+        self.legacy_parked('valid', '000003')
+        resumed = resume('valid')['current_task']
+        self.assertEqual(resumed['package'], {
+            'manifest': 'originals/000003/package.json', 'files': 1,
+            'manifest_sha256': hashlib.sha256((self.root / 'originals/000003/package.json').read_bytes()).hexdigest()})
+        self.assertEqual(self.run_cli('status')['current_task']['package'], resumed['package'])
+
     def test_resuming_a_parked_task_rechecks_its_package(self):
         worker = self.bind()
         order = self.archive('000001', attachments={'counts.txt': 'count=10\n'})

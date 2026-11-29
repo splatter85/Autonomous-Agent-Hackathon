@@ -441,12 +441,16 @@ def check_revision(data: dict, expected: int | None) -> None:
 
 
 def recheck_package(root: Path, task: dict) -> None:
-    """Resuming a parked task re-runs the admission check for a task that recorded a package binding:
-    a changed package, or a manifest that is no longer the one bound at admission, is held."""
-    bound = task.get('package')
-    if not isinstance(bound, dict) or not isinstance(task.get('order'), str):
+    """Resuming a parked task with a work order re-runs the full admission check (same hold texts as
+    task --order). A task that recorded a package binding is held if the manifest is no longer the one
+    bound at admission; a task parked before ECH-6 (no binding) has its binding recorded now."""
+    if not isinstance(task.get('order'), str):
         return
+    bound = task.get('package')
     evidence = admit_package(root, task['order'])
+    if not isinstance(bound, dict):
+        task['package'] = evidence
+        return
     if evidence.get('manifest_sha256') != bound.get('manifest_sha256'):
         raise ValueError(f'{publication.HOLD_CHANGED} (the archive manifest is not the one bound at admission); '
                          'the parked task was not resumed')
