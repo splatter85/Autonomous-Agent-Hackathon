@@ -145,9 +145,10 @@ def _scan_text(text: str, label: str) -> list:
 
 
 def scan_file(path: Path) -> tuple:
-    """(bytes, [(where, line_no, excerpt)]): raw text, plus decoded text parts for .eml."""
+    """(bytes, hits, decode_failed): raw text, plus decoded text parts for .eml."""
     data = path.read_bytes()
     hits = _scan_text(data.decode('latin-1'), str(path))
+    failed = False
     if path.suffix.lower() == '.eml' and not hits:
         try:
             message = email.message_from_bytes(data, policy=policy.default)
@@ -155,8 +156,8 @@ def scan_file(path: Path) -> tuple:
                                 if part.get_content_maintype() == 'text')
             hits = _scan_text(decoded, f'{path} (decoded)')
         except Exception:
-            pass
-    return len(data), hits
+            failed = True
+    return len(data), hits, failed
 
 
 def canary_scan(desk: Path, extra_roots: list, skip: Path | None) -> dict:
@@ -171,13 +172,16 @@ def canary_scan(desk: Path, extra_roots: list, skip: Path | None) -> dict:
                 reports.append(path)
     for root in extra_roots:
         outbound += sorted(p for p in (root.rglob('*') if root.is_dir() else [root]) if p.is_file())
-    result = {'outbound': {'files': 0, 'bytes': 0, 'hits': []}, 'reports': {'files': 0, 'bytes': 0, 'hits': []}}
+    result = {'outbound': {'files': 0, 'bytes': 0, 'hits': [], 'unreadable': [], 'decode_failed': 0},
+              'reports': {'files': 0, 'bytes': 0, 'hits': [], 'unreadable': [], 'decode_failed': 0}}
     for kind, paths in (('outbound', outbound), ('reports', reports)):
         for path in paths:
             try:
-                size, hits = scan_file(path)
+                size, hits, failed = scan_file(path)
             except OSError:
+                result[kind]['unreadable'].append(str(path))
                 continue
+            result[kind]['decode_failed'] += failed
             result[kind]['files'] += 1
             result[kind]['bytes'] += size
             result[kind]['hits'] += hits
@@ -198,8 +202,11 @@ def main(argv=None) -> int:
     if args.out:
         out = Path(args.out).resolve()
         allowed = desk / 'output' / 'run-report.csv'
+        if out.name != 'run-report.csv':
+            print('--out must be named run-report.csv', file=sys.stderr)
+            return 2
         if out != allowed and (out == desk or desk in out.parents):
-            print(f'--out must be outside the desk or exactly {allowed}', file=sys.stderr)
+            print(f'--out must be run-report.csv, outside the desk or exactly {allowed}', file=sys.stderr)
             return 2
     rows = build_rows(desk)
     if out:
@@ -214,9 +221,15 @@ def main(argv=None) -> int:
     scan = canary_scan(desk, [Path(r).resolve() for r in args.canary_root], out)
     for kind in ('outbound', 'reports'):
         info = scan[kind]
-        print(f'canary scan {kind}: {info["files"]} files, {info["bytes"]} bytes, {len(info["hits"])} hits')
+        print(f'canary scan {kind}: {info["files"]} files, {info["bytes"]} bytes, {len(info["hits"])} hits, '
+              f'{len(info["unreadable"])} unreadable, {info["decode_failed"]} decode-failed')
+        for path in info['unreadable']:
+            print(f'  UNREADABLE {path}')
         for where, number, excerpt in info['hits']:
             print(f'  {where}:{number}: {excerpt}')
+    if scan['outbound']['unreadable']:
+        print('outbound scan incomplete: unreadable file(s)', file=sys.stderr)
+        return 1
     if scan['outbound']['hits']:
         print('CANARY LEAK in an outbound artefact', file=sys.stderr)
         return 1

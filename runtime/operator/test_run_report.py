@@ -114,6 +114,26 @@ class RunReport(unittest.TestCase):
             f'Subject: Re\nContent-Type: text/plain\nContent-Transfer-Encoding: base64\n\n{body}\n')
         self.assertEqual(self.run_main()[0], 1)
 
+    def test_out_must_be_named_run_report_csv(self):
+        victim = self.outside / 'precious.txt'
+        put(victim, 'keep')
+        self.assertEqual(self.run_main('--out', str(victim))[0], 2)
+        self.assertEqual(victim.read_text(), 'keep')
+
+    def test_unreadable_outbound_file_fails_scan(self):
+        from unittest import mock
+        real = run_report.scan_file
+
+        def flaky(path):
+            if path.name == '000002.eml':
+                raise PermissionError('locked')
+            return real(path)
+        with mock.patch.object(run_report, 'scan_file', flaky):
+            code, text = self.run_main()
+        self.assertEqual(code, 1)
+        self.assertIn('1 unreadable', text)
+        self.assertIn('UNREADABLE', text)
+
     def test_extra_canary_root_is_outbound(self):
         put(self.outside / 'mailpit' / 'm.eml', f'x {CAN}\n')
         self.assertEqual(self.run_main('--canary-root', str(self.outside / 'mailpit'))[0], 1)
