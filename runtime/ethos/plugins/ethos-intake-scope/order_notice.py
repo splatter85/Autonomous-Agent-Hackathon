@@ -30,7 +30,7 @@ async def worker_connection(hermes_bin):
 
 
 def destination(scope, host_session, host_profile, host_route, path):
-    from . import _regular
+    from . import _regular, publication
 
     bindings_file = scope.root / 'role-bindings.json'
     _regular(bindings_file)
@@ -56,16 +56,17 @@ def destination(scope, host_session, host_profile, host_route, path):
     if any(task.get('order') == relative for task in desk.get('parked_tasks') or []):
         raise ValueError('this work order already has a parked task')
     number = path.parent.name
-    for folder in ('inbox', 'originals'):
-        manifest = scope.root / folder / number / 'source.json'
-        if manifest.exists():
-            scope._chain((folder, number))
-            _regular(manifest)
-            source = json.loads(manifest.read_bytes())
-            if source.get('number') == number and source.get('source') in ('desk-drop', 'mailpit'):
-                break
-    else:
-        raise ValueError('order has no matching captured inbox item')
+    # ECH-6: the pointer goes only to an archived package that still matches its manifest; before the
+    # spool archives the item, or on any hold, the monitor's order scan is the (visible) fallback.
+    hold, _ = publication.admission_hold(scope.root, number)
+    if hold:
+        raise ValueError(hold)
+    manifest = scope.root / 'originals' / number / 'source.json'
+    scope._chain(('originals', number))
+    _regular(manifest)
+    source = json.loads(manifest.read_bytes())
+    if source.get('number') != number or source.get('source') not in ('desk-drop', 'mailpit'):
+        raise ValueError('order has no matching captured item')
     with path.open('rb') as stream:
         header = [stream.readline(128).rstrip(b'\r\n') for _ in range(3)]
     if (header[:2] != [f'# Work order {number}'.encode('ascii'), b'']

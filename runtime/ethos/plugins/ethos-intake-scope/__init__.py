@@ -10,6 +10,8 @@ import re
 import stat
 from pathlib import Path, PureWindowsPath
 
+from . import publication
+
 READ_ROOTS = frozenset({'inbox', 'work-orders', 'review-pile'})
 WRITE_ROOTS = frozenset({'work-orders', 'review-pile'})
 # Spool-written facts the reply helper trusts; never Intake's to write, even if WRITE_ROOTS widens.
@@ -32,6 +34,10 @@ HEADER_LINES = ('Work requested: Yes.', 'Work requested: No.', '**Work requested
 
 class OrderHeader(ValueError):
     """A finished order whose header the monitor and the order notice would not read."""
+
+
+class NotCurrent(ValueError):
+    """A numbered write outside the one item Intake is working on, or into a published order."""
 
 
 def _check_order_header(number, content):
@@ -153,6 +159,24 @@ class IntakeScope:
             for name in files:
                 _regular(Path(parent) / name)
 
+    def _current_item_only(self, parts):
+        """Numbered work-orders/N and review-pile/N writes: only the current eligible item (the
+        monitor's rule, publication.current_item), and nothing under a work order once its order.md
+        is complete. Drafts stay writable. A write the guard already allowed can still land after
+        the order is completed or archived (PUB-03a, a labelled known gap)."""
+        if not publication.NUMBER.fullmatch(parts[1]):
+            return
+        number = parts[1]
+        current = publication.current_item(self.root, publication.parked_intake_items(self.root))
+        if number == current:
+            return  # its order is a draft, or complete but older than the item (Intake is woken to redo it)
+        if publication.has_complete_order(self.root / 'work-orders' / number / 'order.md'):
+            raise NotCurrent(f'work order {number} is complete; its folder is published and closed to Intake '
+                             'writes. Anything more about it goes in a review-pile note for the current item.')
+        raise NotCurrent(f'item {number} is not the current eligible item'
+                         + (f' ({current}); write only its order and notes.' if current else
+                            '; no captured item is waiting for an order.'))
+
     def _send(self, args):
         path, parts = self._path(args.get('text'))
         if (args.get('to') != 'worker' or len(parts) != 3 or parts[0] != 'work-orders'
@@ -210,10 +234,11 @@ class IntakeScope:
                     _regular(path)
                 except FileNotFoundError:
                     pass
+                self._current_item_only(parts)
                 if (len(parts) == 3 and parts[0] == 'work-orders' and parts[2] == 'order.md'
                         and re.fullmatch(r'[0-9]{6,}', parts[1])):
                     _check_order_header(parts[1], args['content'])
-        except OrderHeader as exc:
+        except (OrderHeader, NotCurrent) as exc:
             return _block(str(exc))
         except (OSError, ValueError, KeyError, TypeError):
             return _block('path, run state or order does not meet the desk policy')

@@ -54,6 +54,7 @@ REPO_PIECES = (
     'runtime/ethos/role-routes.json', 'runtime/ethos/compose.yaml',
     'runtime/ethos/plugins/ethos-intake-scope/plugin.yaml', 'runtime/ethos/plugins/ethos-intake-scope/__init__.py',
     'runtime/ethos/plugins/ethos-intake-scope/order_notice.py',
+    'runtime/ethos/plugins/ethos-intake-scope/publication.py',
     'runtime/ethos/plugins/ethos-role-scope/plugin.yaml', 'runtime/ethos/plugins/ethos-role-scope/__init__.py',
     'runtime/operator/TASK_BOUNDARY.md', 'setup/PROMPT_01_SETUP_ETHOS_V0_25.md',
     'setup/enroll.py', 'setup/sample.py', 'setup/start.py', 'requirements.txt',

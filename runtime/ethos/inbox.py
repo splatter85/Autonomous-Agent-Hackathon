@@ -16,7 +16,7 @@ from pathlib import Path
 from urllib.parse import quote, urlencode, urlsplit
 
 from local_files import (LockBusy, has_complete_order, is_redirected, local_directory, lock_held, order_header,
-                         order_predates_capture, process_lock, regular_file, serialized, write_json)
+                         order_predates_capture, process_lock, publication, regular_file, serialized, write_json)
 
 # A scan failure that must not kill the watcher: files, Mailpit, and the SQLite scan lock.
 SCAN_ERRORS = (OSError, ValueError, OverflowError, KeyError, http.client.HTTPException, sqlite3.Error)
@@ -447,6 +447,15 @@ def complete_orders(inbox: Path, orders: Path, originals: Path, no_work: Path):
                    for folder in (originals, no_work)):
                 held.append({'number': item.name, 'reason': 'archive already exists for this item'})
                 continue
+            # ECH-6: record the published package (order.md and every attachment, path and SHA-256)
+            # inside the item, so it moves with it into originals/ or no-work/, where Intake cannot write.
+            try:
+                record = publication.package_record(orders.parent, item.name)
+            except ValueError:
+                held.append({'number': item.name, 'reason': 'work-order package has a linked, redirected or '
+                                                            'non-regular entry; not archived'})
+                continue
+            write_json(item / publication.MANIFEST, record, replace=True)
             item.rename((no_work if answer == 'no' else originals) / item.name)
         except OSError as exc:
             held.append({'number': item.name, 'reason': f'archive move failed ({type(exc).__name__}); retried'})
@@ -624,6 +633,25 @@ def request_stop(root: Path, timeout: float = 15.0) -> int:
     return 5
 
 
+def bind_legacy(root: Path, number: str) -> dict:
+    """Owner release of a pre-ECH-6 archive: record its current package as the bound one.
+
+    The monitor and the Worker's admission hold an archive without a manifest as "unbound (no
+    manifest, legacy)". Binding says the owner accepts the bytes now in work-orders/N; it never
+    replaces an existing manifest. Any full-access role could run it too: it records, not prevents.
+    """
+    if not publication.NUMBER.fullmatch(number or ''):
+        raise ValueError('bind needs an item number such as 000001')
+    with serialized(root, '.inbox-lock.sqlite', SCAN_LOCK_TIMEOUT):
+        archive = local_directory(root / 'originals' / number)
+        manifest = archive / publication.MANIFEST
+        if manifest.exists() or is_redirected(manifest):
+            raise ValueError(f'originals/{number} already has a manifest; nothing bound')
+        write_json(manifest, publication.package_record(root, number))
+    status, evidence = publication.check_package(root, number, archive)
+    return {'bound': number, **evidence} if status == 'bound' else {'bound': number, 'check': evidence}
+
+
 def run_loop(root: Path, mail, action: str) -> None:
     reported = None
     while True:
@@ -678,11 +706,15 @@ def main():
     parser.add_argument('--root', type=Path, required=True)
     parser.add_argument('--mailpit')
     parser.add_argument('--mailbox', default='receiving@ourshop.test.invalid')
-    parser.add_argument('action', choices=('scan', 'watch', 'stop', 'status'))
+    parser.add_argument('action', choices=('scan', 'watch', 'stop', 'status', 'bind'))
+    parser.add_argument('number', nargs='?', help='bind: the legacy archived item the owner binds')
     args = parser.parse_args()
     try:
         mail = Mailpit(args.mailpit, args.mailbox) if args.mailpit else None
         root = local_directory(args.root.absolute())
+        if args.action == 'bind':
+            print(json.dumps(bind_legacy(root, args.number)))
+            return
         if args.action == 'stop':
             sys.exit(request_stop(root))
         if args.action == 'status':
@@ -695,7 +727,7 @@ def main():
     except KeyboardInterrupt:
         return
     except SCAN_ERRORS as exc:
-        parser.exit(1, f'Inbox scan did not finish: {exc}\n')
+        parser.exit(1, f'Inbox {args.action} did not finish: {exc}\n')
 
 
 if __name__ == '__main__':
