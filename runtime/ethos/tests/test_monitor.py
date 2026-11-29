@@ -721,9 +721,9 @@ class MonitorTest(unittest.TestCase):
         self.assertEqual(restarted['calls'], ['session.resume'])
         self.assertIn('exact Worker recovery', restarted['record']['reason'])
         receipts = self.receipts()
-        self.assertEqual(list(receipts), ['worker:ordinary'])
-        self.assertTrue(receipts['worker:ordinary']['quiet_recovery'])
-        self.assertEqual(receipts['worker:ordinary']['admission_id'], 'adm-1')
+        self.assertEqual(list(receipts), ['worker:task:t1'])  # open-task wakes key on the task
+        self.assertTrue(receipts['worker:task:t1']['quiet_recovery'])
+        self.assertEqual(receipts['worker:task:t1']['admission_id'], 'adm-1')
         self.assertIn('If no authorized work is underway and there is no actionable next step, '
                       'record what would let work resume and turn Run off before ending. '
                       'The objective may stay open.', sent['text'])  # the setup prompt's exact sentence
@@ -740,7 +740,7 @@ class MonitorTest(unittest.TestCase):
                          "where admission_id='genuine'")
         gateway, later = self.once('worker')
         self.assertTrue(later['submitted'])
-        self.assertEqual(later['identity'], 'worker:genuine')
+        self.assertEqual(later['identity'], 'worker:task:t1')
 
     def test_worker_recovery_allows_a_fresh_checkpoint_but_not_a_repeat(self):
         sent = self.start_worker_recovery()
@@ -757,7 +757,7 @@ class MonitorTest(unittest.TestCase):
         self.admission('adm-1', sent['input_id'], 'terminal', 'completed', 2, session=WORKER)
         _, record = self.once('worker', gw=FakeGateway(admission_id='adm-2'))
         self.assertTrue(record['submitted'])
-        next_request = self.receipts()['worker:adm-1']['input_id']
+        next_request = self.receipts()['worker:task:t1']['input_id']
         self.admission('adm-2', next_request, 'terminal', 'completed', 3, session=WORKER)
         self.assertEqual(self.once('worker')[0].submits, [])
 
@@ -765,7 +765,7 @@ class MonitorTest(unittest.TestCase):
         sent = self.start_worker_recovery()
         self.admission('unrelated', sent['input_id'], 'terminal', 'completed', 2, session=WORKER)
         self.assertEqual(self.once('worker')[0].submits, [])
-        original = self.receipts()['worker:ordinary']
+        original = self.receipts()['worker:task:t1']
         self.assertEqual(original['admission_id'], 'adm-1')
         self.assertFalse(original.get('quiet_recovery', False))
 
@@ -775,7 +775,7 @@ class MonitorTest(unittest.TestCase):
         gateway, record = self.once('worker')
         self.assertEqual(gateway.submits, [])
         self.assertIn('interruptions', record['reason'])
-        self.assertFalse(self.receipts()['worker:ordinary'].get('quiet_recovery', False))
+        self.assertFalse(self.receipts()['worker:task:t1'].get('quiet_recovery', False))
 
     def test_worker_pause_preserves_open_task_and_prevents_wake(self):
         self.desk(task={'id': 't1', 'state': 'open'})
@@ -794,10 +794,15 @@ class MonitorTest(unittest.TestCase):
     def test_worker_recovery_failure_is_not_settled_as_quiet(self):
         sent = self.start_worker_recovery()
         self.admission('adm-1', sent['input_id'], 'terminal', 'failed', 2, session=WORKER)
-        _, record = self.once('worker')
+        # The failed wake shares the task's count, so it is retried after the failure spacing.
+        _, spaced = self.once('worker')
+        self.assertIn('backing off', spaced['reason'])
+        self.assertFalse(self.receipts()['worker:task:t1'].get('quiet_recovery'))
+        with patch.object(monitor, 'FAIL_BACKOFF_SECONDS', 0):
+            _, record = self.once('worker')
         self.assertTrue(record['submitted'])
         self.assertEqual(record['turn_end'], 'verified_failure')
-        self.assertFalse(self.receipts()['worker:ordinary'].get('quiet_recovery'))
+        self.assertFalse(self.receipts()['worker:task:t1'].get('quiet_recovery'))
 
     # --- idle pause is not a STOP (N6) ----------------------------------------
 
@@ -880,6 +885,145 @@ class MonitorTest(unittest.TestCase):
         data['receipts']['worker:task:t1']['settled_at'] -= monitor.FAIL_BACKOFF_SECONDS + 1
         path.write_text(json.dumps(data))
         self.assertTrue(self.once('worker')[1]['submitted'])
+
+    # --- open-task wakes share one limit (review finding 2) -----------------------
+
+    def worker_wake_loop(self, rounds, between=None):
+        """Run the monitor `rounds` times; each Worker wake completes after `between(n)` runs in it."""
+        wakes, seq, self.loop_records = 0, 100, []
+        for n in range(1, rounds + 1):
+            gw, record = self.once('worker', gw=FakeGateway(admission_id=f'w{n}'))
+            self.loop_records.append(record)
+            sent = [c for c in gw.submits if c[1]['session_id'] == WORKER]
+            if sent:
+                wakes += 1
+                if between:
+                    between(n)
+                seq += 1
+                self.admission(f'w{n}', sent[0][1]['input_id'], 'terminal', 'completed', seq, session=WORKER)
+        return wakes, record
+
+    def test_open_task_wakes_that_only_rewrite_the_checkpoint_stop_at_the_limit_and_park(self):
+        self.desk(task={'id': 't1', 'state': 'open'})
+        self.admission('ordinary', 'owner-input', 'terminal', 'completed', 1, session=WORKER)
+        step = lambda n: objectives.checkpoint(self.root, 't1', f'Next step {n}', WORKER)
+        wakes, record = self.worker_wake_loop(16, step)
+        self.assertEqual(wakes, 10)
+        receipt = self.receipts()['worker:task:t1']
+        self.assertEqual(receipt['attempts'], 10)
+        self.assertEqual({n['state'] for n in receipt['notified'].values()}, {'sent'})
+        self.assertTrue(receipt['parked'])
+        self.assertEqual(record['action'], 'wait')
+        self.assertEqual([k for k in self.receipts() if k.startswith('worker:') and ':task:' not in k], [])
+
+    def test_a_director_reply_between_wakes_does_not_restart_the_count(self):
+        self.desk(task={'id': 't1', 'state': 'open'})
+        self.admission('ordinary', 'owner-input', 'terminal', 'completed', 1, session=WORKER)
+        seq = iter(range(500, 600))
+
+        def consult_and_reply(n):
+            # The woken turn consults the Director; the reply is a separate native turn that ends last.
+            self.admission(f'reply-{n}', f'peer-{n}', 'terminal', 'completed', next(seq), session=WORKER)
+
+        wakes, record = self.worker_wake_loop(16, consult_and_reply)
+        self.assertEqual(wakes, 10)
+        self.assertEqual(self.receipts()['worker:task:t1']['attempts'], 10)
+        self.assertIn('notified', self.receipts()['worker:task:t1'])
+
+    def test_new_evidence_on_the_task_restarts_its_count_so_a_long_task_is_not_parked(self):
+        self.desk(task={'id': 't1', 'state': 'open'})
+        self.admission('ordinary', 'owner-input', 'terminal', 'completed', 1, session=WORKER)
+
+        def progress(n):
+            objectives.set_task(self.root, 't1', None, 'open', [f'evidence/part-{n}.md'], [], False)
+            objectives.checkpoint(self.root, 't1', f'Next part {n + 1}', WORKER)
+
+        wakes, record = self.worker_wake_loop(15, progress)
+        self.assertEqual(wakes, 15)
+        receipt = self.receipts()['worker:task:t1']
+        self.assertNotIn('notified', receipt)
+        self.assertNotIn('parked', receipt)
+        self.assertLessEqual(receipt['attempts'], 1)
+        resets = [r for r in self.loop_records if r.get('progress_reset') == 'worker:task:t1']
+        self.assertGreaterEqual(len(resets), 13)
+
+    def test_progress_never_resets_an_unsettled_wake_or_resends_it(self):
+        self.desk(task={'id': 't1', 'state': 'open'})
+        self.admission('ordinary', 'owner-input', 'terminal', 'completed', 1, session=WORKER)
+        step = lambda n: objectives.checkpoint(self.root, 't1', f'Next step {n}', WORKER)
+        self.worker_wake_loop(3, step)
+        gw, record = self.once('worker', gw=FakeGateway(admission_id='w4'))
+        in_flight = self.receipts()['worker:task:t1']
+        self.assertEqual((in_flight['attempts'], in_flight['delivery_unknown']), (3, False))
+        objectives.set_task(self.root, 't1', None, 'open', ['evidence/part-1.md'], [], False)
+        self.admission('w4', in_flight['input_id'], 'started', generation=1, session=WORKER)
+        gw, record = self.once('worker')
+        self.assertEqual(gw.submits, [])
+        still = self.receipts()['worker:task:t1']
+        self.assertEqual((still['input_id'], still['attempts']), (in_flight['input_id'], 4))
+        self.assertNotIn('progress_reset', still)
+        with closing(sqlite3.connect(self.db)) as conn, conn:
+            conn.execute("update session_admissions set status='terminal', outcome='completed', generation=2 "
+                         "where admission_id='w4'")
+        gw, record = self.once('worker')
+        self.assertEqual(record['progress_reset'], 'worker:task:t1')
+        self.assertEqual(self.receipts()['worker:task:t1']['progress_reset']['attempts_before'], 4)
+
+    def test_a_parked_task_is_not_reset_by_evidence_alone(self):
+        self.desk(task={'id': 't1', 'state': 'open', 'order': None, 'evidence': [], 'dependencies': []})
+        self.admission('ordinary', 'owner-input', 'terminal', 'completed', 1, session=WORKER)
+        self.worker_wake_loop(12, lambda n: objectives.checkpoint(self.root, 't1', f'Next step {n}', WORKER))
+        self.assertTrue(self.receipts()['worker:task:t1']['parked'])
+        objectives.set_task(self.root, 't1', None, 'open', ['evidence/late.md'], [], False)
+        gw, record = self.once('worker')
+        self.assertEqual([c for c in gw.submits if c[1]['session_id'] == WORKER], [])
+        self.assertTrue(self.receipts()['worker:task:t1']['parked'])
+        self.assertNotIn('progress_reset', record)
+
+    # --- a session no longer enrolled (review finding 5) ---------------------------
+
+    def rebind(self, role, session):
+        path = self.root / 'role-bindings.json'
+        data = json.loads(path.read_text())
+        data['roles'][role] = {'session_id': session}
+        path.write_text(json.dumps(data))
+
+    def test_unresolved_wake_to_a_replaced_session_is_shown_not_resent_and_does_not_block(self):
+        self.desk()
+        self.item()
+
+        class Lost(FakeGateway):
+            async def rpc(self, method, **params):
+                if method == 'prompt.submit':
+                    self.calls.append((method, params))
+                    raise ConnectionError('reply lost')
+                return await super().rpc(method, **params)
+
+        lost, _ = self.once('intake', gw=Lost())
+        old_request = lost.submits[0][1]['input_id']
+        self.assertEqual(self.once('intake')[0].submits, [], 'uncertain on the bound session: never resent')
+        replacement = 'local-' + 'e' * 64
+        self.rebind('intake', replacement)
+        gw, record = self.once('intake')
+        self.assertEqual([c[1]['session_id'] for c in gw.submits], [replacement])
+        self.assertNotIn(old_request, [c[1]['input_id'] for c in gw.submits])
+        self.assertEqual([a['identity'] for a in record['attention']], ['intake:000001'])
+        receipt = self.receipts()['intake:000001']
+        self.assertEqual(receipt['session_id'], replacement)
+        self.assertEqual(receipt['superseded']['input_id'], old_request)
+        self.assertEqual(receipt['superseded']['session_id'], INTAKE)
+
+    def test_only_a_session_no_longer_bound_is_ignored_when_counting_outstanding_wakes(self):
+        old, new = {'session_id': INTAKE}, {'session_id': 'local-' + 'e' * 64}
+        unsettled = {'input_id': 'r1', 'session_id': INTAKE, 'delivery_unknown': True}
+        state = {'receipts': {'intake:000001': unsettled}}
+        self.assertTrue(monitor.outstanding_wakes(state, 'intake', old))  # current session: blocks
+        self.assertTrue(monitor.outstanding_wakes(state, 'intake'))  # binding unknown: blocks
+        self.assertFalse(monitor.outstanding_wakes(state, 'intake', new))  # replaced session: does not
+        legacy = {'receipts': {'intake:000001': {'input_id': 'r1', 'delivery_unknown': True}}}
+        self.assertTrue(monitor.outstanding_wakes(legacy, 'intake', new))  # no recorded session: blocks
+        self.assertEqual(monitor.retired_attention(state, 'intake', old), [])
+        self.assertEqual(len(monitor.retired_attention(state, 'intake', new)), 1)
 
     # --- one stuck item never stalls the desk ------------------------------------
 

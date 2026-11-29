@@ -34,7 +34,7 @@ class Observation:
     native_input_seq: int | None = None
     quiet_recovery_origin: str | None = None
     idle_pause: bool = False  # a role turned Run off with no owner hold: not a STOP
-    work_id: str | None = None  # the task a failing Worker turn was retrying
+    work_id: str | None = None  # the Worker's current task; its wakes share one count
     retry_in: float = 0.0  # seconds left before a failed turn may be retried
     passed_over: tuple[str, ...] = ()  # older items or orders the monitor parked; the wake names them
     task_waiting: bool = False  # the Worker's current task waits on a dependency while a new order is offered

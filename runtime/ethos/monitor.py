@@ -219,8 +219,8 @@ def wake_finished(admission_id, db: Path) -> bool:
 
 
 def receipt_key(role, turn_id, trigger_id, work_id=None):
-    """Intake keys on the item, Worker on the order; a failing Worker turn keys on its task, so
-    repeated failures on the same work share one attempt count."""
+    """Intake keys on the item, Worker on the order, or on its current task, so repeated wakes for
+    the same work (failed or completed turns alike) share one attempt count."""
     if role == 'worker' and trigger_id:
         return f'worker:order:{trigger_id}'
     if role == 'worker' and work_id:
@@ -614,9 +614,65 @@ async def notify_companions(root, role, identity, receipt, state, path, director
     return [dict(entry, target=target) for target, entry in notices.items()]
 
 
-def outstanding_wakes(state, role):
+def retired_wake(receipt, binding) -> bool:
+    """An unsettled wake addressed to a session that is no longer the role's enrolled one.
+
+    reconcile_wakes never reads it (it reads only the bound session), so it can never settle. It
+    is not resent (the new session never received it) and it no longer blocks the role's wakes. A
+    receipt with no recorded session is treated as the current session's, as reconcile_wakes does.
+    """
+    session = receipt.get('session_id')
+    return (isinstance(binding, dict) and isinstance(session, str) and session != binding.get('session_id')
+            and not receipt.get('settled'))
+
+
+def outstanding_wakes(state, role, binding=None):
+    """Unsettled wakes for the role's current session; an uncertain one blocks every further wake."""
     return any(not r.get('settled') and (r.get('input_id') or r.get('admission_id') or r.get('delivery_unknown'))
+               and not retired_wake(r, binding)
                for key, r in state['receipts'].items() if key.startswith(f'{role}:'))
+
+
+def retired_attention(state, role, binding) -> list[dict]:
+    """Wakes left unresolved on a session the role no longer uses: visible, never resent."""
+    return [{'identity': key, 'session_id': r.get('session_id'), 'input_id': r.get('input_id'),
+             'issue': 'wake to a session no longer enrolled for this role; unresolved, not resent, not blocking'}
+            for key, r in state['receipts'].items() if key.startswith(f'{role}:') and retired_wake(r, binding)
+            and (r.get('input_id') or r.get('admission_id') or r.get('delivery_unknown'))]
+
+
+def task_progress(task) -> str | None:
+    """Fingerprint of a task's material progress: state, order, dependencies and evidence.
+
+    A checkpoint alone is deliberately left out: a turn that only rewrites its next step is the
+    loop the wake limit exists to bound.
+    """
+    if not isinstance(task, dict) or not isinstance(task.get('id'), str):
+        return None
+    parts = [task.get(field) for field in ('state', 'order', 'dependencies', 'evidence')]
+    return hashlib.sha256(json.dumps(parts, sort_keys=True).encode()).hexdigest()
+
+
+def reset_on_progress(root: Path, state: dict) -> str | None:
+    """Restart a Worker task's wake count once its record shows material progress since the last wake.
+
+    Only a settled, unparked, un-notified receipt is reset; an in-flight or uncertain wake, an
+    exhausted one awaiting its park, and a parked one (released by release_parked) are left alone.
+    """
+    desk = read_json(root / 'current-objectives.json', {})
+    task = desk.get('current_task') if isinstance(desk, dict) and desk.get('schema') == 'ethos.current-objectives.v1' else None
+    progress = task_progress(task)
+    if progress is None:
+        return None
+    key = f"worker:task:{task['id']}"
+    receipt = state['receipts'].get(key)
+    if (not isinstance(receipt, dict) or not receipt.get('attempts') or not receipt.get('settled')
+            or receipt.get('parked') or receipt.get('notified') or receipt.get('task_progress') in (None, progress)):
+        return None
+    receipt.update(attempts=0, task_progress=progress, progress_reset={
+        'at': time.time(), 'attempts_before': receipt['attempts'],
+        'count': (receipt.get('progress_reset') or {}).get('count', 0) + 1})
+    return key
 
 
 def worker_continuation(binding, desk, task, trigger):
@@ -851,10 +907,13 @@ async def observe(root: Path, role: str, gw: Gateway, home: Path, state: dict) -
                  'waiting_reply' if waiting_for_owner else
                  'deliberate_stop' if run.get('enabled') is False and run.get('owner_hold') else
                  'idle' if readable and not unsettled_native else 'unknown')
-    # A failed Worker turn is retried as the same work, not as a new turn.
-    work = task.get('id') if role == 'worker' and kind == 'verified_failure' and isinstance(task.get('id'), str) else None
+    # Worker wakes for its current task (after a failed or a completed turn) are the same work, not a
+    # new turn each time, so they share one wake limit; reset_on_progress restarts it on real progress.
+    work = task.get('id') if role == 'worker' and isinstance(task.get('id'), str) else None
     key = receipt_key(role, admission, trigger, work)
     receipts = state['receipts'].get(key, {})
+    if retired_wake(receipts, binding):
+        receipts = {'attempts': receipts.get('attempts', 0)}  # its start belongs to a session no longer bound
     retry_in = 0.0
     attempts = receipts.get('attempts', 0)
     if kind == 'verified_failure' and attempts and receipts.get('settled'):
@@ -870,7 +929,7 @@ async def observe(root: Path, role: str, gw: Gateway, home: Path, state: dict) -
         pending_known = isinstance(head, str) and bool(head)
     approval = (bool(prompts or open_requests)
                 if isinstance(prompts, list) and isinstance(open_requests, list) else None)
-    delivery_unknown = outstanding_wakes(state, role)
+    delivery_unknown = outstanding_wakes(state, role, binding)
     scope = input_seq = quiet_origin = None
     if role == 'worker' and readable:
         scope = worker_continuation(binding, desk, task, trigger)
@@ -908,7 +967,8 @@ async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool
     binding = role_binding(root, role)
     changed = bool(binding) and reconcile_wakes(state, role, binding, role_db(root, role, home))
     released = release_parked(root, state, role)
-    if reconcile_notices(state, root, home) or changed or released:
+    progressed = reset_on_progress(root, state) if role == 'worker' else None
+    if reconcile_notices(state, root, home) or changed or released or progressed:
         if not dry_run:
             write_json(path, state, replace=True)
     if not dry_run:
@@ -924,11 +984,14 @@ async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool
     record = {'role': role, 'identity': identity, 'execution': observation.execution,
               'turn_end': observation.turn_end, 'action': decision.action, 'reason': decision.reason,
               'reference': decision.reference, 'submitted': False}
-    attention = notice_attention(root, state, role, write_notes=not dry_run)
+    attention = [*notice_attention(root, state, role, write_notes=not dry_run),
+                 *retired_attention(state, role, binding)]
     if attention:
         record['attention'] = attention
     if released:
         record['released'] = released  # parked identities retried after a change
+    if progressed:
+        record['progress_reset'] = progressed  # the task moved forward: its wake count starts again
     if role == 'worker':
         desk = read_json(root / 'current-objectives.json', {})
         flags = worker_order_scan(root, desk if isinstance(desk, dict) else {}, parked_orders(state))[1]
@@ -992,8 +1055,15 @@ async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool
                'session_id': binding['session_id'], 'delivery_unknown': True, 'at': time.time()}
     if (previous or {}).get('parks'):
         receipt['parks'] = previous['parks']  # a released item keeps its park count for the next note
+    if retired_wake(previous or {}, binding):
+        # Keep the trail of the unresolved wake to the old session; it is never resent there.
+        receipt['superseded'] = {key: previous.get(key) for key in ('input_id', 'admission_id', 'session_id', 'at')}
     if role == 'worker':
         receipt.update(worker_continuation=latest.worker_continuation, native_input_seq=latest.native_input_seq)
+        if identity.startswith('worker:task:'):
+            desk_now = read_json(root / 'current-objectives.json', {})
+            receipt['task_progress'] = task_progress(desk_now.get('current_task') if isinstance(desk_now, dict)
+                                                     else None)
     state['receipts'][identity] = receipt
     write_json(path, state, replace=True)  # must land before any request can cross the gateway
     owner = read_json(root / 'current-objectives.json', {})

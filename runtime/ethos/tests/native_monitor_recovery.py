@@ -70,7 +70,7 @@ def exercise(root, source):
             for _ in range(3):
                 assert 'exact Worker recovery' in scan()['reason'] and len(submits) == 1
             state = json.loads((root / '.monitor/state.json').read_bytes())
-            origin = state['receipts'][f'worker:{ordinary.admission_id}']
+            origin = state['receipts']['worker:task:fixture-job']  # open-task wakes key on the task
             assert origin['admission_id'] == wake.admission_id and origin['quiet_recovery'] is True
             assert origin['input_id'] == wake.request_id
             restarted = subprocess.run([sys.executable, '-B', str(HERE / 'test_monitor.py'),
