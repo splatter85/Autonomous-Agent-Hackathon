@@ -22,14 +22,18 @@ Use a Command Prompt (`cmd`) in the repository root. In PowerShell, type `.\Setu
 
 1. Clone this repository (`git clone --depth 1 <repository URL>`) and `cd` into it.
 2. `Setup.cmd`. Run `Setup.cmd --dry-run` first to see what it would do. It checks Python, installs [requirements.txt](requirements.txt) into that Python, and checks Hermes and Docker. It then prepares a desk at `..\agentware-desk` (`--desk PATH` to choose another), starts Mailpit on loopback only, and writes `<desk>\mail.json`. On failure it names the step and the next action.
-3. `hermes model`: choose your provider and enter your key.
-4. `python -B setup\enroll.py --desk ..\agentware-desk`. Add `--dry-run` first to see every command. It creates the Intake profile `agentware-v15-work-intake` and the four role sessions. It also writes `role-bindings.json` from what Hermes reports back, publishes the role notes, and installs and enables the two guard plugins. It makes no model call and leaves the desk off.
+3. `hermes model`: choose **OpenRouter** and enter your OpenRouter key; enroll uses OpenRouter by default. If you choose another provider here, pass that same provider and one of its models to enroll in step 4 (`--provider NAME --model MODEL`). Enroll warns when the provider `hermes model` names differs from the one it will use.
+4. `python -B setup\enroll.py --desk ..\agentware-desk --qualified-notes`. Run it with `--dry-run` first to see every command; the dry run also makes enroll's read-only checks. Enroll creates the Intake profile `agentware-v15-work-intake` and the four role sessions, writes `<desk>\role-routes.json` and `<desk>\role-bindings.json` from what Hermes reports back, installs and enables the two guard plugins, and only then publishes the role notes. It makes no model call and leaves the desk off.
+   - `--qualified-notes` lets the roles act once Run is on. Enroll checks every session against Hermes's readback but does not run a guard dispatch probe; without the flag the notes are held and the roles stay on standby. To switch held notes to qualified later, run enroll again with `--resume --qualified-notes`.
+   - `<desk>\role-routes.json` is the route authority for this desk; `runtime\ethos\role-routes.json` in the repository is only the live desk's plan.
+   - Enroll refuses if the Intake profile already exists, or if either guard plugin already has settings for another desk: this machine may host a desk, and enrolling would take over its guards. Use a machine or Hermes home without one; `--reuse-existing` overrides this only on purpose.
+   - If a step fails, enroll names it and prints the command to finish: the same command with `--resume`. Every step after the sessions are made is safe to repeat.
 5. `hermes -p agentware-v15-work-intake model`: enter your key for the Intake profile too.
 6. Turn the desk on: `python -B runtime\ethos\objectives.py --root ..\agentware-desk run --owner-input "judge setup" --reason "Process the sandbox sample."`
 7. Terminal A, the inbox watcher. Use the Mailpit address from `<desk>\mail.json`. It must be `watch`, not `scan`: the reply's From address comes from the watcher.
    `python -B runtime\ethos\inbox.py --root ..\agentware-desk --mailpit http://127.0.0.1:PORT --mailbox receiving-desk@agentware.local watch`
 8. Terminal B, the monitor: `python -B runtime\ethos\monitor.py --root ..\agentware-desk --supervise`
-9. Send the sample: `python -B setup\sample.py --desk ..\agentware-desk`. It sends one synthetic shipment email with a packing slip from a known supplier, and puts the purchase order and dock count in `<desk>\records\PO-OP3-761\`. No web research is needed.
+9. Send the sample: `python -B setup\sample.py --desk ..\agentware-desk`. It sends one synthetic shipment email with a packing slip from a known supplier, and puts the purchase order and dock count in `<desk>\records\PO-OP3-761\`. No web research is needed. Once the desk has captured the sample, a second run refuses; `--again` sends another copy, which becomes a second work item.
 10. Watch it finish: `python -B setup\sample.py --desk ..\agentware-desk --check`. Then look at:
     - the report, `<desk>\output\receiving-report-PO-OP3-761.md`;
     - the reply, `<desk>\output\replies\NNNNNN.eml`, also in the Mailpit web UI (the `mailpit_http` address), threaded under the original;
@@ -41,7 +45,7 @@ Use a Command Prompt (`cmd`) in the repository root. In PowerShell, type `.\Setu
 - Owner STOP: `python -B runtime\ethos\objectives.py --root ..\agentware-desk stop --reason "owner stop"`, or type `stop` in the Worker chat. Only an owner `start` releases a STOP; see [Owner controls](runtime/ethos/README.md#owner-controls).
 - Stop the processes: `monitor.py --root ..\agentware-desk --stop` and `inbox.py --root ..\agentware-desk stop`.
 - Stop Mailpit: `docker compose -p agentware-v15-ethos -f runtime\ethos\compose.yaml down`.
-- Remove the guards: `hermes plugins disable ethos-role-scope` and `hermes -p agentware-v15-work-intake plugins disable ethos-intake-scope`. The role-scope guard acts only on the three enrolled role sessions; your other chats pass through it.
+- Remove the guards: `hermes plugins disable ethos-role-scope` and `hermes -p agentware-v15-work-intake plugins disable ethos-intake-scope`. The role-scope guard acts only on the three enrolled role sessions; your other chats pass through it. Do not run these on a machine that also hosts a live desk: the plugins are per Hermes profile, so this disables that desk's guards too.
 
 After a reboot, run `hermes gateway ensure` and `hermes -p agentware-v15-work-intake gateway ensure` (or open Hermes Desktop) before starting the monitor. If Docker gives Mailpit new ports, `Setup.cmd` warns, and you must correct `<desk>\mail.json` yourself.
 
