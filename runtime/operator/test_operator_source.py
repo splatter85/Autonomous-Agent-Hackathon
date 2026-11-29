@@ -23,7 +23,10 @@ class OperatorSourceTest(unittest.TestCase):
             text = (ROOT / name).read_text(encoding='utf-8')
             for link in re.findall(r'\]\(([^)]+)\)', text):
                 with self.subTest(document=name, link=link):
-                    self.assertIn(link, EXPECTED_COMPONENTS)
+                    # Prompt 3 skill procedures live in receiving/; everything else is a suit component.
+                    if not link.startswith('receiving/'):
+                        self.assertIn(link, EXPECTED_COMPONENTS)
+                    self.assertTrue((ROOT / link).resolve().is_relative_to(ROOT))
                     self.assertTrue((ROOT / link).is_file())
 
     def test_task_boundary_names_the_objective_guide_menu_and_notes(self):
