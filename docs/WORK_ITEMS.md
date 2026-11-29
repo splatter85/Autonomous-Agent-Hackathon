@@ -2794,13 +2794,13 @@
             "Lifecycle filing only; no code or runtime change."
           ],
           "date": "2026-11-29",
-          "result": "Campaign active; ECH-1 completed; ECH-2 active; ECH-3..ECH-12 planned.",
-          "what": "ECH-1 completed on Hermes after joint verification; ECH-2 activated.",
-          "why": "Advance the campaign under Rick's approval to run all ECH stages without asking between them."
+          "result": "ECH-1 completed; ECH-2 active awaiting joint verification; ECH-3..ECH-12 planned.",
+          "what": "ECH-2 Hermes local closeout filed; ECH-2 stays active for the joint gate.",
+          "why": "Advance the campaign under Rick's approval to run all ECH stages."
         },
-        "last_work_request": "e175d1c36f85780d1ac80ca18d3d4f96f1ff902c2e888d3bcd640bc8dc83cefb",
+        "last_work_request": "f381b9099bb2b627bd63cb27487eb5b786e60aa533fde231009771133ceae579",
         "progress": {
-          "basis": "One of twelve unequal stages complete; remaining effort unknown.",
+          "basis": "Stage efforts unequal; remaining effort unknown.",
           "percent": null,
           "updated_on": "2026-11-29"
         },
@@ -2920,7 +2920,7 @@
         }
       },
       "id": "ethos-convergence-hardening",
-      "next_action": "Run ECH-2 on Hermes: refresh baselines and reproduce findings; file the ECH-2 local closeout when the evidence is in.",
+      "next_action": "Await joint ECH-2 verification; then agree ECH-3 repair scope with Codex.",
       "status": "active",
       "summary": "Hermes mirror of the Codex master campaign (plan f5c4584, board 3f5f791). Repair serious defects and adapt the strongest native mechanisms from both receiving desks. Synchronized ECH-1..ECH-12 stages; Hermes status, evidence, Git, closeout and RAM are owned here by Claude Code; local integration target campaign/ech.",
       "title": "ETHOS Convergence & Hardening (ECH)",
@@ -3040,22 +3040,27 @@
         },
         "checkpoint": {
           "checks": [
-            "Activation only; no evidence work run."
+            "Suites at baseline: ethos 320 OK, operator 117 OK (reviewer run).",
+            "Scripted reproductions h01, h01d, h03a-d, h05, h02, h04, run_matrix_probe on disposable fixtures; after path changes, h01, h02, h04 and run_matrix_probe re-ran from the repo and reproduced their recorded outputs exactly.",
+            "200 scripted STOP/Run tests OK (owner_controls, run_timer, objectives, monitor, monitor_policy, intake_scope, review_fixes).",
+            "Secret scan of 5317 tracked text files at e2e6111: no credential found.",
+            "Owner username grep over the committed ECH directory: no match. git diff --check clean.",
+            "No runtime or code file changed."
           ],
           "date": "2026-11-29",
-          "result": "ECH-2 active; evidence work not started.",
-          "what": "Activated ECH-2 after joint ECH-1 completion.",
-          "why": "Rick approved running the whole ECH campaign without asking between stages; ECH-2 follows ECH-1."
+          "result": "Baseline e2e6111 = origin/main; campaign/ech records-only; receiving/inbox/plugins unchanged since 98a512f. Profile: unguarded Worker/Director/Continuity, Intake guard enabled (stale disabled role-scope block noted). Candidates 529f272/38e2226 local-only on 2766a13, not the build selection; secret scan clean. H-01 reproduced; H-02 owner design choice plus latent no-work omission; H-03 reproduced (lost update, concurrent sends 7/30, .tmp collision; crash hold as designed); H-04 Intake design limit; H-05 reproduced; C-01 S+T; C-02..C-04 scripted only; C-05 partial. No native evidence for any finding.",
+          "what": "Filed docs/campaigns/ETHOS-CONVERGENCE-HARDENING/ECH2_BASELINE.md and the scripted reproduction artifacts under ech2/ at campaign/ech d5adea2df0ac3948619ed60bf2890e92a034c1a5; corrected the mirror profile line to Worker, Director and Continuity and recorded the Codex-reported steering decision.",
+          "why": "ECH-2 requires a pinned baseline, the effective profile and a reproduce-or-resolve disposition for each serious finding, with severity, evidence and unresolved risk exchanged with Codex."
         },
-        "last_work_request": "fb15067cb7dab59d87415cae1a34a54db69bb2421be076c92a046ee3e1562807",
+        "last_work_request": "bbfaeee53e13fddd4fd0f38b14b77c966d7b0d5abc4e566f104932c61099cbc1",
         "progress": {
-          "basis": "Stage just activated.",
-          "percent": 0,
+          "basis": "Hermes ECH-2 evidence filed; joint verification remains.",
+          "percent": 85,
           "updated_on": "2026-11-29"
         }
       },
       "id": "ethos-convergence-hardening-2",
-      "next_action": "Read back baseline e2e6111, target campaign/ech, unguarded profile with Intake guard, candidate separation; recheck H-01..H-05 and C-01..C-05 against source and evidence; report source-verified/native/scripted/unresolved separately.",
+      "next_action": "Await joint ECH-2 verification; then agree ECH-3 repair scope with Codex.",
       "parent_id": "ethos-convergence-hardening",
       "status": "active",
       "summary": "Pin current completed builds and preserve release candidates. Read delta from review pins; reproduce each serious finding or document exact verified resolution. Exchange severity, evidence and unresolved risks.",
@@ -3379,5 +3384,5 @@
 
 
 ```tokenslang-ram-links
-{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json","RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json","RAM/record-13315a2346aa384bfcf2582431ba45003478e174833fa3e31596ed01fa511926.json"],"work_id":"agent-visualizer"},{"memories":["RAM/record-12eca2ff7fc9914ed6d125ba0e57ba87333240e147c774be1ebee97b63d8928d.json"],"work_id":"agentware-contest-stage-1"},{"memories":["RAM/record-10675fcd1df1ffd2c48d74fbc64e6e3aa8e618f92f50568b62167a2808f69d65.json","RAM/record-6d2e281711447b4dcd40c337866815c79d078be708980afb3c868495fda43070.json"],"work_id":"agentware-contest-stage-2"},{"memories":["RAM/record-c68d3d922a469af5e69b6e799cc2678f7d7531da4604378ef38e4a39a251b998.json","RAM/record-33c01ddbc0a7918d0bbccf62214c2ce065fe6159a7cdbae7da682c4f7caffdcc.json"],"work_id":"ethos-convergence-hardening-1"}],"profile":"eutonos.tokenslang.ram-links.v2"}
+{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json","RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json","RAM/record-13315a2346aa384bfcf2582431ba45003478e174833fa3e31596ed01fa511926.json"],"work_id":"agent-visualizer"},{"memories":["RAM/record-12eca2ff7fc9914ed6d125ba0e57ba87333240e147c774be1ebee97b63d8928d.json"],"work_id":"agentware-contest-stage-1"},{"memories":["RAM/record-10675fcd1df1ffd2c48d74fbc64e6e3aa8e618f92f50568b62167a2808f69d65.json","RAM/record-6d2e281711447b4dcd40c337866815c79d078be708980afb3c868495fda43070.json"],"work_id":"agentware-contest-stage-2"},{"memories":["RAM/record-c68d3d922a469af5e69b6e799cc2678f7d7531da4604378ef38e4a39a251b998.json","RAM/record-33c01ddbc0a7918d0bbccf62214c2ce065fe6159a7cdbae7da682c4f7caffdcc.json"],"work_id":"ethos-convergence-hardening-1"},{"memories":["RAM/record-eed5ad342c5c3952a9e599c38807f3b7e7edd5d90612d12f9dd7da0097ea61f0.json"],"work_id":"ethos-convergence-hardening-2"}],"profile":"eutonos.tokenslang.ram-links.v2"}
 ```
