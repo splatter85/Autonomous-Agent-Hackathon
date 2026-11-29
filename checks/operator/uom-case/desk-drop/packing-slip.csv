@@ -1,0 +1,5 @@
+purchase_order,shipment,sku,shipped_qty,uom,units_per_pack
+PO-OP2-732,SH-OP2-732,LATCH-11,40,EA,1
+PO-OP2-732,SH-OP2-732,HINGE-07,54,EA,1
+PO-OP2-732,SH-OP2-732,PAD-24,12,CS,12
+PO-OP2-732,SH-OP2-732,SEAL-04,20,EA,1

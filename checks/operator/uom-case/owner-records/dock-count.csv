@@ -1,0 +1,6 @@
+purchase_order,shipment,sku,scanner_label,counted_qty,uom
+PO-OP2-732,SH-OP2-732,LATCH-11,"Latch, 11"" steel",36,EA
+PO-OP2-732,SH-OP2-732,HINGE-07,"Hinge
+leaf",54,EA
+PO-OP2-732,SH-OP2-732,PAD-24,"Pad, 24"" grey",144,EA
+PO-OP2-732,SH-OP2-732,SEAL-04,Seal,20,EA
