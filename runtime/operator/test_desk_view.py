@@ -232,17 +232,21 @@ class DeskFacts(DeskViewBase):
         is neither dispatched nor delivered, even when Mailpit lists its Message-ID; it counts as uncertain."""
         cases = {'legacy sent': dict(verified=False), 'changed copy': dict(verified=True),
                  'accepted': dict(verified=False, state='accepted'), 'duplicate': dict(verified=False, state='duplicate'),
-                 'sent with a non-unique record': dict(verified=False)}
+                 'sent with a non-unique record': dict(verified=False),
+                 'contested release': dict(verified=False, state='not-sent')}
+        edits = {'sent with a non-unique record': {'destination': {'unique': False, 'count': None}},
+                 'contested release': {'settled_from': 'accepted', 'settled_by_owner': 'owner chat',
+                                       'release_contested': {'current_proof': 'unknown', 'proven': 0}}}
         for label, shape in cases.items():
             with self.subTest(label):
                 if self.desk.exists():
                     shutil.rmtree(self.desk)
                 self.hostile_desk(**shape)
-                if label == 'sent with a non-unique record':
+                if label in edits:
                     path = self.desk / 'output' / 'receiving-ledger.json'
                     data = json.loads(path.read_text(encoding='utf-8'))
                     (shipment,) = data['shipments'].values()
-                    shipment['submissions'][0]['reply']['destination'] = {'unique': False, 'count': None}
+                    shipment['submissions'][0]['reply'].update(edits[label])
                     path.write_text(json.dumps(data), encoding='utf-8')
                 if label == 'changed copy':
                     put(self.desk / 'output' / 'replies' / '000001-destination.eml', 'changed\n')
