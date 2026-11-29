@@ -1,28 +1,72 @@
-# Autonomous Agent Hackathon
+# ETHOS receiving desk on Hermes Agent
+
+A receiving desk run by four Hermes Agent chats. Supplier email (through a local Mailpit sandbox) and desk drops land in one inbox. **Intake**, which can only read and write files, turns each item into a work order. The **Worker** reconciles the packing slip, purchase order and dock count, writes a receiving report and replies in the same email thread. The **Director** advises and **Continuity** watches for stalls. A model-free monitor wakes the roles. An owner STOP halts the desk.
 
 ## Quick start (Windows)
 
-Draft: not yet followed by an independent person from a clean checkout (setup time UNVERIFIED).
+Status: tested in parts, not yet as a whole. `Setup.cmd` was run without Mailpit. `setup/enroll.py` was run end to end against a throwaway Hermes home with no model key. The sample email send was tested with a stand-in SMTP server. The watcher, monitor and roles are the ones from the live runs. Nobody has yet followed this path with a real key on a clean machine, and the setup time is an estimate.
 
-Needs: Windows, Python 3.12+, Hermes Agent (tested v0.23.4), Docker Desktop (only for the Mailpit email sandbox). Judge-supplied model keys go into Hermes (`hermes model`), never into this repository; see [.env.example](.env.example).
+**You need:**
+- Windows 10 or 11.
+- 64-bit Python 3.12 or newer, on PATH as `python`. Tested on 3.12.11 and 3.14.
+- Hermes Agent v0.23.4 (Nous Research, <https://github.com/NousResearch/hermes-agent>, tag `v0.23.4`, revision `8fc037444731`), installed by its own instructions. Other versions are UNVERIFIED.
+- Docker Desktop, for the Mailpit email sandbox.
+- Internet access, for `pip` and the Mailpit image.
+- Your own model key. By default all four roles use OpenRouter `deepseek/deepseek-v4.1-flash`, the route the live runs used. Choose another with `enroll.py --provider ... --model ...`.
 
-1. Run `Setup.cmd` from the repository root (`Setup.cmd --dry-run` first to see what it would do). It checks the prerequisites, prepares an empty desk folder next to the checkout (`--desk PATH` to choose another), starts Mailpit on loopback only, and prints the remaining owner steps: creating and enrolling the four Hermes role sessions, entering your key, and starting the inbox watcher and monitor with their start/status/stop commands. It does not create profiles, enroll roles, store keys or start the monitor. On failure it names the failing step and the next action.
-2. `Setup.cmd --verify` runs both unit suites.
-3. Sandbox sample (after enrollment): copy `checks/operator/quote-case/desk-drop` to a temporary folder next to the desk's `desk-drop`, put the two files from `checks/operator/quote-case/owner-records` in `<desk>ecords\PO-OP2-731\`, then rename the temporary folder to `<desk>\desk-drop\OP2-731.ready` (a rename on the same drive publishes it; do not copy straight into a `.ready` name). Run `python -B runtime/ethos/inbox.py --root <desk> scan`. Intake writes an order in `<desk>\work-orders\`; the Worker writes `<desk>\outputeceiving-report-PO-OP2-731.md`. Not yet run end to end by an independent person (UNVERIFIED).
-4. Where to look: reports and the receiving ledger in `<desk>\output\` (email replies in `output\replies\` and in Mailpit's web UI), monitor decisions via `monitor.py --status`, and the role transcripts in Hermes. A sanitized trace per run is not yet committed (UNVERIFIED).
+Keys go into Hermes (`hermes model`), never into this repository; see [.env.example](.env.example).
 
-Details: [AGENT.md](AGENT.md) (roles, tools, permission scope), [SAFETY.md](SAFETY.md) (controls, STOP scope, limits), [runtime/ethos/README.md](runtime/ethos/README.md), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), [LICENSE](LICENSE) (MIT). Track: TODO-RICK. Observed run cost: unknown.
+**Time:** about 20 to 30 minutes if Python, Hermes and Docker are already installed (estimate). A clean machine needs about 30 to 60 minutes more for Docker Desktop with WSL2. One sample takes a few minutes of model time; the live run of the same case took about 4 minutes from capture to closed task.
+
+Use a Command Prompt (`cmd`) in the repository root. In PowerShell, type `.\Setup.cmd`. `Setup.cmd` prints every later command with its exact Python and absolute paths; you can copy those lines instead of the ones below.
+
+1. Clone this repository (`git clone --depth 1 <repository URL>`) and `cd` into it.
+2. `Setup.cmd`. Run `Setup.cmd --dry-run` first to see what it would do. It checks Python, installs [requirements.txt](requirements.txt) into that Python, and checks Hermes and Docker. It then prepares a desk at `..\agentware-desk` (`--desk PATH` to choose another), starts Mailpit on loopback only, and writes `<desk>\mail.json`. On failure it names the step and the next action.
+3. `hermes model`: choose **OpenRouter** and enter your OpenRouter key; enroll uses OpenRouter by default. If you choose another provider here, pass that same provider and one of its models to enroll in step 4 (`--provider NAME --model MODEL`). Enroll warns when the provider `hermes model` names differs from the one it will use.
+4. `python -B setup\enroll.py --desk ..\agentware-desk --qualified-notes`. Run it with `--dry-run` first to see every command; the dry run also makes enroll's read-only checks. Enroll creates the Intake profile `agentware-v15-work-intake` and the four role sessions, writes `<desk>\role-routes.json` and `<desk>\role-bindings.json` from what Hermes reports back, installs and enables the two guard plugins, and only then publishes the role notes. It makes no model call and leaves the desk off.
+   - `--qualified-notes` lets the roles act once Run is on. Enroll checks every session against Hermes's readback but does not run a guard dispatch probe; without the flag the notes are held and the roles stay on standby. To switch held notes to qualified later, run enroll again with `--resume --qualified-notes`.
+   - `<desk>\role-routes.json` is the route authority for this desk; `runtime\ethos\role-routes.json` in the repository is only the live desk's plan.
+   - Enroll refuses if the Intake profile already exists, or if either guard plugin already has settings for another desk: this machine may host a desk, and enrolling would take over its guards. Use a machine or Hermes home without one; `--reuse-existing` overrides this only on purpose.
+   - If a step fails, enroll names it and prints the command to finish: the same command with `--resume`. Every step after the sessions are made is safe to repeat.
+5. `hermes -p agentware-v15-work-intake model`: enter your key for the Intake profile too.
+6. Turn the desk on: `python -B runtime\ethos\objectives.py --root ..\agentware-desk run --owner-input "judge setup" --reason "Process the sandbox sample."`
+7. Terminal A, the inbox watcher. Use the Mailpit address from `<desk>\mail.json`. It must be `watch`, not `scan`: the reply's From address comes from the watcher.
+   `python -B runtime\ethos\inbox.py --root ..\agentware-desk --mailpit http://127.0.0.1:PORT --mailbox receiving-desk@agentware.local watch`
+8. Terminal B, the monitor: `python -B runtime\ethos\monitor.py --root ..\agentware-desk --supervise`
+9. Send the sample: `python -B setup\sample.py --desk ..\agentware-desk`. It sends one synthetic shipment email with a packing slip from a known supplier, and puts the purchase order and dock count in `<desk>\records\PO-OP3-761\`. No web research is needed. Once the desk has captured the sample, a second run refuses; `--again` sends another copy, which becomes a second work item.
+10. Watch it finish: `python -B setup\sample.py --desk ..\agentware-desk --check`. Then look at:
+    - the report, `<desk>\output\receiving-report-PO-OP3-761.md`;
+    - the reply, `<desk>\output\replies\NNNNNN.eml`, also in the Mailpit web UI (the `mailpit_http` address), threaded under the original;
+    - Intake's order, `<desk>\work-orders\NNNNNN\order.md`;
+    - the monitor's decisions, `python -B runtime\ethos\monitor.py --root ..\agentware-desk --status`;
+    - the four role chats in Hermes Desktop.
+
+**Stop:**
+- Owner STOP: `python -B runtime\ethos\objectives.py --root ..\agentware-desk stop --reason "owner stop"`, or type `stop` in the Worker chat. Only an owner `start` releases a STOP; see [Owner controls](runtime/ethos/README.md#owner-controls).
+- Stop the processes: `monitor.py --root ..\agentware-desk --stop` and `inbox.py --root ..\agentware-desk stop`.
+- Stop Mailpit: `docker compose -p agentware-v15-ethos -f runtime\ethos\compose.yaml down`.
+- Remove the guards: `hermes plugins disable ethos-role-scope` and `hermes -p agentware-v15-work-intake plugins disable ethos-intake-scope`. The role-scope guard acts only on the three enrolled role sessions; your other chats pass through it. Do not run these on a machine that also hosts a live desk: the plugins are per Hermes profile, so this disables that desk's guards too.
+
+After a reboot, run `hermes gateway ensure` and `hermes -p agentware-v15-work-intake gateway ensure` (or open Hermes Desktop) before starting the monitor. If Docker gives Mailpit new ports, `Setup.cmd` warns, and you must correct `<desk>\mail.json` yourself.
+
+`Setup.cmd --verify` changes nothing. It checks Python, the packages, the repository files and the Hermes version, reports what the desk holds, and runs both unit suites.
+
+**More:**
+- [AGENT.md](AGENT.md): roles, tools and permission scope.
+- [SAFETY.md](SAFETY.md): controls, STOP scope and limits.
+- [runtime/ethos/README.md](runtime/ethos/README.md): desk programs, monitor and owner controls.
+- Run evidence: [docs/evidence/](docs/evidence/) for the live Stage 1 to 3 runs, and [tests/trap-pack/](tests/trap-pack/) for the Trap Pack results.
+- [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [LICENSE](LICENSE) (MIT).
+
+Track: to be confirmed by the owner. Observed run cost: unknown.
 
 Trap Pack credit: the official test cases are the "Agentware 2026 Trap Pack, Hackathon Raptors", licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We added our own cases.
 
----
+## How this was built
 
+This repository also holds the prompts and rule books the desk was built from with a fresh Hermes Builder. A judge does not need this section to run the sample.
 
-A receiving desk that takes supplier email through local Mailpit and synthetic desk drops through the same inbox. Intake checks each submission and gives the Worker a work order. The Worker reconciles the packing slip, purchase order and dock count, writes a receiving report, and replies to email in the original sandbox thread.
-
-This repository starts with the prompts and rule books for a fresh Hermes build.
-
-## Start the build
+### Start the build
 
 1. Open a fresh, ordinary Hermes Builder session in this checkout.
 2. Use [build order v15](setup/BUILD_ORDER_MINIMAL_V15.md) for the sequence and the [rule books and owner list](setup/contracts).
@@ -41,8 +85,8 @@ This repository starts with the prompts and rule books for a fresh Hermes build.
 
 [Mailpit](https://mailpit.axllent.org/) is the local email sandbox for the receiving desk. It captures both the supplier's test email and the Worker's reply.
 
-1. Send a sample shipment notice with a packing slip to `receiving@ourshop.test.invalid` through Mailpit's SMTP server.
-2. The desk picks up the message through the Mailpit API. Intake reviews it and gives the Worker a work order.
+1. `setup/sample.py` sends a sample shipment notice with a packing slip to the desk mailbox (`receiving-desk@agentware.local`) through Mailpit's SMTP server.
+2. The inbox watcher picks up the message through the Mailpit API. Intake reviews it and gives the Worker a work order.
 3. Check the receiving report against the purchase order and dock count. Open Mailpit to verify the Worker's reply in the same thread.
 
 Prompt 1 connects the sandbox inbox. Prompt 3 builds the receiving and reply workflow. Prompt 4 tests the full path from email to report and reply.

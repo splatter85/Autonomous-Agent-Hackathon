@@ -20,10 +20,22 @@ PEERS = {
 }
 
 
+def role_map(bindings: dict) -> dict:
+    """The per-role rows: the desk's role-bindings.json wraps them as {"schema": ..., "roles": {...}};
+    a bare {role: row} map is also accepted."""
+    if isinstance(bindings, dict) and isinstance(bindings.get('roles'), dict):
+        return bindings['roles']
+    return bindings
+
+
 def validate_bindings(root: Path, routes: dict, bindings: dict) -> dict[str, Path]:
-    if (routes.get('schema'), routes.get('provider'), routes.get('source')) != (
-            'ethos.role-routes.v1', 'openai-api', 'cli'):
-        raise ValueError('expected the ordinary direct OpenAI v15 route plan')
+    # The provider is whatever the route plan names (the owner picks the route); every binding must
+    # match it exactly, with no fallback. Only its form is checked here.
+    provider = routes.get('provider')
+    if (routes.get('schema'), routes.get('source')) != ('ethos.role-routes.v1', 'cli') or not (
+            isinstance(provider, str) and re.fullmatch(r'[a-z0-9][a-z0-9_-]*', provider)):
+        raise ValueError('expected an ethos.role-routes.v1 plan with source cli and one named provider')
+    bindings = role_map(bindings)
     if set(routes['roles']) != set(ROLE_CONTRACTS) or set(bindings) != set(ROLE_CONTRACTS):
         raise ValueError('require exact bindings for the four ETHOS roles')
     profiles = {role: spec['profile'] for role, spec in routes['roles'].items()}
@@ -126,6 +138,7 @@ def _render(root: Path, role: str, bindings: dict, recipe: Path, *, qualified: b
 
 def publish(root: Path, routes: dict, bindings: dict, recipe: Path, *, qualified: bool = False) -> dict[str, dict]:
     root = local_directory(root.absolute())
+    bindings = role_map(bindings)
     destinations = validate_bindings(root, routes, bindings)
     with serialized(root, '.role-notes-lock.sqlite'):
         data = load(root)
@@ -152,13 +165,19 @@ def publish(root: Path, routes: dict, bindings: dict, recipe: Path, *, qualified
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, required=True)
-    parser.add_argument('--bindings', type=Path, required=True)
+    parser.add_argument('--bindings', type=Path, required=True,
+                        help="the desk's role-bindings.json ({schema, roles: {...}}) or a bare role map")
+    parser.add_argument('--routes', type=Path, default=None,
+                        help='route plan to check the bindings against (default: ROOT/role-routes.json, the desk\'s '
+                             'own plan, when it exists; otherwise role-routes.json beside this file)')
     parser.add_argument('--qualified', action='store_true',
                         help='Render qualified notes only after enrollment was actually qualified; does not enable run.')
     args = parser.parse_args()
     source = Path(__file__).resolve().parent
     try:
-        routes = json.loads((source / 'role-routes.json').read_bytes())
+        desk_routes = args.root / 'role-routes.json'
+        routes_path = args.routes or (desk_routes if desk_routes.is_file() else source / 'role-routes.json')
+        routes = json.loads(routes_path.read_bytes())
         bindings = json.loads(args.bindings.read_bytes())
         print(json.dumps(publish(args.root, routes, bindings, source.parents[1], qualified=args.qualified), indent=2))
     except (OSError, KeyError, ValueError) as exc:

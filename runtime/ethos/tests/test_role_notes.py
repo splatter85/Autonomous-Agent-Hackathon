@@ -1,6 +1,7 @@
 import json
 import os
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -104,6 +105,40 @@ class RoleNotesTest(unittest.TestCase):
             publish(self.root, self.routes, self.bindings, ETHOS.parents[1])
         self.assertEqual(note.read_text(), 'Original owner instructions.')
         self.assertFalse((self.root / 'AGENTS.md').exists())
+
+    def test_desk_file_wrapper_is_accepted_by_publish_and_the_cli(self):
+        wrapped = {'schema': 'ethos.role-bindings.v1', 'roles': self.bindings}
+        self.assertEqual(set(validate_bindings(self.root, self.routes, wrapped)), set(self.bindings))
+        path = self.root / 'role-bindings.json'
+        path.write_text(json.dumps(wrapped), encoding='utf-8')
+        done = subprocess.run([sys.executable, '-B', str(ETHOS / 'role_notes.py'), '--root', str(self.root),
+                               '--bindings', str(path)], capture_output=True, text=True, timeout=60)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual(set(json.loads(done.stdout)), set(self.bindings))
+        self.assertTrue((self.root / 'roles/intake/AGENTS.md').is_file())
+
+    def test_configured_provider_is_accepted_and_bindings_must_match_it(self):
+        routes = json.loads(json.dumps(self.routes))
+        routes['provider'] = 'openrouter'
+        for spec in routes['roles'].values():
+            spec.update(model='deepseek/deepseek-v4.1-flash', reasoning='high')
+        with self.assertRaisesRegex(ValueError, 'binding'):
+            validate_bindings(self.root, routes, self.bindings)  # still pinned to the old route
+        for row in self.bindings.values():
+            row.update(provider='openrouter', model='deepseek/deepseek-v4.1-flash', reasoning='high')
+        self.assertEqual(set(validate_bindings(self.root, routes, self.bindings)), set(self.bindings))
+        routes['provider'] = ''
+        with self.assertRaisesRegex(ValueError, 'one named provider'):
+            validate_bindings(self.root, routes, self.bindings)
+
+    def test_example_bindings_carry_every_checked_field(self):
+        example = json.loads((ETHOS.parents[1] / 'setup/role-bindings.example.json').read_bytes())
+        self.assertEqual(example['schema'], 'ethos.role-bindings.v1')
+        self.assertEqual(set(example['roles']), set(self.bindings))
+        needed = {'session_id', 'profile', 'route', 'cwd', 'title', 'model', 'reasoning', 'provider', 'source'}
+        for role, row in example['roles'].items():
+            self.assertLessEqual(needed, set(row), role)
+            self.assertEqual(row['source'], 'cli')
 
     def test_wrong_route_or_active_desk_refused(self):
         self.bindings['director']['reasoning'] = 'low'

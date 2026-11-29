@@ -1,10 +1,10 @@
 {
   "schema": "ethos.role-bindings.v1",
-  "note": "Placeholders only. Copy to <desk>/role-bindings.json after creating the role sessions; never commit the real file. Field names follow runtime/ethos/peer_inspection.py; other fields the live file carries are UNVERIFIED here.",
+  "note": "Shape only. setup/enroll.py writes the real <desk>/role-bindings.json from what Hermes reports back; never commit the real file. runtime/ethos/role_notes.py checks session_id, profile, route, cwd, title, provider, model, reasoning and source against the route plan exactly; tools is the readback list. <desk> is the absolute desk folder. The provider and model shown are the route the live runs used (OpenRouter deepseek/deepseek-v4.1-flash); the owner decides the final route.",
   "roles": {
-    "worker": {"session_id": "local-<64 hex>", "profile": "default", "route": "agent:default:local:dm:local-<64 hex>"},
-    "director": {"session_id": "local-<64 hex>", "profile": "default", "route": "agent:default:local:dm:local-<64 hex>"},
-    "continuity": {"session_id": "local-<64 hex>", "profile": "default", "route": "agent:default:local:dm:local-<64 hex>"},
-    "intake": {"session_id": "local-<64 hex>", "profile": "agentware-v15-work-intake", "route": "agent:agentware-v15-work-intake:local:dm:local-<64 hex>"}
+    "worker": {"session_id": "local-<64 hex>", "profile": "default", "route": "agent:main:local:dm:local-<64 hex>", "cwd": "<desk>", "title": "ETHOS Worker (v15)", "provider": "openrouter", "model": "deepseek/deepseek-v4.1-flash", "reasoning": "high", "source": "cli", "tools": ["<as Hermes reports>"]},
+    "director": {"session_id": "local-<64 hex>", "profile": "default", "route": "agent:main:local:dm:local-<64 hex>", "cwd": "<desk>/roles/director", "title": "ETHOS Director (v15)", "provider": "openrouter", "model": "deepseek/deepseek-v4.1-flash", "reasoning": "high", "source": "cli", "tools": ["<as Hermes reports>"]},
+    "continuity": {"session_id": "local-<64 hex>", "profile": "default", "route": "agent:main:local:dm:local-<64 hex>", "cwd": "<desk>/roles/continuity", "title": "ETHOS Continuity (v15)", "provider": "openrouter", "model": "deepseek/deepseek-v4.1-flash", "reasoning": "high", "source": "cli", "tools": ["<as Hermes reports>"]},
+    "intake": {"session_id": "local-<64 hex>", "profile": "agentware-v15-work-intake", "route": "agent:agentware-v15-work-intake:local:dm:local-<64 hex>", "cwd": "<desk>/roles/intake", "title": "ETHOS Work Intake (v15)", "provider": "openrouter", "model": "deepseek/deepseek-v4.1-flash", "reasoning": "high", "source": "cli", "tools": ["patch", "read_file", "search_files", "write_file"]}
   }
 }
