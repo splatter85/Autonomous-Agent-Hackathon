@@ -26,6 +26,31 @@ ARGUMENTS = {
 }
 
 
+HEADER_LINES = ('Work requested: Yes.', 'Work requested: No.', '**Work requested:** Yes.',
+                '**Work requested:** No.')
+
+
+class OrderHeader(ValueError):
+    """A finished order whose header the monitor and the order notice would not read."""
+
+
+def _check_order_header(number, content):
+    # Split exactly as the readers do: on LF, one trailing CR removed (no other line breaks).
+    lines = [line[:-1] if line.endswith(chr(13)) else line for line in content.split(chr(10))]
+    if not any(line.strip() for line in lines) or [l for l in lines if l.strip()][-1].strip() != 'END OF ORDER':
+        return  # an unfinished draft may use any header
+    exact = lines[:-1] if lines[-1] == '' else lines
+    if exact[-1] != 'END OF ORDER':
+        raise OrderHeader('a finished order ends with the line `END OF ORDER` exactly: no spaces around it and '
+                          'no blank line after it.')
+    if lines[:2] != [f'# Work order {number}', ''] or len(lines) < 3 or lines[2] not in HEADER_LINES:
+        raise OrderHeader(
+            f'a finished order must start with the lines `# Work order {number}`, a blank line, and exactly '
+            'one of `Work requested: Yes.` or `Work requested: No.` (nothing after it on that line). Anything '
+            'else, such as a question for the Director or a partly approved request, belongs in the body '
+            'below the header.')
+
+
 def _block(reason):
     return {'action': 'block', 'message': f'ETHOS Intake scope: {reason}'}
 
@@ -178,6 +203,11 @@ class IntakeScope:
                     _regular(path)
                 except FileNotFoundError:
                     pass
+                if (len(parts) == 3 and parts[0] == 'work-orders' and parts[2] == 'order.md'
+                        and re.fullmatch(r'[0-9]{6,}', parts[1])):
+                    _check_order_header(parts[1], args['content'])
+        except OrderHeader as exc:
+            return _block(str(exc))
         except (OSError, ValueError, KeyError, TypeError):
             return _block('path, run state or order does not meet the desk policy')
         return None
