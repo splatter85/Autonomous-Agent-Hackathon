@@ -64,7 +64,7 @@ async function prepare(page,scenario,controlled){
   if(character!=='pixel')document.querySelector('[data-character="'+character+'"]').click();
  },scenario);
  await page.waitForFunction(character=>pixelPreview.getMotion().character===character
-  &&!pixelPreview.getIdle().appearanceLoading,scenario.character,{timeout:15000});
+  &&!pixelPreview.getIdle().appearanceLoading,scenario.character,{timeout:15000,polling:45});
  if(controlled)await advance(page,320);
  if(scenario.rain)await page.waitForFunction(()=>pixelPreview.sound.snapshot().context==='running'
   &&document.querySelector('#workstation').dataset.atmosphereWeather==='rain',null,{timeout:6500});
