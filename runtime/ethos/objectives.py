@@ -504,6 +504,12 @@ def set_task(root: Path, task_id: str, order: str | None, state: str | None,
             raise ValueError('task is parked; use resume-parked to make it active again')
         if close and current is None:
             raise ValueError('no matching open task to close')
+        # CTRL-01/02 (ECH-7): an owner STOP (owner_hold true or unknown, as the monitor and resume-parked
+        # read it) admits nothing new. The admitted task may still checkpoint, park or close on its order.
+        if data['run'].get('owner_hold') is not False and (
+                current is None or (order and order != previous_order(current))):
+            raise ValueError('owner STOP: owner hold in force or unknown; no new task or work order is admitted '
+                             'until the owner starts the run again; nothing was changed')
         if current is None and timer_blocks_new_work(data.get('run')):
             raise ValueError('the owner run timer has passed its deadline; no new task is admitted '
                              'until the owner starts a new run')
