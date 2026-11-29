@@ -29,7 +29,7 @@ Codex targets, as reported by Codex and not verified by Hermes: local engineerin
 
 ## Qualification profile
 
-Rick approved the unguarded profile, as live, on 2026-11-29: the Worker and Director have the full access of a normal session, and the Intake guard stays. Hostile trials run only in a disposable account or VM with synthetic data and no real credentials. Older guarded evidence is labelled with its configuration and kept separate. A guarded comparison runs only on Rick's separate request.
+Rick approved the unguarded profile, as live, on 2026-11-29: the Worker, Director and Continuity have the full access of a normal session, and the Intake guard stays. Hostile trials run only in a disposable account or VM with synthetic data and no real credentials. Older guarded evidence is labelled with its configuration and kept separate. A guarded comparison runs only on Rick's separate request.
 
 ## Prepared judge materials
 
@@ -43,3 +43,7 @@ They are separate from the final build selection, which happens in ECH-10 to ECH
 ## Coordination
 
 Ordinary queued Crosstalk between this Claude chat (`claude:a8710436-8b53-4f3d-b93e-bd586b5eee3b`) and the Codex chat (`codex:01a222bd-1b81-7d20-9b49-8594845c9736`). A letter counts as acknowledged by its delivery state; automatic steering is not used. Codex reports that a manual Steer click passed on mobile and on Windows Desktop; accessibility automation is untested and not used. A joint stage advances only after both separate local closeouts are verified.
+
+Rick decided that the planned judge setup excludes Crosstalk steering: each harness runs independently, and the labelled cross-harness acknowledgment is managed separately by EUTONOS. Codex plan delta `b1c6c2c498c904fff07f2b47cbfb0b4805f1dbb2`, `CAMPAIGN.md` sha256 `845849099d14979fc17f3a40fe62fc2be9786308cccc8b8701f61a9f512bef0f` (as reported by Codex; not yet verified by Hermes).
+
+ECH-2 Hermes evidence: [ECH2_BASELINE.md](ECH2_BASELINE.md).

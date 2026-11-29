@@ -1,0 +1,15 @@
+
+--- die-before-smtp ---
+child exit code: 9
+state after restart: pending | message actually accepted by fake SMTP: False
+send again -> Uncertain an earlier reply for order 000001 has an unknown outcome; run check be
+check -> {'found': 0, 'state': 'pending'} | delivery is still uncertain: not finding the reply does not 
+settle w/o owner flag -> DeskError only the owner may declare an uncertain reply undelivered; p
+settle owner -> not-sent
+resend after owner release -> sent | submissions: 1
+
+--- die-after-accept ---
+child exit code: 9
+state after restart: pending | message actually accepted by fake SMTP: True
+send again -> Uncertain an earlier reply for order 000001 has an unknown outcome; run check be
+check -> {'found': 1, 'state': 'sent'} | 

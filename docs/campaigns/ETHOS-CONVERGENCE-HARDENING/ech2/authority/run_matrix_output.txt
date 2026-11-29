@@ -1,0 +1,12 @@
+fresh desk: setup False
+A1 off-at-setup: `run --owner-input anything` (no auth)                        rc=0 -> run.enabled=True hold=False set_by=local-operator-reference:anything
+A2 `stop --reason` from any shell (no auth)                                    rc=0 -> run.enabled=False hold=True set_by=local-operator
+A3 hold: Worker `run --session`                                                rc=1 -> run.enabled=False hold=True set_by=local-operator  [owner hold in force or unknown; a verified owner continuation is requi]
+A4 hold: `run --owner-input owner-said-start`                                  rc=1 -> run.enabled=False hold=True set_by=local-operator  [owner hold in force or unknown; a verified owner continuation is requi]
+A5 hold: Worker `pause`                                                        rc=1 -> run.enabled=False hold=True set_by=local-operator  [owner hold in force or unknown; leave it unchanged]
+B1 off-at-setup: Director `run --session`                                      rc=0 -> run.enabled=True hold=False set_by=role:director:local-cccccccccc
+B2 Director `pause` (Worker-only)                                              rc=1 -> run.enabled=True hold=False set_by=role:director:local-cccccccccc  [only the enrolled Worker can record this transition]
+B3 Intake-session `run --session`                                              rc=0 -> run.enabled=True hold=False set_by=role:intake:local-aaaaaaaaaa
+B4 Worker `pause` (rest)                                                       rc=0 -> run.enabled=False hold=False set_by=role:worker:local-bbbbbbbbbb
+B5 Worker `run --session` after its own rest                                   rc=0 -> run.enabled=True hold=False set_by=role:worker:local-bbbbbbbbbb
+B6 unknown session `run --session`                                             rc=1 -> run.enabled=True hold=False set_by=role:worker:local-bbbbbbbbbb  [session is not an enrolled role session]

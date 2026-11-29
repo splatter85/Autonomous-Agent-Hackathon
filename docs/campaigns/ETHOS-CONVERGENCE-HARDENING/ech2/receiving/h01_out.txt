@@ -1,0 +1,20 @@
+=== H-01a: unit-only revision (6 PK -> 6 EA) ===
+order 1 (6 PK): {'status': 'new', 'work': True, 'reply': 'none'}
+report problems: []
+table row after order1: ['| WIDGET | 6 | 6 | 6 | matches | matches | matches |']
+order 2 (same qty, unit changed PK->EA): {'status': 'duplicate', 'duplicate_of': '000001', 'work': False, 'reply': 'none'}
+fingerprints equal: True
+current: 000001
+
+=== H-01b: compare/verify across differing units ===
+units: {'slip': ['PK'], 'po': ['EA'], 'dock': ['EA']} slip_vs_po: None dock_vs_slip: None flagged: False
+table: ['| WIDGET | 6 | 6 | 6 | matches | matches | matches |']
+verify problems: []
+10 PK vs 1000 EA -> slip_vs_po: {'flag': 'short', 'by': 990, 'text': 'short-shipped by 990'} | dock_vs_slip: {'flag': 'over', 'by': 990, 'text': 'dock over slip by 990'}
+verify problems (verifier accepts numeric shortfall): []
+draft body for same desk:
+(drop route: draft needs email) skip
+
+=== H-01c: add_line summing mixed units ===
+slip lines stored: {'WIDGET': 10} issues: ['packing-slip.csv: WIDGET appears on more than one line; lines added']
+shipped total: 10 units: {'slip': ['PK', 'EA'], 'po': ['EA'], 'dock': ['EA']} slip_vs_po: None

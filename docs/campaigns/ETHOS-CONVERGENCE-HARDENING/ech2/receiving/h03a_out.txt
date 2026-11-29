@@ -1,0 +1,6 @@
+state during send: pending
+concurrent register result: new | in ledger now: True
+send result: sent | SMTP submissions: 1
+after send: orders in ledger = ['000001'] | shipments = ['SH-U1']
+REGISTRATION LOST: True
+re-register 000002 -> new

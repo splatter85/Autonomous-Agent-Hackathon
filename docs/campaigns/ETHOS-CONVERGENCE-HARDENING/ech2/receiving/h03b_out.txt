@@ -1,0 +1,13 @@
+trials=12  trials with >1 SMTP submission=0
+ submissions 1 ['A sent', 'B DeskError path is outside the desk: output\\replies\\000001-body.txt']
+ submissions 1 ["A PermissionError [WinError 32] The process cannot access the file because it is being used by another process: '<scratch>\\\\s", 'B sent']
+ submissions 1 ["A PermissionError [WinError 32] The process cannot access the file because it is being used by another process: '<scratch>\\\\s", 'B sent']
+ submissions 1 ["A PermissionError [Errno 13] Permission denied: '<scratch>\\\\receiving\\\\desks\\\\h03b3-h267dc_u\\\\output\\\\recei", 'B sent']
+ submissions 1 ['A sent', 'B DeskError path is outside the desk: output\\replies\\000001-body.txt']
+ submissions 1 ["A PermissionError [WinError 32] The process cannot access the file because it is being used by another process: '<scratch>\\\\s", 'B sent']
+ submissions 1 ["A PermissionError [WinError 32] The process cannot access the file because it is being used by another process: '<scratch>\\\\s", 'B sent']
+ submissions 1 ["A PermissionError [Errno 13] Permission denied: '<scratch>\\\\receiving\\\\desks\\\\h03b7-odv2lqmv\\\\output\\\\repli", 'B sent']
+ submissions 1 ['A sent', "B PermissionError [WinError 32] The process cannot access the file because it is being used by another process: '<scratch>\\\\s"]
+ submissions 1 ['A sent', "B PermissionError [WinError 32] The process cannot access the file because it is being used by another process: '<scratch>\\\\s"]
+ submissions 1 ["A PermissionError [Errno 13] Permission denied: '<scratch>\\\\receiving\\\\desks\\\\h03b10-_c030jkd\\\\output\\\\repl", 'B sent']
+ submissions 1 ["A PermissionError [Errno 13] Permission denied: '<scratch>\\\\receiving\\\\desks\\\\h03b11-9o77lhs6\\\\output\\\\rece", 'B sent']

@@ -1,0 +1,9 @@
+NO_READ = ['desk-drop', 'inbox', 'originals']
+worker read_file inbox/000003/ticket.md           -> BLOCKED
+worker read_file originals/000001/ticket.md       -> BLOCKED
+worker read_file desk-drop/x.md                   -> BLOCKED
+worker read_file .monitor/state.json              -> BLOCKED
+worker read_file no-work/000002/ticket.md         -> ALLOWED
+director read_file no-work/000002/ticket.md -> ALLOWED
+continuity read_file no-work/000002/ticket.md -> ALLOWED
+worker search_files no-work/ -> ALLOWED
