@@ -3,6 +3,8 @@ import {SMOKE_BOOKMARKS} from './office-stories.mjs';
 
 const passage = [[1500,'Approach'],[3400,'Greeting'],[4450,'Worker reply']];
 export const CAPTURE_RECIPES = Object.freeze(Object.fromEntries(Object.entries({
+  'office.desk-pop': [[1880,'Flash'],[1970,'Recoil and casing'],[2050,'Ceiling reaction'],[3300,'Falling debris'],
+    [5000,'Scoreboard lowered'],[12300,'Scoreboard holding'],[13000,'Scoreboard retracting'],[13800,'Scoreboard stowed']],
   'office.country-hat': [[1600,'Approach the crown'],[2400,'Seat the brim'],[4600,'Wear the hat'],[8000,'Remove the hat'],[9600,'Hat stowed']],
   'office.smoke-break': SMOKE_BOOKMARKS.map(point=>[point.ms,point.label]),
   'office.passer-walking': passage,
