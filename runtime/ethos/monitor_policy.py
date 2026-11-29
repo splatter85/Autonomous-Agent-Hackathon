@@ -36,6 +36,8 @@ class Observation:
     idle_pause: bool = False  # a role turned Run off with no owner hold: not a STOP
     work_id: str | None = None  # the task a failing Worker turn was retrying
     retry_in: float = 0.0  # seconds left before a failed turn may be retried
+    passed_over: tuple[str, ...] = ()  # older items or orders the monitor parked; the wake names them
+    task_waiting: bool = False  # the Worker's current task waits on a dependency while a new order is offered
 
 
 @dataclass(frozen=True)
@@ -45,6 +47,12 @@ class Decision:
     reference: str | None = None
 
 
+def stalled(o: Observation) -> bool:
+    return o.idle_seconds is not None and o.idle_seconds >= INACTIVITY_SECONDS
+
+
+# assess_continuity tells the Director and Continuity once per stall (monitor.py); its reference
+# names the kind. It never answers an approval, interrupts a turn or wakes the role.
 def choose(o: Observation) -> Decision:
     # Only an owner hold stops the desk. A role's idle pause still lets new work wake it.
     if o.owner_hold is not False or (o.run is not True and not (o.run is False and o.idle_pause)):
@@ -54,6 +62,9 @@ def choose(o: Observation) -> Decision:
     if not o.route_verified:
         return Decision('wait', 'no authenticated route')
     if o.approval_open is not False:
+        if o.approval_open is True and stalled(o):
+            return Decision('assess_continuity', 'approval open with no progress; never answered by the monitor',
+                            'approval')
         return Decision('wait', 'approval is open or unobserved')
     if not o.pending_known or o.delivery_unknown:
         return Decision('wait', 'reconcile native input and delivery before any action')
@@ -63,11 +74,15 @@ def choose(o: Observation) -> Decision:
                                     'the spool may not be running')
         return Decision('wait', 'no confirmed eligible work')
     if o.execution == 'active':
-        if ((o.idle_seconds is not None and o.idle_seconds >= INACTIVITY_SECONDS) or
-                (o.completed_tool_items is not None and o.completed_tool_items >= DRIFT_TOOL_ITEMS)):
-            return Decision('assess_continuity', 'inspect progress; do not interrupt', o.turn_id)
+        if stalled(o):
+            return Decision('assess_continuity', 'running turn shows no progress; do not interrupt', 'hung')
+        if o.completed_tool_items is not None and o.completed_tool_items >= DRIFT_TOOL_ITEMS:
+            return Decision('assess_continuity', 'tool use passed the drift threshold; do not interrupt', 'drift')
         return Decision('wait', 'leave the running role quiet')
     if o.execution != 'idle' or o.turn_end in ('unclassified', 'interrupted'):
+        if o.execution in ('idle', 'unknown') and stalled(o):
+            return Decision('assess_continuity', 'interrupted or unresolved turn with no progress; do not resume it',
+                            'interrupted')
         return Decision('wait', 'leave explicit waits, interruptions and unknown execution quiet')
     if o.pending_head is not None:
         return Decision('schedule_existing', 'use precisely this eligible native queue head', o.pending_head)

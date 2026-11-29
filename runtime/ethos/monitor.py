@@ -1,9 +1,9 @@
 """ETHOS model-free monitor: reads the desk, decides with monitor_policy, submits native wakes.
 
 It never answers approvals, never relays a Director answer and never carries item content into a
-wake. Outside the desk's own .monitor directory it writes only Current Objectives: owner STOP/start
-receipts, and turning Run back on after a role's idle pause when new work arrives. It refuses to
-act on an owner hold. From the checkout root:
+wake. Outside the desk's own .monitor directory it writes only Current Objectives (owner STOP/start
+receipts, and turning Run back on after a role's idle pause when new work arrives) and create-once
+review-pile notes with no item content. It refuses to act on an owner hold. From the checkout root:
 
     python -B runtime/ethos/monitor.py --root DESK --once [--dry-run] [--role worker|intake]
     python -B runtime/ethos/monitor.py --root DESK --supervise
@@ -31,7 +31,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from local_files import (canonical_order, has_complete_order, is_redirected, local_directory, order_header,  # noqa: E402
                          order_predates_capture, write_json)
-from monitor_policy import Observation, choose  # noqa: E402
+from monitor_policy import DRIFT_TOOL_ITEMS, WAKE_ATTEMPTS, Observation, choose  # noqa: E402
 import objectives  # noqa: E402
 import owner_controls  # noqa: E402
 
@@ -61,6 +61,21 @@ WAKE_TEXTS = {
 
 
 WATCHED = ('worker', 'intake')
+
+
+def wake_text(o: Observation) -> str:
+    """The fixed wake, plus item numbers only (never content) when the monitor parked older ones."""
+    extra = ''
+    if o.task_waiting:
+        extra += (' The current task is waiting on a dependency and a complete order is waiting: you may set the '
+                  'waiting task aside with objectives.py park and admit the order, then bring it back with '
+                  'objectives.py resume-parked once its dependency is met.')
+    if o.passed_over:
+        extra += (f" Pass over {'items' if o.role == 'intake' else 'orders'} {', '.join(o.passed_over)}: the "
+                  'monitor parked them after repeated wakes (see review-pile) and retries them when something '
+                  'about them changes.')
+    base, closing = WAKE_TEXTS[o.role].rsplit(' This ', 1)
+    return f'{base}{extra} This {closing}'
 
 
 # --- small helpers -------------------------------------------------------------------------------
@@ -180,9 +195,14 @@ def turn_end(session_id: str, db: Path) -> tuple[str, str | None]:
     return kind, rows[0][0]
 
 
-def idle_seconds(session_id: str, db: Path) -> float | None:
+def last_activity(session_id: str, db: Path) -> float | None:
     rows = store_rows(db, 'select last_activity_at from sessions where id=?', (session_id,))
-    return max(0.0, time.time() - float(rows[0][0])) if rows and rows[0][0] else None
+    return float(rows[0][0]) if rows and rows[0][0] else None
+
+
+def idle_seconds(session_id: str, db: Path) -> float | None:
+    last = last_activity(session_id, db)
+    return max(0.0, time.time() - last) if last is not None else None
 
 
 def tool_items(session_id: str, db: Path) -> int | None:
@@ -271,6 +291,21 @@ def notice_text(role, identity):
             'and grants no authorization.')
 
 
+STALL_TEXTS = {
+    'approval': 'an approval prompt is open',
+    'hung': 'its running turn shows no activity',
+    'interrupted': 'its last turn was interrupted or is unresolved',
+    'drift': 'its tool use passed the drift threshold',
+}
+
+
+def stall_text(role, kind):
+    return (f'Monitor notice: {role} needs a look: {STALL_TEXTS[kind]} and there has been no progress past '
+            'the attention threshold. The monitor does not answer approvals, interrupt turns or resume them. '
+            'Run monitor.py --status for the record. This notice carries no item content and grants no '
+            'authorization.')
+
+
 def notice_due(entry, now: float) -> bool:
     """A notice refused before admission may be tried again once its spacing has passed."""
     if not isinstance(entry, dict):
@@ -304,19 +339,125 @@ def notice_attention(root: Path, state: dict, role: str, write_notes: bool) -> l
                     'issue': 'notice delivery uncertain; not resent'}
             if write_notes:
                 safe = re.sub(r'[^A-Za-z0-9_.-]', '-', identity)
-                note = root / 'review-pile' / f'monitor-notice-{safe}-{target}.md'
-                item['note'] = f'review-pile/{note.name}'
-                with suppress(OSError):
-                    local_directory(note.parent, create=True)
-                    with note.open('x', encoding='utf-8') as stream:  # once; never rewritten
-                        stream.write(f'# Monitor notice delivery uncertain\n\nRole: {role}\n'
-                                     f'Wake-limit identity: {identity}\nCompanion: {target}\n'
-                                     f"Request id: {entry.get('input_id')}\n\n"
-                                     'The monitor tried to tell this companion that the wake limit was reached, '
-                                     'but cannot prove the notice arrived. It was not resent, so it cannot be '
-                                     'delivered twice. Check monitor.py --status and the companion chat.\n')
+                name = f'monitor-notice-{safe}-{target}.md'
+                item['note'] = f'review-pile/{name}'
+                write_review_note(root, name, f'# Monitor notice delivery uncertain\n\nRole: {role}\n'
+                                  f'Notice identity: {identity}\nCompanion: {target}\n'
+                                  f"Request id: {entry.get('input_id')}\n\n"
+                                  'The monitor tried to tell this companion that a role is stuck (wake limit '
+                                  'reached or no progress), but cannot prove the notice arrived. It was not '
+                                  'resent, so it cannot be delivered twice. Check monitor.py --status and the '
+                                  'companion chat.\n')
             found.append(item)
     return found
+
+
+def write_review_note(root: Path, name: str, text: str) -> str | None:
+    """One model-free review-pile note, created once and never rewritten. No item content."""
+    note = root / 'review-pile' / name
+    try:
+        local_directory(note.parent, create=True)  # refuses a redirected review pile (ValueError)
+        with suppress(FileExistsError), note.open('x', encoding='utf-8') as stream:
+            stream.write(text)
+        return f'review-pile/{name}' if note.is_file() and not is_redirected(note) else None
+    except (OSError, ValueError):
+        return None  # the caller records note_failed; a missing note never stops the monitor
+
+
+# --- parking: one stuck item never stalls the desk ------------------------------------------------
+# After the wake limit and the companion notice, the item, order or task is parked in state.json with
+# a fingerprint of what could change it. Its wakes stop and the next waiting item is offered. It is
+# retried, with a fresh count, only when that fingerprint changes: its work order is written or
+# edited, the Worker's record of the task changes, or the owner applies a STOP or start.
+
+def owner_marker(root: Path):
+    """The owner ledger's applied STOP/start inputs, or None while it cannot be read."""
+    try:
+        ledger = owner_controls.read_ledger(root, owner_controls.default_ledger_dir(root))
+    except ValueError:
+        return None
+    applied = (ledger or {}).get('applied') or []
+    return [len(applied), applied[-1].get('applied_at') if applied and isinstance(applied[-1], dict) else None]
+
+
+def park_fingerprint(root: Path, desk: dict, identity: str) -> str | None:
+    """None means unproven: a read that fails for any reason never releases a parked item."""
+    marker = owner_marker(root)
+    if marker is None or not isinstance(desk, dict) or desk.get('schema') != 'ethos.current-objectives.v1':
+        return None
+    parts = identity.split(':')
+    subject = None
+    if parts[-1].isdigit() and (parts[0] == 'intake' or parts[1:2] == ['order']):
+        try:
+            info = (root / 'work-orders' / parts[-1] / 'order.md').stat()
+            subject = [info.st_size, info.st_mtime_ns]
+        except FileNotFoundError:
+            subject = None  # no order yet is a real state; one appearing is a change
+        except OSError:
+            return None
+    elif parts[1:2] == ['task']:
+        task = desk.get('current_task')
+        if isinstance(task, dict) and task.get('id') == parts[-1]:
+            subject = [task.get(field) for field in ('state', 'order', 'checkpoint', 'dependencies')]
+    return hashlib.sha256(json.dumps([marker, subject], sort_keys=True).encode()).hexdigest()
+
+
+def is_parked(state: dict, identity: str | None) -> bool:
+    return bool(identity) and bool((state['receipts'].get(identity) or {}).get('parked'))
+
+
+def parked_orders(state: dict) -> set[str]:
+    return {key.rsplit(':', 1)[1] for key in state['receipts']
+            if key.startswith('worker:order:') and is_parked(state, key)}
+
+
+def release_parked(root: Path, state: dict, role: str) -> list[str]:
+    """Give a parked identity a fresh wake count once something about it has changed."""
+    desk = read_json(root / 'current-objectives.json', {})
+    released = []
+    for identity, receipt in list(state['receipts'].items()):
+        parked = receipt.get('parked')
+        if not identity.startswith(f'{role}:') or not isinstance(parked, dict):
+            continue
+        now = park_fingerprint(root, desk, identity)
+        if now is not None and now != parked.get('fingerprint'):
+            state['receipts'][identity] = {'attempts': 0, 'parks': receipt.get('parks', 1),
+                                           'released': {'at': time.time(), 'parked_at': parked.get('at'),
+                                                        'attempts_before': receipt.get('attempts', 0)}}
+            released.append(identity)
+    return released
+
+
+def park_exhausted(root: Path, state: dict, path: Path, directory: Path, role: str, identity: str | None):
+    """Park an identity whose wake limit is spent and whose companions have been told (or tried)."""
+    receipt = state['receipts'].get(identity) if identity else None
+    if (not isinstance(receipt, dict) or receipt.get('parked') or receipt.get('attempts', 0) < WAKE_ATTEMPTS
+            or not receipt.get('notified') or not controls_open(root, directory)):
+        return None
+    desk = read_json(root / 'current-objectives.json', {})
+    fingerprint = park_fingerprint(root, desk, identity)
+    if fingerprint is None:
+        return None
+    parks = receipt.get('parks', 0) + 1
+    is_task = ':task:' in identity
+    moving_on = ('The Worker stays on this task; the monitor will not wake it again for it.' if is_task else
+                 'The monitor has moved on to the next waiting item or order.')
+    changes = ("the Worker's record of the task changes (a checkpoint, state, order or dependency)" if is_task
+               else "the item's work order is written or edited")
+    safe = re.sub(r'[^A-Za-z0-9_.-]', '-', identity)
+    note = write_review_note(root, f'monitor-parked-{safe}-{parks}.md',
+                             f'# Monitor parked a stuck {"task" if is_task else "item"}\n\nRole: {role}\n'
+                             f'Identity: {identity}\nWakes counted: {receipt.get("attempts")}\n'
+                             f'Parked at: {time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}\n\n'
+                             'The monitor reached its wake limit for this identity and told the Director and '
+                             f'Continuity. {moving_on} It is retried, with a fresh count, only when {changes}, '
+                             'or the owner stops or starts the desk. This note carries no item content. '
+                             'Check monitor.py --status and the role chat.\n')
+    receipt.update(parked={'at': time.time(), 'fingerprint': fingerprint, 'note': note}, parks=parks)
+    if note is None:
+        receipt['parked']['note_failed'] = True
+    write_json(path, state, replace=True)
+    return {'identity': identity, 'note': note, **({'note_failed': True} if note is None else {})}
 
 
 def refuse_notice(entry: dict, reason: str, now: float) -> None:
@@ -381,7 +522,7 @@ def controls_open(root: Path, directory: Path, ledger_dir: Path | None = None) -
 
 
 async def notify_companions(root, role, identity, receipt, state, path, directory, gw, gateway_for,
-                            home: Path | None = None) -> list:
+                            home: Path | None = None, text: str | None = None) -> list:
     """Send one fixed notice to each companion, recording each receipt before it can cross the gateway.
 
     Hermes admits a submit only for a session this connection has resumed, so each companion is
@@ -459,7 +600,7 @@ async def notify_companions(root, role, identity, receipt, state, path, director
         write_json(path, state, replace=True)
         try:
             result, error = await tgt.rpc('prompt.submit', session_id=binding['session_id'],
-                                          text=notice_text(role, identity), input_id=entry['input_id'])
+                                          text=text or notice_text(role, identity), input_id=entry['input_id'])
             aid = result.get('admission_id') if isinstance(result, dict) else None
             if isinstance(aid, str) and aid and error is None:
                 entry.update(state='sent', admission_id=aid)
@@ -570,17 +711,20 @@ def inbox_waiting(root: Path) -> list[str]:
     return waiting
 
 
-def worker_order_scan(root: Path, desk: dict) -> tuple[str | None, list[dict]]:
+def worker_order_scan(root: Path, desk: dict, parked=frozenset()) -> tuple[str | None, list[dict]]:
     """The oldest archived Intake order that asks for work, plus flags for orders it had to skip.
 
     The header signals work availability, not authorization. Nothing unreadable is dropped silently.
+    Orders already recorded as closed, parked or current are not offered; an order number in
+    `parked` (the monitor parked it after its wake limit) is passed over and flagged.
     """
     originals = root / 'originals'
     orders = root / 'work-orders'
     flags: list[dict] = []
     if not originals.is_dir() or not orders.is_dir() or is_redirected(originals) or is_redirected(orders):
         return None, flags
-    closed = {canonical_order(entry['order'], root) for entry in desk.get('closed_tasks', [])
+    recorded = [*(desk.get('closed_tasks') or []), *(desk.get('parked_tasks') or []), desk.get('current_task')]
+    closed = {canonical_order(entry['order'], root) for entry in recorded
               if isinstance(entry, dict) and isinstance(entry.get('order'), str)}
     numbers = (p.name for p in originals.iterdir() if re.fullmatch(r'[0-9]{6,}', p.name)
                and p.is_dir() and not is_redirected(p))
@@ -607,16 +751,15 @@ def worker_order_scan(root: Path, desk: dict) -> tuple[str | None, list[dict]]:
             answer, problem = order_header(order, number)
             if problem:
                 flags.append({'number': number, 'reason': problem})
+            elif answer == 'yes' and number in parked:
+                flags.append({'number': number, 'reason': 'parked by the monitor after repeated wakes',
+                              'parked': True})
             elif answer == 'yes':
                 return number, flags
         except OSError:
             flags.append({'number': number, 'reason': 'order could not be read'})
             continue
     return None, flags
-
-
-def pending_worker_order(root: Path, desk: dict) -> str | None:
-    return worker_order_scan(root, desk)[0]
 
 
 # --- gateway client ------------------------------------------------------------------------------
@@ -684,17 +827,26 @@ async def observe(root: Path, role: str, gw: Gateway, home: Path, state: dict) -
     run = run if isinstance(run, dict) else {}
     task = task if isinstance(task, dict) else {}
 
-    waiting_for_owner = role == 'worker' and task.get('state') == 'waiting'
+    task_waiting = role == 'worker' and task.get('state') == 'waiting'
     paused = objectives.idle_pause(run)
     backlog = 0
+    passed_over: tuple[str, ...] = ()
     if role == 'intake':
         waiting = inbox_waiting(root)
         backlog = ingest_backlog(root)
-        current_work = bool(waiting) or running
-        trigger = waiting[0] if waiting else None
+        ready = [number for number in waiting if not is_parked(state, f'intake:{number}')]
+        passed_over = tuple(number for number in waiting if ready and int(number) < int(ready[0]))
+        current_work = bool(ready) or running
+        trigger = ready[0] if ready else None
     else:
-        trigger = pending_worker_order(root, desk) if not task and not running else None
-        current_work = (bool(task) and not waiting_for_owner) or trigger is not None
+        trigger = None
+        # A task waiting on a dependency does not hold the line: a new complete order is still offered,
+        # and the Worker may park the waiting task (objectives.py park) to admit it.
+        if not running and (not task or task_waiting):
+            trigger, flags = worker_order_scan(root, desk, parked_orders(state))
+            passed_over = tuple(f['number'] for f in flags if f.get('parked')) if trigger else ()
+        current_work = (bool(task) and not task_waiting) or trigger is not None
+    waiting_for_owner = task_waiting and trigger is None
     execution = ('active' if running else
                  'waiting_reply' if waiting_for_owner else
                  'deliberate_stop' if run.get('enabled') is False and run.get('owner_hold') else
@@ -744,7 +896,8 @@ async def observe(root: Path, role: str, gw: Gateway, home: Path, state: dict) -
         prior_wake_finished=bool(receipts.get('settled')) if trigger or work else False,
         ingest_backlog=backlog, desk_revision=desk.get('revision'),
         worker_continuation=scope, native_input_seq=input_seq, quiet_recovery_origin=quiet_origin,
-        idle_pause=paused, work_id=work, retry_in=retry_in,
+        idle_pause=paused, work_id=work, retry_in=retry_in, passed_over=passed_over,
+        task_waiting=task_waiting and trigger is not None,
     )
 
 
@@ -754,9 +907,12 @@ async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool
     state = read_wake_state(path)
     binding = role_binding(root, role)
     changed = bool(binding) and reconcile_wakes(state, role, binding, role_db(root, role, home))
-    if reconcile_notices(state, root, home) or changed:
+    released = release_parked(root, state, role)
+    if reconcile_notices(state, root, home) or changed or released:
         if not dry_run:
             write_json(path, state, replace=True)
+    if not dry_run:
+        await retry_parked_notices(root, role, state, path, directory, gw, gateway_for, home)
     observation = await observe(root, role, gw, home, state)
     if observation.quiet_recovery_origin and not dry_run:
         origin = state['receipts'][observation.quiet_recovery_origin]
@@ -771,9 +927,11 @@ async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool
     attention = notice_attention(root, state, role, write_notes=not dry_run)
     if attention:
         record['attention'] = attention
+    if released:
+        record['released'] = released  # parked identities retried after a change
     if role == 'worker':
         desk = read_json(root / 'current-objectives.json', {})
-        flags = worker_order_scan(root, desk if isinstance(desk, dict) else {})[1]
+        flags = worker_order_scan(root, desk if isinstance(desk, dict) else {}, parked_orders(state))[1]
         if flags:
             record['order_flags'] = flags  # visible in --status; these orders are not offered
     if decision.action == 'schedule_existing':
@@ -787,8 +945,24 @@ async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool
         attention = notice_attention(root, state, role, write_notes=True)
         if attention:
             record['attention'] = attention
-        return dict(record, reason='wake limit reached; companion notices recorded' if notices
-                    else 'wake limit reached; owner controls closed, no notice sent', notices=notices)
+        record = dict(record, reason='wake limit reached; companion notices recorded' if notices
+                      else 'wake limit reached; owner controls closed, no notice sent', notices=notices)
+        parked = park_exhausted(root, state, path, directory, role, identity)
+        return dict(record, parked=parked) if parked else record
+    if decision.action == 'assess_continuity':
+        return await notify_stall(root, role, decision, record, state, path, directory, gw, gateway_for, home,
+                                  dry_run)
+    if not dry_run and decision.action == 'wait':
+        parked = park_exhausted(root, state, path, directory, role, identity)  # pre-upgrade exhausted receipts
+        if parked:
+            record['parked'] = parked
+    parked_now = sorted(key for key in state['receipts'] if key.startswith(f'{role}:') and is_parked(state, key))
+    if parked_now:
+        record['parked_items'] = parked_now
+    unwritten = [{'identity': key, 'issue': 'parked; its review-pile note could not be written', 'note_failed': True}
+                 for key in parked_now if state['receipts'][key]['parked'].get('note_failed')]
+    if unwritten:
+        record['attention'] = [*record.get('attention', []), *unwritten]
     if dry_run or decision.action != 'propose_wake' or not (binding and identity):
         return record
 
@@ -816,6 +990,8 @@ async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool
     rid = str(uuid.uuid4())
     receipt = {'attempts': (previous or {}).get('attempts', 0), 'input_id': rid,
                'session_id': binding['session_id'], 'delivery_unknown': True, 'at': time.time()}
+    if (previous or {}).get('parks'):
+        receipt['parks'] = previous['parks']  # a released item keeps its park count for the next note
     if role == 'worker':
         receipt.update(worker_continuation=latest.worker_continuation, native_input_seq=latest.native_input_seq)
     state['receipts'][identity] = receipt
@@ -835,7 +1011,7 @@ async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool
 
     try:
         result, error = await gw.rpc('prompt.submit', session_id=binding['session_id'],
-                                     text=WAKE_TEXTS[role], input_id=rid)
+                                     text=wake_text(latest), input_id=rid)
     except OSError:
         result, error = None, 'transport lost before receipt'
     aid = result.get('admission_id') if isinstance(result, dict) else None
@@ -844,6 +1020,42 @@ async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool
     receipt.update(admission_id=aid, delivery_unknown=False, native_status='accepted')
     write_json(path, state, replace=True)
     return dict(record, submitted=True, outcome={'state': 'accepted', 'input_id': rid, 'admission_id': aid})
+
+
+async def retry_parked_notices(root, role, state, path, directory, gw, gateway_for, home) -> None:
+    """A parked identity is no longer observed, so its refused companion notices are retried here."""
+    now = time.time()
+    for identity, receipt in list(state['receipts'].items()):
+        if (identity.startswith(f'{role}:') and receipt.get('parked')
+                and any(notice_due(entry, now) for entry in (receipt.get('notified') or {}).values())):
+            await notify_companions(root, role, identity, receipt, state, path, directory, gw, gateway_for, home)
+
+
+async def notify_stall(root, role, decision, record, state, path, directory, gw, gateway_for, home, dry_run):
+    """No progress past the attention threshold: tell the Director and Continuity once per stall.
+
+    A stall is keyed on the session's last activity (or, for drift, on each further block of tool
+    items), so a stall that continues is told once and a new stall after progress is told again.
+    The monitor never answers an approval, interrupts a turn or wakes the role for it.
+    """
+    if dry_run:
+        return record
+    binding = role_binding(root, role)
+    db = role_db(root, role, home)
+    if decision.reference == 'drift':
+        episode = (tool_items(binding['session_id'], db) or 0) // DRIFT_TOOL_ITEMS
+    else:
+        episode = int(last_activity(binding['session_id'], db) or 0)
+    key = f'{role}:stall:{decision.reference}:{episode}'
+    receipt = state['receipts'].setdefault(key, {'stall': decision.reference, 'at': time.time()})
+    notices = await notify_companions(root, role, key, receipt, state, path, directory, gw, gateway_for, home,
+                                      text=stall_text(role, decision.reference))
+    stall = {'identity': key, 'issue': decision.reason,
+             'notices': {entry['target']: entry.get('state') for entry in notices}}
+    if not notices:
+        stall['issue'] += '; owner controls closed, no notice sent'
+    attention = notice_attention(root, state, role, write_notes=True)
+    return dict(record, attention=[stall, *attention], identity=key)
 
 
 # --- process shapes ------------------------------------------------------------------------------
@@ -961,6 +1173,7 @@ def supervise_locked(root: Path, directory: Path, role: str, home: Path) -> int:
         if restarts == MAX_RESTARTS:
             write_json(directory / SUPERVISOR, dict(record, state='exhausted', restarts=restarts,
                                                    at=time.time()), replace=True)
+            report_supervisor_exhausted(root, directory, restarts)
             return 4
         restarts += 1
         write_json(directory / SUPERVISOR, dict(record, state='restarting', restarts=restarts,
@@ -970,6 +1183,40 @@ def supervise_locked(root: Path, directory: Path, role: str, home: Path) -> int:
             time.sleep(min(0.5, max(0, deadline - time.monotonic())))
     write_json(directory / SUPERVISOR, dict(record, state='stopped', restarts=restarts, at=time.time()), replace=True)
     return 0
+
+
+def report_supervisor_exhausted(root: Path, directory: Path, restarts: int) -> None:
+    """Nothing restarts an exhausted supervisor: say so in monitor.json and in one review-pile note."""
+    stamp = time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())
+    note = write_review_note(root, f'monitor-supervisor-exhausted-{stamp}.md',
+                             f'# Monitor supervisor gave up\n\nAt: {stamp}\nQuick restarts used: {restarts}\n\n'
+                             'The monitor child kept exiting soon after each start, so the supervisor stopped '
+                             'restarting it. No role is being woken and no companion is being told about stuck '
+                             'work until someone starts the supervisor again (monitor.py --supervise) after '
+                             'checking monitor.py --status. This note carries no item content.\n')
+    child = read_json(directory / CHILD, {})
+    child = child if isinstance(child, dict) else {}
+    exhausted = {'at': time.time(), 'restarts': restarts, 'note': note}
+    if note is None:
+        exhausted['note_failed'] = True
+    write_json(directory / CHILD, dict(child, state='stopped', reason='supervisor-exhausted',
+                                       supervisor_exhausted=exhausted), replace=True)
+
+
+def status_attention(root: Path, supervisor: dict, child: dict, records: dict) -> list:
+    found = [dict(item, role=role) for role, record in records.items() if isinstance(record, dict)
+             for item in record.get('attention') or [] if isinstance(item, dict)]
+    if supervisor.get('state') == 'exhausted' or child.get('supervisor_exhausted'):
+        exhausted = child.get('supervisor_exhausted') or {}
+        found.append({'issue': 'supervisor restart limit reached; nothing is restarting the monitor',
+                      'note': exhausted.get('note'),
+                      **({'note_failed': True} if exhausted.get('note_failed') else {})})
+    desk = read_json(root / 'current-objectives.json', {})
+    parked = desk.get('parked_tasks') if isinstance(desk, dict) else None
+    if isinstance(parked, list) and parked:
+        found.append({'issue': 'Worker tasks parked while waiting; the Worker resumes them',
+                      'parked_tasks': [task.get('id') for task in parked if isinstance(task, dict)]})
+    return found
 
 
 def process_owners(directory: Path) -> tuple[bool, bool]:
@@ -996,7 +1243,8 @@ def status(root: Path) -> int:
     records = child.get('records') or {}
     print(json.dumps({'state': state, 'running': running, 'supervisor': supervisor, 'child': child,
                       'supervisor_lock_live': supervising, 'monitor_lock_live': watching,
-                      'stop_flag': stop_requested, 'records': records}, indent=1))
+                      'stop_flag': stop_requested, 'records': records,
+                      'attention': status_attention(root, supervisor, child, records)}, indent=1))
     return 0 if running else 1
 
 
