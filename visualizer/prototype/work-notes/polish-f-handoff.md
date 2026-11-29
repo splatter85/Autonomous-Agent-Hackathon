@@ -1,3 +1,5 @@
+> Historical F1/F2 handoff. The F3-F6 continuation is complete; use [Package F closeout](polish-f-closeout.md) and [final delivery](../evidence/polish-f/delivery-final.md) for the current state.
+
 # Package F continuation handoff - start at F3
 
 Owner direction: create a few new background colleagues with above-average visual quality and simpler

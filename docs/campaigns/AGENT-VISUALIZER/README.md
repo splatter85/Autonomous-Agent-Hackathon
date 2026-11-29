@@ -338,18 +338,24 @@ Remaining limits include the fixed-camera rig, Pixel handheld hat, brief Sonny f
 
 Owner requested source-specific incoming delivery, four walking couriers with twelve distinct drop-off routines, a physical paper feeder, and three genuinely distinct intake and tube designs. The [detailed specification](../../../visualizer/prototype/work-notes/polish-e-specification.md) owns scope and acceptance. Implemented and E6-qualified at a85f798ef000934022b64dcfaba782e4e99552e2: 252 tests, 27 equipment combinations, all twelve deliveries, four native films and independent source/audio/repair review. Preserve the qualified C21 baseline, AV16 unresolved source gates, and existing stage identities. Canonical viewer only, with entry-specific adapters and pinned release copies.
 
-## Package F continuation - F1/F2 qualified (2026-11-29)
+## Package F - F1-F6 engineering-qualified (2026-11-29)
 
-The owner approved a separate [Package F campaign](../AGENT-VISUALIZER-POLISH-F/README.md), native ID
-agent-visualizer-polish-f, to add a modular Animation Test Studio and a few original, better-quality
-background colleagues. F1/F2 are engineering-qualified; target/native delivery is recorded in the
-[F1/F2 closeout](../../../visualizer/prototype/work-notes/polish-f-f1-f2-closeout.md).
-The [next-instance handoff](../../../visualizer/prototype/work-notes/polish-f-handoff.md) starts at F3.
+The separate [Package F campaign](../AGENT-VISUALIZER-POLISH-F/README.md), native ID
+agent-visualizer-polish-f, is complete on its isolated branch. Runtime `f388f7965dcf217788f050db7e75ed5bad653961`
+adds canonical close-up/solo inspection, continuous timed capture and silent Repeat; three original
+supporting colleagues Lark, Spool and Pip; confirmed coffee/birthday contact and visibility refinements;
+and music-bass head/optic motion during eligible idle and head-down work.
 
-The [canonical studio](../../../visualizer/prototype/test-studio.html) uses the existing viewer and a
-[source-bound catalog](../../../visualizer/prototype/test-studio-catalog.mjs): 227 entries, 200 direct
-controls and 27 coupled/source reference entries across nine modules. Its explicit synthetic mode
-disables actual source attachment, sandbox control, DJ startup and normal preferences/discovery storage.
-F3 inspection/capture, F4 three distinct original supporting colleagues, F5 confirmed supporting-scene
-polish and F6 consolidated qualification remain planned. New colleague art is not yet implemented.
-Qualified A-E/C21, the existing AV stage map, AV16 and owner listening/visual/fatigue gates stay intact.
+The [canonical studio](../../../visualizer/prototype/test-studio.html) retains 227 catalog entries,
+200 direct controls and 27 coupled references across nine modules, with source/sandbox/DJ startup
+and shared preference/discovery storage disabled. All 275 unit tests and 200 direct-action checks pass.
+Independent actual-render/motion reviews, 4,340 matched Windows intervals (maximum 16.8 ms), twelve
+complete office lifecycles, an 88-file exact Git export, twelve refresh boundaries and cold exported
+browser checks qualify the bounded engineering scope. Three native GPT-6.2 Astra Ultra helpers
+were available; root retained sole Git/native integration and rotated non-author review.
+
+[Closeout](../../../visualizer/prototype/work-notes/polish-f-closeout.md) and
+[final delivery](../../../visualizer/prototype/evidence/polish-f/delivery-final.md) separate source,
+engineering evidence, immutable Splatter port 58022 preview and native/publication records. Qualified A-E/C21,
+the existing AV stage map, AV16 and owner listening/visual/fatigue gates remain intact. The original
+F1/F2 handoff is historical. No main merge, live desk deployment or contest submission is included.

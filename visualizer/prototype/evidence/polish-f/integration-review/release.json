@@ -1,0 +1,76 @@
+{
+  "host": "SPLATTER",
+  "qualifiedCommit": "f388f7965dcf217788f050db7e75ed5bad653961",
+  "priorQualifiedCommit": "ed7107de5d7f3f5db958f51934bb4f55f0b716b4",
+  "releaseDirectory": "C:\\Users\\splat\\agent-visualizer-releases\\package-f-f388f79",
+  "method": "Independent raw Git cat-file byte comparisons, direct recursive filesystem enumeration, independent manifest/tool SHA-256 and Git blob reconstruction. The canonical exporter was not invoked by this verification.",
+  "filesCompared": 88,
+  "canonicalBytes": 13485726,
+  "manifestSha256": "a420cfdc12cebe52f5a05f104a642e75cefb5719a11c35550f387fcd626a809d",
+  "manifestFieldsSha256": "57752076b76cff53a3d4c7639e7c38bd59371ca03af9f54f4945c8a899804441",
+  "exporterGitBlob": "881b3bc16e7124f194dea644efdc631e27c29c0c",
+  "exporterSha256": "a9c2019234c12f5c09a02010a1293dcd9a3df7c435c671c1acae18da3cb273a1",
+  "allowlistGitBlob": "b687146a7939356898b1cdbd92d6bdafd34589c0",
+  "allowlistSha256": "209a197582d5e2c8efa7a67c4302f66ae6e9baf4c39c4f812a93959fabff5d8c",
+  "unchangedOriginalAssets": 24,
+  "allowlistAdditions": [
+    "prototype/background-colleagues.mjs",
+    "prototype/music-motion.mjs",
+    "prototype/test-studio-inspector.mjs"
+  ],
+  "allowlistRemovals": [],
+  "unexpectedFilesOrDirectories": [],
+  "linksOrJunctions": [],
+  "literalImportAndHtmlEdges": 107,
+  "relativeModuleImporters": 26,
+  "newModuleEdges": [
+    [
+      "prototype/automatic-dj.mjs",
+      "prototype/music-motion.mjs"
+    ],
+    [
+      "prototype/living-workshop.mjs",
+      "prototype/background-colleagues.mjs"
+    ],
+    [
+      "prototype/test-studio-runtime.mjs",
+      "prototype/test-studio-inspector.mjs"
+    ],
+    [
+      "prototype/test-studio.mjs",
+      "prototype/test-studio-inspector.mjs"
+    ]
+  ],
+  "externalDeclaredLinksOrImports": [],
+  "disabledObservationTemplate": true,
+  "shippedMusicTracks": 0,
+  "shippedFixturePaths": [
+    "prototype/fixtures/observations-example.json"
+  ],
+  "qaWorkNotesOrEvidenceInPayload": false,
+  "status": "verified",
+  "allOriginalAssetGitTreesEqual": true,
+  "canonicalRefreshBoundary": {
+    "receipt": "../final-export-boundary.json",
+    "sha256": "6a952c929883ec46fe7129f84409493b7bba64ea485cef99ea44ffe8e2ca6e68",
+    "checkCount": 12,
+    "fromCommit": "ed7107de5d7f3f5db958f51934bb4f55f0b716b4",
+    "toCommit": "f388f7965dcf217788f050db7e75ed5bad653961",
+    "predecessorFiles": 85,
+    "predecessorBytes": 13443533,
+    "checks": [
+      "fresh copy: exact Git blob bytes, path set, lengths, SHA-256 and Git IDs",
+      "tool identity binds both standard checkout forms to actual Git; mixed forms excluded",
+      "same-revision verification and no-op",
+      "entry-owned config exact byte preservation on verify",
+      "unmanaged destination and symbolic, abbreviated or path-like revisions refused",
+      "modified managed file and extra file/directory refused unchanged",
+      "corrupt exporter SHA-256 refused, including with a recomputed self-checksum",
+      "two real pins: explicit refresh with preserved config and verified prior copy",
+      "entry-owned sibling contents preserved",
+      "injected missing material Git tree entry fails before target creation",
+      "concurrent config write after park detected and changed predecessor restored",
+      "intervening occupied destination preserved and previous copy retained"
+    ]
+  }
+}

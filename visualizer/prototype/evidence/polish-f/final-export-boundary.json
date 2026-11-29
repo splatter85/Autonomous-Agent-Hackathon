@@ -1,0 +1,21 @@
+{
+  "platform": "win32",
+  "fromCommit": "ed7107de5d7f3f5db958f51934bb4f55f0b716b4",
+  "toCommit": "f388f7965dcf217788f050db7e75ed5bad653961",
+  "fileCount": 85,
+  "canonicalBytes": 13443533,
+  "checks": [
+    "fresh copy: exact Git blob bytes, path set, lengths, SHA-256 and Git IDs",
+    "tool identity binds both standard checkout forms to actual Git; mixed forms excluded",
+    "same-revision verification and no-op",
+    "entry-owned config exact byte preservation on verify",
+    "unmanaged destination and symbolic, abbreviated or path-like revisions refused",
+    "modified managed file and extra file/directory refused unchanged",
+    "corrupt exporter SHA-256 refused, including with a recomputed self-checksum",
+    "two real pins: explicit refresh with preserved config and verified prior copy",
+    "entry-owned sibling contents preserved",
+    "injected missing material Git tree entry fails before target creation",
+    "concurrent config write after park detected and changed predecessor restored",
+    "intervening occupied destination preserved and previous copy retained"
+  ]
+}

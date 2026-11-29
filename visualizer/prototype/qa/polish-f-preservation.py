@@ -31,7 +31,16 @@ def main():
                    if key not in allowed and after_items.get(key) != value]
     added = sorted(set(after_items) - set(before_items))
     removed = sorted(set(before_items) - set(after_items))
-    preserved_files = ["eutonos.work.json", "visualizer/prototype/observations.js",
+    order_before = json.loads(git(root, "show", args.baseline + ":eutonos.work.json"))
+    order_after = json.loads((root / "eutonos.work.json").read_bytes())
+    completed_order = dict(order_before)
+    for lane in ("current", "next"):
+        completed_order[lane] = [entry for entry in order_before[lane]
+                                 if entry != "agent-visualizer-polish-f"]
+    order_preserved = order_after == order_before or (
+        after_items["agent-visualizer-polish-f"]["status"] == "completed"
+        and order_after == completed_order)
+    preserved_files = ["visualizer/prototype/observations.js",
         "visualizer/prototype/observation-feed.mjs", "visualizer/prototype/observation-source.json",
         "visualizer/prototype/receiving-arrivals.mjs", "visualizer/prototype/receiving-couriers.mjs",
         "visualizer/prototype/receiving-delivery.mjs", "visualizer/prototype/receiving-equipment.mjs",
@@ -57,8 +66,9 @@ def main():
         "changedOutsideScope": differences, "addedItems": added, "removedItems": removed,
         "preservedPriorRam": len(base_ram), "preservedArtFiles": len(base_assets),
         "changedProtectedFiles": changed, "files": hashes,
-        "passed": not (differences or added or removed or changed)}
-    Path(args.out).write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+        "workOrderPreserved": order_preserved, "workOrderBefore": order_before, "workOrderAfter": order_after,
+        "passed": not (differences or added or removed or changed) and order_preserved}
+    Path(args.out).write_bytes((json.dumps(result, indent=2) + "\n").encode("utf-8"))
     print(json.dumps({k:v for k,v in result.items() if k != "files"}))
     if not result["passed"]:
         raise SystemExit(1)

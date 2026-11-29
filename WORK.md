@@ -33,11 +33,15 @@ The actual Hermes Stage4 readback verifies six historical order/task joins, four
 
 AV11 and AV15 retain listening and fatigue checks. AV17 retains final owner acceptance. The visualizer work runs alongside the receiving-desk build above. Use `python -X utf8 tools/eutonos_project.py workflow expert precheck agent-visualizer` for the native checkpoint and linked RAM.
 
-### Package F pickup (November 29, 2026)
+### Package F continuation (November 29, 2026)
 
 The separate [Package F campaign](docs/campaigns/AGENT-VISUALIZER-POLISH-F/README.md), native ID
-agent-visualizer-polish-f, adds a modular synthetic test studio and plans new background colleagues.
-F1/F2 engineering qualification is complete; [delivery and continuation](visualizer/prototype/work-notes/polish-f-handoff.md)
-record publication/native state and the next F3 boundary. F3-F6 are planned for a new instance.
+agent-visualizer-polish-f, has completed all six engineering stages on its isolated campaign branch.
+Runtime f388f7965dcf217788f050db7e75ed5bad653961 passed matched Windows performance and standalone export/refresh qualification.
+The studio now includes close-up/solo views and continuous timed captures; Lark, Spool and Pip replace
+the generic supporting cast. Actual music bass accents drive small Worker head/optic movements during
+eligible idle and head-down work. [Initial handoff](visualizer/prototype/work-notes/polish-f-handoff.md)
+retains the original F1/F2 checkpoint; [final delivery](visualizer/prototype/evidence/polish-f/delivery-final.md)
+records the completed native campaign, immutable preview on Splatter port 58022, NAV/RAM and isolated publication.
 Package E E1-E6 is already qualified/integrated; A-D/C21 and AV16/owner acceptance stay separate.
 This does not replace the contest Builder selection above.

@@ -158,20 +158,17 @@ Owner approved the detailed [E1–E6 plan](prototype/work-notes/polish-e-specifi
 
 ## Package F - Animation Test Studio and Supporting Cast (2026-11-29)
 
-Owner approved [Package F](../docs/campaigns/AGENT-VISUALIZER-POLISH-F/README.md) and execution of F1/F2 here.
-The [inventory](prototype/work-notes/polish-f-event-inventory.md) covers worker and background events.
-F1/F2 are engineering-qualified: 227 catalog entries, 200 direct controls, 27 reference entries,
-265 Node tests and final Windows actual-browser control/lifecycle review.
-[Closeout](prototype/work-notes/polish-f-f1-f2-closeout.md) and [handoff](prototype/work-notes/polish-f-handoff.md).
+The owner assigned [Package F](../docs/campaigns/AGENT-VISUALIZER-POLISH-F/README.md), including the F3-F6 continuation and actual-music head motion. All six engineering stages are complete. The [inventory](prototype/work-notes/polish-f-event-inventory.md) retains 227 entries, 200 direct controls and 27 coupled references. The final runtime is `f388f7965dcf217788f050db7e75ed5bad653961`, published to the isolated F branch.
 
 | Stage | Outcome | State |
 | --- | --- | --- |
-| F1 | Complete event registry, variants, phases and source references | Engineering-qualified |
-| F2 | Modular isolated synthetic studio using the canonical viewer | Engineering-qualified |
-| F3 | Inspector and repeatable capture tools | Planned for next instance |
-| F4 | Three distinct original supporting colleagues with improved material/rig quality | Planned |
-| F5 | Confirmed supporting prop/vehicle/contact/occlusion polish | Planned |
-| F6 | Consolidated non-author art/motion, Windows performance and release checks | Planned |
+| F1 | Complete registry with variants, phases and source references | Completed |
+| F2 | Isolated studio using the canonical viewer | Completed; 200 direct actions rechecked |
+| F3 | Five inspection views, solo layers, continuous timed captures and silent Repeat | Completed |
+| F4 | Original Lark, Spool and Pip with distinct forms and simpler grippers | Completed |
+| F5 | Coffee/birthday contact and visibility fixes, plus actual-bass head/optic response | Completed |
+| F6 | Independent art/motion/source review, matched Windows performance and canonical release | Completed |
 
-The new colleagues can use simpler hands than the main Worker, with convincing wrists, grips and gait.
-No artwork is changed in F1/F2. Preserve the existing qualified E release and separate AV16/owner gates.
+The consolidated gate passes 275 unit tests, 4,340 native timing intervals, twelve complete cleanup sequences, all 88 standalone payloads and twelve export/refresh boundaries. Cold exported normal/studio checks confirm disabled source defaults, isolated storage/DJ behavior and a decoded full-resolution capture. [Closeout](prototype/work-notes/polish-f-closeout.md) and [final delivery](prototype/evidence/polish-f/delivery-final.md) preserve exact scopes, remaining acceptance and native/Git records.
+
+The earlier F1/F2 handoff remains historical. The qualified E release, AV16 and owner visual/listening/fatigue gates remain separate; no main merge, live desk deployment or submission occurred.

@@ -1,3 +1,5 @@
+> Historical F1/F2 delivery. All F3-F6 engineering stages are now complete; see [final Package F delivery](delivery-final.md).
+
 # Package F - F1/F2 delivery
 
 ## Qualified implementation and target

@@ -9,6 +9,32 @@ Derived from closeout results; agents write each result once.
 ```tokenslang-change
 {
   "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-c444c78e440fe5325333",
+  "title": "Package F - Animation Test Studio and Supporting Cast",
+  "summary": "Package F engineering scope accepted by the integration owner against the assigned specification. Runtime f388f7965dcf217788f050db7e75ed5bad653961 is published to work/agent-visualizer-polish-f-20261129 and available as an immutable standalone preview on Splatter58022. Separate Rick visual/listening/fatigue and AV16 acceptance gates remain open. Mixed native board owner retained with defer_owner_move.",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "agent-visualizer-polish-f",
+    "why": "Deliver the requested inspection/capture tools, three original supporting colleagues, confirmed scene refinements and consolidated Windows qualification.",
+    "checks": [
+      "Three additional native GPT-6.2 Astra Ultra helpers available; exclusive source ownership and independent actual-render/motion review rotated, root sole Git/native integrator.",
+      "F1-F6 engineering evidence and preserved historical source applicability linked from polish-f-closeout.md and delivery-final.md.",
+      "All F6 checks pass; main is unchanged at eefcaa2af4fb58d4824e2657c6e69523f64cc261 and qualified Package E remains a85f798ef000934022b64dcfaba782e4e99552e2.",
+      "No main merge, live adapter/copy deployment, contest submission or owner listening acceptance is claimed."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
   "id": "work-bee4ceb9ddd0f8699821",
   "title": "F2 - Modular Animation Test Studio",
   "summary": "The separate test-studio.html uses one canonical synthetic child, nine modules, context selectors, Replay, Pause/Resume, Stop/Reset and visual speed. Source/DJ/sandbox/storage isolation and cleanup pass. Qualified runtime ed7107de5d7f3f5db958f51934bb4f55f0b716b4 is published to origin/work/agent-visualizer-polish-f-20261129; a pinned 85-file standalone export passes independent cold review.",
@@ -53,6 +79,62 @@ Derived from closeout results; agents write each result once.
       "Eight scene/room combinations and 24 phase samples independently reviewed in actual production and solo renders.",
       "280 of 280 walking stance samples grounded with maximum 0.019 scene-pixel slip; 315 of 315 rolling travel frames show wheel rotation.",
       "Independent actual-render reviewer and lead inspected original designs; F5 prop/occlusion refinements are separately tracked. Worker, E courier source and live desks preserved."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-7da59ffa6b1f108124d2",
+  "title": "F5 - Supporting scene visual polish",
+  "summary": "F5 implemented, independently reviewed and published to isolated F target at f388f7965dcf217788f050db7e75ed5bad653961. Native phase-exit residual bob and redundant per-pulse rendering were repaired before the freeze. Main remains eefcaa2af4fb58d4824e2657c6e69523f64cc261.",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "agent-visualizer-polish-f-f5",
+    "why": "Resolve confirmed F3/F4 supporting-scene defects and the owner's additional music response request without moving arms, props or factual source state.",
+    "checks": [
+      "275 Node tests pass; consolidated Windows studio regression passes all 200 direct actions with source/storage isolation and lifecycle checks.",
+      "Independent bright/study actual rendering confirms visible coffee cups and birthday heads; cup-to-mouth <=0.14 scene pixels, copier grip <0.01, moving table-handle grip <=0.002 and poles clear faces.",
+      "Actual untagged irregular bass playback moves all four Worker heads/optic; treble-only and sustained bass cause no nod. Reduced motion, music mute, hidden, stopped, unknown source and studio guards pass.",
+      "Independent 331-frame Atlas and Pixel runs on final app hash 7256706256ab994845e424b8c7f6ab97787cbe57e8188f7ac092a3b9c6000496 record four physical peaks each, 79-91 ms lag, stationary Atlas shell and zero Pixel grip error; Writing-to-Considering clears synchronously.",
+      "Independent source admission/phase review passes. Browser audio muted; owner visual/listening/fatigue and AV16 producer acceptance remain separate."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-669395d5986c4e37c286",
+  "title": "F6 - Consolidated qualification and release",
+  "summary": "F6 engineering qualification passes. Exact frozen runtime is already published to isolated F target. New immutable 88-file preview serves on loopback58022; original F1/F2 preview58021 and all live entry copies remain unchanged.",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "agent-visualizer-polish-f-f6",
+    "why": "Qualify the full F3-F5 continuation and additional actual-music response as a coherent standalone release while preserving the E release and independent acceptance gates.",
+    "checks": [
+      "All significant art/capture/music repairs independently reviewed in actual Windows frames; exact source applicability retained.",
+      "275 Node tests and 200/200 studio direct action checks pass.",
+      "Matched A/B/B/A versus ed7107d: 4,340 native intervals, p95 16.7-16.8 ms, max16.8 ms and none over25 ms. Music active task delta +0.185 ms/frame. Twelve full office sequences clean up without listener growth.",
+      "88 canonical files/13,485,726 bytes independently match f388f79 Git/manifest; all107 literal import/HTML edges resolve. Twelve export/refresh safety checks pass.",
+      "Cold standalone browser verifies74 payloads, normal disabled-source mode, zero studio source/DJ/storage activity, actual colleagues and decoded1536x865 timed capture. Three canceled duplicate image requests reconciled to complete loads and decodes; no missing/page errors.",
+      "Preservation check retains32 unrelated/F1-F2 native records, all15 earlier RAM files,59 prior art files, protected E/source/sandbox modules and concurrent work order. No main/live desk deployment.",
+      "Physical audio output muted during automated checks. Owner listening/fatigue/visual preference and AV16 producer qualification remain open."
     ]
   }
 }

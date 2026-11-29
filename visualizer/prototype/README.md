@@ -51,7 +51,7 @@ The sound families are original, seeded synthesis in `sound.js`, with four varia
 
 Open **Animation lab → Sound & behavior → Choose calm, ramp and high-energy music**. Select your own files for the three collections, save, then reload the Workshop at the same address and in the same browser profile. The normal runtime control is **Music volume**. A deliberate nonzero adjustment also recovers browser autoplay permission.
 
-Music stays in browser storage; the repository contains no chosen owner tracks. Empty collections keep the soundtrack silent. A reliable measured pulse permits a compatible beat-aligned transition; unsuitable timing falls back to a smooth fade. Current workload evidence controls energy and expires with its source heartbeat. Saved exports never drive music. [Setup details and measured limits](work-notes/c18-a2.md).
+Music stays in browser storage; the repository contains no chosen owner tracks. Empty collections keep the soundtrack silent. Package F measures repeated bass attacks in the playing soundtrack to add small head movements during eligible quiet idle and head-down work. Pixel, Sonny and C-3PO move at the neck; Atlas moves its optic within the fixed shell. The working response is smaller. No BPM tags are required. Sustained bass and treble-only passages do not run a nod on a timer. Music volume zero, pause, Stop, hidden pages, reduced motion, manual posing and higher-priority interactions clear the response; stale, unknown and imported source activity never supplies eligibility. Workshop effects and Music volume remain independent. A reliable measured pulse permits a compatible beat-aligned transition; unsuitable timing falls back to a smooth fade. Current workload evidence controls energy and expires with its source heartbeat. Saved exports never drive music. [Setup details and measured limits](work-notes/c18-a2.md).
 
 ## Modules and measurements
 
@@ -183,6 +183,11 @@ Pause/Resume and 0.5x/1x/2x affect visual playback; sound auditions retain natur
 Stop and Reset clear the synthetic run. Source attachment, sandbox jobs and automatic DJ are disabled.
 Normal viewer settings and discovery history are untouched.
 
+Use **Inspect** to switch between the full scene, Worker, receiving, office and gathering views. Solo inspection preserves the canonical layer geometry. Supported finite events offer timed bookmarks, a three-frame capture batch and silent Repeat. Timed capture plays every intermediate frame before freezing at the target; it does not reconstruct a pose by jumping a timer. Work cycles use ordinary playback and manual pause/capture. The bounded gallery holds 24 frames and downloads full-resolution PNGs, a contact sheet and a JSON record of the selected context, observed phase and prop ownership.
+
+The office scenes now use three original supporting colleagues: tall plated **Lark**, broad wheeled **Spool**, and compact single-iris **Pip**. A Spool service variant keeps the fourth birthday station. The coffee and birthday performances retain their established timing, with visible cups, reachable copier contacts, unobstructed banner grips and physical table handling.
+
 [Complete inventory](work-notes/polish-f-event-inventory.md),
-[qualified F1/F2 scope](work-notes/polish-f-f1-f2-closeout.md),
-[remaining F3-F6 handoff](work-notes/polish-f-handoff.md).
+[Package F closeout](work-notes/polish-f-closeout.md),
+[final delivery](evidence/polish-f/delivery-final.md), and
+[historical F1/F2 handoff](work-notes/polish-f-handoff.md).

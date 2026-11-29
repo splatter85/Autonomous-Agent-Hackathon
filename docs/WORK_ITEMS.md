@@ -2931,6 +2931,19 @@
               ],
               "reason": "Owner approved F1-F6 Package F sequence; preserve all earlier campaigns and AV stages.",
               "recorded_at": "2026-11-29T19:33:22.337856+00:00"
+            },
+            {
+              "completed_revision": "a5ce8c61cd13bb7fe41317c0460e37c7d6f0b49402d0c3f48bfbb5bdfe6e40d7",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "d18ef241-9d25-5b62-ac7b-89725b2aad36",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T21:33:01.908343+00:00",
+              "work_event_id": "work-c444c78e440fe5325333"
             }
           ],
           "profile": "eutonos.work-attribution.v1"
@@ -2944,10 +2957,11 @@
           "what": "F1 and F2 are complete and independently qualified on Windows Splatter. Published isolated stage target 8f259f35824f0f731833ac27002af7388cae19ca contains frozen runtime ed7107de5d7f3f5db958f51934bb4f55f0b716b4, 227 catalog entries, 200 direct controls, 27 references and verified 85-file standalone studio. Parent campaign active; F3-F6 planned. Main remains eefcaa2; no main promotion or live entry deployment.",
           "why": "Owner assigned Package F campaign and F1/F2 here, with three original supporting colleagues and remaining stages reserved for a new instance."
         },
-        "last_work_request": "d93c4bba720f6018c9ec846091fc8c617b687182a782ea337af129ec8e1c0749",
+        "last_work_request": "f9eb3b07e25d164c2031527a96f2ea89bfb654b44fd0165017b5cab710399c49",
+        "owner_move_deferred": true,
         "progress": {
-          "basis": "F1-F4 delivered; F5 visual/contact fixes passed independent review, music review and F6 final qualification remain.",
-          "percent": null,
+          "basis": "Package F engineering scope accepted by the integration owner against the assigned specification. Runtime f388f7965dcf217788f050db7e75ed5bad653961 is published to work/agent-visualizer-polish-f-20261129 and available as an immutable standalone preview on Splatter58022. Separate Rick visual/listening/fatigue and AV16 acceptance gates remain open. Mixed native board owner retained with defer_owner_move.",
+          "percent": 100,
           "updated_on": "2026-11-29"
         },
         "stage_order": {
@@ -3015,11 +3029,39 @@
               "label": "F6"
             }
           ]
-        }
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "a5ce8c61cd13bb7fe41317c0460e37c7d6f0b49402d0c3f48bfbb5bdfe6e40d7",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "d18ef241-9d25-5b62-ac7b-89725b2aad36",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T21:33:01.908343+00:00",
+              "work_event_id": "work-c444c78e440fe5325333"
+            },
+            "checks": [
+              "Three additional native GPT-6.2 Astra Ultra helpers available; exclusive source ownership and independent actual-render/motion review rotated, root sole Git/native integrator.",
+              "F1-F6 engineering evidence and preserved historical source applicability linked from polish-f-closeout.md and delivery-final.md.",
+              "All F6 checks pass; main is unchanged at eefcaa2af4fb58d4824e2657c6e69523f64cc261 and qualified Package E remains a85f798ef000934022b64dcfaba782e4e99552e2.",
+              "No main merge, live adapter/copy deployment, contest submission or owner listening acceptance is claimed."
+            ],
+            "date": "2026-11-29",
+            "id": "work-c444c78e440fe5325333",
+            "result": "Package F engineering scope accepted by the integration owner against the assigned specification. Runtime f388f7965dcf217788f050db7e75ed5bad653961 is published to work/agent-visualizer-polish-f-20261129 and available as an immutable standalone preview on Splatter58022. Separate Rick visual/listening/fatigue and AV16 acceptance gates remain open. Mixed native board owner retained with defer_owner_move.",
+            "status": "completed",
+            "what": "Completed the owner-assigned Package F continuation F3-F6 and added real soundtrack-bass head motion to four Worker designs, preserving qualified F1/F2 and the isolated target.",
+            "why": "Deliver the requested inspection/capture tools, three original supporting colleagues, confirmed scene refinements and consolidated Windows qualification."
+          }
+        ]
       },
       "id": "agent-visualizer-polish-f",
-      "next_action": "F1-F4 are published and engineering-qualified. Finish independent F5 music/source review, publish supporting prop and actual-bass motion refinements, then complete F6 matched performance/export qualification and isolated delivery.",
-      "status": "active",
+      "status": "completed",
       "summary": "Owner assigned continuation F3 through F6 on Windows Splatter from published 769ce04. Build inspector/capture, three original supporting colleagues, confirmed scene refinements and consolidated qualification. Add actual music/bass-responsive head motion during eligible idle and head-down work. Preserve qualified E, isolated F target, live desks, AV16 and separate owner acceptance.",
       "title": "Package F - Animation Test Studio and Supporting Cast",
       "type": "campaign"
@@ -3381,20 +3423,75 @@
             "kind": "created",
             "recorded_at": "2026-11-29T19:18:46.206072+00:00"
           },
-          "events": [],
+          "events": [
+            {
+              "completed_revision": "9bfeb281db71265211f7939269968447c4350bd1575fa10b8a66331496a1a1b3",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "eee37b0a-cd22-5dcf-a8d4-3401557446f6",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T21:25:13.229878+00:00",
+              "work_event_id": "work-7da59ffa6b1f108124d2"
+            }
+          ],
           "profile": "eutonos.work-attribution.v1"
         },
-        "last_work_request": "6f96cdf1debdb1e8fca8ca0a0f4e9abcc34f44a23f71d6d62ba1c353f1e5de8f",
+        "last_work_request": "7632465853bc26f462891027e30ada2b26045d30a876660276f6792f6e5a1d72",
         "progress": {
-          "basis": "Music addition can proceed independently; scene refinements depend on F4 actual renders.",
-          "percent": null,
+          "basis": "F5 implemented, independently reviewed and published to isolated F target at f388f7965dcf217788f050db7e75ed5bad653961. Native phase-exit residual bob and redundant per-pulse rendering were repaired before the freeze. Main remains eefcaa2af4fb58d4824e2657c6e69523f64cc261.",
+          "percent": 100,
           "updated_on": "2026-11-29"
-        }
+        },
+        "stage_assessment": {
+          "affected_stage_ids": [],
+          "basis": "F6 now compares exact frozen runtime with F1/F2 on Windows and qualifies canonical export/refresh, then files final native/Git evidence.",
+          "changes": [],
+          "disposition": "unchanged"
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "9bfeb281db71265211f7939269968447c4350bd1575fa10b8a66331496a1a1b3",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "eee37b0a-cd22-5dcf-a8d4-3401557446f6",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T21:25:13.229878+00:00",
+              "work_event_id": "work-7da59ffa6b1f108124d2"
+            },
+            "checks": [
+              "275 Node tests pass; consolidated Windows studio regression passes all 200 direct actions with source/storage isolation and lifecycle checks.",
+              "Independent bright/study actual rendering confirms visible coffee cups and birthday heads; cup-to-mouth <=0.14 scene pixels, copier grip <0.01, moving table-handle grip <=0.002 and poles clear faces.",
+              "Actual untagged irregular bass playback moves all four Worker heads/optic; treble-only and sustained bass cause no nod. Reduced motion, music mute, hidden, stopped, unknown source and studio guards pass.",
+              "Independent 331-frame Atlas and Pixel runs on final app hash 7256706256ab994845e424b8c7f6ab97787cbe57e8188f7ac092a3b9c6000496 record four physical peaks each, 79-91 ms lag, stationary Atlas shell and zero Pixel grip error; Writing-to-Considering clears synchronously.",
+              "Independent source admission/phase review passes. Browser audio muted; owner visual/listening/fatigue and AV16 producer acceptance remain separate."
+            ],
+            "date": "2026-11-29",
+            "id": "work-7da59ffa6b1f108124d2",
+            "result": "F5 implemented, independently reviewed and published to isolated F target at f388f7965dcf217788f050db7e75ed5bad653961. Native phase-exit residual bob and redundant per-pulse rendering were repaired before the freeze. Main remains eefcaa2af4fb58d4824e2657c6e69523f64cc261.",
+            "stage_assessment": {
+              "affected_stage_ids": [],
+              "basis": "F6 now compares exact frozen runtime with F1/F2 on Windows and qualifies canonical export/refresh, then files final native/Git evidence.",
+              "changes": [],
+              "disposition": "unchanged"
+            },
+            "status": "completed",
+            "what": "Refined copier materials, cup/mouth placement and birthday banner/head visibility. Added actual soundtrack-bass head/optic movement to four Worker designs during eligible idle or head-down work, with smaller working response and lifecycle/source guards.",
+            "why": "Resolve confirmed F3/F4 supporting-scene defects and the owner's additional music response request without moving arms, props or factual source state."
+          }
+        ]
       },
       "id": "agent-visualizer-polish-f-f5",
-      "next_action": "Implement independent actual-music head motion while F4 is reviewed; repair confirmed coffee/cup and birthday-pole occlusion after F4, then qualify the combined supporting refinements.",
       "parent_id": "agent-visualizer-polish-f",
-      "status": "active",
+      "status": "completed",
       "summary": "Repair confirmed supporting scene/prop/contact/occlusion shortcomings from F3/F4. Owner addition: music-driven head bobbing on bass/beat accents during safe idle and head-down work, using actual music signal and respecting mute, pause, hidden, reduced motion and source truth.",
       "title": "F5 - Supporting scene visual polish",
       "type": "stage"
@@ -3413,13 +3510,77 @@
             "kind": "created",
             "recorded_at": "2026-11-29T19:18:46.206072+00:00"
           },
-          "events": [],
+          "events": [
+            {
+              "completed_revision": "bd4228d6d6747aa52c38f6ecc26bca882574c6c51bbc9da53b45529fd4a75e31",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "46b6979b-5726-5273-b99a-a55108b3b3b3",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T21:33:01.908343+00:00",
+              "work_event_id": "work-669395d5986c4e37c286"
+            }
+          ],
           "profile": "eutonos.work-attribution.v1"
-        }
+        },
+        "last_work_request": "9299e488f13ce05bb0b1ee422d57f865e451a41d430b04182548b0eef37144bf",
+        "progress": {
+          "basis": "F6 engineering qualification passes. Exact frozen runtime is already published to isolated F target. New immutable 88-file preview serves on loopback58022; original F1/F2 preview58021 and all live entry copies remain unchanged.",
+          "percent": 100,
+          "updated_on": "2026-11-29"
+        },
+        "stage_assessment": {
+          "affected_stage_ids": [],
+          "basis": "All F1-F6 engineering stages terminal. This does not alter AV16 or owner acceptance stages in the canonical visualizer campaign.",
+          "changes": [],
+          "disposition": "unchanged"
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "bd4228d6d6747aa52c38f6ecc26bca882574c6c51bbc9da53b45529fd4a75e31",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "46b6979b-5726-5273-b99a-a55108b3b3b3",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T21:33:01.908343+00:00",
+              "work_event_id": "work-669395d5986c4e37c286"
+            },
+            "checks": [
+              "All significant art/capture/music repairs independently reviewed in actual Windows frames; exact source applicability retained.",
+              "275 Node tests and 200/200 studio direct action checks pass.",
+              "Matched A/B/B/A versus ed7107d: 4,340 native intervals, p95 16.7-16.8 ms, max16.8 ms and none over25 ms. Music active task delta +0.185 ms/frame. Twelve full office sequences clean up without listener growth.",
+              "88 canonical files/13,485,726 bytes independently match f388f79 Git/manifest; all107 literal import/HTML edges resolve. Twelve export/refresh safety checks pass.",
+              "Cold standalone browser verifies74 payloads, normal disabled-source mode, zero studio source/DJ/storage activity, actual colleagues and decoded1536x865 timed capture. Three canceled duplicate image requests reconciled to complete loads and decodes; no missing/page errors.",
+              "Preservation check retains32 unrelated/F1-F2 native records, all15 earlier RAM files,59 prior art files, protected E/source/sandbox modules and concurrent work order. No main/live desk deployment.",
+              "Physical audio output muted during automated checks. Owner listening/fatigue/visual preference and AV16 producer qualification remain open."
+            ],
+            "date": "2026-11-29",
+            "id": "work-669395d5986c4e37c286",
+            "result": "F6 engineering qualification passes. Exact frozen runtime is already published to isolated F target. New immutable 88-file preview serves on loopback58022; original F1/F2 preview58021 and all live entry copies remain unchanged.",
+            "stage_assessment": {
+              "affected_stage_ids": [],
+              "basis": "All F1-F6 engineering stages terminal. This does not alter AV16 or owner acceptance stages in the canonical visualizer campaign.",
+              "changes": [],
+              "disposition": "unchanged"
+            },
+            "status": "completed",
+            "what": "Consolidated non-author actual art/motion and source review, 275 unit tests, 200 studio actions, matched Windows performance, canonical export/refresh and cold exported browser checks on frozen runtime f388f7965dcf217788f050db7e75ed5bad653961.",
+            "why": "Qualify the full F3-F5 continuation and additional actual-music response as a coherent standalone release while preserving the E release and independent acceptance gates."
+          }
+        ]
       },
       "id": "agent-visualizer-polish-f-f6",
       "parent_id": "agent-visualizer-polish-f",
-      "status": "planned",
+      "status": "completed",
       "summary": "Independently review actual rendered stills/motion, all new colleagues and interactions; qualify regression, Windows performance and canonical export/refresh; preserve AV16 and owner listening acceptance.",
       "title": "F6 - Consolidated qualification and release",
       "type": "stage"

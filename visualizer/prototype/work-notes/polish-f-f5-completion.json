@@ -1,0 +1,65 @@
+{
+  "profile": "eutonos.tokenslang.write-batch.v1",
+  "operation_id": "package-f-f5-complete-f6-start-20261129",
+  "operations": [
+    {
+      "kind": "work",
+      "request": {
+        "operation": "complete",
+        "item_id": "agent-visualizer-polish-f-f5",
+        "expected_revision": "1787d09c88b8966d879a1e9462805c04077be1e727e5153f43a550f7b1e64676",
+        "what": "Refined copier materials, cup/mouth placement and birthday banner/head visibility. Added actual soundtrack-bass head/optic movement to four Worker designs during eligible idle or head-down work, with smaller working response and lifecycle/source guards.",
+        "why": "Resolve confirmed F3/F4 supporting-scene defects and the owner's additional music response request without moving arms, props or factual source state.",
+        "result": "F5 implemented, independently reviewed and published to isolated F target at f388f7965dcf217788f050db7e75ed5bad653961. Native phase-exit residual bob and redundant per-pulse rendering were repaired before the freeze. Main remains eefcaa2af4fb58d4824e2657c6e69523f64cc261.",
+        "checks": [
+          "275 Node tests pass; consolidated Windows studio regression passes all 200 direct actions with source/storage isolation and lifecycle checks.",
+          "Independent bright/study actual rendering confirms visible coffee cups and birthday heads; cup-to-mouth <=0.14 scene pixels, copier grip <0.01, moving table-handle grip <=0.002 and poles clear faces.",
+          "Actual untagged irregular bass playback moves all four Worker heads/optic; treble-only and sustained bass cause no nod. Reduced motion, music mute, hidden, stopped, unknown source and studio guards pass.",
+          "Independent 331-frame Atlas and Pixel runs on final app hash 7256706256ab994845e424b8c7f6ab97787cbe57e8188f7ac092a3b9c6000496 record four physical peaks each, 79-91 ms lag, stationary Atlas shell and zero Pixel grip error; Writing-to-Considering clears synchronously.",
+          "Independent source admission/phase review passes. Browser audio muted; owner visual/listening/fatigue and AV16 producer acceptance remain separate."
+        ],
+        "progress": {
+          "percent": 100,
+          "basis": "Assigned F5 engineering implementation, actual-render and independent review, and isolated publication complete."
+        },
+        "stage_assessment": {
+          "disposition": "unchanged",
+          "basis": "F6 now compares exact frozen runtime with F1/F2 on Windows and qualifies canonical export/refresh, then files final native/Git evidence.",
+          "affected_stage_ids": [],
+          "changes": []
+        }
+      }
+    },
+    {
+      "kind": "work",
+      "request": {
+        "operation": "update",
+        "item_id": "agent-visualizer-polish-f-f6",
+        "expected_revision": "99f2ac403c7d1e8612c338324b3ce177c8f614f345966d2396b04650e9b5efc0",
+        "changes": {
+          "status": "active",
+          "next_action": "Complete exclusive matched Windows performance on frozen f388f79 versus F1/F2 ed7107d, canonical standalone export/refresh and independent cold-copy checks; preserve E/live desks and separate acceptance gates."
+        },
+        "progress": {
+          "percent": null,
+          "basis": "Independent art/motion/source review and 275-unit/200-action regressions complete; matched performance and export qualification underway."
+        }
+      }
+    },
+    {
+      "kind": "work",
+      "request": {
+        "operation": "update",
+        "item_id": "agent-visualizer-polish-f",
+        "expected_revision": "3c67fca4f2c8fa16a0708f24bb421a1d8a890e61ce8d25a7b7b4b84b53e8857f",
+        "changes": {
+          "next_action": "F1-F5 delivered to isolated F target at f388f79. Complete F6 frozen performance/export qualification and native NAV/RAM/Git closeout. AV16 and owner visual/listening/fatigue acceptance remain separate."
+        },
+        "progress": {
+          "percent": null,
+          "basis": "Five engineering stages complete; final measured qualification, immutable preview and native delivery records remain."
+        }
+      }
+    }
+  ]
+}

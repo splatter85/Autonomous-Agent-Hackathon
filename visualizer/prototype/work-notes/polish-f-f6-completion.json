@@ -1,0 +1,63 @@
+{
+    "profile":  "eutonos.tokenslang.write-batch.v1",
+    "operation_id":  "package-f-f6-campaign-complete-20261129",
+    "operations":  [
+                       {
+                           "kind":  "work",
+                           "request":  {
+                                           "operation":  "complete",
+                                           "item_id":  "agent-visualizer-polish-f-f6",
+                                           "expected_revision":  "d0385e2346c410fd18b42675e3328c4777ead50e18ade0bbc8930e2919b2e813",
+                                           "what":  "Consolidated non-author actual art/motion and source review, 275 unit tests, 200 studio actions, matched Windows performance, canonical export/refresh and cold exported browser checks on frozen runtime f388f7965dcf217788f050db7e75ed5bad653961.",
+                                           "why":  "Qualify the full F3-F5 continuation and additional actual-music response as a coherent standalone release while preserving the E release and independent acceptance gates.",
+                                           "result":  "F6 engineering qualification passes. Exact frozen runtime is already published to isolated F target. New immutable 88-file preview serves on loopback58022; original F1/F2 preview58021 and all live entry copies remain unchanged.",
+                                           "checks":  [
+                                                          "All significant art/capture/music repairs independently reviewed in actual Windows frames; exact source applicability retained.",
+                                                          "275 Node tests and 200/200 studio direct action checks pass.",
+                                                          "Matched A/B/B/A versus ed7107d: 4,340 native intervals, p95 16.7-16.8 ms, max16.8 ms and none over25 ms. Music active task delta +0.185 ms/frame. Twelve full office sequences clean up without listener growth.",
+                                                          "88 canonical files/13,485,726 bytes independently match f388f79 Git/manifest; all107 literal import/HTML edges resolve. Twelve export/refresh safety checks pass.",
+                                                          "Cold standalone browser verifies74 payloads, normal disabled-source mode, zero studio source/DJ/storage activity, actual colleagues and decoded1536x865 timed capture. Three canceled duplicate image requests reconciled to complete loads and decodes; no missing/page errors.",
+                                                          "Preservation check retains32 unrelated/F1-F2 native records, all15 earlier RAM files,59 prior art files, protected E/source/sandbox modules and concurrent work order. No main/live desk deployment.",
+                                                          "Physical audio output muted during automated checks. Owner listening/fatigue/visual preference and AV16 producer qualification remain open."
+                                                      ],
+                                           "progress":  {
+                                                            "percent":  100,
+                                                            "basis":  "All assigned F6 engineering checks and immutable preview complete; source already delivered to isolated target. Final NAV/RAM/publication receipts are coordinator filing."
+                                                        },
+                                           "stage_assessment":  {
+                                                                    "disposition":  "unchanged",
+                                                                    "basis":  "All F1-F6 engineering stages terminal. This does not alter AV16 or owner acceptance stages in the canonical visualizer campaign.",
+                                                                    "affected_stage_ids":  [
+
+                                                                                           ],
+                                                                    "changes":  [
+
+                                                                                ]
+                                                                }
+                                       }
+                       },
+                       {
+                           "kind":  "work",
+                           "request":  {
+                                           "operation":  "complete",
+                                           "item_id":  "agent-visualizer-polish-f",
+                                           "expected_revision":  "e7414a13d6d24fd2b0006259a8ec8221f29627f0d86832fb2f4898882783335d",
+                                           "acceptance_confirmed":  true,
+                                           "defer_owner_move":  true,
+                                           "what":  "Completed the owner-assigned Package F continuation F3-F6 and added real soundtrack-bass head motion to four Worker designs, preserving qualified F1/F2 and the isolated target.",
+                                           "why":  "Deliver the requested inspection/capture tools, three original supporting colleagues, confirmed scene refinements and consolidated Windows qualification.",
+                                           "result":  "Package F engineering scope accepted by the integration owner against the assigned specification. Runtime f388f7965dcf217788f050db7e75ed5bad653961 is published to work/agent-visualizer-polish-f-20261129 and available as an immutable standalone preview on Splatter58022. Separate Rick visual/listening/fatigue and AV16 acceptance gates remain open. Mixed native board owner retained with defer_owner_move.",
+                                           "checks":  [
+                                                          "Three additional native GPT-6.2 Astra Ultra helpers available; exclusive source ownership and independent actual-render/motion review rotated, root sole Git/native integrator.",
+                                                          "F1-F6 engineering evidence and preserved historical source applicability linked from polish-f-closeout.md and delivery-final.md.",
+                                                          "All F6 checks pass; main is unchanged at eefcaa2af4fb58d4824e2657c6e69523f64cc261 and qualified Package E remains a85f798ef000934022b64dcfaba782e4e99552e2.",
+                                                          "No main merge, live adapter/copy deployment, contest submission or owner listening acceptance is claimed."
+                                                      ],
+                                           "progress":  {
+                                                            "percent":  100,
+                                                            "basis":  "The full assigned Package F engineering scope is implemented, independently qualified and published to the established isolated target."
+                                                        }
+                                       }
+                       }
+                   ]
+}
