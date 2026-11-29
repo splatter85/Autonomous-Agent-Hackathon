@@ -42,7 +42,7 @@ export function planBrimReach({character,basePose,attachments,brim,resolveContac
   const points=[rest,
     {x:crown.x+170,y:crown.y+(sonny?330:290),angle:sonny?90:100},
     {x:crown.x+(sonny?210:190),y:crown.y+(sonny?0:80),angle:sonny?80:145},
-    {...dock,angle:sonny?-10:160}];
+    {...dock,angle:sonny?-10:150}];
   for(let i=0;i<=30;i++){
     const target=segment(points,i/30,['x','y','angle']);
     if(!((resolveContact('right',target,basePose)?.error??Infinity)<=1.5))return null;
