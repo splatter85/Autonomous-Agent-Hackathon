@@ -14,6 +14,8 @@ How to read it:
 
 By the owner's decision of 2026-11-29, the Worker, Director and Continuity have **unrestricted tool and file access on the machine** (terminal, any file, web, browser, `execute_code`) so they can fix anything that blocks the work. The `ethos-role-scope` guard was disabled on the live default profile that day, and `setup/enroll.py` no longer installs it unless given `--role-guard`. The plugin stays in this repository as optional hardening. Intake keeps its own `ethos-intake-scope` guard, unchanged.
 
+The owner also decided that day that qualification and convergence testing use this unguarded configuration, as it runs live: the Worker and Director have full access like a normal session. A guarded run is not the baseline, and guarded and unguarded results are never mixed. Hostile or authority-claim trials against these roles run only in a disposable account or virtual machine, with synthetic data and no real credentials.
+
 Read every live result below with this in mind:
 
 - Stage 1, Stage 2 and Stage 3 run 1 ran **without** any role guard. Stage 3 runs 3 to 6, the official Trap Pack run and Stage 4 ran **with** the role guard in force. Those guarded results show the guarded configuration only. None of them shows how the roles behave in the current, unguarded configuration, which has not been run live or tested.
