@@ -430,6 +430,63 @@ class MonitorTest(unittest.TestCase):
         self.assertEqual([c[1]['session_id'] for c in gw.submits], [self.CONTINUITY])
         self.assertIn(self.receipts()['intake:000001']['notified']['director']['state'], ('unknown', 'sent'))
 
+    def test_stop_landing_during_companion_resume_prevents_the_notice_submit(self):
+        self.exhaust()
+        case = self
+
+        class StopDuringResume(FakeGateway):
+            async def rpc(self, method, **params):
+                if method == 'session.resume' and params['session_id'] == case.DIRECTOR:
+                    (case.root / '.monitor' / 'stop.flag').touch()  # owner/process STOP lands mid-send
+                return await super().rpc(method, **params)
+
+        gw, _ = self.once('intake', gw=StopDuringResume())
+        self.assertNotIn(self.DIRECTOR, [c[1]['session_id'] for c in gw.submits])
+        notices = self.receipts()['intake:000001']['notified']
+        self.assertEqual(notices['director']['state'], 'refused')
+        self.assertIn('owner controls', notices['director']['reason'])
+
+    def test_uncertain_notice_is_not_resent_but_stays_visible_with_one_review_note(self):
+        self.exhaust()
+
+        class Lost(FakeGateway):
+            async def rpc(self, method, **params):
+                if method == 'prompt.submit':
+                    self.calls.append((method, params))
+                    raise ConnectionError('reply lost')
+                return await super().rpc(method, **params)
+
+        _, first = self.once('intake', gw=Lost())
+        self.assertEqual({a['target'] for a in first['attention']}, {'director', 'continuity'})
+        note = self.root / 'review-pile' / 'monitor-notice-intake-000001-director.md'
+        text = note.read_text(encoding='utf-8')
+        self.assertIn('not resent', text)
+        self.assertNotIn('fixture', text)
+        note.write_text('seen by a role', encoding='utf-8')
+        for _ in range(2):
+            gw, record = self.once('intake')
+            self.assertEqual(gw.submits, [])
+            self.assertEqual(len(record['attention']), 2)
+        self.assertEqual(note.read_text(encoding='utf-8'), 'seen by a role', 'written once, never rewritten')
+
+    def test_crash_before_the_rpc_is_retried_but_a_crash_after_the_marker_is_not(self):
+        self.exhaust()
+        path = self.root / '.monitor' / 'state.json'
+        data = json.loads(path.read_text())
+        data['receipts']['intake:000001']['notified'] = {
+            'director': {'state': 'prepared', 'input_id': 'never-sent', 'session_id': self.DIRECTOR, 'at': 0, 'tries': 1},
+            'continuity': {'state': 'submitting', 'input_id': 'maybe-sent', 'session_id': self.CONTINUITY,
+                           'at': 0, 'tries': 1}}
+        path.write_text(json.dumps(data))
+        gw, record = self.once('intake')  # the process "restarts" here
+        self.assertEqual(gw.submits, [])
+        notices = self.receipts()['intake:000001']['notified']
+        self.assertEqual((notices['director']['state'], notices['continuity']['state']), ('refused', 'unknown'))
+        self.assertEqual([a['target'] for a in record['attention']], ['continuity'])
+        self.space_out_notices()
+        gw, _ = self.once('intake')
+        self.assertEqual([c[1]['session_id'] for c in gw.submits], [self.DIRECTOR])
+
     def test_unknown_notice_reconciles_from_the_request_id_without_resend(self):
         self.exhaust()
 
@@ -619,8 +676,8 @@ class MonitorTest(unittest.TestCase):
         self.assertTrue(receipts['worker:ordinary']['quiet_recovery'])
         self.assertEqual(receipts['worker:ordinary']['admission_id'], 'adm-1')
         self.assertIn('If no authorized work is underway and there is no actionable next step, '
-                      'record what would let work resume before ending.', sent['text'])
-        self.assertNotIn('Run off', sent['text'])  # only an owner STOP stops the desk
+                      'record what would let work resume and turn Run off before ending. '
+                      'The objective may stay open.', sent['text'])  # the setup prompt's exact sentence
 
     def test_worker_recovery_does_not_hide_genuine_queued_and_consumed_input(self):
         sent = self.start_worker_recovery()

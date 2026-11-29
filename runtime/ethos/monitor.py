@@ -51,8 +51,8 @@ WAKE_TEXTS = {
                "and pending inputs. If no task is active, check the oldest completed Work Intake order "
                "not already recorded; admit only its approved work. Otherwise continue eligible assigned work. "
                "If no authorized work is underway and there is no actionable next step, "
-               "record what would let work resume before ending. The objective may stay open; the monitor "
-               "wakes you again when new work arrives. "
+               "record what would let work resume and turn Run off before ending. The objective may stay open. "
+               "The monitor wakes you again when new work arrives. "
                "This wake supplies no order contents and does not grant authorization."),
     'intake': ("Monitor wake: an item is waiting in the inbox with no complete work order. Recheck the run "
                "switch and the owner's controls, then work the oldest waiting item in order. This message "
@@ -282,9 +282,41 @@ def notice_due(entry, now: float) -> bool:
 
 
 def notices_quiet(notified, now: float) -> bool:
-    """True once every companion notice is settled or waiting out its retry spacing."""
+    """True once every companion notice is settled or waiting out its retry spacing.
+
+    An uncertain notice is not quiet: it is never resent, but it stays under `attention`.
+    """
     return isinstance(notified, dict) and bool(notified) and not any(
-        notice_due(entry, now) for entry in notified.values())
+        notice_due(entry, now) or (isinstance(entry, dict) and entry.get('state') == 'unknown')
+        for entry in notified.values())
+
+
+def notice_attention(root: Path, state: dict, role: str, write_notes: bool) -> list[dict]:
+    """Uncertain companion notices for this role, each with one model-free review-pile note."""
+    found = []
+    for identity, receipt in state['receipts'].items():
+        if not identity.startswith(f'{role}:'):
+            continue
+        for target, entry in (receipt.get('notified') or {}).items():
+            if not isinstance(entry, dict) or entry.get('state') != 'unknown':
+                continue
+            item = {'identity': identity, 'target': target, 'input_id': entry.get('input_id'),
+                    'issue': 'notice delivery uncertain; not resent'}
+            if write_notes:
+                safe = re.sub(r'[^A-Za-z0-9_.-]', '-', identity)
+                note = root / 'review-pile' / f'monitor-notice-{safe}-{target}.md'
+                item['note'] = f'review-pile/{note.name}'
+                with suppress(OSError):
+                    local_directory(note.parent, create=True)
+                    with note.open('x', encoding='utf-8') as stream:  # once; never rewritten
+                        stream.write(f'# Monitor notice delivery uncertain\n\nRole: {role}\n'
+                                     f'Wake-limit identity: {identity}\nCompanion: {target}\n'
+                                     f"Request id: {entry.get('input_id')}\n\n"
+                                     'The monitor tried to tell this companion that the wake limit was reached, '
+                                     'but cannot prove the notice arrived. It was not resent, so it cannot be '
+                                     'delivered twice. Check monitor.py --status and the companion chat.\n')
+            found.append(item)
+    return found
 
 
 def refuse_notice(entry: dict, reason: str, now: float) -> None:
@@ -300,7 +332,12 @@ def reconcile_notices(state, root, home) -> bool:
     changed = False
     for receipt in state['receipts'].values():
         for target, entry in (receipt.get('notified') or {}).items():
-            if not isinstance(entry, dict) or entry.get('state') not in ('sending', 'sent', 'unknown'):
+            if isinstance(entry, dict) and entry.get('state') == 'prepared':
+                # Interrupted before any RPC (the 'submitting' marker was never written): provably unsent.
+                refuse_notice(entry, 'interrupted before submit', time.time())
+                changed = True
+                continue
+            if not isinstance(entry, dict) or entry.get('state') not in ('sending', 'submitting', 'sent', 'unknown'):
                 continue
             binding = role_binding(root, target)
             if not entry.get('input_id') or not binding or entry.get('session_id') != binding['session_id']:
@@ -312,7 +349,7 @@ def reconcile_notices(state, root, home) -> bool:
             except RuntimeError:
                 continue
             if len(rows) != 1:
-                if entry['state'] == 'sending':
+                if entry['state'] in ('sending', 'submitting'):
                     entry['state'], changed = 'unknown', True
                 continue
             admission, status, outcome, generation = rows[0]
@@ -379,7 +416,8 @@ async def notify_companions(root, role, identity, receipt, state, path, director
             notices[target] = dict(entry or {}, tries=tries + 1)
             refuse_notice(notices[target], 'no enrolled role binding', now)
             continue
-        notices[target] = {'state': 'sending', 'input_id': str(uuid.uuid4()), 'session_id': binding['session_id'],
+        # 'prepared' = recorded but provably not yet handed to any RPC; see 'submitting' below.
+        notices[target] = {'state': 'prepared', 'input_id': str(uuid.uuid4()), 'session_id': binding['session_id'],
                            'at': now, 'tries': tries + 1}
         plan.append((target, binding))
     write_json(path, state, replace=True)  # all notice receipts land before any request is sent
@@ -409,6 +447,16 @@ async def notify_companions(root, role, identity, receipt, state, path, director
             refuse_notice(entry, f'resume refused: {detail}', now)
             write_json(path, state, replace=True)
             continue
+        # Recheck the owner controls (desk record, STOP flag and external ledger) and the target after
+        # the resume returns, immediately before the submit. Remaining limit: Hermes has no
+        # conditional submit, so a STOP landing between this check and the gateway admitting the
+        # request cannot be prevented here; the notice carries no instruction and grants nothing.
+        if not controls_open(root, directory) or role_binding(root, target) != binding:
+            refuse_notice(entry, 'owner controls or target changed before send', now)
+            write_json(path, state, replace=True)
+            continue
+        entry['state'] = 'submitting'  # from here on the request may cross: never resent if unproven
+        write_json(path, state, replace=True)
         try:
             result, error = await tgt.rpc('prompt.submit', session_id=binding['session_id'],
                                           text=notice_text(role, identity), input_id=entry['input_id'])
@@ -746,6 +794,9 @@ async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool
     record = {'role': role, 'identity': identity, 'execution': observation.execution,
               'turn_end': observation.turn_end, 'action': decision.action, 'reason': decision.reason,
               'reference': decision.reference, 'submitted': False}
+    attention = notice_attention(root, state, role, write_notes=not dry_run)
+    if attention:
+        record['attention'] = attention
     if role == 'worker':
         desk = read_json(root / 'current-objectives.json', {})
         flags = worker_order_scan(root, desk if isinstance(desk, dict) else {})[1]
@@ -759,6 +810,9 @@ async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool
             return dict(record, reason='wake limit reached; companion notice not sent')
         notices = await notify_companions(root, role, identity, state['receipts'][identity], state, path,
                                           directory, gw, gateway_for, home)
+        attention = notice_attention(root, state, role, write_notes=True)
+        if attention:
+            record['attention'] = attention
         return dict(record, reason='wake limit reached; companion notices recorded' if notices
                     else 'wake limit reached; owner controls closed, no notice sent', notices=notices)
     if dry_run or decision.action != 'propose_wake' or not (binding and identity):

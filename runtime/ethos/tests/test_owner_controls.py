@@ -179,6 +179,36 @@ class ChatControls(OwnerControlsBase):
         self.assertFalse(self.run_state()['owner_hold'])
         self.assertEqual(self.ledger()['cursors'][WORKER], 2)
 
+    def test_a_start_interrupted_before_the_desk_is_released_completes_on_the_next_pass(self):
+        from unittest.mock import patch
+        self.held()
+        self.desktop('start')
+        with patch.object(owner_controls.objectives, 'owner_release', side_effect=OSError('crash')):
+            with self.assertRaises(OSError):
+                self.apply()
+        self.assertTrue(self.run_state()['owner_hold'])
+        self.assertTrue(self.ledger()['stopped'], 'fails closed while the start is pending')
+        self.assertIn('pending_start', self.ledger())
+        result = self.apply()
+        self.assertTrue(result['applied'][0]['recovered'])
+        run = self.run_state()
+        self.assertEqual((run['enabled'], run['owner_hold']), (True, False))
+        self.assertFalse(self.ledger()['stopped'])
+        self.assertNotIn('pending_start', self.ledger())
+        self.assertEqual(self.apply()['applied'], [])  # applied once, no new STOP adopted
+        self.assertFalse(self.run_state()['owner_hold'])
+
+    def test_a_stop_interrupted_before_the_desk_changes_is_reasserted(self):
+        from unittest.mock import patch
+        self.apply()
+        self.desktop('stop')
+        with patch.object(owner_controls.objectives, 'stop', side_effect=OSError('crash')):
+            with self.assertRaises(OSError):
+                self.apply()
+        self.assertTrue(self.ledger()['stopped'])
+        self.assertTrue(self.apply()['reasserted'])
+        self.assertTrue(self.run_state()['owner_hold'])
+
     def test_desktop_start_releases_the_hold_with_a_receipt(self):
         self.held()
         mid, aid = self.desktop('  START \n')

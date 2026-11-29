@@ -163,6 +163,16 @@ class InboxTest(unittest.TestCase):
         moved = self.root / result['quarantined'][0]['moved_to']
         self.assertEqual((moved / 'note.txt').read_text(), 'saved by a role')
         self.assertFalse(stray.exists())
+        self.ticket('next.ready', 200)
+        self.assertEqual(self.run_inbox('scan')['saved'], ['000003'], 'a quarantined number is never reused')
+
+    def test_numbers_are_never_reused_even_if_every_folder_is_gone(self):
+        self.ticket('one.ready', 100)
+        self.assertEqual(self.run_inbox('scan')['saved'], ['000001'])
+        import shutil
+        shutil.move(str(self.root / 'inbox' / '000001'), str(self.root / 'moved-by-hand'))
+        self.ticket('two.ready', 200)  # the moved item's drop is unknown again and is recaptured too
+        self.assertEqual(self.run_inbox('scan')['saved'], ['000002', '000003'])
 
     def test_bad_mailpit_rows_and_a_dropped_connection_do_not_stop_desk_drops(self):
         sys.path.insert(0, str(SCRIPT.parent))

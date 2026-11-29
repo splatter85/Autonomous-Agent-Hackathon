@@ -394,6 +394,13 @@ def reassert(root: Path, ledger: dict, now: float) -> bool:
     return True
 
 
+def finish_start(ledger: dict, ledger_dir: Path, receipt: dict) -> None:
+    ledger['stopped'] = False
+    ledger['applied'].append(receipt)
+    ledger.pop('pending_start', None)
+    save_ledger(ledger_dir, ledger)
+
+
 def apply_owner_inputs(root: Path, hermes_home: Path, ledger_dir: Path | None = None,
                        key_path: Path | None = None, now: float | None = None) -> dict:
     """Read owner STOP/start inputs, apply them in order and keep the external ledger authoritative.
@@ -412,6 +419,16 @@ def apply_owner_inputs(root: Path, hermes_home: Path, ledger_dir: Path | None = 
                   'cursors': {}, 'applied': [], 'refused': [], 'nonces': {}}
     summary = {'applied': [], 'refused': [], 'stopped': None, 'reasserted': False}
     dirty = fresh
+
+    # A start interrupted between the ledger and the desk finishes before anything else reads the
+    # desk, so its still-present hold is never adopted as a new STOP or re-asserted.
+    pending = ledger.get('pending_start')
+    if isinstance(pending, dict):
+        if desk['run'].get('owner_hold') is True:
+            objectives.owner_release(root, pending)
+        finish_start(ledger, ledger_dir, pending)
+        summary['applied'].append(dict(pending, recovered=True))
+        desk = objectives.load(root)
 
     # An owner hold placed by any route is adopted, so a later hand-edit of the desk cannot lift it.
     if desk['run'].get('owner_hold') is not False and not ledger['stopped']:
@@ -445,14 +462,20 @@ def apply_owner_inputs(root: Path, hermes_home: Path, ledger_dir: Path | None = 
             ledger['nonces'][receipt['nonce']] = receipt['issued_at']
         if action:
             receipt = dict(receipt, action=action, applied_at=time.time())
-            ledger['stopped'] = action == 'stop'
-            ledger['applied'].append(receipt)
             done.add(identity)
-            save_ledger(ledger_dir, ledger)  # the ledger lands before the desk changes
             if action == 'stop':
+                # Ledger first: a crash before the desk changes is re-asserted on the next pass.
+                ledger['stopped'] = True
+                ledger['applied'].append(receipt)
+                save_ledger(ledger_dir, ledger)
                 objectives.stop(root, f'Owner STOP via {receipt["channel"]}', receipt=receipt)
             else:
+                # The ledger stays stopped with the start pending until the desk is released; a
+                # crash in between is finished by the next pass (see pending_start above).
+                ledger['pending_start'] = receipt
+                save_ledger(ledger_dir, ledger)
                 objectives.owner_release(root, receipt)
+                finish_start(ledger, ledger_dir, receipt)
             summary['applied'].append(receipt)
         elif refusal:
             entry = dict(receipt, refused_at=now, reason=refusal)

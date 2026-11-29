@@ -210,6 +210,28 @@ def read_manifest(item: Path):
     return data
 
 
+HIGH_WATER = '.inbox-high-water.json'
+
+
+def highest_number(root: Path, inbox: Path, originals: Path) -> int:
+    """The highest number ever used: live, archived, set aside, sender records or the durable mark."""
+    seen = [int(item.name) for item in numbered_items(inbox) + numbered_items(originals)]
+    for folder, pattern in ((root / QUARANTINE, r'([0-9]{6,})-.*'), (root / QUARANTINE, r'sender-([0-9]{6,})-.*'),
+                            (root / SENDER_RECORDS, r'([0-9]{6,})\.json')):
+        if folder.is_dir():
+            seen += [int(m.group(1)) for p in folder.iterdir() if (m := re.fullmatch(pattern, p.name))]
+    mark = root / HIGH_WATER
+    if mark.exists():
+        try:
+            value = json.loads(mark.read_bytes())['last']
+            if not (isinstance(value, str) and re.fullmatch(r'[0-9]{6,}', value)):
+                raise ValueError
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            raise ValueError('inbox high-water mark is unreadable; refusing to number new items') from exc
+        seen.append(int(value))
+    return max(seen, default=0)
+
+
 def quarantine(item: Path, root: Path) -> str:
     """Move a numbered inbox folder that is not a captured item aside; never delete it."""
     folder = local_directory(root / QUARANTINE, create=True)
@@ -244,7 +266,7 @@ def scan(root: Path, mail: Mailpit | None) -> dict:
         inbox, originals, orders, _, drop, _, staging = (
             local_directory(root / name, create=True) for name in names)
         # Numbers are never reused, even for a folder that is set aside below.
-        counter = max((int(item.name) for item in numbered_items(inbox) + numbered_items(originals)), default=0)
+        counter = highest_number(root, inbox, originals)
         quarantined, skipped = [], []
         for item in numbered_items(inbox):
             if read_manifest(item) is None:  # not published by this spool: set aside, keep scanning
@@ -289,6 +311,7 @@ def scan(root: Path, mail: Mailpit | None) -> dict:
                     'number': number, 'source': entry.kind, 'source_id': entry.source_id,
                     'received_utc': entry.received.isoformat(), 'attachments': attachments,
                 })
+                write_json(root / HIGH_WATER, {'last': number}, replace=True)  # before the number is visible
                 record = None
                 if entry.kind == 'mailpit':  # lands just before the item is published
                     record = publish_sender_record(root, sender_record(
