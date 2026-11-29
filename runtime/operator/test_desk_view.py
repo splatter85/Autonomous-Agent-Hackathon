@@ -14,6 +14,7 @@ import tempfile
 import threading
 import time
 import unittest
+import urllib.request
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 from pathlib import Path
@@ -36,6 +37,45 @@ def put(path: Path, text: str = '') -> None:
 def order_text(number, work='Yes', complete=True):
     tail = 'END OF ORDER\n' if complete else 'still writing\n'
     return f'# Work order {number}\n\nWork requested: {work}.\nPO-HOSTILE-{MARK} {CANARY} buyer-{MARK}@evil.test\n{tail}'
+
+
+def junction(link: Path, target: Path) -> bool:
+    """A directory junction (no admin needed on Windows) or, elsewhere, a symlink. False if unsupported."""
+    link.parent.mkdir(parents=True, exist_ok=True)
+    target.mkdir(parents=True, exist_ok=True)
+    if os.name == 'nt':
+        done = subprocess.run(['cmd', '/c', 'mklink', '/J', str(link), str(target)], capture_output=True)
+        return done.returncode == 0 and link.exists()
+    try:
+        os.symlink(target, link, target_is_directory=True)
+        return True
+    except OSError:
+        return False
+
+
+class Server:
+    """A small loopback server whose handler is a function of (handler) -> None."""
+
+    def __init__(self, respond):
+        self.hits = []
+        outer = self
+
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+
+            def do_GET(self):
+                outer.hits.append(self.path)
+                respond(self)
+
+        self.server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+        self.server.daemon_threads = True
+        self.url = f'http://127.0.0.1:{self.server.server_address[1]}'
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+
+    def close(self):
+        self.server.shutdown()
+        self.server.server_close()
 
 
 def init_desk(desk: Path) -> None:
@@ -259,6 +299,152 @@ class DeskFacts(DeskViewBase):
         self.assertEqual([p['packets'][0]['seq'] for p in (first, same, grown)], [1, 1, 2])
         self.assertGreater(same['generatedAt'], first['generatedAt'])
         self.assertEqual(grown['scope'], desk_view.scope_for('desk-view'))
+        # After a restart run, --out keeps that run instead of flipping back to plain --run.
+        restarted = dict(grown, scope=desk_view.scope_for('desk-view-r1234'))
+        out.write_text(json.dumps(restarted), encoding='utf-8')
+        with redirect_stdout(StringIO()):
+            desk_view.main(['--root', str(self.desk), '--out', str(out)])
+        kept = json.loads(out.read_text(encoding='utf-8'))
+        self.assertEqual((kept['scope']['run'], kept['packets'][0]['seq']), ('desk-view-r1234', 2))
+        publisher = desk_view.Publisher('desk-view-r1234', 1, {'received': ['000001']})
+        publisher.publish({'received': []})
+        first = publisher.run
+        publisher.publish({'received': ['000002']})
+        publisher.publish({'received': []})
+        self.assertNotEqual(publisher.run, first)  # unique even within one second
+        self.assertRegex(publisher.run, r'^desk-view-r[0-9]+$')
+
+
+class Robustness(DeskViewBase):
+    """One malformed, redirected or slow source leaves only its own facts out."""
+
+    def test_wrong_typed_json_never_raises(self):
+        self.hostile_desk()
+        d = self.desk
+        put(d / 'output' / 'receiving-ledger.json', json.dumps({
+            'orders': {'000001': ['not', 'a', 'key'], '000002': 'K', '000003': 7, '4111111111111111': 'K'},
+            'shipments': {'K': 'a string, not a shipment', 'L': {'submissions': 'nope'}}}))
+        put(d / '.monitor' / 'monitor.json', '{"state": "running", "at": Infinity, "records": ["x"]}')
+        put(d / '.monitor' / 'state.json', '{"receipts": ["parked"]}')
+        put(d / '.monitor' / 'supervisor.json', '[1, 2]')
+        edit_objectives(d, lambda o: o.update(closed_tasks={'a': 1}, parked_tasks='x', run=['on'],
+                                              current_task={'order': ['000002'], 'state': {'x': 1}}))
+        facts, summary = desk_view.read_desk(d)
+        desk_view.assert_clean(desk_view.Publisher().publish(facts))
+        desk_view.assert_clean(summary)
+        self.assertEqual(facts['dispatched'], [])
+        self.assertEqual(facts['completed'], [])
+        self.assertNotIn('activity', facts)
+        self.assertIsNone(summary['monitor']['ageSeconds'])
+        self.assertEqual(summary['unreadable'], [])
+        self.assertEqual(summary['counts']['ledgerUnmatched'], 1)
+
+    def test_a_failing_step_drops_only_its_facts(self):
+        self.hostile_desk()
+        original = desk_view._ledger
+        self.addCleanup(setattr, desk_view, '_ledger', original)
+
+        def broken(*args):
+            args[1]['dispatched'] = ['t-000001']
+            raise OverflowError('boom')
+        desk_view._ledger = broken
+        facts, summary = desk_view.read_desk(self.desk)
+        self.assertNotIn('dispatched', facts)
+        self.assertIn('received', facts)
+        self.assertIn('reviews', facts)
+        self.assertEqual(summary['unreadable'], ['ledger'])
+        out = self.outside / 'obs.json'
+        with redirect_stdout(StringIO()):
+            self.assertEqual(desk_view.main(['--root', str(self.desk), '--out', str(out)]), 0)
+
+    def test_over_long_numbers_are_never_ids(self):
+        init_desk(self.desk)
+        d = self.desk
+        put(d / 'originals' / '000001' / 'source.json', '{}')
+        put(d / 'originals' / ('9' * 200) / 'source.json', '{}')
+        put(d / 'originals' / '4111111111111111' / 'source.json', '{}')
+        put(d / 'review-pile' / '4111111111111111-card.md', 'x')
+        put(d / 'review-pile' / '000777-not-an-item.md', 'x')
+        put(d / 'review-pile' / '000001-real.md', 'x')
+        edit_objectives(d, lambda o: o.update(closed_tasks=[{'order': 'work-orders/4111111111111111/order.md'},
+                                                            {'order': '9' * 130}]))
+        facts, _ = desk_view.read_desk(d)
+        text = json.dumps(facts)
+        self.assertNotIn('4111111111111111', text)
+        self.assertNotIn('9' * 10, text)
+        self.assertNotIn('000777', text)
+        self.assertEqual(facts['received'], ['000001'])
+        self.assertEqual(facts['reviews'], ['r-000001-1', 'r-desk-1', 'r-desk-2'])
+
+    def test_junctions_and_symlinks_out_of_the_desk_are_not_followed(self):
+        init_desk(self.desk)
+        d, evil = self.desk, self.tmp / 'evil'
+        put(d / 'originals' / '000001' / 'source.json', '{}')
+        put(evil / 'items' / '000666' / 'source.json', '{}')
+        put(evil / 'pile' / '000001-leak.md', 'x')
+        put(evil / 'mon' / 'monitor.json', json.dumps({'state': 'running', 'records': {}, 'at': time.time()}))
+        put(evil / 'out' / 'receiving-ledger.json', json.dumps({'orders': {}, 'shipments': {}}))
+        put(evil / 'order' / 'order.md', order_text('000002'))
+        made = [junction(d / 'no-work', evil / 'items'), junction(d / 'originals' / '000666', evil / 'items'),
+                junction(d / 'review-pile', evil / 'pile'), junction(d / '.monitor', evil / 'mon'),
+                junction(d / 'output', evil / 'out'), junction(d / 'work-orders' / '000002', evil / 'order')]
+        if not all(made):
+            self.skipTest('directory junctions or symlinks cannot be created here')
+        facts, summary = desk_view.read_desk(d)
+        self.assertEqual(facts['received'], ['000001'])
+        self.assertNotIn('reviews', facts)
+        self.assertNotIn('dispatched', facts)
+        self.assertEqual(summary['monitor']['state'], 'unknown')
+        self.assertEqual(summary['counts']['ordersWritten'], 0)
+        self.assertEqual(facts['workerQueue']['pending'], [])
+        self.assertIsNone(summary['counts']['noWork'])
+        try:
+            os.symlink(evil / 'mon' / 'monitor.json', d / 'current-objectives.json.link')
+        except OSError:
+            return
+        self.assertIsNone(desk_view._json(d, 'current-objectives.json.link'))
+
+    def test_mailpit_redirect_proxy_and_slowness_are_refused(self):
+        good = FakeMailpit(['x@desk.test'])
+        self.addCleanup(good.close)
+
+        def redirect(handler):
+            handler.send_response(302)
+            handler.send_header('Location', good.url + '/api/v1/messages')
+            handler.send_header('Content-Length', '0')
+            handler.end_headers()
+        bouncer = Server(redirect)
+        self.addCleanup(bouncer.close)
+        self.assertIsNone(desk_view.mailpit_ids(bouncer.url))
+        self.assertTrue(bouncer.hits)
+        self.assertEqual(good.paths, [])
+
+        def proxy(handler):
+            handler.send_response(500)
+            handler.send_header('Content-Length', '0')
+            handler.end_headers()
+        fake_proxy = Server(proxy)
+        self.addCleanup(fake_proxy.close)
+        saved = {k: os.environ.get(k) for k in ('HTTP_PROXY', 'http_proxy', 'NO_PROXY', 'no_proxy')}
+        self.addCleanup(lambda: [os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
+                                 for k, v in saved.items()])
+        for key in ('HTTP_PROXY', 'http_proxy'):
+            os.environ[key] = fake_proxy.url
+        for key in ('NO_PROXY', 'no_proxy'):
+            os.environ.pop(key, None)
+        found = desk_view.mailpit_ids(good.url)
+        self.assertEqual(found['ids'], {'x@desk.test'})
+        self.assertEqual(fake_proxy.hits, [])
+
+        def slow(handler):
+            time.sleep(3)
+            handler.send_response(200)
+            handler.end_headers()
+        sloth = Server(slow)
+        self.addCleanup(sloth.close)
+        began = time.monotonic()
+        self.assertIsNone(desk_view.mailpit_ids(sloth.url))
+        self.assertLess(time.monotonic() - began, desk_view.MAILPIT_BUDGET_S + 1.0)
 
 
 class Refusals(DeskViewBase):
@@ -310,6 +496,13 @@ class Serve(DeskViewBase):
         put(self.viewer / 'prototype' / 'app.mjs', 'export {}')
         put(self.viewer / 'prototype' / 'observation-source.json', '{"enabled": false}')
         put(self.viewer / '.secret', 'hidden')
+        put(self.viewer / 'BUILD_PROMPTS.md', 'notes')
+        put(self.viewer / 'prototype' / 'README.md', 'notes')
+        put(self.viewer / 'prototype' / 'evidence' / 'shot.png', 'png')
+        put(self.viewer / 'prototype' / 'a.test.mjs', 'test')
+        put(self.viewer / 'references' / 'ref.png', 'png')
+        put(self.viewer / 'assets' / 'ok.png', 'png')
+        put(self.viewer / 'assets' / 'build.py', 'code')
         put(self.tmp / 'outside.txt', 'outside')
         self.server, self.view = desk_view.make_server(self.desk, self.viewer, '127.0.0.1', 0, None)
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
@@ -349,8 +542,11 @@ class Serve(DeskViewBase):
 
     def test_read_only_and_contained(self):
         for path in ('/../outside.txt', '/%2e%2e/outside.txt', '/.secret', '/prototype/../../outside.txt',
-                     '/C:/Windows/win.ini', '/prototype/missing.js'):
+                     '/C:/Windows/win.ini', '/prototype/missing.js', '/BUILD_PROMPTS.md', '/prototype/README.md',
+                     '/prototype/evidence/shot.png', '/prototype/a.test.mjs', '/references/ref.png',
+                     '/assets/build.py'):
             self.assertEqual(self.get(path)[0], 404, path)
+        self.assertEqual(self.get('/assets/ok.png')[0], 200)
         for method in ('POST', 'PUT', 'DELETE'):
             self.assertEqual(self.get('/observations.json', method=method)[0], 405)
         self.assertEqual(self.get('/observations.json', host='evil.test')[0], 421)
@@ -453,6 +649,35 @@ class Bundle(DeskViewBase):
         put(source / 'assets' / 'gone' / 'missing.webp', 'webp')
         result = make_viewer_bundle.build(source, self.tmp / 'out2')
         self.assertEqual(result['assets'], 3)
+
+    def test_missing_or_excluded_code_and_excluded_assets_fail(self):
+        source = self.tmp / 'visualizer'
+        put(source / 'prototype' / 'index.html', '<script type="module" src="app.js"></script>')
+        put(source / 'prototype' / 'app.js', "import {x} from './gone.js';")
+        with self.assertRaises(make_viewer_bundle.BundleError) as caught:
+            make_viewer_bundle.build(source, self.tmp / 'o1')
+        self.assertIn('gone.js', str(caught.exception))
+        put(source / 'prototype' / 'app.js', "import data from './qa/data.json' with {type: 'json'};")
+        put(source / 'prototype' / 'qa' / 'data.json', '{}')
+        with self.assertRaises(make_viewer_bundle.BundleError):
+            make_viewer_bundle.build(source, self.tmp / 'o2')
+        put(source / 'prototype' / 'app.js', "const img = 'robot-ref.png';")
+        put(source / 'references' / 'robot-ref.png', 'png')
+        with self.assertRaises(make_viewer_bundle.BundleError):
+            make_viewer_bundle.build(source, self.tmp / 'o3')
+        put(source / 'prototype' / 'app.js', "fetch('../shared/extra.json');")
+        put(source / 'shared' / 'extra.json', '{"a": 1}')
+        make_viewer_bundle.build(source, self.tmp / 'o4')
+        self.assertTrue((self.tmp / 'o4' / 'shared' / 'extra.json').is_file())  # JSON outside prototype is kept
+
+    def test_provenance_does_not_name_the_source_repository(self):
+        out = self.tmp / 'release' / 'viewer'
+        make_viewer_bundle.build(REPO / 'visualizer', out)
+        for path in (out / 'provenance').rglob('*'):
+            if path.is_file():
+                text = path.read_text(encoding='utf-8')
+                self.assertNotRegex(text, r'(?i)github\.com/')
+                self.assertNotRegex(text, r'"repository"\s*:\s*"(?!withheld)')
 
 
 if __name__ == '__main__':

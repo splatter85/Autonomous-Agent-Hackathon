@@ -35,7 +35,11 @@ ENTRIES = ('index.html', 'music-setup.html')
 CODE_EXT = ('.html', '.js', '.mjs', '.css', '.json')
 ASSET_EXT = ('.png', '.jpg', '.jpeg', '.webp', '.svg', '.gif', '.wav', '.mp3', '.ogg', '.m4a', '.woff',
              '.woff2', '.ico')
-EXCLUDED_PARTS = {'evidence', 'qa', 'work-notes', 'logs', 'node_modules'}
+EXCLUDED_PARTS = {'evidence', 'qa', 'work-notes', 'logs', 'node_modules', 'concepts', 'references', 'provenance'}
+CODE_REF = re.compile(r'(\.{1,2}/)?[A-Za-z0-9_][A-Za-z0-9_./-]*\.(html|js|mjs|css|json)')
+# Repository identity in copied provenance is generalised: the bundle does not name the source account.
+SCRUB = [(re.compile(r'("repository"\s*:\s*)"[^"]*"'), r'\1"withheld"'),
+         (re.compile(r'https?://(www\.)?github\.com/[^\s"\')<>\]]*', re.I), 'withheld-source-url')]
 STRING = re.compile(r"""'([^'\n]{1,400})'|"([^"\n]{1,400})"|`([^`]{1,400})`|url\(\s*([^)'"\s]{1,400})\s*\)""")
 # Record-keeping fields in JSON data (where an atlas was cut from, a study it was registered against).
 # The code never loads them, so they do not pull images into the bundle.
@@ -73,14 +77,15 @@ def _within(path: Path, root: Path) -> bool:
 
 
 def resolve_code(source: Path, base: Path, value: str) -> Path | None:
+    """The code or data file a relative reference names, None for a non-reference string.
+    A reference to a missing, excluded or out-of-tree file is a BundleError, never a silent drop."""
     value = value.split('?')[0].split('#')[0]
-    if '${' in value or not value.lower().endswith(CODE_EXT) or '://' in value or value.startswith('/'):
+    if not CODE_REF.fullmatch(value):
         return None
     target = (base / value).resolve()
-    proto = source / 'prototype'
-    if _within(target, proto) and target.is_file() and not excluded(target.relative_to(proto)):
-        return target
-    return None
+    if not _within(target, source) or not target.is_file() or excluded(target.relative_to(source)):
+        raise BundleError(f'code reference {value!r} names a missing or excluded file')
+    return target
 
 
 def asset_matches(source: Path, base: Path, value: str, files: list[Path]) -> list[Path]:
@@ -108,7 +113,8 @@ def scan(source: Path) -> tuple[list[Path], list[Path]]:
     if not queue:
         raise BundleError(f'no prototype/index.html under {source}')
     code, assets, missing = set(), set(), []
-    pool = [f for f in source.rglob('*') if f.is_file() and f.suffix.lower() in ASSET_EXT]
+    pool = [f for f in source.rglob('*') if f.is_file() and f.suffix.lower() in ASSET_EXT
+            and not excluded(f.relative_to(source))]
     while queue:
         path = queue.pop().resolve()
         if path in code:
@@ -118,9 +124,14 @@ def scan(source: Path) -> tuple[list[Path], list[Path]]:
         values = json_strings(json.loads(text)) if path.suffix == '.json' else strings(text)
         for value in values:
             value = value.strip()
-            target = resolve_code(source, path.parent, value)
-            if target and target not in code:
-                queue.append(target)
+            try:
+                target = resolve_code(source, path.parent, value)
+            except BundleError as error:
+                missing.append(f'{path.relative_to(source).as_posix()}: {error}')
+                continue
+            if target:
+                if target not in code:
+                    queue.append(target)
                 continue
             if not value.split('?')[0].lower().endswith(ASSET_EXT) or '://' in value or value.startswith('data:'):
                 continue
@@ -131,7 +142,7 @@ def scan(source: Path) -> tuple[list[Path], list[Path]]:
                 missing.append(f'{path.relative_to(source).as_posix()}: {value}')
             assets.update(f.resolve() for f in found)
     if missing:
-        raise BundleError('referenced asset(s) missing:\n  ' + '\n  '.join(sorted(set(missing))))
+        raise BundleError('referenced file(s) missing or excluded:\n  ' + '\n  '.join(sorted(set(missing))))
     return sorted(code), sorted(assets)
 
 
@@ -158,8 +169,9 @@ def source_commit(source: Path) -> dict:
 
 CREDITS = """# Credits and image provenance
 
-The images in `assets/` are AI-generated. Their generation and recovery records are copied, unchanged,
-into `provenance/` (the asset manifest, per-folder records and the asset register).
+The images in `assets/` are AI-generated. Their generation and recovery records are copied into
+`provenance/` (the asset manifest, per-folder records and the asset register). The source repository's
+name and URLs are replaced with "withheld"; nothing else is changed.
 
 Rights statement: TODO-RICK. The owner has not yet stated the licence or terms for these images.
 Do not publish this folder until that statement replaces this line.
@@ -190,6 +202,12 @@ def build(source: Path, out: Path) -> dict:
     for src, dst in copies:
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, dst)
+    for src in provenance:
+        dst = out / 'provenance' / src.relative_to(source)
+        text = dst.read_text(encoding='utf-8')
+        for pattern, replacement in SCRUB:
+            text = pattern.sub(replacement, text)
+        dst.write_text(text, encoding='utf-8', newline='')
     setup = out / 'prototype' / 'observation-source.json'
     setup.write_text(json.dumps(desk_view.source_settings(desk_view.DEFAULT_RUN)) + '\n', encoding='utf-8')
     images = [a for a in assets if a.suffix.lower() in ('.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg')]

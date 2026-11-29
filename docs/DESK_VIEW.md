@@ -17,10 +17,15 @@ python -B tools/desk_view.py --root "$DESK" --mailpit http://127.0.0.1:PORT \
   --out C:/elsewhere/observations.json --summary-out C:/elsewhere/desk-summary.json
 ```
 
-- `--serve` binds `127.0.0.1` (default) or `::1` only. Any other host, including `localhost` and `0.0.0.0`, is refused. Requests must carry a numeric loopback `Host` header, and only GET and HEAD are answered.
-- The server serves the viewer folder plus `/observations.json` and `/desk-summary.json`. It also replaces `/prototype/observation-source.json` so the page attaches to this feed. The checked-in file stays `{"enabled": false}`. The feed is rebuilt from the desk at most once a second.
-- `--out` and `--summary-out` must be outside the desk. Each file is written atomically. A repeated `--out` to the same file continues that file's run and sequence.
-- `--mailpit` must be `http://127.0.0.1:PORT` or `http://[::1]:PORT`. Only the message list is read (`GET /api/v1/messages`), so nothing is marked as read.
+- `--serve` binds `127.0.0.1` (default) or `::1` only. Any other host, including `localhost` and `0.0.0.0`, is refused. Requests must carry a numeric loopback `Host` header, and only GET and HEAD are answered. Each connection has a 10-second socket timeout.
+- What is served, and nothing else:
+  - `/` redirects to `/prototype/`.
+  - `/observations.json` and `/desk-summary.json` are built from the desk at most once a second.
+  - `/prototype/observation-source.json` is replaced so the page attaches to this feed. The checked-in file stays `{"enabled": false}`.
+  - Files under the viewer's `prototype/` and `assets/` folders with a web extension (`.html .js .mjs .css .json`, images, audio, fonts).
+  - Never served: dotfiles, `*.test.mjs`, anything under `evidence/`, `qa/`, `work-notes/`, `logs/`, `concepts/`, `references/` or `provenance/`, Markdown, scripts, and the files at the top of the visualizer folder (prompts, notes). This applies to the default `visualizer/` folder and to a bundle alike.
+- `--out` and `--summary-out` must be outside the desk. Each file is written atomically. A repeated `--out` to the same file continues that file's run and sequence, including a restart run (`desk-view-rN`).
+- `--mailpit` must be `http://127.0.0.1:PORT` or `http://[::1]:PORT`. Only the message list is read (`GET /api/v1/messages`), so nothing is marked as read. The request ignores proxy settings, refuses redirects and has a 1.5-second budget overall. A slow or unreachable Mailpit leaves Delivered unknown and does not hold the feed past the viewer's 4-second deadline.
 - A viewer folder that contains the desk, or lies inside it, is refused.
 
 **STOP and start are not available from the page.** They are signed owner commands. Use `runtime/ethos/owner_controls.py sign-control` or the Worker chat. The page only shows the resulting state, "Stopped by owner".
@@ -47,14 +52,22 @@ Facts the viewer has no word for go in `/desk-summary.json` (`--summary-out`). T
 - Mailpit total, unread and replies found
 - counts of orders, ledger orders, reply states, sender records and parked tasks
 
-A missing or unreadable source leaves its fact out, and the viewer shows it as unavailable. Nothing is guessed. The robots do not act out live work. Live data updates the counters, the work list, the pending stack and the activity label. The work-cycle animation is demonstration only.
+Each source is read separately: the item folders, the objectives record, the orders, the review pile, the ledger, Mailpit and the monitor files. A source that is missing, malformed, the wrong JSON type, larger than its size limit or reached through a symlink or junction leaves only its own facts out, and the viewer shows them as unavailable. If a step fails unexpectedly, the summary names it under `unreadable`, and the feed and `--out` still answer. Nothing is guessed. The robots do not act out live work. Live data updates the counters, the work list, the pending stack and the activity label. The work-cycle animation is demonstration only.
 
 ## What it never shows
 
 The page never shows email bodies, subjects or addresses. It never shows sender records (only their number is counted) or review-note names or text. It never shows order text, PO or shipment numbers, reply text, task IDs or reasons, session IDs, or anything else inside `originals/`. Folders are listed by name and never opened, except as follows:
 
-- `current-objectives.json`, the receiving ledger and `.monitor/*.json` are parsed for the fields above.
-- Order files are read only to check their opening header lines and their last line.
+- `current-objectives.json`, the receiving ledger and `.monitor/*.json` are parsed for the fields above, if each is a regular file of at most 4 MB.
+- Order files are read only to check their first 8 header lines (256 bytes each) and their last line (the final 4 KB). Order files over 2 MB count as unreadable.
+- No symlink or junction is followed. A linked folder or file inside the desk is skipped as if absent.
+
+IDs that can appear:
+
+- Item IDs are desk numbers of 6 to 9 digits, taken from folder names in `inbox/`, `originals/`, `no-work/` and `work-orders/`, or from order paths in the objectives record.
+- `r-NNNNNN-k`: a review note whose name starts with a number that is also one of those item or order folders. Any other note becomes `r-desk-k`, so a note named `4111111111111111-card.md` publishes as `r-desk-1`.
+- `t-NNNNNN`: a ledger order number that is also an item or order folder. Other ledger numbers are only counted (`ledgerUnmatched`).
+- Fixed words: the scope (`hermes-desk`, the run, `worker`, `receiving`), activity phases and summary state words.
 
 Before anything is written or served, every string is checked. Each must be an identifier (`[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}`), a UTC timestamp or one of three fixed texts. Strings containing `@`, `\` or `AGW-CANARY` are refused. No `.env`, auth, key or owner-ledger file is read.
 
@@ -116,6 +129,8 @@ desk_view.py starts a new run itself if a cumulative fact goes backwards or a su
 - `--out` inside the desk is refused.
 - Non-loopback binds and Mailpit addresses are refused.
 - The server answers only on loopback, returns only the viewer folder's files and refuses writes.
-- The bundle is slim, and a referenced asset that is missing makes it fail.
+- Wrong-typed JSON, `Infinity`, over-long numbers, a failing step, and junctions or symlinks pointing out of the desk leave only their own facts out.
+- A Mailpit that redirects, sits behind an environment proxy or answers slowly is not trusted.
+- The bundle is slim. A referenced asset, module or JSON file that is missing or in an excluded folder makes it fail, and copied provenance does not name the source repository.
 
 When node is installed, `desk_view_reader_check.mjs` feeds a changing desk's publications to the viewer's own `observation-feed.mjs`. Every publication must be accepted as current.

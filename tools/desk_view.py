@@ -26,6 +26,7 @@ import argparse
 import http.server
 import ipaddress
 import json
+import math
 import os
 import re
 import socket
@@ -33,13 +34,14 @@ import sys
 import tempfile
 import threading
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'runtime' / 'ethos'))
-from local_files import has_complete_order, order_header  # noqa: E402  (stdlib-only module)
+from local_files import is_redirected, order_header, regular_file  # noqa: E402  (stdlib-only module)
 
 PROFILE = 'agent-visualizer.observation-publication.v1'
 SUMMARY_PROFILE = 'hermes-desk-view.summary.v1'
@@ -55,11 +57,15 @@ CONTROLS_NOTE = ('STOP and start are signed owner commands (owner_controls.py si
                  'Worker chat). This page cannot send them.')
 LOOPBACK = ('127.0.0.1', '::1')
 ITEM_FOLDERS = ('inbox', 'originals', 'no-work')
+SERVED_TOPS = ('prototype', 'assets')
+NOT_SERVED_PARTS = {'evidence', 'qa', 'work-notes', 'logs', 'node_modules', 'concepts', 'references', 'provenance'}
+SERVED_SUFFIXES = {'.html', '.js', '.mjs', '.css', '.json', '.png', '.jpg', '.jpeg', '.webp', '.svg', '.gif',
+                   '.ico', '.wav', '.mp3', '.ogg', '.woff', '.woff2'}
 CUMULATIVE = ('received', 'completed', 'dispatched', 'delivered')
 IDENT = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}')
-NUMBER = re.compile(r'[0-9]{6,}')
+NUMBER = re.compile(r'[0-9]{6,9}')  # the desk's item-number width
 STAMP = re.compile(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z')
-ORDER_PATH = re.compile(r'(?:^|[/\\])work-orders[/\\]([0-9]{6,})[/\\]order\.md$')
+ORDER_PATH = re.compile(r'(?:^|[/\\])work-orders[/\\]([0-9]{6,9})[/\\]order\.md$')
 FIXED_TEXT = {PROFILE, SUMMARY_PROFILE, CONTROLS_NOTE}
 FORBIDDEN = ('@', 'AGW-CANARY', '\\')
 VOCAB = {
@@ -72,19 +78,54 @@ VOCAB = {
 
 # ---------------------------------------------------------------- desk reading (read only)
 
-def _json(path: Path):
+MAX_JSON_BYTES = 4_000_000
+ORDER_TAIL_BYTES = 4_096
+MAX_ORDER_BYTES = 2_000_000
+MAILPIT_BUDGET_S = 1.5
+
+
+def _contained(desk: Path, path: Path) -> bool:
+    """True when no component from the desk down to path is a symlink or junction."""
     try:
-        return json.loads(path.read_text(encoding='utf-8-sig'))
-    except (OSError, ValueError):
+        relative = path.relative_to(desk)
+    except ValueError:
+        return False
+    current = desk
+    for part in relative.parts:
+        current = current / part
+        if is_redirected(current):
+            return False
+    return True
+
+
+def _json(desk: Path, relative: str):
+    """Parsed JSON from a regular, unredirected desk file of bounded size; None otherwise."""
+    path = desk / relative
+    try:
+        if not _contained(desk, path) or not regular_file(path) or path.stat().st_size > MAX_JSON_BYTES:
+            return None
+        return json.loads(path.read_text(encoding='utf-8-sig'), parse_constant=lambda _: None)
+    except (OSError, ValueError, RecursionError):
         return None
 
 
-def _names(folder: Path, dirs: bool):
-    """Entry names only (never opened); None when the folder is missing or unreadable."""
+def _names(desk: Path, relative: str, dirs: bool):
+    """Entry names only (never opened); None when the folder is missing, redirected or unreadable.
+    Symlinked and junction entries are skipped."""
+    folder = desk / relative
+    if not _contained(desk, folder):
+        return None
     try:
         with os.scandir(folder) as entries:
-            return sorted(e.name for e in entries
-                          if (e.is_dir(follow_symlinks=False) if dirs else e.is_file(follow_symlinks=False)))
+            names = []
+            for entry in entries:
+                if entry.is_symlink() or (hasattr(entry, 'is_junction') and entry.is_junction()):
+                    continue
+                if is_redirected(Path(entry.path)):
+                    continue
+                if entry.is_dir(follow_symlinks=False) if dirs else entry.is_file(follow_symlinks=False):
+                    names.append(entry.name)
+            return sorted(names)
     except OSError:
         return None
 
@@ -93,190 +134,269 @@ def _word(value, kind: str) -> str:
     return value if isinstance(value, str) and value in VOCAB[kind] else ('unknown' if value is None else 'other')
 
 
+def _dict(value) -> dict:
+    return value if isinstance(value, dict) else {}
+
+
+def _list(value) -> list:
+    return value if isinstance(value, list) else []
+
+
 def order_number(value) -> str | None:
-    text = str(value or '').strip()
+    if not isinstance(value, str):
+        return None
+    text = value.strip()
     if NUMBER.fullmatch(text):
         return text
     match = ORDER_PATH.search(text)
     return match.group(1) if match else None
 
 
-def mailpit_ids(base: str, timeout: float = 2.0) -> dict | None:
-    """{'total','unread','ids'} from Mailpit's message list (GET only; nothing is marked read)."""
-    ids, start, total, unread = set(), 0, None, None
+def complete_order(desk: Path, number: str) -> str:
+    """'yes' (complete Yes order), 'no' (anything else readable), 'missing' or 'unreadable'."""
+    path = desk / 'work-orders' / number / 'order.md'
+    try:
+        if not _contained(desk, path):
+            return 'unreadable'
+        if not path.exists():
+            return 'missing'
+        if not regular_file(path) or path.stat().st_size > MAX_ORDER_BYTES:
+            return 'unreadable'
+        answer, _ = order_header(path, number)  # reads at most 8 lines of 256 bytes
+        if answer != 'yes':
+            return 'no'
+        with path.open('rb') as stream:
+            stream.seek(max(0, path.stat().st_size - ORDER_TAIL_BYTES))
+            lines = stream.read(ORDER_TAIL_BYTES).splitlines(keepends=True)
+        return 'yes' if lines and lines[-1].rstrip(b'\r\n') == b'END OF ORDER' else 'no'
+    except (OSError, ValueError):
+        return 'unreadable'
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        fp.close()
+        raise urllib.error.HTTPError(req.full_url, code, 'redirect refused', headers, None)
+
+
+_MAILPIT = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect)
+
+
+def mailpit_ids(base: str, budget: float = MAILPIT_BUDGET_S) -> dict | None:
+    """{'total','unread','ids'} from Mailpit's message list: GET only (nothing is marked read), no proxy,
+    no redirects, one overall time budget. None when unreachable, slow or malformed."""
+    ids, start, total, unread = set(), 0, 0, 0
+    deadline = time.monotonic() + budget
     try:
         while True:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                return None
             url = f'{base.rstrip("/")}/api/v1/messages?start={start}&limit=250'
-            with urllib.request.urlopen(url, timeout=timeout) as response:
-                page = json.loads(response.read(8_000_000))
-            total, unread = int(page.get('total') or 0), int(page.get('unread') or 0)
-            messages = page.get('messages') or []
+            with _MAILPIT.open(url, timeout=remaining) as response:
+                if response.status != 200 or response.geturl() != url:
+                    return None
+                page = json.loads(response.read(8_000_000), parse_constant=lambda _: None)
+            if time.monotonic() > deadline:
+                return None
+            if not isinstance(page, dict) or type(page.get('total')) is not int or type(page.get('unread')) is not int:
+                return None
+            total, unread = max(0, page['total']), max(0, page['unread'])
+            messages = _list(page.get('messages'))
             for message in messages:
-                mid = str((message or {}).get('MessageID') or '').strip().strip('<>').strip()
-                if mid:
-                    ids.add(mid)
+                mid = _dict(message).get('MessageID')
+                if isinstance(mid, str) and mid.strip().strip('<>').strip():
+                    ids.add(mid.strip().strip('<>').strip())
             start += len(messages)
             if not messages or start >= total or start >= 10_000:
                 break
-    except (OSError, ValueError, TypeError, AttributeError):
+    except Exception:  # noqa: BLE001  any failure leaves delivery unknown
         return None
     return {'total': total, 'unread': unread, 'ids': ids}
 
 
-def read_desk(desk: Path, mailpit: str | None = None) -> tuple[dict, dict]:
-    """(facts, summary). Facts use only the viewer's v2 vocabulary; an unknown fact is omitted."""
-    facts, counts = {}, {}
-    folders = {name: _names(desk / name, dirs=True) for name in ITEM_FOLDERS}
+def _items(desk, facts, counts, state):
+    folders = {name: _names(desk, name, dirs=True) for name in ITEM_FOLDERS}
     if any(v is not None for v in folders.values()):
         received = sorted({n for names in folders.values() if names for n in names if NUMBER.fullmatch(n)})
         facts['received'] = received
         counts['received'] = len(received)
+        state['known'].update(received)
     for name, key in (('inbox', 'inboxWaiting'), ('no-work', 'noWork')):
         names = folders[name]
         counts[key] = None if names is None else sum(1 for n in names if NUMBER.fullmatch(n))
-    senders = _names(desk / 'sender-records', dirs=False)
+    senders = _names(desk, 'sender-records', dirs=False)
     counts['senderRecords'] = None if senders is None else len(senders)
+    orders = _names(desk, 'work-orders', dirs=True)
+    state['orders'] = None if orders is None else [n for n in orders if NUMBER.fullmatch(n)]
+    state['known'].update(state['orders'] or [])
 
-    objectives = _json(desk / 'current-objectives.json')
+
+def _objectives(desk, facts, counts, state):
+    objectives = _json(desk, 'current-objectives.json')
     if not (isinstance(objectives, dict) and objectives.get('schema') == 'ethos.current-objectives.v1'):
-        objectives = None
-    run_state, set_by, current = 'unknown', 'unknown', None
-    closed_orders, held_orders = set(), set()
-    if objectives is not None:
-        closed = [t for t in objectives.get('closed_tasks') or [] if isinstance(t, dict)]
-        parked = [t for t in objectives.get('parked_tasks') or [] if isinstance(t, dict)]
-        closed_orders = {n for n in (order_number(t.get('order')) for t in closed) if n}
-        held_orders = {n for n in (order_number(t.get('order')) for t in parked) if n}
-        facts['completed'] = sorted(closed_orders)
-        counts.update(completed=len(closed_orders), closedTasks=len(closed), parkedTasks=len(parked))
-        run = objectives.get('run') if isinstance(objectives.get('run'), dict) else {}
-        who = str(run.get('set_by') or '')
-        set_by = next((p for p in ('owner', 'role', 'monitor', 'setup', 'local-operator')
-                       if who == p or who.startswith(p + ':')), 'other' if who else 'unknown')
-        task = objectives.get('current_task') if isinstance(objectives.get('current_task'), dict) else None
-        item = order_number(task.get('order')) if task else None
-        if task:
-            current = {'item': item, 'state': _word(task.get('state'), 'task')}
-            if item:
-                held_orders.add(item)
-        if run.get('owner_hold') is True or (run.get('enabled') is False and set_by == 'owner'):
-            run_state, phase = 'owner-stop', {'phase': 'stopped.owner', 'item': None}
-        elif run.get('enabled') is False:
-            run_state, phase = 'off', {'phase': 'stopped', 'item': None}
-        elif run.get('enabled') is True:
-            run_state = 'on'
-            if task:
-                phase = {'phase': 'waiting' if task.get('state') == 'waiting' else 'working', 'item': item}
-            else:
-                phase = {'phase': 'idle', 'item': None}
+        return
+    closed = [t for t in _list(objectives.get('closed_tasks')) if isinstance(t, dict)]
+    parked = [t for t in _list(objectives.get('parked_tasks')) if isinstance(t, dict)]
+    closed_orders = {n for n in (order_number(t.get('order')) for t in closed) if n}
+    held = {n for n in (order_number(t.get('order')) for t in parked) if n}
+    run = _dict(objectives.get('run'))
+    who = run.get('set_by') if isinstance(run.get('set_by'), str) else ''
+    set_by = next((p for p in ('owner', 'role', 'monitor', 'setup', 'local-operator')
+                   if who == p or who.startswith(p + ':')), 'other' if who else 'unknown')
+    task = objectives.get('current_task') if isinstance(objectives.get('current_task'), dict) else None
+    item = order_number(task.get('order')) if task else None
+    current = {'item': item, 'state': _word(task.get('state'), 'task')} if task else None
+    if item:
+        held.add(item)
+    if run.get('owner_hold') is True or (run.get('enabled') is False and set_by == 'owner'):
+        run_state, phase = 'owner-stop', {'phase': 'stopped.owner', 'item': None}
+    elif run.get('enabled') is False:
+        run_state, phase = 'off', {'phase': 'stopped', 'item': None}
+    elif run.get('enabled') is True:
+        run_state = 'on'
+        phase = ({'phase': 'waiting' if task.get('state') == 'waiting' else 'working', 'item': item}
+                 if task else {'phase': 'idle', 'item': None})
+    else:
+        run_state, phase = 'unknown', None
+    facts['completed'] = sorted(closed_orders)
+    if phase:
+        facts['activity'] = phase
+    counts.update(completed=len(closed_orders), closedTasks=len(closed), parkedTasks=len(parked))
+    state.update(objectives=True, closed=closed_orders, held=held, run=(run_state, set_by), current=current)
+
+
+def _queue(desk, facts, counts, state):
+    if state['orders'] is None:
+        return
+    results = {n: complete_order(desk, n) for n in state['orders']}
+    ready = [n for n, r in results.items() if r == 'yes']
+    counts.update(ordersWritten=len(state['orders']), ordersReady=len(ready),
+                  ordersUnreadable=sum(1 for r in results.values() if r == 'unreadable'))
+    if state['objectives']:
+        pending = [n for n in ready if n not in state['closed'] and n not in state['held']]
+        facts['workerQueue'] = {'queueId': QUEUE,
+                                'pending': [{'submission': n, 'item': n, 'revision': 1} for n in pending]}
+        counts['pending'] = len(pending)
+
+
+def _reviews(desk, facts, counts, state):
+    notes = _names(desk, 'review-pile', dirs=False)
+    if notes is None:
+        return
+    seen, reviews = {}, []
+    for name in notes:
+        match = re.match(r'([0-9]+)-', name)
+        group = match.group(1) if match and match.group(1) in state['known'] else 'desk'
+        seen[group] = seen.get(group, 0) + 1
+        reviews.append(f'r-{group}-{seen[group]}')
+    facts['reviews'] = reviews
+    counts['reviews'] = len(reviews)
+
+
+def _ledger(desk, facts, counts, state):
+    ledger = _json(desk, 'output/receiving-ledger.json')
+    if not isinstance(ledger, dict):
+        return
+    orders_map, shipments = _dict(ledger.get('orders')), _dict(ledger.get('shipments'))
+    states = {'sent': 0, 'uncertain': 0, 'pending': 0, 'not-sent': 0, 'none': 0}
+    replies, matched = {}, 0
+    for number, key in orders_map.items():
+        if not (isinstance(number, str) and number in state['known']):
+            continue
+        matched += 1
+        shipment = _dict(shipments.get(key)) if isinstance(key, str) else {}
+        entry = next((e for e in _list(shipment.get('submissions'))
+                      if isinstance(e, dict) and e.get('order') == number), {})
+        reply = _dict(entry.get('reply'))
+        receipt = reply.get('reply_message_id')
+        receipt = receipt.strip().strip('<>').strip() if isinstance(receipt, str) else ''
+        if reply.get('state') == 'sent' and receipt:
+            replies[number] = receipt
+            states['sent'] += 1
+        elif reply.get('state') == 'sent':
+            states['uncertain'] += 1
+        elif reply.get('state') in ('pending', 'not-sent'):
+            states[reply['state']] += 1
         else:
-            phase = None
-        if phase:
-            facts['activity'] = phase
+            states['none'] += 1
+    facts['dispatched'] = sorted(f't-{n}' for n in replies)
+    state['replies'] = replies
+    counts.update(ledgerOrders=matched, ledgerUnmatched=len(orders_map) - matched, shipments=len(shipments),
+                  repliesSent=states['sent'], repliesUncertain=states['uncertain'],
+                  repliesPending=states['pending'], repliesNotSent=states['not-sent'], repliesNone=states['none'])
 
-    orders = _names(desk / 'work-orders', dirs=True)
-    if orders is not None:
-        numbers = [n for n in orders if NUMBER.fullmatch(n)]
-        complete_yes, unreadable = [], 0
-        for number in numbers:
-            path = desk / 'work-orders' / number / 'order.md'
-            try:
-                if not path.is_file():
-                    continue
-                answer, _ = order_header(path, number)
-                if answer == 'yes' and has_complete_order(path):
-                    complete_yes.append(number)
-            except OSError:
-                unreadable += 1
-        counts.update(ordersWritten=len(numbers), ordersReady=len(complete_yes), ordersUnreadable=unreadable)
-        if objectives is not None:
-            pending = [n for n in complete_yes if n not in closed_orders and n not in held_orders]
-            facts['workerQueue'] = {'queueId': QUEUE,
-                                    'pending': [{'submission': n, 'item': n, 'revision': 1} for n in pending]}
-            counts['pending'] = len(pending)
 
-    notes = _names(desk / 'review-pile', dirs=False)
-    if notes is not None:
-        seen, reviews = {}, []
-        for name in notes:
-            match = re.match(r'([0-9]{6,})-', name)
-            group = match.group(1) if match else 'desk'
-            seen[group] = seen.get(group, 0) + 1
-            reviews.append(f'r-{group}-{seen[group]}')
-        facts['reviews'] = reviews
-        counts['reviews'] = len(reviews)
+def _mailpit(mailpit, facts, state):
+    found = mailpit_ids(mailpit)
+    state['mail']['reachable'] = found is not None
+    if found is not None:
+        state['mail'].update(total=found['total'], unread=found['unread'])
+        if 'dispatched' in facts and state['replies'] is not None:
+            delivered = sorted(f't-{n}' for n, mid in state['replies'].items() if mid in found['ids'])
+            facts['delivered'] = delivered
+            state['mail']['repliesFound'] = len(delivered)
 
-    ledger = _json(desk / 'output' / 'receiving-ledger.json')
-    replies = {}  # item number -> normalized reply Message-ID (sent with a receipt)
-    if isinstance(ledger, dict):
-        orders_map = ledger.get('orders') if isinstance(ledger.get('orders'), dict) else {}
-        shipments = ledger.get('shipments') if isinstance(ledger.get('shipments'), dict) else {}
-        states = {'sent': 0, 'uncertain': 0, 'pending': 0, 'not-sent': 0, 'none': 0}
-        for number, key in orders_map.items():
-            if not NUMBER.fullmatch(str(number)):
-                continue
-            entry = next((e for e in ((shipments.get(key) or {}).get('submissions') or [])
-                          if isinstance(e, dict) and e.get('order') == number), None)
-            reply = (entry or {}).get('reply') if isinstance((entry or {}).get('reply'), dict) else {}
-            state, receipt = reply.get('state'), str(reply.get('reply_message_id') or '').strip().strip('<>').strip()
-            if state == 'sent' and receipt:
-                replies[number] = receipt
-                states['sent'] += 1
-            elif state == 'sent':
-                states['uncertain'] += 1
-            elif state in ('pending', 'not-sent'):
-                states[state] += 1
-            else:
-                states['none'] += 1
-        facts['dispatched'] = sorted(f't-{n}' for n in replies)
-        counts.update(ledgerOrders=sum(1 for n in orders_map if NUMBER.fullmatch(str(n))),
-                      shipments=len(shipments), repliesSent=states['sent'],
-                      repliesUncertain=states['uncertain'], repliesPending=states['pending'],
-                      repliesNotSent=states['not-sent'], repliesNone=states['none'])
 
-    mail = {'checked': bool(mailpit), 'reachable': None, 'total': None, 'unread': None, 'repliesFound': None}
-    if mailpit:
-        found = mailpit_ids(mailpit)
-        mail['reachable'] = found is not None
-        if found is not None:
-            mail.update(total=found['total'], unread=found['unread'])
-            if 'dispatched' in facts:
-                delivered = sorted(f't-{n}' for n, mid in replies.items() if mid in found['ids'])
-                facts['delivered'] = delivered
-                mail['repliesFound'] = len(delivered)
-
-    monitor = _json(desk / '.monitor' / 'monitor.json')
-    supervisor = _json(desk / '.monitor' / 'supervisor.json')
-    state = _json(desk / '.monitor' / 'state.json')
-    roles = {'director': 'unknown', 'continuity': 'unknown'}
-    attention = None
+def _monitor(desk, state):
+    monitor = _json(desk, '.monitor/monitor.json')
+    supervisor = _json(desk, '.monitor/supervisor.json')
+    receipts = _dict(_json(desk, '.monitor/state.json')).get('receipts')
+    out = state['monitor']
     if isinstance(monitor, dict):
-        records = monitor.get('records') if isinstance(monitor.get('records'), dict) else {}
+        records = _dict(monitor.get('records'))
         attention = 0
         for role in ('worker', 'intake'):
-            record = records.get(role) if isinstance(records.get(role), dict) else {}
-            roles[role] = {'execution': _word(record.get('execution'), 'execution'),
-                           'lastAction': _word(record.get('action'), 'action')}
-            attention += len(record.get('attention') or []) if isinstance(record.get('attention'), list) else 0
-    else:
-        roles.update(worker='unknown', intake='unknown')
-    receipts = state.get('receipts') if isinstance(state, dict) and isinstance(state.get('receipts'), dict) else None
-    age = None
-    if isinstance(monitor, dict) and isinstance(monitor.get('at'), (int, float)):
-        age = max(0, int(time.time() - monitor['at']))
+            record = _dict(records.get(role))
+            state['roles'][role] = {'execution': _word(record.get('execution'), 'execution'),
+                                    'lastAction': _word(record.get('action'), 'action')}
+            attention += len(_list(record.get('attention')))
+        out.update(state=_word(monitor.get('state'), 'process'), attention=attention)
+        at = monitor.get('at')
+        if type(at) in (int, float) and math.isfinite(at):
+            out['ageSeconds'] = max(0, min(10**9, int(time.time() - at)))
+    if isinstance(supervisor, dict):
+        out['supervisor'] = _word(supervisor.get('state'), 'process')
+    if isinstance(receipts, dict):
+        out['parked'] = sum(1 for r in receipts.values() if isinstance(r, dict) and r.get('parked'))
+
+
+def read_desk(desk: Path, mailpit: str | None = None) -> tuple[dict, dict]:
+    """(facts, summary). Facts use only the viewer's v2 vocabulary. Each source is read on its own:
+    a missing, redirected or malformed source leaves only its own facts out (a failing step is named
+    in summary['unreadable']); nothing is guessed."""
+    facts, counts, unreadable = {}, {}, []
+    state = {'known': set(), 'orders': None, 'objectives': False, 'closed': set(), 'held': set(),
+             'run': ('unknown', 'unknown'), 'current': 'unknown', 'replies': None,
+             'mail': {'checked': bool(mailpit), 'reachable': None, 'total': None, 'unread': None,
+                      'repliesFound': None},
+             'roles': {'director': 'unknown', 'continuity': 'unknown', 'worker': 'unknown', 'intake': 'unknown'},
+             'monitor': {'state': 'unknown', 'ageSeconds': None, 'supervisor': 'unknown', 'attention': None,
+                         'parked': None}}
+    steps = [('items', lambda: _items(desk, facts, counts, state)),
+             ('objectives', lambda: _objectives(desk, facts, counts, state)),
+             ('orders', lambda: _queue(desk, facts, counts, state)),
+             ('reviews', lambda: _reviews(desk, facts, counts, state)),
+             ('ledger', lambda: _ledger(desk, facts, counts, state)),
+             ('mailpit', lambda: mailpit and _mailpit(mailpit, facts, state)),
+             ('monitor', lambda: _monitor(desk, state))]
+    for name, step in steps:
+        kept_facts, kept_counts = json.dumps(facts), dict(counts)
+        try:
+            step()
+        except Exception:  # noqa: BLE001  one bad source never takes down the others
+            facts.clear()
+            facts.update(json.loads(kept_facts))
+            counts.clear()
+            counts.update(kept_counts)
+            unreadable.append(name)
+    run_state, set_by = state['run']
     summary = {
         'profile': SUMMARY_PROFILE, 'controls': CONTROLS_NOTE,
         'run': {'state': run_state, 'setBy': set_by},
-        'currentTask': current if objectives is not None else 'unknown',
-        'counts': counts, 'roles': roles,
-        'monitor': {'state': _word(monitor.get('state'), 'process') if isinstance(monitor, dict) else 'unknown',
-                    'ageSeconds': age,
-                    'supervisor': (_word(supervisor.get('state'), 'process')
-                                   if isinstance(supervisor, dict) else 'unknown'),
-                    'attention': attention,
-                    'parked': (None if receipts is None else
-                               sum(1 for r in receipts.values() if isinstance(r, dict) and r.get('parked')))},
-        'mailpit': mail,
+        'currentTask': state['current'] if state['objectives'] else 'unknown',
+        'counts': counts, 'roles': state['roles'], 'monitor': state['monitor'], 'mailpit': state['mail'],
+        'unreadable': unreadable,
     }
     return facts, summary
 
@@ -311,7 +431,7 @@ class Publisher:
 
     def __init__(self, run: str = DEFAULT_RUN, seq: int = 0, facts: dict | None = None, last_ms: int = 0):
         self.run, self.seq, self.facts, self.last_ms = run, seq, facts, last_ms
-        self.base_run = run.split('-r', 1)[0] if re.search(r'-r[0-9]+$', run) else run
+        self.base_run = re.sub(r'-r[0-9]+$', '', run)
         self.high = {k: set(facts[k]) for k in CUMULATIVE if facts and k in facts}
         self.queue_seen = {e['submission'] for e in (facts or {}).get('workerQueue', {}).get('pending', [])}
         self.queue_now = set(self.queue_seen)
@@ -324,12 +444,19 @@ class Publisher:
             packet = previous['packets'][0]
             if (previous['profile'] == PROFILE and previous['producer'] == PRODUCER and
                     previous['scope'] == scope_for(previous['scope']['run']) and
-                    previous['scope']['run'] == run and packet['kind'] == 'snapshot'):
+                    re.fullmatch(re.escape(run) + r'(-r[0-9]+)?', previous['scope']['run']) and
+                    packet['kind'] == 'snapshot' and isinstance(packet['facts'], dict)):
                 last = int(datetime.fromisoformat(previous['generatedAt'].replace('Z', '+00:00')).timestamp() * 1000)
-                return cls(run, int(packet['seq']), packet['facts'], last)
+                return cls(previous['scope']['run'], int(packet['seq']), packet['facts'], last)
         except (KeyError, IndexError, TypeError, ValueError, AttributeError):
             pass
         return cls(run)
+
+    def _next_run(self) -> str:
+        """A restart suffix that is new even for two restarts in the same second."""
+        previous = re.search(r'-r([0-9]+)$', self.run)
+        stamp = max(time.time_ns() // 1_000_000, int(previous.group(1)) + 1 if previous else 0)
+        return f'{self.base_run}-r{stamp}'
 
     def _regressed(self, facts: dict) -> bool:
         for key in CUMULATIVE:
@@ -342,7 +469,7 @@ class Publisher:
     def publish(self, facts: dict, now_ms: int | None = None) -> dict:
         if facts != self.facts:
             if self.facts is not None and self._regressed(facts):
-                self.run, self.seq, self.high, self.queue_seen = f'{self.base_run}-r{int(time.time())}', 0, {}, set()
+                self.run, self.seq, self.high, self.queue_seen = self._next_run(), 0, {}, set()
                 self.restarted = True
             self.seq += 1
             self.facts = json.loads(json.dumps(facts))
@@ -448,6 +575,7 @@ class DeskView:
 def make_handler(view: DeskView, viewer: Path, port_ref: list):
     class Handler(http.server.BaseHTTPRequestHandler):
         server_version = 'desk-view'
+        timeout = 10  # seconds per connection; a stalled client cannot hold a thread
         sys_version = ''
 
         def log_message(self, *args):
@@ -482,7 +610,9 @@ def make_handler(view: DeskView, viewer: Path, port_ref: list):
             if path.endswith('/'):
                 relative += 'index.html'
             parts = Path(relative).parts
-            if any(p.startswith('.') or p in ('', '..') for p in parts) or '\\' in relative or ':' in relative:
+            if (any(p.startswith('.') or p in ('', '..') for p in parts) or '\\' in relative or ':' in relative
+                    or not parts or parts[0] not in SERVED_TOPS or NOT_SERVED_PARTS & set(parts)
+                    or relative.endswith('.test.mjs') or Path(relative).suffix.lower() not in SERVED_SUFFIXES):
                 return self._send(404, b'not found')
             target = (viewer / relative).resolve()
             if not inside(target, viewer) or not target.is_file():
@@ -573,7 +703,13 @@ def main(argv=None) -> int:
         return 0
 
     facts, summary = read_desk(desk, mailpit)
-    publisher = Publisher.resume(_json(Path(args.out).resolve()), args.run) if args.out else Publisher(args.run)
+    previous = None
+    if args.out and Path(args.out).resolve().is_file():
+        try:
+            previous = json.loads(Path(args.out).resolve().read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            previous = None
+    publisher = Publisher.resume(previous, args.run) if args.out else Publisher(args.run)
     publication = publisher.publish(facts)
     summary['generatedAt'] = publication['generatedAt']
     summary['viewerRun'] = publisher.run
