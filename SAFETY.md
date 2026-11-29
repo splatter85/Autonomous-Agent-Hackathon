@@ -7,12 +7,12 @@ How to read it:
 - "Code" means a Python program or a Hermes `pre_tool_call` hook enforces it. "Prompt" means a role's instructions ask for it and nothing stops a disobedient model.
 - Hermes hooks run inside the Hermes process. They are a tool policy, not an operating-system sandbox. Every role runs as the same Windows user, so any process of that user (a human, another program, an unguarded chat) can bypass anything that lives in files or in Hermes.
 - Unit tests and native probes use disposable desks and homes. "Live" means the live receiving desk, as recorded in [Stage 1](docs/evidence/STAGE1_LIVE_2026-11-29.md), [Stage 2](docs/evidence/STAGE2_LIVE_2026-11-29.md) and [Stage 3](docs/evidence/STAGE3_LIVE_2026-11-29.md) of the live evidence, and in the [Trap Pack results](tests/trap-pack/RESULTS.md).
-- Run the unit tests again with `Setup.cmd --verify`. An independent review of 2026-11-29 on main `77bb9f0` ran 219 ETHOS and 94 operator tests, all passing; that review is not committed here.
+- Run the unit tests again with `Setup.cmd --verify`. An independent review of 2026-11-29 on main `77bb9f0` ran 219 ETHOS and 94 operator tests, all passing; that review is not committed here. After the judge setup merge the same suites ran 253 and 94, all passing, on Python 3.14. `requirements.txt` (`websockets`, `tzdata`) is needed on Python 3.12; `setup/enroll.py` and `setup/sample.py` have been run for real only against a disposable Hermes home (enroll end to end before its review fixes; its `--dry-run` against the owner's real home, where it correctly refused because the live Intake profile exists). No model turn, no sample through Intake and the Worker, and no clean-machine run of the whole judge path has been done.
 - All live data was synthetic. Model usage and cost were not measured in any run (unknown).
 
 ## Model route: documented and actually run
 
-- Documented route (`runtime/ethos/role-routes.json`): direct OpenAI, provider `openai-api`, Worker `gpt-6.2-sol`, Director `gpt-6.2-astra`, Continuity and Intake `gpt-6.1-terra`. `role_notes.validate_bindings` requires that provider.
+- Documented route (`runtime/ethos/role-routes.json`): direct OpenAI, provider `openai-api`, Worker `gpt-6.2-sol`, Director `gpt-6.2-astra`, Continuity and Intake `gpt-6.1-terra`. `role_notes.validate_bindings` requires a desk's bindings to match the route plan: `<desk>/role-routes.json` when the desk has one (the judge setup, `setup/enroll.py`, writes it from its own `--provider`/`--model` arguments, default OpenRouter `deepseek/deepseek-v4.1-flash`), else this file.
 - Route actually run: all four roles on OpenRouter `deepseek/deepseek-v4.1-flash` in every live run (Stage 1, 2 and 3 evidence headers; Trap Pack pins).
 - So no live result in this repository was produced on the documented route. The final route is the owner's decision and is not chosen here.
 

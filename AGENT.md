@@ -15,7 +15,7 @@ A receiving desk. Supplier email (through the local Mailpit sandbox) and synthet
 | Continuity | keeps the objective and checkpoints | `default` | `gpt-6.1-terra` / high |
 | Intake | reads new submissions, writes the work order | `agentware-v15-work-intake` | `gpt-6.1-terra` / high |
 
-**Route actually run.** Every live run recorded in this repository (Stage 1, 2 and 3 evidence, and the Trap Pack run) used OpenRouter `deepseek/deepseek-v4.1-flash` for all four roles. No live run used the documented OpenAI route. `role_notes.py` currently requires provider `openai-api`. Model usage and cost were not measured in any run (unknown). The model names above are as recorded in the repository and were not rechecked against a provider catalogue (UNVERIFIED). Which route ships is the owner's decision.
+**Route actually run.** Every live run recorded in this repository (Stage 1, 2 and 3 evidence, and the Trap Pack run) used OpenRouter `deepseek/deepseek-v4.1-flash` for all four roles. No live run used the documented OpenAI route. A desk set up with `setup/enroll.py` carries its own `role-routes.json` (default OpenRouter `deepseek/deepseek-v4.1-flash`), which `role_notes.py` then uses. Model usage and cost were not measured in any run (unknown). The model names above are as recorded in the repository and were not rechecked against a provider catalogue (UNVERIFIED). Which route ships is the owner's decision.
 
 Rule books: `setup/contracts/`.
 
