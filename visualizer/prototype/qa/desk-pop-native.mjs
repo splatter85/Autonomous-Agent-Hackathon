@@ -18,7 +18,6 @@ try {
   const video=page.video();
   try {
    await page.evaluate(async([character,room,desk,tube])=>{
-    if(character!=='pixel')document.querySelector('[data-character="'+character+'"]').click();
     for(const id of ['idle-motion','atmosphere-enabled','auto-rotate','reduced-motion']){
      const e=document.getElementById(id);e.checked=false;e.dispatchEvent(new Event('change',{bubbles:true}));
     }
@@ -27,6 +26,8 @@ try {
     }
     const office=document.getElementById('office-life');office.checked=true;office.dispatchEvent(new Event('change',{bubbles:true}));
     document.querySelector('.room-picker button[data-room="'+room+'"]').click();
+    // Changing rotation invalidates pending cast loads, so select the cast last.
+    if(character!=='pixel')document.querySelector('[data-character="'+character+'"]').click();
    },[character,room,desk,tube]);
    await page.waitForFunction(([character,room,desk,tube])=>{const s=document.getElementById('workstation');return pixelPreview.getMotion().character===character&&pixelPreview.getMotion().room===room&&!pixelPreview.getIdle().appearanceLoading&&s.dataset.desk===desk&&s.dataset.tube===tube;},[character,room,desk,tube],{timeout:15000});
    const appearance=await page.evaluate(()=>{const s=document.getElementById('workstation');return {desk:s.dataset.desk,tube:s.dataset.tube};});
