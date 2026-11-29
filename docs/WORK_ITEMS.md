@@ -1045,11 +1045,11 @@
           "what": "C16 bounded standalone engineering passed on b0caa9f. All nine C14 findings and the mixed same-sequence reducer defect were repaired. Visible Chrome passed 64/64, and AV16 remains fixture-qualified with its actual-source gate blocked.",
           "why": "Preserve the candidate, exact engineering evidence, deferred scope and genuine owner and producer gates for the next session."
         },
-        "last_work_request": "ef5782160b79876795d6f710ee15f99fa05d9e74abe75fbfbb601d932f98c783",
+        "last_work_request": "db21e894fb1b8a1fe31bdfcce7f271e6df9af8e56cfaf20d2321e1c710db9592",
         "progress": {
-          "basis": "Bounded standalone engineering completed. Overall effort remains unknown pending the authorized producer, owner tracks, physical listening and owner acceptance.",
+          "basis": "Packages A-D are engineering-qualified. Authorized C21 integration and actual-producer qualification are in progress; overall owner acceptance remains open.",
           "percent": null,
-          "updated_on": "2026-11-28"
+          "updated_on": "2026-11-29"
         },
         "stage_order": {
           "history": [
@@ -1242,7 +1242,7 @@
         }
       },
       "id": "agent-visualizer",
-      "next_action": "Use the standalone preview for AV11/AV15 listening and AV17 owner review. Resume AV16 with an authorized cut, publisher and independent receiving trace. Deferred bored-idle behavior is recorded for later.",
+      "next_action": "Owner authorized all five on 2026-11-29: RAM read-budget repair, C20 evidence reconciliation, C21 integration into current main, actual ETHOS producer/destination qualification, and final native records. Root owns Git integration; three native GPT-6.2 Astra Ultra agents hold disjoint implementation and review scopes. Preserve owner listening/fatigue and final acceptance as separate gates.",
       "status": "active",
       "summary": "Continue the existing visualizer from C7/C8, preserve artwork/provenance, integrate with the contest repository and EUTONOS, refine observed defects and qualify a read-only connection to actual ETHOS activity. The original receiving-desk campaign and role contracts remain owned by the contest Builder.",
       "title": "Agent Visualizer contest integration",
