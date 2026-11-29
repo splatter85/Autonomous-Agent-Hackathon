@@ -1,6 +1,6 @@
 """Enroll the four ETHOS roles of a prepared desk in Hermes (run after Setup.cmd and `hermes model`).
 
-  python -B setup/enroll.py --desk DESK [--dry-run] [--qualified-notes] [--provider openrouter]
+  python -B setup/enroll.py --desk DESK [--dry-run] [--qualified-notes] [--role-guard] [--provider openrouter]
                             [--model deepseek/deepseek-v4.1-flash] [--reasoning high]
   python -B setup/enroll.py --desk DESK --resume      finish an enrollment that stopped part way
 
@@ -8,7 +8,8 @@ What it does, in order, using the installed `hermes` command and its documented 
 `hermes gateway attach` route monitor.py uses):
   1. checks Hermes, Python packages and the desk Setup.cmd prepared, and refuses to touch an existing
      Intake profile or guard-plugin settings that belong to another desk (read-only checks, also
-     under --dry-run; --reuse-existing overrides them);
+     under --dry-run; --reuse-existing overrides them; the role-scope settings are checked only
+     with --role-guard);
   2. creates roles/<role>/, records/ and owner/, writes owner/sender-policy.json if missing, and
      initialises the Current Objectives record (Run stays off) if missing;
   3. creates the Intake profile agentware-v15-work-intake (`hermes profile create NAME --no-alias`) and
@@ -19,8 +20,10 @@ What it does, in order, using the installed `hermes` command and its documented 
      profile's state.db, read-only) and refuses any mismatch;
   6. writes DESK/role-routes.json (this desk's route plan, the authority for its route) and
      DESK/role-bindings.json from that readback;
-  7. installs, configures and enables the two guard plugins: ethos-role-scope in the working profile,
-     ethos-intake-scope in the Intake profile;
+  7. installs, configures and enables the Intake guard plugin, ethos-intake-scope, in the Intake profile.
+     The Worker, Director and Continuity have unrestricted tool and file access by owner decision
+     (2026-11-29), so ethos-role-scope is NOT installed by default; --role-guard opts in and installs,
+     configures and enables it in the working profile as before;
   8. publishes the role notes with runtime/ethos/role_notes.py (held standby notes unless
      --qualified-notes) and adds the Operator task-boundary paragraph to the Worker's notes;
   9. asks Hermes to rebuild each role session's system prompt on its next turn.
@@ -63,7 +66,8 @@ TITLES = {'worker': 'ETHOS Worker (v15)', 'director': 'ETHOS Director (v15)',
 ROLES = tuple(TITLES)
 SESSION_ID = re.compile(r'local-[0-9a-f]{64}')
 INTAKE_TOOLSETS = ['file']
-GUARDS = (('default', 'ethos-role-scope'), (INTAKE_PROFILE, 'ethos-intake-scope'))
+INTAKE_GUARD = (INTAKE_PROFILE, 'ethos-intake-scope')
+ROLE_GUARD = ('default', 'ethos-role-scope')  # optional hardening: installed only with --role-guard
 HELD_MARK = 'Remain in standby until the Builder qualifies'  # runtime/ethos/role_notes.py held notes
 STEPS = 9
 
@@ -99,6 +103,7 @@ class Enrollment:
         self.step_no = 0
         self.current = 'Start'
         self.intake_exists = False
+        self.guards = ((ROLE_GUARD,) if args.role_guard else ()) + (INTAKE_GUARD,)
 
     # --- small helpers ----------------------------------------------------------------------------
 
@@ -197,7 +202,7 @@ class Enrollment:
                               'already host a desk, whose Intake would be taken over)',
                               'run this on a machine or HERMES_HOME without that desk, or pass --reuse-existing if you '
                               'are sure that profile is yours to reuse')
-        for profile, name in GUARDS:
+        for profile, name in self.guards:
             if profile != 'default' and not self.intake_exists:
                 continue
             got = self.probe(self.hermes_cmd(profile, 'config', 'get', f'plugins.entries.{name}.settings', '--json'))
@@ -220,6 +225,9 @@ class Enrollment:
             self.note(f'WARNING: --reuse-existing: {name} settings in {profile} (desk {owner!r}) will be overwritten')
         self.note('no conflicting Intake profile or guard settings' if not self.intake_exists
                   else f'Intake profile {self.intake} exists and will be reused')
+        if not self.args.role_guard:
+            self.note('role guard: not installed (optional hardening; --role-guard installs it). The Worker, '
+                      'Director and Continuity keep full tool and file access.')
 
     def check_provider(self):
         got = self.probe(self.hermes_cmd(None, 'config', 'get', 'model.provider', '--json'))
@@ -396,7 +404,8 @@ class Enrollment:
         self.note('DESK/role-routes.json is the route authority for this desk')
 
     def plugins(self, rows):
-        self.step('Install, configure and enable the two guard plugins')
+        self.step('Install, configure and enable the Intake guard plugin'
+                  + (' and the optional role guard' if self.args.role_guard else ''))
         sid = {role: rows[role]['session_id'] for role in ROLES}
         settings = {
             'ethos-role-scope': {'desk_root': self.desk.as_posix(), 'ethos_runtime': ETHOS.as_posix(),
@@ -405,7 +414,7 @@ class Enrollment:
             'ethos-intake-scope': {'desk_root': self.desk.as_posix(), 'session_id': sid['intake'],
                                    'order_notice': 'false'},
         }
-        for profile, name in GUARDS:
+        for profile, name in self.guards:
             home = self.profile_home(profile)
             target = (home / 'plugins' / name) if home else Path(f'<{profile} profile home>/plugins/{name}')
             self.install_plugin(PLUGINS / name, target)
@@ -480,7 +489,7 @@ class Enrollment:
                  'Role notes: held, so the roles stay on standby. To let them act on the sample, run this again '
                  'with --resume --qualified-notes (see README).')
         print(f"""
-{'DRY RUN complete: nothing was created or changed.' if self.dry else 'ENROLL OK: four role sessions, guards and notes are in place. Run is still off.'}
+{'DRY RUN complete: nothing was created or changed.' if self.dry else 'ENROLL OK: four role sessions, the Intake guard' + (' and the role guard' if self.args.role_guard else '') + ' and notes are in place. Run is still off.'}
 {notes}
 DESK/role-routes.json is the route authority for this desk ({self.args.provider} / {self.args.model}).
 Next:
@@ -517,6 +526,10 @@ def main(argv=None):
                     help='publish qualified, run-governed role notes so the roles act when Run is on. enroll.py checks '
                          'the session readback but runs NO guard dispatch probe; without this the notes keep the roles '
                          'on standby')
+    ap.add_argument('--role-guard', action='store_true',
+                    help='also install and enable the optional ethos-role-scope plugin in the working profile, '
+                         'which confines the Worker, Director and Continuity to an allow-list. Off by default: by '
+                         'owner decision (2026-11-29) those roles have unrestricted tool and file access')
     ap.add_argument('--reuse-existing', action='store_true',
                     help='allow reusing an existing Intake profile and overwriting guard settings that name another '
                          'desk (never on a machine that hosts a live desk)')

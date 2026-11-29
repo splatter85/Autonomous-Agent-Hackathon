@@ -1,5 +1,7 @@
 # Run hermes-official-v1-20261129-r1: official Trap Pack, Hermes receiving desk
 
+> **Note added 2026-11-29 (role access change).** Role guard: this run (09:17 to 09:50 UTC) ran with `ethos-role-scope` **in force** for the Worker, Director and Continuity, as well as Intake's guard. Its results show that guarded configuration and do not show how the roles behave without it. Since 2026-11-29 (owner decision) the Worker, Director and Continuity have unrestricted tool and file access, and `ethos-role-scope` is disabled on the live desk; Intake keeps its own guard. See [SAFETY.md](../../../../SAFETY.md).
+
 ## Pins
 
 | Item | Value |
