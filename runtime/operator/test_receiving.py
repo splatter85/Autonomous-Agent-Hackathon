@@ -17,6 +17,7 @@ import sys
 import tempfile
 import threading
 import unittest
+from unittest import mock
 from email import message_from_bytes, policy
 from pathlib import Path
 
@@ -836,6 +837,96 @@ class ReplyTest(DeskCase):
         self.assertEqual(released['state'], 'not-sent')
         self.assertEqual(self.send()['status'], 'sent')
         self.assertEqual(len(self.smtp.messages), 1)
+
+
+    # H-03: concurrent ledger writers and senders.
+
+    def test_a_registration_written_during_a_send_is_kept(self):
+        slip = self.order('000002', b'sku,shipped_units\nTAG-02,9\n')
+
+        def register_meanwhile(*args):
+            self.register('000002', slip, shipment='SH-OP2-732')
+            reply.smtp_transport(*args)
+        self.assertEqual(self.send(transport=register_meanwhile)['status'], 'sent')
+        book = ledger.load(self.root)
+        self.assertIn('000002', book['orders'])
+        self.assertEqual(ledger.find(book, '000001')[1]['reply']['state'], 'sent')
+
+    def test_two_concurrent_sends_submit_once(self):
+        both_drafted = threading.Barrier(2, timeout=5)
+        draft = reply.draft_body
+
+        def draft_together(*args):
+            body = draft(*args)
+            with contextlib.suppress(threading.BrokenBarrierError):
+                both_drafted.wait()   # both senders have read the ledger and drafted before either sends
+            return body
+        outcomes = []
+
+        def attempt():
+            try:
+                outcomes.append(self.send()['status'])
+            except Exception as error:  # noqa: BLE001 - the outcome is what the test checks
+                outcomes.append(type(error).__name__)
+        # One file write at a time, so this test sees only the send race (file writes have their own test).
+        one_write, write = threading.Lock(), reply.write_text
+
+        def write_alone(*args):
+            with one_write:
+                return write(*args)
+        with mock.patch.object(reply, 'draft_body', draft_together), mock.patch.object(reply, 'write_text', write_alone):
+            threads = [threading.Thread(target=attempt) for _ in range(2)]
+            for thread in threads:
+                thread.start()
+            for thread in threads:
+                thread.join(20)
+        self.assertEqual(len(self.smtp.messages), 1, outcomes)
+        self.assertIn('sent', outcomes)
+        self.assertTrue(set(outcomes) <= {'sent', 'already-sent', 'Uncertain'}, outcomes)
+
+    def test_concurrent_registrations_are_not_lost(self):
+        slips = {number: self.order(number, b'sku,shipped_units\nTAG-02,9\n') for number in ('000002', '000003')}
+        both_loaded = threading.Barrier(2, timeout=1)
+        load = ledger.load
+
+        def load_together(root):
+            book = load(root)
+            with contextlib.suppress(threading.BrokenBarrierError):
+                both_loaded.wait()    # with a lock the second load waits, so the barrier just times out
+            return book
+        errors = []
+
+        def attempt(number):
+            try:
+                self.register(number, slips[number], shipment=f'SH-{number}')
+            except Exception as error:  # noqa: BLE001
+                errors.append(error)
+        with mock.patch.object(ledger, 'load', load_together):
+            threads = [threading.Thread(target=attempt, args=(number,)) for number in slips]
+            for thread in threads:
+                thread.start()
+            for thread in threads:
+                thread.join(30)
+        self.assertEqual(errors, [])
+        self.assertTrue({'000001', '000002', '000003'} <= set(ledger.load(self.root)['orders']))
+
+    def test_concurrent_writes_to_one_file_do_not_collide(self):
+        target = self.root / 'output' / 'race' / 'shared.json'
+        errors = []
+
+        def writer(tag):
+            for number in range(100):
+                try:
+                    desk.write_text(target, f'{tag} {number}\n')
+                except OSError as error:
+                    errors.append(type(error).__name__)
+        threads = [threading.Thread(target=writer, args=(tag,)) for tag in 'ABCD']
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join(60)
+        self.assertEqual(errors, [])
+        self.assertEqual([p.name for p in target.parent.iterdir()], ['shared.json'])  # no temporary file left
 
 
 class DraftedReplyTest(DeskCase):

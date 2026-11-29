@@ -10,6 +10,8 @@ import io
 import json
 import os
 import re
+import tempfile
+import time
 from pathlib import Path
 
 FORBIDDEN = {'inbox', 'originals', 'no-work', 'desk-drop', '.inbox-staging'}
@@ -108,12 +110,30 @@ def norm_id(value: str) -> str:
 sku_key = norm_id
 
 
-def write_text(path: Path, text: str) -> None:
-    """Write through a temporary sibling and replace, so a reader never sees half a file."""
+def write_bytes(path: Path, data: bytes) -> None:
+    """Write through a uniquely named temporary sibling and replace, so a reader never sees half a file
+    and two writers never share a temporary file. Windows refuses a replace while another process
+    briefly holds the target open; that is retried for a few seconds."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_name(path.name + '.tmp')
-    temporary.write_text(text, encoding='utf-8', newline='\n')
-    os.replace(temporary, path)
+    handle, temporary = tempfile.mkstemp(dir=path.parent, prefix=path.name + '.', suffix='.tmp')
+    try:
+        with os.fdopen(handle, 'wb') as stream:
+            stream.write(data)
+        for attempt in range(100):
+            try:
+                os.replace(temporary, path)
+                return
+            except PermissionError:
+                if attempt == 99:
+                    raise
+                time.sleep(0.05)
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
+
+
+def write_text(path: Path, text: str) -> None:
+    write_bytes(path, text.encode('utf-8'))
 
 
 def write_json(path: Path, data) -> None:
