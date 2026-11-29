@@ -4,7 +4,7 @@ A receiving desk run by four Hermes Agent chats. Supplier email (through a local
 
 ## Quick start (Windows)
 
-Status: tested in parts, not yet as a whole. `Setup.cmd` was run without Mailpit. `setup/enroll.py` was run end to end against a throwaway Hermes home with no model key. The sample email send was tested with a stand-in SMTP server. The watcher, monitor and roles are the ones from the live runs. Nobody has yet followed this path with a real key on a clean machine, and the setup time is an estimate.
+Status: tested in parts, not yet as a whole. `Setup.cmd` was run without Mailpit. `setup/enroll.py` was run end to end against a throwaway Hermes home with no model key. The sample email send was tested with a stand-in SMTP server. `Setup.cmd --start` was run end to end (without Mailpit) against a throwaway Hermes home with its own gateway and a stand-in model server: READY, a second run that reused everything, and a run under an owner STOP that left it in place; no real model has answered its enrollment messages yet. The watcher, monitor and roles are the ones from the live runs. Nobody has yet followed this path with a real key on a clean machine, and the setup time is an estimate.
 
 **You need:**
 - Windows 10 or 11.
@@ -19,6 +19,25 @@ Keys go into Hermes (`hermes model`), never into this repository; see [.env.exam
 **Time:** about 20 to 30 minutes if Python, Hermes and Docker are already installed (estimate). A clean machine needs about 30 to 60 minutes more for Docker Desktop with WSL2. One sample takes a few minutes of model time; the live run of the same case took about 4 minutes from capture to closed task.
 
 Use a Command Prompt (`cmd`) in the repository root. In PowerShell, type `.\Setup.cmd`. `Setup.cmd` prints every later command with its exact Python and absolute paths; you can copy those lines instead of the ones below.
+
+**One command (primary path):**
+
+1. Clone this repository (`git clone --depth 1 <repository URL>`) and `cd` into it.
+2. `hermes model`: choose **OpenRouter** and enter your OpenRouter key (or another provider; then add `--provider NAME --model MODEL` below).
+3. `Setup.cmd --start` (options: `--desk PATH`, default `..\agentware-desk`; `--smtp-port N` to pin Mailpit's SMTP port when Setup starts Mailpit; `--permissions full|standard`; `--timeout SECONDS`, default 900). One Mailpit sandbox (Compose project `agentware-v15-ethos`) and its desk mailbox serve one desk: Setup reuses a running one as it is and refuses `--smtp-port` that differs from it rather than recreate it; run a second desk on another machine, or stop the first desk and its Mailpit first. `Setup.cmd --start --dry-run` shows the plan and changes nothing. After Setup's own checks and Mailpit it:
+   - enrolls the four roles (`setup\enroll.py --qualified-notes`), creates the per-desk owner key in `%USERPROFILE%\.ethos-owner` (outside the repository and the desk; it is never printed), and holds the fresh desk so Run stays **off**;
+   - reads every session back through the Hermes gateway (provider, model, reasoning effort, working folder, tools) and checks the permissions: by owner decision Worker, Director and Continuity are unrestricted with no role guard (`--permissions full`, the default); Intake keeps its guard `ethos-intake-scope`. `--permissions standard` adds the optional role guard;
+   - starts one inbox watcher and one monitor supervisor, hidden (logs in `<desk>\.start\`); a running one is reused, never doubled;
+   - sends each role one enrollment message through the Hermes gateway: the Worker checks Current Objectives, its role and skill menu and reports any access problem; then all four wait for Run;
+   - waits, with progress lines, until all four messages are consumed and completed, every role is idle and no approval is open, then prints `READY` with the next commands (`READY WITH WARNINGS` if a role reports an access problem: fix it before you sign start). The setup record is `<desk>\.start\start-report.json`.
+
+   If a step fails it prints `START FAILED at step "..."` and the command to run next. Running `Setup.cmd --start` again is safe: it reuses the enrollment, the processes and the messages already delivered, never turns Run on, sends no enrollment message once Run is on, and leaves an owner STOP (and the role notes under it) exactly as it is. A message whose delivery is uncertain is not resent while it could still arrive; it is sent again only once the Hermes store shows it never arrived (still absent after 10 minutes while the session exists). A failed turn is tried 3 times in each run, so a rerun tries again.
+
+   The Intake profile `agentware-v15-work-intake` is made during step 3, so its key cannot be entered before it. If the Intake enrollment turn fails for want of a key (`START FAILED ... the intake enrollment message was tried 3 times`), run `hermes -p agentware-v15-work-intake model`, enter the key, and run the same `Setup.cmd --start` again: it reuses the enrollment and tries the Intake message again.
+4. Sign Run: the `owner_controls.py ... sign-control --action start` line READY prints. The monitor applies it within a few seconds.
+5. Send the sample and watch it finish: `python -B setup\sample.py --desk ..\agentware-desk`, then the same with `--check` (what to look at: step 10 below).
+
+**The same by hand** (what `--start` does, step by step):
 
 1. Clone this repository (`git clone --depth 1 <repository URL>`) and `cd` into it.
 2. `Setup.cmd`. Run `Setup.cmd --dry-run` first to see what it would do. It checks Python, installs [requirements.txt](requirements.txt) into that Python, and checks Hermes and Docker. It then prepares a desk at `..\agentware-desk` (`--desk PATH` to choose another), starts Mailpit on loopback only, and writes `<desk>\mail.json`. On failure it names the step and the next action.

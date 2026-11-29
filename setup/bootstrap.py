@@ -5,11 +5,15 @@ interpreter if they are missing, checks Hermes and Docker, creates the desk fold
 copies the Operator guide and skills into the desk if missing, starts the loopback-only Mailpit
 sandbox, writes its SMTP and HTTP endpoints to DESK/mail.json if missing (reply.py and invite.py
 read it), and prints the next steps with this interpreter and absolute paths.
-What it never does: create Hermes profiles or sessions (setup/enroll.py does that), store keys, or
-start the inbox watcher or monitor. Existing files are never overwritten.
+What it never does without --start: create Hermes profiles or sessions (setup/enroll.py does that), store
+keys, or start the inbox watcher or monitor. Existing files are never overwritten.
 
-  python -B setup/bootstrap.py [--desk PATH] [--dry-run] [--no-mailpit]
+  python -B setup/bootstrap.py [--desk PATH] [--dry-run] [--no-mailpit] [--smtp-port N]
   python -B setup/bootstrap.py --verify [--desk PATH]
+  python -B setup/bootstrap.py --start [--desk PATH] [--smtp-port N] [--permissions full|standard] [...]
+
+Without --start it only prepares (the default, unchanged). --start then runs setup/start.py: enroll, the
+owner key, one watcher and one monitor, the enrollment messages, and READY once every role is idle.
 
 --verify changes nothing: it checks Python, the packages, the repository pieces, the Hermes version
 (read-only `hermes --version`), reports what the desk holds, and runs both unit suites.
@@ -19,6 +23,7 @@ import hashlib
 import importlib.metadata
 import importlib.util
 import json
+import math
 import os
 import platform
 import re
@@ -51,7 +56,7 @@ REPO_PIECES = (
     'runtime/ethos/plugins/ethos-intake-scope/order_notice.py',
     'runtime/ethos/plugins/ethos-role-scope/plugin.yaml', 'runtime/ethos/plugins/ethos-role-scope/__init__.py',
     'runtime/operator/TASK_BOUNDARY.md', 'setup/PROMPT_01_SETUP_ETHOS_V0_25.md',
-    'setup/enroll.py', 'setup/sample.py', 'requirements.txt',
+    'setup/enroll.py', 'setup/sample.py', 'setup/start.py', 'requirements.txt',
 )
 SAMPLE_CASE = REPO / 'checks' / 'operator' / 's3-mail-761-case'
 
@@ -195,18 +200,37 @@ def prepare_desk(desk, dry_run):
     return made
 
 
-def start_mailpit():
+def start_mailpit(smtp_port: int | None = None):
+    """Start the one Mailpit sandbox (Compose project PROJECT), or reuse it as it runs.
+
+    A running Mailpit is never recreated: `up -d` with another port setting would replace the container
+    under a desk whose mail.json names its current ports. --smtp-port that differs from the running one
+    is refused. One Mailpit and its desk mailbox serve one desk: a second desk's watcher would read the
+    same mailbox, so a second desk needs another machine, or this one stopped first (README)."""
     cmd = ['docker', 'compose', '-p', PROJECT, '-f', str(COMPOSE)]
-    up = run(cmd + ['up', '-d'], timeout=300)
-    if up.returncode:
-        raise SetupError('Mailpit', 'docker compose could not start Mailpit: ' + up.stderr.strip()[-300:],
-                         'check Docker, then run Setup.cmd again')
+    running = run(cmd + ['port', 'mailpit', '1025']).stdout.strip()
+    if running:
+        if smtp_port and _published(running.splitlines()[0], 'SMTP')[1] != smtp_port:
+            raise SetupError('Mailpit', f'the Mailpit sandbox (Compose project {PROJECT}) already runs with SMTP on '
+                             f'{running.splitlines()[0]}, not the asked port {smtp_port}; --smtp-port would recreate it '
+                             'under any desk that uses it',
+                             f'run again without --smtp-port to reuse it, or, if no other desk uses it, stop it '
+                             f'(docker compose -p {PROJECT} -f "{COMPOSE.as_posix()}" down) and run Setup.cmd again')
+    else:
+        env = dict(os.environ, AGENTWARE_SMTP_PORT=str(smtp_port) if smtp_port else '')
+        up = subprocess.run(cmd + ['up', '-d'], capture_output=True, text=True, timeout=300, cwd=REPO, env=env)
+        if up.returncode:
+            raise SetupError('Mailpit', 'docker compose could not start Mailpit: ' + up.stderr.strip()[-300:],
+                             'check Docker, then run Setup.cmd again')
     ports = {}
     for name, port in (('http', 8025), ('smtp', 1025)):
         out = run(cmd + ['port', 'mailpit', str(port)]).stdout.strip()
         if not out:
             raise SetupError('Mailpit', f'no published port for {port}', 'run docker compose ps and retry')
         ports[name] = out.splitlines()[0]
+    if smtp_port and _published(ports['smtp'], 'SMTP')[1] != smtp_port:
+        raise SetupError('Mailpit', f'Mailpit publishes SMTP on {ports["smtp"]}, not the asked port {smtp_port}',
+                         f'stop it (docker compose -p {PROJECT} -f "{COMPOSE.as_posix()}" down) and run Setup.cmd again')
     return ports
 
 
@@ -281,6 +305,49 @@ Check this checkout (changes nothing): Setup.cmd --verify
 """
 
 
+def start_args(args):
+    """setup/start.py's arguments, with enroll.py's route defaults for anything not given."""
+    sys.path.insert(0, str(REPO / 'setup'))
+    import enroll
+    return argparse.Namespace(permissions=args.permissions, provider=args.provider or enroll.DEFAULT_PROVIDER,
+                              model=args.model or enroll.DEFAULT_MODEL,
+                              reasoning=args.reasoning or enroll.DEFAULT_REASONING, timeout=args.timeout)
+
+
+def rerun_command(desk: Path, args) -> str:
+    """The same Setup.cmd --start command, with an absolute desk, for every 'Next:' line."""
+    parts = ['Setup.cmd', '--start', '--desk', f'"{desk}"']
+    for flag, value in (('--smtp-port', args.smtp_port), ('--provider', args.provider), ('--model', args.model),
+                        ('--reasoning', args.reasoning)):
+        if value is not None:
+            parts += [flag, str(value)]
+    if args.permissions != 'full':
+        parts += ['--permissions', args.permissions]
+    if args.no_mailpit:
+        parts.append('--no-mailpit')
+    if args.timeout != 900:
+        parts += ['--timeout', f'{args.timeout:g}']
+    return ' '.join(parts)
+
+
+def start_desk(desk: Path, args) -> int:
+    sys.path.insert(0, str(REPO / 'setup'))
+    import start
+    return start.main(desk, start_args(args), rerun_command(desk, args))
+
+
+def start_plan(desk: Path, args) -> str:
+    s = start_args(args)
+    return f"""
+--start would then, without --dry-run (nothing below has been done):
+  enroll the four roles ({s.provider} / {s.model} / {s.reasoning}, qualified notes, permissions {s.permissions}),
+  create the per-desk owner key outside the repository and the desk, hold a fresh desk (Run off until you sign
+  start), read every session back, start one inbox watcher and one monitor supervisor (hidden), send one enrollment
+  message to each role through the Hermes gateway, and print READY once all four are consumed and completed, every
+  role is idle and no approval is open (timeout {s.timeout:g} s). Same command, safe to repeat:
+    {rerun_command(desk, args)}"""
+
+
 def check_repo_pieces() -> int:
     missing = [rel for rel in REPO_PIECES if not (REPO / rel).is_file()]
     if missing:
@@ -341,7 +408,29 @@ def main(argv=None):
     ap.add_argument('--dry-run', action='store_true', help='check and report; create, install and start nothing')
     ap.add_argument('--no-mailpit', action='store_true', help='skip Docker and the email sandbox')
     ap.add_argument('--verify', action='store_true', help='check everything and run both unit suites; change nothing')
+    ap.add_argument('--smtp-port', type=int, default=None,
+                    help='publish Mailpit SMTP on this loopback port (default: Docker picks a free one)')
+    start = ap.add_argument_group('one-command start (--start)')
+    start.add_argument('--start', action='store_true',
+                       help='after the checks: enroll, owner key, one watcher and one monitor, enrollment messages, '
+                            'READY when every role is idle (see setup/start.py)')
+    start.add_argument('--permissions', choices=('full', 'standard'), default='full',
+                       help="full (default, the owner's choice): Worker, Director and Continuity unrestricted, no role "
+                            'guard; standard: also the optional role guard. Intake keeps its guard either way')
+    start.add_argument('--provider', default=None, help='model provider for all four roles (enroll.py default)')
+    start.add_argument('--model', default=None, help='model for all four roles (enroll.py default)')
+    start.add_argument('--reasoning', default=None, help='reasoning effort for all four roles (enroll.py default)')
+    start.add_argument('--timeout', type=float, default=900,
+                       help='seconds to wait for the enrollment messages and idle roles (default 900)')
     args = ap.parse_args(argv)
+    if args.smtp_port is not None and not 1024 <= args.smtp_port <= 65535:
+        ap.error('--smtp-port must be between 1024 and 65535')
+    if not (math.isfinite(args.timeout) and args.timeout > 0):
+        ap.error('--timeout must be a positive number of seconds')
+    if (args.provider or args.model or args.reasoning or args.permissions != 'full') and not args.start:
+        ap.error('--permissions, --provider, --model and --reasoning belong to --start')
+    if args.start and args.verify:
+        ap.error('--start and --verify are separate runs')
     for stream in (sys.stdout, sys.stderr):  # Hermes prints symbols a cp1252 console cannot show
         if hasattr(stream, 'reconfigure'):
             stream.reconfigure(errors='replace')
@@ -376,10 +465,15 @@ def main(argv=None):
         if args.no_mailpit or args.dry_run:
             print('[6/6] Mailpit not started (%s)' % ('--no-mailpit' if args.no_mailpit else 'dry run'))
         else:
-            ports = start_mailpit()
+            ports = start_mailpit(args.smtp_port)
             print(f'[6/6] Mailpit up on loopback: http {ports["http"]}, smtp {ports["smtp"]}')
             print(f'      Mail endpoints: {write_mail_config(desk, ports)}')
+        if args.start and not args.dry_run:
+            print('SETUP OK: prerequisites passed and the desk is prepared. Starting the desk (--start).', flush=True)
+            return start_desk(desk, args)
         print(next_steps(desk, ports))
+        if args.start:
+            print(start_plan(desk, args))
         if args.dry_run:
             print('DRY RUN complete: nothing was created, installed or started. Run again without --dry-run to set up.')
         else:
