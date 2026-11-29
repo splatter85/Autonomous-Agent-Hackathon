@@ -14,3 +14,6 @@
 
 # Canonical bytes let native NAV and committed-source reads share one digest.
 /README.md text eol=lf
+
+# Synthetic fixture bytes are hashed in SHA256SUMS; never convert line endings.
+/checks/operator/uom-case/** -text
