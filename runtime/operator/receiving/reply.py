@@ -26,11 +26,21 @@ recipient, subject, body digest) in the ledger before sending, so a second send 
 The reply is reserved as "pending" in the ledger, under the ledger lock, before SMTP is called, so a
 second sender finds it and refuses. Each reservation gets its own attempt token: a late SMTP outcome or
 check evidence for an earlier attempt never settles a newer one. A send whose outcome is unknown stays
-"pending" and is never retried automatically. check (read-only, numeric-loopback Mailpit over plain HTTP, no redirect) marks it sent
-only when a message matches the reply's Message-ID AND recipient AND subject and its body, read from
-Mailpit's raw message, hashes to the recorded body digest; finding nothing, or a body it cannot read,
-leaves it uncertain. A different body or more than one delivery is flagged for the owner. Only the
-owner can release a pending reply for a resend: settle --not-sent --owner-confirmed --reference.
+"pending" and is never retried automatically. SMTP acceptance is recorded as "accepted", not sent: the
+server took the message; nothing yet shows what arrived.
+
+Reply states: none, pending (reserved; SMTP outcome unknown), accepted (SMTP accepted; destination not
+proven), sent (exactly one copy proven at the destination), duplicate (more than one proven copy; flagged,
+never resent), not-sent (refused before delivery, or released by the owner).
+
+check (numeric-loopback Mailpit over plain HTTP, no redirect) reads every Mailpit message with the reply's
+Message-ID, raw, and proves one only when its actual From, To (one address, no Cc/Bcc), Subject, In-Reply-To
+and References are the reply's own and its body hashes to the recorded body digest. It records "sent" only
+for exactly one proven copy and no mismatching one, and then keeps that raw destination copy at
+output/replies/ORDER-destination.eml. Finding nothing, or a message it cannot read, leaves the state as it
+is. A mismatch in any header or the body is flagged for the owner and never proves anything; more than one
+proven copy is "duplicate", flagged. check writes only the ledger and the destination copy. Only the owner
+can release a pending or accepted reply for one resend: settle --not-sent --owner-confirmed --reference.
 """
 import argparse
 import hashlib
@@ -43,7 +53,7 @@ import sys
 import uuid
 from email import message_from_bytes, policy
 from email.message import EmailMessage
-from email.utils import formatdate
+from email.utils import formatdate, getaddresses
 from pathlib import Path
 from urllib.parse import quote, urlencode, urlsplit
 
@@ -227,8 +237,9 @@ def send(root: Path, *, order: str, to: str, from_address: str | None = None, sm
         raise DeskError(f'order {order} has been superseded by order {record["current"]} for {record["shipment"]}; '
                         'answer the current information only')
     reply = entry['reply']
-    if reply['state'] == 'sent':
-        return {'status': 'already-sent', 'order': order, 'message_id': reply['reply_message_id']}
+    done = _already(order, reply)
+    if done:
+        return done
     if reply['state'] == 'pending':
         raise Uncertain(f'an earlier reply for order {order} has an unknown outcome; run check before any retry')
     to = sandbox_address(to, 'recipient')
@@ -251,6 +262,9 @@ def send(root: Path, *, order: str, to: str, from_address: str | None = None, sm
     message['In-Reply-To'] = reply['message_id']
     message['References'] = reply['message_id']
     message.set_content(body)
+    composed = message.get_content().replace('\r\n', '\n')
+    if composed != body:   # check() hashes the body as composed and delivered, which must be the draft
+        raise DeskError(f'composing the reply changed its body; nothing was sent for order {order}')
     data = message.as_bytes()
     copy = inside(root, Path('output') / 'replies' / f'{order}.eml', write=True)
     result = {'order': order, 'to': reply['to'], 'message_id': message['Message-ID'],
@@ -259,9 +273,10 @@ def send(root: Path, *, order: str, to: str, from_address: str | None = None, sm
     if dry_run:
         # Under the lock and re-checked, so a dry run never overwrites the copy of a reservation made meanwhile.
         with ledger_module.locked(root):
-            state = ledger_module.find(ledger_module.load(root), order)[1]['reply']['state']
-            if state == 'sent':
-                return {'status': 'already-sent', 'order': order, 'message_id': reply['reply_message_id']}
+            current_reply = ledger_module.find(ledger_module.load(root), order)[1]['reply']
+            done, state = _already(order, current_reply), current_reply['state']
+            if done:
+                return done
             if state == 'pending':
                 raise Uncertain(f'another reply for order {order} is in progress or has an unknown outcome; '
                                 'run check before any retry')
@@ -274,8 +289,9 @@ def send(root: Path, *, order: str, to: str, from_address: str | None = None, sm
         ledger = ledger_module.load(root)
         record, entry = ledger_module.find(ledger, order)
         reply = entry['reply']
-        if reply['state'] == 'sent':
-            return {'status': 'already-sent', 'order': order, 'message_id': reply['reply_message_id']}
+        done = _already(order, reply)
+        if done:
+            return done
         if reply['state'] == 'pending':
             raise Uncertain(f'another reply for order {order} is in progress or has an unknown outcome; run check '
                             'before any retry')
@@ -286,7 +302,9 @@ def send(root: Path, *, order: str, to: str, from_address: str | None = None, sm
         # reservation: an outcome or evidence for another attempt never settles it.
         attempt = uuid.uuid4().hex
         reply.update(state='pending', attempt=attempt, reply_message_id=message['Message-ID'], copy=result['copy'],
-                     subject_sent=message['Subject'], body_sha256=hashlib.sha256(body.encode('utf-8')).hexdigest())
+                     subject_sent=message['Subject'], from_sent=from_address,
+                     body_sha256=hashlib.sha256(composed.encode('utf-8')).hexdigest())
+        reply.pop('destination', None)   # destination evidence belongs to one attempt
         ledger_module.save(root, ledger)
     write_text(draft, body)   # only the reserving sender writes the copies, so they are what was sent
     write_bytes(copy, data)
@@ -298,8 +316,24 @@ def send(root: Path, *, order: str, to: str, from_address: str | None = None, sm
         raise DeskError(f'reply not sent: {error}') from None
     except Exception as error:  # timeout or a broken connection mid-send: outcome unknown
         raise Uncertain(f'reply outcome unknown ({error}); run check, and never resend on your own') from None
-    _record_state(root, order, 'sent', attempt)
-    return dict(result, status='sent')
+    # SMTP acceptance is not delivery: only check, with unique destination proof, records "sent".
+    _record_state(root, order, 'accepted', attempt)
+    return dict(result, status='accepted', note='accepted by the SMTP server; run check to verify it at the '
+                'destination. Never resend')
+
+
+def _already(order: str, reply: dict) -> dict | None:
+    """The result for a reply that must never be sent again, or None when a send may go ahead."""
+    state, message_id = reply['state'], reply.get('reply_message_id')
+    if state == 'sent':
+        return {'status': 'already-sent', 'order': order, 'message_id': message_id}
+    if state == 'duplicate':
+        return {'status': 'already-delivered', 'order': order, 'message_id': message_id,
+                'note': 'more than one copy reached the destination; flagged for the owner. Never resend'}
+    if state == 'accepted':
+        return {'status': 'already-accepted', 'order': order, 'message_id': message_id,
+                'note': 'the SMTP server accepted this reply; run check to verify it at the destination. Never resend'}
+    return None
 
 
 def _record_state(root: Path, order: str, state: str, attempt: str) -> None:
@@ -320,7 +354,7 @@ def _record_state(root: Path, order: str, state: str, attempt: str) -> None:
 
 # What identifies one send attempt: its reservation, body, destination and thread. The Message-ID alone is
 # stable across an owner-released retry by design, so it cannot tell two attempts apart.
-ATTEMPT = ('attempt', 'reply_message_id', 'body_sha256', 'to', 'subject_sent', 'message_id')
+ATTEMPT = ('attempt', 'reply_message_id', 'body_sha256', 'to', 'subject_sent', 'message_id', 'from_sent')
 
 
 def _attempt(reply: dict) -> tuple:
@@ -360,8 +394,14 @@ def mailpit_matches(get, reply: dict) -> tuple[int, int]:
 
 
 def mailpit_rows(get, reply: dict) -> tuple[list, int]:
-    """mailpit_matches with the exact rows themselves, so check can read each one's body."""
-    wanted, exact, partial, start = reply['reply_message_id'].strip('<>'), [], 0, 0
+    """mailpit_matches with the exact rows themselves."""
+    exact, others = mailpit_id_rows(get, reply)
+    return exact, len(others)
+
+
+def mailpit_id_rows(get, reply: dict) -> tuple[list, list]:
+    """Every Mailpit row with the reply's Message-ID: (rows whose listed To and Subject also match, the others)."""
+    wanted, exact, others, start = reply['reply_message_id'].strip('<>'), [], [], 0
     while True:
         page = json.loads(get('/api/v1/messages?' + urlencode({'start': start, 'limit': 200})))
         rows = page.get('messages') or []
@@ -372,30 +412,84 @@ def mailpit_rows(get, reply: dict) -> tuple[list, int]:
             if to == [reply['to'].casefold()] and row.get('Subject') == reply.get('subject_sent'):
                 exact.append(row)
             else:
-                partial += 1
+                others.append(row)
         start += len(rows)
         if not rows or start >= page.get('total', 0):
-            return exact, partial
+            return exact, others
 
 
-def mailpit_body_sha256(get, row: dict) -> str | None:
-    """The SHA-256 of the text body Mailpit holds for ROW, read from its raw message (the message-detail route
-    /api/v1/message/ID/raw, as the inbox reads it), with line ends as drafted. None when it cannot be read."""
+def mailpit_raw(get, row: dict) -> bytes | None:
+    """The raw message Mailpit holds for ROW (the message-detail route /api/v1/message/ID/raw, as the inbox
+    reads it), or None when it cannot be read."""
     row_id = row.get('ID')
     if not isinstance(row_id, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,64}', row_id):
         return None
     try:
         raw = get('/api/v1/message/' + quote(row_id, safe='') + '/raw')
-        body = message_from_bytes(raw, policy=policy.default).get_content()
     except (DeskError, OSError, http.client.HTTPException, LookupError, ValueError, TypeError, AttributeError):
+        return None
+    return raw if isinstance(raw, bytes) else None
+
+
+def _body_sha256(message) -> str | None:
+    try:
+        body = message.get_content()
+    except (LookupError, ValueError, TypeError, AttributeError):
         return None
     if not isinstance(body, str):
         return None
     return hashlib.sha256(body.replace('\r\n', '\n').encode('utf-8')).hexdigest()
 
 
+def mailpit_body_sha256(get, row: dict) -> str | None:
+    """The SHA-256 of the text body Mailpit holds for ROW, read from its raw message, with line ends as
+    drafted. None when it cannot be read."""
+    raw = mailpit_raw(get, row)
+    try:
+        return None if raw is None else _body_sha256(message_from_bytes(raw, policy=policy.default))
+    except (LookupError, ValueError, TypeError, AttributeError):
+        return None
+
+
+def _one(message, name: str) -> str | None:
+    """The single value of header NAME with folding whitespace collapsed; None when absent or repeated."""
+    values = message.get_all(name) or []
+    return ' '.join(str(values[0]).split()) if len(values) == 1 else None
+
+
+def _addresses(message, name: str) -> list:
+    return [address.casefold() for _, address in getaddresses([str(v) for v in message.get_all(name) or []])]
+
+
+def destination_checks(raw: bytes, reply: dict, expected_from: str | None) -> dict | None:
+    """Each fact the destination copy must show, True or False (None: cannot be told), or None when the raw
+    message cannot be parsed. The actual From, To, Subject, In-Reply-To and References and the body digest."""
+    try:
+        message = message_from_bytes(raw, policy=policy.default)
+        thread = reply['message_id']
+        return {
+            'Message-ID': _one(message, 'Message-ID') == reply['reply_message_id'],
+            'From': None if not expected_from else _addresses(message, 'From') == [expected_from.casefold()],
+            'To': _addresses(message, 'To') == [reply['to'].casefold()]
+                  and not any(message.get_all(h) for h in ('Cc', 'Bcc', 'Resent-To', 'Resent-Cc', 'Resent-Bcc')),
+            'Subject': _one(message, 'Subject') == ' '.join(str(reply.get('subject_sent') or '').split()),
+            'In-Reply-To': _one(message, 'In-Reply-To') == thread,
+            'References': _one(message, 'References') == thread,
+            'body': (lambda digest: None if digest is None else digest == reply.get('body_sha256'))(_body_sha256(message)),
+        }
+    except (LookupError, ValueError, TypeError, AttributeError, UnicodeError):
+        return None
+
+
+DESTINATION_COPY = 'output/replies/{order}-destination.eml'
+# States check may settle from destination evidence. "sent" with no destination record is a reply recorded
+# sent before ECH-6 (SMTP acceptance only): check may add proof to it, never take it back to resendable.
+CHECKABLE = ('pending', 'accepted', 'sent')
+
+
 def check(root: Path, *, order: str, mailpit: str | None = None, get=None) -> dict:
-    """Read-only destination check. Only an exact match proves delivery; no match proves nothing."""
+    """Destination check. Only exactly one message proven by its actual headers and body records "sent";
+    no match proves nothing; a mismatch is flagged and proves nothing; two proven copies are a duplicate."""
     default = mailpit_getter(mailpit_endpoint(root, mailpit))  # validates the endpoint even when a test supplies GET
     get = get or default
     _, entry = ledger_module.find(ledger_module.load(root), order)
@@ -403,43 +497,72 @@ def check(root: Path, *, order: str, mailpit: str | None = None, get=None) -> di
     if not reply.get('reply_message_id'):
         return {'order': order, 'state': reply.get('state', 'none'), 'found': 0, 'note': 'no reply was attempted'}
     observed = _attempt(reply)   # the attempt this evidence is about
-    exact, partial = mailpit_rows(get, reply)
-    expected, digests = reply.get('body_sha256'), [mailpit_body_sha256(get, row) for row in exact]
-    flags = []
-    if any(digest is not None and digest != expected for digest in digests):
-        flags.append('a message with this reply\'s Message-ID, recipient and subject has a different body')
-    if len(exact) > 1:
-        flags.append(f'the reply was delivered {len(exact)} times')
-    # Sent only when every matching message is readable and carries the body that was drafted.
-    proven = bool(exact and expected) and all(digest == expected for digest in digests)
+    expected_from = reply.get('from_sent') or desk_mailbox(root)   # a pre-ECH-6 reservation recorded no From
+    exact, others = mailpit_id_rows(get, reply)
+    proven, mismatched, unreadable, body_verified = [], [], 0, 0
+    for row in exact + others:
+        raw = mailpit_raw(get, row)
+        checks = None if raw is None else destination_checks(raw, reply, expected_from)
+        if checks is None:
+            unreadable += 1
+            continue
+        body_verified += checks['body'] is True
+        wrong = [name for name, ok in checks.items() if ok is False]
+        if wrong:
+            mismatched.append(wrong)
+        elif all(checks.values()):
+            proven.append((row, raw))
+        else:
+            unreadable += 1    # a fact that cannot be told (no recorded From): proves nothing, flags nothing
+    flags = list(dict.fromkeys(f'a message with this reply\'s Message-ID differs at the destination in: '
+                               f'{", ".join(wrong)}' for wrong in mismatched))
+    if len(proven) > 1:
+        flags.append(f'the reply was delivered {len(proven)} times')
+    # Settled only when every message with this Message-ID is readable and proven: one is sent, more a duplicate.
+    outcome = None
+    if proven and not mismatched and not unreadable:
+        outcome = 'sent' if len(proven) == 1 else 'duplicate'
+    copy_path = DESTINATION_COPY.format(order=order)
     with ledger_module.locked(root):
         ledger = ledger_module.load(root)
         reply = ledger_module.find(ledger, order)[1]['reply']
         current = _attempt(reply) == observed   # reserved again while Mailpit was read: apply nothing
         changed = current and reply.get('check_flags', []) != flags
-        if current and proven and reply['state'] == 'pending':
-            reply['state'], changed = 'sent', True
+        already = reply['state'] == 'sent' and (reply.get('destination') or {}).get('unique')
+        if current and outcome and reply['state'] in CHECKABLE and not (outcome == 'sent' and already):
+            destination = {'unique': outcome == 'sent', 'count': len(proven),
+                           'mailpit_ids': [row.get('ID') for row, _ in proven]}
+            if outcome == 'sent':
+                (_, raw), = proven
+                write_bytes(inside(root, copy_path, write=True), raw)   # the raw destination copy, as delivered
+                destination.update(copy=copy_path, sha256=hashlib.sha256(raw).hexdigest())
+            reply['state'], reply['destination'], changed = outcome, destination, True
         if changed:
             reply['check_flags'] = flags
             ledger_module.save(root, ledger)
-    result = {'order': order, 'message_id': reply['reply_message_id'], 'found': len(exact), 'partial': partial,
-              'body_verified': sum(bool(expected) and digest == expected for digest in digests),
+    result = {'order': order, 'message_id': reply['reply_message_id'], 'found': len(exact), 'partial': len(others),
+              'body_verified': body_verified, 'verified': len(proven), 'unreadable': unreadable,
               'state': reply['state'], 'flags': flags}
-    if reply['state'] == 'pending':
-        result['note'] = ('delivery is still uncertain: not finding the reply, or not being able to read its body, '
+    destination = reply.get('destination') or {}
+    if reply['state'] == 'sent' and destination.get('unique') and destination.get('copy'):
+        result['destination_copy'] = destination['copy']
+    if reply['state'] in ('pending', 'accepted'):
+        result['note'] = ('delivery is still uncertain: not finding the reply, or not being able to read it, '
                           'does not prove it was not sent. Do not resend; record a dependency for the Director or '
                           'the owner')
     if flags:
         result['note'] = ' '.join(filter(None, [result.get('note'), 'Flagged for the owner: ' + '; '.join(flags) + '.']))
     if not current:
-        result.update(found=0, partial=0, body_verified=0, flags=[], note=(
+        result.pop('destination_copy', None)
+        result.update(found=0, partial=0, body_verified=0, verified=0, unreadable=0, flags=[], note=(
             'the reply was reserved again while Mailpit was read, so this evidence was about an earlier attempt and '
             'was not applied. Run check again; do not resend'))
     return result
 
 
 def settle_not_sent(root: Path, *, order: str, owner_confirmed: bool = False, reference: str = '') -> dict:
-    """Owner-only: release a pending reply for one resend after the owner says it was not delivered."""
+    """Owner-only: release a pending or SMTP-accepted (unverified) reply for one resend after the owner says it
+    was not delivered. A reply proven at the destination (sent, duplicate) is never released."""
     if not owner_confirmed or not reference.strip():
         raise DeskError('only the owner may declare an uncertain reply undelivered; pass --owner-confirmed with '
                         '--reference naming the owner instruction')
@@ -447,8 +570,9 @@ def settle_not_sent(root: Path, *, order: str, owner_confirmed: bool = False, re
         ledger = ledger_module.load(root)
         _, entry = ledger_module.find(ledger, order)
         reply = entry.get('reply') or {}
-        if reply.get('state') != 'pending':
-            raise DeskError(f'order {order} reply is {reply.get("state", "none")}, not pending')
+        if reply.get('state') not in ('pending', 'accepted'):
+            raise DeskError(f'order {order} reply is {reply.get("state", "none")}, not pending or accepted')
+        reply['settled_from'] = reply['state']
         reply['state'] = 'not-sent'
         reply['settled_by_owner'] = reference.strip()
         ledger_module.save(root, ledger)

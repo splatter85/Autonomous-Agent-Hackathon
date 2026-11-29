@@ -321,7 +321,7 @@ def _ledger(desk, facts, counts, state):
         if reply.get('state') == 'sent' and receipt:
             replies[number] = receipt
             states['sent'] += 1
-        elif reply.get('state') == 'sent':
+        elif reply.get('state') in ('sent', 'accepted', 'duplicate'):   # SMTP-accepted or duplicated: not proven
             states['uncertain'] += 1
         elif reply.get('state') in ('pending', 'not-sent'):
             states[reply['state']] += 1

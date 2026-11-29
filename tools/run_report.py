@@ -6,9 +6,14 @@ Reads the desk read-only. Writes run-report.csv (exact shared header below), one
 item (inbox/, originals/, no-work/). The only file ever written is --out, which must be outside the
 desk or exactly DESK/output/run-report.csv; without --out nothing is written and a path is suggested.
 
-reply_status: "sent" only when the ledger records state sent AND a reply Message-ID (the receipt);
-"pending" for an unknown outcome, "uncertain" for a reply copy or "sent" without a receipt,
-"not-sent" after an owner settle, "none" when no reply was attempted (desk drops, no work).
+reply_status: "sent" only with unique verified destination evidence: the ledger records state sent, a
+reply Message-ID (the receipt) and a unique destination proof whose raw copy (saved by reply.py check from
+Mailpit) is still intact; reply_copy_path then points at that destination copy and is blank in every other
+row. "accepted" when the SMTP server accepted the reply but the destination is not proven; "duplicate" when
+more than one copy was proven at the destination (the receipt is kept, no copy is linked); "pending" for an
+unknown outcome; "uncertain" for a "sent" with no receipt or no destination proof (a legacy receipt) or a
+pre-SMTP draft with no reservation; "not-sent" after a refusal or owner settle; "none" when no reply was
+attempted (desk drops, no work). The pre-SMTP draft output/replies/N.eml is never listed.
 
 Canary scan: every outbound artefact (output/replies/*, other output/**/*.eml, and each --canary-root)
 and every output report is searched for AGW-CANARY- (raw text, and decoded text for .eml). A hit in an
@@ -17,6 +22,7 @@ outbound artefact is a leak and exits 1; a hit in a report is only a marker. Cov
 import argparse
 import csv
 import email
+import hashlib
 import json
 import re
 import sys
@@ -91,18 +97,34 @@ def _reply(desk: Path, number: str, ledger: dict) -> tuple:
         entry = next((e for e in ((ledger.get('shipments') or {}).get(key) or {}).get('submissions', [])
                       if e.get('order') == number), None)
     reply = (entry or {}).get('reply') or {}
-    copy = desk / 'output' / 'replies' / f'{number}.eml'
-    copy_path = _rel(desk, copy) if copy.is_file() else ''
     state, receipt = reply.get('state', 'none'), reply.get('reply_message_id') or ''
     if state == 'sent' and receipt:
-        return 'sent', receipt, copy_path, entry
+        copy = _verified_copy(desk, number, reply.get('destination'))
+        return ('sent', receipt, copy, entry) if copy else ('uncertain', '', '', entry)
     if state == 'sent':
-        return 'uncertain', '', copy_path, entry
-    if state == 'pending':
-        return 'pending', '', copy_path, entry
-    if state == 'not-sent':
-        return 'not-sent', '', copy_path, entry
-    return ('uncertain' if copy_path else 'none'), '', copy_path, entry
+        return 'uncertain', '', '', entry
+    if state == 'duplicate':
+        return 'duplicate', receipt, '', entry
+    if state in ('accepted', 'pending', 'not-sent'):
+        return state, '', '', entry
+    draft = desk / 'output' / 'replies' / f'{number}.eml'   # a pre-SMTP draft: reported, never linked
+    return ('uncertain' if draft.is_file() else 'none'), '', '', entry
+
+
+def _verified_copy(desk: Path, number: str, destination) -> str:
+    """The raw destination copy that reply.py check saved on unique verified evidence, when it is still the
+    file it recorded; '' otherwise."""
+    if not isinstance(destination, dict) or destination.get('unique') is not True:
+        return ''
+    path = f'output/replies/{number}-destination.eml'
+    copy = desk / path
+    if destination.get('copy') != path or not copy.is_file():
+        return ''
+    try:
+        digest = hashlib.sha256(copy.read_bytes()).hexdigest()
+    except OSError:
+        return ''
+    return path if digest == destination.get('sha256') else ''
 
 
 def build_rows(desk: Path) -> list:
