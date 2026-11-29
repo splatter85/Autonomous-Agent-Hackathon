@@ -2791,16 +2791,16 @@
         },
         "checkpoint": {
           "checks": [
-            "boards stage-order check ethos-convergence-hardening: ok, 12 rows."
+            "Lifecycle filing only; no code or runtime change."
           ],
           "date": "2026-11-29",
-          "result": "Campaign active; ECH-1 active awaiting joint verification; ECH-2..ECH-12 planned.",
-          "what": "Hermes mirror campaign created with ECH-1..ECH-12 stages and stage order; ECH-1 Hermes local closeout filed.",
-          "why": "Mirror the Codex master campaign in Hermes's native board so both repositories track the same twelve stages."
+          "result": "Campaign active; ECH-1 completed; ECH-2 active; ECH-3..ECH-12 planned.",
+          "what": "ECH-1 completed on Hermes after joint verification; ECH-2 activated.",
+          "why": "Advance the campaign under Rick's approval to run all ECH stages without asking between them."
         },
-        "last_work_request": "60d767963dbbf987de66bf58b64643721fb53293dc31138e4d2addfa57045144",
+        "last_work_request": "e175d1c36f85780d1ac80ca18d3d4f96f1ff902c2e888d3bcd640bc8dc83cefb",
         "progress": {
-          "basis": "Campaign just started; stage efforts are unequal and later-stage effort is unknown.",
+          "basis": "One of twelve unequal stages complete; remaining effort unknown.",
           "percent": null,
           "updated_on": "2026-11-29"
         },
@@ -2920,7 +2920,7 @@
         }
       },
       "id": "ethos-convergence-hardening",
-      "next_action": "Complete ECH-1: Codex verifies the Hermes closeout and Claude verifies Codex's; then advance jointly to ECH-2.",
+      "next_action": "Run ECH-2 on Hermes: refresh baselines and reproduce findings; file the ECH-2 local closeout when the evidence is in.",
       "status": "active",
       "summary": "Hermes mirror of the Codex master campaign (plan f5c4584, board 3f5f791). Repair serious defects and adapt the strongest native mechanisms from both receiving desks. Synchronized ECH-1..ECH-12 stages; Hermes status, evidence, Git, closeout and RAM are owned here by Claude Code; local integration target campaign/ech.",
       "title": "ETHOS Convergence & Hardening (ECH)",
@@ -2945,7 +2945,21 @@
             "kind": "created",
             "recorded_at": "2026-11-29T17:49:26.628264+00:00"
           },
-          "events": [],
+          "events": [
+            {
+              "completed_revision": "d37de6b0098eeeda59c1f2c3f0aadcf4dad8d807f2304aa79a0a5546fac31175",
+              "context": {
+                "app": null,
+                "model": null,
+                "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+              },
+              "event_id": "6064a998-6c9f-5520-9cff-7194a73e71c9",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T17:56:19.877636+00:00",
+              "work_event_id": "work-93e85027f4968f5c61be"
+            }
+          ],
           "profile": "eutonos.work-attribution.v1"
         },
         "checkpoint": {
@@ -2960,17 +2974,44 @@
           "what": "Hermes mirror filed at campaign/ech 945f3adb900f34c1ad961b8d07e071a17fdace00: campaign ethos-convergence-hardening, stages ECH-1..ECH-12 with the master titles and a 12-row stage order, docs/campaigns/ETHOS-CONVERGENCE-HARDENING/README.md mirror note (master pins, digests, ownership, targets, profile, judge-material status, Crosstalk route) and a WORK.md pointer section.",
           "why": "ECH-1 requires matching native campaign and stage records in both repositories, explicit owners, exact local targets, the verified reference digests and separate local closeouts."
         },
-        "last_work_request": "0e912cad346ab4d679fcc4d0d79abd53a3301f31cffae8950bb82da20c821c0a",
+        "last_work_request": "c817e174b019f77486e78685bff95751ca6558fdae93eb49c467ce670b0429ef",
         "progress": {
-          "basis": "Hermes local mirror, note and closeout filed; joint verification of both local closeouts remains.",
-          "percent": 80,
+          "basis": "Hermes ECH-1 closeout 46cb19fbea6593d4dba954cdfc14a05a5f0ef0dc (RAM closeout-5825e213c082464bb4e8, sha256 32d5b717778961b86037f95edceaabff530190675edc8e50e711084eb3023729) verified by Codex (letter CTP0-d656d5143cc6). Codex refs read back by Claude: Codex closeout d66a912 (RAM closeout-da31b28c2dcfe46d9697, sha256 ed6b8c9a...); Codex master completion b2baa7b103bc7850c859dc92fd44cce87b3dcd04 with joint RAM closeout-9f4cbeb50c6100a72c67 revision 1, path RAM/record-31c911fe2b2efbd190a4385302dfef54598d9e5c2f9a78245454922d00234702.json, sha256 36e7050a1a8bf0cab99b99e6602d69055acee83d4affc8415724b1ff2edbee19 (Codex repository).",
+          "percent": 100,
           "updated_on": "2026-11-29"
-        }
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "d37de6b0098eeeda59c1f2c3f0aadcf4dad8d807f2304aa79a0a5546fac31175",
+              "context": {
+                "app": null,
+                "model": null,
+                "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+              },
+              "event_id": "6064a998-6c9f-5520-9cff-7194a73e71c9",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T17:56:19.877636+00:00",
+              "work_event_id": "work-93e85027f4968f5c61be"
+            },
+            "checks": [
+              "Claude read back the Codex joint RAM with git show and sha256sum (as reported by the coordinator).",
+              "Codex independently verified the Hermes closeout and RAM (Codex letter CTP0-d656d5143cc6, as relayed by the coordinator).",
+              "No code or runtime changed; test suites not run."
+            ],
+            "date": "2026-11-29",
+            "id": "work-93e85027f4968f5c61be",
+            "result": "Hermes ECH-1 closeout 46cb19fbea6593d4dba954cdfc14a05a5f0ef0dc (RAM closeout-5825e213c082464bb4e8, sha256 32d5b717778961b86037f95edceaabff530190675edc8e50e711084eb3023729) verified by Codex (letter CTP0-d656d5143cc6). Codex refs read back by Claude: Codex closeout d66a912 (RAM closeout-da31b28c2dcfe46d9697, sha256 ed6b8c9a...); Codex master completion b2baa7b103bc7850c859dc92fd44cce87b3dcd04 with joint RAM closeout-9f4cbeb50c6100a72c67 revision 1, path RAM/record-31c911fe2b2efbd190a4385302dfef54598d9e5c2f9a78245454922d00234702.json, sha256 36e7050a1a8bf0cab99b99e6602d69055acee83d4affc8415724b1ff2edbee19 (Codex repository).",
+            "status": "completed",
+            "what": "Recorded Hermes local ECH-1 completion after both local closeouts were verified.",
+            "why": "ECH-1 joint completion requires two separately attributed, mutually verified local closeouts; both are now verified."
+          }
+        ]
       },
       "id": "ethos-convergence-hardening-1",
-      "next_action": "Await joint verification: Codex verifies this Hermes ECH-1 closeout and RAM; Claude verifies Codex's ECH-1 closeout and RAM. Then advance jointly to ECH-2.",
       "parent_id": "ethos-convergence-hardening",
-      "status": "active",
+      "status": "completed",
       "summary": "Create matching native campaign/stage records in both repositories. Agree on exact source pins, Crosstalk routes, per-repository Git targets, reference digest, separate local closeout/RAM records. Verify both boards; two independent local closeouts gate joint completion.",
       "title": "ECH-1 — Mirror campaigns and establish coordination",
       "type": "stage"
@@ -2996,12 +3037,27 @@
           },
           "events": [],
           "profile": "eutonos.work-attribution.v1"
+        },
+        "checkpoint": {
+          "checks": [
+            "Activation only; no evidence work run."
+          ],
+          "date": "2026-11-29",
+          "result": "ECH-2 active; evidence work not started.",
+          "what": "Activated ECH-2 after joint ECH-1 completion.",
+          "why": "Rick approved running the whole ECH campaign without asking between stages; ECH-2 follows ECH-1."
+        },
+        "last_work_request": "fb15067cb7dab59d87415cae1a34a54db69bb2421be076c92a046ee3e1562807",
+        "progress": {
+          "basis": "Stage just activated.",
+          "percent": 0,
+          "updated_on": "2026-11-29"
         }
       },
       "id": "ethos-convergence-hardening-2",
-      "next_action": "Require both prior local stage closeouts and RAM references before joint advancement.",
+      "next_action": "Read back baseline e2e6111, target campaign/ech, unguarded profile with Intake guard, candidate separation; recheck H-01..H-05 and C-01..C-05 against source and evidence; report source-verified/native/scripted/unresolved separately.",
       "parent_id": "ethos-convergence-hardening",
-      "status": "planned",
+      "status": "active",
       "summary": "Pin current completed builds and preserve release candidates. Read delta from review pins; reproduce each serious finding or document exact verified resolution. Exchange severity, evidence and unresolved risks.",
       "title": "ECH-2 — Refresh baselines and reproduce findings",
       "type": "stage"
@@ -3323,5 +3379,5 @@
 
 
 ```tokenslang-ram-links
-{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json","RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json","RAM/record-13315a2346aa384bfcf2582431ba45003478e174833fa3e31596ed01fa511926.json"],"work_id":"agent-visualizer"},{"memories":["RAM/record-12eca2ff7fc9914ed6d125ba0e57ba87333240e147c774be1ebee97b63d8928d.json"],"work_id":"agentware-contest-stage-1"},{"memories":["RAM/record-10675fcd1df1ffd2c48d74fbc64e6e3aa8e618f92f50568b62167a2808f69d65.json","RAM/record-6d2e281711447b4dcd40c337866815c79d078be708980afb3c868495fda43070.json"],"work_id":"agentware-contest-stage-2"},{"memories":["RAM/record-c68d3d922a469af5e69b6e799cc2678f7d7531da4604378ef38e4a39a251b998.json"],"work_id":"ethos-convergence-hardening-1"}],"profile":"eutonos.tokenslang.ram-links.v2"}
+{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json","RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json","RAM/record-13315a2346aa384bfcf2582431ba45003478e174833fa3e31596ed01fa511926.json"],"work_id":"agent-visualizer"},{"memories":["RAM/record-12eca2ff7fc9914ed6d125ba0e57ba87333240e147c774be1ebee97b63d8928d.json"],"work_id":"agentware-contest-stage-1"},{"memories":["RAM/record-10675fcd1df1ffd2c48d74fbc64e6e3aa8e618f92f50568b62167a2808f69d65.json","RAM/record-6d2e281711447b4dcd40c337866815c79d078be708980afb3c868495fda43070.json"],"work_id":"agentware-contest-stage-2"},{"memories":["RAM/record-c68d3d922a469af5e69b6e799cc2678f7d7531da4604378ef38e4a39a251b998.json","RAM/record-33c01ddbc0a7918d0bbccf62214c2ce065fe6159a7cdbae7da682c4f7caffdcc.json"],"work_id":"ethos-convergence-hardening-1"}],"profile":"eutonos.tokenslang.ram-links.v2"}
 ```
