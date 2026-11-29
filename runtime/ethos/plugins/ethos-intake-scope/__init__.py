@@ -161,9 +161,11 @@ class IntakeScope:
 
     def _current_item_only(self, parts):
         """Numbered work-orders/N and review-pile/N writes: only the current eligible item (the
-        monitor's rule, publication.current_item), and nothing under a work order once its order.md
-        is complete. Drafts stay writable. A write the guard already allowed can still land after
-        the order is completed or archived (PUB-03a, a labelled known gap)."""
+        monitor's rule, publication.current_item: a later item only after every older completed item
+        is archived, frozen PUB-01), and nothing under a work order once its order.md is complete,
+        except a complete order older than its item's capture (the monitor wakes Intake to redo it).
+        Drafts stay writable. A write the guard already allowed can still land after the order is
+        completed or archived (PUB-03a, a labelled known gap)."""
         if not publication.NUMBER.fullmatch(parts[1]):
             return
         number = parts[1]
@@ -171,8 +173,13 @@ class IntakeScope:
         if number == current:
             return  # its order is a draft, or complete but older than the item (Intake is woken to redo it)
         if publication.has_complete_order(self.root / 'work-orders' / number / 'order.md'):
-            raise NotCurrent(f'work order {number} is complete; its folder is published and closed to Intake '
-                             'writes. Anything more about it goes in a review-pile note for the current item.')
+            raise NotCurrent(f'work order {number} is complete, so its work-orders and review-pile folders are '
+                             'closed to Intake. A late attachment or correction cannot be added by Intake; the '
+                             'owner or operator must add it.')
+        pending = publication.archive_pending(self.root)
+        if current is None and pending:
+            raise NotCurrent(f'item {number} is not eligible yet: item {pending} is complete and not yet archived. '
+                             'The next item becomes eligible once the spool archives it (a few seconds).')
         raise NotCurrent(f'item {number} is not the current eligible item'
                          + (f' ({current}); write only its order and notes.' if current else
                             '; no captured item is waiting for an order.'))

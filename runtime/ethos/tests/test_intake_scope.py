@@ -16,6 +16,7 @@ plugin = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = plugin
 spec.loader.exec_module(plugin)
 from intake_scope_fixture.order_notice import send_notice
+import intake_scope_fixture.order_notice as notice_module  # noqa: E402
 sys.path.insert(0, str(ROOT))
 import inbox as inbox_module  # noqa: E402
 SID = 'local-' + 'a' * 64
@@ -298,8 +299,11 @@ class IntakeScopeTest(unittest.TestCase):
                 self.assertEqual(result['action'], 'block')
                 self.assertIn('current', result['message'])
         self.assertFalse((self.root / 'work-orders/000002').exists())
-        # once 000001's order is complete, 000002 is the current eligible item (the monitor's rule)
+        # once 000001 is archived, 000002 is the current eligible item (PUB-01; the monitor's rule)
         self.order.write_text(complete.format('000001'))
+        (self.root / 'no-work').mkdir(exist_ok=True)
+        inbox_module.complete_orders(self.root / 'inbox', self.root / 'work-orders', self.root / 'originals',
+                                     self.root / 'no-work')
         self.assertIsNone(self.decision('write_file', self.root / 'work-orders/000002/order.md', content='draft'))
         self.assertIsNone(self.decision('write_file', self.root / 'review-pile/000002/note.md', content='n'))
 
@@ -316,12 +320,27 @@ class IntakeScopeTest(unittest.TestCase):
                 result = self.decision('write_file', path, content=content)
                 self.assertEqual(result['action'], 'block')
                 self.assertIn('complete', result['message'])
+                self.assertIn('owner or operator', result['message'])
+                self.assertNotIn('review-pile note', result['message'])
 
     def test_a_complete_order_older_than_its_item_stays_writable_for_that_item(self):
         self.order.write_text('# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n')
         early = (self.item.parent / 'source.json').stat().st_mtime - 60
         os.utime(self.order, (early, early))  # the monitor wakes Intake to write this item's order again
         self.assertIsNone(self.decision('write_file', self.order, content='draft for the captured item'))
+
+    def test_pub01_a_later_item_waits_until_the_completed_item_is_archived(self):
+        self.capture('000002')
+        self.order.write_text('# Work order 000001\n\nWorkrequested placeholder\n\nEND OF ORDER\n')
+        later = self.root / 'work-orders/000002/order.md'
+        result = self.decision('write_file', later, content='draft')
+        self.assertEqual(result['action'], 'block')
+        self.assertIn('000001 is complete and not yet archived', result['message'])
+        (self.root / 'no-work').mkdir(exist_ok=True)
+        inbox_module.complete_orders(self.root / 'inbox', self.root / 'work-orders', self.root / 'originals',
+                                     self.root / 'no-work')
+        self.assertTrue((self.root / 'originals/000001').is_dir())
+        self.assertIsNone(self.decision('write_file', later, content='draft'))
 
     def test_an_item_the_monitor_parked_passes_the_guard_to_the_next_item(self):
         self.capture('000002')
@@ -340,8 +359,10 @@ class IntakeScopeTest(unittest.TestCase):
         (self.root / 'no-work').mkdir(exist_ok=True)
         counts = self.root / 'work-orders/000001/counts.txt'
         counts.write_text('count=10\n')
-        with self.assertRaisesRegex(ValueError, 'not archived'):
-            asyncio.run(send_notice(self.gate, args, **host))
+        from unittest.mock import patch
+        with patch.object(notice_module, 'ARCHIVE_WAIT_SECONDS', 0.2):
+            with self.assertRaisesRegex(ValueError, 'not archived'):
+                asyncio.run(send_notice(self.gate, args, **host))
         self.item.parent.rename(self.root / 'originals/000001')  # a pre-ECH-6 archive: no manifest
         with self.assertRaisesRegex(ValueError, 'unbound'):
             asyncio.run(send_notice(self.gate, args, **host))
@@ -353,6 +374,34 @@ class IntakeScopeTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'differs from its archive manifest'):
             asyncio.run(send_notice(self.gate, args, **host))
         gateway.rpc.assert_not_awaited()
+
+    def test_the_notice_waits_briefly_for_the_spool_to_archive_the_item(self):
+        import threading
+        from unittest.mock import patch
+        args, host, gateway, snapshot = self.notice_fixture(archive=False)
+        gateway.rpc.side_effect = [snapshot, {'admission_id': 'a' * 32}]
+        archive = threading.Timer(0.5, inbox_module.complete_orders, args=(
+            self.root / 'inbox', self.root / 'work-orders', self.root / 'originals', self.root / 'no-work'))
+        (self.root / 'no-work').mkdir(exist_ok=True)
+        with patch.object(notice_module, 'ARCHIVE_WAIT_SECONDS', 5):
+            archive.start()
+            try:
+                result = asyncio.run(send_notice(self.gate, args, **host))
+            finally:
+                archive.join()
+        self.assertEqual(result['state'], 'accepted')
+
+    def test_the_notice_is_refused_when_the_archive_does_not_come_in_time(self):
+        from unittest.mock import patch
+        import time as clock
+        args, host, gateway, _ = self.notice_fixture(archive=False)
+        start = clock.monotonic()
+        with patch.object(notice_module, 'ARCHIVE_WAIT_SECONDS', 0.6):
+            with self.assertRaisesRegex(ValueError, 'not archived'):
+                asyncio.run(send_notice(self.gate, args, **host))
+        self.assertGreaterEqual(clock.monotonic() - start, 0.5)
+        gateway.rpc.assert_not_awaited()
+
 
 if __name__ == '__main__':
     unittest.main()

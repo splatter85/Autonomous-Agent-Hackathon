@@ -734,10 +734,65 @@ class MonitorTest(unittest.TestCase):
         nxt, flags = monitor.worker_order_scan(self.root, {})
         self.assertIsNone(nxt)
         self.assertEqual([(f['number'], f['reason']) for f in flags], [
-            ('000001', 'unbound (no manifest, legacy): held until the owner binds it with inbox.py bind'),
+            ('000001', 'unbound (no manifest, legacy): held until bound with inbox.py bind (operator step)'),
             ('000002', 'held: archived order is missing or not complete (no END OF ORDER line)'),
             ('000003', 'held: archived order in originals reads Work requested: No'),
         ])
+
+    # --- ECH-6 review follow-up ------------------------------------------------------------------
+
+    def test_pub01_b_is_intake_eligible_only_after_a_is_archived(self):
+        """Frozen PUB-01: after A's archive is acknowledged, B becomes Intake-eligible; not before."""
+        import inbox
+        self.desk()
+        self.item('000001', with_order=True)  # A's order is complete; the spool has not archived it yet
+        self.item('000002')
+        self.assertEqual(monitor.inbox_waiting(self.root), ['000002'])  # waiting for an order, but
+        self.assertEqual(monitor.publication.eligible_items(self.root), [])  # not yet eligible
+        gw, record = self.once('intake')
+        self.assertEqual(gw.submits, [])
+        self.assertEqual(record['archive_pending'], '000001')
+        for folder in ('originals', 'no-work'):
+            (self.root / folder).mkdir(exist_ok=True)
+        moved, _, held = inbox.complete_orders(self.root / 'inbox', self.root / 'work-orders',
+                                               self.root / 'originals', self.root / 'no-work')
+        self.assertEqual((moved, held), (['000001'], []))
+        self.assertEqual(monitor.publication.eligible_items(self.root), ['000002'])
+        gw, record = self.once('intake')
+        self.assertEqual(record['identity'], 'intake:000002')
+        self.assertEqual(len(gw.submits), 1)
+
+    def test_every_archived_order_is_flagged_even_after_the_first_ready_one(self):
+        self.desk()
+        self.archive_through_the_spool('000001')
+        damaged = self.archive_through_the_spool('000002', {'counts.txt': 'count=10\n'})
+        (damaged.parent / 'counts.txt').write_text('count=99\n')
+        self.archive_through_the_spool('000003')
+        (self.root / 'originals/000003/package.json').unlink()
+        self.archive_through_the_spool('000004')
+        (self.root / 'originals/000004/source.json').unlink()
+        nxt, flags = monitor.worker_order_scan(self.root, {})
+        self.assertEqual(nxt, '000001')  # first-ready selection is kept
+        self.assertEqual([(f['number'], f['reason'], f.get('hold')) for f in flags], [
+            ('000002', 'held: work-order package differs from its archive manifest '
+                       '(work-orders/000002/counts.txt)', True),
+            ('000003', 'unbound (no manifest, legacy): held until bound with inbox.py bind (operator step)', True),
+            ('000004', 'held: archived item source.json is missing, linked or redirected', True),
+        ])
+        # What --status shows: the watch loop stores each role's record in monitor.json; status prints it.
+        _, record = self.once('worker')
+        self.assertEqual(record['identity'], 'worker:order:000001')
+        self.assertEqual(record['passed_over'] if 'passed_over' in record else [], [])
+        (self.root / '.monitor' / 'monitor.json').write_text(json.dumps({'state': 'running',
+                                                                         'records': {'worker': record}}))
+        import io
+        from contextlib import redirect_stdout
+        out = io.StringIO()
+        with redirect_stdout(out):
+            monitor.status(self.root)
+        shown = json.loads(out.getvalue())['records']['worker']['order_flags']
+        self.assertEqual([(f['number'], f['hold']) for f in shown], [('000002', True), ('000003', True),
+                                                                      ('000004', True)])
 
     def test_a_closed_order_is_not_readmitted(self):
         self.desk()

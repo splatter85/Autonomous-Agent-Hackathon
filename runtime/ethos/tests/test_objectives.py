@@ -310,7 +310,7 @@ class ObjectivesTest(unittest.TestCase):
                              ('000002', 'held: work-order package differs from its archive manifest'),
                              ('000003', 'held: work-order package differs from its archive manifest'),
                              ('000004', 'held: work-order package differs from its archive manifest'),
-                             ('000005', 'unbound (no manifest, legacy)'),
+                             ('000005', 'unbound (no manifest, legacy): held until bound with inbox.py bind (operator step)'),
                              ('000006', 'held: order was archived as no work'),
                              ('000007', 'held: order is not archived in originals yet')):
             with self.subTest(number=number):
@@ -339,6 +339,18 @@ class ObjectivesTest(unittest.TestCase):
         self.assertEqual(resumed['current_task']['id'], 'a')
         closed = self.run_cli('task', '--id', 'a', '--close', '--expect-revision', str(resumed['revision']))
         self.assertIsNone(closed['current_task'])
+
+    def test_resuming_a_parked_task_rechecks_its_package(self):
+        worker = self.bind()
+        order = self.archive('000001', attachments={'counts.txt': 'count=10\n'})
+        self.run_cli('task', '--id', 'a', '--order', '000001', '--state', 'waiting', '--dependency', 'reply')
+        self.run_cli('park', '--session', worker, '--id', 'a')
+        (order.parent / 'counts.txt').write_text('count=99\n')  # a full-access change while parked
+        self.assertIn('held: work-order package differs from its archive manifest',
+                      self.run_cli('resume-parked', '--session', worker, '--id', 'a', ok=False))
+        self.assertIsNone(self.run_cli('status')['current_task'])
+        (order.parent / 'counts.txt').write_text('count=10\n')
+        self.assertEqual(self.run_cli('resume-parked', '--session', worker, '--id', 'a')['current_task']['id'], 'a')
 
     def test_stop_survives_a_reader_briefly_holding_the_record(self):
         import threading

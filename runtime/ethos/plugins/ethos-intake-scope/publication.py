@@ -4,7 +4,9 @@ Which inbox item Intake may work on (the monitor's eligibility rule), and the ar
 package: the archive writes a manifest of work-orders/N (path and SHA-256 of order.md and every
 attachment) into originals/N or no-work/N, folders Intake cannot write. The offer and the
 consumption boundary recompute the package against it and hold the item visibly on any difference.
-The digest detects a full-access change; it does not prevent one.
+The manifest detects a change that leaves the manifest and the task's recorded digest untouched; a
+role that rewrites those too, or deletes the manifest and runs bind, is not detected. It prevents
+nothing.
 
 Stdlib only and no desk imports: the Intake plugin folder is copied alone into its Hermes profile,
 and the checkout's monitor, inbox and objectives load this same file by path.
@@ -22,12 +24,13 @@ SCHEMA = 'ethos.work-order-package.v1'
 
 # Stable hold texts. A held item is listed, never skipped silently, and is not offered or admitted.
 HOLD_CHANGED = 'held: work-order package differs from its archive manifest'
-HOLD_UNBOUND = 'unbound (no manifest, legacy): held until the owner binds it with inbox.py bind'
+HOLD_UNBOUND = 'unbound (no manifest, legacy): held until bound with inbox.py bind (operator step)'
 HOLD_INVALID = 'held: archive manifest is unreadable or malformed'
 HOLD_INCOMPLETE = 'held: archived order is missing or not complete (no END OF ORDER line)'
 HOLD_NO = 'held: archived order in originals reads Work requested: No'
 HOLD_NO_WORK = 'held: order was archived as no work'
 HOLD_UNARCHIVED = 'held: order is not archived in originals yet'
+HOLD_SOURCE = 'held: archived item source.json is missing, linked or redirected'
 
 
 def redirected(path: Path) -> bool:
@@ -89,17 +92,17 @@ def order_header(order: Path, number: str):
 
 # --- Intake eligibility (one rule for the monitor's wake and Intake's write guard) -----------------
 
-def inbox_waiting(root: Path) -> list:
-    """Numbers of captured inbox items whose work order is not complete yet.
+def _captured_items(root: Path) -> list:
+    """[(number, order complete)] for captured inbox items, oldest first.
 
-    An order written before its item was captured is not about that item: Intake is woken for it.
+    An order written before its item was captured is not about that item: it counts as not complete.
     A numbered folder without a manifest is not a captured item; the spool sets it aside.
     """
-    waiting = []
     inbox = root / 'inbox'
     if not inbox.is_dir():
-        return waiting
-    for item in sorted(inbox.iterdir()):
+        return []
+    items = []
+    for item in sorted(inbox.iterdir(), key=lambda p: (len(p.name), p.name)):
         if not (item.is_dir() and item.name.isdigit()) or not (item / 'source.json').is_file():
             continue
         order = root / 'work-orders' / item.name / 'order.md'
@@ -107,9 +110,18 @@ def inbox_waiting(root: Path) -> list:
             done = has_complete_order(order) and not order_predates_capture(order, item / 'source.json')
         except OSError:
             done = False
-        if not done:
-            waiting.append(item.name)
-    return waiting
+        items.append((item.name, done))
+    return items
+
+
+def inbox_waiting(root: Path) -> list:
+    """Numbers of captured inbox items whose work order is not complete yet."""
+    return [number for number, done in _captured_items(root) if not done]
+
+
+def archive_pending(root: Path):
+    """The oldest captured item whose order is complete but which the spool has not archived yet."""
+    return next((number for number, done in _captured_items(root) if done), None)
 
 
 def parked_intake_items(root: Path) -> set:
@@ -126,7 +138,16 @@ def parked_intake_items(root: Path) -> set:
 
 
 def eligible_items(root: Path, parked=frozenset()) -> list:
-    return [number for number in inbox_waiting(root) if number not in parked]
+    """Waiting items Intake may work on, oldest first (frozen PUB-01).
+
+    An item becomes eligible only after every older item with a complete order has been archived to
+    originals/ or no-work/: a later item waits behind archive_pending, and the monitor does not wake
+    Intake for it. Items the monitor parked are passed over.
+    """
+    items = _captured_items(root)
+    barrier = next((number for number, done in items if done), None)
+    return [number for number, done in items if not done and number not in parked
+            and (barrier is None or (len(number), number) < (len(barrier), barrier))]
 
 
 def current_item(root: Path, parked=frozenset()):

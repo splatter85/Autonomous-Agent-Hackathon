@@ -389,6 +389,7 @@ def resume_parked(root: Path, task_id: str, session_id: str, expected_revision: 
         if data.get('current_task'):
             raise ValueError(f"task {data['current_task'].get('id')} is active; close or park it first")
         task = {key: value for key, value in match[0].items() if key != 'parked_by'}
+        recheck_package(root, task)
         data['current_task'] = dict(task, state='open', resumed_by=identity)
         data['parked_tasks'] = [task for task in parked if task.get('id') != task_id]
         data['revision'] += 1
@@ -431,12 +432,24 @@ def previous_order(task) -> str | None:
 def check_revision(data: dict, expected: int | None) -> None:
     """TASK-STALE-01: a transition quoting an older revision is a stale observation and changes nothing.
 
-    The token is optional (a call without it behaves as before); the Worker's wake and status give
-    the current revision.
+    The token is optional (a call without it behaves as before). `objectives.py status` and the output
+    of every task command give the current revision; the monitor's wake text does not.
     """
     if expected is not None and data.get('revision') != expected:
         raise ValueError(f"stale observation: the desk record is at revision {data.get('revision')}, not "
                          f'{expected}; read objectives.py status and retry with the current revision')
+
+
+def recheck_package(root: Path, task: dict) -> None:
+    """Resuming a parked task re-runs the admission check for a task that recorded a package binding:
+    a changed package, or a manifest that is no longer the one bound at admission, is held."""
+    bound = task.get('package')
+    if not isinstance(bound, dict) or not isinstance(task.get('order'), str):
+        return
+    evidence = admit_package(root, task['order'])
+    if evidence.get('manifest_sha256') != bound.get('manifest_sha256'):
+        raise ValueError(f'{publication.HOLD_CHANGED} (the archive manifest is not the one bound at admission); '
+                         'the parked task was not resumed')
 
 
 def admit_package(root: Path, order: str) -> dict:

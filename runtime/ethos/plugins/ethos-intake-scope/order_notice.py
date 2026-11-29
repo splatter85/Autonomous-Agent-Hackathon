@@ -3,10 +3,24 @@ import json
 import re
 import sqlite3
 import subprocess
+import time
 import uuid
 from contextlib import asynccontextmanager, closing
 from pathlib import Path
 from urllib.parse import urlsplit
+
+# Intake sends the pointer right after END OF ORDER; the spool archives on its next pass (about 2 s).
+ARCHIVE_WAIT_SECONDS, ARCHIVE_POLL_SECONDS = 10.0, 0.25
+
+
+def archived_hold(root, number, publication):
+    """The admission hold for the order, waiting a bounded time for the spool to archive it."""
+    deadline = time.monotonic() + ARCHIVE_WAIT_SECONDS
+    while True:
+        hold, _ = publication.admission_hold(root, number)
+        if hold != publication.HOLD_UNARCHIVED or time.monotonic() >= deadline:
+            return hold
+        time.sleep(ARCHIVE_POLL_SECONDS)
 
 
 @asynccontextmanager
@@ -56,9 +70,10 @@ def destination(scope, host_session, host_profile, host_route, path):
     if any(task.get('order') == relative for task in desk.get('parked_tasks') or []):
         raise ValueError('this work order already has a parked task')
     number = path.parent.name
-    # ECH-6: the pointer goes only to an archived package that still matches its manifest; before the
-    # spool archives the item, or on any hold, the monitor's order scan is the (visible) fallback.
-    hold, _ = publication.admission_hold(scope.root, number)
+    # ECH-6: the pointer goes only to an archived package that still matches its manifest. It waits up
+    # to ARCHIVE_WAIT_SECONDS for the spool's archive; after that, or on any other hold, it is refused and
+    # the monitor's order scan is the (visible) fallback.
+    hold = archived_hold(scope.root, number, publication)
     if hold:
         raise ValueError(hold)
     manifest = scope.root / 'originals' / number / 'source.json'

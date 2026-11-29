@@ -634,11 +634,13 @@ def request_stop(root: Path, timeout: float = 15.0) -> int:
 
 
 def bind_legacy(root: Path, number: str) -> dict:
-    """Owner release of a pre-ECH-6 archive: record its current package as the bound one.
+    """Operator convention for a pre-ECH-6 archive: record the bytes now in work-orders/N as its package.
 
     The monitor and the Worker's admission hold an archive without a manifest as "unbound (no
-    manifest, legacy)". Binding says the owner accepts the bytes now in work-orders/N; it never
-    replaces an existing manifest. Any full-access role could run it too: it records, not prevents.
+    manifest, legacy)". Binding writes the manifest from the current bytes and never replaces an
+    existing one. It is not an attributable owner acceptance and not a security boundary: whoever
+    runs it is not recorded, and any full-access role (Worker, Director, Continuity) can run it, or
+    delete a manifest and run it, without being detected.
     """
     if not publication.NUMBER.fullmatch(number or ''):
         raise ValueError('bind needs an item number such as 000001')
@@ -647,7 +649,13 @@ def bind_legacy(root: Path, number: str) -> dict:
         manifest = archive / publication.MANIFEST
         if manifest.exists() or is_redirected(manifest):
             raise ValueError(f'originals/{number} already has a manifest; nothing bound')
-        write_json(manifest, publication.package_record(root, number))
+        record = publication.package_record(root, number)
+        scratch = archive / f'.{publication.MANIFEST}.{os.getpid()}.tmp'
+        try:
+            write_json(scratch, record)
+            os.link(scratch, manifest)  # complete file appears at once; fails if a manifest appeared
+        finally:
+            scratch.unlink(missing_ok=True)
     status, evidence = publication.check_package(root, number, archive)
     return {'bound': number, **evidence} if status == 'bound' else {'bound': number, 'check': evidence}
 
@@ -707,7 +715,7 @@ def main():
     parser.add_argument('--mailpit')
     parser.add_argument('--mailbox', default='receiving@ourshop.test.invalid')
     parser.add_argument('action', choices=('scan', 'watch', 'stop', 'status', 'bind'))
-    parser.add_argument('number', nargs='?', help='bind: the legacy archived item the owner binds')
+    parser.add_argument('number', nargs='?', help='bind (operator step, not an owner attestation): the legacy archived item to bind')
     args = parser.parse_args()
     try:
         mail = Mailpit(args.mailpit, args.mailbox) if args.mailpit else None
