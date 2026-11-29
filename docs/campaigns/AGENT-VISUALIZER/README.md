@@ -337,3 +337,19 @@ Remaining limits include the fixed-camera rig, Pixel handheld hat, brief Sonny f
 ## AV20 / Package E — Receiving & Delivery Expansion (2026-11-29)
 
 Owner requested source-specific incoming delivery, four walking couriers with twelve distinct drop-off routines, a physical paper feeder, and three genuinely distinct intake and tube designs. The [detailed specification](../../../visualizer/prototype/work-notes/polish-e-specification.md) owns scope and acceptance. Implemented and E6-qualified at a85f798ef000934022b64dcfaba782e4e99552e2: 252 tests, 27 equipment combinations, all twelve deliveries, four native films and independent source/audio/repair review. Preserve the qualified C21 baseline, AV16 unresolved source gates, and existing stage identities. Canonical viewer only, with entry-specific adapters and pinned release copies.
+
+## Package F continuation - F1/F2 qualified (2026-11-29)
+
+The owner approved a separate [Package F campaign](../AGENT-VISUALIZER-POLISH-F/README.md), native ID
+agent-visualizer-polish-f, to add a modular Animation Test Studio and a few original, better-quality
+background colleagues. F1/F2 are engineering-qualified; target/native delivery is recorded in the
+[F1/F2 closeout](../../../visualizer/prototype/work-notes/polish-f-f1-f2-closeout.md).
+The [next-instance handoff](../../../visualizer/prototype/work-notes/polish-f-handoff.md) starts at F3.
+
+The [canonical studio](../../../visualizer/prototype/test-studio.html) uses the existing viewer and a
+[source-bound catalog](../../../visualizer/prototype/test-studio-catalog.mjs): 227 entries, 200 direct
+controls and 27 coupled/source reference entries across nine modules. Its explicit synthetic mode
+disables actual source attachment, sandbox control, DJ startup and normal preferences/discovery storage.
+F3 inspection/capture, F4 three distinct original supporting colleagues, F5 confirmed supporting-scene
+polish and F6 consolidated qualification remain planned. New colleague art is not yet implemented.
+Qualified A-E/C21, the existing AV stage map, AV16 and owner listening/visual/fatigue gates stay intact.

@@ -2896,6 +2896,267 @@
       "summary": "E1-E6: source-specific email tube and walking desk-drop delivery, shared feeder anchors, three distinct machine and pipe styles, four original couriers with twelve choreographies, audiovisual integration and consolidated qualification. See visualizer/prototype/work-notes/polish-e-specification.md. Preserve AV16 and owner acceptance; canonical viewer only.",
       "title": "Receiving & Delivery Expansion (Package E)",
       "type": "stage"
+    },
+    {
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "gpt-6.2-astra",
+              "session": null
+            },
+            "event_id": "3cd1718d-738e-5350-bd8b-f16dd14a567c",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T19:18:46.206072+00:00"
+          },
+          "events": [
+            {
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "b8a8a5f7-a4a1-5269-a32c-4cb1d615e432",
+              "human": null,
+              "kind": "stage-order",
+              "order": [
+                "agent-visualizer-polish-f-f1",
+                "agent-visualizer-polish-f-f2",
+                "agent-visualizer-polish-f-f3",
+                "agent-visualizer-polish-f-f4",
+                "agent-visualizer-polish-f-f5",
+                "agent-visualizer-polish-f-f6"
+              ],
+              "reason": "Owner approved F1-F6 Package F sequence; preserve all earlier campaigns and AV stages.",
+              "recorded_at": "2026-11-29T19:33:22.337856+00:00"
+            }
+          ],
+          "profile": "eutonos.work-attribution.v1"
+        },
+        "stage_order": {
+          "history": [
+            {
+              "event_id": "b8a8a5f7-a4a1-5269-a32c-4cb1d615e432",
+              "from": {
+                "agent-visualizer-polish-f-f1": null,
+                "agent-visualizer-polish-f-f2": null,
+                "agent-visualizer-polish-f-f3": null,
+                "agent-visualizer-polish-f-f4": null,
+                "agent-visualizer-polish-f-f5": null,
+                "agent-visualizer-polish-f-f6": null
+              },
+              "order": [
+                "agent-visualizer-polish-f-f1",
+                "agent-visualizer-polish-f-f2",
+                "agent-visualizer-polish-f-f3",
+                "agent-visualizer-polish-f-f4",
+                "agent-visualizer-polish-f-f5",
+                "agent-visualizer-polish-f-f6"
+              ],
+              "reason": "Owner approved F1-F6 Package F sequence; preserve all earlier campaigns and AV stages.",
+              "recorded_at": "2026-11-29T19:33:22.337856+00:00",
+              "to": {
+                "agent-visualizer-polish-f-f1": "F1",
+                "agent-visualizer-polish-f-f2": "F2",
+                "agent-visualizer-polish-f-f3": "F3",
+                "agent-visualizer-polish-f-f4": "F4",
+                "agent-visualizer-polish-f-f5": "F5",
+                "agent-visualizer-polish-f-f6": "F6"
+              }
+            }
+          ],
+          "profile": "eutonos.stage-order.v1",
+          "rows": [
+            {
+              "former_labels": [],
+              "id": "agent-visualizer-polish-f-f1",
+              "label": "F1"
+            },
+            {
+              "former_labels": [],
+              "id": "agent-visualizer-polish-f-f2",
+              "label": "F2"
+            },
+            {
+              "former_labels": [],
+              "id": "agent-visualizer-polish-f-f3",
+              "label": "F3"
+            },
+            {
+              "former_labels": [],
+              "id": "agent-visualizer-polish-f-f4",
+              "label": "F4"
+            },
+            {
+              "former_labels": [],
+              "id": "agent-visualizer-polish-f-f5",
+              "label": "F5"
+            },
+            {
+              "former_labels": [],
+              "id": "agent-visualizer-polish-f-f6",
+              "label": "F6"
+            }
+          ]
+        }
+      },
+      "id": "agent-visualizer-polish-f",
+      "status": "active",
+      "summary": "Owner approved 2026-11-29. Related to agent-visualizer; implement F1/F2 here, F3-F6 in a new instance with handoff. Windows Splatter only, canonical rendering and synthetic test state. Three original supporting colleague designs planned. Preserve qualified A-E/C21, AV16 and owner acceptance.",
+      "title": "Package F - Animation Test Studio and Supporting Cast",
+      "type": "campaign"
+    },
+    {
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "gpt-6.2-astra",
+              "session": null
+            },
+            "event_id": "8e9cc8d2-1c39-509f-84b9-007da85a9785",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T19:18:46.206072+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-polish-f-f1",
+      "parent_id": "agent-visualizer-polish-f",
+      "status": "active",
+      "summary": "Inventory every existing worker, receiving, office, environment, audio and camera event; source-bound canonical registry with variants, prerequisites and phase metadata.",
+      "title": "F1 - Event inventory and registry",
+      "type": "stage"
+    },
+    {
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "gpt-6.2-astra",
+              "session": null
+            },
+            "event_id": "c0cd5e06-83c4-5872-ab04-5e51a1f281c9",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T19:18:46.206072+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-polish-f-f2",
+      "parent_id": "agent-visualizer-polish-f",
+      "status": "active",
+      "summary": "Build an isolated synthetic test page with module buttons using the canonical renderer, observed transport state, context selection and safe cleanup; verify focused browser/runtime regressions.",
+      "title": "F2 - Modular Animation Test Studio",
+      "type": "stage"
+    },
+    {
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "gpt-6.2-astra",
+              "session": null
+            },
+            "event_id": "23192eed-898f-57ae-814f-167add4a6245",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T19:18:46.206072+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-polish-f-f3",
+      "parent_id": "agent-visualizer-polish-f",
+      "status": "planned",
+      "summary": "Add qualified close-up/solo inspection, deterministic phase capture and batch visual review tools; exact timing and stateful replay only where supported.",
+      "title": "F3 - Inspection and capture tools",
+      "type": "stage"
+    },
+    {
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "gpt-6.2-astra",
+              "session": null
+            },
+            "event_id": "b16af294-8532-5fa7-baf4-dda8b1242c18",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T19:18:46.206072+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-polish-f-f4",
+      "parent_id": "agent-visualizer-polish-f",
+      "status": "planned",
+      "summary": "Design and implement a few distinct original supporting robots with above-average materials, silhouettes, gait and contact; simpler hands than the main Worker; preserve established office choreography.",
+      "title": "F4 - Original background colleagues",
+      "type": "stage"
+    },
+    {
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "gpt-6.2-astra",
+              "session": null
+            },
+            "event_id": "3918728b-b78d-55a1-89f2-9179ed7c2eb0",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T19:18:46.206072+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-polish-f-f5",
+      "parent_id": "agent-visualizer-polish-f",
+      "status": "planned",
+      "summary": "Refine confirmed background prop, vehicle, lighting and occlusion shortcomings after F4 review; retain common geometry and avoid unrelated optional expansion.",
+      "title": "F5 - Supporting scene visual polish",
+      "type": "stage"
+    },
+    {
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "gpt-6.2-astra",
+              "session": null
+            },
+            "event_id": "1f122491-3663-556c-87e1-f1721cef9318",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T19:18:46.206072+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-polish-f-f6",
+      "parent_id": "agent-visualizer-polish-f",
+      "status": "planned",
+      "summary": "Independently review actual rendered stills/motion, all new colleagues and interactions; qualify regression, Windows performance and canonical export/refresh; preserve AV16 and owner listening acceptance.",
+      "title": "F6 - Consolidated qualification and release",
+      "type": "stage"
     }
   ],
   "profile": "eutonos.tokenslang.board.v1"

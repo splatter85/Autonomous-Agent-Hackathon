@@ -27,7 +27,7 @@ export function createLifePolicy({seed=14741}={}){
  let now=0,foreground=null,background=null,reaction=null,pending=null,lastMedium=-Infinity,lastMajor=-Infinity;
  let nextOffice=45000,birthdayUsed=false,deskPops=0,serial=0,passers=0,lastContext=null,disposed=false;
  const finish=()=>{foreground=null;background=null;reaction=null;pending=null;nextOffice=now+45000;};
- function request(kind,id,{major=false,preview=false,variant=0}={}){
+ function request(kind,id,{major=false,preview=false,variant=0,walking}={}){
   if(disposed||typeof id!=='string'||!id||seen.has(id))return false;
   if(!['arrival','completion','blocked',...Object.keys(DURATIONS)].includes(kind))return false;
   seen.add(id);if(seen.size>2048)seen.delete(seen.values().next().value);
@@ -36,6 +36,7 @@ export function createLifePolicy({seed=14741}={}){
   }
   pending={kind:kind==='completion'?(major?MAJOR[Math.floor(random()*MAJOR.length)]:'thumbs'):kind,id,preview,created:now};
   if(kind===CART_STORY)pending.variant=storyVariant(variant);
+  if(preview&&kind==='passer'&&typeof walking==='boolean')pending.walking=walking;
   return true;
  }
  function step(time,context={}){
@@ -57,6 +58,7 @@ export function createLifePolicy({seed=14741}={}){
    if(safe&&(preview||now-lastMedium>=30000)&&(!isMajor||preview||now-lastMajor>=300000)){
     const task={kind,id,start:now,popCounted:false,preview};
     if(kind===CART_STORY)task.variant=pending.variant;
+    if(kind==='passer'&&typeof pending.walking==='boolean')task.walking=pending.walking;
     if(isBackground){background=task;if(kind==='birthday'&&!preview)birthdayUsed=true;}
     else {foreground=task;lastMedium=now;if(isMajor)lastMajor=now;}
     pending=null;
@@ -484,7 +486,7 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
   if(front.parentNode!==target)target.append(front);
  }
  return {sample,observe:policy.request,updateContacts,
-  preview(kind,{variant=0}={}){return policy.request(kind,'preview-'+Date.now()+'-'+Math.random(),{preview:true,variant});},
+  preview(kind,{variant=0,walking}={}){return policy.request(kind,'preview-'+Date.now()+'-'+Math.random(),{preview:true,variant,walking});},
   cancel({retire=false}={}){if(disposed)return;policy.cancel();clearRear({retire});clearFront();latest={...latest,foreground:null,background:null,reaction:null};},
   snapshot(){
    const task=latest.background;

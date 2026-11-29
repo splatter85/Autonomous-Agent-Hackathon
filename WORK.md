@@ -32,3 +32,12 @@ The [Agent Visualizer campaign](docs/campaigns/AGENT-VISUALIZER/README.md), nati
 The actual Hermes Stage4 readback verifies six historical order/task joins, four effective report tables and three independent deliveries, with Builder's recorded partial findings retained. The later Hermes adapter now passes bounded actual source-to-screen and poll-recovery checks. AV16 still needs qualification of source coverage, consistent cuts, freshness meaning and restart history. The canonical static reader remains disabled; the adapter supplies an explicit loopback configuration when served. The Codex backup was inspected read-only; C21 does not deploy a copy or change either desk.
 
 AV11 and AV15 retain listening and fatigue checks. AV17 retains final owner acceptance. The visualizer work runs alongside the receiving-desk build above. Use `python -X utf8 tools/eutonos_project.py workflow expert precheck agent-visualizer` for the native checkpoint and linked RAM.
+
+### Package F pickup (November 29, 2026)
+
+The separate [Package F campaign](docs/campaigns/AGENT-VISUALIZER-POLISH-F/README.md), native ID
+agent-visualizer-polish-f, adds a modular synthetic test studio and plans new background colleagues.
+F1/F2 engineering qualification is complete; [delivery and continuation](visualizer/prototype/work-notes/polish-f-handoff.md)
+record publication/native state and the next F3 boundary. F3-F6 are planned for a new instance.
+Package E E1-E6 is already qualified/integrated; A-D/C21 and AV16/owner acceptance stay separate.
+This does not replace the contest Builder selection above.

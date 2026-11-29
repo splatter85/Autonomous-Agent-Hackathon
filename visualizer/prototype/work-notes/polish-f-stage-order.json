@@ -1,0 +1,119 @@
+{
+  "profile": "eutonos.tokenslang.write-batch.v1",
+  "operation_id": "package-f-stage-order-20261129",
+  "operations": [
+    {
+      "kind": "update",
+      "request": {
+        "owner_path": "docs/WORK_ITEMS.md",
+        "expected_sha256": "8d214dbbe9019812d2461723325413eff6739cc4ffa6280744c961d9e35720b6",
+        "item_id": "agent-visualizer-polish-f",
+        "changes": {
+          "title": "Package F - Animation Test Studio and Supporting Cast",
+          "summary": "Owner approved 2026-11-29. Related to agent-visualizer; implement F1/F2 here, F3-F6 in a new instance with handoff. Windows Splatter only, canonical rendering and synthetic test state. Three original supporting colleague designs planned. Preserve qualified A-E/C21, AV16 and owner acceptance."
+        }
+      }
+    },
+    {
+      "kind": "update",
+      "request": {
+        "owner_path": "docs/WORK_ITEMS.md",
+        "expected_sha256": "8d214dbbe9019812d2461723325413eff6739cc4ffa6280744c961d9e35720b6",
+        "item_id": "agent-visualizer-polish-f-f1",
+        "changes": {
+          "title": "F1 - Event inventory and registry"
+        }
+      }
+    },
+    {
+      "kind": "update",
+      "request": {
+        "owner_path": "docs/WORK_ITEMS.md",
+        "expected_sha256": "8d214dbbe9019812d2461723325413eff6739cc4ffa6280744c961d9e35720b6",
+        "item_id": "agent-visualizer-polish-f-f2",
+        "changes": {
+          "title": "F2 - Modular Animation Test Studio"
+        }
+      }
+    },
+    {
+      "kind": "update",
+      "request": {
+        "owner_path": "docs/WORK_ITEMS.md",
+        "expected_sha256": "8d214dbbe9019812d2461723325413eff6739cc4ffa6280744c961d9e35720b6",
+        "item_id": "agent-visualizer-polish-f-f3",
+        "changes": {
+          "title": "F3 - Inspection and capture tools"
+        }
+      }
+    },
+    {
+      "kind": "update",
+      "request": {
+        "owner_path": "docs/WORK_ITEMS.md",
+        "expected_sha256": "8d214dbbe9019812d2461723325413eff6739cc4ffa6280744c961d9e35720b6",
+        "item_id": "agent-visualizer-polish-f-f4",
+        "changes": {
+          "title": "F4 - Original background colleagues"
+        }
+      }
+    },
+    {
+      "kind": "update",
+      "request": {
+        "owner_path": "docs/WORK_ITEMS.md",
+        "expected_sha256": "8d214dbbe9019812d2461723325413eff6739cc4ffa6280744c961d9e35720b6",
+        "item_id": "agent-visualizer-polish-f-f5",
+        "changes": {
+          "title": "F5 - Supporting scene visual polish"
+        }
+      }
+    },
+    {
+      "kind": "update",
+      "request": {
+        "owner_path": "docs/WORK_ITEMS.md",
+        "expected_sha256": "8d214dbbe9019812d2461723325413eff6739cc4ffa6280744c961d9e35720b6",
+        "item_id": "agent-visualizer-polish-f-f6",
+        "changes": {
+          "title": "F6 - Consolidated qualification and release"
+        }
+      }
+    },
+    {
+      "kind": "stage-order",
+      "request": {
+        "campaign_id": "agent-visualizer-polish-f",
+        "owner_path": "docs/WORK_ITEMS.md",
+        "expected_sha256": "8d214dbbe9019812d2461723325413eff6739cc4ffa6280744c961d9e35720b6",
+        "reason": "Owner approved F1-F6 Package F sequence; preserve all earlier campaigns and AV stages.",
+        "rows": [
+          {
+            "id": "agent-visualizer-polish-f-f1",
+            "label": "F1"
+          },
+          {
+            "id": "agent-visualizer-polish-f-f2",
+            "label": "F2"
+          },
+          {
+            "id": "agent-visualizer-polish-f-f3",
+            "label": "F3"
+          },
+          {
+            "id": "agent-visualizer-polish-f-f4",
+            "label": "F4"
+          },
+          {
+            "id": "agent-visualizer-polish-f-f5",
+            "label": "F5"
+          },
+          {
+            "id": "agent-visualizer-polish-f-f6",
+            "label": "F6"
+          }
+        ]
+      }
+    }
+  ]
+}

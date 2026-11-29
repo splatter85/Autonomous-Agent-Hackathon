@@ -155,3 +155,23 @@ Combined qualification: 213 tests; 36 source/input/view routes plus supplemental
 ## Package E / AV20 — Receiving & Delivery Expansion (engineering-qualified, 2026-11-29)
 
 Owner approved the detailed [E1–E6 plan](prototype/work-notes/polish-e-specification.md): email tube delivery, walking desk-drop couriers, common feeder and tray anchors, three machine and pipe families, twelve courier routines, and combined audiovisual/source qualification. This new native stage is implemented and consolidated-qualified at a85f798ef000934022b64dcfaba782e4e99552e2. It preserves A–D and C21. [Closeout](prototype/work-notes/polish-e-closeout.md), [actual render/motion/source/audio evidence](prototype/evidence/polish-e/qualification/README.md), and [delivery records](prototype/evidence/polish-e/delivery.md) cover 252 passing tests, 27 equipment combinations, twelve deliveries, four native films, 7,940 matched Windows frame intervals and the 79-file pinned export/refresh. AV16 and owner acceptance remain separate.
+
+## Package F - Animation Test Studio and Supporting Cast (2026-11-29)
+
+Owner approved [Package F](../docs/campaigns/AGENT-VISUALIZER-POLISH-F/README.md) and execution of F1/F2 here.
+The [inventory](prototype/work-notes/polish-f-event-inventory.md) covers worker and background events.
+F1/F2 are engineering-qualified: 227 catalog entries, 200 direct controls, 27 reference entries,
+265 Node tests and final Windows actual-browser control/lifecycle review.
+[Closeout](prototype/work-notes/polish-f-f1-f2-closeout.md) and [handoff](prototype/work-notes/polish-f-handoff.md).
+
+| Stage | Outcome | State |
+| --- | --- | --- |
+| F1 | Complete event registry, variants, phases and source references | Engineering-qualified |
+| F2 | Modular isolated synthetic studio using the canonical viewer | Engineering-qualified |
+| F3 | Inspector and repeatable capture tools | Planned for next instance |
+| F4 | Three distinct original supporting colleagues with improved material/rig quality | Planned |
+| F5 | Confirmed supporting prop/vehicle/contact/occlusion polish | Planned |
+| F6 | Consolidated non-author art/motion, Windows performance and release checks | Planned |
+
+The new colleagues can use simpler hands than the main Worker, with convincing wrists, grips and gait.
+No artwork is changed in F1/F2. Preserve the existing qualified E release and separate AV16/owner gates.

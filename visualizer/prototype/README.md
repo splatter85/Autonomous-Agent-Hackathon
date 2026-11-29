@@ -173,3 +173,16 @@ Use the Intake, Incoming pipe and Outgoing pipe selectors to choose equipment in
 Actual maintained receipts animate only when a new accepted source occurrence includes qualified original capture evidence. Snapshots, imports and reconnects remain quiet; unavailable route data stays neutral. Delivery presentation is bounded and cannot delay source counters or change Worker/review/destination facts. The default source stays disabled. Reduced motion and Stop remain respected.
 
 [Package E implementation and limits](work-notes/polish-e-closeout.md) · [Actual rendered/motion qualification](evidence/polish-e/qualification/README.md) · [Runtime source contract](RUNTIME_INTERFACE.md#av20--package-e-optional-original-capture-evidence) · [Pinned distribution](../RUNTIME_DISTRIBUTION.md).
+
+## Animation Test Studio (Package F)
+
+Open [test-studio.html](test-studio.html) for the searchable, nine-module rehearsal page.
+It uses this same canonical renderer in explicitly isolated synthetic mode, with 200 direct controls
+and 27 documented coupled/source conditions. Select a case, choose scene settings, then Play or Replay.
+Pause/Resume and 0.5x/1x/2x affect visual playback; sound auditions retain natural timing.
+Stop and Reset clear the synthetic run. Source attachment, sandbox jobs and automatic DJ are disabled.
+Normal viewer settings and discovery history are untouched.
+
+[Complete inventory](work-notes/polish-f-event-inventory.md),
+[qualified F1/F2 scope](work-notes/polish-f-f1-f2-closeout.md),
+[remaining F3-F6 handoff](work-notes/polish-f-handoff.md).

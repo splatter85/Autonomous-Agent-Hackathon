@@ -77,3 +77,9 @@ prototype/scene.js
 prototype/sound.js
 prototype/styles.css
 prototype/work-list.js
+prototype/test-studio.html
+prototype/test-studio.css
+prototype/test-studio.mjs
+prototype/test-studio-catalog.mjs
+prototype/test-studio-performers.mjs
+prototype/test-studio-runtime.mjs

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Animation test studio · The Operator’s Workshop</title>
+  <link rel="stylesheet" href="./test-studio.css">
+  <script type="module">
+    import('./test-studio.mjs').catch(() => {
+      document.getElementById('stage-message-text').textContent = 'The studio could not load its animation library.';
+      const retry = document.getElementById('retry-viewer');
+      retry.hidden = false;
+      retry.addEventListener('click', () => location.reload(), {once: true});
+      document.getElementById('transport-state').textContent = 'Error';
+    });
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="title-block">
+        <p class="workshop-name">The Operator’s Workshop</p>
+        <h1>Animation test studio</h1>
+      </div>
+      <p class="source-note"><span aria-hidden="true"></span>Synthetic session</p>
+    </div>
+  </header>
+
+  <main class="studio-layout">
+    <section class="workbench" aria-labelledby="preview-heading">
+      <div class="preview-card">
+        <div class="preview-heading">
+          <h2 id="preview-heading" tabindex="-1">Workstation preview</h2>
+          <span id="transport-state" class="state-chip">Loading</span>
+        </div>
+        <div class="stage">
+          <iframe id="viewer" title="Synthetic workstation animation" tabindex="-1"></iframe>
+          <div class="stage-message" id="stage-message">
+            <p id="stage-message-text" role="status">Loading the workstation…</p>
+            <button id="retry-viewer" type="button" hidden>Reload preview</button>
+          </div>
+        </div>
+        <div class="preview-body">
+          <h3 id="current-name">Choose an animation</h3>
+          <p id="run-feedback" aria-live="polite" role="status">Select a play button in the animation library.</p>
+          <fieldset class="transport" id="transport" disabled>
+            <legend class="sr-only">Playback</legend>
+            <button type="button" class="primary" id="play">Play</button>
+            <button type="button" id="pause">Pause</button>
+            <button type="button" id="stop">Stop</button>
+            <button type="button" id="reset">Reset</button>
+          </fieldset>
+          <div class="options-line">
+            <label for="speed">Visual speed <select id="speed" disabled><option value="1">1×</option></select></label>
+            <label for="repeat"><input type="checkbox" id="repeat" disabled> Repeat</label>
+            <p id="transport-note"></p>
+          </div>
+          <a class="browse-link" href="#catalog-heading">Browse animations</a>
+          <details id="event-details" hidden>
+            <summary>Event details</summary>
+            <dl id="event-info"></dl>
+          </details>
+        </div>
+      </div>
+      <details class="context-card" open>
+        <summary>Scene settings</summary>
+        <fieldset class="context-controls" id="context" disabled>
+          <legend class="sr-only">Change the synthetic scene</legend>
+          <p class="setting-hint">Changes apply the next time you play an animation.</p>
+          <div class="context-pair" id="scene-fields"></div>
+          <div class="material-fields" id="style-fields"></div>
+          <div class="context-toggles">
+            <label><input type="checkbox" id="sound"> Preview sound</label>
+            <label><input type="checkbox" id="reduced-motion"> Reduced motion</label>
+          </div>
+        </fieldset>
+      </details>
+    </section>
+
+    <section class="library" aria-labelledby="catalog-heading">
+      <div class="library-tools">
+        <div class="library-heading">
+          <h2 id="catalog-heading" tabindex="-1">Animation library</h2>
+          <span id="catalog-count" aria-live="polite"></span>
+        </div>
+        <label class="sr-only" for="search">Search animation library</label>
+        <input type="search" id="search" placeholder="Search animations, phases or modules…" autocomplete="off">
+        <div class="filters">
+          <label for="module-filter">Module<select id="module-filter"><option value="">All modules</option></select></label>
+          <label for="availability-filter">Availability<select id="availability-filter"><option value="">All entries</option><option value="play">Playable</option><option value="reference">Reference only</option></select></label>
+        </div>
+      </div>
+      <div class="library-results" id="catalog-list" tabindex="0" role="region" aria-label="Filtered animations"></div>
+      <div class="empty-results" id="empty-results" hidden>
+        <p>No matching animations.</p>
+        <button type="button" id="clear-filters">Clear filters</button>
+      </div>
+    </section>
+    <noscript>Enable JavaScript to run the animation test studio.</noscript>
+  </main>
+</body>
+</html>

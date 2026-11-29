@@ -359,3 +359,20 @@ Email uses authoritative capture evidence for pneumatic arrival and a visible gr
 252 tests pass. Final actual 27-equipment/12-delivery matrix,21 email positions,four native films,all-cast source/UI/lifecycle checks and independently retested defects pass. Matched same-PC ABBA has7,940 intervals,~60FPS,p95 16.7–16.8ms,max16.8ms,none>25ms. Active Tank adds.556ms task/interval against baseline idle; existing scenarios add-.009 to.090ms. Added resources and bounded heap behavior are reported without universal performance claims. The canonical export has79 payloads/13,361,575 bytes (+81,689), all hash-verified;12 fresh/no-op/tamper/refresh/config/race/backup checks pass. Separate Hermes/Codex copies are staged, not deployed.
 
 [Closeout](prototype/work-notes/polish-e-closeout.md), [independent qualification](prototype/evidence/polish-e/qualification/README.md), [exact target/native/NAV/RAM and handoff receipt](prototype/evidence/polish-e/delivery.md). Existing AV16 consistent-cut/coverage/restart and owner visual/listening/fatigue acceptance remain separate. No live desk mutation, separate backup deployment or contest submission.
+
+## Package F - F1/F2 checkpoint (2026-11-29)
+
+Owner approved Package F and assigned F1/F2 in this instance; F3-F6 continue in a new one.
+[Campaign](../docs/campaigns/AGENT-VISUALIZER-POLISH-F/README.md),
+[specification](prototype/work-notes/polish-f-specification.md),
+[closeout](prototype/work-notes/polish-f-f1-f2-closeout.md),
+[next-instance handoff](prototype/work-notes/polish-f-handoff.md),
+[Git/native/export receipt](prototype/evidence/polish-f/delivery.md).
+
+The nine-module Animation Test Studio reuses canonical index.html in source-disabled synthetic mode.
+227 source-bound entries include 200 direct controls and 27 coupled/source references; 265 Node tests
+and actual Windows browser checks pass. Independent review verifies all seven camera subjects,
+work interventions, held-pen motion, visual speed, hidden/pause/Stop/Reset and zero residual audio loops.
+F4 plans three original background colleagues with higher-quality silhouettes/materials and simpler
+hands than the main Worker; none are drawn yet. Native IDs agent-visualizer-polish-f-f1 through -f6.
+Preserve qualified A-E/C21 and the a85f798 release. AV16 and owner acceptance remain separate.
