@@ -999,13 +999,26 @@ class ReplyTest(DeskCase):
                 self.assertRaises(reply.Uncertain):
             self.send(transport=lambda *a: (_ for _ in ()).throw(TimeoutError('lost again')))
 
+    CHANGED = '\nChanged after the owner released the reply.\n'
+
     def test_a_late_send_outcome_never_settles_a_newer_reservation(self):
         def released_then_accepted(*args):
-            self.owner_release_and_retry()        # while this send is still in flight
-            reply.smtp_transport(*args)           # ... and then it is accepted after all
+            self.owner_release_and_retry(self.CHANGED)   # while this send is still in flight
+            reply.smtp_transport(*args)                  # ... and then it is accepted after all
         self.send(transport=released_then_accepted)
         stored = ledger.find(ledger.load(self.root), '000001')[1]['reply']
         self.assertEqual(stored['state'], 'pending')   # the retry's own outcome is still unknown
+        self.assertEqual([late['state'] for late in stored['late_outcomes']], ['sent'])  # kept for the owner
+
+    def test_a_late_refusal_never_settles_a_newer_reservation(self):
+        def released_then_refused(*_):
+            self.owner_release_and_retry(self.CHANGED)
+            raise ConnectionRefusedError('refused, late')
+        with self.assertRaisesRegex(desk.DeskError, 'reply not sent'):
+            self.send(transport=released_then_refused)
+        stored = ledger.find(ledger.load(self.root), '000001')[1]['reply']
+        self.assertEqual(stored['state'], 'pending')   # not not-sent: the retry's outcome is still unknown
+        self.assertEqual([late['state'] for late in stored['late_outcomes']], ['not-sent'])
 
     def test_check_evidence_for_an_earlier_attempt_never_settles_a_retry(self):
         first = self.pending_reply()
