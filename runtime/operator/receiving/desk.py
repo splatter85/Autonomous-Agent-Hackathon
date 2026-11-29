@@ -1,0 +1,238 @@
+"""Shared, model-free helpers for the receiving skills: desk path guard, order fields and table reading.
+
+Every path is resolved inside the desk root. Outside material (inbox, originals, raw desk drops
+and the inbox staging area) is refused at any depth, and writes are limited to the output folder.
+"""
+import csv
+import hashlib
+import io
+import json
+import os
+import re
+from pathlib import Path
+
+FORBIDDEN = {'inbox', 'originals', 'desk-drop', '.inbox-staging'}
+LEDGER = Path('output') / 'receiving-ledger.json'
+END_OF_ORDER = 'END OF ORDER'
+
+# Header synonyms after normalisation (lower case, non-alphanumerics to "_").
+COLUMNS = {
+    'po': ('purchase_order', 'po', 'po_number', 'purchase_order_number', 'po_no'),
+    'shipment': ('shipment', 'shipment_id', 'shipment_number', 'shipment_no', 'asn'),
+    'sku': ('sku', 'item', 'item_code', 'item_number', 'item_no', 'part', 'part_number', 'product',
+            'product_code'),
+}
+QUANTITY = {
+    'slip': ('shipped_units', 'shipped', 'shipped_qty', 'qty_shipped', 'quantity_shipped'),
+    'po': ('ordered_units', 'ordered', 'ordered_qty', 'qty_ordered', 'quantity_ordered'),
+    'dock': ('counted_units', 'counted', 'count', 'counted_qty', 'qty_counted', 'received',
+             'received_units', 'received_qty', 'qty_received'),
+}
+GENERIC_QUANTITY = ('quantity', 'qty', 'units')
+# A whole number, or one with clean thousands groups (1,500). "1,5" is unreadable, not 15.
+WHOLE_NUMBER = re.compile(r'\d+|\d{1,3}(?:,\d{3})+')
+
+
+class DeskError(ValueError):
+    """A refused path or unreadable input; the message says what to fix."""
+
+
+def desk_root(value) -> Path:
+    root = Path(value).resolve()
+    if not root.is_dir():
+        raise DeskError(f'desk root is not a directory: {value}')
+    return root
+
+
+def inside(root: Path, value, *, write: bool = False) -> Path:
+    """Resolve VALUE (absolute or desk-relative) and refuse anything outside the permitted desk area."""
+    raw = Path(value)
+    path = (raw if raw.is_absolute() else root / raw).resolve()
+    try:
+        parts = path.relative_to(root).parts
+    except ValueError:
+        raise DeskError(f'path is outside the desk: {value}') from None
+    if not parts:
+        raise DeskError(f'path names the desk root itself: {value}')
+    for part in parts:
+        if part.lower() in FORBIDDEN:
+            raise DeskError(f'{part}/ holds outside material; work from the order folder instead: {value}')
+    if write and parts[0].lower() != 'output':
+        raise DeskError(f'writes are limited to the desk output folder: {value}')
+    return path
+
+
+def order_folder(root: Path, order: str) -> Path:
+    if not re.fullmatch(r'\d{1,12}', order):
+        raise DeskError(f'order number must be digits: {order!r}')
+    return inside(root, Path('work-orders') / order)
+
+
+def complete_order_text(root: Path, order: str) -> str:
+    path = order_folder(root, order) / 'order.md'
+    if not path.is_file():
+        raise DeskError(f'no work order at {path}')
+    text = path.read_text(encoding='utf-8-sig')
+    lines = text.rstrip('\r\n').splitlines()
+    if not lines or lines[-1].strip() != END_OF_ORDER:
+        raise DeskError(f'order {order} is incomplete: its last line is not {END_OF_ORDER}')
+    return text
+
+
+def order_field(text: str, label: str) -> str | None:
+    """The value of the order's own labelled line, e.g. `From: a@b.test` or `- **Message-ID:** <x@y>`.
+
+    Only a line that starts with the label counts; an address mentioned in a sentence does not.
+    Two different values for one label are a conflict to resolve, not a choice.
+    """
+    pattern = re.compile(rf'\s*(?:[-*]\s+)?(?:\*\*)?{re.escape(label)}\s*:\s*(?:\*\*)?\s*(.*?)\s*',
+                         re.IGNORECASE)
+    values = set()
+    for line in text.splitlines():
+        match = pattern.fullmatch(line)
+        if match and match[1].strip('`* '):
+            values.add(match[1].strip('`* '))
+    if len(values) > 1:
+        raise DeskError(f'the order has more than one {label} line ({", ".join(sorted(values))}); ask Intake')
+    return values.pop() if values else None
+
+
+def norm_id(value: str) -> str:
+    """Purchase order, shipment and item IDs match regardless of case and spacing."""
+    return re.sub(r'\s+', ' ', value or '').strip().upper()
+
+
+sku_key = norm_id
+
+
+def write_text(path: Path, text: str) -> None:
+    """Write through a temporary sibling and replace, so a reader never sees half a file."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + '.tmp')
+    temporary.write_text(text, encoding='utf-8', newline='\n')
+    os.replace(temporary, path)
+
+
+def write_json(path: Path, data) -> None:
+    write_text(path, json.dumps(data, indent=2, sort_keys=True) + '\n')
+
+
+def _normal(header: str) -> str:
+    return re.sub(r'[^a-z0-9]+', '_', header.strip().lower()).strip('_')
+
+
+def _rows(path: Path) -> list[list[str]]:
+    text = path.read_text(encoding='utf-8-sig')
+    if path.suffix.lower() == '.csv':
+        return [row for row in csv.reader(io.StringIO(text, newline='')) if any(c.strip() for c in row)]
+    table = []
+    for line in text.splitlines():  # the first table only; a later table is not data rows
+        if line.strip().startswith('|'):
+            table.append(line.strip())
+        elif table:
+            break
+    rows = []
+    for line in table:
+        cells = [cell.strip() for cell in line.strip('|').split('|')]
+        if all(re.fullmatch(r':?-{3,}:?', cell) for cell in cells if cell):
+            continue
+        rows.append(cells)
+    if not rows:
+        raise DeskError(f'no CSV or Markdown pipe table found in {path}')
+    return rows
+
+
+def _pick(headers: dict, names) -> str | None:
+    found = [headers[n] for n in names if n in headers]
+    return found[0] if found else None
+
+
+def read_table(path: Path, kind: str, overrides: dict | None = None) -> dict:
+    """Read a slip, purchase order or dock count into rows of po/shipment/sku/qty.
+
+    The quantity stays None when its cell is not a whole number; nothing is invented.
+    """
+    rows = _rows(path)
+    header, body = rows[0], rows[1:]
+    normal = {}
+    for cell in header:
+        normal.setdefault(_normal(cell), cell)
+    chosen = {}
+    overrides = overrides or {}
+    for role in ('po', 'shipment', 'sku', 'qty'):
+        if role in overrides:
+            if overrides[role] not in header:
+                raise DeskError(f'{path.name}: column {overrides[role]!r} not in header {header}')
+            chosen[role] = overrides[role]
+            continue
+        names = COLUMNS.get(role) or QUANTITY[kind] + GENERIC_QUANTITY
+        chosen[role] = _pick(normal, names)
+    for role in ('sku', 'qty'):
+        if chosen[role] is None:
+            raise DeskError(f'{path.name}: cannot tell which column is the {role}; header is {header}. '
+                            f'Name it with --columns {kind}:{role}=HEADER')
+    index = {role: header.index(name) for role, name in chosen.items() if name is not None}
+    out, issues = [], []
+    for number, row in enumerate(body, start=2):
+        cell = {role: (row[i].strip() if i < len(row) else '') for role, i in index.items()}
+        if not cell['sku']:
+            issues.append(f'{path.name} row {number}: blank item code; row not used')
+            continue
+        qty = int(cell['qty'].replace(',', '')) if WHOLE_NUMBER.fullmatch(cell['qty']) else None
+        if qty is None:
+            issues.append(f'{path.name} row {number}: quantity {cell["qty"]!r} for {cell["sku"]} '
+                          'is not a whole number; left unreadable')
+        out.append({'po': cell.get('po') or None, 'shipment': cell.get('shipment') or None,
+                    'sku': cell['sku'], 'qty': qty, 'raw_qty': cell['qty'], 'row': number})
+    return {'path': path, 'columns': chosen, 'rows': out, 'issues': issues}
+
+
+def add_line(totals: dict, issues: list, label: str, row: dict) -> None:
+    """Add one row to per-item totals; a repeated item is added and noted, never silently merged."""
+    key = sku_key(row['sku'])
+    if key in totals:
+        issues.append(f'{label}: {row["sku"]} appears on more than one line; lines added')
+        totals[key] = None if totals[key] is None or row['qty'] is None else totals[key] + row['qty']
+    else:
+        totals[key] = row['qty']
+
+
+def slip_lines(table: dict, po: str, shipment: str) -> tuple[dict, list[str], dict]:
+    """Total a slip's lines per item for one PO and shipment.
+
+    Returns ({sku: qty|None}, issues, {sku: [raw quantity cells]}). The raw cells keep two different
+    unreadable values ("unknown", "damaged") apart, where both totals would be None.
+    """
+    lines, issues, raw = {}, list(table['issues']), {}
+    name = table['path'].name
+    for row in table['rows']:
+        if row['po'] and norm_id(row['po']) != norm_id(po):
+            issues.append(f'{name} row {row["row"]}: purchase order {row["po"]} is not {po}; row not used')
+            continue
+        if row['shipment'] and norm_id(row['shipment']) != norm_id(shipment):
+            issues.append(f'{name} row {row["row"]}: shipment {row["shipment"]} is not {shipment}; row not used')
+            continue
+        add_line(lines, issues, name, row)
+        raw.setdefault(sku_key(row['sku']), []).append(row['raw_qty'])
+    return lines, issues, raw
+
+
+def fingerprint(po: str, shipment: str, lines: dict, raw: dict) -> str:
+    body = json.dumps([norm_id(po), norm_id(shipment), sorted((k, v) for k, v in lines.items()),
+                       sorted((k, sorted(v)) for k, v in raw.items())], separators=(',', ':'))
+    return hashlib.sha256(body.encode('utf-8')).hexdigest()
+
+
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def parse_columns(values) -> dict:
+    """--columns slip:qty=Shipped Qty  ->  {'slip': {'qty': 'Shipped Qty'}}"""
+    result = {}
+    for value in values or ():
+        match = re.fullmatch(r'(slip|po|dock):(po|shipment|sku|qty)=(.+)', value)
+        if not match:
+            raise DeskError(f'--columns expects KIND:ROLE=HEADER with KIND slip|po|dock, got {value!r}')
+        result.setdefault(match[1], {})[match[2]] = match[3]
+    return result
