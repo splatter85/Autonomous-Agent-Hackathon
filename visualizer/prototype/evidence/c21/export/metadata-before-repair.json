@@ -1,0 +1,8 @@
+{
+  "candidate": "2bf7255a81c75f0f24ce92691b23fb7b16366637",
+  "manipulatedField": "exporterSha256",
+  "original": "4cf9305e6fcd3c1118f0bddc84feba7d8ce9e263a139a290bc21196a5c52ba48",
+  "testValue": "0000000000000000000000000000000000000000000000000000000000000000",
+  "candidateResult": "already-current",
+  "expectedAfterRepair": "refuse recognized copy with corrupt exporter metadata"
+}

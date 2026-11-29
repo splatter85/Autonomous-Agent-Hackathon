@@ -4,7 +4,9 @@ Document ID: `autonomous-agent-hackathon.doc.visualizer-campaign`. Native work I
 
 ## Outcome and pickup
 
-**Current isolated-polish pickup (2026-11-29): Package D engineering PASS.** D2/P40 and combined D3 are complete on Windows Splatter at production `900276b04b60e148d2acfbd8a57165160c999730`. [Current closeout](../../../visualizer/prototype/work-notes/polish-d-closeout.md) and [source-pinned evidence/delivery](../../../visualizer/prototype/evidence/polish-d3/README.md) supersede historical next-action prose below. A/B/C/D1 are preserved. The native parent remains active for actual producer/destination, owner listening/fatigue and acceptance. No C21/main integration is performed or authorized here.
+**Current C21 pickup (2026-11-29): cumulative engineering integration and distribution qualified on Windows Splatter.** Rick's subsequent “Let's do all 5” authorized RAM repair, C20 reconciliation, C21/main integration, actual ETHOS qualification and native closeout. This supersedes the isolated Package D delivery's former no-C21/no-main boundary. Read the [C21 closeout](../../../visualizer/prototype/work-notes/c21-closeout.md), [evidence and publication receipts](../../../visualizer/prototype/evidence/c21/README.md), and [pinned-copy distribution contract](../../../visualizer/RUNTIME_DISTRIBUTION.md). A/B/C/D1/D2/D3 engineering qualification is preserved.
+
+The actual Hermes destination check now covers six historical order/task joins, four recomputed report tables and three independent deliveries. AV16 remains blocked on an authorized maintained publisher and fresh source-to-screen qualification; historical destination evidence does not complete that gate. AV17 retains owner acceptance, and AV11/AV15 retain listening/fatigue. Canonical viewer work stays here; each entry owns its read-only adapter. No backup deployment or new polish proposal is included.
 
 ### Original campaign objective
 
@@ -42,8 +44,8 @@ Historical stages are backfilled from preserved C0-C7 records. Their new board c
 | AV13 | Personality and working micro-behaviors | completed in the independently qualified standalone scope | [Acting and contact review](../../../visualizer/prototype/work-notes/awareness-av12-av13.md) |
 | AV14 | Physical animation and cinematic polish | completed in the independently qualified fixed-camera scope | [Physical review](../../../visualizer/prototype/work-notes/cinematic-av14.md) |
 | AV15 | Full-cast audiovisual qualification | active; C16 passed 64/64, listening open | [C16 engineering index](../../../visualizer/prototype/evidence/c16-recovery-qualification/README.md); [historical C12 8/8 interruptions](../../../visualizer/prototype/evidence/av15/README.md) |
-| AV16 | Actual ETHOS agent connection and qualification | blocked | [Evidence](../../../visualizer/prototype/RUNTIME_INTERFACE.md) |
-| AV17 | Repair, regression and owner acceptance | active; C16 implementation and qualification | [Evidence](../../../visualizer/CHECKPOINTS.md) |
+| AV16 | Actual ETHOS agent connection and qualification | blocked; C21 actual historical destination verified, maintained publisher missing | [Current evidence](../../../visualizer/prototype/work-notes/c21-ethos-qualification.md) |
+| AV17 | Repair, regression and owner acceptance | active; C20 and A–D engineering qualified, C21 integrated; owner acceptance open | [Current closeout](../../../visualizer/prototype/work-notes/c21-closeout.md) |
 | AV18 | Living workshop: intake, expression and office life | active; 24/24 rendered cases, actual queue and owner review open | [C16 engineering index](../../../visualizer/prototype/evidence/c16-recovery-qualification/README.md) |
 | AV19 | Automatic soundtrack and workload pace | active; independent automatic DJ verified with generated signals, owner tracks and listening open | [C16 engineering index](../../../visualizer/prototype/evidence/c16-recovery-qualification/README.md) |
 

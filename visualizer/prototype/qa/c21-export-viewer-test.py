@@ -43,6 +43,18 @@ def verify_copy(directory, pin, config):
     require(manifest['releaseListSha256'] == sha256(listed).hexdigest(), 'list digest')
     require(manifest['exporterSha256'] == sha256(SCRIPT.read_bytes()).hexdigest(), 'executed tool digest')
     require(manifest['entryOwnedConfig'] == exporter.CONFIG, 'entry config exception')
+    tool_pin = manifest['exporterSourceCommit']
+    source = source_bytes(tool_pin, 'export_viewer.py')
+    tool_blob = subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse',
+                                        tool_pin + ':visualizer/export_viewer.py']).decode().strip()
+    require(manifest['exporterGitBlob'] == tool_blob, 'tool blob identity')
+    lf = source.replace(b'\r\n', b'\n')
+    forms = {'git': source, 'lf': lf, 'crlf': lf.replace(b'\n', b'\r\n')}
+    require(forms[manifest['exporterCheckoutForm']] == SCRIPT.read_bytes(), 'executed checkout form')
+    fields = dict(manifest)
+    checksum = fields.pop('manifestFieldsSha256')
+    canonical = (json.dumps(fields, sort_keys=True, indent=2) + '\n').encode()
+    require(checksum == sha256(canonical).hexdigest(), 'manifest fields fingerprint')
     actual = {path.relative_to(directory).as_posix() for path in directory.rglob('*') if path.is_file()}
     require(actual == set(files) | {exporter.MANIFEST}, 'extra or missing output')
     total = 0
@@ -57,7 +69,7 @@ def verify_copy(directory, pin, config):
     return len(files), total
 
 
-def run(first, second, archive):
+def run(first, second, archive, legacy=None):
     require(first != second, 'Need two distinct real commits with the pinned manifest.')
     checks = []
     with TemporaryDirectory(prefix='c21-boundary-', dir=archive) as folder:
@@ -70,6 +82,16 @@ def run(first, second, archive):
         template = source_bytes(first, exporter.CONFIG)
         count, size = verify_copy(dest, first, template)
         checks.append('fresh copy: exact Git blob bytes, path set, lengths, SHA-256 and Git IDs')
+        stored = json.loads((dest / exporter.MANIFEST).read_bytes())
+        tool_pin = stored['exporterSourceCommit']
+        raw = source_bytes(tool_pin, 'export_viewer.py')
+        lf = raw.replace(b'\r\n', b'\n')
+        expected = {sha256(lf).hexdigest(), sha256(lf.replace(b'\n', b'\r\n')).hexdigest()}
+        _, allowed = exporter.exporter_forms(tool_pin)
+        require(set(allowed.values()) == expected, 'unexpected canonical source or checkout hash options')
+        mixed = lf.replace(b'\n', b'\r\n', 1)
+        require(sha256(mixed).hexdigest() not in allowed.values(), 'mixed line endings accepted')
+        checks.append('tool identity binds both standard checkout forms to actual Git; mixed forms excluded')
         require(invoke(first, dest)['status'] == 'already-current', 'repeat')
         require(not list(work.glob('*.previous-*')), 'same revision should not rotate')
         checks.append('same-revision verification and no-op')
@@ -104,6 +126,33 @@ def run(first, second, archive):
         require(stray.is_dir(), 'unmanaged directory removed')
         stray.rmdir()
         checks.append('modified managed file and extra file/directory refused unchanged')
+        metadata_path = dest / exporter.MANIFEST
+        original_metadata = metadata_path.read_bytes()
+        edited = json.loads(original_metadata)
+        edited['exporterSha256'] = '0' * 64
+        for repair_self_checksum in (False, True):
+            if repair_self_checksum:
+                edited.pop('manifestFieldsSha256')
+                edited['manifestFieldsSha256'] = sha256(exporter.encoded(edited)).hexdigest()
+            altered = exporter.encoded(edited)
+            metadata_path.write_bytes(altered)
+            invoke(first, dest, succeeds=False)
+            require(metadata_path.read_bytes() == altered, 'metadata corruption overwritten')
+        metadata_path.write_bytes(original_metadata)
+        checks.append('corrupt exporter SHA-256 refused, including with a recomputed self-checksum')
+        if legacy is not None:
+            from shutil import copytree
+            legacy_copy = work / 'legacy-copy'
+            copytree(legacy, legacy_copy)
+            old_path = legacy_copy / exporter.MANIFEST
+            old_metadata = json.loads(old_path.read_bytes())
+            require('exporterSourceCommit' not in old_metadata, 'expected an original exporter receipt')
+            old_pin = old_metadata['sourceCommit']
+            require(invoke(old_pin, legacy_copy)['status'] == 'already-current', 'legacy copy refused')
+            old_metadata['exporterSha256'] = '0' * 64
+            old_path.write_bytes(exporter.encoded(old_metadata))
+            invoke(old_pin, legacy_copy, succeeds=False)
+            checks.append('original v1 copy verified from historical Git; corrupt v1 exporter SHA refused')
         invoke(second, dest, succeeds=False)
         require(json.loads((dest / exporter.MANIFEST).read_bytes())['sourceCommit'] == first, 'implicit upgrade')
         result = invoke(second, dest, refresh=True)
@@ -174,5 +223,6 @@ if __name__ == '__main__':
     parser.add_argument('--from-revision', required=True)
     parser.add_argument('--to-revision', required=True)
     parser.add_argument('--scratch', type=Path, required=True, help='Existing disposable parent directory')
+    parser.add_argument('--legacy-release', type=Path, help='Optional intact release from the pre-tool-pin exporter')
     args = parser.parse_args()
-    print(json.dumps(run(args.from_revision, args.to_revision, args.scratch), indent=2))
+    print(json.dumps(run(args.from_revision, args.to_revision, args.scratch, args.legacy_release), indent=2))

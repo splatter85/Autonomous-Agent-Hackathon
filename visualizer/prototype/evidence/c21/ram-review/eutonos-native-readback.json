@@ -1,0 +1,176 @@
+{
+  "schema": "c21-eutonos-final-ram-independent-readback.v1",
+  "observed_utc": "2026-11-29T15:52:20.028672+00:00",
+  "host": "Windows Splatter",
+  "source_checkout": "C:\\Users\\splat\\source\\repos\\eutonos-ram-read-cache-20261129",
+  "scope": "Local native readback after filing, independent object verification and remote source ref readback. Publication of the generated records is a separate coordinator step.",
+  "result": "pass",
+  "capture": {
+    "path": "RAM/record-0f129cec333965afeea61c73daf83ef8f395d696e834d353cfe6ab0ae9cc90c0.json",
+    "revision": 1,
+    "bytes": 6780,
+    "sha256": "aefe3217a56477509843174275d367e6b9bbc75fc9ff94d8fc24d503d57bb66d",
+    "current_verified_in_native_receipt": true,
+    "independent_supported_show_complete": true,
+    "supported_show_record_sha256": "aefe3217a56477509843174275d367e6b9bbc75fc9ff94d8fc24d503d57bb66d",
+    "showed_historical_version": false,
+    "source_freshness": "matching",
+    "source_states": {
+      "matching": 9
+    },
+    "identity": {
+      "issuer_id": "root",
+      "memory_id": "closeout-ad241572b710b58d691a",
+      "session_id": "minted-622b42738a564efc8a3441fd58235f08",
+      "work_id": "ram-tree-read-cache-20261129"
+    },
+    "work_owner_verified_against_git": {
+      "commit": "656711920f6a290d691f8821b02e3353ec3c44f8",
+      "path": "docs/KNOWN_BUGS.md",
+      "sha256": "9ca86c0197bad094aa686782a62365f1735069cc1e75042b0fd372fb0cca06a9",
+      "source_state": "committed",
+      "work_id": "ram-tree-read-cache-20261129"
+    },
+    "source_pin": "656711920f6a290d691f8821b02e3353ec3c44f8",
+    "source_count": 9,
+    "verified_source_bytes": 72340,
+    "source_entries": [
+      {
+        "path": "src/eutonos/source.py",
+        "commit": "656711920f6a290d691f8821b02e3353ec3c44f8",
+        "git_blob": "56288e9b30e106085e2863059af830303f5ef354",
+        "sha256": "daf95c65fd7312dabbdc31cf0268b8245e123acf46bd72e9766207ab8135e1aa",
+        "bytes": 12309
+      },
+      {
+        "path": "tests/test_read_core.py",
+        "commit": "656711920f6a290d691f8821b02e3353ec3c44f8",
+        "git_blob": "93a2c3d337b91eab3026314a60da718753035645",
+        "sha256": "80604365e98c7ffe8e4a27ea71cda404ef28496992ffc9a9a6e2f2e210020d08",
+        "bytes": 37857
+      },
+      {
+        "path": "docs/research/EHF4R_RAM.md",
+        "commit": "656711920f6a290d691f8821b02e3353ec3c44f8",
+        "git_blob": "0b2cc5c1b4bf75373722b52cb53d15dd45a6d82a",
+        "sha256": "9e439416b50871a036e4b6f2626dec57d6b61ba2849a562227f922afcc381d97",
+        "bytes": 15045
+      },
+      {
+        "path": "docs/evidence/ram-tree-read-cache-20261129/baseline.json",
+        "commit": "656711920f6a290d691f8821b02e3353ec3c44f8",
+        "git_blob": "1b541a23141cbb7bba24ec19d515179d79645848",
+        "sha256": "ecde3b83625d71f8bcc3c3939ea970ed74b6a4030e65657c94a69f0eac0838be",
+        "bytes": 864
+      },
+      {
+        "path": "docs/evidence/ram-tree-read-cache-20261129/candidate.json",
+        "commit": "656711920f6a290d691f8821b02e3353ec3c44f8",
+        "git_blob": "b21ef3a7170f9442ba235fcc4da157c943486b76",
+        "sha256": "0d9faa13d87e9da32c10ed4aac5fccb877b19e697efd2fb7560bffb3685715fb",
+        "bytes": 975
+      },
+      {
+        "path": "docs/evidence/ram-tree-read-cache-20261129/gitview-independent-result.json",
+        "commit": "656711920f6a290d691f8821b02e3353ec3c44f8",
+        "git_blob": "88a3d184f6b51325f7b811bf5e2a5d52ec320c22",
+        "sha256": "89b72c70205ff76853be6c0d1c9cce10309eb24aa3b53153aa6d5e5329d7bc2c",
+        "bytes": 2132
+      },
+      {
+        "path": "docs/evidence/ram-tree-read-cache-20261129/independent-cache-tests.json",
+        "commit": "656711920f6a290d691f8821b02e3353ec3c44f8",
+        "git_blob": "88e489aa69fecff0f3a0c83d24d18bc6922461c4",
+        "sha256": "f216da8711ed35090fff300bce708e82110bbeadf9e3865cecb3e2f56b5a6fbb",
+        "bytes": 1614
+      },
+      {
+        "path": "docs/evidence/ram-tree-read-cache-20261129/integration.json",
+        "commit": "656711920f6a290d691f8821b02e3353ec3c44f8",
+        "git_blob": "d172d2826c3564559d55ff34909b211085f3f98f",
+        "sha256": "718550d4b03e45006e3b23fbae603606ee5c6bdeab475edf18aed8a41e7c928b",
+        "bytes": 502
+      },
+      {
+        "path": "docs/evidence/ram-tree-read-cache-20261129/docs-check.json",
+        "commit": "656711920f6a290d691f8821b02e3353ec3c44f8",
+        "git_blob": "41335dfc1764adb0649ff29b31d19edeb06a8b29",
+        "sha256": "78f80e5608f9b4b7a646c0a22dc35d36563804fb9d0df167606d2da0f0a62d66",
+        "bytes": 1042
+      }
+    ]
+  },
+  "native_quick_record": {
+    "id": "ram-tree-read-cache-20261129",
+    "status": "completed",
+    "owner": "docs/KNOWN_BUGS.md",
+    "independent_precheck_status": "completed",
+    "precheck_coverage": "checkout-local fallback; shared source coverage unavailable"
+  },
+  "initial_noop": {
+    "exit": 12,
+    "state": "declined",
+    "op": "closeout-cli-bfab97c3dc7aa6aaa07ecced",
+    "selected_target": "main",
+    "reason": "feature-not-merged: 21 commit(s) not in main",
+    "request_ids_before_decline": [],
+    "disposition": "no-op",
+    "reused_session": "minted-622b42738a564efc8a3441fd58235f08"
+  },
+  "corrected_operation": {
+    "target": "origin/main",
+    "local_main_ref": "8ac39cee4b4076bb0a89925b6dc49e822d3f0317",
+    "origin_main_tracking_ref": "656711920f6a290d691f8821b02e3353ec3c44f8",
+    "remote_main_readback_at_verification": "656711920f6a290d691f8821b02e3353ec3c44f8",
+    "op": "closeout-cli-bfab97c3dc7aa6aaa07ecced",
+    "session": "minted-622b42738a564efc8a3441fd58235f08",
+    "batch": "write-batch-80ca9214d4ec76561b3d9db8",
+    "exit": 0,
+    "receipt_state": "landed",
+    "filing_state": "filed",
+    "lifecycle_state": "complete",
+    "memory_host": {
+      "generation": 2,
+      "reservations": [],
+      "retired_grants": [],
+      "state": "paused",
+      "unfinished_effects": []
+    },
+    "closeout_attention": {
+      "before_final": "No failed closeout phase was reported. Describe only the outcomes actually verified.",
+      "issues": [],
+      "qualification": "CLI guidance and exit status do not prove that the agent recovered or informed the user.",
+      "required": false
+    },
+    "writer_queue_status": "available",
+    "writer_queue_counts": {
+      "complete": 2,
+      "dismissed": 0,
+      "failed": 0,
+      "pending": 0,
+      "waiting": 0,
+      "working": 0
+    },
+    "writer_queue_requests": [
+      {
+        "id": "write-batch-80ca9214d4ec76561b3d9db8",
+        "state": "complete"
+      },
+      {
+        "id": "write-batch-852d40a8143a95eb46f477ac",
+        "state": "complete"
+      }
+    ],
+    "writer_queue_attention": [],
+    "writer_queue_recoveries": 0,
+    "independent_host_status": {
+      "generation": 2,
+      "id": "workflow-closeout-ad241572b710b58d691a1e95",
+      "reservations": [],
+      "state": "paused",
+      "unfinished_effects": []
+    }
+  },
+  "original_receipt_file_sha256": "1fad0717d0b66fe291b45173a536dc2e23a98ddf5635efb3447b6ec3962981fe",
+  "corrected_receipt_file_sha256": "5e76d5a2fa37c11dffe23b40f8ae68e22db1c87f3dbb183b48fb98d569311d88"
+}

@@ -1,0 +1,62 @@
+{
+  "inspection": "Read-only Windows Splatter repository inspection on 2026-11-29. No backup runtime operation, release copy or adapter modification.",
+  "canonicalViewer": {
+    "repository": "Autonomous-Agent-Hackathon",
+    "folder": "visualizer/",
+    "qualifiedRuntime": "900276b04b60e148d2acfbd8a57165160c999730",
+    "scope": "Renders observations, plays robot/camera animation and owns the interface and its input controls."
+  },
+  "hermes": {
+    "observedLocalMain": "99500e870ddec3b691b37a02a65569b6dbe67090",
+    "runtimeCandidate": "8df20157dc3eed5c8058a2b28e9c5e0b1dfba5bc",
+    "stage4EvidencePath": "docs/evidence/STAGE4_LIVE_2026-11-29.md",
+    "stage4EvidenceGitBlob": "0949468dadc3d17fb8c82dc7a8bc4d9389486f3c",
+    "sourceRecords": "Receiving ledger v2, original source metadata, closed Worker tasks and registered reports; independent delivery at contest Mailpit.",
+    "scopedActualReadback": "Six historical orders, four effective reports and three exact destination receipts in the C21 qualification.",
+    "maintainedSource": "No configured endpoint. No maintained publication profile found in the 91 tracked runtime/tools/setup files at the observed main. The local objective revision cannot order the independent destination."
+  },
+  "codex": {
+    "repository": "contest backup",
+    "branch": "codex/agentware-prompt-5",
+    "observedCommit": "eb3f0b2fddf8953e065d8499af598faf11c13a2f",
+    "configuredRemoteCount": 0,
+    "observedWorktree": "clean",
+    "trackedVisualizerFiles": 0,
+    "sourcePins": {
+      "docs/CURRENT_TASK.md": "09e2a947d48587534e146fcd95a04674e0f94b99",
+      "docs/WORK_ITEMS.md": "c381b0601704bf0f1595b99850e994a0e0c94e3f",
+      "docs/DESK_SHIFT_PROMPT_ADDENDUM.md": "2fa6cbd0553a8bfeaaf73e2252a4b04aa1faf9c5",
+      "docs/VALIDATION.md": "ea0aaaf8945159af87a12cb42f5395250039e32a"
+    },
+    "ownership": "The shift addendum assigns visualizer presentation to Autonomous-Agent-Hackathon. The two corresponding backup visualizer board items are cancelled, and the desk owns schedule/duty state.",
+    "stage": "Prompt 4 completed with 48 recorded independent destination checks across email, duplicate, waiting revision and resumed revision. Prompt 5 active with packaging smoke and independent judge verification pending.",
+    "sourceRecords": "Codex native thread/turn observations, current-objectives task/run revision, monitor status/event records, numbered inbox metadata, reply receipts, verified destination files and Mailpit.",
+    "coverage": "Zero literal maintained publication profile matches in the 45 tracked ethos/operator/tools/setup paths. No dedicated publication endpoint or owner-issued scope read during this inspection. The native state reader supplies a default when its file is absent; a publisher needs positive evidence before asserting zero or idle."
+  },
+  "adapterContract": "Each entry owner translates its own qualified records into a sanitized saved or maintained feed with opaque source/run/worker/queue IDs, an inclusive producer-owned watermark and explicit supported facets. Maintained operation requires original generation/expiry, consistent cuts and a fixed same-origin numeric-loopback path. Each release receives a pinned independent static copy. No cross-checkout runtime link.",
+  "subsequentBackupReadback": {
+    "observedAtUtc": "2026-11-29T15:59:16.004666+00:00",
+    "priorObservedCommit": "eb3f0b2fddf8953e065d8499af598faf11c13a2f",
+    "observedCommit": "a150688768d7e8b15370314ae537bcb30aa9af23",
+    "branch": "codex/agentware-prompt-5",
+    "workspaceStatus": {},
+    "configuredRemoteCount": 0,
+    "deltaPaths": [
+      "M\t.gitattributes",
+      "M\tdocs/WORK_ITEMS.md",
+      "A\tdocs/campaigns/ETHOS-CONVERGENCE-HARDENING/CAMPAIGN.md",
+      "A\tdocs/campaigns/ETHOS-CONVERGENCE-HARDENING/REVIEW_REFERENCE.md"
+    ],
+    "trackedViewerFiles": 0,
+    "sourceSignatureReadback": {
+      "trackedFiles": 45,
+      "literalProfileMatchPaths": []
+    },
+    "newNativeSourcePins": {
+      "docs/WORK_ITEMS.md": "9cf8817811c38a324f0eb0aecacd674fb7ebe78c",
+      "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/CAMPAIGN.md": "76fd7552c5ef28d706df850cd49e1d9144192003",
+      "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/REVIEW_REFERENCE.md": "92e78128bb7f50fe707560ab3c20cb91d488814e"
+    },
+    "disposition": "A separate owner committed a planned paired ETHOS convergence and hardening campaign. The master assigns Codex and Hermes to separate native implementers. Its review still identifies the existing viewer with the Hermes repository and future pinned transfer into the backup. The single planning commit changes no runtime or viewer source."
+  }
+}

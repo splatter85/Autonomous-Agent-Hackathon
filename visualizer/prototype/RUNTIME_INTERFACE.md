@@ -2,7 +2,15 @@
 
 The workshop can settle a sanitized JSON export into counters, review entries, independent role signs and a worker activity label. The included example is authored test data. The adapter reads the supplied object in memory. Its view describes the end of that export. A fresh live observation from the contest entry has yet to be qualified.
 
-## What the inspected sources establish
+## C21 actual destination and entry ownership
+
+C21 checked the real Hermes receiving desk on Windows Splatter: six historical inputs join their work orders, receiving ledger and closed Worker tasks; four effective report tables recompute from owner-authoritative inputs; three independent destination receipts occur exactly once. The [qualification](work-notes/c21-ethos-qualification.md) and [independent review](work-notes/c21-ethos-review.md) preserve source pins, read-only checks, the known duplicate-route ledger discrepancy and Builder's two PASS/two PARTIAL report grades. Recalculation used disposable copies because the source verifier can write its ledger.
+
+These destination facts do not provide a joined observation watermark, maintained heartbeat or complete source/run/worker/queue binding. The actual maintained publisher is still missing and `observation-source.json` remains disabled. Do not manufacture freshness or sequence numbers from a viewer poll, mistake a missing desk file for an empty queue, or infer dispatch from delivery. Unknown and last-known facets retain their existing meanings.
+
+The canonical viewer and observation schema stay in this repository. Each entry owns a small read-only adapter from its own files and receipts to this contract. Animation, camera and input behavior remain shared viewer code. The [distribution contract](../RUNTIME_DISTRIBUTION.md) supplies commit-pinned release copies without runtime repository links. Keep adapter code/state outside the managed viewer copy; only its observation configuration is explicitly entry-owned. Qualify each adapter's supported facets, consistent cut, restart/freshness rules and destination trace separately.
+
+## What the original inspected sources establish
 
 Inspection used the tracked APL tree at `ff7db7d67c25ff83ce9d997a640260e4e1bf2ea9`. No Hermes session, private runtime store or running contest workload was opened.
 

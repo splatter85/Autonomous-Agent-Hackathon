@@ -1,0 +1,10 @@
+{
+  "published_checkpoint": "07a871cb1ff137a86c50f62f773dc710f5974872",
+  "refs": [
+    "07a871cb1ff137a86c50f62f773dc710f5974872\trefs/heads/fix/ram-tree-read-cache-20261129",
+    "07a871cb1ff137a86c50f62f773dc710f5974872\trefs/heads/main"
+  ],
+  "status": "",
+  "native_capture": "RAM/record-0f129cec333965afeea61c73daf83ef8f395d696e834d353cfe6ab0ae9cc90c0.json",
+  "native_sha256": "aefe3217a56477509843174275d367e6b9bbc75fc9ff94d8fc24d503d57bb66d"
+}

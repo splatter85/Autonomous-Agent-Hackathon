@@ -2,6 +2,12 @@
 
 Four selectable robots work at one calibrated desk in Bright studio, Teal study, Orbit observatory or Glasshouse atelier, with independent desk and tube finishes. The application runs entirely in the browser and needs no installed packages. Its work cycles are explicitly authored demonstrations. A separate observation inspector accepts sanitized exports and displays their settled facts. **No live ETHOS or Hermes runtime is connected.**
 
+## Current delivery and entry packaging
+
+C21 preserves the qualified Package D runtime and adds independently verified packaging. The [current closeout](work-notes/c21-closeout.md) and [evidence index](evidence/c21/README.md) distinguish engineering qualification, native filing, publication, actual destination checks and remaining acceptance. Use the [distribution guide](../RUNTIME_DISTRIBUTION.md) to export a commit-pinned viewer for either entry. Runtime and animation changes remain canonical; each desk's read-only adapter stays with that entry. A release copy can be served independently and does not depend on the canonical checkout at run time.
+
+The actual Hermes Stage4 destination has been independently checked. A maintained producer and live source-to-screen trace are still missing; the default observation configuration remains disabled.
+
 ## Open it
 
 From the hackathon repository root, run:

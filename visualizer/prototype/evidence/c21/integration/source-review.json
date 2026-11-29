@@ -1,0 +1,115 @@
+{
+  "observedAtUtc": "2026-11-29T15:59:16.004666+00:00",
+  "c21ObservedHead": "588aef6c3d1ef6a0661df5dc265e18fe2a8f9c80",
+  "integrationMergeChecked": "588aef6c3d1ef6a0661df5dc265e18fe2a8f9c80",
+  "concurrentOriginRevision": "5013bf8424809409261dfb320c03e310e276b739",
+  "qualifiedRuntimeCommit": "900276b04b60e148d2acfbd8a57165160c999730",
+  "releaseFiles": 75,
+  "totalPayloadBytes": 13279886,
+  "gitBlobDifferences": [],
+  "workingCopyRawSha256Differences": [],
+  "payloadManifestFileHashesSha256": "6408366d27cef7e2e16802d2005ac8e77ae4b95f2e355cc8547692936c13edc6",
+  "runtimeEthosTreeAtC21": "87cd02f651d2f346c47a1bdf7949d2d810d9d980",
+  "runtimeEthosTreeAtConcurrentRevision": "87cd02f651d2f346c47a1bdf7949d2d810d9d980",
+  "concurrentChangedPaths": [
+    "runtime/ethos/README.md",
+    "runtime/ethos/tests/test_inbox.py",
+    "runtime/ethos/tests/test_intake_scope.py",
+    "runtime/ethos/tests/test_monitor.py",
+    "runtime/ethos/tests/test_objectives.py",
+    "runtime/ethos/tests/test_owner_controls.py",
+    "runtime/ethos/tests/test_peer_send.py",
+    "runtime/ethos/tests/test_review_fixes.py",
+    "runtime/ethos/tests/test_role_notes.py",
+    "runtime/ethos/tests/test_role_scope.py"
+  ],
+  "c21ProducerProfileScan": {
+    "trackedFiles": 91,
+    "literalProfileMatchPaths": []
+  },
+  "backup": {
+    "observedAtUtc": "2026-11-29T15:59:16.004666+00:00",
+    "priorObservedCommit": "eb3f0b2fddf8953e065d8499af598faf11c13a2f",
+    "observedCommit": "a150688768d7e8b15370314ae537bcb30aa9af23",
+    "branch": "codex/agentware-prompt-5",
+    "workspaceStatus": {},
+    "configuredRemoteCount": 0,
+    "deltaPaths": [
+      "M\t.gitattributes",
+      "M\tdocs/WORK_ITEMS.md",
+      "A\tdocs/campaigns/ETHOS-CONVERGENCE-HARDENING/CAMPAIGN.md",
+      "A\tdocs/campaigns/ETHOS-CONVERGENCE-HARDENING/REVIEW_REFERENCE.md"
+    ],
+    "trackedViewerFiles": 0,
+    "sourceSignatureReadback": {
+      "trackedFiles": 45,
+      "literalProfileMatchPaths": []
+    },
+    "newNativeSourcePins": {
+      "docs/WORK_ITEMS.md": "9cf8817811c38a324f0eb0aecacd674fb7ebe78c",
+      "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/CAMPAIGN.md": "76fd7552c5ef28d706df850cd49e1d9144192003",
+      "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/REVIEW_REFERENCE.md": "92e78128bb7f50fe707560ab3c20cb91d488814e"
+    },
+    "disposition": "A separate owner committed a planned paired ETHOS convergence and hardening campaign. The master assigns Codex and Hermes to separate native implementers. Its review still identifies the existing viewer with the Hermes repository and future pinned transfer into the backup. The single planning commit changes no runtime or viewer source."
+  },
+  "primaryWorkingCopies": {
+    "builder": {
+      "branch": "local/eutonos-contest-setup",
+      "head": "33d26c30cc5ad67440f2b42b6859ff0842ff2cdd",
+      "statusCounts": {
+        " M": 6,
+        "??": 73
+      }
+    },
+    "polish": {
+      "branch": "work/agent-visualizer-polish-small-20261128",
+      "head": "f17219fc8d28c741bf6d2f402f6cd41ac39ac812",
+      "statusCounts": {
+        "??": 151
+      }
+    },
+    "eutonos-primary": {
+      "branch": "main",
+      "head": "8ac39cee4b4076bb0a89925b6dc49e822d3f0317",
+      "statusCounts": {
+        " M": 30,
+        "??": 60
+      }
+    },
+    "contest-main": {
+      "branch": "main",
+      "head": "db6b65cb2474eb1351309398a72c045aa6c66926",
+      "statusCounts": {
+        " M": 7
+      }
+    }
+  },
+  "preservationNote": "Checkout status only. Root owns the separate byte-preservation before/after evidence.",
+  "laterConcurrentMainReadback": {
+    "newTipObservedInPrimaryAndLocalOriginMain": "db6b65cb2474eb1351309398a72c045aa6c66926",
+    "relativeTo": "5013bf8424809409261dfb320c03e310e276b739",
+    "changedPaths": [
+      "AGENT.md",
+      "README.md",
+      "SAFETY.md",
+      "docs/evidence/STAGE1_LIVE_2026-11-29.md",
+      "docs/evidence/STAGE2_LIVE_2026-11-29.md",
+      "docs/evidence/STAGE3_LIVE_2026-11-29.md",
+      "docs/evidence/STAGE4_LIVE_2026-11-29.md",
+      "runtime/ethos/README.md",
+      "runtime/ethos/install.json",
+      "runtime/ethos/tests/test_judge_setup.py",
+      "runtime/operator/receiving/MATCH_SHIPMENT.md",
+      "runtime/operator/resilience/ACTION_SAFETY.md",
+      "setup/bootstrap.py",
+      "setup/enroll.py",
+      "tests/trap-pack/RESULTS.md",
+      "tests/trap-pack/runs/hermes-official-v1-20261129-r1/RESULTS.md"
+    ],
+    "changedViewerPaths": [],
+    "runtimeEthosTree": "16c1a4201b69c64e248edd3b66ca6e388f67a517",
+    "stage4NarrativeBlob": "f711d4e59e5cbee92e0bb247ed1e092a1cb43bcd",
+    "literalMaintainedPublicationMatchesInRuntimeToolsSetup": [],
+    "note": "Newer concurrent enrollment, install, tests and narrative changes arrived after the ten-file merge. No viewer changes in this delta. Prior C21 destination qualification and stage narrative hash retain their original source pin."
+  }
+}

@@ -2,7 +2,7 @@
 
 **Current pickup (November 29, 2026): D2/P40 and combined D3 are engineering-qualified.** Production `900276b04b60e148d2acfbd8a57165160c999730`; [Package D closeout](polish-d-closeout.md), [qualification and exact delivery receipts](../evidence/polish-d3/README.md). Three additional native GPT-6.2 Astra Ultra helpers completed design critique, disjoint implementation/QA and independent rendered/repair review. D1 and A/B/C remain complete.
 
-Resume with owner acceptance and separately authorized actual ETHOS producer/destination qualification. Do not repeat D2/D3, migrate the historical archive again, begin C21 or merge main. Verify the current isolated remote ref and preserve the concurrent Builder before any further authorized work. The loopback preview remains `http://127.0.0.1:8813/prototype/`.
+**Subsequent authorization:** Rick's November 29 “Let's do all 5” authorized C21/main integration, C20 reconciliation, RAM repair, actual ETHOS qualification and final native records. Continue from the [C21 closeout](c21-closeout.md) and [C21 evidence/publication](../evidence/c21/README.md). The older restrictions below describe the completed isolated Package D assignment. D2/D3 and archive migration do not need repeating; actual maintained producer and owner acceptance remain separate. All follow-up work stays on Windows Splatter, preserving the concurrent Builder.
 
 ## Historical D2/D3 pickup instructions
 
