@@ -163,7 +163,9 @@ class RoleScopeTest(unittest.TestCase):
             self.cmd('reconcile', '--po PO-1 --purchase-order records/PO-1/purchase-order.csv --from-ledger '
                                   '--out output/receiving-report-PO-1.md'),
             self.cmd('reply', 'send --order 000001 --to sam@supplier.example.com --from-address r@desk.example.com '
-                              '--body-file output/replies/000001-body.txt --smtp-host 127.0.0.1 --smtp-port 1025'),
+                              '--smtp-host 127.0.0.1 --smtp-port 1025'),
+            self.cmd('reply', 'send --order 000001 --to sam@supplier.example.com --smtp-host 127.0.0.1 '
+                              '--smtp-port 1025 --dry-run'),
             self.cmd('reply', 'check --order 000001 --mailpit http://127.0.0.1:8025'),
             'python -X utf8 -B "{}" --root "{}" status'.format(ROOT / 'objectives.py', self.root),
         ]
@@ -184,10 +186,11 @@ class RoleScopeTest(unittest.TestCase):
             self.cmd('objectives', 'receipt director nothex'), self.cmd('objectives', 'peer-status builder'),
             self.cmd('objectives', 'status').replace(f'--root {self.root.as_posix()}', '--root C:/Windows'),
             self.cmd('objectives', 'status').replace(f'--root {self.root.as_posix()}', '--ro ' + self.root.as_posix()),
+            # reply.py drafts the body itself: no body file of any kind is passed.
+            self.cmd('reply', 'send --order 000001 --to a@b.example.com --from-address r@desk.example.com '
+                              '--body-file output/replies/000001-body.txt --smtp-host 127.0.0.1 --smtp-port 1025'),
             self.cmd('reply', 'send --order 000001 --to a@b.example.com --from-address r@desk.example.com '
                               '--body-file inbox/000001/ticket.md --smtp-host 127.0.0.1 --smtp-port 1025'),
-            self.cmd('reply', 'send --order 000001 --to a@b.example.com --from-address r@desk.example.com '
-                              '--body-file output/receiving-ledger.json --smtp-host 127.0.0.1 --smtp-port 1025'),
             self.cmd('ledger', 'show --order 000001 --order 000002'),
             f'python -B {(self.root / "output/ledger.py").as_posix()} --root {self.root.as_posix()} show --order 1',
             f'python -B operator/receiving/ledger.py --root {self.root.as_posix()} show --order 1',

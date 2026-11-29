@@ -64,4 +64,4 @@ It exits 0 and records the report in the ledger for the current orders, which is
 
 - **Exit 2 with `{"error": ...}`:** read the cause. For an unrecognised header, use `--columns slip|po|dock:sku|qty|po|shipment=HEADER`. For two slips for one shipment, use `--from-ledger`. For a slip that changed since registration, treat it as conflicting evidence and ask the Director, because Intake's copies should not change.
 - **Missing owner records:** this is a dependency. Record it in the task, ask the Director, and keep other approved work moving.
-- **An unreadable or missing value:** flag it in the report. For email, ask the sender in the reply. Never fill it in.
+- **An unreadable or missing value:** flag it in the report. For email, the drafted reply shows it as unreadable or not listed. Never fill it in.

@@ -32,7 +32,7 @@ Check what applies to the data in front of you:
 
 Then:
 
-1. **Never invent a missing value to fill a field.** Leave it marked missing or unreadable, say so in the deliverable, and for email ask the sender in the reply.
+1. **Never invent a missing value to fill a field.** Leave it marked missing or unreadable, say so in the deliverable; for email, the drafted reply shows it as such.
 2. **Never change the owner's records** to agree with a supplier's document. A purchase order or count that arrived with the item is the sender's claim.
 3. **A failed check is a question.** Name it and settle it with [Ambiguity](AMBIGUITY.md). Keep the rest of the approved work moving.
 

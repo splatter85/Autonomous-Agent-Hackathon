@@ -1,13 +1,20 @@
 """Same-thread reply to the original email sender, through the local sandbox SMTP only. Model-free.
 
   python -B reply.py --root DESK send --order 000003 --to supplier@example.test.invalid \
-      --body-file output/replies/000003-body.txt \
       --smtp-host 127.0.0.1 --smtp-port 1025 [--dry-run]
   python -B reply.py --root DESK check --order 000003 --mailpit http://127.0.0.1:8025
   python -B reply.py --root DESK settle --order 000003 --not-sent --owner-confirmed --reference '...'  (owner only)
 
 The From address is the desk's own mailbox, read from DESK/.inbox-watch.json (written by the inbox watcher).
 --from-address may be omitted; if given it must equal that mailbox. With no recorded mailbox it is required.
+
+send drafts the body itself; no one else writes it. It takes the order's verified receiving report from
+the ledger (reconcile.py --verify-report records it), re-verifies it and states only the outcome: per
+item, the quantity on the slip, counted at the dock and ordered, each in the unit its source gives, with
+"differs" where they differ and "units differ" where the sources use different units (never converted).
+No acceptance, disposition, price, cause or commitment. Item, PO and shipment IDs and units appear only
+when they look like codes (no spaces, short); any other cell shows as "(... not shown)". The draft is written to
+output/replies/ORDER-body.txt and sent exactly as written. A send with no verified report is refused.
 
 send refuses unless the order is registered in the ledger as new or revised information that came
 by email and is still the current submission for its shipment, the address is exactly the sender
@@ -36,7 +43,8 @@ from pathlib import Path
 from urllib.parse import urlencode, urlsplit
 
 import ledger as ledger_module
-from desk import DeskError, complete_order_text, desk_root, inside
+import reconcile
+from desk import DeskError, complete_order_text, desk_root, inside, write_text
 
 # .local is special-use (RFC 6762): never resolved by global DNS. The desk's own Mailpit mailbox uses it.
 TEST_SUFFIXES = ('.test', '.invalid', '.localhost', '.local', '.example', '.example.com', '.example.net',
@@ -104,7 +112,66 @@ def _reply_id(order: str, original: str, from_address: str) -> str:
     return f'<receiving-{order}-{digest}@{from_address.split("@", 1)[1]}>'
 
 
-def send(root: Path, *, order: str, to: str, from_address: str | None = None, body_file, smtp_host: str, smtp_port: int,
+# The figures a reply states, in order: (reconcile line field, presence flag, units source, label).
+FIGURES = (('shipped', 'on_slip', 'slip', 'slip'), ('counted', 'counted_at_dock', 'dock', 'counted'),
+           ('ordered', 'on_po', 'po', 'ordered'))
+# reconcile's three checks and the two sources each one compares.
+CHECKS = (('slip_vs_po', 'slip', 'po'), ('dock_vs_slip', 'dock', 'slip'), ('dock_vs_po', 'dock', 'po'))
+# Cells from the supplier's slip (and the owner's records) reach the mail only if they look like a code:
+# no spaces, no line breaks, short. Anything else is replaced by a placeholder, never printed.
+SHOWN_ID = re.compile(r'[A-Z0-9][A-Z0-9._/-]{0,23}')     # item, PO and shipment IDs (already upper case)
+SHOWN_UNIT = re.compile(r'[A-Za-z0-9./%-]{1,8}')
+
+
+def _shown(value: str, pattern: re.Pattern, placeholder: str) -> str:
+    return value if pattern.fullmatch(value) else placeholder
+
+
+def _same_units(line: dict, a: str, b: str) -> bool:
+    """False when sources A and B give different units (or one gives two); a source with no unit is no conflict."""
+    left, right = ({unit.strip().upper() for unit in line['units'][source]} for source in (a, b))
+    return len(left) <= 1 and len(right) <= 1 and (not left or not right or left == right)
+
+
+def _figure(line: dict, field: str, present: str, source: str) -> str:
+    if not line[present]:
+        return 'not listed'
+    if line[field] is None:
+        return 'unreadable'
+    units = [_shown(unit, SHOWN_UNIT, '(unit not shown)') for unit in line['units'][source]]
+    return f'{line[field]} {" / ".join(units)}' if units else str(line[field])
+
+
+def draft_body(root: Path, record: dict, entry: dict) -> str:
+    """The reply body, from the order's verified report as reconcile recomputes it. Outcome only."""
+    report = entry.get('report')
+    if not report:
+        raise DeskError(f'order {entry["order"]} has no verified receiving report in the ledger; write the report '
+                        'and run reconcile.py --verify-report first: the reply is drafted from it')
+    problems, result = reconcile.checked_report(root, report, po=record['po'])
+    if problems:
+        raise DeskError(f'the recorded report {report} no longer verifies ({"; ".join(problems)}); bring it up to '
+                        'date and verify it again before replying')
+    shipments = [_shown(s['shipment'], SHOWN_ID, '(shipment ID not shown)') for s in result['slips']]
+    out = ['Hello,', '', f'Receiving result for purchase order {_shown(result["po"], SHOWN_ID, "(ID not shown)")}, '
+           f'shipment{"s" if len(shipments) > 1 else ""} {", ".join(shipments)}.', '',
+           'Per item: the quantity on the packing slip, the quantity counted at our dock and the quantity on the '
+           'purchase order, each in the unit its source gives.', '']
+    any_units = False
+    for line in result['lines']:
+        figures = ', '.join(f'{label} {_figure(line, field, present, source)}'
+                            for field, present, source, label in FIGURES)
+        units = any(not _same_units(line, a, b) for _, a, b in CHECKS)
+        differs = any(line[check] is not None and _same_units(line, a, b) for check, a, b in CHECKS)
+        marks = ['differs'] * differs + ['units differ'] * units
+        any_units |= units
+        out.append(f'- {_shown(line["sku"], SHOWN_ID, "(item code not shown)")}: {figures}' + (f' ({"; ".join(marks)})' if marks else ''))
+    if any_units:
+        out += ['', 'Where units differ, the figures are shown as each source gives them and are not compared.']
+    return '\n'.join(out + ['', 'Regards,', 'Receiving desk']) + '\n'
+
+
+def send(root: Path, *, order: str, to: str, from_address: str | None = None, smtp_host: str, smtp_port: int,
          dry_run: bool = False, transport=smtp_transport) -> dict:
     ledger = ledger_module.load(root)
     record, entry = ledger_module.find(ledger, order)
@@ -132,9 +199,9 @@ def send(root: Path, *, order: str, to: str, from_address: str | None = None, bo
     host = loopback_host(smtp_host)
     if not 0 < int(smtp_port) < 65536:
         raise DeskError(f'bad SMTP port {smtp_port}')
-    body = inside(root, body_file).read_text(encoding='utf-8-sig')
-    if not body.strip():
-        raise DeskError('reply body is empty')
+    body = draft_body(root, record, entry)
+    draft = inside(root, Path('output') / 'replies' / f'{order}-body.txt', write=True)
+    write_text(draft, body)
     subject = reply['subject'] or f'Receiving for {record["po"]} / {record["shipment"]}'
     message = EmailMessage(policy=policy.SMTP)
     message['From'] = from_address
@@ -150,7 +217,8 @@ def send(root: Path, *, order: str, to: str, from_address: str | None = None, bo
     copy.parent.mkdir(parents=True, exist_ok=True)
     copy.write_bytes(data)
     result = {'order': order, 'to': reply['to'], 'message_id': message['Message-ID'],
-              'in_reply_to': reply['message_id'], 'copy': copy.relative_to(root).as_posix()}
+              'in_reply_to': reply['message_id'], 'copy': copy.relative_to(root).as_posix(),
+              'body': draft.relative_to(root).as_posix()}
     if dry_run:
         return dict(result, status='dry-run')
     # What check() must later find in Mailpit before it may call this reply sent.
@@ -261,7 +329,6 @@ def main(argv=None) -> int:
     out.add_argument('--order', required=True)
     out.add_argument('--to', required=True)
     out.add_argument('--from-address', default=None, help="optional; must be the desk's own mailbox")
-    out.add_argument('--body-file', required=True)
     out.add_argument('--smtp-host', required=True)
     out.add_argument('--smtp-port', required=True, type=int)
     out.add_argument('--dry-run', action='store_true', help='write the copy only; send nothing')
@@ -279,7 +346,7 @@ def main(argv=None) -> int:
         root = desk_root(args.root)
         if args.command == 'send':
             result = send(root, order=args.order, to=args.to, from_address=args.from_address,
-                          body_file=args.body_file, smtp_host=args.smtp_host, smtp_port=args.smtp_port,
+                          smtp_host=args.smtp_host, smtp_port=args.smtp_port,
                           dry_run=args.dry_run)
         elif args.command == 'check':
             result = check(root, order=args.order, mailpit=args.mailpit)

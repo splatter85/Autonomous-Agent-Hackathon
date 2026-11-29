@@ -1,0 +1,6 @@
+purchase_order,shipment,sku,counted_qty,uom,counted_by
+PO-OP3-761,SH-OP3-761,BOLT-M8,500,EA,dock-2 scanner
+PO-OP3-761,SH-OP3-761,WASHER-M8,480,EA,dock-2 scanner
+PO-OP3-761,SH-OP3-761,BRACKET-L4,44,EA,dock-2 scanner
+PO-OP3-761,SH-OP3-761,CABLE-TIE-200,1000,EA,dock-2 scanner
+PO-OP3-761,SH-OP3-761,HINGE-PIN-6,96,EA,dock-2 scanner
