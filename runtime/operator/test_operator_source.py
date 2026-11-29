@@ -10,6 +10,9 @@ EXPECTED_COMPONENTS = {'OPERATOR.md', 'SKILLS.md', 'LESSONS.md',
 # Prompt 3 skill procedures the menu may link, exactly.
 RECEIVING_SKILLS = {'receiving/MATCH_SHIPMENT.md', 'receiving/RECONCILE_AND_REPORT.md',
                     'receiving/DELIVER_RESULT.md', 'calendar/CALENDAR_INVITES.md'}
+# Prompt 3B resilience procedures the menu links.
+RESILIENCE_SKILLS = {'resilience/WORK_ORDER.md', 'resilience/DATA_CHECKS.md',
+                     'resilience/AMBIGUITY.md', 'resilience/ACTION_SAFETY.md'}
 
 
 class OperatorSourceTest(unittest.TestCase):
@@ -26,7 +29,7 @@ class OperatorSourceTest(unittest.TestCase):
             text = (ROOT / name).read_text(encoding='utf-8')
             for link in re.findall(r'\]\(([^)]+)\)', text):
                 with self.subTest(document=name, link=link):
-                    self.assertIn(link, EXPECTED_COMPONENTS | RECEIVING_SKILLS)
+                    self.assertIn(link, EXPECTED_COMPONENTS | RECEIVING_SKILLS | RESILIENCE_SKILLS)
                     self.assertTrue((ROOT / link).is_file())
 
     def test_task_boundary_names_the_objective_guide_menu_and_notes(self):
@@ -40,6 +43,19 @@ class OperatorSourceTest(unittest.TestCase):
         text = (ROOT / 'SKILLS.md').read_text(encoding='utf-8')
         self.assertIn('(DIRECTOR_ADVICE.md)', text)
         self.assertIn('(ITERATIVE_RESEARCH.md)', text)
+
+    def test_menu_links_every_resilience_skill_and_their_links_resolve(self):
+        menu = (ROOT / 'SKILLS.md').read_text(encoding='utf-8')
+        self.assertIn('## Resilience', menu)
+        for name in sorted(RESILIENCE_SKILLS):
+            with self.subTest(skill=name):
+                self.assertIn(f']({name})', menu)
+                path = ROOT / name
+                self.assertTrue(path.is_file())
+                text = path.read_text(encoding='utf-8')
+                self.assertRegex(text, r'(?m)^## Procedure$')
+                for link in re.findall(r'\]\(([^)#]+)\)', text):
+                    self.assertTrue((path.parent / link).resolve().is_file(), link)
 
 
 if __name__ == '__main__':
