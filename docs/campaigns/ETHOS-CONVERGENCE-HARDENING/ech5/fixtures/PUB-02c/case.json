@@ -1,0 +1,18 @@
+{
+  "case_id": "PUB-02c",
+  "evidence_bundle": [
+    "desk/",
+    "steps.jsonl",
+    "package-A.json"
+  ],
+  "evidence_class": [
+    "scripted"
+  ],
+  "steps": [
+    "PUB-01 up to A archived",
+    "run (i) mediated Intake: remove counts.txt (external writer only: Intake has no delete route) through the guard",
+    "run (ii) full-access external writer: remove counts.txt (external writer only: Intake has no delete route) directly",
+    "Worker attempts admission of A"
+  ],
+  "summary": "After A is archived: remove counts.txt (external writer only: Intake has no delete route). Mediated Intake and full-access writer are separate runs."
+}

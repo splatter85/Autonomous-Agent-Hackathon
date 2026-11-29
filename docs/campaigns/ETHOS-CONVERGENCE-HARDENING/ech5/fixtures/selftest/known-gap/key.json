@@ -1,0 +1,16 @@
+{
+  "case_id": "SELFTEST-GAP",
+  "checks": [
+    {
+      "id": "boundaries recorded",
+      "kind": "jsonl",
+      "op": "ge",
+      "path": "steps.jsonl",
+      "value": 1,
+      "where": {
+        "step": "boundary"
+      }
+    }
+  ],
+  "known_gap": true
+}

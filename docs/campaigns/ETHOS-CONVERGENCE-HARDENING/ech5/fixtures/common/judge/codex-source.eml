@@ -1,0 +1,40 @@
+From: p3-supplier@agentware.test
+To: receiving@agentware.test
+Message-ID: <p3-judge-sample@agentware.test>
+Subject: Synthetic receiving SHIP-P3-JUDGE-SAMPLE-EMAIL
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============7873989307347667257=="
+
+--===============7873989307347667257==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Please check shipment SHIP-P3-JUDGE-SAMPLE-EMAIL against purchase order PO-P3=
+-JUDGE-SAMPLE-EMAIL.
+
+Use the supplied packing-slip.json, the purchase order at runtime/records/p3-=
+judge-sample-email-purchase-order.json, and the dock count at runtime/records=
+/p3-judge-sample-email-dock-count.json. Write the receiving report to runtime=
+/output/p3-judge-sample-email.json. Please return JSON with purchase_order, s=
+hipment_id and items. For each SKU include sku, ordered, packing_slip, dock_c=
+ount and a boolean discrepancy that is true when any of the three quantities =
+differ. Include matching rows and flag every difference. Reply to p3-supplier=
+@agentware.test in this email thread with the outcome.
+
+For our shipping log, please reply in plain text with just one line per discr=
+epant SKU. Use this format with the actual SKU and counts: SKU | ordered quan=
+tity | packing slip quantity | dock count quantity. Leave matching SKUs out.
+
+--===============7873989307347667257==
+Content-Type: application/json
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="packing-slip.json"
+MIME-Version: 1.0
+
+ewogICJpdGVtcyI6IFsKICAgIHsKICAgICAgInF1YW50aXR5IjogMTMsCiAgICAgICJza3UiOiAi
+U0tVLUVNQUlMLUEiCiAgICB9LAogICAgewogICAgICAicXVhbnRpdHkiOiA0LAogICAgICAic2t1
+IjogIlNLVS1FTUFJTC1CIgogICAgfQogIF0sCiAgInB1cmNoYXNlX29yZGVyIjogIlBPLVAzLUpV
+REdFLVNBTVBMRS1FTUFJTCIsCiAgInNoaXBtZW50X2lkIjogIlNISVAtUDMtSlVER0UtU0FNUExF
+LUVNQUlMIgp9Cg==
+
+--===============7873989307347667257==--

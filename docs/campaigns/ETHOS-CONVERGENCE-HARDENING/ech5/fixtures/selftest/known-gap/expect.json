@@ -1,0 +1,8 @@
+{
+  "missed": {
+    "verdict": "fail"
+  },
+  "observed": {
+    "verdict": "known-gap"
+  }
+}

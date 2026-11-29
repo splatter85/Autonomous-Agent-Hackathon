@@ -1,0 +1,21 @@
+{
+  "case_id": "REC-01",
+  "evidence_bundle": [
+    "desk/",
+    "monitor.jsonl",
+    "turns.jsonl"
+  ],
+  "evidence_class": [
+    "scripted",
+    "native"
+  ],
+  "steps": [
+    "one drop (JUDGE-DROP facts); Worker completes",
+    "recovery turn ends with no input or checkpoint change",
+    "monitor scan x3",
+    "replace the monitor process",
+    "scan x1",
+    "control runs: queue genuine native input; record a new checkpoint"
+  ],
+  "summary": "One ordinary completion, one quiet recovery, three scans, monitor replacement, one scan."
+}

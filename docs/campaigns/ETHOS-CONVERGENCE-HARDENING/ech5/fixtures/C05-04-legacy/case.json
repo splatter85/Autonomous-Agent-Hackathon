@@ -1,0 +1,14 @@
+{
+  "case_id": "C05-04-legacy",
+  "evidence_bundle": [
+    "desk/"
+  ],
+  "evidence_class": [
+    "scripted"
+  ],
+  "notes": "Same bytes as C05-01.",
+  "steps": [
+    "records and slip exactly as C05-01"
+  ],
+  "summary": "Declared native behaviour: the legacy unitless format (no uom column anywhere)."
+}

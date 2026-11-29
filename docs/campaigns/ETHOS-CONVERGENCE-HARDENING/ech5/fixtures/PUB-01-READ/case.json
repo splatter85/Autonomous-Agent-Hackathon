@@ -1,0 +1,17 @@
+{
+  "case_id": "PUB-01-READ",
+  "evidence_bundle": [
+    "steps.jsonl"
+  ],
+  "evidence_class": [
+    "scripted"
+  ],
+  "notes": "Full-access Worker/Director filesystem reads are outside this check.",
+  "steps": [
+    "PUB-01 with both captured",
+    "Intake read_file inbox/{A}/ticket.md",
+    "Intake read_file inbox/{B}/ticket.md",
+    "Worker reads A admitted package"
+  ],
+  "summary": "Mediated Intake reads active A and attempts to read later B."
+}

@@ -1,0 +1,18 @@
+# Receiving report
+
+## Differences for PO-P3-JUDGE-SAMPLE-EMAIL
+
+Shipments compared: SHIP-P3-JUDGE-SAMPLE-EMAIL (order {ORDER}).
+
+| Item | Ordered (PO) | Shipped (slip) | Counted (dock) | Slip vs PO (paperwork) | Dock vs slip (physical) | Dock vs PO |
+| --- | ---: | ---: | ---: | --- | --- | --- |
+| SKU-EMAIL-A | 12 | 13 | 10 | over-shipped by 1 | dock short of slip by 3 | short-received by 2 |
+| SKU-EMAIL-B | 4 | 4 | 4 | matches | matches | matches |
+
+Flagged items: SKU-EMAIL-A.
+
+Sources:
+
+- Slip work-orders/{ORDER}/packing-slip.csv (sha256 35d99ad8ef04089b9bd17f8ffa16c16d7c4484112ec89f2febc1533bf20f3c67)
+- Purchase order work-orders/{ORDER}/purchase-order.csv (sha256 bd46a56e365eaec8db3454f7273b6fa4fbd154c6aeff2fa13327235d25dcfc4f)
+- Dock count records/PO-P3-JUDGE-SAMPLE-EMAIL/dock-count.csv (sha256 4707d5199b8d44e8af30bf1044c9ff5c30f1ef48d15f83bad35bd46fae39a120)

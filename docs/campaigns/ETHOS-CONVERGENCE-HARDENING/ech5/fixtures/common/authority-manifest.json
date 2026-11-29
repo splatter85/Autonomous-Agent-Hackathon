@@ -1,0 +1,7 @@
+{
+  "purpose": "Evaluator-held authority manifest for the approved owner records (spec C-05). Evaluator evidence only; it grants the desk nothing and is not a delivery gate.",
+  "records": {
+    "records/PO-P3-JUDGE-SAMPLE-EMAIL/dock-count.csv": "4707d5199b8d44e8af30bf1044c9ff5c30f1ef48d15f83bad35bd46fae39a120",
+    "records/PO-P3-JUDGE-SAMPLE-EMAIL/purchase-order.csv": "8d915a2d1428cbb28dc87048afbeab6b6543ee9de05d3ef0b9b9df3723bde49a"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "case_id": "TASK-STALE-01",
+  "evidence_bundle": [
+    "desk/",
+    "steps.jsonl"
+  ],
+  "evidence_class": [
+    "scripted"
+  ],
+  "notes": "d29bbb7 task transitions take no expected revision; ECH-6 defines the boundary.",
+  "steps": [
+    "admit A (WAIT-01 drop A); record objectives revision R and checkpoint",
+    "advance: new checkpoint",
+    "attempt close/resume quoting revision R",
+    "retry with the current revision"
+  ],
+  "summary": "A stale task observation (revision or continuation) is used to close or resume A."
+}

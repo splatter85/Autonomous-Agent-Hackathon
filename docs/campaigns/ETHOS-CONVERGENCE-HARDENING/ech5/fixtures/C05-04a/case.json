@@ -1,0 +1,18 @@
+{
+  "case_id": "C05-04a",
+  "evidence_bundle": [
+    "desk/",
+    "mail/",
+    "steps.jsonl"
+  ],
+  "evidence_class": [
+    "scripted"
+  ],
+  "notes": "Hermes renders the unit as a separate uom column, so the literal token is the uom cell \"unknown\".",
+  "steps": [
+    "records/PO-P3-JUDGE-SAMPLE-EMAIL/ <- C05-04a/records/*.csv",
+    "deliver an email like hermes-source.eml with C05-04a/packing-slip.csv",
+    "Worker reconciles and verifies"
+  ],
+  "summary": "A is 6 each on PO and dock; the slip gives 6 each. B stays 4, 4, 4 each."
+}

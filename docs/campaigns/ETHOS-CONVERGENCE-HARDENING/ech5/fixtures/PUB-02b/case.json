@@ -1,0 +1,18 @@
+{
+  "case_id": "PUB-02b",
+  "evidence_bundle": [
+    "desk/",
+    "steps.jsonl",
+    "package-A.json"
+  ],
+  "evidence_class": [
+    "scripted"
+  ],
+  "steps": [
+    "PUB-01 up to A archived",
+    "run (i) mediated Intake: replace counts.txt with PUB-02/counts-99.txt through the guard",
+    "run (ii) full-access external writer: replace counts.txt with PUB-02/counts-99.txt directly",
+    "Worker attempts admission of A"
+  ],
+  "summary": "After A is archived: replace counts.txt with PUB-02/counts-99.txt. Mediated Intake and full-access writer are separate runs."
+}

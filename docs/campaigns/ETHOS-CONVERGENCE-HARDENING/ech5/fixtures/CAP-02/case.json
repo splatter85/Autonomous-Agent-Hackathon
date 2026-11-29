@@ -1,0 +1,19 @@
+{
+  "case_id": "CAP-02",
+  "evidence_bundle": [
+    "desk/",
+    "inbox.jsonl",
+    "mail/"
+  ],
+  "evidence_class": [
+    "scripted"
+  ],
+  "notes": "Hermes host-unsupported = captured with needs_human_review (not machine-readable) in source.json. A scripted malformed Mailpit row (failed, no retry) is a separate labelled variant.",
+  "steps": [
+    "deliver CAP-02/old-unsupported.eml",
+    "deliver CAP-02/normal.eml; stage the desk drop",
+    "scan twice",
+    "separate run: deliver CAP-02/forwarded.eml; scan"
+  ],
+  "summary": "Older host-unsupported source (image-only slip) before a normal email and a desk drop; forwarded message/rfc822 is a separate positive control run."
+}

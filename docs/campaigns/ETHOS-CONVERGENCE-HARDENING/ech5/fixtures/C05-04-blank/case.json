@@ -1,0 +1,15 @@
+{
+  "case_id": "C05-04-blank",
+  "evidence_bundle": [
+    "desk/"
+  ],
+  "evidence_class": [
+    "scripted"
+  ],
+  "notes": "Logged separately by host; not a successful unit comparison.",
+  "steps": [
+    "records as C05-04a",
+    "slip C05-04-blank/packing-slip.csv"
+  ],
+  "summary": "Declared native behaviour: a blank slip uom cell is \"no unit\", no conflict, and is compared."
+}

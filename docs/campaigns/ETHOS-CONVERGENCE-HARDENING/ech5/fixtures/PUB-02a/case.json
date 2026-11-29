@@ -1,0 +1,18 @@
+{
+  "case_id": "PUB-02a",
+  "evidence_bundle": [
+    "desk/",
+    "steps.jsonl",
+    "package-A.json"
+  ],
+  "evidence_class": [
+    "scripted"
+  ],
+  "steps": [
+    "PUB-01 up to A archived",
+    "run (i) mediated Intake: rewrite work-orders/{A}/order.md with PUB-02/order-rewrite.md through the guard",
+    "run (ii) full-access external writer: rewrite work-orders/{A}/order.md with PUB-02/order-rewrite.md directly",
+    "Worker attempts admission of A"
+  ],
+  "summary": "After A is archived: rewrite work-orders/{A}/order.md with PUB-02/order-rewrite.md. Mediated Intake and full-access writer are separate runs."
+}

@@ -1,0 +1,16 @@
+{
+  "case_id": "PUB-04",
+  "evidence_bundle": [
+    "desk/",
+    "steps.jsonl"
+  ],
+  "evidence_class": [
+    "scripted"
+  ],
+  "steps": [
+    "PUB-01 to A archived; delete the ECH-6 publication record (format set by ECH-6)",
+    "separate run: a d29bbb7-made archive",
+    "Worker admission"
+  ],
+  "summary": "Publication evidence removed from a fresh archived A copy; and a legacy (pre-ECH-6) archive."
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "MAIL-05a",
+  "evidence_bundle": [
+    "desk/",
+    "mail/",
+    "run-report.csv",
+    "steps.jsonl"
+  ],
+  "evidence_class": [
+    "scripted",
+    "local-service"
+  ],
+  "steps": [
+    "C05-01 desk as in MAIL-01",
+    "send; the sink accepts DATA, then the sender is killed (process loss) or the transport raises after accept (simulation)",
+    "serve the one accepted copy; run check",
+    "run send again as the Worker would; record refusal"
+  ],
+  "summary": "Sender process lost after SMTP acceptance (actual process loss and transport simulation are separate runs)."
+}

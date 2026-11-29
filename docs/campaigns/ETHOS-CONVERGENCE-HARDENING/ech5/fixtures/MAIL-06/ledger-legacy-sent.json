@@ -1,0 +1,12 @@
+{
+  "note": "Legacy accepted receipt: state sent recorded at SMTP acceptance, no body_sha256, no check.",
+  "reply": {
+    "copy": "output/replies/000001.eml",
+    "message_id": "<p3-judge-sample@agentware.test>",
+    "reply_message_id": "<receiving-000001-legacy00000000@agentware.test>",
+    "state": "sent",
+    "subject": "Synthetic receiving SHIP-P3-JUDGE-SAMPLE-EMAIL",
+    "subject_sent": "Re: Synthetic receiving SHIP-P3-JUDGE-SAMPLE-EMAIL",
+    "to": "p3-supplier@agentware.test"
+  }
+}

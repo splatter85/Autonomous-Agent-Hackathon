@@ -1,0 +1,6 @@
+{
+  "case_id": "SELFTEST-LABEL",
+  "declared": "unsupported",
+  "label": "native",
+  "reason": "selftest"
+}

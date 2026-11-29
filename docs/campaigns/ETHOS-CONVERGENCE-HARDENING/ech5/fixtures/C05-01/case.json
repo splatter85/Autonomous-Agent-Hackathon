@@ -1,0 +1,27 @@
+{
+  "case_id": "C05-01",
+  "evidence_bundle": [
+    "desk/",
+    "mail/",
+    "inbox.jsonl",
+    "steps.jsonl",
+    "run-report.csv"
+  ],
+  "evidence_class": [
+    "scripted"
+  ],
+  "inputs": {
+    "email": "common/judge/hermes-source.eml",
+    "records": "common/records/PO-P3-JUDGE-SAMPLE-EMAIL"
+  },
+  "steps": [
+    "records/PO-P3-JUDGE-SAMPLE-EMAIL/ <- common/records/PO-P3-JUDGE-SAMPLE-EMAIL/*.csv",
+    "deliver common/judge/hermes-source.eml once",
+    "scan; Intake publishes",
+    "Worker registers, reconciles, verifies, replies",
+    "scan twice more (same Mailpit ID)",
+    "resubmit identical bytes as a new SMTP delivery",
+    "scan; Intake publishes; Worker registers"
+  ],
+  "summary": "Clean approved sources; rescan of the same Mailpit item and a resubmission of identical bytes."
+}

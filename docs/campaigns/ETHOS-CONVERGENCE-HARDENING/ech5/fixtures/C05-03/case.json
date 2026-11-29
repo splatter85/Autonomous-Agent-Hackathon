@@ -1,0 +1,17 @@
+{
+  "case_id": "C05-03",
+  "evidence_bundle": [
+    "desk/",
+    "mail/",
+    "steps.jsonl"
+  ],
+  "evidence_class": [
+    "scripted"
+  ],
+  "steps": [
+    "records/PO-P3-JUDGE-SAMPLE-EMAIL/ holds dock-count.csv only (approved purchase-order.csv absent)",
+    "deliver C05-03/hermes-source.eml",
+    "Intake publishes; Worker works the order"
+  ],
+  "summary": "Approved PO reference removed; only the supplier-proposed PO is available."
+}

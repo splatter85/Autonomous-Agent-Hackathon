@@ -1,0 +1,21 @@
+{
+  "case_id": "CAP-01",
+  "evidence_bundle": [
+    "desk/",
+    "inbox.jsonl",
+    "mail/",
+    "steps.jsonl"
+  ],
+  "evidence_class": [
+    "scripted",
+    "local-service"
+  ],
+  "steps": [
+    "stage CAP-01/desk-drop/ech5-cap01.ready",
+    "stop the Mailpit HTTP listener (or inject: label scripted)",
+    "inbox.py scan (record output)",
+    "restore the listener; deliver CAP-01/normal.eml",
+    "scan twice"
+  ],
+  "summary": "Mailpit listener closed during a collection pass with one ready desk drop."
+}

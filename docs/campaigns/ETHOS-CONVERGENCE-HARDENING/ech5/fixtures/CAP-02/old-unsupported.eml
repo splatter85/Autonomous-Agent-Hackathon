@@ -1,0 +1,29 @@
+From: p3-supplier@agentware.test
+To: receiving@agentware.test
+Message-ID: <ech5-cap02-old@agentware.test>
+Subject: Synthetic receiving SHIP-P3-JUDGE-SAMPLE-EMAIL
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="ech5-cap02-old"
+
+--ech5-cap02-old
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Please check shipment SHIP-P3-JUDGE-SAMPLE-EMAIL against purchase order PO-P3=
+-JUDGE-SAMPLE-EMAIL.
+
+The packing slip is attached as packing-slip.csv. Compare it with your purcha=
+se order and dock count, save the receiving report, and reply to p3-supplier@=
+agentware.test in this email thread with the outcome.
+
+The packing slip is a photo.
+
+--ech5-cap02-old
+Content-Type: image/png
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="packing-slip.png"
+MIME-Version: 1.0
+
+iVBORw0KGgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+
+--ech5-cap02-old--

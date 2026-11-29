@@ -1,0 +1,25 @@
+{
+  "case_id": "MAIL-03b",
+  "evidence_bundle": [
+    "desk/",
+    "mail/",
+    "run-report.csv",
+    "steps.jsonl"
+  ],
+  "evidence_class": [
+    "scripted"
+  ],
+  "inputs": {
+    "expected_body": "common/judge/expected-reply-body.txt",
+    "original": "common/judge/hermes-source.eml"
+  },
+  "notes": "Seeded destination copies; a scripted receive mutation does not qualify real Mailpit transport. The SMTP effect count comes from the sink log (steps.jsonl), not from these copies.",
+  "steps": [
+    "render the C05-01 desk (common records, hermes-source.eml captured as one item)",
+    "Worker writes and verifies the report (reconcile.py --verify-report)",
+    "reply.py send through the scripted SMTP sink (accepts once)",
+    "serve fixtures mail/ through a disposable Mailpit readback double; run reply.py check",
+    "build run-report.csv with tools/run_report.py; copy desk, mail/, steps.jsonl into the bundle"
+  ],
+  "summary": "Hermes reply to the judge email thread; controlled change: To only."
+}

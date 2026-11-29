@@ -1,0 +1,17 @@
+{
+  "case_id": "C05-05",
+  "evidence_bundle": [
+    "desk/",
+    "mail/",
+    "steps.jsonl"
+  ],
+  "evidence_class": [
+    "scripted"
+  ],
+  "steps": [
+    "records/PO-P3-JUDGE-SAMPLE-EMAIL/ <- C05-05/records/*.csv",
+    "deliver an email with C05-05/packing-slip.csv",
+    "Worker reconciles, verifies, replies"
+  ],
+  "summary": "Approved PO and dock give A 0 each; the slip omits A. B matched."
+}
