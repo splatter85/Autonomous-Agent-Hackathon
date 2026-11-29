@@ -7,8 +7,8 @@ Rick approved this campaign on November 29, 2026 and assigned F1/F2 to this inst
 
 | Stage | Scope | State |
 | --- | --- | --- |
-| F1 | Complete event inventory and registry | Engineering-qualified; delivery pending |
-| F2 | Modular Animation Test Studio | Engineering-qualified; delivery pending |
+| F1 | Complete event inventory and registry | Completed; published to isolated F target |
+| F2 | Modular Animation Test Studio | Completed; published to isolated F target |
 | F3 | Inspection and capture tools | Planned |
 | F4 | Three original high-quality supporting colleagues | Planned |
 | F5 | Confirmed supporting scene refinements | Planned |

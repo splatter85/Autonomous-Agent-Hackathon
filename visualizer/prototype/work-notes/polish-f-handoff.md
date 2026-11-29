@@ -10,6 +10,7 @@ the rest in a new instance. This handoff does not authorize live entry deploymen
 - Repository: splatter85/Autonomous-Agent-Hackathon.
 - Worktree: C:\Users\splat\source\repos\autonomous-agent-hackathon-visualizer-polish-f-20261129
 - Branch: work/agent-visualizer-polish-f-20261129.
+- F1/F2 integration target: origin/work/agent-visualizer-polish-f-20261129. Main promotion is outside this isolated stage; preserve AGENTS.md Windows boundary.
 - Native campaign: agent-visualizer-polish-f. Stages: agent-visualizer-polish-f-f1 through -f6.
 - Qualified preserved Package E runtime: a85f798ef000934022b64dcfaba782e4e99552e2.
 - F runtime/publication pins and local preview are in [delivery](../evidence/polish-f/delivery.md).

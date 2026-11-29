@@ -18,7 +18,8 @@ Stop/Reset and 0.5x/1x/2x visual playback. Audio cues retain natural timing and 
 Repeat, scrubbing, solo/zoom inspection and batch capture remain F3 rather than simulated controls.
 
 One same-origin child runs the canonical index.html with an explicit studio query. It reuses existing
-scene/artwork/rig/motion/sound/camera modules; no new renderer, timer loop or independent viewer fork.
+scene/artwork/rig/motion/sound/camera modules; no second renderer or animation loop, and no independent
+viewer fork. The parent polls the child status every 250 ms.
 Before startup, studio mode disables source connection, sandbox control, DJ initialization, persistent
 appearance settings and persistent discovery writes. The normal viewer continues its established startup.
 Changing a case cleans the prior scene. Hidden pages stop rehearsal, and late asynchronous choices

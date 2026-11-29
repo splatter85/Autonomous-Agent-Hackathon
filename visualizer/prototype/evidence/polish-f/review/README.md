@@ -34,3 +34,9 @@ node qa/polish-f-studio-check.mjs PATH_TO_NEW_EVIDENCE_DIRECTORY
 ```
 
 The final receipt SHA-256 is `524de37a3ff9b6202a9ebde06f6051390a3b632841b173f5d4f4371901242aaa`. Its tested app SHA-256 is `48374e451a22c6eb2fb64060ebcf33377a845fd092037d2199a9abc8bc496203`. The harness SHA-256 is `5c313ccad12871d9f6d8271c032fb2cc8d40c103b133a912640b20dc2131b9e9`.
+
+## Cold standalone export
+
+A fresh Chromium 147 profile loaded the exported studio directly from a short-lived loopback server on Windows Splatter. The server served only the exported payload. All 85 files and 13,443,533 bytes matched their manifest lengths, SHA-256 hashes and Git blobs at `ed7107de5d7f3f5db958f51934bb4f55f0b716b4`. The exporter source and release-list hashes also matched the commit. Independent recomputation returned manifest field digest `32c7ddba0f302dc84f5da4a5c804fade4eb992c4c4186206eb16ce548fc6864d`.
+
+The browser loaded 69 distinct manifest-listed paths and exposed all 200 playable buttons. The public courier control reached [Bolt at sheet contact](export-cold/courier-contact.jpg) at 58.53% progress. The Worker control reached [Pixel owning the idle pen](export-cold/idle-pen.jpg) with the courier cleared, and Stop released the pen. There were zero missing resources, JavaScript errors, failed requests, external requests or source/music configuration requests. The [cold export receipt](export-cold/receipt.json) records the source pin, captured phases, requested paths and screenshot hashes. The [smoke driver](export-smoke.py) reads the export without changing it.

@@ -9,6 +9,57 @@ Derived from closeout results; agents write each result once.
 ```tokenslang-change
 {
   "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-bee4ceb9ddd0f8699821",
+  "title": "F2 - Modular Animation Test Studio",
+  "summary": "The separate test-studio.html uses one canonical synthetic child, nine modules, context selectors, Replay, Pause/Resume, Stop/Reset and visual speed. Source/DJ/sandbox/storage isolation and cleanup pass. Qualified runtime ed7107de5d7f3f5db958f51934bb4f55f0b716b4 is published to origin/work/agent-visualizer-polish-f-20261129; a pinned 85-file standalone export passes independent cold review.",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "agent-visualizer-polish-f-f2",
+    "why": "Provide isolated, searchable one-click rehearsals for worker and background behavior with safe transport and context controls.",
+    "checks": [
+      "265/265 Node tests and all 200 direct-case UI dispatches pass.",
+      "12 deferred assertions, real-time Pause/Resume, visual speed, hide/reset, zero residual sound loops, responsive desktop/mobile screens and runtime-failure recovery independently verified.",
+      "Cold standalone export: all 85 paths/lengths/SHA256/Git blobs match; zero missing or external requests; actual courier contact and idle pen rendered.",
+      "Twelve export/refresh boundary checks pass from preserved E a85f798 to F ed7107, including byte-exact entry configuration preservation."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-56e0f57a47421d3c68f4",
+  "title": "F1 - Event inventory and registry",
+  "summary": "227 catalog entries: 200 direct playable/configurable cases and 27 coupled/source-only references. Qualified source ed7107de5d7f3f5db958f51934bb4f55f0b716b4 is integrated and published to the isolated Package F stage target origin/work/agent-visualizer-polish-f-20261129. Main and the qualified Package E release remain intact.",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "agent-visualizer-polish-f-f1",
+    "why": "Give the owner and successor a complete source-bound index before expanding background colleagues.",
+    "checks": [
+      "All 265 Node tests pass, including 13 new registry/performer checks.",
+      "Final Windows browser dispatch coverage: 200 direct controls and 27 references; nine modules and canonical variants verified.",
+      "Independent source review and exact hashes recorded in evidence/polish-f/review/README.md."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
   "id": "work-09e7ba852fdb273664de",
   "title": "Receiving & Delivery Expansion (Package E)",
   "summary": "AV20 E1-E6 implemented, independently qualified on Windows Splatter and integrated to GitHub main at 1776a1fc7a8f494cbc1a1cebed5294e1b6b3ca46. Frozen runtime a85f798; 252 tests, 27 equipment combinations, 12 courier routines, four native films, 7940 native intervals and 79-file export/refresh passed. Entry copies staged, no live deployment.",

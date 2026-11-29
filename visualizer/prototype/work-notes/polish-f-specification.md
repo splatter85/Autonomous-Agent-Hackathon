@@ -75,7 +75,9 @@ Native GPT-6.2 Astra Ultra catalog helper owns test-studio-catalog.mjs, its focu
 Native GPT-6.2 Astra Ultra UI helper owns test-studio.html, test-studio.css and test-studio.mjs.
 Native GPT-6.2 Astra Ultra reviewer owns qa/polish-f-studio-check.mjs and evidence/polish-f/review.
 All code changes are in the F worktree and branch; other working checkouts and the E release stay intact.
-Integrate qualified F1/F2 changes through normal Git publication after current-main readback; never force.
+F1/F2 integration target is origin/work/agent-visualizer-polish-f-20261129, the isolated campaign branch.
+Publish qualified changes after current-main readback; never force or merge main during isolated polish.
+Future main promotion is outside this F1/F2 handoff, consistent with the Windows boundary in AGENTS.md.
 The F campaign remains active after this handoff. The original AV stage map/qualified packages remain intact.
 
 ## Qualification and deadline

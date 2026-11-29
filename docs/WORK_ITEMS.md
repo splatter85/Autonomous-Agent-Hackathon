@@ -3022,13 +3022,73 @@
             "kind": "created",
             "recorded_at": "2026-11-29T19:18:46.206072+00:00"
           },
-          "events": [],
+          "events": [
+            {
+              "completed_revision": "126b7740619698354f081d6042afdd18dc7ed1db91dd0eef8601c7ad758d584c",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "78d4ce6a-8fba-514f-9823-9fea0e651f5f",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T19:53:09.653284+00:00",
+              "work_event_id": "work-56e0f57a47421d3c68f4"
+            }
+          ],
           "profile": "eutonos.work-attribution.v1"
-        }
+        },
+        "last_work_request": "ca79719c0053de4f50147a95792504457b7df1f65a401e92fc721223b2dbdb55",
+        "progress": {
+          "basis": "227 catalog entries: 200 direct playable/configurable cases and 27 coupled/source-only references. Qualified source ed7107de5d7f3f5db958f51934bb4f55f0b716b4 is integrated and published to the isolated Package F stage target origin/work/agent-visualizer-polish-f-20261129. Main and the qualified Package E release remain intact.",
+          "percent": 100,
+          "updated_on": "2026-11-29"
+        },
+        "stage_assessment": {
+          "affected_stage_ids": [],
+          "basis": "Only F1/F2 complete; F3-F6 remain planned and the F campaign remains active. Existing AV16, owner acceptance and original campaign stages unchanged.",
+          "changes": [],
+          "disposition": "unchanged"
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "126b7740619698354f081d6042afdd18dc7ed1db91dd0eef8601c7ad758d584c",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "78d4ce6a-8fba-514f-9823-9fea0e651f5f",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T19:53:09.653284+00:00",
+              "work_event_id": "work-56e0f57a47421d3c68f4"
+            },
+            "checks": [
+              "All 265 Node tests pass, including 13 new registry/performer checks.",
+              "Final Windows browser dispatch coverage: 200 direct controls and 27 references; nine modules and canonical variants verified.",
+              "Independent source review and exact hashes recorded in evidence/polish-f/review/README.md."
+            ],
+            "date": "2026-11-29",
+            "id": "work-56e0f57a47421d3c68f4",
+            "result": "227 catalog entries: 200 direct playable/configurable cases and 27 coupled/source-only references. Qualified source ed7107de5d7f3f5db958f51934bb4f55f0b716b4 is integrated and published to the isolated Package F stage target origin/work/agent-visualizer-polish-f-20261129. Main and the qualified Package E release remain intact.",
+            "stage_assessment": {
+              "affected_stage_ids": [],
+              "basis": "Only F1/F2 complete; F3-F6 remain planned and the F campaign remains active. Existing AV16, owner acceptance and original campaign stages unchanged.",
+              "changes": [],
+              "disposition": "unchanged"
+            },
+            "status": "completed",
+            "what": "Completed the canonical nine-module event inventory and executable registry.",
+            "why": "Give the owner and successor a complete source-bound index before expanding background colleagues."
+          }
+        ]
       },
       "id": "agent-visualizer-polish-f-f1",
       "parent_id": "agent-visualizer-polish-f",
-      "status": "active",
+      "status": "completed",
       "summary": "Inventory every existing worker, receiving, office, environment, audio and camera event; source-bound canonical registry with variants, prerequisites and phase metadata.",
       "title": "F1 - Event inventory and registry",
       "type": "stage"
@@ -3047,13 +3107,74 @@
             "kind": "created",
             "recorded_at": "2026-11-29T19:18:46.206072+00:00"
           },
-          "events": [],
+          "events": [
+            {
+              "completed_revision": "63223b7d5ecf4bbbc9b7760dea04f1093cf3cd55fce0babb5e167ff782b11d07",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "e4e2c310-4dba-527b-84ad-b53a54a2b5e1",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T19:53:09.653284+00:00",
+              "work_event_id": "work-bee4ceb9ddd0f8699821"
+            }
+          ],
           "profile": "eutonos.work-attribution.v1"
-        }
+        },
+        "last_work_request": "beb3e79f32d0493fe58b86ad18a195b1722e34ca6ada93fcaadfd99ccc440a5d",
+        "progress": {
+          "basis": "The separate test-studio.html uses one canonical synthetic child, nine modules, context selectors, Replay, Pause/Resume, Stop/Reset and visual speed. Source/DJ/sandbox/storage isolation and cleanup pass. Qualified runtime ed7107de5d7f3f5db958f51934bb4f55f0b716b4 is published to origin/work/agent-visualizer-polish-f-20261129; a pinned 85-file standalone export passes independent cold review.",
+          "percent": 100,
+          "updated_on": "2026-11-29"
+        },
+        "stage_assessment": {
+          "affected_stage_ids": [],
+          "basis": "F3-F6 remain planned; F1/F2 control coverage does not claim future art/gait qualification, matched F6 performance or owner listening/visual acceptance. Original AV stages and main remain preserved.",
+          "changes": [],
+          "disposition": "unchanged"
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "63223b7d5ecf4bbbc9b7760dea04f1093cf3cd55fce0babb5e167ff782b11d07",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "e4e2c310-4dba-527b-84ad-b53a54a2b5e1",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T19:53:09.653284+00:00",
+              "work_event_id": "work-bee4ceb9ddd0f8699821"
+            },
+            "checks": [
+              "265/265 Node tests and all 200 direct-case UI dispatches pass.",
+              "12 deferred assertions, real-time Pause/Resume, visual speed, hide/reset, zero residual sound loops, responsive desktop/mobile screens and runtime-failure recovery independently verified.",
+              "Cold standalone export: all 85 paths/lengths/SHA256/Git blobs match; zero missing or external requests; actual courier contact and idle pen rendered.",
+              "Twelve export/refresh boundary checks pass from preserved E a85f798 to F ed7107, including byte-exact entry configuration preservation."
+            ],
+            "date": "2026-11-29",
+            "id": "work-bee4ceb9ddd0f8699821",
+            "result": "The separate test-studio.html uses one canonical synthetic child, nine modules, context selectors, Replay, Pause/Resume, Stop/Reset and visual speed. Source/DJ/sandbox/storage isolation and cleanup pass. Qualified runtime ed7107de5d7f3f5db958f51934bb4f55f0b716b4 is published to origin/work/agent-visualizer-polish-f-20261129; a pinned 85-file standalone export passes independent cold review.",
+            "stage_assessment": {
+              "affected_stage_ids": [],
+              "basis": "F3-F6 remain planned; F1/F2 control coverage does not claim future art/gait qualification, matched F6 performance or owner listening/visual acceptance. Original AV stages and main remain preserved.",
+              "changes": [],
+              "disposition": "unchanged"
+            },
+            "status": "completed",
+            "what": "Completed the modular Animation Test Studio using the canonical viewer.",
+            "why": "Provide isolated, searchable one-click rehearsals for worker and background behavior with safe transport and context controls."
+          }
+        ]
       },
       "id": "agent-visualizer-polish-f-f2",
       "parent_id": "agent-visualizer-polish-f",
-      "status": "active",
+      "status": "completed",
       "summary": "Build an isolated synthetic test page with module buttons using the canonical renderer, observed transport state, context selection and safe cleanup; verify focused browser/runtime regressions.",
       "title": "F2 - Modular Animation Test Studio",
       "type": "stage"
