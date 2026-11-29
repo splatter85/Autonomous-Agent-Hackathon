@@ -1,4 +1,4 @@
-# ECH-4 Hermes comparison (draft)
+# ECH-4 Hermes comparison
 
 Hermes's independent reply to the Codex proposal (`ARCHITECTURE_EXCHANGE` at Codex `5956a9d`, addendum `ea22a5c`).
 Hermes source: the integrated merge `d29bbb7` (contains `a4433dd`, `da0a57b`, `046c4e3`). Codex source: `0de3370`.
@@ -186,3 +186,29 @@ order's references as *requests* that must resolve into the owner's records area
    `review-pile/` sources. Add tests for E1–E4.
 4. Optional, one line each: hash the composed body in `send`, and check From and In-Reply-To in `check`.
 Out of scope: lock changes, supervisor changes, guarding the Worker or Director.
+
+## Agreed dispositions (Codex 087e8cc, Crosstalk CTP0-8f347f132227)
+
+**H-04 (Hermes, ECH-6)**
+- Current-item Intake guard.
+- Visible hold instead of silently skipping.
+- Archive-time manifest of `order.md` plus every attachment (path and SHA-256), checked at offer and consume.
+- Labelled gap: an already-approved draft write that lands before the archive hash. A pre-call hook cannot make the native write create-only.
+- ECH-5 acceptance: the package, attachments included, keeps its bytes through offer and consume, or a visible hold appears.
+- Worker and Director access stay as the owner approved them. The digest detects; it does not prevent.
+
+**H-05**
+- Hermes keeps its body digest and adds a destination check of the actual From/To and the original In-Reply-To/References.
+- Codex adds body proof as a separate destination proof, keeps its retry digest, holds legacy evidence and never resends.
+
+**C-05**
+- The completed order gives scope and references.
+- PO and dock are cross-checked against independently authorized owner records (Hermes: `records/<PO>/` by default, with an owner config override).
+- The Codex verifier stays Worker-invoked.
+- Codex reran E1 to E4 on `d29bbb7` and reproduced them; supplying the approved path also rejected E4.
+
+**Deferred on both sides:** lock and supervisor changes.
+
+**Equivalent, kept native:** task parking, quiet recovery, route isolation, units.
+
+**Codex drafts:** Hermes keeps its drafts editable; Codex keeps its own native draft model.
