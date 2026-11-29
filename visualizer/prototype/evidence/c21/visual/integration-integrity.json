@@ -1,0 +1,47 @@
+{
+  "integrated_revision": "61d72c5ce4c1074d30b6c722ff61e7a7cbb2ae16",
+  "qualified_d_revision": "900276b04b60e148d2acfbd8a57165160c999730",
+  "browser": "147.0.7727.15",
+  "checked_receipts": [
+    {
+      "path": "visual/affordances.json",
+      "resources": 68,
+      "sha256": "6dc7c0fff320ea7fc226a2c21b52cace78dba10c5fc9eba0143446ec0a6fce83"
+    },
+    {
+      "path": "visual/native-cinema-paints.json",
+      "resources": 67,
+      "sha256": "93f2a8d7b0228b719d70e8d9568af2436a7f5cd29f1003239157f5a020ed353a"
+    },
+    {
+      "path": "source-qa/sources-qualified.json",
+      "resources": 61,
+      "sha256": "9fc9891b330978073bb8ddf74a984f12ec2a1ad0007b9302c34f5c48cb3686bf"
+    },
+    {
+      "path": "source-qa/cinema-qualified.json",
+      "resources": 65,
+      "sha256": "a0d37b6119580e8d1388345845a1c30a7f4107dd98a735c7de5bf7ae0960e83d"
+    }
+  ],
+  "unique_served_resources": 68,
+  "all_served_sha256_match_current_files": true,
+  "all_served_git_blobs_identical_at_both_pins": true,
+  "curated_archive_copies": {
+    "visual/affordances.json": "6dc7c0fff320ea7fc226a2c21b52cace78dba10c5fc9eba0143446ec0a6fce83",
+    "visual/hover-pixels.json": "5577f00cbc5bddf7b280b4dcc61b7b5b51655e357df2845ae906eaad4cfb948b",
+    "visual/affordance-contact.jpg": "1bf5af0244c863a2fffe58e7543a8313d447646642630e4a9a8ef4d805e1ecfd",
+    "visual/cinema-contact.jpg": "42a414ad2ed12885ed5b489b5a70cbf15ad70c5eb541db443b9d103c236fd260",
+    "visual/native-cinema-paints.mjs": "4b3f3e99e5b8c060468be3a515f80f1f4e3810954f2b57c756fd3cd3718b09f8",
+    "visual/native-cinema-paints.json": "93f2a8d7b0228b719d70e8d9568af2436a7f5cd29f1003239157f5a020ed353a",
+    "source-qa/sources-qualified.json": "9fc9891b330978073bb8ddf74a984f12ec2a1ad0007b9302c34f5c48cb3686bf",
+    "source-qa/saved-last-known-role.png": "d65935db80f1e3bce64013a3baa0ffa56936fb3405ed1ee16956a4f11c569634",
+    "source-qa/initial-qualification.json": "4c15986c22322fd49dfd6e2a983cc850b66068dcd846611b893936549d3964ad",
+    "source-qa/original-d-cinema.json": "3a5c339d5e54472ed31c8c729f693bf1f62d6373253b84a051c0c407ed5d8455",
+    "source-qa/original-integrated-cinema.json": "ae86642e0bd5caecb14f6c6be80f3969617934f543c5031ee6cfac662a6f7e19",
+    "source-qa/cinema-qualified.json": "a0d37b6119580e8d1388345845a1c30a7f4107dd98a735c7de5bf7ae0960e83d",
+    "source-qa/cinema-dispatch-panel.png": "0474a49ea348e0e26a6d3dfaa245f170c266c164f540094b2b2567c7333113c2"
+  },
+  "failed_run_archived": true,
+  "cinema_harness_diff_sha256": "c220dab9975ff6aa6fa4d7283bcf91f5ddd7cdd440582b8685fbd47dd617ecf5"
+}

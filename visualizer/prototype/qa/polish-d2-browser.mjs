@@ -463,6 +463,11 @@ async function cinemaCase(page) {
   await trustedMouse(page,page.locator('#cinema-toggle'));
   assert.equal(await page.locator('#cinema-toggle').getAttribute('aria-pressed'),'true');
   await centerStage(page);
+  // Projection follows the browser's resize delivery when Cinema changes the stage size.
+  await page.locator('.stage-wrap').evaluate(stage => new Promise(resolve => {
+    const observer = new ResizeObserver(() => { observer.disconnect(); resolve(); });
+    observer.observe(stage);
+  }));
   verifyPositions(await measure(page),{wideView:true});
   await openFacet(page,'dispatch');
   assert.equal(await page.locator('#cinema-toggle').getAttribute('aria-pressed'),'true','inspection preserves Cinema');

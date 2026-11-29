@@ -1,0 +1,38 @@
+{
+  "schema": "c21-committed-c20-reconciliation-verification.v1",
+  "observed_utc": "2026-11-29T15:21:17.682587+00:00",
+  "host": "Windows Splatter",
+  "integration_commit": "61d72c5ce4c1074d30b6c722ff61e7a7cbb2ae16",
+  "parents": [
+    "aa48d4622c02e9be08c688917e955bc630b06cdc",
+    "119aed1c28cf104459035ccce24920ea83e65137"
+  ],
+  "original_ancillary_source": "61023edc7abc62b3fa0f98939e329ff407c38f6d",
+  "qualified_evidence_tree": "a880d041083d26428b9ae38daa5e957dac28c542",
+  "canonical_path_mode_type_and_git_object_matches": {
+    "historical_evidence": 2876,
+    "historical_qa": 54,
+    "historical_work_notes": 14
+  },
+  "unchanged_outside_reports_evidence_qa_and_two_owner_docs": 373,
+  "ancillary_archive_bytes": 433454,
+  "ancillary_archive_sha256": "5df55927c4e48e50e137b5d71c181436d500a64d303c74a7c9e0281c46ee2acf",
+  "verified_member_count": 44,
+  "verified_original_members": {
+    "variant": 34,
+    "original_only": 5,
+    "original_ignored": 5
+  },
+  "matrix_sha256": "5d9481f1a25e167f87bbba1563f43a36e9c16fe2d1a7ce21c1f15c4cb0968878",
+  "source_path_matrix_rows": 2951,
+  "historical_owner_headings": {
+    "docs/campaigns/AGENT-VISUALIZER/README.md": [
+      "## Post-C20 polish continuation — harder feature campaign (owner-approved 2026-11-28)",
+      "## C20 delivered — comprehensive qualification and visual realism (2026-11-28)"
+    ],
+    "visualizer/CHECKPOINTS.md": [
+      "## C20 — comprehensive qualification, physical realism and dedicated release branch (2026-11-28)"
+    ]
+  },
+  "scope": "Commit object readback on isolated C21. GitHub main publication requires separate verification."
+}
