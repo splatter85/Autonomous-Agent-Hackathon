@@ -168,13 +168,16 @@ def main():
     parser.add_argument('--bindings', type=Path, required=True,
                         help="the desk's role-bindings.json ({schema, roles: {...}}) or a bare role map")
     parser.add_argument('--routes', type=Path, default=None,
-                        help='route plan to check the bindings against (default: role-routes.json beside this file)')
+                        help='route plan to check the bindings against (default: ROOT/role-routes.json, the desk\'s '
+                             'own plan, when it exists; otherwise role-routes.json beside this file)')
     parser.add_argument('--qualified', action='store_true',
                         help='Render qualified notes only after enrollment was actually qualified; does not enable run.')
     args = parser.parse_args()
     source = Path(__file__).resolve().parent
     try:
-        routes = json.loads((args.routes or source / 'role-routes.json').read_bytes())
+        desk_routes = args.root / 'role-routes.json'
+        routes_path = args.routes or (desk_routes if desk_routes.is_file() else source / 'role-routes.json')
+        routes = json.loads(routes_path.read_bytes())
         bindings = json.loads(args.bindings.read_bytes())
         print(json.dumps(publish(args.root, routes, bindings, source.parents[1], qualified=args.qualified), indent=2))
     except (OSError, KeyError, ValueError) as exc:
