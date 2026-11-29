@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createPreviewState, applyPreviewEvent} from './preview-state.js';
 import {importObservations} from './observations.js';
-import {projectDemoWork, projectObservedWork, projectObservedWorkPage, OBSERVATION_PAGE_SIZE, OBSERVATION_ROW_DETAILS} from './work-list.js';
+import {projectDemoWork, projectObservedWork, projectObservedWorkPage, projectStatusWorkPage, expandedWorkDetails, OBSERVATION_PAGE_SIZE, OBSERVATION_ROW_DETAILS} from './work-list.js';
 
 const scope = {source:'fixture',run:'run-1',worker:'pixel',queue:'desk'};
 const snapshot = facts => ({kind:'snapshot',seq:5,facts});
@@ -190,4 +190,136 @@ test('an expansion with many submissions stays bounded and reports its exact ove
   assert.equal(work.details[0],'Reported activity · Working');
   assert.equal(work.details.length,OBSERVATION_ROW_DETAILS+1);
   assert.equal(work.details.at(-1),'2028 more reported details');
+});
+
+const inspectDemo = (state, facet, page) => projectStatusWorkPage({demoState:state}, facet, page);
+const inspectObservation = (view, facet, page) => projectStatusWorkPage({observation:view}, facet, page);
+const observation = (...packets) => importObservations({version:2,scope,packets});
+
+test('physical intake selects real pending and cumulative identities before paging, with distinct totals', () => {
+  const names = Array.from({length:62}, (_, i) => 'received-' + i);
+  const pending = [{item:'queued',submission:'first',revision:0},{item:'queued',submission:'second',revision:0}];
+  const view = observation(snapshot({received:names,completed:['completion-only'],reviews:['orphan'],
+    workerQueue:{queueId:'in',pending},activity:{phase:'working',item:'activity-only'}}));
+  const first = inspectObservation(view, 'intake');
+  const second = inspectObservation(view, 'intake', 2);
+  assert.equal(first.total,63);
+  assert.equal(first.pageCount,2);
+  assert.match(first.summary,/Pending 2.*Received in total 62/);
+  assert.deepEqual(first.details,['Worker queue as of sequence 5','Received as of sequence 5']);
+  assert.deepEqual(first.rows[0].details,['Worker queue · first · revision 0','Worker queue · second · revision 0']);
+  assert.equal(second.page,1);
+  assert.equal(second.rows.at(-1).id,'work:received-61');
+  const completed = inspectObservation(view,'completed');
+  assert.deepEqual(completed.rows.map(row=>row.id),['work:completion-only']);
+  assert.equal(completed.summary,'Completed 1');
+});
+
+test('physical facets keep anonymous totals, empty sets and unavailable evidence distinct', () => {
+  const first = observation(snapshot({received:{total:9},completed:{total:2},reviews:[],director:false}));
+  const intake = inspectObservation(first,'intake');
+  assert.equal(intake.total,0);
+  assert.match(intake.summary,/Pending unavailable.*Received in total 9/);
+  assert.ok(intake.details.some(line=>line.includes('named receipts')));
+  const completion = inspectObservation(first,'completed');
+  assert.equal(completion.total,0);
+  assert.equal(completion.summary,'Completed 2');
+  assert.ok(completion.details.some(line=>line.includes('named completions')));
+  assert.equal(inspectObservation(first,'dispatch').summary,'Dispatched unavailable');
+  assert.equal(inspectObservation(first,'review').summary,'Unresolved review slips 0');
+  assert.equal(inspectObservation(first,'director').summary,'Director inactive');
+  assert.equal(inspectObservation(first,'continuity').summary,'Continuity unavailable');
+});
+
+test('physical dispatch preserves snapshot transfer identity and only accepted item bindings', () => {
+  const first = snapshot({received:['same'],completed:['same'],reviews:['same'],
+    dispatched:['same'],delivered:['received-only'],assignmentOrigins:[{item:'same',sender:'Owned by work'}]});
+  const event = {kind:'event',seq:6,type:'dispatched',transfer:'out-2',item:'same'};
+  const view = observation(first,event);
+  const inspection = inspectObservation(view,'dispatch');
+  assert.equal(inspection.summary,'Dispatched 2');
+  const [unbound,bound] = inspection.rows;
+  assert.deepEqual(inspection.rows.map(row=>row.id),['transfer:same','transfer:out-2']);
+  assert.deepEqual([unbound.completed,unbound.origin,unbound.boundItem],[false,undefined,undefined]);
+  assert.ok(expandedWorkDetails(unbound).includes('Work item unavailable'));
+  assert.ok(!expandedWorkDetails(unbound).some(line=>line.includes('Owned by work')));
+  assert.deepEqual([bound.completed,bound.boundItem,bound.origin.sender],[false,'same','Owned by work']);
+  assert.ok(expandedWorkDetails(bound).includes('Work item · same'));
+  assert.ok(expandedWorkDetails(bound).includes('Observation source · fixture'));
+  assert.equal(inspectObservation(view,'review').rows[0].id,'review:same');
+  const future = observation(first,{...event,seq:8});
+  assert.deepEqual(inspectObservation(future,'dispatch').rows.map(row=>row.id),['transfer:same']);
+  const stale = inspectObservation(observation(first,event,{kind:'disconnect'}),'dispatch');
+  assert.ok(stale.rows.every(row=>row.status==='Dispatched (last known)'));
+  assert.equal(stale.summary,'Dispatched 2 (last known)');
+});
+
+test('physical dispatch can name an accepted event when the independent dispatch total is unknown', () => {
+  const view = observation(snapshot({completed:[],reviews:[]}),
+    {kind:'event',seq:6,type:'dispatched',item:'job',transfer:'tx'});
+  const page = inspectObservation(view,'dispatch');
+  assert.equal(page.summary,'Dispatched unavailable');
+  assert.equal(page.rows[0].id,'transfer:tx');
+  assert.equal(page.rows[0].status,'Dispatched');
+});
+
+test('physical role summaries preserve each role watermark and never synthesize work history', () => {
+  const view = observation(snapshot({director:true,continuity:true,reviews:['old']}),
+    {kind:'snapshot',seq:6,facts:{continuity:false,reviews:[]}});
+  const director = inspectObservation(view, 'director');
+  const continuity = inspectObservation(view, 'continuity');
+  assert.deepEqual([director.summary,director.details,director.rows],
+    ['Director active (last known)',['Director as of sequence 5'],[]]);
+  assert.deepEqual([continuity.summary,continuity.details,continuity.rows],
+    ['Continuity inactive',['Continuity as of sequence 6'],[]]);
+  assert.equal(director.emptyText,'');
+  assert.equal(inspectObservation(view,'review').total,0);
+});
+
+test('physical demonstration views distinguish local completion, dispatch, delivery and owned review slips', () => {
+  const state = demo({type:'intake',item:'local'}, {type:'work.completed',item:'local'}, {type:'idle'},
+    {type:'intake',item:'sent'}, {type:'work.completed',item:'sent'}, {type:'dispatch',item:'sent'},
+    {type:'review.open',reviewId:'slip',item:'sent'}, {type:'review.open',reviewId:'same'},
+    {type:'delivery',item:'receipt-only'}, {type:'intake',item:'in-queue',queued:true},
+    {type:'role',role:'continuity',active:true});
+  const before = structuredClone(state);
+  const intake = inspectDemo(state,'intake');
+  assert.match(intake.summary,/Pending 1.*Received in total 3/);
+  assert.equal(intake.rows[0].status,'Pending assignment');
+  assert.deepEqual(inspectDemo(state,'dispatch').rows.map(row=>[row.id,row.status]),[['work:sent','Dispatched']]);
+  assert.deepEqual(inspectDemo(state,'completed').rows.map(row=>row.id),['work:local','work:sent']);
+  const reviews = inspectDemo(state,'review');
+  assert.equal(reviews.rows.length,2);
+  assert.ok(reviews.rows[0].details.includes('Work item · sent'));
+  assert.ok(!reviews.rows[1].details.some(line=>line.startsWith('Work item')));
+  assert.equal(inspectDemo(state,'continuity').summary,'Continuity active');
+  assert.deepEqual(inspectDemo(state,'director').rows,[]);
+  assert.deepEqual(state,before);
+});
+
+test('physical inspection pages transfer and review identities and bounds detailed intake expansion', () => {
+  const ids = Array.from({length:54}, (_, i) => 'identity-' + i);
+  const pending = ids.map((submission,i)=>({submission,item:'one',revision:i}));
+  const view = observation(snapshot({dispatched:ids,delivered:[],reviews:ids,
+    workerQueue:{queueId:'desk',pending},assignmentOrigins:[{item:'one',source:'source A'}]}));
+  for (const facet of ['dispatch','review']) {
+    const pages = [0,1].map(i=>inspectObservation(view,facet,i));
+    assert.deepEqual(pages.map(page=>page.rows.length),[50,4]);
+    assert.deepEqual(pages.flatMap(page=>page.rows.map(row=>row.title)),ids);
+    assert.equal(inspectObservation(view,facet,-1).page,0);
+  }
+  const [job] = inspectObservation(view,'intake').rows;
+  const expanded = expandedWorkDetails(job);
+  assert.equal(expanded.length,OBSERVATION_ROW_DETAILS+1);
+  assert.equal(expanded.at(-1),'38 more reported details');
+});
+
+test('physical inspection does not promote stale independent totals when later accepted IDs exist', () => {
+  const view = observation(snapshot({received:[],completed:[],reviews:[]}),
+    {kind:'snapshot',seq:6,facts:{received:{total:1},completed:{total:1}}},
+    {kind:'event',seq:7,type:'completed',item:'late'});
+  const page = inspectObservation(view,'completed');
+  assert.equal(page.summary,'Completed 1 (last known)');
+  assert.ok(page.details.includes('Completed as of sequence 6'));
+  assert.deepEqual(page.rows.map(row=>[row.id,row.completionQuality]),[['work:late','current']]);
 });

@@ -1,6 +1,7 @@
 import {createEntertainmentDirector,createDiscoveryJournal,createEncounterTracker,mountDiscoveryJournal,officeDiscovery} from './entertainment-director.mjs';
 import {createDeskProps} from './desk-props.mjs';
 import {createPresentationCamera} from './presentation-camera.mjs';
+import {createPhysicalStatus} from './physical-status.mjs';
 import {selectPresentationShot} from './presentation-shots.mjs';
 import {samplePaperInspection,sampleMaintenance,PAPER_RUSTLE_PROGRESS,MAINTENANCE_DURATION_MS,MAINTENANCE_CUE_PROGRESS} from './desk-gestures.mjs';
 import {deskSourceEligible} from './desk-policy.mjs';
@@ -16,7 +17,7 @@ import {createPreviewState,applyPreviewEvent,counters} from './preview-state.js'
 import {solveContact,propAtGrip,routePoint,smoothstep} from './motion.js';
 import {createObservationState,importObservationText,MAX_OBSERVATION_BYTES,observationView} from './observations.js';
 import {createIdlePerformance,idleEvidence,workPace,createCastRotation} from './c18-idle.mjs';
-import {projectDemoWork,projectObservedWorkPage,OBSERVATION_PAGE_SIZE,compactWorkTitle,expandedWorkDetails} from './work-list.js';
+import {projectDemoWork,projectObservedWorkPage,projectStatusWorkPage,OBSERVATION_PAGE_SIZE,compactWorkTitle,expandedWorkDetails} from './work-list.js';
 import {createWorkshopSound} from './sound.js';
 import {createAwareness} from './awareness.js';
 import {stageCharacter,preloadArtwork,CHARACTER_DISPLAY_NAMES as names} from './appearance.js';
@@ -129,7 +130,7 @@ let behaviorLabel='',extraIntakeBusy=false,extraIntakeNumber=0;
 let penPerformer=null;
 const activeRoleOccurrences=new Map();
 const stampedReviewIds=new Set();
-let presentationClock=0,workPage=0;
+let presentationClock=0,workPage=0,workFacet='all',workInspectOpen=false,workReturnTarget=null;
 const expandedWork=new Set();
 let disposed=false,lifeOverlay={},workshopPressure=0,demoGeneration=0,demoProjectionSequence=0,lastDemoHeartbeat=0,demoTransport='idle';
 const life=createLivingWorkshop({scene,svg,onCue:(name,options)=>cue(name,options),onCancelCue:()=>sound.cancelDecorative()});
@@ -155,6 +156,8 @@ function punctuate(kind,id,allowed=true){
 
 // Presentation reads witnessed animation only; it never writes work or discoveries.
 const presentationCamera=createPresentationCamera();
+const statusButtons=all('[data-status-target]');
+const physicalStatus=createPhysicalStatus({svg,container:$('.stage-wrap'),buttons:statusButtons});
 let autoCinematics=savedAppearance.autoCinematics!==false,presentationWork=null;
 let presentationPointer=null,presentationReleaseAt=Infinity,presentationHover=false;
 function presentationReduced(){return motionPreference.matches||$('#reduced-motion').checked;}
@@ -172,18 +175,18 @@ function applyPresentation(frame){
   trace('camera.phase',{phase:frame.phase,shot:frame.shot,occurrence:frame.occurrence,reason:frame.reason});
  }
  // The existing HTML button must use this frame's world-to-screen transform.
- if(changed)syncDeskAction(deskSnapshot());
+ if(changed){syncDeskAction(deskSnapshot());physicalStatus.project();}
 }
 function interruptPresentation(reason,{force=false}={}){
  presentationPointer=null;presentationReleaseAt=Infinity;presentationHover=false;
  // Ordinary input while already wide does not restart the initial quiet dwell.
  if(force||presentationCamera.snapshot().phase!=='wide')applyPresentation(presentationCamera.reset(animationTime,reason));
 }
-function physicalPresentationTarget(target){return target?.closest?.('#desk-object-action,[data-desk-prop]');}
-function presentationInteraction(){const button=$('#desk-object-action');return presentationPointer!==null||!button.hidden&&(presentationHover||document.activeElement===button);}
+function physicalPresentationTarget(target){return target?.closest?.('#desk-object-action,[data-desk-prop],[data-status-target]');}
+function presentationInteraction(){const button=$('#desk-object-action');return presentationPointer!==null||!!presentationHover||!button.hidden&&document.activeElement===button||!!document.activeElement?.matches?.('[data-status-target]');}
 function updatePresentation({ambientIdle=false,officeQuiet=false}={}){
  if(presentationPointer!==null&&animationTime>=presentationReleaseAt)interruptPresentation('pointer-release');
- const enabled=autoCinematics&&!presentationReduced()&&!disposed&&!paused&&!document.hidden&&!manualOverride&&!appearanceLoading&&missingActiveArtwork.size===0&&demoTransport!=='stopped'&&!$('#hide-art').checked&&
+ const enabled=autoCinematics&&!presentationReduced()&&!disposed&&!paused&&!document.hidden&&!manualOverride&&!appearanceLoading&&!workInspectOpen&&missingActiveArtwork.size===0&&demoTransport!=='stopped'&&!$('#hide-art').checked&&
   (observation||!state.director&&!state.continuity&&!extraIntakeBusy)&&
   (!observation&&!attachedSource||!!attachedSource&&feedStatus==='current'&&deskSourceReady());
  const safeWork=enabled&&busy&&!observation&&!extraIntakeBusy&&presentationWork&&workPace({demoState:state})===1&&held.pen&&propPoses.pen?.visible&&propPoses.paper?.visible&&!held.paper?presentationWork:null;
@@ -209,21 +212,23 @@ listen(document,'pointercancel',()=>interruptPresentation('pointer-cancel'),{cap
 listen(document,'click',event=>{
  if(physicalPresentationTarget(event.target)||presentationPointer!==null)interruptPresentation('activation');
 });
-listen($('#desk-object-action'),'pointerenter',()=>{presentationHover=true;});
-listen($('#desk-object-action'),'pointerleave',()=>{
- presentationHover=false;if(presentationPointer===null&&document.activeElement!==$('#desk-object-action'))interruptPresentation('pointer-leave');
-});
+for(const button of [$('#desk-object-action'),...statusButtons]){
+ listen(button,'pointerenter',()=>{presentationHover=button;});
+ listen(button,'pointerleave',()=>{if(presentationHover===button)presentationHover=false;if(presentationPointer===null&&document.activeElement!==button)interruptPresentation('pointer-leave');});
+ listen(button,'blur',()=>interruptPresentation('focus-release'));
+}
 listen(document,'keydown',event=>{
  if(physicalPresentationTarget(event.target)&&(event.key==='Enter'||event.key===' '))return;
  interruptPresentation('keyboard');
 },{capture:true});
 listen(document,'focusin',event=>{if(!physicalPresentationTarget(event.target)&&!(presentationPointer!==null&&event.target===svg))interruptPresentation('focus');});
-listen($('#desk-object-action'),'blur',()=>interruptPresentation('focus-release'));
 listen(document,'wheel',()=>interruptPresentation('scroll'),{passive:true,capture:true});
 listen(document,'input',()=>interruptPresentation('control'));
 listen(document,'change',()=>interruptPresentation('control'));
 listen(globalThis.window,'blur',()=>interruptPresentation('window-blur'));
-listen(globalThis.window,'resize',()=>{interruptPresentation('resize');syncDeskAction(deskSnapshot());});
+listen(globalThis.window,'resize',()=>{interruptPresentation('resize');syncDeskAction(deskSnapshot());physicalStatus.project({force:true});});
+const statusResizeObserver=globalThis.ResizeObserver?new ResizeObserver(()=>{physicalStatus.project({force:true});syncDeskAction(deskSnapshot());}):null;
+statusResizeObserver?.observe($('.stage-wrap'));
 syncPresentationControl();
 
 function renderRig(){renderedPose={...pose,...idleOverlay,...sensoryOverlay,...microOverlay,...lifeOverlay,...deskOverlay};rig.setPose(renderedPose);head?.setPose(renderedPose);syncHeld();life.updateContacts(rig.getGripPose('right'),rig.getGripLayer('right'));idlePerformance.updateContact(rig.getGripPose('right'),rig.getGripLayer('right'));deskProps.updateContact(rig.getGripPose('right'),rig.getGripLayer('right'));scene.setCastContact?.(rig.getAnchors());}
@@ -338,6 +343,57 @@ function syncPoseControls(){
  $('#arm-depth').checked=pose.leftArmDepth==='behind'&&pose.rightArmDepth==='behind';$('#left-arm-depth').checked=pose.leftArmDepth==='behind';$('#right-arm-depth').checked=pose.rightArmDepth==='behind';describeScene();
 }
 function choosePreset(name){for(const b of all('[data-preset]'))b.setAttribute('aria-pressed',String(b.dataset.preset===name));}
+function statusSourceText(){
+ if(!observation)return 'Demonstration · No live connection';
+ const mode=attachedSource?feedLabel()+' · '+feedLabels[feedStatus]:'Saved observations · Not live';
+ const scope=observation.scope;
+ return mode+' · Source '+scope.source+' · Run '+scope.run+' · Worker '+scope.worker+' · Queue '+scope.queue+' · Position '+(observation.cursor??'unknown')+(workFacet==='all'?' · Director: '+roleStatus(observation,'director')+' · Continuity: '+roleStatus(observation,'continuity'):'');
+}
+function syncStatusLabels(){
+ const c=observation||counters(state),q=observation?.quality;
+ const qualify=(value,quality)=>quality==='unavailable'||value==null?'unavailable':String(value)+(quality==='stale'?' (last known)':'');
+ const role=key=>observation?roleStatus(observation,key):(state[key]?'active':'inactive')+' in demonstration';
+ physicalStatus.labels({
+  intake:'pending '+qualify(observation?observation.workload?.pending:state.queued.length,observation?.workload?.pendingQuality)+'; received '+qualify(c.received,q?.received),
+  completed:qualify(c.completed,q?.completed),
+  dispatch:qualify(observation?observation.dispatched?.length:state.dispatched.length,q?.dispatched)+' dispatches',
+  review:qualify(c.reviewCount,q?.reviews)+' review slips',director:role('director'),continuity:role('continuity')
+ },workInspectOpen?workFacet:null);
+}
+function openWorkInspection(facet='all',origin=null,{focusHeading=true}={}){
+ if(facet!=='all'&&!statusButtons.some(button=>button.dataset.statusTarget===facet))return;
+ if(origin&&!origin.closest?.('#work-panel'))workReturnTarget=origin;
+ else if(!workInspectOpen)workReturnTarget=origin??svg;
+ workInspectOpen=true;workFacet=facet;workPage=0;
+ $('main').dataset.inspectingWork='true';
+ $('#inspect-work').setAttribute('aria-expanded','true');
+ renderWorkList();syncStatusLabels();
+ // Consume the physical activation before restoring the wide camera.
+ interruptPresentation('status-inspection',{force:true});
+ physicalStatus.project({force:true});
+ if(focusHeading){$('#work-heading').focus();$('#work-heading').scrollIntoView({block:'nearest'});}
+}
+function returnToWorkstation(){
+ const target=workReturnTarget;
+ workInspectOpen=false;workFacet='all';workPage=0;workReturnTarget=null;
+ delete $('main').dataset.inspectingWork;
+ $('#inspect-work').setAttribute('aria-expanded','false');
+ renderWorkList();syncStatusLabels();
+ interruptPresentation('status-return',{force:true});physicalStatus.project({force:true});
+ const destination=target?.isConnected&&!target.hidden&&target.getClientRects().length?target:svg;
+ destination.focus({preventScroll:true});
+ svg.scrollIntoView({block:'nearest'});
+}
+for(const button of statusButtons)listen(button,'click',()=>openWorkInspection(button.dataset.statusTarget,button));
+listen($('#inspect-work'),'click',event=>openWorkInspection('all',event.currentTarget));
+listen($('#work-view'),'change',event=>openWorkInspection(event.target.value,event.target,{focusHeading:false}));
+listen($('#work-all'),'click',()=>openWorkInspection('all'));
+listen($('#work-return'),'click',returnToWorkstation);
+listen(document,'keydown',event=>{
+ if(event.key==='Escape'&&workInspectOpen){
+  event.preventDefault();event.stopImmediatePropagation();returnToWorkstation();
+ }
+},{capture:true});
 function renderWorkList(){
  const list=$('#work-list');
  const scope=observation?.scope;
@@ -348,16 +404,24 @@ function renderWorkList(){
   expandedWork.clear();workPage=0;
   workScope=nextScope;
  }
- const demo=observation?null:projectDemoWork(state);
- const page=observation?projectObservedWorkPage(observation,workPage):{page:Math.min(workPage,Math.max(0,Math.ceil(demo.length/OBSERVATION_PAGE_SIZE)-1)),pageCount:Math.max(1,Math.ceil(demo.length/OBSERVATION_PAGE_SIZE)),total:demo.length};
+ const scoped=workFacet==='all'?null:projectStatusWorkPage({observation,demoState:state},workFacet,workPage);
+ const demo=observation||scoped?null:projectDemoWork(state);
+ const page=scoped||(observation?projectObservedWorkPage(observation,workPage):{page:Math.min(workPage,Math.max(0,Math.ceil(demo.length/OBSERVATION_PAGE_SIZE)-1)),pageCount:Math.max(1,Math.ceil(demo.length/OBSERVATION_PAGE_SIZE)),total:demo.length});
  workPage=page.page;
- const entries=observation?page.rows:demo.slice(workPage*OBSERVATION_PAGE_SIZE,(workPage+1)*OBSERVATION_PAGE_SIZE);
+ const entries=scoped||observation?page.rows:demo.slice(workPage*OBSERVATION_PAGE_SIZE,(workPage+1)*OBSERVATION_PAGE_SIZE);
+ $('#work-heading').textContent=scoped?.title??'Work';
+ $('#work-view').value=workFacet;
+ $('#work-all').hidden=workFacet==='all';$('#work-return').hidden=!workInspectOpen;
+ const summary=$('#work-inspection-summary');summary.hidden=!scoped;summary.textContent=scoped?.summary??'';
+ const details=$('#work-inspection-details');details.hidden=!scoped;details.replaceChildren();
+ for(const text of scoped?.details??[]){const line=document.createElement('p');line.textContent=text;details.append(line);}
+ const source=$('#work-source-status');source.hidden=false;source.textContent=statusSourceText();
  $('#work-paging').hidden=page.pageCount<2;$('#work-page').textContent=`${workPage+1} / ${page.pageCount} · ${page.total} entries`;
  $('#work-previous').disabled=workPage===0;$('#work-next').disabled=workPage+1>=page.pageCount;
  const ids=new Set(entries.map(row=>row.id));
  for(const [id,row]of workRows){if(!ids.has(id)){row.el.remove();workRows.delete(id);}}
  const empty=$('#work-empty');if(empty)empty.remove();
- if(!entries.length){const p=document.createElement('p');p.id='work-empty';p.className='work-empty';p.textContent=observation?'No work items were reported.':'Work will appear here as assignments arrive.';list.replaceChildren(p);return;}
+ if(!entries.length){const text=scoped?scoped.emptyText:observation?'No work items were reported.':'Work will appear here as assignments arrive.';list.replaceChildren();if(text){const p=document.createElement('p');p.id='work-empty';p.className='work-empty';p.textContent=text;list.append(p);}return;}
  for(let i=0;i<entries.length;i++){
   const entry=entries[i];let row=workRows.get(entry.id);
   if(!row){
@@ -387,7 +451,7 @@ function renderWorkList(){
 function renderState(){
  const c=observation||counters(state),quality=observation?.quality;
  $('#source-mode').textContent=attachedSource?`${feedLabel()} \u00b7 ${feedLabels[feedStatus]}`:observation?'Saved observations · Not live':'Demonstration · No live connection';
- const source=$('#work-source-status');source.hidden=!observation;source.textContent=observation?'Director: '+roleStatus(observation,'director')+' · Continuity: '+roleStatus(observation,'continuity'):'';renderWorkList();
+ renderWorkList();syncStatusLabels();
  scene.setPending({count:observation?observation.workload?.pending:state.queued.length,quality:observation?observation.workload?.pendingQuality:'demonstration'});
  scene.setState({...c,intake:observation?'off':state.intake,director:observation?(quality.director==='current'?observation.director:null):state.director,continuity:observation?(quality.continuity==='current'?observation.continuity:null):state.continuity});
  const live=!!attachedSource&&attachedSource.provenance!=='fixture'&&feedStatus==='current';
@@ -1275,7 +1339,7 @@ function updateWorkload(){
 listen($('#music-volume'),'input',event=>{const value=dj.setVolume(Number(event.target.value)/100);$('#music-volume-value').value=Math.round(value*100)+'%';if(value>0)dj.unlock();});
 listen($('#office-life'),'change',()=>{cancelLife();sound.cancelDecorative();sound.setAmbientRoom(null);if(!$('#office-life').checked)clearAtmosphere();microOverlay={};renderRig();});
 listen($('#preview-life'),'click',()=>{if(deskSnapshot()){$('#life-preview-status').textContent='Let this desk moment finish, or use Stop to put it away.';return;}if(observation||busy||paused||demoTransport==='stopped'||Object.keys(held).length){$('#life-preview-status').textContent='Finish or reset the sample before a decorative preview.';return;}manualOverride=false;cancelLife();sound.cancelDecorative();const kind=$('#life-kind').value;if(['desk-top','desk-keepsake','wrist-check','duck-squeak'].includes(kind)){if(!beginDesk(kind,{preview:true})){$('#life-preview-status').textContent='Desk play waits for a clear, quiet idle desk. Reset the sample to preview.';return;}}else life.preview(kind);$('#life-preview-status').textContent='Decorative demonstration only. Work facts stay unchanged; previews do not unlock discoveries.';});
-function dispose(){if(disposed)return;interruptPresentation('disposed',{force:true});cancelDesk();deskProps.dispose();clearAtmosphere();atmosphere.dispose();mechanical.dispose();polish.dispose();sandboxControl.dispose();idlePerformance.cancel();disposed=true;++epoch;++appearanceRequest;++roomRequest;++importRequest;uiLifetime.abort();observationFeed?.stop();unsubscribeSound();life.dispose();dj.dispose();sound.dispose();}
+function dispose(){if(disposed)return;statusResizeObserver?.disconnect();interruptPresentation('disposed',{force:true});cancelDesk();deskProps.dispose();clearAtmosphere();atmosphere.dispose();mechanical.dispose();polish.dispose();sandboxControl.dispose();idlePerformance.cancel();disposed=true;++epoch;++appearanceRequest;++roomRequest;++importRequest;uiLifetime.abort();observationFeed?.stop();unsubscribeSound();life.dispose();dj.dispose();sound.dispose();}
 listen(globalThis.window,'pagehide',event=>{if(!event.persisted)dispose();else{interruptPresentation('pagehide',{force:true});observationFeed?.stop();idlePerformance.cancel();cancelLife();clearAtmosphere();sound.setHidden(true);}});
 listen(globalThis.window,'pageshow',()=>{
  if(disposed)return;
