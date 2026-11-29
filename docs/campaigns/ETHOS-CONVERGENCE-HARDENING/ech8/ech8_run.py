@@ -395,8 +395,20 @@ def isolated_env(cfg: dict) -> dict:
             'HERMES_GATEWAY_LOCK_DIR': str(Path(cfg['hermes_home']) / 'gateway-locks')}
 
 
+CREDENTIAL_SUFFIXES = ('_API_KEY', '_TOKEN', '_SECRET')
+PROVIDER_PREFIXES = ('OPENAI_', 'ANTHROPIC_', 'OPENROUTER_', 'DEEPSEEK_')
+
+
+def is_credential(name: str) -> bool:
+    upper = name.upper()
+    return upper.endswith(CREDENTIAL_SUFFIXES) or upper.startswith(PROVIDER_PREFIXES)
+
+
 def env_for(cfg: dict) -> dict:
-    env = dict(os.environ, **isolated_env(cfg))
+    """The shell's environment without model/provider credentials (the disposable Hermes gets only the keys
+    the owner enters through `exec -- hermes model`), plus this attempt's homes."""
+    env = {k: v for k, v in os.environ.items() if not is_credential(k)}
+    env.update(isolated_env(cfg))
     env.pop('AGENTWARE_COMPOSE_PROJECT', None)  # Setup gets --compose-project; never the shell's choice
     return env
 
@@ -686,6 +698,9 @@ def print_sequence(cfg: dict) -> None:
            else 'none: this case has no answer key ("no key").'))
 
 
+CAPTURE_FILES = ('inbox.jsonl', 'monitor.jsonl')
+
+
 def exec_step(attempt: Path, argv: list, stdout: str | None = None) -> int:
     """One owner step with this attempt's disposable environment, after the identity checks."""
     state = load(attempt)
@@ -695,8 +710,8 @@ def exec_step(attempt: Path, argv: list, stdout: str | None = None) -> int:
     argv = argv[1:] if argv[:1] == ['--'] else argv
     if not argv:
         raise RunnerError('exec needs a command after --')
-    if stdout is not None and (not stdout or Path(stdout).name != stdout or stdout in ('.', '..')):
-        raise RunnerError('--stdout takes a plain file name, kept in the attempt folder')
+    if stdout is not None and stdout not in CAPTURE_FILES:
+        raise RunnerError(f'--stdout takes only {" or ".join(CAPTURE_FILES)} (kept in the attempt folder)')
     handle = open(attempt / stdout, 'ab') if stdout else None
     try:
         return run(cfg, argv, stdout=handle).returncode
@@ -891,12 +906,16 @@ def bundle(attempt: Path) -> int:
     record = json.loads((attempt / 'attempt.json').read_text(encoding='utf-8'))
     record['bundled_at'], record['bundle'], record['bundle_outcome'] = now(), report, outcome
     write_json(attempt / 'attempt.json', record)
+    try:
+        for name in ('attempt.json', 'steps.jsonl', 'inbox.jsonl', 'monitor.jsonl'):
+            if (attempt / name).is_file():
+                shutil.copyfile(attempt / name, tmp / name)
+        shutil.copytree(attempt / 'fixture', tmp / 'fixture')
+        tmp.rename(final)
+    except OSError as exc:
+        raise RunnerError(f'the bundle was not finished ({exc}); nothing is logged as bundled. Run bundle again') from None
+    # logged only once A/bundle exists: teardown's `down -v` trusts this row
     log_step(attempt, 'bundle', outcome=outcome, **{k.replace('.', '_'): v for k, v in report.items()})
-    for name in ('attempt.json', 'steps.jsonl', 'inbox.jsonl', 'monitor.jsonl'):
-        if (attempt / name).is_file():
-            shutil.copyfile(attempt / name, tmp / name)
-    shutil.copytree(attempt / 'fixture', tmp / 'fixture')
-    tmp.rename(final)
     print(json.dumps({'bundle': str(final), 'outcome': outcome, **report}, indent=2))
     return 0 if outcome == 'clean' else 1
 
@@ -912,7 +931,7 @@ def teardown(attempt: Path, dry: bool, force: bool = False) -> int:
     steps = [('stop the watcher (this desk only)', cmd['watcher_stop']),
              ('stop the monitor (this desk only)', cmd['monitor_stop'])]
     if 'compose_project' in created:
-        if last_bundle_outcome(attempt) != 'clean' and not force:
+        if not force and (last_bundle_outcome(attempt) != 'clean' or not (attempt / 'bundle').is_dir()):
             raise RunnerError('refused: no clean bundle yet, and `down -v` deletes the Mailpit mailbox it needs. '
                               'Run bundle first, or pass --force to discard it')
         steps.append((f'remove its own Mailpit (project {cfg["compose_project"]}, created by prepare)',

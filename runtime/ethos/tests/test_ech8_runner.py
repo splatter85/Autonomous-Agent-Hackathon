@@ -407,9 +407,28 @@ class ExecTest(Base):
         with mock.patch.object(runner.subprocess, 'run', side_effect=self.fake) as run:
             runner.main(['exec', '--attempt', str(self.attempt), '--stdout', 'inbox.jsonl', '--', 'python', '-V'])
         self.assertEqual(Path(run.call_args.kwargs['stdout'].name), self.attempt / 'inbox.jsonl')
-        with contextlib.redirect_stderr(io.StringIO()):
-            self.assertEqual(runner.main(['exec', '--attempt', str(self.attempt), '--stdout', '..\\x.jsonl', '--',
-                                          'python', '-V']), 2)
+        for name in ('..\\x.jsonl', 'attempt.json', 'runner-manifest.json', 'steps.jsonl', 'other.jsonl'):
+            with contextlib.redirect_stderr(io.StringIO()), \
+                    mock.patch.object(runner.subprocess, 'run', side_effect=self.fake) as run:
+                self.assertEqual(runner.main(['exec', '--attempt', str(self.attempt), '--stdout', name, '--',
+                                              'python', '-V']), 2, name)
+                run.assert_not_called()
+        self.assertEqual(json.loads((self.attempt / 'runner-manifest.json').read_text())['config']['case'],
+                         'JUDGE-EMAIL')
+
+    def test_model_and_provider_credentials_never_reach_the_disposable_env(self):
+        shell = {'OPENAI_API_KEY': 'k1', 'OPENAI_BASE_URL': 'u', 'ANTHROPIC_API_KEY': 'k2', 'ANTHROPIC_AUTH': 'a',
+                 'OPENROUTER_API_KEY': 'k3', 'DEEPSEEK_API_KEY': 'k4', 'DeepSeek_Region': 'r',
+                 'HF_TOKEN': 't', 'GITHUB_TOKEN': 't2', 'SOME_SECRET': 's', 'GEMINI_API_KEY': 'g',
+                 'ECH8_KEEP_ME': 'kept'}
+        with mock.patch.dict(runner.os.environ, shell), \
+                mock.patch.object(runner.subprocess, 'run', side_effect=self.fake):
+            runner.main(['exec', '--attempt', str(self.attempt), '--', 'hermes', 'model'])
+            direct = runner.env_for(self.config)
+        for env in (self.envs[0], direct):
+            self.assertEqual([k for k in shell if k in env], ['ECH8_KEEP_ME'])
+            self.assertIn('PATH', {k.upper() for k in env})
+            self.assertEqual(env['HERMES_HOME'], self.config['hermes_home'])
 
     def test_every_printed_owner_step_goes_through_exec(self):
         out = self.prepare(self.config)
@@ -587,7 +606,7 @@ class StubMailpit(BaseHTTPRequestHandler):
         pass
 
 
-class BundleTest(Base):
+class BundleBase(Base):
     def setUp(self):
         super().setUp()
         self.server = ThreadingHTTPServer(('127.0.0.1', 0), StubMailpit)
@@ -660,6 +679,8 @@ class BundleTest(Base):
         with contextlib.redirect_stdout(io.StringIO()):
             return runner.bundle(attempt)
 
+
+class BundleTest(BundleBase):
     def test_bundle_collects_what_ech5_eval_reads_and_it_passes(self):
         cfg, attempt = self.finished()
         with mock.patch.dict(runner.os.environ, {'HERMES_HOME': str(runner.LIVE_HERMES_HOME)}):
@@ -732,12 +753,10 @@ class BundleTest(Base):
             self.bundle(attempt)
 
 
-class TeardownTest(Base):
+class TeardownTest(BundleBase):
     def setUp(self):
         super().setUp()
-        self.config = self.cfg()
-        self.prepare(self.config)
-        self.attempt = Path(self.config['attempt'])
+        self.config, self.attempt = self.finished()
 
     def edit(self, **changes):
         state = json.loads((self.attempt / 'runner-manifest.json').read_text())
@@ -756,7 +775,7 @@ class TeardownTest(Base):
         code, out = self.teardown(dry=True)
         self.assertNotIn('docker compose', out)  # the dry prepare started no Mailpit
         self.edit(created__compose_project=self.config['compose_project'])
-        runner.log_step(self.attempt, 'bundle', outcome='clean')
+        self.assertEqual(self.bundle(self.attempt), 0)
         code, out = self.teardown(dry=True)
         self.assertIn('docker compose -p ech8-judge-email-d1 ', out)
         self.assertNotIn('agentware-v15-ethos', out)
@@ -774,9 +793,35 @@ class TeardownTest(Base):
         code, out = self.teardown(dry=True, force=True)
         self.assertIn('down -v', out)
 
+    def test_a_clean_step_without_the_bundle_folder_is_refused(self):
+        self.edit(created__compose_project=self.config['compose_project'])
+        runner.log_step(self.attempt, 'bundle', outcome='clean')  # e.g. a hand-edited or older steps.jsonl
+        with self.assertRaises(runner.RunnerError):
+            self.teardown(dry=True)
+
+    def test_a_failed_rename_logs_no_clean_bundle_and_teardown_keeps_the_mailbox(self):
+        self.edit(created__compose_project=self.config['compose_project'])
+        real_rename = Path.rename
+
+        def locked(path, target):
+            if Path(target).name == 'bundle':
+                raise PermissionError('locked by a scanner')
+            return real_rename(path, target)
+        with mock.patch.object(runner.Path, 'rename', autospec=True, side_effect=locked), \
+                self.assertRaises(runner.RunnerError):
+            self.bundle(self.attempt)
+        self.assertFalse((self.attempt / 'bundle').exists())
+        self.assertNotIn('clean', [s.get('outcome') for s in runner.read_steps(self.attempt) if s['step'] == 'bundle'])
+        with self.assertRaises(runner.RunnerError):
+            self.teardown(dry=True)
+        self.assertEqual(self.bundle(self.attempt), 0)  # a retry discards bundle.tmp and finishes
+        self.assertEqual([s['outcome'] for s in runner.read_steps(self.attempt) if s['step'] == 'bundle'][-1], 'clean')
+        code, out = self.teardown(dry=True)
+        self.assertIn('down -v', out)
+
     def test_teardown_checks_identities_and_reports_a_failed_down(self):
         self.edit(created__compose_project=self.config['compose_project'])
-        runner.log_step(self.attempt, 'bundle', outcome='clean')
+        self.assertEqual(self.bundle(self.attempt), 0)
         envs = []
 
         def fake(cmd, **kwargs):
