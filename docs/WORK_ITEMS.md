@@ -3602,10 +3602,10 @@
           "events": [],
           "profile": "eutonos.work-attribution.v1"
         },
-        "last_work_request": "ce0fc621d22331033217a859ad4ad8d4bb7abb7da1fa12ed3d7f69cf550234aa",
+        "last_work_request": "e8640aa6c5c5d00917a2a633deac2f022b0204784b02ea4584adfc0592443544",
         "progress": {
-          "basis": "G1 defects are integrated and independently reviewed. G2 foundations, G3 hats/music folders and G4 Bell story now begin in exclusive scopes; G5 consolidated qualification remains.",
-          "percent": 25,
+          "basis": "G1-G4 integrated and independently reviewed; G5 checkpoint qualification active. Authorized later desk-popG6 and extended finalG7 remain planned.",
+          "percent": 65,
           "updated_on": "2026-11-29"
         }
       },
@@ -3704,19 +3704,61 @@
             "kind": "created",
             "recorded_at": "2026-11-29T22:06:41.103589+00:00"
           },
-          "events": [],
+          "events": [
+            {
+              "completed_revision": "ff005250dc3bbf4a341373c8bc0b24421b86ea22887fc64292b3c632228ee205",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "0294b3e7-5129-58dc-a417-0c1e92b17979",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T23:02:54.195218+00:00",
+              "work_event_id": "work-b47a6d4dab6b05115fa1"
+            }
+          ],
           "profile": "eutonos.work-attribution.v1"
         },
-        "last_work_request": "ff774c0ffc67446a618382d33ccb93320edb0460850422a2faa748ea7669b6b3",
+        "last_work_request": "2c114696aaca062aa9f590a195ffbaada05f45162e565251d0b61e5f718164dd",
         "progress": {
-          "basis": "G1 verified and published; scoped parallel implementation begins. Shared attachment/occurrence contracts must be qualified before feature integration.",
-          "percent": 0,
+          "basis": "Integrated and published isolated target fba1743572ec0474b24715e1e47d4daaf624acba. GitHub readback matches; main remains eefcaa2af4fb58d4824e2657c6e69523f64cc261. 310 Node checks and206/206 full Studio cases pass. G5 combined performance/export checkpoint and laterG6/G7 remain.",
+          "percent": 100,
           "updated_on": "2026-11-29"
-        }
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "ff005250dc3bbf4a341373c8bc0b24421b86ea22887fc64292b3c632228ee205",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "0294b3e7-5129-58dc-a417-0c1e92b17979",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T23:02:54.195218+00:00",
+              "work_event_id": "work-b47a6d4dab6b05115fa1"
+            },
+            "checks": [
+              "Independent native four-cast head matrices and physical attachment review; Nexus raster-isolation regression repaired with bit-identical bare/mixed-view controls. Worn hats defer doff during work; no additional perpetual loop.",
+              "Source-pinned native evidence under visualizer/prototype/evidence/polish-g/{art,studio,music}; g5-studio-full-verified/receipt.json.",
+              "All37 prior native records/order,16priorRAM,59artfiles, selectedBuilder, protectedsource/adapters and qualifiedE/F preserved."
+            ],
+            "date": "2026-11-29",
+            "id": "work-b47a6d4dab6b05115fa1",
+            "result": "Integrated and published isolated target fba1743572ec0474b24715e1e47d4daaf624acba. GitHub readback matches; main remains eefcaa2af4fb58d4824e2657c6e69523f64cc261. 310 Node checks and206/206 full Studio cases pass. G5 combined performance/export checkpoint and laterG6/G7 remain.",
+            "status": "completed",
+            "what": "Integrated post-composition head/shell/mouth and both-grip attachments, exclusive physical headwear and finite cancellable story ownership; actual audible-deck Country metadata and existing bounded sound lifetime.",
+            "why": "Shared contracts now preserve the true head and grip frames across bobbing, lean, work interruption and source/lifecycle cuts."
+          }
+        ]
       },
       "id": "agent-visualizer-polish-g-g2",
       "parent_id": "agent-visualizer-polish-g",
-      "status": "active",
+      "status": "completed",
       "summary": "Unify post-composition head/shell/mouth and both-grip attachments, exclusive headwear, cancellable multi-prop story ownership, audible-deck metadata and bounded audio deduplication without new perpetual loops or invented source facts.",
       "title": "G2 - Animation and music ownership foundations",
       "type": "stage"
@@ -3735,19 +3777,61 @@
             "kind": "created",
             "recorded_at": "2026-11-29T22:06:41.103589+00:00"
           },
-          "events": [],
+          "events": [
+            {
+              "completed_revision": "8547c0d52b9bef5e1d1db5179bc3bad0445aae55a0b0e5e6bfb20f2a089b7597",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "7a407863-d417-56a0-a1e5-31ac1ed40e6c",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T23:02:54.195218+00:00",
+              "work_event_id": "work-d47e101004ad40d0426d"
+            }
+          ],
           "profile": "eutonos.work-attribution.v1"
         },
-        "last_work_request": "da54854091360dbf3472f64687224937bdd888f0f0ca5de16a57ec1a5d04fe4c",
+        "last_work_request": "7f3503ac73cdeb219342b1bdb2b9670c6f3a97c7b4588a3a0e5397d80e581572",
         "progress": {
-          "basis": "G1 verified and published; scoped parallel implementation begins. Shared attachment/occurrence contracts must be qualified before feature integration.",
-          "percent": 0,
+          "basis": "Integrated and published isolated target fba1743572ec0474b24715e1e47d4daaf624acba. GitHub readback matches; main remains eefcaa2af4fb58d4824e2657c6e69523f64cc261. 310 Node checks and206/206 full Studio cases pass. G5 combined performance/export checkpoint and laterG6/G7 remain.",
+          "percent": 100,
           "updated_on": "2026-11-29"
-        }
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "8547c0d52b9bef5e1d1db5179bc3bad0445aae55a0b0e5e6bfb20f2a089b7597",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "7a407863-d417-56a0-a1e5-31ac1ed40e6c",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T23:02:54.195218+00:00",
+              "work_event_id": "work-d47e101004ad40d0426d"
+            },
+            "checks": [
+              "1320 final native Worker samples; material gap <=0.0001 scene units, largest handoff <=0.0472, all optic windows clear. Real Country colleague/cup/copier/banner review, crossfade boundary, storage deletion durability, work deferral, Stop/reduced cuts and silent synthetic Studio passed.",
+              "Source-pinned native evidence under visualizer/prototype/evidence/polish-g/{art,studio,music}; g5-studio-full-verified/receipt.json.",
+              "All37 prior native records/order,16priorRAM,59artfiles, selectedBuilder, protectedsource/adapters and qualifiedE/F preserved."
+            ],
+            "date": "2026-11-29",
+            "id": "work-d47e101004ad40d0426d",
+            "result": "Integrated and published isolated target fba1743572ec0474b24715e1e47d4daaf624acba. GitHub readback matches; main remains eefcaa2af4fb58d4824e2657c6e69523f64cc261. 310 Node checks and206/206 full Studio cases pass. G5 combined performance/export checkpoint and laterG6/G7 remain.",
+            "status": "completed",
+            "what": "Added seven original cowboy hats, physical dressing/removal, actual dominant Country playback, four local folder pickers and durable content-ID music storage.",
+            "why": "The owner can organize Idle, Work ramping up, Working hard and Country songs; hats follow heard content and available hands."
+          }
+        ]
       },
       "id": "agent-visualizer-polish-g-g3",
       "parent_id": "agent-visualizer-polish-g",
-      "status": "active",
+      "status": "completed",
       "summary": "Create original cowboy hats for four Workers and Lark/Spool/Pip; explicit local Country tags drive physical don/remove choreography from the actually audible deck, with safe hand availability and continuous head attachment.",
       "title": "G3 - Country cowboy wardrobe",
       "type": "stage"
@@ -3766,19 +3850,61 @@
             "kind": "created",
             "recorded_at": "2026-11-29T22:06:41.103589+00:00"
           },
-          "events": [],
+          "events": [
+            {
+              "completed_revision": "372a45635157512e2b6d614bbcf8620f55f5d3e85cd54a5eed09d10011c555bb",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "7123f3f9-e390-585d-94d8-4dad282d92a8",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T23:02:54.195218+00:00",
+              "work_event_id": "work-5d41d7b823cead2772f5"
+            }
+          ],
           "profile": "eutonos.work-attribution.v1"
         },
-        "last_work_request": "6a6ec019a71449b5afd60f97da4e4338ea8c4571a8a9aa53d96dcc10d607c94c",
+        "last_work_request": "51aa6ad7e9a92bcc9c1841f1302f2f6465cc78f0f296b5d6e44be9d4c8dff3cd",
         "progress": {
-          "basis": "G1 verified and published; scoped parallel implementation begins. Shared attachment/occurrence contracts must be qualified before feature integration.",
-          "percent": 0,
+          "basis": "Integrated and published isolated target fba1743572ec0474b24715e1e47d4daaf624acba. GitHub readback matches; main remains eefcaa2af4fb58d4824e2657c6e69523f64cc261. 310 Node checks and206/206 full Studio cases pass. G5 combined performance/export checkpoint and laterG6/G7 remain.",
+          "percent": 100,
           "updated_on": "2026-11-29"
-        }
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "372a45635157512e2b6d614bbcf8620f55f5d3e85cd54a5eed09d10011c555bb",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "7123f3f9-e390-585d-94d8-4dad282d92a8",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T23:02:54.195218+00:00",
+              "work_event_id": "work-5d41d7b823cead2772f5"
+            },
+            "checks": [
+              "28 public native marks,384 contact dwells, independent actual-room/caption/optic review; max flame/mouth/tray gaps1.059/.715/.573 scene units. Real Web Audio interruption and sparse-time no-replay evidence passed.",
+              "Source-pinned native evidence under visualizer/prototype/evidence/polish-g/{art,studio,music}; g5-studio-full-verified/receipt.json.",
+              "All37 prior native records/order,16priorRAM,59artfiles, selectedBuilder, protectedsource/adapters and qualifiedE/F preserved."
+            ],
+            "date": "2026-11-29",
+            "id": "work-5d41d7b823cead2772f5",
+            "result": "Integrated and published isolated target fba1743572ec0474b24715e1e47d4daaf624acba. GitHub readback matches; main remains eefcaa2af4fb58d4824e2657c6e69523f64cc261. 310 Node checks and206/206 full Studio cases pass. G5 combined performance/export checkpoint and laterG6/G7 remain.",
+            "status": "completed",
+            "what": "Added finite cigarette/lighter/drag/Bell reprimand/extinguish/stow story for all four Workers with original local sound cues.",
+            "why": "Implement the authorized decorative office gag without inventing Director or Continuity facts or leaking hand/audio ownership."
+          }
+        ]
       },
       "id": "agent-visualizer-polish-g-g4",
       "parent_id": "agent-visualizer-polish-g",
-      "status": "active",
+      "status": "completed",
       "summary": "Create a rare finite main-Worker sequence: retrieve/light/drag, fictional boss Bell enters and reprimands, visible extinguish/stow. All four casts, honest contacts, original local cues, immediate work/source/lifecycle cleanup.",
       "title": "G4 - Cigarette, lighter and Bell office gag",
       "type": "stage"
@@ -3799,11 +3925,17 @@
           },
           "events": [],
           "profile": "eutonos.work-attribution.v1"
+        },
+        "last_work_request": "c78d171c3e5df46dd0fcea03ce8c9b00e71a29487abb0af07fb8bc592e5976f3",
+        "progress": {
+          "basis": "Full206-case native Studio and310Node checks pass; final matchedABBA and immutable standalone export verification in progress.",
+          "percent": 65,
+          "updated_on": "2026-11-29"
         }
       },
       "id": "agent-visualizer-polish-g-g5",
       "parent_id": "agent-visualizer-polish-g",
-      "status": "planned",
+      "status": "active",
       "summary": "Rotate all three Astra Ultra helpers into non-author actual-render/motion review; qualify regression, lifecycle, local metadata, performance and standalone export; publish isolated target and native closeout while preserving E/F and open AV16/owner acceptance.",
       "title": "G5 - Independent qualification and isolated delivery",
       "type": "stage"

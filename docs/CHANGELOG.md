@@ -9,6 +9,31 @@ Derived from closeout results; agents write each result once.
 ```tokenslang-change
 {
   "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-d47e101004ad40d0426d",
+  "title": "G3 - Country cowboy wardrobe",
+  "summary": "Integrated and published isolated target fba1743572ec0474b24715e1e47d4daaf624acba. GitHub readback matches; main remains eefcaa2af4fb58d4824e2657c6e69523f64cc261. 310 Node checks and206/206 full Studio cases pass. G5 combined performance/export checkpoint and laterG6/G7 remain.",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "agent-visualizer-polish-g-g3",
+    "why": "The owner can organize Idle, Work ramping up, Working hard and Country songs; hats follow heard content and available hands.",
+    "checks": [
+      "1320 final native Worker samples; material gap <=0.0001 scene units, largest handoff <=0.0472, all optic windows clear. Real Country colleague/cup/copier/banner review, crossfade boundary, storage deletion durability, work deferral, Stop/reduced cuts and silent synthetic Studio passed.",
+      "Source-pinned native evidence under visualizer/prototype/evidence/polish-g/{art,studio,music}; g5-studio-full-verified/receipt.json.",
+      "All37 prior native records/order,16priorRAM,59artfiles, selectedBuilder, protectedsource/adapters and qualifiedE/F preserved."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
   "id": "work-c444c78e440fe5325333",
   "title": "Package F - Animation Test Studio and Supporting Cast",
   "summary": "Package F engineering scope accepted by the integration owner against the assigned specification. Runtime f388f7965dcf217788f050db7e75ed5bad653961 is published to work/agent-visualizer-polish-f-20261129 and available as an immutable standalone preview on Splatter58022. Separate Rick visual/listening/fatigue and AV16 acceptance gates remain open. Mixed native board owner retained with defer_owner_move.",
@@ -53,6 +78,31 @@ Derived from closeout results; agents write each result once.
       "12 deferred assertions, real-time Pause/Resume, visual speed, hide/reset, zero residual sound loops, responsive desktop/mobile screens and runtime-failure recovery independently verified.",
       "Cold standalone export: all 85 paths/lengths/SHA256/Git blobs match; zero missing or external requests; actual courier contact and idle pen rendered.",
       "Twelve export/refresh boundary checks pass from preserved E a85f798 to F ed7107, including byte-exact entry configuration preservation."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-b47a6d4dab6b05115fa1",
+  "title": "G2 - Animation and music ownership foundations",
+  "summary": "Integrated and published isolated target fba1743572ec0474b24715e1e47d4daaf624acba. GitHub readback matches; main remains eefcaa2af4fb58d4824e2657c6e69523f64cc261. 310 Node checks and206/206 full Studio cases pass. G5 combined performance/export checkpoint and laterG6/G7 remain.",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "agent-visualizer-polish-g-g2",
+    "why": "Shared contracts now preserve the true head and grip frames across bobbing, lean, work interruption and source/lifecycle cuts.",
+    "checks": [
+      "Independent native four-cast head matrices and physical attachment review; Nexus raster-isolation regression repaired with bit-identical bare/mixed-view controls. Worn hats defer doff during work; no additional perpetual loop.",
+      "Source-pinned native evidence under visualizer/prototype/evidence/polish-g/{art,studio,music}; g5-studio-full-verified/receipt.json.",
+      "All37 prior native records/order,16priorRAM,59artfiles, selectedBuilder, protectedsource/adapters and qualifiedE/F preserved."
     ]
   }
 }
@@ -162,6 +212,31 @@ Derived from closeout results; agents write each result once.
       "Cold standalone browser verifies74 payloads, normal disabled-source mode, zero studio source/DJ/storage activity, actual colleagues and decoded1536x865 timed capture. Three canceled duplicate image requests reconciled to complete loads and decodes; no missing/page errors.",
       "Preservation check retains32 unrelated/F1-F2 native records, all15 earlier RAM files,59 prior art files, protected E/source/sandbox modules and concurrent work order. No main/live desk deployment.",
       "Physical audio output muted during automated checks. Owner listening/fatigue/visual preference and AV16 producer qualification remain open."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-5d41d7b823cead2772f5",
+  "title": "G4 - Cigarette, lighter and Bell office gag",
+  "summary": "Integrated and published isolated target fba1743572ec0474b24715e1e47d4daaf624acba. GitHub readback matches; main remains eefcaa2af4fb58d4824e2657c6e69523f64cc261. 310 Node checks and206/206 full Studio cases pass. G5 combined performance/export checkpoint and laterG6/G7 remain.",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "agent-visualizer-polish-g-g4",
+    "why": "Implement the authorized decorative office gag without inventing Director or Continuity facts or leaking hand/audio ownership.",
+    "checks": [
+      "28 public native marks,384 contact dwells, independent actual-room/caption/optic review; max flame/mouth/tray gaps1.059/.715/.573 scene units. Real Web Audio interruption and sparse-time no-replay evidence passed.",
+      "Source-pinned native evidence under visualizer/prototype/evidence/polish-g/{art,studio,music}; g5-studio-full-verified/receipt.json.",
+      "All37 prior native records/order,16priorRAM,59artfiles, selectedBuilder, protectedsource/adapters and qualifiedE/F preserved."
     ]
   }
 }

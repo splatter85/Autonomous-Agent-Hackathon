@@ -1,0 +1,14 @@
+# Wardrobe and attachment qualification
+
+The 16 public Animation Lab pose captures used the production room, physical Worker rig and its actual headwear layer. Each original hat appears on its own head in front, working, relaxed/reclined and tilted poses. Atlas uses body lean for the fourth pose because its shell is fixed. The maximum difference between the displayed mount transform and the public attachment frame was 0.000035 scene units. Twenty further renders on isolated native rig instances exercised forward and working views, head bob, tilt, lean and recline. Their maximum transform difference was 0.000041.
+
+The printed mouth registration coordinates refer to the neutral Bright room. Nexus and Aureus show photographed mouths. Pixel's designated contact is the lower visor gasket. Atlas uses the lower fixed shell seam above the desk. The yellow circles in the registration image mark the four selected points.
+
+The supporting cast used its actual body, two finite links per arm, opposed grippers and moving head in both Bright and Study. All three hats start edge-on behind the hip. The available hand lifts the brim, turns it face-on, seats it as the head tips towards the wrist, releases it, and reclaims it for storage. Six native sequences supplied 384 hand-owned samples. The projected gripper and material point coincided in every sample to 0.0001 scene units. Adjacent 32 ms samples spanning an ownership change differed by at most 0.0954 units. The paired-hand numerical sweep included 1,501 states per side and per design, with both links staying inside their combined 60-unit reach. The independent duplicate-Spool unit case also exercises an occupied cup hand, refusal of a pole hand, left-side handling, deferred removal and separate head ownership on two physical colleagues.
+
+Bell carries a square copper head, an articulated speaker grille, moving brows, a wheeled base and a pointing gripper. The optional charcoal hat has a sheriff's star. In the native placement comparison the dispatch machine hides most of Bell at x1080. He stands clear beside it around x1000–1010 with floor y536 and scale 0.77.
+
+The attached colleague and Bell picture tests mounted the authored components on the production office layer. Their clocks and hand eligibility were controlled for contact inspection. Ambient Country admission, the DJ transition and the full smoke story are separate integration checks. All four art test files passed 13 cases together.
+
+
+A later hand-availability change lets the scene pass `canStart: false` when an approaching colleague will soon need a copier pad. It defers a new dressing or undressing action and lets a hand finish the action it has already begun. The added regression exercises both directions. The four focused art test files now pass 14 cases on cowboy-hats.mjs SHA-256 `a25477d0302168945dc6b28590b9c6f1fda2e272aa2ab406f3ea6552b4d03ef2`. The pictures above retain the source pins in their original receipts.

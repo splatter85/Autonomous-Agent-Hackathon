@@ -1,0 +1,86 @@
+{
+  "profile": "eutonos.tokenslang.write-batch.v1",
+  "operation_id": "package-g-g1-complete-foundations-admission-20261129",
+  "operations": [
+    {
+      "kind": "work",
+      "request": {
+        "item_id": "agent-visualizer-polish-g-g1",
+        "expected_revision": "f42e4f67f2c4f8b6a70173f373f18d8e3a1ea2bc8a8a48b6225403169ef8c644",
+        "operation": "complete",
+        "what": "Repaired reproduced Studio start/Stop/preparation races, redundant SVG capture image loads, Pixel party-hat wear, Nexus eye obstruction, permanent copier and continuous colleague pad contacts; corrected actual-music punctuation and bounded audio cue lifetime.",
+        "why": "Close confirmed defects before the newly authorized architectural and office-story work.",
+        "result": "G1 passes 283 Node tests and independent native UI/capture and four-cast/contact review. Integrated/pushed isolated target 98a213e09c78a1009f90e779e9e2e8a1c27996f6; GitHub readback agrees and main remains eefcaa2af4fb58d4824e2657c6e69523f64cc261.",
+        "checks": [
+          "polish-g-g1-closeout.md and source-pinned evidence/polish-g/{studio,art,music}.",
+          "Independent Stop during delayed art and stale second-material preload: no obsolete writes/requests; exact cold/warm capture without duplicate image loads.",
+          "Four casts wear/remove; Pixel clip contacts <0.001 scene units; Nexus eyes unobscured; permanent copier; near-hand transitions <1.90 scene units per16ms and pads <0.004.",
+          "Native blocked playback picks wonder, actual owner playback rhythm; 2048 recent audio cue bound with producer no-replay and disposed-call rejection.",
+          "Preserved all37 prior work records/order,16 prior RAM,59 art files, selected Builder, qualified E/F history and protected source/adapters."
+        ],
+        "progress": {
+          "percent": 100,
+          "basis": "All reproduced G1 defects repaired, reviewed and published. G2-G5 remain in the parent campaign."
+        }
+      }
+    },
+    {
+      "kind": "work",
+      "request": {
+        "item_id": "agent-visualizer-polish-g-g2",
+        "expected_revision": "aa7627d63e6dc93d59dce47cb52a3e5bd6d4b952f7582cd47f50a2e29a28108c",
+        "operation": "update",
+        "changes": {
+          "status": "active"
+        },
+        "progress": {
+          "percent": 0,
+          "basis": "G1 verified and published; scoped parallel implementation begins. Shared attachment/occurrence contracts must be qualified before feature integration."
+        }
+      }
+    },
+    {
+      "kind": "work",
+      "request": {
+        "item_id": "agent-visualizer-polish-g-g3",
+        "expected_revision": "8851fc9c046a46e5288696b7ef363e6001e7487d95e25a87d0a3ff339a43061c",
+        "operation": "update",
+        "changes": {
+          "status": "active"
+        },
+        "progress": {
+          "percent": 0,
+          "basis": "G1 verified and published; scoped parallel implementation begins. Shared attachment/occurrence contracts must be qualified before feature integration."
+        }
+      }
+    },
+    {
+      "kind": "work",
+      "request": {
+        "item_id": "agent-visualizer-polish-g-g4",
+        "expected_revision": "53aaf8cb547b2791c0e7ff7db9b1294a323c6388b497db3b04121264f8b66936",
+        "operation": "update",
+        "changes": {
+          "status": "active"
+        },
+        "progress": {
+          "percent": 0,
+          "basis": "G1 verified and published; scoped parallel implementation begins. Shared attachment/occurrence contracts must be qualified before feature integration."
+        }
+      }
+    },
+    {
+      "kind": "work",
+      "request": {
+        "item_id": "agent-visualizer-polish-g",
+        "expected_revision": "9d3d74b9e21c4736c1338428c3ad8eeaf8e672ce3d0333727406d68da3300589",
+        "operation": "update",
+        "changes": {},
+        "progress": {
+          "percent": 25,
+          "basis": "G1 defects are integrated and independently reviewed. G2 foundations, G3 hats/music folders and G4 Bell story now begin in exclusive scopes; G5 consolidated qualification remains."
+        }
+      }
+    }
+  ]
+}

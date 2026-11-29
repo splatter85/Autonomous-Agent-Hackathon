@@ -1,0 +1,223 @@
+{
+ "variantPins": {
+  "old": "5066058c01cfcec2c74c3db48df978c9df7e55a61f32fd38499025ac313ae127",
+  "wrapper": "bb7fe9cbb44b9577f4fd4660356d7030834aefd033fe8182c852bc763162a3b3"
+ },
+ "nativeHatComparison": {
+  "old": {
+   "on-vs-hatOnlyOff": {
+    "face": {
+     "changed12": 44,
+     "changed2": 529,
+     "peak": 42,
+     "rms": 2.3654597861726585
+    },
+    "l": {
+     "changed12": 16,
+     "changed2": 69,
+     "peak": 30,
+     "rms": 8.569188993131148
+    },
+    "r": {
+     "changed12": 9,
+     "changed2": 69,
+     "peak": 42,
+     "rms": 8.749411408774879
+    }
+   },
+   "on-vs-handOnlyOff": {
+    "face": {
+     "changed12": 0,
+     "changed2": 0,
+     "peak": 0,
+     "rms": 0.0
+    },
+    "l": {
+     "changed12": 0,
+     "changed2": 0,
+     "peak": 0,
+     "rms": 0.0
+    },
+    "r": {
+     "changed12": 0,
+     "changed2": 0,
+     "peak": 0,
+     "rms": 0.0
+    }
+   }
+  },
+  "wrapper": {
+   "on-vs-hatOnlyOff": {
+    "face": {
+     "changed12": 0,
+     "changed2": 0,
+     "peak": 0,
+     "rms": 0.0
+    },
+    "l": {
+     "changed12": 0,
+     "changed2": 0,
+     "peak": 0,
+     "rms": 0.0
+    },
+    "r": {
+     "changed12": 0,
+     "changed2": 0,
+     "peak": 0,
+     "rms": 0.0
+    }
+   },
+   "on-vs-handOnlyOff": {
+    "face": {
+     "changed12": 0,
+     "changed2": 0,
+     "peak": 0,
+     "rms": 0.0
+    },
+    "l": {
+     "changed12": 0,
+     "changed2": 0,
+     "peak": 0,
+     "rms": 0.0
+    },
+    "r": {
+     "changed12": 0,
+     "changed2": 0,
+     "peak": 0,
+     "rms": 0.0
+    }
+   }
+  }
+ },
+ "poseControls": {
+  "pose.view-front": {
+   "changed12": 0,
+   "changed2": 0,
+   "peak": 0,
+   "rms": 0.0
+  },
+  "pose.view-working": {
+   "changed12": 0,
+   "changed2": 0,
+   "peak": 0,
+   "rms": 0.0
+  },
+  "pose.view-left": {
+   "changed12": 0,
+   "changed2": 0,
+   "peak": 0,
+   "rms": 0.0
+  },
+  "pose.view-right": {
+   "changed12": 0,
+   "changed2": 0,
+   "peak": 0,
+   "rms": 0.0
+  },
+  "pose.tilt": {
+   "changed12": 0,
+   "changed2": 0,
+   "peak": 0,
+   "rms": 0.0
+  },
+  "weighted-0.22-gaze-0.8--0.4": {
+   "changed12": 0,
+   "changed2": 0,
+   "peak": 0,
+   "rms": 0.0
+  },
+  "weighted-0.68-gaze--0.6-0.7": {
+   "changed12": 0,
+   "changed2": 0,
+   "peak": 0,
+   "rms": 0.0
+  },
+  "weighted-1-gaze-0.9-0.3": {
+   "changed12": 0,
+   "changed2": 0,
+   "peak": 0,
+   "rms": 0.0
+  }
+ },
+ "oldCleanVsNewOn": {
+  "changed12": 0,
+  "changed2": 0,
+  "peak": 0,
+  "rms": 0.0
+ },
+ "boxes": {
+  "old": {
+   "l": [
+    746.9400013685226,
+    184.55997824668884
+   ],
+   "r": [
+    792.3000031709671,
+    184.55997824668884
+   ],
+   "top": [
+    738.8400010466576,
+    152.6999769806862
+   ],
+   "low": [
+    800.9400035142899,
+    240.17998045682907
+   ],
+   "hat": {
+    "x": 696.6900024414062,
+    "y": 79.0212173461914,
+    "width": 148.72003173828125,
+    "height": 59.16625213623047,
+    "top": 79.0212173461914,
+    "right": 845.4100341796875,
+    "bottom": 138.18746948242188,
+    "left": 696.6900024414062
+   },
+   "matrix": [
+    0.5400000214576721,
+    0,
+    0,
+    0.5400000214576721,
+    497.4599914550781,
+    117.5999755859375
+   ]
+  },
+  "wrapper": {
+   "l": [
+    746.9400013685226,
+    184.55997824668884
+   ],
+   "r": [
+    792.3000031709671,
+    184.55997824668884
+   ],
+   "top": [
+    738.8400010466576,
+    152.6999769806862
+   ],
+   "low": [
+    800.9400035142899,
+    240.17998045682907
+   ],
+   "hat": {
+    "x": 696.6900024414062,
+    "y": 79.0212173461914,
+    "width": 148.72003173828125,
+    "height": 59.16625213623047,
+    "top": 79.0212173461914,
+    "right": 845.4100341796875,
+    "bottom": 138.18746948242188,
+    "left": 696.6900024414062
+   },
+   "matrix": [
+    0.5400000214576721,
+    0,
+    0,
+    0.5400000214576721,
+    497.4599914550781,
+    117.5999755859375
+   ]
+  }
+ },
+ "errors": []
+}
