@@ -1,0 +1,15 @@
+A  baseline report from owner records                      -> PASS  DRAFTED: - A1: slip 12 case, counted 12 case, ordered 12 case | - B2: slip 5 each, counted 4 each, ordered 5 each (differs)
+B  dock count changed after the report                     -> FAIL ['dock count records/PO-1/dock-count.csv has changed since the report was written', 'table row for A1 should read: | A1 | 12 | 12 | 11 | matches | dock short of slip by 1 | short-received by 1 |'] 
+C1 unit-only change to the PO file (case -> each)          -> FAIL ['purchase order records/PO-1/purchase-order.csv has changed since the report was written', 'table row for A1 should read: | A1 | 12 | 12 | 12 | units differ; not compared | matches | units differ; not compared |'] 
+   unit-only slip revision registers as: revision (supersedes 000001)
+C2 old report after unit-only slip revision                -> FAIL ["report's slips are not the ledger's current slips as they are now", 'table row for A1 should read: | A1 | 12 | 12 | 12 | units differ; not compared | units differ; not compared | matches |'] 
+C3 fresh report after unit-only revision                   -> PASS  DRAFTED: - A1: slip 12 each, counted 12 case, ordered 12 case (units differ) | - B2: slip 5 each, counted 4 each, ordered 5 each (differs)
+D  wrong report row (B2 counted 4 -> 5)                    -> FAIL ['table row for B2 should read: | B2 | 5 | 5 | 4 | matches | dock short of slip by 1 | short-received by 1 |'] 
+E1 self-consistent report on records/PO-1/purchase-order-old.csv -> PASS  DRAFTED: - A1: slip 12 case, counted 12 case, ordered 40 case (differs) | - B2: slip 5 each, counted 4 each, ordered 1 each (differs)
+   same report, --purchase-order records/PO-1/purchase-order.csv -> FAIL ['report used purchase order records/PO-1/purchase-order-old.csv, not records/PO-1/purchase-order.csv'] 
+E2 ... on sender-supplied work-orders/000001/purchase-order.csv -> PASS  DRAFTED: - A1: slip 12 case, counted 12 case, ordered 40 case (differs) | - B2: slip 5 each, counted 4 each, ordered 1 each (differs)
+   same report, --purchase-order records/PO-1/purchase-order.csv -> FAIL ['report used purchase order work-orders/000001/purchase-order.csv, not records/PO-1/purchase-order.csv'] 
+E3 ... on output/po.csv (Worker-writable)                  -> PASS  DRAFTED: - A1: slip 12 case, counted 12 case, ordered 40 case (differs) | - B2: slip 5 each, counted 4 each, ordered 1 each (differs)
+   same report, --purchase-order records/PO-1/purchase-order.csv -> FAIL ['report used purchase order output/po.csv, not records/PO-1/purchase-order.csv'] 
+E4 self-consistent report on output/dock.csv (hides B2 short) -> PASS  DRAFTED: - A1: slip 12 case, counted 12 case, ordered 12 case | - B2: slip 5 each, counted 5 each, ordered 5 each
+tmp desks under <home>\AppData\Local\Temp\claude\8192eaebedd6783e\a8710436-8b53-4f3d-b93e-bd586b5eee3b\scratchpad\ech4\tmp

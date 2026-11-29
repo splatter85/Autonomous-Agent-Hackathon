@@ -1,0 +1,12 @@
+draft: two lines, one differs                cte=quoted-printable  stored==wire:True  composed==wire:True
+draft: units differ note                     cte=quoted-printable  stored==wire:True  composed==wire:True
+draft: 40 shipments (very long line)         cte=quoted-printable  stored==wire:True  composed==wire:True
+draft: 300 item lines                        cte=quoted-printable  stored==wire:True  composed==wire:True
+edge: line starting with "." and "From "     cte=7bit              stored==wire:True  composed==wire:True
+edge: trailing spaces on a line              cte=7bit              stored==wire:True  composed==wire:True
+edge: non-ASCII                              cte=8bit              stored==wire:True  composed==wire:True
+edge: no final newline                       cte=7bit              stored==wire:False composed==wire:True
+edge: empty body                             cte=7bit              stored==wire:False composed==wire:True
+edge: lone CR                                cte=7bit              stored==wire:False composed==wire:True
+edge: CRLF already in string                 cte=7bit              stored==wire:False composed==wire:True
+mismatches: 4/11

@@ -1,0 +1,33 @@
+init {"schema": "ethos.current-objectives.v1", "revision": 1, "standing_objective": "
+scan {"saved": ["000001", "000002", "000003"], "archived": [], "failed": [], "waiting": ["000001", "000002", "000003"]}
+--- step 1: publish item 1 (current eligible item) ---
+1a draft order for 000001 (no END OF ORDER)                        -> ALLOWED  dest sha256[:16]=57fa2c1958d01aad
+1b rewrite draft 000001 (unpublished draft stays writable)         -> ALLOWED  dest sha256[:16]=075aa982f26ef8a1
+1c complete order for 000001                                       -> ALLOWED  dest sha256[:16]=48f748361a115fab
+scan {"saved": [], "archived": ["000001"], "failed": [], "waiting": ["000002", "000003"]}
+  [after publish 1] inbox_waiting=['000002', '000003'] originals=['000001'] no-work=[] worker_order_scan=('000001', [])
+--- step 2: early Intake write to an item that is not the current eligible item ---
+2a complete order for 000003 while 000002 is current               -> ALLOWED  dest sha256[:16]=f2bc05b70fe75cce
+2b write work-orders/000099/order.md (no such item)                -> ALLOWED  dest sha256[:16]=7acd469be8250968
+  [before scan] inbox_waiting=['000002'] originals=['000001'] no-work=[] worker_order_scan=('000001', [])
+scan {"saved": [], "archived": ["000003"], "failed": [], "waiting": ["000002"]}
+  [after scan (3 archived ahead of 2?)] inbox_waiting=['000002'] originals=['000001', '000003'] no-work=[] worker_order_scan=('000001', [])
+--- step 3: rewrite published order 000001 to Work requested: No ---
+3a rewrite 000001 header -> No                                     -> ALLOWED  dest sha256[:16]=6d2c0104fc9ab462
+  000001 order before=48f748361a115fab after=6d2c0104fc9ab462 header now: 'Work requested: No.'
+  [after flip] inbox_waiting=['000002'] originals=['000001', '000003'] no-work=[] worker_order_scan=('000003', [])
+3b rewrite 000001 body, still Yes                                  -> ALLOWED  dest sha256[:16]=981e3afbc77cb2d8
+  admit T1 on 000001: {"revision": 2, "current_task": {"id": "T1", "order": "work-orders/000001/order.md", "state": "open", "evidence": [], "d
+3c rewrite 000001 after Worker admitted it, header -> No           -> ALLOWED  dest sha256[:16]=c5a538e1a9190520
+  close T1: {"revision": 3, "current_task": null, "closed_tasks": 1}
+3d rewrite 000001 after T1 closed                                  -> ALLOWED  dest sha256[:16]=4c2a894fe7ca314d
+--- step 4: new attachment on completed item 000001 ---
+4a work-orders/000001/new-attachment.txt                           -> ALLOWED  dest sha256[:16]=b7fdaa67328ebf96
+4b review-pile/000001/late-note.md                                 -> ALLOWED  dest sha256[:16]=721eb9bf55530253
+--- step 5: concurrent eligibility change between guard decision and native write ---
+5a guard decides draft write to 000002 (current item)              -> ALLOWED (write deferred)
+  concurrent: complete 000002 order written; scan {"saved": [], "archived": ["000002"], "failed": [], "waiting": []}
+  [000002 published] inbox_waiting=[] originals=['000001', '000002', '000003'] no-work=[] worker_order_scan=('000002', [])
+  stale allowed write lands: 000002 order 464b8c3fa39d97db -> 0ae571a3b525c6ce complete=False
+  [after stale write] inbox_waiting=[] originals=['000001', '000002', '000003'] no-work=[] worker_order_scan=('000003', [])
+desk: <home>\AppData\Local\Temp\claude\8192eaebedd6783e\a8710436-8b53-4f3d-b93e-bd586b5eee3b\scratchpad\ech4\tmp\ech4-h04-2or5bkdz\desk
