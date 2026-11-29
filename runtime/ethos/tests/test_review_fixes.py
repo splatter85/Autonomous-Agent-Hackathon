@@ -152,6 +152,48 @@ class StopHonesty(unittest.TestCase):
             with monitor.process_guard(root / '.monitor', monitor.WATCH_GUARD):
                 pass
 
+    def run_supervisor(self, child_seconds):
+        """Drive supervise_locked with fake children and a fake clock; returns (exit code, children run)."""
+        from unittest.mock import patch
+        clock = [1000.0]
+        runs = []
+        with tempfile.TemporaryDirectory(dir=Path(os.environ['TMPDIR']).resolve()) as tmp:
+            root = Path(tmp)
+            directory = root / '.monitor'
+            directory.mkdir()
+
+            class Child:
+                pid = 4242
+
+                def __init__(self, *_args, **_kwargs):
+                    pass
+
+                def wait(self):
+                    seconds = child_seconds[len(runs)] if len(runs) < len(child_seconds) else None
+                    runs.append(seconds)
+                    if seconds is None:
+                        (directory / monitor.STOP).touch()
+                        return 0
+                    clock[0] += seconds
+                    return 1
+
+            def sleep(seconds):
+                clock[0] += seconds
+
+            with patch.object(monitor.subprocess, 'Popen', Child), \
+                    patch.object(monitor.time, 'monotonic', lambda: clock[0]), \
+                    patch.object(monitor.time, 'sleep', sleep):
+                code = monitor.supervise_locked(root, directory, 'worker', root / 'home')
+        return code, len(runs)
+
+    def test_supervisor_restart_count_resets_after_a_healthy_run(self):
+        code, children = self.run_supervisor([monitor.HEALTHY_SECONDS + 1] * 9)
+        self.assertEqual((code, children), (0, 10), 'long-lived children never exhaust the supervisor')
+
+    def test_supervisor_still_gives_up_on_quick_repeated_failures(self):
+        code, children = self.run_supervisor([1] * 9)
+        self.assertEqual((code, children), (4, monitor.MAX_RESTARTS + 1))
+
     def test_supervisor_dry_run_flag_is_rejected_before_start(self):
         from unittest.mock import patch
         with patch.object(sys, 'argv', ['monitor.py', '--root', 'unused', '--supervise', '--dry-run']), \

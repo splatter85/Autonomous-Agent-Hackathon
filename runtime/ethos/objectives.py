@@ -7,7 +7,7 @@ import ntpath
 import re
 from pathlib import Path, PureWindowsPath
 
-from local_files import is_redirected, local_directory, regular_file, serialized, write_json
+from local_files import canonical_order, is_redirected, local_directory, regular_file, serialized, write_json
 
 RECORD = 'current-objectives.json'
 BINDINGS = 'role-bindings.json'
@@ -45,12 +45,40 @@ def prepare(root: Path, objective: str, mode: str) -> dict:
         return data
 
 
-def stop(root: Path, reason: str) -> dict:
+OWNER_CHANNELS = ('hermes-desktop:worker-chat', 'visualizer')
+
+
+def owner_channel(receipt) -> str:
+    """The owner routes are verified by owner_controls.py; this only checks the receipt it hands over."""
+    channel = receipt.get('channel') if isinstance(receipt, dict) else None
+    if channel not in OWNER_CHANNELS:
+        raise ValueError('an owner control receipt from a verified owner route is required')
+    return channel
+
+
+def stop(root: Path, reason: str, receipt: dict | None = None) -> dict:
     if not reason.strip():
         raise ValueError('a STOP reason is required')
+    run = {'enabled': False, 'owner_hold': True, 'set_by': 'local-operator', 'reason': reason}
+    if receipt is not None:
+        run.update(set_by=f'owner:{owner_channel(receipt)}', owner_input=receipt)
     with serialized(root, '.objectives-lock.sqlite'):
         data = load(root)
-        data['run'] = {'enabled': False, 'owner_hold': True, 'set_by': 'local-operator', 'reason': reason}
+        data['run'] = run
+        data['revision'] += 1
+        write_json(root / RECORD, data, replace=True)
+        return data
+
+
+def owner_release(root: Path, receipt: dict) -> dict:
+    """Release an owner hold from a verified owner input. Library only: no CLI path reaches this."""
+    channel = owner_channel(receipt)
+    with serialized(root, '.objectives-lock.sqlite'):
+        data = load(root)
+        if data['run'].get('owner_hold') is not True:
+            raise ValueError('no owner hold in force; nothing to release')
+        data['run'] = {'enabled': True, 'owner_hold': False, 'set_by': f'owner:{channel}',
+                       'reason': f'Owner start via {channel}', 'owner_input': receipt}
         data['revision'] += 1
         write_json(root / RECORD, data, replace=True)
         return data
@@ -88,6 +116,25 @@ def resume(root: Path, reason: str, session: str | None, owner_input: str | None
         if data['run'].get('owner_hold') is not False:
             raise ValueError('owner hold in force or unknown; a verified owner continuation is required')
         data['run'] = {'enabled': True, 'owner_hold': False, 'set_by': identity, 'reason': reason}
+        data['revision'] += 1
+        write_json(root / RECORD, data, replace=True)
+        return data
+
+
+def idle_pause(run) -> bool:
+    """Run turned off by an enrolled role with no owner hold: an idle pause, not a STOP."""
+    return (isinstance(run, dict) and run.get('enabled') is False and run.get('owner_hold') is False
+            and isinstance(run.get('set_by'), str) and run['set_by'].startswith('role:'))
+
+
+def idle_resume(root: Path, expected_revision: int, reason: str) -> dict | None:
+    """Monitor-only: turn Run back on for new work after a role's idle pause. Never touches a hold."""
+    with serialized(root, '.objectives-lock.sqlite'):
+        data = load(root)
+        if data.get('revision') != expected_revision or not idle_pause(data.get('run')):
+            return None
+        data['run'] = {'enabled': True, 'owner_hold': False, 'set_by': 'monitor:new-work', 'reason': reason,
+                       'resumed_from': data['run']}
         data['revision'] += 1
         write_json(root / RECORD, data, replace=True)
         return data
@@ -150,14 +197,20 @@ def relative_value(value: str, what: str) -> str:
 
 
 def set_task(root: Path, task_id: str, order: str | None, state: str | None,
-             evidence: list[str], dependencies: list[str], close: bool) -> dict:
-    """Worker-owned task transition on the one Current Objectives record."""
+             evidence: list[str], dependencies: list[str], close: bool, no_order: bool = False) -> dict:
+    """Worker-owned task transition on the one Current Objectives record.
+
+    A work-order path is recorded in one spelling (work-orders/NNNNNN/order.md), and a close must
+    name the order it finishes, or say it had none, so the Worker queue advances past it.
+    """
     if not re.fullmatch(r'[A-Za-z0-9_.-]{1,64}', task_id or ''):
         raise ValueError('a task id of letters, digits, dot, dash or underscore is required')
     if not close and state not in TASK_STATES[:-1]:
         raise ValueError('use --state open or waiting, or --close to close an admitted task')
+    if order and no_order:
+        raise ValueError('use --order or --no-order, not both')
     if order:
-        order = relative_value(order, 'the order path')
+        order = relative_value(canonical_order(order, root), 'the order path')
     evidence = [relative_value(item, 'evidence') for item in evidence]
     with serialized(root, '.objectives-lock.sqlite'):
         data = load(root)
@@ -165,7 +218,7 @@ def set_task(root: Path, task_id: str, order: str | None, state: str | None,
         closed_tasks = data.get('closed_tasks') or []
         already_closed = any(task.get('id') == task_id for task in closed_tasks)
         if already_closed:
-            if close and not (order or evidence or dependencies):
+            if close and not (order or evidence or dependencies or no_order):
                 return {'revision': data['revision'], 'current_task': current, 'closed_tasks': len(closed_tasks)}
             raise ValueError('task is already closed; use a new id for new work')
         if current and current.get('id') != task_id:
@@ -176,6 +229,11 @@ def set_task(root: Path, task_id: str, order: str | None, state: str | None,
         task = {'id': task_id, 'order': order or previous.get('order'), 'state': 'closed' if close else state,
                 'evidence': list(dict.fromkeys([*previous.get('evidence', []), *evidence])),
                 'dependencies': dependencies or (previous.get('dependencies', []) if close else [])}
+        if close and not task['order'] and not no_order:
+            raise ValueError('this task has no work order recorded; close it with --order '
+                             'work-orders/NNNNNN/order.md, or --no-order if it did not come from one')
+        if no_order:
+            task['no_order'] = True
         if 'checkpoint' in previous and task['order'] == previous.get('order'):
             task['checkpoint'] = previous['checkpoint']
         if close:
@@ -226,6 +284,7 @@ def main():
     task.add_argument('--evidence', action='append', default=[])
     task.add_argument('--dependency', action='append', default=[])
     task.add_argument('--close', action='store_true')
+    task.add_argument('--no-order', action='store_true', help='close a task that came from no work order')
     run = actions.add_parser('run')
     run.add_argument('--reason', required=True)
     run.add_argument('--session', help='enrolled native role session id setting run for authorized work')
@@ -250,7 +309,7 @@ def main():
             case 'task':
                 if args.id:
                     result = set_task(root, args.id, args.order, args.state,
-                                      args.evidence, args.dependency, args.close)
+                                      args.evidence, args.dependency, args.close, args.no_order)
                 else:
                     data = load(root)
                     result = {'revision': data['revision'], 'current_task': data['current_task'],

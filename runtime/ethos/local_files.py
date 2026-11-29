@@ -2,7 +2,9 @@
 import json
 import os
 import sqlite3
+import re
 import tempfile
+import time
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -35,6 +37,18 @@ def has_complete_order(path: Path) -> bool:
     return last.rstrip(b'\r\n') == b'END OF ORDER'
 
 
+def order_predates_capture(order: Path, manifest: Path) -> bool:
+    """An order last written before its item was captured cannot be about that item.
+
+    The spool writes source.json just before it publishes an item; a role's later write of the
+    order always carries a newer modification time. A missing manifest fails closed.
+    """
+    try:
+        return order.stat().st_mtime_ns < manifest.stat().st_mtime_ns
+    except OSError:
+        return True
+
+
 @contextmanager
 def serialized(root: Path, lock_name: str):
     """Take an OS-released SQLite write lock; state lives in the published files."""
@@ -48,6 +62,73 @@ def serialized(root: Path, lock_name: str):
         db.commit()
     finally:
         db.close()
+
+
+class LockBusy(RuntimeError):
+    pass
+
+
+@contextmanager
+def process_lock(path: Path):
+    """Hold an OS-released lock for a process's lifetime; LockBusy if another process holds it."""
+    if is_redirected(path) or (path.exists() and not regular_file(path)):
+        raise ValueError('unexpected lock path')
+    db = sqlite3.connect(path, timeout=0)
+    try:
+        try:
+            db.execute('BEGIN IMMEDIATE')
+        except sqlite3.OperationalError as exc:
+            if exc.sqlite_errorcode in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
+                raise LockBusy(path.name) from exc
+            raise
+        yield
+    finally:
+        db.close()
+
+
+def lock_held(path: Path) -> bool:
+    if not path.exists():
+        return False
+    try:
+        with process_lock(path):
+            return False
+    except LockBusy:
+        return True
+
+
+ORDER_PATH = re.compile(r'work-orders/([0-9]{6,})/order\.md')
+
+
+def canonical_order(value, root: Path | None = None):
+    """The one recorded spelling of a work-order path, or the value unchanged if it is not one."""
+    if not isinstance(value, str):
+        return value
+    text = value.strip().replace('\\', '/')
+    if root is not None:
+        base = str(root).replace('\\', '/').rstrip('/') + '/'
+        if os.path.normcase(text[:len(base)]) == os.path.normcase(base):
+            text = text[len(base):]
+    while text.startswith('./'):
+        text = text[2:]
+    if re.fullmatch(r'[0-9]{6,}', text):
+        return f'work-orders/{text}/order.md'
+    match = ORDER_PATH.fullmatch(text)
+    return f'work-orders/{match.group(1)}/order.md' if match else value
+
+
+REPLACE_TRIES, REPLACE_PAUSE = 6, 0.25
+
+
+def replace_file(scratch: Path, path: Path) -> None:
+    """Windows refuses a replace while another process has the target open: retry briefly."""
+    for attempt in range(REPLACE_TRIES):
+        try:
+            scratch.replace(path)
+            return
+        except PermissionError:
+            if attempt == REPLACE_TRIES - 1:
+                raise
+            time.sleep(REPLACE_PAUSE * (attempt + 1))
 
 
 def write_json(path: Path, value: dict, *, replace: bool = False):
@@ -65,6 +146,6 @@ def write_json(path: Path, value: dict, *, replace: bool = False):
             stream.flush()
             os.fsync(stream.fileno())
             stream.close()
-            scratch.replace(path)
+            replace_file(scratch, path)
         finally:
             scratch.unlink(missing_ok=True)
