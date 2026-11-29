@@ -1,0 +1,46 @@
+{
+  "schema": "c21-independent-ram-gitview-review.v1",
+  "recorded_at": "2026-11-29T15:19:48.459647+00:00",
+  "host": "Windows Splatter",
+  "mode": "Read-only direct GitView comparison against native Git batch object reads. File assertions and independent regression probes; no RAM write or plan here.",
+  "source_repository": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-ram-plan-baseline-20261129",
+  "source_commit": "f13641fc72c032ce7b12eba3bca5175ee5d7c563",
+  "implementation_checkout": "C:\\Users\\splat\\source\\repos\\eutonos-ram-read-cache-20261129",
+  "implementation_head": "f2b123cf60c2182e62647ee3d0ee2a8d3dc91747",
+  "implementation_raw_sha256": "daf95c65fd7312dabbdc31cf0268b8245e123acf46bd72e9766207ab8135e1aa",
+  "selection_receipt_sha256": "8688cf47ca5b295e2d842be267dcfd1b6e4b3e6825ad5a908aa4fd16e579cbdc",
+  "harness_sha256": "9289e8c85b4487214337f5ca33a22fa30cf6aed23a75bbb4b648119c604804fe",
+  "oracle": "git cat-file --batch with exact commit:path for each source entry",
+  "paths_verified": 68,
+  "total_blob_bytes": 8654662,
+  "matching_fields": [
+    "raw bytes",
+    "path",
+    "git_blob",
+    "bytes",
+    "sha256",
+    "source_commit"
+  ],
+  "elapsed_seconds_after_view_initialization": 13.824293199984822,
+  "git_processes_after_view_initialization": {
+    "ls-tree": 14,
+    "cat-file": 136
+  },
+  "unique_tree_oids": 14,
+  "cold_traversal_component_count": 3,
+  "guards_and_semantics": {
+    "repeat_reads_reread_blob_and_size": true,
+    "changed_exclusions_apply_to_warm_cache": "denied",
+    "warm_cache_absent_sibling": "missing",
+    "deadline_remains_active_during_warm_cache_walk": "overflow",
+    "reset_clears_previous_window": true,
+    "warm_tree_respects_cleanup_failure": "unavailable",
+    "reset_keeps_cleanup_failure_sticky": "unavailable",
+    "new_view_starts_cold": true,
+    "two_revisions_independent_exact_content": true,
+    "first_tree_lookup_failure": "unavailable",
+    "unsuccessful_tree_lookup_retried": true,
+    "command_limit_applies_to_next_real_git_operation": "overflow",
+    "output_limit_applies_to_next_buffered_git_operation": "overflow"
+  }
+}

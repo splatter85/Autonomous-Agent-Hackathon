@@ -1,0 +1,318 @@
+{
+  "verifiedAt": "2026-11-29T02:04:40.580148+00:00",
+  "baseline": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+  "production": "e1e17ee0df071a55c2392aa8092db85de3897df5",
+  "executedQA": "70d9266d1b762c7bb0d256bf4d1c4b018526b4a2",
+  "performanceQA": "cd096526c2342b7c8f4eb9cdb48a16861433705c",
+  "rawRoot": "/Users/rickkaplan/agent-visualizer-visual-audits/20261129-polish-bc-final",
+  "groups": [
+    "regression",
+    "visual",
+    "native",
+    "performance"
+  ],
+  "fullCastCases": 84,
+  "recurringCases": 8,
+  "originalImagesChecked": 5127,
+  "servedSourceChecks": [
+    {
+      "label": "full-cast",
+      "commit": "e1e17ee0df071a55c2392aa8092db85de3897df5",
+      "files": 64
+    },
+    {
+      "label": "recurring",
+      "commit": "e1e17ee0df071a55c2392aa8092db85de3897df5",
+      "files": 64
+    },
+    {
+      "label": "performance-base",
+      "commit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "files": 61
+    },
+    {
+      "label": "performance-current",
+      "commit": "e1e17ee0df071a55c2392aa8092db85de3897df5",
+      "files": 62
+    },
+    {
+      "label": "b-native",
+      "commit": "e1e17ee0df071a55c2392aa8092db85de3897df5",
+      "files": 58
+    },
+    {
+      "label": "c-native",
+      "commit": "e1e17ee0df071a55c2392aa8092db85de3897df5",
+      "files": 64
+    },
+    {
+      "label": "paper-native",
+      "commit": "e1e17ee0df071a55c2392aa8092db85de3897df5",
+      "files": 62
+    },
+    {
+      "label": "ceiling-native",
+      "commit": "e1e17ee0df071a55c2392aa8092db85de3897df5",
+      "files": 68
+    },
+    {
+      "label": "ui-controls-served",
+      "commit": "e1e17ee0df071a55c2392aa8092db85de3897df5",
+      "files": 62
+    },
+    {
+      "label": "ui-controls-helper",
+      "commit": "cd096526c2342b7c8f4eb9cdb48a16861433705c",
+      "files": 1
+    },
+    {
+      "label": "c-native-harness",
+      "commit": "70d9266d1b762c7bb0d256bf4d1c4b018526b4a2",
+      "files": 1
+    },
+    {
+      "label": "paper-native-harness",
+      "commit": "70d9266d1b762c7bb0d256bf4d1c4b018526b4a2",
+      "files": 1
+    },
+    {
+      "label": "performance-harness",
+      "commit": "cd096526c2342b7c8f4eb9cdb48a16861433705c",
+      "files": 1
+    },
+    {
+      "label": "a-desk-checkout",
+      "commit": "e1e17ee0df071a55c2392aa8092db85de3897df5",
+      "files": 52
+    },
+    {
+      "label": "a-work-served",
+      "commit": "e1e17ee0df071a55c2392aa8092db85de3897df5",
+      "files": 44
+    },
+    {
+      "label": "ceiling-controlled",
+      "commit": "e1e17ee0df071a55c2392aa8092db85de3897df5",
+      "files": 64
+    },
+    {
+      "label": "owner-feedback",
+      "commit": "e1e17ee0df071a55c2392aa8092db85de3897df5",
+      "files": 63
+    },
+    {
+      "label": "owner-feedback-base",
+      "commit": "362347a15681840326f7bd4ad13af7db1f1fb7d5",
+      "files": 60
+    },
+    {
+      "label": "b-colleague",
+      "commit": "e1e17ee0df071a55c2392aa8092db85de3897df5",
+      "files": 64
+    },
+    {
+      "label": "b-vehicles",
+      "commit": "e1e17ee0df071a55c2392aa8092db85de3897df5",
+      "files": 64
+    },
+    {
+      "label": "vehicle-disposal",
+      "commit": "e1e17ee0df071a55c2392aa8092db85de3897df5",
+      "files": 58
+    },
+    {
+      "label": "c-browser",
+      "commit": "e1e17ee0df071a55c2392aa8092db85de3897df5",
+      "files": 64
+    },
+    {
+      "label": "c-browser-harness",
+      "commit": "70d9266d1b762c7bb0d256bf4d1c4b018526b4a2",
+      "files": 2
+    },
+    {
+      "label": "regression-runtime-manifest",
+      "commit": "e1e17ee0df071a55c2392aa8092db85de3897df5",
+      "files": 80
+    },
+    {
+      "label": "regression-harness-manifest",
+      "commit": "70d9266d1b762c7bb0d256bf4d1c4b018526b4a2",
+      "files": 68
+    },
+    {
+      "label": "visual-runtime-manifest",
+      "commit": "e1e17ee0df071a55c2392aa8092db85de3897df5",
+      "files": 80
+    },
+    {
+      "label": "visual-harness-manifest",
+      "commit": "70d9266d1b762c7bb0d256bf4d1c4b018526b4a2",
+      "files": 68
+    },
+    {
+      "label": "native-runtime-manifest",
+      "commit": "e1e17ee0df071a55c2392aa8092db85de3897df5",
+      "files": 80
+    },
+    {
+      "label": "native-harness-manifest",
+      "commit": "70d9266d1b762c7bb0d256bf4d1c4b018526b4a2",
+      "files": 68
+    },
+    {
+      "label": "performance-runtime-manifest",
+      "commit": "e1e17ee0df071a55c2392aa8092db85de3897df5",
+      "files": 80
+    },
+    {
+      "label": "performance-harness-manifest",
+      "commit": "cd096526c2342b7c8f4eb9cdb48a16861433705c",
+      "files": 68
+    }
+  ],
+  "uniqueGitFileChecks": 361,
+  "uiSupplementScript": {
+    "file": "visualizer/prototype/evidence/polish-bc/ui-boundaries.mjs",
+    "sha256": "36e25bc968c83e91eb8047245af6fe216d8d191800c3046416a309a01987e723"
+  },
+  "nativeOriginalHashChecks": [
+    {
+      "file": "native/c-native/atlas-cart-double-take-audio.webm",
+      "sha256": "090ac03cf69e7670c30431bed01e53c50b2ce488b8b30850bef68d7a7ec9abec"
+    },
+    {
+      "file": "native/c-native/atlas-cart-double-take-native.webm",
+      "sha256": "7b07a60aa7f04c65bc85717385b8d22ab74055472567defec2eb830caf4b08b5"
+    },
+    {
+      "file": "native/c-native/atlas-duck-squeak-audio.webm",
+      "sha256": "4b69b5a1dfc851d81d75c7c36300cc8eceb55eee5754677e47b069fc3a73a80b"
+    },
+    {
+      "file": "native/c-native/atlas-duck-squeak-native.webm",
+      "sha256": "746dceaeea71add80949fc09536de1bbc4afc59082890dcd7bf4958d48080ef1"
+    },
+    {
+      "file": "native/c-native/aureus-cart-double-take-audio.webm",
+      "sha256": "790e8a82ba9cf261a7903cca1398e600458d68ccc034afa740b539aa41dea028"
+    },
+    {
+      "file": "native/c-native/aureus-cart-double-take-native.webm",
+      "sha256": "3b6fbd7d40d6a3e659740672170fe0f5dd9d18af916e980fe515cd126782b547"
+    },
+    {
+      "file": "native/c-native/aureus-duck-squeak-audio.webm",
+      "sha256": "e43911ac695ea93fd834c9e999dbf903b0b768256f7c9829fe8933e41ffadf66"
+    },
+    {
+      "file": "native/c-native/aureus-duck-squeak-native.webm",
+      "sha256": "4dc5f5f0b118b2f40bcead6159dd0ad63499f530d4ff82e3c66136ac462191f5"
+    },
+    {
+      "file": "native/c-native/nexus-cart-double-take-audio.webm",
+      "sha256": "e356b4311d280062ce6e4e65d8596014ae303883c3bc769a065ed213b59f10e8"
+    },
+    {
+      "file": "native/c-native/nexus-cart-double-take-native.webm",
+      "sha256": "9b207ee3a59c07ecfe2c8fb68bae29add5097bb202ab9c53dd6579e4d00c1de8"
+    },
+    {
+      "file": "native/c-native/nexus-duck-squeak-audio.webm",
+      "sha256": "f8eb4219acadb447c2cdb8e73296c9a548d04025fe00770421ad11becdd5bf27"
+    },
+    {
+      "file": "native/c-native/nexus-duck-squeak-native.webm",
+      "sha256": "fb4bdae6a07d0c60336cc5eb209c4996eeede0a19d9bf5f0145c2792f473bbfc"
+    },
+    {
+      "file": "native/c-native/pixel-cart-double-take-audio.webm",
+      "sha256": "20f5e1017a3f60c545fd27a2977891de1115bec63e7345593d9f131a3d5e25cd"
+    },
+    {
+      "file": "native/c-native/pixel-cart-double-take-native.webm",
+      "sha256": "3e4aa0159a48dece0aa7ad1503fca4578339cbcd145d3fba4ef7389fb89b7196"
+    },
+    {
+      "file": "native/c-native/pixel-duck-squeak-audio.webm",
+      "sha256": "2a91405d59b1bbfdf9b7e82aa08d05d0c5249480569c6cff22d65d449b39c751"
+    },
+    {
+      "file": "native/c-native/pixel-duck-squeak-native.webm",
+      "sha256": "6f8dac10631b7decb5c273a71ee2511b2dcc7057483f10eef2c1ebfcac3ff43c"
+    },
+    {
+      "file": "native/ceiling-native/atlas-desk-pop-native.webm",
+      "sha256": "888dbc8138130573d3d1d33e2adf037827d0c7893d1b47a00d582d232a311d1a"
+    },
+    {
+      "file": "native/ceiling-native/atlas-impact.jpg",
+      "sha256": "8104ff0e894e45adf6b9f5f79265b2f3376e6e006c1fcf8047fba53bb6acd872"
+    },
+    {
+      "file": "native/ceiling-native/aureus-desk-pop-native.webm",
+      "sha256": "01f2d946ff355177c5cf18ff38732822c0a2c1d4a5cdc81f9ceaa5d86733cf2a"
+    },
+    {
+      "file": "native/ceiling-native/aureus-impact.jpg",
+      "sha256": "3e43711c7c4855bf46964790657428d77a4e618e1fed041f96f99a18a52254d8"
+    },
+    {
+      "file": "native/ceiling-native/nexus-desk-pop-native.webm",
+      "sha256": "8c42daf574a7147356835b4752ba5e8c4754378b5cef7197e10287d0aaa527d5"
+    },
+    {
+      "file": "native/ceiling-native/nexus-impact.jpg",
+      "sha256": "a14abdc09743b6278583e07c8c36e98351a24778fc1875406a495f181f3fb732"
+    },
+    {
+      "file": "native/ceiling-native/pixel-desk-pop-native.webm",
+      "sha256": "c9091f79d589914622a2feac84f8370c30918f7bfa2ac4f597c2a176a2c74104"
+    },
+    {
+      "file": "native/ceiling-native/pixel-impact.jpg",
+      "sha256": "fb264dab7d5e355a23a3daa34e48e629438ef9b0c9fd63de07838cfa677c77f2"
+    },
+    {
+      "file": "native/paper-native/nexus-paper-native-trace.json",
+      "sha256": "13589d7a85396c6fe4e608a46914ae7df23775217059518c484823d36dd5698f"
+    },
+    {
+      "file": "native/paper-native/nexus-paper-native.webm",
+      "sha256": "35e173216e2560f89852ee0135fb554b679f1d8464180b9cba12850edf612125"
+    },
+    {
+      "file": "native/paper-native/pixel-paper-native-trace.json",
+      "sha256": "4c4f685c2208cfcc31b7805dd0dd57fc86713579534a9f6300dfe6a1632e32f4"
+    },
+    {
+      "file": "native/paper-native/pixel-paper-native.webm",
+      "sha256": "a9f9997e86d470503d1ce5d0cf35cd2e2bced174a3ae3045748eee8dc150cb33"
+    }
+  ],
+  "nativeCopiesWithoutOriginalHash": [
+    {
+      "file": "native/b-native/cleaner-native.webm",
+      "sha256": "9787ce080aa949466d3360eae45602ad138304cdeb316d1a92824664cd691243"
+    },
+    {
+      "file": "native/b-native/delivery-cart-native.webm",
+      "sha256": "fc15f9be7232592eb8d668ded10125da3472f26205522a246d30117478a74467"
+    },
+    {
+      "file": "native/b-native/passer-native.webm",
+      "sha256": "fd8efcac4da0c07fb5a7e2c70682ac7b78ac473a5eda00b54f8daa24b507914e"
+    },
+    {
+      "file": "native/paper-native/nexus-independent-video-frames.jpg",
+      "sha256": "be815165bd66e265a8dd9a944b1d1c3751df1884b2babad959151fdc74ddc98c"
+    },
+    {
+      "file": "native/paper-native/pixel-independent-video-frames.jpg",
+      "sha256": "9b2c327378fbadae57746d290225585072a2db56f0f1509b2335814008d90b43"
+    }
+  ],
+  "archivedReceipts": 198,
+  "selection": 96,
+  "visualJudgment": "See the three independent reports; this integrity program assigns no visual verdict."
+}

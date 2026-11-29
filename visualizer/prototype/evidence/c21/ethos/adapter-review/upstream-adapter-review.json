@@ -1,0 +1,509 @@
+{
+  "review": "Independent semantic review of upstream desk-view adapter",
+  "adapterCommit": "2766a13ae79be767aee4ee53823f7bfcdc59641e",
+  "priorC21Source": "22ddd4b7f257e2e5a4b9d08b360d6a77866e1172",
+  "scope": "Read Git objects. All execution used a temporary synthetic desk, exact pinned Python source and the canonical JavaScript reader in its in-memory fetch harness. No real desk, server or Mailpit access. Temporary files were removed.",
+  "readerClock": "Simulated in-memory clock. Each fixture was published at t and t + 100 seconds with unchanged source, extending a 60-second publication lifetime at the same source sequence. These artificial timestamps describe fixture behavior only.",
+  "sourceBlobs": {
+    "tools/desk_view.py": "36f8b9b4f4643c21b9985a6e943dd6d0e51d66e9",
+    "docs/DESK_VIEW.md": "26177e86c4a622deba8327ecc087dd5045552748",
+    "runtime/ethos/local_files.py": "f3b893c46c60d23bdd799531d03ed8090c5e4971",
+    "runtime/operator/desk_view_reader_check.mjs": "a1f34c1f1c93619f16c634c673d009b8ec0d83a1",
+    "runtime/operator/test_desk_view.py": "cf3dee143187ee40a86b12eedc9be381cc3d023c",
+    "visualizer/prototype/observation-feed.mjs": "33c13a5936f385f45d20e7c307f14fef0c17e1f2",
+    "visualizer/prototype/observations.js": "2485b3929d3ec8249a6a0571f98fe8e7c34b56f2"
+  },
+  "historicalC21Blobs": {
+    "visualizer/prototype/RUNTIME_INTERFACE.md": "3dd116359e74c27e89909fade1d8cf3f4786799b",
+    "visualizer/prototype/evidence/c21/ethos/stage4-readback.json": "8940de87650d60980cc8e3c494caf8d496acc5ab",
+    "visualizer/prototype/evidence/c21/ethos/independent-review.json": "a31ef9f41e862c125e7e50b3de9c1cbdc40f8d83"
+  },
+  "findings": [
+    {
+      "subject": "Acquisition and identity",
+      "locations": "tools/desk_view.py:364,469,492,560,644",
+      "finding": "The server reads multiple sources sequentially and assigns a sequence when their projected values change. Its default scope identifies a server start time. Publication and expiry refresh at each uncached poll. No source manifest, desk-bound epoch, or check joining the packet to one consistent source revision is present."
+    },
+    {
+      "subject": "Unknown, activity and pending coverage",
+      "locations": "tools/desk_view.py:218,235,269,297",
+      "finding": "Three disposable cases reproduced current facts under incomplete source coverage. A fourth empty desk provides a control. Executable fixture definitions, source hashes and exact canonical reader output accompany this review."
+    },
+    {
+      "subject": "Success and identity",
+      "locations": "tools/desk_view.py:235,269,283; visualizer/prototype/RUNTIME_INTERFACE.md:33,39,69 at 22ddd4b",
+      "finding": "A closed task identifies an order lifecycle outcome. The six closed Stage 4 tasks and four effective reports count different entities. Authoritative success criteria and stable item membership are required to promote either into Completed. Review IDs are ordinal per group and queue revisions are fixed at 1. Their stability under correction is unqualified."
+    },
+    {
+      "subject": "Dispatch and delivery",
+      "locations": "tools/desk_view.py:185,297,330",
+      "finding": "Dispatch requires a matched order and a ledger sent receipt with a message ID. Delivery then checks membership in a set of Mailpit message IDs. The set loses multiplicity. The join checks neither recipient nor subject. Malformed or truncated message lists may return partial membership as complete."
+    },
+    {
+      "subject": "Data minimization",
+      "locations": "tools/desk_view.py:145,218,283,297,410,609",
+      "finding": "The mapped body excludes raw message IDs, sender/recipient addresses, subjects, mail/order text and review filenames. The string check establishes allowed syntax. Operators still need opaque run/order identities and reviewed viewer contents. Static publication from a supplied viewer folder is controlled by directory and suffix filters."
+    },
+    {
+      "subject": "Transport, saved import and roles",
+      "locations": "docs/DESK_VIEW.md:15,20,35; tools/desk_view.py:364,469,637; visualizer/prototype/observations.js:708 at 22ddd4b",
+      "finding": "The loopback maintained route and v2 publication exporter exist. Director and Continuity stay unavailable. A publication envelope is structurally distinct from the three-field manual export accepted by importObservations. A saved historical projection must preserve only supported facts and its saved status."
+    },
+    {
+      "subject": "Decision",
+      "locations": "visualizer/prototype/evidence/c21/ethos/stage4-readback.json and independent-review.json at 22ddd4b",
+      "finding": "Keep Package D engineering closure and C21 historical desk verification. Treat AV16 full source authority as open pending source-consistent, scoped actual-desk evidence. No production adapter or viewer code was changed by this review."
+    }
+  ],
+  "fixtureRecipe": "For each case create the listed directories in a fresh empty desk and write current-objectives.json only when objectives exists, setting schema ethos.current-objectives.v1. A validOrder writes '# Work order 000001\\nWork requested: Yes.\\nEND OF ORDER\\n' into work-orders/000001/order.md. When ledger exists, serialize it to output/receiving-ledger.json. Read with read_desk(desk). Send the two Publisher('fixture-run').publish outputs and matching source_settings through node runtime/operator/desk_view_reader_check.mjs. This pins fixture input and output without any historical payload.",
+  "fixtureCases": {
+    "incomplete-objectives": {
+      "about": "Only inbox/ of the three item intake folders exists. Run enabled. current_task and closed_tasks have wrong JSON types. parked_tasks is absent. One valid Yes order exists. Ledger orders and shipments have wrong types.",
+      "dirs": [
+        "inbox",
+        "work-orders/000001"
+      ],
+      "objectives": {
+        "run": {
+          "enabled": true
+        },
+        "current_task": "malformed",
+        "closed_tasks": {}
+      },
+      "validOrder": true,
+      "ledger": {
+        "orders": [],
+        "shipments": []
+      },
+      "observed": {
+        "facts": {
+          "received": [],
+          "completed": [],
+          "activity": {
+            "phase": "idle",
+            "item": null
+          },
+          "workerQueue": {
+            "queueId": "receiving",
+            "pending": [
+              {
+                "submission": "000001",
+                "item": "000001",
+                "revision": 1
+              }
+            ]
+          },
+          "dispatched": []
+        },
+        "unreadable": [],
+        "summaryCounts": {
+          "received": 0,
+          "inboxWaiting": 0,
+          "noWork": null,
+          "senderRecords": null,
+          "completed": 0,
+          "closedTasks": 0,
+          "parkedTasks": 0,
+          "ordersWritten": 1,
+          "ordersReady": 1,
+          "ordersUnreadable": 0,
+          "pending": 1,
+          "ledgerOrders": 0,
+          "ledgerUnmatched": 0,
+          "shipments": 0,
+          "repliesSent": 0,
+          "repliesUncertain": 0,
+          "repliesPending": 0,
+          "repliesNotSent": 0,
+          "repliesNone": 0
+        },
+        "readerStates": [
+          {
+            "call": 1,
+            "status": "current",
+            "view": {
+              "received": 0,
+              "completed": 0,
+              "reviewCount": null,
+              "dispatched": [],
+              "delivered": null,
+              "director": null,
+              "continuity": null,
+              "activity": "Idle",
+              "phase": "idle",
+              "activeItem": null,
+              "pending": [
+                {
+                  "submission": "000001",
+                  "item": "000001",
+                  "revision": 1
+                }
+              ],
+              "quality": {
+                "received": "current",
+                "completed": "current",
+                "reviews": "unavailable",
+                "dispatched": "current",
+                "delivered": "unavailable",
+                "director": "unavailable",
+                "continuity": "unavailable",
+                "activity": "current",
+                "workerQueue": "current",
+                "assignmentOrigins": "unavailable"
+              }
+            }
+          },
+          {
+            "call": 2,
+            "status": "current",
+            "view": {
+              "received": 0,
+              "completed": 0,
+              "reviewCount": null,
+              "dispatched": [],
+              "delivered": null,
+              "director": null,
+              "continuity": null,
+              "activity": "Idle",
+              "phase": "idle",
+              "activeItem": null,
+              "pending": [
+                {
+                  "submission": "000001",
+                  "item": "000001",
+                  "revision": 1
+                }
+              ],
+              "quality": {
+                "received": "current",
+                "completed": "current",
+                "reviews": "unavailable",
+                "dispatched": "current",
+                "delivered": "unavailable",
+                "director": "unavailable",
+                "continuity": "unavailable",
+                "activity": "current",
+                "workerQueue": "current",
+                "assignmentOrigins": "unavailable"
+              }
+            }
+          }
+        ],
+        "times": [
+          {
+            "seq": 1,
+            "generatedAt": "2027-01-15T08:00:00.000Z",
+            "expiresAt": "2027-01-15T08:01:00.000Z"
+          },
+          {
+            "seq": 1,
+            "generatedAt": "2027-01-15T08:01:40.000Z",
+            "expiresAt": "2027-01-15T08:02:40.000Z"
+          }
+        ]
+      }
+    },
+    "unreadable-order": {
+      "about": "Objectives explicitly state no tasks. One work-order directory exists, but its order.md is a directory. The order cannot be read.",
+      "dirs": [
+        "work-orders/000001/order.md"
+      ],
+      "objectives": {
+        "run": {
+          "enabled": true
+        },
+        "current_task": null,
+        "closed_tasks": [],
+        "parked_tasks": []
+      },
+      "observed": {
+        "facts": {
+          "completed": [],
+          "activity": {
+            "phase": "idle",
+            "item": null
+          },
+          "workerQueue": {
+            "queueId": "receiving",
+            "pending": []
+          }
+        },
+        "unreadable": [],
+        "summaryCounts": {
+          "inboxWaiting": null,
+          "noWork": null,
+          "senderRecords": null,
+          "completed": 0,
+          "closedTasks": 0,
+          "parkedTasks": 0,
+          "ordersWritten": 1,
+          "ordersReady": 0,
+          "ordersUnreadable": 1,
+          "pending": 0
+        },
+        "readerStates": [
+          {
+            "call": 1,
+            "status": "current",
+            "view": {
+              "received": null,
+              "completed": 0,
+              "reviewCount": null,
+              "dispatched": null,
+              "delivered": null,
+              "director": null,
+              "continuity": null,
+              "activity": "Idle",
+              "phase": "idle",
+              "activeItem": null,
+              "pending": [],
+              "quality": {
+                "received": "unavailable",
+                "completed": "current",
+                "reviews": "unavailable",
+                "dispatched": "unavailable",
+                "delivered": "unavailable",
+                "director": "unavailable",
+                "continuity": "unavailable",
+                "activity": "current",
+                "workerQueue": "current",
+                "assignmentOrigins": "unavailable"
+              }
+            }
+          },
+          {
+            "call": 2,
+            "status": "current",
+            "view": {
+              "received": null,
+              "completed": 0,
+              "reviewCount": null,
+              "dispatched": null,
+              "delivered": null,
+              "director": null,
+              "continuity": null,
+              "activity": "Idle",
+              "phase": "idle",
+              "activeItem": null,
+              "pending": [],
+              "quality": {
+                "received": "unavailable",
+                "completed": "current",
+                "reviews": "unavailable",
+                "dispatched": "unavailable",
+                "delivered": "unavailable",
+                "director": "unavailable",
+                "continuity": "unavailable",
+                "activity": "current",
+                "workerQueue": "current",
+                "assignmentOrigins": "unavailable"
+              }
+            }
+          }
+        ],
+        "times": [
+          {
+            "seq": 1,
+            "generatedAt": "2027-01-15T08:00:00.000Z",
+            "expiresAt": "2027-01-15T08:01:00.000Z"
+          },
+          {
+            "seq": 1,
+            "generatedAt": "2027-01-15T08:01:40.000Z",
+            "expiresAt": "2027-01-15T08:02:40.000Z"
+          }
+        ]
+      }
+    },
+    "unrecognized-task": {
+      "about": "Current task gives an opaque order number and an unrecognized state. No role monitor or worker activity receipt exists.",
+      "dirs": [],
+      "objectives": {
+        "run": {
+          "enabled": true
+        },
+        "current_task": {
+          "state": "malformed",
+          "order": "000001"
+        },
+        "closed_tasks": [],
+        "parked_tasks": []
+      },
+      "observed": {
+        "facts": {
+          "completed": [],
+          "activity": {
+            "phase": "working",
+            "item": "000001"
+          }
+        },
+        "unreadable": [],
+        "summaryCounts": {
+          "inboxWaiting": null,
+          "noWork": null,
+          "senderRecords": null,
+          "completed": 0,
+          "closedTasks": 0,
+          "parkedTasks": 0
+        },
+        "readerStates": [
+          {
+            "call": 1,
+            "status": "current",
+            "view": {
+              "received": null,
+              "completed": 0,
+              "reviewCount": null,
+              "dispatched": null,
+              "delivered": null,
+              "director": null,
+              "continuity": null,
+              "activity": "Working",
+              "phase": "working",
+              "activeItem": "000001",
+              "pending": null,
+              "quality": {
+                "received": "unavailable",
+                "completed": "current",
+                "reviews": "unavailable",
+                "dispatched": "unavailable",
+                "delivered": "unavailable",
+                "director": "unavailable",
+                "continuity": "unavailable",
+                "activity": "current",
+                "workerQueue": "unavailable",
+                "assignmentOrigins": "unavailable"
+              }
+            }
+          },
+          {
+            "call": 2,
+            "status": "current",
+            "view": {
+              "received": null,
+              "completed": 0,
+              "reviewCount": null,
+              "dispatched": null,
+              "delivered": null,
+              "director": null,
+              "continuity": null,
+              "activity": "Working",
+              "phase": "working",
+              "activeItem": "000001",
+              "pending": null,
+              "quality": {
+                "received": "unavailable",
+                "completed": "current",
+                "reviews": "unavailable",
+                "dispatched": "unavailable",
+                "delivered": "unavailable",
+                "director": "unavailable",
+                "continuity": "unavailable",
+                "activity": "current",
+                "workerQueue": "unavailable",
+                "assignmentOrigins": "unavailable"
+              }
+            }
+          }
+        ],
+        "times": [
+          {
+            "seq": 1,
+            "generatedAt": "2027-01-15T08:00:00.000Z",
+            "expiresAt": "2027-01-15T08:01:00.000Z"
+          },
+          {
+            "seq": 1,
+            "generatedAt": "2027-01-15T08:01:40.000Z",
+            "expiresAt": "2027-01-15T08:02:40.000Z"
+          }
+        ]
+      }
+    },
+    "absent-inputs": {
+      "about": "Empty desk; no folders or objectives record. All facets unsupported.",
+      "dirs": [],
+      "observed": {
+        "facts": {},
+        "unreadable": [],
+        "summaryCounts": {
+          "inboxWaiting": null,
+          "noWork": null,
+          "senderRecords": null
+        },
+        "readerStates": [
+          {
+            "call": 1,
+            "status": "current",
+            "view": {
+              "received": null,
+              "completed": null,
+              "reviewCount": null,
+              "dispatched": null,
+              "delivered": null,
+              "director": null,
+              "continuity": null,
+              "activity": null,
+              "phase": null,
+              "activeItem": null,
+              "pending": null,
+              "quality": {
+                "received": "unavailable",
+                "completed": "unavailable",
+                "reviews": "unavailable",
+                "dispatched": "unavailable",
+                "delivered": "unavailable",
+                "director": "unavailable",
+                "continuity": "unavailable",
+                "activity": "unavailable",
+                "workerQueue": "unavailable",
+                "assignmentOrigins": "unavailable"
+              }
+            }
+          },
+          {
+            "call": 2,
+            "status": "current",
+            "view": {
+              "received": null,
+              "completed": null,
+              "reviewCount": null,
+              "dispatched": null,
+              "delivered": null,
+              "director": null,
+              "continuity": null,
+              "activity": null,
+              "phase": null,
+              "activeItem": null,
+              "pending": null,
+              "quality": {
+                "received": "unavailable",
+                "completed": "unavailable",
+                "reviews": "unavailable",
+                "dispatched": "unavailable",
+                "delivered": "unavailable",
+                "director": "unavailable",
+                "continuity": "unavailable",
+                "activity": "unavailable",
+                "workerQueue": "unavailable",
+                "assignmentOrigins": "unavailable"
+              }
+            }
+          }
+        ],
+        "times": [
+          {
+            "seq": 1,
+            "generatedAt": "2027-01-15T08:00:00.000Z",
+            "expiresAt": "2027-01-15T08:01:00.000Z"
+          },
+          {
+            "seq": 1,
+            "generatedAt": "2027-01-15T08:01:40.000Z",
+            "expiresAt": "2027-01-15T08:02:40.000Z"
+          }
+        ]
+      }
+    }
+  }
+}

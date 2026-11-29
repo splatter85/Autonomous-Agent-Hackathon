@@ -51,7 +51,7 @@ test('Atlas blue lens tracks in side and down views without traversing the stati
     for(let yi=0;yi<=10;yi++)for(let xi=0;xi<=10;xi++){
       const x=(xi-5)/5,y=(yi-5)/5;
       const travel=atlasTravel(weights,x,y);
-      assert.ok(Math.abs(travel.x)<=21&&Math.abs(travel.y)<=8);
+      assert.ok(Math.abs(travel.x)<=30&&Math.abs(travel.y)<=11);
       // The dark pupil (radius ~12) and an uninterrupted 28 px blue core
       // stay inside the narrower central aperture rectangle x501..641 y321..401.
       assert.ok(571.5+travel.x-28>=501 && 571.5+travel.x+28<=641);

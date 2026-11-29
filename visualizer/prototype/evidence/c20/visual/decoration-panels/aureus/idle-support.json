@@ -1,0 +1,146 @@
+[
+ {
+  "videoFrame": 584,
+  "videoSeconds": 23.36,
+  "stateID": 538,
+  "phase": "At rest",
+  "act": "idle",
+  "sheet": "sequence-023.jpg",
+  "tile": 7,
+  "elapsedMs": 1833.3,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1.03,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 640,
+  "videoSeconds": 25.6,
+  "stateID": 590,
+  "phase": "Idle \u00b7 Patient sitting",
+  "act": "idle",
+  "sheet": "sequence-025.jpg",
+  "tile": 1,
+  "elapsedMs": 3999.9,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1.03,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 732,
+  "videoSeconds": 29.28,
+  "stateID": 680,
+  "phase": "Idle \u00b7 Patient sitting",
+  "act": "idle",
+  "sheet": "sequence-027.jpg",
+  "tile": 4,
+  "elapsedMs": 7749.7,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1.03,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 780,
+  "videoSeconds": 31.2,
+  "stateID": 726,
+  "phase": "Idle \u00b7 Patient sitting",
+  "act": "idle",
+  "sheet": "sequence-028.jpg",
+  "tile": 6,
+  "elapsedMs": 9666.3,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1.03,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 824,
+  "videoSeconds": 32.96,
+  "stateID": 768,
+  "phase": "Idle \u00b7 Patient sitting",
+  "act": "idle",
+  "sheet": "sequence-029.jpg",
+  "tile": 7,
+  "elapsedMs": 11416.3,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1.03,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 868,
+  "videoSeconds": 34.72,
+  "stateID": 811,
+  "phase": "Idle \u00b7 Patient sitting",
+  "act": "idle",
+  "sheet": "sequence-030.jpg",
+  "tile": 8,
+  "elapsedMs": 13207.9,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1.03,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 912,
+  "videoSeconds": 36.48,
+  "stateID": 853,
+  "phase": "Idle \u00b7 Patient sitting",
+  "act": "idle",
+  "sheet": "sequence-031.jpg",
+  "tile": 9,
+  "elapsedMs": 14957.9,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1.03,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 952,
+  "videoSeconds": 38.08,
+  "stateID": 891,
+  "phase": "Idle \u00b7 Patient sitting",
+  "act": "idle",
+  "sheet": "sequence-032.jpg",
+  "tile": 9,
+  "elapsedMs": 16541.2,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1.03,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1000,
+  "videoSeconds": 40.0,
+  "stateID": 937,
+  "phase": "Idle \u00b7 Patient sitting",
+  "act": "idle",
+  "sheet": "sequence-034.jpg",
+  "tile": 1,
+  "elapsedMs": 18457.8,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1.03,
+   "right": 1
+  }
+ }
+]

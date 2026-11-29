@@ -1,0 +1,453 @@
+{
+  "utcStart": "2026-11-28T17:58:03.358950+00:00",
+  "sourceBase": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "checkoutAtStart": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "installedChrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "headed": true,
+  "physicalOutputMuted": true,
+  "temporaryProfile": true,
+  "fixture": "Loopback authored data and algorithmically generated music only",
+  "groups": [
+    "pixel_printer"
+  ],
+  "calibrationOverrides": {
+    "app.js": "a1ad644d4896cdae4cb57e8473c93e5064660f2473c0dfca99cbc71ac376abcb",
+    "living-workshop.mjs": "4b17bd773fcb4974a739fa43fd57ddb1e4ebcc966534571c19a697b1e943578e"
+  },
+  "sourceHashes": {
+    "app.js": "a1ad644d4896cdae4cb57e8473c93e5064660f2473c0dfca99cbc71ac376abcb",
+    "index.html": "0239a25e5328680ec237fe83c724e310e1e85fa23dc8443f408bc8b00401a0c8",
+    "scene-calibration.json": "28851ccd5ece7a3098a8560b8d72c1a5721d0e69342b402b62f4486704c35c8b",
+    "sound.js": "35a415fc8693b67f6c9a9bacac9939cba8a951fb30ddd22c898904da8bb07dc9",
+    "c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+    "living-workshop.mjs": "4b17bd773fcb4974a739fa43fd57ddb1e4ebcc966534571c19a697b1e943578e",
+    "motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+    "personality.js": "adde1ab29133eee8e9357dfc923d41e2044f2c12496af6cf5644f9c3b6ca526a",
+    "cast-rig.js": "7771339f653c4152f25ef3b5cb422e99c5ede48c73266c79e8a36719b38f535e",
+    "cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+    "automatic-dj-core.mjs": "5f07c933453217238c3184c759c7094c98e8df7a1c994173dee5a4815ffe06d0",
+    "automatic-dj.mjs": "633544ec351476e6706f27e31c072453af67b510dcf84cded3e2b91007b33455",
+    "automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f",
+    "c18-dj-library.mjs": "4af1a0e2daf7d8d9c5a30efcfab05f3444d0215bdef05448436fbd136ecf13d9",
+    "c18-dj-prepare.mjs": "65555e35fcc00537073d0fdf95140599eafcdd1da7c2d327f5781bb4e6fa64fe",
+    "c18-dj-setup.mjs": "420bbe4a62a0e17372b6213a208c64ef354b27aeb6ec757c9e67a5bf2b40a83d",
+    "music-setup.html": "a131ecb3343f501e2cd31665e4352c8301c7b8228385f384132e9046dd76cf32",
+    "observation-feed.mjs": "e2f1bf00d7411836529e606d0dc7976fa6ffe02808e1fa3be4347d2b6158e787",
+    "qa/c18-audio-chrome.py": "79e5c66428b504f35f27b1cfe91367661d94041f40ef414a872295f1a0fb1544",
+    "qa/c16-recovery-fixture-chrome.py": "3f8c65cf5040ec3c44236a28616ce20a1c1017514100eaa2099585559fcf61d2",
+    "qa/c19-audio-review-chrome.py": "2ebfbc10d8bfc1800dcef23b5b334f294797247c2317241bf66178be984f5c36",
+    "qa/c18-ledger-dj-chrome.py": "687d2cdd9b0e1cca4f18f99a1bb20aa075d16e6007b92869890df26af9667024",
+    "qa/c18-dj-feed-chrome.py": "84cbd3b9bc6a51909915b9c42892f507715a344aa980eb5c3895dbecb5d4e3a3",
+    "qa/automatic-dj-browser.py": "995e49426924c7f3eb8094e55190350523cc4bd5f401b7a0a56b2afa65a65573",
+    "qa/c20-audio-graph.mjs": "41801de4c697bdcf34114fa9d88fd706afbb0f846c479e94436d902c943166a4",
+    "qa/c20-audio-qualification.py": "04cb016143d08cfac49159f4a48325dce033a81df67139ed6dccba552295ce92"
+  },
+  "results": {
+    "nativePixelPrinter-dispatch": {
+      "trace": [
+        {
+          "epoch": 1,
+          "id": "printer-sample-1",
+          "name": "printer",
+          "category": "machinery",
+          "visualMs": 3041.5999999940395,
+          "variant": 1,
+          "decorative": false,
+          "intensity": 1,
+          "robotId": "pixel",
+          "pan": -0.5260416666666666,
+          "endPan": -0.5260416666666666,
+          "scheduledMs": 3043.4000000059605,
+          "audioTime": 2.84,
+          "disposition": "played"
+        }
+      ],
+      "firstDOM": {
+        "at": 3043.5999999940395,
+        "transform": "translate(350 555) rotate(-12) scale(1)",
+        "bounds": {
+          "x": 221.1722869873047,
+          "y": 570.2711181640625,
+          "width": 93.87248229980469,
+          "height": 58.79168701171875,
+          "top": 570.2711181640625,
+          "right": 315.0447692871094,
+          "bottom": 629.0628051757812,
+          "left": 221.1722869873047
+        },
+        "parent": "intake-paper"
+      },
+      "firstRAF": {
+        "at": 3082.9000000059605,
+        "transform": "translate(350 555) rotate(-12) scale(1)",
+        "bounds": {
+          "x": 221.1722869873047,
+          "y": 570.2711181640625,
+          "width": 93.87248229980469,
+          "height": 58.79168701171875,
+          "top": 570.2711181640625,
+          "right": 315.0447692871094,
+          "bottom": 629.0628051757812,
+          "left": 221.1722869873047
+        },
+        "parent": "intake-paper"
+      },
+      "visibility": "visible",
+      "nearRAF": [
+        [
+          2748.8,
+          2749.5999999940395,
+          false
+        ],
+        [
+          2790.5,
+          2791.0999999940395,
+          false
+        ],
+        [
+          2832.1,
+          2832.9000000059605,
+          false
+        ],
+        [
+          2873.8,
+          2874.5,
+          false
+        ],
+        [
+          2915.4,
+          2916.0999999940395,
+          false
+        ],
+        [
+          2957.1,
+          2980.4000000059605,
+          false
+        ],
+        [
+          2998.8,
+          2999.5,
+          false
+        ],
+        [
+          3040.4,
+          3041.5,
+          false
+        ],
+        [
+          3082.1,
+          3082.9000000059605,
+          true
+        ],
+        [
+          3123.8,
+          3150.800000011921,
+          true
+        ],
+        [
+          3207.1,
+          3216.5,
+          true
+        ],
+        [
+          3248.8,
+          3249.5999999940395,
+          true
+        ],
+        [
+          3290.4,
+          3291.2000000178814,
+          true
+        ]
+      ],
+      "maxLocalRafGapMs": 67.90000000596046,
+      "longFrames": [
+        [
+          0,
+          130.7000000178814
+        ],
+        [
+          133.2000000178814,
+          62.89999997615814
+        ],
+        [
+          196.7000000178814,
+          447.39999997615814
+        ],
+        [
+          2916.5999999940395,
+          64
+        ],
+        [
+          3083.5,
+          67.40000000596046
+        ],
+        [
+          3151.4000000059605,
+          65.30000001192093
+        ]
+      ],
+      "domMinusScheduledMs": 0.19999998807907104,
+      "firstRAFMinusScheduledMs": 39.5
+    },
+    "nativePixelPrinter-review": {
+      "trace": [
+        {
+          "epoch": 1,
+          "id": "printer-sample-1",
+          "name": "printer",
+          "category": "machinery",
+          "visualMs": 2564.9000000059605,
+          "variant": 1,
+          "decorative": false,
+          "intensity": 1,
+          "robotId": "pixel",
+          "pan": -0.5260416666666666,
+          "endPan": -0.5260416666666666,
+          "scheduledMs": 2566.699999988079,
+          "audioTime": 2.4506666666666668,
+          "disposition": "played"
+        }
+      ],
+      "firstDOM": {
+        "at": 2566.9000000059605,
+        "transform": "translate(350 555) rotate(-12) scale(1)",
+        "bounds": {
+          "x": 221.1722869873047,
+          "y": 570.2711181640625,
+          "width": 93.87248229980469,
+          "height": 58.79168701171875,
+          "top": 570.2711181640625,
+          "right": 315.0447692871094,
+          "bottom": 629.0628051757812,
+          "left": 221.1722869873047
+        },
+        "parent": "intake-paper"
+      },
+      "firstRAF": {
+        "at": 2606.2999999821186,
+        "transform": "translate(350 555) rotate(-12) scale(1)",
+        "bounds": {
+          "x": 221.1722869873047,
+          "y": 570.2711181640625,
+          "width": 93.87248229980469,
+          "height": 58.79168701171875,
+          "top": 570.2711181640625,
+          "right": 315.0447692871094,
+          "bottom": 629.0628051757812,
+          "left": 221.1722869873047
+        },
+        "parent": "intake-paper"
+      },
+      "visibility": "visible",
+      "nearRAF": [
+        [
+          2272.1,
+          2272.5999999940395,
+          false
+        ],
+        [
+          2313.8,
+          2314.2999999821186,
+          false
+        ],
+        [
+          2355.4,
+          2356.2999999821186,
+          false
+        ],
+        [
+          2397.2,
+          2397.9000000059605,
+          false
+        ],
+        [
+          2438.8,
+          2439.4000000059605,
+          false
+        ],
+        [
+          2480.5,
+          2481.2999999821186,
+          false
+        ],
+        [
+          2522.2,
+          2523,
+          false
+        ],
+        [
+          2563.8,
+          2564.7999999821186,
+          false
+        ],
+        [
+          2605.5,
+          2606.2999999821186,
+          true
+        ],
+        [
+          2647.1,
+          2647.9000000059605,
+          true
+        ],
+        [
+          2688.8,
+          2689.5,
+          true
+        ],
+        [
+          2730.4,
+          2731.2999999821186,
+          true
+        ],
+        [
+          2772.1,
+          2772.9000000059605,
+          true
+        ],
+        [
+          2813.8,
+          2814.699999988079,
+          true
+        ]
+      ],
+      "maxLocalRafGapMs": 42,
+      "longFrames": [],
+      "domMinusScheduledMs": 0.20000001788139343,
+      "firstRAFMinusScheduledMs": 39.599999994039536
+    },
+    "nativePixelPrinter-split": {
+      "trace": [
+        {
+          "epoch": 1,
+          "id": "printer-sample-1",
+          "name": "printer",
+          "category": "machinery",
+          "visualMs": 2564.0999999940395,
+          "variant": 1,
+          "decorative": false,
+          "intensity": 1,
+          "robotId": "pixel",
+          "pan": -0.5260416666666666,
+          "endPan": -0.5260416666666666,
+          "scheduledMs": 2565.899999976158,
+          "audioTime": 2.4506666666666668,
+          "disposition": "played"
+        }
+      ],
+      "firstDOM": {
+        "at": 2566.0999999940395,
+        "transform": "translate(350 555) rotate(-12) scale(1)",
+        "bounds": {
+          "x": 221.1722869873047,
+          "y": 570.2711181640625,
+          "width": 93.87248229980469,
+          "height": 58.79168701171875,
+          "top": 570.2711181640625,
+          "right": 315.0447692871094,
+          "bottom": 629.0628051757812,
+          "left": 221.1722869873047
+        },
+        "parent": "intake-paper"
+      },
+      "firstRAF": {
+        "at": 2605.5,
+        "transform": "translate(350 555) rotate(-12) scale(1)",
+        "bounds": {
+          "x": 221.1722869873047,
+          "y": 570.2711181640625,
+          "width": 93.87248229980469,
+          "height": 58.79168701171875,
+          "top": 570.2711181640625,
+          "right": 315.0447692871094,
+          "bottom": 629.0628051757812,
+          "left": 221.1722869873047
+        },
+        "parent": "intake-paper"
+      },
+      "visibility": "visible",
+      "nearRAF": [
+        [
+          2271.4,
+          2272,
+          false
+        ],
+        [
+          2314.6,
+          2315.0999999940395,
+          false
+        ],
+        [
+          2354.8,
+          2355.5,
+          false
+        ],
+        [
+          2396.5,
+          2396.899999976158,
+          false
+        ],
+        [
+          2438.1,
+          2438.5,
+          false
+        ],
+        [
+          2479.7,
+          2480.199999988079,
+          false
+        ],
+        [
+          2521.4,
+          2522.199999988079,
+          false
+        ],
+        [
+          2563,
+          2564,
+          false
+        ],
+        [
+          2604.7,
+          2605.5,
+          true
+        ],
+        [
+          2646.4,
+          2647.199999988079,
+          true
+        ],
+        [
+          2688.1,
+          2689,
+          true
+        ],
+        [
+          2729.7,
+          2730.399999976158,
+          true
+        ],
+        [
+          2771.4,
+          2772,
+          true
+        ],
+        [
+          2813.1,
+          2813.699999988079,
+          true
+        ]
+      ],
+      "maxLocalRafGapMs": 43.099999994039536,
+      "longFrames": [],
+      "domMinusScheduledMs": 0.20000001788139343,
+      "firstRAFMinusScheduledMs": 39.60000002384186
+    }
+  },
+  "failedGroups": {},
+  "pageErrors": [],
+  "chromeVersion": "158.0.8127.37",
+  "utcEnd": "2026-11-28T17:58:13.935913+00:00",
+  "sourceStable": true
+}

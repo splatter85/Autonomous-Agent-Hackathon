@@ -1,0 +1,11 @@
+{
+  "integration_head": "71b70f0904c20592a47e9594f88b80362eb728d9",
+  "retained_ancestors": [
+    "f17219fc8d28c741bf6d2f402f6cd41ac39ac812",
+    "119aed1c28cf104459035ccce24920ea83e65137",
+    "db6b65cb2474eb1351309398a72c045aa6c66926"
+  ],
+  "runtime_tree_matches_upstream": "e6fc3a130c7fe4d50c142ba0e75dc350ac8bf3d7",
+  "viewer_payloads_match_qualified_d": 75,
+  "qualification_scope": "Viewer byte identity; upstream role/enrollment behavior is preserved, not freshly qualified by the viewer campaign."
+}

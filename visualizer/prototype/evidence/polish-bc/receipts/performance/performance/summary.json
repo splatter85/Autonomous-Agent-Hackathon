@@ -1,0 +1,158 @@
+{
+  "completed": true,
+  "sourceCommit": "cd096526c2342b7c8f4eb9cdb48a16861433705c",
+  "sha256": "b7cdcb01575f87d5434b14e82c5053a735b936c8493ab4a13bcfbfe956a69cfb",
+  "samples": 32,
+  "native": {
+    "base": {
+      "windows": 8,
+      "intervals": 4154,
+      "elapsedMs": 69252.1,
+      "fps": 59.98374056526805,
+      "p50RangeMs": [
+        16.699999999999818,
+        16.699999999999818
+      ],
+      "p95RangeMs": [
+        18,
+        18.600000000000023
+      ],
+      "maxMs": 33.30000000000018,
+      "over25ms": 1
+    },
+    "current": {
+      "windows": 8,
+      "intervals": 4153,
+      "elapsedMs": 69234.09999999999,
+      "fps": 59.98489183798158,
+      "p50RangeMs": [
+        16.699999999999818,
+        16.699999999999818
+      ],
+      "p95RangeMs": [
+        18,
+        18.59999999999991
+      ],
+      "maxMs": 33.30000000000018,
+      "over25ms": 1
+    }
+  },
+  "costs": [
+    {
+      "scenario": "idle",
+      "base": {
+        "taskMsPerFrame": 0.9449038781163435,
+        "scriptMsPerFrame": 0.22206266928285626
+      },
+      "current": {
+        "taskMsPerFrame": 0.7912958333333333,
+        "scriptMsPerFrame": 0.18330833333333335
+      },
+      "deltaTask": -0.15360804478301016
+    },
+    {
+      "scenario": "duck",
+      "base": {
+        "taskMsPerFrame": 1.6174477634720172,
+        "scriptMsPerFrame": 0.5159016046142912
+      },
+      "current": {
+        "taskMsPerFrame": 1.7558803418803417,
+        "scriptMsPerFrame": 0.570150641025641
+      },
+      "deltaTask": 0.13843257840832446
+    },
+    {
+      "scenario": "cart",
+      "base": {
+        "taskMsPerFrame": 1.271788921794872,
+        "scriptMsPerFrame": 0.2595964307692308
+      },
+      "current": {
+        "taskMsPerFrame": 1.3315536000000001,
+        "scriptMsPerFrame": 0.3226584
+      },
+      "deltaTask": 0.05976467820512821
+    },
+    {
+      "scenario": "rain-and-cart",
+      "base": {
+        "taskMsPerFrame": 0.9243682000349838,
+        "scriptMsPerFrame": 0.2628484123554349
+      },
+      "current": {
+        "taskMsPerFrame": 0.9788170105877269,
+        "scriptMsPerFrame": 0.28002461337819484
+      },
+      "deltaTask": 0.05444881055274309
+    }
+  ],
+  "sustained": {
+    "base": {
+      "stories": 24,
+      "postCollectionHeapDeltaBytes": [
+        560292,
+        560148
+      ],
+      "dom": [
+        {
+          "before": {
+            "documents": 1,
+            "nodes": 2403,
+            "jsEventListeners": 108
+          },
+          "after": {
+            "documents": 1,
+            "nodes": 2397,
+            "jsEventListeners": 108
+          }
+        },
+        {
+          "before": {
+            "documents": 1,
+            "nodes": 2403,
+            "jsEventListeners": 108
+          },
+          "after": {
+            "documents": 1,
+            "nodes": 2397,
+            "jsEventListeners": 108
+          }
+        }
+      ]
+    },
+    "current": {
+      "stories": 24,
+      "postCollectionHeapDeltaBytes": [
+        593220,
+        593604
+      ],
+      "dom": [
+        {
+          "before": {
+            "documents": 1,
+            "nodes": 2419,
+            "jsEventListeners": 108
+          },
+          "after": {
+            "documents": 1,
+            "nodes": 2419,
+            "jsEventListeners": 108
+          }
+        },
+        {
+          "before": {
+            "documents": 1,
+            "nodes": 2425,
+            "jsEventListeners": 108
+          },
+          "after": {
+            "documents": 1,
+            "nodes": 2419,
+            "jsEventListeners": 108
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+ "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+ "videoSHA256": "a74dc1b2ea2584c4531b77aae9469ac4020425ab98ace69ed28a80490e96c901",
+ "nativeCrop": [
+  522,
+  439,
+  857,
+  657
+ ],
+ "frames": [
+  {
+   "videoFrame": 1752,
+   "videoSeconds": 70.08,
+   "stateID": 1659,
+   "phase": "Idle \u00b7 Patient sitting",
+   "act": "thumbs",
+   "sheet": "sequence-062.jpg",
+   "tile": 0
+  },
+  {
+   "videoFrame": 1764,
+   "videoSeconds": 70.56,
+   "stateID": 1671,
+   "phase": "At rest",
+   "act": "thumbs",
+   "sheet": "sequence-062.jpg",
+   "tile": 3
+  },
+  {
+   "videoFrame": 1772,
+   "videoSeconds": 70.88,
+   "stateID": 1679,
+   "phase": "At rest",
+   "act": "thumbs",
+   "sheet": "sequence-062.jpg",
+   "tile": 5
+  },
+  {
+   "videoFrame": 1784,
+   "videoSeconds": 71.36,
+   "stateID": 1690,
+   "phase": "At rest",
+   "act": "thumbs",
+   "sheet": "sequence-062.jpg",
+   "tile": 8
+  },
+  {
+   "videoFrame": 1792,
+   "videoSeconds": 71.68,
+   "stateID": 1698,
+   "phase": "At rest",
+   "act": "thumbs",
+   "sheet": "sequence-063.jpg",
+   "tile": 0
+  },
+  {
+   "videoFrame": 1804,
+   "videoSeconds": 72.16,
+   "stateID": 1709,
+   "phase": "At rest",
+   "act": "thumbs",
+   "sheet": "sequence-063.jpg",
+   "tile": 3
+  },
+  {
+   "videoFrame": 1812,
+   "videoSeconds": 72.48,
+   "stateID": 1711,
+   "phase": "At rest",
+   "act": "thumbs",
+   "sheet": "sequence-063.jpg",
+   "tile": 5
+  },
+  {
+   "videoFrame": 1824,
+   "videoSeconds": 72.96,
+   "stateID": 1729,
+   "phase": "Idle \u00b7 Patient sitting",
+   "act": "thumbs",
+   "sheet": "sequence-063.jpg",
+   "tile": 8
+  },
+  {
+   "videoFrame": 1832,
+   "videoSeconds": 73.28,
+   "stateID": 1736,
+   "phase": "Idle \u00b7 Patient sitting",
+   "act": "thumbs",
+   "sheet": "sequence-064.jpg",
+   "tile": 0
+  },
+  {
+   "videoFrame": 1844,
+   "videoSeconds": 73.76,
+   "stateID": 1748,
+   "phase": "Idle \u00b7 Patient sitting",
+   "act": "thumbs",
+   "sheet": "sequence-064.jpg",
+   "tile": 3
+  },
+  {
+   "videoFrame": 1852,
+   "videoSeconds": 74.08,
+   "stateID": 1755,
+   "phase": "Idle \u00b7 Patient sitting",
+   "act": "thumbs",
+   "sheet": "sequence-064.jpg",
+   "tile": 5
+  },
+  {
+   "videoFrame": 1864,
+   "videoSeconds": 74.56,
+   "stateID": 1767,
+   "phase": "Idle \u00b7 Patient sitting",
+   "act": "thumbs",
+   "sheet": "sequence-064.jpg",
+   "tile": 8
+  }
+ ]
+}

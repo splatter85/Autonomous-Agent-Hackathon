@@ -1,0 +1,138 @@
+[
+  {
+    "character": "atlas",
+    "action": "decor-cart-double-take-v1",
+    "frames": 46,
+    "phases": 6,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0533.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0533.jpg"
+    ],
+    "location": "atlas/decor-cart-double-take-v1"
+  },
+  {
+    "character": "atlas",
+    "action": "decor-duck-squeak-v1",
+    "frames": 95,
+    "phases": 17,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0348.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0348.jpg"
+    ],
+    "location": "atlas/decor-duck-squeak-v1"
+  },
+  {
+    "character": "aureus",
+    "action": "decor-cart-double-take-v1",
+    "frames": 46,
+    "phases": 6,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0533.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0533.jpg"
+    ],
+    "location": "aureus/decor-cart-double-take-v1"
+  },
+  {
+    "character": "aureus",
+    "action": "decor-duck-squeak-v1",
+    "frames": 95,
+    "phases": 17,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0348.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0348.jpg"
+    ],
+    "location": "aureus/decor-duck-squeak-v1"
+  },
+  {
+    "character": "nexus",
+    "action": "decor-cart-double-take-v1",
+    "frames": 46,
+    "phases": 6,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.002,
+      "0533.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0533.jpg"
+    ],
+    "location": "nexus/decor-cart-double-take-v1"
+  },
+  {
+    "character": "nexus",
+    "action": "decor-duck-squeak-v1",
+    "frames": 94,
+    "phases": 17,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.002,
+      "0348.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0348.jpg"
+    ],
+    "location": "nexus/decor-duck-squeak-v1"
+  },
+  {
+    "character": "pixel",
+    "action": "decor-cart-double-take-v1",
+    "frames": 46,
+    "phases": 6,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      0,
+      "0533.jpg"
+    ],
+    "location": "pixel/decor-cart-double-take-v1"
+  },
+  {
+    "character": "pixel",
+    "action": "decor-duck-squeak-v1",
+    "frames": 96,
+    "phases": 17,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      0,
+      "0348.jpg"
+    ],
+    "location": "pixel/decor-duck-squeak-v1"
+  }
+]

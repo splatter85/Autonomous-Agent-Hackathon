@@ -6,7 +6,7 @@
 const profiles = {
   pixel:  {cycle:112, relax:19, doze:74, asleep:8,  blink:4.9, glance:11.3, gaze:.67, tilt:2.1, recline:7},
   nexus:  {cycle:130, relax:26, doze:88, asleep:9,  blink:6.1, glance:14.1, gaze:.52, tilt:1.5, recline:9},
-  atlas:  {cycle:108, relax:23, doze:67, asleep:15, blink:8.3, glance:15.8, gaze:.58},
+  atlas:  {cycle:108, relax:23, doze:67, asleep:15, blink:8.3, glance:7.8, gaze:1},
   aureus: {cycle:146, relax:22, doze:99, asleep:7,  blink:9.7, glance:17.3, tilt:1.1, recline:11}
 };
 
@@ -48,7 +48,9 @@ export function idlePose({character, elapsedSeconds, eligible, reducedMotion} = 
 
   if (character === 'atlas') {
     // The shell stays planted. The optic travels within the machined opening.
-    return {label, pose:{gazeX:p.gaze*glance, gazeY:.21*relax+.72*drowsy, blink}};
+    const local=t%p.glance,scan=envelope(local,1.3,.75,1.7,.85)*awake*still;
+    const targetY=[-.78,-.26,.48,-.72][(pass+glanceNumber)%4];
+    return {label, pose:{gazeX:direction*scan, gazeY:(targetY*scan+.21*relax)*awake+.72*drowsy, blink}};
   }
 
   const posture = Math.max(relax,.78*drowsy);

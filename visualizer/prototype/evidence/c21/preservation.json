@@ -1,0 +1,29 @@
+{
+  "result": "pass",
+  "original_paths_checked": 318,
+  "roots": {
+    "builder": {
+      "current_head": "33d26c30cc5ad67440f2b42b6859ff0842ff2cdd",
+      "prior_file_count": 76,
+      "changed_prior_paths": []
+    },
+    "polish": {
+      "current_head": "f17219fc8d28c741bf6d2f402f6cd41ac39ac812",
+      "prior_file_count": 151,
+      "changed_prior_paths": []
+    },
+    "eutonos-primary": {
+      "current_head": "8ac39cee4b4076bb0a89925b6dc49e822d3f0317",
+      "prior_file_count": 90,
+      "changed_prior_paths": []
+    },
+    "contest-main": {
+      "current_head": "2766a13ae79be767aee4ee53823f7bfcdc59641e",
+      "prior_file_count": 1,
+      "changed_prior_paths": []
+    }
+  },
+  "baseline_manifest_sha256": "a0dab0605e88b603b87b378891f9c530397c13315ab78922d3f3d74401ee2c0a",
+  "scope": "Every originally dirty/untracked file in the four protected checkouts retained its bytes. Concurrent upstream commits and later additional files are separate. Only EUTONOS primary received the authorized two-file repair cherry-pick. No reset, stash, force push or primary checkout fast-forward was performed by this integration.",
+  "codex_backup": "Read-only inspection; clean owner planning successor a150688 retained. No C21 viewer deployment or adapter edits there."
+}

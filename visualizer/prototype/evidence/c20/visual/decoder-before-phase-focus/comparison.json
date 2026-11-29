@@ -1,0 +1,26 @@
+[
+ {
+  "case": "atlas-conservatory-split-normal",
+  "matchedShots": 419,
+  "orderedFrameLedgerSHA256": "c1769c190738004a971f9264ce077094e843db82034e83993bcda8d59a0f821e",
+  "videoSHA256": "f6c3036e276a8482ffe74558a4561c3ee9505ea0a5c25ebfb86a947344d7f23f"
+ },
+ {
+  "case": "aureus-conservatory-split-normal",
+  "matchedShots": 420,
+  "orderedFrameLedgerSHA256": "81f765a71bc86b4eebff5241ba2e8a0c4046bb26f19568f62f0ac3e95c9dd6b6",
+  "videoSHA256": "d612a08683015db7fac8ea844b6ed77a16428b02651454570c484a83478b209d"
+ },
+ {
+  "case": "nexus-observatory-split-normal",
+  "matchedShots": 425,
+  "orderedFrameLedgerSHA256": "ca25d343097ece51135a6aa8c0fd8b0b2c1baf5f74414435d8021938239db5b4",
+  "videoSHA256": "44d674e44a48cafa8000864354eaf1af6393b68021d2fcac0232b16fc464cae1"
+ },
+ {
+  "case": "pixel-observatory-split-normal",
+  "matchedShots": 423,
+  "orderedFrameLedgerSHA256": "c56df7f7e622d030cb128e1547f70c15ce82c85ebb607742281b0b8ea9e1d8eb",
+  "videoSHA256": "db4e43c4ee00379768d27d0591b31705cccbc5f4fcd32810583e26710a45bdda"
+ }
+]

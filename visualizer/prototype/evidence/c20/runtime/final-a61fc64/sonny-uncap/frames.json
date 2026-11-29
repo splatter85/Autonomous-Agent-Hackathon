@@ -1,0 +1,113 @@
+{
+  "receipt": "evidence/c20/visual/extended-matrix/nexus-observatory-split-normal/receipt.json",
+  "crop": [
+    520,
+    420,
+    350,
+    265
+  ],
+  "frames": [
+    {
+      "seconds": 22.96,
+      "id": 527,
+      "phase": "Holding the carrier and unscrewing its cap",
+      "armScale": {
+        "left": 1.084,
+        "right": 1
+      },
+      "right": [
+        695,
+        567
+      ],
+      "left": [
+        653,
+        639
+      ]
+    },
+    {
+      "seconds": 23.36,
+      "id": 537,
+      "phase": "Holding the carrier and unscrewing its cap",
+      "armScale": {
+        "left": 1.129,
+        "right": 1.112
+      },
+      "right": [
+        702,
+        633
+      ],
+      "left": [
+        674,
+        636
+      ]
+    },
+    {
+      "seconds": 23.76,
+      "id": 547,
+      "phase": "Holding the carrier and unscrewing its cap",
+      "armScale": {
+        "left": 1.131,
+        "right": 1.111
+      },
+      "right": [
+        708,
+        635
+      ],
+      "left": [
+        676,
+        635
+      ]
+    },
+    {
+      "seconds": 24.04,
+      "id": 553,
+      "phase": "Holding the carrier and unscrewing its cap",
+      "armScale": {
+        "left": 1.131,
+        "right": 1.111
+      },
+      "right": [
+        708,
+        635
+      ],
+      "left": [
+        674,
+        635
+      ]
+    },
+    {
+      "seconds": 24.24,
+      "id": 558,
+      "phase": "Holding the carrier and unscrewing its cap",
+      "armScale": {
+        "left": 1.08,
+        "right": 1.111
+      },
+      "right": [
+        708,
+        635
+      ],
+      "left": [
+        660,
+        623
+      ]
+    },
+    {
+      "seconds": 24.72,
+      "id": 570,
+      "phase": "Setting the cap on the desk",
+      "armScale": {
+        "left": 1.113,
+        "right": 1.111
+      },
+      "right": [
+        708,
+        635
+      ],
+      "left": [
+        636,
+        636
+      ]
+    }
+  ]
+}

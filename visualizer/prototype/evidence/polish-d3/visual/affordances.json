@@ -1,0 +1,234 @@
+{
+  "sourcePin": "working",
+  "driverSha256": "cdcc4ebd6964cd2d5aa033ab983d16d9db0132a06c1031ef4642c5db16ecd95d",
+  "browser": "147.0.7727.15",
+  "captures": [
+    {
+      "cast": "pixel",
+      "kind": "completed",
+      "images": {
+        "rest": {
+          "file": "pixel-completed-rest.jpg",
+          "sha256": "58df2c1312e65382cde2e3df7f554314748031ee1d3555e85f69508ebc2d88a0"
+        },
+        "before-hover": {
+          "file": "pixel-completed-before-hover.jpg",
+          "sha256": "d69d53c707c6062b1c179816d0ae6cbab560e07f18f91f645f01e77f630ccc90"
+        },
+        "hover": {
+          "file": "pixel-completed-hover.jpg",
+          "sha256": "92b164f67e44a1da326b3231ecf93daa70ac3bbf0875f1b525ede3c1526356e0"
+        },
+        "returned-focus": {
+          "file": "pixel-completed-returned-focus.jpg",
+          "sha256": "0bae3d5b0e39587c82530baca6e4f680a9f1c32740a8668568e8c37aaf3b475e"
+        }
+      },
+      "stageCSS": {
+        "x": 37,
+        "y": 233,
+        "width": 1025.46875,
+        "height": 577.484375
+      },
+      "hoverStyle": {
+        "fill": "rgba(241, 223, 186, 0.06)",
+        "border": "rgba(238, 213, 164, 0.7)"
+      },
+      "focusVisible": true,
+      "targetCSS": {
+        "x": 842.8125,
+        "y": 247.046875,
+        "width": 102.140625,
+        "height": 44
+      }
+    },
+    {
+      "cast": "nexus",
+      "kind": "dispatch",
+      "images": {
+        "rest": {
+          "file": "nexus-dispatch-rest.jpg",
+          "sha256": "32dd2f53c58e1672858a34d4aff841db05c5afb8988adb160611ba576ce18802"
+        },
+        "before-hover": {
+          "file": "nexus-dispatch-before-hover.jpg",
+          "sha256": "80e81b503466707c126c90c4cd9b82ffa0540efd952cb300073c03a7c8167e0b"
+        },
+        "hover": {
+          "file": "nexus-dispatch-hover.jpg",
+          "sha256": "dccbd885e50fabe0dcc3143d5d96ed39ea7cd476942e1c1c0aa262abe12a186c"
+        },
+        "returned-focus": {
+          "file": "nexus-dispatch-returned-focus.jpg",
+          "sha256": "e4d03f725ba970aeed695f511f260dd526aa5bc63dde88762ec113001f70a84b"
+        }
+      },
+      "stageCSS": {
+        "x": 37,
+        "y": 233,
+        "width": 1025.46875,
+        "height": 577.484375
+      },
+      "hoverStyle": {
+        "fill": "rgba(241, 223, 186, 0.06)",
+        "border": "rgba(238, 213, 164, 0.7)"
+      },
+      "focusVisible": true,
+      "targetCSS": {
+        "x": 738,
+        "y": 526.734375,
+        "width": 123.5,
+        "height": 56.078125
+      }
+    },
+    {
+      "cast": "atlas",
+      "kind": "review",
+      "images": {
+        "rest": {
+          "file": "atlas-review-rest.jpg",
+          "sha256": "318c8a5b5c46430f9ed8add2c3f069aa66c9279c14d5a9a0ac023b3d97b193f0"
+        },
+        "before-hover": {
+          "file": "atlas-review-before-hover.jpg",
+          "sha256": "57cf4ed07b4aff042adff8350fd6781160a08d6ae1d57bb0c4349a7f4e6ebac9"
+        },
+        "hover": {
+          "file": "atlas-review-hover.jpg",
+          "sha256": "c15f3b05e5d09e9c8fcc0b57e04f182a63f2f4a8f7d5e864dde9a430dd903c35"
+        },
+        "returned-focus": {
+          "file": "atlas-review-returned-focus.jpg",
+          "sha256": "6415a72ceb4757a192d17772c5c2f221a10c0695b7d0ae36e070a893adc7545c"
+        }
+      },
+      "stageCSS": {
+        "x": 37,
+        "y": 233,
+        "width": 1025.46875,
+        "height": 577.484375
+      },
+      "hoverStyle": {
+        "fill": "rgba(241, 223, 186, 0.06)",
+        "border": "rgba(238, 213, 164, 0.7)"
+      },
+      "focusVisible": true,
+      "targetCSS": {
+        "x": 673.90625,
+        "y": 701.6875,
+        "width": 105.46875,
+        "height": 44
+      }
+    },
+    {
+      "cast": "aureus",
+      "kind": "continuity",
+      "images": {
+        "rest": {
+          "file": "aureus-continuity-rest.jpg",
+          "sha256": "3bf16a69145c837407ce56e055f5d1378e7184863d47c3ea37ca26430e2d5ab3"
+        },
+        "before-hover": {
+          "file": "aureus-continuity-before-hover.jpg",
+          "sha256": "3bf16a69145c837407ce56e055f5d1378e7184863d47c3ea37ca26430e2d5ab3"
+        },
+        "hover": {
+          "file": "aureus-continuity-hover.jpg",
+          "sha256": "2343a186ad0da3668b546f82cf4921a9ed5681730eae0260e33aea8906fe709d"
+        },
+        "returned-focus": {
+          "file": "aureus-continuity-returned-focus.jpg",
+          "sha256": "58cdeb3d9846bf378bee0a3398bbe1d713fd4218180f02f3e4f5ec55f83b0794"
+        }
+      },
+      "stageCSS": {
+        "x": 37,
+        "y": 286,
+        "width": 1025.46875,
+        "height": 577.484375
+      },
+      "hoverStyle": {
+        "fill": "rgba(241, 223, 186, 0.06)",
+        "border": "rgba(238, 213, 164, 0.7)"
+      },
+      "focusVisible": true,
+      "targetCSS": {
+        "x": 690.59375,
+        "y": 305.359375,
+        "width": 132.171875,
+        "height": 46.71875
+      }
+    }
+  ],
+  "sources": {
+    "visualizer/prototype/index.html": "36daaf5e50041bae29509963b861459949675a4f014ea84d0bbc5fcf1d0db26a",
+    "visualizer/prototype/styles.css": "121bd00603557d1479dc177e7c271614fafdc91fddfaedb47859c5cc0139a9d2",
+    "visualizer/prototype/c18-ledger.css": "e6369775253251d2bf03e6f14bec2e7d592261defd2248cd9ffe270b40219d97",
+    "visualizer/prototype/c18-controls.css": "b985f6cbb88d378f1806a68ae670cc022a1adbb4596f93c50a498e1c8b298eb0",
+    "visualizer/prototype/polish.css": "ffac8cf379da26e78b242d1355b07d0b857ec063ffc61c2212acb0b65c78b66b",
+    "visualizer/prototype/app.js": "d943451d4e757f9a74e598814eba9003c113dfa08cf0d4887d081253794929be",
+    "visualizer/assets/continuation-20261127/cast-and-room/nexus-portrait.png": "af2d55e7e593f955115bc4948e2ea132df88b6284a0e93d926bc3c19f509a85c",
+    "visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg": "37007858b0f0e36d354ac445a2b4fc9e5947586a6bab405c5f12906eb2bdb260",
+    "visualizer/assets/continuation-20261127/cast-and-room/atlas-portrait.png": "dee9899ddaff9d29508afbff26ab0188030f75279517062899a769e845ccccf8",
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-portrait.png": "667e356ae5de76f8930555f7642e8fb45392ee745389c59b691718368d610602",
+    "visualizer/assets/recovered-20261127/bright-room-intake-role-panels.jpeg": "b907612aa28c3250a91790ffc324681e897fb3bce7ea6a79fe16d2dd60af7495",
+    "visualizer/assets/continuation-20261127/cast-and-room/study-registered.png": "d96df1b2865fddd1baae6c87cdcfc156165e4a883a3a069ee7e8344a3534e775",
+    "visualizer/prototype/entertainment-director.mjs": "18c4be5a8ff7dcfd6d7d389dbeae61233674dc2037c7f569ebdea015e97e02a2",
+    "visualizer/prototype/presentation-camera.mjs": "fdad4ed7e36b722dd6b3734ccd994bbb154c64a8a549f7d1e8b760b8cfc099f3",
+    "visualizer/prototype/desk-props.mjs": "59db17ab824ed8e778b5238761dedfa2b3134e826db3eff734c2511472182a74",
+    "visualizer/prototype/physical-status.mjs": "d24f0d33db336cf2e808b5e72f92e7bc7b27bb08f98bc919985b1ef61c5ea412",
+    "visualizer/prototype/presentation-shots.mjs": "8f4963b3482c908d48e0721ad3e0c150d0e19467b98db4edf59c180d2a533005",
+    "visualizer/prototype/desk-gestures.mjs": "4f2f94e17526b2bdd62a9756bdedf79945e88e1ae9d8014a9f6713959e784e9d",
+    "visualizer/prototype/desk-policy.mjs": "25eeedb5ee3a2055d2998aff71fe1adfbf953fbb493458d9dd9dd35264aaa260",
+    "visualizer/prototype/character-audio-polish.mjs": "db6a7e2a55889fcfe384d9905c1ef7e1e22cf41d06ca6e765ebb86d57a6ebcfc",
+    "visualizer/prototype/atmosphere.mjs": "4afa4678227fee4025aec00af0c84df3085cda674f241f84b5108b24a59b0d1c",
+    "visualizer/prototype/mechanical-polish.mjs": "5e40f9ce3e13ad2aeb329ccbd787b596c1144530ecacafc8c40975ec5a6221eb",
+    "visualizer/prototype/polish.mjs": "72998e2046ce2d0026dc5c1c65b5032274e39b3b4ecc65de4f3b397b29b517d0",
+    "visualizer/prototype/sandbox-control.mjs": "ac29502f5a003a8d69041bc001c7c03edb59875c6106ea9c99552c44f540e416",
+    "visualizer/prototype/pixel-rig.js": "016e56647a1dc9f93b327c5368d2119051d9511e795546268e5a5ee81aeaa19f",
+    "visualizer/prototype/scene.js": "622edc6ff767573e8752720ea5de5178b3bfb3ec702e87703024ab777d631c37",
+    "visualizer/prototype/pixel-head.js": "5fc75c454c3f5f588bf1ecdcc9d211216ec62deda99255a5ccda253d50655f10",
+    "visualizer/prototype/preview-state.js": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+    "visualizer/prototype/motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+    "visualizer/prototype/observations.js": "ef3f8efe21194eb73624c004067cce39eec9452e12e489e3923ad9912df19207",
+    "visualizer/prototype/c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+    "visualizer/prototype/work-list.js": "4d5a463aaaec82de5c545cc5629232ebcd460eda492b0efe4fd07307c88f9867",
+    "visualizer/prototype/sound.js": "faf63409c8c378051b737b404fe14bb754fea185f5c75fb32666a34868691346",
+    "visualizer/prototype/awareness.js": "5ba2fde585a049042530a2526a55d46f1ba46325906350eb70731f59790ad2f6",
+    "visualizer/prototype/appearance.js": "a1d63b7119f29aa0fffda2edc46ce518629a2c22b29edcb0f0162bead9594782",
+    "visualizer/prototype/environment.js": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+    "visualizer/prototype/living-workshop.mjs": "2f025cdc9acd1f81b1abecd5723d7859b9c95fab4aa16084e954c8a9285df479",
+    "visualizer/prototype/automatic-dj.mjs": "27506f978d80404b27af6620e00913b4ccc13b1da43a89a5a1f0780396d786a4",
+    "visualizer/prototype/observation-feed.mjs": "e2f1bf00d7411836529e606d0dc7976fa6ffe02808e1fa3be4347d2b6158e787",
+    "visualizer/prototype/office-comedy.mjs": "235aa21d90e2e9dba623b289cf00a455247bb7004c8e146372c31df55c761ec4",
+    "visualizer/prototype/grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+    "visualizer/prototype/scene-finishing.js": "d8f306b10af3f3e4d8e4b9c595a387db855d9e35e046b0f3c4c33e5412204ce5",
+    "visualizer/prototype/personality.js": "f720e6b83cac30c24237280c8ca4164566eea296ff503652e5f48b1709ef8e68",
+    "visualizer/prototype/ceiling-impact.mjs": "aa869271b3c5657459c8aee886d3930c13065adead02476f5a47bb7200a7a3c2",
+    "visualizer/prototype/c18-dj-library.mjs": "4af1a0e2daf7d8d9c5a30efcfab05f3444d0215bdef05448436fbd136ecf13d9",
+    "visualizer/prototype/automatic-dj-core.mjs": "5f07c933453217238c3184c759c7094c98e8df7a1c994173dee5a4815ffe06d0",
+    "visualizer/prototype/colleague-exchange.mjs": "18c69722d546e14481a2345825dd4c9bbcd4301449cba84903f4b66fd07f9697",
+    "visualizer/prototype/office-vehicles.mjs": "734349a2e6ef132eed973135299e311779f111c86e8dd98c2ba05bac1eee6d31",
+    "visualizer/prototype/observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+    "visualizer/assets/recovered-20261127/pixel-armless-body-with-head.jpeg": "3604581b82be629799e0c212685472a920ffa1a3b24e224378cca194d649e9df",
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-left.png": "3d4e5c65d9d708cd02d3375abcb791d6091858de30369924947010a850e242ad",
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-right.png": "ca3bcd08ff47c57b3fb74ac4013757015d201f7ae9b37cb54dd2289236261793",
+    "visualizer/assets/recovered-20261127/shared-chair-brown-brass.png": "4de5eed93e13c081d090036dc3629d4e2ae0e2a61b3a5bdc528162d758eacd31",
+    "visualizer/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png": "602f74cbaa99d31900fde944689c68670679f3929cf732fabec39d3576cb77c8",
+    "visualizer/assets/generated-20261127/pixel-front-expression-study-v1.png": "7c909f869336b3947e0ee03195f4c9ca2d1489e65a0bebbe76413025c4c5c991",
+    "visualizer/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png": "c949e0868ca369909d9d06911ce68cee62169ad057f657013c9a1514a98e9ef6",
+    "visualizer/assets/generated-20261127/pixel-head-down-working-v1.png": "cfbdaf40fd1a31207af854e5565d2ddecab4f325a3c63c81c4d8f740eac210ef",
+    "visualizer/assets/generated-20261127/pixel-head-down-thinking-hard-v1.png": "e41b7e989dd7b411fb2d3fa14d988d5c2a86382b77faeca9f0102b344ebe7db6",
+    "visualizer/assets/c18-environments/observatory.webp": "44b64d0e09eac0a5bda3d28358e710aa9a2ab380125555cab0cc7db6c6d0ce95",
+    "visualizer/assets/c18-environments/conservatory.webp": "8eda962797984c8649e928561df8705a82fb9afdc586a7580b2b13fc73a8a40d",
+    "visualizer/prototype/automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f",
+    "visualizer/prototype/fixtures/observations-example.json": "85a0d20b35ea330136c7c1db967911c81ede28435acad469dc11ebb3c45132a4",
+    "visualizer/prototype/cast-rig.js": "d579e8a07281ec7c80dfe37e5483cfd40533d25570cca0aea342acd06744a571",
+    "visualizer/prototype/cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+    "visualizer/prototype/cast-registration.json": "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26",
+    "visualizer/assets/continuation-20261127/cast-and-room/nexus-parts.png": "af5fb03ea5f86182701ffea25c8f873f18828e7422c54f85f466557183866049",
+    "visualizer/assets/continuation-20261127/cast-and-room/atlas-parts.png": "fd70a72ecd14afa82a22473d6a5e529f398f156e451e6267285cd0f0ed1faf85",
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-parts.png": "9b0a8e1b1e9bdb809fe8ded714673969947f8ac2e4b7a237d1d0d505a53b7ad8"
+  },
+  "method": "Resting scene, actual mouse hover and keyboard Enter/Return-to-scene focus for one physical destination on each cast/room, captured through the normal stage."
+}

@@ -1038,18 +1038,20 @@
         },
         "checkpoint": {
           "checks": [
-            "Fixed loopback fixture verified 5 source hashes; native real-time and offline generated DJ signals, short real stability and one simulated hour verified separately."
+            "213/213 viewer tests; integrated four-cast/source captures; unchanged D Windows ABBA/native-film qualification.",
+            "75/75 standalone runtime hashes; 13 author export checks plus independent provenance/concurrency/rollback; original 68-source RAM plan passes unchanged budget.",
+            "Six historical order/task joins, four effective reports, three independently matched Mailpit receipts; actual adapter Current/Last known/Current with 39 desk files and all 75 viewer payloads unchanged."
           ],
-          "date": "2026-11-28",
-          "result": "C16 bounded standalone engineering passed on b0caa9f. All nine C14 findings and the mixed same-sequence reducer defect were repaired. Visible Chrome passed 64/64, and AV16 remains fixture-qualified with its actual-source gate blocked.",
-          "what": "C16 bounded standalone engineering passed on b0caa9f. All nine C14 findings and the mixed same-sequence reducer defect were repaired. Visible Chrome passed 64/64, and AV16 remains fixture-qualified with its actual-source gate blocked.",
-          "why": "Preserve the candidate, exact engineering evidence, deferred scope and genuine owner and producer gates for the next session."
+          "date": "2026-11-29",
+          "result": "A-D engineering complete; authoritative C20 reconciled and all 75 viewer payloads equal D. Exporter provenance and Cinema QA timing repaired and independently retested. EUTONOS RAM repair/capture published. Late upstream Hermes transport exercised against actual desk with independently reviewed real-browser recovery; AV16 source semantics and owner acceptance remain open.",
+          "what": "C21 cumulative engineering, C20 provenance, actual historical destination and pinned release distribution qualified on Windows Splatter.",
+          "why": "Owner authorized all five follow-ups and canonical viewer/per-entry adapter architecture after Package D."
         },
-        "last_work_request": "ef5782160b79876795d6f710ee15f99fa05d9e74abe75fbfbb601d932f98c783",
+        "last_work_request": "df010cbbc31b61d7af5caa403b2effdc33110a48b75d25000bffed747cf3d0a7",
         "progress": {
-          "basis": "Bounded standalone engineering completed. Overall effort remains unknown pending the authorized producer, owner tracks, physical listening and owner acceptance.",
+          "basis": "Bounded engineering follow-up complete; overall campaign effort remains unknown because maintained source and owner acceptance are open.",
           "percent": null,
-          "updated_on": "2026-11-28"
+          "updated_on": "2026-11-29"
         },
         "stage_order": {
           "history": [
@@ -1242,7 +1244,7 @@
         }
       },
       "id": "agent-visualizer",
-      "next_action": "Use the standalone preview for AV11/AV15 listening and AV17 owner review. Resume AV16 with an authorized cut, publisher and independent receiving trace. Deferred bored-idle behavior is recorded for later.",
+      "next_action": "C21 engineering and canonical pinned distribution are qualified. The supplied Hermes adapter passed an actual stable-desk source-to-screen and poll-recovery check; full AV16 still needs source coverage, consistent-cut, facet meaning and restart-history qualification. Then obtain owner visual/listening/fatigue acceptance. Keep one canonical viewer, per-entry adapters and release copies; no Codex deployment or new polish scope.",
       "status": "active",
       "summary": "Continue the existing visualizer from C7/C8, preserve artwork/provenance, integrate with the contest repository and EUTONOS, refine observed defects and qualify a read-only connection to actual ETHOS activity. The original receiving-desk campaign and role contracts remain owned by the contest Builder.",
       "title": "Agent Visualizer contest integration",
@@ -2533,23 +2535,24 @@
         },
         "checkpoint": {
           "checks": [
-            "Seven maintained-reader tests and a source-pinned browser receipt.",
-            "Builder checkpoint and runtime sources inspected read-only. Actual data never derived from the board or monitor."
+            "Official read-only adapter ran against actual desk and authorized list-only Mailpit; original publication timestamps and source pins retained; no existing desk/service reconfiguration.",
+            "Independent review confirmed same-scope Current to Last known to Current; all 39 source files and 75 viewer payload hashes preserved.",
+            "Disposable fixtures reproduced incomplete/malformed input and restart-history gaps; consistent cross-source cut and original role freshness remain unqualified."
           ],
-          "date": "2026-11-28",
-          "result": "The pinned GET fixture passed browser attachment, expiry, last-known facts, quiet recovery and disposal. No authorized actual observation cut, publisher or independently verified receiving destination appeared.",
-          "what": "Built and qualified a default-disabled maintained observation consumer using an authored fixture. Rechecked the Builder handoff read-only.",
-          "why": "The maintained reader can be verified now while actual queue, result and destination evidence require the authorized Builder."
+          "date": "2026-11-29",
+          "result": "Real-clock browser accepted the actual feed and all six Stage4 work rows; three transfers matched independent destination receipts, distinct from four verified effective reports. Adapter projected 29 Received, 27 closed-order IDs, 25 reviews, 0 Pending and 6 dispatch/delivery IDs; only the three Stage4 deliveries were independently corroborated. Roles remained unavailable. Partial-input and file-mode history cases leave full AV16 blocked.",
+          "what": "Qualified the late upstream Hermes adapter's actual stable-desk source-to-screen transport and one interrupted-poll recovery, retaining source-contract gaps.",
+          "why": "Resolve the actual destination portion of AV16 while preserving honest source and live-status boundaries."
         },
-        "last_work_request": "e9e1c4d1d1a1652bf3df340080586c11b2b8bb37d4bd52f3c8ccecec80a8b866",
+        "last_work_request": "22e03c13d2b601305ed7aff5de469fbab66156b02ff510fad651f567d5bbd0e6",
         "progress": {
-          "basis": "Consumer contract and fixture verification are complete. The first live trace and producer qualification remain blocked, with unknown remaining effort.",
+          "basis": "Actual historical destination and bounded supplied-adapter transport verified. Remaining semantic/coverage/consistency/restart qualification and separate Codex implementation have unknown effort.",
           "percent": null,
-          "updated_on": "2026-11-28"
+          "updated_on": "2026-11-29"
         }
       },
       "id": "agent-visualizer-av11",
-      "next_action": "After the normal receiving test, qualify one Worker admission and independently verified destination on the actual publisher. Then trace one official and one private trap occurrence from confirmed injection to verified handling. Show a pending occurrence until handling evidence arrives. Verify replay and reconnect preserve both facts without duplicate rows. Publish only sanitized metadata and keep raw fixtures and evaluator answers with the evaluator.",
+      "next_action": "Qualify and repair the supplied Hermes adapter's partial/malformed input coverage, consistent snapshot cut, facet meaning and file-mode restart history. Bounded actual transport now passes; do not present that as full AV16. See c21-adapter-qualification.md and its independent review. Codex retains a separate adapter; canonical static source stays disabled.",
       "parent_id": "agent-visualizer",
       "status": "blocked",
       "summary": "Qualify the contest Builder's authorized read-only publisher with stable source, run, worker and queue IDs and sequence and snapshot guarantees. Trace real work and role activity to screen. Add a Trap Packs list beside the work list for official and private cases observed in that run. Carry the same opaque occurrence ID from confirmed injection to evidenced handling. Display pack, case ID, lane, timestamps and handling state, and link the related sanitized work item when known. Keep evaluator outcomes distinct from agent handling.",
@@ -2580,22 +2583,23 @@
         },
         "checkpoint": {
           "checks": [
-            "Exact C16 scope, tests, visible browser evidence and preservation checks in visualizer/prototype/work-notes/c16-recovery-closeout.md."
+            "Package D unchanged runtime retains 213 tests, 36 routes, 45 controlled views, 16 physical captures, 4 native films, 52 decoded review samples and 24 measured ABBA windows.",
+            "C21 standalone copy 75/75 payloads, 13 author export checks plus independent repair review; all source-state boundaries retained."
           ],
-          "date": "2026-11-28",
-          "result": "C16 engineering evidence is filed for the combined version. Rick's acceptance and the actual-source aspect remain open.",
-          "what": "Repaired the recovered visualizer and independently reviewed the combined source, observation reader, workshop and independent music behavior.",
-          "why": "The C14 findings and C13 evidence gaps required new checks on the combined candidate."
+          "date": "2026-11-29",
+          "result": "213/213 tests and actual integrated cast/Cinema/source review pass; all 75 runtime files equal D. Exporter provenance and Cinema harness timing findings repaired and independently verified. The newly supplied adapter's actual stable-desk connection and poll recovery pass in bounded scope; its remaining AV16 source-contract gaps and owner acceptance remain open.",
+          "what": "Preserved authoritative C20 and cumulative A-D engineering qualification; qualified assembled C21 distribution and regression.",
+          "why": "Finish requested engineering integration while leaving human acceptance and actual producer qualification explicit."
         },
-        "last_work_request": "870434c95c3c7fc50c645f9796c3f37eb6132101ab5831e6306493247b8b4d1f",
+        "last_work_request": "cd63d54fd76c1ce057da6b3e177213474607754001098cc0682e2e86e995a721",
         "progress": {
-          "basis": "Browser engineering and owner acceptance are separately evidenced. Owner acceptance effort remains unknown.",
+          "basis": "Engineering qualification complete within the published scope; owner visual/listening/fatigue and actual producer acceptance remain open with unknown effort.",
           "percent": null,
-          "updated_on": "2026-11-28"
+          "updated_on": "2026-11-29"
         }
       },
       "id": "agent-visualizer-av12",
-      "next_action": "Use the visible C16 workshop preview to review the intended judge experience and record Rick's acceptance. Qualify actual-source behavior when AV16 evidence lands.",
+      "next_action": "Use C21 canonical viewer for owner visual acceptance and AV11/AV15 listening/fatigue review. The supplied Hermes adapter passed a stable-desk connection and poll recovery; complete its AV16 input-coverage, consistent-cut and restart-history qualification separately. Engineering defects in D/C21 are independently closed. Do not repeat qualified A-D or start unrelated backlog proposals.",
       "parent_id": "agent-visualizer",
       "status": "active",
       "summary": "Fix findings from actual-agent end-to-end runs; re-test disconnect/reconnect, replay/gaps, mixed completion/review, cancellation and reduced motion. Obtain Rick's visual acceptance and resolve artwork eligibility before packaging the truthful submission handoff.",

@@ -13,7 +13,7 @@ function falloff(defs,id,color) {
     add(gradient,'stop',{offset,'stop-color':color,'stop-opacity':opacity});
   return 'url(#'+id+')';
 }
-const shapes={paper:[64,9,0],note:[62,8,0],pen:[33,3.3,-32],cap:[9.5,4,0],capsule:[32,7,0]};
+const shapes={paper:[64,9,0],note:[62,8,0],pen:[33,3.3,-32],cap:[9.5,4,0],capsule:[32,7,0],stamp:[19,5,0]};
 
 export function installSceneFinishing({defs,deskPropsLayer,propsLayer,props,id}) {
   const shadow=falloff(defs,id('desk-contact-falloff'),'#24190f');

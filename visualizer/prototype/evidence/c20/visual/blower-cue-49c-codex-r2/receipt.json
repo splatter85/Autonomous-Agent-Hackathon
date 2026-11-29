@@ -1,0 +1,1189 @@
+{
+  "moduleSHA256": "0fe4c6a6f7c7af9c522f8ed42d7f94b492adaaa23ca267335880daf7e58c559c",
+  "harnessSHA256": "91bf39794caa78b2aa5d0f6550280333f0b5a5904ac07bdc81b308fae8afb4a3",
+  "headless": false,
+  "physicalAudioMuted": true,
+  "scope": "native normal-clock app timing and DOM changes",
+  "cases": [
+    {
+      "name": "normal",
+      "errors": [],
+      "httpErrors": [],
+      "during": {
+        "trace": [
+          {
+            "epoch": 0,
+            "id": "life-preview-1795892254516-0.1500404197711005",
+            "name": "blower",
+            "category": "foley",
+            "visualMs": 1753.5999999940395,
+            "variant": 2,
+            "decorative": true,
+            "intensity": 1,
+            "robotId": "pixel",
+            "pan": 0.12810476780725022,
+            "endPan": 0.12810476780725022,
+            "scheduledMs": 1756.4000000059605,
+            "audioTime": 0.96,
+            "disposition": "played"
+          }
+        ],
+        "sound": {
+          "epoch": 0,
+          "enabled": true,
+          "paused": false,
+          "hidden": false,
+          "context": "running",
+          "failure": "",
+          "gains": {
+            "master": 0.72,
+            "machinery": 0.82,
+            "foley": 0.8,
+            "robot": 0.58,
+            "roles": 0.85
+          },
+          "active": 1,
+          "cached": 1
+        },
+        "foreground": "blower",
+        "prop": true,
+        "facts": {
+          "received": [],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [],
+          "history": [],
+          "phase": "idle",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": null,
+          "paper": null,
+          "status": "Ready for work"
+        },
+        "motion": {
+          "phase": "At rest",
+          "busy": false,
+          "paused": false,
+          "character": "pixel",
+          "room": "bright",
+          "held": {},
+          "props": {
+            "paper": {
+              "visible": false
+            },
+            "note": {
+              "visible": false
+            },
+            "cap": {
+              "visible": false
+            },
+            "incoming": {
+              "visible": false
+            },
+            "queued": {
+              "visible": false,
+              "x": 364,
+              "y": 577,
+              "rotation": 0,
+              "scale": 1
+            },
+            "pen": {
+              "visible": true,
+              "x": 816,
+              "y": 634,
+              "rotation": 131,
+              "scale": 1
+            },
+            "capsule": {
+              "visible": true,
+              "x": 894,
+              "y": 606,
+              "rotation": 0,
+              "scale": 1
+            }
+          }
+        },
+        "visibility": "visible",
+        "pump": {
+          "firstMovement": 1756.699999988079,
+          "changes": [
+            {
+              "shift": "translate(0 0)",
+              "at": 839,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 0.10102598897204915)",
+              "at": 1756.699999988079,
+              "owner": "right"
+            }
+          ],
+          "initialFacts": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          }
+        }
+      },
+      "after": {
+        "trace": [
+          {
+            "epoch": 0,
+            "id": "life-preview-1795892254516-0.1500404197711005",
+            "name": "blower",
+            "category": "foley",
+            "visualMs": 1753.5999999940395,
+            "variant": 2,
+            "decorative": true,
+            "intensity": 1,
+            "robotId": "pixel",
+            "pan": 0.12810476780725022,
+            "endPan": 0.12810476780725022,
+            "scheduledMs": 1756.4000000059605,
+            "audioTime": 0.96,
+            "disposition": "played"
+          }
+        ],
+        "sound": {
+          "epoch": 0,
+          "enabled": true,
+          "paused": false,
+          "hidden": false,
+          "context": "running",
+          "failure": "",
+          "gains": {
+            "master": 0.72,
+            "machinery": 0.82,
+            "foley": 0.8,
+            "robot": 0.58,
+            "roles": 0.85
+          },
+          "active": 0,
+          "cached": 1
+        },
+        "foreground": null,
+        "prop": false,
+        "facts": {
+          "received": [],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [],
+          "history": [],
+          "phase": "idle",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": null,
+          "paper": null,
+          "status": "Ready for work"
+        },
+        "motion": {
+          "phase": "At rest",
+          "busy": false,
+          "paused": false,
+          "character": "pixel",
+          "room": "bright",
+          "held": {},
+          "props": {
+            "paper": {
+              "visible": false
+            },
+            "note": {
+              "visible": false
+            },
+            "cap": {
+              "visible": false
+            },
+            "incoming": {
+              "visible": false
+            },
+            "queued": {
+              "visible": false,
+              "x": 364,
+              "y": 577,
+              "rotation": 0,
+              "scale": 1
+            },
+            "pen": {
+              "visible": true,
+              "x": 816,
+              "y": 634,
+              "rotation": 131,
+              "scale": 1
+            },
+            "capsule": {
+              "visible": true,
+              "x": 894,
+              "y": 606,
+              "rotation": 0,
+              "scale": 1
+            }
+          }
+        },
+        "visibility": "visible",
+        "pump": {
+          "firstMovement": 1756.699999988079,
+          "changes": [
+            {
+              "shift": "translate(0 0)",
+              "at": 839,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 0.10102598897204915)",
+              "at": 1756.699999988079,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 0.9963948404577161)",
+              "at": 1795.5,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 1.8849018768872021)",
+              "at": 1837.199999988079,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 2.7644944189696092)",
+              "at": 1878.5999999940395,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 3.6330764168855483)",
+              "at": 1920.2999999821186,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 4.484393393273768)",
+              "at": 1962,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 5.314399739333982)",
+              "at": 2003.699999988079,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 6.117254540023015)",
+              "at": 2045.4000000059605,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 6.89117826918763)",
+              "at": 2087,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 7.635990367720646)",
+              "at": 2128.699999988079,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 8.341043714065975)",
+              "at": 2170.4000000059605,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 9.008198667453032)",
+              "at": 2212.0999999940395,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 9.63254506795725)",
+              "at": 2253.7999999821186,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 10.211115911087534)",
+              "at": 2295.4000000059605,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 10.738739441532708)",
+              "at": 2337,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 11.217991802425164)",
+              "at": 2378.5999999940395,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 11.642978269341016)",
+              "at": 2420.4000000059605,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 12.014542728452462)",
+              "at": 2462.0999999940395,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 12.328055942741978)",
+              "at": 2503.9000000059605,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 12.582443815662588)",
+              "at": 2545.5,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 12.777719983956251)",
+              "at": 2587.0999999940395,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 12.912024696492258)",
+              "at": 2628.699999988079,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 12.98536515282257)",
+              "at": 2670.2999999821186,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 12.99699685789545)",
+              "at": 2712.0999999940395,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 12.94705850593002)",
+              "at": 2753.7999999821186,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 12.835547419925948)",
+              "at": 2795.4000000059605,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 12.663039543021696)",
+              "at": 2836.9000000059605,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 12.430983817892782)",
+              "at": 2878.5999999940395,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 12.139367804936608)",
+              "at": 2920.2999999821186,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 11.790063369708031)",
+              "at": 2962.0999999940395,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 11.384730468646705)",
+              "at": 3003.9000000059605,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 10.926460104706072)",
+              "at": 3045.5,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 10.415227711798789)",
+              "at": 3087.0999999940395,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 9.854500315201355)",
+              "at": 3128.699999988079,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 9.248453323609628)",
+              "at": 3170.2999999821186,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 8.597054249207469)",
+              "at": 3212.0999999940395,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 7.906506819647616)",
+              "at": 3253.699999988079,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 7.174981647118129)",
+              "at": 3295.5999999940395,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 6.412935915986131)",
+              "at": 3337,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 5.620560711647994)",
+              "at": 3378.699999988079,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 4.799605928215415)",
+              "at": 3420.2999999821186,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 3.95584256875341)",
+              "at": 3462.0999999940395,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 3.093280345939027)",
+              "at": 3503.9000000059605,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 2.2202542881450453)",
+              "at": 3545.2999999821186,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 1.3303636030178543)",
+              "at": 3587.199999988079,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 0.4362687545814597)",
+              "at": 3628.699999988079,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 1.592040838891559e-15)",
+              "at": 3670.4000000059605,
+              "owner": "right"
+            },
+            {
+              "shift": null,
+              "at": 4670.199999988079,
+              "owner": null
+            }
+          ],
+          "initialFacts": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          }
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "reduced_from_start",
+      "errors": [],
+      "httpErrors": [],
+      "after": {
+        "trace": [],
+        "sound": {
+          "epoch": 0,
+          "enabled": true,
+          "paused": false,
+          "hidden": false,
+          "context": "running",
+          "failure": "",
+          "gains": {
+            "master": 0.72,
+            "machinery": 0.82,
+            "foley": 0.8,
+            "robot": 0.58,
+            "roles": 0.85
+          },
+          "active": 0,
+          "cached": 0
+        },
+        "foreground": null,
+        "prop": false,
+        "facts": {
+          "received": [],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [],
+          "history": [],
+          "phase": "idle",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": null,
+          "paper": null,
+          "status": "Ready for work"
+        },
+        "motion": {
+          "phase": "At rest",
+          "busy": false,
+          "paused": false,
+          "character": "pixel",
+          "room": "bright",
+          "held": {},
+          "props": {
+            "paper": {
+              "visible": false
+            },
+            "note": {
+              "visible": false
+            },
+            "cap": {
+              "visible": false
+            },
+            "incoming": {
+              "visible": false
+            },
+            "queued": {
+              "visible": false,
+              "x": 364,
+              "y": 577,
+              "rotation": 0,
+              "scale": 1
+            },
+            "pen": {
+              "visible": true,
+              "x": 816,
+              "y": 634,
+              "rotation": 131,
+              "scale": 1
+            },
+            "capsule": {
+              "visible": true,
+              "x": 894,
+              "y": 606,
+              "rotation": 0,
+              "scale": 1
+            }
+          }
+        },
+        "visibility": "visible",
+        "pump": {
+          "firstMovement": null,
+          "changes": [],
+          "initialFacts": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          }
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "reduced_during",
+      "errors": [],
+      "httpErrors": [],
+      "during": {
+        "trace": [
+          {
+            "epoch": 0,
+            "id": "life-preview-1795892261660-0.12471159755342165",
+            "name": "blower",
+            "category": "foley",
+            "visualMs": 1687,
+            "variant": 3,
+            "decorative": true,
+            "intensity": 1,
+            "robotId": "pixel",
+            "pan": 0.12810476780725022,
+            "endPan": 0.12810476780725022,
+            "scheduledMs": 1689.9000000059605,
+            "audioTime": 0.96,
+            "disposition": "played"
+          }
+        ],
+        "sound": {
+          "epoch": 0,
+          "enabled": true,
+          "paused": false,
+          "hidden": false,
+          "context": "running",
+          "failure": "",
+          "gains": {
+            "master": 0.72,
+            "machinery": 0.82,
+            "foley": 0.8,
+            "robot": 0.58,
+            "roles": 0.85
+          },
+          "active": 1,
+          "cached": 1
+        },
+        "foreground": "blower",
+        "prop": true,
+        "facts": {
+          "received": [],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [],
+          "history": [],
+          "phase": "idle",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": null,
+          "paper": null,
+          "status": "Ready for work"
+        },
+        "motion": {
+          "phase": "At rest",
+          "busy": false,
+          "paused": false,
+          "character": "pixel",
+          "room": "bright",
+          "held": {},
+          "props": {
+            "paper": {
+              "visible": false
+            },
+            "note": {
+              "visible": false
+            },
+            "cap": {
+              "visible": false
+            },
+            "incoming": {
+              "visible": false
+            },
+            "queued": {
+              "visible": false,
+              "x": 364,
+              "y": 577,
+              "rotation": 0,
+              "scale": 1
+            },
+            "pen": {
+              "visible": true,
+              "x": 816,
+              "y": 634,
+              "rotation": 131,
+              "scale": 1
+            },
+            "capsule": {
+              "visible": true,
+              "x": 894,
+              "y": 606,
+              "rotation": 0,
+              "scale": 1
+            }
+          }
+        },
+        "visibility": "visible",
+        "pump": {
+          "firstMovement": 1690.2000000178814,
+          "changes": [
+            {
+              "shift": "translate(0 0)",
+              "at": 772.9000000059605,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 0.0988765417454684)",
+              "at": 1690.2000000178814,
+              "owner": "right"
+            }
+          ],
+          "initialFacts": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          }
+        }
+      },
+      "after": {
+        "trace": [
+          {
+            "epoch": 0,
+            "id": "life-preview-1795892261660-0.12471159755342165",
+            "name": "blower",
+            "category": "foley",
+            "visualMs": 1687,
+            "variant": 3,
+            "decorative": true,
+            "intensity": 1,
+            "robotId": "pixel",
+            "pan": 0.12810476780725022,
+            "endPan": 0.12810476780725022,
+            "scheduledMs": 1689.9000000059605,
+            "audioTime": 0.96,
+            "disposition": "played"
+          }
+        ],
+        "sound": {
+          "epoch": 0,
+          "enabled": true,
+          "paused": false,
+          "hidden": false,
+          "context": "running",
+          "failure": "",
+          "gains": {
+            "master": 0.72,
+            "machinery": 0.82,
+            "foley": 0.8,
+            "robot": 0.58,
+            "roles": 0.85
+          },
+          "active": 0,
+          "cached": 1
+        },
+        "foreground": null,
+        "prop": false,
+        "facts": {
+          "received": [],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [],
+          "history": [],
+          "phase": "idle",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": null,
+          "paper": null,
+          "status": "Ready for work"
+        },
+        "motion": {
+          "phase": "At rest",
+          "busy": false,
+          "paused": false,
+          "character": "pixel",
+          "room": "bright",
+          "held": {},
+          "props": {
+            "paper": {
+              "visible": false
+            },
+            "note": {
+              "visible": false
+            },
+            "cap": {
+              "visible": false
+            },
+            "incoming": {
+              "visible": false
+            },
+            "queued": {
+              "visible": false,
+              "x": 364,
+              "y": 577,
+              "rotation": 0,
+              "scale": 1
+            },
+            "pen": {
+              "visible": true,
+              "x": 816,
+              "y": 634,
+              "rotation": 131,
+              "scale": 1
+            },
+            "capsule": {
+              "visible": true,
+              "x": 894,
+              "y": 606,
+              "rotation": 0,
+              "scale": 1
+            }
+          }
+        },
+        "visibility": "visible",
+        "pump": {
+          "firstMovement": 1690.2000000178814,
+          "changes": [
+            {
+              "shift": "translate(0 0)",
+              "at": 772.9000000059605,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 0.0988765417454684)",
+              "at": 1690.2000000178814,
+              "owner": "right"
+            },
+            {
+              "shift": null,
+              "at": 1701,
+              "owner": null
+            }
+          ],
+          "initialFacts": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          }
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "stop_during",
+      "errors": [],
+      "httpErrors": [],
+      "during": {
+        "trace": [
+          {
+            "epoch": 0,
+            "id": "life-preview-1795892263657-0.6753467802686518",
+            "name": "blower",
+            "category": "foley",
+            "visualMs": 1670.7999999821186,
+            "variant": 1,
+            "decorative": true,
+            "intensity": 1,
+            "robotId": "pixel",
+            "pan": 0.12810476780725022,
+            "endPan": 0.12810476780725022,
+            "scheduledMs": 1673.4000000059605,
+            "audioTime": 0.96,
+            "disposition": "played"
+          }
+        ],
+        "sound": {
+          "epoch": 0,
+          "enabled": true,
+          "paused": false,
+          "hidden": false,
+          "context": "running",
+          "failure": "",
+          "gains": {
+            "master": 0.72,
+            "machinery": 0.82,
+            "foley": 0.8,
+            "robot": 0.58,
+            "roles": 0.85
+          },
+          "active": 1,
+          "cached": 1
+        },
+        "foreground": "blower",
+        "prop": true,
+        "facts": {
+          "received": [],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [],
+          "history": [],
+          "phase": "idle",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": null,
+          "paper": null,
+          "status": "Ready for work"
+        },
+        "motion": {
+          "phase": "At rest",
+          "busy": false,
+          "paused": false,
+          "character": "pixel",
+          "room": "bright",
+          "held": {},
+          "props": {
+            "paper": {
+              "visible": false
+            },
+            "note": {
+              "visible": false
+            },
+            "cap": {
+              "visible": false
+            },
+            "incoming": {
+              "visible": false
+            },
+            "queued": {
+              "visible": false,
+              "x": 364,
+              "y": 577,
+              "rotation": 0,
+              "scale": 1
+            },
+            "pen": {
+              "visible": true,
+              "x": 816,
+              "y": 634,
+              "rotation": 131,
+              "scale": 1
+            },
+            "capsule": {
+              "visible": true,
+              "x": 894,
+              "y": 606,
+              "rotation": 0,
+              "scale": 1
+            }
+          }
+        },
+        "visibility": "visible",
+        "pump": {
+          "firstMovement": 1673.699999988079,
+          "changes": [
+            {
+              "shift": "translate(0 0)",
+              "at": 756.6999999880791,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 0.10102598897204235)",
+              "at": 1673.699999988079,
+              "owner": "right"
+            }
+          ],
+          "initialFacts": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          }
+        }
+      },
+      "after": {
+        "trace": [
+          {
+            "epoch": 0,
+            "id": "life-preview-1795892263657-0.6753467802686518",
+            "name": "blower",
+            "category": "foley",
+            "visualMs": 1670.7999999821186,
+            "variant": 1,
+            "decorative": true,
+            "intensity": 1,
+            "robotId": "pixel",
+            "pan": 0.12810476780725022,
+            "endPan": 0.12810476780725022,
+            "scheduledMs": 1673.4000000059605,
+            "audioTime": 0.96,
+            "disposition": "played"
+          }
+        ],
+        "sound": {
+          "epoch": 1,
+          "enabled": true,
+          "paused": false,
+          "hidden": false,
+          "context": "running",
+          "failure": "",
+          "gains": {
+            "master": 0.72,
+            "machinery": 0.82,
+            "foley": 0.8,
+            "robot": 0.58,
+            "roles": 0.85
+          },
+          "active": 0,
+          "cached": 1
+        },
+        "foreground": null,
+        "prop": false,
+        "facts": {
+          "received": [],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [],
+          "history": [],
+          "phase": "idle",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": null,
+          "paper": null,
+          "status": "Ready for work"
+        },
+        "motion": {
+          "phase": "At rest",
+          "busy": false,
+          "paused": false,
+          "character": "pixel",
+          "room": "bright",
+          "held": {},
+          "props": {
+            "paper": {
+              "visible": false
+            },
+            "note": {
+              "visible": false
+            },
+            "cap": {
+              "visible": false
+            },
+            "incoming": {
+              "visible": false
+            },
+            "queued": {
+              "visible": false,
+              "x": 364,
+              "y": 577,
+              "rotation": 0,
+              "scale": 1
+            },
+            "pen": {
+              "visible": true,
+              "x": 816,
+              "y": 634,
+              "rotation": 131,
+              "scale": 1
+            },
+            "capsule": {
+              "visible": true,
+              "x": 894,
+              "y": 606,
+              "rotation": 0,
+              "scale": 1
+            }
+          }
+        },
+        "visibility": "visible",
+        "pump": {
+          "firstMovement": 1673.699999988079,
+          "changes": [
+            {
+              "shift": "translate(0 0)",
+              "at": 756.6999999880791,
+              "owner": "right"
+            },
+            {
+              "shift": "translate(0 0.10102598897204235)",
+              "at": 1673.699999988079,
+              "owner": "right"
+            },
+            {
+              "shift": null,
+              "at": 1685.7999999821186,
+              "owner": null
+            }
+          ],
+          "initialFacts": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          }
+        }
+      },
+      "passed": true
+    }
+  ],
+  "chrome": "158.0.8127.37"
+}

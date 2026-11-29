@@ -1,0 +1,12 @@
+{
+  "attempt": "Original AV15 rendered grip negative-control preflight",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "exitCode": 1,
+  "browserStarted": false,
+  "gate": "git status --porcelain --untracked-files=no -- visualizer",
+  "reportedDirty": [
+    "visualizer/prototype/work-notes/c20-defect-register.md"
+  ],
+  "error": "Commit the visualizer candidate before browser qualification",
+  "followup": "Unmodified runner in a clean detached worktree pinned to the same frozen source, with evidence output inside the C20 campaign worktree."
+}

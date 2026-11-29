@@ -6,7 +6,17 @@ Choose one of four robots and four rooms, with independent desk and tube finishe
 
 Rick approved the [implementation game plan](IMPLEMENTATION_PLAN.md). Three native Astra xhigh helpers worked on the November 27 APL continuation. Its branch, `work/agent-visualizer-motion-20261127`, started from merged APL main `ff7db7d67c25ff83ce9d997a640260e4e1bf2ea9`. The preserved art baseline is recovery commit `3ee4aa375084efa877ef305ff91bf30b61235f2d`. The [checkpoint ledger](CHECKPOINTS.md) records progress, exact sources and open work.
 
-## Current continuation — C19 release candidate
+## Current C21 integration and release distribution
+
+Packages A–D are engineering-qualified. C21 reconciles the authoritative C20 qualification archive, integrates the cumulative viewer with current Hackathon main, checks the actual Hermes receiving destination, and qualifies a pinned standalone release copy. The current pickup is the [C21 closeout](prototype/work-notes/c21-closeout.md) and [evidence index](prototype/evidence/c21/README.md). Exact published refs and native filing are separate receipts linked there.
+
+The canonical viewer stays in this repository's `visualizer/`. Each entry owns its read-only desk adapter and receives a pinned copy of the same viewer. Use the [distribution guide](RUNTIME_DISTRIBUTION.md) and [export tool](export_viewer.py); no runtime repository links or separately maintained viewer fork is needed. The current bundle contains 75 files / 13,279,886 bytes, excluding qualification media and unused source-art studies. The release tool preserves entry-owned observation settings when refreshing a verified copy.
+
+Package D adds P34 safe camera closeups and P40 source-specific physical access to Intake/Pending, Completed, Dispatch, Review, Director and Continuity. The 75 selected runtime blobs still match qualified D production `900276b04b60e148d2acfbd8a57165160c999730`. Its [closeout](prototype/work-notes/polish-d-closeout.md) and [full qualification](prototype/evidence/polish-d3/README.md) remain authoritative for animation and same-machine performance.
+
+C21 verifies six actual historical Hermes order/task joins, four recomputed reports and three independent destination receipts. A later upstream commit adds the Hermes read-only desk-view adapter. Its [actual source-to-screen check](prototype/work-notes/c21-adapter-qualification.md) passed for the observed stable desk, including interrupted-poll recovery. AV16 remains open for incomplete-source handling, consistent cuts and restart history; the canonical static viewer still starts disabled. Owner visual acceptance, music selection, listening and fatigue remain open. The separate Codex backup was inspected read-only and has not received a release copy in C21.
+
+## Historical C19 release candidate
 
 C19 independently reviewed the complete C18 implementation and repaired confirmed observation, interruption, UI, audio and native-contact defects. The [C19 consolidated checkpoint](prototype/work-notes/c19-closeout.md) records the source-pinned tests, targeted visible Chrome checks, actual animation evidence and remaining limits. The [defect register](prototype/work-notes/c19-defect-register.md) preserves reproduction evidence and dispositions. C20 comprehensive qualification is the next stage; it has not started.
 

@@ -1,0 +1,9 @@
+{
+  "checks": 50,
+  "captures": 31,
+  "roomTimePresets": 16,
+  "uniqueRoomEvents": 8,
+  "packageTests": 148,
+  "browserErrors": 0,
+  "failedResources": 0
+}

@@ -1,0 +1,4326 @@
+{
+  "method": "controlled 32ms RAF; rendered Chromium; self-review only",
+  "browser": "151.0.7922.34",
+  "sources": {
+    "base": {},
+    "current": {
+      "visualizer/prototype/index.html": "d1eeb0a0f6ce6fed250113bcc999f4cb08e6fcfa353fd389edb8670c4bbd71ff",
+      "visualizer/prototype/styles.css": "45c0f071815e7a1e627f3c5badfc8c478250ec68d88bb67955da203cf3b1b013",
+      "visualizer/prototype/c18-ledger.css": "e6369775253251d2bf03e6f14bec2e7d592261defd2248cd9ffe270b40219d97",
+      "visualizer/prototype/c18-controls.css": "b985f6cbb88d378f1806a68ae670cc022a1adbb4596f93c50a498e1c8b298eb0",
+      "visualizer/prototype/polish.css": "9eba8799a2bfa20aafc385914959f818be4fd77e5b385d1104bd1313b4a3670b",
+      "visualizer/prototype/app.js": "35ca7fe86f631f1491714156b04a79d3e27c86444f5122fa62f9cd9a547c81c6",
+      "visualizer/assets/continuation-20261127/cast-and-room/nexus-portrait.png": "af2d55e7e593f955115bc4948e2ea132df88b6284a0e93d926bc3c19f509a85c",
+      "visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg": "37007858b0f0e36d354ac445a2b4fc9e5947586a6bab405c5f12906eb2bdb260",
+      "visualizer/assets/continuation-20261127/cast-and-room/atlas-portrait.png": "dee9899ddaff9d29508afbff26ab0188030f75279517062899a769e845ccccf8",
+      "visualizer/assets/continuation-20261127/cast-and-room/aureus-portrait.png": "667e356ae5de76f8930555f7642e8fb45392ee745389c59b691718368d610602",
+      "visualizer/assets/recovered-20261127/bright-room-intake-role-panels.jpeg": "b907612aa28c3250a91790ffc324681e897fb3bce7ea6a79fe16d2dd60af7495",
+      "visualizer/assets/continuation-20261127/cast-and-room/study-registered.png": "d96df1b2865fddd1baae6c87cdcfc156165e4a883a3a069ee7e8344a3534e775",
+      "visualizer/prototype/entertainment-director.mjs": "bed407469d09581d887f626971104c31ccb946ed2ba3f7e613116ea7f3f7d57c",
+      "visualizer/prototype/desk-gestures.mjs": "3e793d5968b9b7a072625b23e4738dbcbd6b2c17b2f67315bb15675a04dabb97",
+      "visualizer/prototype/desk-props.mjs": "78d002ce05126a5890a255d34317e0070ff6fc8918b5ef5082174a672d7911a8",
+      "visualizer/prototype/desk-policy.mjs": "25eeedb5ee3a2055d2998aff71fe1adfbf953fbb493458d9dd9dd35264aaa260",
+      "visualizer/prototype/character-audio-polish.mjs": "db6a7e2a55889fcfe384d9905c1ef7e1e22cf41d06ca6e765ebb86d57a6ebcfc",
+      "visualizer/prototype/atmosphere.mjs": "d48949b360cc2f141b2c2baffef51d3ff6cfbf484cf8013dca26e79ccf9551f5",
+      "visualizer/prototype/scene.js": "454b3cbd64605dccbc32c77315187c47a04bd2df0b197b6704342d5ce837e431",
+      "visualizer/prototype/mechanical-polish.mjs": "5e40f9ce3e13ad2aeb329ccbd787b596c1144530ecacafc8c40975ec5a6221eb",
+      "visualizer/prototype/polish.mjs": "c9c35e6c1540df60920cc2b013522c30a8f83d1d7a1f398397a96e92d8956d74",
+      "visualizer/prototype/sandbox-control.mjs": "ac29502f5a003a8d69041bc001c7c03edb59875c6106ea9c99552c44f540e416",
+      "visualizer/prototype/pixel-head.js": "5fc75c454c3f5f588bf1ecdcc9d211216ec62deda99255a5ccda253d50655f10",
+      "visualizer/prototype/pixel-rig.js": "016e56647a1dc9f93b327c5368d2119051d9511e795546268e5a5ee81aeaa19f",
+      "visualizer/prototype/preview-state.js": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+      "visualizer/prototype/motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+      "visualizer/prototype/observations.js": "ef3f8efe21194eb73624c004067cce39eec9452e12e489e3923ad9912df19207",
+      "visualizer/prototype/c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+      "visualizer/prototype/work-list.js": "6d23d34299175563a9eca7e7ddc2c91770577afcfa57359eb337ea71992dc7da",
+      "visualizer/prototype/sound.js": "3697c32bff21fba7aa9f755c25b340762872a33e6b1cdb0412ed8339f702f4d1",
+      "visualizer/prototype/awareness.js": "3cd32f5c5f0cbd4b5f14420c55e2868de2e4f1c92c0d0674ceea6140e9f18149",
+      "visualizer/prototype/living-workshop.mjs": "27c85730882807813c5001f402f0d917aecfdf2d9af9aed509ec84a1e9f25da2",
+      "visualizer/prototype/environment.js": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+      "visualizer/prototype/appearance.js": "a1d63b7119f29aa0fffda2edc46ce518629a2c22b29edcb0f0162bead9594782",
+      "visualizer/prototype/scene-finishing.js": "d8f306b10af3f3e4d8e4b9c595a387db855d9e35e046b0f3c4c33e5412204ce5",
+      "visualizer/prototype/automatic-dj.mjs": "27506f978d80404b27af6620e00913b4ccc13b1da43a89a5a1f0780396d786a4",
+      "visualizer/prototype/observation-feed.mjs": "e2f1bf00d7411836529e606d0dc7976fa6ffe02808e1fa3be4347d2b6158e787",
+      "visualizer/prototype/personality.js": "adde1ab29133eee8e9357dfc923d41e2044f2c12496af6cf5644f9c3b6ca526a",
+      "visualizer/prototype/grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+      "visualizer/prototype/colleague-exchange.mjs": "18c69722d546e14481a2345825dd4c9bbcd4301449cba84903f4b66fd07f9697",
+      "visualizer/prototype/office-vehicles.mjs": "70ad462de1d567fd4d7ea1f33b216dff818dd746c0c5da5e4128649fa02490f5",
+      "visualizer/prototype/automatic-dj-core.mjs": "5f07c933453217238c3184c759c7094c98e8df7a1c994173dee5a4815ffe06d0",
+      "visualizer/prototype/c18-dj-library.mjs": "4af1a0e2daf7d8d9c5a30efcfab05f3444d0215bdef05448436fbd136ecf13d9",
+      "visualizer/assets/recovered-20261127/pixel-armless-body-with-head.jpeg": "3604581b82be629799e0c212685472a920ffa1a3b24e224378cca194d649e9df",
+      "visualizer/assets/recovered-20261127/pixel-arm-viewer-right.png": "ca3bcd08ff47c57b3fb74ac4013757015d201f7ae9b37cb54dd2289236261793",
+      "visualizer/prototype/observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+      "visualizer/assets/recovered-20261127/pixel-arm-viewer-left.png": "3d4e5c65d9d708cd02d3375abcb791d6091858de30369924947010a850e242ad",
+      "visualizer/assets/recovered-20261127/shared-chair-brown-brass.png": "4de5eed93e13c081d090036dc3629d4e2ae0e2a61b3a5bdc528162d758eacd31",
+      "visualizer/assets/generated-20261127/pixel-front-expression-study-v1.png": "7c909f869336b3947e0ee03195f4c9ca2d1489e65a0bebbe76413025c4c5c991",
+      "visualizer/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png": "c949e0868ca369909d9d06911ce68cee62169ad057f657013c9a1514a98e9ef6",
+      "visualizer/assets/generated-20261127/pixel-head-down-working-v1.png": "cfbdaf40fd1a31207af854e5565d2ddecab4f325a3c63c81c4d8f740eac210ef",
+      "visualizer/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png": "602f74cbaa99d31900fde944689c68670679f3929cf732fabec39d3576cb77c8",
+      "visualizer/assets/c18-environments/observatory.webp": "44b64d0e09eac0a5bda3d28358e710aa9a2ab380125555cab0cc7db6c6d0ce95",
+      "visualizer/assets/generated-20261127/pixel-head-down-thinking-hard-v1.png": "e41b7e989dd7b411fb2d3fa14d988d5c2a86382b77faeca9f0102b344ebe7db6",
+      "visualizer/assets/c18-environments/conservatory.webp": "8eda962797984c8649e928561df8705a82fb9afdc586a7580b2b13fc73a8a40d",
+      "visualizer/prototype/automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f",
+      "visualizer/prototype/cast-rig.js": "7771339f653c4152f25ef3b5cb422e99c5ede48c73266c79e8a36719b38f535e",
+      "visualizer/prototype/cast-registration.json": "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26",
+      "visualizer/prototype/cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+      "visualizer/assets/continuation-20261127/cast-and-room/nexus-parts.png": "af5fb03ea5f86182701ffea25c8f873f18828e7422c54f85f466557183866049",
+      "visualizer/assets/continuation-20261127/cast-and-room/atlas-parts.png": "fd70a72ecd14afa82a22473d6a5e529f398f156e451e6267285cd0f0ed1faf85",
+      "visualizer/assets/continuation-20261127/cast-and-room/aureus-parts.png": "9b0a8e1b1e9bdb809fe8ded714673969947f8ac2e4b7a237d1d0d505a53b7ad8"
+    }
+  },
+  "errors": [],
+  "cases": [
+    {
+      "character": "pixel",
+      "room": "bright",
+      "kind": "cleaner",
+      "rows": [
+        {
+          "stage": "dock",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 1,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "cleaner",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "cleaner",
+              "phase": "docked",
+              "transform": "translate(1588 550)",
+              "wheels": [
+                "rotate(0)",
+                "rotate(0)"
+              ]
+            }
+          ],
+          "cues": []
+        },
+        {
+          "stage": "departure",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 1,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "cleaner",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "cleaner",
+              "phase": "departure",
+              "transform": "translate(1499.2136417259521 550)",
+              "wheels": [
+                "rotate(-635.8854509299224)",
+                "rotate(-635.8854509299224)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 784.3000000119209,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905915128-0.5-out"
+            }
+          ]
+        },
+        {
+          "stage": "cleaning",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 1,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "cleaner",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "cleaner",
+              "phase": "cleaning",
+              "transform": "translate(1391.99950673207 550)",
+              "wheels": [
+                "rotate(-1403.7501308418375)",
+                "rotate(-1403.7501308418375)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 784.3000000119209,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905915128-0.5-out"
+            }
+          ]
+        },
+        {
+          "stage": "turn",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 1,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "cleaner",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "cleaner",
+              "phase": "turn",
+              "transform": "translate(1380 550)",
+              "wheels": [
+                "rotate(-1489.6902673401405)",
+                "rotate(-1489.6902673401405)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 784.3000000119209,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905915128-0.5-out"
+            }
+          ]
+        },
+        {
+          "stage": "return",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 1,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "cleaner",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "cleaner",
+              "phase": "return",
+              "transform": "translate(1461.601339289659 550)",
+              "wheels": [
+                "rotate(-905.2637243510741)",
+                "rotate(-905.2637243510741)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 784.3000000119209,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905915128-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1010.9000000059605,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905915128-0.5-return"
+            }
+          ]
+        },
+        {
+          "stage": "docking",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 1,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "cleaner",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "cleaner",
+              "phase": "docking",
+              "transform": "translate(1588 550)",
+              "wheels": [
+                "rotate(0)",
+                "rotate(0)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 784.3000000119209,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905915128-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1010.9000000059605,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905915128-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1098.2000000178814,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905915128-0.5-dock"
+            }
+          ]
+        },
+        {
+          "stage": "clear",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 1,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": null,
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 784.3000000119209,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905915128-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1010.9000000059605,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905915128-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1098.2000000178814,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905915128-0.5-dock"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "character": "pixel",
+      "room": "bright",
+      "kind": "delivery-cart",
+      "rows": [
+        {
+          "stage": "entry",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 3,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "delivery-cart",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "delivery-cart",
+              "phase": "entry",
+              "transform": "translate(47.193362909211345 550)",
+              "wheels": [
+                "rotate(671.4685081642814)",
+                "rotate(671.4685081642814)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 784.3000000119209,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905915128-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1010.9000000059605,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905915128-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1098.2000000178814,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905915128-0.5-dock"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1245.4000000059605,
+              "animationMs": 15488,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905915693-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1267.300000011921,
+              "animationMs": 22080,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905915714-0.5-entry"
+            }
+          ]
+        },
+        {
+          "stage": "approach",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 3,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "delivery-cart",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "delivery-cart",
+              "phase": "entry",
+              "transform": "translate(383.34388858742057 550)",
+              "wheels": [
+                "rotate(2597.4691484108207)",
+                "rotate(2597.4691484108207)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 784.3000000119209,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905915128-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1010.9000000059605,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905915128-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1098.2000000178814,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905915128-0.5-dock"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1245.4000000059605,
+              "animationMs": 15488,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905915693-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1267.300000011921,
+              "animationMs": 22080,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905915714-0.5-entry"
+            }
+          ]
+        },
+        {
+          "stage": "stop",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 3,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "delivery-cart",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "delivery-cart",
+              "phase": "stop",
+              "transform": "translate(515 550)",
+              "wheels": [
+                "rotate(3351.803101515316)",
+                "rotate(3351.803101515316)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 784.3000000119209,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905915128-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1010.9000000059605,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905915128-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1098.2000000178814,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905915128-0.5-dock"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1245.4000000059605,
+              "animationMs": 15488,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905915693-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1267.300000011921,
+              "animationMs": 22080,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905915714-0.5-entry"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1439.1000000238419,
+              "animationMs": 27648,
+              "name": "cart-chime",
+              "id": "vehicle-preview-1795905915714-0.5-arrival"
+            }
+          ]
+        },
+        {
+          "stage": "depart",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 3,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "delivery-cart",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "delivery-cart",
+              "phase": "exit",
+              "transform": "translate(617.0072471282411 550)",
+              "wheels": [
+                "rotate(3936.261575534936)",
+                "rotate(3936.261575534936)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 784.3000000119209,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905915128-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1010.9000000059605,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905915128-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1098.2000000178814,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905915128-0.5-dock"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1245.4000000059605,
+              "animationMs": 15488,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905915693-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1267.300000011921,
+              "animationMs": 22080,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905915714-0.5-entry"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1439.1000000238419,
+              "animationMs": 27648,
+              "name": "cart-chime",
+              "id": "vehicle-preview-1795905915714-0.5-arrival"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1521.6000000238419,
+              "animationMs": 29824,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905915714-0.5-exit"
+            }
+          ]
+        },
+        {
+          "stage": "side-aisle",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 3,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "delivery-cart",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "delivery-cart",
+              "phase": "exit",
+              "transform": "translate(1403.4553338378405 550)",
+              "wheels": [
+                "rotate(8442.277192994801)",
+                "rotate(8442.277192994801)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 784.3000000119209,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905915128-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1010.9000000059605,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905915128-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1098.2000000178814,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905915128-0.5-dock"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1245.4000000059605,
+              "animationMs": 15488,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905915693-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1267.300000011921,
+              "animationMs": 22080,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905915714-0.5-entry"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1439.1000000238419,
+              "animationMs": 27648,
+              "name": "cart-chime",
+              "id": "vehicle-preview-1795905915714-0.5-arrival"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1521.6000000238419,
+              "animationMs": 29824,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905915714-0.5-exit"
+            }
+          ]
+        },
+        {
+          "stage": "exit",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 3,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "delivery-cart",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "delivery-cart",
+              "phase": "exit",
+              "transform": "translate(1595.7633979002394 550)",
+              "wheels": [
+                "rotate(9544.121236705494)",
+                "rotate(9544.121236705494)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 784.3000000119209,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905915128-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1010.9000000059605,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905915128-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1098.2000000178814,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905915128-0.5-dock"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1245.4000000059605,
+              "animationMs": 15488,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905915693-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1267.300000011921,
+              "animationMs": 22080,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905915714-0.5-entry"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1439.1000000238419,
+              "animationMs": 27648,
+              "name": "cart-chime",
+              "id": "vehicle-preview-1795905915714-0.5-arrival"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1521.6000000238419,
+              "animationMs": 29824,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905915714-0.5-exit"
+            }
+          ]
+        },
+        {
+          "stage": "clear",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 3,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": null,
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 784.3000000119209,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905915128-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1010.9000000059605,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905915128-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1098.2000000178814,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905915128-0.5-dock"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1245.4000000059605,
+              "animationMs": 15488,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905915693-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1267.300000011921,
+              "animationMs": 22080,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905915714-0.5-entry"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1439.1000000238419,
+              "animationMs": 27648,
+              "name": "cart-chime",
+              "id": "vehicle-preview-1795905915714-0.5-arrival"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1521.6000000238419,
+              "animationMs": 29824,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905915714-0.5-exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "character": "nexus",
+      "room": "study",
+      "kind": "cleaner",
+      "rows": [
+        {
+          "stage": "dock",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 1,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "cleaner",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "cleaner",
+              "phase": "docked",
+              "transform": "translate(1588 550)",
+              "wheels": [
+                "rotate(0)",
+                "rotate(0)"
+              ]
+            }
+          ],
+          "cues": []
+        },
+        {
+          "stage": "departure",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 1,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "cleaner",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "cleaner",
+              "phase": "departure",
+              "transform": "translate(1499.2136417259521 550)",
+              "wheels": [
+                "rotate(-635.8854509299224)",
+                "rotate(-635.8854509299224)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 725.9000000059605,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905917031-0.5-out"
+            }
+          ]
+        },
+        {
+          "stage": "cleaning",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 1,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "cleaner",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "cleaner",
+              "phase": "cleaning",
+              "transform": "translate(1391.99950673207 550)",
+              "wheels": [
+                "rotate(-1403.7501308418375)",
+                "rotate(-1403.7501308418375)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 725.9000000059605,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905917031-0.5-out"
+            }
+          ]
+        },
+        {
+          "stage": "turn",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 1,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "cleaner",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "cleaner",
+              "phase": "turn",
+              "transform": "translate(1380 550)",
+              "wheels": [
+                "rotate(-1489.6902673401405)",
+                "rotate(-1489.6902673401405)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 725.9000000059605,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905917031-0.5-out"
+            }
+          ]
+        },
+        {
+          "stage": "return",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 1,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "cleaner",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "cleaner",
+              "phase": "return",
+              "transform": "translate(1461.601339289659 550)",
+              "wheels": [
+                "rotate(-905.2637243510741)",
+                "rotate(-905.2637243510741)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 725.9000000059605,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905917031-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 982.8000000119209,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905917031-0.5-return"
+            }
+          ]
+        },
+        {
+          "stage": "docking",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 1,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "cleaner",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "cleaner",
+              "phase": "docking",
+              "transform": "translate(1588 550)",
+              "wheels": [
+                "rotate(0)",
+                "rotate(0)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 725.9000000059605,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905917031-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 982.8000000119209,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905917031-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1068.699999988079,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905917031-0.5-dock"
+            }
+          ]
+        },
+        {
+          "stage": "clear",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 1,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": null,
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 725.9000000059605,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905917031-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 982.8000000119209,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905917031-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1068.699999988079,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905917031-0.5-dock"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "character": "nexus",
+      "room": "study",
+      "kind": "delivery-cart",
+      "rows": [
+        {
+          "stage": "entry",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 3,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "delivery-cart",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "delivery-cart",
+              "phase": "entry",
+              "transform": "translate(47.193362909211345 550)",
+              "wheels": [
+                "rotate(671.4685081642814)",
+                "rotate(671.4685081642814)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 725.9000000059605,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905917031-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 982.8000000119209,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905917031-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1068.699999988079,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905917031-0.5-dock"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1249.0999999940395,
+              "animationMs": 15488,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905917635-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1270.9000000059605,
+              "animationMs": 22080,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905917656-0.5-entry"
+            }
+          ]
+        },
+        {
+          "stage": "approach",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 3,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "delivery-cart",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "delivery-cart",
+              "phase": "entry",
+              "transform": "translate(383.34388858742057 550)",
+              "wheels": [
+                "rotate(2597.4691484108207)",
+                "rotate(2597.4691484108207)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 725.9000000059605,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905917031-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 982.8000000119209,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905917031-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1068.699999988079,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905917031-0.5-dock"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1249.0999999940395,
+              "animationMs": 15488,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905917635-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1270.9000000059605,
+              "animationMs": 22080,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905917656-0.5-entry"
+            }
+          ]
+        },
+        {
+          "stage": "stop",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 3,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "delivery-cart",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "delivery-cart",
+              "phase": "stop",
+              "transform": "translate(515 550)",
+              "wheels": [
+                "rotate(3351.803101515316)",
+                "rotate(3351.803101515316)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 725.9000000059605,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905917031-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 982.8000000119209,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905917031-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1068.699999988079,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905917031-0.5-dock"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1249.0999999940395,
+              "animationMs": 15488,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905917635-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1270.9000000059605,
+              "animationMs": 22080,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905917656-0.5-entry"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1428.199999988079,
+              "animationMs": 27648,
+              "name": "cart-chime",
+              "id": "vehicle-preview-1795905917656-0.5-arrival"
+            }
+          ]
+        },
+        {
+          "stage": "depart",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 3,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "delivery-cart",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "delivery-cart",
+              "phase": "exit",
+              "transform": "translate(617.0072471282411 550)",
+              "wheels": [
+                "rotate(3936.261575534936)",
+                "rotate(3936.261575534936)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 725.9000000059605,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905917031-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 982.8000000119209,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905917031-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1068.699999988079,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905917031-0.5-dock"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1249.0999999940395,
+              "animationMs": 15488,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905917635-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1270.9000000059605,
+              "animationMs": 22080,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905917656-0.5-entry"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1428.199999988079,
+              "animationMs": 27648,
+              "name": "cart-chime",
+              "id": "vehicle-preview-1795905917656-0.5-arrival"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1517.800000011921,
+              "animationMs": 29824,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905917656-0.5-exit"
+            }
+          ]
+        },
+        {
+          "stage": "side-aisle",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 3,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "delivery-cart",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "delivery-cart",
+              "phase": "exit",
+              "transform": "translate(1403.4553338378405 550)",
+              "wheels": [
+                "rotate(8442.277192994801)",
+                "rotate(8442.277192994801)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 725.9000000059605,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905917031-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 982.8000000119209,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905917031-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1068.699999988079,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905917031-0.5-dock"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1249.0999999940395,
+              "animationMs": 15488,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905917635-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1270.9000000059605,
+              "animationMs": 22080,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905917656-0.5-entry"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1428.199999988079,
+              "animationMs": 27648,
+              "name": "cart-chime",
+              "id": "vehicle-preview-1795905917656-0.5-arrival"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1517.800000011921,
+              "animationMs": 29824,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905917656-0.5-exit"
+            }
+          ]
+        },
+        {
+          "stage": "exit",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 3,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "delivery-cart",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "delivery-cart",
+              "phase": "exit",
+              "transform": "translate(1595.7633979002394 550)",
+              "wheels": [
+                "rotate(9544.121236705494)",
+                "rotate(9544.121236705494)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 725.9000000059605,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905917031-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 982.8000000119209,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905917031-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1068.699999988079,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905917031-0.5-dock"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1249.0999999940395,
+              "animationMs": 15488,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905917635-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1270.9000000059605,
+              "animationMs": 22080,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905917656-0.5-entry"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1428.199999988079,
+              "animationMs": 27648,
+              "name": "cart-chime",
+              "id": "vehicle-preview-1795905917656-0.5-arrival"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1517.800000011921,
+              "animationMs": 29824,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905917656-0.5-exit"
+            }
+          ]
+        },
+        {
+          "stage": "clear",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 3,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": null,
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 725.9000000059605,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905917031-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 982.8000000119209,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905917031-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1068.699999988079,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905917031-0.5-dock"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1249.0999999940395,
+              "animationMs": 15488,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905917635-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1270.9000000059605,
+              "animationMs": 22080,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905917656-0.5-entry"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1428.199999988079,
+              "animationMs": 27648,
+              "name": "cart-chime",
+              "id": "vehicle-preview-1795905917656-0.5-arrival"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1517.800000011921,
+              "animationMs": 29824,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905917656-0.5-exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "character": "atlas",
+      "room": "observatory",
+      "kind": "cleaner",
+      "rows": [
+        {
+          "stage": "dock",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 1,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "cleaner",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "cleaner",
+              "phase": "docked",
+              "transform": "translate(1588 550)",
+              "wheels": [
+                "rotate(0)",
+                "rotate(0)"
+              ]
+            }
+          ],
+          "cues": []
+        },
+        {
+          "stage": "departure",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 1,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "cleaner",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "cleaner",
+              "phase": "departure",
+              "transform": "translate(1499.2136417259521 550)",
+              "wheels": [
+                "rotate(-635.8854509299224)",
+                "rotate(-635.8854509299224)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 730.9000000059605,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905918956-0.5-out"
+            }
+          ]
+        },
+        {
+          "stage": "cleaning",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 1,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "cleaner",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "cleaner",
+              "phase": "cleaning",
+              "transform": "translate(1391.99950673207 550)",
+              "wheels": [
+                "rotate(-1403.7501308418375)",
+                "rotate(-1403.7501308418375)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 730.9000000059605,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905918956-0.5-out"
+            }
+          ]
+        },
+        {
+          "stage": "turn",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 1,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "cleaner",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "cleaner",
+              "phase": "turn",
+              "transform": "translate(1380 550)",
+              "wheels": [
+                "rotate(-1489.6902673401405)",
+                "rotate(-1489.6902673401405)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 730.9000000059605,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905918956-0.5-out"
+            }
+          ]
+        },
+        {
+          "stage": "return",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 1,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "cleaner",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "cleaner",
+              "phase": "return",
+              "transform": "translate(1461.601339289659 550)",
+              "wheels": [
+                "rotate(-905.2637243510741)",
+                "rotate(-905.2637243510741)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 730.9000000059605,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905918956-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 981.0999999940395,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905918956-0.5-return"
+            }
+          ]
+        },
+        {
+          "stage": "docking",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 1,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "cleaner",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "cleaner",
+              "phase": "docking",
+              "transform": "translate(1588 550)",
+              "wheels": [
+                "rotate(0)",
+                "rotate(0)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 730.9000000059605,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905918956-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 981.0999999940395,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905918956-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1066.0999999940395,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905918956-0.5-dock"
+            }
+          ]
+        },
+        {
+          "stage": "clear",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 1,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": null,
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 730.9000000059605,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905918956-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 981.0999999940395,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905918956-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1066.0999999940395,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905918956-0.5-dock"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "character": "atlas",
+      "room": "observatory",
+      "kind": "delivery-cart",
+      "rows": [
+        {
+          "stage": "entry",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 3,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "delivery-cart",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "delivery-cart",
+              "phase": "entry",
+              "transform": "translate(47.193362909211345 550)",
+              "wheels": [
+                "rotate(671.4685081642814)",
+                "rotate(671.4685081642814)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 730.9000000059605,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905918956-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 981.0999999940395,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905918956-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1066.0999999940395,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905918956-0.5-dock"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1231,
+              "animationMs": 15488,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905919551-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1251.9000000059605,
+              "animationMs": 22080,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905919572-0.5-entry"
+            }
+          ]
+        },
+        {
+          "stage": "approach",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 3,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "delivery-cart",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "delivery-cart",
+              "phase": "entry",
+              "transform": "translate(383.34388858742057 550)",
+              "wheels": [
+                "rotate(2597.4691484108207)",
+                "rotate(2597.4691484108207)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 730.9000000059605,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905918956-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 981.0999999940395,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905918956-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1066.0999999940395,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905918956-0.5-dock"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1231,
+              "animationMs": 15488,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905919551-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1251.9000000059605,
+              "animationMs": 22080,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905919572-0.5-entry"
+            }
+          ]
+        },
+        {
+          "stage": "stop",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 3,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "delivery-cart",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "delivery-cart",
+              "phase": "stop",
+              "transform": "translate(515 550)",
+              "wheels": [
+                "rotate(3351.803101515316)",
+                "rotate(3351.803101515316)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 730.9000000059605,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905918956-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 981.0999999940395,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905918956-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1066.0999999940395,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905918956-0.5-dock"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1231,
+              "animationMs": 15488,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905919551-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1251.9000000059605,
+              "animationMs": 22080,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905919572-0.5-entry"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1416.0999999940395,
+              "animationMs": 27648,
+              "name": "cart-chime",
+              "id": "vehicle-preview-1795905919572-0.5-arrival"
+            }
+          ]
+        },
+        {
+          "stage": "depart",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 3,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "delivery-cart",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "delivery-cart",
+              "phase": "exit",
+              "transform": "translate(617.0072471282411 550)",
+              "wheels": [
+                "rotate(3936.261575534936)",
+                "rotate(3936.261575534936)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 730.9000000059605,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905918956-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 981.0999999940395,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905918956-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1066.0999999940395,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905918956-0.5-dock"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1231,
+              "animationMs": 15488,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905919551-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1251.9000000059605,
+              "animationMs": 22080,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905919572-0.5-entry"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1416.0999999940395,
+              "animationMs": 27648,
+              "name": "cart-chime",
+              "id": "vehicle-preview-1795905919572-0.5-arrival"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1496.4000000059605,
+              "animationMs": 29824,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905919572-0.5-exit"
+            }
+          ]
+        },
+        {
+          "stage": "side-aisle",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 3,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "delivery-cart",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "delivery-cart",
+              "phase": "exit",
+              "transform": "translate(1403.4553338378405 550)",
+              "wheels": [
+                "rotate(8442.277192994801)",
+                "rotate(8442.277192994801)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 730.9000000059605,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905918956-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 981.0999999940395,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905918956-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1066.0999999940395,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905918956-0.5-dock"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1231,
+              "animationMs": 15488,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905919551-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1251.9000000059605,
+              "animationMs": 22080,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905919572-0.5-entry"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1416.0999999940395,
+              "animationMs": 27648,
+              "name": "cart-chime",
+              "id": "vehicle-preview-1795905919572-0.5-arrival"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1496.4000000059605,
+              "animationMs": 29824,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905919572-0.5-exit"
+            }
+          ]
+        },
+        {
+          "stage": "exit",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 3,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "delivery-cart",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "delivery-cart",
+              "phase": "exit",
+              "transform": "translate(1595.7633979002394 550)",
+              "wheels": [
+                "rotate(9544.121236705494)",
+                "rotate(9544.121236705494)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 730.9000000059605,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905918956-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 981.0999999940395,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905918956-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1066.0999999940395,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905918956-0.5-dock"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1231,
+              "animationMs": 15488,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905919551-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1251.9000000059605,
+              "animationMs": 22080,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905919572-0.5-entry"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1416.0999999940395,
+              "animationMs": 27648,
+              "name": "cart-chime",
+              "id": "vehicle-preview-1795905919572-0.5-arrival"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1496.4000000059605,
+              "animationMs": 29824,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905919572-0.5-exit"
+            }
+          ]
+        },
+        {
+          "stage": "clear",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 3,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": null,
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 730.9000000059605,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905918956-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 981.0999999940395,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905918956-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1066.0999999940395,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905918956-0.5-dock"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1231,
+              "animationMs": 15488,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905919551-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1251.9000000059605,
+              "animationMs": 22080,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905919572-0.5-entry"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1416.0999999940395,
+              "animationMs": 27648,
+              "name": "cart-chime",
+              "id": "vehicle-preview-1795905919572-0.5-arrival"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1496.4000000059605,
+              "animationMs": 29824,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905919572-0.5-exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "character": "aureus",
+      "room": "conservatory",
+      "kind": "cleaner",
+      "rows": [
+        {
+          "stage": "dock",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 1,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "cleaner",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "cleaner",
+              "phase": "docked",
+              "transform": "translate(1588 550)",
+              "wheels": [
+                "rotate(0)",
+                "rotate(0)"
+              ]
+            }
+          ],
+          "cues": []
+        },
+        {
+          "stage": "departure",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 1,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "cleaner",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "cleaner",
+              "phase": "departure",
+              "transform": "translate(1499.2136417259521 550)",
+              "wheels": [
+                "rotate(-635.8854509299224)",
+                "rotate(-635.8854509299224)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 726.1000000238419,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905920879-0.5-out"
+            }
+          ]
+        },
+        {
+          "stage": "cleaning",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 1,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "cleaner",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "cleaner",
+              "phase": "cleaning",
+              "transform": "translate(1391.99950673207 550)",
+              "wheels": [
+                "rotate(-1403.7501308418375)",
+                "rotate(-1403.7501308418375)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 726.1000000238419,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905920879-0.5-out"
+            }
+          ]
+        },
+        {
+          "stage": "turn",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 1,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "cleaner",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "cleaner",
+              "phase": "turn",
+              "transform": "translate(1380 550)",
+              "wheels": [
+                "rotate(-1489.6902673401405)",
+                "rotate(-1489.6902673401405)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 726.1000000238419,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905920879-0.5-out"
+            }
+          ]
+        },
+        {
+          "stage": "return",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 1,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "cleaner",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "cleaner",
+              "phase": "return",
+              "transform": "translate(1461.601339289659 550)",
+              "wheels": [
+                "rotate(-905.2637243510741)",
+                "rotate(-905.2637243510741)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 726.1000000238419,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905920879-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 970.9000000059605,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905920879-0.5-return"
+            }
+          ]
+        },
+        {
+          "stage": "docking",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 1,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "cleaner",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "cleaner",
+              "phase": "docking",
+              "transform": "translate(1588 550)",
+              "wheels": [
+                "rotate(0)",
+                "rotate(0)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 726.1000000238419,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905920879-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 970.9000000059605,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905920879-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1063.1000000238419,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905920879-0.5-dock"
+            }
+          ]
+        },
+        {
+          "stage": "clear",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 1,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": null,
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 726.1000000238419,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905920879-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 970.9000000059605,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905920879-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1063.1000000238419,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905920879-0.5-dock"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "character": "aureus",
+      "room": "conservatory",
+      "kind": "delivery-cart",
+      "rows": [
+        {
+          "stage": "entry",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 3,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "delivery-cart",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "delivery-cart",
+              "phase": "entry",
+              "transform": "translate(47.193362909211345 550)",
+              "wheels": [
+                "rotate(671.4685081642814)",
+                "rotate(671.4685081642814)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 726.1000000238419,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905920879-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 970.9000000059605,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905920879-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1063.1000000238419,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905920879-0.5-dock"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1226.5,
+              "animationMs": 15488,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905921467-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1248.4000000059605,
+              "animationMs": 22080,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905921488-0.5-entry"
+            }
+          ]
+        },
+        {
+          "stage": "approach",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 3,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "delivery-cart",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "delivery-cart",
+              "phase": "entry",
+              "transform": "translate(383.34388858742057 550)",
+              "wheels": [
+                "rotate(2597.4691484108207)",
+                "rotate(2597.4691484108207)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 726.1000000238419,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905920879-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 970.9000000059605,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905920879-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1063.1000000238419,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905920879-0.5-dock"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1226.5,
+              "animationMs": 15488,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905921467-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1248.4000000059605,
+              "animationMs": 22080,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905921488-0.5-entry"
+            }
+          ]
+        },
+        {
+          "stage": "stop",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 3,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "delivery-cart",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "delivery-cart",
+              "phase": "stop",
+              "transform": "translate(515 550)",
+              "wheels": [
+                "rotate(3351.803101515316)",
+                "rotate(3351.803101515316)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 726.1000000238419,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905920879-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 970.9000000059605,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905920879-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1063.1000000238419,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905920879-0.5-dock"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1226.5,
+              "animationMs": 15488,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905921467-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1248.4000000059605,
+              "animationMs": 22080,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905921488-0.5-entry"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1412.7000000178814,
+              "animationMs": 27648,
+              "name": "cart-chime",
+              "id": "vehicle-preview-1795905921488-0.5-arrival"
+            }
+          ]
+        },
+        {
+          "stage": "depart",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 3,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "delivery-cart",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "delivery-cart",
+              "phase": "exit",
+              "transform": "translate(617.0072471282411 550)",
+              "wheels": [
+                "rotate(3936.261575534936)",
+                "rotate(3936.261575534936)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 726.1000000238419,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905920879-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 970.9000000059605,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905920879-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1063.1000000238419,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905920879-0.5-dock"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1226.5,
+              "animationMs": 15488,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905921467-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1248.4000000059605,
+              "animationMs": 22080,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905921488-0.5-entry"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1412.7000000178814,
+              "animationMs": 27648,
+              "name": "cart-chime",
+              "id": "vehicle-preview-1795905921488-0.5-arrival"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1495.9000000059605,
+              "animationMs": 29824,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905921488-0.5-exit"
+            }
+          ]
+        },
+        {
+          "stage": "side-aisle",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 3,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "delivery-cart",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "delivery-cart",
+              "phase": "exit",
+              "transform": "translate(1403.4553338378405 550)",
+              "wheels": [
+                "rotate(8442.277192994801)",
+                "rotate(8442.277192994801)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 726.1000000238419,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905920879-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 970.9000000059605,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905920879-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1063.1000000238419,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905920879-0.5-dock"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1226.5,
+              "animationMs": 15488,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905921467-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1248.4000000059605,
+              "animationMs": 22080,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905921488-0.5-entry"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1412.7000000178814,
+              "animationMs": 27648,
+              "name": "cart-chime",
+              "id": "vehicle-preview-1795905921488-0.5-arrival"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1495.9000000059605,
+              "animationMs": 29824,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905921488-0.5-exit"
+            }
+          ]
+        },
+        {
+          "stage": "exit",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 3,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": "delivery-cart",
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [
+            {
+              "kind": "delivery-cart",
+              "phase": "exit",
+              "transform": "translate(1595.7633979002394 550)",
+              "wheels": [
+                "rotate(9544.121236705494)",
+                "rotate(9544.121236705494)"
+              ]
+            }
+          ],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 726.1000000238419,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905920879-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 970.9000000059605,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905920879-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1063.1000000238419,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905920879-0.5-dock"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1226.5,
+              "animationMs": 15488,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905921467-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1248.4000000059605,
+              "animationMs": 22080,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905921488-0.5-entry"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1412.7000000178814,
+              "animationMs": 27648,
+              "name": "cart-chime",
+              "id": "vehicle-preview-1795905921488-0.5-arrival"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1495.9000000059605,
+              "animationMs": 29824,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905921488-0.5-exit"
+            }
+          ]
+        },
+        {
+          "stage": "clear",
+          "life": {
+            "deskPops": 0,
+            "birthdayUsed": false,
+            "seen": 3,
+            "pending": null,
+            "nextPasserWalking": false,
+            "foreground": null,
+            "background": null,
+            "reaction": null,
+            "retiring": false
+          },
+          "state": {
+            "received": [],
+            "queued": [],
+            "completed": [],
+            "dispatched": [],
+            "delivered": [],
+            "departures": [],
+            "reviews": [],
+            "seen": [],
+            "history": [],
+            "phase": "idle",
+            "intake": "off",
+            "director": false,
+            "continuity": false,
+            "activeItem": null,
+            "paper": null,
+            "status": "Ready for work"
+          },
+          "vehicle": [],
+          "cues": [
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 726.1000000238419,
+              "animationMs": 992,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905920879-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 970.9000000059605,
+              "animationMs": 8960,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905920879-0.5-return"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1063.1000000238419,
+              "animationMs": 13632,
+              "name": "cleaner-dock",
+              "id": "vehicle-preview-1795905920879-0.5-dock"
+            },
+            {
+              "kind": "cue",
+              "epoch": 0,
+              "visualMs": 1226.5,
+              "animationMs": 15488,
+              "name": "cleaner-motor",
+              "id": "vehicle-preview-1795905921467-0.5-out"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1248.4000000059605,
+              "animationMs": 22080,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905921488-0.5-entry"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1412.7000000178814,
+              "animationMs": 27648,
+              "name": "cart-chime",
+              "id": "vehicle-preview-1795905921488-0.5-arrival"
+            },
+            {
+              "kind": "cue",
+              "epoch": 1,
+              "visualMs": 1495.9000000059605,
+              "animationMs": 29824,
+              "name": "cart-roll",
+              "id": "vehicle-preview-1795905921488-0.5-exit"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

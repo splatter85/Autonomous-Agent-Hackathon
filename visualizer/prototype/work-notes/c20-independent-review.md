@@ -1,0 +1,56 @@
+# C20 independent rendered and evidence verification
+
+**Final qualified runtime: `49c6163f31981b0e672c352dedc6237a2a72ec69`.** The lead and three native GPT-6.2 Astra Ultra agents performed this qualification. The visual, runtime and audio reviewers rotated into nonauthor source and actual rendered verification. Service-tier selection was unavailable. This report records opened images and actual playback separately from numerical assertions and owner acceptance.
+
+## Evidence and source boundaries
+
+The lead read the C17–C19 closeouts, original owner inventory, C19 independent/Astra reviews, runtime contracts and baseline-real-r2 evidence before new qualification. C19 remains historical and unchanged. The final matrix/soaks were executed on a61fc64; ten primary work movies retain34af3b3 and six a61fc64. Fresh49c suite/source and blower-specific qualification cover the final delta. [Final source manifest](../evidence/c20/integration/candidate-4-qualified/source-manifest.json) and [source applicability table](c20-closeout.md).
+
+The original shared worktree acquired external recovery prose and a separate coordinator's commit. Its observed reports are preserved under integration/concurrent-recovery; they are not this team's independent verification. The reviewed pump patch was adopted unchanged and final publication moved to an isolated branch. [Boundary receipt](../evidence/c20/integration/isolated-delivery-boundary.json).
+
+## Independently verified significant repairs
+
+| Finding | Author / implementation source | Nonauthor evidence and verdict |
+| --- | --- | --- |
+| C20-01/02: actual finish/current-cast asset failures | Runtime,772670d | Lead opened the original failures and [corrected warning](../evidence/c20/runtime/final-772670d/chrome/desk-warning.png)/[current-cast Retry](../evidence/c20/runtime/final-772670d/chrome/active-cast-message.png). Audio reviewed request identity, focus, automatic preference and manual precedence. Actual404/retry tests preserve facts and usable finishes. |
+| C20-03: C-3PO's open dangling paper fingers | Visual,34af3b3 | Lead/audio independently opened the [matched comparison](../evidence/c20/visual/repair-calibration/c3po-before-after.jpg), corrected [dense pinch](../evidence/c20/visual/repair-calibration/native2-decoded/aureus-observatory-dispatch-normal/sequence-005.jpg) and [release](../evidence/c20/visual/repair-calibration/native2-decoded/aureus-observatory-dispatch-normal/sequence-009.jpg). Index finger now opposes the sheet edge, outer fingers tuck, and grip opens progressively as the sheet settles. |
+| C20-04: split note appears over completed result | Runtime,a61fc64 | Lead opened the original transition, rejected the [R3 keyboard overlap](../evidence/c20/visual/split-calibration/native-comparison/note-1.jpg), then accepted [R4 writing](../evidence/c20/runtime/split-calibration-4/aureus-stationery-writing.png) and [pickup](../evidence/c20/runtime/split-calibration-4/aureus-stationery-pickup.png). Visual/audio independently inspected all four exact-source split paths; separate stationery stays visible on bare desk and the inked result remains on the mat. Actual transfer error0.11scene unit and five Stop/reset checks corroborate the rendered result. |
+| C20-05: Sonny forearm obscures face during hat transfer | Visual,a61fc64 | Lead/runtime/audio opened [native crown sequence](../evidence/c20/runtime/sonny-hat-calibration/fixed-head.jpg). At63.36–64.24s the central face and opposite eye stay visible;64.56–65.68s the hat remains seated while the hand withdraws; by66.56s the same hand re-grasps and removes it. Brief far-eye overlap remains. |
+| C20-06: unexplained chest-level party-blower actuation | Visual designed the bounded candidate; external49c commit independently adopted | Lead/runtime/audio opened the [all-cast native sheet](../evidence/c20/visual/blower-native-comparison-49c/all-four-final-native.jpg), [Sonny pressure comparison](../evidence/c20/visual/blower-native-comparison-49c/nexus-press.jpg) and [Pixel release comparison](../evidence/c20/visual/blower-native-comparison-49c/pixel-release.jpg). Bellows visibly flattens as fingers close and ribbon extends, then folds reopen with recoil. All casts clear the held prop on Stop. Visual actually played the four final movies at1×; audio independently measured one cue/actual graph/Stop/facts for all four. |
+
+The first C-3PO calibration omitted a required SVG attributes object and failed browser mounting. Both source reviewers acknowledged missing it. It was corrected and freshly recorded before commit. Split-note calibrations with an unreachable location, clamped lean and keyboard overlap were rejected and preserved. The first blower mouth route crossed the throat/shoulders; the initial bellows compressed outside the fingers and was rejected. These were actual inspected failures, not successful tests.
+
+## Primary physical handling and anatomy
+
+The lead personally opened all four cross-cast20-phase boards, the C-3PO dispatch/direct-review sequences, full-scene Atlas reading, Sonny loading, Pixel writing, current split comparisons and contact/release details. The visual reviewer inspected the complete16-case sequential archive. Runtime independently reviewed Sonny and the remaining native films; audio independently reviewed Atlas/Pixel and cross-domain repairs.
+
+- **Pickup and reading:** corrected C-3PO fingers maintain the left-edge pinch through5.52–6.24s in the calibration and open through9.20–9.44s during placement. Atlas's optic remains visible above/right of the reading sheet. Other casts preserve their distinct palm/prong proportions and shoulder attachment.
+- **Writing:** exposed nib and ink progression remain joined. C-3PO's shaft is partly hidden by the dark fingers; this is retained as a readability limit. Native backlog evidence supports faster writing under verified queue state rather than decorative work fabrication.
+- **Rolling/loading:** the sheet progressively narrows while the opposite hand owns the open carrier; caps remain separately visible. The roll enters the same cylinder continuously. Arms and hands remain connected through the displayed fixed-camera path.
+- **Outbound dispatch:** the carrier moves behind the outlet's near rim before release and flight through the glass elbow. Local completion and direct review do not fabricate dispatch/delivery.
+- **Review:** C-3PO's direct-review receiving hand approaches at7.60–8.32s, closes and assumes ownership as the first hand releases. The sheet travels into the holder at9.20–10.00s; fingers open over the settled sheet at10.08–10.40s. Final split paths use separate resident stationery and preserve the independently completed result.
+- **Posture:** C-3PO's smaller registered head/shoulders and forearms remain coherent with the desk. Sonny's extreme uncapping pose reaches1.131 projected limb scale with connected bearings; this is a real2D-rig limitation. Atlas's arches and Pixel's outward upper-arm movement were judged on their distinct anatomy.
+
+[All20 requested phases and244 native intervals](c20-visual-owner-phases.md) · [C-3PO](../evidence/c20/robots/aureus.md) · [Sonny](../evidence/c20/robots/nexus.md) · [Atlas](../evidence/c20/robots/atlas.md) · [Pixel](../evidence/c20/robots/pixel.md).
+
+## Normal-speed movement and capture integrity
+
+Sixteen canonical work films total663.88s and16,597 encoded25fps frames. The decoder retains6,558 native80/160ms samples with frame timestamps, held-object owner and choreography state. The visual reviewer played four dispatch movies through at1×; runtime played the remaining twelve through. [Dispatch playback](../evidence/c20/visual/native-playback/receipt.json) · [Remaining playback](../evidence/c20/runtime/final-a61fc64/remaining-playback-r4/receipt.json). Concurrent playback dropped about4% of frames in that desktop, so detailed contact decisions also use the original decoded frames; playback is not claimed flawless.
+
+The final blower comparison uses four a61 stock and four49c final clips, each with a complete and interrupted gesture. The actual stage raster is calibrated from the recorded stamp and static background. Pixel has1px detected edge noise; four static regions identify the same projection, and the common fixed crop is disclosed rather than stretched. [Raster/paired receipt](../evidence/c20/visual/blower-native-comparison-49c/receipt.json), [static registration](../evidence/c20/visual/blower-native-comparison-49c/static-raster-registration.json), [actual1× playback](../evidence/c20/visual/blower-native-comparison-49c/playback/receipt.json). Each final movie runs8.68–8.72s;9 of217–218 player frames dropped per tile during four-way replay. Pressure chamber, fingers and connected ribbon remain visually coherent at that cadence.
+
+A split-note crop initially followed the resident note even during intake, hiding the relevant object. The decoder was corrected by phase and the same existing movie frames were re-cropped. All1,687 frame/PTS/state rows stayed unchanged. [Original-versus-corrected decoder receipt](../evidence/c20/visual/decoder-before-phase-focus/comparison.json). This was evidence framing repair, not a new application result.
+
+## Supplemental visual critique
+
+Reviewers actually opened room/material boards and gesture/head/idle/office/backlog sheets, plus native unforced idle periods and a140s passive office run. The observed automatic gathering lasted23.007s near the copier and preserved every work/role fact. Forced birthday setup/cake/banner/teardown and other celebrations are choreography evidence, not proof of long-run frequency. Contact shadows and material anchors remain aligned across36 combinations.
+
+Sonny cheek support and C19 crown/Stop repairs remain effective. Pixel's handheld hat remains a partial owner request; plausible crown reach still misses93.57scene units. Thumbs-up readability varies by anatomy, the tiny bird/confetti are faint against foliage, and fireworks draw over window mullions. These limits are not concealed by automated passes.
+
+## Engineering and owner acceptance boundary
+
+The final source has131 passing package tests and a matching recursive/HTTP source audit. The a61 numerical matrix has128 accepted cases with816 scheduler/frame pairs; failed assertions and exact-source correction receipts remain separate. Runtime41-cycle/752.53s and music600.124s sustained evidence, lifecycle cleanup and source-faithful facts support the standalone release.
+
+The full25fps cue audit has39 first-painted-state distances above80ms, with four closest-state distances above80. A quiet unrecorded probe and native full-cycle RAF tests provide complementary engineering evidence, not a universal decoded-optical80ms pass. Audio and hidden-tab successor limits are explicitly reconciled in the [audio report](c20-audio-qualification.md).
+
+**Independent verdict:** the demonstrated grip, stationery, crown and blower defects are materially improved within the existing fixed-camera rig, without breaking the tested other robots/outcomes. No confirmed P0/P1 remains. C21 integration may proceed in the standalone scope. Owner visual approval, music preference, physical listening/fatigue, C-3PO/Sonny rights, live ETHOS and unattended contest completion remain unestablished.

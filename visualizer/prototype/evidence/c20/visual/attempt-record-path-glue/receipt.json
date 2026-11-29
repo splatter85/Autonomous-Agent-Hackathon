@@ -1,0 +1,5 @@
+{
+    "source":  "772670d8aa54e840163539c33cb600433c85f8c7",
+    "recordingSHA256":  "47654cc10ea51ddd2596726c370e2885db650395d81b5183be0dff4260e2d743",
+    "status":  "Partial. Full Chrome recording and timestamps persisted. Receipt finalizer assumed Path; installed Playwright returned str. Per-cycle result was not saved. Excluded from matrix."
+}

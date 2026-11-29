@@ -1,0 +1,167 @@
+{
+  "profile": "c21.hermes-adapter-qualification.v1",
+  "sourceRevision": "2766a13ae79be767aee4ee53823f7bfcdc59641e",
+  "integrationRevision": "2bb29a84cd5fe41493e1a9aa4c3de8d28e5860ca",
+  "adapterGitBlob": "36f8b9b4f4643c21b9985a6e943dd6d0e51d66e9",
+  "servedViewerRevision": "b9de16bd7693204edc5e21b0987bf9bd790027d5",
+  "observedAt": [
+    "2026-11-29T16:18:54.033471+00:00",
+    "2026-11-29T16:19:01.004819+00:00"
+  ],
+  "route": "Two official one-shot publications followed by the official loopback adapter serving the same enrolled Hermes desk and a pinned canonical viewer release. No injected browser clock or fetch-response body. Mailpit access used its list endpoint. A single browser-side request was interrupted to test recovery.",
+  "filePublications": [
+    {
+      "generatedAt": "2026-11-29T16:18:54.199Z",
+      "expiresAt": "2026-11-29T16:19:54.199Z",
+      "sequence": 1,
+      "factsSha256": "c4f699bcc78f3363c5c1d0e61e46530722de119e3d7962a637bb2045ef078268",
+      "facetCounts": {
+        "received": 29,
+        "completed": 27,
+        "reviews": 25,
+        "dispatched": 6,
+        "delivered": 6
+      },
+      "pending": 0
+    },
+    {
+      "generatedAt": "2026-11-29T16:18:55.651Z",
+      "expiresAt": "2026-11-29T16:19:55.651Z",
+      "sequence": 1,
+      "factsSha256": "c4f699bcc78f3363c5c1d0e61e46530722de119e3d7962a637bb2045ef078268",
+      "facetCounts": {
+        "received": 29,
+        "completed": 27,
+        "reviews": 25,
+        "dispatched": 6,
+        "delivered": 6
+      },
+      "pending": 0
+    }
+  ],
+  "configuredScope": {
+    "source": "hermes-desk",
+    "run": "view-1795969136",
+    "worker": "worker",
+    "queue": "receiving"
+  },
+  "producer": "hermes-desk-view",
+  "profileVersion": 2,
+  "servedPublications": [
+    {
+      "generatedAt": "2026-11-29T16:18:56.770Z",
+      "expiresAt": "2026-11-29T16:19:56.770Z",
+      "seq": 1
+    },
+    {
+      "generatedAt": "2026-11-29T16:19:00.835Z",
+      "expiresAt": "2026-11-29T16:20:00.835Z",
+      "seq": 1
+    }
+  ],
+  "statusBadge": [
+    "ETHOS observations \u00b7 Current",
+    "ETHOS observations \u00b7 Last known",
+    "ETHOS observations \u00b7 Current"
+  ],
+  "observedCurrent": {
+    "received": 29,
+    "completed": 27,
+    "reviewCount": 25,
+    "pending": 0,
+    "dispatched": 6,
+    "delivered": 6,
+    "activity": "Stopped \u00b7 ETHOS observations"
+  },
+  "unknownFacets": [
+    "director",
+    "continuity",
+    "assignmentOrigins"
+  ],
+  "operatorSummary": {
+    "runState": "off",
+    "ordersUnreadable": 0,
+    "unreadableSourceSteps": []
+  },
+  "stage4": {
+    "renderedClosedOrderNumbers": [
+      "000024",
+      "000025",
+      "000026",
+      "000027",
+      "000028",
+      "000029"
+    ],
+    "effectiveReportsIndependentlyRecomputed": 4,
+    "independentlyMatchedTransferIDs": [
+      "t-000024",
+      "t-000026",
+      "t-000028"
+    ],
+    "destinationListReceiptMatches": {
+      "000024": {
+        "matches": 1,
+        "conflicts": 0,
+        "originalReceivedAt": [
+          "2026-11-29T11:10:26.601Z"
+        ]
+      },
+      "000026": {
+        "matches": 1,
+        "conflicts": 0,
+        "originalReceivedAt": [
+          "2026-11-29T11:16:27.724Z"
+        ]
+      },
+      "000028": {
+        "matches": 1,
+        "conflicts": 0,
+        "originalReceivedAt": [
+          "2026-11-29T11:21:56.667Z"
+        ]
+      }
+    },
+    "renderedReviewRowCount": 5,
+    "completedMeaning": "The adapter counts distinct closed task order numbers. Superseded 000026 and no-new-work duplicate 000029 appear in the closed list. Report effectiveness and delivery are verified separately."
+  },
+  "verification": {
+    "browser": "147.0.7727.15",
+    "observedScreenshot": "At 1440 x 900, Pixel is seated in the Bright studio. The source badge reads ETHOS observations / Current and the Work panel gives the matching source, worker, queue and two unavailable roles. The desk labels show 29 received, 27 completed, 25 needs review and 0 pending.",
+    "screenshotSha256": "c88065898123145be621279b5dce1f6dcebd2f741f0aceded2c41ac0850ff13d",
+    "clientOnlyDroppedRequests": 1,
+    "consolePageErrors": [],
+    "source39BeforeAndAfter": "982c5b688f41f947337170ea03015d2189abf13e75159d0d6195519b32a748f3",
+    "release75FileDigestBeforeAndAfter": "6408366d27cef7e2e16802d2005ac8e77ae4b95f2e355cc8547692936c13edc6",
+    "releaseManifestSha256": "5329fd1353683af720692bf5b538c5a3eb925e131aac720fc5cc78c36997f040",
+    "servedConfigEnabled": true,
+    "onDiskConfig": {
+      "enabled": false
+    },
+    "upstreamReaderAcceptanceTestsPassed": 2
+  },
+  "scopeResults": {
+    "stableActualSourceToBrowser": "pass",
+    "stage4CheckedIdentities": "pass",
+    "sameScopeFetchInterruptionAndRecovery": "pass",
+    "completeAuthoritativeSourceCut": "open",
+    "coverageAndCrossProcessResume": "open",
+    "ownerAcceptance": "open"
+  },
+  "remainingSourceSemantics": [
+    "The adapter issues its own heartbeat on collection and sequences fact differences. Its serial reads across independent sources have no shared committed watermark. The two stable actual observations establish no source ordering across concurrent changes.",
+    "Scratch coverage checks at the same revision: when two of three intake directories were missing the surviving directory still supplied a complete Received list; an unreadable order still produced known-empty pending.",
+    "Scratch resume checks: in-memory publication started a new run for a previously exited queue submission, or a lost cumulative ID after an omitted facet. Resuming from only the last saved publication reused the same run and sequence 3 for both regressions.",
+    "Entry ownership must bind this specific desk when configuring the generic hermes-desk/worker/receiving identifiers."
+  ],
+  "externalOriginalSha256": {
+    "current-1.json": "0dc0c242b6276a32fb138cc7edd66b68c7566cefdc0f536eb297e8268e9ae5de",
+    "current-2.json": "52397a4e132d189485bd824c165a29b3ff5b6df444487e8b56e30e6712573e81",
+    "summary-1.json": "fbe3423dca4b3d351ae5fe4921bff5a9f6078ffdd0c0d2bacfd831bb5d52d060",
+    "summary-2.json": "de1a37db10ea0fde1303e80351f80f9ebd30f819ba2cb5ca06438dc617b64d63",
+    "served-first.json": "47fcdd3c842d1f2d76a2bc7c4b304793a52f64e2c31215a341750aed1d4523e1",
+    "served-recovery.json": "3e0ea3755eb81dbb6e6f8497ada9d0029bdef7172e7d02dbcb88d9e5866e74ca",
+    "browser.json": "7ceec9dd4732f03735b664cc25b12e0456487c8c493418177707f153829863f7",
+    "qualification.json": "e2f296768b8e72ee653cf6162968a3d444cad8795a9160280fc5b07bab6b713d",
+    "coverage-and-resume.json": "91d440d97f9401296d0f8f986511a9d70ad60a0fcaed7d7d8a929788ffbb2aaf"
+  }
+}

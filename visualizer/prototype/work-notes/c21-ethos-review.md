@@ -1,0 +1,16 @@
+# Independent review of the C21 ETHOS qualification
+
+The saved Stage 4 results support six historical order registrations, four effective receiving reports, and three matching destination receipts. A second reviewer checked the producer records directly on Windows Splatter and ran the receiving verifier on a separate disposable copy. AV16 remains open for a maintained connection from the contest producer to the Visualizer. [Independent evidence](../evidence/c21/ethos/independent-review.json) · [Qualification](c21-ethos-qualification.md)
+
+| Case | Order evidence | Effective report | Destination evidence |
+| --- | --- | --- | --- |
+| 801 | 000024 was captured by mail and registered as new. | 000024 | One recorded match for 000024. |
+| 802 | 000025 was captured and registered as a desk drop. | 000025 | The submission has no outgoing reply ID. |
+| 803 | Mail order 000026 and desk-drop revision 000027 share a shipment. The revision explicitly supersedes 000026. | 000027 | One recorded match for 000026. The revision has no outgoing reply ID. |
+| 804 | Both 000028 and 000029 were captured by mail. The ledger registers 000029 as a desk drop and a duplicate of 000028, with no further work required. | 000028 | One recorded match for 000028. The duplicate has no outgoing reply ID. |
+
+All six original capture, registration and closed-task records matched the expected order identities. The capture and registration times also matched the receipt. The reviewer reconstructed the manifest for the same 39 selected desk files before and after the offline check. Both digests matched the qualification run. For each effective report, the reviewer recomputed its table and input digests using a disposable copy of the ledger, slips, purchase order, dock count and report. The verifier returned an empty problems list for each case. The report prose retains the original Builder grades and findings, including the supplier-claim wording in case 801. [Builder Stage 4 evaluation](../../../docs/evidence/STAGE4_LIVE_2026-11-29.md)
+
+The review traced the report verifier's successful path through `ledger.record_report`, which writes to the ledger under its supplied root. The qualification harness passes the disposable copy as that root. Its sole HTTP operation requests the paged message list on the configured numeric loopback Mailpit endpoint. It uses neither message detail nor a send operation. The retained 15:18 UTC destination observation recorded one matching outgoing Message-ID, sole recipient and subject for each of the three orders, with zero conflicts. The reviewer compared sender, thread headers and outgoing Message-ID against the three saved copies offline and used the existing observation for the destination counts. This review made no additional mailbox request. [Qualification harness](../qa/c21-ethos-destination.py) · [Destination receipt](../evidence/c21/ethos/stage4-readback.json)
+
+The checked-in observation-source configuration is disabled. The historical evidence establishes the reviewed contest jobs and their reported destinations. Connecting a particular contest entry to the canonical viewer still requires its source-bound publication and a qualified screen readback. [Observation configuration](../observation-source.json) · [Runtime interface](../RUNTIME_INTERFACE.md#c16-maintained-publication-reader)

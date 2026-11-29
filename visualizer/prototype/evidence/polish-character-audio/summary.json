@@ -1,0 +1,25 @@
+{
+  "cases": 8,
+  "stampContacts": 12,
+  "captures": 15,
+  "motionStyles": [
+    "deliberate and restrained",
+    "fluid and considered",
+    "lively and curious",
+    "precise mechanical pulses"
+  ],
+  "rooms": [
+    "bright",
+    "conservatory",
+    "observatory",
+    "study"
+  ],
+  "packageTests": 152,
+  "cacheBoundObserved": 96,
+  "motif": "motif-wonder",
+  "motifDisposition": "played",
+  "pageErrors": 0,
+  "failedResources": 0,
+  "reducedMotion": "passed dispatch",
+  "interruption": "passed Stop while stamp held and Reset"
+}

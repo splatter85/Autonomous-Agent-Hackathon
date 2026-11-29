@@ -1,8 +1,16 @@
 # Imported observations
 
-The workshop can settle a sanitized JSON export into counters, review entries, independent role signs and a worker activity label. The included example is authored test data. The adapter reads the supplied object in memory. Its view describes the end of that export. A fresh live observation from the contest entry has yet to be qualified.
+The workshop can settle a sanitized JSON export into counters, review entries, independent role signs and a worker activity label. The included example is authored test data. The adapter reads the supplied object in memory. Its view describes the end of that export. C21 below records a bounded actual Hermes source-to-screen check; full source coverage, consistent-cut and restart-history qualification remain open.
 
-## What the inspected sources establish
+## C21 actual destination and entry ownership
+
+C21 checked the real Hermes receiving desk on Windows Splatter: six historical inputs join their work orders, receiving ledger and closed Worker tasks; four effective report tables recompute from owner-authoritative inputs; three independent destination receipts occur exactly once. The [qualification](work-notes/c21-ethos-qualification.md) and [independent review](work-notes/c21-ethos-review.md) preserve source pins, read-only checks, the known duplicate-route ledger discrepancy and Builder's two PASS/two PARTIAL report grades. Recalculation used disposable copies because the source verifier can write its ledger.
+
+These destination facts do not provide a joined observation watermark, maintained heartbeat or complete source/run/worker/queue binding. Upstream `2766a13ae79be767aee4ee53823f7bfcdc59641e` subsequently supplied `tools/desk_view.py`. Its real loopback feed and actual browser projection/recovery are checked in the [adapter qualification](work-notes/c21-adapter-qualification.md). The initial missing-publisher finding is historical. Full AV16 qualification remains blocked on coverage, consistent source cuts and restart history; canonical `observation-source.json` remains disabled. Do not manufacture freshness or sequence numbers from a viewer poll, mistake a missing desk file for an empty queue, or infer dispatch from delivery. Unknown and last-known facets retain their existing meanings.
+
+The canonical viewer and observation schema stay in this repository. Each entry owns a small read-only adapter from its own files and receipts to this contract. Animation, camera and input behavior remain shared viewer code. The [distribution contract](../RUNTIME_DISTRIBUTION.md) supplies commit-pinned release copies without runtime repository links. Keep adapter code/state outside the managed viewer copy; only its observation configuration is explicitly entry-owned. Qualify each adapter's supported facets, consistent cut, restart/freshness rules and destination trace separately.
+
+## What the original inspected sources establish
 
 Inspection used the tracked APL tree at `ff7db7d67c25ff83ce9d997a640260e4e1bf2ea9`. No Hermes session, private runtime store or running contest workload was opened.
 
@@ -93,3 +101,12 @@ An authored version 2 snapshot may include the complete `facts.assignmentOrigins
 ```
 
 A newer complete list replaces the prior origin facts. An empty list clears them. Omission from a later snapshot or a disconnect marks retained origins as last known. Matching repeats at the same sequence compare independent of list order. Conflicting origin records at the same cut reject the entire input. Gaps and older snapshots follow normal replay rules. Attribution metadata can label an independently evidenced work row. A metadata-only ID, an identically named review, a queue or an observation publisher cannot establish the sender or create a work item. The UI labels the publisher separately and can show an unknown sender alongside a known assignment source. Demo data, imported observations and maintained fixtures retain their original source labels. Actual producer adoption and destination qualification remain AV16 dependencies.
+
+
+## P40 read-only physical navigation
+
+The physical status controls open source-specific projections in the existing Work panel without changing the observation interface or acceptance rules. `projectStatusWorkPage({observation,demoState},facet,pageIndex)` supports intake, completed, dispatch, review, director and continuity. It selects typed accepted identities before the existing bounded paging and detail formatting.
+
+The Pending plaque opens Intake: the pending Worker queue and cumulative Received count retain separate values, quality and watermarks. Completion remains independent of dispatch and delivery. Dispatch rows use transfer identity; an unnamed work binding is explicitly unavailable, and delivery-only evidence does not add dispatch membership. Reviews remain slip identities, including when their text matches another namespace. Each role retains its own accepted boolean, quality and field position; the panel creates no role work rows or invented history. Aggregate-only counts do not create individual work records.
+
+All views retain source/run/worker/queue provenance and distinguish authored demonstration, saved observations and a maintained fixture or producer. User inspection changes only presentation and focus. Actual ETHOS producer qualification, authorized attachment and independent destination evidence remain required under AV16. [D2 source projection review](work-notes/polish-d2-projection.md).

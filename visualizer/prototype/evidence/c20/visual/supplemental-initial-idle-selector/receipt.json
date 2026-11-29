@@ -1,0 +1,3708 @@
+{
+ "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+ "clock": "controlled presentation RAF, 32 ms steps",
+ "headed": true,
+ "mute": true,
+ "errors": [],
+ "samples": [
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    620.4822239858119,
+    425.9755767873678
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "At rest",
+   "behavior": "",
+   "view": "front",
+   "expression": "neutral",
+   "gaze": [
+    0,
+    0
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    551.5401930011958,
+    311.5318053529053
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 9728,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 1984,
+   "sheet": "pixel-doze-spontaneous-01.jpg",
+   "tile": 0
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    620.4822239858119,
+    425.9755767873678
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Patient sitting",
+   "behavior": "",
+   "view": "front",
+   "expression": "neutral",
+   "gaze": [
+    -0.6699999998060565,
+    0
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    551.5401930011958,
+    311.5318053529053
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 12544,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 4800,
+   "sheet": "pixel-doze-spontaneous-01.jpg",
+   "tile": 1
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    618.9375690684748,
+    429.75069429981704
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Relaxing",
+   "behavior": "",
+   "view": "front",
+   "expression": "neutral",
+   "gaze": [
+    5.787024270671752e-41,
+    0.0999999696726618
+   ],
+   "blink": false,
+   "recline": 7,
+   "neck": [
+    553.405799068519,
+    317.9005126350198
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 29344,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 21600,
+   "sheet": "pixel-doze-spontaneous-01.jpg",
+   "tile": 2
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    618.9375690684748,
+    429.75069429981704
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Relaxing",
+   "behavior": "",
+   "view": "front",
+   "expression": "neutral",
+   "gaze": [
+    3.731163350517138e-68,
+    0.1
+   ],
+   "blink": false,
+   "recline": 7,
+   "neck": [
+    553.405799068519,
+    317.9005126350198
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 32224,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 24480,
+   "sheet": "pixel-doze-spontaneous-01.jpg",
+   "tile": 3
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.6996738877747,
+    427.913551115631
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Relaxing",
+   "behavior": "",
+   "view": "front",
+   "expression": "neutral",
+   "gaze": [
+    -0.6699873868575165,
+    0.05298338975171631
+   ],
+   "blink": false,
+   "recline": 3.580762858443338,
+   "neck": [
+    552.5229697774012,
+    314.78412223715054
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 34624,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 26880,
+   "sheet": "pixel-doze-spontaneous-01.jpg",
+   "tile": 4
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    620.4822239858119,
+    425.9755767873678
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Patient sitting",
+   "behavior": "",
+   "view": "front",
+   "expression": "neutral",
+   "gaze": [
+    -0.2933100827324433,
+    7.742e-320
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    551.5401930011958,
+    311.5318053529053
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 81280,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 73536,
+   "sheet": "pixel-doze-spontaneous-01.jpg",
+   "tile": 5
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    620.4822239858119,
+    425.9755767873678
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Patient sitting",
+   "behavior": "",
+   "view": "front",
+   "expression": "neutral",
+   "gaze": [
+    -0.19842206703804155,
+    4.79e-321
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    551.5401930011958,
+    311.5318053529053
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 81408,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 73664,
+   "sheet": "pixel-doze-spontaneous-01.jpg",
+   "tile": 6
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    620.4822239858119,
+    425.9755767873678
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Patient sitting",
+   "behavior": "",
+   "view": "front",
+   "expression": "neutral",
+   "gaze": [
+    -0.07896692387030965,
+    7.4e-323
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    551.5401930011958,
+    311.5318053529053
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 81600,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 73856,
+   "sheet": "pixel-doze-spontaneous-01.jpg",
+   "tile": 7
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    620.4822239858119,
+    425.9755767873678
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Patient sitting",
+   "behavior": "",
+   "view": "front",
+   "expression": "neutral",
+   "gaze": [
+    -0.02577354386956695,
+    0
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    551.5401930011958,
+    311.5318053529053
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 81728,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 73984,
+   "sheet": "pixel-doze-spontaneous-01.jpg",
+   "tile": 8
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    620.4705039658631,
+    426.0050014564265
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -0.0006471524698313287,
+    0.0033623343721372444
+   ],
+   "blink": false,
+   "recline": 0.054171379484445614,
+   "neck": [
+    551.5555040973996,
+    311.5809187395778
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 81920,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 74176,
+   "sheet": "pixel-doze-spontaneous-01.jpg",
+   "tile": 9
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    620.4482839766578,
+    426.0607561318542
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -4.004377487911246e-05,
+    0.010931741727938194
+   ],
+   "blink": false,
+   "recline": 0.1568344701155576,
+   "neck": [
+    551.5844836563336,
+    311.6739961952819
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 82048,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 74304,
+   "sheet": "pixel-doze-spontaneous-01.jpg",
+   "tile": 10
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    620.3959495271321,
+    426.1919001391493
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -6.163502953609177e-07,
+    0.0298492089119997
+   ],
+   "blink": false,
+   "recline": 0.39839721699554814,
+   "neck": [
+    551.6524787903822,
+    311.8930566567203
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 82240,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 74496,
+   "sheet": "pixel-doze-spontaneous-01.jpg",
+   "tile": 11
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    620.3499618935903,
+    426.3069401320681
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -3.813783246557001e-08,
+    0.04688684557701445
+   ],
+   "blink": false,
+   "recline": 0.6103962009599915,
+   "neck": [
+    551.7119293775803,
+    312.0853454955484
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 82368,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 74624,
+   "sheet": "pixel-doze-spontaneous-01.jpg",
+   "tile": 12
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    620.2670145833866,
+    426.5139497442834
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -5.870141957280994e-10,
+    0.0780110235299948
+   ],
+   "blink": false,
+   "recline": 0.9921076838400056,
+   "neck": [
+    551.8184466080734,
+    312.4316944430973
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 82560,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 74816,
+   "sheet": "pixel-doze-spontaneous-01.jpg",
+   "tile": 13
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    620.2039735843896,
+    426.67085795912567
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -3.6322606186925094e-11,
+    0.10184703740437814
+   ],
+   "blink": false,
+   "recline": 1.2816357558044507,
+   "neck": [
+    551.8987891406565,
+    312.6944839780165
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 82688,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 74944,
+   "sheet": "pixel-doze-spontaneous-01.jpg",
+   "tile": 14
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    620.1005129453262,
+    426.927621462464
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -5.590743909427796e-13,
+    0.14115902396932095
+   ],
+   "blink": false,
+   "recline": 1.7557857666844336,
+   "neck": [
+    552.029523091823,
+    313.1250316707776
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 82880,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 75136,
+   "sheet": "pixel-doze-spontaneous-02.jpg",
+   "tile": 0
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    620.0271870437397,
+    427.1090162104623
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -3.459377827519465e-14,
+    0.16911373020452258
+   ],
+   "blink": false,
+   "recline": 2.091036121315544,
+   "neck": [
+    552.1213295165934,
+    313.42957563989444
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 83008,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 75264,
+   "sheet": "pixel-doze-spontaneous-02.jpg",
+   "tile": 1
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.9134269549985,
+    427.3895206077018
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -5.324644222962155e-16,
+    0.2125939846568518
+   ],
+   "blink": false,
+   "recline": 2.609914452195564,
+   "neck": [
+    552.2623925246494,
+    313.90113967959974
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 83200,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 75456,
+   "sheet": "pixel-doze-spontaneous-02.jpg",
+   "tile": 2
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.8366835069887,
+    427.578109406925
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -3.2947236472918936e-17,
+    0.2419876890395771
+   ],
+   "blink": false,
+   "recline": 2.9590802841600086,
+   "neck": [
+    552.3566134556124,
+    314.2186029796924
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 83328,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 75584,
+   "sheet": "pixel-doze-spontaneous-02.jpg",
+   "tile": 3
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.7230195234483,
+    427.8565025394821
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -5.071209942797398e-19,
+    0.2856166700465354
+   ],
+   "blink": false,
+   "recline": 3.4749767270399903,
+   "neck": [
+    552.4947892154399,
+    314.6878683428524
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 83520,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 75776,
+   "sheet": "pixel-doze-spontaneous-02.jpg",
+   "tile": 4
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.6498576175109,
+    428.0351107933536
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -3.137906425158561e-20,
+    0.31376967835457065
+   ],
+   "blink": false,
+   "recline": 3.8062512310044356,
+   "neck": [
+    552.5828644750911,
+    314.98932400796866
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 83648,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 75904,
+   "sheet": "pixel-doze-spontaneous-02.jpg",
+   "tile": 5
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.5468902125416,
+    428.28572010646315
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -4.82983824027598e-22,
+    0.3535278445828283
+   ],
+   "blink": false,
+   "recline": 4.271455577884453,
+   "neck": [
+    552.705686215592,
+    315.4128201083262
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 83840,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 76096,
+   "sheet": "pixel-doze-spontaneous-02.jpg",
+   "tile": 6
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.4844334872853,
+    428.43728969382494
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -2.988553149562241e-23,
+    0.37776046259395124
+   ],
+   "blink": false,
+   "recline": 4.553031948515564,
+   "neck": [
+    552.7795382033715,
+    315.6692485259823
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 83968,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 76224,
+   "sheet": "pixel-doze-spontaneous-02.jpg",
+   "tile": 7
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.4029276509224,
+    428.63460115578937
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -4.599954979257726e-25,
+    0.4096282727101734
+   ],
+   "blink": false,
+   "recline": 4.91983399139555,
+   "neck": [
+    552.8751902766736,
+    316.0033909979795
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 84160,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 76416,
+   "sheet": "pixel-doze-spontaneous-02.jpg",
+   "tile": 8
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.3583983625183,
+    428.7421599423085
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -2.846308562979878e-26,
+    0.4272608062021619
+   ],
+   "blink": false,
+   "recline": 5.119905423359996,
+   "neck": [
+    552.9270998215353,
+    316.18569309177997
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 84288,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 76544,
+   "sheet": "pixel-doze-spontaneous-02.jpg",
+   "tile": 9
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.3092258112373,
+    428.86075165044576
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -4.381013350457235e-28,
+    0.447218718873016
+   ],
+   "blink": false,
+   "recline": 5.340594954240004,
+   "neck": [
+    552.9841426566412,
+    316.3868326486686
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 84480,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 76736,
+   "sheet": "pixel-doze-spontaneous-02.jpg",
+   "tile": 10
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.2898800658238,
+    428.90735818306825
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -2.7108343168932e-29,
+    0.45557147362364764
+   ],
+   "blink": false,
+   "recline": 5.427354642204447,
+   "neck": [
+    553.0065059333,
+    316.4659139628734
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 84608,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 76864,
+   "sheet": "pixel-doze-spontaneous-02.jpg",
+   "tile": 11
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.2825980825249,
+    428.9248924010394
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -4.172492570781998e-31,
+    0.4598661727788154
+   ],
+   "blink": true,
+   "recline": 5.46,
+   "neck": [
+    553.014911645929,
+    316.4956678238193
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 84800,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 77056,
+   "sheet": "pixel-doze-spontaneous-02.jpg",
+   "tile": 12
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.2825980825249,
+    428.9248924010394
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -2.581808166979743e-32,
+    0.4599917191892674
+   ],
+   "blink": true,
+   "recline": 5.46,
+   "neck": [
+    553.014911645929,
+    316.4956678238193
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 84928,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 77184,
+   "sheet": "pixel-doze-spontaneous-02.jpg",
+   "tile": 13
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.2825980825249,
+    428.9248924010394
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -3.97389664457744e-34,
+    0.4599998725424824
+   ],
+   "blink": true,
+   "recline": 5.46,
+   "neck": [
+    553.014911645929,
+    316.4956678238193
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 85120,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 77376,
+   "sheet": "pixel-doze-spontaneous-02.jpg",
+   "tile": 14
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.2825980825249,
+    428.9248924010394
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -2.4589232066099415e-35,
+    0.45999999211332665
+   ],
+   "blink": true,
+   "recline": 5.46,
+   "neck": [
+    553.014911645929,
+    316.4956678238193
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 85248,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 77504,
+   "sheet": "pixel-doze-spontaneous-03.jpg",
+   "tile": 0
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.2825980825249,
+    428.9248924010394
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -3.3121682227559824e-88,
+    0.46
+   ],
+   "blink": true,
+   "recline": 5.46,
+   "neck": [
+    553.014911645929,
+    316.4956678238193
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 90848,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 83104,
+   "sheet": "pixel-doze-spontaneous-03.jpg",
+   "tile": 1
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.2825980825249,
+    428.9248924010394
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -2.049466313685849e-89,
+    0.46
+   ],
+   "blink": true,
+   "recline": 5.46,
+   "neck": [
+    553.014911645929,
+    316.4956678238193
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 90976,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 83232,
+   "sheet": "pixel-doze-spontaneous-03.jpg",
+   "tile": 2
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.2825980825249,
+    428.9248924010394
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -1.2681457850103023e-90,
+    0.46
+   ],
+   "blink": true,
+   "recline": 5.46,
+   "neck": [
+    553.014911645929,
+    316.4956678238193
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 91104,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 83360,
+   "sheet": "pixel-doze-spontaneous-03.jpg",
+   "tile": 3
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.2825980825249,
+    428.9248924010394
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -7.84689029187872e-92,
+    0.46
+   ],
+   "blink": true,
+   "recline": 5.46,
+   "neck": [
+    553.014911645929,
+    316.4956678238193
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 91232,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 83488,
+   "sheet": "pixel-doze-spontaneous-03.jpg",
+   "tile": 4
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.2825980825249,
+    428.9248924010394
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -4.855410787986043e-93,
+    0.46
+   ],
+   "blink": true,
+   "recline": 5.46,
+   "neck": [
+    553.014911645929,
+    316.4956678238193
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 91360,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 83616,
+   "sheet": "pixel-doze-spontaneous-03.jpg",
+   "tile": 5
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.2825980825249,
+    428.9248924010394
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -3.004376643890463e-94,
+    0.46
+   ],
+   "blink": true,
+   "recline": 5.46,
+   "neck": [
+    553.014911645929,
+    316.4956678238193
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 91488,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 83744,
+   "sheet": "pixel-doze-spontaneous-03.jpg",
+   "tile": 6
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.2825980825249,
+    428.9248924010394
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -1.8590144917683677e-95,
+    0.46
+   ],
+   "blink": true,
+   "recline": 5.46,
+   "neck": [
+    553.014911645929,
+    316.4956678238193
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 91616,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 83872,
+   "sheet": "pixel-doze-spontaneous-03.jpg",
+   "tile": 7
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.2825980825249,
+    428.9248924010394
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -1.1503001421717891e-96,
+    0.46
+   ],
+   "blink": true,
+   "recline": 5.46,
+   "neck": [
+    553.014911645929,
+    316.4956678238193
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 91744,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 84000,
+   "sheet": "pixel-doze-spontaneous-03.jpg",
+   "tile": 8
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.2825980825249,
+    428.9248924010394
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -7.11769823710071e-98,
+    0.46
+   ],
+   "blink": true,
+   "recline": 5.46,
+   "neck": [
+    553.014911645929,
+    316.4956678238193
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 91872,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 84128,
+   "sheet": "pixel-doze-spontaneous-03.jpg",
+   "tile": 9
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.2825980825249,
+    428.9248924010394
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -4.404209504727732e-99,
+    0.46
+   ],
+   "blink": true,
+   "recline": 5.46,
+   "neck": [
+    553.014911645929,
+    316.4956678238193
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 92000,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 84256,
+   "sheet": "pixel-doze-spontaneous-03.jpg",
+   "tile": 10
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.2825980825249,
+    428.9248924010394
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -2.7251873731352796e-100,
+    0.46
+   ],
+   "blink": true,
+   "recline": 5.46,
+   "neck": [
+    553.014911645929,
+    316.4956678238193
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 92128,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 84384,
+   "sheet": "pixel-doze-spontaneous-03.jpg",
+   "tile": 11
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.2825980825249,
+    428.9248924010394
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -1.6862608853470248e-101,
+    0.46
+   ],
+   "blink": true,
+   "recline": 5.46,
+   "neck": [
+    553.014911645929,
+    316.4956678238193
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 92256,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 84512,
+   "sheet": "pixel-doze-spontaneous-03.jpg",
+   "tile": 12
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.2825980825249,
+    428.9248924010394
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -1.0434056026686941e-102,
+    0.46
+   ],
+   "blink": true,
+   "recline": 5.46,
+   "neck": [
+    553.014911645929,
+    316.4956678238193
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 92384,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 84640,
+   "sheet": "pixel-doze-spontaneous-03.jpg",
+   "tile": 13
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.2825980825249,
+    428.9248924010394
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -6.456268191599381e-104,
+    0.46
+   ],
+   "blink": true,
+   "recline": 5.46,
+   "neck": [
+    553.014911645929,
+    316.4956678238193
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 92512,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 84768,
+   "sheet": "pixel-doze-spontaneous-03.jpg",
+   "tile": 14
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.2825980825249,
+    428.9248924010394
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Dozing",
+   "behavior": "",
+   "view": "front",
+   "expression": "sleepy",
+   "gaze": [
+    -3.994937237757329e-105,
+    0.46
+   ],
+   "blink": true,
+   "recline": 5.46,
+   "neck": [
+    553.014911645929,
+    316.4956678238193
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 92640,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 84896,
+   "sheet": "pixel-doze-spontaneous-04.jpg",
+   "tile": 0
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.2829593117724,
+    428.92401851527507
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Waking",
+   "behavior": "",
+   "view": "front",
+   "expression": "wake",
+   "gaze": [
+    2.0273401163421937e-05,
+    0.4599312885226201
+   ],
+   "blink": false,
+   "recline": 5.45837292,
+   "neck": [
+    553.0144928076768,
+    316.4941851587348
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 92768,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 85024,
+   "sheet": "pixel-doze-spontaneous-04.jpg",
+   "tile": 1
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.2966348674374,
+    428.8910911891155
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Waking",
+   "behavior": "",
+   "view": "front",
+   "expression": "wake",
+   "gaze": [
+    0.0005741403567559392,
+    0.45623288528560246
+   ],
+   "blink": false,
+   "recline": 5.397072084444444,
+   "neck": [
+    552.9987043410301,
+    316.4383056365366
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 92896,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 85152,
+   "sheet": "pixel-doze-spontaneous-04.jpg",
+   "tile": 2
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.3284404318736,
+    428.81443419107563
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Waking",
+   "behavior": "",
+   "view": "front",
+   "expression": "wake",
+   "gaze": [
+    0.0006830419075933382,
+    0.4458652322696886
+   ],
+   "blink": false,
+   "recline": 5.254390555555554,
+   "neck": [
+    552.9618879871716,
+    316.30825507341024
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 93024,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 85280,
+   "sheet": "pixel-doze-spontaneous-04.jpg",
+   "tile": 3
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.3761284436235,
+    428.6993523502442
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Waking",
+   "behavior": "",
+   "view": "front",
+   "expression": "wake",
+   "gaze": [
+    0.00010392426260243768,
+    0.42929488887588285
+   ],
+   "blink": false,
+   "recline": 5.040267959999998,
+   "neck": [
+    552.90645973721,
+    316.1131272619814
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 93152,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 85408,
+   "sheet": "pixel-doze-spontaneous-04.jpg",
+   "tile": 4
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.4374328409942,
+    428.5511389775122
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Waking",
+   "behavior": "",
+   "view": "front",
+   "expression": "wake",
+   "gaze": [
+    6.4305089915123454e-06,
+    0.40733631281485855
+   ],
+   "blink": false,
+   "recline": 4.764643924444441,
+   "neck": [
+    552.8347973247086,
+    315.86200097739015
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 93280,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 85536,
+   "sheet": "pixel-doze-spontaneous-04.jpg",
+   "tile": 5
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.5100811850732,
+    428.3750882091126
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Waking",
+   "behavior": "",
+   "view": "front",
+   "expression": "wake",
+   "gaze": [
+    3.9789982487642074e-07,
+    0.3808254886587978
+   ],
+   "blink": false,
+   "recline": 4.4374580755555515,
+   "neck": [
+    552.749270059467,
+    315.5639869899212
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 93408,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 85664,
+   "sheet": "pixel-doze-spontaneous-04.jpg",
+   "tile": 6
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.5918098664694,
+    428.1764967689045
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Waking",
+   "behavior": "",
+   "view": "front",
+   "expression": "wake",
+   "gaze": [
+    2.4620799200445743e-08,
+    0.3505997329948814
+   ],
+   "blink": false,
+   "recline": 4.068650039999995,
+   "neck": [
+    552.6522658943215,
+    315.2281708314539
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 93536,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 85792,
+   "sheet": "pixel-doze-spontaneous-04.jpg",
+   "tile": 7
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.6803738813579,
+    427.9606725207159
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Waking",
+   "behavior": "",
+   "view": "front",
+   "expression": "wake",
+   "gaze": [
+    1.5234582057354198e-09,
+    0.31749644483122047
+   ],
+   "blink": false,
+   "recline": 3.6681594444444396,
+   "neck": [
+    552.5462123455757,
+    314.86364615226057
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 93664,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 85920,
+   "sheet": "pixel-doze-spontaneous-04.jpg",
+   "tile": 8
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.7735267492545,
+    427.73293648959634
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Waking",
+   "behavior": "",
+   "view": "front",
+   "expression": "wake",
+   "gaze": [
+    9.426683860776404e-11,
+    0.2823530282758762
+   ],
+   "blink": false,
+   "recline": 3.2459259155555493,
+   "neck": [
+    552.4335937737955,
+    314.47948919225314
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 93792,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 86048,
+   "sheet": "pixel-doze-spontaneous-04.jpg",
+   "tile": 9
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.8690526127133,
+    427.4986262495596
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Waking",
+   "behavior": "",
+   "view": "front",
+   "expression": "wake",
+   "gaze": [
+    5.832937738395373e-12,
+    0.24600688775247864
+   ],
+   "blink": false,
+   "recline": 2.811889079999993,
+   "neck": [
+    552.3169635675089,
+    314.08476301781957
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 93920,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 86176,
+   "sheet": "pixel-doze-spontaneous-04.jpg",
+   "tile": 10
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    619.9647560658082,
+    427.2630975814916
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Waking",
+   "behavior": "",
+   "view": "front",
+   "expression": "wake",
+   "gaze": [
+    3.6092398092996725e-13,
+    0.2092954277041843
+   ],
+   "blink": false,
+   "recline": 2.375988564444437,
+   "neck": [
+    552.1989519062017,
+    313.6885088816106
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 94048,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 86304,
+   "sheet": "pixel-doze-spontaneous-04.jpg",
+   "tile": 11
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    620.0584548484949,
+    427.031727140733
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Waking",
+   "behavior": "",
+   "view": "front",
+   "expression": "wake",
+   "gaze": [
+    2.2332849389572132e-14,
+    0.173056052575358
+   ],
+   "blink": false,
+   "recline": 1.9481639955555483,
+   "neck": [
+    552.0822686006603,
+    313.29977450729893
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 94176,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 86432,
+   "sheet": "pixel-doze-spontaneous-04.jpg",
+   "tile": 12
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    620.1479919191778,
+    426.8099085723454
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Waking",
+   "behavior": "",
+   "view": "front",
+   "expression": "wake",
+   "gaze": [
+    1.3818870128058623e-15,
+    0.13812616681043918
+   ],
+   "blink": false,
+   "recline": 1.5383549999999926,
+   "neck": [
+    551.9697020087389,
+    312.92756943015024
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 94304,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 86560,
+   "sheet": "pixel-doze-spontaneous-04.jpg",
+   "tile": 13
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    620.2312338952812,
+    426.60305329416065
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Waking",
+   "behavior": "",
+   "view": "front",
+   "expression": "wake",
+   "gaze": [
+    8.550685507480131e-17,
+    0.10534317485387205
+   ],
+   "blink": false,
+   "recline": 1.1565012044444378,
+   "neck": [
+    551.8641126783367,
+    312.5808954330936
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 94432,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 86688,
+   "sheet": "pixel-doze-spontaneous-04.jpg",
+   "tile": 14
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    620.3060559398754,
+    426.416588138317
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Waking",
+   "behavior": "",
+   "view": "front",
+   "expression": "wake",
+   "gaze": [
+    5.290897299872256e-18,
+    0.07554448115010097
+   ],
+   "blink": false,
+   "recline": 0.8125422355555489,
+   "neck": [
+    551.768422752484,
+    312.26874869798553
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 94560,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 86816,
+   "sheet": "pixel-doze-spontaneous-05.jpg",
+   "tile": 0
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    620.3703541477828,
+    426.2559494760096
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Waking",
+   "behavior": "",
+   "view": "front",
+   "expression": "wake",
+   "gaze": [
+    3.2738421046250345e-19,
+    0.04956749014357042
+   ],
+   "blink": false,
+   "recline": 0.5164177199999943,
+   "neck": [
+    551.6856008360536,
+    312.00009999033614
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 94688,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 86944,
+   "sheet": "pixel-doze-spontaneous-05.jpg",
+   "tile": 1
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    620.4220278757228,
+    426.12658129288275
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Waking",
+   "behavior": "",
+   "view": "front",
+   "expression": "wake",
+   "gaze": [
+    2.0257513080577946e-20,
+    0.028249606278724863
+   ],
+   "blink": false,
+   "recline": 0.2780672844444402,
+   "neck": [
+    551.6186421167747,
+    311.7839288564328
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 94816,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 87072,
+   "sheet": "pixel-doze-spontaneous-05.jpg",
+   "tile": 2
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    620.4589813580093,
+    426.03392733132114
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Waking",
+   "behavior": "",
+   "view": "front",
+   "expression": "wake",
+   "gaze": [
+    1.2534716797430504e-21,
+    0.012428234000008732
+   ],
+   "blink": false,
+   "recline": 0.10743055555555317,
+   "neck": [
+    551.5705441034339,
+    311.6292062474665
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 94944,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 87200,
+   "sheet": "pixel-doze-spontaneous-05.jpg",
+   "tile": 3
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    620.4790993860519,
+    425.9834242514237
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Waking",
+   "behavior": "",
+   "view": "front",
+   "expression": "wake",
+   "gaze": [
+    7.756091508706746e-23,
+    0.00294077775186642
+   ],
+   "blink": false,
+   "recline": 0.014447159999998991,
+   "neck": [
+    551.5442777030186,
+    311.5449008268188
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 95072,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 87328,
+   "sheet": "pixel-doze-spontaneous-05.jpg",
+   "tile": 4
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    620.4822239858119,
+    425.9755767873678
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Patient sitting",
+   "behavior": "",
+   "view": "front",
+   "expression": "neutral",
+   "gaze": [
+    4.7992273350574996e-24,
+    0.00020744734080377914
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    551.5401930011958,
+    311.5318053529053
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 95200,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 87456,
+   "sheet": "pixel-doze-spontaneous-05.jpg",
+   "tile": 5
+  },
+  {
+   "cast": "pixel",
+   "actorRect": null,
+   "grip": [
+    620.4822239858119,
+    425.9755767873678
+   ],
+   "gestureGrip": "open",
+   "gestureAmount": 0,
+   "phase": "Idle · Patient sitting",
+   "behavior": "",
+   "view": "front",
+   "expression": "neutral",
+   "gaze": [
+    2.9696120768698325e-25,
+    1.2836193944499895e-05
+   ],
+   "blink": false,
+   "recline": 0,
+   "neck": [
+    551.5401930011958,
+    311.5318053529053
+   ],
+   "life": {
+    "deskPops": 0,
+    "birthdayUsed": false,
+    "seen": 2,
+    "pending": null,
+    "foreground": null,
+    "background": null
+   },
+   "idle": {
+    "ownsPen": false,
+    "eligible": true,
+    "pendingCharacter": null,
+    "appearanceLoading": false,
+    "pressure": 0
+   },
+   "holds": {},
+   "queued": 0,
+   "art": [],
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "animationMs": 95328,
+   "label": "pixel-doze-spontaneous",
+   "elapsedMs": 87584,
+   "sheet": "pixel-doze-spontaneous-05.jpg",
+   "tile": 6
+  }
+ ],
+ "assertions": [
+  {
+   "name": "pixel-doze-spontaneous keeps complete work facts and sampled counts",
+   "passed": true,
+   "value": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "pixel reaches drowsy or dozing",
+   "passed": true,
+   "value": [
+    "neutral",
+    "sleepy",
+    "wake"
+   ]
+  },
+  {
+   "name": "pixel wake clears decorative drawing",
+   "passed": true,
+   "value": []
+  }
+ ],
+ "chrome": "158.0.8127.37",
+ "nativeWindow": {
+  "pid": 80860,
+  "hwnd": 37818170,
+  "rect": [
+   -7435,
+   35,
+   -4677,
+   1888
+  ],
+  "workArea": [
+   -7680,
+   0,
+   -3840,
+   2076
+  ],
+  "visible": true,
+  "minimized": false,
+  "allOnMonitor": true
+ },
+ "camera": {
+  "viewport": [
+   892,
+   514
+  ],
+  "devicePixelRatio": 1.75,
+  "screen": [
+   -4390,
+   0,
+   2195,
+   1187
+  ],
+  "visible": "visible",
+  "stage": {
+   "x": 22.866071701049805,
+   "y": 321.7232360839844,
+   "width": 555.357177734375,
+   "height": 312.7410888671875,
+   "top": 321.7232360839844,
+   "right": 578.2232494354248,
+   "bottom": 634.4643249511719,
+   "left": 22.866071701049805
+  },
+  "screenshotScale": "one raster pixel per CSS pixel"
+ },
+ "servedHashes": {
+  "app.js": "e34a4bd5168a9f7cfbda183f56310d3e4bd91de54899e0ae918a320c69c38b97",
+  "living-workshop.mjs": "4b17bd773fcb4974a739fa43fd57ddb1e4ebcc966534571c19a697b1e943578e",
+  "cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+  "c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+  "cast-rig.js": "7771339f653c4152f25ef3b5cb422e99c5ede48c73266c79e8a36719b38f535e",
+  "observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e"
+ },
+ "hatReachStudy": {}
+}

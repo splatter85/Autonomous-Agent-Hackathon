@@ -1,0 +1,2056 @@
+{
+  "startedUTC": "2026-11-28T18:18:41.111346+00:00",
+  "commit": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "secondsRequested": 720,
+  "clock": "native rAF and wall time; no playback acceleration",
+  "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "headed": true,
+  "muted": true,
+  "runtimeHashes": {
+    "app.js": "e34a4bd5168a9f7cfbda183f56310d3e4bd91de54899e0ae918a320c69c38b97",
+    "appearance.js": "a1d63b7119f29aa0fffda2edc46ce518629a2c22b29edcb0f0162bead9594782",
+    "automatic-dj-core.mjs": "5f07c933453217238c3184c759c7094c98e8df7a1c994173dee5a4815ffe06d0",
+    "automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f",
+    "automatic-dj.mjs": "633544ec351476e6706f27e31c072453af67b510dcf84cded3e2b91007b33455",
+    "awareness.js": "494fcc8e79835911e2467db1f00c515ad68917cf879032f1e8c9210538031a60",
+    "c18-controls.css": "b985f6cbb88d378f1806a68ae670cc022a1adbb4596f93c50a498e1c8b298eb0",
+    "c18-dj-library.mjs": "4af1a0e2daf7d8d9c5a30efcfab05f3444d0215bdef05448436fbd136ecf13d9",
+    "c18-dj-prepare.mjs": "65555e35fcc00537073d0fdf95140599eafcdd1da7c2d327f5781bb4e6fa64fe",
+    "c18-dj-setup.mjs": "420bbe4a62a0e17372b6213a208c64ef354b27aeb6ec757c9e67a5bf2b40a83d",
+    "c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+    "c18-ledger.css": "e6369775253251d2bf03e6f14bec2e7d592261defd2248cd9ffe270b40219d97",
+    "cast-registration.json": "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26",
+    "cast-rig.js": "7771339f653c4152f25ef3b5cb422e99c5ede48c73266c79e8a36719b38f535e",
+    "checkpoint.json": "a498f09b9f407b1ae3d0f5ee043fab97d020a44254afc5c88c13348ebb9ef182",
+    "cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+    "continuation-checkpoint.json": "163734edf38cbf86252585183a0d9ab7c02f5f33c6095d0efe683c5f28d8a888",
+    "environment.js": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+    "grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+    "head-registration.json": "d1c5ded37adc8236527f99e7ed913fe199045a90bba0e9b83e836d0dad68f019",
+    "index.html": "0239a25e5328680ec237fe83c724e310e1e85fa23dc8443f408bc8b00401a0c8",
+    "living-workshop.mjs": "4b17bd773fcb4974a739fa43fd57ddb1e4ebcc966534571c19a697b1e943578e",
+    "motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+    "music-setup.html": "a131ecb3343f501e2cd31665e4352c8301c7b8228385f384132e9046dd76cf32",
+    "observation-feed.mjs": "e2f1bf00d7411836529e606d0dc7976fa6ffe02808e1fa3be4347d2b6158e787",
+    "observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+    "observations.js": "ef3f8efe21194eb73624c004067cce39eec9452e12e489e3923ad9912df19207",
+    "package.json": "eb8d2eb263c3de75a88f7411c59d64cfd226fa59d546cd6bc20ad18568bedcd5",
+    "personality.js": "adde1ab29133eee8e9357dfc923d41e2044f2c12496af6cf5644f9c3b6ca526a",
+    "pixel-head.js": "5fc75c454c3f5f588bf1ecdcc9d211216ec62deda99255a5ccda253d50655f10",
+    "pixel-rig.js": "016e56647a1dc9f93b327c5368d2119051d9511e795546268e5a5ee81aeaa19f",
+    "preview-state.js": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+    "scene-calibration.json": "28851ccd5ece7a3098a8560b8d72c1a5721d0e69342b402b62f4486704c35c8b",
+    "scene-finishing.js": "4ce864d7c875451bec87d37d2d9809fd1ec5b132ae2e780434ddd765ee9caad1",
+    "scene.js": "d192195a267369464793fe8b179c18ceccbf8b10dc769e936d06bce69f0eede3",
+    "sound.js": "35a415fc8693b67f6c9a9bacac9939cba8a951fb30ddd22c898904da8bb07dc9",
+    "styles.css": "2ba064d973a29c59fae2abac89f5c0889c2cf0f16c481c0403770fd5cec6e430",
+    "work-list.js": "6d23d34299175563a9eca7e7ddc2c91770577afcfa57359eb337ea71992dc7da"
+  },
+  "checks": [],
+  "rounds": [
+    {
+      "index": 1,
+      "cast": "nexus",
+      "room": "study",
+      "outcome": "dispatch",
+      "reducedMotion": false,
+      "utc": "2026-11-28T18:19:18.693849+00:00",
+      "normalWorkingCadence": {
+        "intervals": 236,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 41.8,
+        "maxMs": 44.5,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": [],
+        "longTasksAtLeast100Ms": []
+      },
+      "normalFullCycleCadence": {
+        "intervals": 781,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 41.8,
+        "maxMs": 44.5,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": []
+      },
+      "ledgerJobs": 1,
+      "seconds": 32.9,
+      "result": {
+        "counts": [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 6,
+        "unique": 6
+      }
+    },
+    {
+      "index": 2,
+      "cast": "atlas",
+      "room": "observatory",
+      "outcome": "local",
+      "reducedMotion": false,
+      "utc": "2026-11-28T18:19:38.640401+00:00",
+      "normalWorkingCadence": {
+        "intervals": 238,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 42,
+        "maxMs": 44.1,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": [],
+        "longTasksAtLeast100Ms": []
+      },
+      "normalFullCycleCadence": {
+        "intervals": 473,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 42,
+        "maxMs": 83.4,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": []
+      },
+      "ledgerJobs": 2,
+      "seconds": 52.8,
+      "result": {
+        "counts": [
+          2,
+          2,
+          1,
+          1,
+          0
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 10,
+        "unique": 10
+      }
+    },
+    {
+      "index": 3,
+      "cast": "aureus",
+      "room": "conservatory",
+      "outcome": "review",
+      "reducedMotion": false,
+      "utc": "2026-11-28T18:19:49.883773+00:00",
+      "normalWorkingCadence": {
+        "intervals": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "maxMs": null,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": [],
+        "longTasksAtLeast100Ms": []
+      },
+      "normalFullCycleCadence": {
+        "intervals": 265,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 41.8,
+        "maxMs": 43.3,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": []
+      },
+      "ledgerJobs": 3,
+      "seconds": 64.1,
+      "result": {
+        "counts": [
+          3,
+          2,
+          1,
+          1,
+          1
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 15,
+        "unique": 15
+      }
+    },
+    {
+      "index": 4,
+      "cast": "pixel",
+      "room": "bright",
+      "outcome": "split",
+      "reducedMotion": false,
+      "utc": "2026-11-28T18:20:25.896072+00:00",
+      "normalWorkingCadence": {
+        "intervals": 239,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 41.8,
+        "maxMs": 44,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": [],
+        "longTasksAtLeast100Ms": []
+      },
+      "normalFullCycleCadence": {
+        "intervals": 859,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 41.8,
+        "maxMs": 44,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": []
+      },
+      "ledgerJobs": 4,
+      "seconds": 100.1,
+      "result": {
+        "counts": [
+          4,
+          3,
+          2,
+          2,
+          2
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 24,
+        "unique": 24
+      }
+    },
+    {
+      "index": 5,
+      "cast": "nexus",
+      "room": "study",
+      "outcome": "dispatch",
+      "reducedMotion": true,
+      "utc": "2026-11-28T18:20:40.521675+00:00",
+      "normalWorkingCadence": null,
+      "normalFullCycleCadence": null,
+      "ledgerJobs": 5,
+      "seconds": 114.7,
+      "result": {
+        "counts": [
+          5,
+          4,
+          3,
+          3,
+          2
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 30,
+        "unique": 30
+      }
+    },
+    {
+      "index": 6,
+      "cast": "atlas",
+      "room": "observatory",
+      "outcome": "local",
+      "reducedMotion": true,
+      "utc": "2026-11-28T18:20:48.977461+00:00",
+      "normalWorkingCadence": null,
+      "normalFullCycleCadence": null,
+      "ledgerJobs": 6,
+      "seconds": 123.2,
+      "result": {
+        "counts": [
+          6,
+          5,
+          3,
+          3,
+          2
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 34,
+        "unique": 34
+      }
+    },
+    {
+      "index": 7,
+      "cast": "aureus",
+      "room": "conservatory",
+      "outcome": "review",
+      "reducedMotion": true,
+      "utc": "2026-11-28T18:20:53.331098+00:00",
+      "normalWorkingCadence": null,
+      "normalFullCycleCadence": null,
+      "ledgerJobs": 7,
+      "seconds": 127.5,
+      "result": {
+        "counts": [
+          7,
+          5,
+          3,
+          3,
+          3
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 39,
+        "unique": 39
+      }
+    },
+    {
+      "index": 8,
+      "cast": "pixel",
+      "room": "bright",
+      "outcome": "split",
+      "reducedMotion": true,
+      "utc": "2026-11-28T18:21:09.144516+00:00",
+      "normalWorkingCadence": null,
+      "normalFullCycleCadence": null,
+      "ledgerJobs": 8,
+      "seconds": 143.3,
+      "result": {
+        "counts": [
+          8,
+          6,
+          4,
+          4,
+          4
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 48,
+        "unique": 48
+      }
+    },
+    {
+      "index": 9,
+      "cast": "nexus",
+      "room": "study",
+      "outcome": "dispatch",
+      "reducedMotion": false,
+      "utc": "2026-11-28T18:21:42.414578+00:00",
+      "normalWorkingCadence": {
+        "intervals": 237,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 41.8,
+        "maxMs": 41.8,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": [],
+        "longTasksAtLeast100Ms": []
+      },
+      "normalFullCycleCadence": {
+        "intervals": 783,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 41.8,
+        "maxMs": 41.8,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": []
+      },
+      "ledgerJobs": 1,
+      "seconds": 176.6,
+      "result": {
+        "counts": [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 6,
+        "unique": 6
+      }
+    },
+    {
+      "index": 10,
+      "cast": "atlas",
+      "room": "observatory",
+      "outcome": "local",
+      "reducedMotion": false,
+      "utc": "2026-11-28T18:22:02.478493+00:00",
+      "normalWorkingCadence": {
+        "intervals": 239,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 41.8,
+        "maxMs": 41.9,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": [],
+        "longTasksAtLeast100Ms": []
+      },
+      "normalFullCycleCadence": {
+        "intervals": 475,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 41.8,
+        "maxMs": 41.9,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": []
+      },
+      "ledgerJobs": 2,
+      "seconds": 196.7,
+      "result": {
+        "counts": [
+          2,
+          2,
+          1,
+          1,
+          0
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 10,
+        "unique": 10
+      }
+    },
+    {
+      "index": 11,
+      "cast": "aureus",
+      "room": "conservatory",
+      "outcome": "review",
+      "reducedMotion": false,
+      "utc": "2026-11-28T18:22:13.732217+00:00",
+      "normalWorkingCadence": {
+        "intervals": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "maxMs": null,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": [],
+        "longTasksAtLeast100Ms": []
+      },
+      "normalFullCycleCadence": {
+        "intervals": 265,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 41.8,
+        "maxMs": 41.9,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": []
+      },
+      "ledgerJobs": 3,
+      "seconds": 207.9,
+      "result": {
+        "counts": [
+          3,
+          2,
+          1,
+          1,
+          1
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 15,
+        "unique": 15
+      }
+    },
+    {
+      "index": 12,
+      "cast": "pixel",
+      "room": "bright",
+      "outcome": "split",
+      "reducedMotion": false,
+      "utc": "2026-11-28T18:22:49.556837+00:00",
+      "normalWorkingCadence": {
+        "intervals": 236,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 41.8,
+        "maxMs": 41.9,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": [],
+        "longTasksAtLeast100Ms": []
+      },
+      "normalFullCycleCadence": {
+        "intervals": 854,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 41.8,
+        "maxMs": 42.6,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": []
+      },
+      "ledgerJobs": 4,
+      "seconds": 243.7,
+      "result": {
+        "counts": [
+          4,
+          3,
+          2,
+          2,
+          2
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 24,
+        "unique": 24
+      }
+    },
+    {
+      "index": 13,
+      "cast": "nexus",
+      "room": "study",
+      "outcome": "dispatch",
+      "reducedMotion": true,
+      "utc": "2026-11-28T18:23:04.185983+00:00",
+      "normalWorkingCadence": null,
+      "normalFullCycleCadence": null,
+      "ledgerJobs": 5,
+      "seconds": 258.4,
+      "result": {
+        "counts": [
+          5,
+          4,
+          3,
+          3,
+          2
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 30,
+        "unique": 30
+      }
+    },
+    {
+      "index": 14,
+      "cast": "atlas",
+      "room": "observatory",
+      "outcome": "local",
+      "reducedMotion": true,
+      "utc": "2026-11-28T18:23:12.610394+00:00",
+      "normalWorkingCadence": null,
+      "normalFullCycleCadence": null,
+      "ledgerJobs": 6,
+      "seconds": 266.8,
+      "result": {
+        "counts": [
+          6,
+          5,
+          3,
+          3,
+          2
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 34,
+        "unique": 34
+      }
+    },
+    {
+      "index": 15,
+      "cast": "aureus",
+      "room": "conservatory",
+      "outcome": "review",
+      "reducedMotion": true,
+      "utc": "2026-11-28T18:23:17.018332+00:00",
+      "normalWorkingCadence": null,
+      "normalFullCycleCadence": null,
+      "ledgerJobs": 7,
+      "seconds": 271.2,
+      "result": {
+        "counts": [
+          7,
+          5,
+          3,
+          3,
+          3
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 39,
+        "unique": 39
+      }
+    },
+    {
+      "index": 16,
+      "cast": "pixel",
+      "room": "bright",
+      "outcome": "split",
+      "reducedMotion": true,
+      "utc": "2026-11-28T18:23:32.718828+00:00",
+      "normalWorkingCadence": null,
+      "normalFullCycleCadence": null,
+      "ledgerJobs": 8,
+      "seconds": 286.9,
+      "result": {
+        "counts": [
+          8,
+          6,
+          4,
+          4,
+          4
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 48,
+        "unique": 48
+      }
+    },
+    {
+      "index": 17,
+      "cast": "nexus",
+      "room": "study",
+      "outcome": "dispatch",
+      "reducedMotion": false,
+      "utc": "2026-11-28T18:24:05.891839+00:00",
+      "normalWorkingCadence": {
+        "intervals": 237,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 42.2,
+        "maxMs": 44.1,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": [],
+        "longTasksAtLeast100Ms": []
+      },
+      "normalFullCycleCadence": {
+        "intervals": 781,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 41.8,
+        "maxMs": 44.1,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": []
+      },
+      "ledgerJobs": 1,
+      "seconds": 320.1,
+      "result": {
+        "counts": [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 6,
+        "unique": 6
+      }
+    },
+    {
+      "index": 18,
+      "cast": "atlas",
+      "room": "observatory",
+      "outcome": "local",
+      "reducedMotion": false,
+      "utc": "2026-11-28T18:24:25.910830+00:00",
+      "normalWorkingCadence": {
+        "intervals": 239,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 42,
+        "maxMs": 43.2,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": [],
+        "longTasksAtLeast100Ms": []
+      },
+      "normalFullCycleCadence": {
+        "intervals": 475,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 41.9,
+        "maxMs": 44.5,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": []
+      },
+      "ledgerJobs": 2,
+      "seconds": 340.1,
+      "result": {
+        "counts": [
+          2,
+          2,
+          1,
+          1,
+          0
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 10,
+        "unique": 10
+      }
+    },
+    {
+      "index": 19,
+      "cast": "aureus",
+      "room": "conservatory",
+      "outcome": "review",
+      "reducedMotion": false,
+      "utc": "2026-11-28T18:24:37.162295+00:00",
+      "normalWorkingCadence": {
+        "intervals": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "maxMs": null,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": [],
+        "longTasksAtLeast100Ms": []
+      },
+      "normalFullCycleCadence": {
+        "intervals": 265,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 41.8,
+        "maxMs": 43.1,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": []
+      },
+      "ledgerJobs": 3,
+      "seconds": 351.3,
+      "result": {
+        "counts": [
+          3,
+          2,
+          1,
+          1,
+          1
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 15,
+        "unique": 15
+      }
+    },
+    {
+      "index": 20,
+      "cast": "pixel",
+      "room": "bright",
+      "outcome": "split",
+      "reducedMotion": false,
+      "utc": "2026-11-28T18:25:13.042484+00:00",
+      "normalWorkingCadence": {
+        "intervals": 240,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 41.8,
+        "maxMs": 42.9,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": [],
+        "longTasksAtLeast100Ms": []
+      },
+      "normalFullCycleCadence": {
+        "intervals": 857,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 41.8,
+        "maxMs": 43.9,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": []
+      },
+      "ledgerJobs": 4,
+      "seconds": 387.2,
+      "result": {
+        "counts": [
+          4,
+          3,
+          2,
+          2,
+          2
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 24,
+        "unique": 24
+      }
+    },
+    {
+      "index": 21,
+      "cast": "nexus",
+      "room": "study",
+      "outcome": "dispatch",
+      "reducedMotion": true,
+      "utc": "2026-11-28T18:25:27.491252+00:00",
+      "normalWorkingCadence": null,
+      "normalFullCycleCadence": null,
+      "ledgerJobs": 5,
+      "seconds": 401.7,
+      "result": {
+        "counts": [
+          5,
+          4,
+          3,
+          3,
+          2
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 30,
+        "unique": 30
+      }
+    },
+    {
+      "index": 22,
+      "cast": "atlas",
+      "room": "observatory",
+      "outcome": "local",
+      "reducedMotion": true,
+      "utc": "2026-11-28T18:25:36.065668+00:00",
+      "normalWorkingCadence": null,
+      "normalFullCycleCadence": null,
+      "ledgerJobs": 6,
+      "seconds": 410.3,
+      "result": {
+        "counts": [
+          6,
+          5,
+          3,
+          3,
+          2
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 34,
+        "unique": 34
+      }
+    },
+    {
+      "index": 23,
+      "cast": "aureus",
+      "room": "conservatory",
+      "outcome": "review",
+      "reducedMotion": true,
+      "utc": "2026-11-28T18:25:40.551555+00:00",
+      "normalWorkingCadence": null,
+      "normalFullCycleCadence": null,
+      "ledgerJobs": 7,
+      "seconds": 414.7,
+      "result": {
+        "counts": [
+          7,
+          5,
+          3,
+          3,
+          3
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 39,
+        "unique": 39
+      }
+    },
+    {
+      "index": 24,
+      "cast": "pixel",
+      "room": "bright",
+      "outcome": "split",
+      "reducedMotion": true,
+      "utc": "2026-11-28T18:25:56.350546+00:00",
+      "normalWorkingCadence": null,
+      "normalFullCycleCadence": null,
+      "ledgerJobs": 8,
+      "seconds": 430.5,
+      "result": {
+        "counts": [
+          8,
+          6,
+          4,
+          4,
+          4
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 48,
+        "unique": 48
+      }
+    },
+    {
+      "index": 25,
+      "cast": "nexus",
+      "room": "study",
+      "outcome": "dispatch",
+      "reducedMotion": false,
+      "utc": "2026-11-28T18:26:29.523472+00:00",
+      "normalWorkingCadence": {
+        "intervals": 237,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 41.8,
+        "maxMs": 43.6,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": [],
+        "longTasksAtLeast100Ms": []
+      },
+      "normalFullCycleCadence": {
+        "intervals": 781,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 41.9,
+        "maxMs": 45,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": []
+      },
+      "ledgerJobs": 1,
+      "seconds": 463.7,
+      "result": {
+        "counts": [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 6,
+        "unique": 6
+      }
+    },
+    {
+      "index": 26,
+      "cast": "atlas",
+      "room": "observatory",
+      "outcome": "local",
+      "reducedMotion": false,
+      "utc": "2026-11-28T18:26:49.531862+00:00",
+      "normalWorkingCadence": {
+        "intervals": 237,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 43.1,
+        "maxMs": 43.7,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": [],
+        "longTasksAtLeast100Ms": []
+      },
+      "normalFullCycleCadence": {
+        "intervals": 473,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 42.4,
+        "maxMs": 44.3,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": []
+      },
+      "ledgerJobs": 2,
+      "seconds": 483.7,
+      "result": {
+        "counts": [
+          2,
+          2,
+          1,
+          1,
+          0
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 10,
+        "unique": 10
+      }
+    },
+    {
+      "index": 27,
+      "cast": "aureus",
+      "room": "conservatory",
+      "outcome": "review",
+      "reducedMotion": false,
+      "utc": "2026-11-28T18:27:00.769108+00:00",
+      "normalWorkingCadence": {
+        "intervals": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "maxMs": null,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": [],
+        "longTasksAtLeast100Ms": []
+      },
+      "normalFullCycleCadence": {
+        "intervals": 265,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 41.8,
+        "maxMs": 44.7,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": []
+      },
+      "ledgerJobs": 3,
+      "seconds": 495.0,
+      "result": {
+        "counts": [
+          3,
+          2,
+          1,
+          1,
+          1
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 15,
+        "unique": 15
+      }
+    },
+    {
+      "index": 28,
+      "cast": "pixel",
+      "room": "bright",
+      "outcome": "split",
+      "reducedMotion": false,
+      "utc": "2026-11-28T18:27:36.646767+00:00",
+      "normalWorkingCadence": {
+        "intervals": 236,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 41.8,
+        "maxMs": 44.7,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": [],
+        "longTasksAtLeast100Ms": []
+      },
+      "normalFullCycleCadence": {
+        "intervals": 855,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 41.8,
+        "maxMs": 44.7,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": []
+      },
+      "ledgerJobs": 4,
+      "seconds": 530.8,
+      "result": {
+        "counts": [
+          4,
+          3,
+          2,
+          2,
+          2
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 24,
+        "unique": 24
+      }
+    },
+    {
+      "index": 29,
+      "cast": "nexus",
+      "room": "study",
+      "outcome": "dispatch",
+      "reducedMotion": true,
+      "utc": "2026-11-28T18:27:51.157120+00:00",
+      "normalWorkingCadence": null,
+      "normalFullCycleCadence": null,
+      "ledgerJobs": 5,
+      "seconds": 545.3,
+      "result": {
+        "counts": [
+          5,
+          4,
+          3,
+          3,
+          2
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 30,
+        "unique": 30
+      }
+    },
+    {
+      "index": 30,
+      "cast": "atlas",
+      "room": "observatory",
+      "outcome": "local",
+      "reducedMotion": true,
+      "utc": "2026-11-28T18:27:59.554715+00:00",
+      "normalWorkingCadence": null,
+      "normalFullCycleCadence": null,
+      "ledgerJobs": 6,
+      "seconds": 553.7,
+      "result": {
+        "counts": [
+          6,
+          5,
+          3,
+          3,
+          2
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 34,
+        "unique": 34
+      }
+    },
+    {
+      "index": 31,
+      "cast": "aureus",
+      "room": "conservatory",
+      "outcome": "review",
+      "reducedMotion": true,
+      "utc": "2026-11-28T18:28:03.927513+00:00",
+      "normalWorkingCadence": null,
+      "normalFullCycleCadence": null,
+      "ledgerJobs": 7,
+      "seconds": 558.1,
+      "result": {
+        "counts": [
+          7,
+          5,
+          3,
+          3,
+          3
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 39,
+        "unique": 39
+      }
+    },
+    {
+      "index": 32,
+      "cast": "pixel",
+      "room": "bright",
+      "outcome": "split",
+      "reducedMotion": true,
+      "utc": "2026-11-28T18:28:19.802642+00:00",
+      "normalWorkingCadence": null,
+      "normalFullCycleCadence": null,
+      "ledgerJobs": 8,
+      "seconds": 574.0,
+      "result": {
+        "counts": [
+          8,
+          6,
+          4,
+          4,
+          4
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 48,
+        "unique": 48
+      }
+    },
+    {
+      "index": 33,
+      "cast": "nexus",
+      "room": "study",
+      "outcome": "dispatch",
+      "reducedMotion": false,
+      "utc": "2026-11-28T18:28:52.852609+00:00",
+      "normalWorkingCadence": {
+        "intervals": 236,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 41.8,
+        "maxMs": 41.9,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": [],
+        "longTasksAtLeast100Ms": []
+      },
+      "normalFullCycleCadence": {
+        "intervals": 780,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 41.8,
+        "maxMs": 42.9,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": []
+      },
+      "ledgerJobs": 1,
+      "seconds": 607.0,
+      "result": {
+        "counts": [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 6,
+        "unique": 6
+      }
+    },
+    {
+      "index": 34,
+      "cast": "atlas",
+      "room": "observatory",
+      "outcome": "local",
+      "reducedMotion": false,
+      "utc": "2026-11-28T18:29:12.848645+00:00",
+      "normalWorkingCadence": {
+        "intervals": 238,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 41.8,
+        "maxMs": 41.8,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": [],
+        "longTasksAtLeast100Ms": []
+      },
+      "normalFullCycleCadence": {
+        "intervals": 474,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 41.8,
+        "maxMs": 41.8,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": []
+      },
+      "ledgerJobs": 2,
+      "seconds": 627.0,
+      "result": {
+        "counts": [
+          2,
+          2,
+          1,
+          1,
+          0
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 10,
+        "unique": 10
+      }
+    },
+    {
+      "index": 35,
+      "cast": "aureus",
+      "room": "conservatory",
+      "outcome": "review",
+      "reducedMotion": false,
+      "utc": "2026-11-28T18:29:24.155913+00:00",
+      "normalWorkingCadence": {
+        "intervals": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "maxMs": null,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": [],
+        "longTasksAtLeast100Ms": []
+      },
+      "normalFullCycleCadence": {
+        "intervals": 264,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 41.8,
+        "maxMs": 42,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": []
+      },
+      "ledgerJobs": 3,
+      "seconds": 638.3,
+      "result": {
+        "counts": [
+          3,
+          2,
+          1,
+          1,
+          1
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 15,
+        "unique": 15
+      }
+    },
+    {
+      "index": 36,
+      "cast": "pixel",
+      "room": "bright",
+      "outcome": "split",
+      "reducedMotion": false,
+      "utc": "2026-11-28T18:29:59.952912+00:00",
+      "normalWorkingCadence": {
+        "intervals": 238,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 41.8,
+        "maxMs": 42.1,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": [],
+        "longTasksAtLeast100Ms": []
+      },
+      "normalFullCycleCadence": {
+        "intervals": 855,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 41.8,
+        "maxMs": 43.9,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": []
+      },
+      "ledgerJobs": 4,
+      "seconds": 674.1,
+      "result": {
+        "counts": [
+          4,
+          3,
+          2,
+          2,
+          2
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 24,
+        "unique": 24
+      }
+    },
+    {
+      "index": 37,
+      "cast": "nexus",
+      "room": "study",
+      "outcome": "dispatch",
+      "reducedMotion": true,
+      "utc": "2026-11-28T18:30:14.533351+00:00",
+      "normalWorkingCadence": null,
+      "normalFullCycleCadence": null,
+      "ledgerJobs": 5,
+      "seconds": 688.7,
+      "result": {
+        "counts": [
+          5,
+          4,
+          3,
+          3,
+          2
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 30,
+        "unique": 30
+      }
+    },
+    {
+      "index": 38,
+      "cast": "atlas",
+      "room": "observatory",
+      "outcome": "local",
+      "reducedMotion": true,
+      "utc": "2026-11-28T18:30:23.069392+00:00",
+      "normalWorkingCadence": null,
+      "normalFullCycleCadence": null,
+      "ledgerJobs": 6,
+      "seconds": 697.3,
+      "result": {
+        "counts": [
+          6,
+          5,
+          3,
+          3,
+          2
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 34,
+        "unique": 34
+      }
+    },
+    {
+      "index": 39,
+      "cast": "aureus",
+      "room": "conservatory",
+      "outcome": "review",
+      "reducedMotion": true,
+      "utc": "2026-11-28T18:30:27.439109+00:00",
+      "normalWorkingCadence": null,
+      "normalFullCycleCadence": null,
+      "ledgerJobs": 7,
+      "seconds": 701.6,
+      "result": {
+        "counts": [
+          7,
+          5,
+          3,
+          3,
+          3
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 39,
+        "unique": 39
+      }
+    },
+    {
+      "index": 40,
+      "cast": "pixel",
+      "room": "bright",
+      "outcome": "split",
+      "reducedMotion": true,
+      "utc": "2026-11-28T18:30:43.228176+00:00",
+      "normalWorkingCadence": null,
+      "normalFullCycleCadence": null,
+      "ledgerJobs": 8,
+      "seconds": 717.4,
+      "result": {
+        "counts": [
+          8,
+          6,
+          4,
+          4,
+          4
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 48,
+        "unique": 48
+      }
+    },
+    {
+      "index": 41,
+      "cast": "nexus",
+      "room": "study",
+      "outcome": "dispatch",
+      "reducedMotion": false,
+      "utc": "2026-11-28T18:31:16.264933+00:00",
+      "normalWorkingCadence": {
+        "intervals": 236,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 41.8,
+        "maxMs": 42.2,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": [],
+        "longTasksAtLeast100Ms": []
+      },
+      "normalFullCycleCadence": {
+        "intervals": 780,
+        "p50Ms": 41.7,
+        "p95Ms": 41.8,
+        "p99Ms": 41.8,
+        "maxMs": 42.2,
+        "atLeast100Ms": 0,
+        "atLeast200Ms": 0,
+        "stallIntervals": []
+      },
+      "ledgerJobs": 1,
+      "seconds": 750.5,
+      "result": {
+        "counts": [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "director": false,
+        "continuity": false,
+        "phase": "idle",
+        "held": {},
+        "seen": 6,
+        "unique": 6
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "seconds": 0,
+      "heapBytes": 3257036,
+      "documents": 1,
+      "retainedDOMNodes": 1650,
+      "jsEventListeners": 112,
+      "frames": 89,
+      "pending": 1,
+      "maxPending": 1,
+      "hiddenFrames": 0,
+      "gapMedian": 41.69999999999982,
+      "gapP95": 41.80000000000018,
+      "longTasks": 0,
+      "longestTask": 0,
+      "visible": true,
+      "contexts": [
+        "running"
+      ],
+      "trace": 10,
+      "nodes": 916,
+      "animationMs": 3643.4,
+      "owners": {
+        "sound": 0,
+        "dj": false
+      }
+    },
+    {
+      "seconds": 143.58,
+      "heapBytes": 4402044,
+      "documents": 4,
+      "retainedDOMNodes": 1666,
+      "jsEventListeners": 112,
+      "frames": 3534,
+      "pending": 1,
+      "maxPending": 2,
+      "hiddenFrames": 0,
+      "gapMedian": 41.69999999998254,
+      "gapP95": 41.79999999998836,
+      "longTasks": 0,
+      "longestTask": 0,
+      "visible": true,
+      "contexts": [
+        "running"
+      ],
+      "trace": 640,
+      "nodes": 916,
+      "animationMs": 147199.6,
+      "owners": {
+        "sound": 0,
+        "dj": false
+      }
+    },
+    {
+      "seconds": 287.17,
+      "heapBytes": 4534028,
+      "documents": 4,
+      "retainedDOMNodes": 1665,
+      "jsEventListeners": 112,
+      "frames": 6980,
+      "pending": 1,
+      "maxPending": 2,
+      "hiddenFrames": 0,
+      "gapMedian": 41.59999999997672,
+      "gapP95": 41.800000000046566,
+      "longTasks": 0,
+      "longestTask": 0,
+      "visible": true,
+      "contexts": [
+        "running"
+      ],
+      "trace": 1266,
+      "nodes": 916,
+      "animationMs": 290779.1,
+      "owners": {
+        "sound": 0,
+        "dj": false
+      }
+    },
+    {
+      "seconds": 430.8,
+      "heapBytes": 4657796,
+      "documents": 4,
+      "retainedDOMNodes": 1665,
+      "jsEventListeners": 112,
+      "frames": 10426,
+      "pending": 1,
+      "maxPending": 2,
+      "hiddenFrames": 0,
+      "gapMedian": 41.70000000001164,
+      "gapP95": 41.79999999998836,
+      "longTasks": 0,
+      "longestTask": 0,
+      "visible": true,
+      "contexts": [
+        "running"
+      ],
+      "trace": 1894,
+      "nodes": 916,
+      "animationMs": 434377.10000000003,
+      "owners": {
+        "sound": 0,
+        "dj": false
+      }
+    },
+    {
+      "seconds": 574.23,
+      "heapBytes": 4749292,
+      "documents": 4,
+      "retainedDOMNodes": 1665,
+      "jsEventListeners": 112,
+      "frames": 13869,
+      "pending": 1,
+      "maxPending": 2,
+      "hiddenFrames": 0,
+      "gapMedian": 41.699999999953434,
+      "gapP95": 41.800000000046566,
+      "longTasks": 0,
+      "longestTask": 0,
+      "visible": true,
+      "contexts": [
+        "running"
+      ],
+      "trace": 2518,
+      "nodes": 916,
+      "animationMs": 577831.6,
+      "owners": {
+        "sound": 0,
+        "dj": false
+      }
+    },
+    {
+      "seconds": 717.66,
+      "heapBytes": 4843364,
+      "documents": 4,
+      "retainedDOMNodes": 1665,
+      "jsEventListeners": 112,
+      "frames": 17311,
+      "pending": 1,
+      "maxPending": 2,
+      "hiddenFrames": 0,
+      "gapMedian": 41.699999999953434,
+      "gapP95": 41.90000000002328,
+      "longTasks": 0,
+      "longestTask": 0,
+      "visible": true,
+      "contexts": [
+        "running"
+      ],
+      "trace": 3144,
+      "nodes": 916,
+      "animationMs": 721244.7,
+      "owners": {
+        "sound": 0,
+        "dj": false
+      }
+    },
+    {
+      "seconds": 750.81,
+      "heapBytes": 4838164,
+      "documents": 4,
+      "retainedDOMNodes": 1666,
+      "jsEventListeners": 112,
+      "frames": 18107,
+      "pending": 1,
+      "maxPending": 2,
+      "hiddenFrames": 0,
+      "gapMedian": 41.699999999953434,
+      "gapP95": 41.800000000046566,
+      "longTasks": 0,
+      "longestTask": 0,
+      "visible": true,
+      "contexts": [
+        "running"
+      ],
+      "trace": 3263,
+      "nodes": 916,
+      "animationMs": 754410.5,
+      "owners": {
+        "sound": 0,
+        "dj": false
+      }
+    }
+  ],
+  "pageErrors": [],
+  "httpErrors": [],
+  "chrome": "158.0.8127.37",
+  "windowBounds": {
+    "left": -1950,
+    "top": 20,
+    "width": 1577,
+    "height": 1059,
+    "windowState": "normal"
+  },
+  "screen": {
+    "availLeft": -2195,
+    "availTop": 0,
+    "availWidth": 2195,
+    "availHeight": 1187,
+    "actualLeft": -1950,
+    "actualTop": 20,
+    "outerWidth": 1577,
+    "outerHeight": 1059
+  },
+  "cadenceBaseline": {
+    "beforeCastWarmup": {
+      "intervals": 31,
+      "p50Ms": 41.7,
+      "p95Ms": 41.7,
+      "p99Ms": 41.7,
+      "maxMs": 41.7,
+      "atLeast100Ms": 0,
+      "atLeast200Ms": 0
+    },
+    "afterCastWarmup": {
+      "intervals": 30,
+      "p50Ms": 41.7,
+      "p95Ms": 41.8,
+      "p99Ms": 43,
+      "maxMs": 43,
+      "atLeast100Ms": 0,
+      "atLeast200Ms": 0
+    }
+  },
+  "preReset": [
+    {
+      "seconds": 143.33,
+      "heapBytes": 4451504,
+      "documents": 4,
+      "retainedDOMNodes": 1957,
+      "jsEventListeners": 120,
+      "frames": 3528,
+      "pending": 1,
+      "maxPending": 2,
+      "hiddenFrames": 0,
+      "gapMedian": 41.69999999999709,
+      "gapP95": 41.80000000000291,
+      "longTasks": 0,
+      "longestTask": 0,
+      "visible": true,
+      "contexts": [
+        "running"
+      ],
+      "trace": 639,
+      "nodes": 1046,
+      "animationMs": 146949.6,
+      "owners": {
+        "sound": 0,
+        "dj": false
+      }
+    },
+    {
+      "seconds": 286.91,
+      "heapBytes": 4582136,
+      "documents": 4,
+      "retainedDOMNodes": 1958,
+      "jsEventListeners": 120,
+      "frames": 6974,
+      "pending": 1,
+      "maxPending": 2,
+      "hiddenFrames": 0,
+      "gapMedian": 41.69999999998254,
+      "gapP95": 41.79999999998836,
+      "longTasks": 0,
+      "longestTask": 0,
+      "visible": true,
+      "contexts": [
+        "running"
+      ],
+      "trace": 1265,
+      "nodes": 1046,
+      "animationMs": 290529.3,
+      "owners": {
+        "sound": 0,
+        "dj": false
+      }
+    },
+    {
+      "seconds": 430.54,
+      "heapBytes": 4713196,
+      "documents": 4,
+      "retainedDOMNodes": 1957,
+      "jsEventListeners": 120,
+      "frames": 10420,
+      "pending": 1,
+      "maxPending": 2,
+      "hiddenFrames": 0,
+      "gapMedian": 41.699999999953434,
+      "gapP95": 41.79999999998836,
+      "longTasks": 0,
+      "longestTask": 0,
+      "visible": true,
+      "contexts": [
+        "running"
+      ],
+      "trace": 1893,
+      "nodes": 1046,
+      "animationMs": 434127,
+      "owners": {
+        "sound": 0,
+        "dj": false
+      }
+    },
+    {
+      "seconds": 573.99,
+      "heapBytes": 4792560,
+      "documents": 4,
+      "retainedDOMNodes": 1957,
+      "jsEventListeners": 120,
+      "frames": 13863,
+      "pending": 1,
+      "maxPending": 2,
+      "hiddenFrames": 0,
+      "gapMedian": 41.699999999953434,
+      "gapP95": 41.79999999998836,
+      "longTasks": 0,
+      "longestTask": 0,
+      "visible": true,
+      "contexts": [
+        "running"
+      ],
+      "trace": 2517,
+      "nodes": 1046,
+      "animationMs": 577581.6,
+      "owners": {
+        "sound": 0,
+        "dj": false
+      }
+    },
+    {
+      "seconds": 717.42,
+      "heapBytes": 4899388,
+      "documents": 4,
+      "retainedDOMNodes": 1957,
+      "jsEventListeners": 120,
+      "frames": 17305,
+      "pending": 1,
+      "maxPending": 2,
+      "hiddenFrames": 0,
+      "gapMedian": 41.699999999953434,
+      "gapP95": 41.800000000046566,
+      "longTasks": 0,
+      "longestTask": 0,
+      "visible": true,
+      "contexts": [
+        "running"
+      ],
+      "trace": 3143,
+      "nodes": 1046,
+      "animationMs": 720994.7,
+      "owners": {
+        "sound": 0,
+        "dj": false
+      }
+    },
+    {
+      "seconds": 750.45,
+      "heapBytes": 4911064,
+      "documents": 4,
+      "retainedDOMNodes": 1824,
+      "jsEventListeners": 113,
+      "frames": 18098,
+      "pending": 1,
+      "maxPending": 2,
+      "hiddenFrames": 0,
+      "gapMedian": 41.699999999953434,
+      "gapP95": 41.800000000046566,
+      "longTasks": 0,
+      "longestTask": 0,
+      "visible": true,
+      "contexts": [
+        "running"
+      ],
+      "trace": 3260,
+      "nodes": 888,
+      "animationMs": 754035.5,
+      "owners": {
+        "sound": 0,
+        "dj": false
+      }
+    }
+  ],
+  "firstTwoIsolatedNormalFullCycle": {
+    "intervals": 1254,
+    "p50Ms": 41.7,
+    "p95Ms": 41.8,
+    "p99Ms": 41.8,
+    "maxMs": 83.4,
+    "atLeast100Ms": 0,
+    "atLeast200Ms": 0
+  },
+  "subsequentNormalFullCycle": {
+    "intervals": 11406,
+    "p50Ms": 41.7,
+    "p95Ms": 41.8,
+    "p99Ms": 41.8,
+    "maxMs": 45,
+    "atLeast100Ms": 0,
+    "atLeast200Ms": 0
+  },
+  "allNormalFullCycle": {
+    "intervals": 12660,
+    "p50Ms": 41.7,
+    "p95Ms": 41.8,
+    "p99Ms": 41.8,
+    "maxMs": 83.4,
+    "atLeast100Ms": 0,
+    "atLeast200Ms": 0
+  },
+  "firstTwoIsolatedNormalWorking": {
+    "intervals": 474,
+    "p50Ms": 41.7,
+    "p95Ms": 41.8,
+    "p99Ms": 41.8,
+    "maxMs": 44.5,
+    "atLeast100Ms": 0,
+    "atLeast200Ms": 0
+  },
+  "subsequentNormalWorking": {
+    "intervals": 3325,
+    "p50Ms": 41.7,
+    "p95Ms": 41.8,
+    "p99Ms": 41.8,
+    "maxMs": 44.7,
+    "atLeast100Ms": 0,
+    "atLeast200Ms": 0
+  },
+  "normalWorkingCadence": {
+    "intervals": 3799,
+    "p50Ms": 41.7,
+    "p95Ms": 41.8,
+    "p99Ms": 41.8,
+    "maxMs": 44.7,
+    "atLeast100Ms": 0,
+    "atLeast200Ms": 0
+  },
+  "disposal": {
+    "after900ms": {
+      "seconds": 751.73,
+      "heapBytes": 4832700,
+      "documents": 4,
+      "retainedDOMNodes": 1665,
+      "jsEventListeners": 27,
+      "frames": 18108,
+      "pending": 0,
+      "maxPending": 2,
+      "hiddenFrames": 0,
+      "gapMedian": 41.59999999997672,
+      "gapP95": 41.59999999997672,
+      "longTasks": 0,
+      "longestTask": 0,
+      "visible": true,
+      "contexts": [
+        "released"
+      ],
+      "trace": 3263,
+      "nodes": 914,
+      "animationMs": 754410.5,
+      "owners": {
+        "sound": 0,
+        "dj": false
+      }
+    },
+    "after1400ms": {
+      "seconds": 752.26,
+      "heapBytes": 4829616,
+      "documents": 4,
+      "retainedDOMNodes": 1665,
+      "jsEventListeners": 27,
+      "frames": 18108,
+      "pending": 0,
+      "maxPending": 2,
+      "hiddenFrames": 0,
+      "gapMedian": null,
+      "gapP95": null,
+      "longTasks": 0,
+      "longestTask": 0,
+      "visible": true,
+      "contexts": [
+        "released"
+      ],
+      "trace": 3263,
+      "nodes": 914,
+      "animationMs": 754410.5,
+      "owners": {
+        "sound": 0,
+        "dj": false
+      }
+    }
+  },
+  "heap": {
+    "postGCMinimum": 3257036,
+    "postGCMaximum": 4843364,
+    "lastMinusWarm": 1581128
+  },
+  "passed": true,
+  "wallSeconds": 752.53,
+  "sourceUnchanged": true
+}

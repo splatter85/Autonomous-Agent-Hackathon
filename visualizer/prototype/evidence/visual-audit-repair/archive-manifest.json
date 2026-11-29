@@ -1,0 +1,1368 @@
+{
+  "runtimeCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+  "qaCommit": "8d626e5b4b24ef30c3f0ecf34d8cc70a1771f929",
+  "method": "Exact copy SHA-256 checked; selected media plus complete JSON receipts and run logs. Full original JPEG galleries retained on Mac. Archived initial failures and superseded Atlas poses are intentional.",
+  "items": [
+    {
+      "file": "receipts/a-desk/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/a-desk/receipt.json",
+      "sourceCommit": null,
+      "sha256": "07255e35550c3b935f013628adbe562fab6257a57e51ac054c25346397089393",
+      "bytes": 91109
+    },
+    {
+      "file": "receipts/a-work/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/a-work/receipt.json",
+      "sourceCommit": null,
+      "sha256": "a7bdc5c9c842e52ddae6ea20b20c3cb1696fb585c662d3335bf44cc3760350a5",
+      "bytes": 10012
+    },
+    {
+      "file": "receipts/a-work-corrected/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/a-work-corrected/receipt.json",
+      "sourceCommit": null,
+      "sha256": "5e41bb9bfd551c43eb5bca23439e4ab1e282792041ead2b9a98b4f728a577371",
+      "bytes": 17245
+    },
+    {
+      "file": "receipts/atlas-work-final/atlas/work-review/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/atlas-work-final/atlas/work-review/receipt.json",
+      "sourceCommit": null,
+      "sha256": "299ba0d10b0f411ffa051ffb0eed4eaa8feaba15667308cf9ebd20bfbfd30356",
+      "bytes": 232482
+    },
+    {
+      "file": "receipts/atlas-work-final/atlas/work-split/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/atlas-work-final/atlas/work-split/receipt.json",
+      "sourceCommit": null,
+      "sha256": "bb66451ee9cc06412b11ca9f63ee530eea14f22c49b2bc772068254c20af0947",
+      "bytes": 671701
+    },
+    {
+      "file": "receipts/atlas-work-final/audit.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/atlas-work-final/audit.json",
+      "sourceCommit": null,
+      "sha256": "3a64ab22b940eee3487a65dfea9b07ef6abedd4ea9490490d66ce81c6ba846da",
+      "bytes": 8390
+    },
+    {
+      "file": "receipts/atlas-work-final/sheet-index.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/atlas-work-final/sheet-index.json",
+      "sourceCommit": null,
+      "sha256": "f766da6c0da0696071e4ffcf66e6e12bdb0382bbd4eb137bad7103ab8159380b",
+      "bytes": 281
+    },
+    {
+      "file": "receipts/b-colleague/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/b-colleague/receipt.json",
+      "sourceCommit": null,
+      "sha256": "cec3745d5f4e1d1f5afe07cc5ae4b884a8ea207fa5aca664fe68cb2c7c8550c2",
+      "bytes": 65467
+    },
+    {
+      "file": "receipts/b-native/native-audio.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/b-native/native-audio.json",
+      "sourceCommit": null,
+      "sha256": "6ac933b31bec112d998bde3ee3a4b8785bceb60452dd34237cd4c0236aaf3fc8",
+      "bytes": 14620
+    },
+    {
+      "file": "receipts/b-vehicles/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/b-vehicles/receipt.json",
+      "sourceCommit": null,
+      "sha256": "6265af4c0a8fea74e9e247c22bdec7a8438178b40ca0f2a29a5aa676dde5f271",
+      "bytes": 132533
+    },
+    {
+      "file": "receipts/ceiling/atlas/desk-pop/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling/atlas/desk-pop/receipt.json",
+      "sourceCommit": null,
+      "sha256": "aee102752456a4caf0c59c0426c6ef64bab785354320154a7086edac7e0a7d2e",
+      "bytes": 89044
+    },
+    {
+      "file": "receipts/ceiling/atlas/thumbs/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling/atlas/thumbs/receipt.json",
+      "sourceCommit": null,
+      "sha256": "34f1d59885cfa6ed9074b6ad532aaabc19ad796429572badf29d2b41d278463a",
+      "bytes": 30020
+    },
+    {
+      "file": "receipts/ceiling/aureus/desk-pop/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling/aureus/desk-pop/receipt.json",
+      "sourceCommit": null,
+      "sha256": "10ae05e9ae12537da7f3a53c8f6c4b9109606246a51f4f1e62a9a983c855ef39",
+      "bytes": 88407
+    },
+    {
+      "file": "receipts/ceiling/aureus/thumbs/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling/aureus/thumbs/receipt.json",
+      "sourceCommit": null,
+      "sha256": "01e948b47e56efd9af6027476b7e266e42d0c7e4247b97b2f90ff98ba065a85a",
+      "bytes": 29752
+    },
+    {
+      "file": "receipts/ceiling/nexus/desk-pop/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling/nexus/desk-pop/receipt.json",
+      "sourceCommit": null,
+      "sha256": "b618963a3f56c375f554f43722d010b83ff71f975bdca9ae9d020a8c2a8a099f",
+      "bytes": 89222
+    },
+    {
+      "file": "receipts/ceiling/nexus/thumbs/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling/nexus/thumbs/receipt.json",
+      "sourceCommit": null,
+      "sha256": "2dfbe75613af5f94233ef7bd18eb8fce08b194f9e21c15822ae1fba6887a7099",
+      "bytes": 30271
+    },
+    {
+      "file": "receipts/ceiling/pixel/desk-pop/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling/pixel/desk-pop/receipt.json",
+      "sourceCommit": null,
+      "sha256": "701b5933347a26ad9a58b32e552c5ef8675789977c5ed8970977988e51494ef6",
+      "bytes": 89728
+    },
+    {
+      "file": "receipts/ceiling/pixel/thumbs/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling/pixel/thumbs/receipt.json",
+      "sourceCommit": null,
+      "sha256": "7512f5ef4fd3916949282e32b29ed70007895538134bb31e206c256e0ed5bf7d",
+      "bytes": 30034
+    },
+    {
+      "file": "receipts/ceiling/verification.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling/verification.json",
+      "sourceCommit": null,
+      "sha256": "853a84fbe5d8c4e8649c8d773b197d88e97c02fc585d0ae22383637c1a2438f5",
+      "bytes": 12969
+    },
+    {
+      "file": "receipts/ceiling-native/native-ceiling.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling-native/native-ceiling.json",
+      "sourceCommit": null,
+      "sha256": "99f31e94514db1883eb24de26eae3d6389c3d8a4aabdf96ddf987a8eac1cd131",
+      "bytes": 10408
+    },
+    {
+      "file": "receipts/ceiling-native-corrected/native-ceiling.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling-native-corrected/native-ceiling.json",
+      "sourceCommit": null,
+      "sha256": "18d545548cf02224f13cfc1f3fc104f80a9158c5b1dd0b19676f7481b53d891e",
+      "bytes": 18359
+    },
+    {
+      "file": "receipts/full-cast/atlas/decor-birthday/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/atlas/decor-birthday/receipt.json",
+      "sourceCommit": null,
+      "sha256": "00e276b48593b5422b4e983f8e073e950ced7827b24c16261a11d1a9b66515ca",
+      "bytes": 16361
+    },
+    {
+      "file": "receipts/full-cast/atlas/decor-blower/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/atlas/decor-blower/receipt.json",
+      "sourceCommit": null,
+      "sha256": "8a38bb70269deca205790f30c866370e7db6b3f19690ea3a655688ca47415aa3",
+      "bytes": 16811
+    },
+    {
+      "file": "receipts/full-cast/atlas/decor-cleaner/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/atlas/decor-cleaner/receipt.json",
+      "sourceCommit": null,
+      "sha256": "629b1fe2e390ca8b77b94c3f1cce93613cdbefb6164b17ed6214375d932b9dae",
+      "bytes": 16352
+    },
+    {
+      "file": "receipts/full-cast/atlas/decor-coffee/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/atlas/decor-coffee/receipt.json",
+      "sourceCommit": null,
+      "sha256": "37646b9fc2c5c107166a54d14d17bdecf34a16370ec0273d31d4533ead1016eb",
+      "bytes": 16349
+    },
+    {
+      "file": "receipts/full-cast/atlas/decor-delivery-cart/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/atlas/decor-delivery-cart/receipt.json",
+      "sourceCommit": null,
+      "sha256": "e24a0cdcfb8178ff07499c7059c815eb8788ca1ca823d9ef690532792a3211f4",
+      "bytes": 16382
+    },
+    {
+      "file": "receipts/full-cast/atlas/decor-desk-keepsake/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/atlas/decor-desk-keepsake/receipt.json",
+      "sourceCommit": null,
+      "sha256": "e230f50bbafdaaa79f24251a0d22733a1002e999809fe1bc3f38ee3294937ac3",
+      "bytes": 18191
+    },
+    {
+      "file": "receipts/full-cast/atlas/decor-desk-pop/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/atlas/decor-desk-pop/receipt.json",
+      "sourceCommit": null,
+      "sha256": "15772b5fb2fd6a0b6267c69a9e0f2c714a768ced3d3be830b091b89e43d73a59",
+      "bytes": 16785
+    },
+    {
+      "file": "receipts/full-cast/atlas/decor-desk-top/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/atlas/decor-desk-top/receipt.json",
+      "sourceCommit": null,
+      "sha256": "9fbded4822c942eb3b3740aac4910427fd2dedb56ca866ec9383a4917525bc57",
+      "bytes": 18201
+    },
+    {
+      "file": "receipts/full-cast/atlas/decor-fireworks/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/atlas/decor-fireworks/receipt.json",
+      "sourceCommit": null,
+      "sha256": "1c72fe5a52863e0dd043fdb37e0a8951f62cad608dd43b14b69d8f70c2056594",
+      "bytes": 16592
+    },
+    {
+      "file": "receipts/full-cast/atlas/decor-hat/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/atlas/decor-hat/receipt.json",
+      "sourceCommit": null,
+      "sha256": "c2e3b78241e27f6de843477f402d545ac0e8e63ebe04e2f630dd41c5f38dd651",
+      "bytes": 16816
+    },
+    {
+      "file": "receipts/full-cast/atlas/decor-passer/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/atlas/decor-passer/receipt.json",
+      "sourceCommit": null,
+      "sha256": "f0103b6d052790e7b20457a4641d7014a9b64b62b3d9224b9bf00207cd7ea895",
+      "bytes": 16402
+    },
+    {
+      "file": "receipts/full-cast/atlas/decor-popper/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/atlas/decor-popper/receipt.json",
+      "sourceCommit": null,
+      "sha256": "1e3cde96337b097de0accf13873345bd73c21880540c3ec5c8cfaa0cbfd6a245",
+      "bytes": 16824
+    },
+    {
+      "file": "receipts/full-cast/atlas/decor-thumbs/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/atlas/decor-thumbs/receipt.json",
+      "sourceCommit": null,
+      "sha256": "90eadcb0cd43302646c0329afe286a45f22c897ce863360f88d99fc2371b50aa",
+      "bytes": 16909
+    },
+    {
+      "file": "receipts/full-cast/atlas/decor-wrist-check/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/atlas/decor-wrist-check/receipt.json",
+      "sourceCommit": null,
+      "sha256": "d57390d67af1e9cf03f4c42fb6276e4cf0283684bf904b398dbe9f8da2489444",
+      "bytes": 17476
+    },
+    {
+      "file": "receipts/full-cast/atlas/idle/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/atlas/idle/receipt.json",
+      "sourceCommit": null,
+      "sha256": "2d44f94ae497ee3262432f367226341b5766271a2f074df7864ce974bf4e7ecc",
+      "bytes": 91378
+    },
+    {
+      "file": "receipts/full-cast/atlas/work-local/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/atlas/work-local/receipt.json",
+      "sourceCommit": null,
+      "sha256": "7538c88b36fd561df49bd0a6369621cc94fea31bdb06e63726f1a5fd58e398c2",
+      "bytes": 297938
+    },
+    {
+      "file": "receipts/full-cast/atlas/work-review/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/atlas/work-review/receipt.json",
+      "sourceCommit": null,
+      "sha256": "b0c7a12f0dd6559ae5ea7d0368a1cd0d4a37fa5fe6ef4e5145720d32aa8c4558",
+      "bytes": 214016
+    },
+    {
+      "file": "receipts/full-cast/atlas/work-split/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/atlas/work-split/receipt.json",
+      "sourceCommit": null,
+      "sha256": "a8d6725820fba915ede6edbac4666e45d166bf566f8daca9f661186bd57b4936",
+      "bytes": 622073
+    },
+    {
+      "file": "receipts/full-cast/audit.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/audit.json",
+      "sourceCommit": null,
+      "sha256": "61e38af5645b49d93de71b99c1a7c788b985065f5da36578d17b5ab64e73911c",
+      "bytes": 15418
+    },
+    {
+      "file": "receipts/full-cast/aureus/decor-birthday/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/aureus/decor-birthday/receipt.json",
+      "sourceCommit": null,
+      "sha256": "84d0f0593bc432c7bd3faca113e02b6cdd8e1703e35b1f6ecee57c45b2318ea3",
+      "bytes": 16353
+    },
+    {
+      "file": "receipts/full-cast/aureus/decor-blower/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/aureus/decor-blower/receipt.json",
+      "sourceCommit": null,
+      "sha256": "ed21cfebc69069385c0da11910fcf0c71339ba2384b4bcb04520bbdc1f6a232f",
+      "bytes": 16562
+    },
+    {
+      "file": "receipts/full-cast/aureus/decor-cleaner/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/aureus/decor-cleaner/receipt.json",
+      "sourceCommit": null,
+      "sha256": "d3298cc34f54eec31f85a7b542190c81795881fa2f752ceaf1de440c5e8e4442",
+      "bytes": 16344
+    },
+    {
+      "file": "receipts/full-cast/aureus/decor-coffee/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/aureus/decor-coffee/receipt.json",
+      "sourceCommit": null,
+      "sha256": "2e18ef04964c18286774edb00a9c5121df7dd1c8c850564ab21d10c11d7f4b0e",
+      "bytes": 16341
+    },
+    {
+      "file": "receipts/full-cast/aureus/decor-delivery-cart/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/aureus/decor-delivery-cart/receipt.json",
+      "sourceCommit": null,
+      "sha256": "75cc113d94768dd366eb26326c10c01fc1e790fd5b03ad49eba00f46a5ffaaa2",
+      "bytes": 16374
+    },
+    {
+      "file": "receipts/full-cast/aureus/decor-desk-keepsake/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/aureus/decor-desk-keepsake/receipt.json",
+      "sourceCommit": null,
+      "sha256": "7da6d7431d597c5993210c25d92fddf73d9e5b20113fc99624c80907b93bd84a",
+      "bytes": 18185
+    },
+    {
+      "file": "receipts/full-cast/aureus/decor-desk-pop/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/aureus/decor-desk-pop/receipt.json",
+      "sourceCommit": null,
+      "sha256": "b3db502d880828f8b7547bbdcb06d3d68060dc0cc857519734708685bb891b8b",
+      "bytes": 16597
+    },
+    {
+      "file": "receipts/full-cast/aureus/decor-desk-top/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/aureus/decor-desk-top/receipt.json",
+      "sourceCommit": null,
+      "sha256": "f1f8db4cae3d7f9131a0fd9bbb1f89447f60250b982d78e39fcdc0c4d5e7d603",
+      "bytes": 18193
+    },
+    {
+      "file": "receipts/full-cast/aureus/decor-fireworks/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/aureus/decor-fireworks/receipt.json",
+      "sourceCommit": null,
+      "sha256": "4821d077256409e081e8406cc82eeb67621a4f4683a742f789a4f8e784d83186",
+      "bytes": 16348
+    },
+    {
+      "file": "receipts/full-cast/aureus/decor-hat/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/aureus/decor-hat/receipt.json",
+      "sourceCommit": null,
+      "sha256": "9bde4ec360c3cf131918f594b862f063de2c916718c34fdf600e6240c332ce9b",
+      "bytes": 16922
+    },
+    {
+      "file": "receipts/full-cast/aureus/decor-passer/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/aureus/decor-passer/receipt.json",
+      "sourceCommit": null,
+      "sha256": "cd8eda7403c66efc245d80819ff382202fe23f8a228b299bf67d9077257443d3",
+      "bytes": 16397
+    },
+    {
+      "file": "receipts/full-cast/aureus/decor-popper/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/aureus/decor-popper/receipt.json",
+      "sourceCommit": null,
+      "sha256": "86f922f725aa8698d1e0620c0b435ee811a843ebd966ca65378cc18dfea6ff82",
+      "bytes": 16575
+    },
+    {
+      "file": "receipts/full-cast/aureus/decor-thumbs/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/aureus/decor-thumbs/receipt.json",
+      "sourceCommit": null,
+      "sha256": "7303f08a938aa5f8212fa134e9c4ad9e448dd453ff5c174c40b8503ee9782afb",
+      "bytes": 16694
+    },
+    {
+      "file": "receipts/full-cast/aureus/decor-wrist-check/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/aureus/decor-wrist-check/receipt.json",
+      "sourceCommit": null,
+      "sha256": "2b80aa1d1a177991b509404d322d1a70f78981e60502cacf01f135490b89a3e4",
+      "bytes": 17490
+    },
+    {
+      "file": "receipts/full-cast/aureus/idle/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/aureus/idle/receipt.json",
+      "sourceCommit": null,
+      "sha256": "a92970d68bce66ba253cdf8781a9a0de660e166561f317b05765dca9e325216b",
+      "bytes": 91093
+    },
+    {
+      "file": "receipts/full-cast/aureus/work-local/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/aureus/work-local/receipt.json",
+      "sourceCommit": null,
+      "sha256": "3bbe98d663356c3b4931d5f196586dc9c3a2c5196e0041b895f7978507bc7e84",
+      "bytes": 299380
+    },
+    {
+      "file": "receipts/full-cast/aureus/work-review/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/aureus/work-review/receipt.json",
+      "sourceCommit": null,
+      "sha256": "1927ad497126a7aeda9bb12e0c0e04a1c5f0bf767d60c6e52d02554e47d65e38",
+      "bytes": 214648
+    },
+    {
+      "file": "receipts/full-cast/aureus/work-split/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/aureus/work-split/receipt.json",
+      "sourceCommit": null,
+      "sha256": "365065ea4c03c8ae989cd925e03c4cf7d7bc8ff6181bdd13a6b535f46c71fcf0",
+      "bytes": 625406
+    },
+    {
+      "file": "receipts/full-cast/nexus/decor-birthday/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/nexus/decor-birthday/receipt.json",
+      "sourceCommit": null,
+      "sha256": "adb92866dde2b89a481134b7b3b9b66a4395ca775b521305f0691a24c0f5a209",
+      "bytes": 16385
+    },
+    {
+      "file": "receipts/full-cast/nexus/decor-blower/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/nexus/decor-blower/receipt.json",
+      "sourceCommit": null,
+      "sha256": "edbcd7b4a586c595fd61b7a84a7a9a5328d5b12f24f223db43446747e0b60a7a",
+      "bytes": 16816
+    },
+    {
+      "file": "receipts/full-cast/nexus/decor-cleaner/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/nexus/decor-cleaner/receipt.json",
+      "sourceCommit": null,
+      "sha256": "81ce58af2a6171cada492fbc1e9476d809af1da596a1d346a7ba887cbc7234bf",
+      "bytes": 16376
+    },
+    {
+      "file": "receipts/full-cast/nexus/decor-coffee/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/nexus/decor-coffee/receipt.json",
+      "sourceCommit": null,
+      "sha256": "d669a3f3fe91411d9ceb6d0484b1074d2a958da18cac00b66bd1a9b0daead220",
+      "bytes": 16373
+    },
+    {
+      "file": "receipts/full-cast/nexus/decor-delivery-cart/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/nexus/decor-delivery-cart/receipt.json",
+      "sourceCommit": null,
+      "sha256": "cd4ebf458184e88bb7e745fd5b6d69739799a1557ed5e524f40423e49712e674",
+      "bytes": 16406
+    },
+    {
+      "file": "receipts/full-cast/nexus/decor-desk-keepsake/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/nexus/decor-desk-keepsake/receipt.json",
+      "sourceCommit": null,
+      "sha256": "fbb827cb19d4293e398cf0457ecb41a98819312a32dfd313c99980adc742c0b2",
+      "bytes": 18205
+    },
+    {
+      "file": "receipts/full-cast/nexus/decor-desk-pop/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/nexus/decor-desk-pop/receipt.json",
+      "sourceCommit": null,
+      "sha256": "d65eebaf99cb26b2ee9b64d6e13fe5990cad088465f93933fedacef78a5f658e",
+      "bytes": 16857
+    },
+    {
+      "file": "receipts/full-cast/nexus/decor-desk-top/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/nexus/decor-desk-top/receipt.json",
+      "sourceCommit": null,
+      "sha256": "24f055e2bb235cd41b374b207a91eb5c38f54d09cd8a67d6ca228b44517302f6",
+      "bytes": 18211
+    },
+    {
+      "file": "receipts/full-cast/nexus/decor-fireworks/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/nexus/decor-fireworks/receipt.json",
+      "sourceCommit": null,
+      "sha256": "402c9aef8ac67a1bdeb0bd8b20e555a3dfa145fd5d1e6dac546318d1475a43c1",
+      "bytes": 16616
+    },
+    {
+      "file": "receipts/full-cast/nexus/decor-hat/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/nexus/decor-hat/receipt.json",
+      "sourceCommit": null,
+      "sha256": "046dc37ff63ac0a755ac21291dc9fd573572c734b66f764e37499595a1ab4a03",
+      "bytes": 17177
+    },
+    {
+      "file": "receipts/full-cast/nexus/decor-passer/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/nexus/decor-passer/receipt.json",
+      "sourceCommit": null,
+      "sha256": "d06f437809edfc9d11cb5a1c03da6a4f703419f7b27eae5dd63e6772eda7b0d7",
+      "bytes": 16442
+    },
+    {
+      "file": "receipts/full-cast/nexus/decor-popper/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/nexus/decor-popper/receipt.json",
+      "sourceCommit": null,
+      "sha256": "c62608b49b49885faaa5f3393aa0b6f9d908cbc35b1af0ba81cb296ff0e2e6b9",
+      "bytes": 16835
+    },
+    {
+      "file": "receipts/full-cast/nexus/decor-thumbs/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/nexus/decor-thumbs/receipt.json",
+      "sourceCommit": null,
+      "sha256": "013baded9448a75a889178606f4258d80ead1f39b350a77de74642f3a76bc13c",
+      "bytes": 17148
+    },
+    {
+      "file": "receipts/full-cast/nexus/decor-wrist-check/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/nexus/decor-wrist-check/receipt.json",
+      "sourceCommit": null,
+      "sha256": "56ee899f6380b6379f69815a4d0d7206fa918595669421166aa152415b068950",
+      "bytes": 17535
+    },
+    {
+      "file": "receipts/full-cast/nexus/idle/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/nexus/idle/receipt.json",
+      "sourceCommit": null,
+      "sha256": "bc8270a28eac377e4147bc5d550b9f56940612401bf8dc58fb4a2cbd9ad66265",
+      "bytes": 92046
+    },
+    {
+      "file": "receipts/full-cast/nexus/work-local/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/nexus/work-local/receipt.json",
+      "sourceCommit": null,
+      "sha256": "4afcfc27f6928f823ea4b53470c9ee976842200fa31de964df2cf2d4ef894650",
+      "bytes": 302865
+    },
+    {
+      "file": "receipts/full-cast/nexus/work-review/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/nexus/work-review/receipt.json",
+      "sourceCommit": null,
+      "sha256": "f42026f980fe66695d0f55c4df04f441c92fb64b7fdd8e0616d93c09f6db6423",
+      "bytes": 214486
+    },
+    {
+      "file": "receipts/full-cast/nexus/work-split/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/nexus/work-split/receipt.json",
+      "sourceCommit": null,
+      "sha256": "c8027c230cb22c3b7afc6b2221ab7df28388cb91642ca484a17d7188e9c83fc5",
+      "bytes": 628893
+    },
+    {
+      "file": "receipts/full-cast/pixel/decor-birthday/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/pixel/decor-birthday/receipt.json",
+      "sourceCommit": null,
+      "sha256": "c5990d0a734da91a05876911ee00abc4aa3e65dd5e4434b9f6c5b81b49782592",
+      "bytes": 15721
+    },
+    {
+      "file": "receipts/full-cast/pixel/decor-blower/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/pixel/decor-blower/receipt.json",
+      "sourceCommit": null,
+      "sha256": "5bdda945d47c11c50c1b327567549f77f3c3e259be08a9a31bf9381921707934",
+      "bytes": 16167
+    },
+    {
+      "file": "receipts/full-cast/pixel/decor-cleaner/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/pixel/decor-cleaner/receipt.json",
+      "sourceCommit": null,
+      "sha256": "4e8cc552567f98cb078241e9e7823f153f7e873240c6a965e61e07e73a26acab",
+      "bytes": 15712
+    },
+    {
+      "file": "receipts/full-cast/pixel/decor-coffee/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/pixel/decor-coffee/receipt.json",
+      "sourceCommit": null,
+      "sha256": "a315917757c69477fb7d9676a62819b893867e23816bbefddf78b30e61f49d90",
+      "bytes": 15709
+    },
+    {
+      "file": "receipts/full-cast/pixel/decor-delivery-cart/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/pixel/decor-delivery-cart/receipt.json",
+      "sourceCommit": null,
+      "sha256": "66363b3a38166121768d89a99f7a21f3d6d7f19045ab2b1d6db9028064ee58b8",
+      "bytes": 15742
+    },
+    {
+      "file": "receipts/full-cast/pixel/decor-desk-keepsake/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/pixel/decor-desk-keepsake/receipt.json",
+      "sourceCommit": null,
+      "sha256": "06d44df44aa4e095971dd9ec47dabe2f8eeaef9d18c9e71a27b9af9fd0b554a4",
+      "bytes": 17556
+    },
+    {
+      "file": "receipts/full-cast/pixel/decor-desk-pop/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/pixel/decor-desk-pop/receipt.json",
+      "sourceCommit": null,
+      "sha256": "e3bbadc251f621aefaf53dea61c5f72c1dcb22f16298371915b78de2f5e4e653",
+      "bytes": 16209
+    },
+    {
+      "file": "receipts/full-cast/pixel/decor-desk-top/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/pixel/decor-desk-top/receipt.json",
+      "sourceCommit": null,
+      "sha256": "8893c8a1c529477c099ab0b0725a4a96b43e574369aac401871e1f3c70ec16b5",
+      "bytes": 17559
+    },
+    {
+      "file": "receipts/full-cast/pixel/decor-fireworks/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/pixel/decor-fireworks/receipt.json",
+      "sourceCommit": null,
+      "sha256": "70912e1592a50eca937da7466c13d4f2cc9e2a6de4dbc6faad04db0cc9c5145a",
+      "bytes": 15952
+    },
+    {
+      "file": "receipts/full-cast/pixel/decor-hat/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/pixel/decor-hat/receipt.json",
+      "sourceCommit": null,
+      "sha256": "3c5d875ab96a2c481ce012fe7b72031e56e8bd83f70af4e6c1ff1a4fd4b39772",
+      "bytes": 16144
+    },
+    {
+      "file": "receipts/full-cast/pixel/decor-passer/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/pixel/decor-passer/receipt.json",
+      "sourceCommit": null,
+      "sha256": "3cff3d28b7e06e5cd86c3842771940d42ba24d236000eed977f080ccc2d2a3eb",
+      "bytes": 15779
+    },
+    {
+      "file": "receipts/full-cast/pixel/decor-popper/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/pixel/decor-popper/receipt.json",
+      "sourceCommit": null,
+      "sha256": "81c7a11619a122b07f0fc164fd38abb1913a3f37e1c4ea9a805ce6f742f52044",
+      "bytes": 16184
+    },
+    {
+      "file": "receipts/full-cast/pixel/decor-thumbs/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/pixel/decor-thumbs/receipt.json",
+      "sourceCommit": null,
+      "sha256": "b5b6e5f496e3e89bc432650c83dfd84a2ee2f5650e970c89348dbc8cf10632f6",
+      "bytes": 16149
+    },
+    {
+      "file": "receipts/full-cast/pixel/decor-wrist-check/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/pixel/decor-wrist-check/receipt.json",
+      "sourceCommit": null,
+      "sha256": "3d7f10ef8fe18bfd9abd9b75822bd097e8dcdfd41064eb1e8931634f1cedb823",
+      "bytes": 16894
+    },
+    {
+      "file": "receipts/full-cast/pixel/idle/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/pixel/idle/receipt.json",
+      "sourceCommit": null,
+      "sha256": "729abda3a8769249a922a19e3eccf398b50f18dab2c6fdb7f49c5a090ad33816",
+      "bytes": 88197
+    },
+    {
+      "file": "receipts/full-cast/pixel/work-local/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/pixel/work-local/receipt.json",
+      "sourceCommit": null,
+      "sha256": "eb59813064a03299c2b7a32e4665c55d31ee43a274e8f95c076834efba7f04e5",
+      "bytes": 292269
+    },
+    {
+      "file": "receipts/full-cast/pixel/work-review/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/pixel/work-review/receipt.json",
+      "sourceCommit": null,
+      "sha256": "f1a01820fd7d834260c9fc317141f880c69cb61f9c8813c91f82504ce3737967",
+      "bytes": 207246
+    },
+    {
+      "file": "receipts/full-cast/pixel/work-split/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/pixel/work-split/receipt.json",
+      "sourceCommit": null,
+      "sha256": "22f0532a499a2bcf03330af020b32f01e1caa5e0c0c5833a04d6b9eb500caff2",
+      "bytes": 607690
+    },
+    {
+      "file": "receipts/full-cast/sheet-index.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/sheet-index.json",
+      "sourceCommit": null,
+      "sha256": "03bcc8979167d19039d485c9794dfa3bb44136e8ff9da209e578f0806b6290ae",
+      "bytes": 10247
+    },
+    {
+      "file": "receipts/full-cast/triage.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/triage.json",
+      "sourceCommit": null,
+      "sha256": "9a71f85e92af98c93a211b52f1bfe5a82598378b87e846644c70b74eef232308",
+      "bytes": 21516
+    },
+    {
+      "file": "receipts/initial-integrity.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/initial-integrity.json",
+      "sourceCommit": null,
+      "sha256": "d8fb268a0cb0efb94a900f0affefaf2009bda56ae2b4a98de90581eda6ac7543",
+      "bytes": 355425
+    },
+    {
+      "file": "receipts/performance/performance.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/performance/performance.json",
+      "sourceCommit": null,
+      "sha256": "3adf16fabf2827ae1bb64dc03b92d68fbd1597fde7de7588481ca758546a6bf1",
+      "bytes": 31871
+    },
+    {
+      "file": "receipts/performance/summary.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/performance/summary.json",
+      "sourceCommit": null,
+      "sha256": "e334d9064e627e0c0633351f49c9c290cf17633510c60fb0d0f2c15210ad3fd3",
+      "bytes": 7730
+    },
+    {
+      "file": "receipts/qualification-final.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/qualification-final.json",
+      "sourceCommit": null,
+      "sha256": "de96b9d05668979107f070bc6e801b9de315023a208bc9c92ceff3774d7fd178",
+      "bytes": 1148
+    },
+    {
+      "file": "receipts/qualification-resume.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/qualification-resume.json",
+      "sourceCommit": null,
+      "sha256": "5ed10d345cdc328639e6646e7596f2c5916ea5bab41d0a7cd79550c1d82fbe53",
+      "bytes": 3268
+    },
+    {
+      "file": "receipts/qualification-run.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/qualification-run.json",
+      "sourceCommit": null,
+      "sha256": "07171deb438278f29530427f41a2104745537056dd690229354b68d6436f3c39",
+      "bytes": 2223
+    },
+    {
+      "file": "receipts/vehicle-disposal/receipt.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/vehicle-disposal/receipt.json",
+      "sourceCommit": null,
+      "sha256": "ddb06bd973e73be8a6b445228b39ec796476011b0a8940e9fa32691f7fb1c7d5",
+      "bytes": 9641
+    },
+    {
+      "file": "logs/a-desk.txt",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/a-desk.log",
+      "sourceCommit": null,
+      "sha256": "964ae374327a416953649498c41e423cccf9742005fbcad3830c455b4ff2043d",
+      "bytes": 2372
+    },
+    {
+      "file": "logs/a-work-corrected.txt",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/a-work-corrected.log",
+      "sourceCommit": null,
+      "sha256": "0185521c6ab5e19cc84379ed81563a8ffb73784cad53e23355b9dc51ab16a720",
+      "bytes": 54
+    },
+    {
+      "file": "logs/a-work.txt",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/a-work.log",
+      "sourceCommit": null,
+      "sha256": "9e5d5e0b4ee8ba088edd861190dcf5b4fd0055d87452140525eb6741b0006644",
+      "bytes": 2110
+    },
+    {
+      "file": "logs/atlas-sheets.txt",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/atlas-sheets.log",
+      "sourceCommit": null,
+      "sha256": "d47778812ec615a5132438ba26494f44433aae560f1b6ca4858533a61833a42c",
+      "bytes": 60
+    },
+    {
+      "file": "logs/atlas-work-final.txt",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/atlas-work-final.log",
+      "sourceCommit": null,
+      "sha256": "ebc525be8ead5459165223657c72a6dcfb3ba2969c107ceeb56cbf13ab1ca121",
+      "bytes": 56
+    },
+    {
+      "file": "logs/b-colleague.txt",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/b-colleague.log",
+      "sourceCommit": null,
+      "sha256": "efad53ae589a2a1ba4927f73c5ec95b0a4a9aef2ccf43e95f2819bb91d894a94",
+      "bytes": 45
+    },
+    {
+      "file": "logs/b-native.txt",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/b-native.log",
+      "sourceCommit": null,
+      "sha256": "b932cb91f93c6506609ab80fbbb8adbed5451b688cdbb92e11f644253678f8db",
+      "bytes": 85
+    },
+    {
+      "file": "logs/b-vehicles.txt",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/b-vehicles.log",
+      "sourceCommit": null,
+      "sha256": "519c34cd2fc018b8c9a260b0dc7feff45f9ad3a5ec97079dd6a1937960ad74f6",
+      "bytes": 178
+    },
+    {
+      "file": "logs/ceiling-native-corrected.txt",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling-native-corrected.log",
+      "sourceCommit": null,
+      "sha256": "7cb371e7789f18c2380b7367881520ab9dd8d735c8986c419e351178b4d8a4ce",
+      "bytes": 189
+    },
+    {
+      "file": "logs/ceiling-native.txt",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling-native.log",
+      "sourceCommit": null,
+      "sha256": "0e135db1cbf4919c55f917e916c61490a1cf7103024ba29511f0c98b84e38150",
+      "bytes": 337
+    },
+    {
+      "file": "logs/ceiling.txt",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling.log",
+      "sourceCommit": null,
+      "sha256": "bc58ae7d946ede88688b5f07aad6abb41fc0770d532fdf684ff3f74a29ef3f07",
+      "bytes": 134
+    },
+    {
+      "file": "logs/full-cast.txt",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast.log",
+      "sourceCommit": null,
+      "sha256": "acd0e1061dd30fecda340aba8cc7d3774d0af16207329c9b23936c67f7759ba3",
+      "bytes": 2106
+    },
+    {
+      "file": "logs/gallery.txt",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/gallery.log",
+      "sourceCommit": null,
+      "sha256": "e8686e164ab4d414ded5abfafc0e16d0dbd4fe70fff50171632f7c5e3fbd618f",
+      "bytes": 59
+    },
+    {
+      "file": "logs/performance.txt",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/performance.log",
+      "sourceCommit": null,
+      "sha256": "d73039265e727b3ebe5446f5450d27049237097cdca69848ee6801e5e5b33ce8",
+      "bytes": 12184
+    },
+    {
+      "file": "logs/sheets.txt",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/sheets.log",
+      "sourceCommit": null,
+      "sha256": "2f709b36298aac679efb986738510c41bbb3590a055d21859048c89acd9bd501",
+      "bytes": 63
+    },
+    {
+      "file": "logs/unit-final.txt",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/unit-final.log",
+      "sourceCommit": null,
+      "sha256": "c833bd79f31229faf3c4ab5594a15c4c65440a1982efa420419f5fff5f3a8955",
+      "bytes": 18989
+    },
+    {
+      "file": "logs/unit.txt",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/unit.log",
+      "sourceCommit": null,
+      "sha256": "54552123bfb87f1aa20ac0965a47b2cdab609175ff6cd8f2f1c7cb40abc35212",
+      "bytes": 18976
+    },
+    {
+      "file": "logs/vehicle-disposal.txt",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/vehicle-disposal.log",
+      "sourceCommit": null,
+      "sha256": "4ce81cdc7bfda5232c29feb179490416082741e064ee036d525d08e27b01c0b4",
+      "bytes": 94
+    },
+    {
+      "file": "video/cleaner-native.webm",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/b-native/cleaner-native.webm",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "a847baceab4a6874ee54a6bf9d0269b3f6c92189f26eadf8bc432dfe1d2efba6",
+      "bytes": 1521013
+    },
+    {
+      "file": "video/delivery-cart-native.webm",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/b-native/delivery-cart-native.webm",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "c2688fd75f45b744c2f569353c81751f69aabea2b70f4dac2d5fcc7aa46e9b56",
+      "bytes": 1575536
+    },
+    {
+      "file": "video/passer-native.webm",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/b-native/passer-native.webm",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "d19d4f7a7d09d9d158de041a5762097fb7b6a3e25340d076c66f14fe4054815a",
+      "bytes": 891523
+    },
+    {
+      "file": "video/atlas-desk-pop-native.webm",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling-native-corrected/atlas-desk-pop-native.webm",
+      "sourceCommit": "8d626e5b4b24ef30c3f0ecf34d8cc70a1771f929",
+      "sha256": "766e282967e90ba3da22c1db81de6c3e1f85b2b46ffe378aac181f7adb0af657",
+      "bytes": 801921
+    },
+    {
+      "file": "video/aureus-desk-pop-native.webm",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling-native-corrected/aureus-desk-pop-native.webm",
+      "sourceCommit": "8d626e5b4b24ef30c3f0ecf34d8cc70a1771f929",
+      "sha256": "b35f722fe6fde376d625bcc49c54accfa1e11e09989203780e530a211e42b1ee",
+      "bytes": 1013750
+    },
+    {
+      "file": "video/nexus-desk-pop-native.webm",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling-native-corrected/nexus-desk-pop-native.webm",
+      "sourceCommit": "8d626e5b4b24ef30c3f0ecf34d8cc70a1771f929",
+      "sha256": "631492d4fdee75cf004284969373dc08c3f4b3f2afab3f3f009b237d652bf69d",
+      "bytes": 911618
+    },
+    {
+      "file": "video/pixel-desk-pop-native.webm",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling-native-corrected/pixel-desk-pop-native.webm",
+      "sourceCommit": "8d626e5b4b24ef30c3f0ecf34d8cc70a1771f929",
+      "sha256": "c520dfc84519029f178fa621f31c8cd7785e8f3475d6cc526c4e30ba603fb912",
+      "bytes": 848921
+    },
+    {
+      "file": "images/work/atlas-observatory-maintenance-check.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/a-work-corrected/atlas-observatory-maintenance-check.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "cb3463cf1f67b0c5597fecd82c3c6f68a4b70d97c0a5e338b96e839109e73668",
+      "bytes": 129341
+    },
+    {
+      "file": "images/work/atlas-split-laid.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/a-work-corrected/atlas-split-laid.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "98759ae333a59e5a8fca33d52b89e1b334641c7558745bbda15ae1dcc9a0b034",
+      "bytes": 129416
+    },
+    {
+      "file": "images/work/atlas-split-pickup.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/a-work-corrected/atlas-split-pickup.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "5a5ce7364874f8de3877d116a09a54d3ed89f591c741e90e636c58c881c2ddfc",
+      "bytes": 128917
+    },
+    {
+      "file": "images/work/atlas-split-read.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/a-work-corrected/atlas-split-read.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "235bb04b88a37b4c616321c7401ec3209471a22a6e7b301fe92b147f5dfb2287",
+      "bytes": 129163
+    },
+    {
+      "file": "images/work/aureus-bright-maintenance-check.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/a-work-corrected/aureus-bright-maintenance-check.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "f44f6ea49b928fbde8ac9d9e0d03e09ab28f8493d0fe99c0ba316c5ac12aed7e",
+      "bytes": 122285
+    },
+    {
+      "file": "images/work/aureus-conservatory-maintenance-check.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/a-work-corrected/aureus-conservatory-maintenance-check.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "af6bbeebe8f21f2baaa70f1623c44115e4067acf60dea73c7f3d39a92db23551",
+      "bytes": 155763
+    },
+    {
+      "file": "images/work/aureus-local-laid.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/a-work-corrected/aureus-local-laid.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "f08b89b3fca77eb9f31f09935777f82bc30b1c591f5ba758bc5eadff2c481cc5",
+      "bytes": 122585
+    },
+    {
+      "file": "images/work/aureus-local-pickup.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/a-work-corrected/aureus-local-pickup.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "89d86b9fdd0bfb733f31080b1813c57b2eab4d1976b4375098a9230ac906533d",
+      "bytes": 122566
+    },
+    {
+      "file": "images/work/aureus-local-read.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/a-work-corrected/aureus-local-read.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "f85d702d63053fea45de90849ad494c828700dfdbb500fabf097f5be0769b0f4",
+      "bytes": 120797
+    },
+    {
+      "file": "images/work/aureus-review-laid.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/a-work-corrected/aureus-review-laid.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "b3358625293d9cb32180dcc5464fc1fb1a9699bc6e327823fcb330b4346cc1b2",
+      "bytes": 156574
+    },
+    {
+      "file": "images/work/aureus-review-pickup.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/a-work-corrected/aureus-review-pickup.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "de12855b082fcc177c2696a233b5c88a036d2ba1238441dd51eec01a616fdb1f",
+      "bytes": 154967
+    },
+    {
+      "file": "images/work/nexus-local-laid.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/a-work-corrected/nexus-local-laid.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "935d417071be09444e3b184f58d67dc030abb56142ddf458c703532e1cfd7755",
+      "bytes": 139966
+    },
+    {
+      "file": "images/work/nexus-local-pickup.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/a-work-corrected/nexus-local-pickup.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "2a40d24760eeae8a3f8bde4c4bb3102d87e2343bfddd73024a167273649cfd87",
+      "bytes": 141816
+    },
+    {
+      "file": "images/work/nexus-local-read.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/a-work-corrected/nexus-local-read.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "2c3b8ff294a23c8df2b0a2f68f9a1657b6477eb54291d06cafd5ebb26b676718",
+      "bytes": 139550
+    },
+    {
+      "file": "images/work/nexus-study-maintenance-check.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/a-work-corrected/nexus-study-maintenance-check.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "780c7ac7cc399c09778c80f88a1cc073092b1c2af5841ea930ef54a6136e66d9",
+      "bytes": 139183
+    },
+    {
+      "file": "images/work/pixel-bright-maintenance-check.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/a-work-corrected/pixel-bright-maintenance-check.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "1404f4158737e3bb62a7ac4e926408c62028d8a95f6a2d371ce45aaaebb6050c",
+      "bytes": 117564
+    },
+    {
+      "file": "images/work/pixel-dispatch-laid.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/a-work-corrected/pixel-dispatch-laid.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "f8ea56bc026fa8026135d19e6af25399e97d5668c7e09a6a1e688024e3e79f0e",
+      "bytes": 118513
+    },
+    {
+      "file": "images/work/pixel-dispatch-pickup.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/a-work-corrected/pixel-dispatch-pickup.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "673b74d4f84d733f6562d0799f57614a733e5a6ab74d0452905aa6678133f205",
+      "bytes": 118082
+    },
+    {
+      "file": "images/work/pixel-dispatch-read.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/a-work-corrected/pixel-dispatch-read.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "2f888c979411f834cf2adcd7bdff34b841c87761fbf42b26f4a55dd0f1388e90",
+      "bytes": 118153
+    },
+    {
+      "file": "images/ceiling/pixel/1856.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling/pixel/desk-pop/1856.jpg",
+      "sourceCommit": "302248f8cb209a9e28ab67ad805517b4fbc9a6f1",
+      "sha256": "e499a9c3d28002cc5ae3cd0f3afe2b6ef138ad75fd8d858f55c56343901e77e2",
+      "bytes": 193011
+    },
+    {
+      "file": "images/ceiling/pixel/1984.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling/pixel/desk-pop/1984.jpg",
+      "sourceCommit": "302248f8cb209a9e28ab67ad805517b4fbc9a6f1",
+      "sha256": "d7a95a21920d13f397fb782fb1c25590e7a7088447cca1201ed7300890f03d10",
+      "bytes": 192986
+    },
+    {
+      "file": "images/ceiling/pixel/2304.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling/pixel/desk-pop/2304.jpg",
+      "sourceCommit": "302248f8cb209a9e28ab67ad805517b4fbc9a6f1",
+      "sha256": "f5a61c111f70f23e13e7f7cff509e1e6e73a6cc22c6dccf0760ffefce6f66f30",
+      "bytes": 193102
+    },
+    {
+      "file": "images/ceiling/pixel/4032.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling/pixel/desk-pop/4032.jpg",
+      "sourceCommit": "302248f8cb209a9e28ab67ad805517b4fbc9a6f1",
+      "sha256": "95d26588bbadb90e59b9ed5ebba8dfa0f3490d832d01e4935e82af66930a2020",
+      "bytes": 192159
+    },
+    {
+      "file": "images/background/pixel-wave.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/b-colleague/pixel-wave.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "1021c6fc1984362c08bda160e5fe692ffa190e8d942b13a8c6c30bb2866f3911",
+      "bytes": 159854
+    },
+    {
+      "file": "images/background/pixel-cleaner-cleaning.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/b-vehicles/pixel-cleaner-cleaning.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "6afa40997bd381ce28d0a8dfe8f7d20eeabd76476d2582dd63c7a4bb61154f9e",
+      "bytes": 159518
+    },
+    {
+      "file": "images/background/pixel-delivery-cart-stop.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/b-vehicles/pixel-delivery-cart-stop.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "54102272de28d9ad3974b0b1496c2bb80b2a2ac245123478547373e4f4fb4e65",
+      "bytes": 159701
+    },
+    {
+      "file": "images/native/pixel-impact.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling-native-corrected/pixel-impact.jpg",
+      "sourceCommit": "8d626e5b4b24ef30c3f0ecf34d8cc70a1771f929",
+      "sha256": "f5b37addaeaedc9a5ad2947380a3af72ee5cf49edb0641b339a95f4f76db50b3",
+      "bytes": 184610
+    },
+    {
+      "file": "images/ceiling/nexus/1856.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling/nexus/desk-pop/1856.jpg",
+      "sourceCommit": "302248f8cb209a9e28ab67ad805517b4fbc9a6f1",
+      "sha256": "dba0ddf400ea363518f612ea8323dea56dc514f7a33a660f1556f85108817390",
+      "bytes": 224262
+    },
+    {
+      "file": "images/ceiling/nexus/1984.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling/nexus/desk-pop/1984.jpg",
+      "sourceCommit": "302248f8cb209a9e28ab67ad805517b4fbc9a6f1",
+      "sha256": "b6c508ff3ddf3c119dc7c797ca831e0559b53878cc0374cafa6b4705992843c7",
+      "bytes": 224279
+    },
+    {
+      "file": "images/ceiling/nexus/2304.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling/nexus/desk-pop/2304.jpg",
+      "sourceCommit": "302248f8cb209a9e28ab67ad805517b4fbc9a6f1",
+      "sha256": "4579fdec541cc009ca1e6064a329c0dc19d9b53c37d49cdaaf9c99cd892f5e4d",
+      "bytes": 224371
+    },
+    {
+      "file": "images/ceiling/nexus/4032.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling/nexus/desk-pop/4032.jpg",
+      "sourceCommit": "302248f8cb209a9e28ab67ad805517b4fbc9a6f1",
+      "sha256": "78a7e3609714cba041c48cbcbff3c0b098811aa013623ff563fb5e07766f2295",
+      "bytes": 223621
+    },
+    {
+      "file": "images/background/nexus-wave.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/b-colleague/nexus-wave.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "d38235f52b38df0191e7ff59f1e1bafee285f6d9289bf5a7cccb2df0dda6b86e",
+      "bytes": 186852
+    },
+    {
+      "file": "images/background/nexus-cleaner-cleaning.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/b-vehicles/nexus-cleaner-cleaning.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "ae5c2a356bd6bec30fdd2e9cb15ab58e070de41dcd9f8c9a06ea3df676cc6ffc",
+      "bytes": 186412
+    },
+    {
+      "file": "images/background/nexus-delivery-cart-stop.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/b-vehicles/nexus-delivery-cart-stop.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "a507a6c2ea7e2af52e1764e5c00b28b8208671bcd908ca6e6e83d439af1b0fc4",
+      "bytes": 186783
+    },
+    {
+      "file": "images/native/nexus-impact.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling-native-corrected/nexus-impact.jpg",
+      "sourceCommit": "8d626e5b4b24ef30c3f0ecf34d8cc70a1771f929",
+      "sha256": "93aa4bc728aba85440dad8b4f629aab0a8b854830a23b651664647079584c875",
+      "bytes": 192770
+    },
+    {
+      "file": "images/ceiling/atlas/1856.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling/atlas/desk-pop/1856.jpg",
+      "sourceCommit": "302248f8cb209a9e28ab67ad805517b4fbc9a6f1",
+      "sha256": "13fde24cad044d409c48a084e5297d4d1b66a223302e60d4a1f084b963f9586f",
+      "bytes": 209434
+    },
+    {
+      "file": "images/ceiling/atlas/1984.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling/atlas/desk-pop/1984.jpg",
+      "sourceCommit": "302248f8cb209a9e28ab67ad805517b4fbc9a6f1",
+      "sha256": "44cb3bf8e4fa80926bcb8388d2c5c34218d23998f7f89b93d8f687d0a2e165a2",
+      "bytes": 209461
+    },
+    {
+      "file": "images/ceiling/atlas/2304.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling/atlas/desk-pop/2304.jpg",
+      "sourceCommit": "302248f8cb209a9e28ab67ad805517b4fbc9a6f1",
+      "sha256": "f5a125e943f3e46edbf39ccfaeaa23f221404f74c5b5e7a02a2cac802d8bbc34",
+      "bytes": 209697
+    },
+    {
+      "file": "images/ceiling/atlas/4032.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling/atlas/desk-pop/4032.jpg",
+      "sourceCommit": "302248f8cb209a9e28ab67ad805517b4fbc9a6f1",
+      "sha256": "72cbbacffb7a18ad4985180561c9096a4768eea50ba8f45eb4b6687b8c341f63",
+      "bytes": 209040
+    },
+    {
+      "file": "images/background/atlas-wave.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/b-colleague/atlas-wave.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "abd417851cb7c0062eeaf45d32b9d17ccf6d2378ded901c227581759a9892d0b",
+      "bytes": 175067
+    },
+    {
+      "file": "images/background/atlas-cleaner-cleaning.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/b-vehicles/atlas-cleaner-cleaning.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "35deab3ce7b16bbc39f9da6a06927aa86760d80dacdd10c9e05accb9e6f3b7a5",
+      "bytes": 174900
+    },
+    {
+      "file": "images/background/atlas-delivery-cart-stop.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/b-vehicles/atlas-delivery-cart-stop.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "d45ab74319da0c7d60fff915559345af9eaa330605e37588a8c6db40b13baf5e",
+      "bytes": 174847
+    },
+    {
+      "file": "images/native/atlas-impact.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling-native-corrected/atlas-impact.jpg",
+      "sourceCommit": "8d626e5b4b24ef30c3f0ecf34d8cc70a1771f929",
+      "sha256": "5a31d53f9477ff52ab8e658473b97a00b6ab063bf3fca4adfca7e7181088d844",
+      "bytes": 197087
+    },
+    {
+      "file": "images/ceiling/aureus/1856.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling/aureus/desk-pop/1856.jpg",
+      "sourceCommit": "302248f8cb209a9e28ab67ad805517b4fbc9a6f1",
+      "sha256": "69e57ff16ef28ce3964bed56be234a1f1254706eb40cc2b5d23aeff866f8304f",
+      "bytes": 253795
+    },
+    {
+      "file": "images/ceiling/aureus/1984.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling/aureus/desk-pop/1984.jpg",
+      "sourceCommit": "302248f8cb209a9e28ab67ad805517b4fbc9a6f1",
+      "sha256": "92605e9bdb7732f7b0be13fad6843f754adc11f0b9fdb31f6c0c2cf6a03315f7",
+      "bytes": 253810
+    },
+    {
+      "file": "images/ceiling/aureus/2304.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling/aureus/desk-pop/2304.jpg",
+      "sourceCommit": "302248f8cb209a9e28ab67ad805517b4fbc9a6f1",
+      "sha256": "71276fcced56abc39ea28f0f718e7709fd0cfbb551f6558197f4b1e72b9bd45c",
+      "bytes": 253808
+    },
+    {
+      "file": "images/ceiling/aureus/4032.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling/aureus/desk-pop/4032.jpg",
+      "sourceCommit": "302248f8cb209a9e28ab67ad805517b4fbc9a6f1",
+      "sha256": "f60c5a21c6edabaf026490ecf788eb31fca5380055ef1f21388b12dd57ec6113",
+      "bytes": 255111
+    },
+    {
+      "file": "images/background/aureus-wave.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/b-colleague/aureus-wave.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "3b56f457e8a8fc6ea1e1d2152e7b2760156e2a879dbd64e1a68252b17c04dd67",
+      "bytes": 211849
+    },
+    {
+      "file": "images/background/aureus-cleaner-cleaning.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/b-vehicles/aureus-cleaner-cleaning.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "c73e3b6af14cff3ae706230656afdd871416ffb00e81bf6c5fa3f3167cd93b48",
+      "bytes": 211716
+    },
+    {
+      "file": "images/background/aureus-delivery-cart-stop.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/b-vehicles/aureus-delivery-cart-stop.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "a176b03079864696f62fef05bb8395fc434b0d85c02f0cc4647aea9657214615",
+      "bytes": 211710
+    },
+    {
+      "file": "images/native/aureus-impact.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling-native-corrected/aureus-impact.jpg",
+      "sourceCommit": "8d626e5b4b24ef30c3f0ecf34d8cc70a1771f929",
+      "sha256": "29e9a800890e8ffbe93e44f350c58f98a4e844a8021bf1324576126b716e144b",
+      "bytes": 240737
+    },
+    {
+      "file": "images/atlas/work-review-0429.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/atlas-work-final/atlas/work-review/0429.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "6d329894b0c0b7af200c5489153fc8d752884b2dba2f6b4b6ce36b5bb4e598d4",
+      "bytes": 191294
+    },
+    {
+      "file": "images/atlas/work-review-0430.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/atlas-work-final/atlas/work-review/0430.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "cdeb506b8aa836fd95ba0880599d8d6dd6e2235bb49fab6b31fa316c3a1280c3",
+      "bytes": 191383
+    },
+    {
+      "file": "images/atlas/work-review-0498.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/atlas-work-final/atlas/work-review/0498.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "90d33692527436efcde9bdec2cfc03a64de983033aae6dd07e733f32fff7615b",
+      "bytes": 191403
+    },
+    {
+      "file": "images/atlas/work-split-0853.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/atlas-work-final/atlas/work-split/0853.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "81494a787745de6464bb0e1cfbbd115a61703094165bec675af9cab23089d765",
+      "bytes": 192174
+    },
+    {
+      "file": "images/atlas/work-split-0854.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/atlas-work-final/atlas/work-split/0854.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "ec2af5af1d10f6cc5a1c515f5af2e388c19ffb2cbe5640ed9b933d0a05f5fa43",
+      "bytes": 192231
+    },
+    {
+      "file": "images/atlas/work-split-1369.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/atlas-work-final/atlas/work-split/1369.jpg",
+      "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+      "sha256": "5769179ffb5b7fb4b3ba2e7d9a22cf6b6d410dbb9168adaf9d9ec5cedf6ac714",
+      "bytes": 191417
+    },
+    {
+      "file": "images/atlas/before-work-review-0143.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/atlas/work-review/0143.jpg",
+      "sourceCommit": "302248f8cb209a9e28ab67ad805517b4fbc9a6f1",
+      "sha256": "506325c592db6359c2e2c44cac6238c01d8b340b2c429a47b765081f39549c5c",
+      "bytes": 190814
+    },
+    {
+      "file": "images/atlas/before-work-split-0285.jpg",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast/atlas/work-split/0285.jpg",
+      "sourceCommit": "302248f8cb209a9e28ab67ad805517b4fbc9a6f1",
+      "sha256": "ded6656b6152bf80fd401bb667831595c103a29f62f01cc91d44a03b63fe5ef9",
+      "bytes": 191680
+    },
+    {
+      "file": "receipts/focused-atlas/split.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-repair-work/atlas-tray-visibility-v1/atlas/split/receipt.json",
+      "sourceCommit": null,
+      "sha256": "c5323bd6a79c401d7f67641d456163a3beff2354e2182f982bf7a8a25713a959",
+      "bytes": 184383
+    },
+    {
+      "file": "receipts/focused-atlas/review.json",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-repair-work/atlas-tray-visibility-v1/atlas/review/receipt.json",
+      "sourceCommit": null,
+      "sha256": "539fad6a725ca1a0713c96e351bf146847628571d04e99abf94b0271fcec48d2",
+      "bytes": 186972
+    },
+    {
+      "file": "images/atlas-tabletop-detail.png",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-repair-rig/set-down-detail.png",
+      "sourceCommit": null,
+      "sha256": "3ae1a1b5b8db8d02b971ff67f98824164673ce062b8f9f1d777372e48acd7076",
+      "bytes": 238166
+    },
+    {
+      "file": "images/c3po-approval-detail.png",
+      "source": "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-repair-rig/aureus-approval/wrist-final/comparison.png",
+      "sourceCommit": null,
+      "sha256": "e7771182785e1844ea32ba21c10d4773a11c4752d9375e984ae783100bcdb766",
+      "bytes": 383317
+    },
+    {
+      "file": "images/atlas-tray-before-after.jpg",
+      "derivedFrom": [
+        "images/atlas/before-work-review-0143.jpg",
+        "images/atlas/work-review-0430.jpg",
+        "images/atlas/before-work-split-0285.jpg",
+        "images/atlas/work-split-0854.jpg"
+      ],
+      "transform": "labeled pixel crops, no retouching",
+      "sha256": "88e261abc06cbe8109adfa9ef5c6e0f21f7bf197e2f6848363603351bc646f4b",
+      "bytes": 317900
+    },
+    {
+      "file": "images/ceiling-four-casts.jpg",
+      "derivedFrom": [
+        "images/ceiling/pixel/2304.jpg",
+        "images/ceiling/nexus/2304.jpg",
+        "images/ceiling/atlas/2304.jpg",
+        "images/ceiling/aureus/2304.jpg"
+      ],
+      "transform": "labeled resized originals, no retouching",
+      "sha256": "b41ac02217ba6547acf3656cd25172724a1d43e1b683d20d145de69160ba2ff6",
+      "bytes": 296713
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+# Distributing the static viewer
+
+The Autonomous-Agent-Hackathon repository owns the implementation in `visualizer/`. Robot animation, room rendering, camera behavior, input handling and source presentation are maintained there. Each contest entry receives a version-pinned copy when it is packaged. Each entry owns its read-only adapter from native desk events and destination records to the [observation contract](prototype/RUNTIME_INTERFACE.md). The Codex backup records the same ownership in its desk-shift addendum. The Hermes and Codex entries have different native turn, task and receipt sources. [Entry owners and source pins](prototype/evidence/c21/export/entry-adapter-discovery.json)
+
+## Make a release copy
+
+Use a full 40-character commit that includes [the release file list](release-files.txt). From the canonical checkout, run the exporter with a new destination whose parent directory already exists. These examples use PowerShell variables for the commit and destination selected by the packager.
+
+```powershell
+python -B visualizer/export_viewer.py --revision $releaseCommit --destination $releaseViewer
+```
+
+The destination contains `assets/`, `prototype/` and `viewer-release.json`. The exporter reads file bytes from immutable Git blobs. The manifest records the source commit, exporter version and SHA-256, release-list SHA-256, and each canonical file's Git blob ID, length and SHA-256. The tool fingerprint includes its own committed revision, Git blob and checkout line endings. Export verifies that the running script matches this committed tool, allowing a standard LF or CRLF checkout. The exporter SHA-256 identifies the actual executed script bytes. The viewer payload can come from a different commit. Refresh checks these fields against Git and verifies the manifest's field checksum. The initial C21 candidate's older manifest is recognized through its known historical exporter blob. An identical repeat verifies the existing copy. C21 qualification runs on Windows Splatter. Linux and macOS directory-rename paths have no execution evidence from this qualification. The exporter runs without initializing either contest desk.
+
+At the C21 qualification, the list selects 75 files totaling 13,279,886 bytes before release metadata. Production art accounts for 12,689,287 bytes across 24 files. The other 51 files contain JavaScript, HTML, CSS, configuration and the example used by the viewer's Load Example control. The DJ setup page supports user-selected tracks. The canonical soundtrack configuration ships with an empty track list. Historical screenshots, camera recordings, QA and unused source-art studies stay in the canonical project.
+
+Serve the copied directory on numeric loopback; open `/prototype/`. ES modules require HTTP. Packagers can serve it using their existing static server, or preview it locally with the following command.
+
+```powershell
+python -m http.server 8000 --bind 127.0.0.1 --directory $releaseViewer
+```
+
+## Refresh a recognized copy
+
+```powershell
+python -B visualizer/export_viewer.py --revision $nextCommit --destination $releaseViewer --refresh
+```
+
+The exporter checks the previous manifest against its original commit, checks all managed file contents, and refuses unexpected files, directories and links. The sole entry-owned exception is `prototype/observation-source.json`. Fresh copies receive the disabled template. Refresh preserves the exact bytes of the entry's existing observation configuration. The manifest continues to describe the canonical template. Keep the adapter's program, publication data, private records and any other entry-owned files outside the managed viewer directory. The entry's server can serve its authorized fixed publication path on the same numeric-loopback origin. [Maintained publication reader](prototype/RUNTIME_INTERFACE.md#c16-maintained-publication-reader)
+
+Stage release copies away from a running deployment. The exporter verifies the complete staged directory before switching it into place. Refresh retains the preceding copy as a uniquely named sibling, rechecks it before and after the switch, and prints its location. The old commit must still be available to Git. If a different writer changes a release during the switch, the exporter attempts to restore the prior directory without replacing any intervening destination. An error identifies retained copies for inspection. A packager can select a new destination whenever an existing directory contains unrelated files or edits.
+
+## Qualify a new entry
+
+The adapter owner supplies an opaque scope, an inclusive source watermark, the evidence and original times for each supported facet, and a consistent read boundary for any facts combined in one publication. A maintained source also needs producer-issued generation and expiry, restart rules and independent destination checks. Reuse the same viewer against each qualified entry. The C21 Hermes artifact records independent historical destination checks. The separate Codex backup records its Prompt 4 destination grades. An enabled maintained publisher and fresh source-to-screen qualification remain entry-specific. [C21 ETHOS qualification](prototype/work-notes/c21-ethos-qualification.md)
+
+When adding a runtime dependency, review its distribution rights and update the release list in the same canonical commit. Rerun the release-copy checks against that commit and exercise the affected feature from the exported directory. Public release and artwork acceptance follow the entry's existing owner decisions.
+
+## C21 release-copy evidence
+
+On Windows Splatter, corrected exporter `b9de16bd7693204edc5e21b0987bf9bd790027d5` copied all 75 runtime files. Chromium 147.0.7727.15 served every one from that standalone copy and checked its response hash. All four robots, four rooms, four alternate material plates, the saved example and three music groups loaded through the normal static entry points. All 75 payload Git blobs equal the qualified Package D runtime. [Release size and pins](prototype/evidence/c21/export/runtime-size-and-pins.json) · [Corrected manifest](prototype/evidence/c21/export/corrected-release-manifest.json) · [Cold browser run](prototype/evidence/c21/export/corrected-bundle-browser.json)
+
+The Windows boundary suite passed thirteen checks, including a real two-revision refresh, byte-exact configuration preservation, refusal of altered release contents, missing art, concurrent edits during the switch and recovery with an intervening destination. A first-version manifest with a corrupt tool checksum had been accepted by the candidate. The corrected exporter rejects that corruption in both old and new manifests, including a new manifest with a recomputed field checksum. [Candidate reproduction](prototype/evidence/c21/export/metadata-before-repair.json) · [Corrected checks](prototype/evidence/c21/export/corrected-boundary-checks.json)
+
+
+## Supplied Hermes adapter and legacy bundle assembly
+
+The later Hermes entry supplies [desk_view.py](../tools/desk_view.py) and [launch documentation](../docs/DESK_VIEW.md). Use this guide's immutable export as the canonical runtime release path, then pass its directory to `desk_view.py --serve --viewer`. The adapter overlays its entry-specific observation configuration in HTTP responses; it does not change the disabled file or manifest on disk. Its [actual stable-desk source-to-screen and poll-recovery check](prototype/work-notes/c21-adapter-qualification.md) passed. Full AV16 source coverage, consistent-cut and restart-history qualification remains open.
+
+The retained `tools/make_viewer_bundle.py` is a separate fresh-only Hermes compatibility assembly from the selected working tree. Its scanner selects the same 75 runtime files, and its credits/provenance and rights notes remain useful. It emits a different manifest and Hermes settings, has no verified refresh, and is not the canonical commit-pinned runtime release path. Keep release-level attribution and rights material outside the managed viewer directory. Do not refresh a directory produced by one tool with the other. This distinction preserves existing upstream callers without creating another maintained viewer source.

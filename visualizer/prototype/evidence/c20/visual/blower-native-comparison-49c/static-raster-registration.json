@@ -1,0 +1,262 @@
+{
+ "aureus": {
+  "staticRegionsVideoPx": [
+   [
+    75,
+    265,
+    280,
+    570
+   ],
+   [
+    1000,
+    275,
+    1260,
+    520
+   ],
+   [
+    80,
+    715,
+    290,
+    850
+   ],
+   [
+    1000,
+    745,
+    1250,
+    885
+   ]
+  ],
+  "testedScaleDeltas": [
+   -0.002,
+   -0.001,
+   0,
+   0.001,
+   0.002
+  ],
+  "offsetGridVideoPx": [
+   -1,
+   0,
+   1
+  ],
+  "bestFit": {
+   "scaleDelta": 0,
+   "dx": 0,
+   "dy": 0,
+   "meanAbsLumaDifference": 2.6437326913070653,
+   "regions": [
+    3.539192323070772,
+    3.5399529042386186,
+    1.7960141093474427,
+    1.6997714285714285
+   ]
+  },
+  "secondBestFit": {
+   "scaleDelta": 0.001,
+   "dx": 0,
+   "dy": 0,
+   "meanAbsLumaDifference": 4.712749749343823,
+   "regions": [
+    7.562239104358257,
+    7.073704866562009,
+    2.080740740740741,
+    2.134314285714286
+   ]
+  },
+  "method": "Frozen photographic fittings and tabletop on four sides. Compare mean absolute luminance error under 45 scale and translation alternatives using like-for-like mounted source captures at 3s. Exact identity is required for the common stock-coordinate crop."
+ },
+ "nexus": {
+  "staticRegionsVideoPx": [
+   [
+    75,
+    265,
+    280,
+    570
+   ],
+   [
+    1000,
+    275,
+    1260,
+    520
+   ],
+   [
+    80,
+    715,
+    290,
+    850
+   ],
+   [
+    1000,
+    745,
+    1250,
+    885
+   ]
+  ],
+  "testedScaleDeltas": [
+   -0.002,
+   -0.001,
+   0,
+   0.001,
+   0.002
+  ],
+  "offsetGridVideoPx": [
+   -1,
+   0,
+   1
+  ],
+  "bestFit": {
+   "scaleDelta": 0,
+   "dx": 0,
+   "dy": 0,
+   "meanAbsLumaDifference": 2.647220668900105,
+   "regions": [
+    3.6084766093562575,
+    3.5119937205651492,
+    1.8390123456790124,
+    1.6294
+   ]
+  },
+  "secondBestFit": {
+   "scaleDelta": -0.001,
+   "dx": 0,
+   "dy": 0,
+   "meanAbsLumaDifference": 4.691378090662295,
+   "regions": [
+    7.572682926829268,
+    6.997001569858713,
+    2.1297707231040564,
+    2.066057142857143
+   ]
+  },
+  "method": "Frozen photographic fittings and tabletop on four sides. Compare mean absolute luminance error under 45 scale and translation alternatives using like-for-like mounted source captures at 3s. Exact identity is required for the common stock-coordinate crop."
+ },
+ "atlas": {
+  "staticRegionsVideoPx": [
+   [
+    75,
+    265,
+    280,
+    570
+   ],
+   [
+    1000,
+    275,
+    1260,
+    520
+   ],
+   [
+    80,
+    715,
+    290,
+    850
+   ],
+   [
+    1000,
+    745,
+    1250,
+    885
+   ]
+  ],
+  "testedScaleDeltas": [
+   -0.002,
+   -0.001,
+   0,
+   0.001,
+   0.002
+  ],
+  "offsetGridVideoPx": [
+   -1,
+   0,
+   1
+  ],
+  "bestFit": {
+   "scaleDelta": 0,
+   "dx": 0,
+   "dy": 0,
+   "meanAbsLumaDifference": 2.7995866315984994,
+   "regions": [
+    3.8622790883646543,
+    3.774819466248038,
+    1.861305114638448,
+    1.6999428571428572
+   ]
+  },
+  "secondBestFit": {
+   "scaleDelta": 0.001,
+   "dx": 0,
+   "dy": 0,
+   "meanAbsLumaDifference": 4.767488124368447,
+   "regions": [
+    7.637089164334267,
+    7.130141287284144,
+    2.181093474426808,
+    2.1216285714285714
+   ]
+  },
+  "method": "Frozen photographic fittings and tabletop on four sides. Compare mean absolute luminance error under 45 scale and translation alternatives using like-for-like mounted source captures at 3s. Exact identity is required for the common stock-coordinate crop."
+ },
+ "pixel": {
+  "staticRegionsVideoPx": [
+   [
+    75,
+    265,
+    280,
+    570
+   ],
+   [
+    1000,
+    275,
+    1260,
+    520
+   ],
+   [
+    80,
+    715,
+    290,
+    850
+   ],
+   [
+    1000,
+    745,
+    1250,
+    885
+   ]
+  ],
+  "testedScaleDeltas": [
+   -0.002,
+   -0.001,
+   0,
+   0.001,
+   0.002
+  ],
+  "offsetGridVideoPx": [
+   -1,
+   0,
+   1
+  ],
+  "bestFit": {
+   "scaleDelta": 0,
+   "dx": 0,
+   "dy": 0,
+   "meanAbsLumaDifference": 2.5655265138687438,
+   "regions": [
+    3.455433826469412,
+    3.3993406593406594,
+    1.7820458553791887,
+    1.6252857142857142
+   ]
+  },
+  "secondBestFit": {
+   "scaleDelta": -0.001,
+   "dx": 0,
+   "dy": 0,
+   "meanAbsLumaDifference": 4.671514071105476,
+   "regions": [
+    7.552195121951219,
+    6.9354160125588695,
+    2.120388007054674,
+    2.078057142857143
+   ]
+  },
+  "method": "Frozen photographic fittings and tabletop on four sides. Compare mean absolute luminance error under 45 scale and translation alternatives using like-for-like mounted source captures at 3s. Exact identity is required for the common stock-coordinate crop."
+ }
+}

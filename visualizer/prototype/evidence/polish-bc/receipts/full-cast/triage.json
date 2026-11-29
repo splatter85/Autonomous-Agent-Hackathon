@@ -1,0 +1,1494 @@
+[
+  {
+    "character": "atlas",
+    "action": "decor-birthday",
+    "frames": 14,
+    "phases": 2,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "1314.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "1314.jpg"
+    ],
+    "location": "atlas/decor-birthday"
+  },
+  {
+    "character": "atlas",
+    "action": "decor-blower",
+    "frames": 16,
+    "phases": 3,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0120.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0120.jpg"
+    ],
+    "location": "atlas/decor-blower"
+  },
+  {
+    "character": "atlas",
+    "action": "decor-cart-double-take",
+    "frames": 56,
+    "phases": 8,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0533.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0533.jpg"
+    ],
+    "location": "atlas/decor-cart-double-take"
+  },
+  {
+    "character": "atlas",
+    "action": "decor-cleaner",
+    "frames": 43,
+    "phases": 7,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0439.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0439.jpg"
+    ],
+    "location": "atlas/decor-cleaner"
+  },
+  {
+    "character": "atlas",
+    "action": "decor-coffee",
+    "frames": 13,
+    "phases": 2,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0720.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0720.jpg"
+    ],
+    "location": "atlas/decor-coffee"
+  },
+  {
+    "character": "atlas",
+    "action": "decor-delivery-cart",
+    "frames": 28,
+    "phases": 4,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0455.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0455.jpg"
+    ],
+    "location": "atlas/decor-delivery-cart"
+  },
+  {
+    "character": "atlas",
+    "action": "decor-desk-keepsake",
+    "frames": 67,
+    "phases": 12,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0347.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0347.jpg"
+    ],
+    "location": "atlas/decor-desk-keepsake"
+  },
+  {
+    "character": "atlas",
+    "action": "decor-desk-pop",
+    "frames": 30,
+    "phases": 6,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0126.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0126.jpg"
+    ],
+    "location": "atlas/decor-desk-pop"
+  },
+  {
+    "character": "atlas",
+    "action": "decor-desk-top",
+    "frames": 90,
+    "phases": 17,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0347.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0347.jpg"
+    ],
+    "location": "atlas/decor-desk-top"
+  },
+  {
+    "character": "atlas",
+    "action": "decor-duck-squeak",
+    "frames": 94,
+    "phases": 17,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0347.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0347.jpg"
+    ],
+    "location": "atlas/decor-duck-squeak"
+  },
+  {
+    "character": "atlas",
+    "action": "decor-fireworks",
+    "frames": 15,
+    "phases": 2,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0151.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0151.jpg"
+    ],
+    "location": "atlas/decor-fireworks"
+  },
+  {
+    "character": "atlas",
+    "action": "decor-hat",
+    "frames": 37,
+    "phases": 4,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0258.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      65,
+      "0231.jpg"
+    ],
+    "location": "atlas/decor-hat"
+  },
+  {
+    "character": "atlas",
+    "action": "decor-passer",
+    "frames": 18,
+    "phases": 2,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0239.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0239.jpg"
+    ],
+    "location": "atlas/decor-passer"
+  },
+  {
+    "character": "atlas",
+    "action": "decor-popper",
+    "frames": 16,
+    "phases": 3,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0108.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0108.jpg"
+    ],
+    "location": "atlas/decor-popper"
+  },
+  {
+    "character": "atlas",
+    "action": "decor-thumbs",
+    "frames": 16,
+    "phases": 2,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0089.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0089.jpg"
+    ],
+    "location": "atlas/decor-thumbs"
+  },
+  {
+    "character": "atlas",
+    "action": "decor-wrist-check",
+    "frames": 25,
+    "phases": 4,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0100.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0100.jpg"
+    ],
+    "location": "atlas/decor-wrist-check"
+  },
+  {
+    "character": "atlas",
+    "action": "idle",
+    "frames": 26,
+    "phases": 8,
+    "boundaryEvidenceQualified": null,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0025.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0025.jpg"
+    ],
+    "location": "atlas/idle"
+  },
+  {
+    "character": "atlas",
+    "action": "work-dispatch",
+    "frames": 158,
+    "phases": 27,
+    "boundaryEvidenceQualified": null,
+    "maxContactResidual": [
+      1.1368683772161603e-13,
+      "0350.jpg",
+      "pen"
+    ],
+    "maxLinkExtension": [
+      1,
+      "1138.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      175,
+      "0147.jpg"
+    ],
+    "location": "atlas/work-dispatch"
+  },
+  {
+    "character": "atlas",
+    "action": "work-local",
+    "frames": 103,
+    "phases": 18,
+    "boundaryEvidenceQualified": null,
+    "maxContactResidual": [
+      1.1368683772161603e-13,
+      "0350.jpg",
+      "pen"
+    ],
+    "maxLinkExtension": [
+      1,
+      "0737.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      175,
+      "0147.jpg"
+    ],
+    "location": "atlas/work-local"
+  },
+  {
+    "character": "atlas",
+    "action": "work-review",
+    "frames": 74,
+    "phases": 13,
+    "boundaryEvidenceQualified": null,
+    "maxContactResidual": [
+      1.1368683772161603e-13,
+      "0429.jpg",
+      "paper"
+    ],
+    "maxLinkExtension": [
+      1,
+      "0498.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      175,
+      "0147.jpg"
+    ],
+    "location": "atlas/work-review"
+  },
+  {
+    "character": "atlas",
+    "action": "work-split",
+    "frames": 201,
+    "phases": 29,
+    "boundaryEvidenceQualified": null,
+    "maxContactResidual": [
+      1.1368683772161603e-13,
+      "0834.jpg",
+      "note"
+    ],
+    "maxLinkExtension": [
+      1,
+      "1369.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      175,
+      "0147.jpg"
+    ],
+    "location": "atlas/work-split"
+  },
+  {
+    "character": "aureus",
+    "action": "decor-birthday",
+    "frames": 14,
+    "phases": 2,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "1314.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "1314.jpg"
+    ],
+    "location": "aureus/decor-birthday"
+  },
+  {
+    "character": "aureus",
+    "action": "decor-blower",
+    "frames": 16,
+    "phases": 3,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0120.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0120.jpg"
+    ],
+    "location": "aureus/decor-blower"
+  },
+  {
+    "character": "aureus",
+    "action": "decor-cart-double-take",
+    "frames": 56,
+    "phases": 8,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0533.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0533.jpg"
+    ],
+    "location": "aureus/decor-cart-double-take"
+  },
+  {
+    "character": "aureus",
+    "action": "decor-cleaner",
+    "frames": 43,
+    "phases": 7,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0439.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0439.jpg"
+    ],
+    "location": "aureus/decor-cleaner"
+  },
+  {
+    "character": "aureus",
+    "action": "decor-coffee",
+    "frames": 13,
+    "phases": 2,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0720.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0720.jpg"
+    ],
+    "location": "aureus/decor-coffee"
+  },
+  {
+    "character": "aureus",
+    "action": "decor-delivery-cart",
+    "frames": 28,
+    "phases": 4,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0455.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0455.jpg"
+    ],
+    "location": "aureus/decor-delivery-cart"
+  },
+  {
+    "character": "aureus",
+    "action": "decor-desk-keepsake",
+    "frames": 67,
+    "phases": 12,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0347.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0347.jpg"
+    ],
+    "location": "aureus/decor-desk-keepsake"
+  },
+  {
+    "character": "aureus",
+    "action": "decor-desk-pop",
+    "frames": 30,
+    "phases": 6,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0126.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0126.jpg"
+    ],
+    "location": "aureus/decor-desk-pop"
+  },
+  {
+    "character": "aureus",
+    "action": "decor-desk-top",
+    "frames": 90,
+    "phases": 17,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0347.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0347.jpg"
+    ],
+    "location": "aureus/decor-desk-top"
+  },
+  {
+    "character": "aureus",
+    "action": "decor-duck-squeak",
+    "frames": 94,
+    "phases": 17,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0347.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0347.jpg"
+    ],
+    "location": "aureus/decor-duck-squeak"
+  },
+  {
+    "character": "aureus",
+    "action": "decor-fireworks",
+    "frames": 15,
+    "phases": 2,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0151.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0151.jpg"
+    ],
+    "location": "aureus/decor-fireworks"
+  },
+  {
+    "character": "aureus",
+    "action": "decor-hat",
+    "frames": 36,
+    "phases": 4,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0258.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0258.jpg"
+    ],
+    "location": "aureus/decor-hat"
+  },
+  {
+    "character": "aureus",
+    "action": "decor-passer",
+    "frames": 18,
+    "phases": 2,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0239.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0239.jpg"
+    ],
+    "location": "aureus/decor-passer"
+  },
+  {
+    "character": "aureus",
+    "action": "decor-popper",
+    "frames": 16,
+    "phases": 3,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0108.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0108.jpg"
+    ],
+    "location": "aureus/decor-popper"
+  },
+  {
+    "character": "aureus",
+    "action": "decor-thumbs",
+    "frames": 16,
+    "phases": 2,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0089.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      24,
+      "0065.jpg"
+    ],
+    "location": "aureus/decor-thumbs"
+  },
+  {
+    "character": "aureus",
+    "action": "decor-wrist-check",
+    "frames": 25,
+    "phases": 4,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0100.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0100.jpg"
+    ],
+    "location": "aureus/decor-wrist-check"
+  },
+  {
+    "character": "aureus",
+    "action": "idle",
+    "frames": 26,
+    "phases": 7,
+    "boundaryEvidenceQualified": null,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0025.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0025.jpg"
+    ],
+    "location": "aureus/idle"
+  },
+  {
+    "character": "aureus",
+    "action": "work-dispatch",
+    "frames": 157,
+    "phases": 27,
+    "boundaryEvidenceQualified": null,
+    "maxContactResidual": [
+      0,
+      "1025.jpg",
+      "capsule"
+    ],
+    "maxLinkExtension": [
+      1.035,
+      "0946.jpg",
+      "left"
+    ],
+    "maxBodyShift": [
+      180,
+      "0147.jpg"
+    ],
+    "location": "aureus/work-dispatch"
+  },
+  {
+    "character": "aureus",
+    "action": "work-local",
+    "frames": 103,
+    "phases": 18,
+    "boundaryEvidenceQualified": null,
+    "maxContactResidual": [
+      0,
+      "0697.jpg",
+      "paper"
+    ],
+    "maxLinkExtension": [
+      1,
+      "0737.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      180,
+      "0147.jpg"
+    ],
+    "location": "aureus/work-local"
+  },
+  {
+    "character": "aureus",
+    "action": "work-review",
+    "frames": 74,
+    "phases": 13,
+    "boundaryEvidenceQualified": null,
+    "maxContactResidual": [
+      0,
+      "0416.jpg",
+      "paper"
+    ],
+    "maxLinkExtension": [
+      1,
+      "0485.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      180,
+      "0147.jpg"
+    ],
+    "location": "aureus/work-review"
+  },
+  {
+    "character": "aureus",
+    "action": "work-split",
+    "frames": 200,
+    "phases": 29,
+    "boundaryEvidenceQualified": null,
+    "maxContactResidual": [
+      1.1368683772161603e-13,
+      "0822.jpg",
+      "note"
+    ],
+    "maxLinkExtension": [
+      1.035,
+      "1165.jpg",
+      "left"
+    ],
+    "maxBodyShift": [
+      180,
+      "0147.jpg"
+    ],
+    "location": "aureus/work-split"
+  },
+  {
+    "character": "nexus",
+    "action": "decor-birthday",
+    "frames": 14,
+    "phases": 2,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.002,
+      "1314.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "1314.jpg"
+    ],
+    "location": "nexus/decor-birthday"
+  },
+  {
+    "character": "nexus",
+    "action": "decor-blower",
+    "frames": 16,
+    "phases": 3,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.002,
+      "0120.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0120.jpg"
+    ],
+    "location": "nexus/decor-blower"
+  },
+  {
+    "character": "nexus",
+    "action": "decor-cart-double-take",
+    "frames": 56,
+    "phases": 8,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.002,
+      "0533.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0533.jpg"
+    ],
+    "location": "nexus/decor-cart-double-take"
+  },
+  {
+    "character": "nexus",
+    "action": "decor-cleaner",
+    "frames": 43,
+    "phases": 7,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.002,
+      "0439.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0439.jpg"
+    ],
+    "location": "nexus/decor-cleaner"
+  },
+  {
+    "character": "nexus",
+    "action": "decor-coffee",
+    "frames": 13,
+    "phases": 2,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.002,
+      "0720.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0720.jpg"
+    ],
+    "location": "nexus/decor-coffee"
+  },
+  {
+    "character": "nexus",
+    "action": "decor-delivery-cart",
+    "frames": 28,
+    "phases": 4,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.002,
+      "0455.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0455.jpg"
+    ],
+    "location": "nexus/decor-delivery-cart"
+  },
+  {
+    "character": "nexus",
+    "action": "decor-desk-keepsake",
+    "frames": 67,
+    "phases": 12,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.002,
+      "0347.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0347.jpg"
+    ],
+    "location": "nexus/decor-desk-keepsake"
+  },
+  {
+    "character": "nexus",
+    "action": "decor-desk-pop",
+    "frames": 30,
+    "phases": 6,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.002,
+      "0126.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0126.jpg"
+    ],
+    "location": "nexus/decor-desk-pop"
+  },
+  {
+    "character": "nexus",
+    "action": "decor-desk-top",
+    "frames": 90,
+    "phases": 17,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.002,
+      "0347.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0347.jpg"
+    ],
+    "location": "nexus/decor-desk-top"
+  },
+  {
+    "character": "nexus",
+    "action": "decor-duck-squeak",
+    "frames": 95,
+    "phases": 17,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.002,
+      "0347.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0347.jpg"
+    ],
+    "location": "nexus/decor-duck-squeak"
+  },
+  {
+    "character": "nexus",
+    "action": "decor-fireworks",
+    "frames": 15,
+    "phases": 2,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.002,
+      "0151.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0151.jpg"
+    ],
+    "location": "nexus/decor-fireworks"
+  },
+  {
+    "character": "nexus",
+    "action": "decor-hat",
+    "frames": 36,
+    "phases": 4,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.002,
+      "0258.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0258.jpg"
+    ],
+    "location": "nexus/decor-hat"
+  },
+  {
+    "character": "nexus",
+    "action": "decor-passer",
+    "frames": 18,
+    "phases": 2,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.002,
+      "0239.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0239.jpg"
+    ],
+    "location": "nexus/decor-passer"
+  },
+  {
+    "character": "nexus",
+    "action": "decor-popper",
+    "frames": 16,
+    "phases": 3,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.002,
+      "0108.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0108.jpg"
+    ],
+    "location": "nexus/decor-popper"
+  },
+  {
+    "character": "nexus",
+    "action": "decor-thumbs",
+    "frames": 16,
+    "phases": 2,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.002,
+      "0089.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0089.jpg"
+    ],
+    "location": "nexus/decor-thumbs"
+  },
+  {
+    "character": "nexus",
+    "action": "decor-wrist-check",
+    "frames": 25,
+    "phases": 4,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.002,
+      "0100.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0100.jpg"
+    ],
+    "location": "nexus/decor-wrist-check"
+  },
+  {
+    "character": "nexus",
+    "action": "idle",
+    "frames": 26,
+    "phases": 7,
+    "boundaryEvidenceQualified": null,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.074,
+      "0011.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0025.jpg"
+    ],
+    "location": "nexus/idle"
+  },
+  {
+    "character": "nexus",
+    "action": "work-dispatch",
+    "frames": 159,
+    "phases": 27,
+    "boundaryEvidenceQualified": null,
+    "maxContactResidual": [
+      1.1368683772161603e-13,
+      "0399.jpg",
+      "pen"
+    ],
+    "maxLinkExtension": [
+      1.13,
+      "0765.jpg",
+      "left"
+    ],
+    "maxBodyShift": [
+      268,
+      "0166.jpg"
+    ],
+    "location": "nexus/work-dispatch"
+  },
+  {
+    "character": "nexus",
+    "action": "work-local",
+    "frames": 105,
+    "phases": 18,
+    "boundaryEvidenceQualified": null,
+    "maxContactResidual": [
+      1.1368683772161603e-13,
+      "0399.jpg",
+      "pen"
+    ],
+    "maxLinkExtension": [
+      1.11,
+      "0415.jpg",
+      "left"
+    ],
+    "maxBodyShift": [
+      268,
+      "0166.jpg"
+    ],
+    "location": "nexus/work-local"
+  },
+  {
+    "character": "nexus",
+    "action": "work-review",
+    "frames": 76,
+    "phases": 13,
+    "boundaryEvidenceQualified": null,
+    "maxContactResidual": [
+      1.1368683772161603e-13,
+      "0432.jpg",
+      "paper"
+    ],
+    "maxLinkExtension": [
+      1.078,
+      "0237.jpg",
+      "left"
+    ],
+    "maxBodyShift": [
+      268,
+      "0166.jpg"
+    ],
+    "location": "nexus/work-review"
+  },
+  {
+    "character": "nexus",
+    "action": "work-split",
+    "frames": 202,
+    "phases": 29,
+    "boundaryEvidenceQualified": null,
+    "maxContactResidual": [
+      1.1368683772161603e-13,
+      "0399.jpg",
+      "pen"
+    ],
+    "maxLinkExtension": [
+      1.13,
+      "0984.jpg",
+      "left"
+    ],
+    "maxBodyShift": [
+      268,
+      "0166.jpg"
+    ],
+    "location": "nexus/work-split"
+  },
+  {
+    "character": "pixel",
+    "action": "decor-birthday",
+    "frames": 14,
+    "phases": 2,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      0,
+      "1314.jpg"
+    ],
+    "location": "pixel/decor-birthday"
+  },
+  {
+    "character": "pixel",
+    "action": "decor-blower",
+    "frames": 16,
+    "phases": 3,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      0,
+      "0120.jpg"
+    ],
+    "location": "pixel/decor-blower"
+  },
+  {
+    "character": "pixel",
+    "action": "decor-cart-double-take",
+    "frames": 56,
+    "phases": 8,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      0,
+      "0533.jpg"
+    ],
+    "location": "pixel/decor-cart-double-take"
+  },
+  {
+    "character": "pixel",
+    "action": "decor-cleaner",
+    "frames": 43,
+    "phases": 7,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      0,
+      "0439.jpg"
+    ],
+    "location": "pixel/decor-cleaner"
+  },
+  {
+    "character": "pixel",
+    "action": "decor-coffee",
+    "frames": 13,
+    "phases": 2,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      0,
+      "0720.jpg"
+    ],
+    "location": "pixel/decor-coffee"
+  },
+  {
+    "character": "pixel",
+    "action": "decor-delivery-cart",
+    "frames": 28,
+    "phases": 4,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      0,
+      "0455.jpg"
+    ],
+    "location": "pixel/decor-delivery-cart"
+  },
+  {
+    "character": "pixel",
+    "action": "decor-desk-keepsake",
+    "frames": 67,
+    "phases": 12,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      0,
+      "0347.jpg"
+    ],
+    "location": "pixel/decor-desk-keepsake"
+  },
+  {
+    "character": "pixel",
+    "action": "decor-desk-pop",
+    "frames": 30,
+    "phases": 6,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      0,
+      "0126.jpg"
+    ],
+    "location": "pixel/decor-desk-pop"
+  },
+  {
+    "character": "pixel",
+    "action": "decor-desk-top",
+    "frames": 90,
+    "phases": 17,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      0,
+      "0347.jpg"
+    ],
+    "location": "pixel/decor-desk-top"
+  },
+  {
+    "character": "pixel",
+    "action": "decor-duck-squeak",
+    "frames": 96,
+    "phases": 17,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      0,
+      "0347.jpg"
+    ],
+    "location": "pixel/decor-duck-squeak"
+  },
+  {
+    "character": "pixel",
+    "action": "decor-fireworks",
+    "frames": 15,
+    "phases": 2,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      0,
+      "0151.jpg"
+    ],
+    "location": "pixel/decor-fireworks"
+  },
+  {
+    "character": "pixel",
+    "action": "decor-hat",
+    "frames": 29,
+    "phases": 3,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      65,
+      "0231.jpg"
+    ],
+    "location": "pixel/decor-hat"
+  },
+  {
+    "character": "pixel",
+    "action": "decor-passer",
+    "frames": 18,
+    "phases": 2,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      0,
+      "0239.jpg"
+    ],
+    "location": "pixel/decor-passer"
+  },
+  {
+    "character": "pixel",
+    "action": "decor-popper",
+    "frames": 16,
+    "phases": 3,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      0,
+      "0108.jpg"
+    ],
+    "location": "pixel/decor-popper"
+  },
+  {
+    "character": "pixel",
+    "action": "decor-thumbs",
+    "frames": 16,
+    "phases": 2,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      24,
+      "0065.jpg"
+    ],
+    "location": "pixel/decor-thumbs"
+  },
+  {
+    "character": "pixel",
+    "action": "decor-wrist-check",
+    "frames": 25,
+    "phases": 4,
+    "boundaryEvidenceQualified": true,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      0,
+      "0100.jpg"
+    ],
+    "location": "pixel/decor-wrist-check"
+  },
+  {
+    "character": "pixel",
+    "action": "idle",
+    "frames": 26,
+    "phases": 8,
+    "boundaryEvidenceQualified": null,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      0,
+      "0025.jpg"
+    ],
+    "location": "pixel/idle"
+  },
+  {
+    "character": "pixel",
+    "action": "work-dispatch",
+    "frames": 159,
+    "phases": 27,
+    "boundaryEvidenceQualified": null,
+    "maxContactResidual": [
+      5.684341886080802e-14,
+      "1038.jpg",
+      "capsule"
+    ],
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      268,
+      "0166.jpg"
+    ],
+    "location": "pixel/work-dispatch"
+  },
+  {
+    "character": "pixel",
+    "action": "work-local",
+    "frames": 105,
+    "phases": 18,
+    "boundaryEvidenceQualified": null,
+    "maxContactResidual": [
+      0,
+      "0732.jpg",
+      "paper"
+    ],
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      268,
+      "0166.jpg"
+    ],
+    "location": "pixel/work-local"
+  },
+  {
+    "character": "pixel",
+    "action": "work-review",
+    "frames": 76,
+    "phases": 13,
+    "boundaryEvidenceQualified": null,
+    "maxContactResidual": [
+      0,
+      "0465.jpg",
+      "paper"
+    ],
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      268,
+      "0166.jpg"
+    ],
+    "location": "pixel/work-review"
+  },
+  {
+    "character": "pixel",
+    "action": "work-split",
+    "frames": 202,
+    "phases": 29,
+    "boundaryEvidenceQualified": null,
+    "maxContactResidual": [
+      5.684341886080802e-14,
+      "1257.jpg",
+      "capsule"
+    ],
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      268,
+      "0166.jpg"
+    ],
+    "location": "pixel/work-split"
+  }
+]

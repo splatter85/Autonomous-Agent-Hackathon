@@ -38,8 +38,26 @@ export function installCastFingers({character,side,curl,defs,sprite,uid,spec}) {
     const right=rows.map(([v,...cuts])=>[sx+(i===roots.length-1?width+1:cuts[i]),sy+v]);
     const band='M'+left.concat(right.reverse()).map(p=>p.join(' ')).join(' L')+' Z';
     const pivot=add(articulated,'g',{'data-digit':i+1});
-    sprite(clipped(pivot,defs,uid+'-'+side+'-digit-'+i,band),key);
-    return {pivot,x:x+sx,y:y+sy};
+    const digitId=uid+'-'+side+'-digit-'+i;
+    const straight=sprite(clipped(pivot,defs,digitId,band),key);
+    let folded=null;
+    if(character==='aureus'){
+      // The brass fingers have a visible middle bearing. Keep both original
+      // plates and bend at that bearing as the rear thumb supports the page.
+      const hinges=side==='left'?[[15,59],[34,62],[50,61],[68,59]]:[[13,60],[30,65],[46,69],[65,75]];
+      const hx=sx+hinges[i][0],hy=sy+hinges[i][1];
+      const group=add(pivot,'g',{display:'none','data-sheet-finger':i+1});
+      const distal=add(group,'g',{});
+      function plate(parent,id,top,bottom){
+        const strip=add(parent,'g',{'clip-path':'url(#'+digitId+')'});
+        const cut=`M${sx-2} ${top} h${width+4} V${bottom} H${sx-2}Z`;
+        sprite(clipped(strip,defs,digitId+'-'+id,cut),key);
+      }
+      plate(distal,'tip',hy-2,sy+spec.atlas.sprites[key][3]+2);
+      plate(group,'base',sy-2,hy+2);
+      folded={group,distal,hx,hy};
+    }
+    return {pivot,x:x+sx,y:y+sy,straight,folded};
   });
   let previous='';
   return (mode,amount)=>{
@@ -51,10 +69,26 @@ export function installCastFingers({character,side,curl,defs,sprite,uid,spec}) {
     open.setAttribute('display',active?'none':'inline');
     articulated.setAttribute('display',active?'inline':'none');
     if(!active)return;
-    for(const [i,{pivot,x,y}] of segments.entries()){
+    for(const [i,{pivot,x,y,straight,folded}] of segments.entries()){
       // The index stays long on a sheet; outer fingers tuck toward the palm.
       // Narrow pen grips stagger more deeply than a broad cylindrical carrier.
       const outside=(side==='left'?segments.length-i-1:i)/(segments.length-1);
+      if(folded){
+        const sheet=mode==='sheet';
+        straight.setAttribute('display',sheet?'none':'inline');
+        folded.group.setAttribute('display',sheet?'inline':'none');
+        if(sheet){
+          const towardPalm=side==='left'?1:-1;
+          const angle=towardPalm*(18+6*outside)*value;
+          const length=1-(.37+.22*outside)*value;
+          const bend=towardPalm*(57+62*outside)*value;
+          const tipLength=1-(.22+.25*outside)*value;
+          pivot.setAttribute('transform',`translate(${x} ${y}) rotate(${angle}) scale(1 ${length}) translate(${-x} ${-y})`);
+          const {distal,hx,hy}=folded;
+          distal.setAttribute('transform',`translate(${hx} ${hy}) rotate(${bend}) scale(1 ${tipLength}) translate(${-hx} ${-hy})`);
+          continue;
+        }
+      }
       // Oppose the innermost digit while the remaining digits fold into
       // their registered knuckles. Atlas uses its three-finger gripper.
       if(mode==='thumbs-up'){

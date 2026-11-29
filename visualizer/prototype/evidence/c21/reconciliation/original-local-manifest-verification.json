@@ -1,0 +1,64 @@
+{
+  "schema": "c21-original-local-manifest-verification.v1",
+  "source": "61023edc7abc62b3fa0f98939e329ff407c38f6d",
+  "original_manifest_blob": "283e8b64854b98a23b7aca2094b4eef3e81702b2",
+  "qualified": "119aed1c28cf104459035ccce24920ea83e65137",
+  "method": "Compared each original receipt SHA-256 and byte size against raw qualified Git content by path. For every mismatch also read the original named working-tree file independently.",
+  "counts": {
+    "qualified_identical": 1901,
+    "absent_from_qualified": 5
+  },
+  "resolutions": {
+    "original_worktree_matches": 5
+  },
+  "exceptions": [
+    {
+      "path": "integration/executed-harness-bytes/c20-audio-qualification.py.txt",
+      "bytes": 32220,
+      "sha256": "9fe24607ef1a24f5c866cafa8d0243680ce754bb735829d7ddc81fcd50a5a768",
+      "qualified_blob": null,
+      "qualified_sha256": null,
+      "resolution": "original_worktree_matches",
+      "actual_original_worktree_sha256": "9fe24607ef1a24f5c866cafa8d0243680ce754bb735829d7ddc81fcd50a5a768"
+    },
+    {
+      "path": "integration/executed-harness-bytes/c20-blower-cue.py.txt",
+      "bytes": 6621,
+      "sha256": "91bf39794caa78b2aa5d0f6550280333f0b5a5904ac07bdc81b308fae8afb4a3",
+      "qualified_blob": null,
+      "qualified_sha256": null,
+      "resolution": "original_worktree_matches",
+      "actual_original_worktree_sha256": "91bf39794caa78b2aa5d0f6550280333f0b5a5904ac07bdc81b308fae8afb4a3"
+    },
+    {
+      "path": "integration/executed-harness-bytes/c20-touch-glyph.py.txt",
+      "bytes": 3923,
+      "sha256": "9b6d9fb679ef00271940c94ccbbe25c7be4cb68170f7813ebf25dd9e7c74000c",
+      "qualified_blob": null,
+      "qualified_sha256": null,
+      "resolution": "original_worktree_matches",
+      "actual_original_worktree_sha256": "9b6d9fb679ef00271940c94ccbbe25c7be4cb68170f7813ebf25dd9e7c74000c"
+    },
+    {
+      "path": "visual/blower-native-stock-a61/nexus/calibrate-frame.jpg",
+      "bytes": 104754,
+      "sha256": "7271d1a92227fe6dcb3686efe8a1252f6958e317387718bd17824e1726fed5bc",
+      "qualified_blob": null,
+      "qualified_sha256": null,
+      "resolution": "original_worktree_matches",
+      "actual_original_worktree_sha256": "7271d1a92227fe6dcb3686efe8a1252f6958e317387718bd17824e1726fed5bc"
+    },
+    {
+      "path": "visual/blower-pump-a61/decoder-adjustment.py",
+      "bytes": 1458,
+      "sha256": "98f0be10a411a8eb119a95d7aded6bf4871df3bf58dee337ba8180243c334f11",
+      "qualified_blob": null,
+      "qualified_sha256": null,
+      "resolution": "original_worktree_matches",
+      "actual_original_worktree_sha256": "98f0be10a411a8eb119a95d7aded6bf4871df3bf58dee337ba8180243c334f11"
+    }
+  ],
+  "manifest_entries": 1906,
+  "manifest_bytes": 561683102,
+  "recorded_at": "2026-11-29T15:12:51.232638+00:00"
+}

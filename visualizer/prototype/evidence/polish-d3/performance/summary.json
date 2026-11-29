@@ -1,0 +1,290 @@
+{
+  "sourcePin": "900276b04b60e148d2acfbd8a57165160c999730",
+  "baselinePins": {
+    "bc": "e1e17ee0df071a55c2392aa8092db85de3897df5",
+    "d1": "e949f395d94d4e6e2480f21168985d2266be42d3"
+  },
+  "host": "splatter",
+  "os": "10.0.26300",
+  "browser": "147.0.7727.15",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "harnessSha256": "709b3db6bf259e87d30695d4c8b00f861ece4f43bae0011ac77ec7a1e1198618",
+  "pairedSummary": [
+    {
+      "pair": "bc",
+      "scenario": "saved-ledger",
+      "base": {
+        "frames": 722,
+        "fps": 60.002160742630615,
+        "p95Ms": 16.700000000000728,
+        "p99Ms": 16.800000000000182,
+        "maxMs": 16.80000000000109,
+        "over25Ms": 0,
+        "taskMsPerFrame": 0.6951634349030471,
+        "scriptMsPerFrame": 0.18186149584487535,
+        "cropped": 0
+      },
+      "current": {
+        "frames": 722,
+        "fps": 60.002659397646426,
+        "p95Ms": 16.700000000000728,
+        "p99Ms": 16.800000000000182,
+        "maxMs": 16.800000000000182,
+        "over25Ms": 0,
+        "taskMsPerFrame": 0.6926509695290858,
+        "scriptMsPerFrame": 0.1957479224376731,
+        "cropped": 0
+      },
+      "taskDeltaMsPerFrame": -0.0025124653739613256,
+      "scriptDeltaMsPerFrame": 0.013886426592797763
+    },
+    {
+      "pair": "bc",
+      "scenario": "work",
+      "base": {
+        "frames": 722,
+        "fps": 60.00265939764644,
+        "p95Ms": 16.700000000000728,
+        "p99Ms": 16.800000000000182,
+        "maxMs": 16.800000000000182,
+        "over25Ms": 0,
+        "taskMsPerFrame": 1.4765844875346261,
+        "scriptMsPerFrame": 0.4803504155124654,
+        "cropped": 0
+      },
+      "current": {
+        "frames": 722,
+        "fps": 60.00216074263062,
+        "p95Ms": 16.799999999999955,
+        "p99Ms": 16.800000000000182,
+        "maxMs": 16.800000000000182,
+        "over25Ms": 0,
+        "taskMsPerFrame": 1.6141509695290857,
+        "scriptMsPerFrame": 0.5273337950138505,
+        "cropped": 0
+      },
+      "taskDeltaMsPerFrame": 0.13756648199445953,
+      "scriptDeltaMsPerFrame": 0.04698337950138509
+    },
+    {
+      "pair": "bc",
+      "scenario": "duck-camera",
+      "base": {
+        "frames": 1082,
+        "fps": 60.00210728288055,
+        "p95Ms": 16.700000000000728,
+        "p99Ms": 16.799999999999272,
+        "maxMs": 16.80000000000291,
+        "over25Ms": 0,
+        "taskMsPerFrame": 1.2455471349353051,
+        "scriptMsPerFrame": 0.41090110905730126,
+        "cropped": 0
+      },
+      "current": {
+        "frames": 1082,
+        "fps": 60.002107282880544,
+        "p95Ms": 16.799999999999272,
+        "p99Ms": 16.80000000000291,
+        "maxMs": 16.80000000000291,
+        "over25Ms": 0,
+        "taskMsPerFrame": 1.6276829944547135,
+        "scriptMsPerFrame": 0.45660073937153417,
+        "cropped": 490
+      },
+      "taskDeltaMsPerFrame": 0.3821358595194084,
+      "scriptDeltaMsPerFrame": 0.04569963031423291
+    },
+    {
+      "pair": "d1",
+      "scenario": "saved-ledger",
+      "base": {
+        "frames": 722,
+        "fps": 60.00265939764644,
+        "p95Ms": 16.799999999999272,
+        "p99Ms": 16.80000000000109,
+        "maxMs": 16.80000000000109,
+        "over25Ms": 0,
+        "taskMsPerFrame": 0.7029182825484764,
+        "scriptMsPerFrame": 0.2032299168975069,
+        "cropped": 0
+      },
+      "current": {
+        "frames": 722,
+        "fps": 60.00265939764644,
+        "p95Ms": 16.700000000000728,
+        "p99Ms": 16.800000000000182,
+        "maxMs": 16.800000000000182,
+        "over25Ms": 0,
+        "taskMsPerFrame": 0.7196731301939059,
+        "scriptMsPerFrame": 0.21187950138504155,
+        "cropped": 0
+      },
+      "taskDeltaMsPerFrame": 0.01675484764542945,
+      "scriptDeltaMsPerFrame": 0.00864958448753464
+    },
+    {
+      "pair": "d1",
+      "scenario": "work",
+      "base": {
+        "frames": 722,
+        "fps": 60.00265939764644,
+        "p95Ms": 16.799999999999272,
+        "p99Ms": 16.800000000000182,
+        "maxMs": 16.800000000000182,
+        "over25Ms": 0,
+        "taskMsPerFrame": 1.5778614958448751,
+        "scriptMsPerFrame": 0.533090027700831,
+        "cropped": 0
+      },
+      "current": {
+        "frames": 722,
+        "fps": 60.00265939764644,
+        "p95Ms": 16.799999999999727,
+        "p99Ms": 16.800000000000182,
+        "maxMs": 16.800000000000182,
+        "over25Ms": 0,
+        "taskMsPerFrame": 1.5765096952908588,
+        "scriptMsPerFrame": 0.5326163434903047,
+        "cropped": 0
+      },
+      "taskDeltaMsPerFrame": -0.0013518005540162914,
+      "scriptDeltaMsPerFrame": -0.00047368421052629284
+    },
+    {
+      "pair": "d1",
+      "scenario": "duck-camera",
+      "base": {
+        "frames": 1082,
+        "fps": 60.002772771385,
+        "p95Ms": 16.700000000000728,
+        "p99Ms": 16.80000000000291,
+        "maxMs": 16.80000000000291,
+        "over25Ms": 0,
+        "taskMsPerFrame": 1.5146876155268025,
+        "scriptMsPerFrame": 0.43851478743068395,
+        "cropped": 490
+      },
+      "current": {
+        "frames": 1082,
+        "fps": 60.002772771385,
+        "p95Ms": 16.700000000000728,
+        "p99Ms": 16.80000000000291,
+        "maxMs": 16.80000000000291,
+        "over25Ms": 0,
+        "taskMsPerFrame": 1.6989547134935308,
+        "scriptMsPerFrame": 0.4596913123844732,
+        "cropped": 490
+      },
+      "taskDeltaMsPerFrame": 0.18426709796672824,
+      "scriptDeltaMsPerFrame": 0.021176524953789244
+    }
+  ],
+  "physicalNavigation": {
+    "method": "Eight trusted completed-indicator opens and returns on current only. Latency starts in the click capture listener and ends in the next rAF callback; it is not a display presentation timestamp.",
+    "activations": [
+      {
+        "which": "completed",
+        "elapsedMs": 12.099999964237213,
+        "view": "completed",
+        "focus": "work-heading"
+      },
+      {
+        "which": "return",
+        "elapsedMs": 14,
+        "view": "all",
+        "focus": "status-completed"
+      },
+      {
+        "which": "completed",
+        "elapsedMs": 13.399999976158142,
+        "view": "completed",
+        "focus": "work-heading"
+      },
+      {
+        "which": "return",
+        "elapsedMs": 14,
+        "view": "all",
+        "focus": "status-completed"
+      },
+      {
+        "which": "completed",
+        "elapsedMs": 14.100000023841858,
+        "view": "completed",
+        "focus": "work-heading"
+      },
+      {
+        "which": "return",
+        "elapsedMs": 14.900000035762787,
+        "view": "all",
+        "focus": "status-completed"
+      },
+      {
+        "which": "completed",
+        "elapsedMs": 13.100000023841858,
+        "view": "completed",
+        "focus": "work-heading"
+      },
+      {
+        "which": "return",
+        "elapsedMs": 14.700000047683716,
+        "view": "all",
+        "focus": "status-completed"
+      },
+      {
+        "which": "completed",
+        "elapsedMs": 14.199999988079071,
+        "view": "completed",
+        "focus": "work-heading"
+      },
+      {
+        "which": "return",
+        "elapsedMs": 13.599999964237213,
+        "view": "all",
+        "focus": "status-completed"
+      },
+      {
+        "which": "completed",
+        "elapsedMs": 14.399999976158142,
+        "view": "completed",
+        "focus": "work-heading"
+      },
+      {
+        "which": "return",
+        "elapsedMs": 14.399999976158142,
+        "view": "all",
+        "focus": "status-completed"
+      },
+      {
+        "which": "completed",
+        "elapsedMs": 14.600000023841858,
+        "view": "completed",
+        "focus": "work-heading"
+      },
+      {
+        "which": "return",
+        "elapsedMs": 14.799999952316284,
+        "view": "all",
+        "focus": "status-completed"
+      },
+      {
+        "which": "completed",
+        "elapsedMs": 13.699999988079071,
+        "view": "completed",
+        "focus": "work-heading"
+      },
+      {
+        "which": "return",
+        "elapsedMs": 13.700000047683716,
+        "view": "all",
+        "focus": "status-completed"
+      }
+    ]
+  },
+  "rawSha256": "bea56608b4d918cf5dd9de451371b8f8e9c6cdf51ad4d03d6382613f1bf077e4",
+  "samples": 24,
+  "intervals": 10104,
+  "order": "For each baseline and scenario: base, current, current, base; unrecorded real rAF, fresh contexts."
+}

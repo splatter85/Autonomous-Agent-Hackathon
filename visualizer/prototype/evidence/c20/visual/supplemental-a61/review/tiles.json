@@ -1,0 +1,3202 @@
+[
+ {
+  "board": "expressions-a.jpg",
+  "section": "idle",
+  "sheet": "aureus-expression-neutral-01.jpg",
+  "tile": 2,
+  "label": "aureus-expression-neutral",
+  "elapsedMs": 256,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "expressions-a.jpg",
+  "section": "idle",
+  "sheet": "nexus-expression-neutral-01.jpg",
+  "tile": 2,
+  "label": "nexus-expression-neutral",
+  "elapsedMs": 256,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "expressions-a.jpg",
+  "section": "idle",
+  "sheet": "atlas-expression-neutral-01.jpg",
+  "tile": 2,
+  "label": "atlas-expression-neutral",
+  "elapsedMs": 256,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "expressions-a.jpg",
+  "section": "idle",
+  "sheet": "pixel-expression-neutral-01.jpg",
+  "tile": 2,
+  "label": "pixel-expression-neutral",
+  "elapsedMs": 256,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "expressions-a.jpg",
+  "section": "idle",
+  "sheet": "aureus-expression-focused-01.jpg",
+  "tile": 2,
+  "label": "aureus-expression-focused",
+  "elapsedMs": 256,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "expressions-a.jpg",
+  "section": "idle",
+  "sheet": "nexus-expression-focused-01.jpg",
+  "tile": 2,
+  "label": "nexus-expression-focused",
+  "elapsedMs": 256,
+  "pose": "focused",
+  "art": []
+ },
+ {
+  "board": "expressions-a.jpg",
+  "section": "idle",
+  "sheet": "atlas-expression-focused-01.jpg",
+  "tile": 2,
+  "label": "atlas-expression-focused",
+  "elapsedMs": 256,
+  "pose": "focused",
+  "art": []
+ },
+ {
+  "board": "expressions-a.jpg",
+  "section": "idle",
+  "sheet": "pixel-expression-focused-01.jpg",
+  "tile": 2,
+  "label": "pixel-expression-focused",
+  "elapsedMs": 256,
+  "pose": "focused",
+  "art": []
+ },
+ {
+  "board": "expressions-a.jpg",
+  "section": "idle",
+  "sheet": "aureus-expression-curious-01.jpg",
+  "tile": 2,
+  "label": "aureus-expression-curious",
+  "elapsedMs": 256,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "expressions-a.jpg",
+  "section": "idle",
+  "sheet": "nexus-expression-curious-01.jpg",
+  "tile": 2,
+  "label": "nexus-expression-curious",
+  "elapsedMs": 256,
+  "pose": "curious",
+  "art": []
+ },
+ {
+  "board": "expressions-a.jpg",
+  "section": "idle",
+  "sheet": "atlas-expression-curious-01.jpg",
+  "tile": 2,
+  "label": "atlas-expression-curious",
+  "elapsedMs": 256,
+  "pose": "curious",
+  "art": []
+ },
+ {
+  "board": "expressions-a.jpg",
+  "section": "idle",
+  "sheet": "pixel-expression-curious-01.jpg",
+  "tile": 2,
+  "label": "pixel-expression-curious",
+  "elapsedMs": 256,
+  "pose": "curious",
+  "art": []
+ },
+ {
+  "board": "expressions-a.jpg",
+  "section": "idle",
+  "sheet": "aureus-expression-happy-01.jpg",
+  "tile": 2,
+  "label": "aureus-expression-happy",
+  "elapsedMs": 256,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "expressions-a.jpg",
+  "section": "idle",
+  "sheet": "nexus-expression-happy-01.jpg",
+  "tile": 2,
+  "label": "nexus-expression-happy",
+  "elapsedMs": 256,
+  "pose": "happy",
+  "art": []
+ },
+ {
+  "board": "expressions-a.jpg",
+  "section": "idle",
+  "sheet": "atlas-expression-happy-01.jpg",
+  "tile": 2,
+  "label": "atlas-expression-happy",
+  "elapsedMs": 256,
+  "pose": "happy",
+  "art": []
+ },
+ {
+  "board": "expressions-a.jpg",
+  "section": "idle",
+  "sheet": "pixel-expression-happy-01.jpg",
+  "tile": 2,
+  "label": "pixel-expression-happy",
+  "elapsedMs": 256,
+  "pose": "happy",
+  "art": []
+ },
+ {
+  "board": "expressions-a.jpg",
+  "section": "idle",
+  "sheet": "aureus-expression-concerned-01.jpg",
+  "tile": 2,
+  "label": "aureus-expression-concerned",
+  "elapsedMs": 256,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "expressions-a.jpg",
+  "section": "idle",
+  "sheet": "nexus-expression-concerned-01.jpg",
+  "tile": 2,
+  "label": "nexus-expression-concerned",
+  "elapsedMs": 256,
+  "pose": "concerned",
+  "art": []
+ },
+ {
+  "board": "expressions-a.jpg",
+  "section": "idle",
+  "sheet": "atlas-expression-concerned-01.jpg",
+  "tile": 2,
+  "label": "atlas-expression-concerned",
+  "elapsedMs": 256,
+  "pose": "concerned",
+  "art": []
+ },
+ {
+  "board": "expressions-a.jpg",
+  "section": "idle",
+  "sheet": "pixel-expression-concerned-01.jpg",
+  "tile": 2,
+  "label": "pixel-expression-concerned",
+  "elapsedMs": 256,
+  "pose": "concerned",
+  "art": []
+ },
+ {
+  "board": "expressions-b.jpg",
+  "section": "idle",
+  "sheet": "aureus-expression-sleepy-01.jpg",
+  "tile": 2,
+  "label": "aureus-expression-sleepy",
+  "elapsedMs": 256,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "expressions-b.jpg",
+  "section": "idle",
+  "sheet": "nexus-expression-sleepy-01.jpg",
+  "tile": 2,
+  "label": "nexus-expression-sleepy",
+  "elapsedMs": 256,
+  "pose": "sleepy",
+  "art": []
+ },
+ {
+  "board": "expressions-b.jpg",
+  "section": "idle",
+  "sheet": "atlas-expression-sleepy-01.jpg",
+  "tile": 2,
+  "label": "atlas-expression-sleepy",
+  "elapsedMs": 256,
+  "pose": "sleepy",
+  "art": []
+ },
+ {
+  "board": "expressions-b.jpg",
+  "section": "idle",
+  "sheet": "pixel-expression-sleepy-01.jpg",
+  "tile": 2,
+  "label": "pixel-expression-sleepy",
+  "elapsedMs": 256,
+  "pose": "sleepy",
+  "art": []
+ },
+ {
+  "board": "expressions-b.jpg",
+  "section": "idle",
+  "sheet": "aureus-expression-surprised-01.jpg",
+  "tile": 2,
+  "label": "aureus-expression-surprised",
+  "elapsedMs": 256,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "expressions-b.jpg",
+  "section": "idle",
+  "sheet": "nexus-expression-surprised-01.jpg",
+  "tile": 2,
+  "label": "nexus-expression-surprised",
+  "elapsedMs": 256,
+  "pose": "surprised",
+  "art": []
+ },
+ {
+  "board": "expressions-b.jpg",
+  "section": "idle",
+  "sheet": "atlas-expression-surprised-01.jpg",
+  "tile": 2,
+  "label": "atlas-expression-surprised",
+  "elapsedMs": 256,
+  "pose": "surprised",
+  "art": []
+ },
+ {
+  "board": "expressions-b.jpg",
+  "section": "idle",
+  "sheet": "pixel-expression-surprised-01.jpg",
+  "tile": 2,
+  "label": "pixel-expression-surprised",
+  "elapsedMs": 256,
+  "pose": "surprised",
+  "art": []
+ },
+ {
+  "board": "expressions-b.jpg",
+  "section": "idle",
+  "sheet": "aureus-expression-delighted-01.jpg",
+  "tile": 2,
+  "label": "aureus-expression-delighted",
+  "elapsedMs": 256,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "expressions-b.jpg",
+  "section": "idle",
+  "sheet": "nexus-expression-delighted-01.jpg",
+  "tile": 2,
+  "label": "nexus-expression-delighted",
+  "elapsedMs": 256,
+  "pose": "delighted",
+  "art": []
+ },
+ {
+  "board": "expressions-b.jpg",
+  "section": "idle",
+  "sheet": "atlas-expression-delighted-01.jpg",
+  "tile": 2,
+  "label": "atlas-expression-delighted",
+  "elapsedMs": 256,
+  "pose": "delighted",
+  "art": []
+ },
+ {
+  "board": "expressions-b.jpg",
+  "section": "idle",
+  "sheet": "pixel-expression-delighted-01.jpg",
+  "tile": 2,
+  "label": "pixel-expression-delighted",
+  "elapsedMs": 256,
+  "pose": "delighted",
+  "art": []
+ },
+ {
+  "board": "expressions-b.jpg",
+  "section": "idle",
+  "sheet": "aureus-expression-determined-01.jpg",
+  "tile": 2,
+  "label": "aureus-expression-determined",
+  "elapsedMs": 256,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "expressions-b.jpg",
+  "section": "idle",
+  "sheet": "nexus-expression-determined-01.jpg",
+  "tile": 2,
+  "label": "nexus-expression-determined",
+  "elapsedMs": 256,
+  "pose": "determined",
+  "art": []
+ },
+ {
+  "board": "expressions-b.jpg",
+  "section": "idle",
+  "sheet": "atlas-expression-determined-01.jpg",
+  "tile": 2,
+  "label": "atlas-expression-determined",
+  "elapsedMs": 256,
+  "pose": "determined",
+  "art": []
+ },
+ {
+  "board": "expressions-b.jpg",
+  "section": "idle",
+  "sheet": "pixel-expression-determined-01.jpg",
+  "tile": 2,
+  "label": "pixel-expression-determined",
+  "elapsedMs": 256,
+  "pose": "determined",
+  "art": []
+ },
+ {
+  "board": "expressions-b.jpg",
+  "section": "idle",
+  "sheet": "aureus-expression-wake-01.jpg",
+  "tile": 2,
+  "label": "aureus-expression-wake",
+  "elapsedMs": 256,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "expressions-b.jpg",
+  "section": "idle",
+  "sheet": "nexus-expression-wake-01.jpg",
+  "tile": 2,
+  "label": "nexus-expression-wake",
+  "elapsedMs": 256,
+  "pose": "wake",
+  "art": []
+ },
+ {
+  "board": "expressions-b.jpg",
+  "section": "idle",
+  "sheet": "atlas-expression-wake-01.jpg",
+  "tile": 2,
+  "label": "atlas-expression-wake",
+  "elapsedMs": 256,
+  "pose": "wake",
+  "art": []
+ },
+ {
+  "board": "expressions-b.jpg",
+  "section": "idle",
+  "sheet": "pixel-expression-wake-01.jpg",
+  "tile": 2,
+  "label": "pixel-expression-wake",
+  "elapsedMs": 256,
+  "pose": "wake",
+  "art": []
+ },
+ {
+  "board": "view.jpg",
+  "section": "idle",
+  "sheet": "aureus-view-left-01.jpg",
+  "tile": 5,
+  "label": "aureus-view-left",
+  "elapsedMs": 640,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "view.jpg",
+  "section": "idle",
+  "sheet": "nexus-view-left-01.jpg",
+  "tile": 5,
+  "label": "nexus-view-left",
+  "elapsedMs": 640,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "view.jpg",
+  "section": "idle",
+  "sheet": "atlas-view-left-01.jpg",
+  "tile": 5,
+  "label": "atlas-view-left",
+  "elapsedMs": 640,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "view.jpg",
+  "section": "idle",
+  "sheet": "pixel-view-left-01.jpg",
+  "tile": 5,
+  "label": "pixel-view-left",
+  "elapsedMs": 640,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "view.jpg",
+  "section": "idle",
+  "sheet": "aureus-view-front-01.jpg",
+  "tile": 5,
+  "label": "aureus-view-front",
+  "elapsedMs": 640,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "view.jpg",
+  "section": "idle",
+  "sheet": "nexus-view-front-01.jpg",
+  "tile": 5,
+  "label": "nexus-view-front",
+  "elapsedMs": 640,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "view.jpg",
+  "section": "idle",
+  "sheet": "atlas-view-front-01.jpg",
+  "tile": 5,
+  "label": "atlas-view-front",
+  "elapsedMs": 640,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "view.jpg",
+  "section": "idle",
+  "sheet": "pixel-view-front-01.jpg",
+  "tile": 5,
+  "label": "pixel-view-front",
+  "elapsedMs": 640,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "view.jpg",
+  "section": "idle",
+  "sheet": "aureus-view-right-01.jpg",
+  "tile": 5,
+  "label": "aureus-view-right",
+  "elapsedMs": 640,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "view.jpg",
+  "section": "idle",
+  "sheet": "nexus-view-right-01.jpg",
+  "tile": 5,
+  "label": "nexus-view-right",
+  "elapsedMs": 640,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "view.jpg",
+  "section": "idle",
+  "sheet": "atlas-view-right-01.jpg",
+  "tile": 5,
+  "label": "atlas-view-right",
+  "elapsedMs": 640,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "view.jpg",
+  "section": "idle",
+  "sheet": "pixel-view-right-01.jpg",
+  "tile": 5,
+  "label": "pixel-view-right",
+  "elapsedMs": 640,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "view.jpg",
+  "section": "idle",
+  "sheet": "aureus-view-working-01.jpg",
+  "tile": 5,
+  "label": "aureus-view-working",
+  "elapsedMs": 640,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "view.jpg",
+  "section": "idle",
+  "sheet": "nexus-view-working-01.jpg",
+  "tile": 5,
+  "label": "nexus-view-working",
+  "elapsedMs": 640,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "view.jpg",
+  "section": "idle",
+  "sheet": "atlas-view-working-01.jpg",
+  "tile": 5,
+  "label": "atlas-view-working",
+  "elapsedMs": 640,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "view.jpg",
+  "section": "idle",
+  "sheet": "pixel-view-working-01.jpg",
+  "tile": 5,
+  "label": "pixel-view-working",
+  "elapsedMs": 640,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "view.jpg",
+  "section": "idle",
+  "sheet": "aureus-view-thinking-01.jpg",
+  "tile": 5,
+  "label": "aureus-view-thinking",
+  "elapsedMs": 640,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "view.jpg",
+  "section": "idle",
+  "sheet": "nexus-view-thinking-01.jpg",
+  "tile": 5,
+  "label": "nexus-view-thinking",
+  "elapsedMs": 640,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "view.jpg",
+  "section": "idle",
+  "sheet": "atlas-view-thinking-01.jpg",
+  "tile": 5,
+  "label": "atlas-view-thinking",
+  "elapsedMs": 640,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "view.jpg",
+  "section": "idle",
+  "sheet": "pixel-view-thinking-01.jpg",
+  "tile": 5,
+  "label": "pixel-view-thinking",
+  "elapsedMs": 640,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "preset.jpg",
+  "section": "idle",
+  "sheet": "aureus-preset-rest-01.jpg",
+  "tile": 5,
+  "label": "aureus-preset-rest",
+  "elapsedMs": 640,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "preset.jpg",
+  "section": "idle",
+  "sheet": "nexus-preset-rest-01.jpg",
+  "tile": 5,
+  "label": "nexus-preset-rest",
+  "elapsedMs": 640,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "preset.jpg",
+  "section": "idle",
+  "sheet": "atlas-preset-rest-01.jpg",
+  "tile": 5,
+  "label": "atlas-preset-rest",
+  "elapsedMs": 640,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "preset.jpg",
+  "section": "idle",
+  "sheet": "pixel-preset-rest-01.jpg",
+  "tile": 5,
+  "label": "pixel-preset-rest",
+  "elapsedMs": 640,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "preset.jpg",
+  "section": "idle",
+  "sheet": "aureus-preset-thinking-01.jpg",
+  "tile": 5,
+  "label": "aureus-preset-thinking",
+  "elapsedMs": 640,
+  "pose": "focused",
+  "art": []
+ },
+ {
+  "board": "preset.jpg",
+  "section": "idle",
+  "sheet": "nexus-preset-thinking-01.jpg",
+  "tile": 5,
+  "label": "nexus-preset-thinking",
+  "elapsedMs": 640,
+  "pose": "focused",
+  "art": []
+ },
+ {
+  "board": "preset.jpg",
+  "section": "idle",
+  "sheet": "atlas-preset-thinking-01.jpg",
+  "tile": 5,
+  "label": "atlas-preset-thinking",
+  "elapsedMs": 640,
+  "pose": "focused",
+  "art": []
+ },
+ {
+  "board": "preset.jpg",
+  "section": "idle",
+  "sheet": "pixel-preset-thinking-01.jpg",
+  "tile": 5,
+  "label": "pixel-preset-thinking",
+  "elapsedMs": 640,
+  "pose": "focused",
+  "art": []
+ },
+ {
+  "board": "preset.jpg",
+  "section": "idle",
+  "sheet": "aureus-preset-working-01.jpg",
+  "tile": 5,
+  "label": "aureus-preset-working",
+  "elapsedMs": 640,
+  "pose": "focused",
+  "art": []
+ },
+ {
+  "board": "preset.jpg",
+  "section": "idle",
+  "sheet": "nexus-preset-working-01.jpg",
+  "tile": 5,
+  "label": "nexus-preset-working",
+  "elapsedMs": 640,
+  "pose": "focused",
+  "art": []
+ },
+ {
+  "board": "preset.jpg",
+  "section": "idle",
+  "sheet": "atlas-preset-working-01.jpg",
+  "tile": 5,
+  "label": "atlas-preset-working",
+  "elapsedMs": 640,
+  "pose": "focused",
+  "art": []
+ },
+ {
+  "board": "preset.jpg",
+  "section": "idle",
+  "sheet": "pixel-preset-working-01.jpg",
+  "tile": 5,
+  "label": "pixel-preset-working",
+  "elapsedMs": 640,
+  "pose": "focused",
+  "art": []
+ },
+ {
+  "board": "preset.jpg",
+  "section": "idle",
+  "sheet": "aureus-preset-relaxed-01.jpg",
+  "tile": 5,
+  "label": "aureus-preset-relaxed",
+  "elapsedMs": 640,
+  "pose": "sleepy",
+  "art": []
+ },
+ {
+  "board": "preset.jpg",
+  "section": "idle",
+  "sheet": "nexus-preset-relaxed-01.jpg",
+  "tile": 5,
+  "label": "nexus-preset-relaxed",
+  "elapsedMs": 640,
+  "pose": "sleepy",
+  "art": []
+ },
+ {
+  "board": "preset.jpg",
+  "section": "idle",
+  "sheet": "atlas-preset-relaxed-01.jpg",
+  "tile": 5,
+  "label": "atlas-preset-relaxed",
+  "elapsedMs": 640,
+  "pose": "sleepy",
+  "art": []
+ },
+ {
+  "board": "preset.jpg",
+  "section": "idle",
+  "sheet": "pixel-preset-relaxed-01.jpg",
+  "tile": 5,
+  "label": "pixel-preset-relaxed",
+  "elapsedMs": 640,
+  "pose": "sleepy",
+  "art": []
+ },
+ {
+  "board": "gaze.jpg",
+  "section": "idle",
+  "sheet": "aureus-gaze-left-01.jpg",
+  "tile": 2,
+  "label": "aureus-gaze-left",
+  "elapsedMs": 256,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "gaze.jpg",
+  "section": "idle",
+  "sheet": "nexus-gaze-left-01.jpg",
+  "tile": 2,
+  "label": "nexus-gaze-left",
+  "elapsedMs": 256,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "gaze.jpg",
+  "section": "idle",
+  "sheet": "atlas-gaze-left-01.jpg",
+  "tile": 2,
+  "label": "atlas-gaze-left",
+  "elapsedMs": 256,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "gaze.jpg",
+  "section": "idle",
+  "sheet": "pixel-gaze-left-01.jpg",
+  "tile": 2,
+  "label": "pixel-gaze-left",
+  "elapsedMs": 256,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "gaze.jpg",
+  "section": "idle",
+  "sheet": "aureus-gaze-right-01.jpg",
+  "tile": 2,
+  "label": "aureus-gaze-right",
+  "elapsedMs": 256,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "gaze.jpg",
+  "section": "idle",
+  "sheet": "nexus-gaze-right-01.jpg",
+  "tile": 2,
+  "label": "nexus-gaze-right",
+  "elapsedMs": 256,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "gaze.jpg",
+  "section": "idle",
+  "sheet": "atlas-gaze-right-01.jpg",
+  "tile": 2,
+  "label": "atlas-gaze-right",
+  "elapsedMs": 256,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "gaze.jpg",
+  "section": "idle",
+  "sheet": "pixel-gaze-right-01.jpg",
+  "tile": 2,
+  "label": "pixel-gaze-right",
+  "elapsedMs": 256,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "gaze.jpg",
+  "section": "idle",
+  "sheet": "aureus-gaze-up-01.jpg",
+  "tile": 2,
+  "label": "aureus-gaze-up",
+  "elapsedMs": 256,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "gaze.jpg",
+  "section": "idle",
+  "sheet": "nexus-gaze-up-01.jpg",
+  "tile": 2,
+  "label": "nexus-gaze-up",
+  "elapsedMs": 256,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "gaze.jpg",
+  "section": "idle",
+  "sheet": "atlas-gaze-up-01.jpg",
+  "tile": 2,
+  "label": "atlas-gaze-up",
+  "elapsedMs": 256,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "gaze.jpg",
+  "section": "idle",
+  "sheet": "pixel-gaze-up-01.jpg",
+  "tile": 2,
+  "label": "pixel-gaze-up",
+  "elapsedMs": 256,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "gaze.jpg",
+  "section": "idle",
+  "sheet": "aureus-gaze-down-01.jpg",
+  "tile": 2,
+  "label": "aureus-gaze-down",
+  "elapsedMs": 256,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "gaze.jpg",
+  "section": "idle",
+  "sheet": "nexus-gaze-down-01.jpg",
+  "tile": 2,
+  "label": "nexus-gaze-down",
+  "elapsedMs": 256,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "gaze.jpg",
+  "section": "idle",
+  "sheet": "atlas-gaze-down-01.jpg",
+  "tile": 2,
+  "label": "atlas-gaze-down",
+  "elapsedMs": 256,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "gaze.jpg",
+  "section": "idle",
+  "sheet": "pixel-gaze-down-01.jpg",
+  "tile": 2,
+  "label": "pixel-gaze-down",
+  "elapsedMs": 256,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "gaze.jpg",
+  "section": "idle",
+  "sheet": "aureus-gaze-center-01.jpg",
+  "tile": 2,
+  "label": "aureus-gaze-center",
+  "elapsedMs": 256,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "gaze.jpg",
+  "section": "idle",
+  "sheet": "nexus-gaze-center-01.jpg",
+  "tile": 2,
+  "label": "nexus-gaze-center",
+  "elapsedMs": 256,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "gaze.jpg",
+  "section": "idle",
+  "sheet": "atlas-gaze-center-01.jpg",
+  "tile": 2,
+  "label": "atlas-gaze-center",
+  "elapsedMs": 256,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "gaze.jpg",
+  "section": "idle",
+  "sheet": "pixel-gaze-center-01.jpg",
+  "tile": 2,
+  "label": "pixel-gaze-center",
+  "elapsedMs": 256,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "gesture-thumbs.jpg",
+  "section": "gestures",
+  "sheet": "aureus-gesture-thumbs-01.jpg",
+  "tile": 2,
+  "label": "aureus-gesture-thumbs",
+  "elapsedMs": 320,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "gesture-thumbs.jpg",
+  "section": "gestures",
+  "sheet": "nexus-gesture-thumbs-01.jpg",
+  "tile": 2,
+  "label": "nexus-gesture-thumbs",
+  "elapsedMs": 320,
+  "pose": "delighted",
+  "art": []
+ },
+ {
+  "board": "gesture-thumbs.jpg",
+  "section": "gestures",
+  "sheet": "atlas-gesture-thumbs-01.jpg",
+  "tile": 2,
+  "label": "atlas-gesture-thumbs",
+  "elapsedMs": 320,
+  "pose": "delighted",
+  "art": []
+ },
+ {
+  "board": "gesture-thumbs.jpg",
+  "section": "gestures",
+  "sheet": "pixel-gesture-thumbs-01.jpg",
+  "tile": 2,
+  "label": "pixel-gesture-thumbs",
+  "elapsedMs": 320,
+  "pose": "delighted",
+  "art": []
+ },
+ {
+  "board": "gesture-thumbs.jpg",
+  "section": "gestures",
+  "sheet": "aureus-gesture-thumbs-01.jpg",
+  "tile": 6,
+  "label": "aureus-gesture-thumbs",
+  "elapsedMs": 960,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "gesture-thumbs.jpg",
+  "section": "gestures",
+  "sheet": "nexus-gesture-thumbs-01.jpg",
+  "tile": 6,
+  "label": "nexus-gesture-thumbs",
+  "elapsedMs": 960,
+  "pose": "delighted",
+  "art": []
+ },
+ {
+  "board": "gesture-thumbs.jpg",
+  "section": "gestures",
+  "sheet": "atlas-gesture-thumbs-01.jpg",
+  "tile": 6,
+  "label": "atlas-gesture-thumbs",
+  "elapsedMs": 960,
+  "pose": "delighted",
+  "art": []
+ },
+ {
+  "board": "gesture-thumbs.jpg",
+  "section": "gestures",
+  "sheet": "pixel-gesture-thumbs-01.jpg",
+  "tile": 6,
+  "label": "pixel-gesture-thumbs",
+  "elapsedMs": 960,
+  "pose": "delighted",
+  "art": []
+ },
+ {
+  "board": "gesture-thumbs.jpg",
+  "section": "gestures",
+  "sheet": "aureus-gesture-thumbs-01.jpg",
+  "tile": 9,
+  "label": "aureus-gesture-thumbs",
+  "elapsedMs": 1440,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "gesture-thumbs.jpg",
+  "section": "gestures",
+  "sheet": "nexus-gesture-thumbs-01.jpg",
+  "tile": 9,
+  "label": "nexus-gesture-thumbs",
+  "elapsedMs": 1440,
+  "pose": "delighted",
+  "art": []
+ },
+ {
+  "board": "gesture-thumbs.jpg",
+  "section": "gestures",
+  "sheet": "atlas-gesture-thumbs-01.jpg",
+  "tile": 9,
+  "label": "atlas-gesture-thumbs",
+  "elapsedMs": 1440,
+  "pose": "delighted",
+  "art": []
+ },
+ {
+  "board": "gesture-thumbs.jpg",
+  "section": "gestures",
+  "sheet": "pixel-gesture-thumbs-01.jpg",
+  "tile": 9,
+  "label": "pixel-gesture-thumbs",
+  "elapsedMs": 1440,
+  "pose": "delighted",
+  "art": []
+ },
+ {
+  "board": "gesture-thumbs.jpg",
+  "section": "gestures",
+  "sheet": "aureus-gesture-thumbs-01.jpg",
+  "tile": 13,
+  "label": "aureus-gesture-thumbs",
+  "elapsedMs": 2080,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "gesture-thumbs.jpg",
+  "section": "gestures",
+  "sheet": "nexus-gesture-thumbs-01.jpg",
+  "tile": 13,
+  "label": "nexus-gesture-thumbs",
+  "elapsedMs": 2080,
+  "pose": "delighted",
+  "art": []
+ },
+ {
+  "board": "gesture-thumbs.jpg",
+  "section": "gestures",
+  "sheet": "atlas-gesture-thumbs-01.jpg",
+  "tile": 13,
+  "label": "atlas-gesture-thumbs",
+  "elapsedMs": 2080,
+  "pose": "delighted",
+  "art": []
+ },
+ {
+  "board": "gesture-thumbs.jpg",
+  "section": "gestures",
+  "sheet": "pixel-gesture-thumbs-01.jpg",
+  "tile": 13,
+  "label": "pixel-gesture-thumbs",
+  "elapsedMs": 2080,
+  "pose": "delighted",
+  "art": []
+ },
+ {
+  "board": "gesture-thumbs.jpg",
+  "section": "gestures",
+  "sheet": "aureus-gesture-thumbs-02.jpg",
+  "tile": 2,
+  "label": "aureus-gesture-thumbs",
+  "elapsedMs": 2720,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "gesture-thumbs.jpg",
+  "section": "gestures",
+  "sheet": "nexus-gesture-thumbs-02.jpg",
+  "tile": 2,
+  "label": "nexus-gesture-thumbs",
+  "elapsedMs": 2720,
+  "pose": "delighted",
+  "art": []
+ },
+ {
+  "board": "gesture-thumbs.jpg",
+  "section": "gestures",
+  "sheet": "atlas-gesture-thumbs-02.jpg",
+  "tile": 2,
+  "label": "atlas-gesture-thumbs",
+  "elapsedMs": 2720,
+  "pose": "delighted",
+  "art": []
+ },
+ {
+  "board": "gesture-thumbs.jpg",
+  "section": "gestures",
+  "sheet": "pixel-gesture-thumbs-02.jpg",
+  "tile": 2,
+  "label": "pixel-gesture-thumbs",
+  "elapsedMs": 2720,
+  "pose": "delighted",
+  "art": []
+ },
+ {
+  "board": "gesture-popper.jpg",
+  "section": "gestures",
+  "sheet": "aureus-gesture-popper-01.jpg",
+  "tile": 2,
+  "label": "aureus-gesture-popper",
+  "elapsedMs": 320,
+  "pose": "neutral",
+  "art": [
+   {
+    "celebration": "popper",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-popper.jpg",
+  "section": "gestures",
+  "sheet": "nexus-gesture-popper-01.jpg",
+  "tile": 2,
+  "label": "nexus-gesture-popper",
+  "elapsedMs": 320,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "popper",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-popper.jpg",
+  "section": "gestures",
+  "sheet": "atlas-gesture-popper-01.jpg",
+  "tile": 2,
+  "label": "atlas-gesture-popper",
+  "elapsedMs": 320,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "popper",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-popper.jpg",
+  "section": "gestures",
+  "sheet": "pixel-gesture-popper-01.jpg",
+  "tile": 2,
+  "label": "pixel-gesture-popper",
+  "elapsedMs": 320,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "popper",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-popper.jpg",
+  "section": "gestures",
+  "sheet": "aureus-gesture-popper-01.jpg",
+  "tile": 7,
+  "label": "aureus-gesture-popper",
+  "elapsedMs": 1120,
+  "pose": "neutral",
+  "art": [
+   {
+    "celebration": "popper",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-popper.jpg",
+  "section": "gestures",
+  "sheet": "nexus-gesture-popper-01.jpg",
+  "tile": 7,
+  "label": "nexus-gesture-popper",
+  "elapsedMs": 1120,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "popper",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-popper.jpg",
+  "section": "gestures",
+  "sheet": "atlas-gesture-popper-01.jpg",
+  "tile": 7,
+  "label": "atlas-gesture-popper",
+  "elapsedMs": 1120,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "popper",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-popper.jpg",
+  "section": "gestures",
+  "sheet": "pixel-gesture-popper-01.jpg",
+  "tile": 7,
+  "label": "pixel-gesture-popper",
+  "elapsedMs": 1120,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "popper",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-popper.jpg",
+  "section": "gestures",
+  "sheet": "aureus-gesture-popper-01.jpg",
+  "tile": 11,
+  "label": "aureus-gesture-popper",
+  "elapsedMs": 1760,
+  "pose": "neutral",
+  "art": [
+   {
+    "celebration": "popper",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-popper.jpg",
+  "section": "gestures",
+  "sheet": "nexus-gesture-popper-01.jpg",
+  "tile": 11,
+  "label": "nexus-gesture-popper",
+  "elapsedMs": 1760,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "popper",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-popper.jpg",
+  "section": "gestures",
+  "sheet": "atlas-gesture-popper-01.jpg",
+  "tile": 11,
+  "label": "atlas-gesture-popper",
+  "elapsedMs": 1760,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "popper",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-popper.jpg",
+  "section": "gestures",
+  "sheet": "pixel-gesture-popper-01.jpg",
+  "tile": 11,
+  "label": "pixel-gesture-popper",
+  "elapsedMs": 1760,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "popper",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-popper.jpg",
+  "section": "gestures",
+  "sheet": "aureus-gesture-popper-02.jpg",
+  "tile": 1,
+  "label": "aureus-gesture-popper",
+  "elapsedMs": 2560,
+  "pose": "neutral",
+  "art": [
+   {
+    "celebration": "popper",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-popper.jpg",
+  "section": "gestures",
+  "sheet": "nexus-gesture-popper-02.jpg",
+  "tile": 1,
+  "label": "nexus-gesture-popper",
+  "elapsedMs": 2560,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "popper",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-popper.jpg",
+  "section": "gestures",
+  "sheet": "atlas-gesture-popper-02.jpg",
+  "tile": 1,
+  "label": "atlas-gesture-popper",
+  "elapsedMs": 2560,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "popper",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-popper.jpg",
+  "section": "gestures",
+  "sheet": "pixel-gesture-popper-02.jpg",
+  "tile": 1,
+  "label": "pixel-gesture-popper",
+  "elapsedMs": 2560,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "popper",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-popper.jpg",
+  "section": "gestures",
+  "sheet": "aureus-gesture-popper-02.jpg",
+  "tile": 6,
+  "label": "aureus-gesture-popper",
+  "elapsedMs": 3360,
+  "pose": "neutral",
+  "art": [
+   {
+    "celebration": "popper",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-popper.jpg",
+  "section": "gestures",
+  "sheet": "nexus-gesture-popper-02.jpg",
+  "tile": 6,
+  "label": "nexus-gesture-popper",
+  "elapsedMs": 3360,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "popper",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-popper.jpg",
+  "section": "gestures",
+  "sheet": "atlas-gesture-popper-02.jpg",
+  "tile": 6,
+  "label": "atlas-gesture-popper",
+  "elapsedMs": 3360,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "popper",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-popper.jpg",
+  "section": "gestures",
+  "sheet": "pixel-gesture-popper-02.jpg",
+  "tile": 6,
+  "label": "pixel-gesture-popper",
+  "elapsedMs": 3360,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "popper",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-blower.jpg",
+  "section": "gestures",
+  "sheet": "aureus-gesture-blower-01.jpg",
+  "tile": 2,
+  "label": "aureus-gesture-blower",
+  "elapsedMs": 320,
+  "pose": "neutral",
+  "art": [
+   {
+    "celebration": "blower",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-blower.jpg",
+  "section": "gestures",
+  "sheet": "nexus-gesture-blower-01.jpg",
+  "tile": 2,
+  "label": "nexus-gesture-blower",
+  "elapsedMs": 320,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "blower",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-blower.jpg",
+  "section": "gestures",
+  "sheet": "atlas-gesture-blower-01.jpg",
+  "tile": 2,
+  "label": "atlas-gesture-blower",
+  "elapsedMs": 320,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "blower",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-blower.jpg",
+  "section": "gestures",
+  "sheet": "pixel-gesture-blower-01.jpg",
+  "tile": 2,
+  "label": "pixel-gesture-blower",
+  "elapsedMs": 320,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "blower",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-blower.jpg",
+  "section": "gestures",
+  "sheet": "aureus-gesture-blower-01.jpg",
+  "tile": 8,
+  "label": "aureus-gesture-blower",
+  "elapsedMs": 1280,
+  "pose": "neutral",
+  "art": [
+   {
+    "celebration": "blower",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-blower.jpg",
+  "section": "gestures",
+  "sheet": "nexus-gesture-blower-01.jpg",
+  "tile": 8,
+  "label": "nexus-gesture-blower",
+  "elapsedMs": 1280,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "blower",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-blower.jpg",
+  "section": "gestures",
+  "sheet": "atlas-gesture-blower-01.jpg",
+  "tile": 8,
+  "label": "atlas-gesture-blower",
+  "elapsedMs": 1280,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "blower",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-blower.jpg",
+  "section": "gestures",
+  "sheet": "pixel-gesture-blower-01.jpg",
+  "tile": 8,
+  "label": "pixel-gesture-blower",
+  "elapsedMs": 1280,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "blower",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-blower.jpg",
+  "section": "gestures",
+  "sheet": "aureus-gesture-blower-01.jpg",
+  "tile": 12,
+  "label": "aureus-gesture-blower",
+  "elapsedMs": 1920,
+  "pose": "neutral",
+  "art": [
+   {
+    "celebration": "blower",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-blower.jpg",
+  "section": "gestures",
+  "sheet": "nexus-gesture-blower-01.jpg",
+  "tile": 12,
+  "label": "nexus-gesture-blower",
+  "elapsedMs": 1920,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "blower",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-blower.jpg",
+  "section": "gestures",
+  "sheet": "atlas-gesture-blower-01.jpg",
+  "tile": 12,
+  "label": "atlas-gesture-blower",
+  "elapsedMs": 1920,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "blower",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-blower.jpg",
+  "section": "gestures",
+  "sheet": "pixel-gesture-blower-01.jpg",
+  "tile": 12,
+  "label": "pixel-gesture-blower",
+  "elapsedMs": 1920,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "blower",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-blower.jpg",
+  "section": "gestures",
+  "sheet": "aureus-gesture-blower-02.jpg",
+  "tile": 3,
+  "label": "aureus-gesture-blower",
+  "elapsedMs": 2880,
+  "pose": "neutral",
+  "art": [
+   {
+    "celebration": "blower",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-blower.jpg",
+  "section": "gestures",
+  "sheet": "nexus-gesture-blower-02.jpg",
+  "tile": 3,
+  "label": "nexus-gesture-blower",
+  "elapsedMs": 2880,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "blower",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-blower.jpg",
+  "section": "gestures",
+  "sheet": "atlas-gesture-blower-02.jpg",
+  "tile": 3,
+  "label": "atlas-gesture-blower",
+  "elapsedMs": 2880,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "blower",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-blower.jpg",
+  "section": "gestures",
+  "sheet": "pixel-gesture-blower-02.jpg",
+  "tile": 3,
+  "label": "pixel-gesture-blower",
+  "elapsedMs": 2880,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "blower",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-blower.jpg",
+  "section": "gestures",
+  "sheet": "aureus-gesture-blower-02.jpg",
+  "tile": 8,
+  "label": "aureus-gesture-blower",
+  "elapsedMs": 3680,
+  "pose": "neutral",
+  "art": [
+   {
+    "celebration": "blower",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-blower.jpg",
+  "section": "gestures",
+  "sheet": "nexus-gesture-blower-02.jpg",
+  "tile": 8,
+  "label": "nexus-gesture-blower",
+  "elapsedMs": 3680,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "blower",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-blower.jpg",
+  "section": "gestures",
+  "sheet": "atlas-gesture-blower-02.jpg",
+  "tile": 8,
+  "label": "atlas-gesture-blower",
+  "elapsedMs": 3680,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "blower",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-blower.jpg",
+  "section": "gestures",
+  "sheet": "pixel-gesture-blower-02.jpg",
+  "tile": 8,
+  "label": "pixel-gesture-blower",
+  "elapsedMs": 3680,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "blower",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-desk-pop.jpg",
+  "section": "gestures",
+  "sheet": "aureus-gesture-desk-pop-01.jpg",
+  "tile": 2,
+  "label": "aureus-gesture-desk-pop",
+  "elapsedMs": 320,
+  "pose": "neutral",
+  "art": [
+   {
+    "celebration": "desk-pop",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-desk-pop.jpg",
+  "section": "gestures",
+  "sheet": "nexus-gesture-desk-pop-01.jpg",
+  "tile": 2,
+  "label": "nexus-gesture-desk-pop",
+  "elapsedMs": 320,
+  "pose": "surprised",
+  "art": [
+   {
+    "celebration": "desk-pop",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-desk-pop.jpg",
+  "section": "gestures",
+  "sheet": "atlas-gesture-desk-pop-01.jpg",
+  "tile": 2,
+  "label": "atlas-gesture-desk-pop",
+  "elapsedMs": 320,
+  "pose": "surprised",
+  "art": [
+   {
+    "celebration": "desk-pop",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-desk-pop.jpg",
+  "section": "gestures",
+  "sheet": "pixel-gesture-desk-pop-01.jpg",
+  "tile": 2,
+  "label": "pixel-gesture-desk-pop",
+  "elapsedMs": 320,
+  "pose": "surprised",
+  "art": [
+   {
+    "celebration": "desk-pop",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-desk-pop.jpg",
+  "section": "gestures",
+  "sheet": "aureus-gesture-desk-pop-01.jpg",
+  "tile": 8,
+  "label": "aureus-gesture-desk-pop",
+  "elapsedMs": 1280,
+  "pose": "neutral",
+  "art": [
+   {
+    "celebration": "desk-pop",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-desk-pop.jpg",
+  "section": "gestures",
+  "sheet": "nexus-gesture-desk-pop-01.jpg",
+  "tile": 8,
+  "label": "nexus-gesture-desk-pop",
+  "elapsedMs": 1280,
+  "pose": "surprised",
+  "art": [
+   {
+    "celebration": "desk-pop",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-desk-pop.jpg",
+  "section": "gestures",
+  "sheet": "atlas-gesture-desk-pop-01.jpg",
+  "tile": 8,
+  "label": "atlas-gesture-desk-pop",
+  "elapsedMs": 1280,
+  "pose": "surprised",
+  "art": [
+   {
+    "celebration": "desk-pop",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-desk-pop.jpg",
+  "section": "gestures",
+  "sheet": "pixel-gesture-desk-pop-01.jpg",
+  "tile": 8,
+  "label": "pixel-gesture-desk-pop",
+  "elapsedMs": 1280,
+  "pose": "surprised",
+  "art": [
+   {
+    "celebration": "desk-pop",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-desk-pop.jpg",
+  "section": "gestures",
+  "sheet": "aureus-gesture-desk-pop-01.jpg",
+  "tile": 12,
+  "label": "aureus-gesture-desk-pop",
+  "elapsedMs": 1920,
+  "pose": "neutral",
+  "art": [
+   {
+    "celebration": "desk-pop",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-desk-pop.jpg",
+  "section": "gestures",
+  "sheet": "nexus-gesture-desk-pop-01.jpg",
+  "tile": 12,
+  "label": "nexus-gesture-desk-pop",
+  "elapsedMs": 1920,
+  "pose": "surprised",
+  "art": [
+   {
+    "celebration": "desk-pop",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-desk-pop.jpg",
+  "section": "gestures",
+  "sheet": "atlas-gesture-desk-pop-01.jpg",
+  "tile": 12,
+  "label": "atlas-gesture-desk-pop",
+  "elapsedMs": 1920,
+  "pose": "surprised",
+  "art": [
+   {
+    "celebration": "desk-pop",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-desk-pop.jpg",
+  "section": "gestures",
+  "sheet": "pixel-gesture-desk-pop-01.jpg",
+  "tile": 12,
+  "label": "pixel-gesture-desk-pop",
+  "elapsedMs": 1920,
+  "pose": "surprised",
+  "art": [
+   {
+    "celebration": "desk-pop",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-desk-pop.jpg",
+  "section": "gestures",
+  "sheet": "aureus-gesture-desk-pop-02.jpg",
+  "tile": 4,
+  "label": "aureus-gesture-desk-pop",
+  "elapsedMs": 3040,
+  "pose": "neutral",
+  "art": [
+   {
+    "celebration": "desk-pop",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-desk-pop.jpg",
+  "section": "gestures",
+  "sheet": "nexus-gesture-desk-pop-02.jpg",
+  "tile": 4,
+  "label": "nexus-gesture-desk-pop",
+  "elapsedMs": 3040,
+  "pose": "surprised",
+  "art": [
+   {
+    "celebration": "desk-pop",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-desk-pop.jpg",
+  "section": "gestures",
+  "sheet": "atlas-gesture-desk-pop-02.jpg",
+  "tile": 4,
+  "label": "atlas-gesture-desk-pop",
+  "elapsedMs": 3040,
+  "pose": "surprised",
+  "art": [
+   {
+    "celebration": "desk-pop",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-desk-pop.jpg",
+  "section": "gestures",
+  "sheet": "pixel-gesture-desk-pop-02.jpg",
+  "tile": 4,
+  "label": "pixel-gesture-desk-pop",
+  "elapsedMs": 3040,
+  "pose": "surprised",
+  "art": [
+   {
+    "celebration": "desk-pop",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-desk-pop.jpg",
+  "section": "gestures",
+  "sheet": "aureus-gesture-desk-pop-02.jpg",
+  "tile": 9,
+  "label": "aureus-gesture-desk-pop",
+  "elapsedMs": 3840,
+  "pose": "neutral",
+  "art": [
+   {
+    "celebration": "desk-pop",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-desk-pop.jpg",
+  "section": "gestures",
+  "sheet": "nexus-gesture-desk-pop-02.jpg",
+  "tile": 9,
+  "label": "nexus-gesture-desk-pop",
+  "elapsedMs": 3840,
+  "pose": "surprised",
+  "art": [
+   {
+    "celebration": "desk-pop",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-desk-pop.jpg",
+  "section": "gestures",
+  "sheet": "atlas-gesture-desk-pop-02.jpg",
+  "tile": 9,
+  "label": "atlas-gesture-desk-pop",
+  "elapsedMs": 3840,
+  "pose": "surprised",
+  "art": [
+   {
+    "celebration": "desk-pop",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-desk-pop.jpg",
+  "section": "gestures",
+  "sheet": "pixel-gesture-desk-pop-02.jpg",
+  "tile": 9,
+  "label": "pixel-gesture-desk-pop",
+  "elapsedMs": 3840,
+  "pose": "surprised",
+  "art": [
+   {
+    "celebration": "desk-pop",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "gesture-fireworks.jpg",
+  "section": "gestures",
+  "sheet": "aureus-gesture-fireworks-01.jpg",
+  "tile": 3,
+  "label": "aureus-gesture-fireworks",
+  "elapsedMs": 480,
+  "pose": "neutral",
+  "art": [
+   {
+    "celebration": "fireworks"
+   }
+  ]
+ },
+ {
+  "board": "gesture-fireworks.jpg",
+  "section": "gestures",
+  "sheet": "nexus-gesture-fireworks-01.jpg",
+  "tile": 3,
+  "label": "nexus-gesture-fireworks",
+  "elapsedMs": 480,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "fireworks"
+   }
+  ]
+ },
+ {
+  "board": "gesture-fireworks.jpg",
+  "section": "gestures",
+  "sheet": "atlas-gesture-fireworks-01.jpg",
+  "tile": 3,
+  "label": "atlas-gesture-fireworks",
+  "elapsedMs": 480,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "fireworks"
+   }
+  ]
+ },
+ {
+  "board": "gesture-fireworks.jpg",
+  "section": "gestures",
+  "sheet": "pixel-gesture-fireworks-01.jpg",
+  "tile": 3,
+  "label": "pixel-gesture-fireworks",
+  "elapsedMs": 480,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "fireworks"
+   }
+  ]
+ },
+ {
+  "board": "gesture-fireworks.jpg",
+  "section": "gestures",
+  "sheet": "aureus-gesture-fireworks-01.jpg",
+  "tile": 10,
+  "label": "aureus-gesture-fireworks",
+  "elapsedMs": 1600,
+  "pose": "neutral",
+  "art": [
+   {
+    "celebration": "fireworks"
+   }
+  ]
+ },
+ {
+  "board": "gesture-fireworks.jpg",
+  "section": "gestures",
+  "sheet": "nexus-gesture-fireworks-01.jpg",
+  "tile": 10,
+  "label": "nexus-gesture-fireworks",
+  "elapsedMs": 1600,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "fireworks"
+   }
+  ]
+ },
+ {
+  "board": "gesture-fireworks.jpg",
+  "section": "gestures",
+  "sheet": "atlas-gesture-fireworks-01.jpg",
+  "tile": 10,
+  "label": "atlas-gesture-fireworks",
+  "elapsedMs": 1600,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "fireworks"
+   }
+  ]
+ },
+ {
+  "board": "gesture-fireworks.jpg",
+  "section": "gestures",
+  "sheet": "pixel-gesture-fireworks-01.jpg",
+  "tile": 10,
+  "label": "pixel-gesture-fireworks",
+  "elapsedMs": 1600,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "fireworks"
+   }
+  ]
+ },
+ {
+  "board": "gesture-fireworks.jpg",
+  "section": "gestures",
+  "sheet": "aureus-gesture-fireworks-02.jpg",
+  "tile": 0,
+  "label": "aureus-gesture-fireworks",
+  "elapsedMs": 2400,
+  "pose": "neutral",
+  "art": [
+   {
+    "celebration": "fireworks"
+   }
+  ]
+ },
+ {
+  "board": "gesture-fireworks.jpg",
+  "section": "gestures",
+  "sheet": "nexus-gesture-fireworks-02.jpg",
+  "tile": 0,
+  "label": "nexus-gesture-fireworks",
+  "elapsedMs": 2400,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "fireworks"
+   }
+  ]
+ },
+ {
+  "board": "gesture-fireworks.jpg",
+  "section": "gestures",
+  "sheet": "atlas-gesture-fireworks-02.jpg",
+  "tile": 0,
+  "label": "atlas-gesture-fireworks",
+  "elapsedMs": 2400,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "fireworks"
+   }
+  ]
+ },
+ {
+  "board": "gesture-fireworks.jpg",
+  "section": "gestures",
+  "sheet": "pixel-gesture-fireworks-02.jpg",
+  "tile": 0,
+  "label": "pixel-gesture-fireworks",
+  "elapsedMs": 2400,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "fireworks"
+   }
+  ]
+ },
+ {
+  "board": "gesture-fireworks.jpg",
+  "section": "gestures",
+  "sheet": "aureus-gesture-fireworks-02.jpg",
+  "tile": 7,
+  "label": "aureus-gesture-fireworks",
+  "elapsedMs": 3520,
+  "pose": "neutral",
+  "art": [
+   {
+    "celebration": "fireworks"
+   }
+  ]
+ },
+ {
+  "board": "gesture-fireworks.jpg",
+  "section": "gestures",
+  "sheet": "nexus-gesture-fireworks-02.jpg",
+  "tile": 7,
+  "label": "nexus-gesture-fireworks",
+  "elapsedMs": 3520,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "fireworks"
+   }
+  ]
+ },
+ {
+  "board": "gesture-fireworks.jpg",
+  "section": "gestures",
+  "sheet": "atlas-gesture-fireworks-02.jpg",
+  "tile": 7,
+  "label": "atlas-gesture-fireworks",
+  "elapsedMs": 3520,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "fireworks"
+   }
+  ]
+ },
+ {
+  "board": "gesture-fireworks.jpg",
+  "section": "gestures",
+  "sheet": "pixel-gesture-fireworks-02.jpg",
+  "tile": 7,
+  "label": "pixel-gesture-fireworks",
+  "elapsedMs": 3520,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "fireworks"
+   }
+  ]
+ },
+ {
+  "board": "gesture-fireworks.jpg",
+  "section": "gestures",
+  "sheet": "aureus-gesture-fireworks-02.jpg",
+  "tile": 14,
+  "label": "aureus-gesture-fireworks",
+  "elapsedMs": 4640,
+  "pose": "neutral",
+  "art": [
+   {
+    "celebration": "fireworks"
+   }
+  ]
+ },
+ {
+  "board": "gesture-fireworks.jpg",
+  "section": "gestures",
+  "sheet": "nexus-gesture-fireworks-02.jpg",
+  "tile": 14,
+  "label": "nexus-gesture-fireworks",
+  "elapsedMs": 4640,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "fireworks"
+   }
+  ]
+ },
+ {
+  "board": "gesture-fireworks.jpg",
+  "section": "gestures",
+  "sheet": "atlas-gesture-fireworks-02.jpg",
+  "tile": 14,
+  "label": "atlas-gesture-fireworks",
+  "elapsedMs": 4640,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "fireworks"
+   }
+  ]
+ },
+ {
+  "board": "gesture-fireworks.jpg",
+  "section": "gestures",
+  "sheet": "pixel-gesture-fireworks-02.jpg",
+  "tile": 14,
+  "label": "pixel-gesture-fireworks",
+  "elapsedMs": 4640,
+  "pose": "delighted",
+  "art": [
+   {
+    "celebration": "fireworks"
+   }
+  ]
+ },
+ {
+  "board": "idle-pixel.jpg",
+  "section": "idle",
+  "sheet": "pixel-doze-spontaneous-01.jpg",
+  "tile": 9,
+  "label": "pixel-doze-spontaneous",
+  "elapsedMs": 74176,
+  "pose": "sleepy",
+  "art": []
+ },
+ {
+  "board": "idle-pixel.jpg",
+  "section": "idle",
+  "sheet": "pixel-doze-spontaneous-03.jpg",
+  "tile": 8,
+  "label": "pixel-doze-spontaneous",
+  "elapsedMs": 84000,
+  "pose": "sleepy",
+  "art": []
+ },
+ {
+  "board": "idle-pixel.jpg",
+  "section": "idle",
+  "sheet": "pixel-doze-spontaneous-03.jpg",
+  "tile": 12,
+  "label": "pixel-doze-spontaneous",
+  "elapsedMs": 84512,
+  "pose": "sleepy",
+  "art": []
+ },
+ {
+  "board": "idle-pixel.jpg",
+  "section": "idle",
+  "sheet": "pixel-doze-spontaneous-04.jpg",
+  "tile": 5,
+  "label": "pixel-doze-spontaneous",
+  "elapsedMs": 85536,
+  "pose": "wake",
+  "art": []
+ },
+ {
+  "board": "idle-pixel.jpg",
+  "section": "idle",
+  "sheet": "pixel-doze-spontaneous-04.jpg",
+  "tile": 5,
+  "label": "pixel-doze-spontaneous",
+  "elapsedMs": 85536,
+  "pose": "wake",
+  "art": []
+ },
+ {
+  "board": "idle-pixel.jpg",
+  "section": "idle",
+  "sheet": "pixel-doze-spontaneous-05.jpg",
+  "tile": 6,
+  "label": "pixel-doze-spontaneous",
+  "elapsedMs": 87584,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "idle-nexus.jpg",
+  "section": "idle",
+  "sheet": "nexus-doze-alarm-01.jpg",
+  "tile": 8,
+  "label": "nexus-doze-alarm",
+  "elapsedMs": 88000,
+  "pose": "sleepy",
+  "art": []
+ },
+ {
+  "board": "idle-nexus.jpg",
+  "section": "idle",
+  "sheet": "nexus-doze-alarm-03.jpg",
+  "tile": 7,
+  "label": "nexus-doze-alarm",
+  "elapsedMs": 98880,
+  "pose": "sleepy",
+  "art": [
+   {
+    "idleWake": "alarm"
+   }
+  ]
+ },
+ {
+  "board": "idle-nexus.jpg",
+  "section": "idle",
+  "sheet": "nexus-doze-alarm-03.jpg",
+  "tile": 12,
+  "label": "nexus-doze-alarm",
+  "elapsedMs": 99520,
+  "pose": "sleepy",
+  "art": [
+   {
+    "idleWake": "alarm"
+   }
+  ]
+ },
+ {
+  "board": "idle-nexus.jpg",
+  "section": "idle",
+  "sheet": "nexus-doze-alarm-03.jpg",
+  "tile": 7,
+  "label": "nexus-doze-alarm",
+  "elapsedMs": 98880,
+  "pose": "sleepy",
+  "art": [
+   {
+    "idleWake": "alarm"
+   }
+  ]
+ },
+ {
+  "board": "idle-nexus.jpg",
+  "section": "idle",
+  "sheet": "nexus-doze-alarm-04.jpg",
+  "tile": 5,
+  "label": "nexus-doze-alarm",
+  "elapsedMs": 100544,
+  "pose": "wake",
+  "art": [
+   {
+    "idleWake": "alarm"
+   }
+  ]
+ },
+ {
+  "board": "idle-nexus.jpg",
+  "section": "idle",
+  "sheet": "nexus-doze-alarm-05.jpg",
+  "tile": 6,
+  "label": "nexus-doze-alarm",
+  "elapsedMs": 102592,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "idle-atlas.jpg",
+  "section": "idle",
+  "sheet": "atlas-doze-bird-02.jpg",
+  "tile": 12,
+  "label": "atlas-doze-bird",
+  "elapsedMs": 70048,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "idle-atlas.jpg",
+  "section": "idle",
+  "sheet": "atlas-doze-bird-03.jpg",
+  "tile": 8,
+  "label": "atlas-doze-bird",
+  "elapsedMs": 84000,
+  "pose": "neutral",
+  "art": [
+   {
+    "idleWake": "bird"
+   }
+  ]
+ },
+ {
+  "board": "idle-atlas.jpg",
+  "section": "idle",
+  "sheet": "atlas-doze-bird-03.jpg",
+  "tile": 12,
+  "label": "atlas-doze-bird",
+  "elapsedMs": 84512,
+  "pose": "neutral",
+  "art": [
+   {
+    "idleWake": "bird"
+   }
+  ]
+ },
+ {
+  "board": "idle-atlas.jpg",
+  "section": "idle",
+  "sheet": "atlas-doze-bird-03.jpg",
+  "tile": 7,
+  "label": "atlas-doze-bird",
+  "elapsedMs": 83872,
+  "pose": "neutral",
+  "art": [
+   {
+    "idleWake": "bird"
+   }
+  ]
+ },
+ {
+  "board": "idle-atlas.jpg",
+  "section": "idle",
+  "sheet": "atlas-doze-bird-04.jpg",
+  "tile": 5,
+  "label": "atlas-doze-bird",
+  "elapsedMs": 85536,
+  "pose": "neutral",
+  "art": [
+   {
+    "idleWake": "bird"
+   }
+  ]
+ },
+ {
+  "board": "idle-atlas.jpg",
+  "section": "idle",
+  "sheet": "atlas-doze-bird-05.jpg",
+  "tile": 6,
+  "label": "atlas-doze-bird",
+  "elapsedMs": 87584,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "idle-aureus.jpg",
+  "section": "idle",
+  "sheet": "aureus-doze-spontaneous-02.jpg",
+  "tile": 12,
+  "label": "aureus-doze-spontaneous",
+  "elapsedMs": 102048,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "idle-aureus.jpg",
+  "section": "idle",
+  "sheet": "aureus-doze-spontaneous-03.jpg",
+  "tile": 8,
+  "label": "aureus-doze-spontaneous",
+  "elapsedMs": 108000,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "idle-aureus.jpg",
+  "section": "idle",
+  "sheet": "aureus-doze-spontaneous-03.jpg",
+  "tile": 12,
+  "label": "aureus-doze-spontaneous",
+  "elapsedMs": 108512,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "idle-aureus.jpg",
+  "section": "idle",
+  "sheet": "aureus-doze-spontaneous-04.jpg",
+  "tile": 5,
+  "label": "aureus-doze-spontaneous",
+  "elapsedMs": 109536,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "idle-aureus.jpg",
+  "section": "idle",
+  "sheet": "aureus-doze-spontaneous-04.jpg",
+  "tile": 5,
+  "label": "aureus-doze-spontaneous",
+  "elapsedMs": 109536,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "idle-aureus.jpg",
+  "section": "idle",
+  "sheet": "aureus-doze-spontaneous-05.jpg",
+  "tile": 6,
+  "label": "aureus-doze-spontaneous",
+  "elapsedMs": 111584,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "office-passer-one.jpg",
+  "section": "office",
+  "sheet": "passer-one-01.jpg",
+  "tile": 3,
+  "label": "passer-one",
+  "elapsedMs": 480,
+  "pose": "neutral",
+  "art": [
+   {
+    "officeExtra": "rolling"
+   }
+  ]
+ },
+ {
+  "board": "office-passer-one.jpg",
+  "section": "office",
+  "sheet": "passer-one-01.jpg",
+  "tile": 13,
+  "label": "passer-one",
+  "elapsedMs": 2080,
+  "pose": "neutral",
+  "art": [
+   {
+    "officeExtra": "rolling"
+   }
+  ]
+ },
+ {
+  "board": "office-passer-one.jpg",
+  "section": "office",
+  "sheet": "passer-one-02.jpg",
+  "tile": 7,
+  "label": "passer-one",
+  "elapsedMs": 3520,
+  "pose": "neutral",
+  "art": [
+   {
+    "officeExtra": "rolling"
+   }
+  ]
+ },
+ {
+  "board": "office-passer-one.jpg",
+  "section": "office",
+  "sheet": "passer-one-03.jpg",
+  "tile": 0,
+  "label": "passer-one",
+  "elapsedMs": 4800,
+  "pose": "neutral",
+  "art": [
+   {
+    "officeExtra": "rolling"
+   }
+  ]
+ },
+ {
+  "board": "office-passer-one.jpg",
+  "section": "office",
+  "sheet": "passer-one-03.jpg",
+  "tile": 9,
+  "label": "passer-one",
+  "elapsedMs": 6240,
+  "pose": "neutral",
+  "art": [
+   {
+    "officeExtra": "rolling"
+   }
+  ]
+ },
+ {
+  "board": "office-passer-one.jpg",
+  "section": "office",
+  "sheet": "passer-one-04.jpg",
+  "tile": 4,
+  "label": "passer-one",
+  "elapsedMs": 7840,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "office-passer-two.jpg",
+  "section": "office",
+  "sheet": "passer-two-01.jpg",
+  "tile": 3,
+  "label": "passer-two",
+  "elapsedMs": 480,
+  "pose": "neutral",
+  "art": [
+   {
+    "officeExtra": "walking"
+   }
+  ]
+ },
+ {
+  "board": "office-passer-two.jpg",
+  "section": "office",
+  "sheet": "passer-two-01.jpg",
+  "tile": 13,
+  "label": "passer-two",
+  "elapsedMs": 2080,
+  "pose": "neutral",
+  "art": [
+   {
+    "officeExtra": "walking"
+   }
+  ]
+ },
+ {
+  "board": "office-passer-two.jpg",
+  "section": "office",
+  "sheet": "passer-two-02.jpg",
+  "tile": 7,
+  "label": "passer-two",
+  "elapsedMs": 3520,
+  "pose": "neutral",
+  "art": [
+   {
+    "officeExtra": "walking"
+   }
+  ]
+ },
+ {
+  "board": "office-passer-two.jpg",
+  "section": "office",
+  "sheet": "passer-two-03.jpg",
+  "tile": 0,
+  "label": "passer-two",
+  "elapsedMs": 4800,
+  "pose": "neutral",
+  "art": [
+   {
+    "officeExtra": "walking"
+   }
+  ]
+ },
+ {
+  "board": "office-passer-two.jpg",
+  "section": "office",
+  "sheet": "passer-two-03.jpg",
+  "tile": 9,
+  "label": "passer-two",
+  "elapsedMs": 6240,
+  "pose": "neutral",
+  "art": [
+   {
+    "officeExtra": "walking"
+   }
+  ]
+ },
+ {
+  "board": "office-passer-two.jpg",
+  "section": "office",
+  "sheet": "passer-two-04.jpg",
+  "tile": 4,
+  "label": "passer-two",
+  "elapsedMs": 7840,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "office-coffee.jpg",
+  "section": "office",
+  "sheet": "coffee-01.jpg",
+  "tile": 10,
+  "label": "coffee",
+  "elapsedMs": 1600,
+  "pose": "neutral",
+  "art": [
+   {
+    "officeProp": "copier"
+   },
+   {
+    "officeExtra": "walking"
+   },
+   {
+    "officeExtra": "rolling"
+   }
+  ]
+ },
+ {
+  "board": "office-coffee.jpg",
+  "section": "office",
+  "sheet": "coffee-03.jpg",
+  "tile": 0,
+  "label": "coffee",
+  "elapsedMs": 4800,
+  "pose": "neutral",
+  "art": [
+   {
+    "officeProp": "copier"
+   },
+   {
+    "officeExtra": "walking"
+   },
+   {
+    "officeExtra": "rolling"
+   }
+  ]
+ },
+ {
+  "board": "office-coffee.jpg",
+  "section": "office",
+  "sheet": "coffee-04.jpg",
+  "tile": 10,
+  "label": "coffee",
+  "elapsedMs": 8800,
+  "pose": "neutral",
+  "art": [
+   {
+    "officeProp": "copier"
+   },
+   {
+    "officeExtra": "walking"
+   },
+   {
+    "officeExtra": "rolling"
+   }
+  ]
+ },
+ {
+  "board": "office-coffee.jpg",
+  "section": "office",
+  "sheet": "coffee-06.jpg",
+  "tile": 12,
+  "label": "coffee",
+  "elapsedMs": 13920,
+  "pose": "neutral",
+  "art": [
+   {
+    "officeProp": "copier"
+   },
+   {
+    "officeExtra": "walking"
+   },
+   {
+    "officeExtra": "rolling"
+   }
+  ]
+ },
+ {
+  "board": "office-coffee.jpg",
+  "section": "office",
+  "sheet": "coffee-09.jpg",
+  "tile": 6,
+  "label": "coffee",
+  "elapsedMs": 20160,
+  "pose": "neutral",
+  "art": [
+   {
+    "officeProp": "copier"
+   },
+   {
+    "officeExtra": "walking"
+   },
+   {
+    "officeExtra": "rolling"
+   }
+  ]
+ },
+ {
+  "board": "office-coffee.jpg",
+  "section": "office",
+  "sheet": "coffee-11.jpg",
+  "tile": 3,
+  "label": "coffee",
+  "elapsedMs": 24480,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "office-birthday.jpg",
+  "section": "office",
+  "sheet": "birthday-02.jpg",
+  "tile": 0,
+  "label": "birthday",
+  "elapsedMs": 2400,
+  "pose": "neutral",
+  "art": [
+   {
+    "officeExtra": "walking"
+   },
+   {
+    "officeExtra": "rolling"
+   },
+   {
+    "officeExtra": "walking"
+   },
+   {
+    "officeExtra": "rolling"
+   }
+  ]
+ },
+ {
+  "board": "office-birthday.jpg",
+  "section": "office",
+  "sheet": "birthday-04.jpg",
+  "tile": 2,
+  "label": "birthday",
+  "elapsedMs": 7520,
+  "pose": "neutral",
+  "art": [
+   {
+    "officeExtra": "walking"
+   },
+   {
+    "officeExtra": "rolling"
+   },
+   {
+    "officeExtra": "walking"
+   },
+   {
+    "officeExtra": "rolling"
+   },
+   {
+    "officeProp": "cake"
+   }
+  ]
+ },
+ {
+  "board": "office-birthday.jpg",
+  "section": "office",
+  "sheet": "birthday-06.jpg",
+  "tile": 7,
+  "label": "birthday",
+  "elapsedMs": 13120,
+  "pose": "neutral",
+  "art": [
+   {
+    "officeExtra": "walking"
+   },
+   {
+    "officeExtra": "rolling"
+   },
+   {
+    "officeExtra": "walking"
+   },
+   {
+    "officeExtra": "rolling"
+   },
+   {
+    "officeProp": "cake"
+   },
+   {
+    "officeProp": "birthday-banner"
+   }
+  ]
+ },
+ {
+  "board": "office-birthday.jpg",
+  "section": "office",
+  "sheet": "birthday-10.jpg",
+  "tile": 0,
+  "label": "birthday",
+  "elapsedMs": 21600,
+  "pose": "neutral",
+  "art": [
+   {
+    "officeExtra": "walking"
+   },
+   {
+    "officeExtra": "rolling"
+   },
+   {
+    "officeExtra": "walking"
+   },
+   {
+    "officeExtra": "rolling"
+   },
+   {
+    "officeProp": "cake"
+   },
+   {
+    "officeProp": "birthday-banner"
+   }
+  ]
+ },
+ {
+  "board": "office-birthday.jpg",
+  "section": "office",
+  "sheet": "birthday-15.jpg",
+  "tile": 12,
+  "label": "birthday",
+  "elapsedMs": 35520,
+  "pose": "neutral",
+  "art": [
+   {
+    "officeExtra": "walking"
+   },
+   {
+    "officeExtra": "rolling"
+   },
+   {
+    "officeExtra": "walking"
+   },
+   {
+    "officeExtra": "rolling"
+   },
+   {
+    "officeProp": "cake"
+   }
+  ]
+ },
+ {
+  "board": "office-birthday.jpg",
+  "section": "office",
+  "sheet": "birthday-19.jpg",
+  "tile": 2,
+  "label": "birthday",
+  "elapsedMs": 43520,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "office-desk-pop.jpg",
+  "section": "office",
+  "sheet": "desk-pop-01.jpg",
+  "tile": 2,
+  "label": "desk-pop",
+  "elapsedMs": 320,
+  "pose": "surprised",
+  "art": [
+   {
+    "celebration": "desk-pop",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "office-desk-pop.jpg",
+  "section": "office",
+  "sheet": "desk-pop-01.jpg",
+  "tile": 7,
+  "label": "desk-pop",
+  "elapsedMs": 1120,
+  "pose": "surprised",
+  "art": [
+   {
+    "celebration": "desk-pop",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "office-desk-pop.jpg",
+  "section": "office",
+  "sheet": "desk-pop-01.jpg",
+  "tile": 11,
+  "label": "desk-pop",
+  "elapsedMs": 1760,
+  "pose": "surprised",
+  "art": [
+   {
+    "celebration": "desk-pop",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "office-desk-pop.jpg",
+  "section": "office",
+  "sheet": "desk-pop-01.jpg",
+  "tile": 13,
+  "label": "desk-pop",
+  "elapsedMs": 2080,
+  "pose": "surprised",
+  "art": [
+   {
+    "celebration": "desk-pop",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "office-desk-pop.jpg",
+  "section": "office",
+  "sheet": "desk-pop-02.jpg",
+  "tile": 2,
+  "label": "desk-pop",
+  "elapsedMs": 2720,
+  "pose": "surprised",
+  "art": [
+   {
+    "celebration": "desk-pop",
+    "handOwned": "right"
+   }
+  ]
+ },
+ {
+  "board": "office-desk-pop.jpg",
+  "section": "office",
+  "sheet": "desk-pop-02.jpg",
+  "tile": 11,
+  "label": "desk-pop",
+  "elapsedMs": 4160,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "queue-and-glances.jpg",
+  "section": "queue",
+  "sheet": "atlas-working-arrivals-01.jpg",
+  "tile": 0,
+  "label": "atlas-working-arrivals",
+  "elapsedMs": 0,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "queue-and-glances.jpg",
+  "section": "queue",
+  "sheet": "atlas-working-arrivals-01.jpg",
+  "tile": 5,
+  "label": "atlas-working-arrivals",
+  "elapsedMs": 800,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "queue-and-glances.jpg",
+  "section": "queue",
+  "sheet": "atlas-working-arrivals-01.jpg",
+  "tile": 13,
+  "label": "atlas-working-arrivals",
+  "elapsedMs": 2080,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "queue-and-glances.jpg",
+  "section": "queue",
+  "sheet": "atlas-working-arrivals-02.jpg",
+  "tile": 6,
+  "label": "atlas-working-arrivals",
+  "elapsedMs": 3360,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "queue-and-glances.jpg",
+  "section": "queue",
+  "sheet": "atlas-working-arrivals-03.jpg",
+  "tile": 2,
+  "label": "atlas-working-arrivals",
+  "elapsedMs": 5120,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "queue-and-glances.jpg",
+  "section": "queue",
+  "sheet": "atlas-working-arrivals-04.jpg",
+  "tile": 5,
+  "label": "atlas-working-arrivals",
+  "elapsedMs": 8000,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "queue-and-glances.jpg",
+  "section": "queue",
+  "sheet": "atlas-working-arrivals-06.jpg",
+  "tile": 0,
+  "label": "atlas-working-arrivals",
+  "elapsedMs": 12000,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "queue-and-glances.jpg",
+  "section": "queue",
+  "sheet": "atlas-working-arrivals-07.jpg",
+  "tile": 9,
+  "label": "atlas-working-arrivals",
+  "elapsedMs": 15840,
+  "pose": "neutral",
+  "art": []
+ },
+ {
+  "board": "queue-and-glances.jpg",
+  "section": "queue",
+  "sheet": "atlas-working-arrivals-08.jpg",
+  "tile": 14,
+  "label": "atlas-working-arrivals",
+  "elapsedMs": 19040,
+  "pose": "neutral",
+  "art": []
+ }
+]

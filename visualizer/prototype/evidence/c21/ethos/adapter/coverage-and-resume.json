@@ -1,0 +1,28 @@
+{
+  "method": "Isolated source-behavior checks using constructed inputs. No enrolled desk, live worker, mailbox, or browser involved.",
+  "upstream": "2766a13ae79be767aee4ee53823f7bfcdc59641e",
+  "partialDirectories": {
+    "missing": [
+      "originals",
+      "no-work"
+    ],
+    "received": [
+      "000001"
+    ]
+  },
+  "unreadableOrder": {
+    "unreadableCount": 1,
+    "claimedPending": []
+  },
+  "queueReentry": {
+    "continuousStartsNewScope": true,
+    "fileResumeStartsNewScope": false,
+    "fileResumeSeq": 3
+  },
+  "olderCumulativeIDsAfterUnknownFacet": {
+    "continuousStartsNewScope": true,
+    "fileResumeStartsNewScope": false,
+    "fileResumeSeq": 3
+  },
+  "qualificationImpact": "Reader attachment to the actual stable enrolled desk passed separately. The adapter can publish partial evidence as complete and reuse a run for cumulative regressions or queue re-entry after resuming a file. Seven sources are read serially without a common committed source watermark."
+}

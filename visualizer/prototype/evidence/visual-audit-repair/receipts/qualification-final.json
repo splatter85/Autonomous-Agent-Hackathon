@@ -1,0 +1,34 @@
+{
+  "sourceCommit": "8d626e5b4b24ef30c3f0ecf34d8cc70a1771f929",
+  "runtimeCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+  "startedUtc": "2026-11-29T00:38:27Z",
+  "completed": true,
+  "steps": [
+    {
+      "name": "ceiling-native-corrected",
+      "command": [
+        "node",
+        "qa/desk-pop-native.mjs",
+        "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling-native-corrected"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 20.274,
+      "log": "ceiling-native-corrected.log"
+    },
+    {
+      "name": "performance",
+      "command": [
+        "node",
+        "qa/visual-audit-performance.mjs",
+        "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/performance"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 180.512,
+      "log": "performance.log"
+    }
+  ],
+  "continues": "qualification-resume.json",
+  "repairScope": "QA-only cast/setup sequencing; product unchanged; original partial native receipt retained",
+  "performanceWindow": "sequential measurements; agents instructed not to run browsers/heavy image processing",
+  "activeStep": null
+}

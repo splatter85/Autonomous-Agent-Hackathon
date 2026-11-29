@@ -1,0 +1,50 @@
+[
+ {
+  "videoFrame": 1910,
+  "videoSeconds": 76.4,
+  "stateID": 1811,
+  "phase": "At rest",
+  "act": "hat-stop-after",
+  "sheet": "sequence-067.jpg",
+  "tile": 7,
+  "elapsedMs": 83.4,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1.03,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1914,
+  "videoSeconds": 76.56,
+  "stateID": 1815,
+  "phase": "At rest",
+  "act": "hat-stop-after",
+  "sheet": "sequence-067.jpg",
+  "tile": 9,
+  "elapsedMs": 250,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1.03,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1918,
+  "videoSeconds": 76.72,
+  "stateID": 1819,
+  "phase": "At rest",
+  "act": "hat-stop-after",
+  "sheet": "sequence-068.jpg",
+  "tile": 1,
+  "elapsedMs": 416.7,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1.03,
+   "right": 1
+  }
+ }
+]

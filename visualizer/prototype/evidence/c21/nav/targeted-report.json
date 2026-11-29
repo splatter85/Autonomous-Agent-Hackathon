@@ -1,0 +1,261 @@
+{
+  "inspectedPaths": [
+    "README.md",
+    "docs/ARCHITECTURE.md",
+    "docs/campaigns/AGENT-VISUALIZER/README.md",
+    "setup/BUILD_ORDER_MINIMAL_V15.md",
+    "setup/PROMPT_04_TEST_AND_REPAIR_V0_11.md",
+    "visualizer/CHECKPOINTS.md",
+    "visualizer/IMPLEMENTATION_PLAN.md",
+    "visualizer/POLISH_BACKLOG.md",
+    "visualizer/README.md",
+    "visualizer/RUNTIME_DISTRIBUTION.md",
+    "visualizer/export_viewer.py",
+    "visualizer/prototype/README.md",
+    "visualizer/prototype/RUNTIME_INTERFACE.md",
+    "visualizer/prototype/app.js",
+    "visualizer/prototype/automatic-dj.config.json",
+    "visualizer/prototype/automatic-dj.mjs",
+    "visualizer/prototype/automatic-dj.test.mjs",
+    "visualizer/prototype/awareness.js",
+    "visualizer/prototype/awareness.test.mjs",
+    "visualizer/prototype/cast-registration.json",
+    "visualizer/prototype/cast-rig.js",
+    "visualizer/prototype/character-audio-polish.mjs",
+    "visualizer/prototype/cinematic-rig.js",
+    "visualizer/prototype/cinematic.test.mjs",
+    "visualizer/prototype/entertainment-director.mjs",
+    "visualizer/prototype/fixtures/maintained-observation-fixture.json",
+    "visualizer/prototype/grips.js",
+    "visualizer/prototype/index.html",
+    "visualizer/prototype/living-workshop.mjs",
+    "visualizer/prototype/motion.js",
+    "visualizer/prototype/observation-feed.mjs",
+    "visualizer/prototype/observation-feed.test.mjs",
+    "visualizer/prototype/observation-source.json",
+    "visualizer/prototype/observations.js",
+    "visualizer/prototype/package.json",
+    "visualizer/prototype/personality.js",
+    "visualizer/prototype/physical-status.mjs",
+    "visualizer/prototype/pixel-head.js",
+    "visualizer/prototype/presentation-camera.mjs",
+    "visualizer/prototype/presentation-shots.mjs",
+    "visualizer/prototype/preview-state.js",
+    "visualizer/prototype/preview-state.test.mjs",
+    "visualizer/prototype/qa/av15-audit.mjs",
+    "visualizer/prototype/qa/av15-browser.mjs",
+    "visualizer/prototype/qa/av15-edges.mjs",
+    "visualizer/prototype/qa/av15-probe.js",
+    "visualizer/prototype/qa/c21-ethos-destination.py",
+    "visualizer/prototype/qa/polish-d2-browser.mjs",
+    "visualizer/prototype/qa/sound-evidence.mjs",
+    "visualizer/prototype/scene-calibration.json",
+    "visualizer/prototype/scene-finishing.js",
+    "visualizer/prototype/scene.js",
+    "visualizer/prototype/sound.js",
+    "visualizer/prototype/sound.test.mjs",
+    "visualizer/prototype/styles.css",
+    "visualizer/prototype/work-list.js"
+  ],
+  "inspectedRecordIDs": [
+    "GAP-bootstrap",
+    "JRN-visualizer-av-qualification",
+    "JRN-visualizer-observations",
+    "SRC-visualizer-awareness",
+    "SRC-visualizer-campaign",
+    "SRC-visualizer-rig",
+    "SRC-visualizer-sound",
+    "SURF-operators-workshop"
+  ],
+  "leadDispositions": [
+    {
+      "disposition": "confirmed",
+      "leadID": "RNAVL-lead-6f703321cd76d323c6",
+      "reason": "Reviewed the selected stable record against its existing source and the frozen C21 evidence. C21 joined six historical Stage 4 order/task records, recomputed four effective receiving reports and matched three independent Mailpit deliveries. The earlier duplicate-route discrepancy remains recorded. AV16 still needs a Builder-owned, scoped saved cut and a maintained publisher with a consistent watermark, original times, expiry, and a fresh source-to-screen check. Each entry owns its read-only adapter."
+    },
+    {
+      "disposition": "confirmed",
+      "leadID": "RNAVL-lead-16a2c0f3e85cb47718",
+      "reason": "Reviewed the selected stable record against its existing source and the frozen C21 evidence. Begin at the campaign checkpoint to locate the C20 frozen candidate and the cumulative A–D qualification. C21 retained D's runtime bytes, ran 213 tests and checked the integrated four-cast viewer. Manual Cinema geometry is measured after the stage resize notification. Historical recordings and audio timing results keep their original source and conditions. Physical listening, fatigue, music preference and final visual acceptance remain owner decisions."
+    },
+    {
+      "disposition": "confirmed",
+      "leadID": "RNAVL-lead-dbebbb0329079f061e",
+      "reason": "Reviewed the selected stable record against its existing source and the frozen C21 evidence. Use the runtime contract to follow a scoped saved cut or a setup-pinned same-origin publication into the Work reader. The consumer checks producer, scope, watermark and original freshness, then preserves last-known facts when a publication is rejected. C21 verified six historical order/task joins, four effective reports and three destination receipts. The shipped feed remains disabled pending an authorized maintained publisher and a fresh end-to-end check."
+    },
+    {
+      "disposition": "confirmed",
+      "leadID": "RNAVL-lead-5d3280f3ff09b4527a",
+      "reason": "Reviewed the selected stable record against its existing source and the frozen C21 evidence. Awareness projects a tracked point into the eye frame and blends registered head turns while preserving work contact. The Entertainment Director schedules optional events only during eligible visible, idle, hands-free periods and suspends them during work, stale input, reduced motion or Stop. The discovery journal records witnessed decorative events separately from work and role evidence."
+    },
+    {
+      "disposition": "confirmed",
+      "leadID": "RNAVL-lead-64070c9e2c40250bc0",
+      "reason": "Reviewed the selected stable record against its existing source and the frozen C21 evidence. Start with the campaign and C21 checkpoint for authoritative C20 evidence, cumulative A–D engineering qualification and native delivery receipts. The canonical viewer lives in visualizer/. The distribution guide and immutable Git exporter build a pinned static copy for each entry and retain entry-owned observation settings on verified refresh. The native board owns stage status. Owner audition, final visual acceptance and an authorized maintained publisher remain open."
+    },
+    {
+      "disposition": "confirmed",
+      "leadID": "RNAVL-lead-44efd8a2a17c062ee6",
+      "reason": "Reviewed the selected stable record against its existing source and the frozen C21 evidence. The four robots retain their registered artwork and calibrated contact geometry. P34 selects cast-specific writing, desk and window shots from witnessed moments. The camera uses one presentation clock, holds the rendered viewBox stable for activation and returns wide on interruption. The campaign checkpoint links C20's original handling inspections and the subsequent D1/D3 camera qualification."
+    },
+    {
+      "disposition": "confirmed",
+      "leadID": "RNAVL-lead-7ed1cc47f3f78e8032",
+      "reason": "Reviewed the selected stable record against its existing source and the frozen C21 evidence. The workshop sound module synthesizes local stereo workshop cues and manages ambient and weather playback. Character audio applies cast and room or material treatment while keeping role cues dry. The automatic DJ uses its independent soundtrack lifecycle and user-selected track groups. The canonical track list ships empty. Source-pinned engineering checks are recorded in the campaign. Music choice, physical listening and fatigue remain open."
+    },
+    {
+      "disposition": "confirmed",
+      "leadID": "RNAVL-lead-dd8b0dc98969f22d87",
+      "reason": "Reviewed the selected stable record against its existing source and the frozen C21 evidence. Select Intake/Pending, Completed, Dispatch, Needs review, Director or Continuity to open its source-specific Work view. Native controls follow the rendered SVG transform, and Work details remains available when a closeup crops the artwork. The filtered reader preserves work, review and transfer identities and distinguishes empty, unavailable and last-known facts. Escape or Return restores focus to the opener and preserves manual Cinema until its normal exit."
+    }
+  ],
+  "omissionSearch": "Checked the eight selected records, their existing evidence, the frozen C21 public owners and eligible adapter, distribution, camera, status and QA code. The excluded evidence and work-note directories remain reachable through the public owners. The pre-correction maintenance inventory records wider source drift and four unreviewed setup records.",
+  "packetID": "RNAVL-packet-12d1fa7ebb6d3adb8e26c76f",
+  "profile": "eutonos.tokenslang.nav-report.v1",
+  "proposedRecords": [
+    {
+      "recordID": "GAP-bootstrap",
+      "action": "revise",
+      "mapFile": "NAVIGATION.md",
+      "evidencePaths": [
+        "docs/ARCHITECTURE.md",
+        "docs/campaigns/AGENT-VISUALIZER/README.md",
+        "visualizer/RUNTIME_DISTRIBUTION.md",
+        "visualizer/prototype/RUNTIME_INTERFACE.md",
+        "visualizer/prototype/qa/c21-ethos-destination.py",
+        "setup/BUILD_ORDER_MINIMAL_V15.md",
+        "setup/PROMPT_04_TEST_AND_REPAIR_V0_11.md"
+      ],
+      "text": "### `GAP-bootstrap` Connect the receiving desk to the maintained viewer\n- Kind: gap\n- Aliases: Stage 4 historical receiving; actual destination evidence; maintained publisher gap; runtime source; implementation routes; observed bench evidence; runtime verification gap; C14 Builder handoff\n- Summary: C21 joined six historical Stage 4 order/task records, recomputed four effective receiving reports and matched three independent Mailpit deliveries. The earlier duplicate-route discrepancy remains recorded. AV16 still needs a Builder-owned, scoped saved cut and a maintained publisher with a consistent watermark, original times, expiry, and a fresh source-to-screen check. Each entry owns its read-only adapter.\n- Evidence: docs/ARCHITECTURE.md; docs/campaigns/AGENT-VISUALIZER/README.md; visualizer/RUNTIME_DISTRIBUTION.md; visualizer/prototype/RUNTIME_INTERFACE.md; visualizer/prototype/qa/c21-ethos-destination.py; setup/BUILD_ORDER_MINIMAL_V15.md; setup/PROMPT_04_TEST_AND_REPAIR_V0_11.md\n- Related: SRC-shared-inbox; SRC-bench-evidence\n- Review: gap\n- Revision: 90eaf546eb48099622650bbe54073c39abd6a88e601f8498c43cc8678fdbc24a\n- History: C14 preserved uncertainty about the producer and the existing monitor. C21 verifies historic destination work and keeps the missing maintained producer explicit.\n- Trigger: Revisit when an entry supplies a scoped saved cut and a maintained endpoint for a fresh source-to-screen and independent destination comparison.\n"
+    },
+    {
+      "recordID": "JRN-visualizer-av-qualification",
+      "action": "revise",
+      "mapFile": "JOURNEYS.md",
+      "evidencePaths": [
+        "docs/campaigns/AGENT-VISUALIZER/README.md",
+        "visualizer/CHECKPOINTS.md",
+        "visualizer/prototype/README.md",
+        "visualizer/prototype/qa/polish-d2-browser.mjs",
+        "visualizer/prototype/package.json",
+        "visualizer/prototype/qa/av15-browser.mjs",
+        "visualizer/prototype/qa/av15-probe.js",
+        "visualizer/prototype/qa/av15-edges.mjs",
+        "visualizer/prototype/qa/av15-audit.mjs",
+        "visualizer/prototype/preview-state.js",
+        "visualizer/prototype/preview-state.test.mjs"
+      ],
+      "text": "### `JRN-visualizer-av-qualification` Trace standalone visual and audio qualification\n- Kind: journey\n- Aliases: C20 frozen qualification; Package D D3 regression; Cinema ResizeObserver; four-cast visual qualification; 64-case matrix; browser recording; audio sync; queued intake nib contact; sound fatigue; 80 ms; C14 qualification defects; archive preservation; C16 headed Chrome; qualified source run; mute-audio; contact displacement control\n- Summary: Begin at the campaign checkpoint to locate the C20 frozen candidate and the cumulative A–D qualification. C21 retained D's runtime bytes, ran 213 tests and checked the integrated four-cast viewer. Manual Cinema geometry is measured after the stage resize notification. Historical recordings and audio timing results keep their original source and conditions. Physical listening, fatigue, music preference and final visual acceptance remain owner decisions.\n- Evidence: docs/campaigns/AGENT-VISUALIZER/README.md; visualizer/CHECKPOINTS.md; visualizer/prototype/README.md; visualizer/prototype/qa/polish-d2-browser.mjs; visualizer/prototype/package.json; visualizer/prototype/qa/av15-browser.mjs; visualizer/prototype/qa/av15-probe.js; visualizer/prototype/qa/av15-edges.mjs; visualizer/prototype/qa/av15-audit.mjs; visualizer/prototype/preview-state.js; visualizer/prototype/preview-state.test.mjs\n- Related: SRC-visualizer-campaign; SRC-visualizer-sound; SRC-visualizer-awareness; SRC-visualizer-rig\n- Review: candidate\n- Revision: 90eaf546eb48099622650bbe54073c39abd6a88e601f8498c43cc8678fdbc24a\n"
+    },
+    {
+      "recordID": "JRN-visualizer-observations",
+      "action": "revise",
+      "mapFile": "JOURNEYS.md",
+      "evidencePaths": [
+        "docs/campaigns/AGENT-VISUALIZER/README.md",
+        "visualizer/prototype/RUNTIME_INTERFACE.md",
+        "visualizer/prototype/observation-feed.mjs",
+        "visualizer/prototype/observation-source.json",
+        "visualizer/prototype/qa/c21-ethos-destination.py",
+        "docs/ARCHITECTURE.md",
+        "visualizer/prototype/observations.js",
+        "visualizer/prototype/work-list.js",
+        "visualizer/prototype/observation-feed.test.mjs",
+        "visualizer/prototype/fixtures/maintained-observation-fixture.json"
+      ],
+      "text": "### `JRN-visualizer-observations` Follow saved and maintained observations to Work and destination evidence\n- Kind: journey\n- Aliases: Stage 4 destination readback; AV16 source-to-screen qualification; scoped producer watermark; six historical receiving orders; sanitized export; transfer history; stale counters; dispatch and delivery; AV16 actual producer; saved not live; ETHOS Builder handoff; producer-owned snapshot; C14 observation architecture; maintained observation reader; C16 observer; authored fixture; fixed loopback GET; heartbeat expiry; producer-owned cut\n- Summary: Use the runtime contract to follow a scoped saved cut or a setup-pinned same-origin publication into the Work reader. The consumer checks producer, scope, watermark and original freshness, then preserves last-known facts when a publication is rejected. C21 verified six historical order/task joins, four effective reports and three destination receipts. The shipped feed remains disabled pending an authorized maintained publisher and a fresh end-to-end check.\n- Evidence: docs/campaigns/AGENT-VISUALIZER/README.md; visualizer/prototype/RUNTIME_INTERFACE.md; visualizer/prototype/observation-feed.mjs; visualizer/prototype/observation-source.json; visualizer/prototype/qa/c21-ethos-destination.py; docs/ARCHITECTURE.md; visualizer/prototype/observations.js; visualizer/prototype/work-list.js; visualizer/prototype/observation-feed.test.mjs; visualizer/prototype/fixtures/maintained-observation-fixture.json\n- Related: SRC-visualizer-campaign; SURF-operators-workshop\n- Review: candidate\n- Revision: 90eaf546eb48099622650bbe54073c39abd6a88e601f8498c43cc8678fdbc24a\n"
+    },
+    {
+      "recordID": "SRC-visualizer-awareness",
+      "action": "revise",
+      "mapFile": "SOURCE_FAMILIES.md",
+      "evidencePaths": [
+        "visualizer/prototype/awareness.js",
+        "visualizer/prototype/entertainment-director.mjs",
+        "visualizer/POLISH_BACKLOG.md",
+        "visualizer/prototype/awareness.test.mjs",
+        "visualizer/prototype/cast-rig.js",
+        "visualizer/prototype/pixel-head.js",
+        "visualizer/prototype/personality.js",
+        "visualizer/prototype/app.js"
+      ],
+      "text": "### `SRC-visualizer-awareness` Environmental gaze, working personality and optional idle events\n- Kind: source-family\n- Aliases: Entertainment Director; discovery journal; hands-free idle presentation; Atlas sideways eye; gaze while writing; working glances; pen adjustment; eye-first turn; C16 workshop gaze; held paper cues; reduced motion\n- Summary: Awareness projects a tracked point into the eye frame and blends registered head turns while preserving work contact. The Entertainment Director schedules optional events only during eligible visible, idle, hands-free periods and suspends them during work, stale input, reduced motion or Stop. The discovery journal records witnessed decorative events separately from work and role evidence.\n- Evidence: visualizer/prototype/awareness.js; visualizer/prototype/entertainment-director.mjs; visualizer/POLISH_BACKLOG.md; visualizer/prototype/awareness.test.mjs; visualizer/prototype/cast-rig.js; visualizer/prototype/pixel-head.js; visualizer/prototype/personality.js; visualizer/prototype/app.js\n- Related: SRC-visualizer-rig; SRC-visualizer-sound; JRN-visualizer-av-qualification\n- Review: candidate\n- Revision: 90eaf546eb48099622650bbe54073c39abd6a88e601f8498c43cc8678fdbc24a\n"
+    },
+    {
+      "recordID": "SRC-visualizer-campaign",
+      "action": "revise",
+      "mapFile": "SOURCE_FAMILIES.md",
+      "evidencePaths": [
+        "docs/campaigns/AGENT-VISUALIZER/README.md",
+        "visualizer/CHECKPOINTS.md",
+        "visualizer/POLISH_BACKLOG.md",
+        "visualizer/RUNTIME_DISTRIBUTION.md",
+        "visualizer/export_viewer.py",
+        "visualizer/IMPLEMENTATION_PLAN.md",
+        "README.md"
+      ],
+      "text": "### `SRC-visualizer-campaign` C21 Visualizer integration and pinned release distribution\n- Kind: source-family\n- Aliases: C21 integration; pinned viewer export; cumulative Packages A through D; C20 evidence reconciliation; visualizer work items; AV0-AV17; Operator's Workshop campaign; C14 independent review; C12/C13 findings; Builder coordination; AV0-AV19; C15 living workshop; AV18 living workshop; AV19 automatic DJ; automatic DJ implementation prompt; C16 recovery; C16 native closeout; AV16 maintained observer; completed implementation evidence\n- Summary: Start with the campaign and C21 checkpoint for authoritative C20 evidence, cumulative A–D engineering qualification and native delivery receipts. The canonical viewer lives in visualizer/. The distribution guide and immutable Git exporter build a pinned static copy for each entry and retain entry-owned observation settings on verified refresh. The native board owns stage status. Owner audition, final visual acceptance and an authorized maintained publisher remain open.\n- Evidence: docs/campaigns/AGENT-VISUALIZER/README.md; visualizer/CHECKPOINTS.md; visualizer/POLISH_BACKLOG.md; visualizer/RUNTIME_DISTRIBUTION.md; visualizer/export_viewer.py; visualizer/IMPLEMENTATION_PLAN.md; README.md\n- Related: SRC-visualizer-sound; SRC-visualizer-awareness; JRN-visualizer-av-qualification; JRN-visualizer-observations\n- Review: candidate\n- Revision: 90eaf546eb48099622650bbe54073c39abd6a88e601f8498c43cc8678fdbc24a\n"
+    },
+    {
+      "recordID": "SRC-visualizer-rig",
+      "action": "revise",
+      "mapFile": "SOURCE_FAMILIES.md",
+      "evidencePaths": [
+        "visualizer/README.md",
+        "visualizer/CHECKPOINTS.md",
+        "visualizer/prototype/presentation-camera.mjs",
+        "visualizer/prototype/presentation-shots.mjs",
+        "visualizer/prototype/README.md",
+        "visualizer/prototype/scene.js",
+        "visualizer/prototype/scene-calibration.json",
+        "visualizer/prototype/motion.js",
+        "visualizer/prototype/cast-registration.json",
+        "visualizer/prototype/cast-rig.js",
+        "visualizer/prototype/cinematic-rig.js",
+        "visualizer/prototype/scene-finishing.js",
+        "visualizer/prototype/cinematic.test.mjs",
+        "visualizer/prototype/grips.js",
+        "visualizer/prototype/living-workshop.mjs"
+      ],
+      "text": "### `SRC-visualizer-rig` Robot rig, prop handling and cast-specific camera closeups\n- Kind: source-family\n- Aliases: P34 camera closeups; cast-specific writing shot; desk and window shots; qualified runtime art; Pixel rig; paper curl; capsule; work choreography; room registration; Aureus seated; finger articulation; contact shadows; C14 contact review; reduced motion; Stop pen; C16 rendered contact; tracked paper and pen; quiet office life\n- Summary: The four robots retain their registered artwork and calibrated contact geometry. P34 selects cast-specific writing, desk and window shots from witnessed moments. The camera uses one presentation clock, holds the rendered viewBox stable for activation and returns wide on interruption. The campaign checkpoint links C20's original handling inspections and the subsequent D1/D3 camera qualification.\n- Evidence: visualizer/README.md; visualizer/CHECKPOINTS.md; visualizer/prototype/presentation-camera.mjs; visualizer/prototype/presentation-shots.mjs; visualizer/prototype/README.md; visualizer/prototype/scene.js; visualizer/prototype/scene-calibration.json; visualizer/prototype/motion.js; visualizer/prototype/cast-registration.json; visualizer/prototype/cast-rig.js; visualizer/prototype/cinematic-rig.js; visualizer/prototype/scene-finishing.js; visualizer/prototype/cinematic.test.mjs; visualizer/prototype/grips.js; visualizer/prototype/living-workshop.mjs\n- Related: SRC-visualizer-awareness; JRN-visualizer-av-qualification\n- Review: candidate\n- Revision: 90eaf546eb48099622650bbe54073c39abd6a88e601f8498c43cc8678fdbc24a\n"
+    },
+    {
+      "recordID": "SRC-visualizer-sound",
+      "action": "revise",
+      "mapFile": "SOURCE_FAMILIES.md",
+      "evidencePaths": [
+        "visualizer/prototype/sound.js",
+        "visualizer/prototype/character-audio-polish.mjs",
+        "visualizer/prototype/automatic-dj.mjs",
+        "visualizer/prototype/README.md",
+        "visualizer/RUNTIME_DISTRIBUTION.md",
+        "visualizer/prototype/sound.test.mjs",
+        "visualizer/prototype/app.js",
+        "visualizer/prototype/qa/sound-evidence.mjs",
+        "visualizer/prototype/automatic-dj.config.json",
+        "visualizer/prototype/automatic-dj.test.mjs"
+      ],
+      "text": "### `SRC-visualizer-sound` Workshop foley, room acoustics and independent music\n- Kind: source-family\n- Aliases: cast audio; room and surface acoustics; owner listening and fatigue; Workshop sounds; cue timing; Director and Continuity volumes; original foley; printer sound; automatic DJ; independent music; owner track groups; volume slider; ducking\n- Summary: The workshop sound module synthesizes local stereo workshop cues and manages ambient and weather playback. Character audio applies cast and room or material treatment while keeping role cues dry. The automatic DJ uses its independent soundtrack lifecycle and user-selected track groups. The canonical track list ships empty. Source-pinned engineering checks are recorded in the campaign. Music choice, physical listening and fatigue remain open.\n- Evidence: visualizer/prototype/sound.js; visualizer/prototype/character-audio-polish.mjs; visualizer/prototype/automatic-dj.mjs; visualizer/prototype/README.md; visualizer/RUNTIME_DISTRIBUTION.md; visualizer/prototype/sound.test.mjs; visualizer/prototype/app.js; visualizer/prototype/qa/sound-evidence.mjs; visualizer/prototype/automatic-dj.config.json; visualizer/prototype/automatic-dj.test.mjs\n- Related: SURF-operators-workshop; JRN-visualizer-av-qualification\n- Review: candidate\n- Revision: 90eaf546eb48099622650bbe54073c39abd6a88e601f8498c43cc8678fdbc24a\n"
+    },
+    {
+      "recordID": "SURF-operators-workshop",
+      "action": "revise",
+      "mapFile": "SURFACES.md",
+      "evidencePaths": [
+        "visualizer/README.md",
+        "visualizer/prototype/README.md",
+        "visualizer/prototype/physical-status.mjs",
+        "visualizer/prototype/work-list.js",
+        "visualizer/prototype/qa/polish-d2-browser.mjs",
+        "README.md",
+        "visualizer/prototype/index.html",
+        "visualizer/prototype/styles.css",
+        "visualizer/prototype/app.js"
+      ],
+      "text": "### `SURF-operators-workshop` Operator's Workshop physical status controls and Work reader\n- Kind: surface\n- Aliases: physical status; P40 physical indicators; Dispatch and Needs review controls; Cinema inspection; workstation preview; robot and room pickers; completion check; review triangle; Animation lab; Sound on; extra intake while writing; pending assignments; fixture badge; maintained observations; music volume\n- Summary: Select Intake/Pending, Completed, Dispatch, Needs review, Director or Continuity to open its source-specific Work view. Native controls follow the rendered SVG transform, and Work details remains available when a closeup crops the artwork. The filtered reader preserves work, review and transfer identities and distinguishes empty, unavailable and last-known facts. Escape or Return restores focus to the opener and preserves manual Cinema until its normal exit.\n- Evidence: visualizer/README.md; visualizer/prototype/README.md; visualizer/prototype/physical-status.mjs; visualizer/prototype/work-list.js; visualizer/prototype/qa/polish-d2-browser.mjs; README.md; visualizer/prototype/index.html; visualizer/prototype/styles.css; visualizer/prototype/app.js\n- Related: SRC-visualizer-sound; SRC-visualizer-awareness; JRN-visualizer-av-qualification\n- Review: candidate\n- Revision: 90eaf546eb48099622650bbe54073c39abd6a88e601f8498c43cc8678fdbc24a\n"
+    }
+  ],
+  "sourceFingerprint": "90eaf546eb48099622650bbe54073c39abd6a88e601f8498c43cc8678fdbc24a",
+  "summary": "Eight targeted candidate/gap records retain their identities, historical references, aliases and relations. The revisions distinguish historical destination evidence from the outstanding maintained producer, point to verified standalone distribution and locate the cumulative C20 and A-D qualification. No other NAV record was selected for semantic review.",
+  "sweepID": "C1-record-correction"
+}

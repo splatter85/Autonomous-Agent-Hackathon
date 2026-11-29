@@ -1,0 +1,68 @@
+{
+  "schema": "c21-independent-cinema-qa-review.v1",
+  "recorded_at": "2026-11-29T15:26:18.573537+00:00",
+  "host": "Windows Splatter",
+  "browser": "147.0.7727.15",
+  "runtime_pin": "61d72c5ce4c1074d30b6c722ff61e7a7cbb2ae16",
+  "D_runtime_comparison": "900276b04b60e148d2acfbd8a57165160c999730",
+  "production_app_sha256": "d943451d4e757f9a74e598814eba9003c113dfa08cf0d4887d081253794929be",
+  "repaired_harness_sha256": "40028d5271f71332f38ee8b27cdc6de314f1de1510cf1a99e9c345e6af0e13c2",
+  "original_harness_sha256": "eb6169604c840f1a694e659cb0a4f56551158e2762df10ae0b0fc79bc398bd5f",
+  "harness_changed_lines": {
+    "insertions": 5,
+    "deletions": 0
+  },
+  "diff_review": "Registers a fresh ResizeObserver on the resized .stage-wrap, waits for its first delivery, disconnects and then runs the original six-target and actual browser-input assertions. No tolerance, positioning formula, production source or expected outcome changed.",
+  "prior_failure_px": 193.47681226537242,
+  "independent_run": {
+    "selected": [
+      "cinema"
+    ],
+    "completed": true,
+    "failure": null,
+    "errors": [],
+    "results": [
+      {
+        "kind": "manual-cinema-and-text-alternative",
+        "focusRestored": true,
+        "inspectionPreservedCinema": true,
+        "nativeSelections": [
+          "intake",
+          "completed"
+        ]
+      }
+    ],
+    "archive": "C:\\Users\\splat\\agent-visualizer-visual-audits\\c21-20261129\\cinema-independent",
+    "qualification_receipt_sha256": "71bfb3b31bd623b1ab22033895f953f1b0341c5f7349e6678f0b93b3e404863f",
+    "screenshot": {
+      "file": "cinema-dispatch-panel.png",
+      "sha256": "e08954004b459d2dac64177ff73dfdfe551d24db3bd3d4be7603eb489bbfca42",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "view": "0 0 1536 865"
+    },
+    "actual_image_inspection": "Atlas and the exterior dispatch outlet are visible, the Dispatch reader is open below the scene, Cinema has an Exit control, and the panel identifies Demonstration with zero dispatched records."
+  },
+  "source_verification": {
+    "independent_cinema_served": 65,
+    "four_cast_probe_served": 67,
+    "distinct_served_paths": 67,
+    "all_match_raw_Git_at_both_runtime_pins": true
+  },
+  "reviewed_four_cast_native_probe": {
+    "receipt": "../visual/native-cinema-paints.json",
+    "receipt_sha256": "93f2a8d7b0228b719d70e8d9568af2436a7f5cd29f1003239157f5a020ed353a",
+    "per_cast_first_resize_delivery_ms": {
+      "pixel": 6.7,
+      "nexus": 14.6,
+      "atlas": 14,
+      "aureus": 15.6
+    },
+    "initial_click_microtask_and_first_RAF_misses_per_cast": 6,
+    "first_resize_callback_and_next_two_RAF_misses_per_cast": 0,
+    "work": "Native requestAnimationFrame and ResizeObserver; reviewer inspected probe code and independently rechecked each recorded phase and source."
+  },
+  "conclusion": "The observed mismatch was an early harness sample during the Cinema layout transition. All six controls aligned by the first measured ResizeObserver delivery and remained aligned at the next two native frame callbacks for the four casts exercised. The independent Cinema-only run passed on the integrated runtime. Physical display presentation timing was not measured."
+}

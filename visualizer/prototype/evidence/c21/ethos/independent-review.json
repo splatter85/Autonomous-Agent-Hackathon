@@ -1,0 +1,76 @@
+{
+  "reviewed_at_utc": "2026-11-29T15:30:58.791353+00:00",
+  "method": "Independent offline cross-check on Windows Splatter",
+  "reviewed_checkout_head": "61d72c5ce4c1074d30b6c722ff61e7a7cbb2ae16",
+  "source_sha256": {
+    "visualizer/prototype/qa/c21-ethos-destination.py": "4c2b1e6622c5bee745e0b84ec2486849c9705d99ec289a7ad05c86b0abee3cd8",
+    "visualizer/prototype/work-notes/c21-ethos-qualification.md": "61a1ae0d67c1ac84c618611b8961d64a380e780495e1a49f9828dd8d8d50fdbc",
+    "visualizer/prototype/evidence/c21/ethos/stage4-readback.json": "10188205f869647392483ab18c58d87de2c6222ee8d5bda1f9ec7e4031487ab6",
+    "docs/evidence/STAGE4_LIVE_2026-11-29.md": "455b3d78d0c7570d92d9a0df566134ce69788d1b0bc91bc450bc61b00411e089",
+    "runtime/operator/receiving/reconcile.py": "1f31a761a77eeb6ca82f16bf2534b268e5eb1987f41a059cb8c2c03a2a716d7a",
+    "visualizer/prototype/observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e"
+  },
+  "source_files": 39,
+  "twice_recomputed_manifest_sha256": "982c5b688f41f947337170ea03015d2189abf13e75159d0d6195519b32a748f3",
+  "orders_checked": [
+    "000024",
+    "000025",
+    "000026",
+    "000027",
+    "000028",
+    "000029"
+  ],
+  "capture_registration_and_closed_task_joins": 6,
+  "effective_reports_reverified_on_disposable_copy": [
+    "801",
+    "802",
+    "803",
+    "804"
+  ],
+  "saved_reply_copy_and_sender_records_matching": [
+    "000024",
+    "000026",
+    "000028"
+  ],
+  "destination_evidence": {
+    "method": "Reviewed existing list-only receipt; no new mailbox connection",
+    "observation_utc": "2026-11-29T15:18:03.091697+00:00",
+    "saved_destination_rows": {
+      "000024": {
+        "exact": 1,
+        "conflicting": 0,
+        "recipient_subject_matches": 1,
+        "received_at": [
+          "2026-11-29T11:10:26.601Z"
+        ]
+      },
+      "000026": {
+        "exact": 1,
+        "conflicting": 0,
+        "recipient_subject_matches": 1,
+        "received_at": [
+          "2026-11-29T11:16:27.724Z"
+        ]
+      },
+      "000028": {
+        "exact": 1,
+        "conflicting": 0,
+        "recipient_subject_matches": 1,
+        "received_at": [
+          "2026-11-29T11:21:56.667Z"
+        ]
+      }
+    }
+  },
+  "known_registration_discrepancy": {
+    "order": "000029",
+    "original": "mailpit",
+    "ledger": "desk-drop",
+    "duplicate_of": "000028"
+  },
+  "maintained_visualizer_config": {
+    "enabled": false
+  },
+  "maintained_source_to_screen": "open",
+  "independent_script_sha256": "922dc59610baf7adc6f9f4dbb393bab52523130f7e1893e36afff6a8b7c5d4be"
+}

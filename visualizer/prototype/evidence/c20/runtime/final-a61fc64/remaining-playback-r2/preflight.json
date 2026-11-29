@@ -1,0 +1,17 @@
+{
+  "passed": false,
+  "scope": "Native window placement before playing media",
+  "measuredChromeBounds": [
+    -1950,
+    20,
+    1577,
+    1059
+  ],
+  "screenImmediatelyAfterMove": [
+    0,
+    0,
+    1920,
+    1032
+  ],
+  "cause": "The blank tab still reported the preceding primary monitor immediately after the native window moved. An explicitly positioned launch and waiting for the new monitor made screen observation comparable."
+}

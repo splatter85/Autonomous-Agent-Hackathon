@@ -1,0 +1,1202 @@
+[
+  {
+    "character": "atlas",
+    "action": "decor-birthday",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "atlas/decor-birthday"
+  },
+  {
+    "character": "atlas",
+    "action": "decor-blower",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "atlas/decor-blower"
+  },
+  {
+    "character": "atlas",
+    "action": "decor-cleaner",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "atlas/decor-cleaner"
+  },
+  {
+    "character": "atlas",
+    "action": "decor-coffee",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "atlas/decor-coffee"
+  },
+  {
+    "character": "atlas",
+    "action": "decor-delivery-cart",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "atlas/decor-delivery-cart"
+  },
+  {
+    "character": "atlas",
+    "action": "decor-desk-keepsake",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "atlas/decor-desk-keepsake"
+  },
+  {
+    "character": "atlas",
+    "action": "decor-desk-pop",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "atlas/decor-desk-pop"
+  },
+  {
+    "character": "atlas",
+    "action": "decor-desk-top",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "atlas/decor-desk-top"
+  },
+  {
+    "character": "atlas",
+    "action": "decor-fireworks",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "atlas/decor-fireworks"
+  },
+  {
+    "character": "atlas",
+    "action": "decor-hat",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      65,
+      "0000.jpg"
+    ],
+    "location": "atlas/decor-hat"
+  },
+  {
+    "character": "atlas",
+    "action": "decor-passer",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "atlas/decor-passer"
+  },
+  {
+    "character": "atlas",
+    "action": "decor-popper",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "atlas/decor-popper"
+  },
+  {
+    "character": "atlas",
+    "action": "decor-thumbs",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "atlas/decor-thumbs"
+  },
+  {
+    "character": "atlas",
+    "action": "decor-wrist-check",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "atlas/decor-wrist-check"
+  },
+  {
+    "character": "atlas",
+    "action": "idle",
+    "frames": 26,
+    "phases": 8,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0025.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0025.jpg"
+    ],
+    "location": "atlas/idle"
+  },
+  {
+    "character": "atlas",
+    "action": "work-local",
+    "frames": 80,
+    "phases": 18,
+    "maxContactResidual": [
+      1.1368683772161603e-13,
+      "0123.jpg",
+      "pen"
+    ],
+    "maxLinkExtension": [
+      1,
+      "0246.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      175,
+      "0048.jpg"
+    ],
+    "location": "atlas/work-local"
+  },
+  {
+    "character": "atlas",
+    "action": "work-review",
+    "frames": 58,
+    "phases": 13,
+    "maxContactResidual": [
+      1.1368683772161603e-13,
+      "0142.jpg",
+      "paper"
+    ],
+    "maxLinkExtension": [
+      1,
+      "0166.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      175,
+      "0048.jpg"
+    ],
+    "location": "atlas/work-review"
+  },
+  {
+    "character": "atlas",
+    "action": "work-split",
+    "frames": 160,
+    "phases": 29,
+    "maxContactResidual": [
+      1.1368683772161603e-13,
+      "0271.jpg",
+      "note"
+    ],
+    "maxLinkExtension": [
+      1,
+      "0456.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      175,
+      "0048.jpg"
+    ],
+    "location": "atlas/work-split"
+  },
+  {
+    "character": "aureus",
+    "action": "decor-birthday",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "aureus/decor-birthday"
+  },
+  {
+    "character": "aureus",
+    "action": "decor-blower",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "aureus/decor-blower"
+  },
+  {
+    "character": "aureus",
+    "action": "decor-cleaner",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "aureus/decor-cleaner"
+  },
+  {
+    "character": "aureus",
+    "action": "decor-coffee",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "aureus/decor-coffee"
+  },
+  {
+    "character": "aureus",
+    "action": "decor-delivery-cart",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "aureus/decor-delivery-cart"
+  },
+  {
+    "character": "aureus",
+    "action": "decor-desk-keepsake",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "aureus/decor-desk-keepsake"
+  },
+  {
+    "character": "aureus",
+    "action": "decor-desk-pop",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "aureus/decor-desk-pop"
+  },
+  {
+    "character": "aureus",
+    "action": "decor-desk-top",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "aureus/decor-desk-top"
+  },
+  {
+    "character": "aureus",
+    "action": "decor-fireworks",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "aureus/decor-fireworks"
+  },
+  {
+    "character": "aureus",
+    "action": "decor-hat",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "aureus/decor-hat"
+  },
+  {
+    "character": "aureus",
+    "action": "decor-passer",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "aureus/decor-passer"
+  },
+  {
+    "character": "aureus",
+    "action": "decor-popper",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "aureus/decor-popper"
+  },
+  {
+    "character": "aureus",
+    "action": "decor-thumbs",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      24,
+      "0002.jpg"
+    ],
+    "location": "aureus/decor-thumbs"
+  },
+  {
+    "character": "aureus",
+    "action": "decor-wrist-check",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "aureus/decor-wrist-check"
+  },
+  {
+    "character": "aureus",
+    "action": "idle",
+    "frames": 26,
+    "phases": 7,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1,
+      "0025.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0025.jpg"
+    ],
+    "location": "aureus/idle"
+  },
+  {
+    "character": "aureus",
+    "action": "work-local",
+    "frames": 80,
+    "phases": 18,
+    "maxContactResidual": [
+      1.1368683772161603e-13,
+      "0155.jpg",
+      "pen"
+    ],
+    "maxLinkExtension": [
+      1,
+      "0246.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      180,
+      "0048.jpg"
+    ],
+    "location": "aureus/work-local"
+  },
+  {
+    "character": "aureus",
+    "action": "work-review",
+    "frames": 58,
+    "phases": 13,
+    "maxContactResidual": [
+      0,
+      "0138.jpg",
+      "paper"
+    ],
+    "maxLinkExtension": [
+      1,
+      "0161.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      180,
+      "0048.jpg"
+    ],
+    "location": "aureus/work-review"
+  },
+  {
+    "character": "aureus",
+    "action": "work-split",
+    "frames": 160,
+    "phases": 29,
+    "maxContactResidual": [
+      1.1368683772161603e-13,
+      "0155.jpg",
+      "pen"
+    ],
+    "maxLinkExtension": [
+      1.035,
+      "0388.jpg",
+      "left"
+    ],
+    "maxBodyShift": [
+      180,
+      "0048.jpg"
+    ],
+    "location": "aureus/work-split"
+  },
+  {
+    "character": "nexus",
+    "action": "decor-birthday",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.002,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "nexus/decor-birthday"
+  },
+  {
+    "character": "nexus",
+    "action": "decor-blower",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.002,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "nexus/decor-blower"
+  },
+  {
+    "character": "nexus",
+    "action": "decor-cleaner",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.002,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "nexus/decor-cleaner"
+  },
+  {
+    "character": "nexus",
+    "action": "decor-coffee",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.002,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "nexus/decor-coffee"
+  },
+  {
+    "character": "nexus",
+    "action": "decor-delivery-cart",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.002,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "nexus/decor-delivery-cart"
+  },
+  {
+    "character": "nexus",
+    "action": "decor-desk-keepsake",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.002,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "nexus/decor-desk-keepsake"
+  },
+  {
+    "character": "nexus",
+    "action": "decor-desk-pop",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.002,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "nexus/decor-desk-pop"
+  },
+  {
+    "character": "nexus",
+    "action": "decor-desk-top",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.002,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "nexus/decor-desk-top"
+  },
+  {
+    "character": "nexus",
+    "action": "decor-fireworks",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.002,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "nexus/decor-fireworks"
+  },
+  {
+    "character": "nexus",
+    "action": "decor-hat",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.002,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "nexus/decor-hat"
+  },
+  {
+    "character": "nexus",
+    "action": "decor-passer",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.002,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "nexus/decor-passer"
+  },
+  {
+    "character": "nexus",
+    "action": "decor-popper",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.002,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "nexus/decor-popper"
+  },
+  {
+    "character": "nexus",
+    "action": "decor-thumbs",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.002,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "nexus/decor-thumbs"
+  },
+  {
+    "character": "nexus",
+    "action": "decor-wrist-check",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.002,
+      "0004.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "nexus/decor-wrist-check"
+  },
+  {
+    "character": "nexus",
+    "action": "idle",
+    "frames": 26,
+    "phases": 7,
+    "maxContactResidual": null,
+    "maxLinkExtension": [
+      1.074,
+      "0011.jpg",
+      "right"
+    ],
+    "maxBodyShift": [
+      0,
+      "0025.jpg"
+    ],
+    "location": "nexus/idle"
+  },
+  {
+    "character": "nexus",
+    "action": "work-local",
+    "frames": 81,
+    "phases": 18,
+    "maxContactResidual": [
+      0,
+      "0226.jpg",
+      "paper"
+    ],
+    "maxLinkExtension": [
+      1.08,
+      "0088.jpg",
+      "left"
+    ],
+    "maxBodyShift": [
+      280,
+      "0048.jpg"
+    ],
+    "location": "nexus/work-local"
+  },
+  {
+    "character": "nexus",
+    "action": "work-review",
+    "frames": 58,
+    "phases": 13,
+    "maxContactResidual": [
+      0,
+      "0133.jpg",
+      "paper"
+    ],
+    "maxLinkExtension": [
+      1.099,
+      "0122.jpg",
+      "left"
+    ],
+    "maxBodyShift": [
+      280,
+      "0048.jpg"
+    ],
+    "location": "nexus/work-review"
+  },
+  {
+    "character": "nexus",
+    "action": "work-split",
+    "frames": 161,
+    "phases": 29,
+    "maxContactResidual": [
+      0,
+      "0409.jpg",
+      "capsule"
+    ],
+    "maxLinkExtension": [
+      1.131,
+      "0311.jpg",
+      "left"
+    ],
+    "maxBodyShift": [
+      280,
+      "0048.jpg"
+    ],
+    "location": "nexus/work-split"
+  },
+  {
+    "character": "pixel",
+    "action": "decor-birthday",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "pixel/decor-birthday"
+  },
+  {
+    "character": "pixel",
+    "action": "decor-blower",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "pixel/decor-blower"
+  },
+  {
+    "character": "pixel",
+    "action": "decor-cleaner",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "pixel/decor-cleaner"
+  },
+  {
+    "character": "pixel",
+    "action": "decor-coffee",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "pixel/decor-coffee"
+  },
+  {
+    "character": "pixel",
+    "action": "decor-delivery-cart",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "pixel/decor-delivery-cart"
+  },
+  {
+    "character": "pixel",
+    "action": "decor-desk-keepsake",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "pixel/decor-desk-keepsake"
+  },
+  {
+    "character": "pixel",
+    "action": "decor-desk-pop",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "pixel/decor-desk-pop"
+  },
+  {
+    "character": "pixel",
+    "action": "decor-desk-top",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "pixel/decor-desk-top"
+  },
+  {
+    "character": "pixel",
+    "action": "decor-fireworks",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "pixel/decor-fireworks"
+  },
+  {
+    "character": "pixel",
+    "action": "decor-hat",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      65,
+      "0003.jpg"
+    ],
+    "location": "pixel/decor-hat"
+  },
+  {
+    "character": "pixel",
+    "action": "decor-passer",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "pixel/decor-passer"
+  },
+  {
+    "character": "pixel",
+    "action": "decor-popper",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "pixel/decor-popper"
+  },
+  {
+    "character": "pixel",
+    "action": "decor-thumbs",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      24,
+      "0002.jpg"
+    ],
+    "location": "pixel/decor-thumbs"
+  },
+  {
+    "character": "pixel",
+    "action": "decor-wrist-check",
+    "frames": 5,
+    "phases": 1,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      0,
+      "0004.jpg"
+    ],
+    "location": "pixel/decor-wrist-check"
+  },
+  {
+    "character": "pixel",
+    "action": "idle",
+    "frames": 26,
+    "phases": 8,
+    "maxContactResidual": null,
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      0,
+      "0025.jpg"
+    ],
+    "location": "pixel/idle"
+  },
+  {
+    "character": "pixel",
+    "action": "work-local",
+    "frames": 81,
+    "phases": 18,
+    "maxContactResidual": [
+      0,
+      "0226.jpg",
+      "paper"
+    ],
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      280,
+      "0048.jpg"
+    ],
+    "location": "pixel/work-local"
+  },
+  {
+    "character": "pixel",
+    "action": "work-review",
+    "frames": 58,
+    "phases": 13,
+    "maxContactResidual": [
+      0,
+      "0133.jpg",
+      "paper"
+    ],
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      280,
+      "0048.jpg"
+    ],
+    "location": "pixel/work-review"
+  },
+  {
+    "character": "pixel",
+    "action": "work-split",
+    "frames": 161,
+    "phases": 29,
+    "maxContactResidual": [
+      5.684341886080802e-14,
+      "0402.jpg",
+      "capsule"
+    ],
+    "maxLinkExtension": null,
+    "maxBodyShift": [
+      280,
+      "0048.jpg"
+    ],
+    "location": "pixel/work-split"
+  }
+]

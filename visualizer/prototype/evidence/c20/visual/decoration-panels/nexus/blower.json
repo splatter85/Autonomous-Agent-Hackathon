@@ -1,0 +1,178 @@
+[
+ {
+  "videoFrame": 1756,
+  "videoSeconds": 70.24,
+  "stateID": 1664,
+  "phase": "At rest",
+  "act": "blower",
+  "sheet": "sequence-067.jpg",
+  "tile": 9,
+  "elapsedMs": 83.3,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1.001,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1764,
+  "videoSeconds": 70.56,
+  "stateID": 1672,
+  "phase": "At rest",
+  "act": "blower",
+  "sheet": "sequence-068.jpg",
+  "tile": 1,
+  "elapsedMs": 416.6,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1.001,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1772,
+  "videoSeconds": 70.88,
+  "stateID": 1680,
+  "phase": "At rest",
+  "act": "blower",
+  "sheet": "sequence-068.jpg",
+  "tile": 3,
+  "elapsedMs": 750.0,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1.001,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1780,
+  "videoSeconds": 71.2,
+  "stateID": 1687,
+  "phase": "At rest",
+  "act": "blower",
+  "sheet": "sequence-068.jpg",
+  "tile": 5,
+  "elapsedMs": 1041.6,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1.001,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1788,
+  "videoSeconds": 71.52,
+  "stateID": 1695,
+  "phase": "At rest",
+  "act": "blower",
+  "sheet": "sequence-068.jpg",
+  "tile": 7,
+  "elapsedMs": 1374.9,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1.001,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1796,
+  "videoSeconds": 71.84,
+  "stateID": 1703,
+  "phase": "At rest",
+  "act": "blower",
+  "sheet": "sequence-068.jpg",
+  "tile": 9,
+  "elapsedMs": 1708.3,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1.001,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1804,
+  "videoSeconds": 72.16,
+  "stateID": 1710,
+  "phase": "At rest",
+  "act": "blower",
+  "sheet": "sequence-069.jpg",
+  "tile": 1,
+  "elapsedMs": 2000.0,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1.001,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1812,
+  "videoSeconds": 72.48,
+  "stateID": 1718,
+  "phase": "At rest",
+  "act": "blower",
+  "sheet": "sequence-069.jpg",
+  "tile": 3,
+  "elapsedMs": 2333.2,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1.001,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1820,
+  "videoSeconds": 72.8,
+  "stateID": 1726,
+  "phase": "At rest",
+  "act": "blower",
+  "sheet": "sequence-069.jpg",
+  "tile": 5,
+  "elapsedMs": 2666.6,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1.001,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1828,
+  "videoSeconds": 73.12,
+  "stateID": 1733,
+  "phase": "At rest",
+  "act": "blower",
+  "sheet": "sequence-069.jpg",
+  "tile": 7,
+  "elapsedMs": 2958.2,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1.001,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1836,
+  "videoSeconds": 73.44,
+  "stateID": 1741,
+  "phase": "At rest",
+  "act": "blower",
+  "sheet": "sequence-069.jpg",
+  "tile": 9,
+  "elapsedMs": 3291.6,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1.001,
+   "right": 1
+  }
+ }
+]

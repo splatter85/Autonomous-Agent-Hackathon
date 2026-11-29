@@ -1,0 +1,52 @@
+{
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "vp8",
+        "width": 1600,
+        "height": 1000,
+        "r_frame_rate": "25/1"
+      }
+    ],
+    "format": {
+      "duration": "18.040000"
+    }
+  },
+  "decodedFrames": 451,
+  "decodedEvenFrames": 226,
+  "stampedEvenFrames": 220,
+  "repeatedStampCount": 15,
+  "invalidOrReversedAfterFirst": [],
+  "cadenceMs": {
+    "160": 41,
+    "80": 134
+  },
+  "chronologicalShots": 176,
+  "phases": {
+    "work / At rest": 5,
+    "work / Assignment capsule travelling into INTAKE": 11,
+    "work / The intake prints a new assignment": 4,
+    "work / Reaching for the edge of the sheet": 21,
+    "work / Lifting and reading the assignment": 31,
+    "work / Lowering the sheet onto the work mat": 19,
+    "work / Picking up the pen": 20,
+    "work / Considering the assignment with the pen clear of the paper": 8,
+    "work / Writing with the nib on the paper": 41,
+    "work / Returning the pen to its resting place": 8,
+    "work / Contact needs correction \u2014 sample stopped": 1,
+    "settled / Contact needs correction \u2014 sample stopped": 7
+  },
+  "source": "aureus-conservatory-split-normal",
+  "sourceSHA256": "750388bfe7c2820182458fdbf8f65961cdd7d7ebe1701316e28ab563a6328e3f",
+  "stageNativePixels": [
+    1129,
+    636
+  ],
+  "nativeCropPixels": [
+    300,
+    151
+  ],
+  "transport": "Actual WebM playback timestamps and visual 16-bit frame ID painted outside the stage."
+}

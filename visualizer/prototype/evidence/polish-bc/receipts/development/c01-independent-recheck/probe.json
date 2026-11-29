@@ -1,0 +1,55 @@
+{
+  "app": "4bbb4cb83ea428c53b6c42509fc3bf2d375288e072e42aca31b9037e236f9920",
+  "browser": "151.0.7922.34",
+  "errors": [],
+  "result": [
+    {
+      "kind": "duck-squeak",
+      "facet": "director",
+      "phase": "squeeze",
+      "acceptanceTime": 194848,
+      "framesBeforeCancellation": 0,
+      "duckStow": true,
+      "immediateCartNodes": 0,
+      "clean": true,
+      "journalUnchanged": true,
+      "stateUnchanged": true
+    },
+    {
+      "kind": "duck-squeak",
+      "facet": "reviews",
+      "phase": "squeeze",
+      "acceptanceTime": 194848,
+      "framesBeforeCancellation": 0,
+      "duckStow": true,
+      "immediateCartNodes": 0,
+      "clean": true,
+      "journalUnchanged": true,
+      "stateUnchanged": true
+    },
+    {
+      "kind": "cart-double-take",
+      "facet": "director",
+      "phase": "stop",
+      "acceptanceTime": 205600,
+      "framesBeforeCancellation": 0,
+      "duckStow": false,
+      "immediateCartNodes": 0,
+      "clean": true,
+      "journalUnchanged": true,
+      "stateUnchanged": true
+    },
+    {
+      "kind": "cart-double-take",
+      "facet": "reviews",
+      "phase": "stop",
+      "acceptanceTime": 205600,
+      "framesBeforeCancellation": 0,
+      "duckStow": false,
+      "immediateCartNodes": 0,
+      "clean": true,
+      "journalUnchanged": true,
+      "stateUnchanged": true
+    }
+  ]
+}

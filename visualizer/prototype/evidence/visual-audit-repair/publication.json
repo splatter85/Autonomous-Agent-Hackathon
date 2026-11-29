@@ -1,0 +1,41 @@
+{
+  "schema": "agent-visualizer.polish-publication.v1",
+  "checkedAtUtc": "2026-11-29T00:53:41.979167+00:00",
+  "publishedQualifiedResultCommit": "e2d21e97167e876658683902d081546bc05e6bf4",
+  "observedRemoteCommit": "e2d21e97167e876658683902d081546bc05e6bf4",
+  "remoteRef": "refs/heads/work/agent-visualizer-polish-small-20261128",
+  "repository": "https://github.com/splatter85/Autonomous-Agent-Hackathon",
+  "priorPublishedCommit": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+  "runtimeCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+  "qaCommit": "8d626e5b4b24ef30c3f0ecf34d8cc70a1771f929",
+  "qualification": "scoped engineering PASS",
+  "method": "fast-forward push from isolated checkout, followed by exact git ls-remote readback; this receipt is a documentation-only successor to the observed qualified result",
+  "archiveManifestSha256": "32cda5cae7686c939a631eab188e5e22ed3562a2dfe6d8a72e7bc20b6a09123e",
+  "reviewReportsSha256": {
+    "visualizer/prototype/work-notes/visual-audit-review-paper-20261128.md": "6ea079880283f1183cfa9816e88d2abd899a03ddd56328b5b45c8ac7501511b5",
+    "visualizer/prototype/work-notes/visual-audit-review-capsule-20261128.md": "375cfd332feeb0194bb33bb1866a80f4a59010e6870e6498887c99e9c4e0dbd0",
+    "visualizer/prototype/work-notes/visual-audit-review-personality-20261128.md": "6d7865c9be12a36a1fb46a993bd05c84701ada2435248090327096d569979c7e"
+  },
+  "unitTests": {
+    "passed": 185,
+    "failed": 0,
+    "skipped": 0
+  },
+  "nativeCeilingCases": 4,
+  "nativeBExpectedCues": 8,
+  "nativePerformanceIntervalsPerVersion": 4560,
+  "nativePerformanceIntervalsOver25ms": 0,
+  "limits": [
+    "fixed camera hides vehicle floor/dock contact",
+    "brief existing Atlas carrier/optic overlap",
+    "opposite-arm redesign remains unimplemented",
+    "human audition and actual ETHOS qualification separate"
+  ],
+  "excludedScopes": [
+    "general Package C/D",
+    "activity replay",
+    "sandbox Start/Stop",
+    "native C21 administration",
+    "main-branch integration"
+  ]
+}

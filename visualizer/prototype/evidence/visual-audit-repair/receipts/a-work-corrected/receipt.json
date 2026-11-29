@@ -1,0 +1,466 @@
+{
+  "completed": true,
+  "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+  "browser": "151.0.7922.34",
+  "method": "Muted installed headless Chromium, 32 ms controlled presentation clock, actual loopback app and original art. Authored maintained fixture only. SVG pinch measured from rendered face through screen CTMs in scene pixels.",
+  "sourceHashes": {
+    "prototype/index.html": "d1eeb0a0f6ce6fed250113bcc999f4cb08e6fcfa353fd389edb8670c4bbd71ff",
+    "prototype/styles.css": "45c0f071815e7a1e627f3c5badfc8c478250ec68d88bb67955da203cf3b1b013",
+    "prototype/c18-ledger.css": "e6369775253251d2bf03e6f14bec2e7d592261defd2248cd9ffe270b40219d97",
+    "prototype/c18-controls.css": "b985f6cbb88d378f1806a68ae670cc022a1adbb4596f93c50a498e1c8b298eb0",
+    "prototype/polish.css": "9eba8799a2bfa20aafc385914959f818be4fd77e5b385d1104bd1313b4a3670b",
+    "prototype/app.js": "58913abe9a5bb7b435805f2277ae7348da5ae2742e49aac33b3b8325c081c030",
+    "prototype/entertainment-director.mjs": "bed407469d09581d887f626971104c31ccb946ed2ba3f7e613116ea7f3f7d57c",
+    "prototype/desk-props.mjs": "78d002ce05126a5890a255d34317e0070ff6fc8918b5ef5082174a672d7911a8",
+    "prototype/desk-policy.mjs": "25eeedb5ee3a2055d2998aff71fe1adfbf953fbb493458d9dd9dd35264aaa260",
+    "prototype/desk-gestures.mjs": "3e793d5968b9b7a072625b23e4738dbcbd6b2c17b2f67315bb15675a04dabb97",
+    "prototype/atmosphere.mjs": "4afa4678227fee4025aec00af0c84df3085cda674f241f84b5108b24a59b0d1c",
+    "prototype/character-audio-polish.mjs": "db6a7e2a55889fcfe384d9905c1ef7e1e22cf41d06ca6e765ebb86d57a6ebcfc",
+    "prototype/polish.mjs": "c9c35e6c1540df60920cc2b013522c30a8f83d1d7a1f398397a96e92d8956d74",
+    "prototype/mechanical-polish.mjs": "5e40f9ce3e13ad2aeb329ccbd787b596c1144530ecacafc8c40975ec5a6221eb",
+    "prototype/sandbox-control.mjs": "ac29502f5a003a8d69041bc001c7c03edb59875c6106ea9c99552c44f540e416",
+    "prototype/scene.js": "454b3cbd64605dccbc32c77315187c47a04bd2df0b197b6704342d5ce837e431",
+    "prototype/pixel-rig.js": "016e56647a1dc9f93b327c5368d2119051d9511e795546268e5a5ee81aeaa19f",
+    "prototype/pixel-head.js": "5fc75c454c3f5f588bf1ecdcc9d211216ec62deda99255a5ccda253d50655f10",
+    "prototype/motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+    "prototype/preview-state.js": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+    "prototype/observations.js": "ef3f8efe21194eb73624c004067cce39eec9452e12e489e3923ad9912df19207",
+    "prototype/c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+    "prototype/work-list.js": "6d23d34299175563a9eca7e7ddc2c91770577afcfa57359eb337ea71992dc7da",
+    "prototype/sound.js": "f29a7abe44f692689fc144d07368ae46e477f0060610e40cb63aac3bbebb0a32",
+    "prototype/awareness.js": "5ba2fde585a049042530a2526a55d46f1ba46325906350eb70731f59790ad2f6",
+    "prototype/appearance.js": "a1d63b7119f29aa0fffda2edc46ce518629a2c22b29edcb0f0162bead9594782",
+    "prototype/environment.js": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+    "prototype/living-workshop.mjs": "efb89bcbf0756e1c9fb876b6b19f021f1b80fe5cc16ba1396e5dca9f37818fa3",
+    "prototype/automatic-dj.mjs": "27506f978d80404b27af6620e00913b4ccc13b1da43a89a5a1f0780396d786a4",
+    "prototype/observation-feed.mjs": "e2f1bf00d7411836529e606d0dc7976fa6ffe02808e1fa3be4347d2b6158e787",
+    "prototype/scene-finishing.js": "d8f306b10af3f3e4d8e4b9c595a387db855d9e35e046b0f3c4c33e5412204ce5",
+    "prototype/grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+    "prototype/personality.js": "f720e6b83cac30c24237280c8ca4164566eea296ff503652e5f48b1709ef8e68",
+    "prototype/ceiling-impact.mjs": "aa869271b3c5657459c8aee886d3930c13065adead02476f5a47bb7200a7a3c2",
+    "prototype/colleague-exchange.mjs": "18c69722d546e14481a2345825dd4c9bbcd4301449cba84903f4b66fd07f9697",
+    "prototype/office-vehicles.mjs": "70ad462de1d567fd4d7ea1f33b216dff818dd746c0c5da5e4128649fa02490f5",
+    "prototype/automatic-dj-core.mjs": "5f07c933453217238c3184c759c7094c98e8df7a1c994173dee5a4815ffe06d0",
+    "prototype/c18-dj-library.mjs": "4af1a0e2daf7d8d9c5a30efcfab05f3444d0215bdef05448436fbd136ecf13d9",
+    "prototype/observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+    "prototype/automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f",
+    "prototype/cast-rig.js": "d579e8a07281ec7c80dfe37e5483cfd40533d25570cca0aea342acd06744a571",
+    "prototype/cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+    "prototype/cast-registration.json": "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26"
+  },
+  "cases": [
+    {
+      "cast": "pixel",
+      "room": "bright",
+      "outcome": "dispatch",
+      "interrupt": true,
+      "maintenance": {
+        "stage": "check",
+        "elbow": 65,
+        "grip": "sheet",
+        "restoredElbow": 0,
+        "jointCues": 1
+      },
+      "facts": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "phase": "idle",
+      "busy": false,
+      "held": [],
+      "frames": 1111,
+      "pinchFrames": 113,
+      "maxPinchError": 0.00013492486339501626,
+      "maxOwnershipError": 0.0001349248634196722,
+      "materialPinch": {
+        "x": -58,
+        "y": -18
+      },
+      "layers": [
+        "left"
+      ],
+      "interruptStages": [
+        "interrupt-return"
+      ],
+      "interference": [],
+      "variant": "tilt",
+      "rustles": 1,
+      "completedSteps": [
+        "At rest",
+        "Assignment capsule travelling into INTAKE",
+        "The intake prints a new assignment",
+        "Reaching for the edge of the sheet",
+        "Lifting and reading the assignment",
+        "Lowering the sheet onto the work mat",
+        "Picking up the pen",
+        "Considering the assignment with the pen clear of the paper",
+        "Writing with the nib on the paper",
+        "Returning the pen to its resting place",
+        "Picking up the rubber stamp",
+        "Lifting the stamp clear of the desk",
+        "Positioning the stamp above the document",
+        "Pressing the rubber stamp against the paper",
+        "Lifting the stamped pad",
+        "Returning the rubber stamp to its resting place",
+        "Retrieving the empty carrier from beneath the desk",
+        "Lifting the empty carrier above the desk",
+        "Holding the carrier and unscrewing its cap",
+        "Setting the cap on the desk",
+        "Folding and rolling the finished sheet",
+        "Aligning the rolled result with the open carrier",
+        "Sliding the result into the carrier",
+        "Picking up the cap",
+        "Closing the carrier",
+        "Carrying the closed capsule to the outbound tube",
+        "Capsule travelling inside the outbound tube"
+      ],
+      "discoveries": 0
+    },
+    {
+      "cast": "nexus",
+      "room": "study",
+      "outcome": "local",
+      "maintenance": {
+        "stage": "check",
+        "elbow": 63,
+        "grip": "sheet",
+        "restoredElbow": 0,
+        "jointCues": 1
+      },
+      "facts": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "phase": "idle",
+      "busy": false,
+      "held": [],
+      "frames": 725,
+      "pinchFrames": 113,
+      "maxPinchError": 0.00004103292658267683,
+      "maxOwnershipError": 0.00004103292682562805,
+      "materialPinch": {
+        "x": -58,
+        "y": -18
+      },
+      "layers": [
+        "left"
+      ],
+      "interruptStages": [],
+      "interference": [],
+      "variant": "closer",
+      "rustles": 1,
+      "completedSteps": [
+        "At rest",
+        "Assignment capsule travelling into INTAKE",
+        "The intake prints a new assignment",
+        "Reaching for the edge of the sheet",
+        "Lifting and reading the assignment",
+        "Lowering the sheet onto the work mat",
+        "Picking up the pen",
+        "Considering the assignment with the pen clear of the paper",
+        "Writing with the nib on the paper",
+        "Returning the pen to its resting place",
+        "Picking up the rubber stamp",
+        "Lifting the stamp clear of the desk",
+        "Positioning the stamp above the document",
+        "Pressing the rubber stamp against the paper",
+        "Lifting the stamped pad",
+        "Returning the rubber stamp to its resting place",
+        "Taking the sheet by its rear edge",
+        "Placing the completed result in the holding area"
+      ],
+      "discoveries": 0
+    },
+    {
+      "cast": "atlas",
+      "room": "observatory",
+      "outcome": "split",
+      "maintenance": {
+        "stage": "check",
+        "elbow": 53,
+        "grip": "sheet",
+        "restoredElbow": 0,
+        "jointCues": 1
+      },
+      "facts": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": "idle",
+      "busy": false,
+      "held": [],
+      "frames": 1375,
+      "pinchFrames": 127,
+      "maxPinchError": 0.000043274642383798146,
+      "maxOwnershipError": 0.000043113957782813914,
+      "materialPinch": {
+        "x": 50,
+        "y": -15
+      },
+      "layers": [
+        "left"
+      ],
+      "interruptStages": [],
+      "interference": [],
+      "variant": "flatten",
+      "rustles": 1,
+      "completedSteps": [
+        "At rest",
+        "Assignment capsule travelling into INTAKE",
+        "The intake prints a new assignment",
+        "Reaching for the edge of the sheet",
+        "Lifting and reading the assignment",
+        "Lowering the sheet onto the work mat",
+        "Picking up the pen",
+        "Considering the assignment with the pen clear of the paper",
+        "Writing with the nib on the paper",
+        "Returning the pen to its resting place",
+        "Picking up the rubber stamp",
+        "Lifting the stamp clear of the desk",
+        "Positioning the stamp above the document",
+        "Pressing the rubber stamp against the paper",
+        "Lifting the stamped pad",
+        "Returning the rubber stamp to its resting place",
+        "Picking up the rubber stamp",
+        "Lifting the stamp clear of the desk",
+        "Positioning the stamp above the document",
+        "Pressing the rubber stamp against the paper",
+        "Lifting the stamped pad",
+        "Returning the rubber stamp to its resting place",
+        "Taking the sheet by its rear edge",
+        "Carrying the sheet to review",
+        "Retrieving the empty carrier from beneath the desk",
+        "Lifting the empty carrier above the desk",
+        "Holding the carrier and unscrewing its cap",
+        "Setting the cap on the desk",
+        "Folding and rolling the finished sheet",
+        "Aligning the rolled result with the open carrier",
+        "Sliding the result into the carrier",
+        "Picking up the cap",
+        "Closing the carrier",
+        "Carrying the closed capsule to the outbound tube",
+        "Capsule travelling inside the outbound tube"
+      ],
+      "discoveries": 0
+    },
+    {
+      "cast": "aureus",
+      "room": "conservatory",
+      "outcome": "review",
+      "maintenance": {
+        "stage": "check",
+        "elbow": 33,
+        "grip": "open",
+        "restoredElbow": 0,
+        "jointCues": 1
+      },
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "phase": "idle",
+      "busy": false,
+      "held": [],
+      "frames": 487,
+      "pinchFrames": 51,
+      "maxPinchError": 0.00004025237724159107,
+      "maxOwnershipError": 0.0000340785241412451,
+      "materialPinch": {
+        "x": 50,
+        "y": -15
+      },
+      "layers": [
+        "left"
+      ],
+      "interruptStages": [],
+      "interference": [],
+      "variant": null,
+      "rustles": 0,
+      "completedSteps": [
+        "At rest",
+        "Assignment capsule travelling into INTAKE",
+        "The intake prints a new assignment",
+        "Reaching for the edge of the sheet",
+        "Lowering the sheet onto the work mat",
+        "Picking up the rubber stamp",
+        "Lifting the stamp clear of the desk",
+        "Positioning the stamp above the document",
+        "Pressing the rubber stamp against the paper",
+        "Lifting the stamped pad",
+        "Returning the rubber stamp to its resting place",
+        "Taking the sheet by its rear edge",
+        "Carrying the sheet to review"
+      ],
+      "discoveries": 0
+    },
+    {
+      "cast": "aureus",
+      "room": "bright",
+      "outcome": "local",
+      "maintenance": {
+        "stage": "check",
+        "elbow": 33,
+        "grip": "open",
+        "restoredElbow": 0,
+        "jointCues": 1
+      },
+      "facts": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "phase": "idle",
+      "busy": false,
+      "held": [],
+      "frames": 741,
+      "pinchFrames": 127,
+      "maxPinchError": 0.000040449545358861754,
+      "maxOwnershipError": 0.00004123085100978022,
+      "materialPinch": {
+        "x": 50,
+        "y": -15
+      },
+      "layers": [
+        "left"
+      ],
+      "interruptStages": [],
+      "interference": [],
+      "variant": "tilt",
+      "rustles": 1,
+      "completedSteps": [
+        "At rest",
+        "Assignment capsule travelling into INTAKE",
+        "The intake prints a new assignment",
+        "Reaching for the edge of the sheet",
+        "Lifting and reading the assignment",
+        "Lowering the sheet onto the work mat",
+        "Picking up the pen",
+        "Considering the assignment with the pen clear of the paper",
+        "Writing with the nib on the paper",
+        "Returning the pen to its resting place",
+        "Picking up the rubber stamp",
+        "Lifting the stamp clear of the desk",
+        "Positioning the stamp above the document",
+        "Pressing the rubber stamp against the paper",
+        "Lifting the stamped pad",
+        "Returning the rubber stamp to its resting place",
+        "Taking the sheet by its rear edge",
+        "Placing the completed result in the holding area"
+      ],
+      "discoveries": 0
+    }
+  ],
+  "gates": [
+    "current complete authored fixture admitted a natural desk event",
+    {
+      "roleOnlyCutCancelledTopAudio": {
+        "voice": "director-1-pickup",
+        "activeBefore": 1,
+        "activeAfter": 0,
+        "msSinceCue": 6.399999976158142,
+        "role": true,
+        "idleStillCurrent": true,
+        "interrupted": true
+      }
+    },
+    "active Director",
+    "active Continuity",
+    "unresolved review",
+    "unknown or last-known Director",
+    "active observed assignment",
+    "expired maintained fixture"
+  ],
+  "captures": [
+    {
+      "file": "pixel-bright-maintenance-check.jpg",
+      "sha256": "1404f4158737e3bb62a7ac4e926408c62028d8a95f6a2d371ce45aaaebb6050c"
+    },
+    {
+      "file": "pixel-dispatch-pickup.jpg",
+      "sha256": "673b74d4f84d733f6562d0799f57614a733e5a6ab74d0452905aa6678133f205"
+    },
+    {
+      "file": "pixel-dispatch-read.jpg",
+      "sha256": "2f888c979411f834cf2adcd7bdff34b841c87761fbf42b26f4a55dd0f1388e90"
+    },
+    {
+      "file": "pixel-dispatch-laid.jpg",
+      "sha256": "f8ea56bc026fa8026135d19e6af25399e97d5668c7e09a6a1e688024e3e79f0e"
+    },
+    {
+      "file": "nexus-study-maintenance-check.jpg",
+      "sha256": "780c7ac7cc399c09778c80f88a1cc073092b1c2af5841ea930ef54a6136e66d9"
+    },
+    {
+      "file": "nexus-local-pickup.jpg",
+      "sha256": "2a40d24760eeae8a3f8bde4c4bb3102d87e2343bfddd73024a167273649cfd87"
+    },
+    {
+      "file": "nexus-local-read.jpg",
+      "sha256": "2c3b8ff294a23c8df2b0a2f68f9a1657b6477eb54291d06cafd5ebb26b676718"
+    },
+    {
+      "file": "nexus-local-laid.jpg",
+      "sha256": "935d417071be09444e3b184f58d67dc030abb56142ddf458c703532e1cfd7755"
+    },
+    {
+      "file": "atlas-observatory-maintenance-check.jpg",
+      "sha256": "cb3463cf1f67b0c5597fecd82c3c6f68a4b70d97c0a5e338b96e839109e73668"
+    },
+    {
+      "file": "atlas-split-pickup.jpg",
+      "sha256": "5a5ce7364874f8de3877d116a09a54d3ed89f591c741e90e636c58c881c2ddfc"
+    },
+    {
+      "file": "atlas-split-read.jpg",
+      "sha256": "235bb04b88a37b4c616321c7401ec3209471a22a6e7b301fe92b147f5dfb2287"
+    },
+    {
+      "file": "atlas-split-laid.jpg",
+      "sha256": "98759ae333a59e5a8fca33d52b89e1b334641c7558745bbda15ae1dcc9a0b034"
+    },
+    {
+      "file": "aureus-conservatory-maintenance-check.jpg",
+      "sha256": "af6bbeebe8f21f2baaa70f1623c44115e4067acf60dea73c7f3d39a92db23551"
+    },
+    {
+      "file": "aureus-review-pickup.jpg",
+      "sha256": "de12855b082fcc177c2696a233b5c88a036d2ba1238441dd51eec01a616fdb1f"
+    },
+    {
+      "file": "aureus-review-laid.jpg",
+      "sha256": "b3358625293d9cb32180dcc5464fc1fb1a9699bc6e327823fcb330b4346cc1b2"
+    },
+    {
+      "file": "aureus-bright-maintenance-check.jpg",
+      "sha256": "f44f6ea49b928fbde8ac9d9e0d03e09ab28f8493d0fe99c0ba316c5ac12aed7e"
+    },
+    {
+      "file": "aureus-local-pickup.jpg",
+      "sha256": "89d86b9fdd0bfb733f31080b1813c57b2eab4d1976b4375098a9230ac906533d"
+    },
+    {
+      "file": "aureus-local-read.jpg",
+      "sha256": "f85d702d63053fea45de90849ad494c828700dfdbb500fabf097f5be0769b0f4"
+    },
+    {
+      "file": "aureus-local-laid.jpg",
+      "sha256": "f08b89b3fca77eb9f31f09935777f82bc30b1c591f5ba758bc5eadff2c481cc5"
+    }
+  ],
+  "errors": []
+}

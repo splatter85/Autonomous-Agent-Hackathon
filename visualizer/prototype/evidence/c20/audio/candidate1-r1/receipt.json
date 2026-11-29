@@ -1,0 +1,890 @@
+{
+  "utcStart": "2026-11-28T17:14:35.324173+00:00",
+  "sourceBase": "772670d8aa54e840163539c33cb600433c85f8c7",
+  "checkoutAtStart": "772670d8aa54e840163539c33cb600433c85f8c7",
+  "installedChrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "headed": true,
+  "physicalOutputMuted": true,
+  "temporaryProfile": true,
+  "fixture": "Loopback authored data and algorithmically generated music only",
+  "groups": [
+    "effects",
+    "foley",
+    "life",
+    "interruptions",
+    "setup",
+    "lifecycle",
+    "maintained"
+  ],
+  "sourceHashes": {
+    "app.js": "b8b764181cd6ebd8b7ab022b33cf55dae56aa780e183b58ecd29b53fad054870",
+    "index.html": "0239a25e5328680ec237fe83c724e310e1e85fa23dc8443f408bc8b00401a0c8",
+    "scene-calibration.json": "28851ccd5ece7a3098a8560b8d72c1a5721d0e69342b402b62f4486704c35c8b",
+    "sound.js": "35a415fc8693b67f6c9a9bacac9939cba8a951fb30ddd22c898904da8bb07dc9",
+    "c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+    "living-workshop.mjs": "5cfd2824c52ec088a8d72d68ce5020170ce5bbad8474f89661ea121068508a91",
+    "motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+    "personality.js": "adde1ab29133eee8e9357dfc923d41e2044f2c12496af6cf5644f9c3b6ca526a",
+    "automatic-dj-core.mjs": "5f07c933453217238c3184c759c7094c98e8df7a1c994173dee5a4815ffe06d0",
+    "automatic-dj.mjs": "633544ec351476e6706f27e31c072453af67b510dcf84cded3e2b91007b33455",
+    "automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f",
+    "c18-dj-library.mjs": "4af1a0e2daf7d8d9c5a30efcfab05f3444d0215bdef05448436fbd136ecf13d9",
+    "c18-dj-prepare.mjs": "65555e35fcc00537073d0fdf95140599eafcdd1da7c2d327f5781bb4e6fa64fe",
+    "c18-dj-setup.mjs": "420bbe4a62a0e17372b6213a208c64ef354b27aeb6ec757c9e67a5bf2b40a83d",
+    "music-setup.html": "a131ecb3343f501e2cd31665e4352c8301c7b8228385f384132e9046dd76cf32",
+    "observation-feed.mjs": "e2f1bf00d7411836529e606d0dc7976fa6ffe02808e1fa3be4347d2b6158e787",
+    "qa/c18-audio-chrome.py": "79e5c66428b504f35f27b1cfe91367661d94041f40ef414a872295f1a0fb1544",
+    "qa/c16-recovery-fixture-chrome.py": "3f8c65cf5040ec3c44236a28616ce20a1c1017514100eaa2099585559fcf61d2",
+    "qa/c19-audio-review-chrome.py": "2ebfbc10d8bfc1800dcef23b5b334f294797247c2317241bf66178be984f5c36",
+    "qa/c18-ledger-dj-chrome.py": "687d2cdd9b0e1cca4f18f99a1bb20aa075d16e6007b92869890df26af9667024",
+    "qa/c18-dj-feed-chrome.py": "84cbd3b9bc6a51909915b9c42892f507715a344aa980eb5c3895dbecb5d4e3a3",
+    "qa/automatic-dj-browser.py": "995e49426924c7f3eb8094e55190350523cc4bd5f401b7a0a56b2afa65a65573",
+    "qa/c20-audio-graph.mjs": "41801de4c697bdcf34114fa9d88fd706afbb0f846c479e94436d902c943166a4",
+    "qa/c20-audio-qualification.py": "3018c29d512271f4f95d699835ea1032b6cb6ce6a7632077df44dcfc7b7d92be"
+  },
+  "results": {
+    "penTap": {
+      "contacts": [
+        {
+          "row": {
+            "epoch": 1,
+            "id": "idle-1-0-tap-0",
+            "name": "pen-tap",
+            "category": "foley",
+            "visualMs": 1747.6000000238419,
+            "variant": 1,
+            "decorative": true,
+            "intensity": 0.48,
+            "robotId": "pixel",
+            "sourceAt": 43072,
+            "pan": 0.009243292288988828,
+            "endPan": 0.009243292288988828,
+            "scheduledMs": 1749.300000011921,
+            "audioTime": 0.17066666666666666,
+            "disposition": "played"
+          },
+          "point": [
+            775.0988540777397,
+            607.0030195108815
+          ],
+          "distance": 0.0989001826678312,
+          "duplicate": false,
+          "owner": "right"
+        },
+        {
+          "row": {
+            "epoch": 1,
+            "id": "idle-1-0-tap-1",
+            "name": "pen-tap",
+            "category": "foley",
+            "visualMs": 2366.600000023842,
+            "variant": 2,
+            "decorative": true,
+            "intensity": 0.48,
+            "robotId": "pixel",
+            "sourceAt": 43776,
+            "pan": 0.009243292288988828,
+            "endPan": 0.009243292288988828,
+            "scheduledMs": 2366.800000011921,
+            "audioTime": 0.792,
+            "disposition": "played"
+          },
+          "point": [
+            775.0988540777397,
+            607.0030195108815
+          ],
+          "distance": 0.0989001826678312,
+          "duplicate": false,
+          "owner": "right"
+        },
+        {
+          "row": {
+            "epoch": 1,
+            "id": "idle-1-0-tap-2",
+            "name": "pen-tap",
+            "category": "foley",
+            "visualMs": 2726,
+            "variant": 3,
+            "decorative": true,
+            "intensity": 0.48,
+            "robotId": "pixel",
+            "sourceAt": 44768,
+            "pan": 0.009243292288988828,
+            "endPan": 0.009243292288988828,
+            "scheduledMs": 2726.800000011921,
+            "audioTime": 1.152,
+            "disposition": "played"
+          },
+          "point": [
+            775.0988540777397,
+            607.0030195108815
+          ],
+          "distance": 0.0989001826678312,
+          "duplicate": false,
+          "owner": "right"
+        }
+      ],
+      "audioPeak": 0.07382458448410034,
+      "voiceBoundary": {
+        "thought": true,
+        "crowded": false,
+        "paper": true,
+        "active": 1,
+        "reduced": false,
+        "stopped": 0
+      },
+      "parked": {
+        "owns": false,
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "hand": null
+      },
+      "errors": []
+    },
+    "maintainedIdleExit": {
+      "before": {
+        "cue": {
+          "epoch": 1,
+          "id": "idle-1-0-recline",
+          "name": "hum",
+          "category": "robot",
+          "visualMs": 2144,
+          "variant": 0,
+          "decorative": true,
+          "intensity": 0.38,
+          "robotId": "pixel",
+          "sourceAt": 22016,
+          "pan": 0.003382575932990258,
+          "endPan": 0.003382575932990258,
+          "scheduledMs": 2147.699999988079,
+          "audioTime": 1.752,
+          "disposition": "played"
+        },
+        "audio": {
+          "epoch": 1,
+          "enabled": true,
+          "paused": false,
+          "hidden": false,
+          "context": "running",
+          "failure": "",
+          "gains": {
+            "master": 0.72,
+            "machinery": 0.82,
+            "foley": 0.8,
+            "robot": 0.58,
+            "roles": 0.85
+          },
+          "active": 1,
+          "cached": 1
+        },
+        "now": 2148.4000000059605
+      },
+      "after": {
+        "active": 0,
+        "now": 2152.699999988079,
+        "afterFrame": 0,
+        "eligible": false,
+        "phase": "working"
+      },
+      "cueToAcceptedCutMs": 5.0,
+      "decorativeVoiceCancelled": true
+    },
+    "lateTrim": {
+      "control": {
+        "plan": {
+          "technique": "sequential",
+          "at": 4.055,
+          "duration": 0,
+          "offset": 0,
+          "rate": 1
+        },
+        "trimmedOut": 4,
+        "postTrimPeak": 0
+      },
+      "planned": {
+        "plan": {
+          "technique": "sequential",
+          "at": 4.055,
+          "duration": 0,
+          "offset": 0,
+          "rate": 1
+        },
+        "trimmedOut": 4,
+        "postTrimPeak": 0
+      },
+      "trimmedAudioRemainedSilent": true
+    },
+    "intakePannerAutomation": {
+      "cue": {
+        "epoch": 1,
+        "id": "intake-sample-1",
+        "name": "intake",
+        "category": "machinery",
+        "visualMs": 155.69999998807907,
+        "variant": 1,
+        "decorative": false,
+        "intensity": 1,
+        "robotId": "pixel",
+        "pan": -0.8697916666666666,
+        "endPan": -0.640625,
+        "scheduledMs": 160.59999999403954,
+        "audioTime": 0.032,
+        "disposition": "played"
+      },
+      "expected": [
+        {
+          "value": -0.8697916666666666,
+          "time": 0.6178159426712622
+        },
+        {
+          "value": -0.8606770833333334,
+          "time": 0.838850970006952
+        },
+        {
+          "value": -0.8307291666666666,
+          "time": 1.0052179485210881
+        },
+        {
+          "value": -0.77734375,
+          "time": 1.1776403997819167
+        },
+        {
+          "value": -0.7083333333333334,
+          "time": 1.3648881275421547
+        },
+        {
+          "value": -0.6588541666666666,
+          "time": 1.5246943018814592
+        },
+        {
+          "value": -0.640625,
+          "time": 1.662
+        }
+      ],
+      "observed": [
+        {
+          "value": -0.8697916666666666,
+          "time": 0.6178159426712622
+        },
+        {
+          "value": -0.8606770833333334,
+          "time": 0.838850970006952
+        },
+        {
+          "value": -0.8307291666666666,
+          "time": 1.0052179485210881
+        },
+        {
+          "value": -0.77734375,
+          "time": 1.1776403997819167
+        },
+        {
+          "value": -0.7083333333333334,
+          "time": 1.3648881275421547
+        },
+        {
+          "value": -0.6588541666666666,
+          "time": 1.5246943018814592
+        },
+        {
+          "value": -0.640625,
+          "time": 1.662
+        }
+      ],
+      "matches": true
+    },
+    "stereoGraph": {
+      "rows": [
+        {
+          "name": "intake",
+          "frames": 91776,
+          "squareSum": [
+            709.4224713557043,
+            14.236322761036632
+          ],
+          "peak": [
+            0.3761177062988281,
+            0.053824782371520996
+          ],
+          "trace": {
+            "epoch": 0,
+            "id": "graph-intake",
+            "name": "intake",
+            "category": "machinery",
+            "visualMs": 378.5,
+            "variant": 0,
+            "decorative": false,
+            "intensity": 1,
+            "robotId": "pixel",
+            "pan": -0.8697916666666666,
+            "endPan": -0.640625,
+            "scheduledMs": 384,
+            "audioTime": 0.2613333333333333,
+            "disposition": "played"
+          }
+        },
+        {
+          "name": "outlet",
+          "frames": 98816,
+          "squareSum": [
+            28.229909651179057,
+            696.3830415894264
+          ],
+          "peak": [
+            0.0821312665939331,
+            0.3729953169822693
+          ],
+          "trace": {
+            "epoch": 0,
+            "id": "graph-outlet",
+            "name": "outlet",
+            "category": "machinery",
+            "visualMs": 2391.300000011921,
+            "variant": 2,
+            "decorative": false,
+            "intensity": 1,
+            "robotId": "pixel",
+            "pan": 0.4765625,
+            "endPan": 0.8671875,
+            "scheduledMs": 2395.9000000059605,
+            "audioTime": 2.272,
+            "disposition": "played"
+          }
+        },
+        {
+          "name": "director",
+          "frames": 31104,
+          "squareSum": [
+            152.63626951098482,
+            152.63626951098482
+          ],
+          "peak": [
+            0.1790846586227417,
+            0.1790846586227417
+          ],
+          "trace": {
+            "epoch": 0,
+            "id": "graph-director",
+            "name": "director",
+            "category": "roles",
+            "visualMs": 4554,
+            "variant": 0,
+            "decorative": false,
+            "intensity": 1,
+            "robotId": "pixel",
+            "pan": 0,
+            "endPan": 0,
+            "scheduledMs": 4556.0999999940395,
+            "audioTime": 4.432,
+            "disposition": "played"
+          }
+        },
+        {
+          "name": "continuity",
+          "frames": 31616,
+          "squareSum": [
+            17.963992893510056,
+            17.963992893510056
+          ],
+          "peak": [
+            0.06367766857147217,
+            0.06367766857147217
+          ],
+          "trace": {
+            "epoch": 0,
+            "id": "graph-continuity",
+            "name": "continuity",
+            "category": "roles",
+            "visualMs": 5311.300000011921,
+            "variant": 0,
+            "decorative": false,
+            "intensity": 1,
+            "robotId": "pixel",
+            "pan": 0,
+            "endPan": 0,
+            "scheduledMs": 5312.9000000059605,
+            "audioTime": 5.192,
+            "disposition": "played"
+          }
+        }
+      ],
+      "roleDb": -9.29254868580487,
+      "sampleRate": 48000,
+      "mime": "audio/webm;codecs=opus",
+      "captureChannels": 2,
+      "recording": "effects-stereo.webm",
+      "bytes": 81643,
+      "sha256": "6f0f669b70e646c94e051420f59601aa855d30f99139645dfdc1fa360080e5e1"
+    },
+    "wakeComponentAndGraph": [
+      {
+        "character": "pixel",
+        "kind": "soft",
+        "at": 85000,
+        "frameStart": 6079.5,
+        "before": "Dozing",
+        "after": "Waking",
+        "marker": null,
+        "opacity": null,
+        "cue": {
+          "name": "wake-soft",
+          "played": true,
+          "id": "idle-1-0-wake",
+          "at": 85000,
+          "trace": {
+            "epoch": 1,
+            "id": "idle-1-0-wake",
+            "name": "wake-soft",
+            "category": "robot",
+            "visualMs": 6079.700000017881,
+            "variant": 3,
+            "decorative": true,
+            "intensity": 0.38,
+            "robotId": "pixel",
+            "sourceAt": 85000,
+            "pan": 0,
+            "endPan": 0,
+            "scheduledMs": 6081.700000017881,
+            "audioTime": 5.96,
+            "disposition": "played"
+          }
+        },
+        "elapsedMs": 2.2000000178813934
+      },
+      {
+        "character": "nexus",
+        "kind": "alarm",
+        "at": 100000,
+        "frameStart": 6082.0999999940395,
+        "before": "Dozing",
+        "after": "Waking",
+        "marker": "alarm",
+        "opacity": "1",
+        "cue": {
+          "name": "wake-alarm",
+          "played": true,
+          "id": "idle-1-0-wake",
+          "at": 100000,
+          "trace": {
+            "epoch": 2,
+            "id": "idle-1-0-wake",
+            "name": "wake-alarm",
+            "category": "machinery",
+            "visualMs": 6082.0999999940395,
+            "variant": 3,
+            "decorative": true,
+            "intensity": 0.45,
+            "robotId": "nexus",
+            "sourceAt": 100000,
+            "pan": -0.28125,
+            "endPan": -0.28125,
+            "scheduledMs": 6084.4000000059605,
+            "audioTime": 5.96,
+            "disposition": "played"
+          }
+        },
+        "elapsedMs": 2.300000011920929
+      },
+      {
+        "character": "atlas",
+        "kind": "bird",
+        "at": 85000,
+        "frameStart": 6084.5999999940395,
+        "before": "Dozing",
+        "after": "Waking",
+        "marker": "bird",
+        "opacity": "0.75",
+        "cue": {
+          "name": "wake-bird",
+          "played": true,
+          "id": "idle-1-0-wake",
+          "at": 85000,
+          "trace": {
+            "epoch": 3,
+            "id": "idle-1-0-wake",
+            "name": "wake-bird",
+            "category": "foley",
+            "visualMs": 6084.5999999940395,
+            "variant": 2,
+            "decorative": true,
+            "intensity": 0.45,
+            "robotId": "atlas",
+            "sourceAt": 85000,
+            "pan": 0.4322916666666667,
+            "endPan": 0.4322916666666667,
+            "scheduledMs": 6086.5,
+            "audioTime": 5.96,
+            "disposition": "played"
+          }
+        },
+        "elapsedMs": 1.9000000059604645
+      }
+    ],
+    "life-thumbs": {
+      "kind": "thumbs",
+      "observation": {
+        "frame": 18,
+        "when": 167.69999998807907,
+        "schedulerToFrameMs": 2.4000000059604645,
+        "id": "life-preview-1795886088546-0.1307284009859062",
+        "disposition": "played",
+        "life": "thumbs",
+        "propVisible": null,
+        "bursts": 0
+      },
+      "firstMarkerFrame": null,
+      "marker": null,
+      "ended": null
+    },
+    "life-hat": {
+      "kind": "hat",
+      "observation": {
+        "frame": 36,
+        "when": 183.30000001192093,
+        "schedulerToFrameMs": 1.9000000059604645,
+        "id": "life-preview-1795886088872-0.5123405065988136",
+        "disposition": "played",
+        "life": "hat",
+        "propVisible": true,
+        "bursts": 0
+      },
+      "firstMarkerFrame": null,
+      "marker": null,
+      "ended": null
+    },
+    "life-popper": {
+      "kind": "popper",
+      "observation": {
+        "frame": 43,
+        "when": 151.59999999403954,
+        "schedulerToFrameMs": 2.4000000059604645,
+        "id": "life-preview-1795886089209-0.2810216762566501",
+        "disposition": "played",
+        "life": "popper",
+        "propVisible": true,
+        "bursts": 0
+      },
+      "firstMarkerFrame": 43,
+      "marker": "[data-confetti=\"0\"]",
+      "ended": null
+    },
+    "life-blower": {
+      "kind": "blower",
+      "observation": {
+        "frame": 29,
+        "when": 145.40000000596046,
+        "schedulerToFrameMs": 3.0999999940395355,
+        "id": "life-preview-1795886089551-0.5494854766894696",
+        "disposition": "played",
+        "life": "blower",
+        "propVisible": true,
+        "bursts": 0
+      },
+      "firstMarkerFrame": null,
+      "marker": null,
+      "ended": null
+    },
+    "life-fireworks": {
+      "kind": "fireworks",
+      "observation": {
+        "frame": 23,
+        "when": 166.5,
+        "schedulerToFrameMs": 2.800000011920929,
+        "id": "life-preview-1795886089914-0.6862057206546702",
+        "disposition": "played",
+        "life": "fireworks",
+        "propVisible": true,
+        "bursts": 3
+      },
+      "firstMarkerFrame": 23,
+      "marker": "[data-firework-burst=\"0\"]",
+      "ended": null
+    },
+    "life-desk-pop": {
+      "kind": "desk-pop",
+      "observation": {
+        "frame": 58,
+        "when": 180.7999999821186,
+        "schedulerToFrameMs": 2,
+        "id": "life-preview-1795886090288-0.5055518290280329",
+        "disposition": "played",
+        "life": "desk-pop",
+        "propVisible": true,
+        "bursts": 0
+      },
+      "firstMarkerFrame": 58,
+      "marker": "[data-pop-puff]",
+      "ended": null
+    },
+    "ownerSetup": {
+      "trackCount": 2,
+      "groups": {
+        "calm": [
+          "local-a_KvsoGkKEbfb2NAq1Nt23BQlvXQrTudTaiFy57ovZE"
+        ],
+        "ramp": [
+          "local-aa4k9OTaHqf0cpfbHLiHJ1Qeq52qwmw9lKtdOA-Roeg"
+        ],
+        "high": [
+          "local-aa4k9OTaHqf0cpfbHLiHJ1Qeq52qwmw9lKtdOA-Roeg"
+        ]
+      },
+      "timing": [
+        {
+          "analysis": "measured-pulse-grid-v1",
+          "bpm": 120,
+          "downbeat": 0,
+          "phraseBeats": 1,
+          "confidence": 1
+        },
+        {
+          "analysis": "measured-pulse-grid-v1",
+          "bpm": 122.00874015373427,
+          "downbeat": 0,
+          "phraseBeats": 1,
+          "confidence": 1
+        }
+      ],
+      "invalidReplacementPreservedPrevious": true,
+      "ui": {
+        "inputs": [
+          [
+            "music-volume",
+            "range"
+          ]
+        ],
+        "setupLinks": [
+          {
+            "href": "./music-setup.html",
+            "details": true
+          }
+        ]
+      },
+      "technique": "beat-eq",
+      "successorRate": 0.9835360962566846,
+      "mutedAndReleased": true
+    },
+    "highWorkloadPlayback": {
+      "state": {
+        "status": "playing",
+        "message": "",
+        "volume": 0.46,
+        "target": "high",
+        "pressureReason": "workload",
+        "mode": "demo",
+        "context": "running",
+        "ownsPlayback": true,
+        "trackId": "high",
+        "planned": {
+          "technique": "beat-eq",
+          "successorId": "high",
+          "startsAt": 23.80156462585034,
+          "endsAt": 27.80156462585034,
+          "rate": 0.967741935483871
+        }
+      },
+      "rms": 0.08090277382342397,
+      "audioTime": 23.84108843537415,
+      "workloadClock": 40000
+    },
+    "djLifecycle": {
+      "autoplay": {
+        "status": "permission",
+        "message": "Music is waiting for browser permission. Adjust volume to start.",
+        "volume": 0.45,
+        "target": "calm",
+        "pressureReason": "unknown",
+        "mode": null,
+        "context": "suspended",
+        "ownsPlayback": false,
+        "trackId": null,
+        "planned": null
+      },
+      "firstOwner": {
+        "state": {
+          "status": "playing",
+          "message": "",
+          "volume": 0.46,
+          "target": "calm",
+          "pressureReason": "unknown",
+          "mode": null,
+          "context": "running",
+          "ownsPlayback": true,
+          "trackId": "calm",
+          "planned": null
+        },
+        "rms": 0.033686083621860985
+      },
+      "waitingRms": 0,
+      "plan": {
+        "technique": "beat-eq",
+        "successorId": "ramp",
+        "startsAt": 12.150952380952383,
+        "endsAt": 16.150952380952383,
+        "rate": 0.975609756097561
+      },
+      "zeroRms": 9.668433242292835e-09,
+      "zeroElapsedSeconds": 0.058049886621315494,
+      "successorRms": 0.033686083621860985,
+      "beatResidualMs": [
+        2.0408163265308588,
+        0,
+        1.3605442176896076,
+        -0.6802721088448038
+      ],
+      "echo": {
+        "plan": {
+          "technique": "beat-eq-echo",
+          "at": 15.609756097560975,
+          "duration": 3.902439024390244,
+          "offset": 0,
+          "rate": 1.025,
+          "beatSeconds": 0.4878048780487805
+        },
+        "peak": 0.30813199281692505,
+        "peakStep": 0.004799142479896545,
+        "overlap": 0.032290865830496195,
+        "credibleTail": 0.025674767235187117,
+        "afterTail": 0.10725104095543048
+      },
+      "dry": {
+        "plan": {
+          "technique": "beat-eq",
+          "at": 15.609756097560975,
+          "duration": 3.902439024390244,
+          "offset": 0,
+          "rate": 1.025,
+          "beatSeconds": 0.4878048780487805
+        },
+        "peak": 0.30813199281692505,
+        "peakStep": 0.004799142479896545,
+        "overlap": 0.03227051516523411,
+        "credibleTail": 0.02587779011672383,
+        "afterTail": 0.10725104095542297
+      },
+      "disposed": [
+        {
+          "after": {
+            "status": "muted",
+            "message": "",
+            "volume": 0,
+            "target": "ramp",
+            "pressureReason": "workload",
+            "mode": "demo",
+            "context": "none",
+            "ownsPlayback": false,
+            "trackId": null,
+            "planned": null
+          },
+          "oldContext": "closed"
+        },
+        {
+          "after": {
+            "status": "muted",
+            "message": "",
+            "volume": 0.46,
+            "target": "high",
+            "pressureReason": "workload",
+            "mode": "demo",
+            "context": "none",
+            "ownsPlayback": false,
+            "trackId": null,
+            "planned": null
+          },
+          "oldContext": "closed"
+        }
+      ]
+    },
+    "maintainedPressure": {
+      "fresh": {
+        "status": "unavailable",
+        "message": "Music is unavailable until tracks are configured.",
+        "volume": 0,
+        "target": "calm",
+        "pressureReason": "workload",
+        "mode": "replay",
+        "context": "none",
+        "ownsPlayback": false,
+        "trackId": null,
+        "planned": null
+      },
+      "ramp": {
+        "status": "unavailable",
+        "message": "Music is unavailable until tracks are configured.",
+        "volume": 0,
+        "target": "ramp",
+        "pressureReason": "workload",
+        "mode": "replay",
+        "context": "none",
+        "ownsPlayback": false,
+        "trackId": null,
+        "planned": null
+      },
+      "stale": {
+        "status": "unavailable",
+        "message": "Music is unavailable until tracks are configured.",
+        "volume": 0,
+        "target": "ramp",
+        "pressureReason": "stale",
+        "mode": null,
+        "context": "none",
+        "ownsPlayback": false,
+        "trackId": null,
+        "planned": null
+      },
+      "calm": {
+        "status": "unavailable",
+        "message": "Music is unavailable until tracks are configured.",
+        "volume": 0,
+        "target": "calm",
+        "pressureReason": "stale",
+        "mode": null,
+        "context": "none",
+        "ownsPlayback": false,
+        "trackId": null,
+        "planned": null
+      },
+      "recovered": {
+        "status": "unavailable",
+        "message": "Music is unavailable until tracks are configured.",
+        "volume": 0,
+        "target": "calm",
+        "pressureReason": "idle",
+        "mode": "replay",
+        "context": "none",
+        "ownsPlayback": false,
+        "trackId": null,
+        "planned": null
+      },
+      "polls": [
+        "2026-11-28T17:15:32.192542+00:00",
+        "2026-11-28T17:15:34.213595+00:00",
+        "2026-11-28T17:15:36.221738+00:00",
+        "2026-11-28T17:15:38.237970+00:00",
+        "2026-11-28T17:15:40.243501+00:00",
+        "2026-11-28T17:15:42.254059+00:00",
+        "2026-11-28T17:15:44.271236+00:00",
+        "2026-11-28T17:15:46.280247+00:00",
+        "2026-11-28T17:15:48.288191+00:00",
+        "2026-11-28T17:15:50.294071+00:00",
+        "2026-11-28T17:15:52.306346+00:00",
+        "2026-11-28T17:15:54.322835+00:00"
+      ]
+    }
+  },
+  "failedGroups": {
+    "interruptions": "Traceback (most recent call last):\n  File \"C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-c20-20261128\\visualizer\\prototype\\qa\\c20-audio-qualification.py\", line 384, in main\n    try: GROUPS[group](browser,args.out,report['pageErrors'],save)\n         ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-c20-20261128\\visualizer\\prototype\\qa\\c20-audio-qualification.py\", line 341, in interruptions\n    page.wait_for_function('document.hidden && pixelPreview.sound.snapshot().hidden',polling=40,timeout=3500)\n    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\splat\\AppData\\Roaming\\Python\\Python314\\site-packages\\playwright\\sync_api\\_generated.py\", line 11942, in wait_for_function\n    self._sync(\n    ~~~~~~~~~~^\n        self._impl_obj.wait_for_function(\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<4 lines>...\n        )\n        ^\n    )\n    ^\n  File \"C:\\Users\\splat\\AppData\\Roaming\\Python\\Python314\\site-packages\\playwright\\_impl\\_sync_base.py\", line 115, in _sync\n    return task.result()\n           ~~~~~~~~~~~^^\n  File \"C:\\Users\\splat\\AppData\\Roaming\\Python\\Python314\\site-packages\\playwright\\_impl\\_page.py\", line 1122, in wait_for_function\n    return await self._main_frame.wait_for_function(**locals_to_params(locals()))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\splat\\AppData\\Roaming\\Python\\Python314\\site-packages\\playwright\\_impl\\_frame.py\", line 878, in wait_for_function\n    await self._channel.send(\"waitForFunction\", self._timeout, params)\n  File \"C:\\Users\\splat\\AppData\\Roaming\\Python\\Python314\\site-packages\\playwright\\_impl\\_connection.py\", line 69, in send\n    return await self._connection.wrap_api_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"C:\\Users\\splat\\AppData\\Roaming\\Python\\Python314\\site-packages\\playwright\\_impl\\_connection.py\", line 559, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 3500ms exceeded.\n"
+  },
+  "pageErrors": [
+    "Failed to read the 'localStorage' property from 'Window': Access is denied for this document.",
+    "Failed to read the 'localStorage' property from 'Window': Access is denied for this document."
+  ],
+  "chromeVersion": "158.0.8127.37",
+  "utcEnd": "2026-11-28T17:15:54.983091+00:00",
+  "sourceStable": true
+}

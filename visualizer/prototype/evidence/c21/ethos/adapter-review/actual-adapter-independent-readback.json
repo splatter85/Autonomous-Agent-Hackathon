@@ -1,0 +1,86 @@
+{
+  "review": "Independent archival readback of the real Hermes source-to-browser transport exercise",
+  "method": "Compared nine saved originals, pinned Git blobs, original browser source and archived producer receipt. Visually inspected the original 1440 x 900 screenshot. No new endpoint requests or reads from the real desk.",
+  "adapterCommit": "2766a13ae79be767aee4ee53823f7bfcdc59641e",
+  "integrationCommit": "2bb29a84cd5fe41493e1a9aa4c3de8d28e5860ca",
+  "adapterGitBlob": "36f8b9b4f4643c21b9985a6e943dd6d0e51d66e9",
+  "canonicalViewerCommit": "b9de16bd7693204edc5e21b0987bf9bd790027d5",
+  "historicalSourceCommit": "22ddd4b7f257e2e5a4b9d08b360d6a77866e1172",
+  "curatedSha256": "e5e888e07bc9855286ca3b1c676e53c6c0d157ace565743d8496be588dfba6e6",
+  "rawBrowserSha256": "7ceec9dd4732f03735b664cc25b12e0456487c8c493418177707f153829863f7",
+  "rawQualificationSha256": "e2f296768b8e72ee653cf6162968a3d444cad8795a9160280fc5b07bab6b713d",
+  "screenshotSha256": "c88065898123145be621279b5dce1f6dcebd2f741f0aceded2c41ac0850ff13d",
+  "observedAt": [
+    "2026-11-29T16:18:54.033471+00:00",
+    "2026-11-29T16:19:01.004819+00:00"
+  ],
+  "transport": "Real Hermes HTTP and pinned browser passed for one stable source and one client-side fetch interruption. Recovered in the same run at cursor 1.",
+  "heartbeatGenerationSeparationSeconds": 4.065,
+  "browserStateSequence": [
+    "Current",
+    "Last known",
+    "Current"
+  ],
+  "sourceGuards": {
+    "savedBeforeAfterSelectedDeskFiles": 39,
+    "matchesTwoPinnedHistoricalReadbacks": true,
+    "sha256": "982c5b688f41f947337170ea03015d2189abf13e75159d0d6195519b32a748f3",
+    "savedAndRecomputedPinnedViewerFiles": 75,
+    "canonicalSha256": "6408366d27cef7e2e16802d2005ac8e77ae4b95f2e355cc8547692936c13edc6"
+  },
+  "projectedCounts": {
+    "received": 29,
+    "completed": 27,
+    "reviewCount": 25,
+    "dispatched": 6,
+    "delivered": 6,
+    "pending": 0
+  },
+  "activity": "Stopped",
+  "unavailableFacets": [
+    "director",
+    "continuity",
+    "assignmentOrigins"
+  ],
+  "observedScreen": "Pixel in Bright studio. The badge shows ETHOS observations ? Current. Received 29, Completed 27, Needs Review 25 and Pending 0 are visible. The open Work panel shows the configured source, run, worker and queue and both unavailable roles.",
+  "independentlyCorroboratedStage4": {
+    "closedOrderRows": [
+      "000024",
+      "000025",
+      "000026",
+      "000027",
+      "000028",
+      "000029"
+    ],
+    "effectiveReports": 4,
+    "destinationReceipts": [
+      "000024",
+      "000026",
+      "000028"
+    ],
+    "matchesPerDestination": 1,
+    "meaning": "Closed order numbers include a superseded order and a no-new-work duplicate. The four effective reports are a distinct verified outcome. The three destination receipts cover the Stage 4 portion of the six adapter transfer memberships."
+  },
+  "qualification": "Partial AV16. The source cut, per-facet coverage, source freshness, stable scope across processes and owner acceptance remain open. Package D engineering closure stands.",
+  "checksPassed": [
+    "Curated SHA256",
+    "All nine archived originals match curated SHA256s",
+    "Source, integration and canonical viewer revisions",
+    "Same adapter Git blob at both revisions",
+    "Both exported and both HTTP snapshot facts identical",
+    "All six projection counts reproduced from published arrays and browser states",
+    "Original browser export agrees with qualification receipt",
+    "Browser harness gives real loopback responses except one deliberate request failure",
+    "HTTP scope and seq retained through reconnection",
+    "Current, Last known, Current badge and all per-facet qualities",
+    "Real-clock reconnect was inside original 60-second TTL",
+    "Six Stage 4 registered/closed order IDs rendered",
+    "Four effective reports independently recomputed in historical pinned records",
+    "Three Stage 4 destination receipts have one identity/recipient/subject match and original times",
+    "39 selected desk files before and after agree with two independently pinned C21 receipts",
+    "75 served-release files before/after reproduce exact canonical Git payload digest",
+    "Canonical source template disabled; archived response enables implemented Hermes adapter",
+    "Screenshot hash and dimensions",
+    "Controlled coverage and file-resume checks document open AV16 behavior"
+  ]
+}

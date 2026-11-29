@@ -1,0 +1,131 @@
+{
+ "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+ "servedRuntimeSHA256": {
+  "app.js": "e34a4bd5168a9f7cfbda183f56310d3e4bd91de54899e0ae918a320c69c38b97",
+  "cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+  "living-workshop.mjs": "4b17bd773fcb4974a739fa43fd57ddb1e4ebcc966534571c19a697b1e943578e",
+  "c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+  "observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e"
+ },
+ "recordingSHA256": "76ac58ec6897d08f6b71fea0e67b3676b691efb0283964a09b76a74125b28a70",
+ "telemetrySHA256": "5080e4ef4586bdbcb932846393b13f418443640a0b44c8f6054c5f30c3746889",
+ "cast": "pixel",
+ "viewport": {
+  "width": 1600,
+  "height": 1000
+ },
+ "deviceScaleFactor": 1,
+ "stageAtWork": [
+  41,
+  191,
+  1130,
+  636
+ ],
+ "clock": "native normal",
+ "nativeWindow": {
+  "pid": 40764,
+  "hwnd": 329212,
+  "rect": [
+   -7420,
+   36,
+   -4882,
+   1664
+  ],
+  "workArea": [
+   -7680,
+   0,
+   -3840,
+   2076
+  ],
+  "visible": true,
+  "minimized": false,
+  "allOnMonitor": true
+ },
+ "stock": true,
+ "physicalAudioMuted": true,
+ "headed": true,
+ "chrome": "158.0.8127.37",
+ "sourceURL": "http://127.0.0.1:56023/prototype/",
+ "errors": [],
+ "interrupted": {
+  "life": "blower",
+  "owner": "right",
+  "grip": 1
+ },
+ "cleared": {
+  "life": null,
+  "prop": false,
+  "grip": 0,
+  "sound": {
+   "epoch": 1,
+   "enabled": true,
+   "paused": false,
+   "hidden": false,
+   "context": "running",
+   "failure": "",
+   "gains": {
+    "master": 0.72,
+    "machinery": 0.82,
+    "foley": 0.8,
+    "robot": 0.58,
+    "roles": 0.85
+   },
+   "active": 0,
+   "cached": 2
+  },
+  "cues": [
+   {
+    "epoch": 0,
+    "id": "life-preview-1795892031321-0.9973707637601384",
+    "name": "blower",
+    "category": "foley",
+    "visualMs": 2139.9000000059605,
+    "variant": 0,
+    "decorative": true,
+    "intensity": 1,
+    "robotId": "pixel",
+    "pan": 0.12810476780725022,
+    "endPan": 0.12810476780725022,
+    "scheduledMs": 2143.199999988079,
+    "audioTime": 1.2106666666666666,
+    "disposition": "played"
+   },
+   {
+    "epoch": 0,
+    "id": "life-preview-1795892035540-0.23370774918179182",
+    "name": "blower",
+    "category": "foley",
+    "visualMs": 6348.0999999940395,
+    "variant": 2,
+    "decorative": true,
+    "intensity": 1,
+    "robotId": "pixel",
+    "pan": 0.12810476780725022,
+    "endPan": 0.12810476780725022,
+    "scheduledMs": 6349.299999982119,
+    "audioTime": 5.421333333333333,
+    "disposition": "played"
+   }
+  ]
+ },
+ "facts": {
+  "received": [],
+  "queued": [],
+  "completed": [],
+  "dispatched": [],
+  "delivered": [],
+  "departures": [],
+  "reviews": [],
+  "seen": [],
+  "history": [],
+  "phase": "idle",
+  "intake": "off",
+  "director": false,
+  "continuity": false,
+  "activeItem": null,
+  "paper": null,
+  "status": "Ready for work"
+ },
+ "sameFacts": true,
+ "states": 163
+}

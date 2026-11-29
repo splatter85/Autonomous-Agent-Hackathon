@@ -1,0 +1,37 @@
+{
+  "app": "4bbb4cb83ea428c53b6c42509fc3bf2d375288e072e42aca31b9037e236f9920",
+  "browser": "151.0.7922.34",
+  "errors": [],
+  "result": [
+    {
+      "kind": "cart-double-take",
+      "facet": "director",
+      "phase": "entry",
+      "acceptanceTime": 199968,
+      "framesBeforeCancellation": 0,
+      "activeVoicesBefore": 1,
+      "activeVoicesAfter": 0,
+      "playedOccurrence": "vehicle-director-2-entry",
+      "realElapsedMs": 706.8000000119209,
+      "immediateCartNodes": 0,
+      "clean": true,
+      "journalUnchanged": true,
+      "stateUnchanged": true
+    },
+    {
+      "kind": "cart-double-take",
+      "facet": "reviews",
+      "phase": "entry",
+      "acceptanceTime": 199968,
+      "framesBeforeCancellation": 0,
+      "activeVoicesBefore": 1,
+      "activeVoicesAfter": 0,
+      "playedOccurrence": "vehicle-director-2-entry",
+      "realElapsedMs": 923.1999999880791,
+      "immediateCartNodes": 0,
+      "clean": true,
+      "journalUnchanged": true,
+      "stateUnchanged": true
+    }
+  ]
+}

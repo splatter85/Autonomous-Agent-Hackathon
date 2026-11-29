@@ -1,0 +1,78 @@
+{
+  "worldStartTransform": "translate(350 555) rotate(-12) scale(1)",
+  "paperFace": [
+    [
+      288.7784719435563,
+      536.3204790630465
+    ],
+    [
+      392.4621176213397,
+      514.281839836364
+    ],
+    [
+      419.19320969977684,
+      567.8957253166584
+    ],
+    [
+      291.47169738528385,
+      597.0884520152525
+    ]
+  ],
+  "intakeClip": [
+    [
+      270,
+      548
+    ],
+    [
+      417,
+      526
+    ],
+    [
+      496,
+      581
+    ],
+    [
+      338,
+      608
+    ],
+    [
+      270,
+      566
+    ]
+  ],
+  "nearRim": [
+    [
+      270,
+      566
+    ],
+    [
+      338,
+      608
+    ],
+    [
+      496,
+      581
+    ],
+    [
+      499,
+      597
+    ],
+    [
+      342,
+      632
+    ],
+    [
+      327,
+      629
+    ],
+    [
+      270,
+      586
+    ]
+  ],
+  "gridSpacingStageUnits": 0.25,
+  "fullArea": 6993.3125,
+  "availableAfterClippingArea": 5487.5625,
+  "availableFraction": 0.7846871564798513,
+  "interpretation": "SVG polygon area after registered intake clip and subtracting overlapping near-lip. This is predicted paint eligibility. It does not measure a physical screen update or exclude host/encoder scheduling delays."
+}

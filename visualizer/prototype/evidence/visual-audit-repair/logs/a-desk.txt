@@ -1,0 +1,32 @@
+{
+  "checks": [
+    "pixel desk-top completed seven rendered stages, one accessible interaction and unique support cues",
+    "pixel desk-keepsake completed seven rendered stages, one accessible interaction and unique support cues",
+    "nexus desk-top completed seven rendered stages, one accessible interaction and unique support cues",
+    "nexus desk-keepsake completed seven rendered stages, one accessible interaction and unique support cues",
+    "atlas desk-top completed seven rendered stages, one accessible interaction and unique support cues",
+    "atlas desk-keepsake completed seven rendered stages, one accessible interaction and unique support cues",
+    "aureus desk-top completed seven rendered stages, one accessible interaction and unique support cues",
+    "aureus desk-keepsake completed seven rendered stages, one accessible interaction and unique support cues",
+    "Transient hit target aligns with desk-top in ordinary, wide Cinema and narrow views",
+    "desk-top input changes rendered art at matched progress while preserving its supporting owner",
+    "desk-keepsake input changes rendered art at matched progress while preserving its supporting owner",
+    "Natural director desk-top qualified once in view, survived reload, unchanged work receipts",
+    "Natural director desk-keepsake qualified once in view, survived reload, unchanged work receipts",
+    "Natural director wrist-check qualified once in view, survived reload, unchanged work receipts",
+    "work clears optional prop, shadow, action and unsounded beats",
+    "pause clears optional prop, shadow, action and unsounded beats",
+    "stop clears optional prop, shadow, action and unsounded beats",
+    "reduced clears optional prop, shadow, action and unsounded beats",
+    "hidden clears optional prop, shadow, action and unsounded beats",
+    "room clears optional prop, shadow, action and unsounded beats",
+    "cast clears optional prop, shadow, action and unsounded beats",
+    "material clears optional prop, shadow, action and unsounded beats",
+    "reset clears optional prop, shadow, action and unsounded beats",
+    "import clears optional prop, shadow, action and unsounded beats",
+    "disable clears optional prop, shadow, action and unsounded beats",
+    "dispose clears optional prop, shadow, action and unsounded beats"
+  ],
+  "captures": 61,
+  "errors": []
+}

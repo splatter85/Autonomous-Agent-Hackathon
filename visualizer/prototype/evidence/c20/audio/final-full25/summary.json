@@ -1,0 +1,1278 @@
+{
+  "cases": 16,
+  "sourceCaseCounts": {
+    "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc": 10,
+    "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92": 6
+  },
+  "mappedVideoFrames": 16258,
+  "unmappedVideoFrames": 339,
+  "playedCues": 556,
+  "scheduleDeltaMs": {
+    "median": 0.2,
+    "p95": 3.3,
+    "max": 7.1
+  },
+  "nearestPaintedStateErrorMs": {
+    "median": 1.7,
+    "p95": 40.0,
+    "max": 85.1
+  },
+  "firstAtOrAfterPaintedStateDeltaMs": {
+    "median": 40.1,
+    "p95": 81.6,
+    "max": 289.7
+  },
+  "nearestOutside80ms": 4,
+  "firstAtOrAfterOutside80msOrUnmapped": 39,
+  "uncertainOrOutside": [
+    {
+      "name": "impact",
+      "id": "run-1-event-1",
+      "epoch": 3,
+      "visualMs": 3581.699999988079,
+      "scheduledMs": 3583.199999988079,
+      "scheduleMinusVisualMs": 1.5,
+      "nearestDecodedErrorMs": 44.5,
+      "nearest": {
+        "frame": 88,
+        "firstPtsMs": 3520.0,
+        "lastPtsMs": 3600.0,
+        "stateID": 62,
+        "stateMs": 3537.2
+      },
+      "firstAtOrAfterDeltaMs": 80.6,
+      "previous": {
+        "frame": 88,
+        "firstPtsMs": 3520.0,
+        "lastPtsMs": 3600.0,
+        "stateID": 62,
+        "stateMs": 3537.2
+      },
+      "following": {
+        "frame": 91,
+        "firstPtsMs": 3640.0,
+        "lastPtsMs": 3640.0,
+        "stateID": 65,
+        "stateMs": 3662.3
+      },
+      "case": "aureus-conservatory-local-normal"
+    },
+    {
+      "name": "impact",
+      "id": "run-1-event-1",
+      "epoch": 3,
+      "visualMs": 3635.2999999821186,
+      "scheduledMs": 3636.699999988079,
+      "scheduleMinusVisualMs": 1.4,
+      "nearestDecodedErrorMs": 43.5,
+      "nearest": {
+        "frame": 70,
+        "firstPtsMs": 2800.0,
+        "lastPtsMs": 2880.0,
+        "stateID": 61,
+        "stateMs": 3591.8
+      },
+      "firstAtOrAfterDeltaMs": 81.5,
+      "previous": {
+        "frame": 70,
+        "firstPtsMs": 2800.0,
+        "lastPtsMs": 2880.0,
+        "stateID": 61,
+        "stateMs": 3591.8
+      },
+      "following": {
+        "frame": 73,
+        "firstPtsMs": 2920.0,
+        "lastPtsMs": 2960.0,
+        "stateID": 64,
+        "stateMs": 3716.8
+      },
+      "case": "aureus-conservatory-split-normal"
+    },
+    {
+      "name": "scanner",
+      "id": "run-1-event-1",
+      "epoch": 3,
+      "visualMs": 3636.699999988079,
+      "scheduledMs": 3637.5999999940395,
+      "scheduleMinusVisualMs": 0.9,
+      "nearestDecodedErrorMs": 44.9,
+      "nearest": {
+        "frame": 70,
+        "firstPtsMs": 2800.0,
+        "lastPtsMs": 2880.0,
+        "stateID": 61,
+        "stateMs": 3591.8
+      },
+      "firstAtOrAfterDeltaMs": 80.1,
+      "previous": {
+        "frame": 70,
+        "firstPtsMs": 2800.0,
+        "lastPtsMs": 2880.0,
+        "stateID": 61,
+        "stateMs": 3591.8
+      },
+      "following": {
+        "frame": 73,
+        "firstPtsMs": 2920.0,
+        "lastPtsMs": 2960.0,
+        "stateID": 64,
+        "stateMs": 3716.8
+      },
+      "case": "aureus-conservatory-split-normal"
+    },
+    {
+      "name": "impact",
+      "id": "cue-32",
+      "epoch": 3,
+      "visualMs": 31051.29999998212,
+      "scheduledMs": 31051.5,
+      "scheduleMinusVisualMs": 0.2,
+      "nearestDecodedErrorMs": 43.5,
+      "nearest": {
+        "frame": 756,
+        "firstPtsMs": 30240.0,
+        "lastPtsMs": 30320.0,
+        "stateID": 719,
+        "stateMs": 31007.8
+      },
+      "firstAtOrAfterDeltaMs": 81.5,
+      "previous": {
+        "frame": 756,
+        "firstPtsMs": 30240.0,
+        "lastPtsMs": 30320.0,
+        "stateID": 719,
+        "stateMs": 31007.8
+      },
+      "following": {
+        "frame": 759,
+        "firstPtsMs": 30360.0,
+        "lastPtsMs": 30360.0,
+        "stateID": 722,
+        "stateMs": 31132.8
+      },
+      "case": "aureus-conservatory-split-normal"
+    },
+    {
+      "name": "servo",
+      "id": "cue-33",
+      "epoch": 3,
+      "visualMs": 31051.59999999404,
+      "scheduledMs": 31051.59999999404,
+      "scheduleMinusVisualMs": 0.0,
+      "nearestDecodedErrorMs": 43.8,
+      "nearest": {
+        "frame": 756,
+        "firstPtsMs": 30240.0,
+        "lastPtsMs": 30320.0,
+        "stateID": 719,
+        "stateMs": 31007.8
+      },
+      "firstAtOrAfterDeltaMs": 81.2,
+      "previous": {
+        "frame": 756,
+        "firstPtsMs": 30240.0,
+        "lastPtsMs": 30320.0,
+        "stateID": 719,
+        "stateMs": 31007.8
+      },
+      "following": {
+        "frame": 759,
+        "firstPtsMs": 30360.0,
+        "lastPtsMs": 30360.0,
+        "stateID": 722,
+        "stateMs": 31132.8
+      },
+      "case": "aureus-conservatory-split-normal"
+    },
+    {
+      "name": "impact",
+      "id": "cue-34",
+      "epoch": 3,
+      "visualMs": 31675.79999998212,
+      "scheduledMs": 31677.09999999404,
+      "scheduleMinusVisualMs": 1.3,
+      "nearestDecodedErrorMs": 1.4,
+      "nearest": {
+        "frame": 772,
+        "firstPtsMs": 30880.0,
+        "lastPtsMs": 31040.0,
+        "stateID": 735,
+        "stateMs": 31674.4
+      },
+      "firstAtOrAfterDeltaMs": 165.3,
+      "previous": {
+        "frame": 772,
+        "firstPtsMs": 30880.0,
+        "lastPtsMs": 31040.0,
+        "stateID": 735,
+        "stateMs": 31674.4
+      },
+      "following": {
+        "frame": 777,
+        "firstPtsMs": 31080.0,
+        "lastPtsMs": 31080.0,
+        "stateID": 739,
+        "stateMs": 31841.1
+      },
+      "case": "aureus-conservatory-split-normal"
+    },
+    {
+      "name": "servo",
+      "id": "cue-35",
+      "epoch": 3,
+      "visualMs": 31967.79999998212,
+      "scheduledMs": 31967.90000000596,
+      "scheduleMinusVisualMs": 0.1,
+      "nearestDecodedErrorMs": 43.3,
+      "nearest": {
+        "frame": 779,
+        "firstPtsMs": 31160.0,
+        "lastPtsMs": 31400.0,
+        "stateID": 741,
+        "stateMs": 31924.5
+      },
+      "firstAtOrAfterDeltaMs": 248.3,
+      "previous": {
+        "frame": 779,
+        "firstPtsMs": 31160.0,
+        "lastPtsMs": 31400.0,
+        "stateID": 741,
+        "stateMs": 31924.5
+      },
+      "following": {
+        "frame": 786,
+        "firstPtsMs": 31440.0,
+        "lastPtsMs": 31440.0,
+        "stateID": 748,
+        "stateMs": 32216.1
+      },
+      "case": "aureus-conservatory-split-normal"
+    },
+    {
+      "name": "impact",
+      "id": "run-1-event-1",
+      "epoch": 3,
+      "visualMs": 3651.5999999940395,
+      "scheduledMs": 3652.800000011921,
+      "scheduleMinusVisualMs": 1.2,
+      "nearestDecodedErrorMs": 43.5,
+      "nearest": {
+        "frame": 75,
+        "firstPtsMs": 3000.0,
+        "lastPtsMs": 3080.0,
+        "stateID": 62,
+        "stateMs": 3608.1
+      },
+      "firstAtOrAfterDeltaMs": 81.5,
+      "previous": {
+        "frame": 75,
+        "firstPtsMs": 3000.0,
+        "lastPtsMs": 3080.0,
+        "stateID": 62,
+        "stateMs": 3608.1
+      },
+      "following": {
+        "frame": 78,
+        "firstPtsMs": 3120.0,
+        "lastPtsMs": 3120.0,
+        "stateID": 65,
+        "stateMs": 3733.1
+      },
+      "case": "aureus-observatory-dispatch-normal"
+    },
+    {
+      "name": "scanner",
+      "id": "run-1-event-1",
+      "epoch": 3,
+      "visualMs": 3652.800000011921,
+      "scheduledMs": 3653.5,
+      "scheduleMinusVisualMs": 0.7,
+      "nearestDecodedErrorMs": 44.7,
+      "nearest": {
+        "frame": 75,
+        "firstPtsMs": 3000.0,
+        "lastPtsMs": 3080.0,
+        "stateID": 62,
+        "stateMs": 3608.1
+      },
+      "firstAtOrAfterDeltaMs": 80.3,
+      "previous": {
+        "frame": 75,
+        "firstPtsMs": 3000.0,
+        "lastPtsMs": 3080.0,
+        "stateID": 62,
+        "stateMs": 3608.1
+      },
+      "following": {
+        "frame": 78,
+        "firstPtsMs": 3120.0,
+        "lastPtsMs": 3120.0,
+        "stateID": 65,
+        "stateMs": 3733.1
+      },
+      "case": "aureus-observatory-dispatch-normal"
+    },
+    {
+      "name": "impact",
+      "id": "cue-28",
+      "epoch": 3,
+      "visualMs": 28150.70000001788,
+      "scheduledMs": 28150.90000000596,
+      "scheduleMinusVisualMs": 0.2,
+      "nearestDecodedErrorMs": 43.2,
+      "nearest": {
+        "frame": 687,
+        "firstPtsMs": 27480.0,
+        "lastPtsMs": 27560.0,
+        "stateID": 650,
+        "stateMs": 28107.5
+      },
+      "firstAtOrAfterDeltaMs": 81.8,
+      "previous": {
+        "frame": 687,
+        "firstPtsMs": 27480.0,
+        "lastPtsMs": 27560.0,
+        "stateID": 650,
+        "stateMs": 28107.5
+      },
+      "following": {
+        "frame": 690,
+        "firstPtsMs": 27600.0,
+        "lastPtsMs": 27600.0,
+        "stateID": 653,
+        "stateMs": 28232.5
+      },
+      "case": "aureus-observatory-dispatch-normal"
+    },
+    {
+      "name": "servo",
+      "id": "cue-29",
+      "epoch": 3,
+      "visualMs": 28150.90000000596,
+      "scheduledMs": 28150.90000000596,
+      "scheduleMinusVisualMs": 0.0,
+      "nearestDecodedErrorMs": 43.4,
+      "nearest": {
+        "frame": 687,
+        "firstPtsMs": 27480.0,
+        "lastPtsMs": 27560.0,
+        "stateID": 650,
+        "stateMs": 28107.5
+      },
+      "firstAtOrAfterDeltaMs": 81.6,
+      "previous": {
+        "frame": 687,
+        "firstPtsMs": 27480.0,
+        "lastPtsMs": 27560.0,
+        "stateID": 650,
+        "stateMs": 28107.5
+      },
+      "following": {
+        "frame": 690,
+        "firstPtsMs": 27600.0,
+        "lastPtsMs": 27600.0,
+        "stateID": 653,
+        "stateMs": 28232.5
+      },
+      "case": "aureus-observatory-dispatch-normal"
+    },
+    {
+      "name": "impact",
+      "id": "cue-30",
+      "epoch": 3,
+      "visualMs": 28775.5,
+      "scheduledMs": 28775.90000000596,
+      "scheduleMinusVisualMs": 0.4,
+      "nearestDecodedErrorMs": 1.4,
+      "nearest": {
+        "frame": 704,
+        "firstPtsMs": 28160.0,
+        "lastPtsMs": 28280.0,
+        "stateID": 666,
+        "stateMs": 28774.1
+      },
+      "firstAtOrAfterDeltaMs": 165.3,
+      "previous": {
+        "frame": 704,
+        "firstPtsMs": 28160.0,
+        "lastPtsMs": 28280.0,
+        "stateID": 666,
+        "stateMs": 28774.1
+      },
+      "following": {
+        "frame": 708,
+        "firstPtsMs": 28320.0,
+        "lastPtsMs": 28320.0,
+        "stateID": 670,
+        "stateMs": 28940.8
+      },
+      "case": "aureus-observatory-dispatch-normal"
+    },
+    {
+      "name": "servo",
+      "id": "cue-31",
+      "epoch": 3,
+      "visualMs": 29067.09999999404,
+      "scheduledMs": 29067.30000001192,
+      "scheduleMinusVisualMs": 0.2,
+      "nearestDecodedErrorMs": 43.0,
+      "nearest": {
+        "frame": 710,
+        "firstPtsMs": 28400.0,
+        "lastPtsMs": 28640.0,
+        "stateID": 672,
+        "stateMs": 29024.1
+      },
+      "firstAtOrAfterDeltaMs": 248.6,
+      "previous": {
+        "frame": 710,
+        "firstPtsMs": 28400.0,
+        "lastPtsMs": 28640.0,
+        "stateID": 672,
+        "stateMs": 29024.1
+      },
+      "following": {
+        "frame": 717,
+        "firstPtsMs": 28680.0,
+        "lastPtsMs": 28680.0,
+        "stateID": 679,
+        "stateMs": 29315.7
+      },
+      "case": "aureus-observatory-dispatch-normal"
+    },
+    {
+      "name": "impact",
+      "id": "run-1-event-1",
+      "epoch": 3,
+      "visualMs": 3584.5,
+      "scheduledMs": 3585.9000000059605,
+      "scheduleMinusVisualMs": 1.4,
+      "nearestDecodedErrorMs": 44.6,
+      "nearest": {
+        "frame": 89,
+        "firstPtsMs": 3560.0,
+        "lastPtsMs": 3640.0,
+        "stateID": 62,
+        "stateMs": 3539.9
+      },
+      "firstAtOrAfterDeltaMs": 80.4,
+      "previous": {
+        "frame": 89,
+        "firstPtsMs": 3560.0,
+        "lastPtsMs": 3640.0,
+        "stateID": 62,
+        "stateMs": 3539.9
+      },
+      "following": {
+        "frame": 92,
+        "firstPtsMs": 3680.0,
+        "lastPtsMs": 3680.0,
+        "stateID": 65,
+        "stateMs": 3664.9
+      },
+      "case": "aureus-observatory-review-normal"
+    },
+    {
+      "name": "servo",
+      "id": "cue-9",
+      "epoch": 3,
+      "visualMs": 16130.5,
+      "scheduledMs": 16130.600000023842,
+      "scheduleMinusVisualMs": 0.1,
+      "nearestDecodedErrorMs": 1.4,
+      "nearest": {
+        "frame": 403,
+        "firstPtsMs": 16120.0,
+        "lastPtsMs": 16320.0,
+        "stateID": 365,
+        "stateMs": 16129.1
+      },
+      "firstAtOrAfterDeltaMs": 248.6,
+      "previous": {
+        "frame": 403,
+        "firstPtsMs": 16120.0,
+        "lastPtsMs": 16320.0,
+        "stateID": 365,
+        "stateMs": 16129.1
+      },
+      "following": {
+        "frame": 409,
+        "firstPtsMs": 16360.0,
+        "lastPtsMs": 16360.0,
+        "stateID": 371,
+        "stateMs": 16379.1
+      },
+      "case": "nexus-conservatory-dispatch-normal"
+    },
+    {
+      "name": "servo",
+      "id": "cue-17",
+      "epoch": 3,
+      "visualMs": 22006.100000023842,
+      "scheduledMs": 22006.40000000596,
+      "scheduleMinusVisualMs": 0.3,
+      "nearestDecodedErrorMs": 2.1,
+      "nearest": {
+        "frame": 550,
+        "firstPtsMs": 22000.0,
+        "lastPtsMs": 22200.0,
+        "stateID": 506,
+        "stateMs": 22004
+      },
+      "firstAtOrAfterDeltaMs": 247.9,
+      "previous": {
+        "frame": 550,
+        "firstPtsMs": 22000.0,
+        "lastPtsMs": 22200.0,
+        "stateID": 506,
+        "stateMs": 22004
+      },
+      "following": {
+        "frame": 556,
+        "firstPtsMs": 22240.0,
+        "lastPtsMs": 22240.0,
+        "stateID": 512,
+        "stateMs": 22254
+      },
+      "case": "nexus-conservatory-dispatch-normal"
+    },
+    {
+      "name": "impact",
+      "id": "cue-28",
+      "epoch": 3,
+      "visualMs": 28005.600000023842,
+      "scheduledMs": 28005.70000001788,
+      "scheduleMinusVisualMs": 0.1,
+      "nearestDecodedErrorMs": 1.8,
+      "nearest": {
+        "frame": 700,
+        "firstPtsMs": 28000.0,
+        "lastPtsMs": 28040.0,
+        "stateID": 650,
+        "stateMs": 28003.8
+      },
+      "firstAtOrAfterDeltaMs": 81.5,
+      "previous": {
+        "frame": 700,
+        "firstPtsMs": 28000.0,
+        "lastPtsMs": 28040.0,
+        "stateID": 650,
+        "stateMs": 28003.8
+      },
+      "following": {
+        "frame": 702,
+        "firstPtsMs": 28080.0,
+        "lastPtsMs": 28080.0,
+        "stateID": 652,
+        "stateMs": 28087.1
+      },
+      "case": "nexus-conservatory-dispatch-normal"
+    },
+    {
+      "name": "servo",
+      "id": "cue-29",
+      "epoch": 3,
+      "visualMs": 28005.80000001192,
+      "scheduledMs": 28005.90000000596,
+      "scheduleMinusVisualMs": 0.1,
+      "nearestDecodedErrorMs": 2.0,
+      "nearest": {
+        "frame": 700,
+        "firstPtsMs": 28000.0,
+        "lastPtsMs": 28040.0,
+        "stateID": 650,
+        "stateMs": 28003.8
+      },
+      "firstAtOrAfterDeltaMs": 81.3,
+      "previous": {
+        "frame": 700,
+        "firstPtsMs": 28000.0,
+        "lastPtsMs": 28040.0,
+        "stateID": 650,
+        "stateMs": 28003.8
+      },
+      "following": {
+        "frame": 702,
+        "firstPtsMs": 28080.0,
+        "lastPtsMs": 28080.0,
+        "stateID": 652,
+        "stateMs": 28087.1
+      },
+      "case": "nexus-conservatory-dispatch-normal"
+    },
+    {
+      "name": "impact",
+      "id": "cue-30",
+      "epoch": 3,
+      "visualMs": 28630.40000000596,
+      "scheduledMs": 28631.100000023842,
+      "scheduleMinusVisualMs": 0.7,
+      "nearestDecodedErrorMs": 1.6,
+      "nearest": {
+        "frame": 715,
+        "firstPtsMs": 28600.0,
+        "lastPtsMs": 28720.0,
+        "stateID": 665,
+        "stateMs": 28628.8
+      },
+      "firstAtOrAfterDeltaMs": 123.4,
+      "previous": {
+        "frame": 715,
+        "firstPtsMs": 28600.0,
+        "lastPtsMs": 28720.0,
+        "stateID": 665,
+        "stateMs": 28628.8
+      },
+      "following": {
+        "frame": 719,
+        "firstPtsMs": 28760.0,
+        "lastPtsMs": 28760.0,
+        "stateID": 668,
+        "stateMs": 28753.8
+      },
+      "case": "nexus-conservatory-dispatch-normal"
+    },
+    {
+      "name": "servo",
+      "id": "cue-31",
+      "epoch": 3,
+      "visualMs": 28921.90000000596,
+      "scheduledMs": 28922,
+      "scheduleMinusVisualMs": 0.1,
+      "nearestDecodedErrorMs": 1.4,
+      "nearest": {
+        "frame": 723,
+        "firstPtsMs": 28920.0,
+        "lastPtsMs": 29120.0,
+        "stateID": 672,
+        "stateMs": 28920.5
+      },
+      "firstAtOrAfterDeltaMs": 248.5,
+      "previous": {
+        "frame": 723,
+        "firstPtsMs": 28920.0,
+        "lastPtsMs": 29120.0,
+        "stateID": 672,
+        "stateMs": 28920.5
+      },
+      "following": {
+        "frame": 729,
+        "firstPtsMs": 29160.0,
+        "lastPtsMs": 29160.0,
+        "stateID": 678,
+        "stateMs": 29170.4
+      },
+      "case": "nexus-conservatory-dispatch-normal"
+    },
+    {
+      "name": "servo",
+      "id": "cue-9",
+      "epoch": 3,
+      "visualMs": 16230.299999982119,
+      "scheduledMs": 16230.40000000596,
+      "scheduleMinusVisualMs": 0.1,
+      "nearestDecodedErrorMs": 1.7,
+      "nearest": {
+        "frame": 404,
+        "firstPtsMs": 16160.0,
+        "lastPtsMs": 16360.0,
+        "stateID": 366,
+        "stateMs": 16228.6
+      },
+      "firstAtOrAfterDeltaMs": 248.3,
+      "previous": {
+        "frame": 404,
+        "firstPtsMs": 16160.0,
+        "lastPtsMs": 16360.0,
+        "stateID": 366,
+        "stateMs": 16228.6
+      },
+      "following": {
+        "frame": 410,
+        "firstPtsMs": 16400.0,
+        "lastPtsMs": 16400.0,
+        "stateID": 372,
+        "stateMs": 16478.6
+      },
+      "case": "nexus-observatory-local-normal"
+    },
+    {
+      "name": "servo",
+      "id": "cue-9",
+      "epoch": 3,
+      "visualMs": 16258.40000000596,
+      "scheduledMs": 16258.600000023842,
+      "scheduleMinusVisualMs": 0.2,
+      "nearestDecodedErrorMs": 1.9,
+      "nearest": {
+        "frame": 407,
+        "firstPtsMs": 16280.0,
+        "lastPtsMs": 16520.0,
+        "stateID": 367,
+        "stateMs": 16256.5
+      },
+      "firstAtOrAfterDeltaMs": 289.7,
+      "previous": {
+        "frame": 407,
+        "firstPtsMs": 16280.0,
+        "lastPtsMs": 16520.0,
+        "stateID": 367,
+        "stateMs": 16256.5
+      },
+      "following": {
+        "frame": 414,
+        "firstPtsMs": 16560.0,
+        "lastPtsMs": 16560.0,
+        "stateID": 374,
+        "stateMs": 16548.1
+      },
+      "case": "nexus-observatory-split-normal"
+    },
+    {
+      "name": "servo",
+      "id": "cue-21",
+      "epoch": 3,
+      "visualMs": 25216.600000023842,
+      "scheduledMs": 25216.80000001192,
+      "scheduleMinusVisualMs": 0.2,
+      "nearestDecodedErrorMs": 2.0,
+      "nearest": {
+        "frame": 631,
+        "firstPtsMs": 25240.0,
+        "lastPtsMs": 25440.0,
+        "stateID": 582,
+        "stateMs": 25214.6
+      },
+      "firstAtOrAfterDeltaMs": 248.0,
+      "previous": {
+        "frame": 631,
+        "firstPtsMs": 25240.0,
+        "lastPtsMs": 25440.0,
+        "stateID": 582,
+        "stateMs": 25214.6
+      },
+      "following": {
+        "frame": 637,
+        "firstPtsMs": 25480.0,
+        "lastPtsMs": 25480.0,
+        "stateID": 588,
+        "stateMs": 25464.6
+      },
+      "case": "nexus-observatory-split-normal"
+    },
+    {
+      "name": "impact",
+      "id": "cue-32",
+      "epoch": 3,
+      "visualMs": 31215.90000000596,
+      "scheduledMs": 31215.90000000596,
+      "scheduleMinusVisualMs": 0.0,
+      "nearestDecodedErrorMs": 1.5,
+      "nearest": {
+        "frame": 781,
+        "firstPtsMs": 31240.0,
+        "lastPtsMs": 31280.0,
+        "stateID": 726,
+        "stateMs": 31214.4
+      },
+      "firstAtOrAfterDeltaMs": 81.8,
+      "previous": {
+        "frame": 781,
+        "firstPtsMs": 31240.0,
+        "lastPtsMs": 31280.0,
+        "stateID": 726,
+        "stateMs": 31214.4
+      },
+      "following": {
+        "frame": 783,
+        "firstPtsMs": 31320.0,
+        "lastPtsMs": 31320.0,
+        "stateID": 728,
+        "stateMs": 31297.7
+      },
+      "case": "nexus-observatory-split-normal"
+    },
+    {
+      "name": "servo",
+      "id": "cue-33",
+      "epoch": 3,
+      "visualMs": 31215.90000000596,
+      "scheduledMs": 31216,
+      "scheduleMinusVisualMs": 0.1,
+      "nearestDecodedErrorMs": 1.5,
+      "nearest": {
+        "frame": 781,
+        "firstPtsMs": 31240.0,
+        "lastPtsMs": 31280.0,
+        "stateID": 726,
+        "stateMs": 31214.4
+      },
+      "firstAtOrAfterDeltaMs": 81.8,
+      "previous": {
+        "frame": 781,
+        "firstPtsMs": 31240.0,
+        "lastPtsMs": 31280.0,
+        "stateID": 726,
+        "stateMs": 31214.4
+      },
+      "following": {
+        "frame": 783,
+        "firstPtsMs": 31320.0,
+        "lastPtsMs": 31320.0,
+        "stateID": 728,
+        "stateMs": 31297.7
+      },
+      "case": "nexus-observatory-split-normal"
+    },
+    {
+      "name": "impact",
+      "id": "cue-34",
+      "epoch": 3,
+      "visualMs": 31841.100000023842,
+      "scheduledMs": 31842.600000023842,
+      "scheduleMinusVisualMs": 1.5,
+      "nearestDecodedErrorMs": 1.7,
+      "nearest": {
+        "frame": 796,
+        "firstPtsMs": 31840.0,
+        "lastPtsMs": 31960.0,
+        "stateID": 741,
+        "stateMs": 31839.4
+      },
+      "firstAtOrAfterDeltaMs": 123.3,
+      "previous": {
+        "frame": 796,
+        "firstPtsMs": 31840.0,
+        "lastPtsMs": 31960.0,
+        "stateID": 741,
+        "stateMs": 31839.4
+      },
+      "following": {
+        "frame": 800,
+        "firstPtsMs": 32000.0,
+        "lastPtsMs": 32000.0,
+        "stateID": 744,
+        "stateMs": 31964.4
+      },
+      "case": "nexus-observatory-split-normal"
+    },
+    {
+      "name": "servo",
+      "id": "cue-35",
+      "epoch": 3,
+      "visualMs": 32133.20000001788,
+      "scheduledMs": 32133.30000001192,
+      "scheduleMinusVisualMs": 0.1,
+      "nearestDecodedErrorMs": 2.1,
+      "nearest": {
+        "frame": 804,
+        "firstPtsMs": 32160.0,
+        "lastPtsMs": 32360.0,
+        "stateID": 748,
+        "stateMs": 32131.1
+      },
+      "firstAtOrAfterDeltaMs": 247.8,
+      "previous": {
+        "frame": 804,
+        "firstPtsMs": 32160.0,
+        "lastPtsMs": 32360.0,
+        "stateID": 748,
+        "stateMs": 32131.1
+      },
+      "following": {
+        "frame": 810,
+        "firstPtsMs": 32400.0,
+        "lastPtsMs": 32400.0,
+        "stateID": 754,
+        "stateMs": 32381
+      },
+      "case": "nexus-observatory-split-normal"
+    },
+    {
+      "name": "impact",
+      "id": "run-1-event-1",
+      "epoch": 3,
+      "visualMs": 3552,
+      "scheduledMs": 3553.4000000059605,
+      "scheduleMinusVisualMs": 1.4,
+      "nearestDecodedErrorMs": 43.3,
+      "nearest": {
+        "frame": 86,
+        "firstPtsMs": 3440.0,
+        "lastPtsMs": 3640.0,
+        "stateID": 62,
+        "stateMs": 3508.7
+      },
+      "firstAtOrAfterDeltaMs": 206.8,
+      "previous": {
+        "frame": 86,
+        "firstPtsMs": 3440.0,
+        "lastPtsMs": 3640.0,
+        "stateID": 62,
+        "stateMs": 3508.7
+      },
+      "following": {
+        "frame": 92,
+        "firstPtsMs": 3680.0,
+        "lastPtsMs": 3680.0,
+        "stateID": 68,
+        "stateMs": 3758.8
+      },
+      "case": "pixel-conservatory-dispatch-normal"
+    },
+    {
+      "name": "scanner",
+      "id": "run-1-event-1",
+      "epoch": 3,
+      "visualMs": 3553.4000000059605,
+      "scheduledMs": 3554.300000011921,
+      "scheduleMinusVisualMs": 0.9,
+      "nearestDecodedErrorMs": 44.7,
+      "nearest": {
+        "frame": 86,
+        "firstPtsMs": 3440.0,
+        "lastPtsMs": 3640.0,
+        "stateID": 62,
+        "stateMs": 3508.7
+      },
+      "firstAtOrAfterDeltaMs": 205.4,
+      "previous": {
+        "frame": 86,
+        "firstPtsMs": 3440.0,
+        "lastPtsMs": 3640.0,
+        "stateID": 62,
+        "stateMs": 3508.7
+      },
+      "following": {
+        "frame": 92,
+        "firstPtsMs": 3680.0,
+        "lastPtsMs": 3680.0,
+        "stateID": 68,
+        "stateMs": 3758.8
+      },
+      "case": "pixel-conservatory-dispatch-normal"
+    },
+    {
+      "name": "printer",
+      "id": "printer-sample-1",
+      "epoch": 3,
+      "visualMs": 3593.300000011921,
+      "scheduledMs": 3596,
+      "scheduleMinusVisualMs": 2.7,
+      "nearestDecodedErrorMs": 84.6,
+      "nearest": {
+        "frame": 86,
+        "firstPtsMs": 3440.0,
+        "lastPtsMs": 3640.0,
+        "stateID": 62,
+        "stateMs": 3508.7
+      },
+      "firstAtOrAfterDeltaMs": 165.5,
+      "previous": {
+        "frame": 86,
+        "firstPtsMs": 3440.0,
+        "lastPtsMs": 3640.0,
+        "stateID": 62,
+        "stateMs": 3508.7
+      },
+      "following": {
+        "frame": 92,
+        "firstPtsMs": 3680.0,
+        "lastPtsMs": 3680.0,
+        "stateID": 68,
+        "stateMs": 3758.8
+      },
+      "case": "pixel-conservatory-dispatch-normal"
+    },
+    {
+      "name": "impact",
+      "id": "run-1-event-1",
+      "epoch": 3,
+      "visualMs": 3589.5999999940395,
+      "scheduledMs": 3591.0999999940395,
+      "scheduleMinusVisualMs": 1.5,
+      "nearestDecodedErrorMs": 44.8,
+      "nearest": {
+        "frame": 87,
+        "firstPtsMs": 3480.0,
+        "lastPtsMs": 3720.0,
+        "stateID": 62,
+        "stateMs": 3544.8
+      },
+      "firstAtOrAfterDeltaMs": 246.9,
+      "previous": {
+        "frame": 87,
+        "firstPtsMs": 3480.0,
+        "lastPtsMs": 3720.0,
+        "stateID": 62,
+        "stateMs": 3544.8
+      },
+      "following": {
+        "frame": 94,
+        "firstPtsMs": 3760.0,
+        "lastPtsMs": 3760.0,
+        "stateID": 69,
+        "stateMs": 3836.5
+      },
+      "case": "pixel-conservatory-review-normal"
+    },
+    {
+      "name": "scanner",
+      "id": "run-1-event-1",
+      "epoch": 3,
+      "visualMs": 3591.0999999940395,
+      "scheduledMs": 3592.2000000178814,
+      "scheduleMinusVisualMs": 1.1,
+      "nearestDecodedErrorMs": 46.3,
+      "nearest": {
+        "frame": 87,
+        "firstPtsMs": 3480.0,
+        "lastPtsMs": 3720.0,
+        "stateID": 62,
+        "stateMs": 3544.8
+      },
+      "firstAtOrAfterDeltaMs": 245.4,
+      "previous": {
+        "frame": 87,
+        "firstPtsMs": 3480.0,
+        "lastPtsMs": 3720.0,
+        "stateID": 62,
+        "stateMs": 3544.8
+      },
+      "following": {
+        "frame": 94,
+        "firstPtsMs": 3760.0,
+        "lastPtsMs": 3760.0,
+        "stateID": 69,
+        "stateMs": 3836.5
+      },
+      "case": "pixel-conservatory-review-normal"
+    },
+    {
+      "name": "printer",
+      "id": "printer-sample-1",
+      "epoch": 3,
+      "visualMs": 3629.9000000059605,
+      "scheduledMs": 3632.4000000059605,
+      "scheduleMinusVisualMs": 2.5,
+      "nearestDecodedErrorMs": 85.1,
+      "nearest": {
+        "frame": 87,
+        "firstPtsMs": 3480.0,
+        "lastPtsMs": 3720.0,
+        "stateID": 62,
+        "stateMs": 3544.8
+      },
+      "firstAtOrAfterDeltaMs": 206.6,
+      "previous": {
+        "frame": 87,
+        "firstPtsMs": 3480.0,
+        "lastPtsMs": 3720.0,
+        "stateID": 62,
+        "stateMs": 3544.8
+      },
+      "following": {
+        "frame": 94,
+        "firstPtsMs": 3760.0,
+        "lastPtsMs": 3760.0,
+        "stateID": 69,
+        "stateMs": 3836.5
+      },
+      "case": "pixel-conservatory-review-normal"
+    },
+    {
+      "name": "impact",
+      "id": "run-1-event-1",
+      "epoch": 3,
+      "visualMs": 3553.199999988079,
+      "scheduledMs": 3554.399999976158,
+      "scheduleMinusVisualMs": 1.2,
+      "nearestDecodedErrorMs": 43.5,
+      "nearest": {
+        "frame": 88,
+        "firstPtsMs": 3520.0,
+        "lastPtsMs": 3800.0,
+        "stateID": 62,
+        "stateMs": 3509.7
+      },
+      "firstAtOrAfterDeltaMs": 248.0,
+      "previous": {
+        "frame": 88,
+        "firstPtsMs": 3520.0,
+        "lastPtsMs": 3800.0,
+        "stateID": 62,
+        "stateMs": 3509.7
+      },
+      "following": {
+        "frame": 96,
+        "firstPtsMs": 3840.0,
+        "lastPtsMs": 3840.0,
+        "stateID": 69,
+        "stateMs": 3801.2
+      },
+      "case": "pixel-observatory-local-normal"
+    },
+    {
+      "name": "scanner",
+      "id": "run-1-event-1",
+      "epoch": 3,
+      "visualMs": 3554.399999976158,
+      "scheduledMs": 3555.399999976158,
+      "scheduleMinusVisualMs": 1.0,
+      "nearestDecodedErrorMs": 44.7,
+      "nearest": {
+        "frame": 88,
+        "firstPtsMs": 3520.0,
+        "lastPtsMs": 3800.0,
+        "stateID": 62,
+        "stateMs": 3509.7
+      },
+      "firstAtOrAfterDeltaMs": 246.8,
+      "previous": {
+        "frame": 88,
+        "firstPtsMs": 3520.0,
+        "lastPtsMs": 3800.0,
+        "stateID": 62,
+        "stateMs": 3509.7
+      },
+      "following": {
+        "frame": 96,
+        "firstPtsMs": 3840.0,
+        "lastPtsMs": 3840.0,
+        "stateID": 69,
+        "stateMs": 3801.2
+      },
+      "case": "pixel-observatory-local-normal"
+    },
+    {
+      "name": "printer",
+      "id": "printer-sample-1",
+      "epoch": 3,
+      "visualMs": 3594.5999999940395,
+      "scheduledMs": 3597.399999976158,
+      "scheduleMinusVisualMs": 2.8,
+      "nearestDecodedErrorMs": 84.9,
+      "nearest": {
+        "frame": 88,
+        "firstPtsMs": 3520.0,
+        "lastPtsMs": 3800.0,
+        "stateID": 62,
+        "stateMs": 3509.7
+      },
+      "firstAtOrAfterDeltaMs": 206.6,
+      "previous": {
+        "frame": 88,
+        "firstPtsMs": 3520.0,
+        "lastPtsMs": 3800.0,
+        "stateID": 62,
+        "stateMs": 3509.7
+      },
+      "following": {
+        "frame": 96,
+        "firstPtsMs": 3840.0,
+        "lastPtsMs": 3840.0,
+        "stateID": 69,
+        "stateMs": 3801.2
+      },
+      "case": "pixel-observatory-local-normal"
+    },
+    {
+      "name": "impact",
+      "id": "run-1-event-1",
+      "epoch": 3,
+      "visualMs": 3569.199999988079,
+      "scheduledMs": 3570.4000000059605,
+      "scheduleMinusVisualMs": 1.2,
+      "nearestDecodedErrorMs": 44.0,
+      "nearest": {
+        "frame": 86,
+        "firstPtsMs": 3440.0,
+        "lastPtsMs": 3640.0,
+        "stateID": 62,
+        "stateMs": 3525.2
+      },
+      "firstAtOrAfterDeltaMs": 206.0,
+      "previous": {
+        "frame": 86,
+        "firstPtsMs": 3440.0,
+        "lastPtsMs": 3640.0,
+        "stateID": 62,
+        "stateMs": 3525.2
+      },
+      "following": {
+        "frame": 92,
+        "firstPtsMs": 3680.0,
+        "lastPtsMs": 3680.0,
+        "stateID": 68,
+        "stateMs": 3775.2
+      },
+      "case": "pixel-observatory-split-normal"
+    },
+    {
+      "name": "scanner",
+      "id": "run-1-event-1",
+      "epoch": 3,
+      "visualMs": 3570.4000000059605,
+      "scheduledMs": 3571.199999988079,
+      "scheduleMinusVisualMs": 0.8,
+      "nearestDecodedErrorMs": 45.2,
+      "nearest": {
+        "frame": 86,
+        "firstPtsMs": 3440.0,
+        "lastPtsMs": 3640.0,
+        "stateID": 62,
+        "stateMs": 3525.2
+      },
+      "firstAtOrAfterDeltaMs": 204.8,
+      "previous": {
+        "frame": 86,
+        "firstPtsMs": 3440.0,
+        "lastPtsMs": 3640.0,
+        "stateID": 62,
+        "stateMs": 3525.2
+      },
+      "following": {
+        "frame": 92,
+        "firstPtsMs": 3680.0,
+        "lastPtsMs": 3680.0,
+        "stateID": 68,
+        "stateMs": 3775.2
+      },
+      "case": "pixel-observatory-split-normal"
+    },
+    {
+      "name": "printer",
+      "id": "printer-sample-1",
+      "epoch": 3,
+      "visualMs": 3609.9000000059605,
+      "scheduledMs": 3612.5999999940395,
+      "scheduleMinusVisualMs": 2.7,
+      "nearestDecodedErrorMs": 84.7,
+      "nearest": {
+        "frame": 86,
+        "firstPtsMs": 3440.0,
+        "lastPtsMs": 3640.0,
+        "stateID": 62,
+        "stateMs": 3525.2
+      },
+      "firstAtOrAfterDeltaMs": 165.3,
+      "previous": {
+        "frame": 86,
+        "firstPtsMs": 3440.0,
+        "lastPtsMs": 3640.0,
+        "stateID": 62,
+        "stateMs": 3525.2
+      },
+      "following": {
+        "frame": 92,
+        "firstPtsMs": 3680.0,
+        "lastPtsMs": 3680.0,
+        "stateID": 68,
+        "stateMs": 3775.2
+      },
+      "case": "pixel-observatory-split-normal"
+    }
+  ],
+  "method": "Every valid 25 fps video frame carries a painted state ID, resolved to the original browser performance clock. A frame spans 40 ms. Repeated frames preserve a previous state; omitted states widen the measured bracket. Nearest and first-at-or-after association are separate comparisons. These do not establish per-cue acoustic onset or speaker/display hardware delay."
+}

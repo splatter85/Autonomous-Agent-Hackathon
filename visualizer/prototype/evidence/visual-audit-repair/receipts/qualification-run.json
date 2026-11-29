@@ -1,0 +1,88 @@
+{
+  "sourceCommit": "302248f8cb209a9e28ab67ad805517b4fbc9a6f1",
+  "startedUtc": "2026-11-29T00:18:16Z",
+  "completed": false,
+  "steps": [
+    {
+      "name": "unit",
+      "command": [
+        "npm",
+        "test"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.009,
+      "log": "unit.log"
+    },
+    {
+      "name": "full-cast",
+      "command": [
+        "node",
+        "qa/visual-audit.mjs",
+        "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast",
+        "--quick",
+        "--strict-depth"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 193.243,
+      "log": "full-cast.log"
+    },
+    {
+      "name": "sheets",
+      "command": [
+        "python3",
+        "qa/visual-audit-sheets.py",
+        "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 22.322,
+      "log": "sheets.log"
+    },
+    {
+      "name": "gallery",
+      "command": [
+        "python3",
+        "qa/visual-audit-review.py",
+        "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/full-cast"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 2.886,
+      "log": "gallery.log"
+    },
+    {
+      "name": "ceiling",
+      "command": [
+        "node",
+        "qa/desk-pop-ceiling.mjs",
+        "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 21.318,
+      "log": "ceiling.log"
+    },
+    {
+      "name": "a-desk",
+      "command": [
+        "node",
+        "qa/polish-a-desk.mjs",
+        "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/a-desk"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 32.948,
+      "log": "a-desk.log"
+    },
+    {
+      "name": "a-work",
+      "command": [
+        "node",
+        "qa/polish-a-work-browser.mjs",
+        "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/a-work"
+      ],
+      "exitCode": 1,
+      "elapsedSeconds": 4.855,
+      "log": "a-work.log"
+    }
+  ],
+  "performance": "separate isolated window after visual review",
+  "activeStep": null,
+  "failure": "a-work"
+}

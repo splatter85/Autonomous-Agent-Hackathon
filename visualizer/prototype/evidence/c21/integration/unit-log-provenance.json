@@ -1,0 +1,9 @@
+{
+  "raw_capture_sha256": "6663d861fa422df51e11a5db7a693611c99080e33474ad3484483d84a465408d",
+  "published_utf8_sha256": "0ffdd75b7edda6eb9d596344593929da046decdeb74b121d47aa3db56c1addd3",
+  "encoding_conversion": "Original Windows capture decoded to UTF-8; CRLF normalized to LF only.",
+  "tests": 213,
+  "pass": 213,
+  "fail": 0,
+  "scope": "Original C21 integrated viewer unit run; source identity and later 75-file Git equivalence retained separately."
+}

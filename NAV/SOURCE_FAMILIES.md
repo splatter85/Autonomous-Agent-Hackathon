@@ -46,38 +46,38 @@ a claim that every file in a directory shares one owner.
 - Review: candidate
 - Revision: 7f230ec9c4c0eb44606ec7bb5de60f66836fa99b17fb112927da144a47769624
 
-### `SRC-visualizer-campaign` Visualizer campaign and verification
+### `SRC-visualizer-campaign` C21 Visualizer integration and pinned release distribution
 - Kind: source-family
-- Aliases: visualizer work items; AV0-AV17; Operator's Workshop campaign; C14 independent review; C12/C13 findings; Builder coordination; AV0-AV19; C15 living workshop; AV18 living workshop; AV19 automatic DJ; automatic DJ implementation prompt; C16 recovery; C16 native closeout; AV16 maintained observer; completed implementation evidence
-- Summary: Read the C16 recovery checkpoint for the preserved C13 ancestry, C14 repair evidence, bounded AV18 workshop, AV19 independent DJ and maintained AV16 fixture contract. The campaign records the later bored-idle hand-rest, pen-tap and doze/wake ideas. Native board owns stage statuses. Actual worker receiving and destination trace remain dependent on the Builder, physical listening remains open and AV17 retains owner acceptance.
-- Evidence: docs/campaigns/AGENT-VISUALIZER/README.md; visualizer/CHECKPOINTS.md; visualizer/IMPLEMENTATION_PLAN.md; README.md
+- Aliases: C21 integration; pinned viewer export; Hermes entry adapter; cumulative Packages A through D; C20 evidence reconciliation; visualizer work items; AV0-AV17; Operator's Workshop campaign; C14 independent review; C12/C13 findings; Builder coordination; AV0-AV19; C15 living workshop; AV18 living workshop; AV19 automatic DJ; automatic DJ implementation prompt; C16 recovery; C16 native closeout; AV16 maintained observer; completed implementation evidence
+- Summary: Use the campaign and C21 checkpoint for the qualified C20 evidence, cumulative A?D viewer engineering and native delivery. The canonical exporter builds a Git-pinned copy and preserves entry-owned settings on verified refresh. The Hermes server can overlay its observation settings on this copy. Its stable-desk transport and one interrupted poll passed. Full AV16 source semantics, owner visual acceptance and listening remain open.
+- Evidence: docs/campaigns/AGENT-VISUALIZER/README.md; visualizer/CHECKPOINTS.md; visualizer/POLISH_BACKLOG.md; visualizer/RUNTIME_DISTRIBUTION.md; visualizer/export_viewer.py; visualizer/IMPLEMENTATION_PLAN.md; README.md
 - Related: SRC-visualizer-sound; SRC-visualizer-awareness; JRN-visualizer-av-qualification; JRN-visualizer-observations
 - Review: candidate
-- Revision: ab1006d1a5d234caa6a8b8aa6b2c56e31eae9b4dc0973e2f61ff7c0421eb5073
+- Revision: eb0595c066b8c4fbfe7e52e6ec454665f7ec6a626a485c4bd2a1932cd49e4a67
 
-### `SRC-visualizer-rig` Robot rig, props and motion
+### `SRC-visualizer-rig` Robot rig, prop handling and cast-specific camera closeups
 - Kind: source-family
-- Aliases: Pixel rig; paper curl; capsule; work choreography; room registration; Aureus seated; finger articulation; contact shadows; C14 contact review; reduced motion; Stop pen; C16 rendered contact; tracked paper and pen; quiet office life
-- Summary: C16 keeps the original art, shared fixed-camera geometry and calibrated prop contact. The working grip and contact-oracle use actual rendered layers. Bounded demonstration expressions and workshop life respect held objects, Stop and reduced motion. Actual source updates can settle a verified working pose without replaying task choreography.
-- Evidence: visualizer/README.md; visualizer/prototype/README.md; visualizer/prototype/scene.js; visualizer/prototype/scene-calibration.json; visualizer/prototype/motion.js; visualizer/prototype/cast-registration.json; visualizer/prototype/cast-rig.js; visualizer/prototype/cinematic-rig.js; visualizer/prototype/scene-finishing.js; visualizer/prototype/cinematic.test.mjs; visualizer/prototype/grips.js; visualizer/prototype/living-workshop.mjs
+- Aliases: P34 camera closeups; cast-specific writing shot; desk and window shots; qualified runtime art; Pixel rig; paper curl; capsule; work choreography; room registration; Aureus seated; finger articulation; contact shadows; C14 contact review; reduced motion; Stop pen; C16 rendered contact; tracked paper and pen; quiet office life
+- Summary: The four robots retain their registered artwork and calibrated contact geometry. P34 selects cast-specific writing, desk and window shots from witnessed moments. The camera uses one presentation clock, holds the rendered viewBox stable for activation and returns wide on interruption. The campaign checkpoint links C20's original handling inspections and the subsequent D1/D3 camera qualification.
+- Evidence: visualizer/README.md; visualizer/CHECKPOINTS.md; visualizer/prototype/presentation-camera.mjs; visualizer/prototype/presentation-shots.mjs; visualizer/prototype/README.md; visualizer/prototype/scene.js; visualizer/prototype/scene-calibration.json; visualizer/prototype/motion.js; visualizer/prototype/cast-registration.json; visualizer/prototype/cast-rig.js; visualizer/prototype/cinematic-rig.js; visualizer/prototype/scene-finishing.js; visualizer/prototype/cinematic.test.mjs; visualizer/prototype/grips.js; visualizer/prototype/living-workshop.mjs
 - Related: SRC-visualizer-awareness; JRN-visualizer-av-qualification
 - Review: candidate
-- Revision: ab1006d1a5d234caa6a8b8aa6b2c56e31eae9b4dc0973e2f61ff7c0421eb5073
+- Revision: 90eaf546eb48099622650bbe54073c39abd6a88e601f8498c43cc8678fdbc24a
 
-### `SRC-visualizer-awareness` Environmental gaze and working personality
+### `SRC-visualizer-awareness` Environmental gaze, working personality and optional idle events
 - Kind: source-family
-- Aliases: Atlas sideways eye; gaze while writing; working glances; pen adjustment; eye-first turn; C16 workshop gaze; held paper cues; reduced motion
-- Summary: Awareness projects tracked prop positions into supported eye frames and leads registered head turns. Seeded glances compose over primary contact choreography; pen adjustment is limited to a clear nib interval. C16 demonstration life and interruption gates keep appearance and attention separate from observed work evidence.
-- Evidence: visualizer/prototype/awareness.js; visualizer/prototype/awareness.test.mjs; visualizer/prototype/cast-rig.js; visualizer/prototype/pixel-head.js; visualizer/prototype/personality.js; visualizer/prototype/app.js
+- Aliases: Entertainment Director; discovery journal; hands-free idle presentation; Atlas sideways eye; gaze while writing; working glances; pen adjustment; eye-first turn; C16 workshop gaze; held paper cues; reduced motion
+- Summary: Awareness projects a tracked point into the eye frame and blends registered head turns while preserving work contact. The Entertainment Director schedules optional events only during eligible visible, idle, hands-free periods and suspends them during work, stale input, reduced motion or Stop. The discovery journal records witnessed decorative events separately from work and role evidence.
+- Evidence: visualizer/prototype/awareness.js; visualizer/prototype/entertainment-director.mjs; visualizer/POLISH_BACKLOG.md; visualizer/prototype/awareness.test.mjs; visualizer/prototype/cast-rig.js; visualizer/prototype/pixel-head.js; visualizer/prototype/personality.js; visualizer/prototype/app.js
 - Related: SRC-visualizer-rig; SRC-visualizer-sound; JRN-visualizer-av-qualification
 - Review: candidate
-- Revision: ab1006d1a5d234caa6a8b8aa6b2c56e31eae9b4dc0973e2f61ff7c0421eb5073
+- Revision: 90eaf546eb48099622650bbe54073c39abd6a88e601f8498c43cc8678fdbc24a
 
-### `SRC-visualizer-sound` Local workshop sound and cue timing
+### `SRC-visualizer-sound` Workshop foley, room acoustics and independent music
 - Kind: source-family
-- Aliases: Workshop sounds; cue timing; Director and Continuity volumes; original foley; printer sound; automatic DJ; independent music; owner track groups; volume slider; ducking
-- Summary: Local stereo foley follows physical workshop cues and cancels across transport interruptions. The separate automatic DJ schedules owner-configured calm/ramp/high tracks, exposes one volume slider and uses its own playback lifecycle. Prepared track groups are empty by default. Generated engineering inputs exercise transitions, ducking and fallback; physical listening and fatigue remain open.
-- Evidence: visualizer/prototype/sound.js; visualizer/prototype/sound.test.mjs; visualizer/prototype/app.js; visualizer/prototype/qa/sound-evidence.mjs; visualizer/prototype/README.md; visualizer/prototype/automatic-dj.mjs; visualizer/prototype/automatic-dj.config.json; visualizer/prototype/automatic-dj.test.mjs
+- Aliases: cast audio; room and surface acoustics; owner listening and fatigue; Workshop sounds; cue timing; Director and Continuity volumes; original foley; printer sound; automatic DJ; independent music; owner track groups; volume slider; ducking
+- Summary: The workshop sound module synthesizes local stereo workshop cues and manages ambient and weather playback. Character audio applies cast and room or material treatment while keeping role cues dry. The automatic DJ uses its independent soundtrack lifecycle and user-selected track groups. The canonical track list ships empty. Source-pinned engineering checks are recorded in the campaign. Music choice, physical listening and fatigue remain open.
+- Evidence: visualizer/prototype/sound.js; visualizer/prototype/character-audio-polish.mjs; visualizer/prototype/automatic-dj.mjs; visualizer/prototype/README.md; visualizer/RUNTIME_DISTRIBUTION.md; visualizer/prototype/sound.test.mjs; visualizer/prototype/app.js; visualizer/prototype/qa/sound-evidence.mjs; visualizer/prototype/automatic-dj.config.json; visualizer/prototype/automatic-dj.test.mjs
 - Related: SURF-operators-workshop; JRN-visualizer-av-qualification
 - Review: candidate
-- Revision: ab1006d1a5d234caa6a8b8aa6b2c56e31eae9b4dc0973e2f61ff7c0421eb5073
+- Revision: 90eaf546eb48099622650bbe54073c39abd6a88e601f8498c43cc8678fdbc24a

@@ -1,0 +1,15 @@
+# Character and audio polish: P09, P25, P27, P28, P31
+
+Owner-approved continuation of the polish branch from f8ac367. P41 is documented in POLISH_BACKLOG.md but is not implemented.
+
+- P09: four monotonic character-specific remappings of the established eased motion path (Pixel lively, Sonny fluid, Atlas precise pulses, C-3PO deliberate). Gaze profiles differ within the prior reaction contract. Writing, grip transitions, rolling, loading, closure and reduced motion retain their existing interpolation; spatial contacts and event semantics are unchanged.
+- P25: studio, study, observatory and glasshouse have separate damped early-reflection profiles, baked into existing cached effect PCM. Role buzzers remain dry and unchanged; the existing weather and room ambience engines are retained. No realtime reverb graph or longer buffers.
+- P27: walnut/slate/maple desk-contact treatments and brass/nickel/copper pneumatic treatments follow the selected scene. Cue sample rate, duration, panning and trigger times remain intact. Audio cache bounded to 96 entries; room/material combinations are lazily synthesized on cache misses.
+- P28: original nonverbal vocal patterns differ in rhythm, timbre and articulation (Pixel chirps, Sonny rounded resonances, Atlas scanning pulses, Aureus restrained mechanical tones), reused for the five established vocabulary cues. No human speech imitation.
+- P31: original short musical accents for each fifth newly completed demonstration assignment at settled idle and for visible meteor/satellite/firefly surprises. A key-neutral rhythmic alternative is selected when soundtrack volume is nonzero, with existing music ducking. One shared 75-second admission cooldown, bounded consumed identities, no queue or catch-up; mute, reduced motion and Office life controls suppress optional sounds. Imported facts cannot generate milestones. Live-source milestone routing awaits actual integration.
+
+## Verification
+
+152/152 unit tests passed. Eight controlled-clock Chrome dispatch/split cases passed with personality enabled across all four cast members and rooms, and all six selected materials represented. Twelve stamp contacts; correct desk/tube/room sound routing; one played meteor motif with no duplicate; reduced-motion dispatch and interrupted stamp/Reset checks passed. Source/capture SHA-256 validation completed. See evidence/polish-character-audio/receipt.json and summary.json. Initial failures (deliberate gaze response too slow and a quiet popper below established RMS floor) corrected without weakening tests.
+
+Limitations: this is original synthesized sound, not a physical listening evaluation. The room effect uses bounded early reflections rather than measured full impulse responses. The rhythmic soundtrack fallback avoids assuming a musical key; it does not beat-match the accent. No new continuous loop or scheduler was added; P41 remains future work. No actual ETHOS source connection, physical audio-latency claim or full C20/C21 qualification. Existing local untracked historical evidence is left alone.

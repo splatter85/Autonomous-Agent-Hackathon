@@ -1,0 +1,162 @@
+{
+  "inspectedPaths": [
+    "README.md",
+    "docs/ARCHITECTURE.md",
+    "docs/campaigns/AGENT-VISUALIZER/README.md",
+    "setup/BUILD_ORDER_MINIMAL_V15.md",
+    "setup/PROMPT_04_TEST_AND_REPAIR_V0_11.md",
+    "visualizer/CHECKPOINTS.md",
+    "visualizer/IMPLEMENTATION_PLAN.md",
+    "visualizer/POLISH_BACKLOG.md",
+    "visualizer/README.md",
+    "visualizer/RUNTIME_DISTRIBUTION.md",
+    "visualizer/export_viewer.py",
+    "visualizer/prototype/README.md",
+    "visualizer/prototype/RUNTIME_INTERFACE.md",
+    "visualizer/prototype/app.js",
+    "visualizer/prototype/fixtures/maintained-observation-fixture.json",
+    "visualizer/prototype/index.html",
+    "visualizer/prototype/observation-feed.mjs",
+    "visualizer/prototype/observation-feed.test.mjs",
+    "visualizer/prototype/observation-source.json",
+    "visualizer/prototype/observations.js",
+    "visualizer/prototype/package.json",
+    "visualizer/prototype/physical-status.mjs",
+    "visualizer/prototype/preview-state.js",
+    "visualizer/prototype/preview-state.test.mjs",
+    "visualizer/prototype/qa/av15-audit.mjs",
+    "visualizer/prototype/qa/av15-browser.mjs",
+    "visualizer/prototype/qa/av15-edges.mjs",
+    "visualizer/prototype/qa/av15-probe.js",
+    "visualizer/prototype/qa/c21-ethos-destination.py",
+    "visualizer/prototype/qa/polish-d2-browser.mjs",
+    "visualizer/prototype/styles.css",
+    "visualizer/prototype/work-list.js"
+  ],
+  "inspectedRecordIDs": [
+    "GAP-bootstrap",
+    "JRN-visualizer-av-qualification",
+    "JRN-visualizer-observations",
+    "SRC-visualizer-campaign",
+    "SURF-operators-workshop"
+  ],
+  "leadDispositions": [
+    {
+      "disposition": "confirmed",
+      "leadID": "RNAVL-lead-6f703321cd76d323c6",
+      "reason": "Reviewed the selected stable record against its existing source and the frozen C21 evidence. The implemented Hermes loopback publisher reached the actual viewer and recovered from one interrupted poll. C21 independently corroborated three Stage 4 destination receipts and four effective reports across six historical order rows. The current adapter can publish partial inputs as complete, assigns sequence and freshness on collection, and can lose earlier history on file resume. Full AV16 needs source-consistent scope and time, coverage, stable identities and durable restart evidence."
+    },
+    {
+      "disposition": "confirmed",
+      "leadID": "RNAVL-lead-16a2c0f3e85cb47718",
+      "reason": "Reviewed the selected stable record against its existing source and the frozen C21 evidence. Locate C20's frozen evidence and the cumulative A?D viewer qualification from the campaign checkpoint. C21 checked all four casts and retained D's runtime bytes. The Hermes transport check separately verified the real desk reaching a pinned viewer and recovery from a single failed poll. Completed order projections and effective reports have different evidence. Owner audition, fatigue and final visual acceptance remain open."
+    },
+    {
+      "disposition": "confirmed",
+      "leadID": "RNAVL-lead-dbebbb0329079f061e",
+      "reason": "Reviewed the selected stable record against its existing source and the frozen C21 evidence. The Hermes adapter serves a configured pinned viewer over loopback. The actual browser showed Current, Last known after one dropped poll, then Current in the same run. It projected 29 received and 27 closed order numbers. Six Stage 4 order rows, four effective reports and three independent destination receipts have separate historical evidence. The canonical static configuration starts disabled. Full facet coverage, source-consistent timing and durable restart behavior remain open."
+    },
+    {
+      "disposition": "confirmed",
+      "leadID": "RNAVL-lead-64070c9e2c40250bc0",
+      "reason": "Reviewed the selected stable record against its existing source and the frozen C21 evidence. Use the campaign and C21 checkpoint for the qualified C20 evidence, cumulative A?D viewer engineering and native delivery. The canonical exporter builds a Git-pinned copy and preserves entry-owned settings on verified refresh. The Hermes server can overlay its observation settings on this copy. Its stable-desk transport and one interrupted poll passed. Full AV16 source semantics, owner visual acceptance and listening remain open."
+    },
+    {
+      "disposition": "confirmed",
+      "leadID": "RNAVL-lead-dd8b0dc98969f22d87",
+      "reason": "Reviewed the selected stable record against its existing source and the frozen C21 evidence. The Work panel and physical controls expose source identity, scope and per-facet quality. On the actual Hermes desk the badge changed from Current to Last known and recovered after a single interrupted poll. The stable screen showed 29 received, 27 closed-order IDs, 25 reviews and zero pending. Director and Continuity stayed unavailable. An adapter projection alone does not prove success or destination delivery. Work details remains reachable when a closeup crops a control."
+    }
+  ],
+  "omissionSearch": "Reviewed the five selected records against their packet-bound routes, source and frozen public owners. The actual adapter, browser evidence and synthetic coverage checks are linked from the eligible public documents. The remaining three previously corrected viewer records and four unrelated setup records received no new semantic review.",
+  "packetID": "RNAVL-packet-08544312bbbdbd124404a4d0",
+  "profile": "eutonos.tokenslang.nav-report.v1",
+  "proposedRecords": [
+    {
+      "recordID": "GAP-bootstrap",
+      "action": "revise",
+      "mapFile": "NAVIGATION.md",
+      "evidencePaths": [
+        "docs/ARCHITECTURE.md",
+        "docs/campaigns/AGENT-VISUALIZER/README.md",
+        "visualizer/RUNTIME_DISTRIBUTION.md",
+        "visualizer/prototype/RUNTIME_INTERFACE.md",
+        "visualizer/prototype/qa/c21-ethos-destination.py",
+        "setup/BUILD_ORDER_MINIMAL_V15.md",
+        "setup/PROMPT_04_TEST_AND_REPAIR_V0_11.md"
+      ],
+      "text": "### `GAP-bootstrap` Qualify the Hermes adapter's source coverage and restart behavior\n- Kind: gap\n- Aliases: Stage 4 historical receiving; actual destination evidence; AV16 adapter source coverage; consistent source cut; cross-process resume; historical maintained publisher gap; runtime source; implementation routes; observed bench evidence; runtime verification gap; C14 Builder handoff\n- Summary: The implemented Hermes loopback publisher reached the actual viewer and recovered from one interrupted poll. C21 independently corroborated three Stage 4 destination receipts and four effective reports across six historical order rows. The current adapter can publish partial inputs as complete, assigns sequence and freshness on collection, and can lose earlier history on file resume. Full AV16 needs source-consistent scope and time, coverage, stable identities and durable restart evidence.\n- Evidence: docs/ARCHITECTURE.md; docs/campaigns/AGENT-VISUALIZER/README.md; visualizer/RUNTIME_DISTRIBUTION.md; visualizer/prototype/RUNTIME_INTERFACE.md; visualizer/prototype/qa/c21-ethos-destination.py; setup/BUILD_ORDER_MINIMAL_V15.md; setup/PROMPT_04_TEST_AND_REPAIR_V0_11.md\n- Related: SRC-shared-inbox; SRC-bench-evidence\n- Review: gap\n- Revision: eb0595c066b8c4fbfe7e52e6ec454665f7ec6a626a485c4bd2a1932cd49e4a67\n- History: C14 and the first C21 readback predated the implemented Hermes transport. The late upstream adapter passed the bounded stable-desk screen and polling check. The original Stage 4 evidence remains scoped to its recorded orders, reports and destination receipts.\n- Trigger: Revisit when entry-owned evidence establishes per-facet coverage and meaning, a source-consistent watermark and original freshness, stable identities and restart history under change.\n"
+    },
+    {
+      "recordID": "JRN-visualizer-av-qualification",
+      "action": "revise",
+      "mapFile": "JOURNEYS.md",
+      "evidencePaths": [
+        "docs/campaigns/AGENT-VISUALIZER/README.md",
+        "visualizer/CHECKPOINTS.md",
+        "visualizer/prototype/README.md",
+        "visualizer/prototype/qa/polish-d2-browser.mjs",
+        "visualizer/prototype/package.json",
+        "visualizer/prototype/qa/av15-browser.mjs",
+        "visualizer/prototype/qa/av15-probe.js",
+        "visualizer/prototype/qa/av15-edges.mjs",
+        "visualizer/prototype/qa/av15-audit.mjs",
+        "visualizer/prototype/preview-state.js",
+        "visualizer/prototype/preview-state.test.mjs"
+      ],
+      "text": "### `JRN-visualizer-av-qualification` Trace standalone visual and audio qualification\n- Kind: journey\n- Aliases: C20 frozen qualification; Package D D3 regression; Cinema ResizeObserver; actual Hermes browser qualification; four-cast visual qualification; 64-case matrix; browser recording; audio sync; queued intake nib contact; sound fatigue; 80 ms; C14 qualification defects; archive preservation; C16 headed Chrome; qualified source run; mute-audio; contact displacement control\n- Summary: Locate C20's frozen evidence and the cumulative A?D viewer qualification from the campaign checkpoint. C21 checked all four casts and retained D's runtime bytes. The Hermes transport check separately verified the real desk reaching a pinned viewer and recovery from a single failed poll. Completed order projections and effective reports have different evidence. Owner audition, fatigue and final visual acceptance remain open.\n- Evidence: docs/campaigns/AGENT-VISUALIZER/README.md; visualizer/CHECKPOINTS.md; visualizer/prototype/README.md; visualizer/prototype/qa/polish-d2-browser.mjs; visualizer/prototype/package.json; visualizer/prototype/qa/av15-browser.mjs; visualizer/prototype/qa/av15-probe.js; visualizer/prototype/qa/av15-edges.mjs; visualizer/prototype/qa/av15-audit.mjs; visualizer/prototype/preview-state.js; visualizer/prototype/preview-state.test.mjs\n- Related: SRC-visualizer-campaign; SRC-visualizer-sound; SRC-visualizer-awareness; SRC-visualizer-rig\n- Review: candidate\n- Revision: eb0595c066b8c4fbfe7e52e6ec454665f7ec6a626a485c4bd2a1932cd49e4a67\n"
+    },
+    {
+      "recordID": "JRN-visualizer-observations",
+      "action": "revise",
+      "mapFile": "JOURNEYS.md",
+      "evidencePaths": [
+        "docs/campaigns/AGENT-VISUALIZER/README.md",
+        "visualizer/prototype/RUNTIME_INTERFACE.md",
+        "visualizer/prototype/observation-feed.mjs",
+        "visualizer/prototype/observation-source.json",
+        "visualizer/prototype/qa/c21-ethos-destination.py",
+        "docs/ARCHITECTURE.md",
+        "visualizer/prototype/observations.js",
+        "visualizer/prototype/work-list.js",
+        "visualizer/prototype/observation-feed.test.mjs",
+        "visualizer/prototype/fixtures/maintained-observation-fixture.json"
+      ],
+      "text": "### `JRN-visualizer-observations` Follow saved and maintained observations to Work and destination evidence\n- Kind: journey\n- Aliases: Hermes maintained feed; Stage 4 destination readback; source-to-screen recovery; scoped producer watermark; AV16 source-to-screen qualification; six historical receiving orders; sanitized export; transfer history; stale counters; dispatch and delivery; AV16 actual producer; saved not live; ETHOS Builder handoff; producer-owned snapshot; C14 observation architecture; maintained observation reader; C16 observer; authored fixture; fixed loopback GET; heartbeat expiry; producer-owned cut\n- Summary: The Hermes adapter serves a configured pinned viewer over loopback. The actual browser showed Current, Last known after one dropped poll, then Current in the same run. It projected 29 received and 27 closed order numbers. Six Stage 4 order rows, four effective reports and three independent destination receipts have separate historical evidence. The canonical static configuration starts disabled. Full facet coverage, source-consistent timing and durable restart behavior remain open.\n- Evidence: docs/campaigns/AGENT-VISUALIZER/README.md; visualizer/prototype/RUNTIME_INTERFACE.md; visualizer/prototype/observation-feed.mjs; visualizer/prototype/observation-source.json; visualizer/prototype/qa/c21-ethos-destination.py; docs/ARCHITECTURE.md; visualizer/prototype/observations.js; visualizer/prototype/work-list.js; visualizer/prototype/observation-feed.test.mjs; visualizer/prototype/fixtures/maintained-observation-fixture.json\n- Related: SRC-visualizer-campaign; SURF-operators-workshop\n- Review: candidate\n- Revision: eb0595c066b8c4fbfe7e52e6ec454665f7ec6a626a485c4bd2a1932cd49e4a67\n"
+    },
+    {
+      "recordID": "SRC-visualizer-campaign",
+      "action": "revise",
+      "mapFile": "SOURCE_FAMILIES.md",
+      "evidencePaths": [
+        "docs/campaigns/AGENT-VISUALIZER/README.md",
+        "visualizer/CHECKPOINTS.md",
+        "visualizer/POLISH_BACKLOG.md",
+        "visualizer/RUNTIME_DISTRIBUTION.md",
+        "visualizer/export_viewer.py",
+        "visualizer/IMPLEMENTATION_PLAN.md",
+        "README.md"
+      ],
+      "text": "### `SRC-visualizer-campaign` C21 Visualizer integration and pinned release distribution\n- Kind: source-family\n- Aliases: C21 integration; pinned viewer export; Hermes entry adapter; cumulative Packages A through D; C20 evidence reconciliation; visualizer work items; AV0-AV17; Operator's Workshop campaign; C14 independent review; C12/C13 findings; Builder coordination; AV0-AV19; C15 living workshop; AV18 living workshop; AV19 automatic DJ; automatic DJ implementation prompt; C16 recovery; C16 native closeout; AV16 maintained observer; completed implementation evidence\n- Summary: Use the campaign and C21 checkpoint for the qualified C20 evidence, cumulative A?D viewer engineering and native delivery. The canonical exporter builds a Git-pinned copy and preserves entry-owned settings on verified refresh. The Hermes server can overlay its observation settings on this copy. Its stable-desk transport and one interrupted poll passed. Full AV16 source semantics, owner visual acceptance and listening remain open.\n- Evidence: docs/campaigns/AGENT-VISUALIZER/README.md; visualizer/CHECKPOINTS.md; visualizer/POLISH_BACKLOG.md; visualizer/RUNTIME_DISTRIBUTION.md; visualizer/export_viewer.py; visualizer/IMPLEMENTATION_PLAN.md; README.md\n- Related: SRC-visualizer-sound; SRC-visualizer-awareness; JRN-visualizer-av-qualification; JRN-visualizer-observations\n- Review: candidate\n- Revision: eb0595c066b8c4fbfe7e52e6ec454665f7ec6a626a485c4bd2a1932cd49e4a67\n"
+    },
+    {
+      "recordID": "SURF-operators-workshop",
+      "action": "revise",
+      "mapFile": "SURFACES.md",
+      "evidencePaths": [
+        "visualizer/README.md",
+        "visualizer/prototype/README.md",
+        "visualizer/prototype/physical-status.mjs",
+        "visualizer/prototype/work-list.js",
+        "visualizer/prototype/qa/polish-d2-browser.mjs",
+        "README.md",
+        "visualizer/prototype/index.html",
+        "visualizer/prototype/styles.css",
+        "visualizer/prototype/app.js"
+      ],
+      "text": "### `SURF-operators-workshop` Operator's Workshop physical status controls and Work reader\n- Kind: surface\n- Aliases: physical status; Dispatch and Needs review controls; Hermes source badge; Current and Last known; P40 physical indicators; Cinema inspection; workstation preview; robot and room pickers; completion check; review triangle; Animation lab; Sound on; extra intake while writing; pending assignments; fixture badge; maintained observations; music volume\n- Summary: The Work panel and physical controls expose source identity, scope and per-facet quality. On the actual Hermes desk the badge changed from Current to Last known and recovered after a single interrupted poll. The stable screen showed 29 received, 27 closed-order IDs, 25 reviews and zero pending. Director and Continuity stayed unavailable. An adapter projection alone does not prove success or destination delivery. Work details remains reachable when a closeup crops a control.\n- Evidence: visualizer/README.md; visualizer/prototype/README.md; visualizer/prototype/physical-status.mjs; visualizer/prototype/work-list.js; visualizer/prototype/qa/polish-d2-browser.mjs; README.md; visualizer/prototype/index.html; visualizer/prototype/styles.css; visualizer/prototype/app.js\n- Related: SRC-visualizer-sound; SRC-visualizer-awareness; JRN-visualizer-av-qualification\n- Review: candidate\n- Revision: eb0595c066b8c4fbfe7e52e6ec454665f7ec6a626a485c4bd2a1932cd49e4a67\n"
+    }
+  ],
+  "sourceFingerprint": "eb0595c066b8c4fbfe7e52e6ec454665f7ec6a626a485c4bd2a1932cd49e4a67",
+  "summary": "Update five stable records after the late Hermes adapter arrived. Real loopback source-to-screen and same-scope poll recovery passed. The six historical order rows, four effective reports and three independent destination receipts have distinct meaning. Full AV16 coverage, source-consistent freshness, stable identities, restart history and owner acceptance remain open. Retain the original eight-record correction in history.",
+  "sweepID": "C1-record-correction"
+}

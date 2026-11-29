@@ -1,3 +1,15 @@
+import {createEntertainmentDirector,createDiscoveryJournal,createEncounterTracker,mountDiscoveryJournal,officeDiscovery} from './entertainment-director.mjs';
+import {createDeskProps} from './desk-props.mjs';
+import {createPresentationCamera} from './presentation-camera.mjs';
+import {createPhysicalStatus} from './physical-status.mjs';
+import {selectPresentationShot} from './presentation-shots.mjs';
+import {samplePaperInspection,sampleMaintenance,PAPER_RUSTLE_PROGRESS,MAINTENANCE_DURATION_MS,MAINTENANCE_CUE_PROGRESS} from './desk-gestures.mjs';
+import {deskSourceEligible} from './desk-policy.mjs';
+import {characterProgress,MOTION_STYLES,createPunctuationPolicy} from './character-audio-polish.mjs';
+import {createAtmosphereDirector,createAtmosphereRenderer,ROOM_EVENTS,weatherChoices} from './atmosphere.mjs';
+import {STAMP_REST,STAMP_GRIP,stampContact,stampImpression,documentStroke,capsulePose,createMechanicalEffects} from './mechanical-polish.mjs';
+import {createCountTracker,createScenePolish,createMicroActing,createPreferences,createCinema,duckDuration} from './polish.mjs';
+import {mountSandboxControl} from './sandbox-control.mjs';
 import {createScene,SCENE_ANCHORS as A} from './scene.js';
 import {createPixelRig} from './pixel-rig.js';
 import {createPixelHead} from './pixel-head.js';
@@ -5,7 +17,7 @@ import {createPreviewState,applyPreviewEvent,counters} from './preview-state.js'
 import {solveContact,propAtGrip,routePoint,smoothstep} from './motion.js';
 import {createObservationState,importObservationText,MAX_OBSERVATION_BYTES,observationView} from './observations.js';
 import {createIdlePerformance,idleEvidence,workPace,createCastRotation} from './c18-idle.mjs';
-import {projectDemoWork,projectObservedWorkPage,OBSERVATION_PAGE_SIZE,compactWorkTitle,expandedWorkDetails} from './work-list.js';
+import {projectDemoWork,projectObservedWorkPage,projectStatusWorkPage,OBSERVATION_PAGE_SIZE,compactWorkTitle,expandedWorkDetails} from './work-list.js';
 import {createWorkshopSound} from './sound.js';
 import {createAwareness} from './awareness.js';
 import {stageCharacter,preloadArtwork,CHARACTER_DISPLAY_NAMES as names} from './appearance.js';
@@ -22,11 +34,83 @@ let rig=createPixelRig({...scene,assetBase:'../assets/'});
 let head=createPixelHead(rig.headMount,{assetBase:'../assets/',neck:rig.getAnchors().neck,headWidth:rig.getAnchors().headWidth});
 let character='pixel',room='bright',castModule=null;
 const environment=installEnvironment(svg,{assetBase:'../assets/'});
+const preferences=createPreferences(),savedAppearance=preferences.get();
+const polish=createScenePolish(svg,scene,A,routePoint),countTracker=createCountTracker(),microActing=createMicroActing();
+let microOverlay={};
+const mechanical=createMechanicalEffects({tubeLayer:scene.tubeFxLayer,fixtureLayer:scene.fixtureFxLayer,anchors:A});
+const atmosphere=createAtmosphereRenderer(svg),atmosphereDirector=createAtmosphereDirector();
+const entertainmentDirector=createEntertainmentDirector();
+let discoveryPanel;
+const discoveryJournal=createDiscoveryJournal({onChange:(state,event)=>discoveryPanel?.render(state,event)});
+discoveryPanel=mountDiscoveryJournal({panel:$('#discovery-journal'),count:$('#discovery-count'),groups:$('#discovery-groups'),notice:$('#discovery-notice'),journal:discoveryJournal});
+const encounter=createEncounterTracker({director:entertainmentDirector,journal:discoveryJournal,isVisible:()=>{
+ if(document.hidden)return false;
+ const box=svg.getBoundingClientRect(),w=Math.max(0,Math.min(innerWidth,box.right)-Math.max(0,box.left)),h=Math.max(0,Math.min(innerHeight,box.bottom)-Math.max(0,box.top));
+ return box.width>0&&box.height>0&&w*h>=box.width*box.height*.25;
+}});
+function interruptEntertainment(){entertainmentDirector.interrupt();atmosphereDirector.cancelEvent();encounter.clear();}
+let atmosphereRoom=null,atmosphereStatus='',atmosphereEventAllowed=false;
+function syncAtmosphereChoices(){
+ if(atmosphereRoom===room)return;
+ atmosphereRoom=room;
+ const weatherSelect=$('#atmosphere-weather'),eventSelect=$('#atmosphere-event');
+ const chosen=weatherSelect.value;
+ weatherSelect.replaceChildren();
+ for(const value of weatherChoices(room)){
+  const option=document.createElement('option');option.value=value;
+  option.textContent={auto:'Automatic',clear:'Clear',cloudy:room==='observatory'?'High cloud veil':'Passing clouds',rain:'Rain',snow:'Snow',storm:'Distant storm',rainbow:'Clearing rainbow'}[value];
+  weatherSelect.append(option);
+ }
+ weatherSelect.value=weatherChoices(room).includes(chosen)?chosen:'auto';
+ eventSelect.replaceChildren();
+ for(const item of ROOM_EVENTS[room]||[]){const option=document.createElement('option');option.value=item.id;option.textContent=item.label;eventSelect.append(option);}
+ atmosphereDirector.setPreview({time:$('#atmosphere-time').value,weather:weatherSelect.value});
+}
+function clearAtmosphere(){
+ atmosphereDirector.suspend();atmosphere.clear();encounter.sample('window',null,null,animationTime);sound.setWeather(null);atmosphereEventAllowed=false;
+ $('#preview-atmosphere-event').disabled=true;
+ const text='Atmosphere paused or disabled. Work facts are unchanged.';
+ if(atmosphereStatus!==text){atmosphereStatus=text;$('#atmosphere-status').textContent=text;}
+}
+function updateAtmosphere(dt,enabled,eventEligible){
+ syncAtmosphereChoices();
+ if(!enabled){clearAtmosphere();return;}
+ const local=new Date(),localHour=local.getHours()+local.getMinutes()/60+local.getSeconds()/3600;
+ const frame=atmosphereDirector.step({dt,room,enabled,eventEligible,localHour,automatic:false});
+ const painted=atmosphere.draw(frame);
+ if(painted||!frame?.event)encounter.sample('window',frame?.event?.id,frame?.event,animationTime);
+ sound.setWeather(frame?.weather.sound??null,frame?.weather.soundStrength??0);
+ for(const item of frame?.cues??[])cue(item.name,{...item,decorative:true});
+ const rare=frame?.event;
+ if(rare&&['meteor','satellite','fireflies'].includes(rare.id)&&rare.progress>=.40){
+  const id='room-'+rare.id+'-'+rare.serial;
+  if(id!==lastAtmospherePunctuation){lastAtmospherePunctuation=id;punctuate('wonder',id,eventEligible);}
+ }
+ atmosphereEventAllowed=!!frame&&eventEligible&&frame.weather.kind!=='storm'&&!frame.event;
+ $('#preview-atmosphere-event').disabled=!atmosphereEventAllowed;
+ if(frame){
+  const hour=Math.floor(frame.light.hour),min=Math.floor((frame.light.hour-hour)*60);
+  const clock=String(hour).padStart(2,'0')+':'+String(min).padStart(2,'0');
+  const text='Decorative '+clock+' · '+frame.light.label+' · '+frame.weather.label+(frame.event?' · '+frame.event.label:'');
+  if(atmosphereStatus!==text){atmosphereStatus=text;$('#atmosphere-status').textContent=text;}
+ }
+}
+listen($('#atmosphere-enabled'),'change',()=>{if(!$('#atmosphere-enabled').checked){atmosphereDirector.cancelEvent();clearAtmosphere();}});
+for(const id of ['atmosphere-time','atmosphere-weather'])listen($('#'+id),'change',()=>{
+ atmosphereDirector.setPreview({time:$('#atmosphere-time').value,weather:$('#atmosphere-weather').value});
+});
+listen($('#preview-atmosphere-event'),'click',()=>{
+ if(!atmosphereEventAllowed)return;
+ entertainmentDirector.interrupt();
+ atmosphereDirector.requestEvent($('#atmosphere-event').value,{preview:true});
+});
+createCinema({root:$('main'),button:$('#cinema-toggle'),preferences,signal:uiLifetime.signal});
+const sandboxControl=mountSandboxControl({button:$('#sandbox-toggle'),status:$('#sandbox-status'),signal:uiLifetime.signal});
 let pendingCharacter=null,appearanceLoading=false,lastRotationCycle=0;
 const castRotation=createCastRotation();
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
 $('#reduced-motion').checked=motionPreference.matches;
-const basePose={leftShoulder:0,leftElbow:0,leftWrist:0,rightShoulder:0,rightElbow:0,rightWrist:0,recline:0,lean:0,shiftX:0,armDepth:'front',leftArmDepth:'front',rightArmDepth:'front',leftGrip:'open',rightGrip:'open',leftGripAmount:0,rightGripAmount:0,view:'front',expression:'neutral',tilt:0,gazeX:0,gazeY:0,blink:false};
+const basePose={leftShoulder:0,leftElbow:0,leftWrist:0,leftElbowInward:0,rightShoulder:0,rightElbow:0,rightWrist:0,rightElbowInward:0,recline:0,lean:0,shiftX:0,armDepth:'front',leftArmDepth:'front',rightArmDepth:'front',leftGrip:'open',rightGrip:'open',leftGripAmount:0,rightGripAmount:0,view:'front',expression:'neutral',tilt:0,gazeX:0,gazeY:0,blink:false};
 const presets={
  rest:{...basePose},
  working:{...basePose,lean:-2,leftShoulder:-35.8,leftElbow:41.5,leftWrist:-.5,rightShoulder:9,rightElbow:-4,rightWrist:4,view:'working',expression:'focused'},
@@ -38,24 +122,179 @@ let held={},propPoses={},motion='At rest',idleStarted=0,paused=false,importReque
 let attachedSource=null,observationFeed=null,feedStatus=null;
 const feedLabels={connecting:'Connecting',current:'Current',stale:'Last known',unavailable:'Unavailable'};
 let manualOverride=false,idleApplied=false,idleLabel='';
-const sound=createWorkshopSound();
+const sound=createWorkshopSound(),punctuation=createPunctuationPolicy();
+let lastAtmospherePunctuation=null;
 let awareness=createAwareness({character,seed:1}),sensoryOverlay={},idleOverlay={},renderedPose={...basePose};
 let animationTime=0,lastFrame=null,penClear=false,penProgress=null,cosmeticPenAngle=0,cueNumber=0,appearanceRequest=0,roomRequest=0;
 let behaviorLabel='',extraIntakeBusy=false,extraIntakeNumber=0;
 let penPerformer=null;
 const activeRoleOccurrences=new Map();
-let presentationClock=0,workPage=0;
+const stampedReviewIds=new Set();
+let presentationClock=0,workPage=0,workFacet='all',workInspectOpen=false,workReturnTarget=null;
 const expandedWork=new Set();
 let disposed=false,lifeOverlay={},workshopPressure=0,demoGeneration=0,demoProjectionSequence=0,lastDemoHeartbeat=0,demoTransport='idle';
-const life=createLivingWorkshop({scene,svg,onCue:(name,options)=>cue(name,options)});
+const life=createLivingWorkshop({scene,svg,onCue:(name,options)=>cue(name,options),onCancelCue:()=>sound.cancelDecorative()});
+const deskProps=createDeskProps({scene,onCue:(name,options)=>cue(name,options)});
+let deskOverlay={},maintenance=null,deskReturn=null,deskSerial=0,deskActionKey='';
 const idlePerformance=createIdlePerformance({scene,restingPen:A.restingPen,putPen:p=>put('pen',p),onCue:({cue:name,position,...event})=>cue(name,{...event,x:position?.x})});
 const dj=createAutomaticDj({onStatus(status){const control=$('#music-volume');if(control){control.value=Math.round(status.volume*100);$('#music-volume-value').value=Math.round(status.volume*100)+'%';$('#music-status').textContent=status.message;}}});
 const visualTrace=[];
 function trace(kind,detail={}){visualTrace.push({kind,epoch,visualMs:performance.now(),animationMs:animationTime,...detail});if(visualTrace.length>5000)visualTrace.splice(0,1000);}
-function cue(name,options={}){const id=options.id??`cue-${++cueNumber}`;const visualMs=performance.now();trace('cue',{name,id});return sound.cue(name,{epoch,id,character,reduced:$('#reduced-motion').checked,visualMs,...options});}
-function renderRig(){renderedPose={...pose,...idleOverlay,...sensoryOverlay,...lifeOverlay};rig.setPose(renderedPose);head?.setPose(renderedPose);syncHeld();life.updateContacts(rig.getGripPose('right'),rig.getGripLayer('right'));idlePerformance.updateContact(rig.getGripPose('right'),rig.getGripLayer('right'));scene.setCastContact?.(rig.getAnchors());}
-function cancelLife(){const visible=Object.keys(lifeOverlay).length>0;life.cancel();lifeOverlay={};if(visible)renderRig();}
-function clearSensory(){awareness.reset();sensoryOverlay={};idleOverlay={};cosmeticPenAngle=0;behaviorLabel='';svg.dataset.behavior='';renderRig();}
+function cue(name,options={}){
+ const id=options.id??`cue-${++cueNumber}`,visualMs=performance.now(),reduced=$('#reduced-motion').checked;
+ trace('cue',{name,id});if(!reduced&&!paused&&!document.hidden)polish.cue(name,animationTime);
+ const played=sound.cue(name,{epoch,id,character,reduced,visualMs,room,desk:svg.dataset.desk,tube:svg.dataset.tube,...options});
+ if(played)dj.duckFor(name.startsWith('motif-')?1050:duckDuration(name,options.decorative));
+ return played;
+}
+function punctuate(kind,id,allowed=true){
+ const eligible=allowed&&$('#office-life').checked&&!paused&&!document.hidden&&!$('#reduced-motion').checked&&sound.enabled;
+ const music=dj.getState();
+ const name=punctuation.consider({id,kind,now:animationTime,eligible,music:music.volume>0});
+ if(name)cue(name,{id:'punctuation-'+id,x:768,intensity:.72,decorative:true});
+}
+
+// Presentation reads witnessed animation only; it never writes work or discoveries.
+const presentationCamera=createPresentationCamera();
+const statusButtons=all('[data-status-target]');
+const physicalStatus=createPhysicalStatus({svg,container:$('.stage-wrap'),buttons:statusButtons});
+let autoCinematics=savedAppearance.autoCinematics!==false,presentationWork=null;
+let presentationPointer=null,presentationReleaseAt=Infinity,presentationHover=false;
+function presentationReduced(){return motionPreference.matches||$('#reduced-motion').checked;}
+function syncPresentationControl(){
+ const button=$('#auto-cinematics'),reduced=presentationReduced();
+ button.setAttribute('aria-pressed',String(autoCinematics));
+ button.textContent=autoCinematics?(reduced?'Auto closeups paused':'Auto closeups on'):'Auto closeups off';
+ button.title=reduced?'Automatic closeups pause for reduced motion.':autoCinematics?'Occasional closeups. Turn off to keep the wide view.':'Turn on occasional closeups during work and quiet desk moments.';
+}
+function applyPresentation(frame){
+ const changed=svg.getAttribute('viewBox')!==frame.viewBox;
+ if(changed)svg.setAttribute('viewBox',frame.viewBox);
+ if(svg.dataset.cameraPhase!==frame.phase||svg.dataset.cameraShot!==(frame.shot??'')){
+  svg.dataset.cameraPhase=frame.phase;svg.dataset.cameraShot=frame.shot??'';
+  trace('camera.phase',{phase:frame.phase,shot:frame.shot,occurrence:frame.occurrence,reason:frame.reason});
+ }
+ // The existing HTML button must use this frame's world-to-screen transform.
+ if(changed){syncDeskAction(deskSnapshot());physicalStatus.project();}
+}
+function interruptPresentation(reason,{force=false}={}){
+ presentationPointer=null;presentationReleaseAt=Infinity;presentationHover=false;
+ // Ordinary input while already wide does not restart the initial quiet dwell.
+ if(force||presentationCamera.snapshot().phase!=='wide')applyPresentation(presentationCamera.reset(animationTime,reason));
+}
+function physicalPresentationTarget(target){return target?.closest?.('#desk-object-action,[data-desk-prop],[data-status-target]');}
+function presentationInteraction(){const button=$('#desk-object-action');return presentationPointer!==null||!!presentationHover||!button.hidden&&document.activeElement===button||!!document.activeElement?.matches?.('[data-status-target]');}
+function updatePresentation({ambientIdle=false,officeQuiet=false}={}){
+ if(presentationPointer!==null&&animationTime>=presentationReleaseAt)interruptPresentation('pointer-release');
+ const enabled=autoCinematics&&!presentationReduced()&&!disposed&&!paused&&!document.hidden&&!manualOverride&&!appearanceLoading&&!workInspectOpen&&missingActiveArtwork.size===0&&demoTransport!=='stopped'&&!$('#hide-art').checked&&
+  (observation||!state.director&&!state.continuity&&!extraIntakeBusy)&&
+  (!observation&&!attachedSource||!!attachedSource&&feedStatus==='current'&&deskSourceReady());
+ const safeWork=enabled&&busy&&!observation&&!extraIntakeBusy&&presentationWork&&workPace({demoState:state})===1&&held.pen&&propPoses.pen?.visible&&propPoses.paper?.visible&&!held.paper?presentationWork:null;
+ const desk=enabled&&!busy?deskSnapshot():null;
+ const windowEvent=enabled&&!busy&&ambientIdle&&officeQuiet&&!desk&&!idlePerformance.ownsPen?atmosphere.snapshot()?.event:null;
+ const shot=enabled?selectPresentationShot({character,room,work:safeWork,desk,windowEvent}):null;
+ applyPresentation(presentationCamera.step(animationTime,{character,room,enabled,shot,interactionActive:presentationInteraction()}));
+}
+listen($('#auto-cinematics'),'click',()=>{
+ autoCinematics=!autoCinematics;preferences.save({autoCinematics});syncPresentationControl();
+ interruptPresentation('preference',{force:true});
+});
+listen(document,'pointerdown',event=>{
+ if(physicalPresentationTarget(event.target)){presentationPointer=event.pointerId;presentationReleaseAt=Infinity;}
+ else interruptPresentation('pointer');
+},{capture:true});
+listen(document,'pointerup',event=>{
+ // Click activation follows pointerup. Retain its coordinates through that event;
+ // a drag with no click is released on the existing animation clock.
+ if(event.pointerId===presentationPointer)presentationReleaseAt=animationTime+100;
+},{capture:true});
+listen(document,'pointercancel',()=>interruptPresentation('pointer-cancel'),{capture:true});
+listen(document,'click',event=>{
+ if(physicalPresentationTarget(event.target)||presentationPointer!==null)interruptPresentation('activation');
+});
+for(const button of [$('#desk-object-action'),...statusButtons]){
+ listen(button,'pointerenter',()=>{presentationHover=button;});
+ listen(button,'pointerleave',()=>{if(presentationHover===button)presentationHover=false;if(presentationPointer===null&&document.activeElement!==button)interruptPresentation('pointer-leave');});
+ listen(button,'blur',()=>interruptPresentation('focus-release'));
+}
+listen(document,'keydown',event=>{
+ if(physicalPresentationTarget(event.target)&&(event.key==='Enter'||event.key===' '))return;
+ interruptPresentation('keyboard');
+},{capture:true});
+listen(document,'focusin',event=>{if(!physicalPresentationTarget(event.target)&&!(presentationPointer!==null&&event.target===svg))interruptPresentation('focus');});
+listen(document,'wheel',()=>interruptPresentation('scroll'),{passive:true,capture:true});
+listen(document,'input',()=>interruptPresentation('control'));
+listen(document,'change',()=>interruptPresentation('control'));
+listen(globalThis.window,'blur',()=>interruptPresentation('window-blur'));
+listen(globalThis.window,'resize',()=>{interruptPresentation('resize');syncDeskAction(deskSnapshot());physicalStatus.project({force:true});});
+const statusResizeObserver=globalThis.ResizeObserver?new ResizeObserver(()=>{physicalStatus.project({force:true});syncDeskAction(deskSnapshot());}):null;
+statusResizeObserver?.observe($('.stage-wrap'));
+syncPresentationControl();
+
+function renderRig(){renderedPose={...pose,...idleOverlay,...sensoryOverlay,...microOverlay,...lifeOverlay,...deskOverlay};rig.setPose(renderedPose);head?.setPose(renderedPose);syncHeld();life.updateContacts(rig.getGripPose('right'),rig.getGripLayer('right'));idlePerformance.updateContact(rig.getGripPose('right'),rig.getGripLayer('right'));deskProps.updateContact(rig.getGripPose('right'),rig.getGripLayer('right'));scene.setCastContact?.(rig.getAnchors());}
+function cancelLife({preserveDesk=false,workInterrupt=false}={}){interruptEntertainment();const visible=Object.keys(lifeOverlay).length>0||Object.keys(deskOverlay).length>0;life.cancel({retire:workInterrupt});lifeOverlay={};if(!preserveDesk)cancelDesk();if(visible)renderRig();}
+function deskSourceReady(){return deskSourceEligible({observation,attached:!!attachedSource,feedCurrent:feedStatus==='current',demoState:state});}
+// Reuse the bounded persisted discovery count; previews never advance a story.
+function comedyVariant(kind){return (discoveryJournal.snapshot().entries[kind]?.count??0)%2;}
+function deskAllowed(){return !disposed&&!busy&&!paused&&!document.hidden&&!manualOverride&&!appearanceLoading&&demoTransport!=='stopped'&&$('#office-life').checked&&!$('#reduced-motion').checked&&!Object.keys(held).length&&deskSourceReady();}
+function deskPoseSettled(){return ['leftShoulder','leftElbow','leftWrist','rightShoulder','rightElbow','rightWrist','lean','recline','shiftX'].every(key=>Math.abs((renderedPose[key]??0)-(pose[key]??0))<=2);}
+function deskSnapshot(){return deskProps.snapshot()??(maintenance?{id:maintenance.id,kind:'wrist-check',preview:maintenance.preview,character,stage:maintenance.stage,progress:maintenance.progress,visible:true,canInteract:false,owner:'robot'}:deskReturn?{kind:'wrist-check',stage:'interrupt-return',interrupted:true,visible:true,canInteract:false}:null);}
+function syncDeskAction(task){
+ const button=$('#desk-object-action'),visible=!!task?.canInteract&&deskAllowed();
+ if(!visible){if(!button.hidden){if(document.activeElement===button)svg.focus({preventScroll:true});button.hidden=true;}deskActionKey='';return;}
+ const label=task.kind==='desk-top'?'Give the spinning top a gentle nudge':'Gently bob the rubber duck';
+ if(deskActionKey!==task.id){button.setAttribute('aria-label',label);button.title=label;deskActionKey=task.id;}
+ button.hidden=false;
+ if(task.position){
+  const matrix=svg.getScreenCTM(),parent=button.offsetParent;
+  if(matrix&&parent){const point=new DOMPoint(task.position.x,task.position.y).matrixTransform(matrix),box=parent.getBoundingClientRect();button.style.left=(point.x-box.left-parent.clientLeft)+'px';button.style.top=(point.y-box.top-parent.clientTop)+'px';}
+ }
+}
+function cancelDesk(){deskProps.cancel();maintenance=null;deskReturn=null;deskOverlay={};syncDeskAction(null);encounter.sample('desk',null,null,animationTime);}
+function interruptDesk(){
+ const current=deskSnapshot();if(current&&!current.interrupted){sound.cancelDecorative();entertainmentDirector.interrupt();}
+ if(maintenance){deskReturn={from:{...deskOverlay},at:animationTime};maintenance=null;}
+ deskProps.interrupt(animationTime);syncDeskAction(null);encounter.sample('desk',null,null,animationTime);
+}
+function beginDesk(kind,{id='desk-preview-'+(++deskSerial),preview=false}={}){
+ const office=life.snapshot();
+ if(!deskAllowed()||!deskPoseSettled()||deskSnapshot()||office.foreground||office.background||office.reaction||office.pending||atmosphere.snapshot()?.event||idlePerformance.ownsPen)return false;
+ // Capture the visible starting pose so a natural idle gesture never jumps.
+ const frozen={...renderedPose};idlePerformance.cancel();idleOverlay={};sensoryOverlay={};microOverlay={};idleApplied=false;
+ if(kind==='wrist-check')maintenance={id,preview,basePose:frozen,at:animationTime,progress:0,stage:'raise',cued:false};
+ else if(!deskProps.begin(kind,animationTime,{id,preview,character,basePose:frozen,variant:preview?0:comedyVariant(kind)}))return false;
+ trace('desk.begin',{id,propKind:kind,preview});return true;
+}
+function sampleDesk(){
+ const wasActive=!!deskSnapshot();
+ if(wasActive&&!deskAllowed())interruptDesk();
+ deskOverlay=deskProps.sample(animationTime,pose)??{};
+ if(maintenance){
+  const task=maintenance,p=Math.min(1,(animationTime-task.at)/MAINTENANCE_DURATION_MS),sample=sampleMaintenance({character,progress:p,basePose:task.basePose});
+  task.progress=p;task.stage=sample.stage;deskOverlay=sample.pose;
+  if(!task.cued&&p>=MAINTENANCE_CUE_PROGRESS){task.cued=true;if(p<1)cue('joint-check',{id:task.id+'-joint',x:rig.getGripPose('right').x,decorative:true});}
+  if(p>=1){maintenance=null;deskOverlay={};}
+ }else if(deskReturn){
+  deskOverlay={};
+  const t=smoothstep(Math.min(1,(animationTime-deskReturn.at)/350));
+  for(const [key,value] of Object.entries(deskReturn.from))deskOverlay[key]=typeof value==='number'?lerp(value,typeof pose[key]==='number'?pose[key]:0,t):t<1?value:pose[key];
+  if(t>=1){deskReturn=null;deskOverlay={};}
+ }
+ if(wasActive||deskSnapshot())renderRig();
+ const task=deskSnapshot();
+ encounter.sample('desk',task&&!task.interrupted?task.kind:null,task&&!task.interrupted?task:null,animationTime);
+ syncDeskAction(task);return !!task;
+}
+function interactDesk(){
+ const task=deskProps.snapshot();
+ if(!deskAllowed()||!task?.canInteract)return false;
+ const changed=deskProps.interact(animationTime);
+ if(changed){trace('desk.interact',{id:task.id,propKind:task.kind,preview:task.preview});syncDeskAction(deskProps.snapshot());}
+ return changed;
+}
+listen($('#desk-object-action'),'click',interactDesk);
+listen(svg,'click',event=>{if(event.target.closest?.('[data-desk-prop]'))interactDesk();});
+function clearSensory(){awareness.reset();sensoryOverlay={};idleOverlay={};microOverlay={};cosmeticPenAngle=0;behaviorLabel='';svg.dataset.behavior='';renderRig();}
 function targetForGaze(){
  if(observation||manualOverride||!busy)return null;
  if(propPoses.incoming?.visible)return {...propPoses.incoming,view:'left'};
@@ -82,7 +321,7 @@ function syncHeld(){for(const [name,h]of Object.entries(held)){
  put(name,{visible:true,...propAtGrip(g,contact),...h.render});
 }}
 function hold(name,side,point,rotation=0,scale=1){idlePerformance.cancel();held[name]={side,point,rotation,scale,followAngle:false};syncHeld();trace('contact',{name,side});cue(name==='pen'?'pen':name==='paper'||name==='note'?'paper':'impact',{x:propPoses[name]?.x});}
-function hide(name){detach(name);put(name,{visible:false});}
+function hide(name){detach(name);put(name,{visible:false});if(name==='incoming'||name==='capsule')polish.clearTravel();}
 function phase(text){motion=text;svg.dataset.motion=text;$('#motion-phase').textContent=text;trace('phase',{phase:text});describeScene();}
 function roleStatus(view,key){const q=view.quality[key];return q==='current'?(view[key]?'active':'inactive'):q==='stale'?'last known '+(view[key]?'active':'inactive'):'unavailable';}
 function faceLabel(){return pose.view==='front'?pose.expression:pose.view==='thinking'?'thinking hard':pose.view==='working'?'working':'neutral';}
@@ -104,6 +343,57 @@ function syncPoseControls(){
  $('#arm-depth').checked=pose.leftArmDepth==='behind'&&pose.rightArmDepth==='behind';$('#left-arm-depth').checked=pose.leftArmDepth==='behind';$('#right-arm-depth').checked=pose.rightArmDepth==='behind';describeScene();
 }
 function choosePreset(name){for(const b of all('[data-preset]'))b.setAttribute('aria-pressed',String(b.dataset.preset===name));}
+function statusSourceText(){
+ if(!observation)return 'Demonstration · No live connection';
+ const mode=attachedSource?feedLabel()+' · '+feedLabels[feedStatus]:'Saved observations · Not live';
+ const scope=observation.scope;
+ return mode+' · Source '+scope.source+' · Run '+scope.run+' · Worker '+scope.worker+' · Queue '+scope.queue+' · Position '+(observation.cursor??'unknown')+(workFacet==='all'?' · Director: '+roleStatus(observation,'director')+' · Continuity: '+roleStatus(observation,'continuity'):'');
+}
+function syncStatusLabels(){
+ const c=observation||counters(state),q=observation?.quality;
+ const qualify=(value,quality)=>quality==='unavailable'||value==null?'unavailable':String(value)+(quality==='stale'?' (last known)':'');
+ const role=key=>observation?roleStatus(observation,key):(state[key]?'active':'inactive')+' in demonstration';
+ physicalStatus.labels({
+  intake:'pending '+qualify(observation?observation.workload?.pending:state.queued.length,observation?.workload?.pendingQuality)+'; received '+qualify(c.received,q?.received),
+  completed:qualify(c.completed,q?.completed),
+  dispatch:qualify(observation?observation.dispatched?.length:state.dispatched.length,q?.dispatched)+' dispatches',
+  review:qualify(c.reviewCount,q?.reviews)+' review slips',director:role('director'),continuity:role('continuity')
+ },workInspectOpen?workFacet:null);
+}
+function openWorkInspection(facet='all',origin=null,{focusHeading=true}={}){
+ if(facet!=='all'&&!statusButtons.some(button=>button.dataset.statusTarget===facet))return;
+ if(origin&&!origin.closest?.('#work-panel'))workReturnTarget=origin;
+ else if(!workInspectOpen)workReturnTarget=origin??svg;
+ workInspectOpen=true;workFacet=facet;workPage=0;
+ $('main').dataset.inspectingWork='true';
+ $('#inspect-work').setAttribute('aria-expanded','true');
+ renderWorkList();syncStatusLabels();
+ // Consume the physical activation before restoring the wide camera.
+ interruptPresentation('status-inspection',{force:true});
+ physicalStatus.project({force:true});
+ if(focusHeading){$('#work-heading').focus();$('#work-heading').scrollIntoView({block:'nearest'});}
+}
+function returnToWorkstation(){
+ const target=workReturnTarget;
+ workInspectOpen=false;workFacet='all';workPage=0;workReturnTarget=null;
+ delete $('main').dataset.inspectingWork;
+ $('#inspect-work').setAttribute('aria-expanded','false');
+ renderWorkList();syncStatusLabels();
+ interruptPresentation('status-return',{force:true});physicalStatus.project({force:true});
+ const destination=target?.isConnected&&!target.hidden&&target.getClientRects().length?target:svg;
+ destination.focus({preventScroll:true});
+ svg.scrollIntoView({block:'nearest'});
+}
+for(const button of statusButtons)listen(button,'click',()=>openWorkInspection(button.dataset.statusTarget,button));
+listen($('#inspect-work'),'click',event=>openWorkInspection('all',event.currentTarget));
+listen($('#work-view'),'change',event=>openWorkInspection(event.target.value,event.target,{focusHeading:false}));
+listen($('#work-all'),'click',()=>openWorkInspection('all'));
+listen($('#work-return'),'click',returnToWorkstation);
+listen(document,'keydown',event=>{
+ if(event.key==='Escape'&&workInspectOpen){
+  event.preventDefault();event.stopImmediatePropagation();returnToWorkstation();
+ }
+},{capture:true});
 function renderWorkList(){
  const list=$('#work-list');
  const scope=observation?.scope;
@@ -114,16 +404,24 @@ function renderWorkList(){
   expandedWork.clear();workPage=0;
   workScope=nextScope;
  }
- const demo=observation?null:projectDemoWork(state);
- const page=observation?projectObservedWorkPage(observation,workPage):{page:Math.min(workPage,Math.max(0,Math.ceil(demo.length/OBSERVATION_PAGE_SIZE)-1)),pageCount:Math.max(1,Math.ceil(demo.length/OBSERVATION_PAGE_SIZE)),total:demo.length};
+ const scoped=workFacet==='all'?null:projectStatusWorkPage({observation,demoState:state},workFacet,workPage);
+ const demo=observation||scoped?null:projectDemoWork(state);
+ const page=scoped||(observation?projectObservedWorkPage(observation,workPage):{page:Math.min(workPage,Math.max(0,Math.ceil(demo.length/OBSERVATION_PAGE_SIZE)-1)),pageCount:Math.max(1,Math.ceil(demo.length/OBSERVATION_PAGE_SIZE)),total:demo.length});
  workPage=page.page;
- const entries=observation?page.rows:demo.slice(workPage*OBSERVATION_PAGE_SIZE,(workPage+1)*OBSERVATION_PAGE_SIZE);
+ const entries=scoped||observation?page.rows:demo.slice(workPage*OBSERVATION_PAGE_SIZE,(workPage+1)*OBSERVATION_PAGE_SIZE);
+ $('#work-heading').textContent=scoped?.title??'Work';
+ $('#work-view').value=workFacet;
+ $('#work-all').hidden=workFacet==='all';$('#work-return').hidden=!workInspectOpen;
+ const summary=$('#work-inspection-summary');summary.hidden=!scoped;summary.textContent=scoped?.summary??'';
+ const details=$('#work-inspection-details');details.hidden=!scoped;details.replaceChildren();
+ for(const text of scoped?.details??[]){const line=document.createElement('p');line.textContent=text;details.append(line);}
+ const source=$('#work-source-status');source.hidden=false;source.textContent=statusSourceText();
  $('#work-paging').hidden=page.pageCount<2;$('#work-page').textContent=`${workPage+1} / ${page.pageCount} · ${page.total} entries`;
  $('#work-previous').disabled=workPage===0;$('#work-next').disabled=workPage+1>=page.pageCount;
  const ids=new Set(entries.map(row=>row.id));
  for(const [id,row]of workRows){if(!ids.has(id)){row.el.remove();workRows.delete(id);}}
  const empty=$('#work-empty');if(empty)empty.remove();
- if(!entries.length){const p=document.createElement('p');p.id='work-empty';p.className='work-empty';p.textContent=observation?'No work items were reported.':'Work will appear here as assignments arrive.';list.replaceChildren(p);return;}
+ if(!entries.length){const text=scoped?scoped.emptyText:observation?'No work items were reported.':'Work will appear here as assignments arrive.';list.replaceChildren();if(text){const p=document.createElement('p');p.id='work-empty';p.className='work-empty';p.textContent=text;list.append(p);}return;}
  for(let i=0;i<entries.length;i++){
   const entry=entries[i];let row=workRows.get(entry.id);
   if(!row){
@@ -153,9 +451,13 @@ function renderWorkList(){
 function renderState(){
  const c=observation||counters(state),quality=observation?.quality;
  $('#source-mode').textContent=attachedSource?`${feedLabel()} \u00b7 ${feedLabels[feedStatus]}`:observation?'Saved observations · Not live':'Demonstration · No live connection';
- const source=$('#work-source-status');source.hidden=!observation;source.textContent=observation?'Director: '+roleStatus(observation,'director')+' · Continuity: '+roleStatus(observation,'continuity'):'';renderWorkList();
+ renderWorkList();syncStatusLabels();
  scene.setPending({count:observation?observation.workload?.pending:state.queued.length,quality:observation?observation.workload?.pendingQuality:'demonstration'});
  scene.setState({...c,intake:observation?'off':state.intake,director:observation?(quality.director==='current'?observation.director:null):state.director,continuity:observation?(quality.continuity==='current'?observation.continuity:null):state.continuity});
+ const live=!!attachedSource&&attachedSource.provenance!=='fixture'&&feedStatus==='current';
+ scene.setReviewStampFlags(observation?[]:state.reviews.slice(0,8).map(id=>stampedReviewIds.has(id)));
+ const increases=countTracker(observation?JSON.stringify(observation.scope):'demo-'+demoGeneration,c,quality,!observation||live);
+ if(increases.length){polish.count(increases,$('#reduced-motion').checked);if(!observation||live)cue('counter-click',{x:768,intensity:.25});}
  const label=(key,value,facet)=>`${key} ${value??'—'}${quality?.[facet]==='stale'?' (last known)':quality?.[facet]==='unavailable'?' (unknown)':''}`;
  $('#count-summary').textContent=[label('Pending',observation?observation.workload?.pending:state.queued.length,'workerQueue'),label('Received',c.received,'received'),label('Completed',c.completed,'completed'),label('Needs review',c.reviewCount,'reviews')].join(' · ');
  $('#activity').textContent=observation?`${observation.activity||'Activity unavailable'}${quality.activity==='stale'?' (last known)':''} · ${attachedSource?feedLabel():'Imported file'}`:state.status;
@@ -169,8 +471,9 @@ function renderState(){
 }
 function record(type,extra={}){
  const event={id:`run-${runNumber}-event-${++eventNumber}`,type,...extra},previous=state;
- state=applyPreviewEvent(state,event);renderState();trace('event',{event:{...event}});
+ state=applyPreviewEvent(state,event);if(state!==previous&&(type==='intake'||type==='work.started'||type==='role'&&event.active))interruptDesk();renderState();trace('event',{event:{...event}});
  if(state===previous)return;
+ if(type==='intake'||type==='work.started'||type==='role'&&event.active)interruptPresentation('accepted-work');
  if(type==='idle')demoTransport='idle';
  updateWorkload();
  if(type==='intake'&&!previous.received.includes(event.item)){
@@ -197,7 +500,9 @@ function record(type,extra={}){
 function updateDemoEventControls(){const enabled=busy&&!observation&&state.phase==='working'&&!paused;$('#demo-intake').disabled=!enabled||extraIntakeBusy;$('#demo-director').disabled=!enabled;$('#demo-continuity').disabled=!enabled;}
 function setBusy(value){busy=value;if(value)demoTransport='active';$('#preview-demo').disabled=value||!!attachedSource;$('#preview-demo').textContent=value?'Working…':attachedSource?'Preview a work cycle':observation?'Back to demonstration':'Preview a work cycle';$('#play-cycle').disabled=value||!!observation;$('#stop-cycle').disabled=!value;$('#pause-cycle').disabled=!value;$('#outcome').disabled=value||!!observation;$('#long-work').disabled=value||!!attachedSource;$('#clear-review').disabled=value||!!observation||!state.reviews.length;updateDemoEventControls();}
 function clearIdlePose(){if(!idleApplied)return;idleOverlay={};idleApplied=false;idleLabel='';renderRig();}
-function pauseMotion(){
+function pauseMotion({preserveDesk=false,workInterrupt=false}={}){
+ presentationWork=null;interruptPresentation(workInterrupt?'work-priority':'stop');
+ mechanical.clear();polish.clear();if(workInterrupt){atmosphereDirector.cancelEvent();encounter.sample('window',null,null,animationTime);}else clearAtmosphere();microOverlay={};sound.setAmbientRoom(null);dj.clearDuck();
  const wasBusy=busy;
  const idleWasActive=idleApplied||idlePerformance.ownsPen;
  idlePerformance.cancel();
@@ -205,7 +510,7 @@ function pauseMotion(){
   idleOverlay={};sensoryOverlay={};idleApplied=false;
   renderRig();
  }
- cancelLife();
+ cancelLife({preserveDesk,workInterrupt});
  if(wasBusy){
   demoTransport='stopped';
   pose={...renderedPose};
@@ -213,7 +518,7 @@ function pauseMotion(){
  }
  if(held.pen&&penClear)held.pen.rotation+=cosmeticPenAngle;
  penClear=false;idleApplied=false;manualOverride=true;
- dj.observe(null);++epoch;++presentationClock;sound.reset(epoch);
+ dj.observe(null);++epoch;++presentationClock;sound.reset(epoch,{preserveWeather:workInterrupt});
  clearSensory();penProgress=null;penPerformer=null;extraIntakeBusy=false;paused=false;setBusy(false);
  if(wasBusy&&!observation){
   for(const role of ['director','continuity']){
@@ -246,7 +551,12 @@ function tween(duration,draw,token,{linear=false,semantic=false}={}){
   requestAnimationFrame(frame);
  });
 }
-function movePose(target,duration,token,draw){const from={...pose},to={...pose,...target};return tween(duration,t=>{const step={...to};for(const k of Object.keys(to))if(typeof to[k]==='number')step[k]=lerp(from[k]??0,to[k],t);showPose(step,t===1);draw?.(t);},token);}
+function movePose(target,duration,token,draw){
+ const from={...pose},to={...pose,...target},style=$('#working-personality').checked?character:null;
+ const precision=motion.startsWith('Writing')||motion.includes('rolling')||motion.includes('Sliding the result')||motion.includes('Closing the carrier')||Object.keys(target).every(k=>k.endsWith('Grip')||k.endsWith('GripAmount'));
+ if(style&&!precision&&!$('#reduced-motion').checked)trace('motion.style',{style:MOTION_STYLES[style],character:style,phase:motion});
+ return tween(duration,t=>{const q=characterProgress(style,t,{precision,reduced:$('#reduced-motion').checked});const step={...to};for(const k of Object.keys(to))if(typeof to[k]==='number')step[k]=lerp(from[k]??0,to[k],q);showPose(step,t===1);draw?.(q);},token);
+}
 function contactPose(targets,body={}){
  let next={...pose,...body,recline:0,leftArmDepth:body.leftArmDepth??'front',rightArmDepth:body.rightArmDepth??'front',blink:false};
  for(const [side,target]of Object.entries(targets)){const result=solveContact(side,target,next,{preferElbowOut:character==='pixel'&&next.view==='working'});if(result.error>4)throw new Error(`${side} hand cannot reach this contact (${result.error.toFixed(1)} px)`);next=result.pose;}
@@ -255,18 +565,160 @@ function contactPose(targets,body={}){
 async function reach(targets,body,duration,token,draw){if(!motion.startsWith('Writing'))cue('servo',{x:Object.values(targets)[0]?.x});return movePose(contactPose(targets,body),duration,token,draw);}
 async function closeGrip(side,mode,token){await movePose({[side+'Grip']:mode,[side+'GripAmount']:1},220,token);}
 async function openGrip(side,token){await movePose({[side+'GripAmount']:0},220,token);showPose({[side+'Grip']:'open'});}
-function deskReset(){for(const n of Object.keys(held))detach(n);held={};hide('paper');hide('note');hide('cap');hide('incoming');put('queued',{visible:false,...A.intake,rotation:0,scale:1});scene.setPaperShape(0);scene.setInk(0);scene.setCapsuleOpen(false);scene.setCapsuleLoaded(false);put('pen',{visible:true,...A.restingPen,scale:1});scene.placeProp('capsule',scene.storageLayer);put('capsule',{visible:true,...A.capsuleStorage,rotation:0,scale:1});}
+function deskReset(){for(const n of Object.keys(held))detach(n);held={};hide('paper');hide('note');hide('cap');hide('incoming');put('queued',{visible:false,...A.intake,rotation:0,scale:1});scene.setPaperShape(0);scene.setInk(0);scene.setDocumentStamp('paper',null);scene.setDocumentStamp('note',null);put('stamp',{visible:true,...STAMP_REST});scene.setCapsuleGlint('intake',0);scene.setCapsuleGlint('outlet',0);scene.setCapsuleOpen(false);scene.setCapsuleLoaded(false);put('pen',{visible:true,...A.restingPen,scale:1});scene.placeProp('capsule',scene.storageLayer);put('capsule',{visible:true,...A.capsuleStorage,rotation:0,scale:1});}
 function pointOnProp(name,point){const p=propPoses[name],r=p.rotation*Math.PI/180;return{x:p.x+p.scale*(point.x*Math.cos(r)-point.y*Math.sin(r)),y:p.y+p.scale*(point.x*Math.sin(r)+point.y*Math.cos(r))};}
 // All side IDs are viewer-relative: the robot's left arm is 'right'.
-const intakePinch={x:-58,y:-18},rightPinch={x:30,y:-31},penPinch={x:-26,y:0};
-async function layPaper(token){phase('Lowering the sheet onto the work mat');await reach({left:{x:A.writing.x+intakePinch.x,y:A.writing.y+intakePinch.y,angle:0}},{shiftX:-48,lean:4,view:'working'},1150,token,t=>{held.paper.rotation=lerp(held.paper.startRotation??-12,0,t);scene.setPaperBend?.(.7*(1-t));syncHeld();});detach('paper');put('paper',{visible:true,...A.writing,rotation:0,scale:1});await openGrip('left',token);}
-async function pickRight(name,token){phase('Taking the sheet by its rear edge');const contact=pointOnProp(name,rightPinch);await reach({right:{...contact,angle:15}},{shiftX:-30,lean:4,view:'working'},850,token);await closeGrip('right','sheet',token);hold(name,'right',rightPinch,0);}
-async function fileReview(name,reviewId,item,token,retainedNote=false){
- if(!held[name])await pickRight(name,token);phase('Carrying the sheet to review');const y=A.review.y-Math.min(7,state.reviews.length)*2.7;
- await reach({right:{x:A.review.x+rightPinch.x,y:y+rightPinch.y-24,angle:-16}},{shiftX:180,lean:8,view:'right'},1120,token,t=>{held[name].rotation=-8*Math.sin(Math.PI*t);if(name==='paper')scene.setPaperBend?.(.45*t);syncHeld();});
- await reach({right:{x:A.review.x+rightPinch.x,y:y+rightPinch.y,angle:-8}},{},330,token,t=>{if(name==='paper')scene.setPaperBend?.(.45*(1-t));syncHeld();});
+const intakePinch={x:-58,y:-18},nearIntakePinch={x:50,y:-15},rightIntakePinch={x:50,y:-31};
+const rightPinch={x:30,y:-31},reviewPinch={x:-40,y:-31},penPinch={x:-26,y:0};
+const outletClearance={x:930,y:470,angle:-15};
+const clearOutletBody={shiftX:60,lean:0};
+function intakeBendPoint(pinch,amount){
+ if(pinch===intakePinch)return pinch;
+ // Match the flat sheet's skew and scale around its far edge in scene.js.
+ const dx=(pinch.x-intakePinch.x)*(1-.08*amount);
+ return {x:intakePinch.x+dx,y:pinch.y+Math.tan(-8*amount*Math.PI/180)*dx};
+}
+function bendIntakePaper(pinch,amount){
+ scene.setPaperBend(amount);
+ held.paper.point=intakeBendPoint(pinch,amount);
+}
+// The spare hand stays on the far side of the desk during the cross-body reach.
+const sparePaperHand=(shiftX,y)=>({x:703+shiftX,y,angle:0});
+const rightPaperBody=(shiftX,lean,view)=>({shiftX,lean,view,leftArmDepth:'behind'});
+
+async function retrievePaperWithRightHand(token){
+ await movePose(contactPose({left:sparePaperHand(0,494)},{view:'left'}),420,token);
+ const reachWithSpare=(right,shiftX,lean,view,duration,draw)=>
+  reach({right,left:sparePaperHand(shiftX,625)},rightPaperBody(shiftX,lean,view),duration,token,draw);
+ await reachWithSpare({x:583,y:548,angle:35},-126,-3,'left',520);
+ await reachWithSpare({x:481,y:539,angle:45},-225,-6,'left',440);
+ await reachWithSpare({...pointOnProp('paper',rightIntakePinch),angle:39},-268,-10,'left',430);
+ await closeGrip('right','sheet',token);
+ hold('paper','right',rightIntakePinch,A.intake.rotation);
+ await reachWithSpare({x:467,y:520,angle:56},-245,-6,'working',430,t=>{
+  bendIntakePaper(rightIntakePinch,.7*t);syncHeld();
+ });
+ await reachWithSpare({x:587,y:536,angle:55},-139,-3,'working',520);
+}
+
+async function layPaper(token,pinch){
+ if(pinch===rightIntakePinch){
+  phase('Lowering the sheet onto the work mat');
+  await reach({right:{x:745,y:545,angle:36}},rightPaperBody(-45,-2,'working'),480,token,t=>{
+   held.paper.rotation=lerp(held.paper.startRotation??-12,-6,t);
+   bendIntakePaper(pinch,lerp(.7,.25,t));syncHeld();
+  });
+  await reach({right:{x:A.writing.x+pinch.x,y:A.writing.y+pinch.y,angle:12}},
+   rightPaperBody(-35,3,'working'),670,token,t=>{
+    held.paper.rotation=lerp(-6,0,t);
+    bendIntakePaper(pinch,.25*(1-t));syncHeld();
+   });
+  detach('paper');put('paper',{visible:true,...A.writing,rotation:0,scale:1});await openGrip('right',token);
+  await movePose(contactPose({left:sparePaperHand(-35,494)},rightPaperBody(-35,3,'working')),280,token);
+  showPose({leftArmDepth:'front'});
+  return;
+ }
+ phase('Lowering the sheet onto the work mat');
+ await reach({left:{x:A.writing.x+pinch.x,y:A.writing.y+pinch.y,angle:0}},
+   {shiftX:pinch===nearIntakePinch?65:-48,lean:pinch===nearIntakePinch?-6:4,view:'working',leftElbowInward:0},1150,token,t=>{
+    held.paper.rotation=lerp(held.paper.startRotation??-12,0,t);
+    bendIntakePaper(pinch,.7*(1-t));syncHeld();
+   });
+ detach('paper');put('paper',{visible:true,...A.writing,rotation:0,scale:1});await openGrip('left',token);
+}
+async function pickRight(name,token,pinch=rightPinch){
+ phase('Taking the sheet by its rear edge');
+ const contact=pointOnProp(name,pinch);
+ const routing=pinch===reviewPinch;
+ const inward=routing&&character==='atlas'&&name==='note'?1:0;
+ const body=inward?{shiftX:55,lean:10}
+   :name==='note'?{shiftX:routing?100:128,lean:4}:{shiftX:routing?-100:-30,lean:4};
+ if(inward){
+  await reach({right:outletClearance},{...clearOutletBody,view:'working',rightElbowInward:1},350,token);
+ }
+ await reach({right:{...contact,angle:inward?-30:15}},{...body,view:'working',rightElbowInward:inward},850,token);
+ await closeGrip('right','sheet',token);hold(name,'right',pinch,0);
+}
+async function fileReview(name,reviewId,item,token,retainedNote=false,stamped=false){
+ const atlas=character==='atlas',aureus=character==='aureus';
+ if(!held[name])await pickRight(name,token,atlas||aureus?reviewPinch:rightPinch);
+ phase('Carrying the sheet to review');
+ const turnClear=atlas&&!pose.rightElbowInward;
+ if(turnClear){
+  // Leave the mat with the usual bend and swivel alongside the shell.
+  await reach({right:{x:920,y:490,angle:-65}},{shiftX:40,lean:0,view:'right'},540,token);
+  await movePose({rightElbowInward:1},220,token);
+ }
+ const y=A.review.y-Math.min(7,state.reviews.length)*2.7;
+ const pinch=held[name].point;
+ // Atlas reaches past the shell along the clear tabletop before lowering into the tray.
+ const approach=atlas?{shiftX:85,lean:8,rightElbowInward:.8}:aureus?{shiftX:110,lean:-5}:{shiftX:180,lean:8};
+ const seat=atlas?{shiftX:105,lean:10,rightElbowInward:.6}:aureus?{shiftX:120,lean:5}:{};
+ await reach({right:{x:A.review.x+pinch.x,y:y+pinch.y-24,angle:atlas?0:aureus?-40:-16}},
+   {...approach,view:'right'},turnClear?680:1120,token,t=>{held[name].rotation=-8*Math.sin(Math.PI*t);if(name==='paper')scene.setPaperBend?.(.45*t);syncHeld();});
+ await reach({right:{x:A.review.x+pinch.x,y:y+pinch.y,angle:atlas?-20:aureus?-100:-8}},
+   seat,330,token,t=>{if(name==='paper')scene.setPaperBend?.(.45*(1-t));syncHeld();});
  detach(name);put(name,{visible:true,x:A.review.x,y,rotation:0,scale:1});await openGrip('right',token);hide(name);
+ if(stamped)stampedReviewIds.add(reviewId);
  record('review.open',{item,reviewId,retainedNote,label:retainedNote?'Separate review note placed on the unresolved pile':'Flagged paper placed directly on the unresolved review pile'});
+}
+async function stampPaper(name,type,token){
+ const sheet=propPoses[name],target=stampContact(sheet);
+ if(!target||Object.keys(held).length)return false;
+ const park={x:STAMP_REST.x+STAMP_GRIP.x,y:STAMP_REST.y+STAMP_GRIP.y,angle:12};
+ const atlasNote=name==='note'&&character==='atlas';
+ const aureusNote=name==='note'&&character==='aureus';
+ const down={x:target.x+STAMP_GRIP.x,y:target.y+STAMP_GRIP.y,angle:atlasNote?20:aureusNote?-40:12};
+ const lift={...park,y:park.y-26},above={...down,y:down.y-30,angle:atlasNote?80:down.angle};
+ const home={shiftX:30,lean:2,view:'working',rightElbowInward:0};
+ const liftBody={...home,rightElbowInward:atlasNote?1:0};
+ const work=atlasNote?{shiftX:100,lean:5,view:'working',rightElbowInward:1}
+   :aureusNote?{shiftX:80,lean:0,view:'working'}
+   :{shiftX:name==='note'?128:-60,lean:4,view:'working'};
+ // Preflight the same canonical contacts used by the established cast rigs.
+ let planned={...pose};
+ try{
+  for(const [point,body]of [[park,home],[lift,liftBody],[above,work],[down,work],[above,work],[lift,home],[park,home]]){
+   const solved=solveContact('right',point,{...planned,...body,recline:0},{preferElbowOut:character==='pixel'});
+   if(solved.error>3)throw Error('Stamp contact outside registered reach');
+   planned=solved.pose;
+  }
+ }catch(error){trace('stamp.skipped',{name,reason:error.message});return false;}
+ phase('Picking up the rubber stamp');
+ await reach({right:park},home,680,token);
+ await closeGrip('right','capsule',token);
+ hold('stamp','right',STAMP_GRIP,0);
+ phase('Lifting the stamp clear of the desk');
+ await reach({right:lift},liftBody,320,token);
+ phase('Positioning the stamp above the document');
+ await reach({right:above},work,570,token);
+ phase('Pressing the rubber stamp against the paper');
+ await reach({right:down},work,280,token);
+ const mark=stampImpression(propPoses[name],propPoses.stamp);
+ if(mark){
+  scene.setDocumentStamp(name,type,mark);
+  trace('stamp.contact',{name,disposition:type,mark,stamp:{...propPoses.stamp},paper:{...propPoses[name]}});
+  cue('stamp-thunk',{x:target.x,intensity:.85});
+ }else trace('stamp.skipped',{name,reason:'Rendered pad missed the page contact'});
+ await tween(140,()=>{},token);
+ phase('Lifting the stamped pad');
+ await reach({right:above},work,300,token);
+ await reach({right:lift},home,570,token);
+ phase('Returning the rubber stamp to its resting place');
+ await reach({right:park},home,340,token);
+ detach('stamp');put('stamp',{visible:true,...STAMP_REST});await openGrip('right',token);
+ return !!mark;
+}
+function travelCapsule(kind,time){
+ const reduced=$('#reduced-motion').checked,route=kind==='intake'?A.intakeRoute:A.outboundRoute;
+ const {progress,...carrier}=capsulePose(route,time,{reduced});
+ polish.travel(kind,progress,reduced);mechanical.travel(kind,progress,reduced);scene.setCapsuleGlint(kind,reduced?0:progress);
+ put(kind==='intake'?'incoming':'capsule',{visible:time<1,...carrier,scale:1});
+}
+function vent(kind,id){
+ const reduced=$('#reduced-motion').checked;
+ mechanical.vent(kind,animationTime,reduced);
+ cue('valve-hiss',{id,x:kind==='intake'?A.intake.x:A.outlet.x,intensity:.6});
 }
 async function writePaper(token){
  phase('Picking up the pen');await reach({left:{x:665,y:607,angle:0},right:{...pointOnProp('pen',penPinch),angle:10}},{shiftX:-20,lean:4,view:'working'},1000,token);
@@ -274,6 +726,7 @@ async function writePaper(token){
  await movePose({leftGrip:'sheet',leftGripAmount:.7},200,token);
  const passes=$('#long-work').checked?8:1;
  for(let pass=0;pass<passes;pass++){
+  presentationWork=null;
   phase('Considering the assignment with the pen clear of the paper');
   await reach({right:{x:800,y:564,angle:18}},{view:'thinking'},420,token);
   penPerformer=awareness;penProgress=0;penClear=true;if($('#working-personality').checked&&pass%3===0)cue('thought',{x:768});await tween((passes>1?3800:700)/Math.min(workPace({observation,feedCurrent:!!attachedSource&&feedStatus==='current',demoState:state}),1+workshopPressure*.55),t=>{penProgress=t;},token);
@@ -281,12 +734,14 @@ async function writePaper(token){
   phase('Writing with the nib on the paper');
   for(let row=0;row<3;row++){
    // Land one stroke before the first endpoint so all four strokes move the nib.
-   const nib={x:713,y:618+row*4},r=117*Math.PI/180,contact={x:nib.x-26*Math.cos(r),y:nib.y-26*Math.sin(r),angle:18};
+   const first=documentStroke(row,0),nib={x:A.writing.x+first.x,y:A.writing.y+first.y},r=117*Math.PI/180,contact={x:nib.x-26*Math.cos(r),y:nib.y-26*Math.sin(r),angle:18};
    await reach({left:{x:665,y:607,angle:0},right:contact},{shiftX:-40,lean:4,view:'working'},350,token,t=>{held.pen.rotation=lerp(held.pen.rotation,117,t);syncHeld();});
    // Seed the landed nib before the first endpoint, including settled motion.
    scene.addInkPoint(propPoses.pen.x-A.writing.x,propPoses.pen.y-A.writing.y,row);
+   // A short closeup fits the settled writing passage, away from head-view blends.
+   if(row===0)presentationWork={kind:'pen-work',id:demoGeneration+'/'+runNumber};
    for(let stroke=0;stroke<4;stroke++){
-    const x=720+stroke*7,nib={x,y:618+row*4+(stroke%2)*1.5};
+    const point=documentStroke(row,stroke+1),nib={x:A.writing.x+point.x,y:A.writing.y+point.y};
     const strokeId=`nib-${pass}-${row}-${stroke}`;
     let priorNib={...propPoses.pen};
     await reach({right:{x:nib.x-26*Math.cos(r),y:nib.y-26*Math.sin(r),angle:18}},{},125/Math.min(workPace({observation,feedCurrent:!!attachedSource&&feedStatus==='current',demoState:state}),1+workshopPressure*.55),token,t=>{
@@ -297,6 +752,7 @@ async function writePaper(token){
    }
   }
  }
+ presentationWork=null;
  penClear=false;cosmeticPenAngle=0;
  phase('Returning the pen to its resting place');
  const r=A.restingPen.rotation*Math.PI/180;await reach({right:{x:A.restingPen.x-26*Math.cos(r),y:A.restingPen.y-26*Math.sin(r),angle:10}},{shiftX:-20,lean:4},700,token,t=>{held.pen.rotation=lerp(117,A.restingPen.rotation,t);syncHeld();});
@@ -316,15 +772,17 @@ async function loadCapsule(token) {
  const support={...supportAt(center),angle:15};
  const rollPinch={x:-25,y:0};
  phase('Retrieving the empty carrier from beneath the desk');
- // The stored carrier is always rendered behind the opaque desk. The robot's
- // left arm (viewer right) enters that layer, takes it, and raises it into view.
+ // The elbow and fingers both clear the painted desktop at this waypoint.
+ // Change depth there so the same arm can lower behind the desk and rise again.
+ const clearance={x:892,y:482,angle:-15};
+ await reach({right:clearance},{shiftX:90,lean:0,view:'working',rightArmDepth:'front',rightElbowInward:0},440,token);
+ showPose({rightArmDepth:'behind'});
  await reach({right:{...supportAt(A.capsuleStorage),angle:20}},
-   {shiftX:118,lean:0,view:'working',rightArmDepth:'behind'},850,token);
+   {rightArmDepth:'behind'},510,token);
  await closeGrip('right','capsule',token);
  hold('capsule','right',carrierSupport,0);
  phase('Lifting the empty carrier above the desk');
- await reach({right:{...supportAt({x:dock.x,y:500}),angle:5}},
-   {rightArmDepth:'behind'},680,token);
+ await reach({right:clearance},{rightArmDepth:'behind'},680,token);
  showPose({rightArmDepth:'front'});
  phase('Holding the carrier and unscrewing its cap');
  await reach({right:{...supportAt(dock),angle:20},left:{...capOnDock,angle:-35}},
@@ -381,55 +839,113 @@ async function loadCapsule(token) {
    t=>{held.cap.rotation=15*Math.sin(Math.PI*t);syncHeld();});
  hide('cap');
  scene.setCapsuleOpen(false);
- cue('impact',{x:center.x});
+ cue('latch-click',{x:center.x});
  await openGrip('left',token);
 }
 async function playCycle(){
  if(observation)return;
  ++importRequest;
- pauseMotion();manualOverride=false;const token=epoch;
+ const hadDesk=!!deskSnapshot();if(hadDesk)interruptDesk();
+ pauseMotion({preserveDesk:hadDesk,workInterrupt:true});manualOverride=false;const token=epoch;
  if(state.activeItem!==null)record('sample.interrupted',{item:state.activeItem,label:'A new demonstration started after this sample was stopped'});
  setBusy(true);++runNumber;awareness=createAwareness({character,seed:runNumber});
  const item=`sample-${runNumber}`,reviewId=`review-${runNumber}`,outcome=$('#outcome').value;demoTitles.set('work:'+item,'Assignment '+runNumber);deskReset();choosePreset('');
+ // The split review slip is desk stationery. Its marked face stays beside the result until pickup.
+ if(outcome==='split')put('note',{visible:true,x:995,y:569,rotation:0,scale:1});
  $('#sample-note').textContent={dispatch:'The sample will complete, load and send one result.',local:'The completed sheet will stay on the desk.',review:'This flagged sheet goes directly to the review pile.',split:'A safe result will be sent and a separate review note retained.'}[outcome];
  try{
   if(state.director)record('role',{role:'director',active:false,label:'Previous demonstration Director activity ended'});
   if(state.continuity)record('role',{role:'continuity',active:false,label:'Previous demonstration Continuity activity ended'});
-  await movePose(presets.rest,650,token);phase('Assignment capsule travelling into INTAKE');detach('incoming',scene.propsLayer);
+  await movePose({...presets.rest,...($('#reduced-motion').checked?{}:{view:'left',gazeX:-.55})},650,token);phase('Assignment capsule travelling into INTAKE');detach('incoming',scene.propsLayer);
   let intakeSound=false,printerSound=false;
-  await tween(1630,t=>{put('incoming',{visible:t<1,...routePoint(A.intakeRoute,t),scale:1});if(!intakeSound){intakeSound=true;cue('intake',{id:`intake-${item}`,x:A.intakeRoute[0][0],endX:A.intake.x,travelRoute:A.intakeRoute});}},token,{linear:true});
-  hide('incoming');phase('The intake prints a new assignment');record('intake',{item,flagged:outcome==='review',reviewRoute:outcome==='review',reviewId,label:outcome==='review'?'Flagged intake observed with an established review route':'New assignment received at INTAKE'});
+  await tween(1630,t=>{travelCapsule('intake',t);if(!intakeSound){intakeSound=true;cue('intake',{id:`intake-${item}`,x:A.intakeRoute[0][0],endX:A.intake.x,travelRoute:A.intakeRoute,easedTravel:true});}},token,{linear:true});
+  hide('incoming');vent('intake','vent-'+item);phase('The intake prints a new assignment');record('intake',{item,flagged:outcome==='review',reviewRoute:outcome==='review',reviewId,label:outcome==='review'?'Flagged intake observed with an established review route':'New assignment received at INTAKE'});
+  const atlas=character==='atlas',aureus=character==='aureus',rightIntake=!atlas&&!aureus;
   scene.placeProp('paper',scene.intakePaperLayer);
-  await tween(650,t=>{put('paper',{visible:true,x:A.intake.x-14*(1-t),y:A.intake.y-22*(1-t),rotation:A.intake.rotation,scale:1});if(!printerSound){printerSound=true;cue('printer',{id:`printer-${item}`,x:A.intake.x});}},token);
-  phase('Reaching for the edge of the sheet');await reach({left:{...pointOnProp('paper',intakePinch),angle:20}},{shiftX:-280,lean:-8,view:'left'},1300,token);
-  await closeGrip('left','sheet',token);hold('paper','left',intakePinch,A.intake.rotation);scene.setPaperBend(.7);
-  if(outcome==='review'){
-   phase('Passing the flagged sheet directly to the other hand');await reach({left:{x:730+intakePinch.x,y:550+intakePinch.y}},{shiftX:-30,lean:0,view:'front',expression:'neutral'},1250,token,t=>{held.paper.rotation=lerp(A.intake.rotation,0,t);syncHeld();});await reach({right:{...pointOnProp('paper',rightPinch),angle:5}},{},550,token);await closeGrip('right','sheet',token);scene.setPaperBend(0);hold('paper','right',rightPinch,0);await openGrip('left',token);await fileReview('paper',reviewId,item,token);record('role',{role:'director',active:true,label:'Director independently reviewing the flagged note'});await movePose(presets.rest,900,token);await tween(900,()=>{},token,{semantic:true});record('role',{role:'director',active:false,label:'Director activity ended; the review note remains unresolved'});
+  await tween(650,t=>{put('paper',{visible:true,x:A.intake.x-14*(1-t)+(rightIntake?20*t:0),y:A.intake.y-22*(1-t),rotation:A.intake.rotation,scale:1});if(!printerSound){printerSound=true;cue('printer',{id:`printer-${item}`,x:A.intake.x});}},token);
+  phase('Reaching for the edge of the sheet');
+  const pinch=rightIntake?rightIntakePinch:nearIntakePinch;
+  if(rightIntake){
+   await retrievePaperWithRightHand(token);
   }else{
-   const readingGrip=character==='atlas'
+   // Atlas optic clearance and Aureus's shorter seated reach retain their qualified route.
+   const intakeBody=atlas?{shiftX:-175,lean:-5,leftElbowInward:1}:{shiftX:-180,lean:5};
+   await reach({left:{x:490,y:568,angle:atlas?20:65}},
+    {shiftX:-130,lean:0,view:'left',leftElbowInward:atlas?1:0},690,token);
+   await reach({left:{...pointOnProp('paper',pinch),angle:atlas?140:120}},
+    {...intakeBody,view:'left'},610,token);
+   await closeGrip('left','sheet',token);hold('paper','left',pinch,A.intake.rotation);
+   bendIntakePaper(pinch,.7);syncHeld();
+   await reach({left:{x:490,y:568,angle:atlas?20:65}},
+    {shiftX:-130,lean:0,view:'working'},400,token);
+  }
+  if(outcome==='review'){
+   held.paper.startRotation=A.intake.rotation;await layPaper(token,pinch);const stamped=await stampPaper('paper','review',token);await fileReview('paper',reviewId,item,token,false,stamped);record('role',{role:'director',active:true,label:'Director independently reviewing the flagged note'});await movePose(presets.rest,900,token);await tween(900,()=>{},token,{semantic:true});record('role',{role:'director',active:false,label:'Director activity ended; the review note remains unresolved'});
+  }else{
+   const readingGrip=atlas
     ? {x:A.reading.x-98,y:A.reading.y+40,angle:10}
     : {x:A.reading.x-60,y:A.reading.y-5,angle:10};
-   phase('Lifting and reading the assignment');await reach({left:readingGrip,right:{x:788,y:564}},{shiftX:-64,lean:-2,view:'working'},1500,token,t=>{held.paper.rotation=lerp(A.intake.rotation,-12,t);scene.setPaperBend?.(.7);syncHeld();});
-   record('work.started',{item,label:'Worker started reading the assignment'});await tween(850,()=>{},token);held.paper.startRotation=-12;await layPaper(token);await writePaper(token);
+   const bentPinch=intakeBendPoint(pinch,.7);
+   const dx=bentPinch.x-intakePinch.x,dy=bentPinch.y-intakePinch.y,r=-12*Math.PI/180;
+   readingGrip.x+=dx*Math.cos(r)-dy*Math.sin(r);
+   readingGrip.y+=dx*Math.sin(r)+dy*Math.cos(r);
+   phase('Lifting and reading the assignment');
+   const readTargets=rightIntake?{right:{...readingGrip,angle:72}}:{left:readingGrip,right:{x:788,y:564}};
+   const readBody=rightIntake?rightPaperBody(-35,-3,'working'):{shiftX:-64,lean:-2,view:'working',leftElbowInward:0};
+   await reach(readTargets,readBody,rightIntake?1050:1500,token,t=>{held.paper.rotation=lerp(A.intake.rotation,-12,t);bendIntakePaper(pinch,.7);syncHeld();});
+   record('work.started',{item,label:'Worker started reading the assignment'});
+   const readingBase={...pose};let paperRustled=false,inspectionVariant;
+   await tween(850,p=>{
+    const inspection=samplePaperInspection({character,sequence:runNumber-1,progress:p,basePose:readingBase,side:rightIntake?'right':'left'});
+    if(inspectionVariant!==inspection.variant){inspectionVariant=inspection.variant;trace('paper.inspection',{item,variant:inspectionVariant});}
+    held.paper.rotation=inspection.rotation;bendIntakePaper(pinch,inspection.bend);showPose({...readingBase,...inspection.pose},false);
+    if(!paperRustled&&p>=PAPER_RUSTLE_PROGRESS){paperRustled=true;if(p<1&&!$('#reduced-motion').checked)cue('paper',{id:'inspect-'+item,x:propPoses.paper.x,intensity:.5});}
+   },token,{linear:true});
+   held.paper.startRotation=-12;await layPaper(token,pinch);await writePaper(token);
    record('work.completed',{item,label:'Work completed locally; sending is still separate'});
+   await stampPaper('paper','done',token);
    if(outcome==='split'){
-    phase('Preparing a separate review note');put('note',{visible:true,...A.writing,rotation:0,scale:1});await fileReview('note',reviewId,item,token,true);record('role',{role:'director',active:true,label:'Director activity observed on the separate review note'});
+    phase('Preparing a separate review note');const stamped=await stampPaper('note','review',token);await fileReview('note',reviewId,item,token,true,stamped);record('role',{role:'director',active:true,label:'Director activity observed on the separate review note'});
    }
    if(outcome==='local'){
     await pickRight('paper',token);phase('Placing the completed result in the holding area');await reach({right:{x:A.localResult.x+30,y:A.localResult.y-31,angle:5}},{shiftX:40,lean:8,view:'working'},950,token);detach('paper');put('paper',{visible:true,...A.localResult,rotation:0,scale:1});await openGrip('right',token);
    }else{
     await loadCapsule(token);phase('Carrying the closed capsule to the outbound tube');
-    await reach({right:{...supportAt({x:1070,y:512},-24),angle:-24}},{shiftX:180,lean:6,view:'right'},1000,token,t=>{held.capsule.rotation=-24*t;syncHeld();});
-    await reach({right:{...supportAt(A.outlet,-39),angle:-40}},{shiftX:180,lean:8,view:'right'},600,token,t=>{held.capsule.rotation=lerp(-24,-39,t);syncHeld();});
+    if(atlas)await reach({right:outletClearance},{...clearOutletBody,view:'right',rightElbowInward:1},420,token);
+    const approachCenter=atlas?{x:1042,y:523}:aureus?{x:1042,y:515}:{x:1070,y:512};
+    const approach={...supportAt(approachCenter,-24),angle:atlas?-80:aureus?-60:-24};
+    const approachBody=atlas?{shiftX:130,lean:-5}:aureus?{shiftX:80,lean:0}:{shiftX:180,lean:6};
+    const seatBody=atlas?{shiftX:170,lean:-10}:aureus?{shiftX:170,lean:0}:{shiftX:180,lean:8};
+    await reach({right:approach},{...approachBody,view:'right'},1000,token,t=>{held.capsule.rotation=-24*t;syncHeld();});
+    await reach({right:{...supportAt(A.outlet,-39),angle:atlas?-160:-40}},
+      {...seatBody,view:'right'},600,token,t=>{held.capsule.rotation=lerp(-24,-39,t);syncHeld();});
     detach('capsule',scene.propsLayer);put('capsule',{visible:true,...A.outlet,rotation:-39,scale:1});await openGrip('right',token);
-    record('dispatch',{item,label:'One outbound dispatch observed at the tube release'});phase('Capsule travelling inside the outbound tube');
+    record('dispatch',{item,label:'One outbound dispatch observed at the tube release'});vent('outlet','vent-outlet-'+item);phase('Capsule travelling inside the outbound tube');
     const departurePose={...pose};let outletSound=false;
-    await tween(1800,t=>{put('capsule',{visible:t<1,...routePoint(A.outboundRoute,t),scale:1});if(!outletSound){outletSound=true;cue('outlet',{id:`outlet-${item}`,x:A.outlet.x,endX:A.outboundRoute.at(-1)[0],travelRoute:A.outboundRoute});}if(t>.16){const k=smoothstep(Math.min(1,(t-.16)/.84));const returned={...departurePose,view:'right'};for(const key of Object.keys(presets.rest))if(typeof presets.rest[key]==='number'&&!['gazeX','gazeY','tilt'].includes(key))returned[key]=lerp(departurePose[key]??0,presets.rest[key],k);showPose(returned,false);}},token,{linear:true});hide('capsule');record('delivery',{item,label:'Delivery separately confirmed; no second departure'});
+    const retreatPose=atlas||aureus?contactPose({right:approach},{...approachBody,view:'right'}):null;
+    await tween(1800,t=>{
+      travelCapsule('outlet',t);
+      if(!outletSound){
+       outletSound=true;cue('outlet',{id:`outlet-${item}`,x:A.outlet.x,endX:A.outboundRoute.at(-1)[0],travelRoute:A.outboundRoute,easedTravel:true});
+      }
+      if(t>.16){
+       const progress=(t-.16)/.84;
+       const retreating=retreatPose&&progress<.42;
+       const from=retreatPose&&!retreating?retreatPose:departurePose;
+       const to=retreating?retreatPose:presets.rest;
+       const k=smoothstep(!retreatPose?progress:retreating?progress/.42:(progress-.42)/.58);
+       const returned={...departurePose,view:'right'};
+       for(const key of Object.keys(presets.rest))
+        if(typeof presets.rest[key]==='number'&&!['gazeX','gazeY','tilt'].includes(key))returned[key]=lerp(from[key]??0,to[key]??0,k);
+       showPose(returned,false);
+      }
+    },token,{linear:true});hide('capsule');record('delivery',{item,label:'Delivery separately confirmed; no second departure'});
    }
    if(state.director)record('role',{role:'director',active:false,label:'Director activity ended independently'});
    await movePose(presets.rest,950,token);
   }
   record('idle',{label:'Worker explicitly idle; outstanding review membership preserved'});phase('At rest');idleStarted=animationTime;
+  if(state.completed.includes(item)&&state.completed.length%5===0)punctuate('milestone','demo-'+demoGeneration+'-'+item,true);
   $('#sample-note').textContent=outcome==='review'?'The flagged sheet was filed without being completed or sent.':outcome==='local'?'The result is complete and still on the desk. No dispatch occurred.':outcome==='split'?'The safe result was sent once. Its separate review note remains.':'The result was completed, loaded and sent once. Delivery was a separate event.';
  }catch(error){if(error!==cancelled){console.error(error);phase('Contact needs correction — sample stopped');$('#activity').textContent=error.message;}}
  finally{if(token===epoch){setBusy(false);void settleCharacterChoice(true);}}
@@ -446,15 +962,16 @@ listen($('#gaze'),'change',e=>{const g={center:[0,0],left:[-1,0],right:[1,0],dow
 listen($('#reset-pose'),'click',()=>{pauseMotion();choosePreset('rest');const next={...presets.rest};for(const h of Object.values(held)){next[h.side+'Grip']=pose[h.side+'Grip'];next[h.side+'GripAmount']=pose[h.side+'GripAmount'];}showPose(next);phase('Manual pose');});
 listen($('#blink'),'click',async()=>{pauseMotion();const token=epoch;showPose({blink:true});await tween(180,()=>{},token).catch(()=>{});if(token===epoch)showPose({blink:false});});
 listen($('#play-cycle'),'click',playCycle);listen($('#stop-cycle'),'click',pauseMotion);
-listen($('#pause-cycle'),'click',()=>{if(attachedSource)return;paused=!paused;demoTransport=paused?'paused':'active';++presentationClock;sound.setPaused(paused);cancelLife();updateWorkload();$('#pause-cycle').textContent=paused?'Resume':'Pause';updateDemoEventControls();trace('pause',{paused});});
-function resetSample(){if(attachedSource)return;idlePerformance.cancel();++demoGeneration;demoProjectionSequence=0;demoTitles.clear();workPage=0;expandedWork.clear();$('#role-receipt').hidden=true;++importRequest;pauseMotion();observation=null;demoTransport='idle';state=createPreviewState();manualOverride=false;updateWorkload();deskReset();showPose(presets.rest);choosePreset('rest');phase('At rest');renderState();setBusy(false);$('#source-status').textContent='Demonstration mode. No runtime connection.';$('#sample-note').textContent='Completion and sending are separate steps. Review slips persist until explicitly resolved.';void settleCharacterChoice(false);}
+listen($('#pause-cycle'),'click',()=>{if(attachedSource)return;paused=!paused;interruptPresentation('pause');demoTransport=paused?'paused':'active';++presentationClock;sound.setPaused(paused);cancelLife();updateWorkload();$('#pause-cycle').textContent=paused?'Resume':'Pause';updateDemoEventControls();trace('pause',{paused});});
+function resetSample(){if(attachedSource)return;idlePerformance.cancel();++demoGeneration;demoProjectionSequence=0;demoTitles.clear();workPage=0;expandedWork.clear();$('#role-receipt').hidden=true;++importRequest;pauseMotion();observation=null;demoTransport='idle';state=createPreviewState();stampedReviewIds.clear();manualOverride=false;updateWorkload();deskReset();showPose(presets.rest);choosePreset('rest');phase('At rest');renderState();setBusy(false);$('#source-status').textContent='Demonstration mode. No runtime connection.';$('#sample-note').textContent='Completion and sending are separate steps. Review slips persist until explicitly resolved.';void settleCharacterChoice(false);}
 listen($('#reset-preview'),'click',resetSample);
 listen($('#preview-demo'),'click',()=>{if(attachedSource)return;if(observation){resetSample();return;}if(busy)return;$('#outcome').value=['dispatch','review','split','local'][runNumber%4];playCycle();});
-listen($('#clear-review'),'click',()=>{if(observation)return;const reviewId=state.reviews[0];if(reviewId)record('review.closed',{reviewId,label:'This specific demonstration review slip was explicitly resolved'});});
+listen($('#clear-review'),'click',()=>{if(observation)return;const reviewId=state.reviews[0];if(reviewId){stampedReviewIds.delete(reviewId);record('review.closed',{reviewId,label:'This specific demonstration review slip was explicitly resolved'});}});
 listen($('#show-guides'),'change',e=>scene.setGuides(e.target.checked));listen($('#hide-art'),'change',e=>{svg.setAttribute('data-hide-character',String(e.target.checked));syncHeld();});
 function motionPreferenceChanged(){
+ syncPresentationControl();if(presentationReduced())interruptPresentation('reduced-motion',{force:true});
  if(!$('#reduced-motion').checked)return;
- idlePerformance.cancel();cancelLife();sound.cancel();
+ idlePerformance.cancel();cancelLife();sound.cancel();mechanical.clear();polish.clear();clearAtmosphere();microOverlay={};dj.clearDuck();
  if(!paused&&!document.hidden&&!busy){clearIdlePose();clearSensory();if(motion.startsWith('Idle ·'))phase('At rest');}
 }
 listen($('#reduced-motion'),'change',motionPreferenceChanged);
@@ -496,11 +1013,21 @@ async function connectObservationSource(){
   const wasFreshIdle=idleEvidence({observation,feedCurrent:feedStatus==='current'});
   observation=view??emptyView;
   feedStatus=status;
+  // Accepted source cuts preempt optional stories before the next render tick.
+  if(!deskSourceReady()){
+   interruptPresentation('source-priority');
+   if(deskSnapshot())interruptDesk();
+   const office=life.snapshot();
+   if(office.background==='cart-double-take'||office.pending==='cart-double-take'){
+    cancelLife({preserveDesk:true});
+    sound.cancelDecorative();
+   }
+  }
   if(wasFreshIdle&&!idleEvidence({observation,feedCurrent:status==='current'})){
    idlePerformance.cancel();
    sound.cancelDecorative();
    clearIdlePose();
-   cancelLife();
+   cancelLife({preserveDesk:true});
    if(motion.startsWith('Idle ·'))phase('Settled source observations');
   }
   const working=status==='current'&&view?.quality.activity==='current'&&view.activeItem!==null&&
@@ -521,27 +1048,66 @@ for(const choice of ROOM_CHOICES){
  const button=document.createElement('button');button.type='button';button.dataset.room=choice.id;button.setAttribute('aria-pressed','false');
  const image=document.createElement('img');image.src=environment.imageURL(choice.id);image.alt='';const label=document.createElement('span');label.textContent=choice.label;button.append(image,label);$('.room-picker').append(button);
 }
+const materialNames={};
 for(const [kind,choices]of [['desk',DESK_CHOICES],['tube',TUBE_CHOICES]]){
- const select=$('#'+kind+'-style');for(const choice of choices){const option=document.createElement('option');option.value=choice.id;option.textContent=choice.label;select.append(option);}
- listen(select,'change',()=>{idlePerformance.cancel();cancelLife();sound.cancelDecorative();environment[kind==='desk'?'setDesk':'setTube'](select.value);trace('material',{kind,value:select.value});});
+ const select=$('#'+kind+'-style');
+ const setMaterial=kind==='desk'?environment.setDesk:environment.setTube;
+ const imageURL=kind==='desk'?environment.deskURL:environment.tubeURL;
+ materialNames[kind]=Object.fromEntries(choices.map(choice=>[choice.id,choice.label]));
+ for(const choice of choices){const option=document.createElement('option');option.value=choice.id;option.textContent=choice.label;select.append(option);}
+ let latestRequest=0;
+ listen(select,'change',async()=>{
+  const selection=select.value,request=++latestRequest;
+  try{
+   const url=imageURL(selection);
+   if(url)await preloadArtwork([url]);
+   if(disposed||request!==latestRequest)return;
+   idlePerformance.cancel();cancelLife();sound.cancelDecorative();
+   setMaterial(selection);preferences.save({[kind]:selection});artworkStatus(kind);trace('material',{kind,value:selection});
+  }catch{
+   if(disposed||request!==latestRequest)return;
+   select.value=svg.getAttribute('data-'+kind);
+   artworkStatus(kind,selection);
+  }
+ });
 }
 const artworkWarnings=new Map();
 const missingActiveArtwork=new Set();
+const artworkFallback=$('#media-fallback'),artworkMessage=document.createElement('span');
+const retryActiveCast=document.createElement('button');
+retryActiveCast.type='button';retryActiveCast.hidden=true;
+artworkFallback.replaceChildren(artworkMessage,' ',retryActiveCast);
+let pendingArtworkRetry=null;
+listen(retryActiveCast,'click',()=>selectCharacter(character,{retryArtwork:true}));
 function artworkStatus(kind,selection){
  if(selection)artworkWarnings.set(kind,selection);else artworkWarnings.delete(kind);
- const fallback=$('#media-fallback');
- fallback.hidden=artworkWarnings.size===0;
- fallback.textContent=[...artworkWarnings].map(([scope,key])=>{
-  const name=(scope==='character'?names:roomNames)[key];
+ const canRetryCast=artworkWarnings.get('character')===character&&missingActiveArtwork.has('character');
+ if(!canRetryCast&&document.activeElement===retryActiveCast)$('#character-toggle').focus();
+ retryActiveCast.hidden=!canRetryCast;
+ if(canRetryCast)retryActiveCast.textContent='Retry '+names[character]+' artwork';
+ artworkMessage.textContent=[...artworkWarnings].map(([scope,key])=>{
+  const name=(scope==='character'?names:scope==='room'?roomNames:materialNames[scope])[key];
+  if(scope==='character'&&canRetryCast)return name+' artwork could not load.';
   return name+' artwork could not load. Select '+name+' to retry.';
  }).join(' ');
+ artworkFallback.hidden=artworkWarnings.size===0;
 }
 listen(svg,'error',event=>{
  const image=event.target;
  if(image.localName!=='image')return;
  if(image.parentNode.localName==='defs'&&image.id&&![...svg.querySelectorAll('use')].some(use=>use.getAttribute('href')==='#'+image.id))return;
+ const material=image.getAttribute('data-environment-plate');
+ if(material==='desk'||material==='tube'){
+  const selection=svg.getAttribute('data-'+material);
+  if(selection!=='original'){
+   (material==='desk'?environment.setDesk:environment.setTube)('original');
+   $('#'+material+'-style').value='original';
+   artworkStatus(material,selection);
+  }
+  return;
+ }
  const scope=image.closest('[data-layer]')?'character':'room';
- missingActiveArtwork.add(scope);
+ missingActiveArtwork.add(scope);interruptPresentation('missing-artwork',{force:true});
  artworkStatus(scope,scope==='character'?character:room);
 },true);
 function closePicker(){
@@ -568,11 +1134,16 @@ listen($('.character-picker'),'keydown',event=>{
   event.preventDefault();choices[next]?.focus();
  }
 });
-async function selectCharacter(selected,{automatic=false}={}){
+async function selectCharacter(selected,{automatic=false,retryArtwork=false}={}){
  const b=$('[data-character="'+selected+'"]');if(!b)return false;
- if(!automatic){$('#auto-rotate').checked=false;pendingCharacter=selected;}
- if(!characterSafe()){if(!automatic)selectionStatus(names[selected]+' will take the next safe turn.');closePicker();return false;}
- const request=++appearanceRequest;appearanceLoading=true;
+ if(retryArtwork&&(selected!==character||pendingCharacter||appearanceLoading))return false;
+ if(!automatic&&!retryArtwork){pendingArtworkRetry=null;$('#auto-rotate').checked=false;preferences.save({autoRotate:false});pendingCharacter=selected;}
+ if(!characterSafe()){
+  if(retryArtwork)pendingArtworkRetry=selected;
+  if(!automatic)selectionStatus(names[selected]+' will take the next safe turn.');
+  closePicker();return false;
+ }
+ const request=++appearanceRequest;appearanceLoading=true;interruptPresentation('appearance');
  if(selected===character&&!missingActiveArtwork.has('character')){pendingCharacter=null;appearanceLoading=false;artworkStatus('character');selectionStatus();closePicker();return true;}
  let candidate;
  try{
@@ -582,6 +1153,7 @@ async function selectCharacter(selected,{automatic=false}={}){
   const portrait=b.querySelector('img').src;await preloadArtwork([...candidate.images,portrait]);
   if(request!==appearanceRequest||disposed)return false;
   if(!characterSafe()){
+   if(retryArtwork)pendingArtworkRetry=selected;
    if(!automatic){
     selectionStatus(names[selected]+' will take the next safe turn.');
     closePicker();
@@ -593,7 +1165,7 @@ async function selectCharacter(selected,{automatic=false}={}){
   candidate.rig.setPose(pose);candidate.head?.setPose(pose);candidate.mount(scene);
   for(const name of Object.keys(held))scene.placeProp(name,scene.deskPropsLayer);
   head?.destroy();rig.destroy();rig=candidate.rig;head=candidate.head;candidate=null;
-  character=selected;awareness=createAwareness({character,seed:runNumber});idleStarted=animationTime;
+  character=selected;preferences.save({character,autoRotate:$('#auto-rotate').checked});awareness=createAwareness({character,seed:runNumber});idleStarted=animationTime;
   renderRig();syncPoseControls();sound.cancel();trace('appearance',{character,automatic});
   $('#character-name').textContent=names[character];$('h1').textContent=names[character]+'’s desk';$('#character-portrait').src=portrait;
   $('#character-toggle').setAttribute('aria-label','Choose a robot. Current appearance: '+names[character]);
@@ -608,18 +1180,22 @@ async function settleCharacterChoice(cycleFinished=false){
  if(appearanceLoading||!characterSafe())return;
  if(pendingCharacter){await selectCharacter(pendingCharacter);return;}
  if(cycleFinished&&$('#auto-rotate').checked&&!observation&&!manualOverride&&demoTransport==='idle'&&state.phase==='idle'&&lastRotationCycle!==runNumber){
-  lastRotationCycle=runNumber;await selectCharacter(castRotation.next(character),{automatic:true});
+  pendingArtworkRetry=null;lastRotationCycle=runNumber;await selectCharacter(castRotation.next(character),{automatic:true});return;
+ }
+ if(pendingArtworkRetry===character){
+  pendingArtworkRetry=null;
+  if(missingActiveArtwork.has('character'))await selectCharacter(character,{retryArtwork:true});
  }
 }
 for(const b of all('[data-character]'))listen(b,'click',()=>selectCharacter(b.dataset.character));
-listen($('#auto-rotate'),'change',()=>{++appearanceRequest;appearanceLoading=false;pendingCharacter=null;selectionStatus($('#auto-rotate').checked?'Robots rotate after a settled work cycle.':'');});
+listen($('#auto-rotate'),'change',()=>{preferences.save({autoRotate:$('#auto-rotate').checked});++appearanceRequest;appearanceLoading=false;pendingCharacter=null;selectionStatus($('#auto-rotate').checked?'Robots rotate after a settled work cycle.':'');});
 for(const b of all('.room-picker button[data-room]'))listen(b,'click',async()=>{
  const selected=b.dataset.room,request=++roomRequest;
  if(selected===room&&!missingActiveArtwork.has('room')){artworkStatus('room');return;}
  try{
   await preloadArtwork([environment.imageURL(selected)]);
   if(request!==roomRequest||disposed)return;
-  idlePerformance.cancel();cancelLife();environment.setRoom(selected);room=selected;
+  idlePerformance.cancel();cancelLife();interruptPresentation('room');environment.setRoom(selected);room=selected;preferences.save({room});
   for(const choice of all('.room-picker button[data-room]'))choice.setAttribute('aria-pressed',String(choice===b));
   sound.cancel();missingActiveArtwork.delete('room');artworkStatus('room');trace('appearance',{room});describeScene();
  }catch(error){if(request===roomRequest)artworkStatus('room',selected);}
@@ -635,7 +1211,7 @@ listen($('#sound-toggle'),'click',()=>sound.setEnabled(!sound.enabled));
 for(const input of all('[data-sound-gain]'))listen(input,'input',()=>sound.setGain(input.dataset.soundGain,Number(input.value)/100));
 listen(document,'visibilitychange',()=>{
  ++presentationClock;sound.setHidden(document.hidden);
- if(document.hidden){idlePerformance.cancel();cancelLife();}
+ if(document.hidden){interruptPresentation('hidden',{force:true});idlePerformance.cancel();cancelLife();mechanical.clear();polish.clear();clearAtmosphere();microOverlay={};sound.setAmbientRoom(null);dj.clearDuck();}
  else void settleCharacterChoice(false);
  lastFrame=null;trace('visibility',{hidden:document.hidden});
 });
@@ -644,7 +1220,7 @@ async function demoIncoming(){
  const token=epoch,item=`overlap-${runNumber}-${++extraIntakeNumber}`;extraIntakeBusy=true;updateDemoEventControls();
  try{
   let intakeSound=false,printerSound=false;
-  await tween(1630,t=>{put('incoming',{visible:t<1,...routePoint(A.intakeRoute,t),scale:1});if(!intakeSound){intakeSound=true;cue('intake',{id:`intake-${item}`,x:100,endX:A.intake.x,travelRoute:A.intakeRoute});}},token,{linear:true});hide('incoming');
+  await tween(1630,t=>{travelCapsule('intake',t);if(!intakeSound){intakeSound=true;cue('intake',{id:`intake-${item}`,x:100,endX:A.intake.x,travelRoute:A.intakeRoute,easedTravel:true});}},token,{linear:true});hide('incoming');vent('intake','vent-'+item);
   demoTitles.set('work:'+item,'Incoming assignment '+extraIntakeNumber);
   record('intake',{item,queued:true,label:'Additional demonstration assignment received while the current paper remains in progress'});
   scene.placeProp('queued',scene.intakePaperLayer);
@@ -678,24 +1254,58 @@ listen($('#demo-continuity'),'click',()=>demoRole('continuity'));
 function idleFrame(now){
  if(disposed)return;
  const dt=lastFrame===null?0:Math.min(60,Math.max(0,now-lastFrame));lastFrame=now;
- if(paused||document.hidden){idlePerformance.cancel();cancelLife();requestAnimationFrame(idleFrame);return;}
+ if(paused||document.hidden){interruptPresentation(paused?'paused':'hidden');idlePerformance.cancel();cancelLife();mechanical.clear();polish.clear();clearAtmosphere();microOverlay={};sound.setAmbientRoom(null);dj.clearDuck();requestAnimationFrame(idleFrame);return;}
  animationTime+=dt;
+ const reduced=$('#reduced-motion').checked,decorativeAllowed=$('#office-life').checked&&!manualOverride&&demoTransport!=='stopped'&&(!observation||(!!attachedSource&&feedStatus==='current'&&observation.quality.activity==='current'));
+ polish.tick(animationTime,room,{visible:!document.hidden,reduced,environment:decorativeAllowed&&!$('#atmosphere-enabled').checked});mechanical.tick(animationTime,reduced);
+ sound.setAmbientRoom(decorativeAllowed&&!reduced?room:null);
  // This clock belongs only to the explicitly authored demo source.
  if(!observation&&!manualOverride&&animationTime-lastDemoHeartbeat>=5000){lastDemoHeartbeat=animationTime;updateWorkload();}
  const pace=workPace({observation,feedCurrent:!!attachedSource&&feedStatus==='current',demoState:state});
  const targetPressure=manualOverride?0:Math.max(0,Math.min(1,(pace-1)/.55));
  workshopPressure+=(targetPressure-workshopPressure)*(1-Math.exp(-dt/(targetPressure>workshopPressure?2200:6500)));
  const freshIdle=idleEvidence({observation,feedCurrent:!!attachedSource&&feedStatus==='current',demoState:state});
+ let deskActive=sampleDesk();
  const hadLife=Object.keys(lifeOverlay).length>0;
+ const ambientIdle=freshIdle||(!observation&&!attachedSource&&state.phase==='idle'&&state.activeItem===null&&!state.queued.length);
+ const handsFree=Object.keys(held).length===0;
+ const atmosphereEnabled=decorativeAllowed&&!reduced&&$('#atmosphere-enabled').checked;
+ const lastWindow=atmosphere.snapshot(),lastOffice=life.snapshot();
+ if(lastOffice.background==='cart-double-take'&&!deskAllowed()){
+  cancelLife({preserveDesk:true,workInterrupt:busy});sound.cancelDecorative();
+ }
+ const scope=observation?JSON.stringify(observation.scope):'demo-'+demoGeneration;
+ const planned=entertainmentDirector.step(animationTime,{
+  enabled:decorativeAllowed&&!reduced, idle:ambientIdle,handsFree,busy,hidden:document.hidden,paused,reduced,stopped:demoTransport==='stopped',
+  scope:scope+'|'+room+'|'+character,room,peripheralEligible:ambientIdle&&handsFree&&!busy,deskEligible:deskAllowed()&&deskPoseSettled(),comedyEligible:deskAllowed()&&deskPoseSettled(),occupied:!!(deskActive||lastOffice.foreground||lastOffice.background||lastOffice.reaction||lastWindow?.event||idlePerformance.ownsPen),
+  pending:!!lastOffice.pending,windowAllowed:atmosphereEnabled&&lastWindow?.room===room,weather:lastWindow?.weather.kind,
+  night:lastWindow?.light.night,daylight:lastWindow?.light.daylight,birthdayUsed:lastOffice.birthdayUsed,nextPasserWalking:lastOffice.nextPasserWalking
+ });
+ if(planned){
+  if(planned.channel==='window')atmosphereDirector.requestEvent(planned.kind,{preview:false});
+  else if(planned.channel==='desk'){if(beginDesk(planned.kind,{id:planned.occurrence,preview:false}))deskActive=sampleDesk();}
+  else life.observe(planned.kind,planned.occurrence,{variant:comedyVariant(planned.kind)});
+ }
  const anchors=rig.getAnchors(),neck=anchors.sceneNeck??{x:768,y:450};
- const lifeSample=life.sample(animationTime,{pose,character,room,resolveContact:rig.solveDecorativeContact,scope:observation?JSON.stringify(observation.scope):'demo-'+demoGeneration,enabled:$('#office-life').checked&&!manualOverride,reduced:$('#reduced-motion').checked,hidden:document.hidden,paused,stopped:demoTransport==='stopped',fresh:!observation||freshIdle,busy:busy||(!!observation&&!freshIdle),handsFree:Object.keys(held).length===0,pressure:workshopPressure,crown:{x:neck.x,y:neck.y-({pixel:227,nexus:150,atlas:81,aureus:106}[character])}});
+ const lifeSample=life.sample(animationTime,{pose,character,room,resolveContact:rig.solveDecorativeContact,scope,enabled:$('#office-life').checked&&!manualOverride,reduced:$('#reduced-motion').checked,hidden:document.hidden,paused,stopped:demoTransport==='stopped',fresh:!observation||freshIdle,busy:busy||(!!observation&&!freshIdle),handsFree:handsFree&&!deskActive,pressure:workshopPressure,automatic:false,admit:!deskActive&&!lastWindow?.event&&!idlePerformance.ownsPen,crown:{x:neck.x,y:neck.y-({pixel:227,nexus:150,atlas:81,aureus:106}[character])}});
  lifeOverlay=lifeSample.pose;$('#desk-pop-count').textContent='Desk pops '+lifeSample.deskPops;
  if(hadLife||Object.keys(lifeOverlay).length)renderRig();
- const eligible=$('#idle-motion').checked&&!manualOverride&&!busy&&freshIdle&&!Object.keys(held).length;
- const quiet=!lifeSample.foreground&&!lifeSample.background&&!lifeSample.reaction;
+ const officeTask=lifeSample.foreground??lifeSample.background;
+ encounter.sample('office',officeDiscovery(officeTask),officeTask,animationTime);
+ const eligible=$('#idle-motion').checked&&!manualOverride&&!busy&&freshIdle&&!Object.keys(held).length&&!deskActive;
+ const officeQuiet=!lifeSample.foreground&&!lifeSample.background&&!lifeSample.reaction;
+ updateAtmosphere(dt,atmosphereEnabled,ambientIdle&&!busy&&handsFree&&officeQuiet&&!deskActive&&!idlePerformance.ownsPen&&!life.snapshot().pending);
+ updatePresentation({ambientIdle,officeQuiet});
+ const quiet=officeQuiet&&!deskActive&&!atmosphere.snapshot()?.event;
+ const waiting=!!attachedSource&&attachedSource.provenance!=='fixture'&&feedStatus==='current'&&observation?.quality.activity==='current'&&observation.activeItem!==null&&String(observation.phase).startsWith('waiting');
+ const previousMicro=Object.keys(microOverlay).length;
+ if(waiting&&!busy&&!manualOverride&&!reduced&&!Object.keys(held).length&&quiet&&$('#working-personality').checked){
+  microOverlay=microActing({time:animationTime,identity:JSON.stringify(observation.scope)+'/'+observation.activeItem,character,eligible:true,waiting:true,quiet,base:pose});
+  if(previousMicro||Object.keys(microOverlay).length)renderRig();
+ }else if(!eligible){microOverlay=microActing({time:animationTime,eligible:false});if(previousMicro)renderRig();}
  const sample=idlePerformance.sample({time:animationTime,character,scope:observation?JSON.stringify(observation.scope):'demo-'+demoGeneration,eligible:eligible&&!$('#reduced-motion').checked,quiet,basePose:pose,neck,resolveContact:rig.solveDecorativeContact});
- $('#stop-cycle').disabled=!busy&&!sample&&!lifeSample.foreground&&!lifeSample.background&&!lifeSample.reaction;
- if(!busy&&!eligible){if(Object.keys(sensoryOverlay).length||idleApplied)clearSensory();if(motion.startsWith('Idle ·'))phase(observation?'Settled source observations':'At rest');requestAnimationFrame(idleFrame);return;}
+ $('#stop-cycle').disabled=!busy&&!deskActive&&!sample&&!lifeSample.foreground&&!lifeSample.background&&!lifeSample.reaction&&!atmosphere.snapshot()?.event;
+ if(!busy&&!eligible){if(Object.keys(sensoryOverlay).length||idleApplied){const keepMicro=microOverlay;clearSensory();microOverlay=keepMicro;if(Object.keys(microOverlay).length)renderRig();}if(motion.startsWith('Idle ·'))phase(observation?'Settled source observations':'At rest');requestAnimationFrame(idleFrame);return;}
  if((observation&&!eligible)||manualOverride||(!busy&&(!eligible||$('#reduced-motion').checked)&&!Object.keys(sensoryOverlay).length&&!idleApplied)){requestAnimationFrame(idleFrame);return;}
  idleOverlay=sample?.pose??{};
  if(sample){idleApplied=true;if(idleLabel!==sample.label){idleLabel=sample.label;phase('Idle · '+sample.label);}}
@@ -703,6 +1313,7 @@ function idleFrame(now){
  const working=busy&&!observation&&state.phase==='working';
  const sensory=manualOverride||observation?{pose:{},label:null,penAngle:0}:awareness.sample({dtMs:dt,base:{...pose,...idleOverlay},target:targetForGaze(),eyeFrame:(head??rig).getGazeFrame?.(),working,cosmetic:$('#working-personality').checked,reducedMotion:$('#reduced-motion').checked,penHeld:!!held.pen,penClear,penProgress});
  sensoryOverlay=sensory.pose;cosmeticPenAngle=penClear?sensory.penAngle:0;
+ if(eligible)microOverlay=microActing({time:animationTime,identity:observation?JSON.stringify(observation.scope):'demo-'+demoGeneration,character,eligible:!reduced&&$('#working-personality').checked&&(sample?.label==='Patient sitting'||!sample)&&!idlePerformance.ownsPen,quiet,beat:dj.getBeatPhase(),base:{...pose,...idleOverlay}});
  if(penClear&&penPerformer!==null&&penPerformer!==awareness&&working&&held.pen&&$('#working-personality').checked&&!$('#reduced-motion').checked){
   cosmeticPenAngle=penPerformer.penAngleAt(penProgress);
  }
@@ -726,14 +1337,27 @@ function updateWorkload(){
  dj.observe({version:1,scope:'demo-'+demoGeneration,sequence:++demoProjectionSequence,mode:'demo',state:['paused','stopped'].includes(demoTransport)?demoTransport:active?'active':'idle',pending:state.queued.length,ttlMs:60000});
 }
 listen($('#music-volume'),'input',event=>{const value=dj.setVolume(Number(event.target.value)/100);$('#music-volume-value').value=Math.round(value*100)+'%';if(value>0)dj.unlock();});
-listen($('#office-life'),'change',()=>{cancelLife();sound.cancelDecorative();renderRig();});
-listen($('#preview-life'),'click',()=>{if(observation||busy||paused||demoTransport==='stopped'||Object.keys(held).length){$('#life-preview-status').textContent='Finish or reset the sample before a decorative preview.';return;}manualOverride=false;life.preview($('#life-kind').value);$('#life-preview-status').textContent='Decorative demonstration only. Work facts stay unchanged.';});
-function dispose(){if(disposed)return;idlePerformance.cancel();disposed=true;++epoch;++appearanceRequest;++roomRequest;++importRequest;uiLifetime.abort();observationFeed?.stop();unsubscribeSound();life.dispose();dj.dispose();sound.dispose();}
-listen(globalThis.window,'pagehide',event=>{if(!event.persisted)dispose();else{observationFeed?.stop();idlePerformance.cancel();cancelLife();sound.setHidden(true);}});
+listen($('#office-life'),'change',()=>{cancelLife();sound.cancelDecorative();sound.setAmbientRoom(null);if(!$('#office-life').checked)clearAtmosphere();microOverlay={};renderRig();});
+listen($('#preview-life'),'click',()=>{if(deskSnapshot()){$('#life-preview-status').textContent='Let this desk moment finish, or use Stop to put it away.';return;}if(observation||busy||paused||demoTransport==='stopped'||Object.keys(held).length){$('#life-preview-status').textContent='Finish or reset the sample before a decorative preview.';return;}manualOverride=false;cancelLife();sound.cancelDecorative();const kind=$('#life-kind').value;if(['desk-top','desk-keepsake','wrist-check','duck-squeak'].includes(kind)){if(!beginDesk(kind,{preview:true})){$('#life-preview-status').textContent='Desk play waits for a clear, quiet idle desk. Reset the sample to preview.';return;}}else life.preview(kind);$('#life-preview-status').textContent='Decorative demonstration only. Work facts stay unchanged; previews do not unlock discoveries.';});
+function dispose(){if(disposed)return;statusResizeObserver?.disconnect();interruptPresentation('disposed',{force:true});cancelDesk();deskProps.dispose();clearAtmosphere();atmosphere.dispose();mechanical.dispose();polish.dispose();sandboxControl.dispose();idlePerformance.cancel();disposed=true;++epoch;++appearanceRequest;++roomRequest;++importRequest;uiLifetime.abort();observationFeed?.stop();unsubscribeSound();life.dispose();dj.dispose();sound.dispose();}
+listen(globalThis.window,'pagehide',event=>{if(!event.persisted)dispose();else{interruptPresentation('pagehide',{force:true});observationFeed?.stop();idlePerformance.cancel();cancelLife();clearAtmosphere();sound.setHidden(true);}});
 listen(globalThis.window,'pageshow',()=>{
  if(disposed)return;
  ++presentationClock;lastFrame=null;sound.setHidden(document.hidden);observationFeed?.start();
  void settleCharacterChoice(false);
 });
 showPose(presets.rest);deskReset();renderState();phase('At rest');requestAnimationFrame(idleFrame);dj.start();updateWorkload();void connectObservationSource();
-window.pixelPreview=Object.freeze({sound,dj,dispose,getLife:()=>life.snapshot(),getIdle:()=>({ownsPen:idlePerformance.ownsPen,eligible:idleEvidence({observation,feedCurrent:!!attachedSource&&feedStatus==='current',demoState:state}),pendingCharacter,appearanceLoading,pressure:workshopPressure}),getState:()=>structuredClone(state),getPose:()=>({...pose}),getAnchors:()=>rig.getAnchors(),getObservation:()=>observation?structuredClone(observation):null,getMotion:()=>({phase:motion,busy,paused,character,room,held:structuredClone(held),props:structuredClone(propPoses)}),getSensory:()=>({renderedPose:structuredClone(renderedPose),behavior:behaviorLabel,penClear,cosmeticPenAngle,animationTime}),trace:()=>structuredClone(visualTrace)});
+async function restoreAppearance(){
+ if(savedAppearance.autoRotate!==undefined)$('#auto-rotate').checked=savedAppearance.autoRotate;
+ if(savedAppearance.character&&savedAppearance.character!==character){
+  const wantedRotation=$('#auto-rotate').checked;
+  await selectCharacter(savedAppearance.character);
+  $('#auto-rotate').checked=wantedRotation;preferences.save({autoRotate:wantedRotation});
+ }
+ if(savedAppearance.room&&savedAppearance.room!==room)$('[data-room="'+savedAppearance.room+'"]')?.click();
+ for(const kind of ['desk','tube'])if(savedAppearance[kind]){
+  const select=$('#'+kind+'-style');select.value=savedAppearance[kind];select.dispatchEvent(new Event('change'));
+ }
+}
+void restoreAppearance();
+window.pixelPreview=Object.freeze({sound,dj,dispose,getCamera:()=>({...presentationCamera.snapshot(),preference:autoCinematics,reduced:presentationReduced(),interactionActive:presentationInteraction()}),getDesk:()=>structuredClone(deskSnapshot()),getAtmosphere:()=>structuredClone(atmosphere.snapshot()),getEntertainment:()=>entertainmentDirector.snapshot(),getDiscoveries:()=>discoveryJournal.snapshot(),getLife:()=>life.snapshot(),getIdle:()=>({ownsPen:idlePerformance.ownsPen,eligible:idleEvidence({observation,feedCurrent:!!attachedSource&&feedStatus==='current',demoState:state}),pendingCharacter,appearanceLoading,pressure:workshopPressure}),getState:()=>structuredClone(state),getPose:()=>({...pose}),getAnchors:()=>rig.getAnchors(),getObservation:()=>observation?structuredClone(observation):null,getMotion:()=>({phase:motion,busy,paused,character,room,held:structuredClone(held),props:structuredClone(propPoses)}),getSensory:()=>({renderedPose:structuredClone(renderedPose),behavior:behaviorLabel,penClear,cosmeticPenAngle,animationTime}),trace:()=>structuredClone(visualTrace)});

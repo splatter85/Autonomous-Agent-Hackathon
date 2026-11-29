@@ -1,0 +1,11 @@
+--- a/visualizer/prototype/app.js
++++ b/visualizer/prototype/app.js
+@@ -701,7 +701,7 @@
+    },token);
+  }
+  if(character==='atlas'){
+-   const settings={shiftX:170,lean:-6,view:'right',leftElbowInward:0};
++   const settings={shiftX:170,lean:5,view:'right',leftElbowInward:0};
+    await directAtlas('Atlas direct approach',{x:1050,y:537},-24,-55,settings,900);
+    await directAtlas('Atlas direct seat',A.outlet,-39,-65,settings,760);
+    phase('Capsule study · Atlas direct hold');

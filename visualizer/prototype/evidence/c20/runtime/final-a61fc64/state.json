@@ -1,0 +1,47 @@
+{
+  "fixtureScope": {
+    "source": "c20-fixture",
+    "run": "disposable",
+    "worker": "one",
+    "queue": "review-q"
+  },
+  "results": [
+    {
+      "name": "All five changed permutations reject at the same cut, and a later cut can reorder",
+      "passed": true,
+      "detail": {
+        "rejected": 5,
+        "acceptedLater": 5
+      }
+    },
+    {
+      "name": "Concurrent roles, claim and transfer use independent occurrence and work identities",
+      "passed": true,
+      "detail": {
+        "cursor": 15,
+        "queued": 2,
+        "delivered": [
+          "delivery-z"
+        ]
+      }
+    },
+    {
+      "name": "Disconnect preserves named attribution as last known, allows scoped recovery, and never invents completion",
+      "passed": true,
+      "detail": {
+        "stale": [
+          "Sender · Fixture desk (last known)",
+          "Observation source · c20-fixture",
+          "Received (last known)",
+          "Reported activity · Working (last known)"
+        ],
+        "recovered": [
+          "Sender unknown",
+          "Observation source · c20-fixture",
+          "Received",
+          "Reported activity · Completed"
+        ]
+      }
+    }
+  ]
+}

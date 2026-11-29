@@ -1,0 +1,22 @@
+{
+  "schema": "c21-independent-new-cache-tests.v1",
+  "observed_utc": "2026-11-29T15:27:41.914632+00:00",
+  "host": "Windows Splatter",
+  "timing": "After author zero-write benchmark and separate full focused test shard finished",
+  "source_git_blob": "56288e9b30e106085e2863059af830303f5ef354",
+  "tests_git_blob": "93a2c3d337b91eab3026314a60da718753035645",
+  "runner": "python -B -X utf8 tools/test_shards.py 1 --logs REVIEW_ARCHIVE/cache-tests --script tests/test_read_core.py -v ReadCoreTests.test_tree_reads_are_shared_by_siblings_and_reset_with_request_limits ReadCoreTests.test_cached_directory_preserves_deadline_and_cleanup_refusals",
+  "source_checkout": "C:\\Users\\splat\\source\\repos\\eutonos-ram-read-cache-20261129",
+  "independent_log": "C:\\Users\\splat\\agent-visualizer-visual-audits\\c21-20261129\\ram-review\\cache-tests\\shard0.txt",
+  "independent_log_sha256": "6a0b59a8240a9bde66acc62646774fb4213c7ba9b8f28b314359817b7e47a0b3",
+  "suite_size": 2,
+  "exit_code": 0,
+  "result": "OK",
+  "native_log": "test_tree_reads_are_shared_by_siblings_and_reset_with_request_limits (__main__.ReadCoreTests.test_tree_reads_are_shared_by_siblings_and_reset_with_request_limits) ... ok\r\ntest_cached_directory_preserves_deadline_and_cleanup_refusals (__main__.ReadCoreTests.test_cached_directory_preserves_deadline_and_cleanup_refusals) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 7.246s\r\n\r\nOK\r\n",
+  "author_shard_separate": {
+    "scope": "test_read_core and test_ram",
+    "total": 68,
+    "exit_code": 0,
+    "wall_seconds": 465
+  }
+}

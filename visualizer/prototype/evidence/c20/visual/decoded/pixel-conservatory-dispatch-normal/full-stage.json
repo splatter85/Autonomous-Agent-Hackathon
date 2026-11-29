@@ -1,0 +1,74 @@
+{
+ "videoSHA256": "e050f0a1531d09a174e12d40af68ac13f8f96067649949bdc280257190f6d54d",
+ "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+ "shots": [
+  {
+   "videoFrame": 192,
+   "videoSeconds": 7.68,
+   "stateID": 163,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-007.jpg",
+   "tile": 3,
+   "file": "full-reading.jpg",
+   "stageCrop": [
+    41,
+    190,
+    1129,
+    636
+   ],
+   "imageSHA256": "e34505529488af59d3d58ce6e78d69e2b40d32a16c3043e906ad2aa522ba7f4b"
+  },
+  {
+   "videoFrame": 370,
+   "videoSeconds": 14.8,
+   "stateID": 334,
+   "phase": "Writing with the nib on the paper",
+   "act": "work",
+   "sheet": "sequence-015.jpg",
+   "tile": 4,
+   "file": "full-writing.jpg",
+   "stageCrop": [
+    41,
+    190,
+    1129,
+    636
+   ],
+   "imageSHA256": "b7cc190f5ff6d70a5ab273e22f0a0ac7bb4c45935bb69ccfafd5a40ddacbd679"
+  },
+  {
+   "videoFrame": 666,
+   "videoSeconds": 26.64,
+   "stateID": 618,
+   "phase": "Sliding the result into the carrier",
+   "act": "work",
+   "sheet": "sequence-029.jpg",
+   "tile": 4,
+   "file": "full-loading.jpg",
+   "stageCrop": [
+    41,
+    190,
+    1129,
+    636
+   ],
+   "imageSHA256": "da1d7017d032b4e60b6ac5abf20d6346a9a1c61f1065da3b768892d54848a45f"
+  },
+  {
+   "videoFrame": 784,
+   "videoSeconds": 31.36,
+   "stateID": 731,
+   "phase": "Capsule travelling inside the outbound tube",
+   "act": "work",
+   "sheet": "sequence-035.jpg",
+   "tile": 3,
+   "file": "full-outlet.jpg",
+   "stageCrop": [
+    41,
+    190,
+    1129,
+    636
+   ],
+   "imageSHA256": "0d57be22747fc3935901f02adaf12296e3baec5b71e6e7905cf4c64e6cade062"
+  }
+ ]
+}

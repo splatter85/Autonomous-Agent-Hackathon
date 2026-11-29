@@ -1,0 +1,490 @@
+{
+  "robot": "pixel",
+  "room": "study",
+  "outcome": "local",
+  "reduced": true,
+  "timingVersion": 2,
+  "sync": [],
+  "startMs": 65520.5,
+  "durationMs": 8266,
+  "frames": 199,
+  "counts": [
+    1,
+    1,
+    0,
+    0,
+    0
+  ],
+  "maxGripErrorPx": 0,
+  "maxRenderedGripErrorPx": 0.00003839405579247092,
+  "inkChanges": 15,
+  "heldProps": [
+    "paper",
+    "pen"
+  ],
+  "closedAfterLoad": false,
+  "phases": [
+    {
+      "text": "At rest",
+      "ms": 17
+    },
+    {
+      "text": "Assignment capsule travelling into INTAKE",
+      "ms": 267
+    },
+    {
+      "text": "The intake prints a new assignment",
+      "ms": 517
+    },
+    {
+      "text": "Reaching for the edge of the sheet",
+      "ms": 767
+    },
+    {
+      "text": "Lifting and reading the assignment",
+      "ms": 1267
+    },
+    {
+      "text": "Lowering the sheet onto the work mat",
+      "ms": 1766
+    },
+    {
+      "text": "Picking up the pen",
+      "ms": 2266
+    },
+    {
+      "text": "Considering the assignment with the pen clear of the paper",
+      "ms": 3016
+    },
+    {
+      "text": "Writing with the nib on the paper",
+      "ms": 3517
+    },
+    {
+      "text": "Returning the pen to its resting place",
+      "ms": 6266
+    },
+    {
+      "text": "Taking the sheet by its rear edge",
+      "ms": 7016
+    },
+    {
+      "text": "Placing the completed result in the holding area",
+      "ms": 7517
+    },
+    {
+      "text": "At rest",
+      "ms": 8266
+    }
+  ],
+  "distinctAtlasLensPositions": {
+    "writing": 0,
+    "inbound": 0,
+    "outbound": 0
+  },
+  "cues": [
+    {
+      "epoch": 10,
+      "id": "intake-sample-5",
+      "name": "intake",
+      "category": "machinery",
+      "visualMs": 65787.09999999404,
+      "variant": 1,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.8697916666666666,
+      "endPan": -0.640625,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 10,
+      "id": "run-5-event-25",
+      "name": "impact",
+      "category": "machinery",
+      "visualMs": 65995.69999998808,
+      "variant": 0,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.5260416666666666,
+      "endPan": -0.5260416666666666,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 10,
+      "id": "run-5-event-25",
+      "name": "scanner",
+      "category": "machinery",
+      "visualMs": 65995.69999998808,
+      "variant": 0,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.5260416666666666,
+      "endPan": -0.5260416666666666,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 10,
+      "id": "printer-sample-5",
+      "name": "printer",
+      "category": "machinery",
+      "visualMs": 66037.19999998808,
+      "variant": 1,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.5260416666666666,
+      "endPan": -0.5260416666666666,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 10,
+      "id": "cue-89",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 66245.30000001192,
+      "variant": 2,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.6047851188506256,
+      "endPan": -0.6047851188506256,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 10,
+      "id": "cue-90",
+      "name": "paper",
+      "category": "foley",
+      "visualMs": 66745.90000000596,
+      "variant": 3,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.5261646532433056,
+      "endPan": -0.5261646532433056,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 10,
+      "id": "cue-91",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 66745.90000000596,
+      "variant": 3,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.23828125,
+      "endPan": -0.23828125,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 10,
+      "id": "cue-92",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 67245.69999998808,
+      "variant": 2,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.14322916666666666,
+      "endPan": -0.14322916666666666,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 10,
+      "id": "cue-93",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 67746,
+      "variant": 1,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.13411458333333334,
+      "endPan": -0.13411458333333334,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 10,
+      "id": "cue-94",
+      "name": "pen",
+      "category": "foley",
+      "visualMs": 68245.90000000596,
+      "variant": 2,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": 0.06247100421291085,
+      "endPan": 0.06247100421291085,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 10,
+      "id": "cue-95",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 68495.69999998808,
+      "variant": 3,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": 0.041666666666666664,
+      "endPan": 0.041666666666666664,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 10,
+      "id": "cue-96",
+      "name": "thought",
+      "category": "robot",
+      "visualMs": 68745.80000001192,
+      "variant": 2,
+      "decorative": true,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": 0,
+      "endPan": 0,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 10,
+      "id": "nib-0-0-0",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 69412.30000001192,
+      "variant": 1,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.062309499596333286,
+      "endPan": -0.062309499596333286,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 10,
+      "id": "nib-0-0-1",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 69579.09999999404,
+      "variant": 2,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.053144214162442825,
+      "endPan": -0.053144214162442825,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 10,
+      "id": "nib-0-0-2",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 69745.69999998808,
+      "variant": 3,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.04414067256190446,
+      "endPan": -0.04414067256190446,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 10,
+      "id": "nib-0-0-3",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 69912.19999998808,
+      "variant": 0,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.035239434196805565,
+      "endPan": -0.035239434196805565,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 10,
+      "id": "nib-0-1-0",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 70328.90000000596,
+      "variant": 2,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.06265066655506739,
+      "endPan": -0.06265066655506739,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 10,
+      "id": "nib-0-1-1",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 70495.59999999404,
+      "variant": 1,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.05325360738309944,
+      "endPan": -0.05325360738309944,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 10,
+      "id": "nib-0-1-2",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 70662.09999999404,
+      "variant": 0,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.04422277288117297,
+      "endPan": -0.04422277288117297,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 10,
+      "id": "nib-0-1-3",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 70828.80000001192,
+      "variant": 3,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.03500967950372447,
+      "endPan": -0.03500967950372447,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 10,
+      "id": "nib-0-2-0",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 71245.59999999404,
+      "variant": 3,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.06255787416883447,
+      "endPan": -0.06255787416883447,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 10,
+      "id": "nib-0-2-1",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 71412.19999998808,
+      "variant": 0,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.053341016011992114,
+      "endPan": -0.053341016011992114,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 10,
+      "id": "nib-0-2-2",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 71579,
+      "variant": 1,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.044284185438647906,
+      "endPan": -0.044284185438647906,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 10,
+      "id": "nib-0-2-3",
+      "name": "nib",
+      "category": "foley",
+      "visualMs": 71745.59999999404,
+      "variant": 2,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.035098683507278704,
+      "endPan": -0.035098683507278704,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 10,
+      "id": "cue-97",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 71745.59999999404,
+      "variant": 1,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": 0.08471033171061615,
+      "endPan": 0.08471033171061615,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 10,
+      "id": "cue-98",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 72496.09999999404,
+      "variant": 0,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.028645833333333332,
+      "endPan": -0.028645833333333332,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 10,
+      "id": "cue-99",
+      "name": "paper",
+      "category": "foley",
+      "visualMs": 72996.09999999404,
+      "variant": 0,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": -0.0671931277730522,
+      "endPan": -0.0671931277730522,
+      "disposition": "reduced"
+    },
+    {
+      "epoch": 10,
+      "id": "cue-100",
+      "name": "servo",
+      "category": "robot",
+      "visualMs": 72996.19999998808,
+      "variant": 0,
+      "decorative": false,
+      "intensity": 1,
+      "robotId": "pixel",
+      "pan": 0.09375,
+      "endPan": 0.09375,
+      "disposition": "reduced"
+    }
+  ],
+  "failures": [],
+  "run": {
+    "schemaVersion": 1,
+    "timingVersion": 2,
+    "id": "0fea85e0-3838-4c8b-9ef6-a8ca21698b65",
+    "sourceCommit": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+    "sourceTree": "aeb959f338e9e2bdf80368be42a4d5e9604cf010",
+    "browser": "Chrome/158.0.8127.37",
+    "headed": true,
+    "muted": true
+  }
+}

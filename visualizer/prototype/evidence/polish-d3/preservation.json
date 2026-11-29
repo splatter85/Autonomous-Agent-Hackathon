@@ -1,0 +1,768 @@
+{
+  "source_commit": "900276b04b60e148d2acfbd8a57165160c999730",
+  "checked_at_utc": "2026-11-29T09:38:48.163972+00:00",
+  "unrelated_untracked_files": 151,
+  "all_individual_hashes_match": true,
+  "entries": [
+    {
+      "path": "apply-atmosphere-local.py",
+      "sha256": "db6af2a849e000322865d538efbf7712d25b1e53dacf4df538065c9fb24760ce",
+      "bytes": 11382
+    },
+    {
+      "path": "apply-character-audio-local.py",
+      "sha256": "b22aa7ca71c5a55f4efd6ecb5f485d556e2534ba7d9a489eec9dfc4ab0aa6f08",
+      "bytes": 8100
+    },
+    {
+      "path": "apply-mechanical-local.py",
+      "sha256": "b77cef850bbdecd566d16d41d12e9fdfbaad65c99aafcc6d7c0cdee0b96cf053",
+      "bytes": 24857
+    },
+    {
+      "path": "apply-polish-local.py",
+      "sha256": "7ea72301f71ca0a2e60b81506f602a988ad04e06f690491e418f8178b3339d2d",
+      "bytes": 27606
+    },
+    {
+      "path": "final-atmosphere-local.py",
+      "sha256": "dc9e57b93df10d3e4269bbe933c5b015be5c4701a4fecd9d96b2c29c3e0d1ee7",
+      "bytes": 2028
+    },
+    {
+      "path": "final-mechanical-local.py",
+      "sha256": "776bae6769a7ef749c7555d582a98e97ad9fe3be9d1f6108f62df9b09383241b",
+      "bytes": 4733
+    },
+    {
+      "path": "record-atmosphere-local.py",
+      "sha256": "7632b8939565b020fcf8e63dd2289081acf07dfc655764fdf2656f942fc1f335",
+      "bytes": 5686
+    },
+    {
+      "path": "record-mechanical-local.py",
+      "sha256": "ca9d2d92d43e3097b8fc539fb6faccb9a4049d8bab943464294b86bcd00609d7",
+      "bytes": 5050
+    },
+    {
+      "path": "refine-atmosphere-local.py",
+      "sha256": "4dab43c13809d6db8118df166628e3f8c3ded86eb38f45655499c67badb67c36",
+      "bytes": 2123
+    },
+    {
+      "path": "refine-mechanical-local.py",
+      "sha256": "ee6797179463a12e5f4d75f4c25c45e912bbafef9b5af05604d68f242286a65c",
+      "bytes": 1554
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-evidence-fix/bright-dawn.jpg",
+      "sha256": "908b83cec176675d0268bbb2e79f22b1788931ac2860ba97903986470b65274f",
+      "bytes": 208528
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-evidence-fix/bright-day.jpg",
+      "sha256": "1d05f4e862f265b5b10cba29cda0b99fdaf726be2af36c3d844ea5cbb2125fb7",
+      "bytes": 224332
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-evidence-fix/bright-dusk.jpg",
+      "sha256": "233a68f764e5a981445ff17bb026e920f999f4212bdb1a018dc6327624f3cf9d",
+      "bytes": 211113
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-evidence-fix/bright-night.jpg",
+      "sha256": "bbc04526b09b91adecf16e646e961211f6d849b8fe0896588b81e7bf312bc6be",
+      "bytes": 184907
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-evidence-fix/conservatory-dawn.jpg",
+      "sha256": "5f5e551e386d7aec6e6dc637f8fa3697dfb7d093c5a548edbd576db37c6991e0",
+      "bytes": 271380
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-evidence-fix/conservatory-day.jpg",
+      "sha256": "f1e0e8787df5bbb655f0d397c996fc13917c77e3d42e31b18c921250beacc6fd",
+      "bytes": 289320
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-evidence-fix/conservatory-dusk.jpg",
+      "sha256": "bbffcd8f57b8cb3714c6e3dd85719fe0ebb8c316b01a8fbab9e1a94405227cdb",
+      "bytes": 274343
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-evidence-fix/conservatory-night.jpg",
+      "sha256": "8d6737b8876e0354f53b4e2a4433a84dccc02e7eabb519b3c282de67a41b276c",
+      "bytes": 236195
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-evidence-fix/event-balloon.jpg",
+      "sha256": "38d7cdd383fa7d21d322aae349c55ca7a3ea8063d696975f8ea2f8dcbc34596d",
+      "bytes": 210532
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-evidence-fix/event-birds.jpg",
+      "sha256": "56558e147d4ea6decdd90a34e18166c65405ecfdbf905da6ced835adfb11cfd5",
+      "bytes": 210686
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-evidence-fix/event-butterfly.jpg",
+      "sha256": "6da3af73dedea43f31b27cbae95e4fb079181df0266eb83516c7ecd91b86a9cb",
+      "bytes": 275811
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-evidence-fix/event-dragonfly.jpg",
+      "sha256": "b3b52e41125fa76b4d049885400be73d0e1f457486e5d85144272ec85d204fe5",
+      "bytes": 275772
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-evidence-fix/event-fireflies.jpg",
+      "sha256": "8f3d8aaf79c68a8a2513e11bffbbb24741455bfce106a1ef4873ddda7e33812f",
+      "bytes": 206435
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-evidence-fix/event-leaf.jpg",
+      "sha256": "8ebedbc4ea5343d6a73aed472a8d2d7f7eeadfa40e55e19bcc0ecc9bcd3342d5",
+      "bytes": 247369
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-evidence-fix/event-meteor.jpg",
+      "sha256": "1337fb2ca9268700e888519265300cde85e479e3f441846135ae77144539b080",
+      "bytes": 205006
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-evidence-fix/event-satellite.jpg",
+      "sha256": "087b8a4142612dc3b9edd130bcf126dc75939e85c19023447de0800902b58351",
+      "bytes": 230265
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-evidence-fix/observatory-dawn.jpg",
+      "sha256": "3c83942264aae6e00acceedba4c0f201cfb4d52eae198e79ba8a428d771d60ae",
+      "bytes": 234430
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-evidence-fix/observatory-day.jpg",
+      "sha256": "1015f7eb3ea0983ac2fc92f05a514d95fc41c7e67daf26677d42b9b488e3e50f",
+      "bytes": 243903
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-evidence-fix/observatory-dusk.jpg",
+      "sha256": "f05fb812378a0c33967efce8600e1fe347498ddbb5665db6d375019816472a0a",
+      "bytes": 236121
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-evidence-fix/observatory-night.jpg",
+      "sha256": "0320bb7f39a8782a46dfaf6a77d4271eeb03ec50406708e1e6156b4e02711395",
+      "bytes": 216693
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-evidence-fix/receipt.json",
+      "sha256": "50db9aa8a2f92f43ab26bcd31d8dee18b498920cb9138e71219e533b67574129",
+      "bytes": 19444
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-evidence-fix/settled-dispatch-with-weather.jpg",
+      "sha256": "2beb2770a8f77a69d63839d9bf252caea848ec990950892f1aa064cf40880052",
+      "bytes": 191358
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-evidence-fix/study-dawn.jpg",
+      "sha256": "cfb0a5a647b0bd2b7e129c2f916d0c4a4ef3ffd7349a96707596756f033f236d",
+      "bytes": 247609
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-evidence-fix/study-day.jpg",
+      "sha256": "88071707b3f918a9cc114818cac265d64e4083ee066b8cfbf30d5abae0b694d2",
+      "bytes": 261341
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-evidence-fix/study-dusk.jpg",
+      "sha256": "106e2b9ecc0217a95e82a41bb8382babec61c36ebce29b0e2ec86aeb93166f94",
+      "bytes": 250195
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-evidence-fix/study-night.jpg",
+      "sha256": "9e80b7a9af83bce651cb330a13e8952ab3f7da32be6d3c5c7a63e4954b38584c",
+      "bytes": 217706
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-evidence-fix/weather-cloudy.jpg",
+      "sha256": "3881a523f6c2b6ce3dbf77d3c5f30ae17ff58ca4db6825f6cffc34111b1f0c1e",
+      "bytes": 216737
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-evidence-fix/weather-rain.jpg",
+      "sha256": "d5ba8cfb57587d461921b899ba355e62c0f096d7253daf112eca1d2ac503e7d6",
+      "bytes": 197954
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-evidence-fix/weather-rainbow.jpg",
+      "sha256": "b066726bf66befb51ea88c44c48f3469752b6e9ca72537de8856ff15098734de",
+      "bytes": 210053
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-evidence-fix/weather-snow.jpg",
+      "sha256": "20f4f8f963dfe871ba18916e0722e4e6d01999143f2d30248bf10abef8aeb424",
+      "bytes": 199317
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-evidence-fix/weather-storm-lightning.jpg",
+      "sha256": "223133e34e9c0e2466d081d9cd3a3c36f3cc1629d51952cbd3e0bee187a6cda1",
+      "bytes": 211551
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-weather-refinement/bright-dawn.jpg",
+      "sha256": "c869a09bace4bcfbd43cdf2fae1faa3d8a32776358bac19a1c1d82907fccda88",
+      "bytes": 208325
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-weather-refinement/bright-day.jpg",
+      "sha256": "6f8b57f40f0be7bccef85c2ffa765b748390791188f4335797cc6f59dadafdf6",
+      "bytes": 223537
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-weather-refinement/bright-dusk.jpg",
+      "sha256": "a7718121182a647b4acabebb65cfe43c2b7927487b9a944458efa7e127023a98",
+      "bytes": 210664
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-weather-refinement/bright-night.jpg",
+      "sha256": "b8de88bf1887164ce2dc4df8ea50259fa870edc18a627525e97659debd97cceb",
+      "bytes": 184502
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-weather-refinement/conservatory-dawn.jpg",
+      "sha256": "76a6f4940abbe60637310fd83623cc9fb629dd922d188950794e91fd4394f8d5",
+      "bytes": 271384
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-weather-refinement/conservatory-day.jpg",
+      "sha256": "269ece613863cc5d67ee23386e9d7c01983c96ea63b43aacfc73f470e89e4409",
+      "bytes": 289315
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-weather-refinement/conservatory-dusk.jpg",
+      "sha256": "763d0381aedcb8c5c99c992d19d0719d3684c2d61f66a7d35e2d4128db9d3db1",
+      "bytes": 274322
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-weather-refinement/conservatory-night.jpg",
+      "sha256": "8d6737b8876e0354f53b4e2a4433a84dccc02e7eabb519b3c282de67a41b276c",
+      "bytes": 236195
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-weather-refinement/event-balloon.jpg",
+      "sha256": "e3046cc17313c11505ea9301a630c5000d1f0130bacba40e087b8fdce3fd0bd5",
+      "bytes": 209827
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-weather-refinement/event-birds.jpg",
+      "sha256": "4b828df865f2620c3793c42d2c0aa75d80b4bd4a847abecf27363c5b0cbd8dbd",
+      "bytes": 209998
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-weather-refinement/event-butterfly.jpg",
+      "sha256": "8872418bc3241c6c2be8f792b75bc33d4f7ab2b32e7b6c2c26eb4e609baa0115",
+      "bytes": 275776
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-weather-refinement/event-dragonfly.jpg",
+      "sha256": "ac20be80cbb0b6e0ec93242178b6860ce913362373184c150b5ab43c13466d28",
+      "bytes": 275798
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-weather-refinement/event-fireflies.jpg",
+      "sha256": "8f3d8aaf79c68a8a2513e11bffbbb24741455bfce106a1ef4873ddda7e33812f",
+      "bytes": 206435
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-weather-refinement/event-leaf.jpg",
+      "sha256": "a273d219cf1ff11f4ce2ab5bbc2ddd13bf4586eb72b6fa6bea90e232926bcdd7",
+      "bytes": 247359
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-weather-refinement/event-meteor.jpg",
+      "sha256": "0838d6d7e1fc953fdb632481fedda8f838fa42af867be4513b11314abe9ed142",
+      "bytes": 204992
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-weather-refinement/event-satellite.jpg",
+      "sha256": "deacb24a39aa997548ec36b68e4b735fb5ef29cc9a59555e7c02ff6440f037fa",
+      "bytes": 230261
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-weather-refinement/observatory-dawn.jpg",
+      "sha256": "10397909bdc448baeb3e39b315b50afe57186887f955ab49f95f0f194ca35ecc",
+      "bytes": 234432
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-weather-refinement/observatory-day.jpg",
+      "sha256": "e7c673eeaeb66099f55b1afa9afd37c58f556ba9609de535aac8a2a3a5574f65",
+      "bytes": 243890
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-weather-refinement/observatory-dusk.jpg",
+      "sha256": "0cce17d0b9b1be2333bb07ddf04540b1bed6afe301dd9cae90c477404698215e",
+      "bytes": 236141
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-weather-refinement/observatory-night.jpg",
+      "sha256": "0320bb7f39a8782a46dfaf6a77d4271eeb03ec50406708e1e6156b4e02711395",
+      "bytes": 216693
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-weather-refinement/receipt.json",
+      "sha256": "d139e235b10cdd9b38cf6f08ed79d243114c69aca62ef743d291a0e793cbea3c",
+      "bytes": 19444
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-weather-refinement/settled-dispatch-with-weather.jpg",
+      "sha256": "f17de6f7c4290bba524a495a1663f4371e587b857f8541aa588a032f68096e6e",
+      "bytes": 192470
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-weather-refinement/study-dawn.jpg",
+      "sha256": "a046a45b9b36819447aadc2d2d2a7ce6c08fdf8c041a94541c1262fd69825a85",
+      "bytes": 247646
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-weather-refinement/study-day.jpg",
+      "sha256": "0902fdc6d8556bec0870aca376866f281834d40dde52dabdb5c0cd9af1c87310",
+      "bytes": 261314
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-weather-refinement/study-dusk.jpg",
+      "sha256": "8c3d4a12c0a4061f0d129f9e13a5bf0633e9d84ff939a2ebead297b7cabc72c4",
+      "bytes": 250267
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-weather-refinement/study-night.jpg",
+      "sha256": "9e80b7a9af83bce651cb330a13e8952ab3f7da32be6d3c5c7a63e4954b38584c",
+      "bytes": 217706
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-weather-refinement/weather-cloudy.jpg",
+      "sha256": "286d2531f3cc07ffbcb122e9b9cf59c3006a442c341a4b4a0ac6fc19451f1c1a",
+      "bytes": 216565
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-weather-refinement/weather-rain.jpg",
+      "sha256": "414ea707271398b0d07552a7e529623029f93f1862d2279b4e3e1d85a27242e1",
+      "bytes": 202729
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-weather-refinement/weather-rainbow.jpg",
+      "sha256": "70ae919d68ed95584d3404a3e86e0c4c432b207748ab4fd13716e2f41cc52e52",
+      "bytes": 209406
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-weather-refinement/weather-snow.jpg",
+      "sha256": "a9671c5125b5307a6c174e31322d56b0c5779345ca4a96f7705bcec6c086c3fd",
+      "bytes": 203796
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-before-weather-refinement/weather-storm-lightning.jpg",
+      "sha256": "253efcb9d57437ec3d9cbe16f4958ed39c1a793f6b61af9ec5e4448ede1d784a",
+      "bytes": 204433
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-first-pass/bright-dawn.jpg",
+      "sha256": "fc61e71934f0a40d4e26f35628f029c879ea34eae68226546c26a8647030f86b",
+      "bytes": 208376
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-first-pass/bright-day.jpg",
+      "sha256": "43f629410f2d8fa567601a375cc97a05b1626a8d3dd3fe01c5972105aaf92645",
+      "bytes": 224352
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-first-pass/bright-dusk.jpg",
+      "sha256": "dd4d0a96873f9e8ea7776cdafc6716d92556839eb853e67d66fd1836e89f1309",
+      "bytes": 210510
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-first-pass/bright-night.jpg",
+      "sha256": "8318b3f63526f0002d80d1daf3345f8d0211748696499918b89203611e023ada",
+      "bytes": 184839
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-first-pass/conservatory-dawn.jpg",
+      "sha256": "0b5ed95cc827aa73e58e31b6f017c323b7b1901e358c118d32578a739605c32f",
+      "bytes": 271014
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-first-pass/conservatory-day.jpg",
+      "sha256": "2019da74016cb330cb357ba3d0f7729739478ee166d8f2abdf01276852afde16",
+      "bytes": 289359
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-first-pass/conservatory-dusk.jpg",
+      "sha256": "00c1b7eb136b0790a6d73f9bcbe053dccf0643eac87d5ee985a2392912439ebc",
+      "bytes": 274076
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-first-pass/conservatory-night.jpg",
+      "sha256": "8b92139f8831778c782f557664bfdb687452154db0254d0fbd62d5edac2a8318",
+      "bytes": 236184
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-first-pass/observatory-dawn.jpg",
+      "sha256": "487e6ddf623306c67ceb310a07abe2062abca42a79f3e83c930ce9cf1de9b87e",
+      "bytes": 234209
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-first-pass/observatory-day.jpg",
+      "sha256": "cf9d7ab82bbaed557fab2411355f1472d5434a2f67d8216d646195a2468d16d1",
+      "bytes": 243896
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-first-pass/observatory-dusk.jpg",
+      "sha256": "2fbe774c33fa67763c0b23cc2699202234bf8e8fdc459e0182fa0adfd5f3d7e4",
+      "bytes": 235923
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-first-pass/observatory-night.jpg",
+      "sha256": "0320bb7f39a8782a46dfaf6a77d4271eeb03ec50406708e1e6156b4e02711395",
+      "bytes": 216693
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-first-pass/receipt.json",
+      "sha256": "d064ed3a7c2f9816b5e0813869497e9a8d585aefe840e7b735d1960360def92e",
+      "bytes": 16170
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-first-pass/study-dawn.jpg",
+      "sha256": "3c1cca5a8fbafaa67f8b46244fb1df10f4dac5cae38b687dc780c067c5731d43",
+      "bytes": 247350
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-first-pass/study-day.jpg",
+      "sha256": "adc5d9fdafc3cc4dbee95bf71f7fd6c1206ec578900d5438a52072dd688c0cba",
+      "bytes": 261317
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-first-pass/study-dusk.jpg",
+      "sha256": "4e2568797219edd203288fefca67385242700429fd165119e7d6419a3c540e05",
+      "bytes": 249966
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-first-pass/study-night.jpg",
+      "sha256": "6a048b873da1c7a3ee3399b58aafd665242211d67cb286f85c1c7752816aa63d",
+      "bytes": 217700
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-first-pass/weather-cloudy.jpg",
+      "sha256": "8c9c2e40ac743f8fd436c3042442f42267b226024ab59e0a175c575b4da551fb",
+      "bytes": 217044
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-first-pass/weather-rain.jpg",
+      "sha256": "552e5148e68b5dbb25fa4d16e180052a4feda1795f94a9d91cc1de045dfb984c",
+      "bytes": 203138
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-first-pass/weather-rainbow.jpg",
+      "sha256": "455ce096463362a6326c3e364b760b730ff7b1c048c80a2df110aa1966aa38cb",
+      "bytes": 210037
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-first-pass/weather-snow.jpg",
+      "sha256": "9feb6593a9019b4c488ef2fef91d89192f55fe71f62aab24da5f2586a8618521",
+      "bytes": 204238
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-atmosphere-first-pass/weather-storm-lightning.jpg",
+      "sha256": "aeeb249fc18cfa3c1f62d063517fac5b40769ba257de700f4fefd42596aa9f4a",
+      "bytes": 204812
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-final/atlas-dispatch-stamp-1.jpg",
+      "sha256": "45f56bc8d639a5986ea6c3eb4046e4eb59d6e9bc4a2d6803c3dcf3668ca583fa",
+      "bytes": 178221
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-final/atlas-local-stamp-1.jpg",
+      "sha256": "45f56bc8d639a5986ea6c3eb4046e4eb59d6e9bc4a2d6803c3dcf3668ca583fa",
+      "bytes": 178221
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-final/atlas-review-stamp-1.jpg",
+      "sha256": "11f2a2b9e6ccdce4f194772ab667b58a5dc5bc9f301ace789531dd840dfd232b",
+      "bytes": 178176
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-final/atlas-split-stamp-1.jpg",
+      "sha256": "ddc619aa0d47c0f181c899f5332357c99c181011c9242e8c6b3cec0db85c844f",
+      "bytes": 178545
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-final/atlas-split-stamp-2.jpg",
+      "sha256": "842b0f7ff5d466807234cc7109fddff7c86ecedeae9f37b46fb61de79f641a9f",
+      "bytes": 178634
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-final/aureus-dispatch-stamp-1.jpg",
+      "sha256": "55418cee44eac01259f35bded2ca6f6c51accf4ecb9a1af95caa836639c691dd",
+      "bytes": 177519
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-final/aureus-local-stamp-1.jpg",
+      "sha256": "55418cee44eac01259f35bded2ca6f6c51accf4ecb9a1af95caa836639c691dd",
+      "bytes": 177519
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-final/aureus-review-stamp-1.jpg",
+      "sha256": "a51da36dbc2d6be574b5e5d730a60bd0cc100c061a94b6125cd25774383310b1",
+      "bytes": 177429
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-final/aureus-split-stamp-1.jpg",
+      "sha256": "3a06924ab17c41b4c733c5b72dd9a032ca79b9f2ca9ec5853ba1fe806fbbd116",
+      "bytes": 177888
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-final/aureus-split-stamp-2.jpg",
+      "sha256": "b8b5fe8787b5ef7e859119b81b4b416a289b4da034ef8c230a87f321bb54d7ad",
+      "bytes": 178329
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-final/nexus-dispatch-stamp-1.jpg",
+      "sha256": "40ba0fd0fc4356cfd70d5c1d4a0813e2b4898cbd6ab82012561baac01253fa7a",
+      "bytes": 173122
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-final/nexus-local-stamp-1.jpg",
+      "sha256": "40ba0fd0fc4356cfd70d5c1d4a0813e2b4898cbd6ab82012561baac01253fa7a",
+      "bytes": 173122
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-final/nexus-review-stamp-1.jpg",
+      "sha256": "746d5a89d09cbfe840f5b41f40c85f91ac17f54af29566ae2ea2bc11316af101",
+      "bytes": 173182
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-final/nexus-split-stamp-1.jpg",
+      "sha256": "b7e5fc11ef975dca3cd3d5bb77b8b50437cf61a959714cd6016a25cfe369c52b",
+      "bytes": 173514
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-final/nexus-split-stamp-2.jpg",
+      "sha256": "601017b8093c6ae89e8d79d4cc09c55b44eac8c4350a995c9d33915832a1a5c6",
+      "bytes": 174340
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-final/pixel-dispatch-stamp-1.jpg",
+      "sha256": "6fb1173da549c4699f31e0aafc473a0ecdfc1da076ecc84ae290233d177e7151",
+      "bytes": 174020
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-final/pixel-intake-pressure.jpg",
+      "sha256": "368b0421d6bec9b78382c7eddf4b3b16234eeeabd9d1905d8b0af4b991b63c87",
+      "bytes": 173332
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-final/pixel-local-stamp-1.jpg",
+      "sha256": "6fb1173da549c4699f31e0aafc473a0ecdfc1da076ecc84ae290233d177e7151",
+      "bytes": 174020
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-final/pixel-review-stamp-1.jpg",
+      "sha256": "4b914c0401ae2be1ac6ac6d1ae85bc15a33579d83e00c235c435d3ceb6d8bd9e",
+      "bytes": 174023
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-final/pixel-split-stamp-1.jpg",
+      "sha256": "4874c7beef468e89537e81b71e8048b8a5a5d5854e187bfd16f88c0fd996bf18",
+      "bytes": 174416
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-final/pixel-split-stamp-2.jpg",
+      "sha256": "552c320241cdeee372bc9ed1acba88ca8ce201e6b0f511b0a45c960d01131e7c",
+      "bytes": 175043
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-final/receipt.json",
+      "sha256": "65fb711188a26e72bef08feb1e14bd8d59a6f49db7e974987825121bbb2a0866",
+      "bytes": 134635
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-vent-fix/atlas-dispatch-stamp-1.jpg",
+      "sha256": "45f56bc8d639a5986ea6c3eb4046e4eb59d6e9bc4a2d6803c3dcf3668ca583fa",
+      "bytes": 178221
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-vent-fix/atlas-local-stamp-1.jpg",
+      "sha256": "45f56bc8d639a5986ea6c3eb4046e4eb59d6e9bc4a2d6803c3dcf3668ca583fa",
+      "bytes": 178221
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-vent-fix/atlas-review-stamp-1.jpg",
+      "sha256": "11f2a2b9e6ccdce4f194772ab667b58a5dc5bc9f301ace789531dd840dfd232b",
+      "bytes": 178176
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-vent-fix/atlas-split-stamp-1.jpg",
+      "sha256": "ddc619aa0d47c0f181c899f5332357c99c181011c9242e8c6b3cec0db85c844f",
+      "bytes": 178545
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-vent-fix/atlas-split-stamp-2.jpg",
+      "sha256": "842b0f7ff5d466807234cc7109fddff7c86ecedeae9f37b46fb61de79f641a9f",
+      "bytes": 178634
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-vent-fix/aureus-dispatch-stamp-1.jpg",
+      "sha256": "8d512e63d61b73cbd07b347494415dd3adc2cd25252c15c34b6d8876ed610187",
+      "bytes": 177511
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-vent-fix/aureus-local-stamp-1.jpg",
+      "sha256": "55418cee44eac01259f35bded2ca6f6c51accf4ecb9a1af95caa836639c691dd",
+      "bytes": 177519
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-vent-fix/aureus-review-stamp-1.jpg",
+      "sha256": "a2918d0c3d2c9676f865a74d40095a30a0d4e1b97d370cc28df48c9c2afea85e",
+      "bytes": 177449
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-vent-fix/aureus-split-stamp-1.jpg",
+      "sha256": "3a06924ab17c41b4c733c5b72dd9a032ca79b9f2ca9ec5853ba1fe806fbbd116",
+      "bytes": 177888
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-vent-fix/aureus-split-stamp-2.jpg",
+      "sha256": "b8b5fe8787b5ef7e859119b81b4b416a289b4da034ef8c230a87f321bb54d7ad",
+      "bytes": 178329
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-vent-fix/nexus-dispatch-stamp-1.jpg",
+      "sha256": "40ba0fd0fc4356cfd70d5c1d4a0813e2b4898cbd6ab82012561baac01253fa7a",
+      "bytes": 173122
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-vent-fix/nexus-local-stamp-1.jpg",
+      "sha256": "40ba0fd0fc4356cfd70d5c1d4a0813e2b4898cbd6ab82012561baac01253fa7a",
+      "bytes": 173122
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-vent-fix/nexus-review-stamp-1.jpg",
+      "sha256": "746d5a89d09cbfe840f5b41f40c85f91ac17f54af29566ae2ea2bc11316af101",
+      "bytes": 173182
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-vent-fix/nexus-split-stamp-1.jpg",
+      "sha256": "b7e5fc11ef975dca3cd3d5bb77b8b50437cf61a959714cd6016a25cfe369c52b",
+      "bytes": 173514
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-vent-fix/nexus-split-stamp-2.jpg",
+      "sha256": "601017b8093c6ae89e8d79d4cc09c55b44eac8c4350a995c9d33915832a1a5c6",
+      "bytes": 174340
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-vent-fix/pixel-dispatch-stamp-1.jpg",
+      "sha256": "6fb1173da549c4699f31e0aafc473a0ecdfc1da076ecc84ae290233d177e7151",
+      "bytes": 174020
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-vent-fix/pixel-intake-pressure.jpg",
+      "sha256": "1890578cf404a7b822d49bdcffd62875c5564eaa60cce3ca47fe7f6d6d010ee1",
+      "bytes": 173392
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-vent-fix/pixel-local-stamp-1.jpg",
+      "sha256": "6fb1173da549c4699f31e0aafc473a0ecdfc1da076ecc84ae290233d177e7151",
+      "bytes": 174020
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-vent-fix/pixel-outbound-pressure.jpg",
+      "sha256": "30bebe6ee95e04378e3df9eb680184e9c04e7d3bac327aee46d8f0996312360e",
+      "bytes": 175119
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-vent-fix/pixel-review-stamp-1.jpg",
+      "sha256": "4b914c0401ae2be1ac6ac6d1ae85bc15a33579d83e00c235c435d3ceb6d8bd9e",
+      "bytes": 174023
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-vent-fix/pixel-split-stamp-1.jpg",
+      "sha256": "4874c7beef468e89537e81b71e8048b8a5a5d5854e187bfd16f88c0fd996bf18",
+      "bytes": 174416
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-vent-fix/pixel-split-stamp-2.jpg",
+      "sha256": "552c320241cdeee372bc9ed1acba88ca8ce201e6b0f511b0a45c960d01131e7c",
+      "bytes": 175043
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-vent-fix/receipt.json",
+      "sha256": "0f0f49cb9c2faf6deb0da8acbdbdf5bddc66a059f3a8f3cb4db39e3d88da17ca",
+      "bytes": 134727
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-before-vent-fix/summary.json",
+      "sha256": "458e13c9a0fee272f522b4ba471b76bfa1f66f37c7c0b87a13fcc23df07fee72",
+      "bytes": 324
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-initial/pixel-intake-pressure.jpg",
+      "sha256": "4891b18f007c336dbee7262f4b8dfb7358d91b8f20406fe9e2b18d523842c143",
+      "bytes": 173328
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-initial/receipt.json",
+      "sha256": "27f17affd3ebd59307a741439269a7c72f47fc4e7571363d7a1c79474f38d5e2",
+      "bytes": 12610
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-pixel-pass/pixel-dispatch-stamp-1.jpg",
+      "sha256": "6fb1173da549c4699f31e0aafc473a0ecdfc1da076ecc84ae290233d177e7151",
+      "bytes": 174020
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-pixel-pass/pixel-intake-pressure.jpg",
+      "sha256": "368b0421d6bec9b78382c7eddf4b3b16234eeeabd9d1905d8b0af4b991b63c87",
+      "bytes": 173332
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-pixel-pass/pixel-local-stamp-1.jpg",
+      "sha256": "6fb1173da549c4699f31e0aafc473a0ecdfc1da076ecc84ae290233d177e7151",
+      "bytes": 174020
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-pixel-pass/pixel-review-stamp-1.jpg",
+      "sha256": "4b914c0401ae2be1ac6ac6d1ae85bc15a33579d83e00c235c435d3ceb6d8bd9e",
+      "bytes": 174023
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-pixel-pass/pixel-split-stamp-1.jpg",
+      "sha256": "4874c7beef468e89537e81b71e8048b8a5a5d5854e187bfd16f88c0fd996bf18",
+      "bytes": 174416
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-pixel-pass/pixel-split-stamp-2.jpg",
+      "sha256": "552c320241cdeee372bc9ed1acba88ca8ce201e6b0f511b0a45c960d01131e7c",
+      "bytes": 175043
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-mechanical-pixel-pass/receipt.json",
+      "sha256": "104c56b043d062ef956251dcce7cb20ca4561560e615da8b8372fed51f4b9ca3",
+      "bytes": 38031
+    },
+    {
+      "path": "visualizer/prototype/qa/environment-reference-local.jpg",
+      "sha256": "db8d6c8f0a2b83f9390c1d0f10a94bd6c7207ff66a2f6441c4d34050fc5af8b9",
+      "bytes": 468028
+    },
+    {
+      "path": "visualizer/prototype/qa/window-reference-local.jpg",
+      "sha256": "cd731f05de36232c4cb5ffe9cd3dc24f0ca4361860c2fe63f67706c4fb7b8cda",
+      "bytes": 620893
+    }
+  ],
+  "main_ref_before": "77bb9f0f1758aa956f1383341ba705a790e2b983",
+  "main_ref_at_readback": "77bb9f0f1758aa956f1383341ba705a790e2b983",
+  "builder_head_before": "33d26c30cc5ad67440f2b42b6859ff0842ff2cdd",
+  "builder_head_at_readback": "33d26c30cc5ad67440f2b42b6859ff0842ff2cdd",
+  "scope": "Only isolated polish branch/worktree written; Builder and main read only. Concurrent unrelated work is not reset."
+}

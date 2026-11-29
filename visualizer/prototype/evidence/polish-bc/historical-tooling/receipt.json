@@ -1,0 +1,22 @@
+{
+  "baselineCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+  "command": "npm run test:presentation",
+  "method": "Independent Linux run from an isolated temporary checkout materialized from the recorded Git blobs.",
+  "runtime": "v24.22.3",
+  "exitCode": 1,
+  "firstError": {
+    "file": "polish.mjs",
+    "line": 26,
+    "message": "TypeError: scene.propsLayer.prepend is not a function"
+  },
+  "appBooted": false,
+  "sourceSha256": {
+    "polish.mjs": "c9c35e6c1540df60920cc2b013522c30a8f83d1d7a1f398397a96e92d8956d74",
+    "qa/application-test-fixture.mjs": "9e0e5367113f054f08a70907a4959faefa36b705dc3eb469da43fdcbcbde1325",
+    "qa/c16-presentation-check.mjs": "5797390efe35b16178473b1168edb5fd60cb60085feb04d4c2af6d523fcaa66d"
+  },
+  "rawLog": {
+    "path": "baseline-presentation.log",
+    "sha256": "f560d8ccf411258ff212041d72f960fd79103eb44b7ded977e1a45f802838b19"
+  }
+}

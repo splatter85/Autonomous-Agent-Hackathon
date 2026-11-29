@@ -1,0 +1,133 @@
+{
+  "evidence_kind": "historical contest jobs with current destination readback",
+  "observed_at_utc": "2026-11-29T15:18:03.091697+00:00",
+  "receiving_ledger_version": 2,
+  "source_file_count": 39,
+  "source_manifest_sha256_before_and_after": "982c5b688f41f947337170ea03015d2189abf13e75159d0d6195519b32a748f3",
+  "stage4_document_sha256": "455b3d78d0c7570d92d9a0df566134ce69788d1b0bc91bc450bc61b00411e089",
+  "report_verifier_sha256": "1f31a761a77eeb6ca82f16bf2534b268e5eb1987f41a059cb8c2c03a2a716d7a",
+  "readback_script_sha256": "4c2b1e6622c5bee745e0b84ec2486849c9705d99ec289a7ad05c86b0abee3cd8",
+  "orders": [
+    {
+      "order": "000024",
+      "case": "801",
+      "captured_route": "mailpit",
+      "ledger_route": "email",
+      "capture_time": "2026-11-29T11:07:27.834000+00:00",
+      "registration_time": "2026-11-29T11:09:49.135360+00:00",
+      "disposition": "new",
+      "effective_order": "000024",
+      "worker_closed_with_evidence": true,
+      "saved_copy_matches_original_thread": true
+    },
+    {
+      "order": "000025",
+      "case": "802",
+      "captured_route": "desk-drop",
+      "ledger_route": "desk-drop",
+      "capture_time": "2026-11-29T11:11:17.748347+00:00",
+      "registration_time": "2026-11-29T11:12:49.419985+00:00",
+      "disposition": "new",
+      "effective_order": "000025",
+      "worker_closed_with_evidence": true
+    },
+    {
+      "order": "000026",
+      "case": "803",
+      "captured_route": "mailpit",
+      "ledger_route": "email",
+      "capture_time": "2026-11-29T11:14:09.514000+00:00",
+      "registration_time": "2026-11-29T11:15:53.457629+00:00",
+      "disposition": "new",
+      "effective_order": "000027",
+      "worker_closed_with_evidence": true,
+      "saved_copy_matches_original_thread": true
+    },
+    {
+      "order": "000027",
+      "case": "803",
+      "captured_route": "desk-drop",
+      "ledger_route": "desk-drop",
+      "capture_time": "2026-11-29T11:17:08.083996+00:00",
+      "registration_time": "2026-11-29T11:18:59.883240+00:00",
+      "disposition": "revision",
+      "effective_order": "000027",
+      "worker_closed_with_evidence": true,
+      "supersedes": "000026"
+    },
+    {
+      "order": "000028",
+      "case": "804",
+      "captured_route": "mailpit",
+      "ledger_route": "email",
+      "capture_time": "2026-11-29T11:19:56.431000+00:00",
+      "registration_time": "2026-11-29T11:21:26.812627+00:00",
+      "disposition": "new",
+      "effective_order": "000028",
+      "worker_closed_with_evidence": true,
+      "saved_copy_matches_original_thread": true
+    },
+    {
+      "order": "000029",
+      "case": "804",
+      "captured_route": "mailpit",
+      "ledger_route": "desk-drop",
+      "capture_time": "2026-11-29T11:22:26.513000+00:00",
+      "registration_time": "2026-11-29T11:24:01.122265+00:00",
+      "disposition": "duplicate",
+      "effective_order": "000028",
+      "worker_closed_with_evidence": true,
+      "duplicate_of": "000028",
+      "work_required": false
+    }
+  ],
+  "effective_reports": [
+    {
+      "case": "801",
+      "sha256": "3f03bc031bcc6b9c4029bd6fd5e989f320488434dc4de12b824dce9fbc6a3d00",
+      "recomputed_table_and_input_digests_match": true
+    },
+    {
+      "case": "802",
+      "sha256": "20549a677cdf3ff28e84e013b760bced2b4914f96c2f9e8f283040a185ed04b4",
+      "recomputed_table_and_input_digests_match": true
+    },
+    {
+      "case": "803",
+      "sha256": "bb02f84e25f1b33a10d7cb9840aed8412aaaec0689415f00c2e5304e53df4e1a",
+      "recomputed_table_and_input_digests_match": true
+    },
+    {
+      "case": "804",
+      "sha256": "12fe8a7d6a621491095ea16aa456c758c3a2fff671c5e51e4e10eff7dfe47659",
+      "recomputed_table_and_input_digests_match": true
+    }
+  ],
+  "destination_list_receipts": {
+    "000024": {
+      "exact": 1,
+      "conflicting": 0,
+      "recipient_subject_matches": 1,
+      "received_at": [
+        "2026-11-29T11:10:26.601Z"
+      ]
+    },
+    "000026": {
+      "exact": 1,
+      "conflicting": 0,
+      "recipient_subject_matches": 1,
+      "received_at": [
+        "2026-11-29T11:16:27.724Z"
+      ]
+    },
+    "000028": {
+      "exact": 1,
+      "conflicting": 0,
+      "recipient_subject_matches": 1,
+      "received_at": [
+        "2026-11-29T11:21:56.667Z"
+      ]
+    }
+  },
+  "destination_method": "GET numeric-loopback contest Mailpit /api/v1/messages, list only"
+}

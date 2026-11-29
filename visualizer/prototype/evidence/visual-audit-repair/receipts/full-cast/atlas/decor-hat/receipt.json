@@ -1,0 +1,739 @@
+{
+  "character": "atlas",
+  "room": "observatory",
+  "action": "decor-hat",
+  "frames": [
+    {
+      "file": "0000.jpg",
+      "sha256": "a209e71166e24a729a263a4063308721e701f66743cfb3f2d97f387907ebfad1",
+      "reasons": [
+        "elapsed-992"
+      ],
+      "phase": "At rest",
+      "busy": false,
+      "time": 1344,
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "leftElbowInward": 0,
+        "rightShoulder": 16.859999999999985,
+        "rightElbow": -23.15999999999994,
+        "rightWrist": -0.859999999999997,
+        "rightElbowInward": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 65,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "behind",
+        "leftGrip": "open",
+        "rightGrip": "capsule",
+        "leftGripAmount": 0,
+        "rightGripAmount": 1,
+        "view": "front",
+        "expression": "delighted",
+        "tilt": 0,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 833.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 834.5600037574768,
+          "y": 473.2800016403198
+        },
+        "leftShoulder": {
+          "x": 717.0400080680847,
+          "y": 342.23999881744385
+        },
+        "leftElbow": {
+          "x": 609.1541961576365,
+          "y": 513.6792533317569
+        },
+        "leftWrist": {
+          "x": 704.7599930763245,
+          "y": 558.8399662971497
+        },
+        "leftGrip": {
+          "x": 743.240012049675,
+          "y": 593.1599906980991
+        },
+        "leftFingertip": {
+          "x": 743.2399916648865,
+          "y": 614.9999642372131
+        },
+        "rightShoulder": {
+          "x": 958.3199992179871,
+          "y": 347.9599986076355
+        },
+        "rightElbow": {
+          "x": 1046.6291998587499,
+          "y": 520.13288463267
+        },
+        "rightWrist": {
+          "x": 966.59287904655,
+          "y": 565.3455747853984
+        },
+        "rightGrip": {
+          "x": 914.9566035211838,
+          "y": 609.0423055904545
+        },
+        "rightFingertip": {
+          "x": 915.4669592146088,
+          "y": 622.5734758621595
+        }
+      },
+      "held": {},
+      "props": {
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "links": [
+        {
+          "side": "right",
+          "extension": 1
+        },
+        {
+          "side": "left",
+          "extension": 1
+        }
+      ],
+      "contacts": {},
+      "desk": null,
+      "life": {
+        "deskPops": 0,
+        "birthdayUsed": false,
+        "seen": 1,
+        "pending": null,
+        "nextPasserWalking": false,
+        "foreground": "hat",
+        "background": null,
+        "reaction": null,
+        "retiring": false
+      },
+      "facts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0001.jpg",
+      "sha256": "7a7eb52dd579701f05cdd789db80166b60fde9fe6d4ac202f22db555535e8e46",
+      "reasons": [
+        "elapsed-2944"
+      ],
+      "phase": "At rest",
+      "busy": false,
+      "time": 3296,
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "leftElbowInward": 0,
+        "rightShoulder": -117.93654091970961,
+        "rightElbow": -139.99700178827027,
+        "rightWrist": -59.99848241833544,
+        "rightElbowInward": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0.0016679541459438951,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "capsule",
+        "leftGripAmount": 0,
+        "rightGripAmount": 1,
+        "view": "front",
+        "expression": "delighted",
+        "tilt": 0,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 768.0016779975267,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 769.5615906715393,
+          "y": 473.2800016403198
+        },
+        "leftShoulder": {
+          "x": 652.0415949821472,
+          "y": 342.23999881744385
+        },
+        "leftElbow": {
+          "x": 544.1558771705909,
+          "y": 513.6793125476535
+        },
+        "leftWrist": {
+          "x": 639.7617020606995,
+          "y": 558.8399662971497
+        },
+        "leftGrip": {
+          "x": 678.241680003819,
+          "y": 593.1599906980991
+        },
+        "leftFingertip": {
+          "x": 678.2417006492615,
+          "y": 614.9999642372131
+        },
+        "rightShoulder": {
+          "x": 893.3215861320496,
+          "y": 347.9599986076355
+        },
+        "rightElbow": {
+          "x": 826.4144084824275,
+          "y": 451.6563416157651
+        },
+        "rightWrist": {
+          "x": 870.3969359280168,
+          "y": 370.93746352954554
+        },
+        "rightGrip": {
+          "x": 803.5836642306379,
+          "y": 360.36878015774204
+        },
+        "rightFingertip": {
+          "x": 793.6696162201702,
+          "y": 369.5918221346945
+        }
+      },
+      "held": {},
+      "props": {
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "links": [
+        {
+          "side": "left",
+          "extension": 1
+        },
+        {
+          "side": "right",
+          "extension": 1
+        }
+      ],
+      "contacts": {},
+      "desk": null,
+      "life": {
+        "deskPops": 0,
+        "birthdayUsed": false,
+        "seen": 1,
+        "pending": null,
+        "nextPasserWalking": false,
+        "foreground": "hat",
+        "background": null,
+        "reaction": null,
+        "retiring": false
+      },
+      "facts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0002.jpg",
+      "sha256": "ccc71ef9c23f480a41adc3f49e02101dbfa4cc9c1123e15fa6ec95d55c0c5507",
+      "reasons": [
+        "elapsed-4768"
+      ],
+      "phase": "At rest",
+      "busy": false,
+      "time": 5120,
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "leftElbowInward": 0,
+        "rightShoulder": -117.93999999999997,
+        "rightElbow": -139.9999999999997,
+        "rightWrist": -59.999999999999915,
+        "rightElbowInward": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "capsule",
+        "leftGripAmount": 0,
+        "rightGripAmount": 1,
+        "view": "front",
+        "expression": "delighted",
+        "tilt": 0,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 768.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 769.5600037574768,
+          "y": 473.2800016403198
+        },
+        "leftShoulder": {
+          "x": 652.0400080680847,
+          "y": 342.23999881744385
+        },
+        "leftElbow": {
+          "x": 544.1541961576365,
+          "y": 513.6792533317569
+        },
+        "leftWrist": {
+          "x": 639.7599930763245,
+          "y": 558.8399662971497
+        },
+        "leftGrip": {
+          "x": 678.240012049675,
+          "y": 593.1599906980991
+        },
+        "leftFingertip": {
+          "x": 678.2399916648865,
+          "y": 614.9999642372131
+        },
+        "rightShoulder": {
+          "x": 893.3199992179871,
+          "y": 347.9599986076355
+        },
+        "rightElbow": {
+          "x": 826.3939164826438,
+          "y": 451.6459052962435
+        },
+        "rightWrist": {
+          "x": 870.3902886376569,
+          "y": 370.9345725281769
+        },
+        "rightGrip": {
+          "x": 803.57555108278,
+          "y": 360.37519826095064
+        },
+        "rightFingertip": {
+          "x": 793.6627823761697,
+          "y": 369.59961065340315
+        }
+      },
+      "held": {},
+      "props": {
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "links": [
+        {
+          "side": "left",
+          "extension": 1
+        },
+        {
+          "side": "right",
+          "extension": 1
+        }
+      ],
+      "contacts": {},
+      "desk": null,
+      "life": {
+        "deskPops": 0,
+        "birthdayUsed": false,
+        "seen": 1,
+        "pending": null,
+        "nextPasserWalking": false,
+        "foreground": "hat",
+        "background": null,
+        "reaction": null,
+        "retiring": false
+      },
+      "facts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0003.jpg",
+      "sha256": "4fdf6094691b90f900b9c51de6d6a2285e639e82f35dfee431d9b44934d57d7c",
+      "reasons": [
+        "elapsed-6720"
+      ],
+      "phase": "At rest",
+      "busy": false,
+      "time": 7072,
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "leftElbowInward": 0,
+        "rightShoulder": 0.9311247498232955,
+        "rightElbow": -36.96660077322428,
+        "rightWrist": -7.848380432458813,
+        "rightElbowInward": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 57.31916252773379,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "behind",
+        "leftGrip": "open",
+        "rightGrip": "capsule",
+        "leftGripAmount": 0,
+        "rightGripAmount": 1,
+        "view": "front",
+        "expression": "delighted",
+        "tilt": 0,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 825.3191743195057,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 826.8790955543518,
+          "y": 473.2800016403198
+        },
+        "leftShoulder": {
+          "x": 709.3590998649597,
+          "y": 342.23999881744385
+        },
+        "leftElbow": {
+          "x": 601.4733820534034,
+          "y": 513.6793125476535
+        },
+        "leftWrist": {
+          "x": 697.079206943512,
+          "y": 558.8399662971497
+        },
+        "leftGrip": {
+          "x": 735.559176325798,
+          "y": 593.1599906980991
+        },
+        "leftFingertip": {
+          "x": 735.559205532074,
+          "y": 614.9999642372131
+        },
+        "rightShoulder": {
+          "x": 950.6390910148621,
+          "y": 347.9599986076355
+        },
+        "rightElbow": {
+          "x": 1071.2274921678784,
+          "y": 499.2889618214209
+        },
+        "rightWrist": {
+          "x": 985.1636726251429,
+          "y": 531.5847659717354
+        },
+        "rightGrip": {
+          "x": 969.9046917843355,
+          "y": 597.4852428506131
+        },
+        "rightFingertip": {
+          "x": 978.4048154974669,
+          "y": 608.0256594165487
+        }
+      },
+      "held": {},
+      "props": {
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "links": [
+        {
+          "side": "right",
+          "extension": 1
+        },
+        {
+          "side": "left",
+          "extension": 1
+        }
+      ],
+      "contacts": {},
+      "desk": null,
+      "life": {
+        "deskPops": 0,
+        "birthdayUsed": false,
+        "seen": 1,
+        "pending": null,
+        "nextPasserWalking": false,
+        "foreground": "hat",
+        "background": null,
+        "reaction": null,
+        "retiring": false
+      },
+      "facts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0004.jpg",
+      "sha256": "4e5fae3b703f6f365378aedea1f7b560d8bc0327cd3ea17ce59197b7ddc9df11",
+      "reasons": [
+        "elapsed-8704"
+      ],
+      "phase": "At rest",
+      "busy": false,
+      "time": 9056,
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "leftElbowInward": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "rightElbowInward": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blink": false
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 768.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 769.5600037574768,
+          "y": 473.2800016403198
+        },
+        "leftShoulder": {
+          "x": 652.0400080680847,
+          "y": 342.23999881744385
+        },
+        "leftElbow": {
+          "x": 544.1541961576365,
+          "y": 513.6792533317569
+        },
+        "leftWrist": {
+          "x": 639.7599930763245,
+          "y": 558.8399662971497
+        },
+        "leftGrip": {
+          "x": 678.240012049675,
+          "y": 593.1599906980991
+        },
+        "leftFingertip": {
+          "x": 678.2399916648865,
+          "y": 614.9999642372131
+        },
+        "rightShoulder": {
+          "x": 893.3199992179871,
+          "y": 347.9599986076355
+        },
+        "rightElbow": {
+          "x": 999.8362130243803,
+          "y": 509.50353390493774
+        },
+        "rightWrist": {
+          "x": 920.6800003051758,
+          "y": 556.2399649620056
+        },
+        "rightGrip": {
+          "x": 864.0000078976154,
+          "y": 593.1599906980991
+        },
+        "rightFingertip": {
+          "x": 864.0000023841858,
+          "y": 614.9999628067017
+        }
+      },
+      "held": {},
+      "props": {
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "links": [
+        {
+          "side": "left",
+          "extension": 1
+        },
+        {
+          "side": "right",
+          "extension": 1
+        }
+      ],
+      "contacts": {},
+      "desk": null,
+      "life": {
+        "deskPops": 0,
+        "birthdayUsed": false,
+        "seen": 1,
+        "pending": null,
+        "nextPasserWalking": false,
+        "foreground": null,
+        "background": null,
+        "reaction": null,
+        "retiring": false
+      },
+      "facts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

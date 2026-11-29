@@ -1,0 +1,68 @@
+{
+  "sourcePin": "900276b04b60e148d2acfbd8a57165160c999730",
+  "driverSha256": "cdcc4ebd6964cd2d5aa033ab983d16d9db0132a06c1031ef4642c5db16ecd95d",
+  "decoderSha256": "39998f3935e9dec5b5365e1ffd7818ca69abec39231cb532ebfa7ffe94acbb4e",
+  "media": [
+    {
+      "cast": "pixel",
+      "file": "pixel-work.webm",
+      "bytes": 3950037,
+      "sha256": "17ec9946b856a0b493f9c994d787b10175d80ab591eda2f93d18b59ed049ee49",
+      "trace": {
+        "file": "pixel-work-native.json",
+        "sha256": "ee306d08048de0fce33aa980b0fe4a6b787ad7f010b5c7c27570093faf4f515b"
+      },
+      "frames": 931,
+      "durationSeconds": 37.24,
+      "holdMagnification": 1.5
+    },
+    {
+      "cast": "nexus",
+      "file": "nexus-duck-squeak.webm",
+      "bytes": 3164962,
+      "sha256": "7397961ea3d2c21346e31b6772d4587790c39bc02750962f8a87bc2f9b1f846d",
+      "trace": {
+        "file": "nexus-duck-squeak-native.json",
+        "sha256": "96fbf62f915e28048f58da989b952fb827dce7d34d11eea70859314f107cc57b"
+      },
+      "frames": 761,
+      "durationSeconds": 30.44,
+      "holdMagnification": 1.443609022556391
+    },
+    {
+      "cast": "atlas",
+      "file": "atlas-wrist-check.webm",
+      "bytes": 2722032,
+      "sha256": "b734012ca364b40a9d76e34be6e176f54f4a4816c1805ee06d485124a9bb9ac6",
+      "trace": {
+        "file": "atlas-wrist-check-native.json",
+        "sha256": "391a9fd79359244ea6fbd20ef61d966ea2edf47e25de5ae65518225c5a95002a"
+      },
+      "frames": 652,
+      "durationSeconds": 26.08,
+      "holdMagnification": 1.5483870967741935
+    },
+    {
+      "cast": "aureus",
+      "file": "aureus-window.webm",
+      "bytes": 3026093,
+      "sha256": "9226050b5440ef4a8bf72d306eacd55ec9f6f4371440bedf9250699f711df6f3",
+      "trace": {
+        "file": "aureus-window-native.json",
+        "sha256": "971e6f09ff6f3a16bfd1b88cc08f07accc5f71a51f9accd9908c6681186f2ae7"
+      },
+      "frames": 704,
+      "durationSeconds": 28.16,
+      "holdMagnification": 1.232744783306581
+    }
+  ],
+  "hashes": {
+    "decoded-geometry.json": "de08d06d543dfd13b7be5f6bf32afc162169889ee199a9f81b9abe2931aa8e7e",
+    "native-geometry-contact.jpg": "27b0793a58530d337631ba1ef50a6993ae4d8270d104b2c2e83e34212bb3ad2d",
+    "pixel-motion.jpg": "15c53ed1905529a9aafe8f8f36b8c0fe78383cd4130a8c6fc814f5b088e583ac",
+    "nexus-motion.jpg": "8668263a8b28e2da0b4a6a1435109e10eb0ea011e709e7a49b61e6714af3d60d",
+    "atlas-motion.jpg": "7b9a2d03b482c591e96a10de44f8b80a5b05820e76e0e2d9812c5702a0c374a5",
+    "aureus-motion.jpg": "87bffc9771e1dd3195d417612b5d5d82e6b14943420ce59f4dc72a81748441ed"
+  },
+  "method": "Decoded encoded PTS and registered peripheral room pixels determine the five geometry phases. Eight supplemental frames per robot are regular requested video times across that interval. The native recordings contain no audio."
+}

@@ -1,0 +1,97 @@
+{
+  "production_commit": "900276b04b60e148d2acfbd8a57165160c999730",
+  "runtime": [
+    {
+      "path": "visualizer/prototype/app.js",
+      "bytes": 107392,
+      "sha256": "d943451d4e757f9a74e598814eba9003c113dfa08cf0d4887d081253794929be",
+      "equals_raw_git_blob": true
+    },
+    {
+      "path": "visualizer/prototype/index.html",
+      "bytes": 22689,
+      "sha256": "36daaf5e50041bae29509963b861459949675a4f014ea84d0bbc5fcf1d0db26a",
+      "equals_raw_git_blob": true
+    },
+    {
+      "path": "visualizer/prototype/scene.js",
+      "bytes": 25468,
+      "sha256": "622edc6ff767573e8752720ea5de5178b3bfb3ec702e87703024ab777d631c37",
+      "equals_raw_git_blob": true
+    },
+    {
+      "path": "visualizer/prototype/styles.css",
+      "bytes": 17936,
+      "sha256": "121bd00603557d1479dc177e7c271614fafdc91fddfaedb47859c5cc0139a9d2",
+      "equals_raw_git_blob": true
+    },
+    {
+      "path": "visualizer/prototype/work-list.js",
+      "bytes": 17020,
+      "sha256": "4d5a463aaaec82de5c545cc5629232ebcd460eda492b0efe4fd07307c88f9867",
+      "equals_raw_git_blob": true
+    },
+    {
+      "path": "visualizer/prototype/work-list.test.mjs",
+      "bytes": 20278,
+      "sha256": "a2328dff04467aa0cdc1fdcd5bd176cbc5ca2e9e50d7d8b6c6dc4c32296bfb90",
+      "equals_raw_git_blob": true
+    },
+    {
+      "path": "visualizer/prototype/physical-status.mjs",
+      "bytes": 3932,
+      "sha256": "d24f0d33db336cf2e808b5e72f92e7bc7b27bb08f98bc919985b1ef61c5ea412",
+      "equals_raw_git_blob": true
+    }
+  ],
+  "current_harnesses": [
+    {
+      "path": "visualizer/prototype/qa/polish-d2-browser.mjs",
+      "bytes": 29919,
+      "sha256": "eb6169604c840f1a694e659cb0a4f56551158e2762df10ae0b0fc79bc398bd5f"
+    },
+    {
+      "path": "visualizer/prototype/qa/polish-d3-native.mjs",
+      "bytes": 13004,
+      "sha256": "709b3db6bf259e87d30695d4c8b00f861ece4f43bae0011ac77ec7a1e1198618"
+    },
+    {
+      "path": "visualizer/prototype/qa/polish-d3-visual.mjs",
+      "bytes": 13150,
+      "sha256": "cdcc4ebd6964cd2d5aa033ab983d16d9db0132a06c1031ef4642c5db16ecd95d"
+    },
+    {
+      "path": "visualizer/prototype/qa/polish-d1-browser.mjs",
+      "bytes": 23590,
+      "sha256": "0a12a9dc57a8298c303c462fa590063d702906a102761056d452a334813d2e69"
+    },
+    {
+      "path": "visualizer/prototype/qa/polish-d1-native.mjs",
+      "bytes": 6248,
+      "sha256": "e50b18fceb2ef546f5fe7902c0073e12e966bb79288ae281ff036c61d2fe1aa1"
+    }
+  ],
+  "original_run_harnesses": "Per-run receipts retain exact originals, including earlier input-driver bytes before supplemental tests; these are not silently relabeled.",
+  "verified_original_input_receipts": 4,
+  "verified_media_archive_files": 93,
+  "performance_sha256": "bea56608b4d918cf5dd9de451371b8f8e9c6cdf51ad4d03d6382613f1bf077e4",
+  "archive_manifest_sha256": "26f84c76508fa8219705caa823743d608e29420b57a688b7fece09a0274b3f4b",
+  "unit_log_sha256": "d4ce24eb677cfc62b87f575e318c809dedc89c8cfeea9d4d1e7441c12755295a",
+  "independent_reviews": [
+    "../../work-notes/polish-d2-projection.md",
+    "../../work-notes/polish-d2-qa.md",
+    "../../work-notes/polish-d3-visual.md",
+    "../polish-d2/qa/performance-review.json"
+  ],
+  "evidence_line_endings": {
+    "preserved_original_crlf": [
+      "visualizer/prototype/evidence/polish-d2/projection-review.json",
+      "visualizer/prototype/evidence/polish-d3/integration-checks.json",
+      "visualizer/prototype/evidence/polish-d3/visual/decoded-geometry.json",
+      "visualizer/prototype/evidence/polish-d3/visual/hover-pixels.json"
+    ],
+    "reason": "Raw evidence bytes and original hashes are retained; CRLF is a line ending, not trailing content.",
+    "whitespace_check": "git -c core.whitespace=trailing-space,space-before-tab,cr-at-eol diff --cached --check",
+    "passed": true
+  }
+}

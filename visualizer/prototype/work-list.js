@@ -9,6 +9,15 @@ function reviewRow(id, status, details) {
 }
 
 export function projectDemoWork(state) {
+  return demoWork(state);
+}
+
+function trackReviewOwner(owners, event) {
+  if (event.type === 'review.open' && event.item) owners.set(event.reviewId, event.item);
+  else if (event.type === 'review.open' || event.type === 'review.closed') owners.delete(event.reviewId);
+}
+
+function demoWork(state, selected = null) {
   const received = new Set(state.received);
   const completed = new Set(state.completed);
   const dispatched = new Set(state.dispatched);
@@ -17,21 +26,18 @@ export function projectDemoWork(state) {
   const owners = new Map();
 
   for (const event of state.history) {
-    if (event.item && event.label) {
+    if (event.item && event.label && (!selected || selected.has(event.item))) {
       if (!events.has(event.item)) events.set(event.item, new Set());
       events.get(event.item).add(event.label);
     }
-    if (event.type === 'review.open') {
-      if (event.item) owners.set(event.reviewId,event.item);
-      else owners.delete(event.reviewId);
-    }
-    if (event.type === 'review.closed') owners.delete(event.reviewId);
+    trackReviewOwner(owners, event);
   }
 
   const pending = new Map();
   const separate = [];
   for (const review of state.reviews) {
     const item = owners.get(review);
+    if (selected && !selected.has(item)) continue;
     if (item) {
       if (!pending.has(item)) pending.set(item, []);
       pending.get(item).push(review);
@@ -40,7 +46,7 @@ export function projectDemoWork(state) {
     }
   }
 
-  const ids = new Set([state.activeItem, ...[...received].reverse(), ...completed,
+  const ids = selected ?? new Set([state.activeItem, ...[...received].reverse(), ...completed,
     ...dispatched, ...delivered, ...events.keys(), ...pending.keys()]);
   ids.delete(null);
   const rows = [];
@@ -63,7 +69,7 @@ export function projectDemoWork(state) {
     }
     rows.push(workRow(id,status,completed.has(id),notes.length>0,details));
   }
-  return [...rows,...separate];
+  return selected ? rows : [...rows,...separate];
 }
 
 function qualifiedLabel(quality, label) {
@@ -75,7 +81,7 @@ function qualifiedLabel(quality, label) {
 export const OBSERVATION_PAGE_SIZE = 50;
 export const OBSERVATION_ROW_DETAILS = 20;
 
-function observedWork(view, pageIndex, pageSize, detailLimit) {
+function observedWork(view, pageIndex, pageSize, detailLimit, selected = null) {
   const evidence = view.itemEvidence;
   const origins = new Map((view.assignmentOrigins ?? []).map(entry => [entry.item, entry]));
   const received = new Map(evidence.received.items.map(item => [item.id, item.quality]));
@@ -90,10 +96,10 @@ function observedWork(view, pageIndex, pageSize, detailLimit) {
     if (!pendingByItem.has(entry.item)) pendingByItem.set(entry.item, []);
     pendingByItem.get(entry.item).push(entry);
   }
-  const ids = new Set([view.activeItem, ...pendingByItem.keys(), ...received.keys(), ...completed.keys(), ...transfersByItem.keys()]);
+  const ids = selected ?? new Set([view.activeItem, ...pendingByItem.keys(), ...received.keys(), ...completed.keys(), ...transfersByItem.keys()]);
   ids.delete(null);
-  const reviews = view.reviews ?? [];
-  const includeTotals = !evidence.received.complete || !evidence.completed.complete || view.reviews == null;
+  const reviews = selected ? [] : view.reviews ?? [];
+  const includeTotals = !selected && (!evidence.received.complete || !evidence.completed.complete || view.reviews == null);
   const total = ids.size + reviews.length + Number(includeTotals);
   const pageCount = Math.ceil(total / pageSize);
   const page = Math.max(0, Math.min(Number.isSafeInteger(pageIndex) ? pageIndex : 0, pageCount - 1));
@@ -194,7 +200,7 @@ export function expandedWorkDetails(entry, {demoTitle} = {}) {
   const prefix = [];
   if (demoTitle) prefix.push('Work item · ' + entry.title);
   if (!entry.details.includes(entry.status)) prefix.push(entry.status);
-  if (entry.id.startsWith('work:')) {
+  if (entry.id.startsWith('work:') || entry.boundItem) {
     const origin = entry.origin;
     if (!origin?.sender && !origin?.email) prefix.push('Sender unknown');
     for (const [field, label] of [['email', 'Email'], ['sender', 'Sender'], ['source', 'Assignment source']]) {
@@ -206,4 +212,157 @@ export function expandedWorkDetails(entry, {demoTitle} = {}) {
   const lines = [...prefix, ...evidence];
   const excess = Math.max(0, lines.length - OBSERVATION_ROW_DETAILS) + (entry.detailOverflow ?? 0);
   return excess ? [...lines.slice(0, OBSERVATION_ROW_DETAILS), excess + ' more reported details'] : lines;
+}
+
+const statusTitles = {
+  intake: 'Intake', completed: 'Completed work', dispatch: 'Dispatch', review: 'Needs review',
+  director: 'Director', continuity: 'Continuity'
+};
+
+function statusPage(keys, pageIndex) {
+  const total = keys.length;
+  const pageSize = OBSERVATION_PAGE_SIZE;
+  const pageCount = Math.ceil(total / pageSize);
+  const requested = Number.isSafeInteger(pageIndex) ? pageIndex : 0;
+  const page = Math.max(0, Math.min(requested, pageCount - 1));
+  return {rows: keys.slice(page * pageSize, (page + 1) * pageSize), total, page, pageCount, pageSize};
+}
+
+function statusCount(view, facet, label, value) {
+  return value == null ? label + ' unavailable' : qualifiedLabel(view?.quality[facet], label + ' ' + value);
+}
+
+function statusWatermark(details, view, facet, label) {
+  const position = view?.asOf[facet];
+  if (position != null) details.push(label + ' as of sequence ' + position);
+}
+
+function dispatchPage(view, pageIndex) {
+  const bindings = new Map();
+  for (const record of view.transferEvidence) {
+    if (record.stage === 'dispatched') bindings.set(record.transfer, record);
+  }
+  // The reported membership can lack bindings. Conversely a witnessed event can
+  // name a transfer while the independent aggregate remains unavailable or stale.
+  const ids = new Set([...(view.dispatched ?? []), ...bindings.keys()]);
+  const origins = new Map((view.assignmentOrigins ?? []).map(origin => [origin.item, origin]));
+  const page = statusPage([...ids], pageIndex);
+  page.rows = page.rows.map(transfer => {
+    const binding = bindings.get(transfer);
+    const status = qualifiedLabel(binding?.quality ?? view.quality.dispatched, 'Dispatched');
+    const details = ['Transfer · ' + transfer];
+    if (binding) details.push('Work item · ' + binding.item);
+    else details.push('Work item unavailable', 'Observation source · ' + view.scope.source);
+    return {id:'transfer:' + transfer, title:transfer, status, completed:false, review:false, details,
+      boundItem:binding?.item, origin:origins.get(binding?.item), originQuality:view.quality.assignmentOrigins,
+      observationSource:view.scope.source};
+  });
+  return page;
+}
+
+function reviewPage(view, demo, pageIndex) {
+  const page = statusPage((view ? view.reviews : demo.reviews) ?? [], pageIndex);
+  const owners = new Map();
+  if (!view) {
+    for (const event of demo.history) trackReviewOwner(owners, event);
+  }
+  page.rows = page.rows.map(id => {
+    const details = ['Unresolved review slip · ' + id];
+    if (view) {
+      details.push('Queue · ' + view.scope.queue, 'Observation source · ' + view.scope.source);
+      statusWatermark(details, view, 'reviews', 'Queue');
+    } else if (owners.has(id)) {
+      details.push('Work item · ' + owners.get(id));
+    }
+    return reviewRow(id, qualifiedLabel(view?.quality.reviews, 'Needs review'), details);
+  });
+  return page;
+}
+
+function statusItems(view, demo, facet, pageIndex) {
+  const pending = new Set(facet === 'intake'
+    ? (view ? (view.pending ?? []).map(entry => entry.item) : demo.queued) : []);
+  const field = facet === 'intake' ? 'received' : facet;
+  const recorded = view ? view.itemEvidence[field].items.map(entry => entry.id) : demo[field];
+  const ids = new Set([...pending, ...recorded]);
+  if (view) return observedWork(view, pageIndex, OBSERVATION_PAGE_SIZE, OBSERVATION_ROW_DETAILS, ids);
+
+  const page = statusPage([...ids], pageIndex);
+  page.rows = demoWork(demo, new Set(page.rows));
+  for (const row of page.rows) {
+    if (pending.has(row.title)) {
+      row.status = 'Pending assignment';
+      row.details.unshift('Pending in the worker queue');
+    } else if (facet === 'dispatched') {
+      row.status = 'Dispatched';
+    }
+    const excess = row.details.length - OBSERVATION_ROW_DETAILS;
+    if (excess > 0) {
+      row.details = [...row.details.slice(0, OBSERVATION_ROW_DETAILS), excess + ' more reported details'];
+      row.detailOverflow = excess;
+    }
+  }
+  return page;
+}
+
+/** Inspect the accepted projection synchronously, without emitting a work event.
+ * Select membership before paging. Counts describe their own source cut and
+ * can differ from the number of named rows, for example after an aggregate cut. */
+export function projectStatusWorkPage({observation: view = null, demoState: demo}, facet, pageIndex = 0) {
+  if (!Object.hasOwn(statusTitles, facet)) throw new RangeError('Unknown workshop indicator');
+  const title = statusTitles[facet];
+  const details = [];
+  let summary, emptyText, page;
+  switch (facet) {
+    case 'intake': {
+      const queued = view ? view.workload.pending : demo.queued.length;
+      const received = view ? view.received : demo.received.length;
+      summary = statusCount(view, 'workerQueue', 'Pending', queued) + ' · ' +
+        statusCount(view, 'received', 'Received in total', received);
+      statusWatermark(details, view, 'workerQueue', 'Worker queue');
+      statusWatermark(details, view, 'received', 'Received');
+      if (view && received != null && !view.itemEvidence.received.complete) {
+        details.push('The reported received total and the named receipts have different coverage.');
+      }
+      emptyText = 'No named pending assignments or receipts.';
+      page = statusItems(view, demo, facet, pageIndex);
+      break;
+    }
+    case 'completed': {
+      const completed = view ? view.completed : demo.completed.length;
+      summary = statusCount(view, 'completed', 'Completed', completed);
+      statusWatermark(details, view, 'completed', 'Completed');
+      if (view && completed != null && !view.itemEvidence.completed.complete) {
+        details.push('The reported completion total and the named completions have different coverage.');
+      }
+      emptyText = 'No named completion records.';
+      page = statusItems(view, demo, facet, pageIndex);
+      break;
+    }
+    case 'dispatch': {
+      const count = view ? view.dispatched?.length : demo.dispatched.length;
+      summary = statusCount(view, 'dispatched', 'Dispatched', count);
+      statusWatermark(details, view, 'dispatched', 'Dispatch');
+      emptyText = 'No named dispatch records.';
+      page = view ? dispatchPage(view, pageIndex) : statusItems(null, demo, 'dispatched', pageIndex);
+      break;
+    }
+    case 'review': {
+      const count = view ? view.reviewCount : demo.reviews.length;
+      summary = statusCount(view, 'reviews', 'Unresolved review slips', count);
+      statusWatermark(details, view, 'reviews', 'Review queue');
+      emptyText = 'No named unresolved review slips.';
+      page = reviewPage(view, demo, pageIndex);
+      break;
+    }
+    default: {
+      const active = view ? view[facet] : demo[facet];
+      summary = active == null ? title + ' unavailable' :
+        qualifiedLabel(view?.quality[facet], title + (active ? ' active' : ' inactive'));
+      statusWatermark(details, view, facet, title);
+      emptyText = '';
+      page = statusPage([], pageIndex);
+    }
+  }
+  return {...page, title, summary, details, emptyText};
 }
