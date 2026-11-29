@@ -1,17 +1,26 @@
 """Cold-start check and desk preparation for the receiving desk (called by Setup.cmd).
 
-What it does: checks prerequisites, creates the desk folders if missing, copies the Operator
-guide into the desk if missing, starts the loopback-only Mailpit sandbox, writes its SMTP and HTTP
-endpoints to DESK/mail.json if missing (reply.py and invite.py read it), prints the owner steps.
-What it never does: create Hermes profiles, enroll roles, write role-bindings.json, store keys,
-or start the inbox watcher or monitor. Existing files are never overwritten.
+What it does: checks Python, installs the pinned Python packages (requirements.txt) into this
+interpreter if they are missing, checks Hermes and Docker, creates the desk folders if missing,
+copies the Operator guide and skills into the desk if missing, starts the loopback-only Mailpit
+sandbox, writes its SMTP and HTTP endpoints to DESK/mail.json if missing (reply.py and invite.py
+read it), and prints the next steps with this interpreter and absolute paths.
+What it never does: create Hermes profiles or sessions (setup/enroll.py does that), store keys, or
+start the inbox watcher or monitor. Existing files are never overwritten.
 
   python -B setup/bootstrap.py [--desk PATH] [--dry-run] [--no-mailpit]
-  python -B setup/bootstrap.py --verify
+  python -B setup/bootstrap.py --verify [--desk PATH]
+
+--verify changes nothing: it checks Python, the packages, the repository pieces, the Hermes version
+(read-only `hermes --version`), reports what the desk holds, and runs both unit suites.
 """
 import argparse
+import hashlib
+import importlib.metadata
+import importlib.util
 import json
 import os
+import platform
 import re
 import shutil
 import subprocess
@@ -22,12 +31,29 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 TESTED_HERMES = '0.23.4'
 MIN_PYTHON = (3, 12)
+REQUIREMENTS = REPO / 'requirements.txt'
 COMPOSE = REPO / 'runtime' / 'ethos' / 'compose.yaml'
 PROJECT = 'agentware-v15-ethos'
-DESK_DIRS = ('inbox', 'originals', 'work-orders', 'review-pile', 'desk-drop', 'output')
+DESK_DIRS = ('inbox', 'originals', 'work-orders', 'review-pile', 'desk-drop', 'output', 'records',
+             'roles/director', 'roles/continuity', 'roles/intake')
 OPERATOR_SRC = REPO / 'runtime' / 'operator'
 OPERATOR_FILES = ('OPERATOR.md', 'SKILLS.md', 'LESSONS.md', 'ITERATIVE_RESEARCH.md', 'DIRECTOR_ADVICE.md')
+OPERATOR_DIRS = ('receiving', 'resilience', 'calendar')  # the skills SKILLS.md lists
 MAIL_CONFIG = 'mail.json'  # the sandbox SMTP endpoint; in the desk root, which no role can write
+DESK_MAILBOX = 'receiving-desk@agentware.local'  # the address the inbox watcher reads; replies come from it
+INTAKE_PROFILE = 'agentware-v15-work-intake'
+REPO_PIECES = (
+    'runtime/ethos/inbox.py', 'runtime/ethos/monitor.py', 'runtime/ethos/monitor_policy.py',
+    'runtime/ethos/objectives.py', 'runtime/ethos/owner_controls.py', 'runtime/ethos/peer_send.py',
+    'runtime/ethos/peer_inspection.py', 'runtime/ethos/role_notes.py', 'runtime/ethos/local_files.py',
+    'runtime/ethos/role-routes.json', 'runtime/ethos/compose.yaml',
+    'runtime/ethos/plugins/ethos-intake-scope/plugin.yaml', 'runtime/ethos/plugins/ethos-intake-scope/__init__.py',
+    'runtime/ethos/plugins/ethos-intake-scope/order_notice.py',
+    'runtime/ethos/plugins/ethos-role-scope/plugin.yaml', 'runtime/ethos/plugins/ethos-role-scope/__init__.py',
+    'runtime/operator/TASK_BOUNDARY.md', 'setup/PROMPT_01_SETUP_ETHOS_V0_25.md',
+    'setup/enroll.py', 'setup/sample.py', 'requirements.txt',
+)
+SAMPLE_CASE = REPO / 'checks' / 'operator' / 's3-mail-761-case'
 
 
 class SetupError(Exception):
@@ -40,11 +66,70 @@ def run(cmd, timeout=60):
     return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=REPO)
 
 
+def interpreter() -> str:
+    return f'{sys.executable} (Python {sys.version.split()[0]}, {platform.architecture()[0]})'
+
+
+def py_exe() -> str:
+    return f'"{Path(sys.executable).as_posix()}"'
+
+
+def py_command() -> str:
+    """How every printed step calls Python: this exact interpreter, so packages and versions match."""
+    return py_exe() + ' -B'
+
+
+def script(rel: str) -> str:
+    return f'"{(REPO / rel).as_posix()}"'
+
+
 def check_python():
     if sys.version_info < MIN_PYTHON:
         raise SetupError('Python', f'Python {sys.version.split()[0]} found, 3.12 or newer required',
-                         'install Python 3.12+ and run Setup.cmd again')
-    return sys.version.split()[0]
+                         'install 64-bit Python 3.12+ from python.org and run Setup.cmd again')
+    return interpreter()
+
+
+def requirements() -> dict[str, str]:
+    """{package: pinned version} from requirements.txt (lines of the form name==version)."""
+    pins = {}
+    for line in REQUIREMENTS.read_text(encoding='utf-8').splitlines():
+        line = line.split('#', 1)[0].strip()
+        if line:
+            name, sep, version = line.partition('==')
+            if not sep:
+                raise SetupError('Python packages', f'requirements.txt line {line!r} is not name==version',
+                                 'restore requirements.txt from the repository')
+            pins[name.strip()] = version.strip()
+    return pins
+
+
+def missing_packages(pins) -> list[str]:
+    importlib.invalidate_caches()
+    return [name for name in pins if importlib.util.find_spec(name) is None]
+
+
+def check_packages(install: bool, dry_run: bool = False) -> str:
+    pins = requirements()
+    missing = missing_packages(pins)
+    fix = f'{py_exe()} -m pip install -r "{REQUIREMENTS.as_posix()}"'
+    if missing and dry_run:
+        return 'would install ' + ', '.join(f'{n}=={pins[n]}' for n in missing)
+    if missing and install:
+        print(f'      installing {", ".join(missing)} into {sys.executable} ...', flush=True)
+        done = subprocess.run([sys.executable, '-m', 'pip', 'install', '-r', str(REQUIREMENTS)], cwd=REPO)
+        missing = missing_packages(pins) if done.returncode == 0 else missing
+    if missing:
+        raise SetupError('Python packages', f'missing {", ".join(missing)} in {sys.executable}',
+                         f'run: {fix}   (needs internet access to PyPI), then run Setup.cmd again')
+    found = []
+    for name, pinned in pins.items():
+        try:
+            version = importlib.metadata.version(name)
+        except importlib.metadata.PackageNotFoundError:
+            version = 'unknown'
+        found.append(f'{name} {version}' + ('' if version == pinned else f' (tested: {pinned}; other versions UNVERIFIED)'))
+    return ', '.join(found)
 
 
 def check_hermes():
@@ -80,11 +165,12 @@ def check_docker():
 
 
 def operator_files():
-    """Operator guide files that are published into the desk (relative to runtime/operator)."""
+    """Operator guide and skill files that are published into the desk (relative to runtime/operator)."""
     found = [Path(name) for name in OPERATOR_FILES if (OPERATOR_SRC / name).is_file()]
-    for src in sorted((OPERATOR_SRC / 'receiving').iterdir()):
-        if src.is_file() and src.suffix in ('.md', '.py'):
-            found.append(src.relative_to(OPERATOR_SRC))
+    for folder in OPERATOR_DIRS:
+        for src in sorted((OPERATOR_SRC / folder).iterdir()):
+            if src.is_file() and src.suffix in ('.md', '.py'):
+                found.append(src.relative_to(OPERATOR_SRC))
     return found
 
 
@@ -160,43 +246,78 @@ def write_mail_config(desk, ports):
                 'correct that file yourself')
 
 
-def owner_steps(desk, ports):
-    py = 'python -B'
-    http = f'http://{ports["http"]}' if ports else '<MAILPIT_HTTP>'
+def next_steps(desk: Path, ports) -> str:
+    py = py_command()
+    d = desk.as_posix()
+    http = f'http://{ports["http"]}' if ports else 'MAILPIT_HTTP'
     return f"""
-Owner steps (this setup does not do these):
-  1. Role sessions: create the four Hermes role sessions (Worker, Director, Continuity in the working
-     profile; Intake in its own profile) as in runtime/ethos/README.md "Enrolled role layout", then write
-     {desk}\role-bindings.json from setup/role-bindings.example.json.
-  2. Model keys: `hermes model` for the working profile and `hermes -p agentware-v15-work-intake model`
-     for Intake (choose OpenAI, then OpenAI API, and enter your own key). Keys never go in this repository
-     (see .env.example).
-  3. Objective: {py} runtime/ethos/objectives.py --root "{desk}" init --mode rolling --objective "Process authorized synthetic receiving work."
-  4. Owner key for the signed STOP/start control (optional): {py} runtime/ethos/owner_controls.py --root "{desk}" init-owner-key
-  5. Role notes (desk must be off and idle): {py} runtime/ethos/role_notes.py --root "{desk}" --bindings "{desk}\role-bindings.json"
-  6. Operator install: this setup copied the Operator files to {desk}/operator. Then apply the paragraph in
-     runtime/operator/TASK_BOUNDARY.md to the Worker's project instructions only, and refresh the Worker only:
-     hermes sessions refresh-prompts --session <full Worker session id> --json   (always include --session;
-     details in runtime/operator/README.md).
-  7. Intake scope hook: install and enable runtime/ethos/plugins/ethos-intake-scope in the Intake profile only
-     (runtime/ethos/install.json, component "intake-scope"). Never enable it in the working profile.
+Python for every step below: {sys.executable}
+Next steps, in order (run them from any folder; all paths are absolute):
+  1. Model key for the working profile (choose your provider, enter your own key):
+       hermes model
+  2. Enroll the four roles (Intake profile, sessions, role notes, guard plugins). See the commands first:
+       {py} {script('setup/enroll.py')} --desk "{d}" --dry-run
+       {py} {script('setup/enroll.py')} --desk "{d}"
+  3. Model key for the Intake profile that step 2 created:
+       hermes -p {INTAKE_PROFILE} model
+  4. Turn the desk on (Run on; an owner STOP still overrides it):
+       {py} {script('runtime/ethos/objectives.py')} --root "{d}" run --owner-input "judge setup" --reason "Process the sandbox sample."
+  5. Terminal A, inbox watcher (keep it open; replies need `watch`, not `scan`):
+       {py} {script('runtime/ethos/inbox.py')} --root "{d}" --mailpit {http} --mailbox {DESK_MAILBOX} watch
+  6. Terminal B, monitor (keep it open; it wakes Intake and the Worker):
+       {py} {script('runtime/ethos/monitor.py')} --root "{d}" --supervise
+  7. Send the sample shipment email:
+       {py} {script('setup/sample.py')} --desk "{d}"
 
-Inbox watcher (separate from the monitor):
-  start : {py} runtime/ethos/inbox.py --root "{desk}" --mailpit {http} watch
-  status: {py} runtime/ethos/inbox.py --root "{desk}" status
-  stop  : {py} runtime/ethos/inbox.py --root "{desk}" stop
-
-Monitor (start it yourself once roles are enrolled):
-  start : {py} runtime/ethos/monitor.py --root "{desk}" --supervise
-  status: {py} runtime/ethos/monitor.py --root "{desk}" --status
-  stop  : {py} runtime/ethos/monitor.py --root "{desk}" --stop
-
-Stop the email sandbox: docker compose -p {PROJECT} -f runtime/ethos/compose.yaml down
-Verify the code (both unit suites): Setup.cmd --verify
+Status : {py} {script('runtime/ethos/monitor.py')} --root "{d}" --status
+STOP   : {py} {script('runtime/ethos/objectives.py')} --root "{d}" stop --reason "owner stop"
+Stop the processes: {py} {script('runtime/ethos/monitor.py')} --root "{d}" --stop   and
+                    {py} {script('runtime/ethos/inbox.py')} --root "{d}" stop
+Stop the email sandbox: docker compose -p {PROJECT} -f "{COMPOSE.as_posix()}" down
+Check this checkout (changes nothing): Setup.cmd --verify
 """
 
 
-def verify():
+def check_repo_pieces() -> int:
+    missing = [rel for rel in REPO_PIECES if not (REPO / rel).is_file()]
+    if missing:
+        raise SetupError('repository', 'missing ' + ', '.join(missing), 'use a complete checkout of this repository')
+    sums = (SAMPLE_CASE / 'SHA256SUMS').read_text(encoding='utf-8').splitlines()
+    for line in sums:
+        digest, name = line.split(maxsplit=1)
+        if hashlib.sha256((SAMPLE_CASE / name.lstrip('*')).read_bytes()).hexdigest() != digest:
+            raise SetupError('repository', f'sample fixture {name.lstrip("*")} does not match SHA256SUMS',
+                             'restore checks/operator/s3-mail-761-case from the repository')
+    return len(REPO_PIECES) + len(sums)
+
+
+def desk_report(desk: Path) -> list[str]:
+    """What the desk holds, read-only. Informational: a fresh desk is expected to miss the enrolled parts."""
+    if not desk.is_dir():
+        return [f'{desk.as_posix()}: no desk yet (Setup.cmd creates it)']
+    rows = []
+    checks = [('mail.json', 'Setup.cmd with Mailpit'), ('current-objectives.json', 'enroll.py'),
+              ('role-bindings.json', 'enroll.py'), ('owner/sender-policy.json', 'enroll.py'),
+              ('AGENTS.md', 'enroll.py (Worker notes)')]
+    checks += [(f'roles/{role}/AGENTS.md', f'enroll.py ({role} notes)') for role in ('director', 'continuity', 'intake')]
+    for rel, maker in checks:
+        rows.append(f'{"ok     " if (desk / rel).is_file() else "missing"} {rel}' + ('' if (desk / rel).is_file() else f'  <- {maker}'))
+    try:
+        roles = json.loads((desk / 'role-bindings.json').read_bytes()).get('roles') or {}
+        rows.append(f'        role-bindings roles: {", ".join(sorted(roles)) or "none"}')
+    except (OSError, ValueError, AttributeError):
+        pass
+    return [f'{desk.as_posix()}:'] + ['        ' + row for row in rows]
+
+
+def verify(desk: Path):
+    print(f'[verify] packages: {check_packages(install=False)}', flush=True)
+    print(f'[verify] repository: {check_repo_pieces()} files and fixture hashes present', flush=True)
+    print(f'[verify] Hermes {check_hermes()} (version read only; no Hermes state is touched)', flush=True)
+    report = desk_report(desk)
+    print(f'[verify] desk {report[0]}')
+    for line in report[1:]:
+        print(f'[verify] {line}')
     env = dict(os.environ)
     env['TMPDIR'] = env.get('TMPDIR') or tempfile.gettempdir()
     suites = (('ethos', ['-s', 'runtime/ethos/tests']),
@@ -206,7 +327,7 @@ def verify():
         if subprocess.run([sys.executable, '-B', '-m', 'unittest', 'discover'] + args, cwd=REPO, env=env).returncode:
             raise SetupError(f'{name} tests', 'unit tests failed',
                              'read the output above; do not use this checkout until they pass')
-    print('[verify] both suites passed')
+    print('[verify] VERIFY OK: Python, packages, repository pieces, Hermes version and both unit suites passed')
 
 
 def main(argv=None):
@@ -214,47 +335,51 @@ def main(argv=None):
     ap.add_argument('--desk', default=str(REPO.parent / 'agentware-desk'),
                     help='desk folder (default: agentware-desk next to this checkout)')
     ap.add_argument('--cwd', default=None, help='folder a relative --desk is resolved against (Setup.cmd passes the caller folder)')
-    ap.add_argument('--dry-run', action='store_true', help='check and report; create and start nothing')
+    ap.add_argument('--dry-run', action='store_true', help='check and report; create, install and start nothing')
     ap.add_argument('--no-mailpit', action='store_true', help='skip Docker and the email sandbox')
-    ap.add_argument('--verify', action='store_true', help='run both unit suites and exit')
+    ap.add_argument('--verify', action='store_true', help='check everything and run both unit suites; change nothing')
     args = ap.parse_args(argv)
+    for stream in (sys.stdout, sys.stderr):  # Hermes prints symbols a cp1252 console cannot show
+        stream.reconfigure(errors='replace')
     step = 'Python'
     try:
-        print(f'[1/5] Python {check_python()} ok')
-        if args.verify:
-            step = 'tests'
-            verify()
-            return 0
-        step = 'Hermes'
-        print(f'[2/5] Hermes {check_hermes()} ok')
-        step = 'Docker'
-        if args.no_mailpit:
-            print('[3/5] Docker skipped (--no-mailpit)')
-        else:
-            print(f'[3/5] Docker {check_docker()} ok')
-        step = 'Desk'
         desk = Path(args.desk)
         if not desk.is_absolute():
             desk = Path(args.cwd or os.getcwd()) / desk
         desk = desk.resolve()
+        print(f'[1/6] Python {check_python()} ok')
+        if args.verify:
+            step = 'verify'
+            verify(desk)
+            return 0
+        step = 'Python packages'
+        print(f'[2/6] Packages: {check_packages(install=not args.dry_run, dry_run=args.dry_run)}')
+        step = 'Hermes'
+        print(f'[3/6] Hermes {check_hermes()} ok')
+        step = 'Docker'
+        if args.no_mailpit:
+            print('[4/6] Docker skipped (--no-mailpit)')
+        else:
+            print(f'[4/6] Docker {check_docker()} ok')
+        step = 'Desk'
         if desk == REPO or REPO in desk.parents:
             raise SetupError('Desk', f'{desk} is inside the repository checkout', 'choose a desk outside it with --desk')
         made = prepare_desk(desk, args.dry_run)
         verb = 'would create' if args.dry_run else 'created'
-        print(f'[4/5] Desk {desk}: {verb} {len(made)} item(s); existing files, including operator/ files, are never overwritten or refreshed')
+        print(f'[5/6] Desk {desk.as_posix()}: {verb} {len(made)} item(s); existing files, including operator/ files, are never overwritten or refreshed')
         step = 'Mailpit'
         ports = None
         if args.no_mailpit or args.dry_run:
-            print('[5/5] Mailpit not started (%s)' % ('--no-mailpit' if args.no_mailpit else 'dry run'))
+            print('[6/6] Mailpit not started (%s)' % ('--no-mailpit' if args.no_mailpit else 'dry run'))
         else:
             ports = start_mailpit()
-            print(f'[5/5] Mailpit up on loopback: http {ports["http"]}, smtp {ports["smtp"]}')
+            print(f'[6/6] Mailpit up on loopback: http {ports["http"]}, smtp {ports["smtp"]}')
             print(f'      Mail endpoints: {write_mail_config(desk, ports)}')
-        print(owner_steps(desk, ports))
+        print(next_steps(desk, ports))
         if args.dry_run:
-            print('DRY RUN complete: nothing was created or started. Run again without --dry-run to set up.')
+            print('DRY RUN complete: nothing was created, installed or started. Run again without --dry-run to set up.')
         else:
-            print('SETUP OK: prerequisites passed and the desk is prepared. Enrollment still needs the owner steps above.')
+            print('SETUP OK: prerequisites passed and the desk is prepared. Continue with the next steps above.')
         return 0
     except SetupError as err:
         print(f'\nSETUP FAILED at step "{err.step}": {err.problem}\nNext: {err.action}', file=sys.stderr)

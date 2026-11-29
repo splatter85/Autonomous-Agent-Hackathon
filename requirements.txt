@@ -1,0 +1,6 @@
+# Python packages the desk programs need (Setup.cmd installs them into the Python it uses).
+# Both versions were tested here on Python 3.12.11 and 3.14 (both unit suites pass).
+# websockets: monitor.py, peer_send.py and peer_inspection.py talk to the Hermes gateway over WebSocket.
+websockets==16.0
+# tzdata: the calendar skill (operator/calendar/invite.py) needs the IANA zone database; Windows Python has none.
+tzdata==2026.2
