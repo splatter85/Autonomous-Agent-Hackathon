@@ -217,6 +217,30 @@ class ChatControls(OwnerControlsBase):
         self.assertEqual(self.apply()['applied'], [])  # the old start is never replayed
         self.assertTrue(self.run_state()['owner_hold'])
 
+    def test_a_stop_landing_right_after_the_pending_start_is_saved_is_never_cleared(self):
+        from unittest.mock import patch
+        self.held()
+        self.desktop('start')
+        real_save, fired = owner_controls.save_ledger, []
+
+        def save_then_stop(ledger_dir, data):
+            real_save(ledger_dir, data)
+            if 'pending_start' in data and not fired:
+                fired.append(True)
+                owner_controls.objectives.stop(self.root, 'owner STOP racing the start')
+
+        with patch.object(owner_controls, 'save_ledger', side_effect=save_then_stop):
+            result = self.apply()
+        self.assertTrue(fired)
+        self.assertEqual(result['applied'], [])
+        self.assertIn('superseded', result['refused'][-1]['reason'])
+        run = self.run_state()
+        self.assertEqual((run['enabled'], run['owner_hold']), (False, True))
+        self.assertTrue(self.ledger()['stopped'])
+        self.assertNotIn('pending_start', self.ledger())
+        self.assertEqual(self.apply()['applied'], [])
+        self.assertTrue(self.run_state()['owner_hold'])
+
     def test_a_stop_interrupted_before_the_desk_changes_is_reasserted(self):
         from unittest.mock import patch
         self.apply()

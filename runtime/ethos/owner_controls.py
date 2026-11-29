@@ -401,6 +401,26 @@ def finish_start(ledger: dict, ledger_dir: Path, receipt: dict) -> None:
     save_ledger(ledger_dir, ledger)
 
 
+def release_pending(root: Path, ledger: dict, ledger_dir: Path, pending: dict, now: float) -> dict | None:
+    """Release the desk for a recorded start only if the desk is still at the revision the start saw.
+
+    The revision is compared under the objectives lock that writes the release, so a STOP landing
+    after the start was recorded is never cleared. Returns the refusal entry when superseded.
+    """
+    try:
+        if objectives.load(root)['run'].get('owner_hold') is True:
+            objectives.owner_release(root, pending, expected_revision=pending.get('desk_revision'))
+    except objectives.Superseded:
+        ledger.pop('pending_start', None)
+        ledger['stopped'] = True
+        entry = dict(pending, refused_at=now, reason='superseded by a later STOP before it finished')
+        ledger['refused'].append(entry)
+        save_ledger(ledger_dir, ledger)
+        return entry
+    finish_start(ledger, ledger_dir, pending)
+    return None
+
+
 def apply_owner_inputs(root: Path, hermes_home: Path, ledger_dir: Path | None = None,
                        key_path: Path | None = None, now: float | None = None) -> dict:
     """Read owner STOP/start inputs, apply them in order and keep the external ledger authoritative.
@@ -426,20 +446,12 @@ def apply_owner_inputs(root: Path, hermes_home: Path, ledger_dir: Path | None = 
     # start is abandoned and recorded, never replayed over it.
     pending = ledger.get('pending_start')
     if isinstance(pending, dict):
-        held = desk['run'].get('owner_hold') is True
-        if held and desk.get('revision') != pending.get('desk_revision'):
-            ledger.pop('pending_start', None)
-            ledger['stopped'] = True
-            entry = dict(pending, refused_at=now, reason='superseded by a later STOP before it finished')
-            ledger['refused'].append(entry)
-            summary['refused'].append(entry)
-            save_ledger(ledger_dir, ledger)
+        superseded = release_pending(root, ledger, ledger_dir, pending, now)
+        if superseded:
+            summary['refused'].append(superseded)
         else:
-            if held:
-                objectives.owner_release(root, pending)
-            finish_start(ledger, ledger_dir, pending)
             summary['applied'].append(dict(pending, recovered=True))
-            desk = objectives.load(root)
+        desk = objectives.load(root)
 
     # An owner hold placed by any route is adopted, so a later hand-edit of the desk cannot lift it.
     if desk['run'].get('owner_hold') is not False and not ledger['stopped']:
@@ -483,10 +495,15 @@ def apply_owner_inputs(root: Path, hermes_home: Path, ledger_dir: Path | None = 
             else:
                 # The ledger stays stopped with the start pending until the desk is released; a
                 # crash in between is finished by the next pass (see pending_start above).
-                ledger['pending_start'] = dict(receipt, desk_revision=objectives.load(root).get('revision'))
+                receipt = dict(receipt, desk_revision=objectives.load(root).get('revision'))
+                ledger['pending_start'] = receipt
                 save_ledger(ledger_dir, ledger)
-                objectives.owner_release(root, receipt)
-                finish_start(ledger, ledger_dir, receipt)
+                superseded = release_pending(root, ledger, ledger_dir, receipt, now)
+                if superseded:
+                    summary['refused'].append(superseded)
+                    if 'file' in event:  # the nonce was spent when the pending start was saved
+                        settle_file(event['file'], 'rejected', superseded['reason'])
+                    continue
             summary['applied'].append(receipt)
         elif refusal:
             entry = dict(receipt, refused_at=now, reason=refusal)
