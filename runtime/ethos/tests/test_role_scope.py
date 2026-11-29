@@ -123,7 +123,7 @@ class RoleScopeTest(unittest.TestCase):
     def test_worker_writes_only_output_and_new_review_notes(self):
         self.allowed('write_file', 'output/receiving-report-PO-1.md', content='report')
         self.allowed('write_file', 'output/replies/000001-body.txt', content='body')
-        self.allowed('write_file', 'output/calendar/calendar.json', content='{}')
+        self.blocked('write_file', 'output/calendar/calendar.json', content='{}')  # invite.py owns it
         self.allowed('write_file', 'review-pile/worker-note.md', content='note')
         (self.root / 'output/report.md').write_text('old')
         self.allowed('patch', 'output/report.md', old_string='old', new_string='new')
@@ -234,6 +234,34 @@ class RoleScopeTest(unittest.TestCase):
         for tool in ('read_file', 'search_files'):
             for name in ('output/a b.md', 'output/a,b.md', 'output/ x', 'output/x\t'):
                 self.assertIn('whitespace', self.blocked(tool, self.root / name))
+
+    def test_worker_runs_the_calendar_skill_and_parks_but_never_writes_the_calendar(self):
+        (self.root / 'operator/calendar').mkdir()
+        (self.root / 'operator/calendar/invite.py').write_text('synthetic\n')
+        (self.root / 'work-orders/000001/invite.ics').write_text('synthetic\n')
+        script = (self.root / 'operator/calendar/invite.py').as_posix()
+        base = f'python -B {script} --root {self.root.as_posix()}'
+        for rest in ('inspect --order 000001 --expect-zone America/Chicago',
+                     'inspect --order 000001 --invite work-orders/000001/invite.ics',
+                     'book --order 000001 --expect-date 2026-12-10',
+                     'ask --order 000001 --to a@x.test --from-address d@x.test --smtp-host 127.0.0.1 '
+                     '--smtp-port 1025 --dry-run',
+                     'check-reply --order 000001 --mailpit http://127.0.0.1:8025'):
+            self.assertIsNone(self.sh(f'{base} {rest}'), rest)
+        for rest in ('inspect --order 000001 --invite inbox/000001/ticket.md',
+                     'book --order 000001 --calendar output/x.json', 'delete --order 000001'):
+            self.assertEqual(self.sh(f'{base} {rest}')['action'], 'block', rest)
+        for name in ('output/calendar/calendar.json', 'output/calendar/requests.json',
+                     'output/Calendar/replies/000001.eml'):
+            self.blocked('write_file', name, content='x')
+        self.assertEqual(self.sh(f'python -B {script} --root {self.root.as_posix()} inspect --order 1',
+                                 sid=DIRECTOR)['action'], 'block')
+        objectives = (ROOT / 'objectives.py').as_posix()
+        for sub in ('park', 'resume-parked'):
+            self.assertIsNone(self.sh(f'python -B {objectives} --root {self.root.as_posix()} {sub} '
+                                      f'--id task-1 --session {WORKER}'), sub)
+            self.assertEqual(self.sh(f'python -B {objectives} --root {self.root.as_posix()} {sub} '
+                                     f'--id task-1 --session {DIRECTOR}')['action'], 'block', sub)
 
     def test_a_desk_root_with_a_space_still_reads_and_runs(self):
         spaced = self.root.parent / 'My Desk, two'

@@ -35,7 +35,9 @@ from urllib.parse import urlencode, urlsplit
 import ledger as ledger_module
 from desk import DeskError, complete_order_text, desk_root, inside
 
-TEST_SUFFIXES = ('.test', '.invalid', '.localhost', '.example', '.example.com', '.example.net', '.example.org')
+# .local is special-use (RFC 6762): never resolved by global DNS. The desk's own Mailpit mailbox uses it.
+TEST_SUFFIXES = ('.test', '.invalid', '.localhost', '.local', '.example', '.example.com', '.example.net',
+                 '.example.org')
 TEST_DOMAINS = ('localhost', 'example.com', 'example.net', 'example.org')
 
 

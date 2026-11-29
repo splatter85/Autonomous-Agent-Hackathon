@@ -47,7 +47,7 @@ A terminal with Python 3.12 or later, and the desk's Mailpit on loopback: SMTP f
 The script refuses:
 
 - a recipient other than the original sender;
-- any address outside the reserved test domains;
+- any address outside the reserved test domains and the special-use `.local` domain of the desk's own Mailpit mailbox;
 - a non-loopback SMTP host;
 - a Mailpit address that is not `http://` on a numeric loopback address with a port (it follows no redirect);
 - a desk drop;
