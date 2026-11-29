@@ -27,7 +27,7 @@ After a context reset, read the selected stage and next action on the [native bo
 
 ## Concurrent Agent Visualizer work
 
-Continue the [Agent Visualizer campaign](docs/campaigns/AGENT-VISUALIZER/README.md), native ID `agent-visualizer`, from C16. C16 recovered local C13 on top of C15, addressed the C14 findings and implemented bounded workshop and independent DJ features. [C16 recovery and decisions](visualizer/prototype/work-notes/c16-recovery-closeout.md)
+The [Agent Visualizer campaign](docs/campaigns/AGENT-VISUALIZER/README.md), native ID `agent-visualizer`, preserves the qualified A–C packages and adds Package D's Windows Splatter engineering qualification on the isolated polish branch. D2/P40 and combined D3 close at production `900276b04b60e148d2acfbd8a57165160c999730`. Use the [current closeout](visualizer/prototype/work-notes/polish-d-closeout.md) and [delivery/evidence](visualizer/prototype/evidence/polish-d3/README.md); do not repeat C16, A/B/C or D1. Main integration and C21 require their own authorization.
 
 The maintained observer is disabled by default and qualified using an authored fixture. AV16 needs the Builder's authorized saved cut, maintained publisher and independent destination trace from an ordinary receiving job. The Builder records a deployed monitor and lifecycle checks. At the November 28 06:30 UTC readback, Prompt 1 was active with a Director recommendation awaiting the owner's decision. Prompts 2 through 4 remained planned. [Builder handoff](visualizer/prototype/work-notes/c16-builder-handoff.md)
 

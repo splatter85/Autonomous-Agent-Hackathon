@@ -1,4 +1,10 @@
-# Agent Visualizer - D2/D3 pickup on Splatter
+# Agent Visualizer - completed Package D on Splatter
+
+**Current pickup (November 29, 2026): D2/P40 and combined D3 are engineering-qualified.** Production `900276b04b60e148d2acfbd8a57165160c999730`; [Package D closeout](polish-d-closeout.md), [qualification and exact delivery receipts](../evidence/polish-d3/README.md). Three additional native GPT-6.2 Astra Ultra helpers completed design critique, disjoint implementation/QA and independent rendered/repair review. D1 and A/B/C remain complete.
+
+Resume with owner acceptance and separately authorized actual ETHOS producer/destination qualification. Do not repeat D2/D3, migrate the historical archive again, begin C21 or merge main. Verify the current isolated remote ref and preserve the concurrent Builder before any further authorized work. The loopback preview remains `http://127.0.0.1:8813/prototype/`.
+
+## Historical D2/D3 pickup instructions
 
 **Owner correction, November 29, 2026:** all further Agent Visualizer development, integration and qualification must run on Windows Splatter in the contest repository. Do not switch to the Mac or another device without explicit owner authorization. The Mac is a retained historical evidence backup only.
 
@@ -13,7 +19,7 @@
 
 A/B/C are qualified and preserved. The isolated PC worktree was fast-forwarded 29 commits to the published B/C tip; 151 existing untracked paths were preserved. All 193 unit tests passed on PC. All 19,416 historical audit files (4,741,011,184 bytes) were copied to PC and verified individually. Do not rewrite historical Mac paths or native measurement receipts; use the corresponding suffix under the PC archive root. D1/P34 is now implemented and scoped-qualified; see the [D1 closeout](polish-d1-closeout.md) and [publication receipt](../evidence/polish-d1/publication.json). Do not repeat D1 or the migration.
 
-## Continue with D2, then D3
+## Original assigned sequence — now completed
 
 Use three additional native GPT-6.2 Astra Ultra helpers if available; disclose limitations and continue directly if not. Lead owns Git integration; delegate disjoint implementation, creative shot critique, QA and non-author review. Reuse the existing B/C closeout, renderer, and visual audit tools.
 
@@ -24,7 +30,7 @@ Use three additional native GPT-6.2 Astra Ultra helpers if available; disclose l
 
 Keep the concurrent Builder and other worktrees untouched; preserve existing local helpers and evidence. If the PC is unavailable, report the blocker rather than silently switching machines.
 
-## Published D1 pickup
+## Historical published D1 pickup
 
 Qualified source/evidence: e949f395d94d4e6e2480f21168985d2266be42d3, with the following records-only successor on the same remote branch. Read the current remote ref before editing. Native checkpoint and exact RAM byte verification are in [native-filing.json](../evidence/polish-d1/native-filing.json). Local PC preview: http://127.0.0.1:8813/prototype/ (loopback, isolated worktree). Continue D2/P40 without repeating D1 or the archive migration.
 

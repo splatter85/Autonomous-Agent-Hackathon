@@ -1003,9 +1003,9 @@
           "what": "D1/P34 automatic cinematic closeups are scoped engineering PASS at e949f395d94d4e6e2480f21168985d2266be42d3 on Windows Splatter. 205 tests, 9 four-cast rendered sequences/45 originals, 26 browser/edge checks, four native recordings and independent repair reviews pass. No existing stage status changes; the parent remains active.",
           "why": "Complete the owner-authorized D1 slice with three native GPT-6.2 Astra Ultra helpers, preserving A/B/C, source authority, physical interaction and the Windows-only contest worktree."
         },
-        "last_work_request": "653f535dbfd8f1152ddafae611d568f0fb3c26dc930a2dbc6d9e5d86a563996f",
+        "last_work_request": "b155c1446d6ebd2cfdf2b9aaea63c20b6f521d9205aeed2f347c57cfe3823753",
         "progress": {
-          "basis": "D1/P34 complete; D2/P40, combined D3, actual producer and owner listening/fatigue/acceptance remain open. Overall campaign effort is unknown.",
+          "basis": "A/B/C/D1 qualified; D2 implementation and D3 qualification underway. Actual producer and owner acceptance remain separate; overall campaign effort unknown.",
           "percent": null,
           "updated_on": "2026-11-29"
         },
@@ -1200,7 +1200,7 @@
         }
       },
       "id": "agent-visualizer",
-      "next_action": "D2/P40 truthful clickable physical status indicators, then D3 consolidated Package D qualification. Preserve D1 and A/B/C; no replay, sandbox controls, shifts, scheduling, C21 or main merge. Actual producer and owner listening/fatigue/acceptance remain separate.",
+      "next_action": "Complete authorized Polish-D2/P40 and combined D3 on Windows Splatter using three native Astra Ultra helpers; independent design, input/source checks, four-cast rendered/native review and same-PC comparison. Contract: visualizer/prototype/work-notes/polish-d2-contract.md. Publish isolated branch only; no main/C21.",
       "status": "active",
       "summary": "Continue the existing visualizer from C7/C8, preserve artwork/provenance, integrate with the contest repository and EUTONOS, refine observed defects and qualify a read-only connection to actual ETHOS activity. The original receiving-desk campaign and role contracts remain owned by the contest Builder.",
       "title": "Agent Visualizer contest integration",

@@ -305,3 +305,15 @@ Implemented occasional safe character-specific writing/desk/window closeups usin
 Windows ABBA has 2,164 native intervals, ~60.002 FPS, p95 16.7-16.8ms/max16.8ms, none >25ms. Task/frame 1.153 to 1.382ms; script/frame .371 to .397ms. Limited active-scene process measurements; no old Mac timing comparison or long-run/hardware CPU claim.
 
 Next: D2/P40 physical indicators, then combined D3. Native parent remains active. No replay, sandbox controls, shifts, scheduling, C21, main merge or concurrent Builder modification. Final native/RAM and remote publication are retained separately from the tested source.
+
+## Complete Package D / D2-P40 + combined D3 — engineering PASS (2026-11-29)
+
+Windows Splatter only, isolated `work/agent-visualizer-polish-small-20261128`, pickup `8c11f762b26dd43974dfa32fdf498b1fee739c7d`. Frozen production: **`900276b04b60e148d2acfbd8a57165160c999730`**. [Closeout](prototype/work-notes/polish-d-closeout.md), [repaired defects](prototype/work-notes/polish-d2-defects.md), [source-pinned evidence](prototype/evidence/polish-d3/README.md), [exact publication/native delivery](prototype/evidence/polish-d3/delivery.md).
+
+Six physical controls reveal accepted Intake/Pending, Completed, Dispatch, Review, Director and Continuity facts through the existing Work panel. D1 camera projection/press hold, source truth, keyboard/touch access, Cinema reveal, native selector navigation and latest-opener restoration are qualified together. All-work behavior is preserved.
+
+Three native GPT-6.2 Astra Ultra helpers completed independent pre-implementation critique, disjoint ownership, non-author repairs and actual-render review. Four product defects closed. 213/213 unit tests; 36 source/input/view routes plus source, responsive and keyboard supplements; six existing D1 lifecycle and four original defect regressions. Four-robot media: 45 controlled originals, 16 affordance renders, four native films/435 traced camera changes, 20 calibrated and 32 extra independently reviewed decoded samples.
+
+Same-Splatter ABBA against immutable B/C `e1e17ee0df071a55c2392aa8092db85de3897df5` and D1 `e949f395d94d4e6e2480f21168985d2266be42d3`: 24 unrecorded runs, 10,104 intervals, p95 16.7–16.8 ms/max 16.8 ms, zero >25 ms. Duck/camera task cost +0.382 ms/interval over B/C and +0.184 over D1. No frame-pacing regression detected in these bounded samples. Current-only click-to-next-animation-callback range 12.1–14.9 ms; no hardware latency claim.
+
+151 pre-existing untracked files preserved. The native parent stays active with unknown overall progress; actual producer/destination, listening/fatigue and owner acceptance remain separate. Physical hardware touch, spoken assistive technology, continuous human playback and long-run performance are not newly qualified. The documented analytical 83–85px stage-padding edge is not reproduced in the usable tested layouts. No C21, main merge, replay, sandbox, shifts, scheduling or Builder changes.
