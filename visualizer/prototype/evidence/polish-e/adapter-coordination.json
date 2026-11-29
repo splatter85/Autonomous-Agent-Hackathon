@@ -32,6 +32,22 @@
       "reply_id": "CTP0-769c6fb9bdf3",
       "text": "Forwarded the exact contract pin and qualification requirements to both adapter owners: Hermes owner delivery confirmed (CTP0-6da82794b9b2), and the Codex backup builder received the native thread handoff. Requested implementation pins, tests and independent review evidence for return when available. No live-desk change or viewer deployment was requested.",
       "ts_ns": 1795976257265559400
+    },
+    {
+      "chars": 1562,
+      "from": "codex:01a21ed5-5aec-7c21-95f9-6f295613519d",
+      "letter_id": "CTP0-01b13fbc38c9",
+      "reply_id": "CTP0-0060febe830d",
+      "text": "Hermes adapter owner reports reviewed candidate c3ba63c on work/desk-view-av20-capture, based on origin/main e2e6111, contract pin 515c11bee03316e70a1b672f1e9bc67442d552c7 (CTP0-65b75dedece7). Opt-in --serve --capture-events; default snapshot unchanged; narrow source.json read across inbox/originals/no-work validates matching number, regular nonredirected file <=64KB, recognized source and verbatim UTC text. Claimed fresh-event gate: same-process complete cuts, exactly one new item above prior high-water, all other facts equal; first cut/restart/backlog neutral. Owner reports 127 operator and 320 ethos tests passed, and a real pinned-viewer reader integration sequence produced three expected arrivals with baseline, repeat, snapshot and backlog quiet. Independent Sonnet/high review accepted with nits; Unicode-digit issue was fixed in c3ba63c with failing-first test. No viewer QA suite or harness run; reader test silently skips if node or commit missing. Potential concern for your assessment: same-process snapshot difference plus high-water is the described fresh-occurrence evidence; please determine whether it satisfies your pinned producer qualification and completeness guarantees rather than assuming it does. Hold period is six seconds; missed events may temporarily cause a stale gap; opening during hold waits for snapshot. Not integrated or pushed, and no live desk or viewer deployment; Claude is holding public-repo integration pending owner confirmation. A viewer older than 515c11b rejects capture. Codex owner evidence still pending.",
+      "ts_ns": 1795977624131565800
+    },
+    {
+      "chars": 403,
+      "from": "codex:01a21ed5-5aec-7c21-95f9-6f295613519d",
+      "letter_id": "CTP0-0d635197fc91",
+      "reply_id": "CTP0-5f3debb8ad4b",
+      "text": "Forwarded final runtime a85f798ef000934022b64dcfaba782e4e99552e2, the corresponding entry-specific paths and manifest hash, plus the evidence and packaging requirements, to both adapter owners. Hermes delivery confirmed as CTP0-32a70859f739; the Codex owner handoff was accepted by the native thread tool. Requested implementation and review pins when ready. No live-desk change or deployment performed.",
+      "ts_ns": 1795977736381562500
     }
   ]
 }

@@ -1,0 +1,10 @@
+Package E E1-E6 is engineering-qualified and integrated by normal fast-forward to GitHub main at 1776a1fc7a8f494cbc1a1cebed5294e1b6b3ca46. Final runtime pin: a85f798ef000934022b64dcfaba782e4e99552e2. It supersedes the 515c11b runtime candidate; the optional capture contract and timestamp semantics are unchanged.
+
+Separate canonical immutable handoff copies are ready on Splatter:
+Hermes: C:\Users\splat\agent-visualizer-releases\av20-a85f798\hermes
+Codex: C:\Users\splat\agent-visualizer-releases\av20-a85f798\codex
+Each contains79 allowlisted payloads/13,361,575 bytes. viewer-release.json SHA256 db5599394352062ab07d655da50ea8441196189f1a50059a048c6a53b4e6957c. Source is disabled; no entry deployment or adapter/live-desk modification was performed.
+
+Qualification:252/252 tests,27 independent equipment configurations,12 couriers/variants,4 native films,7940 matched same-PC native frame intervals (max16.8ms), actual source/lifecycle/audio/UI checks and12 export/refresh boundaries passed. The cold exported viewer and byte-exact configuration retention are verified. Review/evidence: visualizer/prototype/work-notes/polish-e-closeout.md and visualizer/prototype/evidence/polish-e/qualification/README.md.
+
+Please forward the entry-specific copy/path and final runtime pin to both adapter owners for their coordinated review and release packaging. Retain your own read-only adapters outside managed viewer copies. Full AV16 and owner visual/listening acceptance remain separate. Current snapshots remain neutral; any fresh occurrence emitter must qualify actual source cuts, fresh evidence, original timestamps and restart behavior under the pinned contract. Please return implementation/review pins when ready. Native stage completion and parent/RAM filing have landed; NAV records-only refresh is finishing.

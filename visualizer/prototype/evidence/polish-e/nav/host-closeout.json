@@ -1,0 +1,16 @@
+{
+  "generation": 2,
+  "outcome": "closed",
+  "released": [
+    "NAV/JOURNEYS.md",
+    "NAV/NAVIGATION.md",
+    "NAV/NAV_HISTORY.json",
+    "NAV/NAV_HISTORY_363a41f924d0a5d7da2cef497d4c06c07f70e68d156d12973aee3db934efd77e.json",
+    "NAV/NAV_HISTORY_4e1067ef7553f6fe3263005e9d195bcdadc14cd7291270563e129d8dfb07c518.json",
+    "NAV/NAV_RUN.json",
+    "NAV/SOURCE_FAMILIES.md",
+    "NAV/SURFACES.md"
+  ],
+  "remainingReservations": [],
+  "retired_grants": []
+}
