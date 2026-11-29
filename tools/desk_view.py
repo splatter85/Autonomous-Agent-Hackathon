@@ -1,0 +1,732 @@
+"""Read-only desk view for the Operator's Workshop visualizer.
+
+  python -B tools/desk_view.py --root DESK [--mailpit http://127.0.0.1:PORT] --out PATH.json
+  python -B tools/desk_view.py --root DESK [--mailpit ...] --serve [--viewer DIR] [--port 8765]
+
+Reads the desk and never writes to it. --out writes one observation publication (the exact
+`agent-visualizer.observation-publication.v1` envelope, version 2 facts, that the viewer's reader
+accepts) and nothing else; a path inside the desk is refused. --summary-out adds a fixed-vocabulary
+desk summary (counts and states the viewer has no vocabulary for). --serve serves the viewer folder
+plus /observations.json and /desk-summary.json on 127.0.0.1 or ::1 only, rebuilt from the desk at
+most once a second, and overlays /prototype/observation-source.json so the page attaches to it.
+
+What is published: item numbers (NNNNNN), opaque review and transfer IDs, counts and fixed state
+words. Never published: email bodies, subjects or addresses, sender records, review-note names or
+text, order text, PO or shipment numbers, reply text, session IDs or anything from originals/.
+originals/, no-work/ and inbox/ are listed by folder name only; sender-records/ is only counted.
+Mailpit (loopback only) is read with list GETs; only Message-IDs are compared, then discarded.
+A missing or unreadable source leaves its fact out, which the viewer shows as unavailable.
+
+STOP and start are not available from the page. They are signed owner commands
+(runtime/ethos/owner_controls.py sign-control, or the Worker chat), never a browser button.
+"""
+from __future__ import annotations
+
+import argparse
+import http.server
+import ipaddress
+import json
+import math
+import os
+import re
+import socket
+import sys
+import tempfile
+import threading
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'runtime' / 'ethos'))
+from local_files import is_redirected, order_header, regular_file  # noqa: E402  (stdlib-only module)
+
+PROFILE = 'agent-visualizer.observation-publication.v1'
+SUMMARY_PROFILE = 'hermes-desk-view.summary.v1'
+PRODUCER = 'hermes-desk-view'
+VERSION = 2
+SOURCE, WORKER, QUEUE = 'hermes-desk', 'worker', 'receiving'
+DEFAULT_RUN = 'desk-view'
+ENDPOINT, SUMMARY_ENDPOINT = '/observations.json', '/desk-summary.json'
+SETUP_PATH = '/prototype/observation-source.json'
+LIFETIME_S = 60
+CACHE_S = 1.0
+CONTROLS_NOTE = ('STOP and start are signed owner commands (owner_controls.py sign-control or the '
+                 'Worker chat). This page cannot send them.')
+LOOPBACK = ('127.0.0.1', '::1')
+ITEM_FOLDERS = ('inbox', 'originals', 'no-work')
+SERVED_TOPS = ('prototype', 'assets')
+NOT_SERVED_PARTS = {'evidence', 'qa', 'work-notes', 'logs', 'node_modules', 'concepts', 'references', 'provenance'}
+SERVED_SUFFIXES = {'.html', '.js', '.mjs', '.css', '.json', '.png', '.jpg', '.jpeg', '.webp', '.svg', '.gif',
+                   '.ico', '.wav', '.mp3', '.ogg', '.woff', '.woff2'}
+CUMULATIVE = ('received', 'completed', 'dispatched', 'delivered')
+IDENT = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}')
+NUMBER = re.compile(r'[0-9]{6,9}')  # the desk's item-number width
+STAMP = re.compile(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z')
+ORDER_PATH = re.compile(r'(?:^|[/\\])work-orders[/\\]([0-9]{6,9})[/\\]order\.md$')
+FIXED_TEXT = {PROFILE, SUMMARY_PROFILE, CONTROLS_NOTE}
+FORBIDDEN = ('@', 'AGW-CANARY', '\\')
+VOCAB = {
+    'execution': {'idle', 'running', 'busy', 'waiting', 'interrupted', 'failed', 'unknown'},
+    'action': {'wait', 'wake', 'resume', 'notify', 'park', 'submit', 'skip'},
+    'process': {'running', 'stopped', 'starting', 'restarting', 'exhausted', 'conflict'},
+    'task': {'open', 'waiting'},
+}
+
+
+# ---------------------------------------------------------------- desk reading (read only)
+
+MAX_JSON_BYTES = 4_000_000
+ORDER_TAIL_BYTES = 4_096
+MAX_ORDER_BYTES = 2_000_000
+MAILPIT_BUDGET_S = 1.5
+
+
+def _contained(desk: Path, path: Path) -> bool:
+    """True when no component from the desk down to path is a symlink or junction."""
+    try:
+        relative = path.relative_to(desk)
+    except ValueError:
+        return False
+    current = desk
+    for part in relative.parts:
+        current = current / part
+        if is_redirected(current):
+            return False
+    return True
+
+
+def _json(desk: Path, relative: str):
+    """Parsed JSON from a regular, unredirected desk file of bounded size; None otherwise."""
+    path = desk / relative
+    try:
+        if not _contained(desk, path) or not regular_file(path) or path.stat().st_size > MAX_JSON_BYTES:
+            return None
+        return json.loads(path.read_text(encoding='utf-8-sig'), parse_constant=lambda _: None)
+    except (OSError, ValueError, RecursionError):
+        return None
+
+
+def _names(desk: Path, relative: str, dirs: bool):
+    """Entry names only (never opened); None when the folder is missing, redirected or unreadable.
+    Symlinked and junction entries are skipped."""
+    folder = desk / relative
+    if not _contained(desk, folder):
+        return None
+    try:
+        with os.scandir(folder) as entries:
+            names = []
+            for entry in entries:
+                if entry.is_symlink() or (hasattr(entry, 'is_junction') and entry.is_junction()):
+                    continue
+                if is_redirected(Path(entry.path)):
+                    continue
+                if entry.is_dir(follow_symlinks=False) if dirs else entry.is_file(follow_symlinks=False):
+                    names.append(entry.name)
+            return sorted(names)
+    except OSError:
+        return None
+
+
+def _word(value, kind: str) -> str:
+    return value if isinstance(value, str) and value in VOCAB[kind] else ('unknown' if value is None else 'other')
+
+
+def _dict(value) -> dict:
+    return value if isinstance(value, dict) else {}
+
+
+def _list(value) -> list:
+    return value if isinstance(value, list) else []
+
+
+def order_number(value) -> str | None:
+    if not isinstance(value, str):
+        return None
+    text = value.strip()
+    if NUMBER.fullmatch(text):
+        return text
+    match = ORDER_PATH.search(text)
+    return match.group(1) if match else None
+
+
+def complete_order(desk: Path, number: str) -> str:
+    """'yes' (complete Yes order), 'no' (anything else readable), 'missing' or 'unreadable'."""
+    path = desk / 'work-orders' / number / 'order.md'
+    try:
+        if not _contained(desk, path):
+            return 'unreadable'
+        if not path.exists():
+            return 'missing'
+        if not regular_file(path) or path.stat().st_size > MAX_ORDER_BYTES:
+            return 'unreadable'
+        answer, _ = order_header(path, number)  # reads at most 8 lines of 256 bytes
+        if answer != 'yes':
+            return 'no'
+        with path.open('rb') as stream:
+            stream.seek(max(0, path.stat().st_size - ORDER_TAIL_BYTES))
+            lines = stream.read(ORDER_TAIL_BYTES).splitlines(keepends=True)
+        return 'yes' if lines and lines[-1].rstrip(b'\r\n') == b'END OF ORDER' else 'no'
+    except (OSError, ValueError):
+        return 'unreadable'
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        fp.close()
+        raise urllib.error.HTTPError(req.full_url, code, 'redirect refused', headers, None)
+
+
+_MAILPIT = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect)
+
+
+def mailpit_ids(base: str, budget: float = MAILPIT_BUDGET_S) -> dict | None:
+    """{'total','unread','ids'} from Mailpit's message list: GET only (nothing is marked read), no proxy,
+    no redirects, one overall time budget. None when unreachable, slow or malformed."""
+    ids, start, total, unread = set(), 0, 0, 0
+    deadline = time.monotonic() + budget
+    try:
+        while True:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                return None
+            url = f'{base.rstrip("/")}/api/v1/messages?start={start}&limit=250'
+            with _MAILPIT.open(url, timeout=remaining) as response:
+                if response.status != 200 or response.geturl() != url:
+                    return None
+                page = json.loads(response.read(8_000_000), parse_constant=lambda _: None)
+            if time.monotonic() > deadline:
+                return None
+            if not isinstance(page, dict) or type(page.get('total')) is not int or type(page.get('unread')) is not int:
+                return None
+            total, unread = max(0, page['total']), max(0, page['unread'])
+            messages = _list(page.get('messages'))
+            for message in messages:
+                mid = _dict(message).get('MessageID')
+                if isinstance(mid, str) and mid.strip().strip('<>').strip():
+                    ids.add(mid.strip().strip('<>').strip())
+            start += len(messages)
+            if not messages or start >= total or start >= 10_000:
+                break
+    except Exception:  # noqa: BLE001  any failure leaves delivery unknown
+        return None
+    return {'total': total, 'unread': unread, 'ids': ids}
+
+
+def _items(desk, facts, counts, state):
+    folders = {name: _names(desk, name, dirs=True) for name in ITEM_FOLDERS}
+    if any(v is not None for v in folders.values()):
+        received = sorted({n for names in folders.values() if names for n in names if NUMBER.fullmatch(n)})
+        facts['received'] = received
+        counts['received'] = len(received)
+        state['known'].update(received)
+    for name, key in (('inbox', 'inboxWaiting'), ('no-work', 'noWork')):
+        names = folders[name]
+        counts[key] = None if names is None else sum(1 for n in names if NUMBER.fullmatch(n))
+    senders = _names(desk, 'sender-records', dirs=False)
+    counts['senderRecords'] = None if senders is None else len(senders)
+    orders = _names(desk, 'work-orders', dirs=True)
+    state['orders'] = None if orders is None else [n for n in orders if NUMBER.fullmatch(n)]
+    state['known'].update(state['orders'] or [])
+
+
+def _objectives(desk, facts, counts, state):
+    objectives = _json(desk, 'current-objectives.json')
+    if not (isinstance(objectives, dict) and objectives.get('schema') == 'ethos.current-objectives.v1'):
+        return
+    closed = [t for t in _list(objectives.get('closed_tasks')) if isinstance(t, dict)]
+    parked = [t for t in _list(objectives.get('parked_tasks')) if isinstance(t, dict)]
+    closed_orders = {n for n in (order_number(t.get('order')) for t in closed) if n}
+    held = {n for n in (order_number(t.get('order')) for t in parked) if n}
+    run = _dict(objectives.get('run'))
+    who = run.get('set_by') if isinstance(run.get('set_by'), str) else ''
+    set_by = next((p for p in ('owner', 'role', 'monitor', 'setup', 'local-operator')
+                   if who == p or who.startswith(p + ':')), 'other' if who else 'unknown')
+    task = objectives.get('current_task') if isinstance(objectives.get('current_task'), dict) else None
+    item = order_number(task.get('order')) if task else None
+    current = {'item': item, 'state': _word(task.get('state'), 'task')} if task else None
+    if item:
+        held.add(item)
+    if run.get('owner_hold') is True or (run.get('enabled') is False and set_by == 'owner'):
+        run_state, phase = 'owner-stop', {'phase': 'stopped.owner', 'item': None}
+    elif run.get('enabled') is False:
+        run_state, phase = 'off', {'phase': 'stopped', 'item': None}
+    elif run.get('enabled') is True:
+        run_state = 'on'
+        phase = ({'phase': 'waiting' if task.get('state') == 'waiting' else 'working', 'item': item}
+                 if task else {'phase': 'idle', 'item': None})
+    else:
+        run_state, phase = 'unknown', None
+    facts['completed'] = sorted(closed_orders)
+    if phase:
+        facts['activity'] = phase
+    counts.update(completed=len(closed_orders), closedTasks=len(closed), parkedTasks=len(parked))
+    state.update(objectives=True, closed=closed_orders, held=held, run=(run_state, set_by), current=current)
+
+
+def _queue(desk, facts, counts, state):
+    if state['orders'] is None:
+        return
+    results = {n: complete_order(desk, n) for n in state['orders']}
+    ready = [n for n, r in results.items() if r == 'yes']
+    counts.update(ordersWritten=len(state['orders']), ordersReady=len(ready),
+                  ordersUnreadable=sum(1 for r in results.values() if r == 'unreadable'))
+    if state['objectives']:
+        pending = [n for n in ready if n not in state['closed'] and n not in state['held']]
+        facts['workerQueue'] = {'queueId': QUEUE,
+                                'pending': [{'submission': n, 'item': n, 'revision': 1} for n in pending]}
+        counts['pending'] = len(pending)
+
+
+def _reviews(desk, facts, counts, state):
+    notes = _names(desk, 'review-pile', dirs=False)
+    if notes is None:
+        return
+    seen, reviews = {}, []
+    for name in notes:
+        match = re.match(r'([0-9]+)-', name)
+        group = match.group(1) if match and match.group(1) in state['known'] else 'desk'
+        seen[group] = seen.get(group, 0) + 1
+        reviews.append(f'r-{group}-{seen[group]}')
+    facts['reviews'] = reviews
+    counts['reviews'] = len(reviews)
+
+
+def _ledger(desk, facts, counts, state):
+    ledger = _json(desk, 'output/receiving-ledger.json')
+    if not isinstance(ledger, dict):
+        return
+    orders_map, shipments = _dict(ledger.get('orders')), _dict(ledger.get('shipments'))
+    states = {'sent': 0, 'uncertain': 0, 'pending': 0, 'not-sent': 0, 'none': 0}
+    replies, matched = {}, 0
+    for number, key in orders_map.items():
+        if not (isinstance(number, str) and number in state['known']):
+            continue
+        matched += 1
+        shipment = _dict(shipments.get(key)) if isinstance(key, str) else {}
+        entry = next((e for e in _list(shipment.get('submissions'))
+                      if isinstance(e, dict) and e.get('order') == number), {})
+        reply = _dict(entry.get('reply'))
+        receipt = reply.get('reply_message_id')
+        receipt = receipt.strip().strip('<>').strip() if isinstance(receipt, str) else ''
+        if reply.get('state') == 'sent' and receipt:
+            replies[number] = receipt
+            states['sent'] += 1
+        elif reply.get('state') == 'sent':
+            states['uncertain'] += 1
+        elif reply.get('state') in ('pending', 'not-sent'):
+            states[reply['state']] += 1
+        else:
+            states['none'] += 1
+    facts['dispatched'] = sorted(f't-{n}' for n in replies)
+    state['replies'] = replies
+    counts.update(ledgerOrders=matched, ledgerUnmatched=len(orders_map) - matched, shipments=len(shipments),
+                  repliesSent=states['sent'], repliesUncertain=states['uncertain'],
+                  repliesPending=states['pending'], repliesNotSent=states['not-sent'], repliesNone=states['none'])
+
+
+def _mailpit(mailpit, facts, state):
+    found = mailpit_ids(mailpit)
+    state['mail']['reachable'] = found is not None
+    if found is not None:
+        state['mail'].update(total=found['total'], unread=found['unread'])
+        if 'dispatched' in facts and state['replies'] is not None:
+            delivered = sorted(f't-{n}' for n, mid in state['replies'].items() if mid in found['ids'])
+            facts['delivered'] = delivered
+            state['mail']['repliesFound'] = len(delivered)
+
+
+def _monitor(desk, state):
+    monitor = _json(desk, '.monitor/monitor.json')
+    supervisor = _json(desk, '.monitor/supervisor.json')
+    receipts = _dict(_json(desk, '.monitor/state.json')).get('receipts')
+    out = state['monitor']
+    if isinstance(monitor, dict):
+        records = _dict(monitor.get('records'))
+        attention = 0
+        for role in ('worker', 'intake'):
+            record = _dict(records.get(role))
+            state['roles'][role] = {'execution': _word(record.get('execution'), 'execution'),
+                                    'lastAction': _word(record.get('action'), 'action')}
+            attention += len(_list(record.get('attention')))
+        out.update(state=_word(monitor.get('state'), 'process'), attention=attention)
+        at = monitor.get('at')
+        if type(at) in (int, float) and math.isfinite(at):
+            out['ageSeconds'] = max(0, min(10**9, int(time.time() - at)))
+    if isinstance(supervisor, dict):
+        out['supervisor'] = _word(supervisor.get('state'), 'process')
+    if isinstance(receipts, dict):
+        out['parked'] = sum(1 for r in receipts.values() if isinstance(r, dict) and r.get('parked'))
+
+
+def read_desk(desk: Path, mailpit: str | None = None) -> tuple[dict, dict]:
+    """(facts, summary). Facts use only the viewer's v2 vocabulary. Each source is read on its own:
+    a missing, redirected or malformed source leaves only its own facts out (a failing step is named
+    in summary['unreadable']); nothing is guessed."""
+    facts, counts, unreadable = {}, {}, []
+    state = {'known': set(), 'orders': None, 'objectives': False, 'closed': set(), 'held': set(),
+             'run': ('unknown', 'unknown'), 'current': 'unknown', 'replies': None,
+             'mail': {'checked': bool(mailpit), 'reachable': None, 'total': None, 'unread': None,
+                      'repliesFound': None},
+             'roles': {'director': 'unknown', 'continuity': 'unknown', 'worker': 'unknown', 'intake': 'unknown'},
+             'monitor': {'state': 'unknown', 'ageSeconds': None, 'supervisor': 'unknown', 'attention': None,
+                         'parked': None}}
+    steps = [('items', lambda: _items(desk, facts, counts, state)),
+             ('objectives', lambda: _objectives(desk, facts, counts, state)),
+             ('orders', lambda: _queue(desk, facts, counts, state)),
+             ('reviews', lambda: _reviews(desk, facts, counts, state)),
+             ('ledger', lambda: _ledger(desk, facts, counts, state)),
+             ('mailpit', lambda: mailpit and _mailpit(mailpit, facts, state)),
+             ('monitor', lambda: _monitor(desk, state))]
+    for name, step in steps:
+        kept_facts, kept_counts = json.dumps(facts), dict(counts)
+        try:
+            step()
+        except Exception:  # noqa: BLE001  one bad source never takes down the others
+            facts.clear()
+            facts.update(json.loads(kept_facts))
+            counts.clear()
+            counts.update(kept_counts)
+            unreadable.append(name)
+    run_state, set_by = state['run']
+    summary = {
+        'profile': SUMMARY_PROFILE, 'controls': CONTROLS_NOTE,
+        'run': {'state': run_state, 'setBy': set_by},
+        'currentTask': state['current'] if state['objectives'] else 'unknown',
+        'counts': counts, 'roles': state['roles'], 'monitor': state['monitor'], 'mailpit': state['mail'],
+        'unreadable': unreadable,
+    }
+    return facts, summary
+
+
+# ---------------------------------------------------------------- publication
+
+def utc_stamp(ms: int) -> str:
+    return datetime.fromtimestamp(ms / 1000, timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.') + f'{ms % 1000:03d}Z'
+
+
+def assert_clean(value, path='$') -> None:
+    """Refuse anything that is not an identifier, a timestamp, a number or fixed text."""
+    if isinstance(value, dict):
+        for key, inner in value.items():
+            if not IDENT.fullmatch(str(key)):
+                raise ValueError(f'unexpected key at {path}')
+            assert_clean(inner, f'{path}.{key}')
+    elif isinstance(value, list):
+        for index, inner in enumerate(value):
+            assert_clean(inner, f'{path}[{index}]')
+    elif isinstance(value, str):
+        if value in FIXED_TEXT:
+            return
+        if any(bad in value for bad in FORBIDDEN) or not (IDENT.fullmatch(value) or STAMP.fullmatch(value)):
+            raise ValueError(f'refusing non-vocabulary text at {path}')
+    elif not (value is None or isinstance(value, (bool, int, float))):
+        raise ValueError(f'unexpected value at {path}')
+
+
+class Publisher:
+    """Snapshot-only publisher. seq rises only when the facts change; a regression starts a new run."""
+
+    def __init__(self, run: str = DEFAULT_RUN, seq: int = 0, facts: dict | None = None, last_ms: int = 0):
+        self.run, self.seq, self.facts, self.last_ms = run, seq, facts, last_ms
+        self.base_run = re.sub(r'-r[0-9]+$', '', run)
+        self.high = {k: set(facts[k]) for k in CUMULATIVE if facts and k in facts}
+        self.queue_seen = {e['submission'] for e in (facts or {}).get('workerQueue', {}).get('pending', [])}
+        self.queue_now = set(self.queue_seen)
+        self.restarted = False
+
+    @classmethod
+    def resume(cls, previous, run: str):
+        """Continue a prior --out file's run and sequence when it is ours and well formed."""
+        try:
+            packet = previous['packets'][0]
+            if (previous['profile'] == PROFILE and previous['producer'] == PRODUCER and
+                    previous['scope'] == scope_for(previous['scope']['run']) and
+                    re.fullmatch(re.escape(run) + r'(-r[0-9]+)?', previous['scope']['run']) and
+                    packet['kind'] == 'snapshot' and isinstance(packet['facts'], dict)):
+                last = int(datetime.fromisoformat(previous['generatedAt'].replace('Z', '+00:00')).timestamp() * 1000)
+                return cls(previous['scope']['run'], int(packet['seq']), packet['facts'], last)
+        except (KeyError, IndexError, TypeError, ValueError, AttributeError):
+            pass
+        return cls(run)
+
+    def _next_run(self) -> str:
+        """A restart suffix that is new even for two restarts in the same second."""
+        previous = re.search(r'-r([0-9]+)$', self.run)
+        stamp = max(time.time_ns() // 1_000_000, int(previous.group(1)) + 1 if previous else 0)
+        return f'{self.base_run}-r{stamp}'
+
+    def _regressed(self, facts: dict) -> bool:
+        for key in CUMULATIVE:
+            if key in facts and key in self.high and not self.high[key] <= set(facts[key]):
+                return True
+        pending = {e['submission'] for e in facts.get('workerQueue', {}).get('pending', [])}
+        exited = self.queue_seen - self.queue_now
+        return 'workerQueue' in facts and bool(pending & exited)
+
+    def publish(self, facts: dict, now_ms: int | None = None) -> dict:
+        if facts != self.facts:
+            if self.facts is not None and self._regressed(facts):
+                self.run, self.seq, self.high, self.queue_seen = self._next_run(), 0, {}, set()
+                self.restarted = True
+            self.seq += 1
+            self.facts = json.loads(json.dumps(facts))
+            for key in CUMULATIVE:
+                if key in facts:
+                    self.high[key] = self.high.get(key, set()) | set(facts[key])
+            if 'workerQueue' in facts:
+                self.queue_now = {e['submission'] for e in facts['workerQueue']['pending']}
+                self.queue_seen |= self.queue_now
+        now_ms = max(int(time.time() * 1000) if now_ms is None else now_ms, self.last_ms + 1)
+        self.last_ms = now_ms
+        publication = {'profile': PROFILE, 'provenance': 'producer', 'producer': PRODUCER,
+                       'generatedAt': utc_stamp(now_ms), 'expiresAt': utc_stamp(now_ms + LIFETIME_S * 1000),
+                       'recheckpoint': True, 'version': VERSION, 'scope': scope_for(self.run),
+                       'packets': [{'kind': 'snapshot', 'seq': self.seq, 'facts': self.facts}]}
+        assert_clean(publication)
+        return publication
+
+
+def scope_for(run: str) -> dict:
+    return {'source': SOURCE, 'run': run, 'worker': WORKER, 'queue': QUEUE}
+
+
+def source_settings(run: str) -> dict:
+    """The viewer's observation-source.json for this producer and run."""
+    return {'enabled': True, 'endpoint': ENDPOINT, 'provenance': 'producer', 'producer': PRODUCER,
+            'version': VERSION, 'scope': scope_for(run)}
+
+
+# ---------------------------------------------------------------- guards and output
+
+def inside(path: Path, folder: Path) -> bool:
+    return path == folder or folder in path.parents
+
+
+def check_mailpit(url: str | None) -> str | None:
+    if not url:
+        return None
+    parts = urllib.parse.urlsplit(url)
+    host = (parts.hostname or '').strip('[]')
+    if parts.scheme != 'http' or host not in LOOPBACK or parts.path not in ('', '/') or parts.query:
+        raise ValueError('--mailpit must be http://127.0.0.1:PORT or http://[::1]:PORT')
+    return url.rstrip('/')
+
+
+def check_bind(host: str) -> str:
+    try:
+        address = ipaddress.ip_address(host.strip('[]'))
+    except ValueError:
+        raise ValueError('--host must be a numeric loopback address (127.0.0.1 or ::1)') from None
+    if str(address) not in LOOPBACK:
+        raise ValueError('refusing a non-loopback bind; use 127.0.0.1 or ::1')
+    return str(address)
+
+
+def write_atomic(path: Path, value: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(value, indent=1, sort_keys=False) + '\n'
+    handle, temp = tempfile.mkstemp(prefix='.desk-view-', suffix='.tmp', dir=path.parent)
+    try:
+        with os.fdopen(handle, 'w', encoding='utf-8', newline='\n') as stream:
+            stream.write(text)
+        os.replace(temp, path)
+    except BaseException:
+        Path(temp).unlink(missing_ok=True)
+        raise
+
+
+# ---------------------------------------------------------------- loopback server
+
+CONTENT_TYPES = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+                 '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
+                 '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg',
+                 '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml',
+                 '.md': 'text/plain; charset=utf-8', '.txt': 'text/plain; charset=utf-8',
+                 '.ico': 'image/x-icon', '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg'}
+
+
+class DeskView:
+    """Shared, cached state for the server: one rebuild per CACHE_S at most."""
+
+    def __init__(self, desk: Path, mailpit: str | None, run: str):
+        self.desk, self.mailpit = desk, mailpit
+        self.publisher = Publisher(run)
+        self.lock = threading.Lock()
+        self.built_at, self.texts = 0.0, None
+
+    def current(self) -> dict:
+        with self.lock:
+            if self.texts is None or time.monotonic() - self.built_at > CACHE_S:
+                facts, summary = read_desk(self.desk, self.mailpit)
+                publication = self.publisher.publish(facts)
+                summary['generatedAt'] = publication['generatedAt']
+                summary['viewerRun'] = self.publisher.run
+                assert_clean(summary)
+                self.texts = {ENDPOINT: json.dumps(publication).encode(),
+                              SUMMARY_ENDPOINT: json.dumps(summary).encode(),
+                              SETUP_PATH: json.dumps(source_settings(self.publisher.run)).encode()}
+                self.built_at = time.monotonic()
+            return self.texts
+
+
+def make_handler(view: DeskView, viewer: Path, port_ref: list):
+    class Handler(http.server.BaseHTTPRequestHandler):
+        server_version = 'desk-view'
+        timeout = 10  # seconds per connection; a stalled client cannot hold a thread
+        sys_version = ''
+
+        def log_message(self, *args):
+            pass
+
+        def _send(self, status: int, body: bytes = b'', ctype: str = 'text/plain; charset=utf-8', extra=()):
+            self.send_response(status)
+            self.send_header('Content-Type', ctype)
+            self.send_header('Content-Length', str(len(body)))
+            self.send_header('Cache-Control', 'no-store')
+            self.send_header('X-Content-Type-Options', 'nosniff')
+            for key, value in extra:
+                self.send_header(key, value)
+            self.end_headers()
+            if self.command != 'HEAD':
+                self.wfile.write(body)
+
+        def do_GET(self):
+            host = (self.headers.get('Host') or '').lower()
+            if host not in (f'127.0.0.1:{port_ref[0]}', f'[::1]:{port_ref[0]}'):
+                return self._send(421, b'loopback host only')
+            path = urllib.parse.urlsplit(self.path).path
+            if path == '/':
+                return self._send(302, extra=[('Location', '/prototype/')])
+            if path in (ENDPOINT, SUMMARY_ENDPOINT, SETUP_PATH):
+                try:
+                    body = view.current()[path]
+                except Exception:  # an unreadable desk is never served as invented state
+                    return self._send(503, b'desk view unavailable')
+                return self._send(200, body, 'application/json')
+            relative = urllib.parse.unquote(path).lstrip('/')
+            if path.endswith('/'):
+                relative += 'index.html'
+            parts = Path(relative).parts
+            if (any(p.startswith('.') or p in ('', '..') for p in parts) or '\\' in relative or ':' in relative
+                    or not parts or parts[0] not in SERVED_TOPS or NOT_SERVED_PARTS & set(parts)
+                    or relative.endswith('.test.mjs') or Path(relative).suffix.lower() not in SERVED_SUFFIXES):
+                return self._send(404, b'not found')
+            target = (viewer / relative).resolve()
+            if not inside(target, viewer) or not target.is_file():
+                return self._send(404, b'not found')
+            ctype = CONTENT_TYPES.get(target.suffix.lower(), 'application/octet-stream')
+            return self._send(200, target.read_bytes(), ctype)
+
+        do_HEAD = do_GET
+
+        def _refuse(self):
+            self._send(405, b'read-only', extra=[('Allow', 'GET, HEAD')])
+
+        do_POST = do_PUT = do_DELETE = do_PATCH = do_OPTIONS = _refuse
+
+    return Handler
+
+
+class _Server6(http.server.ThreadingHTTPServer):
+    address_family = socket.AF_INET6
+
+
+def make_server(desk: Path, viewer: Path, host: str, port: int, mailpit: str | None):
+    host = check_bind(host)
+    viewer = viewer.resolve()
+    if not (viewer / 'prototype' / 'index.html').is_file():
+        raise ValueError(f'viewer folder has no prototype/index.html: {viewer}')
+    if inside(viewer, desk) or inside(desk, viewer):
+        raise ValueError('refusing to serve a viewer folder that contains, or lies inside, the desk')
+    view = DeskView(desk, mailpit, f'view-{int(time.time())}')
+    port_ref = [port]
+    cls = _Server6 if ':' in host else http.server.ThreadingHTTPServer
+    server = cls((host, port), make_handler(view, viewer, port_ref))
+    server.daemon_threads = True
+    port_ref[0] = server.server_address[1]
+    return server, view
+
+
+# ---------------------------------------------------------------- command line
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('--root', required=True, help='desk root (read only)')
+    parser.add_argument('--mailpit', help='Mailpit HTTP base on loopback, e.g. http://127.0.0.1:57395')
+    parser.add_argument('--out', help='write the observation publication here (outside the desk)')
+    parser.add_argument('--summary-out', help='write the fixed-vocabulary desk summary here (outside the desk)')
+    parser.add_argument('--run', default=DEFAULT_RUN, help='scope run ID for --out (default desk-view)')
+    parser.add_argument('--serve', action='store_true', help='serve the viewer plus live JSON on loopback')
+    parser.add_argument('--viewer', help='viewer folder holding prototype/ (default: the repo visualizer/)')
+    parser.add_argument('--host', default='127.0.0.1', help='127.0.0.1 (default) or ::1; nothing else')
+    parser.add_argument('--port', type=int, default=8765, help='0 picks a free port')
+    args = parser.parse_args(argv)
+
+    desk = Path(args.root).resolve()
+    if not desk.is_dir():
+        print(f'desk root is not a directory: {args.root}', file=sys.stderr)
+        return 2
+    try:
+        mailpit = check_mailpit(args.mailpit)
+        if not IDENT.fullmatch(args.run) or re.search(r'-r[0-9]+$', args.run):
+            raise ValueError('--run must be a plain identifier')
+        outs = [Path(p).resolve() for p in (args.out, args.summary_out) if p]
+        for out in outs:
+            if inside(out, desk):
+                raise ValueError(f'refusing to write inside the desk: {out}')
+        if args.serve:
+            check_bind(args.host)
+    except ValueError as error:
+        print(error, file=sys.stderr)
+        return 2
+
+    if args.serve:
+        viewer = Path(args.viewer) if args.viewer else Path(__file__).resolve().parents[1] / 'visualizer'
+        try:
+            server, _ = make_server(desk, viewer, args.host, args.port, mailpit)
+        except (ValueError, OSError) as error:
+            print(error, file=sys.stderr)
+            return 2
+        host, port = server.server_address[:2]
+        shown = f'[{host}]' if ':' in host else host
+        print(f'desk view (read only) on http://{shown}:{port}/  ->  /prototype/ , {ENDPOINT} , {SUMMARY_ENDPOINT}')
+        print(CONTROLS_NOTE)
+        try:
+            server.serve_forever(poll_interval=0.5)
+        except KeyboardInterrupt:
+            pass
+        finally:
+            server.server_close()
+        return 0
+
+    facts, summary = read_desk(desk, mailpit)
+    previous = None
+    if args.out and Path(args.out).resolve().is_file():
+        try:
+            previous = json.loads(Path(args.out).resolve().read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            previous = None
+    publisher = Publisher.resume(previous, args.run) if args.out else Publisher(args.run)
+    publication = publisher.publish(facts)
+    summary['generatedAt'] = publication['generatedAt']
+    summary['viewerRun'] = publisher.run
+    assert_clean(summary)
+    if publisher.restarted:
+        print(f'cumulative desk facts went backwards; started run {publisher.run}. Update the viewer\'s '
+              'observation-source.json scope (or use --serve, which does this itself).', file=sys.stderr)
+    if args.out:
+        write_atomic(Path(args.out).resolve(), publication)
+        print(f'wrote {Path(args.out).resolve()} (seq {publisher.seq}, run {publisher.run})')
+    if args.summary_out:
+        write_atomic(Path(args.summary_out).resolve(), summary)
+        print(f'wrote {Path(args.summary_out).resolve()}')
+    if not args.out and not args.summary_out:
+        print(json.dumps(publication, indent=1))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
