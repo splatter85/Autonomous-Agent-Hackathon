@@ -34,6 +34,31 @@ Derived from closeout results; agents write each result once.
 ```tokenslang-change
 {
   "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-5c05228c8bc0aa645293",
+  "title": "ECH-3 — Repair serious defects",
+  "summary": "Codex verified Hermes integration d29bbb7 and closeout 42f185d (RAM closeout-5471673013b49f20d894, sha256 4f0ab155b922c7c57ade59a811c867a5d9a14454cb4c67ff07df68d55e4a2eef; Codex evidence 97ceba5, 405c40b and ccb8712; Crosstalk CTP0-1979cbdf3dc9). Claude verified the Codex closeout (planning commit d1936f6, RAM closeout-57c8375f36fa00323b90, sha256 d29e4adf9d22f6beec3600b3e142ec9055c1fc7892da031d4e3d94031c9823be; handback CTP0-d4550664898c). Codex master completion 5956a9df80a176e7518baafb0d7c10b7bffa637d, paired RAM closeout-5e1a60f21ed9ee9ccf8e, sha256 e05bea33615a1b34c66734f645976d0083ac74a9f31e7809b9fcd751e198d564 (CTP0-35b0a2e9ab4e).",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "ethos-convergence-hardening-3",
+    "why": "ECH-3 joint completion requires two separately attributed, mutually verified local closeouts; both are now verified.",
+    "checks": [
+      "Codex independently verified the Hermes ECH-3 integration and closeout (CTP0-1979cbdf3dc9, as relayed by the coordinator).",
+      "Claude verified the Codex ECH-3 closeout (CTP0-d4550664898c, as relayed by the coordinator).",
+      "No code or runtime changed; test suites not run."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
   "id": "work-54582671bcc5658bddbd",
   "title": "ECH-2 — Refresh baselines and reproduce findings",
   "summary": "Codex independently verified Hermes evidence d5adea2 and closeout 292ac18 (RAM closeout-064adce8fb3ce56d1a4a, sha256 27b9e8b1df3572cf8c032c2c46d65902bb94ddb999841b1f7ac9cb7357e84d74; Crosstalk CTP0-1add75ed8656). Claude verified the Codex closeout 8749ec1769a44805ebeb64b8389d4ee23ad53172 (RAM closeout-e90ac1276555258a9498, sha256 c74f849783c59c8fb97f6d00cccdbf3c961316e65a588b22b9c037b2a050add6; handback CTP0-fa2bc682054a).",
