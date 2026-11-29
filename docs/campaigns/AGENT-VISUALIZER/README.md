@@ -48,6 +48,7 @@ Historical stages are backfilled from preserved C0-C7 records. Their new board c
 | AV17 | Repair, regression and owner acceptance | active; C20 and A–D engineering qualified, C21 integrated; owner acceptance open | [Current closeout](../../../visualizer/prototype/work-notes/c21-closeout.md) |
 | AV18 | Living workshop: intake, expression and office life | active; 24/24 rendered cases, actual queue and owner review open | [C16 engineering index](../../../visualizer/prototype/evidence/c16-recovery-qualification/README.md) |
 | AV19 | Automatic soundtrack and workload pace | active; independent automatic DJ verified with generated signals, owner tracks and listening open | [C16 engineering index](../../../visualizer/prototype/evidence/c16-recovery-qualification/README.md) |
+| AV20 | Receiving & Delivery Expansion (Package E) | planned | [Detailed E1–E6 specification](../../../visualizer/prototype/work-notes/polish-e-specification.md) |
 
 AV0–AV4 are complete only within original prototype scope. AV3 includes the existing upper-body Aureus candidate and excludes future pen play/full cast finger articulation.
 
@@ -330,3 +331,7 @@ The visible isolated preview is **http://127.0.0.1:56024/prototype/**; its [evid
 The original shared C20 checkout acquired concurrent Codex writes and an external commit of the exact reviewed pump candidate. Final verification/publication moved to a new isolated qualified worktree, preserving that checkout and all protected ETHOS/C19/Builder history. [Isolation and adoption receipt](../../../visualizer/prototype/evidence/c20/integration/isolated-delivery-boundary.json). This branch alone is the C20 delivery; main integration and comprehensive native lifecycle filing remain C21.
 
 Remaining limits include the fixed-camera rig, Pixel handheld hat, brief Sonny far-eye overlap, partly hidden C-3PO pen shaft, captured optical timing exceptions and unestablished background audible DJ takeover. Owner visual/music/physical listening/fatigue acceptance and C-3PO/Sonny artwork/name rights remain open. No organizer clearance, live ETHOS integration or unattended contest completion is claimed. C20 stops after branch delivery and preview; submission deadline is November30,2026,noon CST.
+
+## AV20 / Package E — Receiving & Delivery Expansion (2026-11-29)
+
+Owner requested source-specific incoming delivery, four walking couriers with twelve distinct drop-off routines, a physical paper feeder, and three genuinely distinct intake and tube designs. The [detailed specification](../../../visualizer/prototype/work-notes/polish-e-specification.md) owns scope and acceptance. Planned for the successor; preserve the qualified C21 baseline, AV16 unresolved source gates, and existing stage identities. Canonical viewer only, with entry-specific adapters and pinned release copies.

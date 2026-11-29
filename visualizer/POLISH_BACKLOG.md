@@ -151,3 +151,7 @@ P40 adds six physical entries into the existing source-specific Work reader: Int
 Combined qualification: 213 tests; 36 source/input/view routes plus supplemental keyboard/responsive/source/lifecycle checks; 45 controlled rendered positions; 16 physical affordance images; four native films and 52 independently inspected decoded samples. Same-machine ABBA against B/C and D1: 24 runs / 10,104 intervals, p95 16.7–16.8 ms, max 16.8 ms, none above 25 ms. Duck/camera task cost increased by 0.382 ms/interval over B/C and 0.184 over D1. These are bounded browser measurements.
 
 [Closeout](prototype/work-notes/polish-d-closeout.md) and [evidence](prototype/evidence/polish-d3/README.md) identify exact source, repaired defects, method limits and publication/native receipts. Next is owner acceptance and separately authorized actual ETHOS producer/destination qualification. No C21, main merge or new backlog item is authorized by this package closeout.
+
+## Package E / AV20 — Receiving & Delivery Expansion (planned, 2026-11-29)
+
+Owner approved the detailed [E1–E6 plan](prototype/work-notes/polish-e-specification.md): email tube delivery, walking desk-drop couriers, common feeder and tray anchors, three machine and pipe families, twelve courier routines, and combined audiovisual/source qualification. This is a new native stage, not a reopening of A–D. No implementation started in this planning checkpoint.

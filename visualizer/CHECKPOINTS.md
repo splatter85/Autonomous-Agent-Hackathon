@@ -345,3 +345,7 @@ Published qualified payload `f13641fc72c032ce7b12eba3bca5175ee5d7c563` matches r
 - **Current record:** [C21 closeout](prototype/work-notes/c21-closeout.md), [evidence/native/publication receipts](prototype/evidence/c21/README.md), [distribution](RUNTIME_DISTRIBUTION.md).
 - **Late concurrent adapter:** upstream `2766a13ae79be767aee4ee53823f7bfcdc59641e` is retained in `2bb29a84cd5fe41493e1a9aa4c3de8d28e5860ca`. Hermes maintained transport now exists and passed an actual stable-desk source-to-screen/poll-recovery check. [Qualification and remaining semantic gaps](prototype/work-notes/c21-adapter-qualification.md). Both bundle tools select the same 75 runtime files; the canonical immutable exporter is the release path, and legacy working-tree assembly remains separately documented.
 - **Remaining:** AV16 coverage, consistent-cut and restart-history qualification; owner visual/listening/fatigue acceptance; Codex adapter and entry release deployment. C21 makes no changes to the clean Codex backup; its concurrent owner-authored planning successor is recorded separately. No additional backlog proposal or new campaign stage is started.
+
+## AV20 / Package E — owner-approved planning (2026-11-29)
+
+New stage agent-visualizer-receiving-delivery, planned. Read [the E1–E6 specification](prototype/work-notes/polish-e-specification.md). C21 is preserved; the new isolated branch begins from verified main e2e6111283b52a4a11ff9691445823747d830bde. Implementation is assigned to the successor, not begun here.

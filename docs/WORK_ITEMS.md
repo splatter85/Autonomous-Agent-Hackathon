@@ -1073,6 +1073,41 @@
               "target_ref": "refs/remotes/origin/main",
               "verification": "raw-git-ancestry",
               "verified": true
+            },
+            {
+              "context": {
+                "app": null,
+                "model": null,
+                "session": null
+              },
+              "event_id": "805ead52-e849-516e-a709-02b6db77198d",
+              "human": null,
+              "kind": "stage-order",
+              "order": [
+                "agent-visualizer-av0",
+                "agent-visualizer-av1",
+                "agent-visualizer-av2",
+                "agent-visualizer-av3",
+                "agent-visualizer-av4",
+                "agent-visualizer-av5",
+                "agent-visualizer-av6",
+                "agent-visualizer-av7",
+                "agent-visualizer-av8",
+                "agent-visualizer-av9",
+                "agent-visualizer-av10",
+                "agent-visualizer-sound",
+                "agent-visualizer-awareness",
+                "agent-visualizer-acting",
+                "agent-visualizer-cinematic",
+                "agent-visualizer-av-qualification",
+                "agent-visualizer-av11",
+                "agent-visualizer-av12",
+                "agent-visualizer-living-workshop",
+                "agent-visualizer-adaptive-music",
+                "agent-visualizer-receiving-delivery"
+              ],
+              "reason": "Owner requested new Package E stage and handoff; append without renumbering existing stages.",
+              "recorded_at": "2026-11-29T17:23:25.292690+00:00"
             }
           ],
           "profile": "eutonos.work-attribution.v1"
@@ -1170,6 +1205,40 @@
               "to": {
                 "agent-visualizer-adaptive-music": "AV19",
                 "agent-visualizer-living-workshop": "AV18"
+              }
+            },
+            {
+              "event_id": "805ead52-e849-516e-a709-02b6db77198d",
+              "from": {
+                "agent-visualizer-receiving-delivery": null
+              },
+              "order": [
+                "agent-visualizer-av0",
+                "agent-visualizer-av1",
+                "agent-visualizer-av2",
+                "agent-visualizer-av3",
+                "agent-visualizer-av4",
+                "agent-visualizer-av5",
+                "agent-visualizer-av6",
+                "agent-visualizer-av7",
+                "agent-visualizer-av8",
+                "agent-visualizer-av9",
+                "agent-visualizer-av10",
+                "agent-visualizer-sound",
+                "agent-visualizer-awareness",
+                "agent-visualizer-acting",
+                "agent-visualizer-cinematic",
+                "agent-visualizer-av-qualification",
+                "agent-visualizer-av11",
+                "agent-visualizer-av12",
+                "agent-visualizer-living-workshop",
+                "agent-visualizer-adaptive-music",
+                "agent-visualizer-receiving-delivery"
+              ],
+              "reason": "Owner requested new Package E stage and handoff; append without renumbering existing stages.",
+              "recorded_at": "2026-11-29T17:23:25.292690+00:00",
+              "to": {
+                "agent-visualizer-receiving-delivery": "AV20"
               }
             }
           ],
@@ -1278,6 +1347,11 @@
               "former_labels": [],
               "id": "agent-visualizer-adaptive-music",
               "label": "AV19"
+            },
+            {
+              "former_labels": [],
+              "id": "agent-visualizer-receiving-delivery",
+              "label": "AV20"
             }
           ]
         }
@@ -2738,6 +2812,31 @@
       "status": "active",
       "summary": "Independent automatic soundtrack and bounded workload pace implemented for demonstration and fixture engineering. Owner picks calm/ramp/high music during setup. Only the volume slider appears at runtime. Actual producer workload and physical listening are still open.",
       "title": "Automatic soundtrack and workload pace",
+      "type": "stage"
+    },
+    {
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": null,
+              "model": null,
+              "session": null
+            },
+            "event_id": "2ebeff6d-4093-57e7-b48c-823855aa8c7a",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T17:23:25.292690+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-receiving-delivery",
+      "parent_id": "agent-visualizer",
+      "status": "planned",
+      "summary": "E1-E6: source-specific email tube and walking desk-drop delivery, shared feeder anchors, three distinct machine and pipe styles, four original couriers with twelve choreographies, audiovisual integration and consolidated qualification. See visualizer/prototype/work-notes/polish-e-specification.md. Preserve AV16 and owner acceptance; canonical viewer only.",
+      "title": "Receiving & Delivery Expansion (Package E)",
       "type": "stage"
     }
   ],
