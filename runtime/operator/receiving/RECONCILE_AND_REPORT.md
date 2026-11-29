@@ -20,39 +20,44 @@ File reads in the desk, a terminal with Python 3.12 or later, and writes to `out
 ## Procedure
 
 1. Use the owner's records. A purchase order or dock count that arrived with the supplier's item is the supplier's claim, not the owner's record. Never change a record so that it agrees with the supplier.
-2. Run the reconciler over the ledger's current slips:
+2. Run the reconciler over the ledger's current slips, writing its section as the start of the report:
 
    ```sh
    python -B DESK/operator/receiving/reconcile.py --root DESK --po PO-1 \
-     --purchase-order records/PO-1/purchase-order.csv --dock-count records/PO-1/dock-count.csv --from-ledger
+     --purchase-order records/PO-1/purchase-order.csv --dock-count records/PO-1/dock-count.csv \
+     --from-ledger --out output/receiving-report-PO-1.md
    ```
 
-   `--format json` gives the same result as data. `--out output/differences-PO-1.md` also saves the table.
+   The section is machine-checkable. Its table has one row per item, and its Sources lines carry the full SHA-256 of each slip, the purchase order and the dock count used. `--format json` gives the same result as data.
 3. Read the table. Each item gets three comparisons:
    - **Slip vs PO (paperwork):** what the supplier billed against what was ordered. This flags over-shipped, short-shipped and wrong items.
    - **Dock vs slip (physical):** what was counted against what the slip claims.
    - **Dock vs PO:** what was received against what was ordered.
 
    `unreadable` means a quantity could not be read, and `not on slip` or `not in dock count` means the item is missing from that source. Neither is ever treated as zero or turned into a shortfall. An item that appears on more than one line in any source is added up and listed in the data notes.
-4. Write the report at its destination:
-   - the purchase order, each shipment with its order number, and any superseded order;
-   - the difference table;
+4. Complete the report at its destination. Add your text around the reconciler's section, and leave the section's table rows and Sources lines exactly as written. Add:
+   - a heading naming the purchase order, each shipment with its order number, and any superseded order;
    - for each flagged item, one plain sentence on what the difference is and what it means for receiving;
-   - what could not be determined, and the data notes;
-   - the sources.
+   - what could not be determined.
 
    Add whatever else the order's approved deliverables ask for, such as recount advice or a reading note; use the research procedure when a claim needs a source. Leave judgment to yourself, not the script. A short shipment against the purchase order can be a backorder when another shipment is expected, so say which it appears to be and on what evidence.
-5. For a revision, rewrite the whole report from the ledger's current slips. Say which order's slip it replaces and that the shipment is counted once.
+5. For a revision, rewrite the whole report from the ledger's current slips: run step 2 again, then step 4. Say which order's slip it replaces and that the shipment is counted once.
 
 ## Verify
 
-Run the same command with `--verify-report output/receiving-report-PO-1.md`. It exits 0 only when all of the following hold:
+```sh
+python -B DESK/operator/receiving/reconcile.py --root DESK --po PO-1 --from-ledger \
+  --verify-report output/receiving-report-PO-1.md
+```
 
-- the report names the purchase order, every current shipment with the order number of its current slip, and every flagged item, each as a whole word;
-- the lines that name each flagged item show its quantities and difference amounts;
-- the report is newer than the latest ledger registration for the purchase order.
+The check takes the sources from the report's own Sources lines. It confirms that:
 
-A report not rewritten after a revision fails this check. Then read the report at its destination to the end, and check that its numbers match the reconciler's table.
+- each source's digest matches the file as it is now;
+- the slips are the ledger's current slips;
+- every table row matches a fresh reconciliation cell by cell (ordered, shipped and counted, and the three checks, including `not listed` and `unreadable`);
+- the purchase order, shipments and current order numbers are named.
+
+It exits 0 and records the report in the ledger for the current orders, which is how a later duplicate knows the work is done. A report written before a revision, or before any change to the purchase order or dock count, fails. Then read the report at its destination to the end.
 
 ## If something fails
 

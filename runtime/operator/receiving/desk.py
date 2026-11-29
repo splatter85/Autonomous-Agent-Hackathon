@@ -197,9 +197,13 @@ def add_line(totals: dict, issues: list, label: str, row: dict) -> None:
         totals[key] = row['qty']
 
 
-def slip_lines(table: dict, po: str, shipment: str) -> tuple[dict, list[str]]:
-    """Total a slip's lines per item for one PO and shipment. Returns ({sku: qty|None}, issues)."""
-    lines, issues = {}, list(table['issues'])
+def slip_lines(table: dict, po: str, shipment: str) -> tuple[dict, list[str], dict]:
+    """Total a slip's lines per item for one PO and shipment.
+
+    Returns ({sku: qty|None}, issues, {sku: [raw quantity cells]}). The raw cells keep two different
+    unreadable values ("unknown", "damaged") apart, where both totals would be None.
+    """
+    lines, issues, raw = {}, list(table['issues']), {}
     name = table['path'].name
     for row in table['rows']:
         if row['po'] and norm_id(row['po']) != norm_id(po):
@@ -209,13 +213,18 @@ def slip_lines(table: dict, po: str, shipment: str) -> tuple[dict, list[str]]:
             issues.append(f'{name} row {row["row"]}: shipment {row["shipment"]} is not {shipment}; row not used')
             continue
         add_line(lines, issues, name, row)
-    return lines, issues
+        raw.setdefault(sku_key(row['sku']), []).append(row['raw_qty'])
+    return lines, issues, raw
 
 
-def fingerprint(po: str, shipment: str, lines: dict) -> str:
-    body = json.dumps([norm_id(po), norm_id(shipment), sorted((k, v) for k, v in lines.items())],
-                      separators=(',', ':'))
+def fingerprint(po: str, shipment: str, lines: dict, raw: dict) -> str:
+    body = json.dumps([norm_id(po), norm_id(shipment), sorted((k, v) for k, v in lines.items()),
+                       sorted((k, sorted(v)) for k, v in raw.items())], separators=(',', ':'))
     return hashlib.sha256(body.encode('utf-8')).hexdigest()
+
+
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def parse_columns(values) -> dict:

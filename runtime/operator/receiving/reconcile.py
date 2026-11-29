@@ -1,9 +1,9 @@
 """Reconcile a purchase order's current packing slips with the owner's PO and dock count. Model-free.
 
   python -B reconcile.py --root DESK --po PO-1 --purchase-order records/PO-1/purchase-order.csv \
-      --dock-count records/PO-1/dock-count.csv --from-ledger [--out output/differences-PO-1.md]
+      --dock-count records/PO-1/dock-count.csv --from-ledger [--out output/receiving-report-PO-1.md]
   python -B reconcile.py ... --slip SH-1=work-orders/000003/packing-slip.csv      (explicit slips)
-  python -B reconcile.py ... --from-ledger --verify-report output/receiving-report-PO-1.md
+  python -B reconcile.py --root DESK --po PO-1 --from-ledger --verify-report output/receiving-report-PO-1.md
 
 --from-ledger uses only the current slip of each shipment for the PO, so a revision replaces the
 earlier slip instead of adding to it. Two slips for one shipment are refused. Each item gets three
@@ -13,24 +13,28 @@ item missing from one source is reported as not listed there, never as a compute
 nothing is invented for an unreadable value. A repeated item line in any source is added and noted.
 Judgment about what a difference means stays with the Worker.
 
---verify-report checks that a written report names the PO, each shipment, the order number of each
-current slip (with --from-ledger) and every flagged item as whole tokens; that the lines naming each
-flagged item carry its quantities and difference amounts; and that the report is not older than the
-latest ledger change for the PO. It exits 1 and lists what is missing otherwise.
+The Markdown section this prints (or writes with --out) is machine-checkable: its table has one row
+per item and its Sources lines carry the full SHA-256 of every file used. Keep that section unchanged
+in the report. --verify-report reads the report's Sources lines, checks each digest against the file
+as it is now and against the ledger's current slips, recomputes the comparison from those sources and
+compares every table row cell by cell (ordered, shipped, counted and the three checks, including
+"not listed" and "unreadable"). It also checks the PO, shipments and current order numbers are named.
+On success it records the report in the ledger for the current orders. It exits 1 and lists every
+problem otherwise.
 """
 import argparse
-import hashlib
 import json
 import re
 import sys
-from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import ledger as ledger_module
 from desk import (DeskError, add_line, desk_root, fingerprint, inside, norm_id, parse_columns, read_table,
-                  slip_lines, write_text)
+                  sha256_file, slip_lines, write_text)
 
-AGE_SLACK_SECONDS = 2
+TABLE_HEADER = ['Item', 'Ordered (PO)', 'Shipped (slip)', 'Counted (dock)', 'Slip vs PO (paperwork)',
+                'Dock vs slip (physical)', 'Dock vs PO']
+SOURCE_LINE = re.compile(r'- (Slip|Purchase order|Dock count) (\S+) \(sha256 ([0-9a-f]{64})\)')
 
 
 def _totals(table: dict, po: str, shipments: set | None, label: str) -> tuple[dict, list[str]]:
@@ -78,8 +82,7 @@ def reconcile(root: Path, *, po: str, purchase_order, dock_count, slips=None, fr
     sources = []
     if from_ledger:
         for item in ledger_module.current(root, po):
-            sources.append((item['shipment'], item['slip'], item['order'], item['fingerprint'],
-                            item['registered_at']))
+            sources.append((item['shipment'], item['slip'], item['order'], item['fingerprint']))
         if not sources:
             raise DeskError(f'the ledger has no registered shipment for {po}')
     else:
@@ -87,17 +90,17 @@ def reconcile(root: Path, *, po: str, purchase_order, dock_count, slips=None, fr
             shipment, sep, path = value.partition('=')
             if not sep or not shipment.strip() or not path:
                 raise DeskError(f'--slip expects SHIPMENT=PATH, got {value!r}')
-            sources.append((norm_id(shipment), path, None, None, None))
+            sources.append((norm_id(shipment), path, None, None))
     names = [s[0] for s in sources]
     repeated = sorted({n for n in names if names.count(n) > 1})
     if repeated:
         raise DeskError(f'more than one slip for shipment {", ".join(repeated)}; use the current one only '
                         '(the ledger knows which) so the shipment is not counted twice')
     shipped, issues, used = {}, [], []
-    for shipment, path, order, expected, registered_at in sources:
+    for shipment, path, order, expected in sources:
         slip_path = inside(root, path)
-        lines, slip_issues = slip_lines(read_table(slip_path, 'slip', columns.get('slip')), po, shipment)
-        if expected and fingerprint(po, shipment, lines) != expected:
+        lines, slip_issues, raw = slip_lines(read_table(slip_path, 'slip', columns.get('slip')), po, shipment)
+        if expected and fingerprint(po, shipment, lines, raw) != expected:
             raise DeskError(f'{path} changed since order {order} was registered; register the change instead')
         issues += slip_issues
         for key, qty in lines.items():
@@ -106,7 +109,7 @@ def reconcile(root: Path, *, po: str, purchase_order, dock_count, slips=None, fr
             else:
                 shipped[key] = qty
         used.append({'shipment': shipment, 'slip': slip_path.relative_to(root).as_posix(), 'order': order,
-                     'registered_at': registered_at, 'sha256': hashlib.sha256(slip_path.read_bytes()).hexdigest()})
+                     'sha256': sha256_file(slip_path)})
     po_path, dock_path = inside(root, purchase_order), inside(root, dock_count)
     ordered, po_issues = _totals(read_table(po_path, 'po', columns.get('po')), po, None, po_path.name)
     counted, dock_issues = _totals(read_table(dock_path, 'dock', columns.get('dock')), po, set(names),
@@ -128,102 +131,132 @@ def reconcile(root: Path, *, po: str, purchase_order, dock_count, slips=None, fr
                       'counted': c if in_dock else None, 'on_po': in_po, 'on_slip': in_slip, 'counted_at_dock': in_dock,
                       **checks, 'flagged': any(checks.values())})
     return {'po': po, 'slips': used,
-            'purchase_order': {'path': po_path.relative_to(root).as_posix(),
-                               'sha256': hashlib.sha256(po_path.read_bytes()).hexdigest()},
-            'dock_count': {'path': dock_path.relative_to(root).as_posix(),
-                           'sha256': hashlib.sha256(dock_path.read_bytes()).hexdigest()},
+            'purchase_order': {'path': po_path.relative_to(root).as_posix(), 'sha256': sha256_file(po_path)},
+            'dock_count': {'path': dock_path.relative_to(root).as_posix(), 'sha256': sha256_file(dock_path)},
             'lines': lines, 'flagged': [line['sku'] for line in lines if line['flagged']], 'issues': issues}
 
 
-def markdown(result: dict) -> str:
+def _row_cells(line: dict) -> list[str]:
     def cell(value, present):
         return 'not listed' if not present else ('unreadable' if value is None else str(value))
 
     def check(value):
         return 'matches' if value is None else value['text']
 
+    return [line['sku'], cell(line['ordered'], line['on_po']), cell(line['shipped'], line['on_slip']),
+            cell(line['counted'], line['counted_at_dock']), check(line['slip_vs_po']), check(line['dock_vs_slip']),
+            check(line['dock_vs_po'])]
+
+
+def markdown(result: dict) -> str:
     shipments = ', '.join(f"{s['shipment']}" + (f" (order {s['order']})" if s['order'] else '')
                           for s in result['slips'])
     out = [f"## Differences for {result['po']}", '', f'Shipments compared: {shipments}.', '',
-           '| Item | Ordered (PO) | Shipped (slip) | Counted (dock) | Slip vs PO (paperwork) | '
-           'Dock vs slip (physical) | Dock vs PO |', '| --- | ---: | ---: | ---: | --- | --- | --- |']
-    for line in result['lines']:
-        out.append(f"| {line['sku']} | {cell(line['ordered'], line['on_po'])} | "
-                   f"{cell(line['shipped'], line['on_slip'])} | {cell(line['counted'], line['counted_at_dock'])} | "
-                   f"{check(line['slip_vs_po'])} | {check(line['dock_vs_slip'])} | {check(line['dock_vs_po'])} |")
+           '| ' + ' | '.join(TABLE_HEADER) + ' |', '| --- | ---: | ---: | ---: | --- | --- | --- |']
+    out += ['| ' + ' | '.join(_row_cells(line)) + ' |' for line in result['lines']]
     out += ['', f"Flagged items: {', '.join(result['flagged']) or 'none'}."]
     if result['issues']:
         out += ['', 'Data notes:', ''] + [f'- {issue}' for issue in result['issues']]
     out += ['', 'Sources:', '']
-    out += [f"- Slip {s['slip']} (sha256 {s['sha256'][:12]})" for s in result['slips']]
-    out += [f"- Purchase order {result['purchase_order']['path']} (sha256 {result['purchase_order']['sha256'][:12]})",
-            f"- Dock count {result['dock_count']['path']} (sha256 {result['dock_count']['sha256'][:12]})"]
+    out += [f"- Slip {s['slip']} (sha256 {s['sha256']})" for s in result['slips']]
+    out += [f"- Purchase order {result['purchase_order']['path']} (sha256 {result['purchase_order']['sha256']})",
+            f"- Dock count {result['dock_count']['path']} (sha256 {result['dock_count']['sha256']})"]
     return '\n'.join(out) + '\n'
 
 
 def _has_token(text: str, token: str) -> bool:
     """TOKEN as a whole word: PO-1 does not match PO-10, A1 does not match A10."""
-    return re.search(rf'(?<![A-Z0-9_-]){re.escape(token.upper())}(?![A-Z0-9_-])', text) is not None
+    return re.search(rf'(?<![A-Z0-9_-]){re.escape(token.upper())}(?![A-Z0-9_-])', text.upper()) is not None
 
 
-def _has_number(text: str, number: int) -> bool:
-    forms = {str(number), f'{number:,}'}
-    # Not part of a larger number or an ID such as PO-OP2-731; a signed "-1" still counts.
-    return any(re.search(rf'(?<![\dA-Z,])(?<![A-Z0-9]-){re.escape(form)}(?![\d,]|\.\d)', text) for form in forms)
+def _report_table(text: str) -> dict | None:
+    """The report's difference table as {ITEM: [cells]}, or None when there is no such table."""
+    lines = text.splitlines()
+    for index, line in enumerate(lines):
+        if [c.strip() for c in line.strip().strip('|').split('|')] == TABLE_HEADER:
+            rows = {}
+            for row in lines[index + 2:]:
+                if not row.strip().startswith('|'):
+                    break
+                cells = [c.strip() for c in row.strip().strip('|').split('|')]
+                rows.setdefault(norm_id(cells[0]), []).append(cells)
+            return rows
+    return None
 
 
-def verify_report(root: Path, result: dict, report) -> list[str]:
+def verify_report(root: Path, report, *, po: str, purchase_order=None, dock_count=None,
+                  columns: dict | None = None) -> list[str]:
+    """Recompute from the sources the report names and compare by meaning. Returns the problems found."""
     path = inside(root, report, write=True)
     if not path.is_file():
         return [f'report not found at {path}']
-    missing = []
-    # File times can lag the precise clock by a timer tick; the slack covers that, not a stale report.
-    written = datetime.fromtimestamp(path.stat().st_mtime, timezone.utc) + timedelta(seconds=AGE_SLACK_SECONDS)
-    for slip in result['slips']:
-        if slip.get('registered_at') and written < datetime.fromisoformat(slip['registered_at']):
-            missing.append(f'report is older than order {slip["order"]} registered for {slip["shipment"]}; '
-                           'rewrite it from the ledger')
-    text = path.read_text(encoding='utf-8-sig').upper()
-    # The current order numbers catch a report that was not rewritten after a revision.
-    wanted = ([result['po']] + [s['shipment'] for s in result['slips']]
-              + [s['order'] for s in result['slips'] if s['order']] + result['flagged'])
-    missing += [f'report does not mention {item}' for item in wanted if not _has_token(text, item)]
-    lines = text.splitlines()
-    for line in result['lines']:
-        if not line['flagged'] or not _has_token(text, line['sku']):
-            continue
-        context = '\n'.join(row for row in lines if _has_token(row, line['sku']))
-        numbers = [line[k] for k in ('ordered', 'shipped', 'counted') if line[k] is not None]
-        numbers += [check['by'] for check in (line['slip_vs_po'], line['dock_vs_slip'], line['dock_vs_po'])
-                    if check and 'by' in check]
-        for number in dict.fromkeys(numbers):
-            if not _has_number(context, number):
-                missing.append(f'report lines for {line["sku"]} do not show {number}')
-    return missing
+    text = path.read_text(encoding='utf-8-sig')
+    named = {'Slip': set(), 'Purchase order': set(), 'Dock count': set()}
+    for line in text.splitlines():
+        match = SOURCE_LINE.fullmatch(line.strip())
+        if match:
+            named[match[1]].add((match[2], match[3]))
+    if len(named['Purchase order']) != 1 or len(named['Dock count']) != 1 or not named['Slip']:
+        return ['report has no machine-checkable Sources lines (one purchase order, one dock count, the slips); '
+                "keep the reconciler's section unchanged"]
+    ((po_named, po_digest),), ((dock_named, dock_digest),) = named['Purchase order'], named['Dock count']
+    problems = []
+    for given, listed, label in ((purchase_order, po_named, 'purchase order'), (dock_count, dock_named, 'dock count')):
+        if given is not None and inside(root, given).relative_to(root).as_posix() != listed:
+            problems.append(f'report used {label} {listed}, not {given}')
+    result = reconcile(root, po=po, purchase_order=po_named, dock_count=dock_named, from_ledger=True,
+                       columns=columns)
+    if po_digest != result['purchase_order']['sha256']:
+        problems.append(f'purchase order {po_named} has changed since the report was written')
+    if dock_digest != result['dock_count']['sha256']:
+        problems.append(f'dock count {dock_named} has changed since the report was written')
+    if named['Slip'] != {(s['slip'], s['sha256']) for s in result['slips']}:
+        problems.append("report's slips are not the ledger's current slips as they are now")
+    rows = _report_table(text)
+    if rows is None:
+        problems.append("report has no difference table; keep the reconciler's table unchanged")
+    else:
+        expected = {line['sku']: _row_cells(line) for line in result['lines']}
+        for sku, cells in expected.items():
+            found = rows.get(sku, [])
+            if found != [cells]:
+                problems.append(f'table row for {sku} should read: | ' + ' | '.join(cells) + ' |')
+        problems += [f'table has an extra row for {sku}' for sku in rows if sku not in expected]
+    wanted = [result['po']] + [s['shipment'] for s in result['slips']] + [s['order'] for s in result['slips']]
+    problems += [f'report does not mention {item}' for item in wanted if not _has_token(text, item)]
+    return problems
 
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--root', required=True, help='desk root')
     parser.add_argument('--po', required=True)
-    parser.add_argument('--purchase-order', required=True, help="owner's purchase order file")
-    parser.add_argument('--dock-count', required=True, help="owner's dock count file")
+    parser.add_argument('--purchase-order', help="owner's purchase order file")
+    parser.add_argument('--dock-count', help="owner's dock count file")
     parser.add_argument('--from-ledger', action='store_true', help='use the current slip of each shipment')
     parser.add_argument('--slip', action='append', help='SHIPMENT=PATH, instead of --from-ledger')
     parser.add_argument('--columns', action='append', help='KIND:ROLE=HEADER when a header is not recognised')
     parser.add_argument('--format', choices=('md', 'json'), default='md')
-    parser.add_argument('--out', help='also write the Markdown table to this path in the output folder')
-    parser.add_argument('--verify-report', help='check a written report against the current reconciliation')
+    parser.add_argument('--out', help='also write the Markdown section to this path in the output folder')
+    parser.add_argument('--verify-report', help='check a written report against the sources it names')
     args = parser.parse_args(argv)
     try:
         root = desk_root(args.root)
-        result = reconcile(root, po=args.po, purchase_order=args.purchase_order, dock_count=args.dock_count,
-                           slips=args.slip, from_ledger=args.from_ledger, columns=parse_columns(args.columns))
+        columns = parse_columns(args.columns)
         if args.verify_report:
-            missing = verify_report(root, result, args.verify_report)
-            print(json.dumps({'report': args.verify_report, 'missing': missing, 'flagged': result['flagged']},
-                             indent=2))
-            return 1 if missing else 0
+            if not args.from_ledger:
+                raise DeskError('--verify-report works from the ledger; add --from-ledger')
+            problems = verify_report(root, args.verify_report, po=args.po, purchase_order=args.purchase_order,
+                                     dock_count=args.dock_count, columns=columns)
+            if not problems:
+                report = inside(root, args.verify_report, write=True).relative_to(root).as_posix()
+                ledger_module.record_report(root, args.po, report)
+            print(json.dumps({'report': args.verify_report, 'problems': problems}, indent=2))
+            return 1 if problems else 0
+        if not args.purchase_order or not args.dock_count:
+            raise DeskError('--purchase-order and --dock-count are required')
+        result = reconcile(root, po=args.po, purchase_order=args.purchase_order, dock_count=args.dock_count,
+                           slips=args.slip, from_ledger=args.from_ledger, columns=columns)
         if args.out:
             write_text(inside(root, args.out, write=True), markdown(result))
     except (DeskError, OSError, json.JSONDecodeError) as error:

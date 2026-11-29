@@ -10,7 +10,12 @@ For every approved work order that carries a packing slip, after you record the 
 
 ## Inputs and outputs
 
-- **In:** the order number; the packing slip Intake copied into `work-orders/N/` (CSV, or a Markdown pipe table); the purchase order and shipment ID; the route. The route is `email` when the order says the result is a reply to the From address in the same thread, and `desk-drop` when it names the desk's output folder. For email, the reply target comes only from the order's own labelled lines: `From:`, `Message-ID:` and, if present, `Subject:`. These lines are authoritative. You cannot read the captured original, and an address mentioned anywhere else in the order, such as "please reply to ...", is never used.
+- **In:** the order number; the packing slip Intake copied into `work-orders/N/` (CSV, or a Markdown pipe table); the purchase order and shipment ID; the route. The route is `email` when the order says the result is a reply to the From address in the same thread, and `desk-drop` when it names the desk's output folder. For email, the reply target must agree in two places:
+
+- **The order's own labelled lines:** `From:`, `Message-ID:` and, if present, `Subject:`.
+- **The sender record** `DESK/sender-records/N.json`, written by the model-free capture route rather than by any model. Its form is `{"schema": "ethos.sender-record.v1", "number": "N", "from": "...", "message_id": "<...>", "subject": "..."}`.
+
+`from` and `message_id` must match the order exactly. The sender record is the authoritative source, and the order's lines must agree with it. You cannot read the captured original, and an address mentioned anywhere else in the order, such as "please reply to ...", is never used.
 - **Out:** one ledger entry and a JSON result with `status` (`new`, `revision`, `duplicate`, `stale` or `already-registered`), `work` (whether the report must be written or rewritten), `reply` (`send` or `none`), `current` (the order whose slip now stands for this shipment) and any data notes.
 
 ## Needs
@@ -27,11 +32,13 @@ File reads in the desk, a terminal with Python 3.12 or later, and writes to `out
      --slip work-orders/000003/packing-slip.csv --po PO-1 --shipment SH-1 --route email
    ```
 
-   The script takes the sender, Message-ID and subject from the order's labelled lines. If you also pass `--sender` or `--message-id`, they must match those lines exactly. For a desk drop, use `--route desk-drop` and pass neither.
+   The script takes the sender, Message-ID and subject from the order's labelled lines and checks them against the sender record. If you also pass `--sender` or `--message-id`, they must match exactly. For a desk drop, use `--route desk-drop` and pass neither.
 3. Act on the status:
    - `new`: do [Reconcile and report](RECONCILE_AND_REPORT.md), then [Deliver the result](DELIVER_RESULT.md).
    - `revision`: the ledger now uses this order's slip for the shipment and keeps the earlier one as superseded. Rewrite the report from the ledger and say which order it supersedes, then deliver. An emailed revision gets its own same-thread reply, and the superseded order can no longer be answered. A later order that goes back to an earlier slip's lines is also a revision.
-   - `duplicate`: the same lines as the shipment's current slip (`duplicate_of`). Do no receiving work and send no reply. Close the task with the ledger entry as evidence.
+   - `duplicate`: the same lines as the shipment's current slip (`duplicate_of`), with every quantity readable and the raw text identical. A slip with an unreadable quantity is never a duplicate. This order gets no reply of its own.
+     - With `"work": false`, the current order's report is recorded and still verifies. Close the task with the ledger entry and that report as evidence.
+     - With `"work": true`, the current order's work was never finished, for example because of a crash after registration. Finish it for the current order: reconcile, report, and deliver for order `duplicate_of` if its reply was not sent. Then close.
    - `stale`: this information is older than the current slip because it was registered after a later order. Leave the report as it is. Record it in the task's evidence, and add a review-pile note if the order shows the sender expects something.
    - `already-registered`: you registered this order before, perhaps before a restart. Do not repeat anything. Run `ledger.py --root DESK show --order N`, check the report and the reply state, and do only the missing part.
 4. If the order says it replaces an earlier item, the ledger still decides by content. A slip identical to the current one is a duplicate. A different shipment ID is a separate shipment, not a revision. If the order's claim and the ledger disagree in a way that changes the report, ask the Director.
@@ -46,6 +53,7 @@ The script prints `{"error": ...}` and exits 2 without changing the ledger. Each
 
 - **The order is incomplete.** Wait for Intake's `END OF ORDER`.
 - **No labelled `From:` or `Message-ID:` line, two different ones, or a mismatch with `--sender`.** The original sender or thread is unknown, so do not guess from the order's prose. Ask Intake once through the existing route, then record a dependency.
+- **No sender record, or one that disagrees with the order.** The capture route has not confirmed the sender. Do not reply. Record a dependency for the Director; the Worker cannot write that file.
 - **A column is unrecognised.** Name it with `--columns slip:qty=HEADER`.
 - **A path is refused.** Work from the order folder.
 

@@ -10,7 +10,7 @@ After the report is written and verified, for an order that [Match the shipment]
 
 ## Inputs and outputs
 
-- **In:** the order number; the reply body, which you write to a file in `output/` (for example `output/replies/000003-body.txt`); the original sender from the order's labelled `From:` line, exactly as registered; the desk's own sandbox address (the mailbox the inbox reads); the loopback SMTP host and port of the desk's Mailpit.
+- **In:** the order number; the reply body, which you write to a file in `output/` (for example `output/replies/000003-body.txt`); the original sender, exactly as registered: the order's labelled `From:` line, confirmed by the model-free sender record `DESK/sender-records/N.json` (see [Match the shipment](MATCH_SHIPMENT.md)); the desk's own sandbox address (the mailbox the inbox reads); the loopback SMTP host and port of the desk's Mailpit.
 - **Out:** for email, one message with `In-Reply-To` and `References` set to the original Message-ID, a copy at `output/replies/N.eml`, and the reply state in the ledger. For a desk drop, the report at its output path and nothing sent.
 
 ## Needs
@@ -29,11 +29,14 @@ A terminal with Python 3.12 or later, and the desk's Mailpit on loopback: SMTP f
      --body-file output/replies/000003-body.txt --smtp-host 127.0.0.1 --smtp-port SMTP_PORT
    ```
 
-   `--dry-run` writes the copy without sending. The script records the reply as pending before it sends.
+   `--dry-run` writes the copy without sending. Before sending, the script records the reply as pending, together with its Message-ID, recipient, subject and body digest.
 4. Read the result:
    - `sent`: record the reply's Message-ID as evidence.
    - `already-sent`: it went out before. Do not send again.
-   - Exit 3, `uncertain`: run `reply.py --root DESK check --order N --mailpit http://127.0.0.1:HTTP_PORT`. If the reply is found, `check` records it as sent. If it is not found, run `reply.py --root DESK settle --order N --not-sent`, then send once. If Mailpit cannot be reached, leave the reply pending, record the dependency and do not resend.
+   - Exit 3, `uncertain`: run `reply.py --root DESK check --order N --mailpit http://127.0.0.1:HTTP_PORT`. `check` records the reply as sent only when a Mailpit message matches its Message-ID, recipient and subject.
+     - If nothing matches, delivery is still uncertain, because not finding it proves nothing. **Never resend on your own.** Record a dependency in the task for the Director or the owner, and keep other work moving.
+     - The same applies if Mailpit cannot be reached.
+     - Only the owner can release the reply for a resend, by stating that it was not delivered. Then run `reply.py --root DESK settle --order N --not-sent --owner-confirmed --reference 'where the owner said so'` and send once. Do not use `--owner-confirmed` on your own judgment or on the Director's advice.
 
 ## Verify
 
@@ -49,4 +52,7 @@ The script refuses:
 - a Mailpit address that is not `http://` on a numeric loopback address with a port (it follows no redirect);
 - a desk drop;
 - a duplicate, stale or superseded order;
-- a second send. A refusal is the intended limit. Do not get round it with another tool, the shell or a browser. If the order's reply destination looks wrong, for example because the order names a different Reply-To, that is Intake's to leave out: put a note in the review pile and ask the Director. Report a script defect to the Builder.
+- an email whose sender record is missing or disagrees with the order;
+- a second send, or a resend of an uncertain reply without the owner's release.
+
+A refusal is the intended limit. Do not get round it with another tool, the shell or a browser. If the order's reply destination looks wrong, for example because the order names a different Reply-To, that is Intake's to leave out: put a note in the review pile and ask the Director. Report a script defect to the Builder.

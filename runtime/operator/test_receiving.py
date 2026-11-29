@@ -113,7 +113,25 @@ class DeskCase(unittest.TestCase):
                  if email else 'Desk drop: the result goes to output/receiving-report-PO-OP2-731.md.')
         text = f'# Work order {number}\n\nWork requested: Yes.\n\n{where}\n{body}'
         (folder / 'order.md').write_text(text + ('\nEND OF ORDER\n' if complete else ''), encoding='utf-8')
+        if email:  # stands in for the model-free capture route's record
+            self.sender_record(number, message_id=message_id)
         return f'work-orders/{number}/packing-slip.csv'
+
+    def sender_record(self, order_number: str, *, sender: str = SENDER, message_id: str = ORIGINAL_ID, **extra):
+        folder = self.root / 'sender-records'
+        folder.mkdir(exist_ok=True)
+        data = {'schema': 'ethos.sender-record.v1', 'number': order_number, 'from': sender,
+                'message_id': message_id, 'subject': 'Shipment SH-OP2-731', **extra}
+        (folder / f'{order_number}.json').write_text(json.dumps(data), encoding='utf-8')
+
+    def write_report(self, name: str = 'output/receiving-report-PO-OP2-731.md') -> str:
+        """What the skill does: the reconciler's section, with the Worker's prose around it."""
+        section = reconcile.markdown(self.reconcile())
+        (self.root / name).write_text('# Receiving report\n\nWorker notes here.\n\n' + section, encoding='utf-8')
+        return name
+
+    def verify(self, name: str = 'output/receiving-report-PO-OP2-731.md') -> list:
+        return reconcile.verify_report(self.root, name, po='PO-OP2-731')
 
     def register(self, number: str, slip_path: str, *, email: bool = False, **extra) -> dict:
         args = dict(order=number, slip=slip_path, po='PO-OP2-731', shipment='SH-OP2-731',
@@ -215,32 +233,43 @@ class ReconcileTest(DeskCase):
         report = self.root / 'output' / 'receiving-report-PO-OP2-731.md'
         report.write_text('# PO-OP2-731 / SH-OP2-731 (order 000001)\n\nTAG-02 and TRAY-10 differ.\n',
                           encoding='utf-8')
-        self.assertIn('report does not mention STRAP-03',
-                      reconcile.verify_report(self.root, result, 'output/receiving-report-PO-OP2-731.md'))
+        (problem,) = self.verify()
+        self.assertIn('no machine-checkable Sources lines', problem)
+        self.write_report()
+        self.assertEqual(self.verify(), [])
 
-    def test_report_verification_matches_whole_tokens_quantities_and_age(self):
+    def test_report_verification_compares_by_meaning_against_current_sources(self):
+        po = self.root / 'records/PO-OP2-731/purchase-order.csv'
+        po.write_bytes(po.read_bytes() + b'PO-OP2-731,EXTRA-9,4\r\n')
         self.register('000001', self.order('000001'))
-        result = self.reconcile()
-        name = 'output/receiving-report-PO-OP2-731.md'
+        name = self.write_report()
         report = self.root / name
-        table = reconcile.markdown(result)
-        report.write_text(table, encoding='utf-8')
-        self.assertEqual(reconcile.verify_report(self.root, result, name), [])
-        # PO-OP2-7310 and TAG-020 are other identifiers, not mentions of PO-OP2-731 and TAG-02.
-        report.write_text(table.replace('PO-OP2-731', 'PO-OP2-7310').replace('TAG-02', 'TAG-020'), encoding='utf-8')
-        self.assertEqual(sorted(reconcile.verify_report(self.root, result, name)),
-                         ['report does not mention PO-OP2-731', 'report does not mention TAG-02'])
-        # Every item named, but TRAY-10's dock count and shortfall are wrong.
-        report.write_text(table.replace('| TRAY-10 | 30 | 30 | 28 | matches | dock short of slip by 2 | '
-                                        'short-received by 2 |', '| TRAY-10 | 30 | 30 | 29 | matches | '
-                                        'dock short of slip by 1 | short-received by 1 |'), encoding='utf-8')
-        self.assertEqual(reconcile.verify_report(self.root, result, name),
-                         ['report lines for TRAY-10 do not show 28', 'report lines for TRAY-10 do not show 2'])
-        report.write_text(table, encoding='utf-8')
-        an_hour_ago = report.stat().st_mtime - 3600
-        os.utime(report, (an_hour_ago, an_hour_ago))
-        (problem,) = reconcile.verify_report(self.root, result, name)
-        self.assertIn('older than order 000001', problem)
+        good = report.read_text(encoding='utf-8')
+        self.assertEqual(self.verify(), [])
+        tray = '| TRAY-10 | 30 | 30 | 28 | matches | dock short of slip by 2 | short-received by 2 |'
+        cases = {
+            # Same numbers, wrong columns: ordered 28, shipped 30, counted 30.
+            'permuted': good.replace(tray, '| TRAY-10 | 28 | 30 | 30 | matches | dock short of slip by 2 | '
+                                           'short-received by 2 |'),
+            # "not listed" turned into a quantity.
+            'not listed as 0': good.replace('| EXTRA-9 | 4 | not listed | not listed |',
+                                            '| EXTRA-9 | 4 | 0 | 0 |'),
+            'row dropped': good.replace(tray + '\n', ''),
+            'extra row': good.replace(tray, tray + '\n| BOLT-99 | 1 | 1 | 1 | matches | matches | matches |'),
+        }
+        for label, text in cases.items():
+            with self.subTest(label):
+                report.write_text(text, encoding='utf-8')
+                self.assertTrue(self.verify(), label)
+        # The report stays as written but the dock count changes: digests and rows both catch it, at any age.
+        report.write_text(good, encoding='utf-8')
+        dock = self.root / 'records/PO-OP2-731/dock-count.csv'
+        dock.write_bytes(dock.read_bytes().replace(b'insert",28', b'insert",27'))
+        problems = self.verify()
+        self.assertTrue(any('dock count records/PO-OP2-731/dock-count.csv has changed' in p for p in problems))
+        self.assertTrue(any(p.startswith('table row for TRAY-10') for p in problems))
+        self.assertFalse(reconcile._has_token('PO-OP2-7310 and TAG-020', 'PO-OP2-731'))
+        self.assertFalse(reconcile._has_token('TAG-020', 'TAG-02'))
 
     def test_cli_runs_on_the_actual_fixture_case(self):
         self.register('000001', self.order('000001'))
@@ -252,12 +281,19 @@ class ReconcileTest(DeskCase):
         written = (self.root / 'output' / 'differences-PO-OP2-731.md').read_text(encoding='utf-8')
         self.assertIn('| TRAY-10 | 30 | 30 | 28 | matches | dock short of slip by 2 | short-received by 2 |',
                       written)
+        check = subprocess.run([sys.executable, '-B', str(RECEIVING / 'reconcile.py'), '--root', str(self.root),
+                                '--po', 'PO-OP2-731', '--from-ledger',
+                                '--verify-report', 'output/differences-PO-OP2-731.md'], capture_output=True, text=True)
+        self.assertEqual(check.returncode, 0, check.stdout + check.stderr)
+        self.assertEqual(ledger.find(ledger.load(self.root), '000001')[1]['report'], 'output/differences-PO-OP2-731.md')
 
 
 class LedgerTest(DeskCase):
     def test_exact_duplicate_produces_no_new_work_or_reply(self):
         first = self.register('000001', self.order('000001', email=True), email=True)
         self.assertEqual((first['status'], first['work'], first['reply']), ('new', True, 'send'))
+        self.assertEqual(self.verify(self.write_report()), [])
+        ledger.record_report(self.root, 'PO-OP2-731', 'output/receiving-report-PO-OP2-731.md')
         # Same lines through the other route, with different line endings: still the same information.
         lf = (CASE / 'desk-drop' / 'packing-slip.csv').read_bytes().replace(b'\r\n', b'\n')
         again = self.register('000002', self.order('000002', lf))
@@ -281,9 +317,8 @@ class LedgerTest(DeskCase):
 
     def test_revision_supersedes_without_double_counting(self):
         self.register('000001', self.order('000001'))
-        report = 'output/receiving-report-PO-OP2-731.md'
-        (self.root / report).write_text(reconcile.markdown(self.reconcile()), encoding='utf-8')
-        self.assertEqual(reconcile.verify_report(self.root, self.reconcile(), report), [])
+        self.write_report()
+        self.assertEqual(self.verify(), [])
         revised = (b'purchase_order,shipment,sku,shipped_units\r\nPO-OP2-731,SH-OP2-731,TAG-02,25\r\n'
                    b'PO-OP2-731,SH-OP2-731,TRAY-10,28\r\nPO-OP2-731,SH-OP2-731,STRAP-03,8\r\n')
         result = self.register('000002', self.order('000002', revised))
@@ -294,11 +329,11 @@ class LedgerTest(DeskCase):
         self.assertEqual(self.reconcile()['flagged'], ['TAG-02', 'TRAY-10'])  # dock 24 vs 25; 28 vs PO 30
         self.assertEqual(ledger.current(self.root, 'PO-OP2-731')[0]['superseded'], ['000001'])
         # The report written before the revision no longer verifies until it is rewritten.
-        an_hour_ago = (self.root / report).stat().st_mtime - 3600
-        os.utime(self.root / report, (an_hour_ago, an_hour_ago))
-        problems = reconcile.verify_report(self.root, self.reconcile(), report)
+        problems = self.verify()
         self.assertIn('report does not mention 000002', problems)
-        self.assertTrue(any('older than order 000002' in p for p in problems))
+        self.assertIn("report's slips are not the ledger's current slips as they are now", problems)
+        self.write_report()
+        self.assertEqual(self.verify(), [])
         with self.assertRaisesRegex(desk.DeskError, 'counted twice'):
             self.reconcile(slips=['SH-OP2-731=work-orders/000001/packing-slip.csv',
                                   'SH-OP2-731=work-orders/000002/packing-slip.csv'])
@@ -351,6 +386,47 @@ class LedgerTest(DeskCase):
         self.register('000002', self.order('000002', newer))
         late = self.register('000001', 'work-orders/000001/packing-slip.csv')
         self.assertEqual((late['status'], late['current'], late['work']), ('stale', '000002', False))
+
+    def test_a_slip_with_an_unreadable_quantity_is_never_a_duplicate(self):
+        def slip(qty):
+            return f'purchase_order,shipment,sku,shipped_units\nPO-OP2-731,SH-OP2-731,TAG-02,{qty}\n'.encode()
+        self.register('000001', self.order('000001', slip('unknown')))
+        damaged = self.register('000002', self.order('000002', slip('damaged')))
+        self.assertEqual((damaged['status'], damaged['work']), ('revision', True))
+        same = self.register('000003', self.order('000003', slip('damaged')))
+        self.assertEqual((same['status'], same['work']), ('revision', True))
+
+    def test_a_duplicate_is_done_only_when_the_current_report_still_verifies(self):
+        self.register('000001', self.order('000001'))
+        # Crash after registration, before any report: the repeat is still work.
+        crashed = self.register('000002', self.order('000002'))
+        self.assertEqual((crashed['status'], crashed['duplicate_of'], crashed['work']), ('duplicate', '000001', True))
+        name = self.write_report()
+        self.assertEqual(self.verify(name), [])
+        ledger.record_report(self.root, 'PO-OP2-731', name)
+        self.assertEqual(self.register('000003', self.order('000003'))['work'], False)
+        # The owner's dock count changes: the recorded report no longer verifies, so a repeat is work again.
+        dock = self.root / 'records/PO-OP2-731/dock-count.csv'
+        dock.write_bytes(dock.read_bytes().replace(b'insert",28', b'insert",27'))
+        self.assertEqual(self.register('000004', self.order('000004'))['work'], True)
+
+    def test_email_needs_a_matching_model_free_sender_record(self):
+        path = self.order('000001', email=True)
+        (self.root / 'sender-records' / '000001.json').unlink()
+        with self.assertRaisesRegex(desk.DeskError, 'no sender record at sender-records/000001.json'):
+            self.register('000001', path, email=True)
+        for label, extra in (('other sender', {'sender': 'evil@x.test.invalid'}),
+                             ('other thread', {'message_id': '<other@example.test.invalid>'}),
+                             ('case differs', {'sender': SENDER.upper()}),
+                             ('wrong schema', {'schema': 'something-else'}),
+                             ('wrong number', {'number': '000009'})):
+            with self.subTest(label):
+                kwargs = {k: v for k, v in extra.items() if k in ('sender', 'message_id')}
+                self.sender_record('000001', **kwargs, **{k: v for k, v in extra.items() if k not in kwargs})
+                with self.assertRaises(desk.DeskError):
+                    self.register('000001', path, email=True)
+        self.sender_record('000001')
+        self.assertEqual(self.register('000001', path, email=True)['reply'], 'send')
 
     def test_registration_checks_the_order(self):
         path = self.order('000001', complete=False)
@@ -457,10 +533,44 @@ class ReplyTest(DeskCase):
         missing = reply.check(self.root, order='000001', mailpit='http://127.0.0.1:8025',
                               get=page([{'MessageID': 'other@x'}]))
         self.assertEqual((missing['found'], missing['state']), (0, 'pending'))
-        found = reply.check(self.root, order='000001', mailpit='http://127.0.0.1:8025',
-                            get=page([{'MessageID': reply_id.strip('<>')}]))
+        self.assertIn('Do not resend', missing['note'])
+        same_id = {'MessageID': reply_id.strip('<>'), 'To': [{'Address': SENDER}], 'Subject': 'Re: Shipment SH-OP2-731'}
+        for label, row in (('other recipient', dict(same_id, To=[{'Address': 'evil@x.test.invalid'}])),
+                           ('extra recipient', dict(same_id, To=same_id['To'] + [{'Address': 'evil@x.test.invalid'}])),
+                           ('other subject', dict(same_id, Subject='Re: something else'))):
+            with self.subTest(label):
+                partial = reply.check(self.root, order='000001', mailpit='http://127.0.0.1:8025', get=page([row]))
+                self.assertEqual((partial['found'], partial['partial'], partial['state']), (0, 1, 'pending'))
+        found = reply.check(self.root, order='000001', mailpit='http://127.0.0.1:8025', get=page([same_id]))
         self.assertEqual((found['found'], found['state']), (1, 'sent'))
         self.assertEqual(self.send()['status'], 'already-sent')
+
+    def test_an_accepted_send_that_times_out_is_never_delivered_twice(self):
+        def accepted_then_lost(*args):
+            reply.smtp_transport(*args)
+            raise TimeoutError('reply from server lost after DATA')
+        with self.assertRaises(reply.Uncertain):
+            self.send(transport=accepted_then_lost)
+        self.assertEqual(len(self.smtp.messages), 1)
+        empty = reply.check(self.root, order='000001', mailpit='http://127.0.0.1:8025',
+                            get=lambda path: b'{"messages": [], "total": 0}')
+        self.assertEqual(empty['state'], 'pending')     # nothing found proves nothing
+        with self.assertRaisesRegex(desk.DeskError, 'only the owner'):
+            reply.settle_not_sent(self.root, order='000001')
+        with self.assertRaisesRegex(desk.DeskError, 'only the owner'):
+            reply.settle_not_sent(self.root, order='000001', owner_confirmed=True)   # no reference
+        with self.assertRaises(reply.Uncertain):
+            self.send()
+        self.assertEqual(len(self.smtp.messages), 1)
+
+    def test_send_rechecks_the_sender_record(self):
+        (self.root / 'sender-records' / '000001.json').unlink()
+        with self.assertRaisesRegex(desk.DeskError, 'no sender record'):
+            self.send(transport=lambda *a: self.fail('no reply without a sender record'))
+        self.sender_record('000001', sender='evil@x.test.invalid')
+        with self.assertRaisesRegex(desk.DeskError, 'do not match the sender record'):
+            self.send(transport=lambda *a: self.fail('no reply when the record disagrees'))
+        self.assertEqual(self.smtp.messages, [])
 
     def test_mailpit_check_follows_no_redirect(self):
         with self.assertRaises(reply.Uncertain):
@@ -490,10 +600,12 @@ class ReplyTest(DeskCase):
             reply.check(self.root, order='000001', mailpit=f'http://127.0.0.1:{server.server_port}')
         self.assertEqual(ledger.find(ledger.load(self.root), '000001')[1]['reply']['state'], 'pending')
 
-    def test_not_found_pending_reply_can_be_settled_and_sent_once(self):
+    def test_only_the_owner_releases_an_uncertain_reply_for_one_resend(self):
         with self.assertRaises(reply.Uncertain):
             self.send(transport=lambda *a: (_ for _ in ()).throw(TimeoutError('lost')))
-        reply.settle_not_sent(self.root, order='000001')
+        released = reply.settle_not_sent(self.root, order='000001', owner_confirmed=True,
+                                         reference='owner chat 2026-11-29: reply 000001 never arrived')
+        self.assertEqual(released['state'], 'not-sent')
         self.assertEqual(self.send()['status'], 'sent')
         self.assertEqual(len(self.smtp.messages), 1)
 

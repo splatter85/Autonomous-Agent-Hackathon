@@ -4,16 +4,19 @@
       --from-address receiving@ourshop.test.invalid --body-file output/replies/000003-body.txt \
       --smtp-host 127.0.0.1 --smtp-port 1025 [--dry-run]
   python -B reply.py --root DESK check --order 000003 --mailpit http://127.0.0.1:8025
-  python -B reply.py --root DESK settle --order 000003 --not-sent
+  python -B reply.py --root DESK settle --order 000003 --not-sent --owner-confirmed --reference '...'  (owner only)
 
 send refuses unless the order is registered in the ledger as new or revised information that came
 by email and is still the current submission for its shipment, the address is exactly the sender
-from the order's labelled From: line, both addresses use reserved test domains, and the SMTP host
-is loopback. It sets In-Reply-To and References to the order's Message-ID, keeps a copy in
-output/replies/ORDER.eml, and records the reply in the ledger before sending, so a second send for
-the same order is refused. A send whose outcome is unknown stays "pending": run check (read-only,
-counts this reply's Message-ID in the numeric-loopback Mailpit over plain HTTP, following no
-redirect) before anything else. settle --not-sent is for a pending reply that check did not find.
+confirmed by both the order's From: line and DESK/sender-records/ORDER.json, both addresses use
+reserved test domains, and the SMTP host is loopback. It sets In-Reply-To and References to the
+original Message-ID, keeps a copy in output/replies/ORDER.eml, and records the reply (Message-ID,
+recipient, subject, body digest) in the ledger before sending, so a second send is refused.
+
+A send whose outcome is unknown stays "pending" and is never retried automatically. check (read-only,
+numeric-loopback Mailpit over plain HTTP, no redirect) marks it sent only when a message matches the
+reply's Message-ID AND recipient AND subject; finding nothing leaves it uncertain. Only the owner can
+release a pending reply for a resend: settle --not-sent --owner-confirmed --reference.
 """
 import argparse
 import hashlib
@@ -95,9 +98,9 @@ def send(root: Path, *, order: str, to: str, from_address: str, body_file, smtp_
     to = sandbox_address(to, 'recipient')
     if to.lower() != reply['to'].lower():
         raise DeskError(f'order {order} may be answered only to its original sender {reply["to"]}, not {to}')
-    target = ledger_module.reply_target(complete_order_text(root, order), order)
-    if (target['to'].lower(), target['message_id']) != (reply['to'].lower(), reply['message_id']):
-        raise DeskError(f'order {order} From:/Message-ID: lines no longer match the ledger; check the order')
+    target = ledger_module.reply_target(root, complete_order_text(root, order), order)  # order + sender record
+    if (target['to'], target['message_id']) != (reply['to'], reply['message_id']):
+        raise DeskError(f'order {order} From:/Message-ID: no longer match the ledger; check the order and record')
     from_address = sandbox_address(from_address, 'from address')
     host = loopback_host(smtp_host)
     if not 0 < int(smtp_port) < 65536:
@@ -123,7 +126,9 @@ def send(root: Path, *, order: str, to: str, from_address: str, body_file, smtp_
               'in_reply_to': reply['message_id'], 'copy': copy.relative_to(root).as_posix()}
     if dry_run:
         return dict(result, status='dry-run')
-    reply.update(state='pending', reply_message_id=message['Message-ID'], copy=result['copy'])
+    # What check() must later find in Mailpit before it may call this reply sent.
+    reply.update(state='pending', reply_message_id=message['Message-ID'], copy=result['copy'],
+                 subject_sent=message['Subject'], body_sha256=hashlib.sha256(body.encode('utf-8')).hexdigest())
     ledger_module.save(root, ledger)
     try:
         transport(host, int(smtp_port), from_address, [reply['to']], data)
@@ -133,7 +138,7 @@ def send(root: Path, *, order: str, to: str, from_address: str, body_file, smtp_
         ledger_module.save(root, ledger)
         raise DeskError(f'reply not sent: {error}') from None
     except Exception as error:  # timeout or a broken connection mid-send: outcome unknown
-        raise Uncertain(f'reply outcome unknown ({error}); run check before any retry') from None
+        raise Uncertain(f'reply outcome unknown ({error}); run check, and never resend on your own') from None
     reply['state'] = 'sent'
     ledger_module.save(root, ledger)
     return dict(result, status='sent')
@@ -164,19 +169,28 @@ def mailpit_getter(endpoint: str):
     return get
 
 
-def mailpit_count(endpoint: str, message_id: str, get=None) -> int:
-    get = get or mailpit_getter(endpoint)  # GET is a test seam; check() validates the endpoint either way
-    wanted, found, start = message_id.strip('<>'), 0, 0
+def mailpit_matches(get, reply: dict) -> tuple[int, int]:
+    """(exact, partial): Mailpit messages matching the reply's Message-ID AND recipient AND subject, and
+    messages with only the Message-ID (which prove nothing)."""
+    wanted, exact, partial, start = reply['reply_message_id'].strip('<>'), 0, 0, 0
     while True:
         page = json.loads(get('/api/v1/messages?' + urlencode({'start': start, 'limit': 200})))
         rows = page.get('messages') or []
-        found += sum(1 for row in rows if (row.get('MessageID') or '').strip('<>') == wanted)
+        for row in rows:
+            if (row.get('MessageID') or '').strip('<>') != wanted:
+                continue
+            to = [(a.get('Address') or '').casefold() for a in (row.get('To') or [])]
+            if to == [reply['to'].casefold()] and row.get('Subject') == reply.get('subject_sent'):
+                exact += 1
+            else:
+                partial += 1
         start += len(rows)
         if not rows or start >= page.get('total', 0):
-            return found
+            return exact, partial
 
 
 def check(root: Path, *, order: str, mailpit: str, get=None) -> dict:
+    """Read-only destination check. Only an exact match proves delivery; no match proves nothing."""
     default = mailpit_getter(mailpit)  # validates the endpoint even when a test supplies GET
     get = get or default
     ledger = ledger_module.load(root)
@@ -184,22 +198,32 @@ def check(root: Path, *, order: str, mailpit: str, get=None) -> dict:
     reply = entry.get('reply') or {}
     if not reply.get('reply_message_id'):
         return {'order': order, 'state': reply.get('state', 'none'), 'found': 0, 'note': 'no reply was attempted'}
-    found = mailpit_count(mailpit, reply['reply_message_id'], get)
-    if found and reply['state'] == 'pending':
+    exact, partial = mailpit_matches(get, reply)
+    if exact and reply['state'] == 'pending':
         reply['state'] = 'sent'
         ledger_module.save(root, ledger)
-    return {'order': order, 'message_id': reply['reply_message_id'], 'found': found, 'state': reply['state']}
+    result = {'order': order, 'message_id': reply['reply_message_id'], 'found': exact, 'partial': partial,
+              'state': reply['state']}
+    if reply['state'] == 'pending':
+        result['note'] = ('delivery is still uncertain: not finding the reply does not prove it was not sent. '
+                          'Do not resend; record a dependency for the Director or the owner')
+    return result
 
 
-def settle_not_sent(root: Path, *, order: str) -> dict:
+def settle_not_sent(root: Path, *, order: str, owner_confirmed: bool = False, reference: str = '') -> dict:
+    """Owner-only: release a pending reply for one resend after the owner says it was not delivered."""
+    if not owner_confirmed or not reference.strip():
+        raise DeskError('only the owner may declare an uncertain reply undelivered; pass --owner-confirmed with '
+                        '--reference naming the owner instruction')
     ledger = ledger_module.load(root)
     _, entry = ledger_module.find(ledger, order)
     reply = entry.get('reply') or {}
     if reply.get('state') != 'pending':
         raise DeskError(f'order {order} reply is {reply.get("state", "none")}, not pending')
     reply['state'] = 'not-sent'
+    reply['settled_by_owner'] = reference.strip()
     ledger_module.save(root, ledger)
-    return {'order': order, 'state': 'not-sent'}
+    return {'order': order, 'state': 'not-sent', 'reference': reference.strip()}
 
 
 def main(argv=None) -> int:
@@ -220,6 +244,9 @@ def main(argv=None) -> int:
     settle = commands.add_parser('settle')
     settle.add_argument('--order', required=True)
     settle.add_argument('--not-sent', action='store_true', required=True)
+    settle.add_argument('--owner-confirmed', action='store_true',
+                        help="only on the owner's explicit instruction that the reply was not delivered")
+    settle.add_argument('--reference', default='', help='where the owner said so')
     args = parser.parse_args(argv)
     try:
         root = desk_root(args.root)
@@ -230,7 +257,8 @@ def main(argv=None) -> int:
         elif args.command == 'check':
             result = check(root, order=args.order, mailpit=args.mailpit)
         else:
-            result = settle_not_sent(root, order=args.order)
+            result = settle_not_sent(root, order=args.order, owner_confirmed=args.owner_confirmed,
+                                     reference=args.reference)
     except Uncertain as error:
         print(json.dumps({'uncertain': str(error)}))
         return 3

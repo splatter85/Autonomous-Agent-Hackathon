@@ -8,16 +8,19 @@ Model-free. The ledger is one JSON file, output/receiving-ledger.json, in the de
   python -B ledger.py --root DESK current --po PO-1
   python -B ledger.py --root DESK show --order 000003
 
-For email, the reply target comes only from the order's own labelled lines, `From:` and
-`Message-ID:` (and `Subject:` if present). An address merely mentioned in the order's text is never
-used. --sender and --message-id, when given, must match those lines exactly.
+For email, the reply target must agree in two places: the order's own labelled lines (`From:`,
+`Message-ID:`) and the model-free capture record DESK/sender-records/ORDER.json
+({"schema": "ethos.sender-record.v1", "number", "from", "message_id", "subject"}). From and
+Message-ID must match exactly. Without that record there is no confirmed sender and no reply.
+An address merely mentioned in the order's text is never used.
 
 register prints one JSON result. "status" is new, revision, duplicate, stale or already-registered.
-A submission is a duplicate only when its lines equal the shipment's current slip; different lines
-from a later order are a revision, even when they repeat an earlier, superseded slip. "work" says
-whether the receiving report must be (re)written; "reply" is "send" only for new or revised
-information that arrived by email. Re-running register for the same order is a no-op.
-Purchase order and shipment IDs match regardless of case and spacing.
+A submission is a duplicate only when its lines, including the raw text of every quantity, equal
+the shipment's current slip and every quantity is readable; a slip with an unreadable quantity is
+never a duplicate. A duplicate needs no work only when the current order's report is recorded and
+still verifies; otherwise "work" is true and the current order's work is finished first. "reply" is
+"send" only for new or revised information that arrived by email. Re-running register for the same
+order is a no-op. Purchase order and shipment IDs match regardless of case and spacing.
 """
 import argparse
 import json
@@ -31,6 +34,8 @@ from desk import (LEDGER, DeskError, complete_order_text, desk_root, fingerprint
                   parse_columns, read_table, slip_lines, write_json)
 
 ROUTES = ('email', 'desk-drop')
+SENDER_RECORDS = Path('sender-records')
+SENDER_SCHEMA = 'ethos.sender-record.v1'
 
 
 def load(root: Path) -> dict:
@@ -61,13 +66,30 @@ def find(ledger: dict, order: str) -> tuple[dict, dict]:
 
 
 def _single_line(label: str, value: str) -> str:
-    if value is None or not value.strip() or re.search(r'[\r\n\x00]', value):
+    if not isinstance(value, str) or not value.strip() or re.search(r'[\r\n\x00]', value):
         raise DeskError(f'{label} must be one non-empty line')
     return value.strip()
 
 
-def reply_target(text: str, order: str) -> dict:
-    """The original sender, Message-ID and subject, from the order's labelled lines only."""
+def sender_record(root: Path, order: str) -> dict:
+    """The capture route's record of who sent email ORDER; written by the model-free spool, not a model."""
+    path = inside(root, SENDER_RECORDS / f'{order}.json')
+    if not path.is_file():
+        raise DeskError(f'no sender record at {SENDER_RECORDS.as_posix()}/{order}.json: the capture route has not '
+                        'confirmed who sent this email, so it gets no reply; record a dependency')
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+    except json.JSONDecodeError:
+        raise DeskError(f'sender record for order {order} is not valid JSON') from None
+    if not isinstance(data, dict) or data.get('schema') != SENDER_SCHEMA or data.get('number') != order:
+        raise DeskError(f'sender record for order {order} is not an {SENDER_SCHEMA} record for this number')
+    return {'from': _single_line('recorded sender', data.get('from')),
+            'message_id': _single_line('recorded Message-ID', data.get('message_id')),
+            'subject': _single_line('recorded subject', data['subject']) if data.get('subject') else None}
+
+
+def reply_target(root: Path, text: str, order: str) -> dict:
+    """The original sender, Message-ID and subject: the order's labelled lines, confirmed by the capture record."""
     raw_from, raw_id = order_field(text, 'From'), order_field(text, 'Message-ID')
     if not raw_from or not raw_id:
         raise DeskError(f'order {order} has no labelled From: and Message-ID: lines, so the original sender '
@@ -78,17 +100,32 @@ def reply_target(text: str, order: str) -> dict:
     message_id = raw_id if raw_id.startswith('<') else f'<{raw_id}>'
     if not re.fullmatch(r'<[^<>\s@]+@[^<>\s@]+>', message_id):
         raise DeskError(f'order {order} Message-ID: line must look like <local@domain>: {raw_id!r}')
-    subject = order_field(text, 'Subject')
+    captured = sender_record(root, order)
+    if (captured['from'], captured['message_id']) != (address, message_id):
+        raise DeskError(f'order {order} From:/Message-ID: ({address}, {message_id}) do not match the sender record '
+                        f'({captured["from"]}, {captured["message_id"]}); no reply until they agree')
+    subject = captured['subject'] or order_field(text, 'Subject')
     return {'to': address, 'message_id': message_id, 'subject': _single_line('subject', subject) if subject else None}
 
 
+def _report_done(root: Path, record: dict, entry: dict) -> bool:
+    """True only when ENTRY's recorded report still verifies against the current sources."""
+    if not entry.get('report'):
+        return False
+    import reconcile  # imported here: reconcile imports this module
+    try:
+        return reconcile.verify_report(root, entry['report'], po=record['po']) == []
+    except (DeskError, OSError, ValueError):
+        return False
+
+
 def _result(record: dict, entry: dict, status: str | None = None) -> dict:
-    work = entry['status'] in ('new', 'revision')
+    work = entry.get('work', entry['status'] in ('new', 'revision'))
+    reply = 'send' if entry['status'] in ('new', 'revision') and entry['route'] == 'email' else 'none'
     return {'status': status or entry['status'], 'order': entry['order'], 'route': entry['route'],
             'po': record['po'], 'shipment': record['shipment'], 'current': record['current'],
             'supersedes': entry.get('supersedes'), 'duplicate_of': entry.get('duplicate_of'),
-            'work': work, 'reply': 'send' if work and entry['route'] == 'email' else 'none',
-            'issues': entry['issues']}
+            'work': work, 'reply': reply, 'issues': entry['issues']}
 
 
 def register(root: Path, *, order: str, slip, po: str, shipment: str, route: str, sender: str | None = None,
@@ -99,18 +136,19 @@ def register(root: Path, *, order: str, slip, po: str, shipment: str, route: str
     text = complete_order_text(root, order)
     reply = None
     if route == 'email':
-        reply = dict(reply_target(text, order), state='none')
-        if sender is not None and sender.strip().lower() != reply['to'].lower():
+        reply = dict(reply_target(root, text, order), state='none')
+        if sender is not None and sender.strip() != reply['to']:
             raise DeskError(f'order {order} From: is {reply["to"]}, not {sender}; only the original sender is answered')
         if message_id is not None and f'<{message_id.strip().strip("<>")}>' != reply['message_id']:
             raise DeskError(f'order {order} Message-ID: is {reply["message_id"]}, not {message_id}')
     elif sender or message_id:
         raise DeskError('a desk drop has no sender to reply to; its result goes to the output folder')
     slip_path = inside(root, slip)
-    lines, issues = slip_lines(read_table(slip_path, 'slip', (columns or {}).get('slip')), po, shipment)
+    lines, issues, raw = slip_lines(read_table(slip_path, 'slip', (columns or {}).get('slip')), po, shipment)
     if not lines:
         raise DeskError(f'{slip_path.name} has no lines for {po} / {shipment}')
-    digest = fingerprint(po, shipment, lines)
+    digest = fingerprint(po, shipment, lines, raw)
+    unreadable = any(qty is None for qty in lines.values())
     ledger = load(root)
     if order in ledger['orders']:
         record, entry = find(ledger, order)
@@ -120,15 +158,18 @@ def register(root: Path, *, order: str, slip, po: str, shipment: str, route: str
     record = ledger['shipments'].setdefault(shipment_key(po, shipment), {'po': po, 'shipment': shipment,
                                                                          'current': None, 'submissions': []})
     entry = {'order': order, 'route': route, 'slip': slip_path.relative_to(root).as_posix(),
-             'fingerprint': digest, 'lines': lines, 'issues': issues, 'reply': reply,
-             'registered_at': now or datetime.now(timezone.utc).isoformat()}
+             'fingerprint': digest, 'lines': lines, 'raw': raw, 'unreadable': unreadable, 'issues': issues,
+             'reply': reply, 'registered_at': now or datetime.now(timezone.utc).isoformat()}
     current = next((e for e in record['submissions'] if e['order'] == record['current']), None)
     if current is None:
         entry['status'] = 'new'
         record['current'] = order
-    elif current['fingerprint'] == digest:
+    elif current['fingerprint'] == digest and not unreadable:
         entry['status'] = 'duplicate'
         entry['duplicate_of'] = current['order']
+        # Done only if the current order's report exists and verifies; a crash before the report
+        # must not make this repeat look finished.
+        entry['work'] = not _report_done(root, record, current)
     elif int(order) < int(current['order']):
         entry['status'] = 'stale'
     else:
@@ -139,6 +180,17 @@ def register(root: Path, *, order: str, slip, po: str, shipment: str, route: str
     ledger['orders'][order] = shipment_key(po, shipment)
     save(root, ledger)
     return _result(record, entry)
+
+
+def record_report(root: Path, po: str, report: str) -> None:
+    """Note on each current submission of PO that REPORT verified for it (called after verification)."""
+    ledger = load(root)
+    for record in ledger['shipments'].values():
+        if record['po'] == norm_id(po):
+            for entry in record['submissions']:
+                if entry['order'] == record['current']:
+                    entry['report'] = report
+    save(root, ledger)
 
 
 def current(root: Path, po: str) -> list[dict]:
