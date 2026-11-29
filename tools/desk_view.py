@@ -335,8 +335,9 @@ def _ledger(desk, facts, counts, state):
         if reply.get('state') == 'sent' and receipt and _unique_proof(desk, number, reply.get('destination')):
             replies[number] = receipt
             states['sent'] += 1
-        elif reply.get('state') in ('sent', 'accepted', 'duplicate'):   # not proven unique at the destination now
-            states['uncertain'] += 1
+        elif reply.get('state') in ('sent', 'accepted', 'duplicate') or (
+                reply.get('state') == 'not-sent' and reply.get('release_contested')):
+            states['uncertain'] += 1   # not proven unique at the destination now, or a release check contested
         elif reply.get('state') in ('pending', 'not-sent'):
             states[reply['state']] += 1
         else:

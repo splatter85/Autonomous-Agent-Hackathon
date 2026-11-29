@@ -44,7 +44,8 @@ can release a pending or accepted reply for one resend: settle --not-sent --owne
 Until that resend, check still reads the destination for the settled attempt, and the resend itself first
 runs check (it needs a Mailpit) and goes ahead only if nothing of that attempt is found. Any proven copy
 revokes the release (sent; two are duplicate; one beside a mismatching or unreadable copy is accepted, still
-unverified), keeping the settlement under settlement_revoked, so it is never resent while that copy stands.
+unverified), keeping the settlement under settlement_revoked. The first proof of an attempt is also kept as
+proven_delivery; settle then never releases that attempt again, even if the mailbox later shows nothing.
 With no proven copy, a destination that cannot rule delivery out records release_contested, which later
 checks never clear: send refuses until the owner settles again, which keeps the contest as history.
 """
@@ -415,7 +416,8 @@ def _verify_after_send(root: Path, order: str, result: dict, mailpit, get) -> di
 # again, so the retry starts with no settlement, late outcome, flag or destination evidence of its own.
 PER_ATTEMPT = ('attempt', 'reply_message_id', 'subject_sent', 'from_sent', 'body_sha256', 'copy', 'state',
                'settled_from', 'settled_by_owner', 'late_outcomes', 'check_flags', 'destination',
-               'settlement_revoked', 'release_contested', 'resolved_contests', 'previous_revocations')
+               'settlement_revoked', 'release_contested', 'resolved_contests', 'previous_revocations',
+               'proven_delivery')
 
 
 def _archive_attempt(reply: dict) -> None:
@@ -783,7 +785,14 @@ def check(root: Path, *, order: str, mailpit: str | None = None, get=None) -> di
             contest = 'release_contested' not in reply
             if contest:
                 reply['release_contested'] = _contest_record(CURRENT_PROOF[status], len(proven), evidence['found'])
-        changed = current and (contest or reply.get('check_flags', []) != flags)
+        # The first positive proof of this attempt is kept for good (settle reads it); destination, flags and
+        # counts are latest evidence and are overwritten. A refusal before DATA is never reopened.
+        prove = (current and bool(proven) and not reply.get('proven_delivery')
+                 and (reply['state'] != 'not-sent' or settled))
+        if prove:
+            reply['proven_delivery'] = {'proven': len(proven), 'matched': evidence['found'], 'evidence': status,
+                                        'at': datetime.now(timezone.utc).isoformat(timespec='seconds')}
+        changed = current and (contest or prove or reply.get('check_flags', []) != flags)
         already = reply['state'] == 'sent' and before.get('unique')
         if current and outcome and (reply['state'] in CHECKABLE or settled) and not (outcome == 'sent' and already):
             if settled:
@@ -865,8 +874,8 @@ def _demote_on_error(root: Path, order: str, observed: tuple, error: Exception) 
 def settle_not_sent(root: Path, *, order: str, owner_confirmed: bool = False, reference: str = '') -> dict:
     """Owner-only: release a pending or SMTP-accepted (unverified) reply for one resend after the owner says it
     was not delivered, or re-confirm a release that check contested. A reply proven at the destination (sent,
-    duplicate) is never released; one returned to accepted by a revocation may be settled again, but the retry
-    reads the destination first and never sends while a proven copy of the attempt is there."""
+    duplicate) is never released, and neither is any attempt check has once proven delivered (proven_delivery,
+    or a revocation with proven copies): a mailbox that later shows nothing never erases a proven delivery."""
     if not owner_confirmed or not reference.strip():
         raise DeskError('only the owner may declare an uncertain reply undelivered; pass --owner-confirmed with '
                         '--reference naming the owner instruction')
@@ -877,6 +886,12 @@ def settle_not_sent(root: Path, *, order: str, owner_confirmed: bool = False, re
         contested = reply.get('state') == 'not-sent' and reply.get('release_contested')
         if reply.get('state') not in ('pending', 'accepted') and not contested:
             raise DeskError(f'order {order} reply is {reply.get("state", "none")}, not pending or accepted')
+        # Positive proof recorded for this attempt is durable (all of these are per attempt: a new reservation
+        # archives them), so the owner's settle never opens a resend for it.
+        revocations = [reply.get('settlement_revoked') or {}] + list(reply.get('previous_revocations') or [])
+        if reply.get('proven_delivery') or any((revoked.get('proven') or 0) >= 1 for revoked in revocations):
+            raise DeskError(f'order {order} reply: a copy of this attempt was proven delivered at the destination, '
+                            'so it is never released for a resend, even if the mailbox no longer shows it')
         if contested:   # the owner settles again after the contest: it is kept as history, then cleared
             reply.setdefault('resolved_contests', []).append(dict(reply.pop('release_contested'),
                                                                   settled_by_owner=reply.get('settled_by_owner')))

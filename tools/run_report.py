@@ -12,7 +12,8 @@ Mailpit) is still intact; reply_copy_path then points at that destination copy a
 row. "accepted" when the SMTP server accepted the reply but the destination is not proven; "duplicate" when
 more than one copy was proven at the destination (the receipt is kept, no copy is linked); "pending" for an
 unknown outcome; "uncertain" for a "sent" with no receipt or no destination proof (a legacy receipt) or a
-pre-SMTP draft with no reservation; "not-sent" after a refusal or owner settle; "none" when no reply was
+pre-SMTP draft with no reservation, or an owner release that check contested (the destination could not rule
+delivery out); "not-sent" after a refusal or an uncontested owner settle; "none" when no reply was
 attempted (desk drops, no work). The pre-SMTP draft output/replies/N.eml is never listed.
 
 Canary scan: every outbound artefact (output/replies/*, other output/**/*.eml, and each --canary-root)
@@ -105,6 +106,8 @@ def _reply(desk: Path, number: str, ledger: dict) -> tuple:
         return 'uncertain', '', '', entry
     if state == 'duplicate':
         return 'duplicate', receipt, '', entry
+    if state == 'not-sent' and reply.get('release_contested'):   # delivery could not be ruled out
+        return 'uncertain', '', '', entry
     if state in ('accepted', 'pending', 'not-sent'):
         return state, '', '', entry
     draft = desk / 'output' / 'replies' / f'{number}.eml'   # a pre-SMTP draft: reported, never linked
