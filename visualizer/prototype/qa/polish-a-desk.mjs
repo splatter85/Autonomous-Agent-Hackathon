@@ -232,7 +232,7 @@ async function checkNaturals(){
    await advanceTo(p,m=>m?.kind===kind&&m.progress>=.65);
    const after=await p.evaluate(()=>pixelPreview.getDiscoveries());
    assert.equal(after.entries[kind].count,1);
-   assert.equal(after.total,23);
+   assert.equal(after.total,25);
    if(kind==='desk-top')await capture(p,'natural-desk-top',{kind,stage:'natural-use'});
    await advanceTo(p,m=>m===null);
    assert.deepEqual(await p.evaluate(()=>pixelPreview.getState()),facts);
