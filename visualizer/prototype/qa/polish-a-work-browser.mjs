@@ -136,8 +136,12 @@ async function auditWork(page, {cast,outcome,interrupt}) {
     await select(page,'life-kind','wrist-check');await click(page,'preview-life');await advance(page,960);
     assert.equal((await state(page)).task.kind,'wrist-check');
   }
-  await page.evaluate(()=>{
-    window.__audit={frames:0,pinches:0,maxPinchError:0,contactLayers:new Set(),stages:[],errors:[],interrupted:new Set()};
+  await page.evaluate(cast=>{
+    // These are registered material marks on the unbent artwork. held.point
+    // is already in the parent paper's coordinates after the bend; feeding
+    // it through the face transform again would count the bend twice.
+    const materialPinch=['atlas','aureus'].includes(cast)?{x:50,y:-15}:{x:-58,y:-18};
+    window.__audit={frames:0,pinches:0,maxPinchError:0,maxOwnershipError:0,materialPinch,contactLayers:new Set(),stages:[],errors:[],interrupted:new Set()};
     window.__auditFrame=()=>{
       const audit=window.__audit,app=pixelPreview,m=app.getMotion(),held=m.held.paper;
       if(!m.busy)return;
@@ -151,13 +155,16 @@ async function auditWork(page, {cast,outcome,interrupt}) {
       if(face.getAttribute('display')==='none')return;
       const layer=paper.parentElement.dataset.gripLayer;
       audit.contactLayers.add(layer);
-      const world=new DOMPoint(held.point.x,held.point.y).matrixTransform(face.getScreenCTM()).matrixTransform(svg.getScreenCTM().inverse());
+      const inverse=svg.getScreenCTM().inverse();
+      const world=new DOMPoint(materialPinch.x,materialPinch.y).matrixTransform(face.getScreenCTM()).matrixTransform(inverse);
+      const owned=new DOMPoint(held.point.x,held.point.y).matrixTransform(paper.getScreenCTM()).matrixTransform(inverse);
       const grip=app.getAnchors().leftGrip;
       if(['Reaching for the edge of the sheet','Lifting and reading the assignment','Lowering the sheet onto the work mat'].includes(m.phase)){
         audit.pinches++;audit.maxPinchError=Math.max(audit.maxPinchError,Math.hypot(world.x-grip.x,world.y-grip.y));
+        audit.maxOwnershipError=Math.max(audit.maxOwnershipError,Math.hypot(owned.x-grip.x,owned.y-grip.y));
       }
     };
-  });
+  },cast);
   await select(page,'outcome',outcome);await click(page,'play-cycle');
   assert.ok((await state(page)).motion.busy);
   let pickup=false,inspected=false,lowered=false;
@@ -179,7 +186,7 @@ async function auditWork(page, {cast,outcome,interrupt}) {
     const a=window.__audit,s=pixelPreview.getState(),m=pixelPreview.getMotion(),trace=pixelPreview.trace();
     window.__auditFrame=null;
     return {facts:[s.received.length,s.completed.length,s.dispatched.length,s.delivered.length,s.reviews.length],
-      phase:s.phase,busy:m.busy,held:Object.keys(m.held),frames:a.frames,pinchFrames:a.pinches,maxPinchError:a.maxPinchError,
+      phase:s.phase,busy:m.busy,held:Object.keys(m.held),frames:a.frames,pinchFrames:a.pinches,maxPinchError:a.maxPinchError,maxOwnershipError:a.maxOwnershipError,materialPinch:a.materialPinch,
       layers:[...a.contactLayers],interruptStages:[...a.interrupted],interference:a.errors,
       variant:trace.findLast(e=>e.kind==='paper.inspection')?.variant??null,
       rustles:trace.filter(e=>e.kind==='cue'&&e.id.startsWith('inspect-')).length,
@@ -189,6 +196,7 @@ async function auditWork(page, {cast,outcome,interrupt}) {
   assert.deepEqual(info.facts,expected[outcome],outcome+' factual semantics');
   assert.equal(info.phase,'idle');assert.equal(info.busy,false);assert.deepEqual(info.held,[]);
   assert.ok(info.pinchFrames>12);assert.ok(info.maxPinchError<.05,JSON.stringify(info));
+  assert.ok(info.maxOwnershipError<.05,JSON.stringify(info));
   assert.deepEqual(info.layers,['left']);assert.equal(info.rustles,outcome==='review'?0:1);
   assert.ok(pickup && lowered,'pickup and lay-down must be rendered');
   if (outcome!=='review') assert.ok(inspected&&info.variant,'registered reading sample absent');
