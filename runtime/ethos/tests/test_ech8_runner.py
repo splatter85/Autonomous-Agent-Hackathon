@@ -388,6 +388,10 @@ class BundleTest(Base):
         key = json.loads((DOUBLE.parent / 'key.json').read_text())
         key['case_id'] = 'JUDGE-EMAIL'
         key['fixtures'][runner.JUDGE_MAIL] = runner.manifest_pins()[runner.JUDGE_MAIL]
+        # The double's ledger is a pre-ECH-6 receipt with no destination proof; since ECH-6 H-05 the regenerated
+        # run-report.csv reports it "uncertain", not "sent". The bundle format is under test here, not the status.
+        [csv_check] = [c for c in key['checks'] if c['id'] == 'csv']
+        csv_check['value'] = 'uncertain'
         key['checks'] += [
             {'id': 'turn trace', 'kind': 'text', 'path': 'turns.jsonl', 'value': 'SHIP-P3-JUDGE-SAMPLE-EMAIL'},
             {'id': 'owner stop', 'kind': 'json_where', 'path': 'owner-ledger.json', 'pointer': 'applied',
