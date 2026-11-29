@@ -1,0 +1,31 @@
+From: Fixture Planner <planner@fixture-planner.example.test>
+To: boss@ourshop.test.invalid
+Subject: Packing line walkthrough
+Date: Sat, 28 Nov 2026 10:15:00 +0000
+Message-ID: <fixture-walkthrough-1@fixture-planner.example.test>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="fixture-alt"
+
+--fixture-alt
+Content-Type: text/plain; charset=utf-8
+
+Walkthrough of the packing line on Thursday 9 September 2027, 15:00 to
+16:00 Berlin time.
+
+--fixture-alt
+Content-Type: text/calendar; charset=utf-8; method=REQUEST
+
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Fixture Planner//Calendar fixture 1.0//EN
+METHOD:REQUEST
+BEGIN:VEVENT
+UID:fixture-cal-walkthrough@fixture-planner.example.test
+DTSTAMP:20261128T101500Z
+DTSTART;TZID=Europe/Berlin:20270909T150000
+DURATION:PT1H
+SUMMARY:Packing line walkthrough
+END:VEVENT
+END:VCALENDAR
+
+--fixture-alt--
