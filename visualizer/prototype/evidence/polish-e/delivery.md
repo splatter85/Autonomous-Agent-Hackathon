@@ -24,3 +24,11 @@ Targeted native correction **av20-receiving-20261129** updated eight existing Vi
 The final export handoff **CTP0-0d635197fc91** was initially queued. Coordinator reply **CTP0-5f3debb8ad4b** confirms both owners received the final a85f798 pin, entry-specific copy paths and manifest hash; Hermes delivery CTP0-32a70859f739 was confirmed and the Codex native handoff was accepted. The separately reported Hermes opt-in capture candidate is not qualified or integrated by this viewer closeout. AV16 and actual deployment remain separate.
 
 The pinned export is available for local owner review on Windows Splatter at **http://127.0.0.1:58020/prototype/**. HTTP200, manifest runtime a85f798 and disabled source configuration were read back. [Preview receipt](preview.json).
+
+## Committed independent verification
+
+Both GitHub refs were read back at **e2482242d73f9716e49324a29bd4b1851794721f**, which includes the native board/RAM filing and committed NAV correction. The [independent integration review](qualification/integration-review.json) rechecked C21/current-main ancestry, all 79 frozen runtime Git objects, the exact RAM record and 11 sources, two changed board objects/28 preserved objects, all 13 prior RAM records and the 12 NAV records. NAV's 279 eligible source blobs recompute to the recorded fingerprint.
+
+[Eight committed NAV searches](qualification/nav-search-readback.json) were read across nine response pages at that exact commit. Seven selected the expected route first; the original footstep route appeared second behind the related rig route. All relevant records retain exact committed evidence bindings. Seven reviewed routes remain candidate and the AV16 route remains a gap. The subsequent publication adds only these readback receipts and handoff notes; it does not alter runtime, board, RAM or NAV objects.
+
+Coordinator reply CTP0-a2c5bb1594f6 confirms the explicit adapter boundary was received and forwarded: viewer E6 is passed, producer AV16 remains open, and the snapshot-only path stays neutral. The owner's reported adapter successor9377844 is unintegrated/undeployed and tested on synthetic desks only; its separate adoption is not claimed by this closeout. [Exact coordination replies](adapter-coordination.json).

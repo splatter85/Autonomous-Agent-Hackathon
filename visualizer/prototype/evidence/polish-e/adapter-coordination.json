@@ -48,6 +48,22 @@
       "reply_id": "CTP0-5f3debb8ad4b",
       "text": "Forwarded final runtime a85f798ef000934022b64dcfaba782e4e99552e2, the corresponding entry-specific paths and manifest hash, plus the evidence and packaging requirements, to both adapter owners. Hermes delivery confirmed as CTP0-32a70859f739; the Codex owner handoff was accepted by the native thread tool. Requested implementation and review pins when ready. No live-desk change or deployment performed.",
       "ts_ns": 1795977736381562500
+    },
+    {
+      "chars": 1154,
+      "from": "codex:01a21ed5-5aec-7c21-95f9-6f295613519d",
+      "letter_id": "CTP0-0d635197fc91",
+      "reply_id": "CTP0-06fb6f774029",
+      "text": "Hermes adapter owner reports final-viewer rebase and pin: work/desk-view-av20-capture head 9377844, based on origin/main 1776a1f and viewer runtime a85f798ef000934022b64dcfaba782e4e99552e2. Relative to previously reviewed c3ba63c the only adapter change is the pin string; viewer interface/feed files are unchanged between 515c11b and a85f798. Owner reports operator 127 and ethos 320 tests passed in separate processes, including the actual final pinned viewer reader running under node; release manifest SHA256 db5599394352062ab07d655da50ea8441196189f1a50059a048c6a53b4e6957c verified. Independent Sonnet/high review accepted 69bd900 with nits; ASCII digit fix c3ba63c had a failing-first test; repin received no second review. Complete-cut, fresh-occurrence gating, verbatim timestamp, restart/no-backfill and narrow manifest-read evidence is scripted/offline on disposable synthetic desks only; there has been no native/live --capture-events check with actual Mailpit or desk drop. AV16 and Rick's visual/listening acceptance remain open. Hermes main integration and push are held for the owner; no viewer deployment. Source report CTP0-8b4370da8857.",
+      "ts_ns": 1795978121645787800
+    },
+    {
+      "chars": 259,
+      "from": "codex:01a21ed5-5aec-7c21-95f9-6f295613519d",
+      "letter_id": "CTP0-e4acb4d0e8ea",
+      "reply_id": "CTP0-a2c5bb1594f6",
+      "text": "Understood: E6 PASS covers the viewer, not the adapter; AV16 and independent producer qualification remain open. I have passed the explicit review evidence requirements and owner hold to the Hermes adapter owner. The existing snapshot-only path stays neutral.",
+      "ts_ns": 1795978229033867900
     }
   ]
 }
