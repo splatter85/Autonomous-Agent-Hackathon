@@ -1,6 +1,6 @@
-"""The judge setup path: Setup output, pinned packages, enroll.py's dry run and readback, the sample.
+"""The judge setup path: Setup output, pinned packages, enroll.py's dry run, readback and resume, the sample.
 
-No Hermes, Docker, network or model is used: Hermes calls and SMTP are replaced by fakes.
+No Hermes, Docker, network or model is used: Hermes calls, the gateway and SMTP are replaced by fakes.
 """
 import argparse
 import contextlib
@@ -34,6 +34,7 @@ def load(name):
 
 bootstrap, enroll, sample = load('bootstrap'), load('enroll'), load('sample')
 SIDS = {role: 'local-' + f'{i:064x}' for i, role in enumerate(enroll.ROLES, 1)}
+REAL_RUN = subprocess.run
 
 
 class Scratch(unittest.TestCase):
@@ -47,6 +48,15 @@ class Scratch(unittest.TestCase):
     def prepared_desk(self):
         bootstrap.prepare_desk(self.desk, dry_run=False)
         return self.desk
+
+    def from_repo(self):
+        """Run from the repository folder, as README step 4 does, and give the desk as a relative path."""
+        here = os.getcwd()
+        self.addCleanup(os.chdir, here)
+        os.chdir(REPO)
+        relative = os.path.relpath(self.desk, REPO)
+        self.assertTrue(relative.startswith('..'), relative)
+        return relative
 
 
 class SetupOutputTest(Scratch):
@@ -103,79 +113,174 @@ class RequirementsTest(Scratch):
         self.assertLess(text.index('python -c "%CHECK%"'), text.index('py -3 -c "%CHECK%"'))
 
 
-def fake_hermes(argv, **_):
-    out = 'Hermes Agent v0.23.4 (2026.9.24) · stable' if '--version' in argv else ''
-    return subprocess.CompletedProcess(argv, 0, out, '')
+class FakeHermes:
+    """Stands in for the `hermes` command: profiles, plugin settings and the configured provider."""
+
+    def __init__(self, homes=None, profiles=(), settings=None, provider='openrouter', fail=None):
+        self.homes, self.profiles, self.provider, self.fail = homes or {}, set(profiles), provider, fail
+        self.settings = {key: dict(value) for key, value in (settings or {}).items()}
+        self.calls = []
+
+    def __call__(self, argv, **kwargs):
+        argv = [str(a) for a in argv]
+        if argv[0] == sys.executable:  # objectives.py, role_notes.py and the worker-python probe really run
+            return REAL_RUN(argv, **kwargs)
+        self.calls.append(argv)
+        rest, profile = argv[1:], 'default'
+        if rest[:1] == ['-p']:
+            profile, rest = rest[1], rest[2:]
+
+        def done(code=0, out=''):
+            return subprocess.CompletedProcess(argv, code, out, '' if code == 0 else 'simulated failure')
+        if self.fail and self.fail in ' '.join(argv):
+            self.fail = None
+            return done(1)
+        if rest == ['--version']:
+            return done(0, 'Hermes Agent v0.23.4 (2026.9.24) · stable')
+        if rest[:2] == ['profile', 'show']:
+            return done(0 if rest[2] in self.profiles else 1)
+        if rest[:2] == ['profile', 'create']:
+            self.profiles.add(rest[2])
+        elif rest[:2] == ['config', 'get']:
+            if rest[2] == 'model.provider':
+                return done(0, json.dumps(self.provider)) if self.provider else done(1)
+            value = self.settings.get((profile, rest[2]))
+            return done(0, json.dumps(value)) if value is not None else done(1, 'Config key not set')
+        elif rest[:2] == ['config', 'path']:
+            return done(0, str(self.homes[profile] / 'config.yaml'))
+        elif rest[:2] == ['config', 'set'] and rest[2].startswith('plugins.entries.'):
+            group, _, field = rest[2].rpartition('.')
+            self.settings.setdefault((profile, group), {})[field] = rest[3]
+        return done()
+
+
+def which(name):
+    return 'hermes' if name == 'hermes' else sys.executable
 
 
 class EnrollDryRunTest(Scratch):
-    def dry_run(self, *extra):
-        out = io.StringIO()
-        with mock.patch.object(enroll.shutil, 'which', return_value='hermes'), \
-                mock.patch.object(enroll.subprocess, 'run', side_effect=fake_hermes) as run, \
-                contextlib.redirect_stdout(out):
-            code = enroll.main(['--desk', str(self.desk), '--dry-run', *extra])
-        return code, out.getvalue(), run
+    def dry_run(self, *extra, fake=None, desk=None):
+        out, err = io.StringIO(), io.StringIO()
+        fake = fake or FakeHermes()
+        with mock.patch.object(enroll.shutil, 'which', side_effect=which), \
+                mock.patch.object(enroll.subprocess, 'run', side_effect=fake), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = enroll.main(['--desk', str(desk or self.desk), '--dry-run', *extra])
+        return code, out.getvalue() + err.getvalue(), fake
 
     def test_dry_run_prints_every_step_and_changes_nothing(self):
         self.prepared_desk()
         before = sorted(p.relative_to(self.desk) for p in self.desk.rglob('*'))
-        code, out, run = self.dry_run()
+        code, out, fake = self.dry_run()
         self.assertEqual(code, 0, out)
         self.assertEqual(before, sorted(p.relative_to(self.desk) for p in self.desk.rglob('*')))
-        for call in run.call_args_list:  # only `hermes --version` and the read-only `python` probe ran
-            argv = ' '.join(map(str, call.args[0]))
-            self.assertTrue(argv == 'hermes --version' or 'import sys' in argv, argv)
+        for argv in fake.calls:  # only read-only Hermes queries ran
+            self.assertTrue(argv[1:] == ['--version'] or argv[1:3] in (['profile', 'show'], ['config', 'get']), argv)
+        self.assertIn(['hermes', 'profile', 'show', enroll.INTAKE_PROFILE], fake.calls)
+        self.assertIn(['hermes', 'config', 'get', 'plugins.entries.ethos-role-scope.settings', '--json'], fake.calls)
         for needed in ('hermes profile create agentware-v15-work-intake --no-alias',
                        'config set approvals.mode smart', 'config set agent.max_turns unlimited',
                        'hermes gateway ensure --json', 'hermes -p agentware-v15-work-intake gateway ensure --json',
                        'session.create {"title": "ETHOS Worker (v15)", "source": "cli"',
                        '"provider": "openrouter", "model": "deepseek/deepseek-v4.1-flash", "reasoning": "high"',
-                       '"toolsets": ["file"]', 'role_notes.py', '--qualified', 'TASK_BOUNDARY.md',
+                       '"toolsets": ["file"]', 'role_notes.py', 'held (standby)', 'TASK_BOUNDARY.md',
                        'plugins.entries.ethos-role-scope.settings.ethos_runtime',
                        'plugins.entries.ethos-role-scope.settings.continuity_session_id',
                        'plugins.entries.ethos-intake-scope.settings.order_notice false',
                        'plugins enable ethos-role-scope --no-allow-tool-override',
                        '-p agentware-v15-work-intake plugins enable ethos-intake-scope',
                        'sessions refresh-prompts --session', 'owner/sender-policy.json', 'objectives.py',
-                       'DRY RUN complete'):
+                       'role-routes.json is the route authority', 'DRY RUN complete'):
             self.assertIn(needed, out)
+        (notes_line,) = [line for line in out.splitlines() if 'role_notes.py' in line]
+        self.assertNotIn('--qualified', notes_line)
+        self.assertNotIn('WARNING', out)
+        self.assertLess(out.index('plugins enable ethos-intake-scope'), out.index('role_notes.py'))
         self.assertEqual(out.count('session.create'), 4)
         self.assertEqual(out.count('refresh-prompts'), 4)
         self.assertNotIn('api_key', out.lower())
 
-    def test_route_is_a_parameter(self):
+    def test_qualified_notes_are_an_explicit_opt_in(self):
+        self.prepared_desk()
+        code, out, _ = self.dry_run('--qualified-notes')
+        self.assertEqual(code, 0, out)
+        (notes_line,) = [line for line in out.splitlines() if 'role_notes.py' in line]
+        self.assertTrue(notes_line.endswith('--qualified'), notes_line)
+        self.assertIn('no guard dispatch probe', out)
+
+    def test_route_is_a_parameter_and_an_unseen_provider_is_warned(self):
         self.prepared_desk()
         code, out, _ = self.dry_run('--provider', 'openai-api', '--model', 'gpt-x', '--reasoning', 'xhigh')
         self.assertEqual(code, 0)
         self.assertIn('"provider": "openai-api", "model": "gpt-x", "reasoning": "xhigh"', out)
+        self.assertIn("WARNING: `hermes model` names provider 'openrouter'", out)
+        code, out, _ = self.dry_run(fake=FakeHermes(provider=None))
+        self.assertEqual(code, 0)
+        self.assertIn('names provider None', out)
+
+    def test_intake_profile_is_not_a_choice(self):
+        self.prepared_desk()
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            enroll.main(['--desk', str(self.desk), '--dry-run', '--intake-profile', 'other'])
+
+    def test_relative_desk_beside_the_repository(self):
+        self.prepared_desk()
+        code, out, _ = self.dry_run(desk=self.from_repo())
+        self.assertEqual(code, 0, out)
+        self.assertIn(self.desk.resolve().as_posix(), out)
 
     def test_refuses_an_unprepared_or_already_enrolled_desk(self):
         self.desk.mkdir(parents=True)
-        err = io.StringIO()
-        with contextlib.redirect_stderr(err):
-            self.assertEqual(self.dry_run()[0], 1)
+        self.assertEqual(self.dry_run()[0], 1)
         self.prepared_desk()
         (self.desk / 'role-bindings.json').write_text('{}')
-        with contextlib.redirect_stderr(err):
-            self.assertEqual(self.dry_run()[0], 1)
-        self.assertIn('already enrolled', err.getvalue())
+        code, out, _ = self.dry_run()
+        self.assertEqual(code, 1)
+        self.assertIn('already enrolled', out)
+        self.assertIn('--resume', out)
+
+    def test_refuses_an_existing_intake_profile_unless_told_to_reuse_it(self):
+        self.prepared_desk()
+        code, out, _ = self.dry_run(fake=FakeHermes(profiles={enroll.INTAKE_PROFILE}))
+        self.assertEqual(code, 1)
+        self.assertIn(f'the Hermes profile {enroll.INTAKE_PROFILE} already exists', out)
+        self.assertNotIn('profile create', out)
+        code, out, _ = self.dry_run('--reuse-existing', fake=FakeHermes(profiles={enroll.INTAKE_PROFILE}))
+        self.assertEqual(code, 0, out)
+        self.assertIn('exists and will be reused', out)
+        self.assertNotIn('profile create', out)
+
+    def test_refuses_guard_settings_of_another_desk_unless_told_to_overwrite(self):
+        self.prepared_desk()
+        live = {'desk_root': 'C:/Users/someone/live-desk', 'worker_session_id': SIDS['worker']}
+        key = ('default', 'plugins.entries.ethos-role-scope.settings')
+        code, out, _ = self.dry_run(fake=FakeHermes(settings={key: live}))
+        self.assertEqual(code, 1)
+        self.assertIn('ethos-role-scope in the default profile already has settings for another desk', out)
+        self.assertIn('C:/Users/someone/live-desk', out)
+        code, out, _ = self.dry_run('--reuse-existing', fake=FakeHermes(settings={key: live}))
+        self.assertEqual(code, 0, out)
+        self.assertIn('will be overwritten', out)
+        same = {'desk_root': self.desk.resolve().as_posix().upper().replace('/', '\\')}
+        code, out, _ = self.dry_run(fake=FakeHermes(settings={key: same}))
+        self.assertEqual(code, 0, out)
+        self.assertIn('already set for this desk', out)
+        intake_key = (enroll.INTAKE_PROFILE, 'plugins.entries.ethos-intake-scope.settings')
+        code, out, _ = self.dry_run('--reuse-existing', fake=FakeHermes(profiles={enroll.INTAKE_PROFILE},
+                                                                       settings={intake_key: live}))
+        self.assertEqual(code, 0, out)
+        self.assertIn('ethos-intake-scope settings in agentware-v15-work-intake', out)
 
 
-class EnrollReadbackTest(Scratch):
-    """Readback rows become role-bindings.json that role_notes accepts against the written route plan."""
+class EnrollHomes(Scratch):
+    """A prepared desk and one fake state.db per profile holding the four sessions' routes."""
 
     def setUp(self):
         super().setUp()
         self.prepared_desk()
-        args = argparse.Namespace(
-            desk=str(self.desk), dry_run=False, provider='openrouter', model='deepseek/deepseek-v4.1-flash',
-            reasoning='high', intake_profile=enroll.INTAKE_PROFILE, mailbox=enroll.DESK_MAILBOX,
-            known_sender_domain=[enroll.SAMPLE_SENDER_DOMAIN], held_notes=False)
-        self.enrollment = enroll.Enrollment(args)
         self.homes = {}
         for profile in ('default', enroll.INTAKE_PROFILE):
-            home = self.desk.parent / 'hermes' / profile
+            home = self.desk.parent / 'hermes %23#' / profile  # characters a hand-built sqlite URI mishandles (? is not legal on Windows)
             home.mkdir(parents=True)
             with contextlib.closing(sqlite3.connect(home / 'state.db')) as db, db:
                 db.execute('create table sessions (id text, session_key text)')
@@ -185,19 +290,37 @@ class EnrollReadbackTest(Scratch):
                         db.execute('insert into sessions values (?, ?)', (sid, f'agent:{name}:local:dm:{sid}'))
             self.homes[profile] = home
 
-    def info(self, role, **change):
+    def info(self, enrollment, role, **change):
         tools = {'file': ['patch', 'read_file', 'search_files', 'write_file']}
         if role != 'intake':
             tools['terminal'] = ['terminal']
         info = {'model': 'deepseek/deepseek-v4.1-flash', 'provider': 'openrouter', 'reasoning_effort': 'high',
-                'source': 'cli', 'title': enroll.TITLES[role], 'cwd': self.enrollment.cwd(role).as_posix(), 'tools': tools}
+                'source': 'cli', 'title': enroll.TITLES[role], 'cwd': enrollment.cwd(role).as_posix(), 'tools': tools}
         info.update(change)
         return info
 
+
+class EnrollReadbackTest(EnrollHomes):
+    """Readback rows become role-bindings.json that role_notes accepts against the written route plan."""
+
+    def setUp(self):
+        super().setUp()
+        args = argparse.Namespace(
+            desk=str(self.desk), dry_run=False, provider='openrouter', model='deepseek/deepseek-v4.1-flash',
+            reasoning='high', mailbox=enroll.DESK_MAILBOX, known_sender_domain=[enroll.SAMPLE_SENDER_DOMAIN],
+            qualified_notes=False, reuse_existing=False, resume=False)
+        self.enrollment = enroll.Enrollment(args)
+
     def readback(self, role, **change):
-        with mock.patch.object(self.enrollment, 'profile_home', side_effect=lambda p: self.homes[p]),                 contextlib.redirect_stdout(io.StringIO()):
+        with mock.patch.object(self.enrollment, 'profile_home', side_effect=lambda p: self.homes[p]), \
+                contextlib.redirect_stdout(io.StringIO()):
             return self.enrollment.readback(role, self.enrollment.profiles[role], self.enrollment.cwd(role),
-                                            SIDS[role], self.info(role, **change), 0)
+                                            SIDS[role], self.info(self.enrollment, role, **change), 0)
+
+    def role_notes(self, *extra):
+        return subprocess.run([sys.executable, '-B', str(ETHOS / 'role_notes.py'), '--root', str(self.desk),
+                               '--bindings', str(self.desk / 'role-bindings.json'), *extra],
+                              capture_output=True, text=True, timeout=60)
 
     def test_readback_rows_satisfy_role_notes(self):
         rows = {role: self.readback(role) for role in enroll.ROLES}
@@ -208,13 +331,18 @@ class EnrollReadbackTest(Scratch):
         routes = json.loads((self.desk / 'role-routes.json').read_bytes())
         bindings = json.loads((self.desk / 'role-bindings.json').read_bytes())
         self.assertEqual(set(validate_bindings(self.desk, routes, bindings)), set(enroll.ROLES))
+        self.assertIn('route authority for this desk', routes['note'])
         done = subprocess.run([sys.executable, '-B', str(ETHOS / 'objectives.py'), '--root', str(self.desk), 'init',
                                '--mode', 'rolling', '--objective', 'x'], capture_output=True, text=True, timeout=60)
         self.assertEqual(done.returncode, 0, done.stderr)
-        done = subprocess.run([sys.executable, '-B', str(ETHOS / 'role_notes.py'), '--root', str(self.desk),
-                               '--bindings', str(self.desk / 'role-bindings.json'),
-                               '--routes', str(self.desk / 'role-routes.json'), '--qualified'],
-                              capture_output=True, text=True, timeout=60)
+        # Without --routes, role_notes reads the desk's own route plan: a broken one is refused.
+        good = (self.desk / 'role-routes.json').read_bytes()
+        (self.desk / 'role-routes.json').write_text('{}', encoding='utf-8')
+        done = self.role_notes('--qualified')
+        self.assertEqual(done.returncode, 1)
+        self.assertIn('ethos.role-routes.v1', done.stderr)
+        (self.desk / 'role-routes.json').write_bytes(good)
+        done = self.role_notes('--qualified')
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertIn('openrouter', (self.desk / 'roles/intake/AGENTS.md').read_text(encoding='utf-8'))
 
@@ -226,21 +354,99 @@ class EnrollReadbackTest(Scratch):
             with self.subTest(role=role, change=change), self.assertRaises(enroll.EnrollError):
                 self.readback(role, **change)
 
+    def test_cwd_compares_without_case_or_slash_differences(self):
+        cwd = self.enrollment.cwd('director')
+        row = self.readback('director', cwd=str(cwd).upper().replace('/', '\\'))
+        self.assertEqual(row['cwd'], cwd.as_posix())
+
+
+class EnrollRunTest(EnrollHomes):
+    """A whole enrollment against a fake `hermes` and a fake gateway: a failed step, then --resume."""
+
+    def enroll(self, fake, *extra, sessions_error=None):
+        test = self
+
+        async def sessions(enrollment):
+            enrollment.step('Create the four role sessions over the gateway and read them back')
+            if sessions_error:
+                raise sessions_error
+            return {role: enrollment.readback(role, enrollment.profiles[role], enrollment.cwd(role), SIDS[role],
+                                              test.info(enrollment, role), 0) for role in enroll.ROLES}
+        out, err = io.StringIO(), io.StringIO()
+        with mock.patch.object(enroll.shutil, 'which', side_effect=which), \
+                mock.patch.object(enroll.subprocess, 'run', side_effect=fake), \
+                mock.patch.object(enroll.Enrollment, 'sessions', new=sessions), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = enroll.main(['--desk', str(self.desk), *extra])
+        return code, out.getvalue() + err.getvalue()
+
+    def test_a_failed_step_then_resume_finishes_and_resume_repeats_safely(self):
+        fake = FakeHermes(homes=self.homes, fail='plugins enable ethos-intake-scope')
+        code, out = self.enroll(fake)
+        self.assertEqual(code, 1, out)
+        self.assertIn('ENROLL FAILED at step "Plugins"', out)
+        self.assertIn('--resume', out)
+        self.assertTrue((self.desk / 'role-bindings.json').is_file())
+        self.assertFalse((self.desk / 'AGENTS.md').exists())  # notes come after the guards
+        code, out = self.enroll(fake)
+        self.assertEqual(code, 1)
+        self.assertIn('already enrolled', out)
+        code, out = self.enroll(fake, '--resume')
+        self.assertEqual(code, 0, out)
+        self.assertIn('ENROLL OK', out)
+        self.assertEqual(sum(argv[1:3] == ['profile', 'create'] for argv in fake.calls), 1)
+        for role in enroll.ROLES:
+            note = (self.desk if role == 'worker' else self.desk / 'roles' / role) / 'AGENTS.md'
+            self.assertIn('Remain in standby', note.read_text(encoding='utf-8'))
+        worker = (self.desk / 'AGENTS.md').read_bytes()
+        self.assertIn(b'## Operator task boundary', worker)
+        role_scope = fake.settings[('default', 'plugins.entries.ethos-role-scope.settings')]
+        self.assertEqual(role_scope['desk_root'], self.desk.resolve().as_posix())
+        self.assertEqual(role_scope['worker_session_id'], SIDS['worker'])
+        self.assertTrue((self.homes['default'] / 'plugins' / 'ethos-role-scope').is_dir())
+        code, out = self.enroll(fake, '--resume')
+        self.assertEqual(code, 0, out)
+        self.assertIn('already published; kept', out)
+        self.assertEqual((self.desk / 'AGENTS.md').read_bytes(), worker)
+        # --resume --qualified-notes replaces the held notes this script wrote, and then keeps them.
+        code, out = self.enroll(fake, '--resume', '--qualified-notes')
+        self.assertEqual(code, 0, out)
+        self.assertIn('replacing the held notes', out)
+        for role in enroll.ROLES:
+            note = (self.desk if role == 'worker' else self.desk / 'roles' / role) / 'AGENTS.md'
+            self.assertNotIn('Remain in standby', note.read_text(encoding='utf-8'))
+        self.assertIn(b'## Operator task boundary', (self.desk / 'AGENTS.md').read_bytes())
+        code, out = self.enroll(fake, '--resume', '--qualified-notes')
+        self.assertEqual(code, 0, out)
+        self.assertIn('already published; kept', out)
+
+    def test_gateway_and_json_errors_end_with_the_step_and_resume_not_a_traceback(self):
+        from websockets.exceptions import ConnectionClosedError
+        for error in (ConnectionRefusedError('gateway refused'), json.JSONDecodeError('bad ticket', '', 0),
+                      KeyError('session_id'), TimeoutError('no reply'), ConnectionClosedError(None, None)):
+            with self.subTest(error=type(error).__name__):
+                code, out = self.enroll(FakeHermes(homes=self.homes), '--reuse-existing', sessions_error=error)
+                self.assertEqual(code, 1)
+                self.assertIn('ENROLL FAILED at step "Create the four role sessions', out)
+                self.assertIn(type(error).__name__, out)
+                self.assertIn('--resume', out)
+                self.assertNotIn('Traceback', out)
+
 
 class SampleTest(Scratch):
     def enrolled(self, mailbox='receiving-desk@agentware.local', smtp_host='127.0.0.1'):
         self.prepared_desk()
-        (self.desk / 'current-objectives.json').write_text('{}', encoding='utf-8')
+        (self.desk / 'role-bindings.json').write_text('{}', encoding='utf-8')
         (self.desk / 'mail.json').write_text(json.dumps({'smtp_host': smtp_host, 'smtp_port': 57394,
                                                          'mailpit_http': 'http://127.0.0.1:57395'}))
         if mailbox:
             (self.desk / '.inbox-watch.json').write_text(json.dumps({'mailbox': mailbox}))
 
-    def send(self):
+    def send(self, *extra, desk=None):
         out, err = io.StringIO(), io.StringIO()
         with mock.patch.object(sample.smtplib, 'SMTP') as smtp, contextlib.redirect_stdout(out), \
                 contextlib.redirect_stderr(err):
-            code = sample.main(['--desk', str(self.desk)])
+            code = sample.main(['--desk', str(desk or self.desk), *extra])
         return code, smtp, out.getvalue() + err.getvalue()
 
     def test_fixture_bytes_go_to_records_and_the_attachment(self):
@@ -261,7 +467,38 @@ class SampleTest(Scratch):
         sums = (sample.CASE / 'SHA256SUMS').read_text(encoding='utf-8')
         self.assertIn(hashlib.sha256(slip).hexdigest(), sums)
         self.assertNotIn('web', out.lower().replace('web ui', ''))
-        self.assertEqual(self.send()[0], 0)  # records are kept when the bytes match
+        # Once the watcher captured it, a second run sends nothing unless --again is given.
+        capture = self.desk / 'inbox' / '000001'
+        capture.mkdir(parents=True)
+        (capture / 'message.eml').write_bytes(message.as_bytes())
+        code, smtp, out = self.send()
+        self.assertEqual(code, 1)
+        self.assertIn('already captured the sample (inbox/000001)', out)
+        smtp.assert_not_called()
+        code, smtp, out = self.send('--again')
+        self.assertEqual(code, 0, out)  # records are kept when the bytes match
+        smtp.return_value.__enter__.return_value.send_message.assert_called_once()
+
+    def test_enrolled_means_role_bindings_and_a_relative_desk_works(self):
+        self.prepared_desk()
+        (self.desk / 'current-objectives.json').write_text('{}', encoding='utf-8')
+        code, smtp, out = self.send()
+        self.assertEqual(code, 1)
+        self.assertIn('no role-bindings.json', out)
+        smtp.assert_not_called()
+        (self.desk / 'role-bindings.json').write_text('{}', encoding='utf-8')
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(sample.main(['--desk', self.from_repo(), '--check']), 3)
+        self.assertIn('Not finished yet', out.getvalue())
+
+    def test_held_notes_are_warned(self):
+        self.enrolled()
+        (self.desk / 'AGENTS.md').write_text('Remain in standby until the Builder qualifies', encoding='utf-8')
+        code, smtp, out = self.send('--dry-run')
+        self.assertEqual(code, 0, out)
+        self.assertIn('--qualified-notes', out)
+        smtp.assert_not_called()
 
     def test_needs_the_watcher_and_a_loopback_mailpit(self):
         self.enrolled(mailbox=None)

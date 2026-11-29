@@ -126,11 +126,8 @@ def build_message(mailbox: str, slip: bytes) -> EmailMessage:
     return message
 
 
-def check(desk: Path) -> int:
-    """Read-only progress report for the sample."""
-    rows = []
-    records = all((desk / 'records' / PO / Path(n).name).is_file() for n in OWNER_RECORDS)
-    rows.append(('owner records in records/' + PO, records))
+def captured(desk: Path) -> list[tuple[str, str]]:
+    """Captured items (folder, number) whose email names the sample purchase order."""
     numbers = []
     for folder in ('inbox', 'originals', 'no-work'):
         for item in sorted((desk / folder).glob('[0-9]*')):
@@ -139,6 +136,15 @@ def check(desk: Path) -> int:
                     numbers.append((folder, item.name))
             except OSError:
                 continue
+    return numbers
+
+
+def check(desk: Path) -> int:
+    """Read-only progress report for the sample."""
+    rows = []
+    records = all((desk / 'records' / PO / Path(n).name).is_file() for n in OWNER_RECORDS)
+    rows.append(('owner records in records/' + PO, records))
+    numbers = captured(desk)
     rows.append(('email captured: ' + (', '.join(f'{f}/{n}' for f, n in numbers) or 'not yet'), bool(numbers)))
     orders = [n for _, n in numbers if (desk / 'work-orders' / n / 'order.md').is_file()]
     rows.append(('Intake work order: ' + (', '.join(f'work-orders/{n}/order.md' for n in orders) or 'not yet'), bool(orders)))
@@ -168,16 +174,29 @@ def main(argv=None) -> int:
     ap.add_argument('--desk', required=True, type=Path)
     ap.add_argument('--dry-run', action='store_true', help='show what would be copied and sent; send nothing')
     ap.add_argument('--check', action='store_true', help='read-only progress report')
+    ap.add_argument('--again', action='store_true',
+                    help='send the sample even though the desk already captured one (makes a second work item)')
     args = ap.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):  # Hermes prints symbols a cp1252 console cannot show
         if hasattr(stream, 'reconfigure'):
             stream.reconfigure(errors='replace')
-    desk = args.desk.absolute()
+    desk = args.desk.resolve()
     try:
-        if not (desk / 'current-objectives.json').is_file():
-            raise SampleError(f'{desk.as_posix()} is not an enrolled desk; run Setup.cmd and setup/enroll.py first')
+        if not (desk / 'role-bindings.json').is_file():
+            raise SampleError(f'{desk.as_posix()} is not an enrolled desk (no role-bindings.json); '
+                              'run Setup.cmd and setup/enroll.py first')
         if args.check:
             return check(desk)
+        earlier = captured(desk)
+        if earlier and not args.again:
+            raise SampleError(f'the desk already captured the sample ({", ".join(f"{f}/{n}" for f, n in earlier)}); '
+                              'follow it with --check, or pass --again to send a second one')
+        try:
+            if 'Remain in standby' in (desk / 'AGENTS.md').read_text(encoding='utf-8', errors='replace'):
+                print('WARNING: this desk has held (standby) role notes, so the roles will not act on the sample. '
+                      'Run setup/enroll.py --desk DESK --resume --qualified-notes first (see README).')
+        except OSError:
+            pass
         files = verified_case()
         host, port, http = smtp_endpoint(desk)
         mailbox = desk_mailbox(desk)

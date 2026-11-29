@@ -253,11 +253,13 @@ def next_steps(desk: Path, ports) -> str:
     return f"""
 Python for every step below: {sys.executable}
 Next steps, in order (run them from any folder; all paths are absolute):
-  1. Model key for the working profile (choose your provider, enter your own key):
+  1. Model key for the working profile (choose OpenRouter, the default route, and enter your own key;
+     for another provider, add --provider NAME --model MODEL to both enroll commands below):
        hermes model
-  2. Enroll the four roles (Intake profile, sessions, role notes, guard plugins). See the commands first:
-       {py} {script('setup/enroll.py')} --desk "{d}" --dry-run
-       {py} {script('setup/enroll.py')} --desk "{d}"
+  2. Enroll the four roles (Intake profile, sessions, guard plugins, then role notes). See the commands first.
+     --qualified-notes lets the roles act when Run is on; enroll runs no guard dispatch probe (see README):
+       {py} {script('setup/enroll.py')} --desk "{d}" --qualified-notes --dry-run
+       {py} {script('setup/enroll.py')} --desk "{d}" --qualified-notes
   3. Model key for the Intake profile that step 2 created:
        hermes -p {INTAKE_PROFILE} model
   4. Turn the desk on (Run on; an owner STOP still overrides it):
