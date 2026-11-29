@@ -888,7 +888,7 @@ async function playCycle(){
   const arrivalRoute=$('#sample-arrival').value==='desk-drop'?'desk-drop':'email';
   phase(arrivalRoute==='email'?'Assignment capsule travelling into INTAKE':'Courier bringing a receiving-desk item');
   await demonstrateReceipt(item,arrivalRoute,token);
-  hide('incoming');vent('intake','vent-'+item);phase('The intake prints a new assignment');record('intake',{item,flagged:outcome==='review',reviewRoute:outcome==='review',reviewId,label:outcome==='review'?'Flagged intake observed with an established review route':'New assignment received at INTAKE'});
+  hide('incoming');if(arrivalRoute==='email')vent('intake','vent-'+item);phase('The intake prints a new assignment');record('intake',{item,flagged:outcome==='review',reviewRoute:outcome==='review',reviewId,label:outcome==='review'?'Flagged intake observed with an established review route':'New assignment received at INTAKE'});
   const atlas=character==='atlas',aureus=character==='aureus',rightIntake=!atlas&&!aureus;
   scene.placeProp('paper',scene.intakePaperLayer);
   await tween(650,t=>{put('paper',{visible:true,x:A.intake.x-14*(1-t)+(rightIntake?20*t:0),y:A.intake.y-22*(1-t),rotation:A.intake.rotation,scale:1});if(!printerSound){printerSound=true;cue('printer',{id:`printer-${item}`,x:A.intake.x});}},token);
@@ -992,7 +992,7 @@ listen($('#reset-pose'),'click',()=>{pauseMotion();choosePreset('rest');const ne
 listen($('#blink'),'click',async()=>{pauseMotion();const token=epoch;showPose({blink:true});await tween(180,()=>{},token).catch(()=>{});if(token===epoch)showPose({blink:false});});
 listen($('#play-cycle'),'click',playCycle);listen($('#stop-cycle'),'click',pauseMotion);
 listen($('#pause-cycle'),'click',()=>{if(attachedSource)return;paused=!paused;interruptPresentation('pause');demoTransport=paused?'paused':'active';++presentationClock;sound.setPaused(paused);cancelLife();updateWorkload();$('#pause-cycle').textContent=paused?'Resume':'Pause';updateDemoEventControls();trace('pause',{paused});});
-function resetSample(){if(attachedSource)return;idlePerformance.cancel();++demoGeneration;demoProjectionSequence=0;demoTitles.clear();workPage=0;expandedWork.clear();$('#role-receipt').hidden=true;++importRequest;pauseMotion();observation=null;demoTransport='idle';state=createPreviewState();stampedReviewIds.clear();manualOverride=false;updateWorkload();deskReset();showPose(presets.rest);choosePreset('rest');phase('At rest');renderState();setBusy(false);$('#source-status').textContent='Demonstration mode. No runtime connection.';$('#sample-note').textContent='Completion and sending are separate steps. Review slips persist until explicitly resolved.';void settleCharacterChoice(false);}
+function resetSample(){if(attachedSource)return;idlePerformance.cancel();++demoGeneration;demoProjectionSequence=0;demoTitles.clear();workPage=0;expandedWork.clear();$('#role-receipt').hidden=true;++importRequest;pauseMotion();clearReceiving('demo-reset',{forget:true});observation=null;demoTransport='idle';state=createPreviewState();stampedReviewIds.clear();manualOverride=false;updateWorkload();deskReset();showPose(presets.rest);choosePreset('rest');phase('At rest');renderState();setBusy(false);$('#source-status').textContent='Demonstration mode. No runtime connection.';$('#sample-note').textContent='Completion and sending are separate steps. Review slips persist until explicitly resolved.';void settleCharacterChoice(false);}
 listen($('#reset-preview'),'click',resetSample);
 listen($('#preview-demo'),'click',()=>{if(attachedSource)return;if(observation){resetSample();return;}if(busy)return;$('#outcome').value=['dispatch','review','split','local'][runNumber%4];playCycle();});
 listen($('#clear-review'),'click',()=>{if(observation)return;const reviewId=state.reviews[0];if(reviewId){stampedReviewIds.delete(reviewId);record('review.closed',{reviewId,label:'This specific demonstration review slip was explicitly resolved'});}});
@@ -1022,6 +1022,7 @@ async function connectObservationSource(){
  if(!source||disposed)return;
  ++importRequest;
  pauseMotion();
+ clearReceiving('source-attachment',{forget:true});
  attachedSource=source;
  manualOverride=false;demoTransport='idle';
  feedStatus='connecting';
@@ -1102,8 +1103,8 @@ listen($('#preview-receiving'),'click',()=>{
  }
  cancelLife();idlePerformance.cancel();const [courier,variant]=$('#courier-variant').value.split(':');
  const item='receipt-preview-'+(++receivingSerial);
- receiving.offer({id:'lab-'+demoGeneration+'-'+item,item,route:$('#receiving-route').value,mode:'demo',preview:true,courier,variant});
- $('#receiving-preview-status').textContent='Animation lab demonstration only. This preview does not add a receipt or work item.';
+ const offered=receiving.offer({id:'lab-'+demoGeneration+'-'+item,item,route:$('#receiving-route').value,mode:'demo',preview:true,courier,variant});
+ $('#receiving-preview-status').textContent=offered.accepted?'Animation lab demonstration only. This preview does not add a receipt or work item.':offered.reason==='capacity'?'Reset the demonstration to begin a new preview session.':'The delivery preview queue is full; let its current deliveries finish.';
 });
 for(const [kind,choices]of [['desk',DESK_CHOICES],['tube',TUBE_CHOICES]]){
  const select=$('#'+kind+'-style');
@@ -1276,8 +1277,9 @@ async function demoIncoming(){
  const token=epoch,item=`overlap-${runNumber}-${++extraIntakeNumber}`;extraIntakeBusy=true;updateDemoEventControls();
  try{
   let printerSound=false;
-  await demonstrateReceipt(item,$('#sample-arrival').value==='desk-drop'?'desk-drop':'email',token);
-  hide('incoming');vent('intake','vent-'+item);
+  const arrivalRoute=$('#sample-arrival').value==='desk-drop'?'desk-drop':'email';
+  await demonstrateReceipt(item,arrivalRoute,token);
+  hide('incoming');if(arrivalRoute==='email')vent('intake','vent-'+item);
   demoTitles.set('work:'+item,'Incoming assignment '+extraIntakeNumber);
   record('intake',{item,queued:true,label:'Additional demonstration assignment received while the current paper remains in progress'});
   scene.placeProp('queued',scene.intakePaperLayer);

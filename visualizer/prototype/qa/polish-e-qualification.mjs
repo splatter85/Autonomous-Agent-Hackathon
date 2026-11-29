@@ -304,17 +304,25 @@ async function sourceLifecycle(page){
   await advance(page,12000);
   await update(event(4,'drop','desk-drop'));
   const carried=(await readReceiving(page)).active;assert.equal(carried.route,'desk-drop');
+  await update(event(5,'mail-behind-drop','mailpit'));
+  await update(event(6,'drop','mailpit'));
+  const overlap=await readReceiving(page), sourceWhileQueued=await page.evaluate(()=>pixelPreview.getObservation());
+  assert.equal(overlap.active.id,carried.id);
+  assert.deepEqual(overlap.queue.pending.map(r=>[r.item,r.route]),[['mail-behind-drop','email']]);
+  assert.equal(sourceWhileQueued.received,5);assert.equal(sourceWhileQueued.activity,null);
   malformed=true;
   await page.waitForFunction(()=>/last known/i.test(document.querySelector('#source-mode').textContent),null,{polling:80,timeout:12000});
   assert.equal((await readReceiving(page)).active,null);
   assert.equal(await page.locator('[data-courier-actor]').count(),0);
-  const recovered=cut(5,{...base,received:['000028','000029','unrouted','drop','hist']});
+  assert.deepEqual((await readReceiving(page)).queue.pending,[]);
+  const recovered=cut(7,{...base,received:['000028','000029','unrouted','drop','mail-behind-drop','hist']});
   packets=[recovered];malformed=false;
-  await cursor(5);await advance(page,128);
+  await cursor(7);await advance(page,128);
   assert.equal((await readReceiving(page)).active,null);
   const final=await page.evaluate(()=>pixelPreview.getObservation());
-  assert.equal(final.received,5);assert.equal(final.activity,null);
-  receipt.fixture={requests,initial:base,mail,final,disconnectedWhileCarrying:true};
+  assert.equal(final.received,6);assert.equal(final.activity,null);
+  receipt.fixture={requests,initial:base,mail,overlap:{active:overlap.active.id,pending:overlap.queue.pending,
+    received:sourceWhileQueued.received},final,disconnectedWhileCarrying:true};
 }
 async function lifecycle(){
   const {page,context}=await h.pageFor('current',{...pageOptions,controlled:true});
