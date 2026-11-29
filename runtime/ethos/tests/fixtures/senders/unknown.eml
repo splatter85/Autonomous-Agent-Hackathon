@@ -1,0 +1,11 @@
+Return-Path: <pat@stranger.example.net>
+From: Pat Stranger <pat@stranger.example.net>
+To: Receiving <receiving@ourshop.test.invalid>
+Subject: Quote request
+Message-ID: <sender-unknown-03@stranger.example.net>
+Date: Sun, 29 Nov 2026 03:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Synthetic sender-kind fixture (unknown). Every address here is made up.

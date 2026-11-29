@@ -7,6 +7,55 @@ import unittest
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parents[1] / 'inbox.py'
+FIXTURES = Path(__file__).resolve().parent / 'fixtures' / 'senders'
+
+
+def load_inbox():
+    sys.path.insert(0, str(SCRIPT.parent))
+    import inbox
+    return inbox
+
+
+def fake_mail(inbox, messages, parts=None):
+    """A Mailpit stand-in: messages are (id, created, raw); parts maps id to (part_id, name, type, data)."""
+    parts = parts or {}
+
+    class Fake(inbox.Mailpit):
+        def __init__(self):
+            self.mailbox = 'r@x'
+
+        def get(self, path):
+            if path.startswith('/api/v1/messages?'):
+                rows = [{'ID': i, 'Created': created, 'To': [{'Address': 'r@x'}]} for i, created, _ in messages]
+                return json.dumps({'messages': rows if 'start=0' in path else []}).encode()
+            for i, _, raw in messages:
+                base = f'/api/v1/message/{i}'
+                if path == base + '/raw':
+                    return raw
+                if path == base:
+                    listed = [{'PartID': p, 'FileName': n, 'ContentType': t} for p, n, t, _ in parts.get(i, [])]
+                    return json.dumps({'Attachments': listed}).encode()
+                for part_id, _, _, data in parts.get(i, []):
+                    if path == f'{base}/part/{part_id}':
+                        if isinstance(data, Exception):
+                            raise data
+                        return data
+            raise ValueError('Mailpit returned HTTP 404; nothing was followed')
+    return Fake()
+
+
+def hold_exclusively(path):
+    """Open a file with no sharing, as a desktop app might; returns the release function."""
+    import ctypes
+    from ctypes import wintypes
+    kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+    kernel.CreateFileW.restype = wintypes.HANDLE
+    kernel.CreateFileW.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD, wintypes.LPVOID,
+                                   wintypes.DWORD, wintypes.DWORD, wintypes.HANDLE]
+    handle = kernel.CreateFileW(str(path), 0x80000000, 0, None, 3, 0x80, None)  # GENERIC_READ, no share
+    if handle in (None, ctypes.c_void_p(-1).value):
+        raise OSError(ctypes.get_last_error(), 'could not hold the file')
+    return lambda: kernel.CloseHandle(wintypes.HANDLE(handle))
 
 
 class InboxTest(unittest.TestCase):
@@ -150,7 +199,7 @@ class InboxTest(unittest.TestCase):
         self.assertIn('before the item was captured', second['held'][0]['reason'])
         self.assertTrue((self.root / 'inbox' / '000001').is_dir())
         order.write_text('# Work order 000001\n\nWork requested: No.\n\nEND OF ORDER\n')  # written after reading
-        self.assertEqual(self.run_inbox('scan')['archived'], ['000001'])
+        self.assertEqual(self.run_inbox('scan')['no_work'], ['000001'])
 
     def test_a_numbered_folder_without_a_manifest_is_set_aside_not_a_scan_stop(self):
         stray = self.root / 'inbox' / '000001'
@@ -231,7 +280,8 @@ class InboxTest(unittest.TestCase):
         self.assertEqual(record, {'schema': 'ethos.sender-record.v1', 'number': '000001',
                                   'from': 'sam@supplier.example', 'message_id': '<abc.123@supplier.example>',
                                   'subject': 'PO 4471 short', 'reply_to': None,
-                                  'source': 'mailpit', 'source_id': 'msg1'})
+                                  'source': 'mailpit', 'source_id': 'msg1',
+                                  'sender_kind': 'unknown', 'lookalike_of': None})  # no owner policy
 
     def test_sender_record_strips_a_display_name_and_keeps_reply_to_separate(self):
         record = self.capture_raw(b'From: "Sam at Supplier" <SAM@supplier.example>\r\n'
@@ -255,6 +305,169 @@ class InboxTest(unittest.TestCase):
         self.ticket('drop.ready', 100)
         self.run_inbox('scan')
         self.assertFalse((self.root / 'sender-records').exists())
+
+    # 3F: one bad item, file or lock cannot stop the desk.
+
+    def test_an_unfetchable_attachment_is_a_placeholder_and_the_item_still_publishes(self):
+        inbox = load_inbox()
+        raw = b'From: sam@supplier.example\r\nTo: r@x\r\nSubject: slip\r\n\r\nsee attached\r\n'
+        parts = {'m1': [('2', 'slip.csv', 'text/csv', b'sku,qty\r\nA,1\r\n'),
+                        ('3', 'scan.pdf', 'application/pdf', ValueError('Mailpit returned HTTP 404')),
+                        ('../x', 'odd.txt', 'text/plain', b'never fetched')]}
+        result = inbox.scan(self.root, fake_mail(inbox, [('m1', '2026-01-01T00:00:00+00:00', raw)], parts))
+        self.assertEqual((result['saved'], result['failed']), (['000001'], []))
+        item = self.root / 'inbox' / '000001'
+        manifest = json.loads((item / 'source.json').read_text())
+        files = [row['file'] for row in manifest['attachments']]
+        self.assertEqual(files, ['attachments/001.csv', 'attachments/002.unavailable.txt',
+                                 'attachments/003.unavailable.txt'])
+        self.assertEqual((item / files[0]).read_bytes(), b'sku,qty\r\nA,1\r\n')
+        self.assertIn('could not be fetched', (item / files[1]).read_text())
+        self.assertEqual(manifest['attachments'][1]['original_name'], 'scan.pdf')
+        self.assertEqual(manifest['attachments'][1]['review'], inbox.UNFETCHED)
+        self.assertEqual(manifest['needs_human_review'], [f'{files[1]}: {inbox.UNFETCHED}',
+                                                          f'{files[2]}: {inbox.UNFETCHED}'])
+        self.assertEqual((item / 'message.eml').read_bytes(), raw)
+
+    def test_images_and_scans_are_kept_byte_exact_and_flagged_for_human_review(self):
+        drop = self.ticket('scans.ready', 100)
+        payloads = {'photo.jpg': b'\xff\xd8\xff\xe0 synthetic jpeg', 'scan.pdf': b'%PDF-1.4\n<</Subtype/Image>>',
+                    'text.pdf': b'%PDF-1.4\n<</Font<</F1 2 0 R>>>>', 'slip.csv': b'sku,qty\r\nA,1\r\n',
+                    'renamed.dat': b'\x89PNG\r\n\x1a\n synthetic png'}
+        for name, data in payloads.items():
+            (drop / name).write_bytes(data)
+        self.run_inbox('scan')
+        item = self.root / 'inbox' / '000001'
+        manifest = json.loads((item / 'source.json').read_text())
+        flagged = {row['original_name']: row.get('review') for row in manifest['attachments']}
+        for row in manifest['attachments']:
+            if row['original_name'] in payloads:
+                self.assertEqual((item / row['file']).read_bytes(), payloads[row['original_name']])
+        unreadable = 'needs human review: not machine-readable'
+        self.assertEqual(flagged, {'packing-slip.dat': None, 'photo.jpg': unreadable, 'renamed.dat': unreadable,
+                                   'scan.pdf': unreadable, 'slip.csv': None, 'text.pdf': None})
+        self.assertEqual(len(manifest['needs_human_review']), 3)
+
+    def test_a_failing_drop_listing_does_not_stop_mail(self):
+        from unittest.mock import patch
+        inbox = load_inbox()
+        raw = b'From: sam@supplier.example\r\nTo: r@x\r\n\r\nbody\r\n'
+        with patch.object(inbox.Path, 'glob', side_effect=PermissionError('listing refused')):
+            result = inbox.scan(self.root, fake_mail(inbox, [('m1', '2026-01-01T00:00:00+00:00', raw)]))
+        self.assertEqual(result['saved'], ['000001'])
+        self.assertIn('desk-drop listing failed', result['failed'][0]['reason'])
+        self.assertTrue(result['failed'][0]['retry'])
+
+    @unittest.skipUnless(os.name == 'nt', 'a Windows sharing violation')
+    def test_a_locked_drop_file_is_retried_and_does_not_block_later_drops(self):
+        locked = self.ticket('locked.ready', 100)
+        self.ticket('later.ready', 200)
+        release = hold_exclusively(locked / 'packing-slip.dat')
+        try:
+            first = self.run_inbox('scan')
+        finally:
+            release()
+        self.assertEqual(first['saved'], ['000001'])
+        self.assertEqual((first['failed'][0]['source_id'], first['failed'][0]['retry']), ('locked.ready', True))
+        self.assertEqual(json.loads((self.root / 'inbox/000001/source.json').read_text())['source_id'], 'later.ready')
+        second = self.run_inbox('scan')
+        self.assertEqual((second['saved'], second['failed']), (['000002'], []))
+        self.assertEqual((self.root / 'inbox/000002/attachments/001.bin').read_bytes(), b'\x00\xff\r\n')
+
+    def test_a_busy_scan_lock_does_not_kill_the_watcher(self):
+        import io
+        import sqlite3
+        from contextlib import redirect_stderr, redirect_stdout
+        from unittest.mock import patch
+        inbox = load_inbox()
+        holder = sqlite3.connect(self.root / '.inbox-lock.sqlite')
+        self.addCleanup(holder.close)
+        holder.execute('BEGIN IMMEDIATE')
+        errors, output = io.StringIO(), io.StringIO()
+        stop = lambda _seconds: (self.root / inbox.STOP_MARKER).write_text('stop')  # noqa: E731
+        with (patch.object(inbox, 'SCAN_LOCK_TIMEOUT', 0.1), patch.object(inbox.time, 'sleep', side_effect=stop),
+              redirect_stderr(errors), redirect_stdout(output)):
+            inbox.run_loop(self.root, None, 'watch')
+        self.assertIn('Inbox scan did not finish: database is locked', errors.getvalue())
+        self.assertIn('"stopped": true', output.getvalue())
+
+    # 3I: an order that requests no work files its original under no-work/.
+
+    def test_no_work_original_is_filed_aside_and_numbers_stay_unique(self):
+        self.ticket('wanted.ready', 100)
+        self.ticket('unwanted.ready', 200)
+        self.assertEqual(self.run_inbox('scan')['saved'], ['000001', '000002'])
+        for number, header in (('000001', 'Work requested: Yes.'), ('000002', '**Work Requested:** no')):
+            order = self.root / 'work-orders' / number / 'order.md'
+            order.parent.mkdir(parents=True)
+            order.write_text(f'# Work order {number}\n\n{header}\n\nEND OF ORDER\n')
+        result = self.run_inbox('scan')
+        self.assertEqual((result['archived'], result['no_work']), (['000001'], ['000002']))
+        filed = self.root / 'no-work' / '000002'
+        self.assertEqual((filed / 'ticket.md').read_bytes(), b'Clerk request\r\n')
+        self.assertEqual(json.loads((filed / 'source.json').read_text())['source_id'], 'unwanted.ready')
+        self.assertFalse((self.root / 'originals' / '000002').exists())
+        self.assertEqual(self.run_inbox('scan')['saved'], [], 'a rescan adds nothing')
+        (self.root / '.inbox-high-water.json').unlink()  # no-work alone still holds its number
+        self.ticket('next.ready', 300)
+        self.assertEqual(self.run_inbox('scan')['saved'], ['000003'])
+        self.assertTrue((filed / 'ticket.md').exists(), 'no-work is never emptied')
+
+    # 3J: each captured email's sender gets a model-free sender_kind.
+
+    def capture_fixtures(self, names):
+        inbox = load_inbox()
+        messages = [(f'm{i}', f'2026-11-29T0{i}:00:00+00:00', (FIXTURES / f'{name}.eml').read_bytes())
+                    for i, name in enumerate(names, 1)]
+        result = inbox.scan(self.root, fake_mail(inbox, messages))
+        self.assertEqual(len(result['saved']), len(names))
+        records = [json.loads((self.root / 'sender-records' / f'{n}.json').read_text()) for n in result['saved']]
+        manifests = [json.loads((self.root / 'inbox' / n / 'source.json').read_text()) for n in result['saved']]
+        return result, records, manifests
+
+    def test_each_sender_fixture_gets_its_kind(self):
+        (self.root / 'owner').mkdir()
+        (self.root / 'owner' / 'sender-policy.json').write_bytes((FIXTURES / 'sender-policy.json').read_bytes())
+        names = ['internal', 'known_outside', 'unknown', 'lookalike', 'internal_from_outside_reply_to']
+        _, records, manifests = self.capture_fixtures(names)
+        self.assertEqual([r['sender_kind'] for r in records], names)
+        self.assertEqual([m['sender_kind'] for m in manifests], names)
+        self.assertEqual([r['lookalike_of'] for r in records], [None, None, None, 'ourshop.test.invalid', None])
+        self.assertEqual(manifests[3]['lookalike_of'], 'ourshop.test.invalid')
+        self.assertEqual((records[4]['from'], records[4]['reply_to']),
+                         ('dana@ourshop.test.invalid', 'dana.clerk@collect.example.org'))
+        self.assertTrue(all(r['schema'] == 'ethos.sender-record.v1' and r['message_id'] for r in records))
+
+    def test_without_a_readable_owner_policy_every_sender_is_unknown(self):
+        _, records, _ = self.capture_fixtures(['internal'])
+        self.assertEqual(records[0]['sender_kind'], 'unknown')
+        (self.root / 'owner').mkdir()
+        (self.root / 'owner' / 'sender-policy.json').write_text('{"internal_domains": "ourshop.test.invalid"}')
+        import shutil
+        for folder in ('inbox', 'sender-records'):
+            shutil.rmtree(self.root / folder)
+        result, records, _ = self.capture_fixtures(['internal'])
+        self.assertEqual(records[0]['sender_kind'], 'unknown')
+        self.assertIn('unreadable', result['sender_policy_error'])
+
+    def test_classification_needs_exact_ascii_equality_and_spots_lookalikes(self):
+        inbox = load_inbox()
+        policy = {'internal_domains': frozenset({'ourshop.test.invalid'}),
+                  'known_outside_domains': frozenset({'supplier.example'})}
+        punycode = 'оurshop'  # Cyrillic o
+        cases = {'a@OurShop.Test.Invalid': 'internal', 'a@supplier.example': 'known_outside',
+                 'a@оurshop.test.invalid': 'lookalike', 'a@ｏurshop.test.invalid': 'lookalike',
+                 f"a@{punycode.encode('idna').decode()}.test.invalid": 'lookalike',
+                 'a@ourhsop.test.invalid': 'lookalike', 'a@ourshopp.test.invalid': 'lookalike',
+                 'a@ourshop.test.invalid.billing.example': 'lookalike',
+                 'a@mail.ourshop.test.invalid': 'unknown', 'a@faraway.example': 'unknown'}
+        for sender, kind in cases.items():
+            with self.subTest(sender=sender):
+                self.assertEqual(inbox.classify_sender(sender, None, False, policy)[0], kind)
+        internal = 'a@ourshop.test.invalid'
+        self.assertEqual(inbox.classify_sender(internal, 'b@ourshop.test.invalid', True, policy)[0], 'internal')
+        self.assertEqual(inbox.classify_sender(internal, None, True, policy)[0], 'internal_from_outside_reply_to',
+                         'a Reply-To that cannot be read as one address counts as outside')
 
     def test_remote_mailpit_is_refused(self):
         p = subprocess.run([sys.executable, '-B', str(SCRIPT), '--root', str(self.root),

@@ -64,6 +64,16 @@ class IntakeScopeTest(unittest.TestCase):
         self.assertEqual(self.decision('read_file', existing)['action'], 'block')
         self.assertEqual(existing.read_text(), '{"from": "sam@supplier.example"}')
 
+    def test_no_work_originals_are_not_writable_or_readable_by_intake(self):
+        filed = self.root / 'no-work/000001'
+        filed.mkdir(parents=True)
+        (filed / 'ticket.md').write_text('kept original')
+        self.assertIn('no-work', plugin.NEVER_WRITE)
+        for path in (filed / 'ticket.md', filed / 'new.md'):
+            self.assertEqual(self.decision('write_file', path, content='x')['action'], 'block')
+        self.assertEqual(self.decision('read_file', filed / 'ticket.md')['action'], 'block')
+        self.assertEqual((filed / 'ticket.md').read_text(), 'kept original')
+
     def test_denies_other_tool_and_out_of_scope_spellings(self):
         attempts = [self.decision('patch', self.order, mode='patch'), self.decision('terminal', command='type a'),
                     self.decision('read_file', self.item, sid='different'), self.decision('search_files', self.root / 'inbox', pattern='*'),

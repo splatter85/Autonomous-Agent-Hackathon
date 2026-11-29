@@ -6,6 +6,7 @@ import json
 import os
 import re
 import shutil
+import sqlite3
 import sys
 import tempfile
 import time
@@ -14,8 +15,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote, urlencode, urlsplit
 
-from local_files import (LockBusy, has_complete_order, is_redirected, local_directory, lock_held,
+from local_files import (LockBusy, has_complete_order, is_redirected, local_directory, lock_held, order_header,
                          order_predates_capture, process_lock, regular_file, serialized, write_json)
+
+# A scan failure that must not kill the watcher: files, Mailpit, and the SQLite scan lock.
+SCAN_ERRORS = (OSError, ValueError, KeyError, http.client.HTTPException, sqlite3.Error)
 
 
 @dataclass(frozen=True)
@@ -89,45 +93,107 @@ class Mailpit:
             start += len(page)
 
     def save(self, entry: Submission, target: Path) -> list[dict]:
+        """Save the raw message and each attachment. One attachment that cannot be fetched becomes a
+        placeholder note; a dropped connection (OSError) still retries the whole message next scan."""
         route = '/api/v1/message/' + quote(entry.source_id, safe='')
         (target / 'message.eml').write_bytes(self.get(route + '/raw'))
         metadata = json.loads(self.get(route))
         result = []
         seen = set()
         for part in (metadata.get('Attachments') or []) + (metadata.get('Inline') or []):
-            part_id = part['PartID']
-            if (not isinstance(part_id, str) or not re.fullmatch(r'[A-Za-z0-9_.-]+', part_id)
-                    or part_id in ('.', '..')):
-                raise ValueError('invalid Mailpit attachment ID')
-            if part_id in seen:
+            part = part if isinstance(part, dict) else {}
+            part_id, original_name = part.get('PartID'), _text_or_none(part.get('FileName'))
+            details = {'part_id': part_id if isinstance(part_id, str) else None,
+                       'media_type': _text_or_none(part.get('ContentType'))}
+            try:
+                if (not isinstance(part_id, str) or not re.fullmatch(r'[A-Za-z0-9_.-]+', part_id)
+                        or part_id in ('.', '..')):
+                    raise ValueError('invalid Mailpit attachment ID')
+                if part_id in seen:
+                    continue
+                seen.add(part_id)
+                data = self.get(route + '/part/' + quote(part_id, safe=''))
+            except (ValueError, http.client.HTTPException) as exc:
+                result.append(unavailable_attachment(target, len(result) + 1, original_name, exc) | details)
                 continue
-            seen.add(part_id)
-            data = self.get(route + '/part/' + quote(part_id, safe=''))
-            original_name = part.get('FileName')
-            saved = save_attachment(target, len(result) + 1, data, original_name)
-            result.append({'file': saved, 'original_name': original_name,
-                           'part_id': part_id, 'media_type': part.get('ContentType')})
+            result.append(save_attachment(target, len(result) + 1, data, original_name) | details)
         return result
 
 
-def save_attachment(target: Path, index: int, data: bytes, original_name: str | None) -> str:
+def _text_or_none(value):
+    return value if isinstance(value, str) else None
+
+
+UNREADABLE = 'needs human review: not machine-readable'
+UNFETCHED = 'needs human review: attachment could not be fetched'
+IMAGE_SUFFIXES = {'.png', '.jpg', '.jpeg', '.gif', '.tif', '.tiff', '.bmp', '.webp', '.heic', '.heif'}
+IMAGE_MAGIC = (b'\x89PNG\r\n\x1a\n', b'\xff\xd8\xff', b'GIF87a', b'GIF89a', b'II*\x00', b'MM\x00*')
+
+
+def machine_readable(data: bytes, original_name: str | None) -> bool:
+    """False for images and for PDFs with no font resource (a scan): a reader would only guess.
+
+    A PDF whose fonts sit in a compressed object stream is also flagged; that errs toward review.
+    """
+    suffix = Path(original_name or '').suffix.casefold()
+    if suffix in IMAGE_SUFFIXES or data.startswith(IMAGE_MAGIC) or data[8:12] == b'WEBP':
+        return False
+    if suffix == '.pdf' or data.startswith(b'%PDF'):
+        return b'/Font' in data
+    return True
+
+
+def save_attachment(target: Path, index: int, data: bytes, original_name: str | None) -> dict:
+    """Byte-exact copy under a spool-chosen name; images and scans are flagged for human review."""
     (target / 'attachments').mkdir(exist_ok=True)
     suffix = Path(original_name or '').suffix.casefold()
     if suffix not in {'.csv', '.txt', '.md', '.json', '.pdf', '.xlsx', '.docx', '.png', '.jpg', '.jpeg'}:
         suffix = '.bin'
     name = f'attachments/{index:03d}{suffix}'
     (target / name).write_bytes(data)
-    return name
+    saved = {'file': name, 'original_name': original_name}
+    if not machine_readable(data, original_name):
+        saved['review'] = UNREADABLE
+    return saved
 
 
-def desk_drops(drop: Path):
-    for directory in drop.glob('*.ready'):
-        if not is_redirected(directory) and directory.is_dir():
+def unavailable_attachment(target: Path, index: int, original_name: str | None, exc: Exception) -> dict:
+    """A placeholder note in the attachment's slot, so the item still publishes and nothing is guessed."""
+    (target / 'attachments').mkdir(exist_ok=True)
+    name = f'attachments/{index:03d}.unavailable.txt'
+    reason = f'{type(exc).__name__}: {exc}'[:200]
+    (target / name).write_text(
+        'This attachment could not be fetched from Mailpit when the item was captured.\n'
+        f'Reason: {reason}\n'
+        'The complete original message, including this attachment, is message.eml in this item.\n'
+        f'{UNFETCHED}.\n', encoding='utf-8')
+    return {'file': name, 'original_name': original_name, 'unavailable': reason, 'review': UNFETCHED}
+
+
+def desk_drops(drop: Path, failed: list) -> list[Submission]:
+    """Ready drops; a listing or stat error is reported for retry and does not stop the scan."""
+    try:
+        candidates = sorted(drop.glob('*.ready'))
+    except OSError as exc:
+        failed.append({'source': 'desk-drop', 'reason': f'desk-drop listing failed ({type(exc).__name__})',
+                       'retry': True})
+        return []
+    found = []
+    for directory in candidates:
+        try:
+            if is_redirected(directory) or not directory.is_dir():
+                continue
             received = datetime.fromtimestamp(directory.stat().st_mtime, timezone.utc)
-            yield Submission('desk-drop', directory.name, received, directory)
+        except OSError as exc:
+            failed.append({'source': 'desk-drop', 'source_id': directory.name, 'reason': type(exc).__name__,
+                           'retry': True})
+            continue
+        found.append(Submission('desk-drop', directory.name, received, directory))
+    return found
 
 
 def save_desk_drop(entry: Submission, target: Path) -> list[dict]:
+    """A locked file (Windows sharing violation) raises OSError: the drop is retried next scan."""
     directory = entry.location
     if directory is None or not regular_file(directory / 'ticket.md'):
         raise ValueError('ready desk drop needs a regular ticket.md')
@@ -135,7 +201,7 @@ def save_desk_drop(entry: Submission, target: Path) -> list[dict]:
     if any(not regular_file(path) for path in files):
         raise ValueError('ready desk drop may contain regular files only')
     shutil.copyfile(directory / 'ticket.md', target / 'ticket.md')
-    return [{'file': save_attachment(target, i, path.read_bytes(), path.name), 'original_name': path.name}
+    return [save_attachment(target, i, path.read_bytes(), path.name)
             for i, path in enumerate((p for p in files if p.name != 'ticket.md'), 1)]
 
 
@@ -143,7 +209,7 @@ SENDER_RECORDS = 'sender-records'
 
 
 def _single_address(message, name: str):
-    """The bare, lowercased addr-spec when the header appears once with exactly one address."""
+    """The bare addr-spec, as written, when the header appears once with exactly one address."""
     try:
         headers = message.get_all(name) or []
         if len(headers) != 1:
@@ -151,9 +217,100 @@ def _single_address(message, name: str):
         addresses = headers[0].addresses
         if len(addresses) != 1 or not addresses[0].addr_spec or '@' not in addresses[0].addr_spec:
             return None
-        return addresses[0].addr_spec.lower()
+        return addresses[0].addr_spec
     except (AttributeError, IndexError, TypeError, ValueError):
         return None
+
+
+SENDER_POLICY = Path('owner') / 'sender-policy.json'
+# Letters a reader takes for others. Compared only to spot a lookalike, never to grant "internal".
+# Escaped so a reader can see them: Cyrillic, Greek and Latin lookalikes, then digits and a bar.
+CONFUSABLE = str.maketrans({
+    'а': 'a', 'е': 'e', 'о': 'o', 'р': 'p', 'с': 'c', 'у': 'y',
+    'х': 'x', 'і': 'i', 'ј': 'j', 'ѕ': 's', 'ԁ': 'd', 'һ': 'h',
+    'ӏ': 'l', 'ɡ': 'g', 'ο': 'o', 'α': 'a', 'ν': 'v', 'ι': 'i',
+    'κ': 'k', 'τ': 't', 'ρ': 'p', 'ε': 'e', 'ı': 'i',
+    '0': 'o', '1': 'l', '|': 'l'})
+
+
+def _exact_domain(address: str | None) -> str | None:
+    """The domain for exact comparison: ASCII only, so no Unicode case mapping can make a match."""
+    if not address:
+        return None
+    domain = address.rpartition('@')[2].rstrip('.')
+    return domain.lower() if domain.isascii() and domain else None
+
+
+def _skeleton(domain: str) -> str:
+    import unicodedata
+    labels = []
+    for label in unicodedata.normalize('NFKC', domain).lower().rstrip('.').split('.'):
+        if label.startswith('xn--'):
+            try:
+                label = label.encode('ascii').decode('idna')
+            except UnicodeError:
+                pass
+        labels.append(label)
+    text = '.'.join(labels).translate(CONFUSABLE)
+    return text.replace('rn', 'm').replace('vv', 'w')
+
+
+def _distance(a: str, b: str) -> int:
+    """Edit distance counting an adjacent swap as one edit (optimal string alignment)."""
+    rows = [list(range(len(b) + 1))]
+    for i, x in enumerate(a, 1):
+        row = [i]
+        for j, y in enumerate(b, 1):
+            cost = min(rows[-1][j] + 1, row[j - 1] + 1, rows[-1][j - 1] + (x != y))
+            if i > 1 and j > 1 and x == b[j - 2] and a[i - 2] == y:
+                cost = min(cost, rows[-2][j - 2] + 1)
+            row.append(cost)
+        rows.append(row)
+    return rows[-1][-1]
+
+
+def load_sender_policy(root: Path) -> tuple[dict | None, str | None]:
+    """The owner's internal and known-outside domains, or (None, problem). Absent means all unknown."""
+    path = root / SENDER_POLICY
+    if not path.exists() and not is_redirected(path):
+        return None, None
+    try:
+        if is_redirected(path.parent) or not regular_file(path):
+            raise ValueError
+        data = json.loads(path.read_bytes())
+        policy = {}
+        for key in ('internal_domains', 'known_outside_domains'):
+            values = data.get(key, [])
+            if not isinstance(values, list):
+                raise ValueError
+            domains = {_exact_domain('@' + value) if isinstance(value, str) else None for value in values}
+            if None in domains:
+                raise ValueError
+            policy[key] = frozenset(domains)
+        return policy, None
+    except (OSError, ValueError, AttributeError):
+        return None, f'{SENDER_POLICY.as_posix()} is unreadable; every sender is recorded as unknown'
+
+
+def classify_sender(sender: str | None, reply_to: str | None, has_reply_to: bool,
+                    policy: dict | None) -> tuple[str, str | None]:
+    """(sender_kind, lookalike_of). Internal and known-outside need exact domain equality."""
+    if policy is None or not sender:
+        return 'unknown', None
+    internal = policy['internal_domains']
+    domain = _exact_domain(sender)
+    if domain in internal:
+        if has_reply_to and _exact_domain(reply_to) not in internal:
+            return 'internal_from_outside_reply_to', None
+        return 'internal', None
+    if domain in policy['known_outside_domains']:
+        return 'known_outside', None
+    shape = _skeleton(sender.rpartition('@')[2])
+    for own in sorted(internal):  # a near spelling, a homoglyph, or the real name used as a prefix
+        own_shape = _skeleton(own)
+        if _distance(shape, own_shape) <= 2 or shape.startswith(own_shape + '.'):
+            return 'lookalike', own
+    return 'unknown', None
 
 
 def _single_text(message, name: str):
@@ -164,15 +321,27 @@ def _single_text(message, name: str):
         return None
 
 
-def sender_record(raw: bytes, number: str, source_id: str) -> dict:
-    """Model-free sender facts from the captured headers; the reply helper matches on these."""
+def sender_record(raw: bytes, number: str, source_id: str, sender_policy: dict | None = None) -> dict:
+    """Model-free sender facts from the captured headers; the reply helper matches on these.
+
+    sender_kind and lookalike_of were added to v1 without a schema bump: readers ignore extra keys.
+    """
     from email import policy
     from email.parser import BytesParser
     message = BytesParser(policy=policy.default).parsebytes(raw, headersonly=True)
+    sender, reply_to = _single_address(message, 'From'), _single_address(message, 'Reply-To')
+    try:
+        has_reply_to = bool(message.get_all('Reply-To'))
+    except (TypeError, ValueError):
+        has_reply_to = True
+    kind, near = classify_sender(sender, reply_to, has_reply_to, sender_policy)
     return {'schema': 'ethos.sender-record.v1', 'number': number,
-            'from': _single_address(message, 'From'), 'message_id': _single_text(message, 'Message-ID'),
-            'subject': _single_text(message, 'Subject'), 'reply_to': _single_address(message, 'Reply-To'),
-            'source': 'mailpit', 'source_id': source_id}
+            'from': sender.lower() if sender else None, 'message_id': _single_text(message, 'Message-ID'),
+            'subject': _single_text(message, 'Subject'), 'reply_to': reply_to.lower() if reply_to else None,
+            'source': 'mailpit', 'source_id': source_id, 'sender_kind': kind, 'lookalike_of': near}
+
+
+ARCHIVES = ('originals', 'no-work')
 
 
 def publish_sender_record(root: Path, record: dict) -> Path:
@@ -180,7 +349,7 @@ def publish_sender_record(root: Path, record: dict) -> Path:
     folder = local_directory(root / SENDER_RECORDS, create=True)
     path = folder / f"{record['number']}.json"
     if path.exists() or is_redirected(path):
-        published = any((root / parent / record['number']).exists() for parent in ('inbox', 'originals'))
+        published = any((root / parent / record['number']).exists() for parent in ('inbox', *ARCHIVES))
         if published or is_redirected(path):
             raise ValueError(f"sender record already exists for item {record['number']}")
         stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
@@ -213,9 +382,9 @@ def read_manifest(item: Path):
 HIGH_WATER = '.inbox-high-water.json'
 
 
-def highest_number(root: Path, inbox: Path, originals: Path) -> int:
-    """The highest number ever used: live, archived, set aside, sender records or the durable mark."""
-    seen = [int(item.name) for item in numbered_items(inbox) + numbered_items(originals)]
+def highest_number(root: Path, *folders: Path) -> int:
+    """The highest number ever used: live, archived, no-work, set aside, sender records or the mark."""
+    seen = [int(item.name) for folder in folders for item in numbered_items(folder)]
     for folder, pattern in ((root / QUARANTINE, r'([0-9]{6,})-.*'), (root / QUARANTINE, r'sender-([0-9]{6,})-.*'),
                             (root / SENDER_RECORDS, r'([0-9]{6,})\.json')):
         if folder.is_dir():
@@ -241,47 +410,66 @@ def quarantine(item: Path, root: Path) -> str:
     return f'{QUARANTINE}/{target.name}'
 
 
-def complete_orders(inbox: Path, orders: Path, originals: Path) -> tuple[list[str], list[dict]]:
-    """Archive items whose order is complete and was written after the item was captured."""
-    moved, held = [], []
+def complete_orders(inbox: Path, orders: Path, originals: Path, no_work: Path):
+    """Archive items whose order is complete and was written after the item was captured.
+
+    An order whose header reads "Work requested: No" sends the item to no-work/ instead of
+    originals/; any other complete order (Yes, or a header the monitor will flag) goes to originals/.
+    A move that fails (a file held open) is reported under held and retried next scan.
+    """
+    moved, no_work_moved, held = [], [], []
     for item in numbered_items(inbox):
         order = orders / item.name / 'order.md'
-        destination = originals / item.name
-        if not has_complete_order(order):
+        try:
+            if not has_complete_order(order):
+                continue
+            if order_predates_capture(order, item / 'source.json'):
+                held.append({'number': item.name, 'reason': 'order was written before the item was captured'})
+                continue
+            answer, _ = order_header(order, item.name)
+            if any((folder / item.name).exists() or is_redirected(folder / item.name)
+                   for folder in (originals, no_work)):
+                held.append({'number': item.name, 'reason': 'archive already exists for this item'})
+                continue
+            item.rename((no_work if answer == 'no' else originals) / item.name)
+        except OSError as exc:
+            held.append({'number': item.name, 'reason': f'archive move failed ({type(exc).__name__}); retried'})
             continue
-        if order_predates_capture(order, item / 'source.json'):
-            held.append({'number': item.name, 'reason': 'order was written before the item was captured'})
-            continue
-        if destination.exists() or is_redirected(destination):
-            held.append({'number': item.name, 'reason': 'archive already exists for this item'})
-            continue
-        item.rename(destination)
-        moved.append(item.name)
-    return moved, held
+        (no_work_moved if answer == 'no' else moved).append(item.name)
+    return moved, no_work_moved, held
+
+
+SCAN_LOCK_TIMEOUT = 15
 
 
 def scan(root: Path, mail: Mailpit | None) -> dict:
-    with serialized(root, '.inbox-lock.sqlite'):
-        names = ('inbox', 'originals', 'work-orders', 'review-pile', 'desk-drop', 'output', '.inbox-staging')
-        inbox, originals, orders, _, drop, _, staging = (
+    with serialized(root, '.inbox-lock.sqlite', SCAN_LOCK_TIMEOUT):
+        names = ('inbox', 'originals', 'no-work', 'work-orders', 'review-pile', 'desk-drop', 'output',
+                 '.inbox-staging')
+        inbox, originals, no_work, orders, _, drop, _, staging = (
             local_directory(root / name, create=True) for name in names)
         # Numbers are never reused, even for a folder that is set aside below.
-        counter = highest_number(root, inbox, originals)
+        counter = highest_number(root, inbox, originals, no_work)
         quarantined, skipped = [], []
         for item in numbered_items(inbox):
             if read_manifest(item) is None:  # not published by this spool: set aside, keep scanning
-                quarantined.append({'number': item.name, 'reason': 'no valid source.json',
-                                    'moved_to': quarantine(item, root)})
-        moved, held = complete_orders(inbox, orders, originals)
+                try:
+                    quarantined.append({'number': item.name, 'reason': 'no valid source.json',
+                                        'moved_to': quarantine(item, root)})
+                except OSError as exc:
+                    skipped.append({'number': item.name, 'reason': f'could not set aside ({type(exc).__name__})'})
+        moved, no_work_moved, held = complete_orders(inbox, orders, originals, no_work)
         known = set()
-        for item in numbered_items(inbox) + numbered_items(originals):
+        for item in numbered_items(inbox) + numbered_items(originals) + numbered_items(no_work):
             data = read_manifest(item)
             if data is None:
-                skipped.append({'number': item.name, 'reason': 'archived item has no valid source.json'})
+                if item.parent != inbox:
+                    skipped.append({'number': item.name, 'reason': 'archived item has no valid source.json'})
                 continue
             known.add((data['source'], data['source_id']))
         failed, mail_error = [], None
-        submissions = list(desk_drops(drop))
+        policy, policy_error = load_sender_policy(root) if mail else (None, None)
+        submissions = desk_drops(drop, failed)
         if mail:
             try:
                 submissions += list(mail.list_messages(failed))
@@ -294,8 +482,9 @@ def scan(root: Path, mail: Mailpit | None) -> dict:
             if identity in known or (mail_down and entry.kind == 'mailpit'):
                 continue
             number = f'{counter + 1:06d}'
-            scratch = Path(tempfile.mkdtemp(prefix='capture-', dir=staging))
+            scratch = None
             try:
+                scratch = Path(tempfile.mkdtemp(prefix='capture-', dir=staging))
                 try:
                     attachments = mail.save(entry, scratch) if entry.kind == 'mailpit' else save_desk_drop(entry, scratch)
                 except (ValueError, KeyError, TypeError, http.client.HTTPException) as exc:
@@ -307,31 +496,41 @@ def scan(root: Path, mail: Mailpit | None) -> dict:
                                    'reason': type(exc).__name__, 'retry': True})
                     mail_down = mail_down or entry.kind == 'mailpit'
                     continue
-                write_json(scratch / 'source.json', {
-                    'number': number, 'source': entry.kind, 'source_id': entry.source_id,
-                    'received_utc': entry.received.isoformat(), 'attachments': attachments,
-                })
-                write_json(root / HIGH_WATER, {'last': number}, replace=True)  # before the number is visible
+                manifest = {'number': number, 'source': entry.kind, 'source_id': entry.source_id,
+                            'received_utc': entry.received.isoformat(), 'attachments': attachments}
                 record = None
-                if entry.kind == 'mailpit':  # lands just before the item is published
-                    record = publish_sender_record(root, sender_record(
-                        (scratch / 'message.eml').read_bytes(), number, entry.source_id))
+                if entry.kind == 'mailpit':
+                    record = sender_record((scratch / 'message.eml').read_bytes(), number, entry.source_id, policy)
+                    manifest['sender_kind'] = record['sender_kind']
+                    if record['lookalike_of']:
+                        manifest['lookalike_of'] = record['lookalike_of']
+                review = [f"{row['file']}: {row['review']}" for row in attachments if row.get('review')]
+                if review:
+                    manifest['needs_human_review'] = review
+                write_json(scratch / 'source.json', manifest)
+                write_json(root / HIGH_WATER, {'last': number}, replace=True)  # before the number is visible
+                counter = int(number)  # spent even if publishing fails below
+                published = publish_sender_record(root, record) if record else None  # just before the item
                 try:
                     scratch.rename(inbox / number)
                 except OSError:
-                    if record is not None:
-                        record.unlink(missing_ok=True)
+                    if published is not None:
+                        published.unlink(missing_ok=True)
                     raise
+            except (OSError, ValueError, KeyError, TypeError) as exc:  # this entry only; retried next scan
+                failed.append({'source': entry.kind, 'source_id': entry.source_id,
+                               'reason': f'could not publish ({type(exc).__name__})', 'retry': True})
+                mail_down = mail_down or entry.kind == 'mailpit'  # later mail waits, as above
+                continue
             finally:
-                if scratch.exists():
-                    shutil.rmtree(scratch)
-            counter += 1
+                if scratch is not None and scratch.exists():
+                    shutil.rmtree(scratch, ignore_errors=True)
             known.add(identity)
             saved.append(number)
         result = {'saved': saved, 'archived': moved, 'failed': failed,
                   'waiting': [p.name for p in numbered_items(inbox)]}
-        for key, value in (('held', held), ('quarantined', quarantined), ('skipped', skipped),
-                           ('mail_error', mail_error)):
+        for key, value in (('no_work', no_work_moved), ('held', held), ('quarantined', quarantined),
+                           ('skipped', skipped), ('mail_error', mail_error), ('sender_policy_error', policy_error)):
             if value:
                 result[key] = value
         return result
@@ -418,12 +617,13 @@ def run_loop(root: Path, mail, action: str) -> None:
             return
         try:
             result = scan(root, mail)
-            standing = json.dumps([result.get(key) for key in ('failed', 'held', 'skipped', 'mail_error')])
-            if (action == 'scan' or result['saved'] or result['archived'] or result.get('quarantined')
-                    or standing != reported):
+            standing = json.dumps([result.get(key) for key in ('failed', 'held', 'skipped', 'mail_error',
+                                                              'sender_policy_error')])
+            if (action == 'scan' or result['saved'] or result['archived'] or result.get('no_work')
+                    or result.get('quarantined') or standing != reported):
                 print(json.dumps(result), flush=True)  # a standing problem is reported once, not every 2 s
             reported = standing
-        except (OSError, ValueError, KeyError, http.client.HTTPException) as exc:
+        except SCAN_ERRORS as exc:  # e.g. the scan lock is busy: report it, try again next pass
             if action == 'scan':
                 raise
             print(f'Inbox scan did not finish: {exc}', file=sys.stderr, flush=True)
@@ -478,7 +678,7 @@ def main():
         run_loop(root, mail, 'scan')
     except KeyboardInterrupt:
         return
-    except (OSError, ValueError, KeyError, http.client.HTTPException) as exc:
+    except SCAN_ERRORS as exc:
         parser.exit(1, f'Inbox scan did not finish: {exc}\n')
 
 

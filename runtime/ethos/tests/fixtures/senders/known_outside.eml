@@ -1,0 +1,11 @@
+Return-Path: <sam@supplier.example>
+From: Sam Supplier <sam@supplier.example>
+To: Receiving <receiving@ourshop.test.invalid>
+Subject: Packing slip for PO 4471
+Message-ID: <sender-known-outside-02@supplier.example>
+Date: Sun, 29 Nov 2026 02:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Synthetic sender-kind fixture (known_outside). Every address here is made up.

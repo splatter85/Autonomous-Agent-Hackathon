@@ -49,13 +49,40 @@ def order_predates_capture(order: Path, manifest: Path) -> bool:
         return True
 
 
+def _header_words(line: bytes) -> str:
+    text = line.decode('utf-8', errors='replace').lstrip('﻿').replace('*', '').strip()
+    return ' '.join(text.split()).casefold()
+
+
+def order_header(order: Path, number: str) -> tuple[str | None, str | None]:
+    """('yes'|'no', None) for a readable header, else (None, reason).
+
+    Tolerates trivial slips (case, bold, a missing or doubled full stop, spacing, extra blank
+    lines); a wrong item number or a missing Work requested line is a flag, not a guess.
+    """
+    with order.open('rb') as stream:
+        lines = [stream.readline(256) for _ in range(8)]
+    content = [_header_words(line) for line in lines if line.strip()]
+    if len(content) < 2:
+        return None, 'order header is incomplete'
+    heading = re.fullmatch(r'#*\s*work order\s+([0-9]{6,})\.*', content[0])
+    if not heading:
+        return None, 'first line is not "# Work order NNNNNN"'
+    if heading.group(1) != number:
+        return None, f'header names item {heading.group(1)}, not {number}'
+    marker = re.fullmatch(r'work requested\s*:\s*(yes|no)\s*\.*', content[1])
+    if not marker:
+        return None, 'no "Work requested: Yes." or "Work requested: No." line after the heading'
+    return marker.group(1), None
+
+
 @contextmanager
-def serialized(root: Path, lock_name: str):
+def serialized(root: Path, lock_name: str, timeout: float = 15):
     """Take an OS-released SQLite write lock; state lives in the published files."""
     lock = root / lock_name
     if lock.exists() and not regular_file(lock) or is_redirected(lock):
         raise ValueError('unexpected lock path')
-    db = sqlite3.connect(lock, timeout=15)
+    db = sqlite3.connect(lock, timeout=timeout)
     try:
         db.execute('BEGIN IMMEDIATE')
         yield

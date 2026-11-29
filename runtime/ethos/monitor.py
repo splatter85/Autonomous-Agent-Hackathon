@@ -29,8 +29,8 @@ from contextlib import contextmanager, suppress
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from local_files import (canonical_order, has_complete_order, is_redirected, local_directory, order_predates_capture,  # noqa: E402
-                         write_json)
+from local_files import (canonical_order, has_complete_order, is_redirected, local_directory, order_header,  # noqa: E402
+                         order_predates_capture, write_json)
 from monitor_policy import Observation, choose  # noqa: E402
 import objectives  # noqa: E402
 import owner_controls  # noqa: E402
@@ -511,9 +511,9 @@ def quiet_worker_recovery(state, binding, db, admission, input_seq, continuation
 
 
 def ingested_drop_names(root: Path) -> set[str]:
-    """Drop names the spool has already recorded, from either the live or the archived item."""
+    """Drop names the spool has already recorded, from the live, archived or no-work item."""
     recorded = set()
-    for parent in ('inbox', 'originals'):
+    for parent in ('inbox', 'originals', 'no-work'):
         for source in (root / parent).glob('*/source.json'):
             try:
                 value = json.loads(source.read_bytes()).get('source_id')
@@ -568,33 +568,6 @@ def inbox_waiting(root: Path) -> list[str]:
         if not done:
             waiting.append(item.name)
     return waiting
-
-
-def _header_words(line: bytes) -> str:
-    text = line.decode('utf-8', errors='replace').lstrip('\ufeff').replace('*', '').strip()
-    return ' '.join(text.split()).casefold()
-
-
-def order_header(order: Path, number: str) -> tuple[str | None, str | None]:
-    """('yes'|'no', None) for a readable header, else (None, reason).
-
-    Tolerates trivial slips (case, bold, a missing or doubled full stop, spacing, extra blank
-    lines); a wrong item number or a missing Work requested line is a flag, not a guess.
-    """
-    with order.open('rb') as stream:
-        lines = [stream.readline(256) for _ in range(8)]
-    content = [_header_words(line) for line in lines if line.strip()]
-    if len(content) < 2:
-        return None, 'order header is incomplete'
-    heading = re.fullmatch(r'#*\s*work order\s+([0-9]{6,})\.*', content[0])
-    if not heading:
-        return None, 'first line is not "# Work order NNNNNN"'
-    if heading.group(1) != number:
-        return None, f'header names item {heading.group(1)}, not {number}'
-    marker = re.fullmatch(r'work requested\s*:\s*(yes|no)\s*\.*', content[1])
-    if not marker:
-        return None, 'no "Work requested: Yes." or "Work requested: No." line after the heading'
-    return marker.group(1), None
 
 
 def worker_order_scan(root: Path, desk: dict) -> tuple[str | None, list[dict]]:
