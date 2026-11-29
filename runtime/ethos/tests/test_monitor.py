@@ -17,6 +17,12 @@ import monitor_policy  # noqa: E402
 import objectives  # noqa: E402
 
 WORKER = 'local-' + 'a' * 64
+
+
+def bind_package(root, number):
+    """Record originals/N/package.json for a hand-built archive, as inbox.complete_orders does."""
+    record = monitor.publication.package_record(root, number)
+    (root / 'originals' / number / 'package.json').write_text(json.dumps(record), encoding='utf-8')
 INTAKE = 'local-' + 'b' * 64
 
 
@@ -573,11 +579,13 @@ class MonitorTest(unittest.TestCase):
         if full:
             text += '\nEND OF ORDER\n'
         order.write_text(text, encoding='utf-8')
+        bind_package(self.root, number)  # as the spool records it at archive (ECH-6)
         return f'work-orders/{number}/order.md'
 
     def write_order(self, number, header_lines):
         order = self.root / 'work-orders' / number / 'order.md'
         order.write_text('\n'.join(header_lines) + '\n\nEND OF ORDER\n', encoding='utf-8')
+        bind_package(self.root, number)  # archived as written: this test is about header reading
 
     def test_trivial_header_slips_are_read_and_others_are_flagged_not_dropped(self):
         self.desk()
@@ -596,10 +604,11 @@ class MonitorTest(unittest.TestCase):
         self.archived_order('000003', 'No')
         nxt, flags = monitor.worker_order_scan(self.root, {})
         self.assertIsNone(nxt)
-        self.assertEqual([f['number'] for f in flags], ['000001', '000002'])
+        self.assertEqual([f['number'] for f in flags], ['000001', '000002', '000003'])
         self.assertIn('000009', flags[1]['reason'])
+        self.assertIn('Work requested: No', flags[2]['reason'])  # ECH-6: held visibly, not skipped
         _, record = self.once('worker')
-        self.assertEqual([f['number'] for f in record['order_flags']], ['000001', '000002'])
+        self.assertEqual([f['number'] for f in record['order_flags']], ['000001', '000002', '000003'])
 
     def test_order_written_before_its_item_was_captured_is_flagged_not_offered(self):
         self.desk()
@@ -676,6 +685,59 @@ class MonitorTest(unittest.TestCase):
         self.desk(task={'id': 'pending', 'state': 'waiting', 'order': self.archived_order('000001', 'Yes')})
         gw, record = self.once('worker')
         self.assertEqual((record['action'], record['execution'], gw.submits), ('wait', 'waiting_reply', []))
+
+    # --- ECH-6 H-04: the offer recomputes the archived package -------------------------------------
+
+    def archive_through_the_spool(self, number, attachments=None):
+        import inbox
+        item = self.root / 'inbox' / number
+        item.mkdir(parents=True)
+        (item / 'source.json').write_text(json.dumps({'number': number, 'source': 'desk-drop',
+                                                      'source_id': number}), encoding='utf-8')
+        order = self.root / 'work-orders' / number / 'order.md'
+        order.parent.mkdir(parents=True)
+        order.write_text(f'# Work order {number}\n\nWork requested: Yes.\n\nEND OF ORDER\n', encoding='utf-8')
+        for name, text in (attachments or {}).items():
+            (order.parent / name).write_text(text, encoding='utf-8')
+        for folder in ('originals', 'no-work'):
+            (self.root / folder).mkdir(exist_ok=True)
+        moved, _, held = inbox.complete_orders(self.root / 'inbox', self.root / 'work-orders',
+                                               self.root / 'originals', self.root / 'no-work')
+        self.assertEqual((moved, held), ([number], []))
+        return order
+
+    def test_a_package_changed_after_archive_is_held_visibly_and_never_offered(self):
+        self.desk()
+        orders = {n: self.archive_through_the_spool(n, {'counts.txt': 'count=10\n'})
+                  for n in ('000001', '000002', '000003', '000004', '000005')}
+        orders['000001'].write_text('# Work order 000001\n\nWork requested: Yes.\n\nCHANGED\n\nEND OF ORDER\n')
+        (orders['000002'].parent / 'counts.txt').write_text('count=99\n')
+        (orders['000003'].parent / 'counts.txt').unlink()
+        (orders['000004'].parent / 'extra.txt').write_text('count=99\n')
+        nxt, flags = monitor.worker_order_scan(self.root, {})
+        self.assertEqual(nxt, '000005')
+        self.assertEqual([f['number'] for f in flags], ['000001', '000002', '000003', '000004'])
+        for flag, path in zip(flags, ('order.md', 'counts.txt', 'counts.txt', 'extra.txt')):
+            self.assertTrue(flag['reason'].startswith('held: work-order package differs from its archive manifest'))
+            self.assertTrue(flag['hold'])
+            self.assertIn(f'work-orders/{flag["number"]}/{path}', flag['reason'])
+        _, record = self.once('worker')
+        self.assertEqual(record['identity'], 'worker:order:000005')
+        self.assertEqual([f['number'] for f in record['order_flags']], ['000001', '000002', '000003', '000004'])
+
+    def test_legacy_incomplete_and_no_orders_in_originals_are_held_not_skipped(self):
+        self.desk()
+        self.archived_order('000001', 'Yes')
+        (self.root / 'originals/000001/package.json').unlink(missing_ok=True)  # a pre-ECH-6 archive
+        self.archived_order('000002', 'Yes', full=False)
+        self.archived_order('000003', 'No')
+        nxt, flags = monitor.worker_order_scan(self.root, {})
+        self.assertIsNone(nxt)
+        self.assertEqual([(f['number'], f['reason']) for f in flags], [
+            ('000001', 'unbound (no manifest, legacy): held until the owner binds it with inbox.py bind'),
+            ('000002', 'held: archived order is missing or not complete (no END OF ORDER line)'),
+            ('000003', 'held: archived order in originals reads Work requested: No'),
+        ])
 
     def test_a_closed_order_is_not_readmitted(self):
         self.desk()

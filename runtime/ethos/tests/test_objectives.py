@@ -31,6 +31,24 @@ class ObjectivesTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return json.loads(result.stdout)
 
+    def archive(self, number, *, yes=True, attachments=None):
+        """Capture and archive an item through the real spool step (inbox.complete_orders)."""
+        import inbox
+        item = self.root / 'inbox' / number
+        item.mkdir(parents=True)
+        (item / 'ticket.md').write_text('synthetic ticket')
+        (item / 'source.json').write_text(json.dumps({'number': number, 'source': 'desk-drop', 'source_id': number}))
+        order = self.root / 'work-orders' / number / 'order.md'
+        order.parent.mkdir(parents=True)
+        order.write_text(f"# Work order {number}\n\nWork requested: {'Yes' if yes else 'No'}.\n\nEND OF ORDER\n")
+        for name, text in (attachments or {}).items():
+            (order.parent / name).write_text(text)
+        for folder in ('originals', 'no-work'):
+            (self.root / folder).mkdir(exist_ok=True)
+        inbox.complete_orders(self.root / 'inbox', self.root / 'work-orders', self.root / 'originals',
+                              self.root / 'no-work')
+        return order
+
     def test_starts_off_and_status_does_not_mutate(self):
         state = self.run_cli('status')
         self.assertFalse(state['run']['enabled'])
@@ -106,6 +124,8 @@ class ObjectivesTest(unittest.TestCase):
 
     def test_worker_parks_only_a_waiting_task_and_resumes_it_when_the_slot_is_free(self):
         worker = self.bind()
+        self.archive('000001')
+        self.archive('000002')
         self.run_cli('task', '--id', 'first', '--order', '000001', '--state', 'open')
         self.assertIn('state waiting', self.run_cli('park', '--session', worker, '--id', 'first', ok=False))
         self.run_cli('task', '--id', 'first', '--state', 'waiting', '--dependency', 'supplier reply')
@@ -185,6 +205,7 @@ class ObjectivesTest(unittest.TestCase):
         self.assertEqual(self.run_cli('status'), held)
 
     def test_task_transition_records_then_closes_with_evidence(self):
+        self.archive('000001')
         out = self.run_cli('task', '--id', 'task-000001', '--order', 'work-orders/000001/order.md',
                            '--state', 'open', '--evidence', 'output/report.md')
         self.assertEqual(out['current_task']['id'], 'task-000001')
@@ -193,7 +214,9 @@ class ObjectivesTest(unittest.TestCase):
         closed = self.run_cli('task', '--id', 'task-000001', '--close')
         self.assertIsNone(closed['current_task'])
         self.assertEqual(closed['closed_tasks'], 1)
-        self.assertEqual(self.run_cli('status')['closed_tasks'][0], {
+        recorded = self.run_cli('status')['closed_tasks'][0]
+        recorded.pop('package', None)  # the admission binding, checked in its own test
+        self.assertEqual(recorded, {
             'id': 'task-000001', 'order': 'work-orders/000001/order.md', 'state': 'closed',
             'evidence': ['output/report.md'], 'dependencies': [],
         })
@@ -219,6 +242,7 @@ class ObjectivesTest(unittest.TestCase):
         self.assertIsNotNone(self.run_cli('status')['current_task'])
         self.run_cli('task', '--id', 'a', '--close', '--order', str(self.root / 'work-orders' / '000007' / 'order.md'))
         self.assertEqual(self.run_cli('status')['closed_tasks'][-1]['order'], 'work-orders/000007/order.md')
+        self.archive('000008')
         self.run_cli('task', '--id', 'b', '--state', 'open', '--order', 'work-orders\\000008\\order.md')
         self.assertEqual(self.run_cli('status')['current_task']['order'], 'work-orders/000008/order.md')
         self.run_cli('task', '--id', 'b', '--close')
@@ -228,6 +252,8 @@ class ObjectivesTest(unittest.TestCase):
 
     def test_one_task_per_work_order_closed_or_still_held(self):
         worker = self.bind()
+        for number in ('000001', '000002', '000003'):
+            self.archive(number)
         self.run_cli('task', '--id', 'first', '--order', '000001', '--state', 'open')
         self.run_cli('task', '--id', 'first', '--close')
         # A closed order gets no new task, in any spelling, opened or closed straight away.
@@ -252,6 +278,67 @@ class ObjectivesTest(unittest.TestCase):
         self.run_cli('task', '--id', 'third', '--order', '000003', '--state', 'open')
         self.run_cli('task', '--id', 'third', '--order', '000003', '--state', 'waiting')
         self.assertEqual(self.run_cli('task', '--id', 'third', '--close', '--order', '000003')['closed_tasks'], 3)
+
+    # --- ECH-6 H-04 consume boundary and TASK-STALE-01 ---------------------------------------------
+
+    def test_admission_binds_the_archived_package_manifest(self):
+        import hashlib
+        self.archive('000001', attachments={'counts.txt': 'count=10\n'})
+        manifest = self.root / 'originals/000001/package.json'
+        out = self.run_cli('task', '--id', 'a', '--order', '000001', '--state', 'open')
+        self.assertEqual(out['current_task']['package'], {
+            'manifest': 'originals/000001/package.json',
+            'manifest_sha256': hashlib.sha256(manifest.read_bytes()).hexdigest(), 'files': 2})
+        # later transitions on the same order keep the admission evidence
+        kept = self.run_cli('task', '--id', 'a', '--state', 'waiting', '--dependency', 'reply')
+        self.assertEqual(kept['current_task']['package'], out['current_task']['package'])
+
+    def test_admission_holds_a_changed_legacy_unarchived_or_no_work_package(self):
+        orders = {n: self.archive(n, attachments={'counts.txt': 'count=10\n'})
+                  for n in ('000001', '000002', '000003', '000004', '000005')}
+        orders['000001'].write_text('# Work order 000001\n\nWork requested: Yes.\n\nCHANGED\n\nEND OF ORDER\n')
+        (orders['000002'].parent / 'counts.txt').write_text('count=99\n')
+        (orders['000003'].parent / 'counts.txt').unlink()
+        (orders['000004'].parent / 'extra.txt').write_text('count=99\n')
+        (self.root / 'originals/000005/package.json').unlink()
+        self.archive('000006', yes=False)
+        unarchived = self.root / 'work-orders/000007/order.md'
+        unarchived.parent.mkdir(parents=True)
+        unarchived.write_text('# Work order 000007\n\nWork requested: Yes.\n\nEND OF ORDER\n')
+        before = self.run_cli('status')
+        for number, text in (('000001', 'held: work-order package differs from its archive manifest'),
+                             ('000002', 'held: work-order package differs from its archive manifest'),
+                             ('000003', 'held: work-order package differs from its archive manifest'),
+                             ('000004', 'held: work-order package differs from its archive manifest'),
+                             ('000005', 'unbound (no manifest, legacy)'),
+                             ('000006', 'held: order was archived as no work'),
+                             ('000007', 'held: order is not archived in originals yet')):
+            with self.subTest(number=number):
+                self.assertIn(text, self.run_cli('task', '--id', f't{number}', '--order', number, '--state',
+                                                 'open', ok=False))
+        self.assertEqual(self.run_cli('status'), before, 'a held admission changes nothing')
+
+    def test_a_stale_revision_cannot_close_or_resume_a_task(self):
+        worker = self.bind()
+        self.archive('000001')
+        opened = self.run_cli('task', '--id', 'a', '--order', '000001', '--state', 'open')
+        stale = opened['revision']
+        advanced = self.run_cli('checkpoint', '--session', worker, '--id', 'a', '--next-step', 'count again')
+        self.assertGreater(advanced['revision'], stale)
+        refused = self.run_cli('task', '--id', 'a', '--close', '--expect-revision', str(stale), ok=False)
+        self.assertIn(f'stale observation: the desk record is at revision {advanced["revision"]}, not {stale}',
+                      refused)
+        self.assertEqual(self.run_cli('status')['current_task']['id'], 'a')
+        self.run_cli('task', '--id', 'a', '--state', 'waiting', '--dependency', 'reply')
+        parked = self.run_cli('park', '--session', worker, '--id', 'a')
+        self.assertIn('stale observation', self.run_cli('resume-parked', '--session', worker, '--id', 'a',
+                                                        '--expect-revision', str(stale), ok=False))
+        self.assertIsNone(self.run_cli('status')['current_task'])
+        resumed = self.run_cli('resume-parked', '--session', worker, '--id', 'a',
+                               '--expect-revision', str(parked['revision']))
+        self.assertEqual(resumed['current_task']['id'], 'a')
+        closed = self.run_cli('task', '--id', 'a', '--close', '--expect-revision', str(resumed['revision']))
+        self.assertIsNone(closed['current_task'])
 
     def test_stop_survives_a_reader_briefly_holding_the_record(self):
         import threading
