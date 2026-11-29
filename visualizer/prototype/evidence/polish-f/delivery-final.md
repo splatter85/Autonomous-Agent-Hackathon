@@ -47,3 +47,9 @@ Final NAV, exact RAM readback and records-only Git publication are filed below a
 ## Remaining separate acceptance
 
 Rick's visual preference, physical listening and fatigue checks remain open. Automated playback used real Web Audio with speakers muted. AV16 still owns actual producer coverage, consistent cuts, freshness meaning and durable restart history; AV11/AV15 and AV17 retain their owner gates. Qualified E, earlier A-D/C21 evidence, concurrent work and all live desk copies/adapters remain intact. No main merge, entry deployment, live-source change or contest submission occurred.
+
+## Final navigation
+
+Qualification and native stage completion were published and read back at `eb645d72f70e099eb4bd0f894c693aa2729a6b29`. The guarded NAV correction run `package-f-final-20261129` updates eight existing Visualizer records and retains the other four setup/source records. All twelve stable IDs remain. Its source fingerprint is `242d283646ed2e81b8173ab80c75b92a4beedf02bdc93bfa599066318991e330`.
+
+Native readback reports queue-complete, mapsCurrent/sourceCurrent true, no active packet, no unresolved paths/records and maintenance no-op. Host attempt `polish-f-final-nav` closed at generation 2 with no remaining reservation. [Report](nav-final/report.json), [submission](nav-final/submit.json), [status readback](nav-final/readback.json) and [host closeout](nav-final/host-closeout.json). The original F1/F2 NAV evidence remains unchanged in `nav/`. These scoped corrections do not establish whole-repository semantic acceptance.
