@@ -5,7 +5,6 @@
   "all_seven_production_file_hashes_match": true,
   "preserved_untracked_files": 151,
   "other_native_records_unchanged": 28,
-  "main_ref_unchanged": "77bb9f0f1758aa956f1383341ba705a790e2b983",
   "builder_head_unchanged": "33d26c30cc5ad67440f2b42b6859ff0842ff2cdd",
   "preview": [
     {
@@ -21,5 +20,15 @@
   ],
   "native_operation": "closeout-cli-6c82fb72553a200e53dcae88",
   "RAM_sha256": "0041a39f0fe3673448828f9e879fca4829740fac068b6153395097460e3761c1",
-  "independent_review": "Native QA helper separately verified raw committed source/evidence hashes, all122 originals, exact RAM bytes/identity, nine RAM source pins and all28 other board items. No discrepancy."
+  "independent_review": "Native QA helper separately verified raw committed source/evidence hashes, all122 originals, exact RAM bytes/identity, nine RAM source pins and all28 other board items. No discrepancy.",
+  "main_ref_at_prepublication_readback": "77bb9f0f1758aa956f1383341ba705a790e2b983",
+  "concurrent_main_update_after_prepublication_readback": {
+    "observed_at_utc": "2026-11-29T10:01:31.440250+00:00",
+    "before": "77bb9f0f1758aa956f1383341ba705a790e2b983",
+    "after": "a28d5b5c0bc4cb03d7c67466aa3ca62173675122",
+    "subject": "Merge Trap Pack results: first official attempt",
+    "reflog": "a28d5b5c0bc4cb03d7c67466aa3ca62173675122 main@{2026-11-29T03:57:02-06:00} merge work/hermes-trap-pack-results: Merge made by the 'ort' strategy.",
+    "package_d_production_is_ancestor": false,
+    "writes_to_main_by_this_delivery": false
+  }
 }

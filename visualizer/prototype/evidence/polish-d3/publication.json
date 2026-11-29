@@ -5,6 +5,17 @@
   "qualified_payload_commit": "f13641fc72c032ce7b12eba3bca5175ee5d7c563",
   "remote_readback": "f13641fc72c032ce7b12eba3bca5175ee5d7c563",
   "verified_at_utc": "2026-11-29T09:42:30.748766+00:00",
-  "records_only_successor": "Native filing and verified delivery receipts are committed separately after payload publication.",
-  "runtime_changed_since_qualification": false
+  "records_only_successor": "The current records-only descendant reconciles the concurrent main movement; all tested production bytes remain unchanged. Its exact published ref is captured in the completion report and Windows integration/final-publication.json.",
+  "runtime_changed_since_qualification": false,
+  "verified_records_checkpoint": "60567bd05ac78b3dfac2e4167a1648d8ebd318f3",
+  "verified_records_checkpoint_remote": "60567bd05ac78b3dfac2e4167a1648d8ebd318f3",
+  "concurrent_main_update": {
+    "observed_at_utc": "2026-11-29T10:01:31.440250+00:00",
+    "before": "77bb9f0f1758aa956f1383341ba705a790e2b983",
+    "after": "a28d5b5c0bc4cb03d7c67466aa3ca62173675122",
+    "subject": "Merge Trap Pack results: first official attempt",
+    "reflog": "a28d5b5c0bc4cb03d7c67466aa3ca62173675122 main@{2026-11-29T03:57:02-06:00} merge work/hermes-trap-pack-results: Merge made by the 'ort' strategy.",
+    "package_d_production_is_ancestor": false,
+    "writes_to_main_by_this_delivery": false
+  }
 }
