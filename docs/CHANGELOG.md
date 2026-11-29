@@ -34,6 +34,31 @@ Derived from closeout results; agents write each result once.
 ```tokenslang-change
 {
   "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-54582671bcc5658bddbd",
+  "title": "ECH-2 — Refresh baselines and reproduce findings",
+  "summary": "Codex independently verified Hermes evidence d5adea2 and closeout 292ac18 (RAM closeout-064adce8fb3ce56d1a4a, sha256 27b9e8b1df3572cf8c032c2c46d65902bb94ddb999841b1f7ac9cb7357e84d74; Crosstalk CTP0-1add75ed8656). Claude verified the Codex closeout 8749ec1769a44805ebeb64b8389d4ee23ad53172 (RAM closeout-e90ac1276555258a9498, sha256 c74f849783c59c8fb97f6d00cccdbf3c961316e65a588b22b9c037b2a050add6; handback CTP0-fa2bc682054a).",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "ethos-convergence-hardening-2",
+    "why": "ECH-2 joint completion requires two separately attributed, mutually verified local closeouts; both are now verified.",
+    "checks": [
+      "Codex independently verified the Hermes ECH-2 evidence and closeout (CTP0-1add75ed8656, as relayed by the coordinator).",
+      "Claude verified the Codex ECH-2 closeout (CTP0-fa2bc682054a, as relayed by the coordinator).",
+      "No code or runtime changed; test suites not run."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
   "id": "work-ec12c9ebf1ec4a3be243",
   "title": "Eye tracking and environmental awareness",
   "summary": "Independent eye travel, aperture constraints, eye-first turns and target reacquisition are implemented across all supported robots and views; qualified source is integrated into main.",
