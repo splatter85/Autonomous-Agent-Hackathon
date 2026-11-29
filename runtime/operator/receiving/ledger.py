@@ -15,17 +15,20 @@ somewhere (prose is fine), and any labelled `From:` / `Message-ID:` line must ma
 (address case-insensitively, Message-ID exactly). No other address in the order is ever used.
 
 register prints one JSON result. "status" is new, revision, duplicate, stale or already-registered.
-A submission is a duplicate only when its lines, including the raw text of every quantity, equal
-the shipment's current slip and every quantity is readable; a slip with an unreadable quantity is
-never a duplicate. A duplicate needs no work only when the current order's report is recorded and
+A submission is a duplicate only when its lines, including the raw text of every quantity and the
+unit each line gives, equal the shipment's current slip and every quantity is readable; a slip with
+an unreadable quantity is never a duplicate. A duplicate needs no work only when the current order's report is recorded and
 still verifies; otherwise "work" is true and the current order's work is finished first. "reply" is
 "send" only for new or revised information that arrived by email. Re-running register for the same
 order is a no-op. Purchase order and shipment IDs match regardless of case and spacing.
 """
 import argparse
+import contextlib
 import json
+import os
 import re
 import sys
+import time
 from datetime import datetime, timezone
 from email.utils import parseaddr
 from pathlib import Path
@@ -33,9 +36,56 @@ from pathlib import Path
 from desk import (LEDGER, DeskError, complete_order_text, desk_root, fingerprint, inside, norm_id, order_field,
                   parse_columns, read_table, slip_lines, write_json)
 
+LOCK = LEDGER.with_name(LEDGER.name + '.lock')
 ROUTES = ('email', 'desk-drop')
 SENDER_RECORDS = Path('sender-records')
 SENDER_SCHEMA = 'ethos.sender-record.v1'
+
+
+@contextlib.contextmanager
+def locked(root: Path, timeout: float = 30.0):
+    """Hold the ledger's lock: every load-change-save of the ledger runs inside it, so no write is lost.
+
+    An OS file lock (msvcrt on Windows, flock elsewhere) on output/receiving-ledger.json.lock; the
+    operating system releases it when the holder exits, so a crash never leaves the desk locked.
+    """
+    path = inside(root, LOCK, write=True)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, 'a+b') as handle:
+        deadline = time.monotonic() + timeout
+        while True:
+            try:
+                _lock(handle)
+                break
+            except OSError:
+                if time.monotonic() > deadline:
+                    raise DeskError(f'the ledger stayed locked for {timeout:.0f} seconds; another desk step is '
+                                    'still writing it. Try again later') from None
+                time.sleep(0.02)
+        try:
+            yield
+        finally:
+            _unlock(handle)
+
+
+if os.name == 'nt':
+    import msvcrt
+
+    def _lock(handle):
+        handle.seek(0)
+        msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+
+    def _unlock(handle):
+        handle.seek(0)
+        msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
+else:
+    import fcntl
+
+    def _lock(handle):
+        fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+    def _unlock(handle):
+        fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
 
 
 def load(root: Path) -> dict:
@@ -155,53 +205,58 @@ def register(root: Path, *, order: str, slip, po: str, shipment: str, route: str
                         'register it with --route email, even when no reply is due: the ledger records how it arrived, '
                         'and a duplicate or superseded email order is simply never answered')
     slip_path = inside(root, slip)
-    lines, issues, raw = slip_lines(read_table(slip_path, 'slip', (columns or {}).get('slip')), po, shipment)
+    units = {}
+    lines, issues, raw = slip_lines(read_table(slip_path, 'slip', (columns or {}).get('slip')), po, shipment,
+                                    units)
     if not lines:
         raise DeskError(f'{slip_path.name} has no lines for {po} / {shipment}')
-    digest = fingerprint(po, shipment, lines, raw)
+    digest = fingerprint(po, shipment, lines, raw, units)
     unreadable = any(qty is None for qty in lines.values())
-    ledger = load(root)
-    if order in ledger['orders']:
-        record, entry = find(ledger, order)
-        if entry['fingerprint'] != digest or (record['po'], record['shipment']) != (po, shipment):
-            raise DeskError(f'order {order} is already registered with different content; check the order')
-        return _result(record, entry, 'already-registered')
-    record = ledger['shipments'].setdefault(shipment_key(po, shipment), {'po': po, 'shipment': shipment,
-                                                                         'current': None, 'submissions': []})
-    entry = {'order': order, 'route': route, 'slip': slip_path.relative_to(root).as_posix(),
-             'fingerprint': digest, 'lines': lines, 'raw': raw, 'unreadable': unreadable, 'issues': issues,
-             'reply': reply, 'registered_at': now or datetime.now(timezone.utc).isoformat()}
-    current = next((e for e in record['submissions'] if e['order'] == record['current']), None)
-    if current is None:
-        entry['status'] = 'new'
-        record['current'] = order
-    elif current['fingerprint'] == digest and not unreadable:
-        entry['status'] = 'duplicate'
-        entry['duplicate_of'] = current['order']
-        # Done only if the current order's report exists and verifies; a crash before the report
-        # must not make this repeat look finished.
-        entry['work'] = not _report_done(root, record, current)
-    elif int(order) < int(current['order']):
-        entry['status'] = 'stale'
-    else:
-        entry['status'] = 'revision'
-        entry['supersedes'] = current['order']
-        record['current'] = order
-    record['submissions'].append(entry)
-    ledger['orders'][order] = shipment_key(po, shipment)
-    save(root, ledger)
+    legacy = fingerprint(po, shipment, lines, raw)   # what an entry registered before units counted holds
+    with locked(root):
+        ledger = load(root)
+        if order in ledger['orders']:
+            record, entry = find(ledger, order)
+            if entry['fingerprint'] != (digest if 'units' in entry else legacy)                     or (record['po'], record['shipment']) != (po, shipment):
+                raise DeskError(f'order {order} is already registered with different content; check the order')
+            return _result(record, entry, 'already-registered')
+        record = ledger['shipments'].setdefault(shipment_key(po, shipment), {'po': po, 'shipment': shipment,
+                                                                             'current': None, 'submissions': []})
+        entry = {'order': order, 'route': route, 'slip': slip_path.relative_to(root).as_posix(),
+                 'fingerprint': digest, 'lines': lines, 'raw': raw, 'units': units, 'unreadable': unreadable,
+                 'issues': issues, 'reply': reply, 'registered_at': now or datetime.now(timezone.utc).isoformat()}
+        current = next((e for e in record['submissions'] if e['order'] == record['current']), None)
+        if current is None:
+            entry['status'] = 'new'
+            record['current'] = order
+        elif current['fingerprint'] == digest and not unreadable:
+            entry['status'] = 'duplicate'
+            entry['duplicate_of'] = current['order']
+            # Done only if the current order's report exists and verifies; a crash before the report
+            # must not make this repeat look finished.
+            entry['work'] = not _report_done(root, record, current)
+        elif int(order) < int(current['order']):
+            entry['status'] = 'stale'
+        else:
+            entry['status'] = 'revision'
+            entry['supersedes'] = current['order']
+            record['current'] = order
+        record['submissions'].append(entry)
+        ledger['orders'][order] = shipment_key(po, shipment)
+        save(root, ledger)
     return _result(record, entry)
 
 
 def record_report(root: Path, po: str, report: str) -> None:
     """Note on each current submission of PO that REPORT verified for it (called after verification)."""
-    ledger = load(root)
-    for record in ledger['shipments'].values():
-        if record['po'] == norm_id(po):
-            for entry in record['submissions']:
-                if entry['order'] == record['current']:
-                    entry['report'] = report
-    save(root, ledger)
+    with locked(root):
+        ledger = load(root)
+        for record in ledger['shipments'].values():
+            if record['po'] == norm_id(po):
+                for entry in record['submissions']:
+                    if entry['order'] == record['current']:
+                        entry['report'] = report
+        save(root, ledger)
 
 
 def current(root: Path, po: str) -> list[dict]:
@@ -213,7 +268,7 @@ def current(root: Path, po: str) -> list[dict]:
         (entry,) = [e for e in record['submissions'] if e['order'] == record['current']]
         out.append({'po': record['po'], 'shipment': record['shipment'], 'order': entry['order'],
                     'slip': entry['slip'], 'fingerprint': entry['fingerprint'],
-                    'registered_at': entry['registered_at'],
+                    'fingerprint_has_units': 'units' in entry, 'registered_at': entry['registered_at'],
                     'superseded': [e['order'] for e in record['submissions']
                                    if e['status'] in ('new', 'revision') and e['order'] != entry['order']]})
     return sorted(out, key=lambda item: item['shipment'])

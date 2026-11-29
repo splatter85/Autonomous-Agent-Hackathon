@@ -91,7 +91,9 @@ def exercise(root, source):
             paused = objectives.pause(root, 'Await a fresh authorized dock count', WORKER)
             assert paused['current_task']['id'] == 'fixture-job' and paused['current_task']['state'] == 'open'
             assert paused['run']['enabled'] is False and paused['run']['owner_hold'] is False
-            assert 'run is off' in scan()['reason'] and len(submits) == 3
+            # A Worker's own pause is a role rest (idle pause), not an owner hold.
+            held = scan()
+            assert 'idle pause' in held['reason'] and not held['submitted'] and len(submits) == 3
             native = store.admissions.get(admission_id=wake.admission_id)
             assert native.outcome == 'completed' and native.generation > 0
             return {'ordinary_admission': ordinary.admission_id, 'recovery_admission': wake.admission_id,

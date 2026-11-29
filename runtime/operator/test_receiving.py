@@ -17,6 +17,7 @@ import sys
 import tempfile
 import threading
 import unittest
+from unittest import mock
 from email import message_from_bytes, policy
 from pathlib import Path
 
@@ -466,6 +467,90 @@ class LedgerTest(DeskCase):
             self.register('000002', path, email=True, po='PO-OTHER')
 
 
+class UnitsTest(DeskCase):
+    """H-01: a unit is part of a line's identity; quantities in different units are never compared or added."""
+    SLIP = 'purchase_order,shipment,sku,shipped_units,uom\n'
+
+    def owner_records(self, ordered: str, counted: str) -> None:
+        """ORDERED and COUNTED are 'QTY UNIT' for TAG-02, the only item."""
+        records = self.root / 'records/PO-OP2-731'
+        (records / 'purchase-order.csv').write_text(
+            'purchase_order,sku,ordered_units,uom\nPO-OP2-731,TAG-02,{},{}\n'.format(*ordered.split()), encoding='utf-8')
+        (records / 'dock-count.csv').write_text(
+            'purchase_order,shipment,sku,counted_units,uom\nPO-OP2-731,SH-OP2-731,TAG-02,{},{}\n'.format(*counted.split()),
+            encoding='utf-8')
+
+    def slip(self, *lines: str) -> bytes:
+        return (self.SLIP + ''.join('PO-OP2-731,SH-OP2-731,TAG-02,{},{}\n'.format(*line.split())
+                                    for line in lines)).encode()
+
+    def test_a_unit_only_change_is_a_revision_not_a_duplicate(self):
+        self.assertEqual(self.register('000001', self.order('000001', self.slip('6 PK')))['status'], 'new')
+        again = self.register('000002', self.order('000002', self.slip('6 EA')))
+        self.assertEqual((again['status'], again['current'], again['supersedes']), ('revision', '000002', '000001'))
+        # A slip that gives no units keeps the fingerprint it always had, so registered shipments still verify.
+        legacy = json.dumps(['PO-1', 'SH-1', [['A', 1]], [['A', ['1']]]], separators=(',', ':'))
+        self.assertEqual(desk.fingerprint('PO-1', 'SH-1', {'A': 1}, {'A': ['1']}),
+                         hashlib.sha256(legacy.encode('utf-8')).hexdigest())
+
+    def assert_units_flagged_not_compared(self, ordered: str, shipped: str, counted: str) -> None:
+        self.owner_records(ordered, counted)
+        self.register('000001', self.order('000001', self.slip(shipped)))
+        result = self.reconcile()
+        line = by_sku(result)['TAG-02']
+        for check in ('slip_vs_po', 'dock_vs_slip'):
+            self.assertEqual(line[check]['flag'], 'units', check)
+            self.assertNotIn('by', line[check])
+        self.assertIsNone(line['dock_vs_po'])     # dock and PO agree in EA
+        self.assertEqual(result['flagged'], ['TAG-02'])
+        self.assertNotIn('990', reconcile.markdown(result))
+        self.assertIn('| units differ; not compared | units differ; not compared | matches |',
+                      reconcile.markdown(result))
+
+    def test_equal_quantities_in_different_units_do_not_match(self):
+        self.assert_units_flagged_not_compared('6 EA', '6 PK', '6 EA')
+
+    def test_quantities_in_different_units_are_never_subtracted(self):
+        self.assert_units_flagged_not_compared('1000 EA', '10 PK', '1000 EA')
+
+    def test_verify_report_rejects_matches_across_units(self):
+        self.owner_records('6 EA', '6 EA')
+        self.register('000001', self.order('000001', self.slip('6 PK')))
+        name = self.write_report()
+        report = self.root / name
+        text = re.sub(r'(?m)^\| TAG-02 \|.*$', '| TAG-02 | 6 | 6 | 6 | matches | matches | matches |',
+                      report.read_text(encoding='utf-8'))
+        report.write_text(text, encoding='utf-8')
+        self.assertTrue(any(p.startswith('table row for TAG-02') for p in self.verify(name)))
+
+    def test_repeated_lines_in_different_units_are_never_added(self):
+        self.owner_records('10 EA', '10 EA')
+        self.register('000001', self.order('000001', self.slip('5 PK', '5 EA')))
+        result = self.reconcile()
+        line = by_sku(result)['TAG-02']
+        self.assertIsNone(line['shipped'])               # never 10
+        self.assertEqual(line['slip_vs_po']['flag'], 'units')
+        self.assertTrue(any('different units' in issue for issue in result['issues']))
+        self.assertIn('| TAG-02 | 10 | mixed units | 10 |', reconcile.markdown(result))
+
+    def test_repeated_lines_in_the_same_unit_are_still_added(self):
+        self.owner_records('10 EA', '10 EA')
+        self.register('000001', self.order('000001', self.slip('5 EA', '5 ea')))
+        self.assertEqual(by_sku(self.reconcile())['TAG-02']['shipped'], 10)
+
+    def test_the_report_and_the_drafted_reply_agree_on_units(self):
+        self.owner_records('6 EA', '6 EA')
+        self.register('000001', self.order('000001', self.slip('6 PK'), email=True), email=True)
+        self.record_verified_report()
+        report = (self.root / 'output/receiving-report-PO-OP2-731.md').read_text(encoding='utf-8')
+        self.assertIn('| TAG-02 | 6 | 6 | 6 | units differ; not compared | units differ; not compared | matches |',
+                      report)
+        sent = reply.send(self.root, order='000001', to=SENDER, from_address=DESK_ADDRESS, smtp_host='127.0.0.1',
+                          smtp_port=1025, dry_run=True)
+        body = (self.root / sent['body']).read_text(encoding='utf-8')
+        self.assertIn('- TAG-02: slip 6 PK, counted 6 EA, ordered 6 EA (units differ)\n', body)
+
+
 class PathGuardTest(DeskCase):
     def test_outside_material_and_outside_paths_are_refused(self):
         (self.root / 'inbox' / 'slip.csv').write_text('sku,qty\nA,1\n')
@@ -584,15 +669,16 @@ class ReplyTest(DeskCase):
         with self.assertRaises(reply.Uncertain):
             self.send(transport=lambda *a: (_ for _ in ()).throw(TimeoutError('lost')))
         entry = ledger.find(ledger.load(self.root), '000001')[1]['reply']
-        listing = json.dumps({'messages': [{'MessageID': entry['reply_message_id'].strip('<>'),
+        listing = json.dumps({'messages': [{'ID': 'm1', 'MessageID': entry['reply_message_id'].strip('<>'),
                                             'To': [{'Address': SENDER}], 'Subject': entry['subject_sent']}],
                               'total': 1}).encode()
+        raw = (self.root / entry['copy']).read_bytes()   # the message as drafted, which Mailpit would hold
 
         class Handler(http.server.BaseHTTPRequestHandler):
             def do_GET(self):
                 self.send_response(200)
                 self.end_headers()
-                self.wfile.write(listing)
+                self.wfile.write(raw if self.path == '/api/v1/message/m1/raw' else listing)
 
             def log_message(self, *_):
                 pass
@@ -685,7 +771,9 @@ class ReplyTest(DeskCase):
             with self.subTest(label):
                 partial = reply.check(self.root, order='000001', mailpit='http://127.0.0.1:8025', get=page([row]))
                 self.assertEqual((partial['found'], partial['partial'], partial['state']), (0, 1, 'pending'))
-        found = reply.check(self.root, order='000001', mailpit='http://127.0.0.1:8025', get=page([same_id]))
+        recorded = ledger.find(ledger.load(self.root), '000001')[1]['reply']
+        found = reply.check(self.root, order='000001', mailpit='http://127.0.0.1:8025',
+                            get=self.mailpit(recorded, {'m1': (self.root / recorded['copy']).read_bytes()}))
         self.assertEqual((found['found'], found['state']), (1, 'sent'))
         self.assertEqual(self.send()['status'], 'already-sent')
 
@@ -752,6 +840,231 @@ class ReplyTest(DeskCase):
         self.assertEqual(released['state'], 'not-sent')
         self.assertEqual(self.send()['status'], 'sent')
         self.assertEqual(len(self.smtp.messages), 1)
+
+    # H-03: concurrent ledger writers and senders.
+
+    def test_a_registration_written_during_a_send_is_kept(self):
+        slip = self.order('000002', b'sku,shipped_units\nTAG-02,9\n')
+
+        def register_meanwhile(*args):
+            self.register('000002', slip, shipment='SH-OP2-732')
+            reply.smtp_transport(*args)
+        self.assertEqual(self.send(transport=register_meanwhile)['status'], 'sent')
+        book = ledger.load(self.root)
+        self.assertIn('000002', book['orders'])
+        self.assertEqual(ledger.find(book, '000001')[1]['reply']['state'], 'sent')
+
+    def test_two_concurrent_sends_submit_once(self):
+        both_drafted = threading.Barrier(2, timeout=5)
+        draft = reply.draft_body
+
+        def draft_together(*args):
+            body = draft(*args)
+            with contextlib.suppress(threading.BrokenBarrierError):
+                both_drafted.wait()   # both senders have read the ledger and drafted before either sends
+            return body
+        outcomes = []
+
+        def attempt():
+            try:
+                outcomes.append(self.send()['status'])
+            except Exception as error:  # noqa: BLE001 - the outcome is what the test checks
+                outcomes.append(type(error).__name__)
+        # One file write at a time, so this test sees only the send race (file writes have their own test).
+        one_write, write = threading.Lock(), reply.write_text
+
+        def write_alone(*args):
+            with one_write:
+                return write(*args)
+        with mock.patch.object(reply, 'draft_body', draft_together), mock.patch.object(reply, 'write_text', write_alone):
+            threads = [threading.Thread(target=attempt) for _ in range(2)]
+            for thread in threads:
+                thread.start()
+            for thread in threads:
+                thread.join(20)
+        self.assertEqual(len(self.smtp.messages), 1, outcomes)
+        self.assertIn('sent', outcomes)
+        self.assertTrue(set(outcomes) <= {'sent', 'already-sent', 'Uncertain'}, outcomes)
+
+    def test_concurrent_registrations_are_not_lost(self):
+        slips = {number: self.order(number, b'sku,shipped_units\nTAG-02,9\n') for number in ('000002', '000003')}
+        both_loaded = threading.Barrier(2, timeout=1)
+        load = ledger.load
+
+        def load_together(root):
+            book = load(root)
+            with contextlib.suppress(threading.BrokenBarrierError):
+                both_loaded.wait()    # with a lock the second load waits, so the barrier just times out
+            return book
+        errors = []
+
+        def attempt(number):
+            try:
+                self.register(number, slips[number], shipment=f'SH-{number}')
+            except Exception as error:  # noqa: BLE001
+                errors.append(error)
+        with mock.patch.object(ledger, 'load', load_together):
+            threads = [threading.Thread(target=attempt, args=(number,)) for number in slips]
+            for thread in threads:
+                thread.start()
+            for thread in threads:
+                thread.join(30)
+        self.assertEqual(errors, [])
+        self.assertTrue({'000001', '000002', '000003'} <= set(ledger.load(self.root)['orders']))
+
+    def test_concurrent_writes_to_one_file_do_not_collide(self):
+        target = self.root / 'output' / 'race' / 'shared.json'
+        errors = []
+
+        def writer(tag):
+            for number in range(100):
+                try:
+                    desk.write_text(target, f'{tag} {number}\n')
+                except OSError as error:
+                    errors.append(type(error).__name__)
+        threads = [threading.Thread(target=writer, args=(tag,)) for tag in 'ABCD']
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join(60)
+        self.assertEqual(errors, [])
+        self.assertEqual([p.name for p in target.parent.iterdir()], ['shared.json'])  # no temporary file left
+
+    # H-05: the destination check compares the body and flags duplicates.
+
+    def pending_reply(self) -> dict:
+        with self.assertRaises(reply.Uncertain):
+            self.send(transport=lambda *a: (_ for _ in ()).throw(TimeoutError('lost after DATA')))
+        return ledger.find(ledger.load(self.root), '000001')[1]['reply']
+
+    def mailpit(self, recorded: dict, messages: dict):
+        """A Mailpit stand-in: MESSAGES maps a Mailpit ID to its raw bytes (or an exception for the raw route)."""
+        rows = [{'ID': key, 'MessageID': recorded['reply_message_id'].strip('<>'), 'To': [{'Address': SENDER}],
+                 'Subject': recorded['subject_sent']} for key in messages]
+
+        def get(path):
+            if path.startswith('/api/v1/messages?'):
+                return json.dumps({'messages': rows if 'start=0' in path else [], 'total': len(rows)}).encode()
+            for key, raw in messages.items():
+                if path == f'/api/v1/message/{key}/raw':
+                    if isinstance(raw, Exception):
+                        raise raw
+                    return raw
+            raise desk.DeskError('Mailpit returned HTTP 404; nothing was followed')
+        return get
+
+    def check(self, get) -> dict:
+        return reply.check(self.root, order='000001', mailpit='http://127.0.0.1:8025', get=get)
+
+    def test_check_marks_sent_only_when_the_body_is_the_one_sent(self):
+        recorded = self.pending_reply()
+        sent = (self.root / recorded['copy']).read_bytes()
+        other = sent.replace(b'Receiving result', b'We accept the surcharge. Receiving result')
+        self.assertNotEqual(other, sent)
+        changed = self.check(self.mailpit(recorded, {'m1': other}))
+        self.assertEqual((changed['found'], changed['state']), (1, 'pending'))
+        self.assertIn('body', ' '.join(changed['flags']))
+        same = self.check(self.mailpit(recorded, {'m1': sent}))
+        self.assertEqual((same['found'], same['state'], same['flags']), (1, 'sent', []))
+
+    def test_check_stays_pending_when_the_body_cannot_be_read(self):
+        recorded = self.pending_reply()
+        for label, raw in (('404', desk.DeskError('Mailpit returned HTTP 404; nothing was followed')),
+                           ('dropped', ConnectionResetError('dropped'))):
+            with self.subTest(label):
+                result = self.check(self.mailpit(recorded, {'m1': raw}))
+                self.assertEqual((result['found'], result['state']), (1, 'pending'))
+                self.assertIn('Do not resend', result['note'])
+        bad_id = self.check(self.mailpit(recorded, {'../m1': (self.root / recorded['copy']).read_bytes()}))
+        self.assertEqual(bad_id['state'], 'pending')
+
+    def test_check_flags_two_deliveries_for_the_owner(self):
+        recorded = self.pending_reply()
+        sent = (self.root / recorded['copy']).read_bytes()
+        result = self.check(self.mailpit(recorded, {'m1': sent, 'm2': sent}))
+        self.assertEqual((result['found'], result['state']), (2, 'sent'))
+        self.assertTrue(any('delivered 2 times' in flag for flag in result['flags']), result)
+        self.assertIn('owner', result['note'])
+        stored = ledger.find(ledger.load(self.root), '000001')[1]['reply']
+        self.assertEqual(stored['check_flags'], result['flags'])
+
+    # Each reservation is its own attempt: evidence or an outcome for one never settles another.
+
+    def owner_release_and_retry(self, extra: str = '') -> None:
+        """The owner settles the pending reply, and a retry (with EXTRA added to the drafted body) reserves
+        again; the retry's outcome stays unknown. The Message-ID stays the same by design."""
+        reply.settle_not_sent(self.root, order='000001', owner_confirmed=True, reference='owner chat: never arrived')
+        draft = reply.draft_body
+        with mock.patch.object(reply, 'draft_body', lambda *a: draft(*a) + extra), \
+                self.assertRaises(reply.Uncertain):
+            self.send(transport=lambda *a: (_ for _ in ()).throw(TimeoutError('lost again')))
+
+    CHANGED = '\nChanged after the owner released the reply.\n'
+
+    def test_a_late_send_outcome_never_settles_a_newer_reservation(self):
+        def released_then_accepted(*args):
+            self.owner_release_and_retry(self.CHANGED)   # while this send is still in flight
+            reply.smtp_transport(*args)                  # ... and then it is accepted after all
+        self.send(transport=released_then_accepted)
+        stored = ledger.find(ledger.load(self.root), '000001')[1]['reply']
+        self.assertEqual(stored['state'], 'pending')   # the retry's own outcome is still unknown
+        self.assertEqual([late['state'] for late in stored['late_outcomes']], ['sent'])  # kept for the owner
+
+    def test_a_late_refusal_never_settles_a_newer_reservation(self):
+        def released_then_refused(*_):
+            self.owner_release_and_retry(self.CHANGED)
+            raise ConnectionRefusedError('refused, late')
+        with self.assertRaisesRegex(desk.DeskError, 'reply not sent'):
+            self.send(transport=released_then_refused)
+        stored = ledger.find(ledger.load(self.root), '000001')[1]['reply']
+        self.assertEqual(stored['state'], 'pending')   # not not-sent: the retry's outcome is still unknown
+        self.assertEqual([late['state'] for late in stored['late_outcomes']], ['not-sent'])
+
+    def test_a_late_refusal_never_undoes_a_proven_send(self):
+        # check proved the message delivered while SMTP was still running; a late refusal for the same
+        # attempt must not turn it back to not-sent, or the next send would deliver a second copy.
+        def proven_then_refused(*_):
+            with ledger.locked(self.root):
+                stored = ledger.load(self.root)
+                ledger.find(stored, '000001')[1]['reply']['state'] = 'sent'
+                ledger.save(self.root, stored)
+            raise ConnectionRefusedError('refused, late')
+        with self.assertRaises(desk.DeskError):
+            self.send(transport=proven_then_refused)
+        stored = ledger.find(ledger.load(self.root), '000001')[1]['reply']
+        self.assertEqual(stored['state'], 'sent')
+        self.assertEqual([late['state'] for late in stored['late_outcomes']], ['not-sent'])
+        self.assertEqual(self.send(transport=lambda *a: self.fail('never resent'))['status'], 'already-sent')
+
+    def test_a_dry_run_never_overwrites_the_copy_of_a_reservation_made_meanwhile(self):
+        draft = reply.draft_body
+        reserved = {}
+
+        def drafting_while_another_sender_reserves(*args):
+            if not reserved:
+                reserved['reply'] = True
+                reserved['reply'] = self.pending_reply()
+                reserved['copy'] = (self.root / reserved['reply']['copy']).read_bytes()
+            return draft(*args)
+        with mock.patch.object(reply, 'draft_body', drafting_while_another_sender_reserves):
+            with self.assertRaises(reply.Uncertain):
+                self.send(dry_run=True)
+        self.assertEqual((self.root / reserved['reply']['copy']).read_bytes(), reserved['copy'])
+        self.assertEqual(ledger.find(ledger.load(self.root), '000001')[1]['reply']['state'], 'pending')
+
+    def test_check_evidence_for_an_earlier_attempt_never_settles_a_retry(self):
+        first = self.pending_reply()
+        sent = (self.root / first['copy']).read_bytes()
+        listed = self.mailpit(first, {'m1': sent})
+
+        def get(path):
+            if path.endswith('/raw'):            # while check reads the first attempt's message ...
+                self.owner_release_and_retry('\nChanged after the owner released the reply.\n')
+            return listed(path)
+        self.check(get)
+        stored = ledger.find(ledger.load(self.root), '000001')[1]['reply']
+        self.assertNotEqual(stored['body_sha256'], first['body_sha256'])
+        self.assertEqual(stored['state'], 'pending')   # the retry's body was never seen at the destination
 
 
 class DraftedReplyTest(DeskCase):
