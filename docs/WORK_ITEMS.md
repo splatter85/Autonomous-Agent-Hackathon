@@ -2935,6 +2935,21 @@
           ],
           "profile": "eutonos.work-attribution.v1"
         },
+        "checkpoint": {
+          "checks": [
+            "265 Node tests; 200 direct UI dispatches plus 27 reference rows; 12 deferred assertions; actual desktop/mobile and independent cold export renders; real-time transport, source/storage isolation, hidden cleanup and zero residual sound loops; 12 export/refresh boundary checks; eight NAV routes current; all original 30 work records and AV0-AV20 order preserved; non-force published stage target independently read back."
+          ],
+          "date": "2026-11-29",
+          "result": "F1 and F2 are complete and independently qualified on Windows Splatter. Published isolated stage target 8f259f35824f0f731833ac27002af7388cae19ca contains frozen runtime ed7107de5d7f3f5db958f51934bb4f55f0b716b4, 227 catalog entries, 200 direct controls, 27 references and verified 85-file standalone studio. Parent campaign active; F3-F6 planned. Main remains eefcaa2; no main promotion or live entry deployment.",
+          "what": "F1 and F2 are complete and independently qualified on Windows Splatter. Published isolated stage target 8f259f35824f0f731833ac27002af7388cae19ca contains frozen runtime ed7107de5d7f3f5db958f51934bb4f55f0b716b4, 227 catalog entries, 200 direct controls, 27 references and verified 85-file standalone studio. Parent campaign active; F3-F6 planned. Main remains eefcaa2; no main promotion or live entry deployment.",
+          "why": "Owner assigned Package F campaign and F1/F2 here, with three original supporting colleagues and remaining stages reserved for a new instance."
+        },
+        "last_work_request": "50750d47bf81c887eec1dac7dadca8d06f164781293c88437deabbba424d3f0c",
+        "progress": {
+          "basis": "Not estimated in this closeout.",
+          "percent": null,
+          "updated_on": "2026-11-29"
+        },
         "stage_order": {
           "history": [
             {
@@ -3003,6 +3018,7 @@
         }
       },
       "id": "agent-visualizer-polish-f",
+      "next_action": "Start F3 in a new Windows Splatter instance. Read visualizer/prototype/work-notes/polish-f-handoff.md and delivery.md, verify current GitHub main and F target, enroll a fresh native host, then implement inspector/capture before F4 original colleagues. Preserve qualified E, AV16 and owner acceptance gates.",
       "status": "active",
       "summary": "Owner approved 2026-11-29. Related to agent-visualizer; implement F1/F2 here, F3-F6 in a new instance with handoff. Windows Splatter only, canonical rendering and synthetic test state. Three original supporting colleague designs planned. Preserve qualified A-E/C21, AV16 and owner acceptance.",
       "title": "Package F - Animation Test Studio and Supporting Cast",
@@ -3286,5 +3302,5 @@
 
 
 ```tokenslang-ram-links
-{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json","RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json","RAM/record-13315a2346aa384bfcf2582431ba45003478e174833fa3e31596ed01fa511926.json","RAM/record-caec7e0018dd26d5bd3cf93367977d500253b05dfac319740af9ccc12e94ab8e.json"],"work_id":"agent-visualizer"},{"memories":["RAM/record-12eca2ff7fc9914ed6d125ba0e57ba87333240e147c774be1ebee97b63d8928d.json"],"work_id":"agentware-contest-stage-1"},{"memories":["RAM/record-10675fcd1df1ffd2c48d74fbc64e6e3aa8e618f92f50568b62167a2808f69d65.json","RAM/record-6d2e281711447b4dcd40c337866815c79d078be708980afb3c868495fda43070.json"],"work_id":"agentware-contest-stage-2"}],"profile":"eutonos.tokenslang.ram-links.v2"}
+{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json","RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json","RAM/record-13315a2346aa384bfcf2582431ba45003478e174833fa3e31596ed01fa511926.json","RAM/record-caec7e0018dd26d5bd3cf93367977d500253b05dfac319740af9ccc12e94ab8e.json"],"work_id":"agent-visualizer"},{"memories":["RAM/record-f729d9f27b944f22c11feb60f0fef7cb7f0818fe31267ca6424f002b8612a1ec.json"],"work_id":"agent-visualizer-polish-f"},{"memories":["RAM/record-12eca2ff7fc9914ed6d125ba0e57ba87333240e147c774be1ebee97b63d8928d.json"],"work_id":"agentware-contest-stage-1"},{"memories":["RAM/record-10675fcd1df1ffd2c48d74fbc64e6e3aa8e618f92f50568b62167a2808f69d65.json","RAM/record-6d2e281711447b4dcd40c337866815c79d078be708980afb3c868495fda43070.json"],"work_id":"agentware-contest-stage-2"}],"profile":"eutonos.tokenslang.ram-links.v2"}
 ```

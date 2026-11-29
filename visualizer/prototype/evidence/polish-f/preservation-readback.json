@@ -1,0 +1,60 @@
+{
+  "type": "independent-preservation-readback",
+  "reviewer": "native /root/f_catalog GPT-6.2 Astra Ultra",
+  "baseline": "eefcaa2af4fb58d4824e2657c6e69523f64cc261",
+  "qualifiedDelivery": "8f259f35824f0f731833ac27002af7388cae19ca",
+  "qualifiedRuntime": "ed7107de5d7f3f5db958f51934bb4f55f0b716b4",
+  "originalWorkRecords": {
+    "count": 30,
+    "missing": 0,
+    "changedFullRecords": 0,
+    "normalizedSha256": "a9331f137406f78c520decbea09bb1118546fb0863bb943cca9c558b222c92fb"
+  },
+  "originalAVStageOrder": {
+    "rows": 21,
+    "includesHistory": true,
+    "changed": false,
+    "normalizedSha256": "42d4d17e12446b6007f77178640818b702288750cc06fd3113c3a0be8d588b98"
+  },
+  "priorRAMFiles": {
+    "count": 14,
+    "rawBytesEqual": true
+  },
+  "F": {
+    "campaign": "active",
+    "F1": "completed",
+    "F2": "completed",
+    "F3": "planned",
+    "F4": "planned",
+    "F5": "planned",
+    "F6": "planned"
+  },
+  "AV16": "blocked",
+  "RAM": {
+    "path": "RAM/record-f729d9f27b944f22c11feb60f0fef7cb7f0818fe31267ca6424f002b8612a1ec.json",
+    "identity": {
+      "issuer_id": "chatgpt-visualizer-f-lead",
+      "memory_id": "closeout-f2c3c0edab408aa49a9e",
+      "session_id": "minted-cd945c19201841cf9b0566b56fb8e32f",
+      "work_id": "agent-visualizer-polish-f"
+    },
+    "revision": 1,
+    "sha256": "639d83339cc0ca28191e73045e727def4ac63e52c99c870e23d76774c50704aa",
+    "complete": true,
+    "continuation": null,
+    "historical": false,
+    "current_task_changed": false,
+    "source_freshness": "matching",
+    "independentlyVerifiedSourcePaths": 12,
+    "sourceHashDiscrepancies": 0
+  },
+  "NAV": {
+    "totalRecords": 12,
+    "updatedVisualizerRecords": 8,
+    "unchangedSetupRecords": 4,
+    "selectedGitBlobsVerified": 288,
+    "citedFilesVerified": 77,
+    "sourceFingerprint": "3e4a091fdd8cf53c630cd9dd0f9aeb2e2a12ff3825394c43432152c94d8bfcdb",
+    "semanticAcceptance": "unproven"
+  }
+}

@@ -59,7 +59,26 @@ Native campaign: agent-visualizer-polish-f. **F1 and F2 are completed; F3-F6 rem
 - NAV host attempt polish-f-nav closed at generation 2. Whole-repository semantic acceptance remains unproven.
 - All original 30 native work records, AV0-AV20 order and existing gates are preserved.
 
-The final parent checkpoint, exact RAM readback and records publication are filed at closeout.
+### Verified parent checkpoint and exact RAM
+
+The qualification/native-stage delivery commit **8f259f35824f0f731833ac27002af7388cae19ca** was
+published to the F target and independently read back before the final parent checkpoint.
+Main remained eefcaa2af4fb58d4824e2657c6e69523f64cc261.
+
+- Parent checkpoint: **closeout-cli-762d09b6081843f551480e56**, completed with board filed and no queued write.
+- RAM: **closeout-f2c3c0edab408aa49a9e**, revision **1**.
+- Exact RAM path: RAM/record-f729d9f27b944f22c11feb60f0fef7cb7f0818fe31267ca6424f002b8612a1ec.json.
+- RAM SHA-256: **639d83339cc0ca28191e73045e727def4ac63e52c99c870e23d76774c50704aa**.
+- Both lead and independent reviewer read the exact native revision: complete true, matching source,
+  no continuation, no changed current task and no historical substitution.
+- All twelve RAM source Git IDs and SHA-256s independently match source commit 8f259f3.
+- Post-checkpoint preservation verifies all 30 original work records, the entire AV stage order/history
+  and all 14 prior RAM files unchanged against eefcaa2. F1/F2 completed; F3-F6 planned; parent active.
+- [Native closeout receipt](native-closeout.json), [exact native readback](ram-readback.json), and
+  [independent preservation report](preservation-readback.json).
+
+The final records-only publication contains these receipts. Its exact commit is the handoff publication
+reported to the owner and can be read from the F branch. Its runtime payload is unchanged from ed7107d.
 
 ## Scope limits and successor
 
