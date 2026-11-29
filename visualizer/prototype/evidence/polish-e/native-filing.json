@@ -1,0 +1,144 @@
+{
+  "stage_completion": {
+    "request_id": "write-91970a9311ad52540e763925",
+    "status": "completed",
+    "item_id": "agent-visualizer-receiving-delivery"
+  },
+  "parent_closeout": {
+    "operation": "closeout-cli-0bf5db02ef3366cf171c5bb6",
+    "request_ids": [
+      "write-batch-15164aff9b43516323e1f88f"
+    ],
+    "item_id": "agent-visualizer",
+    "status": "active",
+    "progress": null
+  },
+  "outcome": "completed",
+  "closeout_receipt": {
+    "may_finish_turn": true,
+    "message": "Closeout completed without a required queued write.",
+    "profile": "eutonos.closeout-receipt.v1",
+    "request_ids": [
+      "write-batch-15164aff9b43516323e1f88f"
+    ],
+    "safe_claim": "Closeout records landed for the phases reported as completed.",
+    "state": "landed"
+  },
+  "memory": {
+    "identity": {
+      "issuer_id": "chatgpt-av20-root",
+      "memory_id": "closeout-fb0e7184544b2643f124",
+      "session_id": "minted-c525597034b94bc49ef1418bf8566c7b",
+      "work_id": "agent-visualizer"
+    },
+    "source_commit": "1776a1fc7a8f494cbc1a1cebed5294e1b6b3ca46",
+    "record_path": "RAM/record-caec7e0018dd26d5bd3cf93367977d500253b05dfac319740af9ccc12e94ab8e.json",
+    "changed_paths": [
+      {
+        "at_commit": true,
+        "basis_sha256": "d7aec702e62a794a3a1c064c8fda7fbe8a6285dfe3056b0015c7ddc4f712f8d8",
+        "current_sha256": "d7aec702e62a794a3a1c064c8fda7fbe8a6285dfe3056b0015c7ddc4f712f8d8",
+        "path": "visualizer/prototype/app.js",
+        "state": "committed-clean"
+      },
+      {
+        "at_commit": true,
+        "basis_sha256": "08562a2f260b66d3db0ea073c3a53b6f401216e440663bcd4628f107ae057c58",
+        "current_sha256": "08562a2f260b66d3db0ea073c3a53b6f401216e440663bcd4628f107ae057c58",
+        "path": "visualizer/prototype/receiving-arrivals.mjs",
+        "state": "committed-clean"
+      },
+      {
+        "at_commit": true,
+        "basis_sha256": "33daa318efcccee27bee1d910f17dde79d0d0d812ae3b07ef896244b6a86f2ef",
+        "current_sha256": "33daa318efcccee27bee1d910f17dde79d0d0d812ae3b07ef896244b6a86f2ef",
+        "path": "visualizer/prototype/receiving-couriers.mjs",
+        "state": "committed-clean"
+      },
+      {
+        "at_commit": true,
+        "basis_sha256": "3f9505f626874e2e216d06bb8d623d92ef1c2f51a44412c54682788624475e6a",
+        "current_sha256": "3f9505f626874e2e216d06bb8d623d92ef1c2f51a44412c54682788624475e6a",
+        "path": "visualizer/prototype/receiving-delivery.mjs",
+        "state": "committed-clean"
+      },
+      {
+        "at_commit": true,
+        "basis_sha256": "ef204cd773910675f543e16c93074ab86bd0da467b9a8877e63ead90f893774d",
+        "current_sha256": "ef204cd773910675f543e16c93074ab86bd0da467b9a8877e63ead90f893774d",
+        "path": "visualizer/prototype/receiving-equipment.mjs",
+        "state": "committed-clean"
+      },
+      {
+        "at_commit": true,
+        "basis_sha256": "f7f2c17b0a08f49de4246e668154ee9031565d9a68d9ac15bad4c77a130927bb",
+        "current_sha256": "f7f2c17b0a08f49de4246e668154ee9031565d9a68d9ac15bad4c77a130927bb",
+        "path": "visualizer/prototype/RUNTIME_INTERFACE.md",
+        "state": "committed-clean"
+      },
+      {
+        "at_commit": true,
+        "basis_sha256": "7fb0bf49781ad0bc37de588f44bffebf29f94099a072cdf3cc2d9b0bbe26a223",
+        "current_sha256": "7fb0bf49781ad0bc37de588f44bffebf29f94099a072cdf3cc2d9b0bbe26a223",
+        "path": "visualizer/release-files.txt",
+        "state": "committed-clean"
+      },
+      {
+        "at_commit": true,
+        "basis_sha256": "b571775bf21c6212fb0406ce29155af355f0b279d1bbd37fb898b3bb40ae9c82",
+        "current_sha256": "b571775bf21c6212fb0406ce29155af355f0b279d1bbd37fb898b3bb40ae9c82",
+        "path": "docs/campaigns/AGENT-VISUALIZER/README.md",
+        "state": "committed-clean"
+      },
+      {
+        "at_commit": true,
+        "basis_sha256": "5f255b757fb2f70881b1a1eb231245b92a3fa95fea4c861f74d242e9229c41bb",
+        "current_sha256": "5f255b757fb2f70881b1a1eb231245b92a3fa95fea4c861f74d242e9229c41bb",
+        "path": "visualizer/CHECKPOINTS.md",
+        "state": "committed-clean"
+      },
+      {
+        "at_commit": true,
+        "basis_sha256": "f63d37fcf41c34b7eef126fcedea8b210df0dde13f5482b140787d5ddfc964ea",
+        "current_sha256": "f63d37fcf41c34b7eef126fcedea8b210df0dde13f5482b140787d5ddfc964ea",
+        "path": "visualizer/POLISH_BACKLOG.md",
+        "state": "committed-clean"
+      },
+      {
+        "at_commit": true,
+        "basis_sha256": "b1539a0491f3e53939e97851feb7447275bc7a519ebc8657c4763bea4c2f5e21",
+        "current_sha256": "b1539a0491f3e53939e97851feb7447275bc7a519ebc8657c4763bea4c2f5e21",
+        "path": "visualizer/RUNTIME_DISTRIBUTION.md",
+        "state": "committed-clean"
+      }
+    ],
+    "capture": {
+      "path": "RAM/record-caec7e0018dd26d5bd3cf93367977d500253b05dfac319740af9ccc12e94ab8e.json",
+      "revision": 1,
+      "sha256": "d4776c470c4d15d69de7de3f9fb7ef90d4b520b8a675cebdd98e67f90060b253",
+      "writes": 2
+    },
+    "readback": {
+      "historical": false,
+      "path": "RAM/record-caec7e0018dd26d5bd3cf93367977d500253b05dfac319740af9ccc12e94ab8e.json",
+      "revision": 1,
+      "sha256": "d4776c470c4d15d69de7de3f9fb7ef90d4b520b8a675cebdd98e67f90060b253"
+    },
+    "current_verified": true
+  },
+  "integration": {
+    "base": "e2e6111283b52a4a11ff9691445823747d830bde",
+    "qualified_main": "1776a1fc7a8f494cbc1a1cebed5294e1b6b3ca46",
+    "runtime": "a85f798ef000934022b64dcfaba782e4e99552e2",
+    "method": "Non-force fast-forward; protected working checkouts not advanced."
+  },
+  "independent_readback": {
+    "reviewer": "qualification",
+    "record_revision": 1,
+    "sha256": "d4776c470c4d15d69de7de3f9fb7ef90d4b520b8a675cebdd98e67f90060b253",
+    "source_pins_verified": 11,
+    "other_board_records_unchanged": 28,
+    "AV16": "blocked",
+    "owner_acceptance": "separate"
+  }
+}

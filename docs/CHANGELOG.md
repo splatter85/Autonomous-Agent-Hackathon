@@ -9,6 +9,29 @@ Derived from closeout results; agents write each result once.
 ```tokenslang-change
 {
   "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-09e7ba852fdb273664de",
+  "title": "Receiving & Delivery Expansion (Package E)",
+  "summary": "AV20 E1-E6 implemented, independently qualified on Windows Splatter and integrated to GitHub main at 1776a1fc7a8f494cbc1a1cebed5294e1b6b3ca46. Frozen runtime a85f798; 252 tests, 27 equipment combinations, 12 courier routines, four native films, 7940 native intervals and 79-file export/refresh passed. Entry copies staged, no live deployment.",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "agent-visualizer-receiving-delivery",
+    "why": "Owner-approved evidence-based receiving expansion with one canonical viewer and preserved A-D/C21 functionality.",
+    "checks": [
+      "252/252 unit tests; final rendered matrix and four native films; source/lifecycle/UI/audio non-author review; matched Windows ABBA; 12 standalone export/refresh checks; current main ancestry and runtime blobs."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
   "id": "work-ec12c9ebf1ec4a3be243",
   "title": "Eye tracking and environmental awareness",
   "summary": "Independent eye travel, aperture constraints, eye-first turns and target reacquisition are implemented across all supported robots and views; qualified source is integrated into main.",
