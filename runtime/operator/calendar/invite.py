@@ -34,6 +34,7 @@ by atomic replace; anything but bookable leaves the file unchanged.
 import argparse
 import hashlib
 import json
+import os
 import re
 import smtplib
 import sys
@@ -58,6 +59,7 @@ EVENT_KEYS = ('id', 'order_id', 'title', 'start_utc', 'end_utc', 'timezone')
 UTC_FORMAT = '%Y-%m-%dT%H:%M:%SZ'
 WEEKDAYS = ('MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU')
 ASK = ('invalid', 'conflict')
+EARLIEST_YEAR, LATEST_YEAR = 1900, 2999  # a booking outside these years is a data error
 
 # What the sender is told for each finding. Fixed text: nothing from the invite is echoed.
 REASONS = {
@@ -152,7 +154,7 @@ def parse_components(text: str) -> dict:
         else:
             stack[-1]['props'].append((name, params, value))
     if len(stack) != 1:
-        raise Finding('malformed', f'component {stack[-1]["name"]} is never closed')
+        raise Finding('malformed', f'component {stack[-1]["name"][:40]} is never closed')
     return root
 
 
@@ -209,13 +211,15 @@ def parse_when(params: dict, value: str, label: str) -> dict:
     return {'kind': 'zoned', 'local': local, 'tzid': tzid} if tzid else {'kind': 'floating', 'local': local}
 
 
-def parse_duration(value: str) -> timedelta:
+def parse_duration(value: str) -> tuple[timedelta, timedelta]:
+    """(nominal, exact): RFC 5545 weeks and days move the wall clock; hours, minutes and seconds are elapsed."""
     match = DURATION_VALUE.fullmatch(value.strip())
     if not match or not any(match.groups()[1:]):
         raise Finding('malformed', 'DURATION is not a duration')
     weeks, days, hours, minutes, seconds = (int(part or 0) for part in match.groups()[1:])
-    span = timedelta(weeks=weeks, days=days, hours=hours, minutes=minutes, seconds=seconds)
-    return -span if match[1] == '-' else span
+    sign = -1 if match[1] == '-' else 1
+    return (sign * timedelta(weeks=weeks, days=days),
+            sign * timedelta(hours=hours, minutes=minutes, seconds=seconds))
 
 
 def _offset(value: str) -> timedelta:
@@ -351,7 +355,8 @@ def read_event(event: dict, vtimezones: dict, expect_zone: str | None, findings:
         elif start is None:
             pass
         elif duration is not None:
-            end = dict(start, local=start['local'] + parse_duration(duration[1]))
+            nominal, exact = parse_duration(duration[1])
+            end = dict(start, local=start['local'] + nominal, exact=exact)
         elif start['kind'] == 'date':
             end = dict(start, local=start['local'] + timedelta(days=1))
         else:
@@ -383,6 +388,10 @@ def read_event(event: dict, vtimezones: dict, expect_zone: str | None, findings:
             tzid = when.get('tzid') or zone
             moments.append(to_utc(when['local'], tzid, vtimezones, label, findings))
     if None in moments:
+        return None
+    moments[1] += end.get('exact', timedelta())  # elapsed part of a DURATION, added to the instant
+    if not all(EARLIEST_YEAR <= moment.year <= LATEST_YEAR for moment in moments):
+        findings.append(Finding('impossible-date', f'the event is outside the years {EARLIEST_YEAR}-{LATEST_YEAR}'))
         return None
     if moments[1] <= moments[0]:
         findings.append(Finding('end-before-start', f'the event ends ({utc_text(moments[1])}) at or before its start '
@@ -462,19 +471,43 @@ def _calendar_texts(data: bytes) -> list[str]:
     return texts
 
 
+def _as_utf8(data: bytes) -> bytes:
+    """A UTF-16 invite (with or without a byte-order mark) read as UTF-8; anything else unchanged."""
+    if data.startswith((b'\xff\xfe', b'\xfe\xff')):
+        return data.decode('utf-16', errors='replace').encode('utf-8')
+    for encoding in ('utf-16-le', 'utf-16-be'):
+        if 'BEGIN:VCALENDAR'.encode(encoding) in data.upper():
+            return data.decode(encoding, errors='replace').encode('utf-8')
+    return data
+
+
+def _plain_file_in(root: Path, folder: Path, value) -> Path | None:
+    """VALUE as a regular file inside FOLDER, reached without any link or refused desk area; else None."""
+    raw = Path(value)
+    unresolved = Path(os.path.abspath(raw if raw.is_absolute() else root / raw))
+    try:
+        resolved = inside(root, unresolved)
+    except DeskError:
+        return None
+    if (unresolved.is_symlink() or resolved != unresolved or not resolved.is_relative_to(folder)
+            or not resolved.is_file()):
+        return None
+    return resolved
+
+
 def find_invites(root: Path, order: str, invite=None) -> list[tuple[Path, str]]:
     folder = order_folder(root, order)
     if invite is not None:
-        path = inside(root, invite)
-        if not path.is_relative_to(folder) or not path.is_file():
-            raise DeskError(f'--invite must be a file in work-orders/{order}/: {invite}')
+        path = _plain_file_in(root, folder, invite)
+        if path is None:
+            raise DeskError(f'--invite must be a plain file (no link) in work-orders/{order}/: {invite}')
         candidates = [path]
     else:
-        candidates = sorted(p for p in folder.rglob('*') if p.is_file() and p.name.lower() != 'order.md'
-                            and not p.name.endswith('.tmp'))
+        candidates = sorted(path for path in (_plain_file_in(root, folder, p) for p in folder.rglob('*'))
+                            if path is not None and path.name.lower() != 'order.md' and not path.name.endswith('.tmp'))
     found = []
     for path in candidates:
-        data = path.read_bytes()
+        data = _as_utf8(path.read_bytes())
         if b'BEGIN:VCALENDAR' not in data.upper():
             continue
         found.extend((path, text) for text in _calendar_texts(data))
@@ -548,7 +581,9 @@ def inspect(root: Path, *, order: str, invite=None, expect: dict | None = None) 
     calendars = children(tree, 'VCALENDAR') if tree else []
     if tree and not calendars:
         findings.append(Finding('malformed', 'no VCALENDAR component'))
-    method = (prop(calendars[0], 'METHOD') or ({}, 'PUBLISH'))[1].strip().upper() if calendars else None
+    methods = sorted({(value.strip().upper() or 'PUBLISH') for calendar in calendars
+                      for _, value in (props(calendar, 'METHOD') or [({}, 'PUBLISH')])})
+    method = ','.join(methods) if methods else None
     events = [event for calendar in calendars for event in children(calendar, 'VEVENT')]
     vtimezones = {}
     for calendar in calendars:
@@ -567,21 +602,25 @@ def inspect(root: Path, *, order: str, invite=None, expect: dict | None = None) 
         result['alarms'] = sum(len(children(event, 'VALARM')) for event in events)
     result['method'] = method
     cancelled = any((prop(event, 'STATUS') or ({}, ''))[1].strip().upper() == 'CANCELLED' for event in events)
-    if method == 'CANCEL' or cancelled:
+    if 'CANCEL' in methods or cancelled:
         return dict(result, status='cancel', action='report',
                     note='a cancellation is never a booking candidate; report it and leave the calendar alone')
-    if method not in (None, 'REQUEST', 'PUBLISH'):
+    if any(value not in ('REQUEST', 'PUBLISH') for value in methods):
         return dict(result, status='not-a-request', action='report',
-                    note=f'iTIP method {method[:20]} is not a meeting request; nothing is booked')
+                    note=f'iTIP method {method[:40]} is not a meeting request; nothing is booked')
     event = None
     if calendars and not events:
         findings.append(Finding('no-event', 'the calendar holds no VEVENT'))
     elif len(events) > 1:
         findings.append(Finding('several-events', f'the calendar holds {len(events)} VEVENTs'))
     elif events:
-        event = read_event(events[0], vtimezones, expect.get('zone'), findings)
-        if event is not None:
-            compare_with_request(event, expect, findings)
+        try:
+            event = read_event(events[0], vtimezones, expect.get('zone'), findings)
+            if event is not None:
+                compare_with_request(event, expect, findings)
+        except (OverflowError, ValueError):  # a date pushed past what datetime can hold
+            event = None
+            findings.append(Finding('impossible-date', 'a date or time in the invite is beyond what a calendar holds'))
     if event is not None:
         event = dict(id=event_id(order, uid, event['start_utc']), order_id=order, **event)
     result['event'] = event
@@ -791,7 +830,7 @@ def main(argv=None) -> int:
     except Uncertain as error:
         print(json.dumps({'uncertain': str(error)}))
         return 3
-    except (DeskError, OSError, json.JSONDecodeError) as error:
+    except (DeskError, OSError, json.JSONDecodeError, OverflowError, ValueError) as error:
         print(json.dumps({'error': str(error)}))
         return 2
     print(json.dumps(result, indent=2))

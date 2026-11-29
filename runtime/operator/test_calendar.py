@@ -183,6 +183,66 @@ class ReadInviteTest(CalendarDesk):
         self.order('000013', data=reply_only.replace(b'STATUS:CANCELLED', b'STATUS:CONFIRMED'))
         self.assertEqual(self.inspect('000013')['status'], 'not-a-request')
 
+    @staticmethod
+    def ics(start: bytes, extra: bytes, *, method: bytes = b'REQUEST') -> bytes:
+        return (b'BEGIN:VCALENDAR\r\nMETHOD:' + method + b'\r\nBEGIN:VEVENT\r\nUID:d@fixture.example.test\r\n'
+                b'DTSTART' + start + b'\r\n' + extra + b'\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n')
+
+    def test_duration_days_move_the_wall_clock_and_hours_are_elapsed(self):
+        london = b';TZID=Europe/London:'
+        self.order('000041', data=self.ics(london + b'20270327T230000', b'DURATION:PT3H'))  # across the clock change
+        self.assertEqual(self.inspect('000041')['event']['end_utc'], '2027-03-28T02:00:00Z')
+        self.order('000042', data=self.ics(london + b'20270327T120000', b'DURATION:P1D'))  # same wall time next day
+        self.assertEqual(self.inspect('000042')['event']['end_utc'], '2027-03-28T11:00:00Z')
+
+    def test_dates_beyond_what_a_calendar_holds_are_findings_not_crashes(self):
+        cases = {'000043': self.ics(b':20270615T090000Z', b'DURATION:P99999999W'),
+                 '000044': self.ics(b';TZID=Europe/London:99991231T230000', b'DURATION:PT2H'),
+                 '000045': self.ics(b';TZID=Europe/London:00010101T000000', b'DURATION:PT1H'),
+                 '000046': self.ics(b':00010101T000000Z', b'DTEND:00010101T010000Z')}
+        for number, data in cases.items():
+            with self.subTest(order=number):
+                self.order(number, data=data)
+                result = self.inspect(number)
+                self.assertEqual((result['status'], self.codes(result)), ('invalid', {'impossible-date'}))
+        done = subprocess.run([sys.executable, '-B', str(CALENDAR_SKILL / 'invite.py'), '--root', str(self.root),
+                               'book', '--order', '000043'], capture_output=True, text=True, timeout=60)
+        self.assertEqual(done.returncode, 2, done.stderr)
+        self.assertNotIn('Traceback', done.stderr)
+
+    def test_a_cancel_in_any_calendar_of_the_file_is_a_cancel(self):
+        request = (FIXTURES / 'team-review-london.ics').read_bytes()
+        cancel = (FIXTURES / 'supplier-visit-cancel.ics').read_bytes().replace(b'STATUS:CANCELLED', b'STATUS:CONFIRMED')
+        self.order('000047', data=request + cancel)
+        self.assertEqual(self.inspect('000047')['status'], 'cancel')
+        self.order('000048', data=request + cancel.replace(b'METHOD:CANCEL', b'METHOD:COUNTER'))
+        self.assertEqual(self.inspect('000048')['status'], 'not-a-request')
+
+    def test_links_and_refused_areas_inside_the_order_folder_are_not_invites(self):
+        folder = self.root / 'work-orders' / '000049'
+        self.order('000049')
+        (folder / 'originals').mkdir()
+        shutil.copyfile(FIXTURES / 'team-review-london.ics', folder / 'originals' / 'x.ics')
+        self.assertEqual(self.inspect('000049')['status'], 'no-invite')
+        with self.assertRaises(DeskError):
+            invite.inspect(self.root, order='000049', invite='work-orders/000049/originals/x.ics')
+        outside = self.root / 'review-pile' / 'planted.ics'
+        shutil.copyfile(FIXTURES / 'team-review-london.ics', outside)
+        try:
+            (folder / 'linked.ics').symlink_to(outside)
+        except OSError:
+            self.skipTest('this account cannot create symbolic links')
+        self.assertEqual(self.inspect('000049')['status'], 'no-invite')
+        with self.assertRaisesRegex(DeskError, 'no link'):
+            invite.inspect(self.root, order='000049', invite='work-orders/000049/linked.ics')
+
+    def test_utf16_invite_is_read_not_missed(self):
+        text = (FIXTURES / 'all-day-audit.ics').read_text(encoding='utf-8')
+        for number, data in (('000050', text.encode('utf-16')), ('000051', text.encode('utf-16-le'))):
+            with self.subTest(order=number):
+                self.order(number, data=data)
+                self.assertEqual(self.inspect(number)['event']['title'], 'Inventory audit day')
+
     def test_newsletter_without_an_invite_is_benign(self):
         self.order('000014', 'supplier-newsletter.md', saved_as='attachments/001.md')
         result = self.inspect('000014')
