@@ -649,6 +649,13 @@ class ReplyTest(DeskCase):
             self.send(order='000002', transport=lambda *a: self.fail('no reply for a desk drop'))
         self.assertEqual(self.smtp.messages, [])
 
+    def test_an_email_order_cannot_be_registered_as_a_desk_drop(self):
+        slip = self.order('000002', b'sku,shipped_units\nTAG-02,9\n', email=True)
+        with self.assertRaisesRegex(desk.DeskError, 'arrived by email'):
+            ledger.register(self.root, order='000002', slip=slip, po='PO-OP2-731', shipment='SH-OP2-732',
+                            route='desk-drop')
+        self.assertEqual(self.register('000002', slip, email=True, shipment='SH-OP2-732')['route'], 'email')
+
     def test_unknown_outcome_holds_until_checked_at_the_destination(self):
         def broken(*_):
             raise TimeoutError('connection dropped after DATA')
