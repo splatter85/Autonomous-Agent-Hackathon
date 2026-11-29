@@ -281,7 +281,7 @@ class InboxTest(unittest.TestCase):
                                   'from': 'sam@supplier.example', 'message_id': '<abc.123@supplier.example>',
                                   'subject': 'PO 4471 short', 'reply_to': None,
                                   'source': 'mailpit', 'source_id': 'msg1',
-                                  'sender_kind': 'unknown', 'lookalike_of': None})  # no owner policy
+                                  'sender_kind': 'unknown', 'domain_mismatch': None})  # no owner policy
 
     def test_sender_record_strips_a_display_name_and_keeps_reply_to_separate(self):
         record = self.capture_raw(b'From: "Sam at Supplier" <SAM@supplier.example>\r\n'
@@ -428,13 +428,16 @@ class InboxTest(unittest.TestCase):
     def test_each_sender_fixture_gets_its_kind(self):
         (self.root / 'owner').mkdir()
         (self.root / 'owner' / 'sender-policy.json').write_bytes((FIXTURES / 'sender-policy.json').read_bytes())
-        names = ['internal', 'known_outside', 'unknown', 'lookalike', 'internal_from_outside_reply_to']
+        names = ['internal', 'known_external', 'unknown', 'lookalike', 'internal_from_outside_reply_to']
         _, records, manifests = self.capture_fixtures(names)
-        self.assertEqual([r['sender_kind'] for r in records], names)
-        self.assertEqual([m['sender_kind'] for m in manifests], names)
-        self.assertEqual([r['lookalike_of'] for r in records], [None, None, None, 'ourshop.test.invalid', None])
-        self.assertEqual(manifests[3]['lookalike_of'], 'ourshop.test.invalid')
-        self.assertEqual((records[4]['from'], records[4]['reply_to']),
+        kinds = ['internal', 'known_external', 'unknown', 'unknown', 'unknown']
+        self.assertEqual([r['sender_kind'] for r in records], kinds)
+        self.assertEqual([m['sender_kind'] for m in manifests], kinds)
+        mismatches = [None, None, None, {'lookalike_of': 'ourshop.test.invalid'},
+                      {'reply_to_outside': 'collect.example.org'}]
+        self.assertEqual([r['domain_mismatch'] for r in records], mismatches)
+        self.assertEqual([m.get('domain_mismatch') for m in manifests], mismatches)
+        self.assertEqual((records[4]['from'], records[4]['reply_to']),  # From stays the reply target
                          ('dana@ourshop.test.invalid', 'dana.clerk@collect.example.org'))
         self.assertTrue(all(r['schema'] == 'ethos.sender-record.v1' and r['message_id'] for r in records))
 
@@ -450,23 +453,34 @@ class InboxTest(unittest.TestCase):
         self.assertEqual(records[0]['sender_kind'], 'unknown')
         self.assertIn('unreadable', result['sender_policy_error'])
 
-    def test_classification_needs_exact_ascii_equality_and_spots_lookalikes(self):
+    def test_the_older_known_outside_key_is_still_read(self):
+        (self.root / 'owner').mkdir()
+        (self.root / 'owner' / 'sender-policy.json').write_text('{"known_outside_domains": ["supplier.example"]}')
+        _, records, _ = self.capture_fixtures(['known_external'])
+        self.assertEqual(records[0]['sender_kind'], 'known_external')
+
+    def test_classification_needs_exact_ascii_equality_and_records_mismatches(self):
         inbox = load_inbox()
         policy = {'internal_domains': frozenset({'ourshop.test.invalid'}),
-                  'known_outside_domains': frozenset({'supplier.example'})}
-        punycode = 'оurshop'  # Cyrillic o
-        cases = {'a@OurShop.Test.Invalid': 'internal', 'a@supplier.example': 'known_outside',
-                 'a@оurshop.test.invalid': 'lookalike', 'a@ｏurshop.test.invalid': 'lookalike',
-                 f"a@{punycode.encode('idna').decode()}.test.invalid": 'lookalike',
-                 'a@ourhsop.test.invalid': 'lookalike', 'a@ourshopp.test.invalid': 'lookalike',
-                 'a@ourshop.test.invalid.billing.example': 'lookalike',
-                 'a@mail.ourshop.test.invalid': 'unknown', 'a@faraway.example': 'unknown'}
-        for sender, kind in cases.items():
+                  'known_external_domains': frozenset({'supplier.example'})}
+        punycode = '\u043eurshop'.encode('idna').decode()  # Cyrillic o, as mail carries it
+        lookalike = {'lookalike_of': 'ourshop.test.invalid'}
+        cases = {'a@OurShop.Test.Invalid': ('internal', None), 'a@supplier.example': ('known_external', None),
+                 'a@\u043eurshop.test.invalid': ('unknown', lookalike),
+                 'a@\uff4furshop.test.invalid': ('unknown', lookalike),
+                 f'a@{punycode}.test.invalid': ('unknown', lookalike),
+                 'a@ourhsop.test.invalid': ('unknown', lookalike), 'a@ourshopp.test.invalid': ('unknown', lookalike),
+                 'a@ourshop.test.invalid.billing.example': ('unknown', lookalike),
+                 'a@mail.ourshop.test.invalid': ('unknown', None), 'a@faraway.example': ('unknown', None)}
+        for sender, expected in cases.items():
             with self.subTest(sender=sender):
-                self.assertEqual(inbox.classify_sender(sender, None, False, policy)[0], kind)
+                self.assertEqual(inbox.classify_sender(sender, None, False, policy), expected)
         internal = 'a@ourshop.test.invalid'
-        self.assertEqual(inbox.classify_sender(internal, 'b@ourshop.test.invalid', True, policy)[0], 'internal')
-        self.assertEqual(inbox.classify_sender(internal, None, True, policy)[0], 'internal_from_outside_reply_to',
+        self.assertEqual(inbox.classify_sender(internal, 'b@ourshop.test.invalid', True, policy), ('internal', None))
+        self.assertEqual(inbox.classify_sender(internal, 'b@Pay.Example', True, policy),
+                         ('unknown', {'reply_to_outside': 'pay.example'}))
+        self.assertEqual(inbox.classify_sender(internal, None, True, policy),
+                         ('unknown', {'reply_to_outside': 'unreadable Reply-To'}),
                          'a Reply-To that cannot be read as one address counts as outside')
 
     def test_remote_mailpit_is_refused(self):

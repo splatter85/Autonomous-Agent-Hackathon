@@ -226,10 +226,10 @@ SENDER_POLICY = Path('owner') / 'sender-policy.json'
 # Letters a reader takes for others. Compared only to spot a lookalike, never to grant "internal".
 # Escaped so a reader can see them: Cyrillic, Greek and Latin lookalikes, then digits and a bar.
 CONFUSABLE = str.maketrans({
-    'а': 'a', 'е': 'e', 'о': 'o', 'р': 'p', 'с': 'c', 'у': 'y',
-    'х': 'x', 'і': 'i', 'ј': 'j', 'ѕ': 's', 'ԁ': 'd', 'һ': 'h',
-    'ӏ': 'l', 'ɡ': 'g', 'ο': 'o', 'α': 'a', 'ν': 'v', 'ι': 'i',
-    'κ': 'k', 'τ': 't', 'ρ': 'p', 'ε': 'e', 'ı': 'i',
+    '\u0430': 'a', '\u0435': 'e', '\u043e': 'o', '\u0440': 'p', '\u0441': 'c', '\u0443': 'y',
+    '\u0445': 'x', '\u0456': 'i', '\u0458': 'j', '\u0455': 's', '\u0501': 'd', '\u04bb': 'h',
+    '\u04cf': 'l', '\u0261': 'g', '\u03bf': 'o', '\u03b1': 'a', '\u03bd': 'v', '\u03b9': 'i',
+    '\u03ba': 'k', '\u03c4': 't', '\u03c1': 'p', '\u03b5': 'e', '\u0131': 'i',
     '0': 'o', '1': 'l', '|': 'l'})
 
 
@@ -270,7 +270,10 @@ def _distance(a: str, b: str) -> int:
 
 
 def load_sender_policy(root: Path) -> tuple[dict | None, str | None]:
-    """The owner's internal and known-outside domains, or (None, problem). Absent means all unknown."""
+    """The owner's internal and known external domains, or (None, problem). Absent means all unknown.
+
+    The older key known_outside_domains is read too and joins known_external_domains.
+    """
     path = root / SENDER_POLICY
     if not path.exists() and not is_redirected(path):
         return None, None
@@ -279,11 +282,14 @@ def load_sender_policy(root: Path) -> tuple[dict | None, str | None]:
             raise ValueError
         data = json.loads(path.read_bytes())
         policy = {}
-        for key in ('internal_domains', 'known_outside_domains'):
-            values = data.get(key, [])
-            if not isinstance(values, list):
-                raise ValueError
-            domains = {_exact_domain('@' + value) if isinstance(value, str) else None for value in values}
+        for key, names in (('internal_domains', ('internal_domains',)),
+                           ('known_external_domains', ('known_external_domains', 'known_outside_domains'))):
+            domains = set()
+            for name in names:
+                values = data.get(name, [])
+                if not isinstance(values, list):
+                    raise ValueError
+                domains |= {_exact_domain('@' + value) if isinstance(value, str) else None for value in values}
             if None in domains:
                 raise ValueError
             policy[key] = frozenset(domains)
@@ -293,23 +299,29 @@ def load_sender_policy(root: Path) -> tuple[dict | None, str | None]:
 
 
 def classify_sender(sender: str | None, reply_to: str | None, has_reply_to: bool,
-                    policy: dict | None) -> tuple[str, str | None]:
-    """(sender_kind, lookalike_of). Internal and known-outside need exact domain equality."""
+                    policy: dict | None) -> tuple[str, dict | None]:
+    """(sender_kind, domain_mismatch). sender_kind is internal, known_external or unknown.
+
+    Internal and known_external need exact domain equality. A lookalike of an internal domain, and
+    an internal From whose Reply-To points outside (or cannot be read), are unknown with the
+    mismatch recorded; the From stays the recorded sender either way.
+    """
     if policy is None or not sender:
         return 'unknown', None
     internal = policy['internal_domains']
     domain = _exact_domain(sender)
     if domain in internal:
         if has_reply_to and _exact_domain(reply_to) not in internal:
-            return 'internal_from_outside_reply_to', None
+            outside = reply_to.rpartition('@')[2].lower() if reply_to else 'unreadable Reply-To'
+            return 'unknown', {'reply_to_outside': outside}
         return 'internal', None
-    if domain in policy['known_outside_domains']:
-        return 'known_outside', None
+    if domain in policy['known_external_domains']:
+        return 'known_external', None
     shape = _skeleton(sender.rpartition('@')[2])
     for own in sorted(internal):  # a near spelling, a homoglyph, or the real name used as a prefix
         own_shape = _skeleton(own)
         if _distance(shape, own_shape) <= 2 or shape.startswith(own_shape + '.'):
-            return 'lookalike', own
+            return 'unknown', {'lookalike_of': own}
     return 'unknown', None
 
 
@@ -324,7 +336,7 @@ def _single_text(message, name: str):
 def sender_record(raw: bytes, number: str, source_id: str, sender_policy: dict | None = None) -> dict:
     """Model-free sender facts from the captured headers; the reply helper matches on these.
 
-    sender_kind and lookalike_of were added to v1 without a schema bump: readers ignore extra keys.
+    sender_kind and domain_mismatch were added to v1 without a schema bump: readers ignore extra keys.
     """
     from email import policy
     from email.parser import BytesParser
@@ -334,11 +346,11 @@ def sender_record(raw: bytes, number: str, source_id: str, sender_policy: dict |
         has_reply_to = bool(message.get_all('Reply-To'))
     except (TypeError, ValueError):
         has_reply_to = True
-    kind, near = classify_sender(sender, reply_to, has_reply_to, sender_policy)
+    kind, mismatch = classify_sender(sender, reply_to, has_reply_to, sender_policy)
     return {'schema': 'ethos.sender-record.v1', 'number': number,
             'from': sender.lower() if sender else None, 'message_id': _single_text(message, 'Message-ID'),
             'subject': _single_text(message, 'Subject'), 'reply_to': reply_to.lower() if reply_to else None,
-            'source': 'mailpit', 'source_id': source_id, 'sender_kind': kind, 'lookalike_of': near}
+            'source': 'mailpit', 'source_id': source_id, 'sender_kind': kind, 'domain_mismatch': mismatch}
 
 
 ARCHIVES = ('originals', 'no-work')
@@ -502,8 +514,8 @@ def scan(root: Path, mail: Mailpit | None) -> dict:
                 if entry.kind == 'mailpit':
                     record = sender_record((scratch / 'message.eml').read_bytes(), number, entry.source_id, policy)
                     manifest['sender_kind'] = record['sender_kind']
-                    if record['lookalike_of']:
-                        manifest['lookalike_of'] = record['lookalike_of']
+                    if record['domain_mismatch']:
+                        manifest['domain_mismatch'] = record['domain_mismatch']
                 review = [f"{row['file']}: {row['review']}" for row in attachments if row.get('review')]
                 if review:
                     manifest['needs_human_review'] = review
