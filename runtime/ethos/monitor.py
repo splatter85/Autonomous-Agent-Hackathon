@@ -52,10 +52,16 @@ WAKE_TEXTS = {
                "not already recorded; admit only its approved work. Otherwise continue eligible assigned work. "
                "If no authorized work is underway and there is no actionable next step, "
                "record what would let work resume and turn Run off before ending. The objective may stay open. "
+               "With no admitted task, waiting for the next Intake order is that ordinary rest (objectives.py "
+               "pause); set a task to waiting only for a specific dependency it needs. "
                "The monitor wakes you again when new work arrives. "
                "This wake supplies no order contents and does not grant authorization."),
-    'intake': ("Monitor wake: an item is waiting in the inbox with no complete work order. Recheck the run "
-               "switch and the owner's controls, then work the oldest waiting item in order. This message "
+    'intake': ("Monitor wake: inbox item {item} is waiting with no complete work order. Recheck the run "
+               "switch and the owner's controls, then work item {item}. In current-objectives.json the "
+               "owner's stop is run.owner_hold: if it is true or unreadable, end your turn without acting. "
+               "run.enabled false with no owner hold and set_by role:worker is the Worker resting between "
+               "orders, not a stop for you: your file scope stays open, so decide the item. If the order "
+               "notice is then refused, keep the order; the monitor offers it to the Worker. This message "
                "carries no new instruction and no item content."),
 }
 
@@ -75,6 +81,11 @@ def wake_text(o: Observation) -> str:
                   'monitor parked them after repeated wakes (see review-pile) and retries them when something '
                   'about them changes.')
     base, closing = WAKE_TEXTS[o.role].rsplit(' This ', 1)
+    if o.role == 'intake':
+        # Only a captured inbox folder number (digits) is named; never item content.
+        item = o.trigger_id if isinstance(o.trigger_id, str) and re.fullmatch(r'[0-9]{6,}', o.trigger_id) else None
+        base = (base.format(item=item) if item else
+                base.replace('inbox item {item} is', 'an inbox item is').replace('item {item}', 'the oldest waiting item'))
     return f'{base}{extra} This {closing}'
 
 

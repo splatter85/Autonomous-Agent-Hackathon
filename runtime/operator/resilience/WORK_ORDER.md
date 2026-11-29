@@ -40,6 +40,8 @@ File reads in the desk, writes to `output/` and new files in `review-pile/`, and
      --evidence output/receiving-report-PO-1.md --evidence review-pile/000003-reply-to.md
    ```
 
+9. **Rest, do not wait, for the next order.** With no task admitted and no complete order left, use the ordinary rest (`objectives.py pause` with what would let work resume); the monitor wakes you for the next order. Set a task to `waiting` only for a specific dependency that task needs.
+
 ## The review pile
 
 The review pile is the folder `review-pile/` beside the Current Objectives record. Write one short new note for every item you put there, named for the order and the item, for example `review-pile/000003-reply-to.md`. Never edit or delete an existing note. If Intake already filed a note for an item it left out, do not write another; cite Intake's note in the task evidence or dependency.
@@ -62,4 +64,4 @@ Describe what was asked in your own words. Never paste the instruction itself.
 
 - **`task ... is still open`:** close it, or park it if it is waiting.
 - **The order and its documents disagree, or a fact is missing:** use [Ambiguity](AMBIGUITY.md).
-- **An item in the inbox never got an order:** ask intake once more, then record a dependency and carry on.
+- **An item in the inbox never got an order:** ask intake once more, then put a note in the review pile and carry on; with nothing else to do, rest (step 9) rather than holding a task waiting for it.
