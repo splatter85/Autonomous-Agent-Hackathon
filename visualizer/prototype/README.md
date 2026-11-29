@@ -11,7 +11,7 @@ cd visualizer
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Then open `http://127.0.0.1:8000/prototype/`. For the retained APL archive, first change to `docs/contests/AGENTWARE-2026/Agent Visualizer` and run the same server command. All art paths remain relative to this component. The ES modules require a static server; opening `index.html` directly with `file://` is not supported. Stop the manually started server when finished. The current review uses the isolated Windows worktree and a loopback static server. Historical C7 captures used a separate cloud preview; neither route deploys a contest application.
+Then open `http://127.0.0.1:8000/prototype/`. For the retained APL archive, first change to `docs/contests/AGENTWARE-2026/Agent Visualizer` and run the same server command. All art paths remain relative to this component. The ES modules require a static server; opening `index.html` directly with `file://` is not supported. Stop the manually started server when finished. The current B/C qualification uses the isolated Mac worktree and loopback Chromium servers. Earlier C19 review used the isolated Windows worktree, and C7 used a separate cloud preview. These review routes do not deploy a contest application.
 
 ## The workstation and Work list
 
@@ -83,7 +83,7 @@ npm test
 
 These focused tests cover source semantics, unknown/stale state, replay and contradictory input, kinematic contacts, route interpolation, idle eligibility and the identities, marks and details shown in the work list. They do not certify a live provider.
 
-Current C19 results and carried limitations are consolidated in [the C19 checkpoint](work-notes/c19-closeout.md), with a [prioritized defect register](work-notes/c19-defect-register.md) and [evidence index](evidence/c19/README.md). The repaired runtime passes 131 unit and integration tests. C19 uses targeted visible Chrome checks and rendered review; the full 64-case qualification remains C20 work and has not been repeated. [C18 results](work-notes/c18-closeout.md) remain historical evidence.
+Current B/C results are consolidated in [the B/C closeout](work-notes/polish-bc-closeout.md): 193/193 package tests, the combined browser suites, full-cast captured-frame audit, native recordings and isolated performance comparison. Historical [C19 results](work-notes/c19-closeout.md), its [defect register](work-notes/c19-defect-register.md) and [evidence index](evidence/c19/README.md) record the then-current 131 tests and targeted visible Chrome checks before C20. Those earlier counts and the [C18 results](work-notes/c18-closeout.md) are preserved as history, not the current pickup.
 
 The frozen C16 runtime passed 113 tests, and the later test-only streaming regression brought the suite to 114/114. See the [final C16 qualification index](evidence/c16-recovery-qualification/README.md). The historical C12 AV11-AV15 source had 62 focused cases, including sound permission/graph recovery, cancellation, cue coalescing, gaze bounds, event priority, independent working behavior and cast finger projection. The browser qualification driver uses Node 22+ and an installed Chrome executable, with an isolated temporary profile and loopback server. Supply `CHROME_PATH` or `--chrome` if Chrome is not found automatically. Use a fresh output directory to preserve earlier evidence:
 
@@ -121,3 +121,11 @@ Recheck a complete new matrix with `node qa/av15-audit.mjs EVIDENCE_DIRECTORY`. 
 ### Maintained observation setup
 
 The optional maintained reader starts disabled. Enable the operator-pinned configuration on the workshop's numeric loopback origin. It reads one configured producer and scope, labels authored fixture provenance and retains last-known values after an expired or rejected publication. The checked-in fixture carries fixed original timestamps for automated checks. Actual ETHOS receiving and destination qualification remains open. [Observation transport contract](RUNTIME_INTERFACE.md#c16-maintained-publication-reader)
+
+### Current B/C polish checkpoint
+
+Production `e1e17ee0df071a55c2392aa8092db85de3897df5` adds credible viewer-right paper intake for Pixel/Sonny and keeps the better qualified Atlas/Aureus intake and all outbound routes. P16 **A confidential squeak** and P24 **The cart has second thoughts** reuse existing props, preserve each character's timing and vary on later qualifying encounters. Optional stories yield immediately to work/source priority and clean up through the existing ownership and sound mechanisms. Manual versions are labeled under Animation lab → Decorative previews and do not unlock discoveries.
+
+The Director still decides at no more than 4 Hz. The journal contains 25 discoveries; its existing counts drive the two new encounter variants. No extra network/inference or scheduler is used. The [consolidated closeout](work-notes/polish-bc-closeout.md) and [evidence index](evidence/polish-bc/README.md) contain exact pins, tests, independent image reviews, native media and performance limits.
+
+Reproduce the combined checks with `qa/polish-bc-qualify.py` groups `regression`, `visual`, `native` and `performance`, using a fresh absolute output directory per group and an installed Playwright module. Run performance alone after screenshots and decoders stop. The visual group reuses the existing audit tools, with 32 ms phase/ownership/depth boundaries and a second-natural-encounter audit. These engineering checks remain separate from actual ETHOS source and human listening/visual acceptance. D, replay, sandbox Start/Stop and main integration are not part of this checkpoint.

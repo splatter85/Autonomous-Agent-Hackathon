@@ -1,0 +1,27 @@
+{
+  "baseline": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+  "candidateParent": "595dc209617004336c2da67698267ed306fb63a0",
+  "reproducedAllThreePatches": true,
+  "runs": [
+    {
+      "run": "review-captures",
+      "verifiedSources": 126,
+      "verifiedImages": 460
+    },
+    {
+      "run": "atlas-seat",
+      "verifiedSources": 61,
+      "verifiedImages": 46
+    },
+    {
+      "run": "atlas-direct",
+      "verifiedSources": 61,
+      "verifiedImages": 74
+    },
+    {
+      "run": "atlas-direct-lean5",
+      "verifiedSources": 61,
+      "verifiedImages": 74
+    }
+  ]
+}

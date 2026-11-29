@@ -1,5 +1,7 @@
 # Operator's Workshop — polish and quality-of-life backlog
 
+**Current isolated-branch delivery:** Packages A, B and C are engineering-qualified. The [B completion / C closeout](prototype/work-notes/polish-bc-closeout.md) records the selected alternate-arm intake and P16/P24 at production `e1e17ee0df071a55c2392aa8092db85de3897df5`. Package D and the other deferred scopes still need their own assignment. Earlier dated entries below preserve the sequence of owner decisions.
+
 Owner direction, 2026-11-28: preserve all forty proposals; implement the thirteen remaining Small items first, plus the separately requested sandbox Start/Stop control (P35 replacement). Medium and Large items remain proposals, not authorization to implement. Build on C20's qualified runtime without disturbing C21 publication or changing ETHOS.
 
 | ID | Effort | Proposal | Acceptance / intended experience |
@@ -89,11 +91,11 @@ The [native campaign scope and acceptance](../docs/campaigns/AGENT-VISUALIZER/RE
 |---|---|---|---|
 | 1 | Polish-A — Desk personality | P04, P10, P11, P15, P37 | Engineering-qualified; [closeout](prototype/work-notes/polish-a-closeout.md) |
 | 2 | Polish-B — Background characters | P20, P21, P22 | Engineering-qualified; [closeout](prototype/work-notes/polish-b-closeout.md) |
-| 3 | Polish-C — Animated storytelling | P16, P24 | Planned after B |
+| 3 | Polish-C — Animated storytelling | P16, P24 | Engineering-qualified; [B/C closeout](prototype/work-notes/polish-bc-closeout.md) |
 | Deferred | Polish-D — Presentation | P34, P40 | Separate approval |
 | Separate | Activity replay / sandbox control | P38 / P35 | Outstanding; separate scope |
 
-**Owner constraint:** the desk remains work-focused. One optional toy and one personal keepsake at most, normally hidden under the desk/in side storage; only one recreational item out at a time. Retrieve, handle or briefly play, then physically put it away. No permanent toy display, work obstruction, or stranded props. New entertainment uses the existing lightweight director, quiet audio and discovery journal. See the campaign for complete physical, source-truth, performance and acceptance requirements. Packages A and B are engineering-qualified; later packages remain separate assignments.
+**Owner constraint:** the desk remains work-focused. One optional toy and one personal keepsake at most, normally hidden under the desk/in side storage; only one recreational item out at a time. Retrieve, handle or briefly play, then physically put it away. No permanent toy display, work obstruction, or stranded props. New entertainment uses the existing lightweight director, quiet audio and discovery journal. See the campaign for complete physical, source-truth, performance and acceptance requirements. Packages A, B and C are engineering-qualified; later packages remain separate assignments.
 
 
 ### Polish-A closeout (2026-11-28)
@@ -120,3 +122,15 @@ P20/P21/P22, the retained C-3PO rest/Atlas gaze/continuous quieter rain feedback
 185/185 tests, full-cast intermediate-frame review, A/B regressions, native cue timing, discovery/interruption/disposal checks and the isolated 40-sample performance comparison pass. Existing assets and qualification history remain unchanged. The opposite-arm proposal above remains unimplemented. Fixed-camera floor/dock coverage, Atlas carrier overlap, owner audition and actual ETHOS qualification are explicit limitations. General C/D, replay, sandbox control and main integration were not started.
 
 Published qualified implementation/evidence result: `e2d21e97167e876658683902d081546bc05e6bf4` on `work/agent-visualizer-polish-small-20261128`; exact remote readback is recorded in the [publication receipt](prototype/evidence/visual-audit-repair/publication.json). Tested production remains `84c62e1db61b2fe5ac478c86b396002331c5f73c`; this result pinning is documentation-only.
+
+### Remaining B and authorized C closeout (2026-11-28 owner assignment; November 29 UTC evidence)
+
+The owner authorized the remaining alternate-arm evaluation and all P16/P24 work. [Consolidated closeout](prototype/work-notes/polish-bc-closeout.md); [reconciled findings](prototype/work-notes/polish-bc-defects-20261129.md); [evidence](prototype/evidence/polish-bc/README.md).
+
+- **B alternate arms closed:** Pixel/Sonny now retrieve the paper with viewer-right arms. Atlas/C-3PO retain viewer-left intake because optic clearance and chair economy are better. All four retain viewer-right outbound placement after independent visual rejection of less credible reversed prototypes. Original artwork and joint calibration remain intact.
+- **P16 implemented:** “A confidential squeak” retrieves, squeezes, listens, reacts and stows the existing duck with four character-specific performances and safe interruption.
+- **P24 implemented:** “The cart has second thoughts” stops, creeps, reverses and leaves, with distinct cast reactions and a changed later encounter. Existing journal counts select two variants; no new scheduler or narrative store.
+- **Qualification:** 193 package tests; three native Sol XHigh reviewers; 84 full-cast plus eight recurrence cases and 5,127 verified original images; existing A/B regressions; 64 C work interrupts, 18 C lifecycle cases, four immediate source cuts, source/recurrence checks, native recordings/audio and a 32-sample B comparison. C01 source-callback cancellation is repaired and independently verified. The legacy mock failure and failed QA attempts remain separate.
+- **Performance:** about 59.98 FPS for both versions; one 33.3 ms rain/cart interval per version in this run. The largest added native task cost is about 0.138 ms/frame for the duck; no material pacing regression observed in measured windows.
+
+This supersedes the earlier open alternate-hand and planned-C status. D, replay, sandbox control, shifts, general camera/room redesign, C21 and main integration remain outside this delivery. Human listening/visual acceptance and actual ETHOS producer qualification stay separate.

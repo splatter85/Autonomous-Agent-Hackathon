@@ -1,0 +1,8 @@
+pixel duck-squeak squeeze: 2.8 ms, reconsider: 3.7 ms
+pixel cart-double-take entry: 16.4 ms, stop: 3.5 ms, exit: 1.2 ms
+nexus duck-squeak squeeze: 5.1 ms
+nexus cart-double-take entry: 16.8 ms, stop: 1.8 ms, exit: 17.5 ms
+atlas duck-squeak squeeze: 2.7 ms
+atlas cart-double-take entry: 23.4 ms, stop: 6.1 ms, exit: 0.9 ms
+aureus duck-squeak squeeze: 4.6 ms
+aureus cart-double-take entry: 17.1 ms, stop: 4.2 ms, exit: 0.1 ms

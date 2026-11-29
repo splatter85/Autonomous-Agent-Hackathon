@@ -1,0 +1,206 @@
+--- a/visualizer/prototype/app.js
++++ b/visualizer/prototype/app.js
+@@ -214,6 +214,7 @@
+ function clearSensory(){awareness.reset();sensoryOverlay={};idleOverlay={};microOverlay={};cosmeticPenAngle=0;behaviorLabel='';svg.dataset.behavior='';renderRig();}
+ function targetForGaze(){
+  if(observation||manualOverride||!busy)return null;
++ if(motion.startsWith('Capsule study'))return {...(propPoses.capsule??A.capsulePacking),view:pose.view};
+  if(propPoses.incoming?.visible)return {...propPoses.incoming,view:'left'};
+  if(motion.startsWith('Assignment capsule')||motion.startsWith('The intake')||motion.startsWith('Reaching for the edge'))return {...A.intake,view:'left'};
+  if(motion.startsWith('Capsule travelling')&&propPoses.capsule?.visible)return {...propPoses.capsule,view:'right'};
+@@ -659,6 +660,43 @@
+  cue('latch-click',{x:center.x});
+  await openGrip('left',token);
+ }
++// Isolated visual reach study. It never releases the experimental capsule.
++async function examineReversedDispatch(token) {
++ const center={...propPoses.capsule};
++ phase('Capsule study · offer');
++ const leftPoint={x:-26,y:0};
++ await reach({left:{...pointOnProp('capsule',leftPoint),angle:-30}},
++   {view:'working'},520,token);
++ await closeGrip('left','capsule',token);
++ const g=rig.getGripPose('left');
++ // Transfer the existing world-space carrier pose at the actual left contact.
++ held.capsule={...held.capsule,side:'left',point:{x:g.x-center.x,y:g.y-center.y}};
++ syncHeld();
++ trace('contact',{name:'capsule',side:'left'});
++ phase('Capsule study · transfer');
++ await openGrip('right',token);
++ await reach({right:{x:901,y:481,angle:-15}},{view:'working'},420,token);
++ showPose({rightArmDepth:'behind'});
++ await reach({right:{x:879,y:603,angle:20}},{view:'working',rightArmDepth:'behind'},480,token);
++ async function carry(phaseLabel,center,rotation,angle,body,duration) {
++   const from=held.capsule.rotation,point=held.capsule.point,r=rotation*Math.PI/180;
++   const left={x:center.x+point.x*Math.cos(r)-point.y*Math.sin(r),
++     y:center.y+point.x*Math.sin(r)+point.y*Math.cos(r),angle};
++   phase('Capsule study · '+phaseLabel);
++   await reach({left},{...body,rightArmDepth:'behind'},duration,token,t=>{held.capsule.rotation=lerp(from,rotation,t);syncHeld();});
++ }
++ const carryBody={shiftX:145,lean:8,view:'right'};
++ await carry('across desk',{x:934,y:539},-13,-35,carryBody,840);
++ await carry('approved-limit approach',{x:1048,y:510},-30,-41,{shiftX:180,lean:10,view:'right'},720);
++ phase('Capsule study · approved-limit hold');
++ await tween(330,()=>{},token);
++ await carry('torso-lean approach',{x:1090,y:507},-38,-43,{shiftX:180,lean:28,view:'right'},720);
++ phase('Capsule study · torso-lean hold');
++ await tween(330,()=>{},token);
++ await carry('chair-overtravel seat',A.outlet,-39,-45,{shiftX:253,lean:10,view:'right'},840);
++ phase('Capsule study · chair-overtravel hold');
++ await tween(2000,()=>{},token);
++}
+ async function playCycle(){
+  if(observation)return;
+  ++importRequest;
+@@ -725,7 +763,12 @@
+    if(outcome==='local'){
+     await pickRight('paper',token);phase('Placing the completed result in the holding area');await reach({right:{x:A.localResult.x+30,y:A.localResult.y-31,angle:5}},{shiftX:40,lean:8,view:'working'},950,token);detach('paper');put('paper',{visible:true,...A.localResult,rotation:0,scale:1});await openGrip('right',token);
+    }else{
+-    await loadCapsule(token);phase('Carrying the closed capsule to the outbound tube');
++    await loadCapsule(token);
++    if (new URLSearchParams(location.search).has('capsule-reach-study')) {
++      await examineReversedDispatch(token);
++      return;
++    }
++    phase('Carrying the closed capsule to the outbound tube');
+     if(atlas)await reach({right:outletClearance},{...clearOutletBody,view:'right',rightElbowInward:1},420,token);
+     const approachCenter=atlas?{x:1042,y:523}:aureus?{x:1042,y:515}:{x:1070,y:512};
+     const approach={...supportAt(approachCenter,-24),angle:atlas?-80:aureus?-60:-24};
+--- a/visualizer/prototype/pixel-rig.js
++++ b/visualizer/prototype/pixel-rig.js
+@@ -193,8 +193,8 @@
+       }
+     }
+     setNumber("recline", 0, 18);
+-    setNumber("lean", -10, 10);
+-    setNumber("shiftX", -280, 180);
++    setNumber("lean", -10, 28); // Isolated torso-lean stress test
++    setNumber("shiftX", -280, 253); // Isolated chair-overtravel stress test
+     // A shared depth resets both arms. A side supplied on the same call wins.
+     for (const side of Object.keys(ARMS)) {
+       const key = side + "ArmDepth";
+--- a/visualizer/prototype/qa/polish-a-review-browser.mjs
++++ b/visualizer/prototype/qa/polish-a-review-browser.mjs
+@@ -8,6 +8,7 @@
+ import {createHash} from 'node:crypto';
+ import {createRequire} from 'node:module';
+ const repo=fileURLToPath(new URL('../../../',import.meta.url));
++const baselineRepo='/Users/rickkaplan/agent-visualizer-entertainment-20261128/';
+ export const checkpoint='295c7c361db8c4289a7c2f2e4d71ba5dcb106b79';
+ const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE || 'playwright');
+ const mime={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml'};
+@@ -22,7 +23,7 @@
+     const key=version+'/'+file;
+     let bytes=cache.get(key);
+     if(!bytes){
+-      bytes=version==='base'?execFileSync('git',['show',baseline+':'+file],{cwd:repo,maxBuffer:32*1024*1024,stdio:['ignore','pipe','ignore']}):await readFile(path.join(repo,file));
++      bytes=version==='base'?execFileSync('git',['show',baseline+':'+file],{cwd:baselineRepo,maxBuffer:32*1024*1024,stdio:['ignore','pipe','ignore']}):await readFile(path.join(repo,file));
+       cache.set(key,bytes);
+       sources[version][file]=createHash('sha256').update(bytes).digest('hex');
+     }
+--- /dev/null
++++ b/visualizer/prototype/qa/capsule-reach-study.mjs
+@@ -0,0 +1,102 @@
++import {setup} from './polish-a-review-browser.mjs';
++import {createHash} from 'node:crypto';
++import {mkdir,writeFile} from 'node:fs/promises';
++import {execFileSync} from 'node:child_process';
++import path from 'node:path';
++import assert from 'node:assert/strict';
++
++const folder=process.argv[2], mode=process.argv[3]??'both';
++const baseline='84c62e1db61b2fe5ac478c86b396002331c5f73c';
++const h=await setup({baseline});
++const sha=b=>createHash('sha256').update(b).digest('hex');
++const casts={pixel:'bright',nexus:'study',atlas:'observatory',aureus:'conservatory'};
++const all=process.argv[4]?process.argv[4].split(','):Object.keys(casts);
++const videos=process.argv.includes('--video');
++await mkdir(folder,{recursive:true});
++const check=(page,id,value)=>page.evaluate(([id,value])=>{
++ const e=document.getElementById(id);e.checked=value;e.dispatchEvent(new Event('change',{bubbles:true}));
++},[id,value]);
++const click=(page,id)=>page.evaluate(id=>document.getElementById(id).click(),id);
++const advance=(page,step)=>page.evaluate(step=>window.__advance(step),step);
++const read=page=>page.evaluate(()=>{
++ const a=window.pixelPreview,m=a.getMotion(),facts=a.getState(),pose=a.getSensory().renderedPose;
++ const anchor=a.getAnchors();
++ const links=[...document.querySelectorAll('#workstation [data-link-extension]')].map(n=>[n.getAttribute('data-arm'),Number(n.getAttribute('data-link-extension'))]);
++ const parts={};
++ for(const side of ['left','right'])parts[side]={
++   shoulder:anchor[side+'Shoulder'],elbow:anchor[side+'Elbow'],wrist:anchor[side+'Wrist'],grip:anchor[side+'Grip']
++ };
++ const capsule=m.props.capsule,carrier=m.held.capsule;
++ return {phase:m.phase,busy:m.busy,carrier,capsule,parts,seat:anchor.seat,shiftX:pose.shiftX,lean:pose.lean,links,
++  leftGrip:pose.leftGrip,rightGrip:pose.rightGrip,leftGripAmount:pose.leftGripAmount,rightGripAmount:pose.rightGripAmount,
++  facts:['received','completed','dispatched','delivered','reviews'].map(k=>facts[k].length)};
++});
++const basePhases=[
++ 'Closing the carrier','Carrying the closed capsule to the outbound tube','Capsule travelling inside the outbound tube'
++];
++const offsets=[0,2,4,7,10,14,18,23,28,34,39,44,49];
++const cases=[];
++let failure;
++async function capture(version,character) {
++ const dir=path.join(folder,version,character);
++ await mkdir(dir,{recursive:true});
++ const recordVideo=videos?{dir,size:{width:1095,height:783}}:undefined;
++ const {page,context}=await h.pageFor(version,{controlled:true,seed:.69,viewport:{width:1536,height:1100},recordVideo});
++ const trace=[],frames=[];
++ let last,offset=0;
++ try {
++  if(version==='current'){
++    const url=new URL(page.url());url.searchParams.set('capsule-reach-study','');
++    // Navigate through pageFor's same browser context so its clock shim and error capture stay active.
++    await page.goto(url.href,{waitUntil:'networkidle'});
++    await page.waitForFunction(()=>!!window.pixelPreview);
++  }
++  if(character!=='pixel'){
++    await page.evaluate(c=>document.querySelector('[data-character="'+c+'"]').click(),character);
++    await page.waitForFunction(c=>pixelPreview.getMotion().character===c,character,{polling:50,timeout:15000});
++  }
++  const room=casts[character];
++  if(room!=='bright'){
++    await page.evaluate(r=>document.querySelector('.room-picker button[data-room="'+r+'"]').click(),room);
++    await page.waitForFunction(r=>pixelPreview.getMotion().room===r,room,{polling:50,timeout:15000});
++  }
++  for(const id of ['idle-motion','office-life','atmosphere-enabled','auto-rotate','reduced-motion'])await check(page,id,false);
++  await page.evaluate(()=>{const e=document.getElementById('outcome');e.value='dispatch';e.dispatchEvent(new Event('change',{bubbles:true}));});
++  await advance(page,96);
++  await click(page,'play-cycle');
++  for(let i=0;i<1800;i++){
++    await advance(page,32);
++    const item=await read(page);
++    if(last!==item.phase)offset=0;
++    else offset++;
++    last=item.phase;
++    const relevant=basePhases.includes(item.phase)||item.phase.startsWith('Capsule study');
++    if(relevant){
++      trace.push({i,offset,...item});
++      if(offsets.includes(offset)){
++        const file=String(i).padStart(4,'0')+'.jpg';
++        const bytes=await page.locator('#workstation').screenshot({type:'jpeg',quality:92,path:path.join(dir,file)});
++        frames.push({file,sha256:sha(bytes),i,offset,phase:item.phase});
++      }
++    }
++    if(!item.busy){
++      assert.deepEqual(item.facts,version==='base'?[1,1,1,1,0]:[1,1,0,0,0],version+' '+character+' '+item.phase);
++      if(version==='current')assert.ok(trace.some(f=>f.phase==='Capsule study · chair-overtravel hold'),'Overtravel comparison was never reached');
++      break;
++    }
++  }
++  assert.ok(trace.length&&frames.length,version+' '+character+' no frames');
++ } finally {
++   await context.close();
++   await writeFile(path.join(dir,'receipt.json'),JSON.stringify({version,character,room:casts[character],frames,trace},null,2));
++ }
++ console.log(version,character,trace.length+' samples',frames.length+' screenshots');
++ cases.push({version,character,trace:trace.length,frames:frames.length});
++}
++try{
++ if(mode==='both'||mode==='base')for(const c of all)await capture('base',c);
++ if(mode==='both'||mode==='current')for(const c of all)await capture('current',c);
++ assert.deepEqual(h.errors,[]);
++}catch(error){failure=error.message;throw error;}finally{
++ try{await writeFile(path.join(folder,'study.json'),JSON.stringify({baseline,method:'32 ms controlled clock, original assembled HTML and source-pinned cast assets',browser:h.browser.version(),mode,all,cases,errors:h.errors,failure,sources:h.sources},null,2));}finally{await h.close();}
++}
+\ No newline at end of file

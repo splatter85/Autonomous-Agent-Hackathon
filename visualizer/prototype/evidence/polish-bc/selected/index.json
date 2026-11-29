@@ -1,0 +1,1311 @@
+[
+  {
+    "file": "selected/full-cast/pixel/decor-duck-squeak/0129.jpg",
+    "raw": "visual/full-cast/pixel/decor-duck-squeak/0129.jpg",
+    "receipt": "visual/full-cast/pixel/decor-duck-squeak/receipt.json",
+    "phase": "squeeze",
+    "time": 4384,
+    "reasons": [
+      "middle",
+      "after-effect-change",
+      "actual-effect-change"
+    ],
+    "character": "pixel",
+    "action": "decor-duck-squeak",
+    "sha256": "262005e2fb00a843ee5d5114270330ed375d836677d8a71d9825bdaa1f5da5c8"
+  },
+  {
+    "file": "selected/full-cast/pixel/decor-duck-squeak/0161.jpg",
+    "raw": "visual/full-cast/pixel/decor-duck-squeak/0161.jpg",
+    "receipt": "visual/full-cast/pixel/decor-duck-squeak/receipt.json",
+    "phase": "check-room",
+    "time": 5408,
+    "reasons": [
+      "visual sampling point"
+    ],
+    "character": "pixel",
+    "action": "decor-duck-squeak",
+    "sha256": "f69732f7e83badbfceede893c44e6276ec37028d0e3383f2bca7691f1456ed3c"
+  },
+  {
+    "file": "selected/full-cast/pixel/decor-duck-squeak/0279.jpg",
+    "raw": "visual/full-cast/pixel/decor-duck-squeak/0279.jpg",
+    "receipt": "visual/full-cast/pixel/decor-duck-squeak/receipt.json",
+    "phase": "put-away",
+    "time": 9184,
+    "reasons": [
+      "before-effect-change"
+    ],
+    "character": "pixel",
+    "action": "decor-duck-squeak",
+    "sha256": "a804c5c5ecaa87f21c46536c81a4b8d5d7d564986ff110a79af9ec8a6929109f"
+  },
+  {
+    "file": "selected/full-cast/pixel/decor-cart-double-take/0222.jpg",
+    "raw": "visual/full-cast/pixel/decor-cart-double-take/0222.jpg",
+    "receipt": "visual/full-cast/pixel/decor-cart-double-take/receipt.json",
+    "phase": "stop",
+    "time": 7360,
+    "reasons": [
+      "middle"
+    ],
+    "character": "pixel",
+    "action": "decor-cart-double-take",
+    "sha256": "edebac5405936fa4a34f8cee2eed1b695b114adfb2fdce9bc53d1368870432a3"
+  },
+  {
+    "file": "selected/full-cast/pixel/decor-cart-double-take/0327.jpg",
+    "raw": "visual/full-cast/pixel/decor-cart-double-take/0327.jpg",
+    "receipt": "visual/full-cast/pixel/decor-cart-double-take/receipt.json",
+    "phase": "reverse",
+    "time": 10720,
+    "reasons": [
+      "middle"
+    ],
+    "character": "pixel",
+    "action": "decor-cart-double-take",
+    "sha256": "4f9c23223af5ee898765128fecea01aec867b211f0357fcb47c2b4c84a2d0295"
+  },
+  {
+    "file": "selected/full-cast/pixel/decor-cart-double-take/0363.jpg",
+    "raw": "visual/full-cast/pixel/decor-cart-double-take/0363.jpg",
+    "receipt": "visual/full-cast/pixel/decor-cart-double-take/receipt.json",
+    "phase": "settle",
+    "time": 11872,
+    "reasons": [
+      "middle"
+    ],
+    "character": "pixel",
+    "action": "decor-cart-double-take",
+    "sha256": "785d19698d801d1d2495d48dc08005828ac3c55502215c20ccada78abea81856"
+  },
+  {
+    "file": "selected/recurring/pixel/decor-duck-squeak-v1/0139.jpg",
+    "raw": "visual/recurring/pixel/decor-duck-squeak-v1/0139.jpg",
+    "receipt": "visual/recurring/pixel/decor-duck-squeak-v1/receipt.json",
+    "phase": "squeeze",
+    "time": 610144,
+    "reasons": [
+      "after-effect-change",
+      "actual-effect-change"
+    ],
+    "character": "pixel",
+    "action": "decor-duck-squeak-v1",
+    "sha256": "4b4cf98ccaa03137086c96fa673101f18adc3babd3fc536d76a32a55ceabdc7f"
+  },
+  {
+    "file": "selected/recurring/pixel/decor-duck-squeak-v1/0165.jpg",
+    "raw": "visual/recurring/pixel/decor-duck-squeak-v1/0165.jpg",
+    "receipt": "visual/recurring/pixel/decor-duck-squeak-v1/receipt.json",
+    "phase": "check-room",
+    "time": 610976,
+    "reasons": [
+      "after-effect-change",
+      "actual-effect-change"
+    ],
+    "character": "pixel",
+    "action": "decor-duck-squeak-v1",
+    "sha256": "495229cfcae9ac8f751b878fd2da8733afc23dfbff4026ed30b781662ea2b7e6"
+  },
+  {
+    "file": "selected/recurring/pixel/decor-duck-squeak-v1/0280.jpg",
+    "raw": "visual/recurring/pixel/decor-duck-squeak-v1/0280.jpg",
+    "receipt": "visual/recurring/pixel/decor-duck-squeak-v1/receipt.json",
+    "phase": "put-away",
+    "time": 614656,
+    "reasons": [
+      "before-effect-change"
+    ],
+    "character": "pixel",
+    "action": "decor-duck-squeak-v1",
+    "sha256": "627902a3d873ddfee974728b551b44eb8cb25a3950a1b941a8241cd469ad38a1"
+  },
+  {
+    "file": "selected/recurring/pixel/decor-cart-double-take-v1/0231.jpg",
+    "raw": "visual/recurring/pixel/decor-cart-double-take-v1/0231.jpg",
+    "receipt": "visual/recurring/pixel/decor-cart-double-take-v1/receipt.json",
+    "phase": "stop",
+    "time": 639200,
+    "reasons": [
+      "middle"
+    ],
+    "character": "pixel",
+    "action": "decor-cart-double-take-v1",
+    "sha256": "008bf518996e6cf63ac00ffbe105e4e965aea760a9ae161bc999d19d98406f4f"
+  },
+  {
+    "file": "selected/recurring/pixel/decor-cart-double-take-v1/0290.jpg",
+    "raw": "visual/recurring/pixel/decor-cart-double-take-v1/0290.jpg",
+    "receipt": "visual/recurring/pixel/decor-cart-double-take-v1/receipt.json",
+    "phase": "reverse",
+    "time": 641088,
+    "reasons": [
+      "middle"
+    ],
+    "character": "pixel",
+    "action": "decor-cart-double-take-v1",
+    "sha256": "189f2cf38b6b33eb5270a3b0096eed0625c05d61aaa073d633a50c3e5daef206"
+  },
+  {
+    "file": "selected/recurring/pixel/decor-cart-double-take-v1/0344.jpg",
+    "raw": "visual/recurring/pixel/decor-cart-double-take-v1/0344.jpg",
+    "receipt": "visual/recurring/pixel/decor-cart-double-take-v1/receipt.json",
+    "phase": "settle",
+    "time": 642816,
+    "reasons": [
+      "middle"
+    ],
+    "character": "pixel",
+    "action": "decor-cart-double-take-v1",
+    "sha256": "d62ef0130b8719f234434ba71452e953c7504994efb43cce44944f58f9f9e123"
+  },
+  {
+    "file": "selected/full-cast/pixel/work-local/0230.jpg",
+    "raw": "visual/full-cast/pixel/work-local/0230.jpg",
+    "receipt": "visual/full-cast/pixel/work-local/receipt.json",
+    "phase": "Lifting and reading the assignment",
+    "time": 7744,
+    "reasons": [
+      "middle"
+    ],
+    "character": "pixel",
+    "action": "work-local",
+    "sha256": "27d2db85972bfcf3533e493d1bd000cf14f36c692dd020f9dd297280304a55e2"
+  },
+  {
+    "file": "selected/full-cast/pixel/work-local/0298.jpg",
+    "raw": "visual/full-cast/pixel/work-local/0298.jpg",
+    "receipt": "visual/full-cast/pixel/work-local/receipt.json",
+    "phase": "Lowering the sheet onto the work mat",
+    "time": 9920,
+    "reasons": [
+      "before-grip-change"
+    ],
+    "character": "pixel",
+    "action": "work-local",
+    "sha256": "3f9c32cabfa5f167e354a73312abeeb0f029b050b8897411b0f5bb88539f2aaf"
+  },
+  {
+    "file": "selected/full-cast/pixel/work-dispatch/0728.jpg",
+    "raw": "visual/full-cast/pixel/work-dispatch/0728.jpg",
+    "receipt": "visual/full-cast/pixel/work-dispatch/receipt.json",
+    "phase": "Lifting the empty carrier above the desk",
+    "time": 23680,
+    "reasons": [
+      "before-phase-change",
+      "before-depth-change"
+    ],
+    "character": "pixel",
+    "action": "work-dispatch",
+    "sha256": "f6aee90039ca3c37e1cdfb3c954e4967e1d7a590681f683da8c5f24a58956f5f"
+  },
+  {
+    "file": "selected/full-cast/pixel/work-dispatch/0729.jpg",
+    "raw": "visual/full-cast/pixel/work-dispatch/0729.jpg",
+    "receipt": "visual/full-cast/pixel/work-dispatch/receipt.json",
+    "phase": "Holding the carrier and unscrewing its cap",
+    "time": 23712,
+    "reasons": [
+      "after-phase-change",
+      "after-depth-change",
+      "actual-phase-entry",
+      "actual-depth-change"
+    ],
+    "character": "pixel",
+    "action": "work-dispatch",
+    "sha256": "0183da2c9bf58dfb90e8c9419d874a4c81d2b5b4c7b3770f68582a409023aa6f"
+  },
+  {
+    "file": "selected/full-cast/pixel/work-dispatch/1060.jpg",
+    "raw": "visual/full-cast/pixel/work-dispatch/1060.jpg",
+    "receipt": "visual/full-cast/pixel/work-dispatch/receipt.json",
+    "phase": "Carrying the closed capsule to the outbound tube",
+    "time": 34304,
+    "reasons": [
+      "before-grip-change"
+    ],
+    "character": "pixel",
+    "action": "work-dispatch",
+    "sha256": "8d41f52a42dbad3bbe68fca349961490898f5378da75f9c8b0c8a8a6e4280c06"
+  },
+  {
+    "file": "selected/full-cast/pixel/work-dispatch/1061.jpg",
+    "raw": "visual/full-cast/pixel/work-dispatch/1061.jpg",
+    "receipt": "visual/full-cast/pixel/work-dispatch/receipt.json",
+    "phase": "Carrying the closed capsule to the outbound tube",
+    "time": 34336,
+    "reasons": [
+      "exit",
+      "after-grip-change",
+      "actual-grip-change"
+    ],
+    "character": "pixel",
+    "action": "work-dispatch",
+    "sha256": "8b0dee46720fa7490259c94c78591506a3cea1c4e4d19d679074e67db1c46b14"
+  },
+  {
+    "file": "selected/full-cast/pixel/work-split/0876.jpg",
+    "raw": "visual/full-cast/pixel/work-split/0876.jpg",
+    "receipt": "visual/full-cast/pixel/work-split/receipt.json",
+    "phase": "Carrying the sheet to review",
+    "time": 28416,
+    "reasons": [
+      "before-grip-change"
+    ],
+    "character": "pixel",
+    "action": "work-split",
+    "sha256": "fba70ea3c386d7f176731421e3e46f585f717c73e9007643f8d014da92c70d73"
+  },
+  {
+    "file": "selected/full-cast/pixel/work-split/0877.jpg",
+    "raw": "visual/full-cast/pixel/work-split/0877.jpg",
+    "receipt": "visual/full-cast/pixel/work-split/receipt.json",
+    "phase": "Carrying the sheet to review",
+    "time": 28448,
+    "reasons": [
+      "exit",
+      "after-grip-change",
+      "actual-grip-change"
+    ],
+    "character": "pixel",
+    "action": "work-split",
+    "sha256": "bfbdbe50ecdfd5781b496a32d0c5a91a2915f4bb05fa3d5c8bf1fd0f7bc310e4"
+  },
+  {
+    "file": "selected/full-cast/pixel/work-split/1166.jpg",
+    "raw": "visual/full-cast/pixel/work-split/1166.jpg",
+    "receipt": "visual/full-cast/pixel/work-split/receipt.json",
+    "phase": "Sliding the result into the carrier",
+    "time": 37696,
+    "reasons": [
+      "before-grip-change"
+    ],
+    "character": "pixel",
+    "action": "work-split",
+    "sha256": "d2b944502f2d420c039ff71dc25ccc4d36ed1cd1b4ae96ee98e24d4ee2d8368e"
+  },
+  {
+    "file": "selected/full-cast/pixel/work-split/1167.jpg",
+    "raw": "visual/full-cast/pixel/work-split/1167.jpg",
+    "receipt": "visual/full-cast/pixel/work-split/receipt.json",
+    "phase": "Sliding the result into the carrier",
+    "time": 37728,
+    "reasons": [
+      "after-grip-change",
+      "actual-grip-change"
+    ],
+    "character": "pixel",
+    "action": "work-split",
+    "sha256": "264368d977f198b419069d3f5e8606335fa733afe1b4df897e0a493022ab5e23"
+  },
+  {
+    "file": "selected/full-cast/pixel/work-split/1279.jpg",
+    "raw": "visual/full-cast/pixel/work-split/1279.jpg",
+    "receipt": "visual/full-cast/pixel/work-split/receipt.json",
+    "phase": "Carrying the closed capsule to the outbound tube",
+    "time": 41312,
+    "reasons": [
+      "before-grip-change"
+    ],
+    "character": "pixel",
+    "action": "work-split",
+    "sha256": "a66d0d62b883543a28e5514013822e16ddf382f604485d9fc14418e39d351ad6"
+  },
+  {
+    "file": "selected/full-cast/pixel/work-split/1280.jpg",
+    "raw": "visual/full-cast/pixel/work-split/1280.jpg",
+    "receipt": "visual/full-cast/pixel/work-split/receipt.json",
+    "phase": "Carrying the closed capsule to the outbound tube",
+    "time": 41344,
+    "reasons": [
+      "exit",
+      "after-grip-change",
+      "actual-grip-change"
+    ],
+    "character": "pixel",
+    "action": "work-split",
+    "sha256": "ec828cf7143e6776e3f7c0a0f0eaae75b48e7d4a579ff14b726a12e47531e73c"
+  },
+  {
+    "file": "selected/full-cast/nexus/decor-duck-squeak/0129.jpg",
+    "raw": "visual/full-cast/nexus/decor-duck-squeak/0129.jpg",
+    "receipt": "visual/full-cast/nexus/decor-duck-squeak/receipt.json",
+    "phase": "squeeze",
+    "time": 4384,
+    "reasons": [
+      "middle",
+      "after-effect-change",
+      "actual-effect-change"
+    ],
+    "character": "nexus",
+    "action": "decor-duck-squeak",
+    "sha256": "9b8a9ed04de363c956f049405aeda83826c4532f5c26087ccdc8eaef8b95e164"
+  },
+  {
+    "file": "selected/full-cast/nexus/decor-duck-squeak/0161.jpg",
+    "raw": "visual/full-cast/nexus/decor-duck-squeak/0161.jpg",
+    "receipt": "visual/full-cast/nexus/decor-duck-squeak/receipt.json",
+    "phase": "check-room",
+    "time": 5408,
+    "reasons": [
+      "visual sampling point"
+    ],
+    "character": "nexus",
+    "action": "decor-duck-squeak",
+    "sha256": "a0cca9e636fa023e04fe073181cd87f648912bf0bedec283aa8c8f425a817728"
+  },
+  {
+    "file": "selected/full-cast/nexus/decor-duck-squeak/0279.jpg",
+    "raw": "visual/full-cast/nexus/decor-duck-squeak/0279.jpg",
+    "receipt": "visual/full-cast/nexus/decor-duck-squeak/receipt.json",
+    "phase": "put-away",
+    "time": 9184,
+    "reasons": [
+      "before-effect-change"
+    ],
+    "character": "nexus",
+    "action": "decor-duck-squeak",
+    "sha256": "5de6c62fcd9e49f09e4a5de23bd708f10f6dc6ba77ce97aa9bb457fb47f4363d"
+  },
+  {
+    "file": "selected/full-cast/nexus/decor-cart-double-take/0222.jpg",
+    "raw": "visual/full-cast/nexus/decor-cart-double-take/0222.jpg",
+    "receipt": "visual/full-cast/nexus/decor-cart-double-take/receipt.json",
+    "phase": "stop",
+    "time": 7360,
+    "reasons": [
+      "middle"
+    ],
+    "character": "nexus",
+    "action": "decor-cart-double-take",
+    "sha256": "31e77ec92ed939b0a5c52ceaf00ac04ae4106d75d615751c7454bf9eb7998a2c"
+  },
+  {
+    "file": "selected/full-cast/nexus/decor-cart-double-take/0327.jpg",
+    "raw": "visual/full-cast/nexus/decor-cart-double-take/0327.jpg",
+    "receipt": "visual/full-cast/nexus/decor-cart-double-take/receipt.json",
+    "phase": "reverse",
+    "time": 10720,
+    "reasons": [
+      "middle"
+    ],
+    "character": "nexus",
+    "action": "decor-cart-double-take",
+    "sha256": "8209a2c0a87e5046f46e6a7ca4de8685227a816e54c096376a61723d72b27c99"
+  },
+  {
+    "file": "selected/full-cast/nexus/decor-cart-double-take/0363.jpg",
+    "raw": "visual/full-cast/nexus/decor-cart-double-take/0363.jpg",
+    "receipt": "visual/full-cast/nexus/decor-cart-double-take/receipt.json",
+    "phase": "settle",
+    "time": 11872,
+    "reasons": [
+      "middle"
+    ],
+    "character": "nexus",
+    "action": "decor-cart-double-take",
+    "sha256": "0a411c749cdf3e9ad84bb86031c174390eee4bb40bad9e3a87148a58cc7268e0"
+  },
+  {
+    "file": "selected/recurring/nexus/decor-duck-squeak-v1/0139.jpg",
+    "raw": "visual/recurring/nexus/decor-duck-squeak-v1/0139.jpg",
+    "receipt": "visual/recurring/nexus/decor-duck-squeak-v1/receipt.json",
+    "phase": "squeeze",
+    "time": 610144,
+    "reasons": [
+      "after-effect-change",
+      "actual-effect-change"
+    ],
+    "character": "nexus",
+    "action": "decor-duck-squeak-v1",
+    "sha256": "665f85f6450607cb8c36959fb39546298bdd766ed0b12d1c2294119e5217a8fc"
+  },
+  {
+    "file": "selected/recurring/nexus/decor-duck-squeak-v1/0168.jpg",
+    "raw": "visual/recurring/nexus/decor-duck-squeak-v1/0168.jpg",
+    "receipt": "visual/recurring/nexus/decor-duck-squeak-v1/receipt.json",
+    "phase": "check-room",
+    "time": 611072,
+    "reasons": [
+      "after-effect-change",
+      "actual-effect-change"
+    ],
+    "character": "nexus",
+    "action": "decor-duck-squeak-v1",
+    "sha256": "3016b7cc3b68c856dece7b67725a859513e9a3496cc3e6287f7304ff62cf8ee0"
+  },
+  {
+    "file": "selected/recurring/nexus/decor-duck-squeak-v1/0280.jpg",
+    "raw": "visual/recurring/nexus/decor-duck-squeak-v1/0280.jpg",
+    "receipt": "visual/recurring/nexus/decor-duck-squeak-v1/receipt.json",
+    "phase": "put-away",
+    "time": 614656,
+    "reasons": [
+      "before-effect-change"
+    ],
+    "character": "nexus",
+    "action": "decor-duck-squeak-v1",
+    "sha256": "d26666fdcd95c96e22be3dbbfc31938998475d013d6bf486f4096bd0ee7b8fda"
+  },
+  {
+    "file": "selected/recurring/nexus/decor-cart-double-take-v1/0231.jpg",
+    "raw": "visual/recurring/nexus/decor-cart-double-take-v1/0231.jpg",
+    "receipt": "visual/recurring/nexus/decor-cart-double-take-v1/receipt.json",
+    "phase": "stop",
+    "time": 639200,
+    "reasons": [
+      "middle"
+    ],
+    "character": "nexus",
+    "action": "decor-cart-double-take-v1",
+    "sha256": "6beb1f025f46e9cffeb8a7bf59a9df4fa4a707d6604cde7958b9e6c6fc1f551d"
+  },
+  {
+    "file": "selected/recurring/nexus/decor-cart-double-take-v1/0290.jpg",
+    "raw": "visual/recurring/nexus/decor-cart-double-take-v1/0290.jpg",
+    "receipt": "visual/recurring/nexus/decor-cart-double-take-v1/receipt.json",
+    "phase": "reverse",
+    "time": 641088,
+    "reasons": [
+      "middle"
+    ],
+    "character": "nexus",
+    "action": "decor-cart-double-take-v1",
+    "sha256": "13ff50de8a321d8499538573a9b304eb0446382c25192a9b853fd29654d26c86"
+  },
+  {
+    "file": "selected/recurring/nexus/decor-cart-double-take-v1/0344.jpg",
+    "raw": "visual/recurring/nexus/decor-cart-double-take-v1/0344.jpg",
+    "receipt": "visual/recurring/nexus/decor-cart-double-take-v1/receipt.json",
+    "phase": "settle",
+    "time": 642816,
+    "reasons": [
+      "middle"
+    ],
+    "character": "nexus",
+    "action": "decor-cart-double-take-v1",
+    "sha256": "0e7959c67dc60ce0ff4b822474926565ae57713bc8862e071fcf9c75b6558131"
+  },
+  {
+    "file": "selected/full-cast/nexus/work-local/0230.jpg",
+    "raw": "visual/full-cast/nexus/work-local/0230.jpg",
+    "receipt": "visual/full-cast/nexus/work-local/receipt.json",
+    "phase": "Lifting and reading the assignment",
+    "time": 7744,
+    "reasons": [
+      "middle"
+    ],
+    "character": "nexus",
+    "action": "work-local",
+    "sha256": "81eae20b2541e57b0acd19a955186d0be054900f80bb55ec732e54736078d97d"
+  },
+  {
+    "file": "selected/full-cast/nexus/work-local/0298.jpg",
+    "raw": "visual/full-cast/nexus/work-local/0298.jpg",
+    "receipt": "visual/full-cast/nexus/work-local/receipt.json",
+    "phase": "Lowering the sheet onto the work mat",
+    "time": 9920,
+    "reasons": [
+      "before-grip-change"
+    ],
+    "character": "nexus",
+    "action": "work-local",
+    "sha256": "3080c5ba2d4fe6db141bd803bbc8c150885952a65102b8abd7906c068471fa61"
+  },
+  {
+    "file": "selected/full-cast/nexus/work-dispatch/0728.jpg",
+    "raw": "visual/full-cast/nexus/work-dispatch/0728.jpg",
+    "receipt": "visual/full-cast/nexus/work-dispatch/receipt.json",
+    "phase": "Lifting the empty carrier above the desk",
+    "time": 23680,
+    "reasons": [
+      "before-phase-change",
+      "before-depth-change"
+    ],
+    "character": "nexus",
+    "action": "work-dispatch",
+    "sha256": "ae40080ed61a45e2fcf30b077e4f6a9b52fcb736c754f2d1ea9bdc3af45e0657"
+  },
+  {
+    "file": "selected/full-cast/nexus/work-dispatch/0729.jpg",
+    "raw": "visual/full-cast/nexus/work-dispatch/0729.jpg",
+    "receipt": "visual/full-cast/nexus/work-dispatch/receipt.json",
+    "phase": "Holding the carrier and unscrewing its cap",
+    "time": 23712,
+    "reasons": [
+      "after-phase-change",
+      "after-depth-change",
+      "actual-phase-entry",
+      "actual-depth-change"
+    ],
+    "character": "nexus",
+    "action": "work-dispatch",
+    "sha256": "a39fba13d41de47d604131344ff934cfb7111c6e12295bc9a4e97e7505dbbb2b"
+  },
+  {
+    "file": "selected/full-cast/nexus/work-dispatch/1060.jpg",
+    "raw": "visual/full-cast/nexus/work-dispatch/1060.jpg",
+    "receipt": "visual/full-cast/nexus/work-dispatch/receipt.json",
+    "phase": "Carrying the closed capsule to the outbound tube",
+    "time": 34304,
+    "reasons": [
+      "before-grip-change"
+    ],
+    "character": "nexus",
+    "action": "work-dispatch",
+    "sha256": "ed82c4c5bf943dbaf7a60b04076bb20afc6216c72bace9c79dc74a864a43bb1b"
+  },
+  {
+    "file": "selected/full-cast/nexus/work-dispatch/1061.jpg",
+    "raw": "visual/full-cast/nexus/work-dispatch/1061.jpg",
+    "receipt": "visual/full-cast/nexus/work-dispatch/receipt.json",
+    "phase": "Carrying the closed capsule to the outbound tube",
+    "time": 34336,
+    "reasons": [
+      "exit",
+      "after-grip-change",
+      "actual-grip-change"
+    ],
+    "character": "nexus",
+    "action": "work-dispatch",
+    "sha256": "fe26f2e1554be019f829c54e2ec45f3b0fed37b09fda026d2c09c32509107cb2"
+  },
+  {
+    "file": "selected/full-cast/nexus/work-split/0876.jpg",
+    "raw": "visual/full-cast/nexus/work-split/0876.jpg",
+    "receipt": "visual/full-cast/nexus/work-split/receipt.json",
+    "phase": "Carrying the sheet to review",
+    "time": 28416,
+    "reasons": [
+      "before-grip-change"
+    ],
+    "character": "nexus",
+    "action": "work-split",
+    "sha256": "b28c6058914479dfdc33a23c5a2a981c790675cccc88c9a3ce5f445357435828"
+  },
+  {
+    "file": "selected/full-cast/nexus/work-split/0877.jpg",
+    "raw": "visual/full-cast/nexus/work-split/0877.jpg",
+    "receipt": "visual/full-cast/nexus/work-split/receipt.json",
+    "phase": "Carrying the sheet to review",
+    "time": 28448,
+    "reasons": [
+      "exit",
+      "after-grip-change",
+      "actual-grip-change"
+    ],
+    "character": "nexus",
+    "action": "work-split",
+    "sha256": "83759a6eb4dcdec840a88f97c2fabc3dc474ddb32fd3eafe8d767b7d86aa4cb9"
+  },
+  {
+    "file": "selected/full-cast/nexus/work-split/1166.jpg",
+    "raw": "visual/full-cast/nexus/work-split/1166.jpg",
+    "receipt": "visual/full-cast/nexus/work-split/receipt.json",
+    "phase": "Sliding the result into the carrier",
+    "time": 37696,
+    "reasons": [
+      "before-grip-change"
+    ],
+    "character": "nexus",
+    "action": "work-split",
+    "sha256": "138ad9a235ea5ffd1d068ac3b925c2bb2233e8eedd4edd9e05aa57c71fbd4d19"
+  },
+  {
+    "file": "selected/full-cast/nexus/work-split/1167.jpg",
+    "raw": "visual/full-cast/nexus/work-split/1167.jpg",
+    "receipt": "visual/full-cast/nexus/work-split/receipt.json",
+    "phase": "Sliding the result into the carrier",
+    "time": 37728,
+    "reasons": [
+      "after-grip-change",
+      "actual-grip-change"
+    ],
+    "character": "nexus",
+    "action": "work-split",
+    "sha256": "dbc2b05190e3bcc51d314b0b00289ac02f37b341201d82b8f9feac1429f5465a"
+  },
+  {
+    "file": "selected/full-cast/nexus/work-split/1279.jpg",
+    "raw": "visual/full-cast/nexus/work-split/1279.jpg",
+    "receipt": "visual/full-cast/nexus/work-split/receipt.json",
+    "phase": "Carrying the closed capsule to the outbound tube",
+    "time": 41312,
+    "reasons": [
+      "before-grip-change"
+    ],
+    "character": "nexus",
+    "action": "work-split",
+    "sha256": "208a529a0f970eee23dda1872e86aecf034b2fe46587dd96fd7f6aae6d110965"
+  },
+  {
+    "file": "selected/full-cast/nexus/work-split/1280.jpg",
+    "raw": "visual/full-cast/nexus/work-split/1280.jpg",
+    "receipt": "visual/full-cast/nexus/work-split/receipt.json",
+    "phase": "Carrying the closed capsule to the outbound tube",
+    "time": 41344,
+    "reasons": [
+      "exit",
+      "after-grip-change",
+      "actual-grip-change"
+    ],
+    "character": "nexus",
+    "action": "work-split",
+    "sha256": "8b9ada13a4c7da362de7d47c963262f350812129a6d136dce2e080776a1c104f"
+  },
+  {
+    "file": "selected/full-cast/atlas/decor-duck-squeak/0129.jpg",
+    "raw": "visual/full-cast/atlas/decor-duck-squeak/0129.jpg",
+    "receipt": "visual/full-cast/atlas/decor-duck-squeak/receipt.json",
+    "phase": "squeeze",
+    "time": 4384,
+    "reasons": [
+      "middle",
+      "after-effect-change",
+      "actual-effect-change"
+    ],
+    "character": "atlas",
+    "action": "decor-duck-squeak",
+    "sha256": "14ccd0540a32b8bf26400a01d4e2398cf0e740145de5fd231259802644d490d6"
+  },
+  {
+    "file": "selected/full-cast/atlas/decor-duck-squeak/0161.jpg",
+    "raw": "visual/full-cast/atlas/decor-duck-squeak/0161.jpg",
+    "receipt": "visual/full-cast/atlas/decor-duck-squeak/receipt.json",
+    "phase": "check-room",
+    "time": 5408,
+    "reasons": [
+      "after-effect-change",
+      "visual sampling point",
+      "actual-effect-change"
+    ],
+    "character": "atlas",
+    "action": "decor-duck-squeak",
+    "sha256": "8fc9438aa54a95ee81541fc13201761410d6c62bbacdbc09c37bc8a234229032"
+  },
+  {
+    "file": "selected/full-cast/atlas/decor-duck-squeak/0279.jpg",
+    "raw": "visual/full-cast/atlas/decor-duck-squeak/0279.jpg",
+    "receipt": "visual/full-cast/atlas/decor-duck-squeak/receipt.json",
+    "phase": "put-away",
+    "time": 9184,
+    "reasons": [
+      "before-effect-change"
+    ],
+    "character": "atlas",
+    "action": "decor-duck-squeak",
+    "sha256": "0de69aee3d992aff2098e3d71fdbd187c2300e83977046706f5f2a51c6da6092"
+  },
+  {
+    "file": "selected/full-cast/atlas/decor-cart-double-take/0222.jpg",
+    "raw": "visual/full-cast/atlas/decor-cart-double-take/0222.jpg",
+    "receipt": "visual/full-cast/atlas/decor-cart-double-take/receipt.json",
+    "phase": "stop",
+    "time": 7360,
+    "reasons": [
+      "middle"
+    ],
+    "character": "atlas",
+    "action": "decor-cart-double-take",
+    "sha256": "4c561375277442aac45772229fc252545ab74ef021fe425d22da794ac8652197"
+  },
+  {
+    "file": "selected/full-cast/atlas/decor-cart-double-take/0327.jpg",
+    "raw": "visual/full-cast/atlas/decor-cart-double-take/0327.jpg",
+    "receipt": "visual/full-cast/atlas/decor-cart-double-take/receipt.json",
+    "phase": "reverse",
+    "time": 10720,
+    "reasons": [
+      "middle"
+    ],
+    "character": "atlas",
+    "action": "decor-cart-double-take",
+    "sha256": "cb4e58eb4600f9a7544762e780233de470bd8c36383e94afbaa0cbf87e0f1e07"
+  },
+  {
+    "file": "selected/full-cast/atlas/decor-cart-double-take/0363.jpg",
+    "raw": "visual/full-cast/atlas/decor-cart-double-take/0363.jpg",
+    "receipt": "visual/full-cast/atlas/decor-cart-double-take/receipt.json",
+    "phase": "settle",
+    "time": 11872,
+    "reasons": [
+      "middle"
+    ],
+    "character": "atlas",
+    "action": "decor-cart-double-take",
+    "sha256": "00de9b1a0c7569e7c6f312f410483f862d38a31fbca0f6aefc0ab36ab00bf284"
+  },
+  {
+    "file": "selected/recurring/atlas/decor-duck-squeak-v1/0139.jpg",
+    "raw": "visual/recurring/atlas/decor-duck-squeak-v1/0139.jpg",
+    "receipt": "visual/recurring/atlas/decor-duck-squeak-v1/receipt.json",
+    "phase": "squeeze",
+    "time": 610144,
+    "reasons": [
+      "after-effect-change",
+      "actual-effect-change"
+    ],
+    "character": "atlas",
+    "action": "decor-duck-squeak-v1",
+    "sha256": "7242454887a18554057ba368e0ab947b06cd8076cd13768cf51698f7e27ae14a"
+  },
+  {
+    "file": "selected/recurring/atlas/decor-duck-squeak-v1/0170.jpg",
+    "raw": "visual/recurring/atlas/decor-duck-squeak-v1/0170.jpg",
+    "receipt": "visual/recurring/atlas/decor-duck-squeak-v1/receipt.json",
+    "phase": "check-room",
+    "time": 611136,
+    "reasons": [
+      "after-effect-change",
+      "actual-effect-change"
+    ],
+    "character": "atlas",
+    "action": "decor-duck-squeak-v1",
+    "sha256": "3d80a88790c75eb01670c1e5179f00d67e448321e8c13b8453c4880ece886f3a"
+  },
+  {
+    "file": "selected/recurring/atlas/decor-duck-squeak-v1/0280.jpg",
+    "raw": "visual/recurring/atlas/decor-duck-squeak-v1/0280.jpg",
+    "receipt": "visual/recurring/atlas/decor-duck-squeak-v1/receipt.json",
+    "phase": "put-away",
+    "time": 614656,
+    "reasons": [
+      "before-effect-change"
+    ],
+    "character": "atlas",
+    "action": "decor-duck-squeak-v1",
+    "sha256": "02aec2fa5eb9d5b3870bdfcaa4a374e15e2cb9729de7958b70233ac70da15e7d"
+  },
+  {
+    "file": "selected/recurring/atlas/decor-cart-double-take-v1/0231.jpg",
+    "raw": "visual/recurring/atlas/decor-cart-double-take-v1/0231.jpg",
+    "receipt": "visual/recurring/atlas/decor-cart-double-take-v1/receipt.json",
+    "phase": "stop",
+    "time": 639200,
+    "reasons": [
+      "middle"
+    ],
+    "character": "atlas",
+    "action": "decor-cart-double-take-v1",
+    "sha256": "cce1649f4722b071dbdd0bf87c03cafe298f798901b3a9697576562f33674b86"
+  },
+  {
+    "file": "selected/recurring/atlas/decor-cart-double-take-v1/0290.jpg",
+    "raw": "visual/recurring/atlas/decor-cart-double-take-v1/0290.jpg",
+    "receipt": "visual/recurring/atlas/decor-cart-double-take-v1/receipt.json",
+    "phase": "reverse",
+    "time": 641088,
+    "reasons": [
+      "middle"
+    ],
+    "character": "atlas",
+    "action": "decor-cart-double-take-v1",
+    "sha256": "a04c5ba439e205824539b0e93ee787e2d8ab869015ca87870f4cc34c6fab4b31"
+  },
+  {
+    "file": "selected/recurring/atlas/decor-cart-double-take-v1/0344.jpg",
+    "raw": "visual/recurring/atlas/decor-cart-double-take-v1/0344.jpg",
+    "receipt": "visual/recurring/atlas/decor-cart-double-take-v1/receipt.json",
+    "phase": "settle",
+    "time": 642816,
+    "reasons": [
+      "middle"
+    ],
+    "character": "atlas",
+    "action": "decor-cart-double-take-v1",
+    "sha256": "8a84b245cf00b232fe030b096a797240844cc6f8e39bffa73dfa6361ba37da5d"
+  },
+  {
+    "file": "selected/full-cast/atlas/work-local/0199.jpg",
+    "raw": "visual/full-cast/atlas/work-local/0199.jpg",
+    "receipt": "visual/full-cast/atlas/work-local/receipt.json",
+    "phase": "Lifting and reading the assignment",
+    "time": 6752,
+    "reasons": [
+      "middle"
+    ],
+    "character": "atlas",
+    "action": "work-local",
+    "sha256": "9aa80e6935f2da3a8542a2260e3647eded73eb27e194c97ebfde4b9134f04fdb"
+  },
+  {
+    "file": "selected/full-cast/atlas/work-local/0273.jpg",
+    "raw": "visual/full-cast/atlas/work-local/0273.jpg",
+    "receipt": "visual/full-cast/atlas/work-local/receipt.json",
+    "phase": "Lowering the sheet onto the work mat",
+    "time": 9120,
+    "reasons": [
+      "before-grip-change"
+    ],
+    "character": "atlas",
+    "action": "work-local",
+    "sha256": "34a3aee2560ecb570e9f9a004a7497e1b1214f99f9f83a9967debbc6b44ddce5"
+  },
+  {
+    "file": "selected/full-cast/atlas/work-dispatch/0693.jpg",
+    "raw": "visual/full-cast/atlas/work-dispatch/0693.jpg",
+    "receipt": "visual/full-cast/atlas/work-dispatch/receipt.json",
+    "phase": "Lifting the empty carrier above the desk",
+    "time": 22560,
+    "reasons": [
+      "before-phase-change",
+      "before-depth-change"
+    ],
+    "character": "atlas",
+    "action": "work-dispatch",
+    "sha256": "d6f9008a17e116f6c41c4f5b5574153b7d41b6b8a66aaef0d85778ff45be40c8"
+  },
+  {
+    "file": "selected/full-cast/atlas/work-dispatch/0694.jpg",
+    "raw": "visual/full-cast/atlas/work-dispatch/0694.jpg",
+    "receipt": "visual/full-cast/atlas/work-dispatch/receipt.json",
+    "phase": "Holding the carrier and unscrewing its cap",
+    "time": 22592,
+    "reasons": [
+      "after-phase-change",
+      "after-depth-change",
+      "actual-phase-entry",
+      "actual-depth-change"
+    ],
+    "character": "atlas",
+    "action": "work-dispatch",
+    "sha256": "9dd585f1647f13a13ad3fa70a282973596d58b5f2f9f9525bce8d42cc353e71a"
+  },
+  {
+    "file": "selected/full-cast/atlas/work-dispatch/1040.jpg",
+    "raw": "visual/full-cast/atlas/work-dispatch/1040.jpg",
+    "receipt": "visual/full-cast/atlas/work-dispatch/receipt.json",
+    "phase": "Carrying the closed capsule to the outbound tube",
+    "time": 33664,
+    "reasons": [
+      "before-grip-change"
+    ],
+    "character": "atlas",
+    "action": "work-dispatch",
+    "sha256": "cb953c856f9618d313e4962570af5280405142e01a22a90a7fa8c3b704eec469"
+  },
+  {
+    "file": "selected/full-cast/atlas/work-dispatch/1041.jpg",
+    "raw": "visual/full-cast/atlas/work-dispatch/1041.jpg",
+    "receipt": "visual/full-cast/atlas/work-dispatch/receipt.json",
+    "phase": "Carrying the closed capsule to the outbound tube",
+    "time": 33696,
+    "reasons": [
+      "after-grip-change",
+      "actual-grip-change"
+    ],
+    "character": "atlas",
+    "action": "work-dispatch",
+    "sha256": "05cc670ebf218260fd036a27dfef29656b54ce5f2c2dd11f0dda33203b50785e"
+  },
+  {
+    "file": "selected/full-cast/atlas/work-split/0853.jpg",
+    "raw": "visual/full-cast/atlas/work-split/0853.jpg",
+    "receipt": "visual/full-cast/atlas/work-split/receipt.json",
+    "phase": "Carrying the sheet to review",
+    "time": 27680,
+    "reasons": [
+      "before-grip-change"
+    ],
+    "character": "atlas",
+    "action": "work-split",
+    "sha256": "81494a787745de6464bb0e1cfbbd115a61703094165bec675af9cab23089d765"
+  },
+  {
+    "file": "selected/full-cast/atlas/work-split/0854.jpg",
+    "raw": "visual/full-cast/atlas/work-split/0854.jpg",
+    "receipt": "visual/full-cast/atlas/work-split/receipt.json",
+    "phase": "Carrying the sheet to review",
+    "time": 27712,
+    "reasons": [
+      "exit",
+      "after-grip-change",
+      "actual-grip-change"
+    ],
+    "character": "atlas",
+    "action": "work-split",
+    "sha256": "ec2af5af1d10f6cc5a1c515f5af2e388c19ffb2cbe5640ed9b933d0a05f5fa43"
+  },
+  {
+    "file": "selected/full-cast/atlas/work-split/1143.jpg",
+    "raw": "visual/full-cast/atlas/work-split/1143.jpg",
+    "receipt": "visual/full-cast/atlas/work-split/receipt.json",
+    "phase": "Sliding the result into the carrier",
+    "time": 36960,
+    "reasons": [
+      "before-grip-change"
+    ],
+    "character": "atlas",
+    "action": "work-split",
+    "sha256": "fd348547ba787a365ccc6d7c58cbd04488a97edb838204b1d5975423d9b9e881"
+  },
+  {
+    "file": "selected/full-cast/atlas/work-split/1144.jpg",
+    "raw": "visual/full-cast/atlas/work-split/1144.jpg",
+    "receipt": "visual/full-cast/atlas/work-split/receipt.json",
+    "phase": "Sliding the result into the carrier",
+    "time": 36992,
+    "reasons": [
+      "after-grip-change",
+      "actual-grip-change"
+    ],
+    "character": "atlas",
+    "action": "work-split",
+    "sha256": "83b12d55f5acbc691d19909e02fb954282182291a9f35fb6c6ce2bc1db38002e"
+  },
+  {
+    "file": "selected/full-cast/atlas/work-split/1271.jpg",
+    "raw": "visual/full-cast/atlas/work-split/1271.jpg",
+    "receipt": "visual/full-cast/atlas/work-split/receipt.json",
+    "phase": "Carrying the closed capsule to the outbound tube",
+    "time": 41056,
+    "reasons": [
+      "before-grip-change"
+    ],
+    "character": "atlas",
+    "action": "work-split",
+    "sha256": "c2f54702e4b286891e4bbfe89bc747080802a6923f2974c85700a9ee4a456100"
+  },
+  {
+    "file": "selected/full-cast/atlas/work-split/1272.jpg",
+    "raw": "visual/full-cast/atlas/work-split/1272.jpg",
+    "receipt": "visual/full-cast/atlas/work-split/receipt.json",
+    "phase": "Carrying the closed capsule to the outbound tube",
+    "time": 41088,
+    "reasons": [
+      "after-grip-change",
+      "actual-grip-change"
+    ],
+    "character": "atlas",
+    "action": "work-split",
+    "sha256": "b5d28c38ba8c35b0a6dad2f735b6843b6abfe390b35ff74f6b7ac284b4d41d9a"
+  },
+  {
+    "file": "selected/full-cast/aureus/decor-duck-squeak/0129.jpg",
+    "raw": "visual/full-cast/aureus/decor-duck-squeak/0129.jpg",
+    "receipt": "visual/full-cast/aureus/decor-duck-squeak/receipt.json",
+    "phase": "squeeze",
+    "time": 4384,
+    "reasons": [
+      "middle",
+      "after-effect-change",
+      "actual-effect-change"
+    ],
+    "character": "aureus",
+    "action": "decor-duck-squeak",
+    "sha256": "0d210eb3947e38fe423b23fcef660ff16ddb3351af135a5132f30adf9fc7d0d3"
+  },
+  {
+    "file": "selected/full-cast/aureus/decor-duck-squeak/0162.jpg",
+    "raw": "visual/full-cast/aureus/decor-duck-squeak/0162.jpg",
+    "receipt": "visual/full-cast/aureus/decor-duck-squeak/receipt.json",
+    "phase": "check-room",
+    "time": 5440,
+    "reasons": [
+      "after-effect-change",
+      "actual-effect-change"
+    ],
+    "character": "aureus",
+    "action": "decor-duck-squeak",
+    "sha256": "f83b10f12535f631c80a3b58818d962313767c93de8a5a1d29c5a47609b58564"
+  },
+  {
+    "file": "selected/full-cast/aureus/decor-duck-squeak/0279.jpg",
+    "raw": "visual/full-cast/aureus/decor-duck-squeak/0279.jpg",
+    "receipt": "visual/full-cast/aureus/decor-duck-squeak/receipt.json",
+    "phase": "put-away",
+    "time": 9184,
+    "reasons": [
+      "before-effect-change"
+    ],
+    "character": "aureus",
+    "action": "decor-duck-squeak",
+    "sha256": "3b20ecc8bae405ee0442dec528a12f90e529a6be0e077cd2f3b3f941b934e849"
+  },
+  {
+    "file": "selected/full-cast/aureus/decor-cart-double-take/0222.jpg",
+    "raw": "visual/full-cast/aureus/decor-cart-double-take/0222.jpg",
+    "receipt": "visual/full-cast/aureus/decor-cart-double-take/receipt.json",
+    "phase": "stop",
+    "time": 7360,
+    "reasons": [
+      "middle"
+    ],
+    "character": "aureus",
+    "action": "decor-cart-double-take",
+    "sha256": "d5cb3282e6d8354db4a93ee5f73b4cfadd2e37bf8894d745c69130bd0acbfb88"
+  },
+  {
+    "file": "selected/full-cast/aureus/decor-cart-double-take/0327.jpg",
+    "raw": "visual/full-cast/aureus/decor-cart-double-take/0327.jpg",
+    "receipt": "visual/full-cast/aureus/decor-cart-double-take/receipt.json",
+    "phase": "reverse",
+    "time": 10720,
+    "reasons": [
+      "middle"
+    ],
+    "character": "aureus",
+    "action": "decor-cart-double-take",
+    "sha256": "28f7d5f6f59259eb400f92ed96560cb8b27d9b222c5e4c38411d80230d10d1b9"
+  },
+  {
+    "file": "selected/full-cast/aureus/decor-cart-double-take/0363.jpg",
+    "raw": "visual/full-cast/aureus/decor-cart-double-take/0363.jpg",
+    "receipt": "visual/full-cast/aureus/decor-cart-double-take/receipt.json",
+    "phase": "settle",
+    "time": 11872,
+    "reasons": [
+      "middle"
+    ],
+    "character": "aureus",
+    "action": "decor-cart-double-take",
+    "sha256": "f11026116d80a0965ba03aafe7bf19137b9619a4bbc537eebdb088534657afbc"
+  },
+  {
+    "file": "selected/recurring/aureus/decor-duck-squeak-v1/0139.jpg",
+    "raw": "visual/recurring/aureus/decor-duck-squeak-v1/0139.jpg",
+    "receipt": "visual/recurring/aureus/decor-duck-squeak-v1/receipt.json",
+    "phase": "squeeze",
+    "time": 610144,
+    "reasons": [
+      "after-effect-change",
+      "actual-effect-change"
+    ],
+    "character": "aureus",
+    "action": "decor-duck-squeak-v1",
+    "sha256": "ad013b2d115fc1efc8ae3004629af2613eadeebc031ae6c395190230a24c428e"
+  },
+  {
+    "file": "selected/recurring/aureus/decor-duck-squeak-v1/0171.jpg",
+    "raw": "visual/recurring/aureus/decor-duck-squeak-v1/0171.jpg",
+    "receipt": "visual/recurring/aureus/decor-duck-squeak-v1/receipt.json",
+    "phase": "check-room",
+    "time": 611168,
+    "reasons": [
+      "after-effect-change",
+      "actual-effect-change"
+    ],
+    "character": "aureus",
+    "action": "decor-duck-squeak-v1",
+    "sha256": "413181bf0868ac916836f01ba3d112469ded850562017845cf83e32ffba0e7ed"
+  },
+  {
+    "file": "selected/recurring/aureus/decor-duck-squeak-v1/0280.jpg",
+    "raw": "visual/recurring/aureus/decor-duck-squeak-v1/0280.jpg",
+    "receipt": "visual/recurring/aureus/decor-duck-squeak-v1/receipt.json",
+    "phase": "put-away",
+    "time": 614656,
+    "reasons": [
+      "before-effect-change"
+    ],
+    "character": "aureus",
+    "action": "decor-duck-squeak-v1",
+    "sha256": "e3da3ad533d7eb6d4e4cb1b0184b3cb6d79ad1dfc48d2755624648f47e30081d"
+  },
+  {
+    "file": "selected/recurring/aureus/decor-cart-double-take-v1/0231.jpg",
+    "raw": "visual/recurring/aureus/decor-cart-double-take-v1/0231.jpg",
+    "receipt": "visual/recurring/aureus/decor-cart-double-take-v1/receipt.json",
+    "phase": "stop",
+    "time": 639200,
+    "reasons": [
+      "middle"
+    ],
+    "character": "aureus",
+    "action": "decor-cart-double-take-v1",
+    "sha256": "82a53a6603ac75c537b2519139358254be36014eaedb36c7efe76072eb225050"
+  },
+  {
+    "file": "selected/recurring/aureus/decor-cart-double-take-v1/0290.jpg",
+    "raw": "visual/recurring/aureus/decor-cart-double-take-v1/0290.jpg",
+    "receipt": "visual/recurring/aureus/decor-cart-double-take-v1/receipt.json",
+    "phase": "reverse",
+    "time": 641088,
+    "reasons": [
+      "middle"
+    ],
+    "character": "aureus",
+    "action": "decor-cart-double-take-v1",
+    "sha256": "f48192965814817faee82f4d788d55bb796c2709a05f28f92390e36af9a76216"
+  },
+  {
+    "file": "selected/recurring/aureus/decor-cart-double-take-v1/0344.jpg",
+    "raw": "visual/recurring/aureus/decor-cart-double-take-v1/0344.jpg",
+    "receipt": "visual/recurring/aureus/decor-cart-double-take-v1/receipt.json",
+    "phase": "settle",
+    "time": 642816,
+    "reasons": [
+      "middle"
+    ],
+    "character": "aureus",
+    "action": "decor-cart-double-take-v1",
+    "sha256": "b84c45b7331f2d6e0faaf017c5f90ce527038ebca0452843af9df7a51efef04c"
+  },
+  {
+    "file": "selected/full-cast/aureus/work-local/0199.jpg",
+    "raw": "visual/full-cast/aureus/work-local/0199.jpg",
+    "receipt": "visual/full-cast/aureus/work-local/receipt.json",
+    "phase": "Lifting and reading the assignment",
+    "time": 6752,
+    "reasons": [
+      "middle"
+    ],
+    "character": "aureus",
+    "action": "work-local",
+    "sha256": "bcb12b815156f906bf9f8743797b0f9777740960e65f9441d02e7d4927791312"
+  },
+  {
+    "file": "selected/full-cast/aureus/work-local/0273.jpg",
+    "raw": "visual/full-cast/aureus/work-local/0273.jpg",
+    "receipt": "visual/full-cast/aureus/work-local/receipt.json",
+    "phase": "Lowering the sheet onto the work mat",
+    "time": 9120,
+    "reasons": [
+      "before-grip-change"
+    ],
+    "character": "aureus",
+    "action": "work-local",
+    "sha256": "2e5e632da15bd44e06d5a7b636126ea70d38b15c9519878c0b4dbc98e3ea01df"
+  },
+  {
+    "file": "selected/full-cast/aureus/work-dispatch/0693.jpg",
+    "raw": "visual/full-cast/aureus/work-dispatch/0693.jpg",
+    "receipt": "visual/full-cast/aureus/work-dispatch/receipt.json",
+    "phase": "Lifting the empty carrier above the desk",
+    "time": 22560,
+    "reasons": [
+      "before-phase-change",
+      "before-depth-change"
+    ],
+    "character": "aureus",
+    "action": "work-dispatch",
+    "sha256": "303cf26379c68fc19432dc598b88ec8880369998a39d62671d3379483ec7f4d2"
+  },
+  {
+    "file": "selected/full-cast/aureus/work-dispatch/0694.jpg",
+    "raw": "visual/full-cast/aureus/work-dispatch/0694.jpg",
+    "receipt": "visual/full-cast/aureus/work-dispatch/receipt.json",
+    "phase": "Holding the carrier and unscrewing its cap",
+    "time": 22592,
+    "reasons": [
+      "after-phase-change",
+      "after-depth-change",
+      "actual-phase-entry",
+      "actual-depth-change"
+    ],
+    "character": "aureus",
+    "action": "work-dispatch",
+    "sha256": "78ce01c9c432f043d5a14415ace41370a93840b0dfec47b5ca6a6df843076d2c"
+  },
+  {
+    "file": "selected/full-cast/aureus/work-dispatch/1025.jpg",
+    "raw": "visual/full-cast/aureus/work-dispatch/1025.jpg",
+    "receipt": "visual/full-cast/aureus/work-dispatch/receipt.json",
+    "phase": "Carrying the closed capsule to the outbound tube",
+    "time": 33184,
+    "reasons": [
+      "before-grip-change"
+    ],
+    "character": "aureus",
+    "action": "work-dispatch",
+    "sha256": "0b515c78bf083da16c7c5f6d38cc2be9d3a115f11f9ecda9204c44c2a376d401"
+  },
+  {
+    "file": "selected/full-cast/aureus/work-dispatch/1026.jpg",
+    "raw": "visual/full-cast/aureus/work-dispatch/1026.jpg",
+    "receipt": "visual/full-cast/aureus/work-dispatch/receipt.json",
+    "phase": "Carrying the closed capsule to the outbound tube",
+    "time": 33216,
+    "reasons": [
+      "exit",
+      "after-grip-change",
+      "actual-grip-change"
+    ],
+    "character": "aureus",
+    "action": "work-dispatch",
+    "sha256": "3f88a3d1b4b11bfde16b5134f698c3e9c1a4bb3319edafa85e336d523f55038d"
+  },
+  {
+    "file": "selected/full-cast/aureus/work-split/0841.jpg",
+    "raw": "visual/full-cast/aureus/work-split/0841.jpg",
+    "receipt": "visual/full-cast/aureus/work-split/receipt.json",
+    "phase": "Carrying the sheet to review",
+    "time": 27296,
+    "reasons": [
+      "before-grip-change"
+    ],
+    "character": "aureus",
+    "action": "work-split",
+    "sha256": "8a628bf943c3fc74dd0b7ddac399e870a848bb14f6a9b1ef8cc13f4225cf9de5"
+  },
+  {
+    "file": "selected/full-cast/aureus/work-split/0842.jpg",
+    "raw": "visual/full-cast/aureus/work-split/0842.jpg",
+    "receipt": "visual/full-cast/aureus/work-split/receipt.json",
+    "phase": "Carrying the sheet to review",
+    "time": 27328,
+    "reasons": [
+      "exit",
+      "after-grip-change",
+      "actual-grip-change"
+    ],
+    "character": "aureus",
+    "action": "work-split",
+    "sha256": "b5b0d5295dd7b9a55cefefb574918a8426a1125e818cefe709dee5a9bc2ef0f1"
+  },
+  {
+    "file": "selected/full-cast/aureus/work-split/1131.jpg",
+    "raw": "visual/full-cast/aureus/work-split/1131.jpg",
+    "receipt": "visual/full-cast/aureus/work-split/receipt.json",
+    "phase": "Sliding the result into the carrier",
+    "time": 36576,
+    "reasons": [
+      "before-grip-change"
+    ],
+    "character": "aureus",
+    "action": "work-split",
+    "sha256": "9ea7364a3073050b451b0be596775bb2d92cf91b2ca676f023d108662fbf3e95"
+  },
+  {
+    "file": "selected/full-cast/aureus/work-split/1132.jpg",
+    "raw": "visual/full-cast/aureus/work-split/1132.jpg",
+    "receipt": "visual/full-cast/aureus/work-split/receipt.json",
+    "phase": "Sliding the result into the carrier",
+    "time": 36608,
+    "reasons": [
+      "after-grip-change",
+      "actual-grip-change"
+    ],
+    "character": "aureus",
+    "action": "work-split",
+    "sha256": "e182509081e0ed97cd60710a86a2e4ae2541e463121bcda154122c64dad48936"
+  },
+  {
+    "file": "selected/full-cast/aureus/work-split/1244.jpg",
+    "raw": "visual/full-cast/aureus/work-split/1244.jpg",
+    "receipt": "visual/full-cast/aureus/work-split/receipt.json",
+    "phase": "Carrying the closed capsule to the outbound tube",
+    "time": 40192,
+    "reasons": [
+      "before-grip-change"
+    ],
+    "character": "aureus",
+    "action": "work-split",
+    "sha256": "288268cad8e1b5b50cee9d62afc4d9f70687b7cfa04f44df32c95a2258ea1510"
+  },
+  {
+    "file": "selected/full-cast/aureus/work-split/1245.jpg",
+    "raw": "visual/full-cast/aureus/work-split/1245.jpg",
+    "receipt": "visual/full-cast/aureus/work-split/receipt.json",
+    "phase": "Carrying the closed capsule to the outbound tube",
+    "time": 40224,
+    "reasons": [
+      "exit",
+      "after-grip-change",
+      "actual-grip-change"
+    ],
+    "character": "aureus",
+    "action": "work-split",
+    "sha256": "afd32dfded2feb01e2a25347fb30c463eed7c8fd5a8c670a5f2568c2ff424a8f"
+  }
+]

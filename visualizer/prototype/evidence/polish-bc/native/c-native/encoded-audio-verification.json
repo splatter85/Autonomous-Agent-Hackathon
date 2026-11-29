@@ -1,0 +1,105 @@
+{
+  "method": "Chromium OfflineAudioContext decodes each encoded WebM recording; scalar sample-level verification, no human audition",
+  "rows": [
+    {
+      "file": "atlas-cart-double-take-audio.webm",
+      "sha256": "090ac03cf69e7670c30431bed01e53c50b2ce488b8b30850bef68d7a7ec9abec",
+      "seconds": 17.22,
+      "sampleRate": 48000,
+      "channels": 2,
+      "peak": 0.04943503066897392,
+      "rms": 0.006962686365894376,
+      "nonSilent": 1284546,
+      "codec": "Opus in WebM",
+      "nonSilentThresholdNormalized": 0.001
+    },
+    {
+      "file": "atlas-duck-squeak-audio.webm",
+      "sha256": "4b69b5a1dfc851d81d75c7c36300cc8eceb55eee5754677e47b069fc3a73a80b",
+      "seconds": 11.34,
+      "sampleRate": 48000,
+      "channels": 2,
+      "peak": 0.04657873883843422,
+      "rms": 0.0037923337800728264,
+      "nonSilent": 732431,
+      "codec": "Opus in WebM",
+      "nonSilentThresholdNormalized": 0.001
+    },
+    {
+      "file": "aureus-cart-double-take-audio.webm",
+      "sha256": "790e8a82ba9cf261a7903cca1398e600458d68ccc034afa740b539aa41dea028",
+      "seconds": 17.28,
+      "sampleRate": 48000,
+      "channels": 2,
+      "peak": 0.04899420216679573,
+      "rms": 0.006812281224976509,
+      "nonSilent": 1287762,
+      "codec": "Opus in WebM",
+      "nonSilentThresholdNormalized": 0.001
+    },
+    {
+      "file": "aureus-duck-squeak-audio.webm",
+      "sha256": "e43911ac695ea93fd834c9e999dbf903b0b768256f7c9829fe8933e41ffadf66",
+      "seconds": 11.34,
+      "sampleRate": 48000,
+      "channels": 2,
+      "peak": 0.051082879304885864,
+      "rms": 0.0036097655031458874,
+      "nonSilent": 729910,
+      "codec": "Opus in WebM",
+      "nonSilentThresholdNormalized": 0.001
+    },
+    {
+      "file": "nexus-cart-double-take-audio.webm",
+      "sha256": "e356b4311d280062ce6e4e65d8596014ae303883c3bc769a065ed213b59f10e8",
+      "seconds": 17.28,
+      "sampleRate": 48000,
+      "channels": 2,
+      "peak": 0.04884470999240875,
+      "rms": 0.006684773534741709,
+      "nonSilent": 1130285,
+      "codec": "Opus in WebM",
+      "nonSilentThresholdNormalized": 0.001
+    },
+    {
+      "file": "nexus-duck-squeak-audio.webm",
+      "sha256": "f8eb4219acadb447c2cdb8e73296c9a548d04025fe00770421ad11becdd5bf27",
+      "seconds": 11.28,
+      "sampleRate": 48000,
+      "channels": 2,
+      "peak": 0.04315837472677231,
+      "rms": 0.003492134807999889,
+      "nonSilent": 520193,
+      "codec": "Opus in WebM",
+      "nonSilentThresholdNormalized": 0.001
+    },
+    {
+      "file": "pixel-cart-double-take-audio.webm",
+      "sha256": "20f5e1017a3f60c545fd27a2977891de1115bec63e7345593d9f131a3d5e25cd",
+      "seconds": 17.22,
+      "sampleRate": 48000,
+      "channels": 2,
+      "peak": 0.0497291199862957,
+      "rms": 0.0068593287613295945,
+      "nonSilent": 1285088,
+      "codec": "Opus in WebM",
+      "nonSilentThresholdNormalized": 0.001
+    },
+    {
+      "file": "pixel-duck-squeak-audio.webm",
+      "sha256": "2a91405d59b1bbfdf9b7e82aa08d05d0c5249480569c6cff22d65d449b39c751",
+      "seconds": 11.34,
+      "sampleRate": 48000,
+      "channels": 2,
+      "peak": 0.04842674732208252,
+      "rms": 0.0044401877822810906,
+      "nonSilent": 740746,
+      "codec": "Opus in WebM",
+      "nonSilentThresholdNormalized": 0.001
+    }
+  ],
+  "nativeReceipt": "native-stories.json",
+  "nativeReceiptSha256": "65247e8ee6078ea76e4f9222094fc090141b33a748e7f8d1f24f54f7a7900dd1",
+  "sourceCommit": "70d9266d1b762c7bb0d256bf4d1c4b018526b4a2",
+  "storyCues": 17
+}

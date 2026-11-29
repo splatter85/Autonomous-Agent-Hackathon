@@ -1,0 +1,592 @@
+{
+  "completed": true,
+  "failure": null,
+  "strictDepth": true,
+  "recurring": false,
+  "expectedCases": 84,
+  "commit": "70d9266d1b762c7bb0d256bf4d1c4b018526b4a2",
+  "method": "32ms phase census then same-cadence controlled-clock replay with actual phase/grip/depth change captures; real Chromium screenshots; original scene; no live source",
+  "browser": "151.0.7922.34",
+  "quick": false,
+  "cast": [
+    "pixel",
+    "nexus",
+    "atlas",
+    "aureus"
+  ],
+  "selectedActions": null,
+  "elapsedMs": 540705,
+  "cases": [
+    {
+      "character": "pixel",
+      "action": "work-dispatch",
+      "frames": 159,
+      "traceSamples": 1159
+    },
+    {
+      "character": "pixel",
+      "action": "work-local",
+      "frames": 105,
+      "traceSamples": 773
+    },
+    {
+      "character": "pixel",
+      "action": "work-review",
+      "frames": 76,
+      "traceSamples": 535
+    },
+    {
+      "character": "pixel",
+      "action": "work-split",
+      "frames": 202,
+      "traceSamples": 1378
+    },
+    {
+      "character": "pixel",
+      "action": "idle",
+      "frames": 26
+    },
+    {
+      "character": "pixel",
+      "action": "decor-thumbs",
+      "frames": 16,
+      "traceSamples": 90
+    },
+    {
+      "character": "pixel",
+      "action": "decor-hat",
+      "frames": 29,
+      "traceSamples": 259
+    },
+    {
+      "character": "pixel",
+      "action": "decor-popper",
+      "frames": 16,
+      "traceSamples": 109
+    },
+    {
+      "character": "pixel",
+      "action": "decor-blower",
+      "frames": 16,
+      "traceSamples": 121
+    },
+    {
+      "character": "pixel",
+      "action": "decor-fireworks",
+      "frames": 15,
+      "traceSamples": 152
+    },
+    {
+      "character": "pixel",
+      "action": "decor-desk-pop",
+      "frames": 30,
+      "traceSamples": 127
+    },
+    {
+      "character": "pixel",
+      "action": "decor-passer",
+      "frames": 18,
+      "traceSamples": 240
+    },
+    {
+      "character": "pixel",
+      "action": "decor-coffee",
+      "frames": 13,
+      "traceSamples": 721
+    },
+    {
+      "character": "pixel",
+      "action": "decor-birthday",
+      "frames": 14,
+      "traceSamples": 1315
+    },
+    {
+      "character": "pixel",
+      "action": "decor-desk-top",
+      "frames": 90,
+      "traceSamples": 348
+    },
+    {
+      "character": "pixel",
+      "action": "decor-desk-keepsake",
+      "frames": 67,
+      "traceSamples": 348
+    },
+    {
+      "character": "pixel",
+      "action": "decor-wrist-check",
+      "frames": 25,
+      "traceSamples": 101
+    },
+    {
+      "character": "pixel",
+      "action": "decor-cleaner",
+      "frames": 43,
+      "traceSamples": 440
+    },
+    {
+      "character": "pixel",
+      "action": "decor-delivery-cart",
+      "frames": 28,
+      "traceSamples": 456
+    },
+    {
+      "character": "pixel",
+      "action": "decor-duck-squeak",
+      "frames": 96,
+      "traceSamples": 348
+    },
+    {
+      "character": "pixel",
+      "action": "decor-cart-double-take",
+      "frames": 56,
+      "traceSamples": 534
+    },
+    {
+      "character": "nexus",
+      "action": "work-dispatch",
+      "frames": 159,
+      "traceSamples": 1159
+    },
+    {
+      "character": "nexus",
+      "action": "work-local",
+      "frames": 105,
+      "traceSamples": 773
+    },
+    {
+      "character": "nexus",
+      "action": "work-review",
+      "frames": 76,
+      "traceSamples": 535
+    },
+    {
+      "character": "nexus",
+      "action": "work-split",
+      "frames": 202,
+      "traceSamples": 1378
+    },
+    {
+      "character": "nexus",
+      "action": "idle",
+      "frames": 26
+    },
+    {
+      "character": "nexus",
+      "action": "decor-thumbs",
+      "frames": 16,
+      "traceSamples": 90
+    },
+    {
+      "character": "nexus",
+      "action": "decor-hat",
+      "frames": 36,
+      "traceSamples": 259
+    },
+    {
+      "character": "nexus",
+      "action": "decor-popper",
+      "frames": 16,
+      "traceSamples": 109
+    },
+    {
+      "character": "nexus",
+      "action": "decor-blower",
+      "frames": 16,
+      "traceSamples": 121
+    },
+    {
+      "character": "nexus",
+      "action": "decor-fireworks",
+      "frames": 15,
+      "traceSamples": 152
+    },
+    {
+      "character": "nexus",
+      "action": "decor-desk-pop",
+      "frames": 30,
+      "traceSamples": 127
+    },
+    {
+      "character": "nexus",
+      "action": "decor-passer",
+      "frames": 18,
+      "traceSamples": 240
+    },
+    {
+      "character": "nexus",
+      "action": "decor-coffee",
+      "frames": 13,
+      "traceSamples": 721
+    },
+    {
+      "character": "nexus",
+      "action": "decor-birthday",
+      "frames": 14,
+      "traceSamples": 1315
+    },
+    {
+      "character": "nexus",
+      "action": "decor-desk-top",
+      "frames": 90,
+      "traceSamples": 348
+    },
+    {
+      "character": "nexus",
+      "action": "decor-desk-keepsake",
+      "frames": 67,
+      "traceSamples": 348
+    },
+    {
+      "character": "nexus",
+      "action": "decor-wrist-check",
+      "frames": 25,
+      "traceSamples": 101
+    },
+    {
+      "character": "nexus",
+      "action": "decor-cleaner",
+      "frames": 43,
+      "traceSamples": 440
+    },
+    {
+      "character": "nexus",
+      "action": "decor-delivery-cart",
+      "frames": 28,
+      "traceSamples": 456
+    },
+    {
+      "character": "nexus",
+      "action": "decor-duck-squeak",
+      "frames": 95,
+      "traceSamples": 348
+    },
+    {
+      "character": "nexus",
+      "action": "decor-cart-double-take",
+      "frames": 56,
+      "traceSamples": 534
+    },
+    {
+      "character": "atlas",
+      "action": "work-dispatch",
+      "frames": 158,
+      "traceSamples": 1139
+    },
+    {
+      "character": "atlas",
+      "action": "work-local",
+      "frames": 103,
+      "traceSamples": 738
+    },
+    {
+      "character": "atlas",
+      "action": "work-review",
+      "frames": 74,
+      "traceSamples": 499
+    },
+    {
+      "character": "atlas",
+      "action": "work-split",
+      "frames": 201,
+      "traceSamples": 1370
+    },
+    {
+      "character": "atlas",
+      "action": "idle",
+      "frames": 26
+    },
+    {
+      "character": "atlas",
+      "action": "decor-thumbs",
+      "frames": 16,
+      "traceSamples": 90
+    },
+    {
+      "character": "atlas",
+      "action": "decor-hat",
+      "frames": 37,
+      "traceSamples": 259
+    },
+    {
+      "character": "atlas",
+      "action": "decor-popper",
+      "frames": 16,
+      "traceSamples": 109
+    },
+    {
+      "character": "atlas",
+      "action": "decor-blower",
+      "frames": 16,
+      "traceSamples": 121
+    },
+    {
+      "character": "atlas",
+      "action": "decor-fireworks",
+      "frames": 15,
+      "traceSamples": 152
+    },
+    {
+      "character": "atlas",
+      "action": "decor-desk-pop",
+      "frames": 30,
+      "traceSamples": 127
+    },
+    {
+      "character": "atlas",
+      "action": "decor-passer",
+      "frames": 18,
+      "traceSamples": 240
+    },
+    {
+      "character": "atlas",
+      "action": "decor-coffee",
+      "frames": 13,
+      "traceSamples": 721
+    },
+    {
+      "character": "atlas",
+      "action": "decor-birthday",
+      "frames": 14,
+      "traceSamples": 1315
+    },
+    {
+      "character": "atlas",
+      "action": "decor-desk-top",
+      "frames": 90,
+      "traceSamples": 348
+    },
+    {
+      "character": "atlas",
+      "action": "decor-desk-keepsake",
+      "frames": 67,
+      "traceSamples": 348
+    },
+    {
+      "character": "atlas",
+      "action": "decor-wrist-check",
+      "frames": 25,
+      "traceSamples": 101
+    },
+    {
+      "character": "atlas",
+      "action": "decor-cleaner",
+      "frames": 43,
+      "traceSamples": 440
+    },
+    {
+      "character": "atlas",
+      "action": "decor-delivery-cart",
+      "frames": 28,
+      "traceSamples": 456
+    },
+    {
+      "character": "atlas",
+      "action": "decor-duck-squeak",
+      "frames": 94,
+      "traceSamples": 348
+    },
+    {
+      "character": "atlas",
+      "action": "decor-cart-double-take",
+      "frames": 56,
+      "traceSamples": 534
+    },
+    {
+      "character": "aureus",
+      "action": "work-dispatch",
+      "frames": 157,
+      "traceSamples": 1124
+    },
+    {
+      "character": "aureus",
+      "action": "work-local",
+      "frames": 103,
+      "traceSamples": 738
+    },
+    {
+      "character": "aureus",
+      "action": "work-review",
+      "frames": 74,
+      "traceSamples": 486
+    },
+    {
+      "character": "aureus",
+      "action": "work-split",
+      "frames": 200,
+      "traceSamples": 1343
+    },
+    {
+      "character": "aureus",
+      "action": "idle",
+      "frames": 26
+    },
+    {
+      "character": "aureus",
+      "action": "decor-thumbs",
+      "frames": 16,
+      "traceSamples": 90
+    },
+    {
+      "character": "aureus",
+      "action": "decor-hat",
+      "frames": 36,
+      "traceSamples": 259
+    },
+    {
+      "character": "aureus",
+      "action": "decor-popper",
+      "frames": 16,
+      "traceSamples": 109
+    },
+    {
+      "character": "aureus",
+      "action": "decor-blower",
+      "frames": 16,
+      "traceSamples": 121
+    },
+    {
+      "character": "aureus",
+      "action": "decor-fireworks",
+      "frames": 15,
+      "traceSamples": 152
+    },
+    {
+      "character": "aureus",
+      "action": "decor-desk-pop",
+      "frames": 30,
+      "traceSamples": 127
+    },
+    {
+      "character": "aureus",
+      "action": "decor-passer",
+      "frames": 18,
+      "traceSamples": 240
+    },
+    {
+      "character": "aureus",
+      "action": "decor-coffee",
+      "frames": 13,
+      "traceSamples": 721
+    },
+    {
+      "character": "aureus",
+      "action": "decor-birthday",
+      "frames": 14,
+      "traceSamples": 1315
+    },
+    {
+      "character": "aureus",
+      "action": "decor-desk-top",
+      "frames": 90,
+      "traceSamples": 348
+    },
+    {
+      "character": "aureus",
+      "action": "decor-desk-keepsake",
+      "frames": 67,
+      "traceSamples": 348
+    },
+    {
+      "character": "aureus",
+      "action": "decor-wrist-check",
+      "frames": 25,
+      "traceSamples": 101
+    },
+    {
+      "character": "aureus",
+      "action": "decor-cleaner",
+      "frames": 43,
+      "traceSamples": 440
+    },
+    {
+      "character": "aureus",
+      "action": "decor-delivery-cart",
+      "frames": 28,
+      "traceSamples": 456
+    },
+    {
+      "character": "aureus",
+      "action": "decor-duck-squeak",
+      "frames": 94,
+      "traceSamples": 348
+    },
+    {
+      "character": "aureus",
+      "action": "decor-cart-double-take",
+      "frames": 56,
+      "traceSamples": 534
+    }
+  ],
+  "sources": {
+    "base": {},
+    "current": {
+      "visualizer/prototype/index.html": "8fbef6313ce03e6214edb121248b26ea7ec3c9934a0bdac02da220e50cef10da",
+      "visualizer/prototype/styles.css": "45c0f071815e7a1e627f3c5badfc8c478250ec68d88bb67955da203cf3b1b013",
+      "visualizer/prototype/c18-ledger.css": "e6369775253251d2bf03e6f14bec2e7d592261defd2248cd9ffe270b40219d97",
+      "visualizer/prototype/c18-controls.css": "b985f6cbb88d378f1806a68ae670cc022a1adbb4596f93c50a498e1c8b298eb0",
+      "visualizer/prototype/polish.css": "9eba8799a2bfa20aafc385914959f818be4fd77e5b385d1104bd1313b4a3670b",
+      "visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg": "37007858b0f0e36d354ac445a2b4fc9e5947586a6bab405c5f12906eb2bdb260",
+      "visualizer/assets/continuation-20261127/cast-and-room/nexus-portrait.png": "af2d55e7e593f955115bc4948e2ea132df88b6284a0e93d926bc3c19f509a85c",
+      "visualizer/prototype/app.js": "4bbb4cb83ea428c53b6c42509fc3bf2d375288e072e42aca31b9037e236f9920",
+      "visualizer/assets/continuation-20261127/cast-and-room/atlas-portrait.png": "dee9899ddaff9d29508afbff26ab0188030f75279517062899a769e845ccccf8",
+      "visualizer/assets/continuation-20261127/cast-and-room/aureus-portrait.png": "667e356ae5de76f8930555f7642e8fb45392ee745389c59b691718368d610602",
+      "visualizer/assets/recovered-20261127/bright-room-intake-role-panels.jpeg": "b907612aa28c3250a91790ffc324681e897fb3bce7ea6a79fe16d2dd60af7495",
+      "visualizer/assets/continuation-20261127/cast-and-room/study-registered.png": "d96df1b2865fddd1baae6c87cdcfc156165e4a883a3a069ee7e8344a3534e775",
+      "visualizer/prototype/entertainment-director.mjs": "18c4be5a8ff7dcfd6d7d389dbeae61233674dc2037c7f569ebdea015e97e02a2",
+      "visualizer/prototype/desk-props.mjs": "59db17ab824ed8e778b5238761dedfa2b3134e826db3eff734c2511472182a74",
+      "visualizer/prototype/desk-gestures.mjs": "4f2f94e17526b2bdd62a9756bdedf79945e88e1ae9d8014a9f6713959e784e9d",
+      "visualizer/prototype/desk-policy.mjs": "25eeedb5ee3a2055d2998aff71fe1adfbf953fbb493458d9dd9dd35264aaa260",
+      "visualizer/prototype/character-audio-polish.mjs": "db6a7e2a55889fcfe384d9905c1ef7e1e22cf41d06ca6e765ebb86d57a6ebcfc",
+      "visualizer/prototype/atmosphere.mjs": "4afa4678227fee4025aec00af0c84df3085cda674f241f84b5108b24a59b0d1c",
+      "visualizer/prototype/mechanical-polish.mjs": "5e40f9ce3e13ad2aeb329ccbd787b596c1144530ecacafc8c40975ec5a6221eb",
+      "visualizer/prototype/polish.mjs": "c9c35e6c1540df60920cc2b013522c30a8f83d1d7a1f398397a96e92d8956d74",
+      "visualizer/prototype/sandbox-control.mjs": "ac29502f5a003a8d69041bc001c7c03edb59875c6106ea9c99552c44f540e416",
+      "visualizer/prototype/pixel-rig.js": "016e56647a1dc9f93b327c5368d2119051d9511e795546268e5a5ee81aeaa19f",
+      "visualizer/prototype/scene.js": "454b3cbd64605dccbc32c77315187c47a04bd2df0b197b6704342d5ce837e431",
+      "visualizer/prototype/pixel-head.js": "5fc75c454c3f5f588bf1ecdcc9d211216ec62deda99255a5ccda253d50655f10",
+      "visualizer/prototype/preview-state.js": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+      "visualizer/prototype/observations.js": "ef3f8efe21194eb73624c004067cce39eec9452e12e489e3923ad9912df19207",
+      "visualizer/prototype/motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+      "visualizer/prototype/work-list.js": "6d23d34299175563a9eca7e7ddc2c91770577afcfa57359eb337ea71992dc7da",
+      "visualizer/prototype/c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+      "visualizer/prototype/sound.js": "faf63409c8c378051b737b404fe14bb754fea185f5c75fb32666a34868691346",
+      "visualizer/prototype/awareness.js": "5ba2fde585a049042530a2526a55d46f1ba46325906350eb70731f59790ad2f6",
+      "visualizer/prototype/appearance.js": "a1d63b7119f29aa0fffda2edc46ce518629a2c22b29edcb0f0162bead9594782",
+      "visualizer/prototype/environment.js": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+      "visualizer/prototype/automatic-dj.mjs": "27506f978d80404b27af6620e00913b4ccc13b1da43a89a5a1f0780396d786a4",
+      "visualizer/prototype/living-workshop.mjs": "2f025cdc9acd1f81b1abecd5723d7859b9c95fab4aa16084e954c8a9285df479",
+      "visualizer/prototype/observation-feed.mjs": "e2f1bf00d7411836529e606d0dc7976fa6ffe02808e1fa3be4347d2b6158e787",
+      "visualizer/prototype/office-comedy.mjs": "235aa21d90e2e9dba623b289cf00a455247bb7004c8e146372c31df55c761ec4",
+      "visualizer/prototype/grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+      "visualizer/prototype/scene-finishing.js": "d8f306b10af3f3e4d8e4b9c595a387db855d9e35e046b0f3c4c33e5412204ce5",
+      "visualizer/prototype/personality.js": "f720e6b83cac30c24237280c8ca4164566eea296ff503652e5f48b1709ef8e68",
+      "visualizer/prototype/ceiling-impact.mjs": "aa869271b3c5657459c8aee886d3930c13065adead02476f5a47bb7200a7a3c2",
+      "visualizer/prototype/automatic-dj-core.mjs": "5f07c933453217238c3184c759c7094c98e8df7a1c994173dee5a4815ffe06d0",
+      "visualizer/prototype/c18-dj-library.mjs": "4af1a0e2daf7d8d9c5a30efcfab05f3444d0215bdef05448436fbd136ecf13d9",
+      "visualizer/prototype/colleague-exchange.mjs": "18c69722d546e14481a2345825dd4c9bbcd4301449cba84903f4b66fd07f9697",
+      "visualizer/prototype/office-vehicles.mjs": "734349a2e6ef132eed973135299e311779f111c86e8dd98c2ba05bac1eee6d31",
+      "visualizer/assets/recovered-20261127/pixel-armless-body-with-head.jpeg": "3604581b82be629799e0c212685472a920ffa1a3b24e224378cca194d649e9df",
+      "visualizer/assets/recovered-20261127/pixel-arm-viewer-right.png": "ca3bcd08ff47c57b3fb74ac4013757015d201f7ae9b37cb54dd2289236261793",
+      "visualizer/assets/recovered-20261127/pixel-arm-viewer-left.png": "3d4e5c65d9d708cd02d3375abcb791d6091858de30369924947010a850e242ad",
+      "visualizer/prototype/observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+      "visualizer/assets/recovered-20261127/shared-chair-brown-brass.png": "4de5eed93e13c081d090036dc3629d4e2ae0e2a61b3a5bdc528162d758eacd31",
+      "visualizer/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png": "602f74cbaa99d31900fde944689c68670679f3929cf732fabec39d3576cb77c8",
+      "visualizer/assets/c18-environments/observatory.webp": "44b64d0e09eac0a5bda3d28358e710aa9a2ab380125555cab0cc7db6c6d0ce95",
+      "visualizer/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png": "c949e0868ca369909d9d06911ce68cee62169ad057f657013c9a1514a98e9ef6",
+      "visualizer/assets/generated-20261127/pixel-front-expression-study-v1.png": "7c909f869336b3947e0ee03195f4c9ca2d1489e65a0bebbe76413025c4c5c991",
+      "visualizer/assets/c18-environments/conservatory.webp": "8eda962797984c8649e928561df8705a82fb9afdc586a7580b2b13fc73a8a40d",
+      "visualizer/prototype/automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f",
+      "visualizer/assets/generated-20261127/pixel-head-down-working-v1.png": "cfbdaf40fd1a31207af854e5565d2ddecab4f325a3c63c81c4d8f740eac210ef",
+      "visualizer/assets/generated-20261127/pixel-head-down-thinking-hard-v1.png": "e41b7e989dd7b411fb2d3fa14d988d5c2a86382b77faeca9f0102b344ebe7db6",
+      "visualizer/prototype/cast-rig.js": "d579e8a07281ec7c80dfe37e5483cfd40533d25570cca0aea342acd06744a571",
+      "visualizer/prototype/cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+      "visualizer/prototype/cast-registration.json": "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26",
+      "visualizer/assets/continuation-20261127/cast-and-room/nexus-parts.png": "af5fb03ea5f86182701ffea25c8f873f18828e7422c54f85f466557183866049",
+      "visualizer/assets/continuation-20261127/cast-and-room/atlas-parts.png": "fd70a72ecd14afa82a22473d6a5e529f398f156e451e6267285cd0f0ed1faf85",
+      "visualizer/assets/continuation-20261127/cast-and-room/aureus-parts.png": "9b0a8e1b1e9bdb809fe8ded714673969947f8ac2e4b7a237d1d0d505a53b7ad8"
+    }
+  },
+  "errors": [],
+  "reviewStatus": "UNREVIEWED"
+}
