@@ -996,14 +996,14 @@
         },
         "checkpoint": {
           "checks": [
-            "Fixed loopback fixture verified 5 source hashes; native real-time and offline generated DJ signals, short real stability and one simulated hour verified separately."
+            "193/193 package tests; 26 A desk checks; five work routes/eight source gates; 12 B sequences/two disposals; eight ceiling actions/ten lifecycle checks; 64 C work interrupts/18 lifecycle cases/two recurrence reloads/six source gates/four same-clock cuts; six UI controls. Three native Sol XHigh non-author reviews. Full audit 84 cases/4563 originals plus eight recurrences/564 originals; 5127 original hashes, 361 source checks. 17 native videos; 17 C cues, eight B cues, four ceiling cases. Interleaved 32-sample comparison ~59.98 FPS both, one 33.3 ms interval each. C01 source-callback repair independently verified. Retained receipts and limits in evidence/polish-bc."
           ],
           "date": "2026-11-28",
-          "result": "C16 bounded standalone engineering passed on b0caa9f. All nine C14 findings and the mixed same-sequence reducer defect were repaired. Visible Chrome passed 64/64, and AV16 remains fixture-qualified with its actual-source gate blocked.",
-          "what": "C16 bounded standalone engineering passed on b0caa9f. All nine C14 findings and the mixed same-sequence reducer defect were repaired. Visible Chrome passed 64/64, and AV16 remains fixture-qualified with its actual-source gate blocked.",
-          "why": "Preserve the candidate, exact engineering evidence, deferred scope and genuine owner and producer gates for the next session."
+          "result": "Polish-B completion and Polish-C P16/P24 scoped engineering PASS. Published isolated result a1f082c1fdc7126324b29f2e504ecb0852e93887; production e1e17ee0df071a55c2392aa8092db85de3897df5; regression/visual/native QA 70d9266d1b762c7bb0d256bf4d1c4b018526b4a2; successful performance QA cd096526c2342b7c8f4eb9cdb48a16861433705c.",
+          "what": "Polish-B completion and Polish-C P16/P24 scoped engineering PASS. Published isolated result a1f082c1fdc7126324b29f2e504ecb0852e93887; production e1e17ee0df071a55c2392aa8092db85de3897df5; regression/visual/native QA 70d9266d1b762c7bb0d256bf4d1c4b018526b4a2; successful performance QA cd096526c2342b7c8f4eb9cdb48a16861433705c.",
+          "why": "Complete the owner's authorized alternate-arm choreography and two character comedy stories while preserving actual-work authority, lightweight rendering and previously qualified A/B behavior."
         },
-        "last_work_request": "ef5782160b79876795d6f710ee15f99fa05d9e74abe75fbfbb601d932f98c783",
+        "last_work_request": "2592007682d9cf2f94d69b53d5031d4ca1a907a5c245145c2857b2f01577f02b",
         "progress": {
           "basis": "Bounded standalone engineering completed. Overall effort remains unknown pending the authorized producer, owner tracks, physical listening and owner acceptance.",
           "percent": null,
@@ -1200,7 +1200,7 @@
         }
       },
       "id": "agent-visualizer",
-      "next_action": "Use the standalone preview for AV11/AV15 listening and AV17 owner review. Resume AV16 with an authorized cut, publisher and independent receiving trace. Deferred bored-idle behavior is recorded for later.",
+      "next_action": "Owner visual/listening/fatigue acceptance and actual ETHOS producer qualification remain separate. Package D requires a separate owner assignment. Keep the parent campaign active; no C21 or main integration is performed by this checkpoint.",
       "status": "active",
       "summary": "Continue the existing visualizer from C7/C8, preserve artwork/provenance, integrate with the contest repository and EUTONOS, refine observed defects and qualify a read-only connection to actual ETHOS activity. The original receiving-desk campaign and role contracts remain owned by the contest Builder.",
       "title": "Agent Visualizer contest integration",
@@ -2662,5 +2662,5 @@
 
 
 ```tokenslang-ram-links
-{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json","RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json"],"work_id":"agent-visualizer"}],"profile":"eutonos.tokenslang.ram-links.v2"}
+{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json","RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json","RAM/record-81b7413b3798b5b784d9ba0c178afa46c589c24c59a85236cebce0fc4c7b9ca3.json"],"work_id":"agent-visualizer"}],"profile":"eutonos.tokenslang.ram-links.v2"}
 ```
