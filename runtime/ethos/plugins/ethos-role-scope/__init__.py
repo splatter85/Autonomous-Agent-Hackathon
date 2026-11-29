@@ -523,8 +523,8 @@ def configured_sessions(ctx):
         if sid in (None, ''):
             continue
         if not isinstance(sid, str) or not SESSION.fullmatch(sid) or sid in sessions:
-            logger.error('ethos-role-scope: %s_session_id is not one exact local-<64 hex> session, or repeats '
-                         'another role's; that role is NOT guarded', role)
+            logger.error('ethos-role-scope: %s_session_id is not one exact local-<64 hex> session, or repeats one '
+                         'from another role; that role is NOT guarded', role)
             continue
         sessions[sid] = role
     unguarded = [role for role in ROLES if role not in sessions.values()]
