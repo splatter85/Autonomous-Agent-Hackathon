@@ -560,6 +560,41 @@ DESTINATION_COPY = 'output/replies/{order}-destination.eml'
 CHECKABLE = ('pending', 'accepted', 'sent')
 
 
+HEADER_LINE = re.compile(rb'[!-9;-~]+:.*|[ \t].*', re.DOTALL)   # "Name: value", or a folded continuation
+THREAD_HEADERS = ('In-Reply-To', 'References')
+
+
+def raw_identity(raw: bytes | None, wanted: str) -> str | None:
+    """'ours' when RAW cleanly parses with WANTED as its single Message-ID, 'other' when it cleanly parses with
+    one different Message-ID (or none) and WANTED appears nowhere but in its thread headers, and None when it
+    cannot be classified: unreadable, any header-block or header defect, more than one Message-ID, or WANTED
+    appearing anywhere it is not the parsed Message-ID or a thread reference (it could be a hidden copy)."""
+    if raw is None:
+        return None
+    head = re.split(rb'\r?\n\r?\n', raw, maxsplit=1)[0]
+    lines = re.split(rb'\r?\n', head)
+    if not lines or not all(HEADER_LINE.fullmatch(line) for line in lines) or lines[0][:1] in (b' ', b'\t'):
+        return None
+    try:
+        message = message_from_bytes(raw, policy=policy.default)
+        if message.defects:
+            return None
+        values = {name: [' '.join(str(v).split()) for v in message.get_all(name) or []]
+                  for name in ('Message-ID',) + THREAD_HEADERS}
+        if any(getattr(v, 'defects', None) for name in message.keys() for v in message.get_all(name) or []):
+            return None
+    except (LookupError, ValueError, TypeError, AttributeError, UnicodeError):
+        return None
+    ids = values['Message-ID']
+    if len(ids) > 1:
+        return None
+    token = wanted.strip('<>').encode('utf-8', 'replace')
+    in_thread = sum(value.count(wanted.strip('<>')) for name in THREAD_HEADERS for value in values[name])
+    if ids == [wanted]:
+        return 'ours' if raw.count(token) == 1 + in_thread else None
+    return 'other' if raw.count(token) == in_thread else None
+
+
 def destination_evidence(get, reply: dict, expected_from: str | None) -> dict:
     """What the destination shows for REPLY, classified by each message's raw Message-ID (the listing's
     summary ID is not trusted). 'held' names why the count is unknown: an incomplete listing, or a message
@@ -568,16 +603,12 @@ def destination_evidence(get, reply: dict, expected_from: str | None) -> dict:
     found, proven, mismatched, unclassified, unknown, body_verified = 0, [], [], 0, 0, 0
     for row in rows:
         raw = mailpit_raw(get, row)
-        try:
-            ids = None if raw is None else message_from_bytes(raw, policy=policy.default).get_all('Message-ID') or []
-            ids = None if ids is None or len(ids) > 1 else [' '.join(str(v).split()) for v in ids]
-        except (LookupError, ValueError, TypeError, AttributeError, UnicodeError):
-            ids = None
-        if ids is None:
+        identity = raw_identity(raw, reply['reply_message_id'])
+        if identity is None:
             unclassified += 1
             continue
-        if ids != [reply['reply_message_id']]:
-            continue          # readable, and another message (or none with this identity)
+        if identity == 'other':
+            continue          # cleanly parsed, and another message
         found += 1
         checks = destination_checks(raw, reply, expected_from)
         if checks is None:
@@ -630,7 +661,11 @@ def check(root: Path, *, order: str, mailpit: str | None = None, get=None) -> di
         return {'order': order, 'state': reply.get('state', 'none'), 'found': 0, 'note': 'no reply was attempted'}
     observed = _attempt(reply)   # the attempt this evidence is about
     expected_from = reply.get('from_sent') or desk_mailbox(root)   # a pre-ECH-6 reservation recorded no From
-    evidence = destination_evidence(get, reply, expected_from)
+    try:
+        evidence = destination_evidence(get, reply, expected_from)
+    except (DeskError, OSError, http.client.HTTPException) as error:
+        _demote_on_error(root, order, observed, error)   # recorded first; the error still reaches the caller
+        raise
     proven, status = evidence['proven'], evidence['status']
     flags = list(dict.fromkeys(f'a message with this reply\'s Message-ID differs at the destination in: '
                                f'{", ".join(wrong)}' for wrong in evidence['mismatched']))
@@ -644,9 +679,10 @@ def check(root: Path, *, order: str, mailpit: str | None = None, get=None) -> di
         current = _attempt(reply) == observed   # reserved again while Mailpit was read: apply nothing
         before = reply.get('destination') or {}
         proven_before = before.get('unique') or before.get('superseded_copy')   # proof, current or demoted
-        if current and proven_before and status in ('held', 'mismatch', 'duplicate'):
+        if current and proven_before and status in ('held', 'mismatch', 'duplicate', 'none'):
             flags.append('the earlier unique destination proof no longer holds: '
-                         + (evidence['held'] or ('a mismatching copy' if status == 'mismatch' else 'a second copy'))
+                         + (evidence['held'] or {'mismatch': 'a mismatching copy', 'duplicate': 'a second copy',
+                                                 'none': 'the reply is no longer found'}[status])
                          + '; the reply is not reported as sent until a check proves it again')
         changed = current and reply.get('check_flags', []) != flags
         already = reply['state'] == 'sent' and before.get('unique')
@@ -658,7 +694,7 @@ def check(root: Path, *, order: str, mailpit: str | None = None, get=None) -> di
                 write_bytes(inside(root, copy_path, write=True), raw)   # the raw destination copy, as delivered
                 destination.update(copy=copy_path, sha256=hashlib.sha256(raw).hexdigest())
             reply['state'], reply['destination'], changed = outcome, destination, True
-        elif current and proven_before and status in ('held', 'mismatch'):
+        elif current and proven_before and status in ('held', 'mismatch', 'none'):
             # Demote what is reported; the state (history) stays, so nothing becomes resendable.
             demoted = {'unique': False, 'count': evidence['found'], 'status': status,
                        'superseded_copy': before.get('copy') or before.get('superseded_copy')}
@@ -691,6 +727,22 @@ def check(root: Path, *, order: str, mailpit: str | None = None, get=None) -> di
             'the reply was reserved again while Mailpit was read, so this evidence was about an earlier attempt and '
             'was not applied. Run check again; do not resend'))
     return result
+
+
+def _demote_on_error(root: Path, order: str, observed: tuple, error: Exception) -> None:
+    """The destination could not be read at all: an earlier unique proof is no longer current evidence. The
+    state (history) is kept, so the reply never becomes resendable."""
+    with ledger_module.locked(root):
+        ledger = ledger_module.load(root)
+        reply = ledger_module.find(ledger, order)[1]['reply']
+        before = reply.get('destination') or {}
+        if _attempt(reply) != observed or not (before.get('unique') or before.get('superseded_copy')):
+            return
+        reply['destination'] = {'unique': False, 'count': None, 'status': 'unknown',
+                                'superseded_copy': before.get('copy') or before.get('superseded_copy')}
+        reply['check_flags'] = [f'the earlier unique destination proof no longer holds: the destination could not '
+                                f'be read ({error}); the reply is not reported as sent until a check proves it again']
+        ledger_module.save(root, ledger)
 
 
 def settle_not_sent(root: Path, *, order: str, owner_confirmed: bool = False, reference: str = '') -> dict:

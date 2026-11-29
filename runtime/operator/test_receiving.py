@@ -1416,6 +1416,72 @@ class ReplyTest(DeskCase):
                          ('sent', 'output/replies/000001-destination.eml'))
         self.assertEqual(row(), ('sent', 'output/replies/000001-destination.eml'))
 
+    def proven_with_report(self):
+        """A reply proven once at the destination, and a reader of its run-report row."""
+        sys.path.insert(0, str(ROOT.parents[1] / 'tools'))
+        import run_report
+        (self.root / 'originals' / '000001').mkdir(parents=True)
+        self.send()
+        wire, reply_id = self.wire_copy(), self.stored_reply()['reply_message_id'].strip('<>')
+        self.assertEqual(self.check(self.mailbox([('m1', reply_id, wire)]))['state'], 'sent')
+
+        def row():
+            (only,) = run_report.build_rows(self.root)
+            return only['reply_status'], only['reply_copy_path']
+        self.assertEqual(row(), ('sent', 'output/replies/000001-destination.eml'))
+        return wire, reply_id, row
+
+    def assert_demoted_not_resendable(self, row) -> None:
+        stored = self.stored_reply()
+        self.assertEqual(stored['state'], 'sent')
+        self.assertFalse(stored['destination']['unique'])
+        self.assertNotIn('copy', stored['destination'])
+        self.assertIn('earlier', ' '.join(stored['check_flags']))
+        self.assertEqual(row(), ('uncertain', ''))
+        self.assertEqual(self.send(transport=lambda *a: self.fail('never resent'))['status'], 'already-sent')
+
+    def test_a_later_readback_with_no_copy_demotes_the_proof(self):
+        wire, reply_id, row = self.proven_with_report()
+        result = self.check(self.mailbox([]))       # a complete listing: the reply is no longer there
+        self.assertEqual((result['found'], result['held']), (0, False))
+        self.assertNotIn('destination_copy', result)
+        self.assertEqual(self.stored_reply()['destination']['status'], 'none')
+        self.assert_demoted_not_resendable(row)
+
+    def test_a_listing_transport_error_demotes_the_proof_before_it_is_reported(self):
+        wire, reply_id, row = self.proven_with_report()
+
+        def broken(path):
+            raise desk.DeskError('Mailpit returned HTTP 502; nothing was followed')
+        with self.assertRaisesRegex(desk.DeskError, 'HTTP 502'):
+            self.check(broken)
+        self.assertEqual(self.stored_reply()['destination']['status'], 'unknown')
+        self.assert_demoted_not_resendable(row)
+
+    def test_a_neighbour_with_a_damaged_header_block_or_a_stray_reply_id_is_unclassifiable(self):
+        """Only a cleanly parsed message with one, different Message-ID is unrelated. A header-block defect, or
+        the reply's Message-ID appearing where it is not the parsed Message-ID, could hide a second copy."""
+        self.send()
+        wire, reply_id = self.wire_copy(), self.stored_reply()['reply_message_id'].strip('<>')
+        cases = {
+            'non-header line before the Message-ID': b'This line is not a header\r\n' + wire,
+            'garbled header line': wire.replace(b'\r\nTo: ', b'\r\n:bad\r\nTo: ', 1),
+            'reply ID in another header': wire.replace(b'Message-ID: <', b'X-Copy-Of: <' + reply_id.encode()
+                                                       + b'>\r\nMessage-ID: <other-', 1),
+            'reply ID in the body of another message': self.other_message() + b'see <' + reply_id.encode() + b'>\r\n',
+        }
+        for label, neighbour in cases.items():
+            with self.subTest(label):
+                result = self.check(self.mailbox([('m1', reply_id, wire), ('m2', 'inbound@x.test', neighbour)]))
+                self.assertEqual((result['state'], result['found'], result['held']), ('accepted', None, True))
+        # A clean answer from the supplier that cites the reply in its thread headers is unrelated.
+        answer = (b'From: ' + SENDER.encode() + b'\r\nTo: receiving@ourshop.test.invalid\r\n'
+                  b'Message-ID: <supplier-answer-1@example.test.invalid>\r\nSubject: Re: Re: Shipment SH-OP2-731\r\n'
+                  b'In-Reply-To: <' + reply_id.encode() + b'>\r\nReferences: <op3-slip-1@example.test.invalid> <'
+                  + reply_id.encode() + b'>\r\n\r\nThanks.\r\n')
+        clean = self.check(self.mailbox([('m1', reply_id, wire), ('m2', 'supplier-answer-1@example.test.invalid', answer)]))
+        self.assertEqual((clean['state'], clean['found'], clean['held']), ('sent', 1, False))
+
 
     def test_one_proven_copy_beside_a_mismatched_copy_stays_unsettled(self):
         self.send()
