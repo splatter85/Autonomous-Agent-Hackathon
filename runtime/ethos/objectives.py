@@ -256,6 +256,23 @@ def relative_value(value: str, what: str) -> str:
     return value
 
 
+def refuse_second_task(data: dict, task_id: str, order: str, root: Path) -> None:
+    """One task per work order: a closed order gets no new task, and an order a parked task still
+    holds gets no second one (a different current task is refused before this). Checked here,
+    where tasks are written, not only where Intake's notice is sent."""
+    holders = [('closed', task) for task in data.get('closed_tasks') or []]
+    holders += [('parked', task) for task in data.get('parked_tasks') or []]
+    for kind, task in holders:
+        if (not isinstance(task, dict) or task.get('id') == task_id
+                or canonical_order(task.get('order'), root) != order):
+            continue
+        if kind == 'closed':
+            raise ValueError(f"work order {order} already closed as task {task.get('id')}; "
+                             'a closed order gets no new task')
+        raise ValueError(f"work order {order} already has {kind} task {task.get('id')}; "
+                         'continue that task instead of opening a second one')
+
+
 def set_task(root: Path, task_id: str, order: str | None, state: str | None,
              evidence: list[str], dependencies: list[str], close: bool, no_order: bool = False) -> dict:
     """Worker-owned task transition on the one Current Objectives record.
@@ -287,6 +304,8 @@ def set_task(root: Path, task_id: str, order: str | None, state: str | None,
             raise ValueError('task is parked; use resume-parked to make it active again')
         if close and current is None:
             raise ValueError('no matching open task to close')
+        if order:
+            refuse_second_task(data, task_id, order, root)
         previous = current or {}
         task = {'id': task_id, 'order': order or previous.get('order'), 'state': 'closed' if close else state,
                 'evidence': list(dict.fromkeys([*previous.get('evidence', []), *evidence])),
