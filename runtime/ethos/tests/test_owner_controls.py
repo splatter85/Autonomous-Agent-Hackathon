@@ -264,6 +264,26 @@ class ChatControls(OwnerControlsBase):
         self.assertEqual([r['action'] for r in result['applied']], ['start'])
         self.assertFalse(self.run_state()['owner_hold'])
 
+    def test_an_older_stop_never_replaces_a_newer_one_so_an_older_start_cannot_release_it(self):
+        from unittest.mock import patch
+        self.apply()  # first sight: cursor set
+        self.desktop('stop')
+        self.desktop('start')
+        real_events = owner_controls.chat_events
+
+        def read_then_stop(*args, **kwargs):
+            events = real_events(*args, **kwargs)
+            owner_controls.objectives.stop(self.root, 'newer local STOP after the chat was read')
+            return events
+
+        with patch.object(owner_controls, 'chat_events', side_effect=read_then_stop):
+            result = self.apply()
+        run = self.run_state()
+        self.assertEqual((run['enabled'], run['owner_hold']), (False, True))
+        self.assertEqual(run['reason'], 'newer local STOP after the chat was read')
+        self.assertTrue(self.ledger()['stopped'])
+        self.assertIn('superseded', result['refused'][-1]['reason'])
+
     def test_a_stop_interrupted_before_the_desk_changes_is_reasserted(self):
         from unittest.mock import patch
         self.apply()

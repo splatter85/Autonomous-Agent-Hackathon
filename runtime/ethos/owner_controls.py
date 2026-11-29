@@ -504,7 +504,9 @@ def apply_owner_inputs(root: Path, hermes_home: Path, ledger_dir: Path | None = 
             if action == 'stop':
                 # Ledger first: a crash before the desk changes is re-asserted on the next pass.
                 given_at = owner_time(receipt) or now
-                ledger['stopped'], ledger['held_since'] = True, given_at
+                previous = ledger.get('held_since') if ledger['stopped'] else None
+                ledger['stopped'] = True
+                ledger['held_since'] = max(given_at, previous) if type(previous) in (int, float) else given_at
                 ledger['applied'].append(receipt)
                 save_ledger(ledger_dir, ledger)
                 objectives.stop(root, f'Owner STOP via {receipt["channel"]}', receipt=receipt, at=given_at)
