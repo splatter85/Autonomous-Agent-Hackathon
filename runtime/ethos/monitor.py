@@ -1,8 +1,9 @@
 """ETHOS model-free monitor: reads the desk, decides with monitor_policy, submits native wakes.
 
 It never answers approvals, never relays a Director answer and never carries item content into a
-wake. It writes nothing outside the desk's own .monitor directory, cannot send while run is off,
-and refuses to act on an owner hold. From the checkout root:
+wake. Outside the desk's own .monitor directory it writes only Current Objectives: owner STOP/start
+receipts, and turning Run back on after a role's idle pause when new work arrives. It refuses to
+act on an owner hold. From the checkout root:
 
     python -B runtime/ethos/monitor.py --root DESK --once [--dry-run] [--role worker|intake]
     python -B runtime/ethos/monitor.py --root DESK --supervise
@@ -28,8 +29,10 @@ from contextlib import contextmanager, suppress
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from local_files import has_complete_order, is_redirected, local_directory, write_json  # noqa: E402
+from local_files import (canonical_order, has_complete_order, is_redirected, local_directory, order_predates_capture,  # noqa: E402
+                         write_json)
 from monitor_policy import Observation, choose  # noqa: E402
+import objectives  # noqa: E402
 import owner_controls  # noqa: E402
 
 HERMES = os.environ.get('HERMES_BIN', 'hermes')
@@ -39,13 +42,17 @@ WATCH_GUARD, SUPERVISOR_GUARD = 'watch.sqlite', 'supervisor.sqlite'
 SUPERVISOR_LOCK = 'supervisor.lock'  # pre-upgrade metadata; never use it to terminate a process
 SUPERVISOR, CHILD = 'supervisor.json', 'monitor.json'
 POLL_SECONDS, MAX_RESTARTS, BACKOFF_BASE = 45, 5, 10
+FAIL_BACKOFF_SECONDS, FAIL_BACKOFF_MAX = 60, 1800
+HEALTHY_SECONDS = 600  # a child up this long has recovered: its restart count starts again
+UNKNOWN_GRACE_SECONDS = 600  # after this, a wake absent from the store never arrived  # spacing between retries of a failed turn
 OWNER_POLL_SECONDS = 3
 WAKE_TEXTS = {
     'worker': ("Monitor wake: the run switch is on. Recheck the current objective, the owner's controls "
                "and pending inputs. If no task is active, check the oldest completed Work Intake order "
                "not already recorded; admit only its approved work. Otherwise continue eligible assigned work. "
                "If no authorized work is underway and there is no actionable next step, "
-               "record what would let work resume and turn Run off before ending. The objective may stay open. "
+               "record what would let work resume before ending. The objective may stay open; the monitor "
+               "wakes you again when new work arrives. "
                "This wake supplies no order contents and does not grant authorization."),
     'intake': ("Monitor wake: an item is waiting in the inbox with no complete work order. Recheck the run "
                "switch and the owner's controls, then work the oldest waiting item in order. This message "
@@ -191,11 +198,19 @@ def wake_finished(admission_id, db: Path) -> bool:
     return bool(rows) and rows[0][0] == 'terminal'
 
 
-def receipt_key(role, turn_id, trigger_id):
+def receipt_key(role, turn_id, trigger_id, work_id=None):
+    """Intake keys on the item, Worker on the order; a failing Worker turn keys on its task, so
+    repeated failures on the same work share one attempt count."""
     if role == 'worker' and trigger_id:
         return f'worker:order:{trigger_id}'
+    if role == 'worker' and work_id:
+        return f'worker:task:{work_id}'
     key = trigger_id if role == 'intake' else turn_id
     return f'{role}:{key}' if key else None
+
+
+def observation_key(o):
+    return receipt_key(o.role, o.turn_id, o.trigger_id, o.work_id)
 
 
 def reconcile_wakes(state, role, binding, db) -> bool:
@@ -210,6 +225,16 @@ def reconcile_wakes(state, role, binding, db) -> bool:
         rows = store_rows(db, 'select admission_id, status, outcome, generation from session_admissions '
                           'where target_session_id=? and ' + ('request_id=?' if request else 'admission_id=?'),
                           (binding['session_id'], request or aid))
+        if not rows and request and not aid and receipt.get('delivery_unknown'):
+            # Hermes deletes admission rows only when it retires the whole session. So once the
+            # session still exists and the grace period has passed, an absent request never arrived.
+            sent_at = receipt.get('at')
+            if (isinstance(sent_at, (int, float)) and time.time() - sent_at >= UNKNOWN_GRACE_SECONDS
+                    and store_rows(db, 'select 1 from sessions where id=? limit 1', (binding['session_id'],))):
+                receipt.update(delivery_unknown=False, started=False, settled=True, native_status='absent',
+                               settled_at=time.time(), attempts=receipt.get('attempts', 0) + 1, counted=True)
+                changed = True
+            continue
         if len(rows) != 1:
             continue
         admission, status, outcome, generation = rows[0]
@@ -225,6 +250,8 @@ def reconcile_wakes(state, role, binding, db) -> bool:
         if status in ('queued', 'started', 'terminal'):
             updated.update(delivery_unknown=False, started=bool(started), native_status=status,
                            settled=status == 'terminal', native_outcome=outcome)
+            if status == 'terminal' and not receipt.get('settled_at'):
+                updated['settled_at'] = time.time()
         if updated != receipt:
             receipt.update(updated)
             changed = True
@@ -232,12 +259,40 @@ def reconcile_wakes(state, role, binding, db) -> bool:
 
 
 COMPANIONS = ('director', 'continuity')
+# A notice refused before admission (no resume, no gateway, a gateway refusal) is retried a few
+# times, spaced out. One whose outcome is uncertain or accepted is never sent again.
+NOTICE_TRIES, NOTICE_RETRY_SECONDS = 3, 120
+PRE_ADMISSION_REASONS = ('submit refused', 'no gateway')  # pre-upgrade 'unavailable' entries
 
 
 def notice_text(role, identity):
     return (f'Monitor notice: wake limit reached for {role} ({identity}). The monitor will not wake it again '
             'for this identity. Run monitor.py --status for the record. This notice carries no item content '
             'and grants no authorization.')
+
+
+def notice_due(entry, now: float) -> bool:
+    """A notice refused before admission may be tried again once its spacing has passed."""
+    if not isinstance(entry, dict):
+        return False
+    legacy = (entry.get('state') == 'unavailable' and 'tries' not in entry
+              and str(entry.get('reason', '')).startswith(PRE_ADMISSION_REASONS))
+    return ((entry.get('state') == 'refused' or legacy) and entry.get('tries', 1) < NOTICE_TRIES
+            and now >= entry.get('retry_at', 0))
+
+
+def notices_quiet(notified, now: float) -> bool:
+    """True once every companion notice is settled or waiting out its retry spacing."""
+    return isinstance(notified, dict) and bool(notified) and not any(
+        notice_due(entry, now) for entry in notified.values())
+
+
+def refuse_notice(entry: dict, reason: str, now: float) -> None:
+    tries = entry.get('tries', 1)
+    if tries >= NOTICE_TRIES:
+        entry.update(state='unavailable', reason=f'{reason}; gave up after {tries} tries')
+    else:
+        entry.update(state='refused', reason=reason, retry_at=now + NOTICE_RETRY_SECONDS)
 
 
 def reconcile_notices(state, root, home) -> bool:
@@ -262,62 +317,108 @@ def reconcile_notices(state, root, home) -> bool:
                 continue
             admission, status, outcome, generation = rows[0]
             started = status in ('started', 'terminal') and type(generation) is int and generation > 0
-            new = ('started' if started else 'failed' if status == 'terminal' and outcome == 'rejected'
-                   else 'sent' if status in ('queued', 'started', 'terminal') else entry['state'])
+            if status == 'terminal' and outcome == 'rejected' and generation is None:
+                entry['admission_id'] = admission
+                refuse_notice(entry, 'native admission rejected', time.time())  # known refusal: retryable
+                changed = True
+                continue
+            new = 'started' if started else 'sent' if status in ('queued', 'started', 'terminal') else entry['state']
             if (new, admission) != (entry['state'], entry.get('admission_id')):
                 entry.update(state=new, admission_id=admission)
                 changed = True
     return changed
 
 
+def run_open(run) -> bool:
+    """Run on, or a role's idle pause; never an owner hold or an unknown state."""
+    return (isinstance(run, dict) and run.get('owner_hold') is False
+            and (run.get('enabled') is True or objectives.idle_pause(run)))
+
+
 def controls_open(root: Path, directory: Path, ledger_dir: Path | None = None) -> bool:
     """Closed if the desk record or the owner's external ledger says stopped; a desk hand-edit cannot open it."""
     desk = read_json(root / 'current-objectives.json', {})
     run = desk.get('run') if isinstance(desk, dict) else None
-    return (isinstance(run, dict) and run.get('enabled') is True and run.get('owner_hold') is False
-            and not (directory / STOP).exists() and not owner_controls.ledger_stopped(root, ledger_dir))
+    return (run_open(run) and not (directory / STOP).exists()
+            and not owner_controls.ledger_stopped(root, ledger_dir))
 
 
-async def notify_companions(root, role, identity, receipt, state, path, directory, gw, gateway_for) -> list:
-    """Send one fixed notice to each companion, recording each receipt before it can cross the gateway."""
+async def notify_companions(root, role, identity, receipt, state, path, directory, gw, gateway_for,
+                            home: Path | None = None) -> list:
+    """Send one fixed notice to each companion, recording each receipt before it can cross the gateway.
+
+    Hermes admits a submit only for a session this connection has resumed, so each companion is
+    resumed first. A failure before admission is retried on a later cycle (NOTICE_TRIES in all);
+    an uncertain or accepted notice is never sent again.
+    """
     if not controls_open(root, directory):
         return []
-    notices = receipt['notified'] = {}
+    notices = receipt.setdefault('notified', {})
+    now = time.time()
     plan = []
     for target in COMPANIONS:
+        entry = notices.get(target)
+        if entry is not None and not notice_due(entry, now):
+            continue
+        tries = entry.get('tries', 1) if isinstance(entry, dict) else 0
+        if isinstance(entry, dict) and entry.get('input_id'):
+            # Resend only once the store shows the refused request never arrived.
+            if home is None:
+                continue
+            try:
+                arrived = store_rows(role_db(root, target, home), 'select status, outcome, generation '
+                                     'from session_admissions where request_id=?', (entry['input_id'],))
+            except RuntimeError:
+                continue
+            if any(not (status == 'terminal' and outcome == 'rejected' and generation is None)
+                   for status, outcome, generation in arrived):
+                entry['state'] = 'unknown'  # it did arrive: reconcile it, never resend
+                continue
         binding = role_binding(root, target)
         if not binding:
-            notices[target] = {'state': 'unavailable', 'reason': 'no enrolled role binding'}
+            notices[target] = dict(entry or {}, tries=tries + 1)
+            refuse_notice(notices[target], 'no enrolled role binding', now)
             continue
-        notices[target] = {'state': 'sending', 'input_id': str(uuid.uuid4()),
-                           'session_id': binding['session_id'], 'at': time.time()}
+        notices[target] = {'state': 'sending', 'input_id': str(uuid.uuid4()), 'session_id': binding['session_id'],
+                           'at': now, 'tries': tries + 1}
         plan.append((target, binding))
     write_json(path, state, replace=True)  # all notice receipts land before any request is sent
     for target, binding in plan:
         entry = notices[target]
+        if not controls_open(root, directory) or role_binding(root, target) != binding:
+            refuse_notice(entry, 'owner controls or target changed before send', now)
+            write_json(path, state, replace=True)
+            continue
+        profile = binding.get('profile')
+        tgt = gw
+        if profile != (role_binding(root, role) or {}).get('profile'):
+            try:
+                tgt = await gateway_for(profile) if gateway_for else None
+            except Exception:
+                tgt = None
+        if tgt is None:
+            refuse_notice(entry, 'no gateway for the companion profile', now)
+            write_json(path, state, replace=True)
+            continue
+        try:  # nothing has been submitted yet: any failure here is a refusal before admission
+            info, error = await tgt.rpc('session.resume', session_id=binding['session_id'], omit_messages=True)
+        except Exception:
+            info, error = None, 'transport lost during resume'
+        if error is not None or not isinstance(info, dict) or info.get('session_id') != binding['session_id']:
+            detail = error.get('message', 'error') if isinstance(error, dict) else error or 'unexpected reply'
+            refuse_notice(entry, f'resume refused: {detail}', now)
+            write_json(path, state, replace=True)
+            continue
         try:
-            if not controls_open(root, directory) or role_binding(root, target) != binding:
-                entry.update(state='unavailable', reason='owner controls or target changed before send')
+            result, error = await tgt.rpc('prompt.submit', session_id=binding['session_id'],
+                                          text=notice_text(role, identity), input_id=entry['input_id'])
+            aid = result.get('admission_id') if isinstance(result, dict) else None
+            if isinstance(aid, str) and aid and error is None:
+                entry.update(state='sent', admission_id=aid)
+            elif isinstance(error, dict):  # the gateway answered with a refusal: nothing was admitted
+                refuse_notice(entry, f"submit refused: {error.get('message', 'error')}", now)
             else:
-                profile = binding.get('profile')
-                tgt = gw
-                if profile != (role_binding(root, role) or {}).get('profile'):
-                    try:
-                        tgt = await gateway_for(profile) if gateway_for else None
-                    except Exception:
-                        tgt = None
-                if tgt is None:
-                    entry.update(state='unavailable', reason='no gateway for the companion profile')
-                else:
-                    result, error = await tgt.rpc('prompt.submit', session_id=binding['session_id'],
-                                                  text=notice_text(role, identity), input_id=entry['input_id'])
-                    aid = result.get('admission_id') if isinstance(result, dict) else None
-                    if isinstance(aid, str) and aid and error is None:
-                        entry.update(state='sent', admission_id=aid)
-                    elif isinstance(error, dict):
-                        entry.update(state='unavailable', reason=f"submit refused: {error.get('message', 'error')}")
-                    else:
-                        entry['state'] = 'unknown'  # no verified receipt: reconcile, never resend
+                entry['state'] = 'unknown'  # no verified receipt: reconcile, never resend
         except Exception:  # transport lost mid-send: the request may have crossed
             entry['state'] = 'unknown'
         write_json(path, state, replace=True)
@@ -399,17 +500,21 @@ def ingest_backlog(root: Path, stale_seconds: float = 60.0) -> int:
 
 
 def inbox_waiting(root: Path) -> list[str]:
-    """Numbers of inbox items whose work order is not complete yet."""
+    """Numbers of captured inbox items whose work order is not complete yet.
+
+    An order written before its item was captured is not about that item: Intake is woken for it.
+    A numbered folder without a manifest is not a captured item; the spool sets it aside.
+    """
     waiting = []
     inbox = root / 'inbox'
     if not inbox.is_dir():
         return waiting
     for item in sorted(inbox.iterdir()):
-        if not (item.is_dir() and item.name.isdigit()):
+        if not (item.is_dir() and item.name.isdigit()) or not (item / 'source.json').is_file():
             continue
         order = root / 'work-orders' / item.name / 'order.md'
         try:
-            done = has_complete_order(order)
+            done = has_complete_order(order) and not order_predates_capture(order, item / 'source.json')
         except OSError:
             done = False
         if not done:
@@ -417,13 +522,44 @@ def inbox_waiting(root: Path) -> list[str]:
     return waiting
 
 
-def pending_worker_order(root: Path, desk: dict) -> str | None:
-    """Find the oldest archived Intake order whose header asks for work, not an authorization."""
+def _header_words(line: bytes) -> str:
+    text = line.decode('utf-8', errors='replace').lstrip('\ufeff').replace('*', '').strip()
+    return ' '.join(text.split()).casefold()
+
+
+def order_header(order: Path, number: str) -> tuple[str | None, str | None]:
+    """('yes'|'no', None) for a readable header, else (None, reason).
+
+    Tolerates trivial slips (case, bold, a missing or doubled full stop, spacing, extra blank
+    lines); a wrong item number or a missing Work requested line is a flag, not a guess.
+    """
+    with order.open('rb') as stream:
+        lines = [stream.readline(256) for _ in range(8)]
+    content = [_header_words(line) for line in lines if line.strip()]
+    if len(content) < 2:
+        return None, 'order header is incomplete'
+    heading = re.fullmatch(r'#*\s*work order\s+([0-9]{6,})\.*', content[0])
+    if not heading:
+        return None, 'first line is not "# Work order NNNNNN"'
+    if heading.group(1) != number:
+        return None, f'header names item {heading.group(1)}, not {number}'
+    marker = re.fullmatch(r'work requested\s*:\s*(yes|no)\s*\.*', content[1])
+    if not marker:
+        return None, 'no "Work requested: Yes." or "Work requested: No." line after the heading'
+    return marker.group(1), None
+
+
+def worker_order_scan(root: Path, desk: dict) -> tuple[str | None, list[dict]]:
+    """The oldest archived Intake order that asks for work, plus flags for orders it had to skip.
+
+    The header signals work availability, not authorization. Nothing unreadable is dropped silently.
+    """
     originals = root / 'originals'
     orders = root / 'work-orders'
+    flags: list[dict] = []
     if not originals.is_dir() or not orders.is_dir() or is_redirected(originals) or is_redirected(orders):
-        return None
-    closed = {entry['order'] for entry in desk.get('closed_tasks', [])
+        return None, flags
+    closed = {canonical_order(entry['order'], root) for entry in desk.get('closed_tasks', [])
               if isinstance(entry, dict) and isinstance(entry.get('order'), str)}
     numbers = (p.name for p in originals.iterdir() if re.fullmatch(r'[0-9]{6,}', p.name)
                and p.is_dir() and not is_redirected(p))
@@ -440,16 +576,26 @@ def pending_worker_order(root: Path, desk: dict) -> str | None:
                 continue
             source = read_json(manifest, {})
             if not isinstance(source, dict) or source.get('number') != number or source.get('source') not in ('mailpit', 'desk-drop'):
+                flags.append({'number': number, 'reason': 'archived item manifest does not match its number'})
                 continue
-            with order.open('rb') as stream:
-                heading, blank, marker = (stream.readline(128).rstrip(b'\r\n') for _ in range(3))
-            if (heading == f'# Work order {number}'.encode('ascii') and blank == b''
-                    and marker in (b'Work requested: Yes.', b'**Work requested:** Yes.')
-                    and has_complete_order(order)):
-                return number
+            if not has_complete_order(order):
+                continue
+            if order_predates_capture(order, manifest):
+                flags.append({'number': number, 'reason': 'order was written before its item was captured'})
+                continue
+            answer, problem = order_header(order, number)
+            if problem:
+                flags.append({'number': number, 'reason': problem})
+            elif answer == 'yes':
+                return number, flags
         except OSError:
+            flags.append({'number': number, 'reason': 'order could not be read'})
             continue
-    return None
+    return None, flags
+
+
+def pending_worker_order(root: Path, desk: dict) -> str | None:
+    return worker_order_scan(root, desk)[0]
 
 
 # --- gateway client ------------------------------------------------------------------------------
@@ -517,6 +663,7 @@ async def observe(root: Path, role: str, gw: Gateway, home: Path, state: dict) -
     task = task if isinstance(task, dict) else {}
 
     waiting_for_owner = role == 'worker' and task.get('state') == 'waiting'
+    paused = objectives.idle_pause(run)
     backlog = 0
     if role == 'intake':
         waiting = inbox_waiting(root)
@@ -530,8 +677,16 @@ async def observe(root: Path, role: str, gw: Gateway, home: Path, state: dict) -
                  'waiting_reply' if waiting_for_owner else
                  'deliberate_stop' if run.get('enabled') is False and run.get('owner_hold') else
                  'idle' if readable and not unsettled_native else 'unknown')
-    key = receipt_key(role, admission, trigger)
+    # A failed Worker turn is retried as the same work, not as a new turn.
+    work = task.get('id') if role == 'worker' and kind == 'verified_failure' and isinstance(task.get('id'), str) else None
+    key = receipt_key(role, admission, trigger, work)
     receipts = state['receipts'].get(key, {})
+    retry_in = 0.0
+    attempts = receipts.get('attempts', 0)
+    if kind == 'verified_failure' and attempts and receipts.get('settled'):
+        base = receipts.get('settled_at') or receipts.get('at') or 0
+        delay = min(FAIL_BACKOFF_SECONDS * 2 ** (attempts - 1), FAIL_BACKOFF_MAX)
+        retry_in = max(0.0, base + delay - time.time())
     head = None
     pending_known = isinstance(pending, list)
     if pending_known and pending:
@@ -563,10 +718,11 @@ async def observe(root: Path, role: str, gw: Gateway, home: Path, state: dict) -
         idle_seconds=idle_seconds(binding['session_id'], db) if readable else None,
         completed_tool_items=tool_items(binding['session_id'], db) if readable else None,
         trigger_id=trigger, pending_known=pending_known,
-        already_notified=bool(receipts.get('notified')),
-        prior_wake_finished=bool(receipts.get('settled')) if trigger else False,
+        already_notified=notices_quiet(receipts.get('notified'), time.time()),
+        prior_wake_finished=bool(receipts.get('settled')) if trigger or work else False,
         ingest_backlog=backlog, desk_revision=desk.get('revision'),
         worker_continuation=scope, native_input_seq=input_seq, quiet_recovery_origin=quiet_origin,
+        idle_pause=paused, work_id=work, retry_in=retry_in,
     )
 
 
@@ -586,10 +742,15 @@ async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool
             origin['quiet_recovery'] = True
             write_json(path, state, replace=True)
     decision = choose(observation)
-    identity = receipt_key(role, observation.turn_id, observation.trigger_id)
+    identity = observation_key(observation)
     record = {'role': role, 'identity': identity, 'execution': observation.execution,
               'turn_end': observation.turn_end, 'action': decision.action, 'reason': decision.reason,
               'reference': decision.reference, 'submitted': False}
+    if role == 'worker':
+        desk = read_json(root / 'current-objectives.json', {})
+        flags = worker_order_scan(root, desk if isinstance(desk, dict) else {})[1]
+        if flags:
+            record['order_flags'] = flags  # visible in --status; these orders are not offered
     if decision.action == 'schedule_existing':
         # This gateway drains its FIFO itself; its submit RPC cannot schedule an existing head.
         return dict(record, action='wait', reason='native input is already queued; no separate head scheduler')
@@ -597,19 +758,31 @@ async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool
         if dry_run or not identity or identity not in state['receipts']:
             return dict(record, reason='wake limit reached; companion notice not sent')
         notices = await notify_companions(root, role, identity, state['receipts'][identity], state, path,
-                                          directory, gw, gateway_for)
+                                          directory, gw, gateway_for, home)
         return dict(record, reason='wake limit reached; companion notices recorded' if notices
                     else 'wake limit reached; owner controls closed, no notice sent', notices=notices)
     if dry_run or decision.action != 'propose_wake' or not (binding and identity):
         return record
 
     latest = await observe(root, role, gw, home, state)
-    latest_key = receipt_key(role, latest.turn_id, latest.trigger_id)
+    latest_key = observation_key(latest)
     if (choose(latest) != decision or latest_key != identity or latest.desk_revision != observation.desk_revision
             or latest.worker_continuation != observation.worker_continuation
             or latest.native_input_seq != observation.native_input_seq
             or role_binding(root, role) != binding):
         return dict(record, action='wait', reason='owner controls, target or native eligibility changed before admission')
+
+    expected_revision = latest.desk_revision
+    if latest.idle_pause:
+        # New work after a role's idle pause: turn Run back on first, so the role sees it on.
+        # Never across an owner STOP; a hold is not an idle pause.
+        if (directory / STOP).exists() or owner_controls.ledger_stopped(root) or type(expected_revision) is not int:
+            return dict(record, action='wait', reason='owner controls closed before idle resume')
+        resumed = objectives.idle_resume(root, expected_revision, f'New work for {role} ({identity})')
+        if resumed is None:
+            return dict(record, action='wait', reason='owner controls, target or native eligibility changed before admission')
+        expected_revision = resumed['revision']
+        record['idle_resumed'] = True
 
     previous = state['receipts'].get(identity)
     rid = str(uuid.uuid4())
@@ -621,8 +794,8 @@ async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool
     write_json(path, state, replace=True)  # must land before any request can cross the gateway
     owner = read_json(root / 'current-objectives.json', {})
     if ((directory / STOP).exists() or owner_controls.ledger_stopped(root)
-            or not isinstance(owner, dict) or type(latest.desk_revision) is not int
-            or owner.get('revision') != latest.desk_revision or role_binding(root, role) != binding
+            or not isinstance(owner, dict) or type(expected_revision) is not int
+            or owner.get('revision') != expected_revision or role_binding(root, role) != binding
             or not isinstance(owner.get('run'), dict) or owner['run'].get('enabled') is not True
             or owner['run'].get('owner_hold') is not False):
         if previous is None:
@@ -746,9 +919,13 @@ def supervise_locked(root: Path, directory: Path, role: str, home: Path) -> int:
     while not stop_flag.exists():
         child = subprocess.Popen([sys.executable, '-B', str(Path(__file__).resolve()), '--root', str(root),
                                   '--role', role, '--hermes-home', str(home.absolute()), '--watch'])
+        started = time.monotonic()
         write_json(directory / SUPERVISOR, dict(record, state='running', child_pid=child.pid,
                                                restarts=restarts, at=time.time()), replace=True)
-        if child.wait() == 3:
+        code = child.wait()
+        if time.monotonic() - started >= HEALTHY_SECONDS:
+            restarts = 0  # only repeated quick failures exhaust the supervisor
+        if code == 3:
             write_json(directory / SUPERVISOR, dict(record, state='conflict', at=time.time()), replace=True)
             return 3
         if stop_flag.exists():

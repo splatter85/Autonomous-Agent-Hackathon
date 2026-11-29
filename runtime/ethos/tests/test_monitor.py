@@ -4,6 +4,7 @@ import os
 import sqlite3
 import subprocess
 import tempfile
+import time
 import unittest
 from contextlib import closing
 from pathlib import Path
@@ -28,13 +29,18 @@ class FakeGateway:
         self.open_requests = open_requests if open_requests is not None else []
         self.prompts = prompts if prompts is not None else []
         self.running = running
+        self.resumed = set()
 
     async def rpc(self, method, **params):
         self.calls.append((method, params))
         if method == 'session.resume':
+            self.resumed.add(params['session_id'])
             return {'session_id': params['session_id'], 'running': self.running, 'pending': self.pending,
                     'open_requests': self.open_requests, 'prompts': self.prompts, 'message_count': 1}, None
         if method == 'prompt.submit':
+            # Like Hermes (gateway/session_controls.py submission()): no resume on this connection, no admission.
+            if params['session_id'] not in self.resumed:
+                return None, {'code': 4003, 'message': 'permission_denied'}
             return {'admission_id': self.admission_id}, None
         return None, {'code': 4001, 'message': 'invalid_params'}
 
@@ -87,6 +93,7 @@ class MonitorTest(unittest.TestCase):
         d = self.root / 'inbox' / number
         d.mkdir(parents=True, exist_ok=True)
         (d / 'message.eml').write_text('fixture')
+        (d / 'source.json').write_text(json.dumps({'number': number, 'source': 'desk-drop', 'source_id': number}))
         if with_order:
             o = self.root / 'work-orders' / number
             o.mkdir(parents=True, exist_ok=True)
@@ -251,6 +258,35 @@ class MonitorTest(unittest.TestCase):
         self.assertEqual(self.once('intake')[0].submits, [])
         self.assertEqual(self.receipts()['intake:000001']['attempts'], 1)
 
+    def age_receipt(self, key, seconds):
+        path = self.root / '.monitor' / 'state.json'
+        data = json.loads(path.read_text())
+        data['receipts'][key]['at'] -= seconds
+        path.write_text(json.dumps(data))
+
+    def test_unknown_wake_proven_absent_after_grace_is_settled_and_retried(self):
+        self.desk()
+        self.item()
+
+        class Lost(FakeGateway):
+            async def rpc(self, method, **params):
+                if method == 'prompt.submit':
+                    self.calls.append((method, params))
+                    raise ConnectionError('lost before the gateway read it')
+                return await super().rpc(method, **params)
+
+        self.once('intake', gw=Lost())
+        self.age_receipt('intake:000001', monitor.UNKNOWN_GRACE_SECONDS - 30)
+        self.assertEqual(self.once('intake')[0].submits, [], 'inside the grace period it might still arrive')
+        self.age_receipt('intake:000001', 60)
+        self.assertEqual(self.once('intake')[0].submits, [], 'no session row: the readback proves nothing')
+        with closing(sqlite3.connect(self.db)) as conn, conn:
+            conn.execute('INSERT INTO sessions VALUES (?, ?)', (INTAKE, time.time()))
+        gw, record = self.once('intake')
+        self.assertTrue(record['submitted'])
+        receipt = self.receipts()['intake:000001']
+        self.assertEqual(receipt['attempts'], 1)
+
     def test_terminal_admission_retries_the_same_intake_item_key(self):
         self.desk()
         self.item()
@@ -315,20 +351,84 @@ class MonitorTest(unittest.TestCase):
         gw2, again = self.once('intake')  # a fresh call re-reads state.json, as after a restart
         self.assertEqual((again['action'], gw2.submits), ('wait', []))
 
-    def test_notice_submit_failure_records_unavailable_and_is_not_resent(self):
+    def test_notice_refused_before_admission_is_retried_spaced_then_given_up(self):
         self.exhaust()
 
         class Refuses(FakeGateway):
             async def rpc(self, method, **params):
                 if method == 'prompt.submit':
+                    self.calls.append((method, params))
+                    return None, {'code': 4009, 'message': 'busy'}
+                return await super().rpc(method, **params)
+
+        gw, _ = self.once('intake', gw=Refuses())
+        self.assertEqual(len(gw.submits), 2)
+        notices = self.receipts()['intake:000001']['notified']
+        self.assertEqual({n['state'] for n in notices.values()}, {'refused'})
+        self.assertIn('busy', notices['director']['reason'])
+        self.assertEqual(self.once('intake', gw=Refuses())[0].submits, [], 'spaced: not on the very next cycle')
+        for tries in (2, 3):
+            self.space_out_notices()
+            gw, _ = self.once('intake', gw=Refuses())
+            self.assertEqual(len(gw.submits), 2)
+            self.assertEqual({n['tries'] for n in self.receipts()['intake:000001']['notified'].values()}, {tries})
+        notices = self.receipts()['intake:000001']['notified']
+        self.assertEqual({n['state'] for n in notices.values()}, {'unavailable'})
+        self.space_out_notices()
+        self.assertEqual(self.once('intake')[0].submits, [], 'never a fourth try')
+
+    def space_out_notices(self):
+        path = self.root / '.monitor' / 'state.json'
+        data = json.loads(path.read_text())
+        for entry in data['receipts']['intake:000001']['notified'].values():
+            entry['retry_at'] = 0
+        path.write_text(json.dumps(data))
+
+    def test_notice_resumes_the_companion_session_before_submitting(self):
+        self.exhaust()
+        gw, _ = self.once('intake', gw=FakeGateway(admission_id='note'))
+        for session in (self.DIRECTOR, self.CONTINUITY):
+            resume = gw.calls.index(('session.resume', {'session_id': session, 'omit_messages': True}))
+            submit = next(i for i, c in enumerate(gw.calls) if c[0] == 'prompt.submit' and c[1]['session_id'] == session)
+            self.assertLess(resume, submit)
+
+    def test_failed_notice_on_once_without_a_companion_gateway_is_retried_later(self):
+        bindings = json.loads((self.root / 'role-bindings.json').read_text())
+        for role in ('director', 'continuity'):
+            bindings['roles'][role]['profile'] = 'default'  # a different profile from Intake's
+        (self.root / 'role-bindings.json').write_text(json.dumps(bindings))
+        self.exhaust()
+        self.once('intake')  # --once passes no gateway_for: no route to the companion profile
+        notices = self.receipts()['intake:000001']['notified']
+        self.assertEqual({n['state'] for n in notices.values()}, {'refused'})
+        self.space_out_notices()
+        companion = FakeGateway(admission_id='note')
+
+        async def gateway_for(profile):
+            return companion
+        record = asyncio.run(monitor.run_once(self.root, 'intake', FakeGateway(), self.home, dry_run=False,
+                                              gateway_for=gateway_for))
+        self.assertEqual(record['action'], 'notify_exhausted')
+        self.assertEqual(len(companion.submits), 2)
+        self.assertEqual({n['state'] for n in self.receipts()['intake:000001']['notified'].values()}, {'sent'})
+
+    def test_refused_notice_that_actually_arrived_is_not_resent(self):
+        self.exhaust()
+
+        class Refuses(FakeGateway):
+            async def rpc(self, method, **params):
+                if method == 'prompt.submit':
+                    self.calls.append((method, params))
                     return None, {'code': 4009, 'message': 'busy'}
                 return await super().rpc(method, **params)
 
         self.once('intake', gw=Refuses())
         notices = self.receipts()['intake:000001']['notified']
-        self.assertEqual({n['state'] for n in notices.values()}, {'unavailable'})
-        self.assertIn('busy', notices['director']['reason'])
-        self.assertEqual(self.once('intake')[0].submits, [])
+        self.admission('late', notices['director']['input_id'], 'queued', session=self.DIRECTOR)
+        self.space_out_notices()
+        gw, _ = self.once('intake')
+        self.assertEqual([c[1]['session_id'] for c in gw.submits], [self.CONTINUITY])
+        self.assertIn(self.receipts()['intake:000001']['notified']['director']['state'], ('unknown', 'sent'))
 
     def test_unknown_notice_reconciles_from_the_request_id_without_resend(self):
         self.exhaust()
@@ -397,6 +497,56 @@ class MonitorTest(unittest.TestCase):
             text += '\nEND OF ORDER\n'
         order.write_text(text, encoding='utf-8')
         return f'work-orders/{number}/order.md'
+
+    def write_order(self, number, header_lines):
+        order = self.root / 'work-orders' / number / 'order.md'
+        order.write_text('\n'.join(header_lines) + '\n\nEND OF ORDER\n', encoding='utf-8')
+
+    def test_trivial_header_slips_are_read_and_others_are_flagged_not_dropped(self):
+        self.desk()
+        tolerated = (['# Work order 000001', '', 'Work requested: Yes'],
+                     ['# work order 000001', '', 'work requested: yes.'],
+                     ['  # Work Order 000001  ', '', '  Work Requested:  YES.  '],
+                     ['# Work order 000001', '', '', '**Work requested:** Yes.'])
+        self.archived_order('000001', 'Yes')
+        for lines in tolerated:
+            with self.subTest(lines=lines):
+                self.write_order('000001', lines)
+                self.assertEqual(monitor.worker_order_scan(self.root, {}), ('000001', []))
+        self.write_order('000001', ['# Work order 000001', '', 'Work requested: maybe.'])
+        self.archived_order('000002', 'Yes')
+        self.write_order('000002', ['# Work order 000009', '', 'Work requested: Yes.'])
+        self.archived_order('000003', 'No')
+        nxt, flags = monitor.worker_order_scan(self.root, {})
+        self.assertIsNone(nxt)
+        self.assertEqual([f['number'] for f in flags], ['000001', '000002'])
+        self.assertIn('000009', flags[1]['reason'])
+        _, record = self.once('worker')
+        self.assertEqual([f['number'] for f in record['order_flags']], ['000001', '000002'])
+
+    def test_order_written_before_its_item_was_captured_is_flagged_not_offered(self):
+        self.desk()
+        self.archived_order('000001', 'Yes')
+        order = self.root / 'work-orders' / '000001' / 'order.md'
+        manifest = self.root / 'originals' / '000001' / 'source.json'
+        early = manifest.stat().st_mtime - 60
+        os.utime(order, (early, early))
+        nxt, flags = monitor.worker_order_scan(self.root, {})
+        self.assertIsNone(nxt)
+        self.assertIn('before its item was captured', flags[0]['reason'])
+        self.assertEqual(self.once('worker')[0].submits, [])
+        # Intake is woken for a captured item whose only order predates it.
+        self.item('000002', with_order=True)
+        order2 = self.root / 'work-orders' / '000002' / 'order.md'
+        early = (self.root / 'inbox' / '000002' / 'source.json').stat().st_mtime - 60
+        os.utime(order2, (early, early))
+        self.assertEqual(monitor.inbox_waiting(self.root), ['000002'])
+
+    def test_closed_orders_match_in_any_recorded_spelling(self):
+        self.desk()
+        self.archived_order('000001', 'Yes')
+        desk = {'closed_tasks': [{'id': 't', 'order': 'work-orders\\000001\\order.md'}]}
+        self.assertEqual(monitor.worker_order_scan(self.root, desk), (None, []))
 
     def test_worker_wakes_for_the_oldest_approved_completed_order_not_yet_admitted(self):
         self.desk()
@@ -469,8 +619,8 @@ class MonitorTest(unittest.TestCase):
         self.assertTrue(receipts['worker:ordinary']['quiet_recovery'])
         self.assertEqual(receipts['worker:ordinary']['admission_id'], 'adm-1')
         self.assertIn('If no authorized work is underway and there is no actionable next step, '
-                      'record what would let work resume and turn Run off before ending. '
-                      'The objective may stay open.', sent['text'])
+                      'record what would let work resume before ending.', sent['text'])
+        self.assertNotIn('Run off', sent['text'])  # only an owner STOP stops the desk
 
     def test_worker_recovery_does_not_hide_genuine_queued_and_consumed_input(self):
         sent = self.start_worker_recovery()
@@ -542,6 +692,88 @@ class MonitorTest(unittest.TestCase):
         self.assertTrue(record['submitted'])
         self.assertEqual(record['turn_end'], 'verified_failure')
         self.assertFalse(self.receipts()['worker:ordinary'].get('quiet_recovery'))
+
+    # --- idle pause is not a STOP (N6) ----------------------------------------
+
+    def role_pause(self, task=None):
+        self.desk(task=task)
+        objectives.pause(self.root, 'Nothing to do until new work arrives', WORKER)
+
+    def test_role_idle_pause_still_wakes_intake_for_new_mail_and_turns_run_back_on(self):
+        self.role_pause()
+        self.item('000004')
+        gw, record = self.once('intake')
+        self.assertTrue(record['submitted'])
+        self.assertTrue(record['idle_resumed'])
+        run = objectives.load(self.root)['run']
+        self.assertEqual((run['enabled'], run['owner_hold'], run['set_by']), (True, False, 'monitor:new-work'))
+        self.assertEqual(run['resumed_from']['set_by'], f'role:worker:{WORKER[:16]}')
+        self.assertNotIn('000004', run['reason'].replace('intake:000004', ''))  # identity only, no content
+
+    def test_role_idle_pause_wakes_the_worker_only_for_new_complete_work(self):
+        self.admission('done', 'last-turn', 'terminal', 'completed', 1, session=WORKER)
+        self.role_pause()
+        gw, record = self.once('worker')
+        self.assertEqual(gw.submits, [])
+        self.assertIn('idle pause', record['reason'])
+        self.assertFalse(objectives.load(self.root)['run']['enabled'])
+        self.archived_order('000001', 'Yes')
+        gw, record = self.once('worker')
+        self.assertTrue(record['submitted'])
+        self.assertEqual(record['identity'], 'worker:order:000001')
+        self.assertTrue(objectives.load(self.root)['run']['enabled'])
+
+    def test_owner_hold_is_never_treated_as_an_idle_pause(self):
+        self.desk()
+        objectives.stop(self.root, 'Owner STOP')
+        self.item()
+        self.archived_order('000001', 'Yes')
+        for role in ('intake', 'worker'):
+            gw, record = self.once(role)
+            self.assertEqual(gw.submits, [])
+            self.assertIn('owner hold', record['reason'])
+        run = objectives.load(self.root)['run']
+        self.assertEqual((run['enabled'], run['owner_hold']), (False, True))
+
+    def test_setup_off_without_a_role_pause_stays_off(self):
+        self.desk(run=False)  # set_by 'test': not a role's idle pause
+        self.item()
+        self.assertEqual(self.once('intake')[0].submits, [])
+        self.assertFalse(objectives.load(self.root)['run']['enabled'])
+
+    # --- a failing Worker hits the wake limit (N7) ------------------------------
+
+    def test_failing_worker_turns_share_one_wake_count_then_notify_and_stop(self):
+        self.desk(task={'id': 't1', 'state': 'open', 'order': 'work-orders/000001/order.md'})
+        self.admission('a0', 'r0', 'terminal', 'failed', 1, session=WORKER)
+        wakes = 0
+        with patch.object(monitor, 'FAIL_BACKOFF_SECONDS', 0):
+            for n in range(1, 16):
+                gw, record = self.once('worker', gw=FakeGateway(admission_id=f'a{n}'))
+                worker_submits = [c for c in gw.submits if c[1]['session_id'] == WORKER]
+                if worker_submits:
+                    wakes += 1
+                    self.admission(f'a{n}', worker_submits[0][1]['input_id'], 'terminal', 'failed', 1, session=WORKER)
+        self.assertEqual(wakes, 10)
+        receipt = self.receipts()['worker:task:t1']
+        self.assertEqual(receipt['attempts'], 10)
+        self.assertEqual({n['state'] for n in receipt['notified'].values()}, {'sent'})
+        self.assertEqual(record['action'], 'wait')
+
+    def test_failed_worker_turn_is_retried_only_after_a_spacing(self):
+        self.desk(task={'id': 't1', 'state': 'open'})
+        self.admission('a0', 'r0', 'terminal', 'failed', 1, session=WORKER)
+        gw, first = self.once('worker', gw=FakeGateway(admission_id='a1'))
+        self.assertTrue(first['submitted'])
+        self.admission('a1', gw.submits[0][1]['input_id'], 'terminal', 'failed', 1, session=WORKER)
+        gw, second = self.once('worker')
+        self.assertEqual(gw.submits, [])
+        self.assertIn('backing off', second['reason'])
+        path = self.root / '.monitor' / 'state.json'
+        data = json.loads(path.read_text())
+        data['receipts']['worker:task:t1']['settled_at'] -= monitor.FAIL_BACKOFF_SECONDS + 1
+        path.write_text(json.dumps(data))
+        self.assertTrue(self.once('worker')[1]['submitted'])
 
     def test_dry_run_submits_nothing_and_writes_no_state(self):
         self.desk(run=True)

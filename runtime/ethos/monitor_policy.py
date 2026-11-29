@@ -33,6 +33,9 @@ class Observation:
     worker_continuation: str | None = None
     native_input_seq: int | None = None
     quiet_recovery_origin: str | None = None
+    idle_pause: bool = False  # a role turned Run off with no owner hold: not a STOP
+    work_id: str | None = None  # the task a failing Worker turn was retrying
+    retry_in: float = 0.0  # seconds left before a failed turn may be retried
 
 
 @dataclass(frozen=True)
@@ -43,8 +46,11 @@ class Decision:
 
 
 def choose(o: Observation) -> Decision:
-    if o.run is not True or o.owner_hold is not False:
+    # Only an owner hold stops the desk. A role's idle pause still lets new work wake it.
+    if o.owner_hold is not False or (o.run is not True and not (o.run is False and o.idle_pause)):
         return Decision('wait', 'run is off or owner hold is present or unknown')
+    if o.run is not True and o.role == 'worker' and o.trigger_id is None:
+        return Decision('wait', 'idle pause: the Worker is woken only for new complete work')
     if not o.route_verified:
         return Decision('wait', 'no authenticated route')
     if o.approval_open is not False:
@@ -79,4 +85,6 @@ def choose(o: Observation) -> Decision:
         if o.already_notified:
             return Decision('wait', 'exhaustion for this identity was already reported', reference)
         return Decision('notify_exhausted', 'notify Director and Continuity once', reference)
+    if o.retry_in > 0:
+        return Decision('wait', f'backing off {o.retry_in:.0f}s after a failed turn', reference)
     return Decision('propose_wake', 'recheck the same role, controls and pending inputs before admission', reference)

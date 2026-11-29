@@ -174,6 +174,29 @@ class ObjectivesTest(unittest.TestCase):
         self.assertEqual(self.run_cli('task', '--id', 'task-000001', '--close'), closed)
         self.assertEqual(self.run_cli('task')['closed_tasks'], 1)
 
+    def test_close_records_the_order_in_one_spelling_or_says_there_was_none(self):
+        self.run_cli('task', '--id', 'a', '--state', 'open')
+        self.assertIn('--no-order', self.run_cli('task', '--id', 'a', '--close', ok=False))
+        self.assertIsNotNone(self.run_cli('status')['current_task'])
+        self.run_cli('task', '--id', 'a', '--close', '--order', str(self.root / 'work-orders' / '000007' / 'order.md'))
+        self.assertEqual(self.run_cli('status')['closed_tasks'][-1]['order'], 'work-orders/000007/order.md')
+        self.run_cli('task', '--id', 'b', '--state', 'open', '--order', 'work-orders\\000008\\order.md')
+        self.assertEqual(self.run_cli('status')['current_task']['order'], 'work-orders/000008/order.md')
+        self.run_cli('task', '--id', 'b', '--close')
+        self.run_cli('task', '--id', 'c', '--state', 'open')
+        self.run_cli('task', '--id', 'c', '--close', '--no-order')
+        self.assertTrue(self.run_cli('status')['closed_tasks'][-1]['no_order'])
+
+    def test_stop_survives_a_reader_briefly_holding_the_record(self):
+        import threading
+        import time
+        sys.path.insert(0, str(SCRIPT.parent))
+        import objectives
+        reader = open(self.root / 'current-objectives.json', 'rb')  # Windows refuses a replace while open
+        threading.Thread(target=lambda: (time.sleep(0.4), reader.close()), daemon=True).start()
+        objectives.stop(self.root, 'Owner STOP')
+        self.assertTrue(self.run_cli('status')['run']['owner_hold'])
+
     def test_close_does_not_create_a_record_for_an_unadmitted_task(self):
         self.assertIn('no matching open task',
                       self.run_cli('task', '--id', 'unadmitted', '--state', 'open', '--close', ok=False))

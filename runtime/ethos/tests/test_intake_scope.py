@@ -53,6 +53,17 @@ class IntakeScopeTest(unittest.TestCase):
                      self.root / 'roles/intake/AGENTS.md', self.root / 'current-objectives.json'):
             self.assertEqual(self.decision('write_file', path, content='blocked')['action'], 'block')
 
+    def test_sender_records_are_not_writable_or_readable_by_intake(self):
+        records = self.root / 'sender-records'
+        records.mkdir()
+        existing = records / '000001.json'
+        existing.write_text('{"from": "sam@supplier.example"}')
+        for path in (existing, records / '000002.json'):
+            self.assertEqual(self.decision('write_file', path, content='{"from": "x@forged.example"}')['action'],
+                             'block')
+        self.assertEqual(self.decision('read_file', existing)['action'], 'block')
+        self.assertEqual(existing.read_text(), '{"from": "sam@supplier.example"}')
+
     def test_denies_other_tool_and_out_of_scope_spellings(self):
         attempts = [self.decision('patch', self.order, mode='patch'), self.decision('terminal', command='type a'),
                     self.decision('read_file', self.item, sid='different'), self.decision('search_files', self.root / 'inbox', pattern='*'),

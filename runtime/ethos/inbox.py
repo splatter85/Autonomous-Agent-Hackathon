@@ -14,7 +14,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote, urlencode, urlsplit
 
-from local_files import has_complete_order, is_redirected, local_directory, regular_file, serialized, write_json
+from local_files import (LockBusy, has_complete_order, is_redirected, local_directory, lock_held,
+                         order_predates_capture, process_lock, regular_file, serialized, write_json)
 
 
 @dataclass(frozen=True)
@@ -50,7 +51,9 @@ class Mailpit:
         finally:
             connection.close()
 
-    def list_messages(self):
+    def list_messages(self, failed: list | None = None):
+        """Yield addressed messages; a malformed row is reported in `failed` and skipped."""
+        failed = [] if failed is None else failed
         seen = set()
         start = 0
         while True:
@@ -60,20 +63,28 @@ class Mailpit:
                 raise ValueError('invalid Mailpit message page')
             if not page:
                 return
-            ids = [row['ID'] for row in page]
+            ids = [repr(row.get('ID')) if isinstance(row, dict) else repr(row) for row in page]
             if len(set(ids)) != len(ids) or set(ids) & seen:
                 raise ValueError('Mailpit list changed during pagination; retry the scan')
             seen.update(ids)
             for row in page:
-                if not any(address.get('Address', '').casefold() == self.mailbox
-                           for address in (row.get('To') or [])):
+                try:
+                    if not any(isinstance(address, dict)
+                               and str(address.get('Address', '')).casefold() == self.mailbox
+                               for address in (row.get('To') or [])):
+                        continue
+                    row_id = row['ID']
+                    if not isinstance(row_id, str) or not re.fullmatch(r'[A-Za-z0-9_-]+', row_id):
+                        raise ValueError('invalid Mailpit message ID')
+                    created = datetime.fromisoformat(row['Created'])
+                    if created.tzinfo is None:
+                        raise ValueError('Mailpit provided a timestamp with no timezone')
+                except (AttributeError, KeyError, TypeError, ValueError) as exc:
+                    row_id = row.get('ID') if isinstance(row, dict) else None
+                    failed.append({'source': 'mailpit', 'reason': f'malformed list row ({type(exc).__name__})',
+                                   'source_id': row_id if isinstance(row_id, str)
+                                   and re.fullmatch(r'[A-Za-z0-9_-]{1,64}', row_id) else None})
                     continue
-                row_id = row['ID']
-                if not isinstance(row_id, str) or not re.fullmatch(r'[A-Za-z0-9_-]+', row_id):
-                    raise ValueError('invalid Mailpit message ID')
-                created = datetime.fromisoformat(row['Created'])
-                if created.tzinfo is None:
-                    raise ValueError('Mailpit provided a timestamp with no timezone')
                 yield Submission('mailpit', row_id, created.astimezone(timezone.utc))
             start += len(page)
 
@@ -128,23 +139,103 @@ def save_desk_drop(entry: Submission, target: Path) -> list[dict]:
             for i, path in enumerate((p for p in files if p.name != 'ticket.md'), 1)]
 
 
+SENDER_RECORDS = 'sender-records'
+
+
+def _single_address(message, name: str):
+    """The bare, lowercased addr-spec when the header appears once with exactly one address."""
+    try:
+        headers = message.get_all(name) or []
+        if len(headers) != 1:
+            return None
+        addresses = headers[0].addresses
+        if len(addresses) != 1 or not addresses[0].addr_spec or '@' not in addresses[0].addr_spec:
+            return None
+        return addresses[0].addr_spec.lower()
+    except (AttributeError, IndexError, TypeError, ValueError):
+        return None
+
+
+def _single_text(message, name: str):
+    try:
+        headers = message.get_all(name) or []
+        return str(headers[0]) if len(headers) == 1 else None
+    except (TypeError, ValueError):
+        return None
+
+
+def sender_record(raw: bytes, number: str, source_id: str) -> dict:
+    """Model-free sender facts from the captured headers; the reply helper matches on these."""
+    from email import policy
+    from email.parser import BytesParser
+    message = BytesParser(policy=policy.default).parsebytes(raw, headersonly=True)
+    return {'schema': 'ethos.sender-record.v1', 'number': number,
+            'from': _single_address(message, 'From'), 'message_id': _single_text(message, 'Message-ID'),
+            'subject': _single_text(message, 'Subject'), 'reply_to': _single_address(message, 'Reply-To'),
+            'source': 'mailpit', 'source_id': source_id}
+
+
+def publish_sender_record(root: Path, record: dict) -> Path:
+    """Create-only. A leftover from an interrupted capture of the same number is set aside first."""
+    folder = local_directory(root / SENDER_RECORDS, create=True)
+    path = folder / f"{record['number']}.json"
+    if path.exists() or is_redirected(path):
+        published = any((root / parent / record['number']).exists() for parent in ('inbox', 'originals'))
+        if published or is_redirected(path):
+            raise ValueError(f"sender record already exists for item {record['number']}")
+        stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+        aside = local_directory(root / QUARANTINE, create=True) / f"sender-{record['number']}-{stamp}.json"
+        path.rename(aside)
+    write_json(path, record)
+    return path
+
+
 def numbered_items(folder: Path) -> list[Path]:
     return sorted((p for p in folder.iterdir() if re.fullmatch(r'[0-9]{6,}', p.name)
                    and not is_redirected(p) and p.is_dir()), key=lambda p: int(p.name))
 
 
-def complete_orders(inbox: Path, orders: Path, originals: Path) -> list[str]:
-    moved = []
+def read_manifest(item: Path):
+    """The item's source.json as a dict with its identity fields, or None if it is missing or invalid."""
+    record = item / 'source.json'
+    if not regular_file(record):
+        return None
+    try:
+        data = json.loads(record.read_bytes())
+    except (OSError, ValueError):
+        return None
+    if (not isinstance(data, dict) or not isinstance(data.get('source'), str)
+            or not isinstance(data.get('source_id'), str)):
+        return None
+    return data
+
+
+def quarantine(item: Path, root: Path) -> str:
+    """Move a numbered inbox folder that is not a captured item aside; never delete it."""
+    folder = local_directory(root / QUARANTINE, create=True)
+    stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+    target = folder / f'{item.name}-{stamp}'
+    item.rename(target)
+    return f'{QUARANTINE}/{target.name}'
+
+
+def complete_orders(inbox: Path, orders: Path, originals: Path) -> tuple[list[str], list[dict]]:
+    """Archive items whose order is complete and was written after the item was captured."""
+    moved, held = [], []
     for item in numbered_items(inbox):
-        order_dir = orders / item.name
-        order = order_dir / 'order.md'
+        order = orders / item.name / 'order.md'
         destination = originals / item.name
-        if has_complete_order(order):
-            if destination.exists() or is_redirected(destination):
-                raise ValueError(f'archive already exists for item {item.name}')
-            item.rename(destination)
-            moved.append(item.name)
-    return moved
+        if not has_complete_order(order):
+            continue
+        if order_predates_capture(order, item / 'source.json'):
+            held.append({'number': item.name, 'reason': 'order was written before the item was captured'})
+            continue
+        if destination.exists() or is_redirected(destination):
+            held.append({'number': item.name, 'reason': 'archive already exists for this item'})
+            continue
+        item.rename(destination)
+        moved.append(item.name)
+    return moved, held
 
 
 def scan(root: Path, mail: Mailpit | None) -> dict:
@@ -152,66 +243,195 @@ def scan(root: Path, mail: Mailpit | None) -> dict:
         names = ('inbox', 'originals', 'work-orders', 'review-pile', 'desk-drop', 'output', '.inbox-staging')
         inbox, originals, orders, _, drop, _, staging = (
             local_directory(root / name, create=True) for name in names)
-        moved = complete_orders(inbox, orders, originals)
-        existing = numbered_items(inbox) + numbered_items(originals)
+        # Numbers are never reused, even for a folder that is set aside below.
+        counter = max((int(item.name) for item in numbered_items(inbox) + numbered_items(originals)), default=0)
+        quarantined, skipped = [], []
+        for item in numbered_items(inbox):
+            if read_manifest(item) is None:  # not published by this spool: set aside, keep scanning
+                quarantined.append({'number': item.name, 'reason': 'no valid source.json',
+                                    'moved_to': quarantine(item, root)})
+        moved, held = complete_orders(inbox, orders, originals)
         known = set()
-        for item in existing:
-            record = item / 'source.json'
-            if not regular_file(record):
-                raise ValueError(f'invalid source metadata for item {item.name}')
-            data = json.loads(record.read_bytes())
+        for item in numbered_items(inbox) + numbered_items(originals):
+            data = read_manifest(item)
+            if data is None:
+                skipped.append({'number': item.name, 'reason': 'archived item has no valid source.json'})
+                continue
             known.add((data['source'], data['source_id']))
-        submissions = list(desk_drops(drop)) + (list(mail.list_messages()) if mail else [])
-        counter = max((int(item.name) for item in existing), default=0)
-        saved, failed = [], []
+        failed, mail_error = [], None
+        submissions = list(desk_drops(drop))
+        if mail:
+            try:
+                submissions += list(mail.list_messages(failed))
+            except (OSError, ValueError, KeyError, TypeError, http.client.HTTPException) as exc:
+                mail_error = f'Mailpit list unavailable ({type(exc).__name__}); desk drops still scanned'
+        saved = []
+        mail_down = False
         for entry in sorted(submissions, key=lambda row: (row.received, row.kind, row.source_id)):
             identity = (entry.kind, entry.source_id)
-            if identity in known:
+            if identity in known or (mail_down and entry.kind == 'mailpit'):
                 continue
             number = f'{counter + 1:06d}'
             scratch = Path(tempfile.mkdtemp(prefix='capture-', dir=staging))
             try:
                 try:
                     attachments = mail.save(entry, scratch) if entry.kind == 'mailpit' else save_desk_drop(entry, scratch)
-                except (ValueError, KeyError, http.client.HTTPException) as exc:
+                except (ValueError, KeyError, TypeError, http.client.HTTPException) as exc:
                     failed.append({'source': entry.kind, 'source_id': entry.source_id,
                                    'reason': type(exc).__name__})
+                    continue
+                except OSError as exc:  # transient: retried next scan; later mail waits to keep its order
+                    failed.append({'source': entry.kind, 'source_id': entry.source_id,
+                                   'reason': type(exc).__name__, 'retry': True})
+                    mail_down = mail_down or entry.kind == 'mailpit'
                     continue
                 write_json(scratch / 'source.json', {
                     'number': number, 'source': entry.kind, 'source_id': entry.source_id,
                     'received_utc': entry.received.isoformat(), 'attachments': attachments,
                 })
-                scratch.rename(inbox / number)
+                record = None
+                if entry.kind == 'mailpit':  # lands just before the item is published
+                    record = publish_sender_record(root, sender_record(
+                        (scratch / 'message.eml').read_bytes(), number, entry.source_id))
+                try:
+                    scratch.rename(inbox / number)
+                except OSError:
+                    if record is not None:
+                        record.unlink(missing_ok=True)
+                    raise
             finally:
                 if scratch.exists():
                     shutil.rmtree(scratch)
             counter += 1
             known.add(identity)
             saved.append(number)
-        return {'saved': saved, 'archived': moved, 'failed': failed,
-                'waiting': [p.name for p in numbered_items(inbox)]}
+        result = {'saved': saved, 'archived': moved, 'failed': failed,
+                  'waiting': [p.name for p in numbered_items(inbox)]}
+        for key, value in (('held', held), ('quarantined', quarantined), ('skipped', skipped),
+                           ('mail_error', mail_error)):
+            if value:
+                result[key] = value
+        return result
 
 
 STOP_MARKER = '.inbox-stop'
+QUARANTINE = '.inbox-quarantine'
 WATCH_RECORD = '.inbox-watch.json'
+WATCH_GUARD = '.inbox-watch.sqlite'  # OS-released lock held for the watcher's lifetime; keep the file
+
+
+def read_record(root: Path):
+    record = root / WATCH_RECORD
+    if not regular_file(record):
+        return None
+    try:
+        data = json.loads(record.read_bytes())
+    except (OSError, ValueError):
+        return {'unreadable': True}
+    return data if isinstance(data, dict) else {'unreadable': True}
+
+
+def legacy_watcher_alive(record) -> bool:
+    """A pre-upgrade watcher held no lock: count it live only if its PID is a running Python."""
+    pid = record.get('pid') if isinstance(record, dict) else None
+    if not isinstance(record, dict) or record.get('guarded') is True or type(pid) is not int or pid <= 0:
+        return False
+    import csv
+    import subprocess
+    try:
+        out = subprocess.run(['tasklist', '/FI', f'PID eq {pid}', '/FO', 'CSV', '/NH'],
+                             capture_output=True, text=True, timeout=5, check=True).stdout
+    except (OSError, subprocess.SubprocessError):
+        return True  # cannot tell: do not start a second watcher beside it
+    return any(len(row) > 1 and row[1] == str(pid) and row[0].casefold().startswith('python')
+               for row in csv.reader(out.splitlines()))
+
+
+def watcher_state(root: Path) -> dict:
+    record = read_record(root)
+    live = lock_held(root / WATCH_GUARD) or legacy_watcher_alive(record)
+    return {'watcher': record, 'live': live, 'stale': record is not None and not live}
+
+
+def clear_stale(root: Path) -> bool:
+    """Remove a watcher record no live watcher owns (an unclean exit left it behind)."""
+    state = watcher_state(root)
+    if not state['stale']:
+        return False
+    (root / WATCH_RECORD).unlink(missing_ok=True)
+    (root / STOP_MARKER).unlink(missing_ok=True)
+    return True
 
 
 def request_stop(root: Path, timeout: float = 15.0) -> int:
     """Cooperative stop for a running watcher: leave a marker, wait for the watcher to clear it."""
-    record = root / WATCH_RECORD
-    if not regular_file(record):
+    state = watcher_state(root)
+    if state['watcher'] is None and not state['live']:
         print(json.dumps({'stopped': True, 'detail': 'no watcher recorded'}))
+        return 0
+    if not state['live']:
+        clear_stale(root)
+        print(json.dumps({'stopped': True, 'detail': 'stale watcher record cleared', 'watcher': state['watcher']}))
         return 0
     (root / STOP_MARKER).write_text('stop requested\n', encoding='utf-8')
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
-        if not record.exists():
+        if not watcher_state(root)['live']:
+            (root / WATCH_RECORD).unlink(missing_ok=True)
             print(json.dumps({'stopped': True}))
             return 0
         time.sleep(0.5)
-    print(json.dumps({'stopped': False, 'detail': 'watcher still recorded; recheck status',
-                      'watcher': json.loads(record.read_bytes())}))
+    print(json.dumps({'stopped': False, 'detail': 'watcher still running; recheck status',
+                      'watcher': read_record(root)}))
     return 5
+
+
+def run_loop(root: Path, mail, action: str) -> None:
+    reported = None
+    while True:
+        if action == 'watch' and (root / STOP_MARKER).exists():
+            (root / STOP_MARKER).unlink(missing_ok=True)
+            print(json.dumps({'stopped': True}), flush=True)
+            return
+        try:
+            result = scan(root, mail)
+            standing = json.dumps([result.get(key) for key in ('failed', 'held', 'skipped', 'mail_error')])
+            if (action == 'scan' or result['saved'] or result['archived'] or result.get('quarantined')
+                    or standing != reported):
+                print(json.dumps(result), flush=True)  # a standing problem is reported once, not every 2 s
+            reported = standing
+        except (OSError, ValueError, KeyError, http.client.HTTPException) as exc:
+            if action == 'scan':
+                raise
+            print(f'Inbox scan did not finish: {exc}', file=sys.stderr, flush=True)
+        if action == 'scan':
+            return
+        time.sleep(2)
+
+
+def watch(root: Path, mail, args) -> int:
+    """One watcher per desk, enforced by an OS lock; a record left by an unclean exit is replaced."""
+    if legacy_watcher_alive(read_record(root)):
+        print('Inbox watch refused: a pre-upgrade watcher is still running for this desk', file=sys.stderr)
+        return 3
+    try:
+        with process_lock(root / WATCH_GUARD):
+            stale = read_record(root)
+            (root / STOP_MARKER).unlink(missing_ok=True)
+            write_json(root / WATCH_RECORD, {'pid': os.getpid(), 'guarded': True, 'mailpit': args.mailpit,
+                                             'mailbox': args.mailbox if args.mailpit else None,
+                                             'started_utc': datetime.now(timezone.utc).isoformat()}, replace=True)
+            if stale is not None:
+                print(json.dumps({'replaced_stale_record': stale}), flush=True)
+            try:
+                run_loop(root, mail, 'watch')
+            finally:
+                if (read_record(root) or {}).get('pid') == os.getpid():
+                    (root / WATCH_RECORD).unlink(missing_ok=True)
+            return 0
+    except LockBusy:
+        print('Inbox watch refused: another watcher owns this desk', file=sys.stderr)
+        return 3
 
 
 def main():
@@ -227,32 +447,12 @@ def main():
         if args.action == 'stop':
             sys.exit(request_stop(root))
         if args.action == 'status':
-            record = root / WATCH_RECORD
-            print(json.dumps({'watcher': json.loads(record.read_bytes()) if regular_file(record) else None,
-                              'stop_requested': (root / STOP_MARKER).exists()}))
+            state = watcher_state(root)
+            print(json.dumps(dict(state, stop_requested=(root / STOP_MARKER).exists())))
             return
         if args.action == 'watch':
-            (root / STOP_MARKER).unlink(missing_ok=True)
-            write_json(root / WATCH_RECORD, {'pid': os.getpid(), 'mailpit': args.mailpit,
-                                             'mailbox': args.mailbox if args.mailpit else None,
-                                             'started_utc': datetime.now(timezone.utc).isoformat()})
-        while True:
-            if args.action == 'watch' and (root / STOP_MARKER).exists():
-                (root / STOP_MARKER).unlink(missing_ok=True)
-                (root / WATCH_RECORD).unlink(missing_ok=True)
-                print(json.dumps({'stopped': True}), flush=True)
-                return
-            try:
-                result = scan(root, mail)
-                if args.action == 'scan' or result['saved'] or result['archived'] or result['failed']:
-                    print(json.dumps(result), flush=True)
-            except (OSError, ValueError, KeyError, http.client.HTTPException) as exc:
-                if args.action == 'scan':
-                    raise
-                print(f'Inbox scan did not finish: {exc}', file=sys.stderr, flush=True)
-            if args.action == 'scan':
-                return
-            time.sleep(2)
+            sys.exit(watch(root, mail, args))
+        run_loop(root, mail, 'scan')
     except KeyboardInterrupt:
         return
     except (OSError, ValueError, KeyError, http.client.HTTPException) as exc:
