@@ -538,6 +538,37 @@ class UnitsTest(DeskCase):
         self.register('000001', self.order('000001', self.slip('5 EA', '5 ea')))
         self.assertEqual(by_sku(self.reconcile())['TAG-02']['shipped'], 10)
 
+    def unitless_records(self, qty: int = 6) -> None:
+        records = self.root / 'records/PO-OP2-731'
+        (records / 'purchase-order.csv').write_text(
+            f'purchase_order,sku,ordered_units,uom\nPO-OP2-731,TAG-02,{qty},\n', encoding='utf-8')
+        (records / 'dock-count.csv').write_text(
+            f'purchase_order,shipment,sku,counted_units,uom\nPO-OP2-731,SH-OP2-731,TAG-02,{qty},\n', encoding='utf-8')
+
+    def test_a_literal_unknown_unit_is_never_compared(self):
+        """C05-04c: the literal token "unknown" is no unit at all; it never matches, not even a source with no
+        unit or another "unknown". Nothing is compared or converted."""
+        for label, ordered, counted in (('no unit elsewhere', None, None), ('unknown everywhere', '6 unknown', '6 unknown'),
+                                        ('each elsewhere', '6 each', '6 each')):
+            with self.subTest(label):
+                self.tearDown()
+                self.setUp()   # a fresh desk for each case
+                if ordered:
+                    self.owner_records(ordered, counted)
+                else:
+                    self.unitless_records()
+                self.register('000001', self.order('000001', self.slip('6 unknown')))
+                line = by_sku(self.reconcile())['TAG-02']
+                for check in ('slip_vs_po', 'dock_vs_slip'):
+                    self.assertEqual(line[check], {'flag': 'units', 'text': reconcile.UNITS_DIFFER}, check)
+
+    def test_a_blank_unit_is_no_unit_and_is_compared(self):
+        """C05-04 blank: native behaviour is kept; a blank unit is no unit and does not block a comparison."""
+        self.unitless_records()
+        self.register('000001', self.order('000001', self.slip('6 each')))
+        line = by_sku(self.reconcile())['TAG-02']
+        self.assertEqual((line['slip_vs_po'], line['dock_vs_slip'], line['dock_vs_po']), (None, None, None))
+
     def test_the_report_and_the_drafted_reply_agree_on_units(self):
         self.owner_records('6 EA', '6 EA')
         self.register('000001', self.order('000001', self.slip('6 PK'), email=True), email=True)
@@ -549,6 +580,100 @@ class UnitsTest(DeskCase):
                           smtp_port=1025, dry_run=True)
         body = (self.root / sent['body']).read_text(encoding='utf-8')
         self.assertIn('- TAG-02: slip 6 PK, counted 6 EA, ordered 6 EA (units differ)\n', body)
+
+
+class SourceBindingTest(DeskCase):
+    """C-05: the report's purchase order and dock count must be the owner's approved records, never a
+    same-ID substitute named by the report (ECH-4 cases E1 to E4). Not a security boundary: the Worker is
+    unguarded; this catches mistakes and injected inputs."""
+    PO_FILE, DOCK_FILE = 'records/PO-OP2-731/purchase-order.csv', 'records/PO-OP2-731/dock-count.csv'
+
+    def setUp(self):
+        super().setUp()
+        self.register('000001', self.order('000001', email=True), email=True)
+
+    def substitute(self, path: str, source: str) -> None:
+        """A same-ID copy of SOURCE with contradictory counts."""
+        target = self.root / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        text = (self.root / source).read_text(encoding='utf-8-sig')
+        target.write_text(re.sub(r',(\d+)(\r?\n)', lambda m: f',{int(m[1]) + 7}{m[2]}', text), encoding='utf-8')
+
+    def report_on(self, *, po: str | None = None, dock: str | None = None) -> str:
+        result = reconcile.reconcile(self.root, po='PO-OP2-731', purchase_order=po or self.PO_FILE,
+                                     dock_count=dock or self.DOCK_FILE, from_ledger=True)
+        name = 'output/receiving-report-PO-OP2-731.md'
+        (self.root / name).write_text('# Receiving report\n\nOrder 000001.\n\n' + reconcile.markdown(result),
+                                      encoding='utf-8')
+        return name
+
+    def drafted(self, name: str):
+        ledger.record_report(self.root, 'PO-OP2-731', name)
+        record, entry = ledger.find(ledger.load(self.root), '000001')
+        return reply.draft_body(self.root, record, entry)
+
+    def test_the_approved_records_verify_and_draft(self):
+        name = self.report_on()
+        self.assertEqual(self.verify(name), [])
+        self.assertIn('TRAY-10', self.drafted(name))
+
+    def test_e1_to_e4_a_substitute_source_fails_closed(self):
+        cases = {'E1 other file in the records folder': ('po', 'records/PO-OP2-731/purchase-order-old.csv'),
+                 'E2 sender-supplied file in the order folder': ('po', 'work-orders/000001/purchase-order.csv'),
+                 'E3 Worker-writable output file': ('po', 'output/po.csv'),
+                 'E4 dock count in the output folder': ('dock', 'output/dock.csv'),
+                 'review pile': ('dock', 'review-pile/dock.csv')}
+        for label, (kind, path) in cases.items():
+            with self.subTest(label):
+                self.substitute(path, self.PO_FILE if kind == 'po' else self.DOCK_FILE)
+                name = self.report_on(**{kind: path})
+                problems = self.verify(name)
+                self.assertTrue(problems, label)
+                self.assertTrue(any('approved' in p or 'not a source' in p for p in problems), problems)
+                with self.assertRaisesRegex(desk.DeskError, 'no longer verifies'):
+                    self.drafted(name)
+                with self.assertRaisesRegex(desk.DeskError, 'no longer verifies'):
+                    reply.send(self.root, order='000001', to=SENDER, from_address=DESK_ADDRESS,
+                               smtp_host='127.0.0.1', smtp_port=1025,
+                               transport=lambda *a: self.fail('no reply from an unapproved source'))
+
+    def test_an_explicit_path_cannot_widen_the_approved_records(self):
+        self.substitute('records/PO-OP2-731/purchase-order-old.csv', self.PO_FILE)
+        name = self.report_on(po='records/PO-OP2-731/purchase-order-old.csv')
+        problems = reconcile.verify_report(self.root, name, po='PO-OP2-731',
+                                           purchase_order='records/PO-OP2-731/purchase-order-old.csv')
+        self.assertTrue(any('approved' in p for p in problems), problems)
+        problems, result = reconcile.checked_report(self.root, name, po='PO-OP2-731', purchase_order='output/po.csv')
+        self.assertIsNone(result)
+        self.assertTrue(any('not a source' in p for p in problems), problems)
+
+    def test_a_missing_approved_record_is_unresolved(self):
+        """C05-03: the approved record is gone; a report on the supplier's copy stays unresolved."""
+        self.substitute('work-orders/000001/purchase-order.csv', self.PO_FILE)
+        name = self.report_on(po='work-orders/000001/purchase-order.csv')
+        (self.root / self.PO_FILE).unlink()
+        problems = self.verify(name)
+        self.assertTrue(problems)
+        name = self.report_on(po='work-orders/000001/purchase-order.csv')
+        with self.assertRaisesRegex(desk.DeskError, 'no longer verifies'):
+            self.drafted(name)
+
+    def owner_sources(self, **paths) -> None:
+        (self.root / reconcile.SOURCES_CONFIG).write_text(json.dumps(paths), encoding='utf-8')
+
+    def test_the_owner_may_name_another_records_location(self):
+        approved = 'records/approved/{po}/po.csv'
+        self.substitute('records/approved/PO-OP2-731/po.csv', self.PO_FILE)
+        self.owner_sources(purchase_order=approved)
+        name = self.report_on(po='records/approved/PO-OP2-731/po.csv')
+        self.assertEqual(self.verify(name), [])
+        self.assertIn('TRAY-10', self.drafted(name))
+        name = self.report_on()   # the default location is no longer the approved one
+        self.assertTrue(any('approved' in p for p in self.verify(name)))
+        for bad in ('output/{po}.csv', 'work-orders/000001/purchase-order.csv', 'review-pile/po.csv'):
+            with self.subTest(bad=bad):
+                self.owner_sources(purchase_order=bad)
+                self.assertTrue(any('not a source' in p for p in self.verify(name)))
 
 
 class PathGuardTest(DeskCase):
