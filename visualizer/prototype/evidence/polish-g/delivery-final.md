@@ -73,4 +73,12 @@ No unresolved in-scope engineering defect remains in the qualified build. AV16 s
 
 Native request `write-batch-e64cfd94dcfff8e0bae92485` completed G7 and the scoped Package G campaign. All G1-G7 stages are completed; the mixed native owner is retained, and the separate parent Visualizer and Builder remain active. The final preservation read confirms all 37 prior records, their order and the selected Builder task unchanged. [Native request](g7-completion-request.json), [completion receipt](g7-completion.json) and [post-completion preservation](g7-native-preservation.json) retain the exact filing.
 
-The frozen source is published. Scoped NAV, RAM and records-only publication are reported separately below after exact native readback; none changes the qualified runtime.
+The frozen source and qualification/native records commit `c74eae984d14035d3e11a084ad2cc66aae2233c7` are published on the isolated branch.
+
+### Scoped NAV correction
+
+Run `package-g-final-20261129` is queue-complete with source/maps current, no active packet and zero unresolved paths or records. All 12 prior stable IDs are retained: eight Visualizer routes revised and four unrelated routes unchanged. Independent readback verifies all **332 source-manifest entries** against both raw Git at c74eae9 and the live checkout, all four map hashes, and 155 evidence references to **89 distinct inventoried paths**. The report declares 76 inspected source paths. Recomputed source fingerprint is `02b5f4807675b1ef656d08d379b2e80fa3fd23e47db25f3fa9ebc4f1ec51f036`.
+
+[Independent NAV readback](nav-final/readback.json), [native status](nav-final/status.json), [submitted correction](nav-final/report.json) and [host closeout](nav-final/host-closeout.json) retain the exact evidence. The host closed at generation 2 and released all eight reserved paths. Native mechanical completion is separate from owner semantic/visual acceptance.
+
+Final source-pinned RAM and the records-only publication are reported below after exact readback; they do not change the qualified runtime.

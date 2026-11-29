@@ -1,0 +1,121 @@
+{
+  "passed": true,
+  "observedUtc": "2026-11-29T23:50:12.312529+00:00",
+  "runtime": "b12ea00f2a3fdb1818b907c01d720296ae5fb097",
+  "sourceCommit": "c74eae984d14035d3e11a084ad2cc66aae2233c7",
+  "preG": "549cf6dfe5836e69bce1c2f53b00c274fa135f1d",
+  "nativeStatus": {
+    "activePacket": null,
+    "closedSweeps": [
+      "C1-record-correction"
+    ],
+    "mapsCurrent": true,
+    "mode": "correction",
+    "outcome": "queue-complete",
+    "providerInvocations": "host-owned; not collected",
+    "records": 12,
+    "runID": "package-g-final-20261129",
+    "semanticAcceptance": "unproven",
+    "sourceCurrent": true,
+    "unresolvedPaths": [],
+    "unresolvedRecords": []
+  },
+  "sourceManifest": {
+    "fingerprint": "02b5f4807675b1ef656d08d379b2e80fa3fd23e47db25f3fa9ebc4f1ec51f036",
+    "entries": 332,
+    "exactLiveCheckoutHashMatches": 332,
+    "rawGitByteMatches": 332,
+    "checkoutEolOnly": [],
+    "gitPathOidAndSha256Digest": "1831e02c4e2e0ae2ad4b9c5a06585cdf6f51bf315b06fe24b2927e55af6c1f28"
+  },
+  "mapHashesAndIds": {
+    "JOURNEYS.md": {
+      "sha256": "2cd3cf6c9dd5c73ffd1e12ef14402480f6f757e002eb995a8492fefd8ecbc041",
+      "ids": [
+        "JRN-visualizer-av-qualification",
+        "JRN-visualizer-observations"
+      ]
+    },
+    "NAVIGATION.md": {
+      "sha256": "eb25973bbecdd70c7106d5692bbba24073de9d5d6085e5933cf4495091da9818",
+      "ids": [
+        "GAP-bootstrap"
+      ]
+    },
+    "SOURCE_FAMILIES.md": {
+      "sha256": "b862e61df65c35c8f27f146ae0accefa1152b17d0a9a92678f39e92e6c8b2ffa",
+      "ids": [
+        "SRC-bench-evidence",
+        "SRC-ethos-rule-books",
+        "SRC-prompt-sequence",
+        "SRC-shared-inbox",
+        "SRC-visualizer-awareness",
+        "SRC-visualizer-campaign",
+        "SRC-visualizer-rig",
+        "SRC-visualizer-sound"
+      ]
+    },
+    "SURFACES.md": {
+      "sha256": "a99b7e2832162c1216c71ce9a701dcd6519092209c15feebca475e3a4ef44ca5",
+      "ids": [
+        "SURF-operators-workshop"
+      ]
+    }
+  },
+  "changedExistingIds": [
+    "GAP-bootstrap",
+    "JRN-visualizer-av-qualification",
+    "JRN-visualizer-observations",
+    "SRC-visualizer-awareness",
+    "SRC-visualizer-campaign",
+    "SRC-visualizer-rig",
+    "SRC-visualizer-sound",
+    "SURF-operators-workshop"
+  ],
+  "unchangedExistingIds": [
+    "SRC-bench-evidence",
+    "SRC-ethos-rule-books",
+    "SRC-prompt-sequence",
+    "SRC-shared-inbox"
+  ],
+  "allChangedBodiesMatchSubmittedText": true,
+  "recordEvidenceReferences": 155,
+  "uniqueExistingEvidencePaths": 89,
+  "inspectedPaths": 76,
+  "reportHash": "430d5820b94d0716b4fe55aae4d361af647aef6067f2ea6a6f5a769a59bc254a",
+  "packetID": "RNAVL-packet-893f5d6c30285a9e65868f5c",
+  "confirmedLeads": 8,
+  "completion": {
+    "nativePublishedCommit": "c74eae984d14035d3e11a084ad2cc66aae2233c7",
+    "gRecords": {
+      "agent-visualizer-polish-g": "completed",
+      "agent-visualizer-polish-g-g1": "completed",
+      "agent-visualizer-polish-g-g2": "completed",
+      "agent-visualizer-polish-g-g3": "completed",
+      "agent-visualizer-polish-g-g4": "completed",
+      "agent-visualizer-polish-g-g5": "completed",
+      "agent-visualizer-polish-g-g6": "completed",
+      "agent-visualizer-polish-g-g7": "completed"
+    },
+    "preservedPriorRecords": 37,
+    "priorRecordsDigest": "048b3c682e9940744da958e5c0f18e96eff1cdc3c1f39786763e2ace59424007",
+    "selectedWorkBlockDigest": "31949b4c3ee43264f94381b3be5a2521065abd3502efdb58e507fb4b837db56a",
+    "restoredPriorWorkOrder": {
+      "current": [
+        "agentware-contest-build",
+        "agent-visualizer"
+      ],
+      "next": [],
+      "profile": "eutonos.work-order.v1"
+    },
+    "preservedBuilderRecords": [
+      "agentware-contest-build",
+      "agentware-contest-stage-1",
+      "agentware-contest-stage-2",
+      "agentware-contest-stage-3",
+      "agentware-contest-stage-3b",
+      "agentware-contest-stage-4",
+      "agentware-contest-stage-5"
+    ]
+  }
+}
