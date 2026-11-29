@@ -26,6 +26,22 @@ const quietFamily = {
 const castFactors = {pixel:1, nexus:.84, atlas:.70, aureus:.60};
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const panAt = x => clamp((x - 768) / 768, -.92, .92);
+
+function routePanStops(route) {
+  if (!Array.isArray(route) || route.length < 2 || route.some(point =>
+    !Array.isArray(point) || !Number.isFinite(point[0]) || !Number.isFinite(point[1]))) return null;
+  const stops = [{distance:0, pan:panAt(route[0][0])}];
+  let distance = 0;
+  for (let i = 1; i < route.length; i++) {
+    const [x, y] = route[i], [priorX, priorY] = route[i - 1];
+    const segment = Math.hypot(x - priorX, y - priorY);
+    if (!segment) continue;
+    distance += segment;
+    stops.push({distance, pan:panAt(x)});
+  }
+  return Number.isFinite(distance) && distance > 0 ? stops : null;
+}
+
 const sin = Math.sin, exp = Math.exp, tau = Math.PI * 2;
 function hash(text) {
   let value = 2166136261;
@@ -296,19 +312,21 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
     }
   }
   function reset(nextEpoch) { cancel(); epoch = nextEpoch; seen.clear(); last.clear(); paused = false; notify(); }
-  function cue(name, {id, epoch: token, position, x = position?.x ?? 768, endX = x,
+  function cue(name, {id, epoch: token, position, x = position?.x ?? 768, endX = x, travelRoute,
     robotId, character = robotId ?? 'pixel', at, intensity=1, decorative=false, reduced=false, visualMs=clock()} = {}) {
     if (!Object.hasOwn(definitions,name) || token !== epoch || typeof id !== 'string' || !id.length) return false;
     const key = name+'|'+id;
     if (seen.has(key)) return false;
     seen.add(key);
     const [category] = definitions[name], variant = cueVariant(name,id,token);
+    const routeStops = routePanStops(travelRoute);
     const budget=quietFamily[name];
     const optional=!!(decorative||budget) && category!=='roles';
     const level=Number.isFinite(intensity)?clamp(intensity,0,1):1;
     const row = {epoch,id,name,category,visualMs,variant,decorative:optional,intensity:level,
       robotId:character,...(Number.isFinite(at)?{sourceAt:at}:{}),
-      pan:panAt(Number.isFinite(x)?x:768),endPan:panAt(Number.isFinite(endX)?endX:768)};
+      pan:routeStops?.[0].pan ?? panAt(Number.isFinite(x)?x:768),
+      endPan:routeStops?.at(-1).pan ?? panAt(Number.isFinite(endX)?endX:768)};
     const note = disposition => { addTrace({...row, disposition}); return false; };
     if (wanted && ctx?.state === 'closed') onStateChange(ctx);
     if (!wanted || !ctx || ctx.state!=='running') return note('muted');
@@ -333,7 +351,15 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
       }
       source = ctx.createBufferSource(); pan = ctx.createStereoPanner(); gate = ctx.createGain();
       const start = ctx.currentTime; source.buffer = buffer; gate.gain.value=level;
-      pan.pan.setValueAtTime(row.pan,start); pan.pan.linearRampToValueAtTime(row.endPan,start+buffer.duration);
+      pan.pan.setValueAtTime(row.pan,start);
+      if (routeStops) {
+        const durationPerUnit = buffer.duration / routeStops.at(-1).distance;
+        for (const {distance,pan:waypoint} of routeStops.slice(1)) {
+          pan.pan.linearRampToValueAtTime(waypoint,start + distance * durationPerUnit);
+        }
+      } else {
+        pan.pan.linearRampToValueAtTime(row.endPan,start+buffer.duration);
+      }
       source.connect(pan); pan.connect(gate); gate.connect(buses.get(category));
       const voice = {source,gate,level,decorative:optional,until:now+buffer.duration*1000,cleanup() {
         active.delete(voice); releasing.delete(voice); source.onended = null;

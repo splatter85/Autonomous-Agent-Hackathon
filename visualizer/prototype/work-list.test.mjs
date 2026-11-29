@@ -151,6 +151,21 @@ test('current activity takes row priority while completion remains independently
   assert.ok(stale.details.includes('Reported activity · Waiting for approval (last known)'));
 });
 
+test('the worker completed phase does not read as verified item completion', () => {
+  const activity = {phase:'completed',item:'job'};
+  const report = importObservations({version:1,scope,packets:[snapshot({
+    received:['job'],completed:[],reviews:[],activity
+  })]});
+  const [work] = projectObservedWork(report);
+  assert.equal(report.completed,0);
+  assert.equal(work.completed,false);
+  assert.equal(work.status,'Reported activity · Completed');
+  assert.ok(work.details.includes('Received'));
+  const [verified] = observed(snapshot({received:['job'],completed:['job'],reviews:[],activity}));
+  assert.equal(verified.status,'Completed');
+  assert.equal(verified.completed,true);
+});
+
 test('authored pending rows preserve the reviewed revision without claiming a completed job', () => {
   const report = importObservations({version:2,scope,packets:[snapshot({
     received:[],completed:[],reviews:[],workerQueue:{queueId:'worker-queue',pending:[

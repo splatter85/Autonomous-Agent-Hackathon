@@ -1,0 +1,251 @@
+{
+  "source": "3109503b2f7d385e04c04e1cd95ecc6acc926701",
+  "focusedTestCommand": "node --test sound.test.mjs automatic-dj.test.mjs c18-dj.test.mjs",
+  "focusedTests": {
+    "passed": 23,
+    "failed": 0
+  },
+  "method": "Native Node on Splatter. Variant zero PCM synthesized directly from sound.js, no browser gain or speaker measurement. Role RMS ratios compare matching variants. Route geometry is registered; visual x interpolates by arc length and effect x interpolates to end evenly by elapsed time.",
+  "node": "v26.13.0",
+  "roleSeparationDb": [
+    9.295527691201688,
+    9.296107545195547,
+    9.297821766998076,
+    9.298867255430912
+  ],
+  "metrics": {
+    "intake": {
+      "durationMs": 1630,
+      "peak": 0.41185641288757324,
+      "rms": 0.11336219342089024
+    },
+    "outlet": {
+      "durationMs": 1800,
+      "peak": 0.4454003572463989,
+      "rms": 0.10913877414609503
+    },
+    "impact": {
+      "durationMs": 190,
+      "peak": 0.3643002212047577,
+      "rms": 0.05943144323879642
+    },
+    "scanner": {
+      "durationMs": 190,
+      "peak": 0.21913568675518036,
+      "rms": 0.10089249573524947
+    },
+    "printer": {
+      "durationMs": 630,
+      "peak": 0.3916434049606323,
+      "rms": 0.0801074738927298
+    },
+    "paper": {
+      "durationMs": 170,
+      "peak": 0.32654935121536255,
+      "rms": 0.10915775938418833
+    },
+    "roll": {
+      "durationMs": 800,
+      "peak": 0.24904149770736694,
+      "rms": 0.08263075812584354
+    },
+    "nib": {
+      "durationMs": 95,
+      "peak": 0.2091870903968811,
+      "rms": 0.06612225036952632
+    },
+    "pen": {
+      "durationMs": 90,
+      "peak": 0.36392128467559814,
+      "rms": 0.059471706895841504
+    },
+    "servo": {
+      "durationMs": 300,
+      "peak": 0.26478278636932373,
+      "rms": 0.09805052143331967
+    },
+    "thought": {
+      "durationMs": 650,
+      "peak": 0.4487655460834503,
+      "rms": 0.18456279818146476
+    },
+    "hum": {
+      "durationMs": 790,
+      "peak": 0.3830053210258484,
+      "rms": 0.1711005821465315
+    },
+    "affirmation": {
+      "durationMs": 420,
+      "peak": 0.25084978342056274,
+      "rms": 0.09287316350910883
+    },
+    "surprise": {
+      "durationMs": 380,
+      "peak": 0.2122427523136139,
+      "rms": 0.07825470263613973
+    },
+    "pen-tap": {
+      "durationMs": 105,
+      "peak": 0.22766418755054474,
+      "rms": 0.035750126046079626
+    },
+    "wake-soft": {
+      "durationMs": 340,
+      "peak": 0.18392238020896912,
+      "rms": 0.0631542327456827
+    },
+    "wake-alarm": {
+      "durationMs": 420,
+      "peak": 0.17471922934055328,
+      "rms": 0.029493879624912563
+    },
+    "wake-bird": {
+      "durationMs": 240,
+      "peak": 0.16040544211864471,
+      "rms": 0.028317501511535538
+    },
+    "hat": {
+      "durationMs": 180,
+      "peak": 0.12206904590129852,
+      "rms": 0.036418575004472695
+    },
+    "fireworks": {
+      "durationMs": 540,
+      "peak": 0.23073305189609528,
+      "rms": 0.03416685541285508
+    },
+    "desk-pop": {
+      "durationMs": 260,
+      "peak": 0.09060484170913696,
+      "rms": 0.013536571310208505
+    },
+    "popper": {
+      "durationMs": 400,
+      "peak": 0.13034500181674957,
+      "rms": 0.01269386905554789
+    },
+    "blower": {
+      "durationMs": 520,
+      "peak": 0.15258893370628357,
+      "rms": 0.05688553446057226
+    },
+    "director": {
+      "durationMs": 350,
+      "peak": 0.26553550362586975,
+      "rms": 0.14159941068733276
+    },
+    "continuity": {
+      "durationMs": 350,
+      "peak": 0.09441731125116348,
+      "rms": 0.048560713741260426
+    }
+  },
+  "routes": {
+    "intakeRoute": [
+      {
+        "fraction": 0.35939628384740013,
+        "visualX": 100,
+        "linearX": 163.25374595714243,
+        "deltaPan": 0.08236164838169586
+      },
+      {
+        "fraction": 0.4950005950962896,
+        "visualX": 107,
+        "linearX": 187.12010473694698,
+        "deltaPan": 0.10432305304289972
+      },
+      {
+        "fraction": 0.5970662260865572,
+        "visualX": 130,
+        "linearX": 205.0836557912341,
+        "deltaPan": 0.09776517681150272
+      },
+      {
+        "fraction": 0.7028468710318508,
+        "visualX": 171,
+        "linearX": 223.70104930160574,
+        "deltaPan": 0.06862115794479913
+      },
+      {
+        "fraction": 0.8177227776332238,
+        "visualX": 224,
+        "linearX": 243.91920886344738,
+        "deltaPan": 0.025936469874280443
+      },
+      {
+        "fraction": 0.9157633753873983,
+        "visualX": 262,
+        "linearX": 261.1743540681821,
+        "deltaPan": -0.0010750598070545792
+      },
+      {
+        "fraction": 1,
+        "visualX": 276,
+        "linearX": 276,
+        "deltaPan": 0
+      }
+    ],
+    "outboundRoute": [
+      {
+        "fraction": 0.049692399051754814,
+        "visualX": 1160,
+        "linearX": 1148.9077197155264,
+        "deltaPan": -0.014443073287075059
+      },
+      {
+        "fraction": 0.1022389961830261,
+        "visualX": 1175,
+        "linearX": 1164.6716988549078,
+        "deltaPan": -0.013448308782672077
+      },
+      {
+        "fraction": 0.17523043067443794,
+        "visualX": 1202,
+        "linearX": 1186.5691292023314,
+        "deltaPan": -0.020092279684464327
+      },
+      {
+        "fraction": 0.26183789176866695,
+        "visualX": 1250,
+        "linearX": 1212.5513675306001,
+        "deltaPan": -0.04876124019453106
+      },
+      {
+        "fraction": 0.36490262264967155,
+        "visualX": 1312,
+        "linearX": 1243.4707867949014,
+        "deltaPan": -0.08923074636080545
+      },
+      {
+        "fraction": 0.46766662212007293,
+        "visualX": 1371,
+        "linearX": 1274.299986636022,
+        "deltaPan": -0.12591147573434647
+      },
+      {
+        "fraction": 0.5533502438762058,
+        "visualX": 1407,
+        "linearX": 1300.0050731628617,
+        "deltaPan": -0.1393163109858572
+      },
+      {
+        "fraction": 0.6320403139395108,
+        "visualX": 1427,
+        "linearX": 1323.6120941818533,
+        "deltaPan": -0.13461966903404518
+      },
+      {
+        "fraction": 0.7085799361987162,
+        "visualX": 1434,
+        "linearX": 1346.573980859615,
+        "deltaPan": -0.11383596242237637
+      },
+      {
+        "fraction": 1,
+        "visualX": 1434,
+        "linearX": 1434,
+        "deltaPan": 0
+      }
+    ]
+  }
+}

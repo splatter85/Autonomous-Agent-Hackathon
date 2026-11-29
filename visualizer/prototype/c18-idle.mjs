@@ -1,5 +1,5 @@
 import {idlePose} from './personality.js';
-import {solveContact, propAtGrip} from './motion.js';
+import {pixelContact, solveContact, propAtGrip} from './motion.js';
 
 const cast = ['pixel', 'nexus', 'atlas', 'aureus'];
 const rhythm = {
@@ -65,6 +65,26 @@ function mixPose(a,b,fraction) {
     pose[key]=from+((b[key]??0)-from)*fraction;
   }
   return pose;
+}
+
+function sonnyCheekPath(resolve,base,neck) {
+  // The wrist rises across the chest before the fingers tuck under the
+  // jaw. A direct path folds the visible wrist too close to the shoulder.
+  const points=[
+    pixelContact(base,'right'),
+    {x:neck.x+20,y:neck.y+135,angle:100},
+    {x:neck.x-3,y:neck.y+48,angle:145},
+    {x:neck.x+30,y:neck.y-6,angle:145}
+  ];
+  function at(progress) {
+    const index=Math.min(2,Math.floor(progress*3));
+    const from=points[index],to=points[index+1],weight=ease(progress*3-index);
+    return {x:from.x+(to.x-from.x)*weight,y:from.y+(to.y-from.y)*weight,
+      angle:from.angle+(to.angle-from.angle)*weight};
+  }
+  const reachable=Array.from({length:19},(_,i)=>resolve('right',at(i/18))?.error)
+    .every(error=>Number.isFinite(error)&&error<=2);
+  return reachable?at:null;
 }
 
 function pinchAtNib(nib,rotation) {
@@ -173,7 +193,7 @@ export function createIdlePerformance({scene,restingPen,putPen,onCue=()=>{}}) {
     onCue({id:'idle-'+serial+'-'+pass+'-'+tag,cue,robotId:frame.character,at:frame.time,
       position,intensity,decorative:true});
   }
-  function sample({time,character,scope,eligible,quiet,basePose={},neck}={}) {
+  function sample({time,character,scope,eligible,quiet,basePose={},neck,resolveContact}={}) {
     if(eligible!==true || !rhythm[character] || !Number.isFinite(time)) {cancel();return null;}
     const key=JSON.stringify([character,scope]);
     if(identity!==key || time<start) {cancel();identity=key;start=time;serial++;}
@@ -205,13 +225,15 @@ export function createIdlePerformance({scene,restingPen,putPen,onCue=()=>{}}) {
     if(character==='aureus') pose.gazeX=.13*Math.sin(t*.42)*windowWeight(t,4,1.5,18);
     if(resting && profile.chin && !blocked.has('chin') && Number.isFinite(neck?.x) && Number.isFinite(neck?.y)) {
       if(chinPlan===undefined) {
+        const path=character==='nexus'&&resolveContact?sonnyCheekPath(resolveContact,basePose,neck):null;
         const target={x:neck.x+profile.chin[0],y:neck.y+profile.chin[1]};
-        const solved=solveContact('right',target,basePose,{preferElbowOut:true});
-        chinPlan=solved.error<=2.2?solved.pose:null;
+        const solved=path?null:solveContact('right',target,basePose,{preferElbowOut:true});
+        chinPlan=path?{path}:solved.error<=2.2?{pose:solved.pose}:null;
       }
       if(chinPlan) {
         const w=windowWeight(t,8,1.55,17);
-        Object.assign(pose,mixPose(basePose,chinPlan,w),{rightArmDepth:'front',rightGrip:'open'});
+        const support=chinPlan.path?{rightContact:chinPlan.path(w)}:mixPose(basePose,chinPlan.pose,w);
+        Object.assign(pose,support,{rightArmDepth:'front',rightGrip:'open'});
         if(character!=='atlas') pose.tilt=3*w;
         result.label=character==='atlas'?'Resting against one hand':'Chin in hand';
       }

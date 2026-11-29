@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setTimeout as wait } from 'node:timers/promises';
-import { createAutomaticDj } from './automatic-dj.mjs';
+import { createAutomaticDj, scheduleHandoff } from './automatic-dj.mjs';
 import { createWorkloadEnergy, validateDjConfig, chooseTrack, planHandoff } from './automatic-dj-core.mjs';
 
 const scope = 'source/run/worker/queue';
@@ -171,6 +171,28 @@ class AudioContext extends EventTarget {
     this.dispatchEvent(new Event('statechange'));
   }
 }
+test('late handoffs leave the outgoing natural fade and trim stop intact', () => {
+  const context = new AudioContext(true);
+  const source = context.createBufferSource();
+  const gain = new AudioParameter();
+  const endAt = 4;
+  source.stop(endAt);
+  gain.setValueAtTime(1, 3.78);
+  gain.linearRampToValueAtTime(0, endAt);
+  const originalEnvelope = [...gain.events];
+  const outgoing = { source, gain, nodes: [source], track: { id: 'trimmed' }, startAt: 0, endAt };
+  const incoming = { buffer: fixture(122), track: { id: 'next' }, in: 0, out: 4, group: 'ramp' };
+  for (const [now, startAt] of [[3.72, 4], [3.965, 4.055]]) {
+    const plan = planHandoff(outgoing, incoming, now, true);
+    assert.equal(plan.technique, 'sequential');
+    assert.equal(plan.at, startAt);
+    const handoff = scheduleHandoff(context, { input: context.destination }, outgoing, incoming, plan);
+    assert.equal(handoff.to.source.startedAt, startAt);
+    assert.deepEqual(source.stops, [endAt]);
+    assert.deepEqual(gain.events, originalEnvelope);
+  }
+});
+
 function singleLock() {
   let queued = [];
   let active = false;

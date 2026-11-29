@@ -83,7 +83,7 @@ npm test
 
 These focused tests cover source semantics, unknown/stale state, replay and contradictory input, kinematic contacts, route interpolation, idle eligibility and the identities, marks and details shown in the work list. They do not certify a live provider.
 
-Current C18 focused results and carried limitations are consolidated in [the C18 checkpoint](work-notes/c18-closeout.md). The full 64-case qualification remains C20 work and was not repeated for C18.
+Current C19 results and carried limitations are consolidated in [the C19 checkpoint](work-notes/c19-closeout.md), with a [prioritized defect register](work-notes/c19-defect-register.md) and [evidence index](evidence/c19/README.md). The repaired runtime passes 131 unit and integration tests. C19 uses targeted visible Chrome checks and rendered review; the full 64-case qualification remains C20 work and has not been repeated. [C18 results](work-notes/c18-closeout.md) remain historical evidence.
 
 The frozen C16 runtime passed 113 tests, and the later test-only streaming regression brought the suite to 114/114. See the [final C16 qualification index](evidence/c16-recovery-qualification/README.md). The historical C12 AV11-AV15 source had 62 focused cases, including sound permission/graph recovery, cancellation, cue coalescing, gaze bounds, event priority, independent working behavior and cast finger projection. The browser qualification driver uses Node 22+ and an installed Chrome executable, with an isolated temporary profile and loopback server. Supply `CHROME_PATH` or `--chrome` if Chrome is not found automatically. Use a fresh output directory to preserve earlier evidence:
 
@@ -94,7 +94,7 @@ node qa/av15-audit.mjs evidence/av15-new-run
 
 The 64 cases cover every robot, room, outcome and motion preference. Additional checks cover queued intake during writing, role bursts, extended work, interruption, appearance changes, browser visibility, denied audio, missing art and saved-source transitions. Recording captures actual Chrome compositor frames with the production post-master stereo track; it is labeled separately from deterministic SVG renders and from physical-device listening. [AV15 evidence](evidence/av15/README.md) describes the initial findings, repairs, final source pins and reproduction commands.
 
-The development-only integration fixture runs the actual application listeners and rig through a minimal DOM/RAF adapter. It needs `@napi-rs/canvas` for DOMMatrix, available in the development runtime; the browser application does not depend on it:
+The optional development integration fixture runs the application listeners and rig through a minimal DOM/RAF adapter. It needs `@napi-rs/canvas` for DOMMatrix, which was absent in the C19 checkout; C19 used the ordinary suite and installed Chrome and does not claim a pass for this optional harness. The browser application does not depend on it:
 
 ```sh
 node qa/choreography-check.mjs
@@ -104,7 +104,7 @@ It exercises all four outcomes in normal and reduced motion, continuous ownershi
 
 ## Remaining qualification
 
-This is a layered fixed-camera renderer, not a fully modeled 3D robot. Pixel has the strongest authored head/hand coverage. Other cast rigs project their own limb segments onto the shared contacts; some reaches require modest segment scaling. Aureus now has a source-derived seated waist/upper-thigh projection behind the desk, but the source does not supply complete below-desk legs or a rear view. Extreme manual poses and hidden anatomy remain outside the qualified demonstration. Paper rolling uses the preserved continuous projected curl, not a deforming mesh.
+This is a layered fixed-camera renderer, not a fully modeled 3D robot. Pixel has the strongest authored head/hand coverage. Other cast rigs project their own limb segments onto the shared contacts; some reaches require modest segment scaling. Aureus now has a source-derived seated waist/upper-thigh projection behind the desk, but the source does not supply complete below-desk legs or a rear view. Extreme manual poses and hidden anatomy remain outside the qualified demonstration. Paper rolling uses the preserved continuous projected curl, not a deforming mesh. C19 adds a path-checked native hand contact for Sonny's cheek support and reachable Sonny/C-3PO hat transfers, corrects Atlas's crown and reading position, and clears the temporary contact on interruption. Pixel retains a handheld hat presentation when its supported path cannot reach the crown.
 
 The real browser recordings have measured signal, stereo, timing and level checks. This ChatGPT session could not listen to audio, so headphone/speaker audition, subjective sound fatigue and Rick’s visual acceptance remain explicitly open. AV11 and AV15 remain active for that listening gate. AV16 is the actual ETHOS connection stage; AV17 is integrated regression and owner acceptance.
 

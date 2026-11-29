@@ -1,0 +1,19 @@
+# C19 independent audio and owner preview verification
+
+Reviewed candidate `553296fb34b8d8a57b7b8bff8295b37a9b578755` against the repaired source, browser harnesses and both recorded audio results. Reviewed independently of the other final reviewers. No new audio measurement or broad qualification run was required.
+
+| Contract | Independent verification |
+| --- | --- |
+| Late DJ trim | The planner switches to a sequential transition once the natural end fade is due. Its scheduler touches only the incoming deck, preserving the outgoing trim stop. At a 4.000 s trim and 4.055 s successor start, both control and repaired planned output peaked at exactly zero over the sampled interval 4.030–4.120 s. This is a generated offline graph. |
+| Working cut interrupts idle | The fixture transitioned from one active decorative voice to zero on the accepted working cut and stayed there on the next frame. The recorded 5.1 ms is cue scheduling to cut acceptance. Source removes the voice from the active set immediately, fades gain over 12 ms and schedules source stop at 13 ms. |
+| Travel panning | The visual sampler uses Euclidean segment lengths. Sound derives each waypoint time from the same cumulative length fraction and maps its x position to pan. Both intake paths and the outlet supply their actual rendering route. All seven primary intake ramp values and times agree in the installed-Chrome receipt. The other two paths were inspected in source. |
+| DJ ownership, autoplay, mute, teardown | The owner fixture recovered a permission-blocked start through a 46% keyboard volume gesture. The second tab went from zero RMS while waiting to 0.03244 after takeover. The first owner's graph reached zero RMS at the 81.27 ms observation after volume-to-zero. Both disposal assertions require released ownership, no scheduled plan and no owned context. |
+| Receipt identity | All recorded audio source hashes matched the candidate checkout. The review hash matches the C19 review harness. The lifecycle receipt's harness hash matches the base `qa/automatic-dj-browser.py` (995e49426924c7f3eb8094e55190350523cc4bd5f401b7a0a56b2afa65a65573). Its C19 wrapper (fae45b8b2af62d4bf6824fd7fdca192a3359fcc84adb45deae23710056805cfb) selects visible Chrome with muted physical output and inserts the two disposal assertions. |
+
+[Repaired trim, idle and panning evidence](../evidence/c19/audio/review-repaired.json) · [DJ lifecycle evidence](../evidence/c19/audio/dj-lifecycle.json)
+
+The owner preview ran one normal demo at real-time speed in a new isolated installed Chrome profile. The final idle ledger showed one received, completed, dispatched and delivered item. The page showed “Demonstration · No live connection.” Sound stayed off with the context unopened. The shipped music groups and tracks were empty, volume was zero and no tab owned playback. Chrome was launched externally without a physical mute flag so the owner can intentionally enable listening. The dedicated page remained visible and reachable after automation disconnected. The browser's implicit favicon request returned 404. No application errors or failed application resources were observed.
+
+[Owner preview receipt](../evidence/c19/integration/owner-preview/20261128T153258571170Z/receipt.json) · [Owner preview screenshot](../evidence/c19/integration/owner-preview/20261128T153258571170Z/preview.jpg) · [Preview helper](../qa/c19-owner-preview.py)
+
+The preview receipt records the checkout and runtime identity, disk/HTTP byte verification for eight sources, browser process and isolated profile, complete factual and audio state, screenshot hash and after-disconnect check. The runtime is on loopback port 55919 and the dedicated Chrome debugging endpoint uses port 55920. Physical listening, owner-selected tracks and the C20 frozen-source matrix remain open.

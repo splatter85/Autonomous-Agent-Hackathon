@@ -1,0 +1,132 @@
+{
+  "head": "553296fb34b8d8a57b7b8bff8295b37a9b578755",
+  "unitCommit": "553296fb34b8d8a57b7b8bff8295b37a9b578755",
+  "unitHeadAfter": "553296fb34b8d8a57b7b8bff8295b37a9b578755",
+  "registeredTests": [
+    "preview-state.test.mjs",
+    "observations.test.mjs",
+    "observation-feed.test.mjs",
+    "motion.test.mjs",
+    "personality.test.mjs",
+    "work-list.test.mjs",
+    "awareness.test.mjs",
+    "sound.test.mjs",
+    "cinematic.test.mjs",
+    "av15-coverage.test.mjs",
+    "living-workshop.test.mjs",
+    "automatic-dj.test.mjs",
+    "c18-idle.test.mjs",
+    "c18-ledger.test.mjs",
+    "c18-dj.test.mjs"
+  ],
+  "commandMatchesPackage": true,
+  "tapCounts": {
+    "tests": "131",
+    "pass": "131",
+    "fail": "0",
+    "cancelled": "0",
+    "skipped": "0",
+    "todo": "0"
+  },
+  "manifestStable": true,
+  "topLevelCount": 53,
+  "artCount": 59,
+  "pinCount": 112,
+  "currentHashMismatches": [],
+  "inventoryDifference": [],
+  "fixturePins": {
+    "visualizer/prototype/fixtures/maintained-observation-fixture.json": "0fec714c151a2a510076eb1879a18b82a96efc06ff5b124ef7c69e40b748cec0",
+    "visualizer/prototype/fixtures/observations-example.json": "85a0d20b35ea330136c7c1db967911c81ede28435acad469dc11ebb3c45132a4"
+  },
+  "fixtureUse": "app.js Load example fetches fixtures/observations-example.json",
+  "defaultObservation": {
+    "enabled": false
+  },
+  "history": {
+    "visualizer/assets": {
+      "baselineTree": "b1959f7df6d4d930c0a466be9cb4ff141ac04ce4",
+      "repairedTree": "b1959f7df6d4d930c0a466be9cb4ff141ac04ce4",
+      "trackedWorkingDifferences": [],
+      "untracked": []
+    },
+    "visualizer/prototype/fixtures": {
+      "baselineTree": "c5e6e8850a8cf6a4c023a2e24c8a3448fbda66e9",
+      "repairedTree": "c5e6e8850a8cf6a4c023a2e24c8a3448fbda66e9",
+      "trackedWorkingDifferences": [],
+      "untracked": []
+    },
+    "visualizer/prototype/evidence/c18-combined": {
+      "baselineTree": "38321076649d524cc082190da6f332909d1ee87e",
+      "repairedTree": "38321076649d524cc082190da6f332909d1ee87e",
+      "trackedWorkingDifferences": [],
+      "untracked": []
+    }
+  },
+  "domainPins": {
+    "runtime/verification.json": {
+      "count": 6,
+      "mismatches": []
+    },
+    "audio/review-repaired.json": {
+      "count": 7,
+      "mismatches": []
+    },
+    "audio/dj-lifecycle.json": {
+      "count": 4,
+      "mismatches": []
+    }
+  },
+  "trackedSourceDrift": [],
+  "statusAtAudit": [
+    "## work/agent-visualizer-c19-20261128",
+    " M visualizer/README.md",
+    " M visualizer/prototype/README.md",
+    " M visualizer/prototype/work-notes/c19-review-audio.md",
+    " M visualizer/prototype/work-notes/c19-review-runtime.md",
+    "?? visualizer/prototype/evidence/c19/audio/dj-lifecycle.json",
+    "?? visualizer/prototype/evidence/c19/audio/review-repaired.json",
+    "?? visualizer/prototype/evidence/c19/integration/unit-final/",
+    "?? visualizer/prototype/evidence/c19/runtime/verification-approval-after-stop.png",
+    "?? visualizer/prototype/evidence/c19/runtime/verification-approval-before-stop.png",
+    "?? visualizer/prototype/evidence/c19/runtime/verification.json",
+    "?? visualizer/prototype/evidence/c19/visual/repair-calibration/",
+    "?? visualizer/prototype/evidence/c19/visual/repair-final/",
+    "?? visualizer/prototype/evidence/c19/visual/repair-motion/"
+  ],
+  "observationsRerunMatches": false,
+  "relativeModuleSpecifiers": [
+    "./appearance.js",
+    "./automatic-dj-core.mjs",
+    "./automatic-dj.mjs",
+    "./awareness.js",
+    "./c18-dj-library.mjs",
+    "./c18-dj-prepare.mjs",
+    "./c18-idle.mjs",
+    "./cast-registration.json",
+    "./cast-rig.js",
+    "./cinematic-rig.js",
+    "./environment.js",
+    "./grips.js",
+    "./living-workshop.mjs",
+    "./motion.js",
+    "./observation-feed.mjs",
+    "./observations.js",
+    "./personality.js",
+    "./pixel-head.js",
+    "./pixel-rig.js",
+    "./preview-state.js",
+    "./scene-finishing.js",
+    "./scene.js",
+    "./sound.js",
+    "./work-list.js"
+  ],
+  "uncoveredRelativeModuleSpecifiers": [],
+  "audioHarnessChecks": {
+    "review-repaired.json": true,
+    "dj-lifecycle.json": true
+  },
+  "observationsMatchAfterSeparatorRepair": true,
+  "observationSupplement": "astra-observation-utf8.json",
+  "djHarnessPinRefersTo": "qa/automatic-dj-browser.py",
+  "djWrapperSha256": "fae45b8b2af62d4bf6824fd7fdca192a3359fcc84adb45deae23710056805cfb"
+}

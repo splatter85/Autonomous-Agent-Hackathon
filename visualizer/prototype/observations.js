@@ -125,7 +125,10 @@ function sameEntry(first, second) {
 
 function sameQueue(first, second) {
   if (first.queueId !== second.queueId || first.pending.size !== second.pending.size) return false;
-  for (const [id, entry] of first.pending) if (!sameEntry(entry, second.pending.get(id))) return false;
+  const otherEntries = second.pending.values();
+  for (const entry of first.pending.values()) {
+    if (!sameEntry(entry, otherEntries.next().value)) return false;
+  }
   return true;
 }
 

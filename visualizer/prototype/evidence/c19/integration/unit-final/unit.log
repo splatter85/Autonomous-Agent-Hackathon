@@ -1,0 +1,796 @@
+TAP version 13
+# Subtest: pressure requires persistence, freshness and bounded dwell
+ok 1 - pressure requires persistence, freshness and bounded dwell
+  ---
+  duration_ms: 0.8917
+  type: 'test'
+  ...
+# Subtest: holes cannot accumulate pressure and scope change rebaselines without replay
+ok 2 - holes cannot accumulate pressure and scope change rebaselines without replay
+  ---
+  duration_ms: 0.1997
+  type: 'test'
+  ...
+# Subtest: manifest bounds local sources and accepts low analysis confidence as plain audio
+ok 3 - manifest bounds local sources and accepts low analysis confidence as plain audio
+  ---
+  duration_ms: 0.9811
+  type: 'test'
+  ...
+# Subtest: selection avoids immediate repeat and unqualified musical metadata cannot force an effect
+ok 4 - selection avoids immediate repeat and unqualified musical metadata cannot force an effect
+  ---
+  duration_ms: 49.6262
+  type: 'test'
+  ...
+# Subtest: late handoffs leave the outgoing natural fade and trim stop intact
+ok 5 - late handoffs leave the outgoing natural fade and trim stop intact
+  ---
+  duration_ms: 18.8641
+  type: 'test'
+  ...
+# Subtest: audio owner resumes only when allowed, schedules EQ/tempo on audio time and honors zero during overlap
+ok 6 - audio owner resumes only when allowed, schedules EQ/tempo on audio time and honors zero during overlap
+  ---
+  duration_ms: 64.7874
+  type: 'test'
+  ...
+# Subtest: two instances serialize ownership and missing assets leave another selected track available
+ok 7 - two instances serialize ownership and missing assets leave another selected track available
+  ---
+  duration_ms: 78.9914
+  type: 'test'
+  ...
+# Subtest: empty selections keep the slider at zero and avoid constructing a context
+ok 8 - empty selections keep the slider at zero and avoid constructing a context
+  ---
+  duration_ms: 14.5341
+  type: 'test'
+  ...
+# Subtest: duration preflight rejects excessive media before decoding
+ok 9 - duration preflight rejects excessive media before decoding
+  ---
+  duration_ms: 16.1227
+  type: 'test'
+  ...
+# Subtest: extended context interruption relinquishes ownership before the old page can resume
+ok 10 - extended context interruption relinquishes ownership before the old page can resume
+  ---
+  duration_ms: 54.6241
+  type: 'test'
+  ...
+# Subtest: all 64 committed short cycles contain the expected 408 comparisons
+ok 11 - all 64 committed short cycles contain the expected 408 comparisons
+  ---
+  duration_ms: 3.1469
+  type: 'test'
+  ...
+# Subtest: one surviving pair cannot qualify an otherwise complete matrix
+ok 12 - one surviving pair cannot qualify an otherwise complete matrix
+  ---
+  duration_ms: 3.2981
+  type: 'test'
+  ...
+# Subtest: case identity comes from robot, room, outcome and motion preference, and matches its filename
+ok 13 - case identity comes from robot, room, outcome and motion preference, and matches its filename
+  ---
+  duration_ms: 2.5637
+  type: 'test'
+  ...
+# Subtest: a quiet reduced receipt still needs independent frame, outcome and trace evidence
+ok 14 - a quiet reduced receipt still needs independent frame, outcome and trace evidence
+  ---
+  duration_ms: 3.0037
+  type: 'test'
+  ...
+# Subtest: every authored nib stroke needs its own played cue, measured frame and matching scheduler time
+ok 15 - every authored nib stroke needs its own played cue, measured frame and matching scheduler time
+  ---
+  duration_ms: 0.2877
+  type: 'test'
+  ...
+# Subtest: a newly captured nib pair must identify the independent ink stroke, and a reduced review needs a role signal
+ok 16 - a newly captured nib pair must identify the independent ink stroke, and a reduced review needs a role signal
+  ---
+  duration_ms: 0.2506
+  type: 'test'
+  ...
+# Subtest: a scheduling delay above 80 ms remains an outlier after completeness validation
+ok 17 - a scheduling delay above 80 ms remains an outlier after completeness validation
+  ---
+  duration_ms: 2.8919
+  type: 'test'
+  ...
+# Subtest: current evidence requires exactly one bound run, source, browser and timing version
+ok 18 - current evidence requires exactly one bound run, source, browser and timing version
+  ---
+  duration_ms: 6.0095
+  type: 'test'
+  ...
+# Subtest: live and recording timing checks enforce the 80 ms boundary
+ok 19 - live and recording timing checks enforce the 80 ms boundary
+  ---
+  duration_ms: 3.223
+  type: 'test'
+  ...
+# Subtest: the auditor needs an explicit target and historical recomputation makes no writes
+ok 20 - the auditor needs an explicit target and historical recomputation makes no writes
+  ---
+  duration_ms: 259.2225
+  type: 'test'
+  ...
+# Subtest: moving targets are projected onto the current local eye axes
+ok 21 - moving targets are projected onto the current local eye axes
+  ---
+  duration_ms: 1.7482
+  type: 'test'
+  ...
+# Subtest: eyes lead head turns, source priority wins, then eyes reacquire the moving nib for all robots
+ok 22 - eyes lead head turns, source priority wins, then eyes reacquire the moving nib for all robots
+  ---
+  duration_ms: 2.0964
+  type: 'test'
+  ...
+# Subtest: Atlas blue lens tracks in side and down views without traversing the stationary opening
+ok 23 - Atlas blue lens tracks in side and down views without traversing the stationary opening
+  ---
+  duration_ms: 0.5466
+  type: 'test'
+  ...
+# Subtest: role attention requires distinct accepted inputs, with short quiet Continuity and explicit consultation
+ok 24 - role attention requires distinct accepted inputs, with short quiet Continuity and explicit consultation
+  ---
+  duration_ms: 0.3948
+  type: 'test'
+  ...
+# Subtest: seeded working cadence is reproducible, distinct across characters and runs, and independent of source events
+ok 25 - seeded working cadence is reproducible, distinct across characters and runs, and independent of source events
+  ---
+  duration_ms: 8.012
+  type: 'test'
+  ...
+# Subtest: only a qualified free nib can play with the held pen and the transform settles exactly
+ok 26 - only a qualified free nib can play with the held pen and the transform settles exactly
+  ---
+  duration_ms: 0.2057
+  type: 'test'
+  ...
+# Subtest: reset and reduced motion discard reactions; long frame gaps cannot replay a sequence
+ok 27 - reset and reduced motion discard reactions; long frame gaps cannot replay a sequence
+  ---
+  duration_ms: 0.1302
+  type: 'test'
+  ...
+# Subtest: qualified pen window retains the initiating performer and returns to the ordinary grip at either end
+ok 28 - qualified pen window retains the initiating performer and returns to the ordinary grip at either end
+  ---
+  duration_ms: 0.1097
+  type: 'test'
+  ...
+# Subtest: head blend assigns weight to each registered silhouette and singles out the settled pose
+ok 29 - head blend assigns weight to each registered silhouette and singles out the settled pose
+  ---
+  duration_ms: 0.6238
+  type: 'test'
+  ...
+# Subtest: owner setup estimates a pulse without fabricating phrase boundaries or echo eligibility
+ok 30 - owner setup estimates a pulse without fabricating phrase boundaries or echo eligibility
+  ---
+  duration_ms: 36.7673
+  type: 'test'
+  ...
+# Subtest: silence, insufficient sample duration and changing tempo leave the ordinary fade available
+ok 31 - silence, insufficient sample duration and changing tempo leave the ordinary fade available
+  ---
+  duration_ms: 19.7102
+  type: 'test'
+  ...
+# Subtest: denied optional browser storage falls back to the served configuration, corrupt local data fails closed
+ok 32 - denied optional browser storage falls back to the served configuration, corrupt local data fails closed
+  ---
+  duration_ms: 16.644
+  type: 'test'
+  ...
+# Subtest: fresh explicit idle, review, saved exports and verified queue sizes have separate meanings
+ok 33 - fresh explicit idle, review, saved exports and verified queue sizes have separate meanings
+  ---
+  duration_ms: 0.7763
+  type: 'test'
+  ...
+# Subtest: rendered grip controls pen ownership and each contact fires once per rig
+ok 34 - rendered grip controls pen ownership and each contact fires once per rig
+  ---
+  duration_ms: 24.0197
+  type: 'test'
+  ...
+# Subtest: interruptions park a borrowed pen and suppress the remainder of the interrupted phrase
+ok 35 - interruptions park a borrowed pen and suppress the remainder of the interrupted phrase
+  ---
+  duration_ms: 13.357
+  type: 'test'
+  ...
+# Subtest: support uses registered reach and a shuffled rotation never immediately repeats
+ok 36 - support uses registered reach and a shuffled rotation never immediately repeats
+  ---
+  duration_ms: 1.9556
+  type: 'test'
+  ...
+# Subtest: wake cue coincides with the opening frame and is consumed once
+ok 37 - wake cue coincides with the opening frame and is consumed once
+  ---
+  duration_ms: 0.2447
+  type: 'test'
+  ...
+# Subtest: Sonny supports the cheek only after the complete native contact path is admitted
+ok 38 - Sonny supports the cheek only after the complete native contact path is admitted
+  ---
+  duration_ms: 0.7863
+  type: 'test'
+  ...
+# Subtest: origin is scoped to the supplied item and source facts, independent of matching review IDs
+ok 39 - origin is scoped to the supplied item and source facts, independent of matching review IDs
+  ---
+  duration_ms: 2.8116
+  type: 'test'
+  ...
+# Subtest: unknown sender, stale origins, empty replacement and data-only metadata stay truthful
+ok 40 - unknown sender, stale origins, empty replacement and data-only metadata stay truthful
+  ---
+  duration_ms: 0.8025
+  type: 'test'
+  ...
+# Subtest: same-position origin snapshots reject disagreements and never reinterpret v1
+ok 41 - same-position origin snapshots reject disagreements and never reinterpret v1
+  ---
+  duration_ms: 0.5459
+  type: 'test'
+  ...
+# Subtest: six cast hands retain the exact original at rest, and articulate each registered digit
+ok 42 - six cast hands retain the exact original at rest, and articulate each registered digit
+  ---
+  duration_ms: 1.3108
+  type: 'test'
+  ...
+# Subtest: seated brass torso retains registered source art and the other torsos remain single sprites
+ok 43 - seated brass torso retains registered source art and the other torsos remain single sprites
+  ---
+  duration_ms: 0.5303
+  type: 'test'
+  ...
+# Subtest: light follows visible tube travel and shadows stay on the desk under their actual props
+ok 44 - light follows visible tube travel and shadows stay on the desk under their actual props
+  ---
+  duration_ms: 0.5698
+  type: 'test'
+  ...
+# Subtest: one actual render trigger counts one fictional desk pop, duplicates are quiet
+ok 45 - one actual render trigger counts one fictional desk pop, duplicates are quiet
+  ---
+  duration_ms: 0.6921
+  type: 'test'
+  ...
+# Subtest: work and hand ownership cancel a gesture before the gag
+ok 46 - work and hand ownership cancel a gesture before the gag
+  ---
+  duration_ms: 0.1627
+  type: 'test'
+  ...
+# Subtest: birthday is a finite scene and every interrupted phase clears owned scenes
+ok 47 - birthday is a finite scene and every interrupted phase clears owned scenes
+  ---
+  duration_ms: 0.1199
+  type: 'test'
+  ...
+# Subtest: pressure suppresses optional life and never creates operational fields
+ok 48 - pressure suppresses optional life and never creates operational fields
+  ---
+  duration_ms: 0.0717
+  type: 'test'
+  ...
+# Subtest: Aureus suppresses face reactions; saved/stale context is quiet
+ok 49 - Aureus suppresses face reactions; saved/stale context is quiet
+  ---
+  duration_ms: 0.0728
+  type: 'test'
+  ...
+# Subtest: ordinary opportunities are sparse with no catch-up after hiding
+ok 50 - ordinary opportunities are sparse with no catch-up after hiding
+  ---
+  duration_ms: 0.094
+  type: 'test'
+  ...
+# Subtest: safe wait does not take a Worker hand and pending decorative requests expire
+ok 51 - safe wait does not take a Worker hand and pending decorative requests expire
+  ---
+  duration_ms: 0.0611
+  type: 'test'
+  ...
+# Subtest: arrival reactions interrupt celebrations and defer queued office life
+ok 52 - arrival reactions interrupt celebrations and defer queued office life
+  ---
+  duration_ms: 0.0775
+  type: 'test'
+  ...
+# Subtest: natural ambient endings preserve the randomized quiet interval
+ok 53 - natural ambient endings preserve the randomized quiet interval
+  ---
+  duration_ms: 0.067
+  type: 'test'
+  ...
+# Subtest: predicted contacts match measured output from the composed Pixel rig
+ok 54 - predicted contacts match measured output from the composed Pixel rig
+  ---
+  duration_ms: 0.5556
+  type: 'test'
+  ...
+# Subtest: reachable contact and unreachable tray targets report measured error
+ok 55 - reachable contact and unreachable tray targets report measured error
+  ---
+  duration_ms: 4.2558
+  type: 'test'
+  ...
+# Subtest: paper and pen rotate about their selected pinch, including non-unit scales
+ok 56 - paper and pen rotate about their selected pinch, including non-unit scales
+  ---
+  duration_ms: 0.1449
+  type: 'test'
+  ...
+# Subtest: both tube routes travel at distance-based progress and settle on actual endpoints
+ok 57 - both tube routes travel at distance-based progress and settle on actual endpoints
+  ---
+  duration_ms: 0.4422
+  type: 'test'
+  ...
+# Subtest: disabled setup stays inert on a remote origin and endpoint is a fixed loopback GET
+ok 58 - disabled setup stays inert on a remote origin and endpoint is a fixed loopback GET
+  ---
+  duration_ms: 24.3152
+  type: 'test'
+  ...
+# Subtest: retained contradictions reject an entire polled batch and a covering snapshot quietly recovers
+ok 59 - retained contradictions reject an entire polled batch and a covering snapshot quietly recovers
+  ---
+  duration_ms: 3.1697
+  type: 'test'
+  ...
+# Subtest: heartbeat repeats cannot extend original expiry and mismatched provenance can never attach
+ok 60 - heartbeat repeats cannot extend original expiry and mismatched provenance can never attach
+  ---
+  duration_ms: 3.0276
+  type: 'test'
+  ...
+# Subtest: timeout, stop and restart never overlap a request or accept its late response
+ok 61 - timeout, stop and restart never overlap a request or accept its late response
+  ---
+  duration_ms: 1.5465
+  type: 'test'
+  ...
+# Subtest: oversize streamed bodies, HTTP failure and invalid UTF-8 cannot replace accepted facts
+ok 62 - oversize streamed bodies, HTTP failure and invalid UTF-8 cannot replace accepted facts
+  ---
+  duration_ms: 3.066
+  type: 'test'
+  ...
+# Subtest: streamed valid JSON at the byte limit is accepted and one byte over is rejected atomically
+ok 63 - streamed valid JSON at the byte limit is accepted and one byte over is rejected atomically
+  ---
+  duration_ms: 7.2485
+  type: 'test'
+  ...
+# Subtest: newer response times cannot refresh a rollback or replace the initial snapshot
+ok 64 - newer response times cannot refresh a rollback or replace the initial snapshot
+  ---
+  duration_ms: 1.2675
+  type: 'test'
+  ...
+# Subtest: import settles with two independent reviews and both roles active during explicit idle
+ok 65 - import settles with two independent reviews and both roles active during explicit idle
+  ---
+  duration_ms: 2.1016
+  type: 'test'
+  ...
+# Subtest: unknown, known empty and independently stale facets stay distinguishable
+ok 66 - unknown, known empty and independently stale facets stay distinguishable
+  ---
+  duration_ms: 1.279
+  type: 'test'
+  ...
+# Subtest: items, outgoing transfers, worker activity and review entries use separate identities
+ok 67 - items, outgoing transfers, worker activity and review entries use separate identities
+  ---
+  duration_ms: 0.3852
+  type: 'test'
+  ...
+# Subtest: first delivery can depict one new transfer without manufacturing a dispatch fact
+ok 68 - first delivery can depict one new transfer without manufacturing a dispatch fact
+  ---
+  duration_ms: 0.239
+  type: 'test'
+  ...
+# Subtest: the first snapshot, a gap and reconnect reconcile without historical cues or an empty pile
+ok 69 - the first snapshot, a gap and reconnect reconcile without historical cues or an empty pile
+  ---
+  duration_ms: 0.5071
+  type: 'test'
+  ...
+# Subtest: older packets cannot roll back current facts and duplicate conflicting events fail closed
+ok 70 - older packets cannot roll back current facts and duplicate conflicting events fail closed
+  ---
+  duration_ms: 0.4579
+  type: 'test'
+  ...
+# Subtest: scope, shape and identities are validated and input/settled views are isolated
+ok 71 - scope, shape and identities are validated and input/settled views are isolated
+  ---
+  duration_ms: 0.3271
+  type: 'test'
+  ...
+# Subtest: authoritative totals display exactly even without item history, with no inferred increments
+ok 72 - authoritative totals display exactly even without item history, with no inferred increments
+  ---
+  duration_ms: 0.4819
+  type: 'test'
+  ...
+# Subtest: gapped and historical events retain their position and transfer-to-item binding
+ok 73 - gapped and historical events retain their position and transfer-to-item binding
+  ---
+  duration_ms: 0.5788
+  type: 'test'
+  ...
+# Subtest: snapshot and occurrence at one inclusive watermark agree in either arrival order
+ok 74 - snapshot and occurrence at one inclusive watermark agree in either arrival order
+  ---
+  duration_ms: 0.8546
+  type: 'test'
+  ...
+# Subtest: named work lists expose only authoritative identities and remain isolated
+ok 75 - named work lists expose only authoritative identities and remain isolated
+  ---
+  duration_ms: 0.2069
+  type: 'test'
+  ...
+# Subtest: named evidence survives a later absolute total and remains independent of aggregate coverage
+ok 76 - named evidence survives a later absolute total and remains independent of aggregate coverage
+  ---
+  duration_ms: 0.5381
+  type: 'test'
+  ...
+# Subtest: the accepted cut gates named rows and does not count an anonymous remainder twice
+ok 77 - the accepted cut gates named rows and does not count an anonymous remainder twice
+  ---
+  duration_ms: 0.5449
+  type: 'test'
+  ...
+# Subtest: transfer stages need an accepted item binding, including when a snapshot already names the transfer
+ok 78 - transfer stages need an accepted item binding, including when a snapshot already names the transfer
+  ---
+  duration_ms: 0.4906
+  type: 'test'
+  ...
+# Subtest: transfer facts track their own coverage through partial refresh, disconnect and a repeated stage
+ok 79 - transfer facts track their own coverage through partial refresh, disconnect and a repeated stage
+  ---
+  duration_ms: 0.4597
+  type: 'test'
+  ...
+# Subtest: delayed contradictions keep their explicit watermark across unrelated events and omissions
+ok 80 - delayed contradictions keep their explicit watermark across unrelated events and omissions
+  ---
+  duration_ms: 0.4599
+  type: 'test'
+  ...
+# Subtest: complementary same-cut packets retain fresh facets and explicit reconnection refreshes only supplied facts
+ok 81 - complementary same-cut packets retain fresh facets and explicit reconnection refreshes only supplied facts
+  ---
+  duration_ms: 0.2531
+  type: 'test'
+  ...
+# Subtest: same-cut events complement omitted snapshot facts in both orders
+ok 82 - same-cut events complement omitted snapshot facts in both orders
+  ---
+  duration_ms: 1.3464
+  type: 'test'
+  ...
+# Subtest: historical cumulative cuts validate already known and subsequently delivered facts
+ok 83 - historical cumulative cuts validate already known and subsequently delivered facts
+  ---
+  duration_ms: 0.3338
+  type: 'test'
+  ...
+# Subtest: one shared UTF-8 and structured capacity rejects oversize input before returning a view
+ok 84 - one shared UTF-8 and structured capacity rejects oversize input before returning a view
+  ---
+  duration_ms: 47.3421
+  type: 'test'
+  ...
+# Subtest: bounded history accepts a covering recheckpoint and rejects older packets without losing cumulative identity
+ok 85 - bounded history accepts a covering recheckpoint and rejects older packets without losing cumulative identity
+  ---
+  duration_ms: 6.6624
+  type: 'test'
+  ...
+# Subtest: authored v2 workload follows pending entries, duplicate/revision, specific claim and independent worker activity
+ok 86 - authored v2 workload follows pending entries, duplicate/revision, specific claim and independent worker activity
+  ---
+  duration_ms: 1.1948
+  type: 'test'
+  ...
+# Subtest: a same-sequence Worker queue cannot revise the order of pending submissions
+ok 87 - a same-sequence Worker queue cannot revise the order of pending submissions
+  ---
+  duration_ms: 0.2728
+  type: 'test'
+  ...
+# Subtest: v2 proves queue binding and terminal consistency across delayed events and reconnection
+ok 88 - v2 proves queue binding and terminal consistency across delayed events and reconnection
+  ---
+  duration_ms: 0.8952
+  type: 'test'
+  ...
+# Subtest: idle is explicit and interruptions immediately release a sleeping overlay
+ok 89 - idle is explicit and interruptions immediately release a sleeping overlay
+  ---
+  duration_ms: 0.8396
+  type: 'test'
+  ...
+# Subtest: four deterministic performances use supported anatomy and contain only cosmetic pose fields
+ok 90 - four deterministic performances use supported anatomy and contain only cosmetic pose fields
+  ---
+  duration_ms: 32.6481
+  type: 'test'
+  ...
+# Subtest: crossing glance and cycle boundaries preserves continuous numeric posture
+ok 91 - crossing glance and cycle boundaries preserves continuous numeric posture
+  ---
+  duration_ms: 0.26
+  type: 'test'
+  ...
+# Subtest: completion does not invent a dispatch
+ok 92 - completion does not invent a dispatch
+  ---
+  duration_ms: 1.0477
+  type: 'test'
+  ...
+# Subtest: duplicate delivery and repeated item dispatch cannot create a second departure
+ok 93 - duplicate delivery and repeated item dispatch cannot create a second departure
+  ---
+  duration_ms: 0.129
+  type: 'test'
+  ...
+# Subtest: safe result can be sent while a separate unresolved review note remains
+ok 94 - safe result can be sent while a separate unresolved review note remains
+  ---
+  duration_ms: 0.1324
+  type: 'test'
+  ...
+# Subtest: resolving one review identity preserves other entries and never completes work
+ok 95 - resolving one review identity preserves other entries and never completes work
+  ---
+  duration_ms: 0.1188
+  type: 'test'
+  ...
+# Subtest: flagged intake is allowed only with an established review route
+ok 96 - flagged intake is allowed only with an established review route
+  ---
+  duration_ms: 0.2572
+  type: 'test'
+  ...
+# Subtest: role panels are independent
+ok 97 - role panels are independent
+  ---
+  duration_ms: 0.1057
+  type: 'test'
+  ...
+# Subtest: original state and input event are never mutated
+ok 98 - original state and input event are never mutated
+  ---
+  duration_ms: 0.1067
+  type: 'test'
+  ...
+# Subtest: unrelated completion, dispatch, delivery and review do not replace active paper
+ok 99 - unrelated completion, dispatch, delivery and review do not replace active paper
+  ---
+  duration_ms: 0.1366
+  type: 'test'
+  ...
+# Subtest: an intake redelivery neither replays arrival nor reopens a resolved note
+ok 100 - an intake redelivery neither replays arrival nor reopens a resolved note
+  ---
+  duration_ms: 0.1221
+  type: 'test'
+  ...
+# Subtest: delivery-only evidence never fabricates a dispatch record or second departure
+ok 101 - delivery-only evidence never fabricates a dispatch record or second departure
+  ---
+  duration_ms: 0.1289
+  type: 'test'
+  ...
+# Subtest: explicit idle ends active worker correlation while preserving completed paper and review facts
+ok 102 - explicit idle ends active worker correlation while preserving completed paper and review facts
+  ---
+  duration_ms: 0.0729
+  type: 'test'
+  ...
+# Subtest: a fresh incoming assignment during writing is queued without stealing the active paper
+ok 103 - a fresh incoming assignment during writing is queued without stealing the active paper
+  ---
+  duration_ms: 0.1629
+  type: 'test'
+  ...
+# Subtest: an explicitly queued demonstration arrival after a work stop never starts work or adds a completion
+ok 104 - an explicitly queued demonstration arrival after a work stop never starts work or adds a completion
+  ---
+  duration_ms: 0.1479
+  type: 'test'
+  ...
+# Subtest: starting another sample retires only the interrupted work owner
+ok 105 - starting another sample retires only the interrupted work owner
+  ---
+  duration_ms: 0.1729
+  type: 'test'
+  ...
+# Subtest: every published recipe has repeatable finite PCM, edge fades, and distinct alternate takes
+ok 106 - every published recipe has repeatable finite PCM, edge fades, and distinct alternate takes
+  ---
+  duration_ms: 144.6173
+  type: 'test'
+  ...
+# Subtest: voice recipes differentiate the cast and Continuity stays over 8 dB below Director
+ok 107 - voice recipes differentiate the cast and Continuity stays over 8 dB below Director
+  ---
+  duration_ms: 10.5724
+  type: 'test'
+  ...
+# Subtest: silent on load and consumed muted/hidden/paused/old cues cannot replay
+ok 108 - silent on load and consumed muted/hidden/paused/old cues cannot replay
+  ---
+  duration_ms: 8.3993
+  type: 'test'
+  ...
+# Subtest: role bursts coalesce separately, reduced playback drops decorative bursts and rate-limits both roles
+ok 109 - role bursts coalesce separately, reduced playback drops decorative bursts and rate-limits both roles
+  ---
+  duration_ms: 3.0639
+  type: 'test'
+  ...
+# Subtest: an in-flight gesture unlock cannot override mute; rejection returns a usable muted state
+ok 110 - an in-flight gesture unlock cannot override mute; rejection returns a usable muted state
+  ---
+  duration_ms: 0.4472
+  type: 'test'
+  ...
+# Subtest: scene panning clamps, gains are bounded, voices detach and repeat takes reuse buffers
+ok 111 - scene panning clamps, gains are bounded, voices detach and repeat takes reuse buffers
+  ---
+  duration_ms: 3.1881
+  type: 'test'
+  ...
+# Subtest: travel panning follows registered waypoints by cumulative distance
+ok 112 - travel panning follows registered waypoints by cumulative distance
+  ---
+  duration_ms: 2.485
+  type: 'test'
+  ...
+# Subtest: failure midway through building the graph closes it and a second gesture builds a complete graph
+ok 113 - failure midway through building the graph closes it and a second gesture builds a complete graph
+  ---
+  duration_ms: 0.3817
+  type: 'test'
+  ...
+# Subtest: late playback failure publishes a retryable status, disposes the graph and consumes the failed event
+ok 114 - late playback failure publishes a retryable status, disposes the graph and consumes the failed event
+  ---
+  duration_ms: 0.9771
+  type: 'test'
+  ...
+# Subtest: temporary interruptions, restored output and terminal closure update subscribers without replay
+ok 115 - temporary interruptions, restored output and terminal closure update subscribers without replay
+  ---
+  duration_ms: 0.4596
+  type: 'test'
+  ...
+# Subtest: a replacement graph with the same panner failure stays unavailable on the retry gesture
+ok 116 - a replacement graph with the same panner failure stays unavailable on the retry gesture
+  ---
+  duration_ms: 0.2932
+  type: 'test'
+  ...
+# Subtest: decorative contact cues use actual source position, occurrence identity and a shared quiet budget
+ok 117 - decorative contact cues use actual source position, occurrence identity and a shared quiet budget
+  ---
+  duration_ms: 1.7867
+  type: 'test'
+  ...
+# Subtest: linked unresolved notes stay named alongside a separately completed and delivered job
+ok 118 - linked unresolved notes stay named alongside a separately completed and delivered job
+  ---
+  duration_ms: 1.3565
+  type: 'test'
+  ...
+# Subtest: an orphan or re-opened review cannot acquire a job by text or old ownership
+ok 119 - an orphan or re-opened review cannot acquire a job by text or old ownership
+  ---
+  duration_ms: 0.2945
+  type: 'test'
+  ...
+# Subtest: absolute totals and matching export IDs never invent item-level completion or ownership
+ok 120 - absolute totals and matching export IDs never invent item-level completion or ownership
+  ---
+  duration_ms: 1.4009
+  type: 'test'
+  ...
+# Subtest: identity-backed completion persists with field-specific freshness and independent review rows
+ok 121 - identity-backed completion persists with field-specific freshness and independent review rows
+  ---
+  duration_ms: 0.2804
+  type: 'test'
+  ...
+# Subtest: empty, unavailable and stale queues remain distinguishable from each other
+ok 122 - empty, unavailable and stale queues remain distinguishable from each other
+  ---
+  duration_ms: 0.6892
+  type: 'test'
+  ...
+# Subtest: named receipts and completions remain rows beside a partially identified total
+ok 123 - named receipts and completions remain rows beside a partially identified total
+  ---
+  duration_ms: 0.4323
+  type: 'test'
+  ...
+# Subtest: a future named completion stays out of the work list until a snapshot reaches the gap
+ok 124 - a future named completion stays out of the work list until a snapshot reaches the gap
+  ---
+  duration_ms: 0.1901
+  type: 'test'
+  ...
+# Subtest: expanded work shows separate named transfer stages without changing completion, review or identity
+ok 125 - expanded work shows separate named transfer stages without changing completion, review or identity
+  ---
+  duration_ms: 0.5087
+  type: 'test'
+  ...
+# Subtest: snapshot-only transfer IDs cannot acquire a work row through matching text or another run
+ok 126 - snapshot-only transfer IDs cannot acquire a work row through matching text or another run
+  ---
+  duration_ms: 0.2601
+  type: 'test'
+  ...
+# Subtest: paged work preserves every row, review namespace, totals and expanded details
+ok 127 - paged work preserves every row, review namespace, totals and expanded details
+  ---
+  duration_ms: 0.7103
+  type: 'test'
+  ...
+# Subtest: current activity takes row priority while completion remains independently recorded
+ok 128 - current activity takes row priority while completion remains independently recorded
+  ---
+  duration_ms: 0.214
+  type: 'test'
+  ...
+# Subtest: the worker completed phase does not read as verified item completion
+ok 129 - the worker completed phase does not read as verified item completion
+  ---
+  duration_ms: 0.1275
+  type: 'test'
+  ...
+# Subtest: authored pending rows preserve the reviewed revision without claiming a completed job
+ok 130 - authored pending rows preserve the reviewed revision without claiming a completed job
+  ---
+  duration_ms: 0.1995
+  type: 'test'
+  ...
+# Subtest: an expansion with many submissions stays bounded and reports its exact overflow
+ok 131 - an expansion with many submissions stays bounded and reports its exact overflow
+  ---
+  duration_ms: 3.1894
+  type: 'test'
+  ...
+1..131
+# tests 131
+# suites 0
+# pass 131
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 447.997

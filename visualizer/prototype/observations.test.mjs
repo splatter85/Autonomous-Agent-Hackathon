@@ -408,6 +408,17 @@ test('authored v2 workload follows pending entries, duplicate/revision, specific
   assert.throws(() => view(queue(0, [])), /Unexpected field/);
 });
 
+test('a same-sequence Worker queue cannot revise the order of pending submissions', () => {
+  const jobs = [order('s1', 'a'), order('s2', 'b')];
+  const original = applyObservation(createObservationState(scope,2), queue(10, jobs));
+  const reversed = [...jobs].reverse();
+  const repeated = applyObservation(original, queue(10, jobs));
+  assert.deepEqual(observationView(repeated).pending, jobs);
+  assert.throws(() => applyObservation(original, queue(10, reversed)), /Conflicting snapshot/);
+  assert.deepEqual(observationView(original).pending, jobs);
+  assert.deepEqual(observationView(applyObservation(original, queue(11, reversed))).pending, reversed);
+});
+
 test('v2 proves queue binding and terminal consistency across delayed events and reconnection', () => {
   const entry = order('s1', 'a');
   const enter = queueEvent(11, 'enter', entry);
