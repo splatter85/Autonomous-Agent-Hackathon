@@ -14,13 +14,13 @@ IDs, then inspect current source before editing.
 
 ## Areas, Systems, And Gaps
 
-### `GAP-bootstrap` Connect the receiving desk to the maintained viewer
+### `GAP-bootstrap` Qualify the Hermes adapter's source coverage and restart behavior
 - Kind: gap
-- Aliases: Stage 4 historical receiving; actual destination evidence; maintained publisher gap; runtime source; implementation routes; observed bench evidence; runtime verification gap; C14 Builder handoff
-- Summary: C21 joined six historical Stage 4 order/task records, recomputed four effective receiving reports and matched three independent Mailpit deliveries. The earlier duplicate-route discrepancy remains recorded. AV16 still needs a Builder-owned, scoped saved cut and a maintained publisher with a consistent watermark, original times, expiry, and a fresh source-to-screen check. Each entry owns its read-only adapter.
+- Aliases: Stage 4 historical receiving; actual destination evidence; AV16 adapter source coverage; consistent source cut; cross-process resume; historical maintained publisher gap; runtime source; implementation routes; observed bench evidence; runtime verification gap; C14 Builder handoff
+- Summary: The implemented Hermes loopback publisher reached the actual viewer and recovered from one interrupted poll. C21 independently corroborated three Stage 4 destination receipts and four effective reports across six historical order rows. The current adapter can publish partial inputs as complete, assigns sequence and freshness on collection, and can lose earlier history on file resume. Full AV16 needs source-consistent scope and time, coverage, stable identities and durable restart evidence.
 - Evidence: docs/ARCHITECTURE.md; docs/campaigns/AGENT-VISUALIZER/README.md; visualizer/RUNTIME_DISTRIBUTION.md; visualizer/prototype/RUNTIME_INTERFACE.md; visualizer/prototype/qa/c21-ethos-destination.py; setup/BUILD_ORDER_MINIMAL_V15.md; setup/PROMPT_04_TEST_AND_REPAIR_V0_11.md
 - Related: SRC-shared-inbox; SRC-bench-evidence
 - Review: gap
-- Revision: 90eaf546eb48099622650bbe54073c39abd6a88e601f8498c43cc8678fdbc24a
-- History: C14 preserved uncertainty about the producer and the existing monitor. C21 verifies historic destination work and keeps the missing maintained producer explicit.
-- Trigger: Revisit when an entry supplies a scoped saved cut and a maintained endpoint for a fresh source-to-screen and independent destination comparison.
+- Revision: eb0595c066b8c4fbfe7e52e6ec454665f7ec6a626a485c4bd2a1932cd49e4a67
+- History: C14 and the first C21 readback predated the implemented Hermes transport. The late upstream adapter passed the bounded stable-desk screen and polling check. The original Stage 4 evidence remains scoped to its recorded orders, reports and destination receipts.
+- Trigger: Revisit when entry-owned evidence establishes per-facet coverage and meaning, a source-consistent watermark and original freshness, stable identities and restart history under change.

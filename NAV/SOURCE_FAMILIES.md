@@ -48,12 +48,12 @@ a claim that every file in a directory shares one owner.
 
 ### `SRC-visualizer-campaign` C21 Visualizer integration and pinned release distribution
 - Kind: source-family
-- Aliases: C21 integration; pinned viewer export; cumulative Packages A through D; C20 evidence reconciliation; visualizer work items; AV0-AV17; Operator's Workshop campaign; C14 independent review; C12/C13 findings; Builder coordination; AV0-AV19; C15 living workshop; AV18 living workshop; AV19 automatic DJ; automatic DJ implementation prompt; C16 recovery; C16 native closeout; AV16 maintained observer; completed implementation evidence
-- Summary: Start with the campaign and C21 checkpoint for authoritative C20 evidence, cumulative A–D engineering qualification and native delivery receipts. The canonical viewer lives in visualizer/. The distribution guide and immutable Git exporter build a pinned static copy for each entry and retain entry-owned observation settings on verified refresh. The native board owns stage status. Owner audition, final visual acceptance and an authorized maintained publisher remain open.
+- Aliases: C21 integration; pinned viewer export; Hermes entry adapter; cumulative Packages A through D; C20 evidence reconciliation; visualizer work items; AV0-AV17; Operator's Workshop campaign; C14 independent review; C12/C13 findings; Builder coordination; AV0-AV19; C15 living workshop; AV18 living workshop; AV19 automatic DJ; automatic DJ implementation prompt; C16 recovery; C16 native closeout; AV16 maintained observer; completed implementation evidence
+- Summary: Use the campaign and C21 checkpoint for the qualified C20 evidence, cumulative A?D viewer engineering and native delivery. The canonical exporter builds a Git-pinned copy and preserves entry-owned settings on verified refresh. The Hermes server can overlay its observation settings on this copy. Its stable-desk transport and one interrupted poll passed. Full AV16 source semantics, owner visual acceptance and listening remain open.
 - Evidence: docs/campaigns/AGENT-VISUALIZER/README.md; visualizer/CHECKPOINTS.md; visualizer/POLISH_BACKLOG.md; visualizer/RUNTIME_DISTRIBUTION.md; visualizer/export_viewer.py; visualizer/IMPLEMENTATION_PLAN.md; README.md
 - Related: SRC-visualizer-sound; SRC-visualizer-awareness; JRN-visualizer-av-qualification; JRN-visualizer-observations
 - Review: candidate
-- Revision: 90eaf546eb48099622650bbe54073c39abd6a88e601f8498c43cc8678fdbc24a
+- Revision: eb0595c066b8c4fbfe7e52e6ec454665f7ec6a626a485c4bd2a1932cd49e4a67
 
 ### `SRC-visualizer-rig` Robot rig, prop handling and cast-specific camera closeups
 - Kind: source-family
