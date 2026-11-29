@@ -218,6 +218,27 @@ def mail_config_names(desk: Path, ports) -> bool:
         return False
 
 
+def configured_ports(project: str) -> dict:
+    """The host ports a project's (possibly stopped) Mailpit container was created with, as HOST:PORT, read from
+    `docker inspect` (read-only); {} when there is no single container or a port was left to Docker."""
+    ids = run(['docker', 'ps', '-a', '-q', '--filter', f'label=com.docker.compose.project={project}',
+               '--filter', 'label=com.docker.compose.service=mailpit']).stdout.split()
+    if len(ids) != 1:
+        return {}
+    try:
+        bindings = json.loads(run(['docker', 'inspect', '--format', '{{json .HostConfig.PortBindings}}',
+                                   ids[0]]).stdout or 'null') or {}
+        ports = {}
+        for name, inner in (('smtp', '1025'), ('http', '8025')):
+            [binding] = bindings[f'{inner}/tcp']
+            if not str(binding.get('HostPort') or '').isdigit():
+                return {}
+            ports[name] = f'{binding.get("HostIp") or "127.0.0.1"}:{binding["HostPort"]}'
+        return ports
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return {}
+
+
 def start_mailpit(smtp_port: int | None = None, http_port: int | None = None, project: str = PROJECT,
                   desk: Path | None = None, explicit_project: bool = False):
     """Start the Mailpit sandbox of Compose project PROJECT, or reuse it as it runs.
@@ -226,9 +247,10 @@ def start_mailpit(smtp_port: int | None = None, http_port: int | None = None, pr
     under a desk whose mail.json names its current ports. --smtp-port or --http-port that differs from the
     running one is refused. One Mailpit and its desk mailbox serve one desk: a second desk's watcher would
     read the same mailbox. So the default project, running or stopped (`up` revives its mailbox volume), serves
-    another desk than the default one only when that desk's mail.json names it (running) or exists (stopped),
-    or when the owner names the default project on purpose (explicit_project); any other desk gives its own
-    --compose-project and ports."""
+    another desk than the default one only when that desk's mail.json names its running ports, or, stopped,
+    the ports its container was last created with (then `up` reuses those ports, so nothing is recreated), or when
+    the owner names the default project on purpose with the --compose-project flag (explicit_project); any other
+    desk gives its own --compose-project and ports."""
     cmd = ['docker', 'compose', '-p', project, '-f', str(COMPOSE)]
     down = f'docker compose -p {project} -f "{COMPOSE.as_posix()}" down'
     running = {}
@@ -255,6 +277,17 @@ def start_mailpit(smtp_port: int | None = None, http_port: int | None = None, pr
         elif not running.get('smtp') and not has_config:
             problem = (f'Compose project {project} is not running, but starting it would revive its mailbox for '
                        f'{desk.as_posix()}, which has no mail.json of its own: it may be another desk\'s Mailpit')
+        elif not running.get('smtp'):
+            last = configured_ports(project)
+            if not (last and mail_config_names(desk, last)):
+                problem = (f'{desk.as_posix()}/mail.json is a stale mail.json: it does not name the ports the stopped '
+                           f'Mailpit of Compose project {project} was last created with '
+                           f'({last.get("smtp", "unknown")} / {last.get("http", "unknown")}); starting it would revive '
+                           'another desk\'s mailbox')
+            else:
+                problem = None
+                smtp_port = smtp_port or _published(last['smtp'], 'SMTP')[1]
+                http_port = http_port or _published(last['http'], 'HTTP')[1]
         else:
             problem = None
         if problem:
@@ -484,7 +517,7 @@ def main(argv=None):
             ap.error(f'{flag} must be between 1024 and 65535')
     if args.smtp_port is not None and args.smtp_port == args.http_port:
         ap.error('--smtp-port and --http-port must differ')
-    args.explicit_project = bool(args.compose_project or os.environ.get('AGENTWARE_COMPOSE_PROJECT'))
+    args.explicit_project = bool(args.compose_project)  # only the flag names the default project on purpose
     args.compose_project = args.compose_project or os.environ.get('AGENTWARE_COMPOSE_PROJECT') or PROJECT
     if not PROJECT_NAME.fullmatch(args.compose_project):
         ap.error('--compose-project must be lower-case letters, digits, - or _ (as docker compose -p accepts)')

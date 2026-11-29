@@ -555,12 +555,22 @@ class BootstrapComposeProjectTest(unittest.TestCase):
         self.desk = Path(self.tmp.name) / 'ech8-desk'
         self.desk.mkdir()
         self.calls, self.envs, self.running = [], [], {}
+        self.configured = {}  # project -> the host ports its (possibly stopped) Mailpit container was created with
 
     def tearDown(self):
         self.tmp.cleanup()
 
     def fake_run(self, cmd, **kwargs):
         self.calls.append(cmd)
+        if cmd[:3] == ['docker', 'ps', '-a']:
+            [project] = [c.rsplit('=', 1)[1] for c in cmd if c.startswith('label=com.docker.compose.project=')]
+            known = project in self.configured or project in self.running
+            return mock.Mock(returncode=0, stdout=f'c-{project}\n' if known else '', stderr='')
+        if cmd[:2] == ['docker', 'inspect']:
+            project = cmd[-1][2:]
+            ports = self.configured.get(project) or {k: v.split(':')[1] for k, v in self.running[project].items()}
+            body = {f'{inner}/tcp': [{'HostIp': '127.0.0.1', 'HostPort': port}] for inner, port in ports.items()}
+            return mock.Mock(returncode=0, stdout=json.dumps(body) + '\n', stderr='')
         project = cmd[cmd.index('-p') + 1]
         if 'up' in cmd:
             env = kwargs['env']
@@ -622,10 +632,40 @@ class BootstrapComposeProjectTest(unittest.TestCase):
             self.assertEqual(bootstrap.start_mailpit(None, None, bootstrap.PROJECT, self.desk, explicit_project=True),
                              {'http': '127.0.0.1:49100', 'smtp': '127.0.0.1:49101'})
         self.running.clear()
+        self.configured[bootstrap.PROJECT] = {'1025': '49101', '8025': '49100'}  # stopped, last ports kept
+        self.envs.clear()
         (self.desk / 'mail.json').write_text(json.dumps({'smtp_host': '127.0.0.1', 'smtp_port': 49101,
                                                          'mailpit_http': 'http://127.0.0.1:49100'}))
         with mock.patch.object(bootstrap.subprocess, 'run', side_effect=self.fake_run):
             self.assertEqual(bootstrap.start_mailpit(None, None, bootstrap.PROJECT, self.desk)['smtp'], '127.0.0.1:49101')
+        # revived on its own last ports, so `up` does not recreate the container on new random ones
+        self.assertEqual(self.envs, [{'AGENTWARE_SMTP_PORT': '49101', 'AGENTWARE_HTTP_PORT': '49100'}])
+
+    def test_a_stopped_default_project_needs_a_mail_json_with_its_last_ports(self):
+        self.configured[bootstrap.PROJECT] = {'1025': '57394', '8025': '57395'}  # the live desk's, stopped
+        (self.desk / 'mail.json').write_text(json.dumps({'smtp_host': '127.0.0.1', 'smtp_port': 49101,
+                                                         'mailpit_http': 'http://127.0.0.1:49100'}))
+        with mock.patch.object(bootstrap.subprocess, 'run', side_effect=self.fake_run):
+            with self.assertRaises(bootstrap.SetupError) as refused:
+                bootstrap.start_mailpit(None, None, bootstrap.PROJECT, self.desk)
+            self.assertIn('stale mail.json', refused.exception.problem)
+            self.configured.clear()  # no container at all: its last ports are unknown
+            with self.assertRaises(bootstrap.SetupError):
+                bootstrap.start_mailpit(None, None, bootstrap.PROJECT, self.desk)
+        self.assertFalse([c for c in self.calls if 'up' in c])
+
+    def test_the_environment_project_is_not_an_explicit_default(self):
+        with mock.patch.dict(os.environ, {'AGENTWARE_COMPOSE_PROJECT': bootstrap.PROJECT}), \
+                mock.patch.object(bootstrap, 'start_desk'), \
+                mock.patch.object(bootstrap, 'check_hermes', return_value='0.23.4'), \
+                mock.patch.object(bootstrap, 'check_docker', return_value='running'), \
+                mock.patch.object(bootstrap, 'check_packages', return_value='ok'), \
+                mock.patch.object(bootstrap, 'start_mailpit', return_value={'http': '127.0.0.1:1', 'smtp': '127.0.0.1:2'}) as mp, \
+                mock.patch.object(bootstrap, 'write_mail_config', return_value='ok'), \
+                contextlib.redirect_stdout(io.StringIO()):
+            bootstrap.main(['--desk', str(self.desk)])
+        self.assertEqual(mp.call_args.args[2], bootstrap.PROJECT)
+        self.assertFalse(mp.call_args.kwargs.get('explicit_project'))
 
     def test_the_default_desk_still_starts_the_default_project(self):
         with mock.patch.object(bootstrap.subprocess, 'run', side_effect=self.fake_run):
