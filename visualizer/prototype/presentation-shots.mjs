@@ -20,6 +20,7 @@ const windowFrames = {
   observatory:frame(143, 0, 1250), conservatory:frame(145, 0, 1246)
 };
 
+const receivingFrame = frame(0, 70, 1210);
 const duckBeats = ['prepare', 'squeeze', 'listen', 'check-room', 'reconsider', 'compose'];
 const hasOccurrence = task => typeof task?.id === 'string' && task.id.trim().length > 0;
 
@@ -34,8 +35,8 @@ function characterMoment(desk) {
 }
 
 /** Select from the action owners' actual presentation samples. An occupied
- * desk or work item masks the window even between eligible beats. */
-export function selectPresentationShot({character, room, work, desk, windowEvent} = {}) {
+ * work, desk or receiving item masks the window even between eligible beats. */
+export function selectPresentationShot({character, room, work, desk, receiving, windowEvent} = {}) {
   if (!Object.hasOwn(castFrames, character) || !Object.hasOwn(windowFrames, room)) return null;
   const frames = castFrames[character];
   if (work) {
@@ -45,6 +46,13 @@ export function selectPresentationShot({character, room, work, desk, windowEvent
   if (desk) {
     if (!characterMoment(desk)) return null;
     return {id:`desk/${desk.kind}/${desk.id}`, kind:desk.kind, priority:2, rect:frames.character};
+  }
+  if (receiving) {
+    const {id, route, progress, visible, allowCamera} = receiving;
+    if (!hasOccurrence(receiving) || !['desk-drop', 'email'].includes(route) ||
+        visible !== true || allowCamera !== true || !Number.isFinite(progress) ||
+        progress < .23 || progress > .76) return null;
+    return {id:`receiving/${route}/${id}`, kind:'receiving', priority:1.5, rect:receivingFrame};
   }
   if (!windowEvent) return null;
   const {id, serial, progress} = windowEvent;

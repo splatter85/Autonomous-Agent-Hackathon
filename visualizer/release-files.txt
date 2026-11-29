@@ -66,6 +66,10 @@ prototype/polish.css
 prototype/polish.mjs
 prototype/presentation-camera.mjs
 prototype/presentation-shots.mjs
+prototype/receiving-arrivals.mjs
+prototype/receiving-couriers.mjs
+prototype/receiving-delivery.mjs
+prototype/receiving-equipment.mjs
 prototype/preview-state.js
 prototype/sandbox-control.mjs
 prototype/scene-finishing.js

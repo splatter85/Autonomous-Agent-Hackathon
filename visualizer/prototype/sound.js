@@ -9,6 +9,9 @@ export const SOUND_GAINS = Object.freeze({master:.72, machinery:.82, foley:.8, r
 const definitions = {
   intake: ['machinery', 1.63, .50], outlet: ['machinery', 1.80, .48], impact: ['machinery', .19, .46],
   'counter-click':['machinery',.075,.25],
+  'courier-bolt-step':['foley',.145,.28], 'courier-reginald-step':['foley',.19,.26],
+  'courier-tank-step':['foley',.27,.32], 'courier-zip-step':['foley',.13,.25],
+  'feed-retro':['machinery',.47,.34], 'feed-industrial':['machinery',.57,.34], 'feed-smart':['machinery',.53,.27],
   'weather-thunder':['machinery',1.8,.43], 'weather-birds':['foley',1.1,.29],
   'valve-hiss':['machinery',.53,.33], 'latch-click':['machinery',.13,.36], 'stamp-thunk':['foley',.23,.58],
   scanner: ['machinery', .19, .29], printer: ['machinery', .63, .50],
@@ -29,6 +32,9 @@ export const SOUND_CUES = Object.freeze(Object.keys(definitions));
 // Minimum real-time spacing within each family. Essential desk and role
 // cues bypass this decorative budget, including the independently gated nib.
 const quietFamily = {
+  'courier-bolt-step':['courier-foot',250], 'courier-reginald-step':['courier-foot',250],
+  'courier-tank-step':['courier-foot',250], 'courier-zip-step':['courier-foot',250],
+  'feed-retro':['receiving-feed',750], 'feed-industrial':['receiving-feed',750], 'feed-smart':['receiving-feed',750],
   'cleaner-motor':['cleaner',1300], 'cleaner-dock':['cleaner',1300], 'cart-roll':['cart',1300], 'cart-chime':['cart',1300],
   'weather-thunder':['weather',8000], 'weather-birds':['weather',8000],
   'motif-success':['motif',75000], 'motif-wonder':['motif',75000], 'motif-rhythm':['motif',75000],
@@ -153,6 +159,53 @@ export function synthesizeCue(name, {variant = 0, character = 'pixel', sampleRat
       case 'weather-birds': {
         const q=t%(.34/tune), chirp=q<.19?sin(Math.PI*q/.19)**1.2:0;
         y=chirp*(.58*sin(tau*tune*(1660*q+1690*q*q))+.16*sin(tau*2*tune*(1660*q+1690*q*q)));
+        break;
+      }
+      // Original heel/toe, spring and pneumatic scores. The visual landing
+      // owns the onset. Each short score occupies one existing graph voice.
+      case 'courier-bolt-step': {
+        const sole=exp(-t*32)*(.61*sin(tau*238*t*tune)+.34*mid);
+        const spring=env(t-.023,.10,.002,.028)*exp(-Math.max(0,t-.023)*47);
+        y=sole+spring*.38*sin(tau*740*(t-.023)*tune);
+        break;
+      }
+      case 'courier-reginald-step': {
+        const heel=exp(-t*55)*(.48*sin(tau*448*t*tune)+.20*mid);
+        const toe=Math.max(0,t-.046);
+        y=heel+env(t-.046,.12,.006,.045)*exp(-toe*23)*(.40*sin(tau*213*toe*tune)+.12*low);
+        break;
+      }
+      case 'courier-tank-step': {
+        const pad=exp(-t*17)*sin(tau*tune*(94*t-51*t*t));
+        const plate=exp(-t*32)*(.24*sin(tau*178*t*tune)+.28*low+.16*mid);
+        y=.73*pad+plate;
+        break;
+      }
+      case 'courier-zip-step': {
+        const toe=exp(-t*48)*(.48*sin(tau*517*t*tune)+.25*mid);
+        const lift=env(t-.022,.068,.005,.030);
+        y=toe+lift*(.24*sin(tau*tune*(770*t+840*t*t))+.10*hiss);
+        break;
+      }
+      case 'feed-retro': {
+        const roller=env(t-.035,.35,.035,.064);
+        const stop=Math.max(0,t-.365);
+        y=.53*exp(-t*38)*sin(tau*147*t*tune)+roller*(.31*sin(tau*115*t*tune)+(.21+.34*pulse(t,.058,.026))*mid)
+          +env(t-.365,.09,.003,.035)*exp(-stop*36)*(.37*sin(tau*255*stop*tune)+.24*mid);
+        break;
+      }
+      case 'feed-industrial': {
+        const valve=env(t,.29,.012,.095), motor=env(t-.08,.32,.045,.081);
+        const lock=Math.max(0,t-.386);
+        y=valve*(.51*hiss+.31*mid)+motor*(.26*sin(tau*93*t*tune)+.15*pulse(t,.039,.024)*mid)
+          +env(t-.386,.14,.003,.062)*exp(-lock*29)*(.59*sin(tau*182*lock*tune)+.35*mid+.18*sin(tau*720*lock*tune));
+        break;
+      }
+      case 'feed-smart': {
+        const move=env(t,.30,.044,.09);
+        const note=Math.max(0,t-.302);
+        y=move*(.27*sin(tau*tune*(191*t+128*t*t))+.12*mid)+env(t-.302,.2,.018,.092)
+          *(.42*sin(tau*705*note*tune)+.12*sin(tau*1057.5*note*tune));
         break;
       }
       case 'counter-click':
@@ -388,11 +441,11 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
       throw error;
     }
   }
-  function cancelVoices(decorativeOnly) {
+  function cancelVoices(decorativeOnly, idPrefix = '') {
     // A suspension can freeze the audio clock inside a previous cancellation's fade.
     const voices = ctx?.state === 'running' ? [...active] : [...active,...releasing];
     for (const voice of voices) {
-      if (decorativeOnly && !voice.decorative) continue;
+      if ((decorativeOnly && !voice.decorative) || !voice.id.startsWith(idPrefix)) continue;
       active.delete(voice);
       const now = ctx.currentTime;
       voice.gate.gain.cancelScheduledValues(now);
@@ -410,6 +463,11 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
   }
   function cancel() { cancelVoices(false); stopAmbient();stopWeather(); }
   function cancelDecorative() { cancelVoices(true); }
+  // Clear only voices belonging to a presentation that lost its source or mount.
+  // Keep occurrence IDs consumed so a reconnect cannot replay canceled sounds.
+  function cancelByPrefix(prefix) {
+    if (typeof prefix === 'string' && prefix.length) cancelVoices(false,prefix);
+  }
   async function setEnabled(value) {
     if(disposed)return false;
     const request = ++revision;
@@ -462,7 +520,7 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
     if (reduced && category !== 'roles') return note('reduced');
     const now = clock();
     const cohort = budget?'quiet-'+budget[0]:reduced?'reduced-role':name;
-    const fatigue=optional&&(budget?.[0]==='desk-personality'||['thought','hum','surprise'].includes(name))?fatiguePolicy(optionalCount,now-(audibleSince??now)):{gain:1,spacing:1};
+    const fatigue=optional&&(['desk-personality','courier-foot','receiving-feed'].includes(budget?.[0])||['thought','hum','surprise'].includes(name))?fatiguePolicy(optionalCount,now-(audibleSince??now)):{gain:1,spacing:1};
     const spacing = budget?budget[1]*fatigue.spacing:category==='roles'?(reduced?850:1200):name==='servo'?450:0;
     if (level===0 || gains.master===0 || gains[category]===0) return note('muted');
     if (now-(last.get(cohort)??-Infinity)<spacing || active.size>=12) return note('coalesced');
@@ -507,7 +565,7 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
         pan.pan.linearRampToValueAtTime(row.endPan,start+buffer.duration);
       }
       source.connect(pan); pan.connect(gate); gate.connect(buses.get(category));
-      const voice = {source,gate,level:appliedLevel,decorative:optional,until:now+buffer.duration*1000,cleanup() {
+      const voice = {id,source,gate,level:appliedLevel,decorative:optional,until:now+buffer.duration*1000,cleanup() {
         active.delete(voice); releasing.delete(voice); source.onended = null;
         source.disconnect(); pan.disconnect(); gate.disconnect();
       }};
@@ -535,7 +593,7 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
     captures.add(capture);
     return capture;
   }
-  return {get enabled(){return wanted;}, setEnabled, setGain, cue, cancel, cancelDecorative, reset, createCaptureStream, subscribe, snapshot,setAmbientRoom,setWeather,
+  return {get enabled(){return wanted;}, setEnabled, setGain, cue, cancel, cancelDecorative, cancelByPrefix, reset, createCaptureStream, subscribe, snapshot,setAmbientRoom,setWeather,
     dispose(){if(disposed)return;disposed=true;++revision;wanted=false;discardGraph();notify();listeners.clear();seen.clear();last.clear();},
     setPaused(value){paused=!!value;if(paused)cancel();notify();}, setHidden(value){hidden=!!value;if(hidden)cancel();notify();},
     weatherState:()=>weatherVoice?{kind:weatherVoice.kind,level:weatherVoice.level}:null,

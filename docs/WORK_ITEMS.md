@@ -2830,11 +2830,17 @@
           },
           "events": [],
           "profile": "eutonos.work-attribution.v1"
+        },
+        "last_work_request": "19dd535b15df74819d04df1f3cad0b49e24e8a7ea12209305eb85dd5064ca632",
+        "progress": {
+          "basis": "E1 geometry/source contract investigation underway on owner-approved Package E branch; three native GPT-6.2 Astra Ultra helpers own disjoint equipment, courier, and qualification scopes. Existing 213 tests pass. E2–E6 not yet qualified.",
+          "percent": null,
+          "updated_on": "2026-11-29"
         }
       },
       "id": "agent-visualizer-receiving-delivery",
       "parent_id": "agent-visualizer",
-      "status": "planned",
+      "status": "active",
       "summary": "E1-E6: source-specific email tube and walking desk-drop delivery, shared feeder anchors, three distinct machine and pipe styles, four original couriers with twelve choreographies, audiovisual integration and consolidated qualification. See visualizer/prototype/work-notes/polish-e-specification.md. Preserve AV16 and owner acceptance; canonical viewer only.",
       "title": "Receiving & Delivery Expansion (Package E)",
       "type": "stage"

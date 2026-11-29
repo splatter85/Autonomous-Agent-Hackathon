@@ -50,6 +50,11 @@
           </div>
         </div>
         <div class="material-bar"><label for="desk-style">Desk <select id="desk-style" aria-label="Desk finish"></select></label><label for="tube-style">Tubes <select id="tube-style" aria-label="Tube finish"></select></label></div>
+        <div class="material-bar equipment-bar" role="group" aria-label="Receiving equipment">
+          <label for="intake-style">Intake <select id="intake-style"></select></label>
+          <label for="inbound-style">Incoming pipe <select id="inbound-style"></select></label>
+          <label for="outlet-style">Outgoing pipe <select id="outlet-style"></select></label>
+        </div>
         <div class="stage-wrap">
           <svg id="workstation" viewBox="0 0 1536 865" role="img" tabindex="-1" aria-labelledby="scene-title scene-description">
             <title id="scene-title">Pixel seated in the bright studio</title>
@@ -70,6 +75,7 @@
           <div class="activity"><span id="activity-dot" class="activity-dot" aria-hidden="true"></span><span id="activity" role="status" aria-live="polite">At rest</span></div>
           <div class="count-summary" id="count-summary">Received 0 · Completed 0 · Needs review 0</div>
         </div>
+        <p id="receiving-status" class="role-receipt" role="status" hidden></p>
         <p id="desk-pop-count" class="desk-pop-count">Desk pops 0</p>
         <p id="role-receipt" class="role-receipt" role="status" hidden></p>
       </section>
@@ -108,8 +114,16 @@
       <summary>Animation lab</summary>
       <div class="lab-grid">
         <div class="lab-samples">
+          <div class="cycle-panel receiving-preview">
+            <div class="section-intro"><h2>Receiving &amp; delivery</h2><p>Preview a delivery without changing work facts.</p></div>
+            <label for="receiving-route">Arrival <select id="receiving-route"><option value="desk-drop">Walking courier</option><option value="email">Email through tube</option><option value="unknown">Unknown source route</option></select></label>
+            <label for="courier-variant">Courier performance <select id="courier-variant"></select></label>
+            <button id="preview-receiving" type="button">Preview delivery</button>
+            <p id="receiving-preview-status" class="sample-note" role="status">Each courier has one ordinary delivery and two occasional playful variations.</p>
+          </div>
           <div class="cycle-panel">
             <div class="section-intro"><h2>Sample controls</h2><p>Run, pause or reset a demonstration.</p></div>
+            <label for="sample-arrival">Sample arrival <select id="sample-arrival"><option value="email">Email through tube</option><option value="desk-drop">Receiving desk courier</option></select></label>
             <div class="cycle-controls">
               <label class="select-label" for="outcome">Sample</label>
               <select id="outcome">

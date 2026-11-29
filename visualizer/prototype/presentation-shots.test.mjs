@@ -76,3 +76,27 @@ test('each room has an untracked window frame only while its own named event is 
   assert.equal(shot({room:'bright', windowEvent:{...balloon, id:'meteor'}}), null);
   assert.equal(shot({}), null);
 });
+
+test('receiving visits require a currently performed, admitted route and mask competing window beats',()=>{
+  for(const route of ['desk-drop','email']){
+    const receiving={id:'arrival.3',route,visible:true,allowCamera:true,progress:.23};
+    const at=shot({receiving,windowEvent:balloon});
+    assert.equal(at.kind,'receiving');
+    assert.equal(at.id,'receiving/'+route+'/arrival.3');
+    assert.ok(at.priority>shot({windowEvent:balloon}).priority&&at.priority<shot({desk:duck}).priority);
+    assert.deepEqual(shot({receiving:{...receiving,progress:.76}}),at);
+    for(const change of [{id:' '},{route:'unknown'},{visible:false},{visible:undefined},
+      {allowCamera:false},{allowCamera:undefined},{progress:.229},{progress:.761},{progress:NaN}])
+      assert.equal(shot({receiving:{...receiving,...change},windowEvent:balloon}),null);
+    assert.equal(shot({work,desk:duck,receiving}).kind,'pen-work');
+    assert.equal(shot({desk:duck,receiving}).kind,'duck-squeak');
+    assert.equal(shot({desk:{...duck,visible:false},receiving}),null);
+    assert.equal(shot({work:{id:'arrival.4',kind:'ink'},receiving}),null);
+    for(const character of ['pixel','nexus','atlas','aureus']){
+      const {rect}=shot({character,receiving});
+      assert.equal(rect.x,0);assert.ok(rect.y<=124);
+      assert.ok(rect.y+rect.height>665&&rect.x+rect.width>965);
+      assert.ok(rect.x<=25&&rect.x+rect.width>=167&&rect.y+rect.height>541);
+    }
+  }
+});

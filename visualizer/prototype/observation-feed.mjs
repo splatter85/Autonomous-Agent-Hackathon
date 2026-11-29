@@ -139,9 +139,10 @@ export function createObservationFeed(settings, {
       generatedAt: accepted?.generatedAt ?? null, expiresAt: accepted?.expiresAt ?? null};
   }
 
-  function publish(next) {
+  function publish(next, cue = null) {
     status = next;
-    onUpdate(getState());
+    // Occurrences are a one-update notification, never returned by a settled read.
+    onUpdate({...getState(), cue});
   }
 
   function markStale() {
@@ -199,7 +200,7 @@ export function createObservationFeed(settings, {
       scheduleExpiry(id);
       const nextStatus = !next.synchronized || Object.values(next.quality).includes('stale') &&
         !Object.values(next.quality).includes('current') ? 'stale' : 'current';
-      publish(nextStatus);
+      publish(nextStatus, nextStatus === 'current' ? next.cue : null);
     } catch {
       if (running && generation === id) markStale();
     } finally {

@@ -1,0 +1,85 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {RECEIVING_GEOMETRY as G,MACHINE_CHOICES,PIPE_CHOICES,installReceivingEquipment} from './receiving-equipment.mjs';
+
+// A minimal SVG tree exercises the production installer, mounts, and removals.
+class Element {
+  constructor(tag,doc){this.tag=tag;this.ownerDocument=doc;this.attrs={};this.children=[];}
+  setAttribute(name,value){this.attrs[name]=String(value);}
+  append(el){el.remove();el.parent=this;this.children.push(el);}
+  remove(){
+    if(this.parent){this.parent.children=this.parent.children.filter(node=>node!==this);this.parent=null;}
+  }
+  insertBefore(node,at){
+    node.remove();node.parent=this;
+    const index=this.children.indexOf(at);assert.notEqual(index,-1);this.children.splice(index,0,node);
+  }
+  replaceChildren(){for(const child of [...this.children])child.remove();}
+  querySelector(query){
+    const [,name,value]=/^\[([^=\]]+)(?:="([^"]*)")?\]$/.exec(query);
+    for(const child of this.children){
+      if(Object.hasOwn(child.attrs,name)&&(value===undefined||child.attrs[name]===value))return child;
+      const nested=child.querySelector(query);if(nested)return nested;
+    }
+    return null;
+  }
+}
+function workstation(){
+  const doc={createElementNS:(_ns,tag)=>new Element(tag,doc)};
+  const svg=doc.createElementNS(null,'svg'),tree=doc.createElementNS(null,'g');
+  tree.setAttribute('data-scene','workstation');svg.append(tree);
+  for(const name of ['machine-indicators','props','near-tray-lips','foreground-arms','indicators']){
+    const layer=doc.createElementNS(null,'g');layer.setAttribute('data-layer',name);tree.append(layer);
+  }
+  return {svg,tree};
+}
+test('receiving geometry registers the existing routes/pickup and oblique new feeder once',()=>{
+  const calibration=JSON.parse(readFileSync(new URL('./scene-calibration.json',import.meta.url),'utf8'));
+  for(const key of ['intake','outlet','intakeRoute','outboundRoute'])assert.deepEqual(G[key],calibration.anchors[key]);
+  assert.deepEqual([G.tubeMouth.x,G.tubeMouth.y],G.intakeRoute.at(-1));
+  assert.equal((G.feederBack.x+G.feederNear.x)/2,G.feeder.x);
+  assert.equal((G.feederBack.y+G.feederNear.y)/2,G.feeder.y);
+  assert.ok(G.paperLength>G.pinchBehindLeadingEdge);
+  assert.deepEqual(G.feedDirection,{x:1,y:0});
+  assert.ok(Object.isFrozen(G.feeder)&&Object.isFrozen(G.intakeRoute[0]));
+});
+test('27 registered style combinations preserve each active paper mount and paint the intended family',()=>{
+  const {svg,tree}=workstation(),ui=installReceivingEquipment(svg);
+  const paper=svg.ownerDocument.createElementNS(null,'g');
+  ui.paperLayer.append(paper);
+  const mounted=[...tree.children];
+  let checked=0;
+  for(const machine of MACHINE_CHOICES.slice(1))for(const inbound of PIPE_CHOICES.slice(1))for(const outlet of PIPE_CHOICES.slice(1)){
+    ui.setActivity({approach:.8,hatch:1,feed:.47,scan:.25,outlet:.4});
+    ui.setStyles({machine:machine.id,inbound:inbound.id,outlet:outlet.id});
+    assert.ok(svg.querySelector('[data-machine-shell="'+machine.id+'"]'));
+    assert.equal(svg.querySelector('[data-pipe-shell="inbound"]').attrs['data-pipe-style'],inbound.id);
+    assert.equal(svg.querySelector('[data-pipe-shell="outlet"]').attrs['data-pipe-style'],outlet.id);
+    assert.equal(paper.parent,ui.paperLayer);
+    assert.deepEqual(tree.children,mounted);
+    assert.notEqual(svg.querySelector('[data-equipment-motion="scan"]').attrs.opacity,'0.00');
+    checked++;
+  }
+  assert.equal(checked,27);
+  const front=svg.querySelector('[data-receiving-layer="roller-lip"]');
+  assert.ok(tree.children.indexOf(ui.paperLayer)<tree.children.indexOf(front));
+  assert.ok(tree.children.indexOf(front)<tree.children.indexOf(svg.querySelector('[data-layer="foreground-arms"]')));
+});
+test('selection validation is atomic, lifecycle is idempotent, and style switches keep source count',()=>{
+  const {svg,tree}=workstation(),original=[...tree.children],ui=installReceivingEquipment(svg);
+  assert.match(ui.feederClip,/feed-plane\)$/);
+  assert.throws(()=>ui.setStyles({machine:'retro',inbound:'invalid'}),RangeError);
+  assert.ok(svg.querySelector('[data-machine-shell="legacy"]'));
+  ui.setReceived(3);
+  ui.setStyles({machine:'retro',inbound:'classic'});
+  const count=svg.querySelector('[data-equipment-count]');
+  assert.equal(count.textContent,'0003');
+  ui.setStyles({outlet:'industrial'});
+  assert.equal(count,svg.querySelector('[data-equipment-count]'));
+  ui.setReceived(-1);assert.equal(count.textContent,'—');
+  ui.setActivity({scan:.5,hatch:1});
+  ui.reset();assert.equal(svg.querySelector('[data-equipment-motion="scan"]').attrs.opacity,'0.00');
+  ui.dispose();ui.dispose();
+  assert.deepEqual(tree.children,original);
+});
