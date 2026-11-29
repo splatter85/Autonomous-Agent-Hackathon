@@ -723,6 +723,14 @@ class ReplyTest(DeskCase):
         args.update(extra)
         return reply.send(self.root, **args)
 
+    def retry(self, **extra):
+        """A send on an owner-released reply. send first reads the destination for the released attempt; by
+        default an empty Mailpit (nothing arrived), so the retry may go ahead."""
+        extra.setdefault('mailpit', 'http://127.0.0.1:8025')
+        extra.setdefault('get', self.mailbox([]))
+        with mock.patch.object(reply, 'VERIFY_DELAY', 0):
+            return self.send(**extra)
+
     def test_reply_goes_to_the_original_sender_in_the_same_thread_once(self):
         sent = self.send()
         self.assertEqual(sent['status'], 'accepted')   # SMTP acceptance; check proves delivery
@@ -982,7 +990,7 @@ class ReplyTest(DeskCase):
         released = reply.settle_not_sent(self.root, order='000001', owner_confirmed=True,
                                          reference='owner chat 2026-11-29: reply 000001 never arrived')
         self.assertEqual(released['state'], 'not-sent')
-        self.assertEqual(self.send()['status'], 'accepted')
+        self.assertEqual(self.retry()['status'], 'accepted')
         self.assertEqual(len(self.smtp.messages), 1)
 
     # H-03: concurrent ledger writers and senders.
@@ -1142,7 +1150,7 @@ class ReplyTest(DeskCase):
         draft = reply.draft_body
         with mock.patch.object(reply, 'draft_body', lambda *a: draft(*a) + extra), \
                 self.assertRaises(reply.Uncertain):
-            self.send(transport=lambda *a: (_ for _ in ()).throw(TimeoutError('lost again')))
+            self.retry(transport=lambda *a: (_ for _ in ()).throw(TimeoutError('lost again')))
 
     CHANGED = '\nChanged after the owner released the reply.\n'
 
@@ -1294,7 +1302,7 @@ class ReplyTest(DeskCase):
                                          reference='owner chat: accepted reply never arrived')
         self.assertEqual(released['state'], 'not-sent')
         self.assertEqual(self.stored_reply()['settled_from'], 'accepted')
-        self.assertEqual(self.send()['status'], 'accepted')
+        self.assertEqual(self.retry()['status'], 'accepted')
         self.assertEqual(len(self.smtp.messages), 2)
 
     def test_a_legacy_sent_receipt_gains_proof_only_from_the_destination(self):
@@ -1620,8 +1628,37 @@ class ReplyTest(DeskCase):
         self.assertIn('revoked', ' '.join(stored['check_flags']))
         self.assertEqual(row(), ('accepted', ''))
         self.assertEqual(self.send(transport=lambda *a: self.fail('never resent'))['status'], 'already-accepted')
-        with self.assertRaisesRegex(desk.DeskError, 'proven'):
-            reply.settle_not_sent(self.root, order='000001', owner_confirmed=True, reference='owner chat: again')
+        # The normal owner settle still applies to the accepted reply; the earlier revocation is kept as history.
+        again = reply.settle_not_sent(self.root, order='000001', owner_confirmed=True, reference='owner chat: again')
+        self.assertEqual(again['state'], 'not-sent')
+        stored = self.stored_reply()
+        self.assertNotIn('settlement_revoked', stored)
+        self.assertEqual(stored['previous_revocations'][0]['evidence'], 'mismatch')
+        # The retry reads the destination first, finds the proven copy still there, and never sends.
+        with self.assertRaisesRegex(desk.DeskError, 'nothing was sent'):
+            self.retry(get=self.mailbox([('m1', reply_id, wire), ('m2', reply_id, wrong)]),
+                       transport=lambda *a: self.fail('never resent'))
+        stored = self.stored_reply()
+        self.assertEqual((stored['state'], stored['settlement_revoked']['settled_by_owner']),
+                         ('accepted', 'owner chat: again'))
+        self.assertEqual(len(self.smtp.messages), 1)
+
+    def test_a_proven_copy_beside_an_unreadable_one_revokes_and_a_resettle_never_resends(self):
+        """unknown with proven 1: the proof decides, not the overall status. The release is revoked to accepted
+        (still unverified); a second owner settlement opens no resend while that copy stands."""
+        wire, reply_id, row = self.settled_with_report()
+        mixed = self.mailbox([('m1', reply_id, wire), ('m2', 'other@x.test', ConnectionResetError('dropped'))])
+        result = self.check(mixed)
+        self.assertEqual((result['state'], result['current_proof'], result['proven'], result['found']),
+                         ('accepted', 'unknown', 1, None))
+        stored = self.stored_reply()
+        self.assertNotIn('release_contested', stored)
+        self.assertEqual((stored['settlement_revoked']['evidence'], stored['settlement_revoked']['proven']), ('held', 1))
+        self.assertEqual(row(), ('accepted', ''))
+        reply.settle_not_sent(self.root, order='000001', owner_confirmed=True, reference='owner chat: again')
+        with self.assertRaisesRegex(desk.DeskError, 'nothing was sent'):
+            self.retry(get=mixed, transport=lambda *a: self.fail('never resent'))
+        self.assertEqual(self.stored_reply()['state'], 'accepted')
         self.assertEqual(len(self.smtp.messages), 1)
 
     def test_unknown_evidence_contests_a_settled_release_until_the_owner_settles_again(self):
@@ -1645,8 +1682,95 @@ class ReplyTest(DeskCase):
         stored = self.stored_reply()
         self.assertNotIn('release_contested', stored)
         self.assertEqual(stored['settled_by_owner'], 'owner chat: still missing')
-        self.assertEqual(self.send()['status'], 'accepted')     # the fresh release allows one resend
+        self.assertEqual(stored['resolved_contests'][0]['current_proof'], 'unknown')   # the reason is kept
+        self.assertEqual(self.check(self.mailbox([]))['current_proof'], 'absent')
+        self.assertEqual(self.retry()['status'], 'accepted')     # the fresh release allows one resend
         self.assertEqual(len(self.smtp.messages), 2)
+        self.assertEqual(self.send(transport=lambda *a: self.fail('one retry only'))['status'], 'already-accepted')
+        self.assertEqual(len(self.smtp.messages), 2)
+
+    def contested_then_resettled(self):
+        wire, reply_id, row = self.settled_with_report()
+        self.check(self.mailbox([('m1', reply_id, ConnectionResetError('dropped'))]))
+        self.assertIn('release_contested', self.stored_reply())
+        reply.settle_not_sent(self.root, order='000001', owner_confirmed=True, reference='owner chat: still missing')
+        return wire, reply_id, row
+
+    def assert_revoked_and_never_resent(self, row) -> None:
+        stored = self.stored_reply()
+        self.assertEqual(stored['state'], 'sent')
+        self.assertEqual(stored['settlement_revoked']['settled_by_owner'], 'owner chat: still missing')
+        self.assertEqual(row(), ('sent', 'output/replies/000001-destination.eml'))
+        self.assertEqual(self.retry(transport=lambda *a: self.fail('never resent'))['status'], 'already-sent')
+        with self.assertRaisesRegex(desk.DeskError, 'not pending'):
+            reply.settle_not_sent(self.root, order='000001', owner_confirmed=True, reference='owner chat: once more')
+        self.assertEqual(len(self.smtp.messages), 1)
+
+    def test_a_contested_then_resettled_release_is_revoked_when_check_proves_delivery(self):
+        wire, reply_id, row = self.contested_then_resettled()
+        self.assertEqual(self.check(self.mailbox([('m1', reply_id, wire)]))['state'], 'sent')
+        self.assert_revoked_and_never_resent(row)
+
+    def test_a_contested_then_resettled_release_is_revoked_when_the_retry_finds_the_copy(self):
+        wire, reply_id, row = self.contested_then_resettled()
+        with self.assertRaisesRegex(desk.DeskError, 'nothing was sent'):
+            self.retry(get=self.mailbox([('m1', reply_id, wire)]), transport=lambda *a: self.fail('never resent'))
+        self.assert_revoked_and_never_resent(row)
+
+    # ECH-7: a retry of an owner-released reply reads the destination itself before it reserves, so a copy
+    # that arrived is never answered with a second one, even while another check is still applying its proof.
+
+    def test_a_released_retry_finds_the_delivered_copy_and_never_sends(self):
+        wire, reply_id, row = self.settled_with_report()
+        with self.assertRaisesRegex(desk.DeskError, 'nothing was sent'):
+            self.retry(get=self.mailbox([('m1', reply_id, wire)]), transport=lambda *a: self.fail('never resent'))
+        stored = self.stored_reply()
+        self.assertEqual((stored['state'], stored['settlement_revoked']['settled_from']), ('sent', 'accepted'))
+        self.assertEqual(row(), ('sent', 'output/replies/000001-destination.eml'))
+        self.assertEqual(len(self.smtp.messages), 1)
+
+    def test_a_retry_racing_a_check_that_holds_proof_never_sends(self):
+        """The forced interleaving: a check has read the unique proof from Mailpit (outside the lock) and has
+        not yet applied it when a send on the released retry starts. The send's own read sees the same copy."""
+        wire, reply_id, row = self.settled_with_report()
+        holding = self.mailbox([('m1', reply_id, wire)])
+        raced = []
+
+        def get(path):
+            if path.endswith('/raw') and not raced:
+                raced.append(True)    # the check has the proof in hand; the retry runs before it is applied
+                with self.assertRaisesRegex(desk.DeskError, 'nothing was sent'):
+                    self.retry(get=holding, transport=lambda *a: self.fail('never resent'))
+            return holding(path)
+        self.assertEqual(self.check(get)['state'], 'sent')
+        self.assertTrue(raced)
+        self.assertEqual(self.stored_reply()['settlement_revoked']['settled_from'], 'accepted')
+        self.assertEqual(len(self.smtp.messages), 1)
+
+    def test_a_retry_that_cannot_read_the_destination_contests_the_release(self):
+        wire, reply_id, row = self.settled_with_report()
+
+        def broken(path):
+            raise OSError('connection reset by Mailpit')
+        cases = {'listing unreadable': broken,
+                 'message unreadable': self.mailbox([('m1', reply_id, ConnectionResetError('dropped'))])}
+        for label, get in cases.items():
+            with self.subTest(label):
+                with self.assertRaisesRegex(desk.DeskError, 'nothing was sent'):
+                    self.retry(get=get, transport=lambda *a: self.fail('never sent'))
+                stored = self.stored_reply()
+                self.assertEqual((stored['state'], stored['release_contested']['current_proof']),
+                                 ('not-sent', 'unknown'))
+                reply.settle_not_sent(self.root, order='000001', owner_confirmed=True, reference='owner chat')
+        self.assertEqual(len(self.smtp.messages), 1)
+
+    def test_a_retry_with_no_mailpit_to_read_is_refused_without_a_contest(self):
+        wire, reply_id, row = self.settled_with_report()
+        before = (self.root / desk.LEDGER).read_bytes()
+        with self.assertRaisesRegex(desk.DeskError, 'Mailpit'):
+            self.send(transport=lambda *a: self.fail('never sent'))     # no --mailpit and no DESK/mail.json
+        self.assertEqual((self.root / desk.LEDGER).read_bytes(), before)
+        self.assertEqual(len(self.smtp.messages), 1)
 
     def test_absent_evidence_leaves_a_settled_release_unchanged(self):
         wire, reply_id, row = self.settled_with_report()
@@ -1657,7 +1781,7 @@ class ReplyTest(DeskCase):
         self.assertEqual(stored['settled_from'], 'accepted')
         for field in ('settlement_revoked', 'release_contested', 'check_flags'):
             self.assertNotIn(field, stored)
-        self.assertEqual(self.send()['status'], 'accepted')
+        self.assertEqual(self.retry()['status'], 'accepted')
         self.assertEqual(len(self.smtp.messages), 2)
 
     def test_a_legacy_owner_release_without_settled_from_is_revoked_by_proof(self):
@@ -1686,6 +1810,9 @@ class ReplyTest(DeskCase):
         self.assertEqual(stored['state'], 'not-sent')
         self.assertNotIn('settlement_revoked', stored)
         self.assertNotIn('destination', stored)
+        # As before, a refused reply may be sent again, with no destination read first.
+        self.assertEqual(self.send(get=lambda path: self.fail('no read for a refusal'))['status'], 'accepted')
+        self.assertEqual(len(self.smtp.messages), 1)
 
     def test_a_sent_reply_becomes_a_duplicate_when_a_second_copy_appears(self):
         self.send()
@@ -1738,7 +1865,7 @@ class ReplyTest(DeskCase):
             ledger.save(self.root, book)
         first = self.stored_reply()
         reply.settle_not_sent(self.root, order='000001', owner_confirmed=True, reference='owner chat: never arrived')
-        self.send()
+        self.retry()
         stored = self.stored_reply()
         for field in ('settled_from', 'settled_by_owner', 'late_outcomes', 'check_flags'):
             self.assertNotIn(field, stored, field)
@@ -1747,7 +1874,9 @@ class ReplyTest(DeskCase):
         self.assertEqual((previous['settled_from'], previous['settled_by_owner']),
                          ('accepted', 'owner chat: never arrived'))
         self.assertEqual(previous['late_outcomes'], [{'attempt': 'old', 'state': 'not-sent'}])
-        self.assertTrue(previous['check_flags'])
+        # The retry's own destination read is the latest check of that attempt: it found nothing, so the flags
+        # archived with it are that read's (none); the mismatch flag was replaced by newer evidence.
+        self.assertEqual(previous['check_flags'], [])
 
     # B: send verifies at the destination itself after SMTP acceptance, under check's rules.
 
@@ -1779,13 +1908,17 @@ class ReplyTest(DeskCase):
         def counting(path):
             calls.append(path)
             return empty(path)
+        twice = self.live_mailbox(copies=2)
+
+        def after_the_retry(path):   # the released first attempt never arrived; the retry arrives twice
+            return (twice if len(self.smtp.messages) > 1 else empty)(path)
         for number, (label, get, state) in enumerate((('nothing arrived', counting, 'accepted'),
-                                                      ('two copies', self.live_mailbox(copies=2), 'duplicate')), 1):
+                                                      ('two copies', after_the_retry, 'duplicate')), 1):
             with self.subTest(label):
                 if number > 1:   # the owner releases the first attempt, so a second one is sent
                     reply.settle_not_sent(self.root, order='000001', owner_confirmed=True, reference='owner chat')
                 with mock.patch.object(reply, 'VERIFY_DELAY', 0):
-                    result = self.send(get=get)
+                    result = self.send(get=get)   # mail.json names the Mailpit
                 self.assertEqual(result['status'], 'accepted')
                 self.assertIn('run check', result['note'])
                 self.assertIn('never resend', result['note'].lower())
