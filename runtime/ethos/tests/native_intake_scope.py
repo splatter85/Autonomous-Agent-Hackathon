@@ -47,6 +47,8 @@ def native_checks(source, desk, home):
     good = tool('write_file', {'path': str(order), 'content': order_bytes.decode()})
     assert good.get('verified') is True and order.read_bytes() == order_bytes, good
     pointer = {'to': 'worker', 'text': str(order), 'operation_id': 'intake:order:000001'}
+    described = tool('tool_describe', {'names': ['peer_send']})
+    assert 'peer_send' in described.get('tools', {}) and not described.get('errors'), described
     notice = tool('peer_send', pointer)
     assert notice.get('state') in ('not_submitted', 'unavailable'), notice
     from gateway.session_context import scoped_session_key

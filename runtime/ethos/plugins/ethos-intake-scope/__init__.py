@@ -20,6 +20,7 @@ ARGUMENTS = {
     'write_file': {'path', 'content'},
     'search_files': {'path', 'target', 'pattern', 'limit', 'offset'},
     'peer_send': {'to', 'text', 'operation_id'},
+    'tool_describe': {'names'},
     'peer_status': {'message_id'},
     'peer_ack': {'message_id', 'claim_token'},
 }
@@ -60,12 +61,13 @@ def _normal_component(part):
 
 
 class IntakeScope:
-    def __init__(self, root, session_id):
+    def __init__(self, root, session_id, *, notice_enabled=False):
         self.root = Path(root)
         if (not self.root.is_absolute() or self.root.drive.startswith('\\\\')
                 or '..' in self.root.parts or not re.fullmatch(r'local-[0-9a-f]{64}', session_id)):
             raise ValueError('require an absolute local desk and exact ordinary session')
         self.session_id = session_id
+        self.notice_enabled = notice_enabled is True
         self._check_root()
 
     def _check_root(self):
@@ -143,6 +145,13 @@ class IntakeScope:
             if tool_name in ('peer_status', 'peer_ack'):
                 # The actual peer adapter authenticates sender, receipt and claim.
                 return None
+            if tool_name == 'tool_describe':
+                # Hermes defers the pointer's schema on real model turns. The
+                # lookup is read-only; no generic catalog or tool_call grant.
+                if not self.notice_enabled or args.get('names') != ['peer_send']:
+                    raise ValueError('only the configured pointer schema is available')
+                self._run()
+                return None
             if tool_name == 'peer_send':
                 self._run()
                 self._send(args)
@@ -176,12 +185,13 @@ class IntakeScope:
 
 def register(ctx):
     try:
-        policy = IntakeScope(ctx.get_config('desk_root', ''), ctx.get_config('session_id', ''))
+        policy = IntakeScope(ctx.get_config('desk_root', ''), ctx.get_config('session_id', ''),
+                             notice_enabled=ctx.get_config('order_notice', False))
     except (OSError, ValueError, TypeError):
         def deny_unconfigured(**_):
             return _block('desk or session configuration unavailable')
         policy = deny_unconfigured
     ctx.register_hook('pre_tool_call', policy)
-    if isinstance(policy, IntakeScope) and ctx.get_config('order_notice', False) is True:
+    if isinstance(policy, IntakeScope) and policy.notice_enabled:
         from .order_notice import register_notice
         register_notice(ctx, policy)

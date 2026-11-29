@@ -49,6 +49,24 @@ class FakeGateway:
         return [c for c in self.calls if c[0] == 'prompt.submit']
 
 
+class GatewayTransportTest(unittest.TestCase):
+    def test_a_dropped_socket_is_a_transport_error_not_an_exception(self):
+        from websockets.exceptions import ConnectionClosedError
+
+        class Closing:
+            async def send(self, _text):
+                pass
+
+            async def recv(self):
+                raise ConnectionClosedError(None, None)
+
+        gw = monitor.Gateway(Closing())
+        result, error = asyncio.run(gw.rpc('prompt.submit', session_id='x'))
+        self.assertIsNone(result)
+        self.assertIn('transport error', error)
+        self.assertTrue(gw.transport_failed)
+
+
 class MonitorTest(unittest.TestCase):
     def setUp(self):
         scratch = tempfile.TemporaryDirectory(dir=Path(os.environ['TMPDIR']).resolve())

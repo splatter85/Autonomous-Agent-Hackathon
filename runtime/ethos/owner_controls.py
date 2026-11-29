@@ -44,6 +44,8 @@ VISUALIZER_CHANNEL = 'visualizer'
 CONTROLS_DIR = 'owner-controls'  # under DESK/.monitor
 STALE_SECONDS, FUTURE_SKEW, NONCE_KEEP = 300, 60, 900
 COMMANDS = ('start', 'stop')
+# Hermes stores text steered into a running turn wrapped like this (agent/prompt_builder.py).
+STEER_WRAP = re.compile(r'\[OUT-OF-BAND USER MESSAGE[^\]\n]*\]\n(.*)\n\[/OUT-OF-BAND USER MESSAGE\]', re.S)
 UUID = re.compile(r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
 DESKTOP_KEYS = {'text', 'cli_turn_v1', 'surface_v1'}
 CONTROL_KEYS = {'action', 'desk_id', 'issued_at', 'nonce', 'mac'}
@@ -196,7 +198,10 @@ def classify(row: tuple, owner_principal, session: str) -> tuple[str | None, str
      seq, aid, request_id, principal, payload_json, outcome, target) = row
     if role != 'user' or not isinstance(content, str):
         return None, None
-    word = content.strip().casefold()
+    text = content.strip()
+    if display_kind == 'steer' and (wrapped := STEER_WRAP.fullmatch(text)):
+        text = wrapped.group(1)
+    word = text.strip().casefold()
     if word not in COMMANDS:
         return None, None
     if display_kind == 'steer':

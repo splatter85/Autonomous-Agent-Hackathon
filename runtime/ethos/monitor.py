@@ -666,6 +666,7 @@ class Gateway:
 
     async def rpc(self, method, timeout: float = 30.0, **params):
         """Bound the whole exchange, even if the gateway keeps producing unrelated frames."""
+        from websockets.exceptions import ConnectionClosed
         self._id += 1
         rid = self._id
         try:
@@ -680,7 +681,7 @@ class Gateway:
         except TimeoutError:
             self.transport_failed = True
             return None, f'no response to {method} within {timeout:g}s'
-        except (OSError, ValueError):
+        except (OSError, ValueError, ConnectionClosed):
             self.transport_failed = True
             return None, f'transport error on {method}'
 

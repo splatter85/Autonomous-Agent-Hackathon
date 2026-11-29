@@ -335,6 +335,20 @@ class ChatControls(OwnerControlsBase):
         self.assertIsNone(applied[0]['admission_id'])
         self.assertTrue(self.run_state()['owner_hold'])
 
+    def test_wrapped_steer_stop_is_accepted_but_wrapped_start_and_other_kinds_are_not(self):
+        wrap = '[OUT-OF-BAND USER MESSAGE - typed while you were working]\n{}\n[/OUT-OF-BAND USER MESSAGE]'
+        self.apply()
+        self.message('user', wrap.format('stop'), kind=None)  # not a steer row: never unwrapped
+        self.steer(wrap.format('stop please'))
+        self.assertEqual(self.apply()['applied'], [])
+        self.assertFalse(self.run_state()['owner_hold'])
+        self.steer(wrap.format(' Stop '))
+        self.assertEqual([r['action'] for r in self.apply()['applied']], ['stop'])
+        self.assertTrue(self.run_state()['owner_hold'])
+        self.steer(wrap.format('start'))
+        self.assertEqual(self.apply()['applied'], [])
+        self.assertTrue(self.run_state()['owner_hold'])
+
     def test_stop_from_a_letter_or_script_is_not_an_owner_input(self):
         self.apply()
         self.crosstalk('stop')
