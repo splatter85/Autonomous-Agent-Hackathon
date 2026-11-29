@@ -392,3 +392,30 @@ test('extended context interruption relinquishes ownership before the old page c
     djs.forEach(dj => dj.dispose());
   }
 });
+
+test('only an eligible running music owner reads the bass analyser, releasing it on disposal',async()=>{
+  const context = new AudioContext(true), doc = new EventTarget();
+  doc.defaultView = new EventTarget();
+  let creates=0,reads=0,closed=false;
+  context.createAnalyser=()=>{
+    creates++;
+    return {frequencyBinCount:1024,getFloatFrequencyData(bins){reads++;bins.fill(-Infinity);},
+      disconnect(){closed=true;}};
+  };
+  const dj=createAutomaticDj({browserDocument:doc,contextFactory:()=>context,locks:singleLock(),
+    storage:{getItem:()=>'.35'},fetchFile:fetchFixture(configured()),tickInterval:5,inspectDuration:async()=>40});
+  try {
+    assert.equal(dj.sampleMusicPulse(true),0);
+    dj.start();await until(()=>context.sources.length>0);
+    assert.equal(dj.sampleMusicPulse(true),0);
+    assert.equal(creates,0,'scheduled deck is silent before its start time');
+    context.currentTime=.5;
+    assert.equal(dj.sampleMusicPulse(false),0);assert.equal(creates,0);
+    assert.equal(dj.sampleMusicPulse(true),0);assert.deepEqual([creates,reads],[1,1]);
+    doc.hidden=true;assert.equal(dj.sampleMusicPulse(true),0);assert.equal(reads,1);
+    doc.hidden=false;context.setState('suspended');assert.equal(dj.sampleMusicPulse(true),0);assert.equal(reads,1);
+    context.setState('running');context.currentTime=.6;dj.sampleMusicPulse(true);assert.equal(reads,2);
+    dj.setVolume(0);assert.equal(dj.sampleMusicPulse(true),0);assert.equal(reads,2);
+  }finally{dj.dispose();}
+  assert.equal(dj.sampleMusicPulse(true),0);assert.ok(closed);assert.equal(reads,2);
+});

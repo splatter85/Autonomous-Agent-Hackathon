@@ -155,7 +155,8 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
         }
         eyes.setAttribute('opacity',Math.min(depth,1));
       }
-      face.setAttribute('transform','rotate('+pose.tilt+' '+spec.neck.join(' ')+')');
+      const nod = pose.headBob ? 'translate(0 '+pose.headBob*7+') ' : '';
+      face.setAttribute('transform',nod+'rotate('+(pose.tilt+pose.headBob*.7)+' '+spec.neck.join(' ')+')');
     };
   } else if (character==='atlas') {
     // The photographic white shell and black rim remain fixed. Only pixels
@@ -174,7 +175,9 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
     updateFace=pose=>{
       const {x,y}=atlasTravel(pose.viewWeights||{[pose.view]:1},pose.gazeX,pose.gazeY);
       const scale=pose.expression==='surprised'?1.12:pose.expression==='delighted'||pose.expression==='happy'?1.05:pose.expression==='determined'||pose.expression==='focused'?.94:1;
-      carrier.setAttribute('transform','translate('+x.toFixed(3)+' '+y.toFixed(3)+') translate(572 361) scale('+scale+') translate(-572 -361)');
+      // The orb has no separate head. Its mounted lens dips within the existing aperture travel.
+      const dy = y + (11 - 3*Math.abs(x)/30 - y) * .78 * pose.headBob;
+      carrier.setAttribute('transform','translate('+x.toFixed(3)+' '+dy.toFixed(3)+') translate(572 361) scale('+scale+') translate(-572 -361)');
       face.setAttribute('data-expression',pose.expression);
       shutter.setAttribute('display',pose.blink||pose.expression==='sleepy'?'inline':'none');
     };
@@ -194,7 +197,7 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
       // Keep the head rigid: remove the trunk's recline foreshortening at
       // the neck, then translate/tilt and allow only a subtle fixed-view yaw.
       const head=new DOMMatrix().translate(nx,ny).scale(1/(1-.026*recline),1/(1-.095*recline))
-        .rotate(pose.tilt).translate(yaw*2,pitch*5).skewX(yaw*2).translate(-nx,-ny);
+        .translate(0,4.7*pose.headBob).rotate(pose.tilt-.6*pose.headBob).translate(yaw*2,pitch*5).skewX(yaw*2).translate(-nx,-ny);
       transform(face,head);
       dim.setAttribute('display',pose.blink||pose.expression==='sleepy'?'inline':'none');
     };
@@ -294,6 +297,7 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
   const eyeCenter={nexus:[504,124],atlas:[571.5,361.5],aureus:[282,118]}[character];
   function setPose(next={}) {
     Object.assign(pose,next);
+    pose.headBob=Number.isFinite(next.headBob)?Math.max(0,Math.min(1,next.headBob)):0;
     pose.viewWeights=next.viewWeights||null;
     driver.setPose(next);
     const canonical=driver.getAnchors();

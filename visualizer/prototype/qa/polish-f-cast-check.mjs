@@ -59,10 +59,26 @@ await page.addInitScript(()=>{
         return {...world(el),floor:hub?world(el,0,Number(base.getAttribute('r'))).y:world(el).y,hub:hub?.getAttribute('transform')??null};
       });
       const grips=[...actor.querySelectorAll('[data-colleague-grip]')].map(el=>({side:el.dataset.colleagueGrip,mode:el.dataset.gripMode,...world(el)}));
-      return {design:actor.dataset.colleague,build:actor.dataset.colleagueBuild,body:world(actor),head:{min:world(head,box.x,box.y).x,max:world(head,box.x+box.width,box.y).x},supports,grips};
+      let cup=null;
+      const rim=actor.querySelector('[data-colleague-cup][display="inline"] ellipse'),mouth=[...head.querySelectorAll('path')].at(-1);
+      if(rim&&mouth){
+        const mp=mouth.getPointAtLength(mouth.getTotalLength()/2),mouthPoint=world(mouth,mp.x,mp.y);
+        const rimAt=a=>world(rim,rim.cx.baseVal.value+rim.rx.baseVal.value*Math.cos(a),rim.cy.baseVal.value+rim.ry.baseVal.value*Math.sin(a));
+        const mouthEdge=Array.from({length:25},(_,i)=>{const p=mouth.getPointAtLength(mouth.getTotalLength()*i/24);return world(mouth,p.x,p.y);});
+        const rimDistance=Math.min(...Array.from({length:48},(_,i)=>{const p=rimAt(i*Math.PI/24);return Math.min(...mouthEdge.map(q=>Math.hypot(p.x-q.x,p.y-q.y)));}));
+        cup={mouth:mouthPoint,rimDistance,rimCenter:world(rim,rim.cx.baseVal.value,rim.cy.baseVal.value)};
+      }
+      return {design:actor.dataset.colleague,build:actor.dataset.colleagueBuild,body:world(actor),cup,head:{min:world(head,box.x,box.y).x,max:world(head,box.x+box.width,box.y).x},supports,grips};
     });
     const poles=document.querySelector('[data-banner-poles]'),pool=poles?.tagName==='path'?[poles.getPointAtLength(0).x,poles.getPointAtLength(poles.getTotalLength()).x]:[];
-    return {actors,poles:pool,background:pixelPreview.getLife().background};
+    const center=el=>{
+      if(!el)return null;
+      const b=el.getBBox();return world(el,b.x+b.width/2,b.y+b.height/2);
+    };
+    const pads=[...document.querySelectorAll('[data-copier-pad]')].map(el=>({side:el.dataset.copierPad,...center(el)}));
+    const bar=document.querySelector('[data-table-handle]'),tip=bar?.getPointAtLength(bar.getTotalLength());
+    const handle=tip?world(bar,tip.x,tip.y):null;
+    return {actors,pads,handle,poles:pool,background:pixelPreview.getLife().background};
   };
 });
 async function reviewMotion(){
@@ -158,10 +174,31 @@ try{
         const isolated=await diffFeature(...features),z=await page.evaluate(()=>document.querySelector('#workstation').getScreenCTM().a);
         visibility={production,isolated,scale:z,normalizedVisible:isolated.changed?production.changed*z*z/isolated.changed:0};
       }
-      samples.push({label:mark.label,...status,actors:state.actors,poles:state.poles,visibility});
+      samples.push({label:mark.label,...status,actors:state.actors,poles:state.poles,pads:state.pads,handle:state.handle,visibility});
       frames.push({label:mark.label,ms:mark.ms,stage,solo});
     }
-    await montage(frames,room+'-'+id+'-motion.jpg');
+    if(propsOnly){
+      await page.evaluate(()=>visualizerStudio.command('resume'));
+      const teardown=id==='birthday'?[['Lower banner',31700],['Handle on return',37500],['Exit',39100]]:[['Lower second cup',15600],['Leave copier',20500]];
+      let elapsed=points.at(-1).ms;
+      for(const [label,ms] of teardown){
+        await page.evaluate(async advance=>{
+          const start=pixelPreview.getSensory().animationTime;
+          while(pixelPreview.getSensory().animationTime-start<advance)await reviewFrames(1);
+        },ms-elapsed);elapsed=ms;
+        await page.evaluate(()=>visualizerStudio.command('pause'));
+        await page.evaluate(()=>visualizerStudio.command('inspect',{view:'scene'}));
+        const state=await page.evaluate(()=>geometry());
+        const rect=id==='birthday'?{x:390,y:245,width:825,height:315}:{x:365,y:396,width:365,height:165};
+        const stage=await crop(rect);
+        await page.evaluate(v=>visualizerStudio.command('inspect',{view:v,solo:true}),view);
+        const solo=await crop(rect);
+        samples.push({label,timeApproximatelyMs:ms,...state});frames.push({label,ms,stage,solo});
+        await page.evaluate(()=>visualizerStudio.command('resume'));
+      }
+    }
+    await montage(frames.slice(0,3),room+'-'+id+'-motion.jpg');
+    if(frames.length>3)await montage(frames.slice(3),room+'-'+id+'-teardown.jpg');
     await page.evaluate(()=>visualizerStudio.command('stop'));assert.equal(await page.locator('[data-colleague]').count(),0);
     report.rows.push({room,id,samples});console.log(room,id,'reviewed');
   }

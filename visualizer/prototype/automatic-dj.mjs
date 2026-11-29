@@ -1,5 +1,6 @@
 import { createWorkloadEnergy, validateDjConfig, chooseTrack, planHandoff, DJ_AUDIO } from './automatic-dj-core.mjs';
 
+import {createMusicMeter} from './music-motion.mjs';
 import {readLocalDjManifest, readLocalDjBytes} from './c18-dj-library.mjs';
 
 const configUrl = new URL('./automatic-dj.config.json', import.meta.url);
@@ -132,7 +133,10 @@ function makeMusicBus(context) {
   guard.release.value = .14;
   master.gain.value = 0;
   headroom.connect(guard).connect(master).connect(duck).connect(context.destination);
-  return { input: headroom, master: master.gain, duck:duck.gain, disconnect() {
+  // Measure the summed music before user gain so quiet listening keeps the same timing.
+  const meter = createMusicMeter(context, guard);
+  return { input: headroom, master: master.gain, duck:duck.gain, meter, disconnect() {
+    meter.disconnect();
     headroom.disconnect();
     guard.disconnect();
     master.disconnect();duck.disconnect();
@@ -473,6 +477,7 @@ export function createAutomaticDj({
   }
 
   function discardDecks() {
+    bus?.meter.reset();
     loading?.controller.abort();
     loading = null;
     standby = null;
@@ -675,6 +680,15 @@ export function createAutomaticDj({
     duckUntil=Math.max(duckUntil,now()+Math.min(ms,4000));setDuck(.58);
   }
   function clearDuck(){duckUntil=-Infinity;setDuck(1);}
+  function sampleMusicPulse(eligible) {
+    if (!bus) return 0;
+    if (!eligible || disposed || pageCached || browserDocument?.hidden || !volume || !releaseLock ||
+        context?.state !== 'running' || !current) return bus.meter.reset();
+    const at = context.currentTime;
+    const deck = handoff && at >= handoff.at ? handoff.to : current;
+    if (at < deck.startAt || at >= deck.endAt || deck.ended) return bus.meter.reset();
+    return bus.meter.sample();
+  }
   function getBeatPhase(){
     if(!volume||!releaseLock||context?.state!=='running'||handoff||!current||!current.track.timing)return null;
     const at=context.currentTime;
@@ -703,6 +717,7 @@ export function createAutomaticDj({
     const next = Math.min(1, Math.max(0, value));
     if (next !== volume) {
       volume = next;
+      if (!volume) bus?.meter.reset();
       try { storage?.setItem(volumeKey, String(volume)); } catch {}
       setMaster();
     }
@@ -758,7 +773,7 @@ export function createAutomaticDj({
       if (accepted) tick();
       return accepted;
     },
-    unlock, setVolume, getState, getVolume: () => getState().volume,duckFor,clearDuck,getBeatPhase,
+    unlock, setVolume, getState, getVolume: () => getState().volume,duckFor,clearDuck,getBeatPhase,sampleMusicPulse,
     dispose() {
       if (disposed) return;
       disposed = true;

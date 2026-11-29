@@ -1,0 +1,64 @@
+{
+  "appSha256": "7256706256ab994845e424b8c7f6ab97787cbe57e8188f7ac092a3b9c6000496",
+  "method": "Exact changed phase and clearMusicMotion functions with observable fixture render/trace callbacks. No browser or live state.",
+  "rows": [
+    {
+      "before": "Writing with the nib on the paper",
+      "after": "Considering the assignment with the pen clear of the paper",
+      "initial": 0.59,
+      "events": [
+        "sample false",
+        [
+          "render",
+          "Considering the assignment with the pen clear of the paper",
+          0
+        ],
+        "trace"
+      ],
+      "finalBob": 0
+    },
+    {
+      "before": "Writing with the nib on the paper",
+      "after": "Returning the pen to its resting place",
+      "initial": 0.43,
+      "events": [
+        "sample false",
+        [
+          "render",
+          "Returning the pen to its resting place",
+          0
+        ],
+        "trace"
+      ],
+      "finalBob": 0
+    },
+    {
+      "before": "Writing with the nib on the paper",
+      "after": "Writing with the nib on the paper",
+      "initial": 0.55,
+      "events": [
+        "trace"
+      ],
+      "finalBob": 0.55
+    },
+    {
+      "before": "Writing with the nib on the paper",
+      "after": "Considering the assignment with the pen clear of the paper",
+      "initial": 0,
+      "events": [
+        "sample false",
+        "trace"
+      ],
+      "finalBob": 0
+    },
+    {
+      "before": "At rest",
+      "after": "Reading an assignment",
+      "initial": 0,
+      "events": [
+        "trace"
+      ],
+      "finalBob": 0
+    }
+  ]
+}

@@ -114,7 +114,8 @@ export function createPixelHead(parent, {
     if ('gazeX' in pose) state.gazeX = clamp(pose.gazeX, -1, 1);
     if ('gazeY' in pose) state.gazeY = clamp(pose.gazeY, -1, 1);
     if ('blink' in pose) state.blink = Boolean(pose.blink);
-    host.setAttribute('transform', 'translate(' + neck.x + ' ' + neck.y + ') rotate(' + state.tilt + ')');
+    const bob = clamp(pose.headBob, 0, 1);
+    host.setAttribute('transform', 'translate(' + neck.x + ' ' + (neck.y + bob * 9) + ') rotate(' + (state.tilt - bob * .8) + ')');
     host.setAttribute('data-view', state.view);
     const weights=pose.viewWeights || {[state.view]:1};
     paintViews(weights,state.view);

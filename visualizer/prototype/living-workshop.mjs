@@ -95,38 +95,66 @@ function handTo(actor,side,world,origin){
  const a=-origin.angle*Math.PI/180,dx=(world.x-origin.x)/origin.scale,dy=(world.y-origin.y)/origin.scale;
  actor.arm(side,{x:dx*Math.cos(a)-dy*Math.sin(a),y:dx*Math.sin(a)+dy*Math.cos(a)},'grip');
 }
+// The rubber pads are the actual stage-space resting targets for the two near hands.
+const coffeeSet={x:540,y:548,scale:.82,people:[478,600],pads:[[-39,-84],[40,-86]]};
+const bannerSet={left:498,right:1035};
+let copierSerial=0;
 function copier(parent){
  const g=node(parent,'g',{'data-office-prop':'copier'});
- node(g,'path',{d:'M-50 -87 L32 -100 L53 -83 L-30 -69Z',fill:'#d8dcd0',stroke:'#52625c','stroke-width':2});
- node(g,'path',{d:'M-50 -87 L-30 -69 V0 L-50 -13Z',fill:'#6e8278'});
- node(g,'path',{d:'M-30 -69 L53 -83 V-12 L-30 0Z',fill:'#9bac9f',stroke:'#52625c','stroke-width':2});
- node(g,'path',{d:'M-17 -51 L38 -60 V-45 L-17 -36Z',fill:'#354d43'});
- node(g,'path',{d:'M-13 -47 L32 -54 V-49 L-13 -42Z',fill:'#f1ead5'});
- node(g,'circle',{cx:29,cy:-74,r:3,fill:'#a6caa4'});return g;
+ const defs=node(g,'defs'),prefix='office-copier-'+(++copierSerial)+'-';
+ function finish(id,colors){
+  const key=prefix+id,grad=node(defs,'linearGradient',{id:key,x1:'8%',y1:'0%',x2:'82%',y2:'100%'});
+  colors.forEach((c,i)=>node(grad,'stop',{offset:100*i/(colors.length-1)+'%','stop-color':c}));
+  return 'url(#'+key+')';
+ }
+ const panel=finish('enamel',['#cbd3c4','#a2b5a8','#748e82','#5d746b']);
+ const side=finish('side',['#8c9e93','#62776d','#485c55']);
+ const rim=finish('rim',['#e7e9d8','#b5bfb2','#7d9085']);
+ const glass=finish('glass',['#758c84','#4e6761','#334b47']);
+ const ink='#4b6057';
+ const skin=(d,fill,stroke='none',width=1)=>node(g,'path',{d,fill,stroke,'stroke-width':width,'stroke-linejoin':'round','stroke-linecap':'round'});
+ skin('M-49 -79 L-28 -64 L-27 -1 L-49 -13Z',side,ink,1.5);
+ skin('M-28 -65 L52 -79 L52 -15 Q51 -11 47 -10 L-24 1 L-28 -2Z',panel,ink,1.7);
+ skin('M-26 -61 L49 -74','none','#d3dccd',1.5);
+ skin('M-49 -82 L32 -96 L54 -80 L-29 -65Z',rim,ink,1.7);
+ skin('M-51 -87 L31 -101 Q34 -102 37 -99 L53 -86 L52 -81 L-29 -67 L-51 -82Z',rim,ink,1.6);
+ skin('M-47 -86 L32 -99 L50 -86 L-29 -72Z','#d7decf');
+ skin('M-37 -87 L26 -97 L39 -87 L-26 -77Z',glass,ink,1);
+ skin('M-26 -86 L15 -94 L22 -94 L-21 -84Z','#94a89a');
+ skin('M-47 -82 L-30 -70 L50 -83','none','#edf0de',1.25);
+ skin('M-19 -54 L39 -64 L39 -49 L-19 -39Z','#334b44',ink,1.5);
+ skin('M-15 -50 L33 -58 L33 -53 L-12 -45 L-16 -46Z','#e6e5d3');
+ skin('M-20 -36 L41 -46 M-20 -32 L41 -42','none','#81968b',1);
+ skin('M-39 -67 L-33 -63 V-47 L-39 -51Z','#546b62');
+ skin('M13 -69 L35 -73 L37 -69 L14 -65Z','#314c44');
+ for(const x of [18,24,30])node(g,'ellipse',{cx:x,cy:-67.3-(x-14)*.18,rx:1.5,ry:1,fill:x===18?'#bddfb9':'#9cab97'});
+ coffeeSet.pads.forEach(([cx,cy],i)=>node(g,'ellipse',{'data-copier-pad':i?'right':'left',cx,cy,rx:4.7,ry:2.0,fill:'#70867a',stroke:'#a6b4a6','stroke-width':.85}));
+ return g;
 }
 function sceneBackground(parent,task,onCue){
  const {kind}=task;
  const actors=[];let machine=null,banner=null,cake=null,table=null;
  if(OFFICE_VEHICLES.has(kind))return {vehicle:mountOfficeVehicle(parent,kind,{onCue})};
  if(kind==='passer')actors.push(mountColleague(parent,task.walking?'lark':'spool'));
- if(kind==='coffee'){machine=copier(parent);move(machine,509,548,.85);actors.push(mountColleague(parent,'pip'),mountColleague(parent,'spool'));}
+ if(kind==='coffee'){machine=copier(parent);move(machine,coffeeSet.x,coffeeSet.y,coffeeSet.scale);actors.push(mountColleague(parent,'pip'),mountColleague(parent,'spool'));}
  if(kind==='birthday'){
+  // The grips and cake pass in front of the support poles.
+  banner=node(parent,'g',{'data-office-prop':'birthday-banner'});
   ['lark','spool','pip','spool'].forEach((design,i)=>actors.push(mountColleague(parent,design,{service:i===3})));
-  table=node(parent,'g');
+  table=node(parent,'g',{'data-office-prop':'birthday-table'});
   node(table,'path',{d:'M-48 0 V47 M48 0 V47',stroke:'#4c695b','stroke-width':7});
   for(const x of [-48,48])node(table,'circle',{cx:x,cy:47,r:4,fill:'#33463c'});
-  node(table,'path',{d:'M-48 0 V-34 H-72',stroke:'#4c695b','stroke-width':4,fill:'none','stroke-linecap':'round'});
+  node(table,'path',{'data-table-handle':true,d:'M-48 0 V-34 H-72',stroke:'#4c695b','stroke-width':4,fill:'none','stroke-linecap':'round'});
   node(table,'ellipse',{cx:0,cy:0,rx:62,ry:12,fill:'#778f77',stroke:'#385547','stroke-width':2});
   cake=node(parent,'g',{'data-office-prop':'cake'});
   node(cake,'ellipse',{cx:0,cy:0,rx:32,ry:8,fill:'#e7d6b4'});
   node(cake,'path',{d:'M-27 -4 V-26 Q0 -38 27 -26 V-4 Q0 10 -27 -4Z',fill:'#ebc6b6',stroke:'#957a66','stroke-width':1.5});
   node(cake,'ellipse',{cx:0,cy:-26,rx:27,ry:7,fill:'#fff0d4'});
   for(const x of [-12,0,12]){node(cake,'path',{d:`M${x} -29 V-43`,stroke:'#67998d','stroke-width':3});node(cake,'ellipse',{cx:x,cy:-47,rx:2,ry:4,fill:'#e4bc74'});}
-  banner=node(parent,'g',{'data-office-prop':'birthday-banner'});
-  node(banner,'path',{'data-banner-poles':true,d:'M474 531 V259 M1061 531 V259',stroke:'#7d977e','stroke-width':4});
+  node(banner,'path',{'data-banner-poles':true,d:`M${bannerSet.left} 531 V259 M${bannerSet.right} 531 V259`,stroke:'#7d977e','stroke-width':4});
   const cloth=node(banner,'g',{'data-banner-cloth':true});
-  node(cloth,'path',{d:'M474 259 Q767 283 1061 259 L1057 291 Q767 321 478 291Z',fill:'#d6dfc5',stroke:'#7f977d','stroke-width':1.5});
-  for(const [x,text]of [[550,'HAPPY'],[986,'BIRTHDAY']])node(cloth,'text',{x,y:292,'text-anchor':'middle','font-family':'Georgia,serif','font-size':19,fill:'#355346','letter-spacing':2},text);
+  node(cloth,'path',{d:`M${bannerSet.left} 259 Q767 283 ${bannerSet.right} 259 L${bannerSet.right-4} 291 Q767 321 ${bannerSet.left+4} 291Z`,fill:'#d6dfc5',stroke:'#7f977d','stroke-width':1.5});
+  for(const [x,text]of [[553,'HAPPY'],[974,'BIRTHDAY']])node(cloth,'text',{x,y:292,'text-anchor':'middle','font-family':'Georgia,serif','font-size':19,fill:'#355346','letter-spacing':2},text);
  }
  return {actors,machine,banner,cake,table};
 }
@@ -206,14 +234,17 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
   if(task.kind==='coffee'){
    const enter=smoothstep(clamp(t/.16)),leave=smoothstep(clamp((t-.83)/.17));
    actors.forEach((actor,i)=>{
-    const x=(i?585:430)+(i?1:-1)*145*(1-enter+leave);
+    const mark=coffeeSet.people[i],x=mark+(i?1:-1)*145*(1-enter+leave);
     const settled=enter===1&&leave===0,angle=(i?-3:4)*enter*(1-leave);
-    const mark=i?585:430,entry=mark+(i?1:-1)*145;
+    const entry=mark+(i?1:-1)*145;
     move(actor.g,x,548,.69);
     actor.drive(x,enter<1?entry:mark,leave>0?entry:mark,.69,angle);
     // The near hand stays on the copier's top; the other hand owns the cup.
     const contactSide=i?'left':'right';
-    if(settled)handTo(actor,contactSide,i?{x:549,y:477}:{x:483,y:483},{x,y:548,scale:.69,angle});
+    if(settled){
+     const [padX,padY]=coffeeSet.pads[i];
+     handTo(actor,contactSide,{x:coffeeSet.x+padX*coffeeSet.scale,y:coffeeSet.y+padY*coffeeSet.scale},{x,y:548,scale:.69,angle});
+    }
     else actor.arm(contactSide);
     const sip=clamp((t-(i?.50:.28))/.035)-clamp((t-(i?.59:.37))/.035);
     const hand={x:(i?1:-1)*(33-10*sip),y:-57+(actor.mouthY+7+57)*sip};
@@ -224,15 +255,17 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
   const entering=smoothstep(clamp((t-.036)/.15)),leaving=smoothstep(clamp((t-.844)/.12));
   const erected=clamp((t-.20)/.10)*(1-clamp((t-.71)/.10));
   actors.forEach((actor,i)=>{
-   const target=[470,590,965,1080][i],direction=i<2?-1:1;
+   const target=[470,590,965,1009][i],direction=i<2?-1:1;
+   // The last holder stands one pace behind the cake, keeping the eye above the candle line.
+   const floor=i===3?533:548,scale=i===3?.63:.65;
    const stagger=clamp((t-i*.018)/.15),leave=clamp((t-.83-(3-i)*.014)/.12);
    const x=target+direction*160*(1-smoothstep(stagger)+smoothstep(leave));
-   move(actor.g,x,548,.65);
+   move(actor.g,x,floor,scale);
    const entry=target+direction*160;
-   actor.drive(x,stagger<1?entry:target,leave>0?entry:target,.65);
-   if(i===0||i===3){const side=i===0?'right':'left';
-    if(t>=.18&&t<=.83)handTo(actor,side,{x:i===0?474:1061,y:489},{x,y:548,scale:.65,angle:0});
-    else actor.arm(side);
+   actor.drive(x,stagger<1?entry:target,leave>0?entry:target,scale);
+   if(i===0||i===3){
+    if(t>=.18&&t<=.83)handTo(actor,'right',{x:i===0?bannerSet.left:bannerSet.right,y:489},{x,y:floor,scale,angle:0});
+    else actor.arm('right');
    }
    if(i===2){
     if(t<.20||t>.82)handTo(actor,'left',{x:946+(1-entering+leaving)*160,y:484.5},{x,y:548,scale:.65,angle:0});
@@ -243,7 +276,7 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
   show(cake,t>.06&&t<.97);move(cake,1000+(1-entering+leaving)*160,504,.75);
   show(banner,t>.18&&t<.83);
   const top=489-230*erected;
-  banner.querySelector('[data-banner-poles]').setAttribute('d',`M474 531 V${top} M1061 531 V${top}`);
+  banner.querySelector('[data-banner-poles]').setAttribute('d',`M${bannerSet.left} 531 V${top} M${bannerSet.right} 531 V${top}`);
   banner.querySelector('[data-banner-cloth]').setAttribute('transform',`translate(0 ${top}) scale(1 ${Math.max(.04,erected)}) translate(0 -259)`);
  }
  function foregroundProp(kind){

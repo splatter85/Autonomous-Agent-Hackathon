@@ -35,6 +35,32 @@ Derived from closeout results; agents write each result once.
 ```tokenslang-change
 {
   "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-946ac179d3968f038920",
+  "title": "F4 - Original background colleagues",
+  "summary": "F4 engineering scope independently qualified and published to origin/work/agent-visualizer-polish-f-20261129 at 4c66cf0bd7127c5af2f3b00fa195a68e3e4ff8fd; exact remote readback verified, main remains eefcaa2af4fb58d4824e2657c6e69523f64cc261.",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "agent-visualizer-polish-f-f4",
+    "why": "The supporting cast needed readable original identities and improved material/contact quality at native workshop scale.",
+    "checks": [
+      "15 focused Node tests pass.",
+      "Eight scene/room combinations and 24 phase samples independently reviewed in actual production and solo renders.",
+      "280 of 280 walking stance samples grounded with maximum 0.019 scene-pixel slip; 315 of 315 rolling travel frames show wheel rotation.",
+      "Independent actual-render reviewer and lead inspected original designs; F5 prop/occlusion refinements are separately tracked. Worker, E courier source and live desks preserved."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
   "id": "work-56e0f57a47421d3c68f4",
   "title": "F1 - Event inventory and registry",
   "summary": "227 catalog entries: 200 direct playable/configurable cases and 27 coupled/source-only references. Qualified source ed7107de5d7f3f5db958f51934bb4f55f0b716b4 is integrated and published to the isolated Package F stage target origin/work/agent-visualizer-polish-f-20261129. Main and the qualified Package E release remain intact.",

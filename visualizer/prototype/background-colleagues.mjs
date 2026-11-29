@@ -3,9 +3,9 @@ const SVG = 'http://www.w3.org/2000/svg';
 const DESIGNS = {
   lark: {walk:true, hip:47, span:13, shoulder:[20,-94], neck:-111, mouth:-127, stride:36, lift:10,
     enamel:['#f2e2c1','#bec6b2','#72877c','#425c58'], trim:['#fff1c7','#b99560','#664a36'], eye:'#f9db8b'},
-  spool: {walk:false, hip:35, span:22, shoulder:[29,-80], neck:-98, mouth:-110, stride:32, lift:0,
+  spool: {walk:false, hip:35, span:22, shoulder:[29,-80], neck:-98, mouth:-102, stride:32, lift:0,
     enamel:['#d7e6d9','#8ab8ae','#447e7b','#304d56'], trim:['#f1d7ae','#b68e61','#695344'], eye:'#c4efe0'},
-  pip: {walk:true, hip:34, span:17, shoulder:[23,-83], neck:-98, mouth:-111, stride:28, lift:8,
+  pip: {walk:true, hip:34, span:17, shoulder:[23,-83], neck:-98, mouth:-103, stride:28, lift:8,
     enamel:['#eee0cc','#bdabb9','#89778b','#4e5063'], trim:['#ffdda1','#be9365','#6e4f3e'], eye:'#b3e4e6'}
 };
 export const COLLEAGUE_DESIGNS = Object.freeze(Object.keys(DESIGNS));

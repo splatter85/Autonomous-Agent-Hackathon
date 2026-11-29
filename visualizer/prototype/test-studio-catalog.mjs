@@ -140,7 +140,7 @@ for (const [key,label,phases,requires,source] of [
   ['working-blink','Working blink',['Short blink','Eyes reopen'],attention,'awareness.js#createAwareness'],
   ['waiting','Waiting glance',['Wait','Look up and to the left','Return to base'],['Current, non-fixture source in a waiting phase with an active item, empty hands and a quiet scene. C-3PO is excluded.'],'polish.mjs#createMicroActing'],
   ['front-blink','Front-facing idle blink',['Return to front','Blink','Resume'],[...free,'Quiet personality interval; Pixel, Sonny or Atlas.'],'polish.mjs#createMicroActing'],
-  ['beat-nod','Music-beat nod',['Nod on the supplied beat','Resume'],[...free,'Verified music beat, eligible quiet interval, Pixel, Sonny or Atlas.'],'polish.mjs#createMicroActing'],
+  ['beat-nod','Music-bass head nod',['Follow repeated bass attacks','Return to the settled head pose'],['Actual music playback in the normal viewer; the studio remains silent.','Current quiet idle or safe head-down working evidence; all four Worker designs, with Atlas using its optic.','Suppressed during higher-priority interactions, reduced motion, manual posing, mute, pause, hiding or stale/unknown activity.'],'music-motion.mjs#createBassPulse'],
   ['recline-voice','Idle recline vocalization',['Recline','Occasional hum or C-3PO thought'],[...free,'Selected pass of the character’s idle rhythm and Sound on.'],idleSource],
   ['cast-rotation','Rotate the worker after a cycle',['Finish cycle','Wait for hands and desk to clear','Change to next cast member'],
     ['Automatic rotation enabled in an authored demo.'],'app.js#settleCharacterChoice']

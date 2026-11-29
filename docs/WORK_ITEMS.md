@@ -2944,9 +2944,9 @@
           "what": "F1 and F2 are complete and independently qualified on Windows Splatter. Published isolated stage target 8f259f35824f0f731833ac27002af7388cae19ca contains frozen runtime ed7107de5d7f3f5db958f51934bb4f55f0b716b4, 227 catalog entries, 200 direct controls, 27 references and verified 85-file standalone studio. Parent campaign active; F3-F6 planned. Main remains eefcaa2; no main promotion or live entry deployment.",
           "why": "Owner assigned Package F campaign and F1/F2 here, with three original supporting colleagues and remaining stages reserved for a new instance."
         },
-        "last_work_request": "9c4306a03af76a97aa45229e2a904aeaf5bebb8af3b5c5bc5d3619ab111f7f20",
+        "last_work_request": "d93c4bba720f6018c9ec846091fc8c617b687182a782ea337af129ec8e1c0749",
         "progress": {
-          "basis": "F1-F3 engineering scope delivered; F4/F5 implementation/review active; remaining F6 effort not estimated.",
+          "basis": "F1-F4 delivered; F5 visual/contact fixes passed independent review, music review and F6 final qualification remain.",
           "percent": null,
           "updated_on": "2026-11-29"
         },
@@ -3018,7 +3018,7 @@
         }
       },
       "id": "agent-visualizer-polish-f",
-      "next_action": "F3 is published/qualified at b733657. Finish original colleague art and independent review; complete supporting prop fixes and music-synchronous idle/working response; then F6 consolidated qualification and isolated publication.",
+      "next_action": "F1-F4 are published and engineering-qualified. Finish independent F5 music/source review, publish supporting prop and actual-bass motion refinements, then complete F6 matched performance/export qualification and isolated delivery.",
       "status": "active",
       "summary": "Owner assigned continuation F3 through F6 on Windows Splatter from published 769ce04. Build inspector/capture, three original supporting colleagues, confirmed scene refinements and consolidated qualification. Add actual music/bass-responsive head motion during eligible idle and head-down work. Preserve qualified E, isolated F target, live desks, AV16 and separate owner acceptance.",
       "title": "Package F - Animation Test Studio and Supporting Cast",
@@ -3295,20 +3295,74 @@
             "kind": "created",
             "recorded_at": "2026-11-29T19:18:46.206072+00:00"
           },
-          "events": [],
+          "events": [
+            {
+              "completed_revision": "fcb550ae4a8e5db4a843da95885f18da335c3d1f14b7bf866ef0596ae4d2bb7a",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "1712b82c-101f-5062-bade-53236d88bf36",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T21:19:18.068967+00:00",
+              "work_event_id": "work-946ac179d3968f038920"
+            }
+          ],
           "profile": "eutonos.work-attribution.v1"
         },
-        "last_work_request": "3f50e2b25a4f5a406a5ede8bb755ae124ea2a3480fa54dc22f2fa9bc59aee2ea",
+        "last_work_request": "37410922675db5802cc148d9654ffc0017970062e6723f7b90dc8a58b591a502",
         "progress": {
-          "basis": "Original art implemented in assigned files; actual-render/motion review underway.",
-          "percent": null,
+          "basis": "F4 engineering scope independently qualified and published to origin/work/agent-visualizer-polish-f-20261129 at 4c66cf0bd7127c5af2f3b00fa195a68e3e4ff8fd; exact remote readback verified, main remains eefcaa2af4fb58d4824e2657c6e69523f64cc261.",
+          "percent": 100,
           "updated_on": "2026-11-29"
-        }
+        },
+        "stage_assessment": {
+          "affected_stage_ids": [],
+          "basis": "Proceed with F5 supporting scene refinements and owner-requested actual-music motion, then F6 consolidated qualification.",
+          "changes": [],
+          "disposition": "unchanged"
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "fcb550ae4a8e5db4a843da95885f18da335c3d1f14b7bf866ef0596ae4d2bb7a",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "1712b82c-101f-5062-bade-53236d88bf36",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T21:19:18.068967+00:00",
+              "work_event_id": "work-946ac179d3968f038920"
+            },
+            "checks": [
+              "15 focused Node tests pass.",
+              "Eight scene/room combinations and 24 phase samples independently reviewed in actual production and solo renders.",
+              "280 of 280 walking stance samples grounded with maximum 0.019 scene-pixel slip; 315 of 315 rolling travel frames show wheel rotation.",
+              "Independent actual-render reviewer and lead inspected original designs; F5 prop/occlusion refinements are separately tracked. Worker, E courier source and live desks preserved."
+            ],
+            "date": "2026-11-29",
+            "id": "work-946ac179d3968f038920",
+            "result": "F4 engineering scope independently qualified and published to origin/work/agent-visualizer-polish-f-20261129 at 4c66cf0bd7127c5af2f3b00fa195a68e3e4ff8fd; exact remote readback verified, main remains eefcaa2af4fb58d4824e2657c6e69523f64cc261.",
+            "stage_assessment": {
+              "affected_stage_ids": [],
+              "basis": "Proceed with F5 supporting scene refinements and owner-requested actual-music motion, then F6 consolidated qualification.",
+              "changes": [],
+              "disposition": "unchanged"
+            },
+            "status": "completed",
+            "what": "Added three original background colleague rigs: Lark, Spool and Pip, including a Spool service variant for the fourth birthday station; retained choreography with simpler hands and distinct plated silhouettes, optics, stance and locomotion.",
+            "why": "The supporting cast needed readable original identities and improved material/contact quality at native workshop scale."
+          }
+        ]
       },
       "id": "agent-visualizer-polish-f-f4",
-      "next_action": "Implement and independently review Lark, Spool and Pip supporting rigs in actual full/solo bright/study scenes, preserving prior choreography.",
       "parent_id": "agent-visualizer-polish-f",
-      "status": "active",
+      "status": "completed",
       "summary": "Design and implement a few distinct original supporting robots with above-average materials, silhouettes, gait and contact; simpler hands than the main Worker; preserve established office choreography.",
       "title": "F4 - Original background colleagues",
       "type": "stage"
