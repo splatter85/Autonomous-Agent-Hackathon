@@ -150,6 +150,10 @@ def register(root: Path, *, order: str, slip, po: str, shipment: str, route: str
             raise DeskError(f'order {order} Message-ID: is {reply["message_id"]}, not {message_id}')
     elif sender or message_id:
         raise DeskError('a desk drop has no sender to reply to; its result goes to the output folder')
+    elif inside(root, SENDER_RECORDS / f'{order}.json').is_file():
+        raise DeskError(f'order {order} arrived by email (the capture route wrote {SENDER_RECORDS.as_posix()}/{order}.json); '
+                        'register it with --route email, even when no reply is due: the ledger records how it arrived, '
+                        'and a duplicate or superseded email order is simply never answered')
     slip_path = inside(root, slip)
     lines, issues, raw = slip_lines(read_table(slip_path, 'slip', (columns or {}).get('slip')), po, shipment)
     if not lines:
