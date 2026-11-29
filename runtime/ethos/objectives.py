@@ -70,11 +70,21 @@ def stop(root: Path, reason: str, receipt: dict | None = None) -> dict:
         return data
 
 
-def owner_release(root: Path, receipt: dict) -> dict:
-    """Release an owner hold from a verified owner input. Library only: no CLI path reaches this."""
+class Superseded(ValueError):
+    """The desk changed after the owner start was recorded; a newer STOP wins."""
+
+
+def owner_release(root: Path, receipt: dict, expected_revision: int | None = None) -> dict:
+    """Release an owner hold from a verified owner input. Library only: no CLI path reaches this.
+
+    With expected_revision the release happens only if the record is still at that revision,
+    checked under the same lock that writes it, so a STOP landing in between is never cleared.
+    """
     channel = owner_channel(receipt)
     with serialized(root, '.objectives-lock.sqlite'):
         data = load(root)
+        if expected_revision is not None and data.get('revision') != expected_revision:
+            raise Superseded('the desk changed after this owner start was recorded')
         if data['run'].get('owner_hold') is not True:
             raise ValueError('no owner hold in force; nothing to release')
         data['run'] = {'enabled': True, 'owner_hold': False, 'set_by': f'owner:{channel}',
