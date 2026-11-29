@@ -94,3 +94,5 @@ prototype/office-stories.mjs
 prototype/music-tags.mjs
 prototype/office-story-audio.mjs
 prototype/country-wardrobe.mjs
+prototype/desk-pop-shot.mjs
+prototype/desk-pop-board.mjs

@@ -70,3 +70,19 @@ G6 replaces the always-present fictional desk-pop counter with a digital board t
 The firing performance includes a readable muzzle flash, registered firearm/hand recoil and a side-ejected spent casing. Use bounded per-occurrence variations in hand position and firing angle that retain each cast's reachable pose and clear eyes/props. Sample the actual composed muzzle and barrel direction at the visible shot; align impact and falling debris with that ray. Keep the existing fictional scene, sound controls and higher-priority interruption policy.
 
 G7 adds independent rendered temporal checks for variation, both chain anchors, display/hold/retract timing, recoil/casing continuity and exact impact alignment, then regression/performance/export refresh and final native/Git closeout. No new real firearm functionality, live-source fact, main merge or desk deployment is involved.
+
+## G6 integration contract and lifetime
+
+G5 completed natively through write-batch-b24b69daff26eecb42222181. Qualified G5 runtime remains fba1743572ec0474b24715e1e47d4daaf624acba, with checkpoint records72b7d05ae4196eedc0f2533adf58443e16b6e262. G6 is now active.
+
+Exclusive additional files: art owns desk-pop-board.mjs and tests; music owns desk-pop-shot.mjs, tests and the narrow report/impact sound continuation; Studio owns the extended desk-pop recipe and independent native QA. Root retains app.js, living-workshop.mjs, styles/index, test/release registration and all Git/native records. Helpers rotate into independent review of the others' rendered work.
+
+The four-second Worker routine admits one fixed variation from a three-value cycle. A valid painted post-composition muzzle frame commits the actual shot, count, flash and sound. Merely crossing the nominal1850ms timestamp cannot increment the total. Both physical hand poses kick and recover; the casing detaches from the rendered side of the prop into scene coordinates. The recorded barrel origin/direction owns the ceiling-hit location even as the hand subsequently recoils.
+
+The visual board has one finite scene owner, two linked chain/roof/lug contacts, an800ms descent, a10000ms fully lowered hold and a760ms retraction. A repeated witnessed event updates the count and extends its hold without adding a second board. Each room has a calibrated clear window position. Worn Country hats remain eligible during the shot and must not hide the board's label or digits.
+
+The ordinary viewer preserves its existing tab-lifetime fictional total across Stop, reset, room/cast and source transitions. Those boundaries remove all temporary gun/casing/debris/board and cancel the occurrence's sounds. Studio explicitly resets the rehearsal total for each new case. Both the SVG digits and accessible announcement update in the witnessed frame. No count is persisted or interpreted as real work.
+
+The report and trim impact are separate local sound contacts on the existing bus. A narrowly identified same-occurrence continuation allows the trim contact during the report at accelerated Studio speed; unrelated optional sounds retain exclusion, fatigue, mute and cancellation policy.
+
+Studio reads the actual start and witnessed event, follows the same live clock through board retirement, and supports forward marks for flash, casing/recovery, impact, fallout, lowered board, late hold, retract and stow. A canceled run cannot create a future capture or score.

@@ -276,6 +276,10 @@ statusResizeObserver?.observe($('.stage-wrap'));
 syncPresentationControl();
 
 function getWorkerAttachments(){return readWorkerAttachments(rig,head,character);}
+function syncDeskPopCount(){
+ const count=life.snapshot().deskPops,label=count?'Desk pops '+count:'',output=$('#desk-pop-count');
+ if(output.textContent!==label)output.textContent=label;
+}
 function solveWorkerContact(side,target,base=pose){
  const native=rig.solveDecorativeContact?.(side,{angle:0,...target});
  return native?{...native,pose:{[side+'Contact']:{...native.contact}}}:solveContact(side,target,base);
@@ -285,7 +289,7 @@ function renderRig(){
  rig.setPose(renderedPose);head?.setPose(renderedPose);syncHeld();
  const attachments=getWorkerAttachments(),right=attachments?.right;
  countryWardrobe.updateContacts(attachments);
- life.updateContacts(right?.grip,right?.layer,attachments);
+ life.updateContacts(right?.grip,right?.layer,attachments);syncDeskPopCount();
  idlePerformance.updateContact(right?.grip,right?.layer);deskProps.updateContact(right?.grip,right?.layer);
  scene.setCastContact?.(rig.getAnchors());
 }
@@ -308,7 +312,7 @@ function sampleWardrobe({ambientIdle,handsFree,deskActive,lastOffice,lastWindow,
   (!!observation&&(!attachedSource||feedStatus!=='current'||observation.quality.activity!=='current'))||
   (STUDIO_MODE&&!studioWardrobe);
  const free=ambientIdle&&!busy&&handsFree&&!deskActive&&!receivingSample&&!idlePerformance.ownsPen&&
-  !lastOffice.foreground&&!lastOffice.background&&!lastOffice.reaction&&!lastOffice.pending&&!lastWindow?.event;
+  !lastOffice.foreground&&!lastOffice.background&&!lastOffice.reaction&&!lastOffice.pending&&lastOffice.scoreboard?.phase==='absent'&&!lastWindow?.event;
  const canHandle=free&&(before.handling||deskPoseSettled()&&Math.abs(renderedPose.recline??0)<.05);
  if(canHandle&&!blocked&&(before.handling||wanted&&before.state==='absent'||!wanted&&before.state==='worn')){
   clearMusicMotion({render:false});
@@ -331,7 +335,7 @@ function sampleWardrobe({ambientIdle,handsFree,deskActive,lastOffice,lastWindow,
 function deskSourceReady(){return deskSourceEligible({observation,attached:!!attachedSource,feedCurrent:feedStatus==='current',demoState:state});}
 // Reuse the bounded persisted discovery count; previews never advance a story.
 function comedyVariant(kind){return (discoveryJournal.snapshot().entries[kind]?.count??0)%2;}
-function deskAllowed(){return !countryWardrobe.snapshot().handling&&!disposed&&!receivingSample&&!busy&&!paused&&!document.hidden&&!manualOverride&&!appearanceLoading&&demoTransport!=='stopped'&&$('#office-life').checked&&!$('#reduced-motion').checked&&!Object.keys(held).length&&deskSourceReady();}
+function deskAllowed(){return life.snapshot().scoreboard.phase==='absent'&&!countryWardrobe.snapshot().handling&&!disposed&&!receivingSample&&!busy&&!paused&&!document.hidden&&!manualOverride&&!appearanceLoading&&demoTransport!=='stopped'&&$('#office-life').checked&&!$('#reduced-motion').checked&&!Object.keys(held).length&&deskSourceReady();}
 function deskPoseSettled(){return ['leftShoulder','leftElbow','leftWrist','rightShoulder','rightElbow','rightWrist','lean','recline','shiftX'].every(key=>Math.abs((renderedPose[key]??0)-(pose[key]??0))<=2);}
 function deskSnapshot(){return deskProps.snapshot()??(maintenance?{id:maintenance.id,kind:'wrist-check',preview:maintenance.preview,character,stage:maintenance.stage,progress:maintenance.progress,visible:true,canInteract:false,owner:'robot'}:deskReturn?{kind:'wrist-check',stage:'interrupt-return',interrupted:true,visible:true,canInteract:false}:null);}
 function syncDeskAction(task){
@@ -1408,7 +1412,7 @@ function idleFrame(now){
  const receivingContext=life.snapshot();
  receivingSample=receiving.step(animationTime,{enabled:!manualOverride&&!$('#hide-art').checked&&(!observation||!!attachedSource&&feedStatus==='current'),reduced,
   highWorkload:workshopPressure>.3||extraIntakeBusy||receiving.pendingCount>1,
-  competing:!$('#office-life').checked||countryWardrobe.snapshot().handling||!!(receivingContext.foreground||receivingContext.background||deskSnapshot()),
+  competing:!$('#office-life').checked||countryWardrobe.snapshot().handling||!!(receivingContext.foreground||receivingContext.background||receivingContext.scoreboard?.phase!=='absent'||deskSnapshot()),
   cameraBusy:presentationCamera.snapshot().phase!=='wide',allowCamera:!busy||!held.paper&&!held.pen});
  if(previousReceiving&&!receivingSample)void settleCharacterChoice(false);
  const freshIdle=idleEvidence({observation,feedCurrent:!!attachedSource&&feedStatus==='current',demoState:state});
@@ -1434,7 +1438,7 @@ function idleFrame(now){
  const country=STUDIO_MODE?!!studioWardrobe&&animationTime-studioWardrobe.start<6200:dj.getAudibleTrack?.()?.country===true;
  const planned=entertainmentDirector.step(animationTime,{
   enabled:!STUDIO_MODE&&decorativeAllowed&&!reduced, idle:ambientIdle,handsFree,busy,hidden:document.hidden,paused,reduced,stopped:demoTransport==='stopped',
-  scope:scope+'|'+room+'|'+character,room,peripheralEligible:ambientIdle&&handsFree&&!busy,deskEligible:deskAllowed()&&deskPoseSettled(),comedyEligible:deskAllowed()&&deskPoseSettled(),occupied:!!(wardrobe.handling||receivingSample||deskActive||lastOffice.foreground||lastOffice.background||lastOffice.reaction||lastWindow?.event||idlePerformance.ownsPen),
+  scope:scope+'|'+room+'|'+character,room,peripheralEligible:ambientIdle&&handsFree&&!busy,deskEligible:deskAllowed()&&deskPoseSettled(),comedyEligible:deskAllowed()&&deskPoseSettled(),occupied:!!(wardrobe.handling||lastOffice.scoreboard?.phase!=='absent'||receivingSample||deskActive||lastOffice.foreground||lastOffice.background||lastOffice.reaction||lastWindow?.event||idlePerformance.ownsPen),
   pending:!!lastOffice.pending,windowAllowed:atmosphereEnabled&&lastWindow?.room===room,weather:lastWindow?.weather.kind,
   night:lastWindow?.light.night,daylight:lastWindow?.light.daylight,birthdayUsed:lastOffice.birthdayUsed,nextPasserWalking:lastOffice.nextPasserWalking
  });
@@ -1446,12 +1450,12 @@ function idleFrame(now){
  const anchors=rig.getAnchors(),neck=anchors.sceneNeck??{x:768,y:450};
  if(life.snapshot().pending||lastOffice.foreground)clearMusicMotion({render:false});
  const lifeSample=life.sample(animationTime,{pose,character,room,resolveContact:rig.solveDecorativeContact,solveHand:solveWorkerContact,attachments:getWorkerAttachments(),country,headwearOccupied:wardrobe.state!=='absent',scope,enabled:$('#office-life').checked&&!manualOverride,reduced:$('#reduced-motion').checked,hidden:document.hidden,paused,stopped:demoTransport==='stopped',fresh:!observation||freshIdle,busy:busy||(!!observation&&!freshIdle),handsFree:handsFree&&!deskActive&&!wardrobe.handling,pressure:workshopPressure,automatic:false,admit:!wardrobe.handling&&!receivingSample&&!deskActive&&!lastWindow?.event&&!idlePerformance.ownsPen,crown:{x:neck.x,y:neck.y-({pixel:227,nexus:150,atlas:81,aureus:106}[character])}});
- lifeOverlay=lifeSample.pose;$('#desk-pop-count').textContent='Desk pops '+lifeSample.deskPops;
+ lifeOverlay=lifeSample.pose;
  if(hadLife||Object.keys(lifeOverlay).length)renderRig();
  const officeTask=lifeSample.foreground??lifeSample.background;
  encounter.sample('office',officeDiscovery(officeTask),officeTask,animationTime);
  const eligible=!wardrobe.handling&&!STUDIO_MODE&&$('#idle-motion').checked&&!receivingSample&&!manualOverride&&!busy&&freshIdle&&!Object.keys(held).length&&!deskActive;
- const officeQuiet=!wardrobe.handling&&!lifeSample.foreground&&!lifeSample.background&&!lifeSample.reaction;
+ const officeQuiet=!wardrobe.handling&&lifeSample.scoreboard?.phase==='absent'&&!lifeSample.foreground&&!lifeSample.background&&!lifeSample.reaction;
  updateAtmosphere(dt,atmosphereEnabled,!receivingSample&&ambientIdle&&!busy&&handsFree&&officeQuiet&&!deskActive&&!idlePerformance.ownsPen&&!life.snapshot().pending);
  updatePresentation({ambientIdle,officeQuiet});
  const quiet=officeQuiet&&!deskActive&&!atmosphere.snapshot()?.event;
@@ -1473,7 +1477,7 @@ function idleFrame(now){
  const nextHeadBob=musicEligible&&Number.isFinite(pulse)?Math.max(0,Math.min(1,pulse))*(musicWorking?.65:1):0;
  let musicNeedsRender=Math.abs(nextHeadBob-musicHeadBob)>.000001;
  if(musicNeedsRender)musicHeadBob=nextHeadBob;
- $('#stop-cycle').disabled=!wardrobe.handling&&!receivingSample&&!busy&&!deskActive&&!sample&&!lifeSample.foreground&&!lifeSample.background&&!lifeSample.reaction&&!atmosphere.snapshot()?.event;
+ $('#stop-cycle').disabled=lifeSample.scoreboard?.phase==='absent'&&!wardrobe.handling&&!receivingSample&&!busy&&!deskActive&&!sample&&!lifeSample.foreground&&!lifeSample.background&&!lifeSample.reaction&&!atmosphere.snapshot()?.event;
  if(!busy&&!eligible){if(Object.keys(sensoryOverlay).length||idleApplied){const keepMicro=microOverlay;clearSensory();musicNeedsRender=false;microOverlay=keepMicro;if(Object.keys(microOverlay).length)renderRig();}if(musicNeedsRender)renderRig();if(motion.startsWith('Idle ·'))phase(observation?'Settled source observations':'At rest');if(STUDIO_MODE)studioRuntime?.afterFrame(animationTime);requestAnimationFrame(idleFrame);return;}
  if((observation&&!eligible)||manualOverride||(!busy&&(!eligible||$('#reduced-motion').checked)&&!Object.keys(sensoryOverlay).length&&!idleApplied)){if(musicNeedsRender)renderRig();if(STUDIO_MODE)studioRuntime?.afterFrame(animationTime);requestAnimationFrame(idleFrame);return;}
  idleOverlay=sample?.pose??{};
@@ -1548,7 +1552,7 @@ if(STUDIO_MODE)void import('./test-studio-runtime.mjs').then(({createStudioRunti
  const resetStudio=()=>{
   ++appearanceRequest;++roomRequest;appearanceLoading=false;pendingCharacter=null;pendingArtworkRetry=null;
   studioOverlay={};studioCameraOffset=0;studioCameraKind=null;autoCinematics=false;syncPresentationControl();
-  resetSample();$('#office-life').checked=false;$('#idle-motion').checked=false;$('#auto-rotate').checked=false;
+  resetSample();life.resetDeskPops();syncDeskPopCount();$('#office-life').checked=false;$('#idle-motion').checked=false;$('#auto-rotate').checked=false;
   $('#working-personality').checked=true;$('#atmosphere-enabled').checked=false;
   clearAtmosphere();sound.setAmbientRoom(null);$('#hide-art').checked=false;svg.setAttribute('data-hide-character','false');
  };

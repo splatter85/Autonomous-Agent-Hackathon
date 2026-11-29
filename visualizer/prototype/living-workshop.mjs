@@ -7,12 +7,11 @@ import {createOfficeStories,SMOKE_STORY,SMOKE_DURATION_MS} from './office-storie
 import {mountBoss} from './office-boss.mjs';
 import {VEHICLE_DURATION,VEHICLE_KINDS,mountOfficeVehicle} from './office-vehicles.mjs';
 import {CART_STORY,CART_STORY_DURATION,storyVariant} from './office-comedy.mjs';
-import {CEILING_IMPACT_DELAY_MS,ceilingAim,ceilingHit,mountCeilingImpact} from './ceiling-impact.mjs';
+import {createDeskPopPerformance,DESK_POP_DURATION_MS,DESK_POP_SHOT_MS,DESK_POP_VARIANTS} from './desk-pop-shot.mjs';
+import {createDeskPopBoard} from './desk-pop-board.mjs';
 
 const NS='http://www.w3.org/2000/svg';
 const clamp=x=>Math.min(1,Math.max(0,x));
-const DESK_POP_DURATION_MS=4000, DESK_POP_SHOT_MS=1850;
-const DESK_POP_GRIP={x:-2,y:8};
 const APPROVAL_TARGETS={
  pixel:{x:965,y:475,angle:-50},
  nexus:{x:960,y:425,angle:-15},
@@ -29,9 +28,9 @@ const randomFrom=seed=>()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return(
 export function createLifePolicy({seed=14741}={}){
  const random=randomFrom(seed||1),seen=new Set();
  let now=0,foreground=null,background=null,reaction=null,pending=null,lastMedium=-Infinity,lastMajor=-Infinity;
- let nextOffice=45000,birthdayUsed=false,deskPops=0,serial=0,passers=0,lastContext=null,disposed=false;
+ let nextOffice=45000,birthdayUsed=false,deskPops=0,popSerial=0,serial=0,passers=0,lastContext=null,disposed=false;
  const finish=()=>{foreground=null;background=null;reaction=null;pending=null;nextOffice=now+45000;};
- function request(kind,id,{major=false,preview=false,variant=0,walking}={}){
+ function request(kind,id,{major=false,preview=false,variant,walking}={}){
   if(disposed||typeof id!=='string'||!id||seen.has(id))return false;
   if(!['arrival','completion','blocked',...Object.keys(DURATIONS)].includes(kind))return false;
   seen.add(id);if(seen.size>2048)seen.delete(seen.values().next().value);
@@ -40,6 +39,7 @@ export function createLifePolicy({seed=14741}={}){
   }
   pending={kind:kind==='completion'?(major?MAJOR[Math.floor(random()*MAJOR.length)]:'thumbs'):kind,id,preview,created:now};
   if(kind===CART_STORY)pending.variant=storyVariant(variant);
+  if(kind==='desk-pop'&&Number.isSafeInteger(variant))pending.variant=variant;
   if(preview&&kind==='passer'&&typeof walking==='boolean')pending.walking=walking;
   return true;
  }
@@ -62,6 +62,7 @@ export function createLifePolicy({seed=14741}={}){
    if(safe&&!(kind==='hat'&&context.headwearOccupied)&&(preview||now-lastMedium>=30000)&&(!isMajor||preview||now-lastMajor>=300000)){
     const task={kind,id,start:now,popCounted:false,preview};
     if(kind===CART_STORY)task.variant=pending.variant;
+    if(kind==='desk-pop')task.variant=pending.variant??(popSerial++%DESK_POP_VARIANTS);
     if(kind==='passer'&&typeof pending.walking==='boolean')task.walking=pending.walking;
     if(isBackground){background=task;if(kind==='birthday'&&!preview)birthdayUsed=true;}
     else {foreground=task;lastMedium=now;if(isMajor)lastMajor=now;}
@@ -78,13 +79,16 @@ export function createLifePolicy({seed=14741}={}){
    // Alternate locomotion without consuming random numbers used for scheduling.
    background.walking=Boolean(passers++%2);
   }
-  // One semantic occurrence, counted at the actual rendered gag trigger.
-  let pop=false;
-  if(foreground?.kind==='desk-pop'&&!foreground.popCounted&&now-foreground.start>=DESK_POP_SHOT_MS){foreground.popCounted=true;deskPops++;pop=true;}
+  // A scheduled threshold is not a witnessed shot. Only the rendered controller
+  // may commit the current occurrence through recordDeskPop after valid CTMs.
   const view=task=>task?{...task,progress:clamp((now-task.start)/DURATIONS[task.kind])}:null;
-  return {foreground:view(foreground),background:view(background),reaction:context.character==='aureus'?null:reaction,deskPops,pop,pressure,pace:context.busy?1+pressure*.15:1};
+  return {foreground:view(foreground),background:view(background),reaction:context.character==='aureus'?null:reaction,deskPops,pressure,pace:context.busy?1+pressure*.15:1};
  }
- return {request,step,cancel(){finish();lastContext=null;},dispose(){disposed=true;finish();seen.clear();},snapshot:()=>({deskPops,birthdayUsed,seen:seen.size,pending:pending?.kind??null,nextPasserWalking:Boolean(passers%2)})};
+ function recordDeskPop(id){
+  if(disposed||foreground?.kind!=='desk-pop'||foreground.id!==id||foreground.popCounted||now-foreground.start<DESK_POP_SHOT_MS||now-foreground.start>=DESK_POP_DURATION_MS)return null;
+  foreground.popCounted=true;return ++deskPops;
+ }
+ return {request,step,recordDeskPop,resetDeskPops(){deskPops=0;},cancel(){finish();lastContext=null;},dispose(){disposed=true;finish();seen.clear();},snapshot:()=>({deskPops,birthdayUsed,seen:seen.size,pending:pending?.kind??null,nextPasserWalking:Boolean(passers%2)})};
 }
 
 function node(parent,tag,attrs={},text){
@@ -204,16 +208,23 @@ function hatReachPath(resolve,base,crown,character){
 export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},onCancelStory=()=>{},seed=14741}={}){
  const policy=createLifePolicy({seed});
  const officeStory=createOfficeStories({scene,mountBoss,onCue,cancelCues:onCancelStory});
- let storyError=null;
+ let storyError=null,shotError=null,lastDeskPop=null,lastSceneContext=null;
+ const scoreboard=createDeskPopBoard({parent:scene.officeLayer});
+ const deskPop=createDeskPopPerformance({scene,svg,onCue,cancelCues:onCancelStory,onShot(event){
+  const count=policy.recordDeskPop(event.id);if(count===null)return;
+  const shot=deskPop.snapshot();
+  lastDeskPop={...event,start:shot.start,at:event.time,count};latest.deskPops=count;
+  scoreboard.record({id:event.id,count,time:event.time,room:event.room});
+ }});
  // The copier belongs to the room, independently of transient colleague visits.
  const fixtures=node(scene.officeLayer,'g',{'data-life-layer':'fixtures','aria-hidden':'true'});
  const machine=copier(fixtures);move(machine,coffeeSet.x,coffeeSet.y,coffeeSet.scale);
  const rear=node(scene.officeLayer,'g',{'data-life-layer':'rear','aria-hidden':'true'});
  const front=node(scene.propsLayer,'g',{'data-life-layer':'celebration','aria-hidden':'true'});
- let backgroundId=null,background=null,foregroundId=null,prop=null,lastCue=null,disposed=false,latest={deskPops:0,pace:1},hatOnHead=null,hatLow=false,gesturePlan=null,exchange=null,retirement=null,lastTime=0,deskPopShot=null;
+ let backgroundId=null,background=null,foregroundId=null,prop=null,lastCue=null,disposed=false,latest={deskPops:0,pace:1},hatOnHead=null,hatLow=false,gesturePlan=null,exchange=null,retirement=null,lastTime=0;
  function clearRetirement(){retirement?.remove();retirement=null;}
  function clearRear({retire=false}={}){if((exchange&&(exchange.greet||exchange.respond)&&!exchange.finished)||background?.vehicle?.needsCancel())onCancelCue();exchange=null;if(retire&&background?.vehicle){clearRetirement();retirement=background.vehicle.retire(scene.officeLayer,lastTime);}else clearRetirement();rear.replaceChildren();backgroundId=null;background=null;}
- function clearFront(){officeStory.cancel();gesturePlan?.clip?.remove();prop?.remove();front.replaceChildren();foregroundId=null;prop=null;hatOnHead=null;hatLow=false;gesturePlan=null;deskPopShot=null;if(!disposed&&front.parentNode!==scene.propsLayer)scene.propsLayer.append(front);}
+ function clearFront(){officeStory.cancel();deskPop.cancel();gesturePlan?.clip?.remove();prop?.remove();front.replaceChildren();foregroundId=null;prop=null;hatOnHead=null;hatLow=false;gesturePlan=null;if(!disposed&&front.parentNode!==scene.propsLayer)scene.propsLayer.append(front);}
  function updateRear(task,context){
   if(!task){if(backgroundId)clearRear({retire:context.busy&&!context.hidden&&!context.paused&&!context.reduced&&context.enabled!==false&&context.fresh!==false});return;}
   if(backgroundId!==task.id){clearRear();backgroundId=task.id;background=sceneBackground(rear,task,onCue);}
@@ -318,13 +329,6 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
    node(g,'path',{d:'M-10 -23 L14 -34 M-11 -8 L13 -19',stroke:'#607e74','stroke-width':5});
    for(let i=0;i<12;i++)node(g,'path',{'data-confetti':i,d:'M0 -44 q4 -6 9 -3',
     stroke:['#f5d591','#a5dfd2','#efaaa0'][i%3],'stroke-width':3.8,'stroke-linecap':'round',fill:'none'});
-  }else if(kind==='desk-pop'){
-   node(g,'path',{d:'M-6 16 L-10 1 L-10 -39 Q-10 -45 -5 -45 H1 Q6 -45 6 -39 V-5 L11 1 L12 12 L4 12 L4 26 H-4Z',fill:'#53675e',stroke:'#c5bc9c','stroke-width':2});
-   node(g,'path',{d:'M-9 -37 H5 M-9 -31 H5',stroke:'#c6a66b','stroke-width':2.5});
-   const muzzle=node(g,'g',{'data-desk-pop-muzzle':'',transform:'translate(-2 -45)'});
-   const flash=node(muzzle,'g',{'data-pop-puff':true,opacity:0});
-   node(flash,'path',{d:'M0 0 L-8 -9 L-4 -10 L-5 -20 L0 -14 L6 -24 L5 -11 L11 -12 L6 -5Z',fill:'#efc377',stroke:'#9c7044','stroke-width':1});
-   node(flash,'path',{d:'M0 -2 L-3 -10 L1 -8 L5 -17 L4 -7Z',fill:'#fff2c0'});
   }else if(kind==='fireworks'){
    for(let burst=0;burst<3;burst++){
     const shell=node(g,'g',{'data-firework-burst':burst,opacity:0});
@@ -340,6 +344,17 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
  function gesture(task,context){
   if(!task)return {};
   const {kind,progress:t}=task,base=context.pose||{};
+  if(kind==='desk-pop'){
+   if(foregroundId!==task.id){
+    clearFront();shotError=null;foregroundId=task.id;
+    const basePose={...base,recline:0,lean:0,view:'front',viewWeights:{front:1},tilt:0};
+    gesturePlan={basePose,pendingShot:{id:task.id,character:context.character,room:context.room,start:task.start,basePose,
+     resolveContact:context.solveHand,variant:task.variant,preview:task.preview}};
+   }
+   const frame=deskPop.sample(lastTime);task.phase=frame.stage??'Preparing the prop';
+   task.payoff=!!deskPop.snapshot()?.fired;task.visible=task.payoff;
+   return {...gesturePlan.basePose,...frame.pose};
+  }
   if(kind===SMOKE_STORY){
    if(foregroundId!==task.id){
     clearFront();foregroundId=task.id;storyError=null;
@@ -370,13 +385,10 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
     }
    }else {
     const salute=APPROVAL_TARGETS[context.character]??APPROVAL_TARGETS.pixel;
-    // Atlas's exposed arm arch stays connected at this lower, outward reach.
-    const deskPop=context.character==='atlas'?{x:945,y:461,angle:-42}:{x:946,y:372,angle:-80};
-    const targets={thumbs:salute,blower:{x:866,y:414,angle:0},popper:{x:917,y:442,angle:-55},'desk-pop':deskPop};
+    const targets={thumbs:salute,blower:{x:866,y:414,angle:0},popper:{x:917,y:442,angle:-55}};
     const nativeApproval=kind==='thumbs'&&context.character==='nexus'&&context.resolveContact?approvalReach(context.resolveContact,base,salute):null;
     const shiftX=kind==='thumbs'&&['pixel','aureus'].includes(context.character)?24:base.shiftX||0;
-    gesturePlan={nativeApproval,edge:kind==='desk-pop'?ceilingAim(context.room):null,
-     solved:nativeApproval?null:solveContact('right',targets[kind]||salute,{...base,shiftX,recline:0,lean:0})};
+    gesturePlan={nativeApproval,solved:nativeApproval?null:solveContact('right',targets[kind]||salute,{...base,shiftX,recline:0,lean:0})};
    }
   }
   let visible=weight>0,solved=gesturePlan.solved;
@@ -418,7 +430,7 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
    pose.rightArmDepth=kind==='hat'&&hatLow?'behind':'front';
   }
   if(kind==='thumbs'&&context.character!=='pixel')pose.tilt=(base.tilt||0)+Math.sin(t*Math.PI)*(context.character==='aureus'?1.5:3);
-  if(context.character!=='aureus'){pose.expression=kind==='desk-pop'?'surprised':'delighted';pose.view='front';pose.viewWeights={front:1};}
+  if(context.character!=='aureus'){pose.expression='delighted';pose.view='front';pose.viewWeights={front:1};}
   if(kind!=='thumbs'){
    show(prop,visible);
    if(kind==='fireworks'){
@@ -459,7 +471,13 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
  }
  function sample(time,context={}){
   if(disposed)return {foreground:null,background:null,reaction:null,pose:{},deskPops:latest.deskPops,pace:1};
-  lastTime=time;if(retirement&&(context.hidden||context.paused||context.reduced||context.stopped||context.enabled===false||context.fresh===false||!retirement.sample(time)))clearRetirement();
+  lastTime=time;
+  const changed=lastSceneContext&&(lastSceneContext.room!==context.room||lastSceneContext.character!==context.character||lastSceneContext.scope!==context.scope);
+  const cut=changed||context.hidden||context.paused||context.reduced||context.stopped||context.enabled===false||context.fresh===false||context.busy;
+  if(cut){scoreboard.cancel();lastDeskPop=null;}
+  lastSceneContext={room:context.room,character:context.character,scope:context.scope};
+  scoreboard.sample(time);
+  if(retirement&&(context.hidden||context.paused||context.reduced||context.stopped||context.enabled===false||context.fresh===false||!retirement.sample(time)))clearRetirement();
   latest=policy.step(time,context);const rearPose=updateRear(latest.background,context);
   if(!latest.foreground){if(foregroundId)clearFront();}
   const pose={...rearPose,...gesture(latest.foreground,context)};
@@ -475,38 +493,7 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
     pose.viewWeights=source==='front'?{front:1}:{[source]:1-weight,front:weight};
    }
   }
-  return {...latest,pose};
- }
- function updateDeskPop(grip,task){
-  const edge=gesturePlan.edge;
-  const rotation=Math.atan2(edge.x-grip.x,grip.y-edge.y)*180/Math.PI;
-  const at=propAtGrip(grip,{point:DESK_POP_GRIP,rotation});
-  move(prop,at.x,at.y,1,at.rotation);
-  const elapsed=task.progress*DESK_POP_DURATION_MS;
-  if(elapsed<DESK_POP_SHOT_MS)return;
-  if(!deskPopShot){
-   // Project the barrel's real rendered SVG origin and direction back into
-   // scene coordinates, including the active cast grip layer transform.
-   const muzzle=prop.querySelector('[data-desk-pop-muzzle]');
-   const projected=muzzle.getCTM(), sceneMatrix=svg.getCTM();
-   if(!projected||!sceneMatrix)return;
-   const matrix=sceneMatrix.inverse().multiply(projected);
-   const origin={x:matrix.e,y:matrix.f};
-   const forward={x:matrix.e-matrix.c,y:matrix.f-matrix.d};
-   deskPopShot={at:elapsed,hit:ceilingHit(origin,forward,edge),fallout:null};
-   if(lastCue!==task.id){lastCue=task.id;onCue('desk-pop',{id:'life-'+task.id,x:origin.x,decorative:true});}
-  }
-  // Audio and visuals both measure from the rendered shot, including when
-  // the presentation clock crosses the threshold on a late frame.
-  const age=elapsed-deskPopShot.at;
-  const flash=prop.querySelector('[data-pop-puff]');
-  flash.setAttribute('opacity',1-clamp(age/112));
-  flash.setAttribute('transform',`scale(${.86+.22*clamp(age/112)})`);
-  const impactAge=age-CEILING_IMPACT_DELAY_MS;
-  if(deskPopShot.hit&&impactAge>=0){
-   deskPopShot.fallout??=mountCeilingImpact(front,deskPopShot.hit);
-   deskPopShot.fallout.sample(impactAge);
-  }
+  return {...latest,pose,scoreboard:scoreboard.snapshot(),shot:deskPop.snapshot(),lastDeskPop};
  }
  function updateContacts(grip,gripLayer,attachments){
   if(disposed)return;
@@ -519,6 +506,16 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
     return;
    }
   }
+  if(gesturePlan?.pendingShot&&attachments){
+   const options=gesturePlan.pendingShot;delete gesturePlan.pendingShot;
+   if(!deskPop.begin({...options,attachments})){
+    policy.cancel();clearFront();scoreboard.cancel();lastDeskPop=null;
+    latest={...latest,foreground:null,background:null,reaction:null};shotError='The desk-pop pose is outside the Worker reach.';return;
+   }
+  }
+  deskPop.updateContacts(attachments);
+  const shot=deskPop.snapshot();
+  if(shot&&latest.foreground?.kind==='desk-pop'){latest.foreground.phase=shot.stage;latest.foreground.payoff=shot.fired;latest.foreground.visible=shot.fired;}
   officeStory.updateContacts(attachments);
   const story=officeStory.snapshot();
   if(story&&latest.foreground?.kind===SMOKE_STORY){latest.foreground.phase=story.stage;latest.foreground.payoff=story.payoff;}
@@ -535,8 +532,7 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
     clip.set(placement);if(!headOwned)move(prop,placement.hat.x,placement.hat.y,1,placement.hat.angle);
    }else if(handOwned&&grip){
     const kind=prop.getAttribute('data-celebration');
-    if(kind==='desk-pop')updateDeskPop(grip,latest.foreground);
-    else {
+    {
      const point=kind==='hat'?{x:34,y:0}:kind==='popper'?{x:0,y:18}:{x:0,y:0};
      const at=propAtGrip(grip,{point,rotation:['hat','blower','popper'].includes(kind)?0:grip.angle+70});
      move(prop,at.x,at.y,1,at.rotation);
@@ -548,14 +544,16 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
   if(front.parentNode!==target)target.append(front);
  }
  return {sample,observe:policy.request,updateContacts,
-  preview(kind,{variant=0,walking}={}){storyError=null;return policy.request(kind,'preview-'+Date.now()+'-'+Math.random(),{preview:true,variant,walking});},
-  cancel({retire=false}={}){if(disposed)return;storyError=null;policy.cancel();clearRear({retire});clearFront();latest={...latest,foreground:null,background:null,reaction:null};},
+  preview(kind,{variant,walking}={}){storyError=null;shotError=null;return policy.request(kind,'preview-'+Date.now()+'-'+Math.random(),{preview:true,variant,walking});},
+  resetDeskPops(){scoreboard.cancel();lastDeskPop=null;policy.resetDeskPops();latest.deskPops=0;},
+  cancel({retire=false}={}){if(disposed)return;storyError=null;shotError=null;scoreboard.cancel();lastDeskPop=null;lastSceneContext=null;policy.cancel();clearRear({retire});clearFront();latest={...latest,foreground:null,background:null,reaction:null};},
   snapshot(){
    const task=latest.background;
    return {...policy.snapshot(),foreground:latest.foreground?.kind??null,background:task?.kind??null,
     reaction:latest.reaction?.kind??null,retiring:!!retirement,story:officeStory.snapshot(),storyError,
+    shot:deskPop.snapshot(),shotError,lastDeskPop,scoreboard:scoreboard.snapshot(),
     ...(task?.kind===CART_STORY?{backgroundTask:{...task}}:{})};
   },
-  dispose(){if(disposed)return;disposed=true;clearRear();policy.dispose();clearFront();officeStory.dispose();rear.remove();front.remove();fixtures.remove();latest={...latest,foreground:null,background:null,reaction:null};}
+  dispose(){if(disposed)return;disposed=true;clearRear();policy.dispose();clearFront();officeStory.dispose();deskPop.dispose();scoreboard.dispose();rear.remove();front.remove();fixtures.remove();latest={...latest,foreground:null,background:null,reaction:null};}
  };
 }

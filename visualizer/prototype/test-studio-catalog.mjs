@@ -160,7 +160,7 @@ for (const [kind,label,phases] of [
   ['popper','Party popper',['Raise popper','Release confetti','Confetti falls','Lower']],
   ['blower','Paper blower',['Raise pump','Compress bellows','Paper ribbon unfolds','Retract and lower']],
   ['fireworks','Fireworks',['First burst','Second burst','Third burst','Fade']],
-  ['desk-pop','Fictional desk pop',['Raise prop','Registered flash and ceiling effect','Recovery','Lower']],
+  ['desk-pop','Fictional desk pop',['Raise prop','Flash and recoil','Casing and ceiling reaction','Lower the prop','Scoreboard descends','Hold the total','Retract the board']],
   ['coffee','Copier coffee break',['Two colleagues enter','Lean on copier','First sip','Second sip','Leave']],
   ['birthday','Birthday gathering',['Enter','Bring table and cake','Raise banner','Gather','Lower banner','Remove table and cake','Exit']]
 ]) add('office',kind,label,'life',{kind},phases,free,lifeSource);
@@ -257,7 +257,7 @@ const audioNames = {
   'cart-roll':'Cart wheels','cart-chime':'Cart chime','top-contact':'Spinning top contact',
   'keepsake-contact':'Keepsake contact','joint-check':'Wrist check','duck-squeak':'Duck squeak',
   'pen-tap':'Pen tap','wake-soft':'Soft wake voice','wake-alarm':'Alarm clock','wake-bird':'Wake bird',
-  hat:'Party hat',fireworks:'Fireworks','desk-pop':'Fictional desk pop',popper:'Party popper',blower:'Paper blower',
+  hat:'Party hat',fireworks:'Fireworks','desk-pop':'Fictional desk pop','desk-pop-impact':'Ceiling plaster and grit',popper:'Party popper',blower:'Paper blower',
   'office-lighter':'Lighter strike','office-drag':'Quiet drag','office-boss':'Bell’s reprimand','office-extinguish':'Stub extinguishes',
   'motif-success':'Success motif','motif-wonder':'Wonder motif','motif-rhythm':'Rhythm motif',
   director:'Director cue',continuity:'Continuity cue'

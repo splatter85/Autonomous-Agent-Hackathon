@@ -31,6 +31,19 @@ test('every published recipe has repeatable finite PCM, edge fades, and distinct
     assert.equal(Math.abs(samples[0]),0,name);assert.ok(Math.abs(samples.at(-1))<.003,name);
   }
 });
+test('the painted trim can overlap only its own active report in a fast rehearsal',async()=>{
+  const {sound,event,advance,sources}=mockAudio();await sound.setEnabled(true);
+  assert.equal(event('desk-pop','one-flash',{decorative:true}),true);advance(65);
+  assert.equal(event('desk-pop-impact','wrong-trim',{follows:'other-flash'}),false);
+  assert.equal(event('desk-pop-impact','one-trim',{follows:'one-flash',reduced:true}),false);
+  assert.equal(event('desk-pop-impact','one-trim',{follows:'one-flash'}),false,'a suppressed contact is consumed');
+  assert.equal(event('desk-pop-impact','one-painted-trim',{follows:'one-flash'}),true);
+  assert.equal(event('popper','foreign',{follows:'one-flash'}),false);
+  assert.equal(sound.snapshot().active,2);sound.cancelByPrefix('one-');
+  assert.equal(sound.snapshot().active,0);assert.ok(sources.every(s=>s.stopTime>1));
+  assert.equal(event('desk-pop-impact','after-cut',{follows:'one-flash'}),false);
+});
+
 test('voice recipes differentiate the cast and Continuity stays over 8 dB below Director',()=>{
   const spectra=new Set(['pixel','nexus','atlas','aureus'].map(character=>synthesizeCue('thought',{character}).samples[1677]));
   assert.equal(spectra.size,4);

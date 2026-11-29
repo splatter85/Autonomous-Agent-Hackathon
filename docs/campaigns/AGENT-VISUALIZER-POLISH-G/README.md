@@ -11,11 +11,11 @@ Qualified E, all earlier records, live entry copies, concurrent Builder work and
 | Stage | Current work | Scope |
 | --- | --- | --- |
 | G1 | Completed and published at 98a213e | Reproduced Studio/audio/contact defects and permanent copier. |
-| G2 | Active, integrated candidate under independent review | Post-composed attachments, both grips, exclusive headwear and finite story ownership. |
-| G3 | Active, integrated candidate under independent review | Seven cowboy hats, physical dressing, four-folder music and durable local storage. |
-| G4 | Active, independently reviewed candidate | Cigarette/lighter gag and original boss Bell, with full interruption cleanup. |
-| G5 | Planned | Combined regression, native render/motion, performance and first standalone checkpoint. |
-| G6 | Planned after G5 | Digital desk-pop board on two chains, witnessed-shot counting, casing/recoil/variation and actual muzzle-ray impact. |
+| G2 | Completed at fba1743 | Post-composed attachments, both grips, exclusive headwear and finite story ownership. |
+| G3 | Completed at fba1743 | Seven cowboy hats, physical dressing, four-folder music and durable local storage. |
+| G4 | Completed at fba1743 | Cigarette/lighter gag and original boss Bell, with full interruption cleanup. |
+| G5 | Completed, qualified checkpoint | Combined regression, native render/motion, performance and first standalone checkpoint. |
+| G6 | Active | Digital desk-pop board on two chains, witnessed-shot counting, casing/recoil/variation and actual muzzle-ray impact. |
 | G7 | Planned | Extended final qualification, standalone release and exact native/Git closeout. |
 
 Root alone integrates Git and native records. Three native GPT-6.2 Astra Ultra helpers own exclusive studio/story, art and music scopes and rotate into independent actual-render and motion review.

@@ -17,7 +17,7 @@ export function createStudioRuntime(env) {
   let ready=false, activeId=null, phase='Preparing the workshop', running=false, error=null;
   let generation=0, mode=null, started=0, intervention=null, seenActive=false;
   const inspector=createInspector(env.svg), captureClock=createCaptureClock();
-  let repeat=false, admitted=false, iteration=1, runContext={};
+  let repeat=false, admitted=false, iteration=1, runContext={}, deskPop=null;
   const canRepeat=()=>!!CAPTURE_RECIPES[activeId]&&!captureClock.state&&!env.snapshot().sound;
   const performers=createStudioPerformers({
     idlePerformance:env.idlePerformance,
@@ -27,22 +27,38 @@ export function createStudioRuntime(env) {
     onCue:env.cue
   });
   const supportedIds=Object.freeze(STUDIO_EVENTS.filter(item=>actions.has(item.action)).map(item=>item.id));
+  // The foreground Worker releases its prop before the board finishes. Observe
+  // both canonical owners after their render, preserving the same run origin.
+  function observeDeskPop(time,life) {
+    const shot=life.shot,board=life.scoreboard;
+    if(!deskPop&&Number.isFinite(shot?.start))deskPop={id:shot.id,start:shot.start,variant:shot.variant,witness:null,retracting:false};
+    if(!deskPop||!board)return;
+    if(shot?.fired&&!deskPop.witness){
+      const record=life.lastDeskPop;
+      deskPop.witness={...(record?.id===shot.id?record:{}),id:shot.id,start:shot.start,variant:shot.variant,
+        time:shot.shotTime,elapsedMs:shot.shotElapsedMs,count:life.deskPops};
+    }
+    if(board.phase==='retracting')deskPop.retracting=true;
+    const boardStage={descending:'Scoreboard descends',holding:'Scoreboard holds the total',retracting:'Scoreboard retracts',absent:'Scoreboard stowed'};
+    deskPop.view={id:deskPop.id,elapsedMs:Math.max(0,time-deskPop.start),variant:deskPop.variant,shot:shot??null,witness:deskPop.witness,
+      scoreboard:board,count:life.deskPops,stage:shot?.stage??boardStage[board.phase]};
+  }
   function status() {
     const context=env.snapshot();
     // Work tweens can render after the idle callback in the same native frame.
     const story=mode==='life'?context.life?.story??null:null;
     const wardrobe=mode==='wardrobe'?context.wardrobe??null:null;
-    const observedPhase=running&&mode==='work'?context.phase:wardrobe?wardrobePhase(wardrobe):story?.stage??phase;
+    const observedPhase=running&&mode==='work'?context.phase:wardrobe?wardrobePhase(wardrobe):story?.stage??(running?deskPop?.view?.stage:null)??phase;
     return {version:1,ready,activeId,phase:observedPhase,running,paused:env.transport.paused,
       character:context.character,room:context.room,styles:context.styles,
       sound:context.sound,reducedMotion:context.reducedMotion,speed:env.transport.speed,
-      generation,story,wardrobe,inspection:inspector.state,capture:captureClock.state?{...captureClock.state,generation}:null,
+      generation,story,wardrobe,deskPop:deskPop?.view?structuredClone(deskPop.view):null,inspection:inspector.state,capture:captureClock.state?{...captureClock.state,generation}:null,
       repeat,iteration,
       capabilities:{repeat:running&&canRepeat(),capture:admitted&&registry.get(activeId)?.action!=='audio'&&(env.transport.paused||!running)&&!error,pause:running,resume:running&&env.transport.paused,stop:true,reset:true,speed:registry.get(activeId)?.action==='audio'?false:speeds},
       supportedIds,error,source:'synthetic-only'};
   }
   function clean(label) {
-    admitted=false;captureClock.clear();performers.clear();mode=null;intervention=null;seenActive=false;running=false;
+    admitted=false;deskPop=null;captureClock.clear();performers.clear();mode=null;intervention=null;seenActive=false;running=false;
     env.transport.paused=false;env.setPaused(false);env.reset();phase=label;
   }
   function finish(label='Finished') {
@@ -235,6 +251,17 @@ export function createStudioRuntime(env) {
       }else if(seenActive)finish('Finished - '+registry.get(activeId).label);
     }else if(mode==='life'){
       const task=s.life;
+      if(activeId==='office.desk-pop'){
+        const board=task.scoreboard;
+        if(task.shotError){fail(new Error(task.shotError),generation);return false;}
+        if(task.shot||task.foreground||task.pending||board&&board.phase!=='absent')seenActive=true;
+        else if(seenActive){
+          if(!deskPop?.witness||!deskPop.retracting){fail(new Error('The desk-pop rehearsal was interrupted before the scoreboard finished.'),generation);return false;}
+          const clock=captureClock.state,stowed=CAPTURE_RECIPES[activeId].at(-1).ms;
+          if(!(clock&&!clock.reached&&clock.targetMs===stowed))finish('Finished - '+registry.get(activeId).label);
+        }
+        return false;
+      }
       if(activeId==='office.smoke-break'&&task.storyError){fail(new Error(task.storyError),generation);return false;}
       if(task.foreground||task.background||task.reaction||task.pending){seenActive=true;phase=task.story?.stage??task.foreground??task.background??task.reaction??task.pending;}
       else if(seenActive)finish('Finished - '+registry.get(activeId).label);
@@ -245,17 +272,22 @@ export function createStudioRuntime(env) {
     return false;
   }
   function afterFrame(time) {
-    if(!running||env.transport.paused||!captureClock.state)return;
+    if(!running||env.transport.paused)return;
+    const hasBoard=mode==='life'&&activeId==='office.desk-pop';
+    if(!hasBoard&&!captureClock.state)return;
     const state=env.snapshot();
+    if(hasBoard)observeDeskPop(time,state.life);
+    if(!captureClock.state)return;
     const story=mode==='life'&&activeId==='office.smoke-break'?state.life.story:null;
-    if(mode==='receiving'&&!state.receiving||mode==='life'&&!(activeId==='office.smoke-break'?story:state.life.background))return;
+    if(mode==='receiving'&&!state.receiving)return;
+    if(mode==='life'&&!(hasBoard?deskPop:activeId==='office.smoke-break'?story:state.life.background))return;
     const wardrobe=mode==='wardrobe'?state.wardrobe:null;
     if(mode==='wardrobe'&&!Number.isFinite(wardrobe?.elapsedMs))return;
-    const elapsed=story?.elapsedMs??wardrobe?.elapsedMs;
+    const elapsed=deskPop?.view?.elapsedMs??story?.elapsedMs??wardrobe?.elapsedMs;
     if(!captureClock.observe(time,Number.isFinite(elapsed)?time-elapsed:null))return;
     if(wardrobe)phase=wardrobePhase(wardrobe);
     if(mode==='receiving')phase=state.receiving.stage;
-    if(mode==='life')phase=story?.stage??state.life.background;
+    if(mode==='life')phase=deskPop?.view?.stage??story?.stage??state.life.background;
     env.transport.paused=true;env.setPaused(true);
   }
   async function capture(){
@@ -264,10 +296,10 @@ export function createStudioRuntime(env) {
     const point=state.capture?.reached?bookmark(activeId,state.capture.targetMs):null;
     const metadata={version:1,source:state.source,eventId:activeId,phase:state.phase,
       bookmark:point?.label??null,targetMs:point?.ms??null,
-      elapsedMs:state.capture?.elapsedMs??Math.max(0,env.time()-started),generation,
+      elapsedMs:state.capture?.elapsedMs??state.deskPop?.elapsedMs??Math.max(0,env.time()-started),generation,
       character:state.character,room:state.room,styles:{...state.styles},sound:state.sound,
       reducedMotion:state.reducedMotion,speed:state.speed,inspection:state.inspection,
-      viewBox:env.svg.getAttribute('viewBox'),width:1536,height:865,ownership:{...env.ownership(),...(state.story?{story:state.story}:{}),...(state.wardrobe?{wardrobe:state.wardrobe}:{})}};
+      viewBox:env.svg.getAttribute('viewBox'),width:1536,height:865,ownership:{...env.ownership(),...(state.story?{story:state.story}:{}),...(state.wardrobe?{wardrobe:state.wardrobe}:{}),...(state.deskPop?{deskPop:state.deskPop}:{})}};
     const blob=await inspector.capture();
     if(!guard(token))throw new Error('Capture interrupted by another run.');
     return {blob,metadata};

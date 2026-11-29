@@ -2,7 +2,6 @@ import {acousticProfile,applyAcoustics,characterVoice,isCharacterVoice,motifSamp
 import {synthesizeWeatherBed} from './atmosphere.mjs';
 import {travelTime} from './mechanical-polish.mjs';
 import {takeVariation,fatiguePolicy,synthesizeAmbience} from './polish.mjs';
-import {CEILING_IMPACT_DELAY_MS} from './ceiling-impact.mjs';
 import {officeStorySamples} from './office-story-audio.mjs';
 // Original Workshop Foley. Every sample is computed locally from these score recipes.
 // Durations are seconds. Gains are linear. No sampled recordings or network assets.
@@ -27,7 +26,7 @@ const definitions = {
   'office-lighter':['foley',.25,.43], 'office-drag':['foley',.64,.33],
   'office-boss':['robot',.71,.39], 'office-extinguish':['foley',.31,.42],
   hat:['foley',.18,.26], fireworks:['foley',.54,.25],
-  'desk-pop':['foley',.94,.26],popper:['foley',.40,.23],blower:['foley',.52,.23],
+  'desk-pop':['foley',.26,.26], 'desk-pop-impact':['foley',.78,.22],popper:['foley',.40,.23],blower:['foley',.52,.23],
   'motif-success':['foley',.94,.32], 'motif-wonder':['foley',.94,.26], 'motif-rhythm':['foley',.82,.40],
   director: ['roles', .35, .35], continuity: ['roles', .35, .12]
 };
@@ -51,7 +50,7 @@ const quietFamily = {
   'office-lighter':['office-story',250], 'office-drag':['office-story',250],
   'office-boss':['office-story',250], 'office-extinguish':['office-story',250],
   hat:['celebration',2500], fireworks:['celebration',2500], affirmation:['celebration',2500],
-  surprise:['reaction',1200], 'desk-pop':['celebration',2500], popper:['celebration',2500],
+  surprise:['reaction',1200], 'desk-pop':['celebration',2500], 'desk-pop-impact':['ceiling-contact',900], popper:['celebration',2500],
   blower:['celebration',2500]
 };
 const castFactors = {pixel:1, nexus:.84, atlas:.70, aureus:.60};
@@ -296,15 +295,14 @@ export function synthesizeCue(name, {variant = 0, character = 'pixel', sampleRat
         y = .70*env(t,.16,.016,.071)*sin(tau*first*t) + .74*env(t-.133,.206,.022,.11)*sin(tau*second*(t-.133));
         break;
       }
-      case 'desk-pop': {
-        // One quiet voice owns the shot and the synchronized plaster fracture.
-        // Keep the original shot envelope; the falling grit uses the same
-        // registered delay as the ceiling pixels, with no second admission.
-        const shot=t<.26?(exp(-t*31)*(.52*mid+.23*low+.12*sin(tau*130*t))+.12*sin(Math.PI*t/.26)*hiss)*clamp((.26-t)/.018,0,1):0;
-        const q=t-CEILING_IMPACT_DELAY_MS/1000;
-        const fracture=q<0?0:clamp(q/.003,0,1)*.44*exp(-q*42)*(.62*mid+.20*hiss+.12*sin(tau*tune*(920*q+175*q*q)));
-        const grit=q<0?0:env(q,.78,.012,.14)*exp(-q*1.3)*(.36*mid+.18*hiss)*(.56+.44*pulse(q,.068/tune,.019));
-        y=shot+fracture+grit;
+      case 'desk-pop':
+        y=exp(-t*31)*(.52*mid+.23*low+.12*sin(tau*130*t))+.12*sin(Math.PI*u)*hiss;
+        break;
+      case 'desk-pop-impact': {
+        // The scene emits this Foley at the observed trim contact on its own clock.
+        const crack=clamp(t/.003,0,1)*.44*exp(-t*42)*(.62*mid+.20*hiss+.12*sin(tau*tune*(920*t+175*t*t)));
+        const grit=env(t,length,.012,.14)*exp(-t*1.3)*(.36*mid+.18*hiss)*(.56+.44*pulse(t,.068/tune,.019));
+        y=crack+grit;
         break;
       }
       case 'popper':
@@ -512,7 +510,7 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
   }
   function reset(nextEpoch,{preserveWeather=false}={}) { if(preserveWeather){cancelVoices(false);stopAmbient();}else cancel(); epoch = nextEpoch; seen.clear(); last.clear(); paused = false; notify(); }
   function cue(name, {id, epoch: token, position, x = position?.x ?? 768, endX = x, travelRoute, easedTravel=false,
-    robotId, character = robotId ?? 'pixel', at, intensity=1, decorative=false, reduced=false, visualMs=clock(),room='bright',desk='original',tube='original'} = {}) {
+    robotId, character = robotId ?? 'pixel', at, follows, intensity=1, decorative=false, reduced=false, visualMs=clock(),room='bright',desk='original',tube='original'} = {}) {
     if (disposed || !Object.hasOwn(definitions,name) || token !== epoch || typeof id !== 'string' || !id.length) return false;
     const key = name+'|'+id;
     if (seen.has(key)) return false;
@@ -539,8 +537,13 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
     const spacing = budget?budget[1]*fatigue.spacing:category==='roles'?(reduced?850:1200):name==='servo'?450:0;
     if (level===0 || gains.master===0 || gains[category]===0) return note('muted');
     if (now-(last.get(cohort)??-Infinity)<spacing || active.size>=12) return note('coalesced');
-    if (optional && (now-(last.get('decoration')??-Infinity)<230 ||
-        [...active].some(voice=>voice.decorative && voice.until>now))) return note('coalesced');
+    if (optional) {
+      const live=[...active].filter(voice=>voice.decorative&&voice.until>now);
+      // A quick rehearsal can reach the trim while this occurrence's first
+      // voice is still sounding. Both contacts belong to one quiet effect.
+      const paired=name==='desk-pop-impact'&&live.length===1&&live[0].name==='desk-pop'&&live[0].id===follows;
+      if (!paired&&(live.length||now-(last.get('decoration')??-Infinity)<230)) return note('coalesced');
+    }
     if (name==='intake'||name==='scanner'||category==='roles') cancelDecorative();
     const cast = cueCast(name,category,character);
     const bufferKey = name+'/'+cast+'/'+variant+'/'+acoustics.key;
@@ -580,7 +583,7 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
         pan.pan.linearRampToValueAtTime(row.endPan,start+buffer.duration);
       }
       source.connect(pan); pan.connect(gate); gate.connect(buses.get(category));
-      const voice = {id,source,gate,level:appliedLevel,decorative:optional,until:now+buffer.duration*1000,cleanup() {
+      const voice = {id,name,source,gate,level:appliedLevel,decorative:optional,until:now+buffer.duration*1000,cleanup() {
         active.delete(voice); releasing.delete(voice); source.onended = null;
         source.disconnect(); pan.disconnect(); gate.disconnect();
       }};
