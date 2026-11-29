@@ -1,0 +1,412 @@
+"""Setup.cmd --start (setup/start.py): order, single instances, STOP kept, failures, no key in the output.
+
+No Hermes, Docker, gateway, model or background process is used: enroll.py, the `hermes` config reads,
+the gateway, the Hermes stores and the spawned processes are replaced by fakes. objectives.py and
+owner_controls.py really run against a disposable desk and a disposable owner folder.
+"""
+import argparse
+import asyncio
+import contextlib
+import importlib.util
+import io
+import json
+import os
+import sqlite3
+import sys
+import tempfile
+import time
+import unittest
+from pathlib import Path
+from unittest import mock
+
+REPO = Path(__file__).resolve().parents[3]
+ETHOS = REPO / 'runtime' / 'ethos'
+sys.path.insert(0, str(ETHOS))
+import monitor  # noqa: E402
+import objectives  # noqa: E402
+import owner_controls  # noqa: E402
+
+
+def load(name):
+    spec = importlib.util.spec_from_file_location(f'{name}_start_under_test', REPO / 'setup' / f'{name}.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+bootstrap, start = load('bootstrap'), load('start')
+ROLES = start.ROLES
+SIDS = {role: 'local-' + f'{i + 40:064x}' for i, role in enumerate(ROLES)}
+PROFILE = {role: ('default' if role != 'intake' else start.INTAKE_PROFILE) for role in ROLES}
+FULL = {'file': ['patch', 'read_file', 'search_files', 'write_file'], 'terminal': ['terminal'], 'web': ['web_search']}
+
+
+class FakeHermes:
+    """The two profiles' stores (real SQLite files) and a gateway per profile that admits and settles turns."""
+
+    def __init__(self, home: Path, desk: Path):
+        self.home, self.desk = home, desk
+        self.submits, self.outcome, self.raise_on_submit, self.busy = [], {}, set(), {}
+        self.settings = {}
+        for profile in ('default', start.INTAKE_PROFILE):
+            db = self.db(profile)
+            db.parent.mkdir(parents=True, exist_ok=True)
+            with contextlib.closing(sqlite3.connect(db)) as con, con:
+                con.execute('create table sessions (id text, last_activity_at real, user_id text)')
+                con.execute('create table session_admissions (seq integer primary key, admission_id text, '
+                            'target_session_id text, request_id text, status text, outcome text, generation int, '
+                            'principal_id text, payload_json text)')
+                con.execute('create table messages (id integer primary key, session_id text, role text, content text, '
+                            'active int default 1, timestamp real, platform_message_id text, display_kind text, '
+                            'display_metadata text)')
+                for role in ROLES:
+                    if PROFILE[role] == profile:
+                        con.execute('insert into sessions values (?, ?, ?)', (SIDS[role], time.time(), 'sid:owner'))
+
+    def db(self, profile):
+        return self.home / 'state.db' if profile == 'default' else self.home / 'profiles' / profile / 'state.db'
+
+    def role_of(self, sid):
+        return next(role for role in ROLES if SIDS[role] == sid)
+
+    def info(self, role):
+        tools = {'file': FULL['file']} if role == 'intake' else FULL
+        cwd = self.desk if role == 'worker' else self.desk / 'roles' / role
+        return {'provider': 'openrouter', 'model': 'deepseek/deepseek-v4.1-flash', 'reasoning_effort': 'high',
+                'title': f'title-{role}', 'cwd': str(cwd), 'tools': tools, 'source': 'cli'}
+
+    def gateway(self, profile):
+        fake = self
+
+        class Gateway:
+            transport_failed = False
+
+            async def rpc(self, method, timeout=30.0, **params):
+                sid = params['session_id']
+                role = fake.role_of(sid)
+                assert PROFILE[role] == profile, (role, profile)
+                if method == 'session.info':
+                    return fake.info(role), None
+                if method == 'session.resume':
+                    busy = fake.busy.get(role, {})
+                    return {'session_id': sid, 'running': busy.get('running', False), 'pending': [],
+                            'prompts': busy.get('prompts', []), 'open_requests': []}, None
+                assert method == 'prompt.submit', method
+                fake.submits.append((role, params['input_id'], params['text']))
+                if role in fake.raise_on_submit:
+                    raise ConnectionResetError('transport lost')
+                outcome = fake.outcome.get(role, 'completed')
+                with contextlib.closing(sqlite3.connect(fake.db(profile))) as con, con:
+                    con.execute('insert into session_admissions (admission_id, target_session_id, request_id, status, '
+                                'outcome, generation) values (?, ?, ?, ?, ?, ?)',
+                                (f'adm-{len(fake.submits)}', sid, params['input_id'], 'terminal', outcome, 1))
+                    con.execute('insert into messages (session_id, role, content, timestamp) values (?, ?, ?, ?)',
+                                (sid, 'assistant', f'{role}: enrolled. No access problem.', time.time()))
+                return {'admission_id': f'adm-{len(fake.submits)}'}, None
+
+            async def close(self):
+                return None
+        return Gateway()
+
+
+class Processes:
+    """The watcher and monitor locks as a spawn would leave them; nothing really starts."""
+
+    def __init__(self, desk: Path):
+        self.desk, self.spawned, self.monitor_live, self.watcher_live = desk, [], False, False
+
+    def spawn(self, name, argv):
+        self.spawned.append((name, argv))
+        if name == 'monitor':
+            self.monitor_live = True
+            directory = monitor.dir_state(self.desk)
+            owner = owner_controls.apply_safely(self.desk, Path(os.environ['HERMES_HOME']))
+            start.write_json(directory / monitor.SUPERVISOR, {'supervisor_pid': 4242, 'child_pid': 4343,
+                                                               'state': 'running'}, replace=True)
+            start.write_json(directory / monitor.CHILD, {'state': 'running', 'at': time.time(), 'records': {},
+                                                          'owner_controls': owner}, replace=True)
+        else:
+            self.watcher_live = True
+        return 1000 + len(self.spawned)
+
+    def owners(self, directory):
+        return self.monitor_live, self.monitor_live
+
+    def watcher(self, root):
+        return {'watcher': {'pid': 5151} if self.watcher_live else None, 'live': self.watcher_live, 'stale': False}
+
+
+class StartTest(unittest.TestCase):
+    def setUp(self):
+        scratch = Path(os.environ.get('TMPDIR') or tempfile.gettempdir()).resolve()
+        self.assertFalse(scratch.is_relative_to(REPO))
+        tmp = tempfile.TemporaryDirectory(dir=scratch)
+        self.addCleanup(tmp.cleanup)
+        base = Path(tmp.name)
+        self.desk = base / 'judge-desk'
+        self.home = base / 'hermes-home'
+        self.owner = base / 'owner-private'
+        bootstrap.prepare_desk(self.desk, dry_run=False)
+        env = mock.patch.dict(os.environ, {'HERMES_HOME': str(self.home), 'ETHOS_OWNER_HOME': str(self.owner)})
+        env.start()
+        self.addCleanup(env.stop)
+        self.hermes = FakeHermes(self.home, self.desk)
+        self.procs = Processes(self.desk)
+        self.enroll_calls = []
+        self.enroll_fail = 0
+        self.settings = {(start.INTAKE_PROFILE, 'plugins.entries.ethos-intake-scope.settings'):
+                         {'desk_root': self.desk.as_posix(), 'session_id': SIDS['intake']},
+                         (start.INTAKE_PROFILE, 'plugins.enabled'): ['ethos-intake-scope'],
+                         ('default', 'approvals.mode'): 'smart', (start.INTAKE_PROFILE, 'approvals.mode'): 'smart'}
+
+    def fake_enroll(self, instance, extra):
+        self.enroll_calls.append(list(extra))
+        if self.enroll_fail:
+            self.enroll_fail -= 1
+            return 1
+        if not (self.desk / 'current-objectives.json').exists():
+            objectives.prepare(self.desk, 'Process authorized synthetic receiving work.', 'rolling')
+        rows = {role: {'session_id': SIDS[role], 'profile': PROFILE[role], 'title': f'title-{role}',
+                       'cwd': (self.desk if role == 'worker' else self.desk / 'roles' / role).as_posix(),
+                       'provider': 'openrouter', 'model': 'deepseek/deepseek-v4.1-flash', 'reasoning': 'high'}
+                for role in ROLES}
+        (self.desk / 'role-bindings.json').write_text(json.dumps({'roles': rows}), encoding='utf-8')
+        for role in ROLES:
+            folder = self.desk if role == 'worker' else self.desk / 'roles' / role
+            folder.mkdir(parents=True, exist_ok=True)
+            (folder / 'AGENTS.md').write_text(f'{role} qualified notes\n', encoding='utf-8')
+        (self.desk / 'operator' / 'TASK_BOUNDARY_RECEIPT.json').write_text('{}', encoding='utf-8')
+        return 0
+
+    def args(self, **change):
+        values = dict(permissions='full', provider='openrouter', model='deepseek/deepseek-v4.1-flash',
+                      reasoning='high', timeout=6)
+        values.update(change)
+        return argparse.Namespace(**values)
+
+    def run_start(self, **change):
+        test = self
+
+        async def gateway(instance, profile):
+            return test.hermes.gateway(profile)
+
+        async def no_wait(_seconds):
+            return None
+        out, err = io.StringIO(), io.StringIO()
+        with mock.patch.object(start.Start, 'run_enroll', new=lambda s, extra: self.fake_enroll(s, extra)), \
+                mock.patch.object(start.Start, 'hermes_json', new=lambda s, p, k: self.settings.get((p, k))), \
+                mock.patch.object(start.Start, 'gateway', new=gateway), \
+                mock.patch.object(start.Start, 'spawn', new=lambda s, n, a: self.procs.spawn(n, a)), \
+                mock.patch.object(start.Start, 'sleep', new=lambda s, x: None), \
+                mock.patch.object(start.monitor, 'process_owners', side_effect=self.procs.owners), \
+                mock.patch.object(start.inbox, 'watcher_state', side_effect=self.procs.watcher), \
+                mock.patch.object(start.asyncio, 'sleep', new=no_wait), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = start.main(self.desk, self.args(**change), 'Setup.cmd --start --desk "D"',
+                              out=lambda text: print(text))
+        return code, out.getvalue() + err.getvalue()
+
+    def report(self):
+        return json.loads((self.desk / '.start' / 'start-report.json').read_bytes())
+
+    def test_fresh_desk_runs_every_step_in_order_and_reports_ready_with_run_off(self):
+        code, out = self.run_start()
+        self.assertEqual(code, 0, out)
+        steps = [line.split('] ', 1)[1] for line in out.splitlines() if line.startswith('[start ')]
+        self.assertEqual([s.split()[0].rstrip(':') for s in steps],
+                         ['Owner', 'Enroll', 'Owner', 'Run', 'Read', 'Permissions', 'Inbox', 'Send', 'Ready'])
+        self.assertEqual(self.enroll_calls, [[]])
+        self.assertEqual(sorted(name for name, _ in self.procs.spawned), ['monitor', 'watcher'])
+        monitor_argv = dict(self.procs.spawned)['monitor']
+        self.assertIn('--supervise', monitor_argv)
+        self.assertEqual([role for role, _, _ in self.hermes.submits], list(ROLES))
+        self.assertIn('READY: four roles enrolled', out)
+        self.assertIn('sign-control --action start', out)
+        self.assertIn('Run is OFF: the desk is held until you sign start', out)
+        run = objectives.load(self.desk)['run']
+        self.assertEqual((run['enabled'], run['owner_hold'], run['reason']), (False, True, start.SETUP_HOLD))
+        report = self.report()
+        self.assertTrue(report['ready'])
+        self.assertEqual(set(report['enrollment']), set(ROLES))
+        self.assertTrue(all(e['native_outcome'] == 'completed' for e in report['enrollment'].values()))
+        self.assertIn('not applied to this desk', report['permissions_readback']['role_guard'])
+        # The monitor's first owner-controls pass adopted the setup hold into the external ledger.
+        self.assertTrue(owner_controls.ledger_stopped(self.desk))
+
+    def test_the_owner_key_is_created_outside_the_desk_and_never_printed(self):
+        code, out = self.run_start()
+        self.assertEqual(code, 0, out)
+        key_path = owner_controls.default_key_path(self.desk)
+        self.assertTrue(key_path.is_file())
+        self.assertTrue(key_path.is_relative_to(self.owner))
+        key = key_path.read_bytes()
+        self.assertEqual(len(key), 32)
+        written = b''.join(p.read_bytes() for p in self.desk.rglob('*') if p.is_file())
+        for shown in (key.hex(), key.hex().upper(), repr(key)):
+            self.assertNotIn(shown, out)
+            self.assertNotIn(shown.encode(), written)
+        self.assertNotIn(key, written)
+        # A second run keeps the same key.
+        code, out = self.run_start()
+        self.assertEqual(code, 0, out)
+        self.assertEqual(key_path.read_bytes(), key)
+        self.assertIn('kept the existing key', out)
+
+    def test_a_second_run_resumes_without_a_second_monitor_watcher_enrollment_or_message(self):
+        self.assertEqual(self.run_start()[0], 0)
+        code, out = self.run_start()
+        self.assertEqual(code, 0, out)
+        self.assertEqual(len(self.procs.spawned), 2)
+        self.assertIn('monitor already running', out)
+        self.assertIn('inbox watcher already running', out)
+        self.assertEqual(self.enroll_calls, [[]])
+        self.assertIn('existing enrollment reused', out)
+        self.assertEqual(len(self.hermes.submits), 4)
+        self.assertIn('READY', out)
+
+    def test_an_owner_stop_is_kept_exactly_as_found(self):
+        self.assertEqual(self.run_start()[0], 0)
+        stopped = owner_controls.sign_control(self.desk, 'start', self.home)
+        owner_controls.apply_owner_inputs(self.desk, self.home)
+        self.assertTrue(objectives.load(self.desk)['run']['enabled'])
+        self.assertFalse(stopped.exists())
+        objectives.stop(self.desk, 'owner stop')
+        before = (self.desk / 'current-objectives.json').read_bytes()
+        code, out = self.run_start()
+        self.assertEqual(code, 0, out)
+        self.assertEqual((self.desk / 'current-objectives.json').read_bytes(), before)
+        self.assertIn('Owner STOP is in force and was left as found', out)
+        self.assertIn("reason 'owner stop'", out)
+        self.assertEqual(len(self.hermes.submits), 4)  # no second enrollment message
+
+    def test_run_on_is_left_on(self):
+        self.assertEqual(self.run_start()[0], 0)
+        owner_controls.sign_control(self.desk, 'start', self.home)
+        owner_controls.apply_owner_inputs(self.desk, self.home)
+        before = (self.desk / 'current-objectives.json').read_bytes()
+        code, out = self.run_start()
+        self.assertEqual(code, 0, out)
+        self.assertEqual((self.desk / 'current-objectives.json').read_bytes(), before)
+        self.assertIn('Run was left as found: Run ON', out)
+
+    def test_a_live_monitor_on_a_fresh_desk_is_refused_not_doubled(self):
+        self.procs.monitor_live = True
+        code, out = self.run_start()
+        self.assertEqual(code, 1, out)
+        self.assertIn('START FAILED at step "Inbox watcher and monitor supervisor', out)
+        self.assertIn('refusing to start a second one', out)
+        self.assertEqual(self.procs.spawned, [])
+        self.assertEqual(self.hermes.submits, [])
+
+    def test_an_enroll_failure_names_the_step_and_the_rerun_resumes_it(self):
+        self.enroll_fail = 1
+        code, out = self.run_start()
+        self.assertEqual(code, 1, out)
+        self.assertIn('START FAILED at step "Enroll the four roles', out)
+        self.assertIn('Next: fix what enroll names, then run again: Setup.cmd --start --desk "D"', out)
+        code, out = self.run_start()
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.enroll_calls, [[], ['--resume']])
+
+    def test_an_uncertain_delivery_is_never_resent(self):
+        self.hermes.raise_on_submit = {'director'}
+        code, out = self.run_start(timeout=0)
+        self.assertEqual(code, 1, out)
+        self.assertIn('delivery of the enrollment message to director is uncertain', out)
+        state = json.loads((self.desk / '.monitor' / start.STATE_FILE).read_bytes())
+        self.assertEqual(state['roles']['director']['state'], 'unknown')
+        sent = [r for r, _, _ in self.hermes.submits]
+        self.hermes.raise_on_submit = set()
+        code, out = self.run_start(timeout=0)
+        self.assertEqual(code, 1, out)
+        self.assertEqual([r for r, _, _ in self.hermes.submits], sent)  # nothing resent to anyone
+        # Once the grace period has passed and the session still exists, the absent request never arrived.
+        state['roles']['director']['at'] = time.time() - start.UNKNOWN_GRACE - 1
+        (self.desk / '.monitor' / start.STATE_FILE).write_text(json.dumps(state), encoding='utf-8')
+        code, out = self.run_start()
+        self.assertEqual(code, 0, out)
+        self.assertEqual([r for r, _, _ in self.hermes.submits], sent + ['director'])
+
+    def test_a_failed_turn_is_tried_again_then_named_with_the_key_command(self):
+        self.hermes.outcome = {'intake': 'failed'}
+        code, out = self.run_start()
+        self.assertEqual(code, 1, out)
+        self.assertEqual([r for r, _, _ in self.hermes.submits].count('intake'), start.SEND_TRIES)
+        self.assertIn('the intake enrollment message was tried 3 times and its turn ended failed', out)
+        self.assertIn(f'hermes -p {start.INTAKE_PROFILE} model', out)
+
+    def test_an_open_approval_holds_readiness_and_is_never_answered(self):
+        self.hermes.busy = {'worker': {'prompts': [{'id': 'approve-1'}]}}
+        code, out = self.run_start(timeout=0)
+        self.assertEqual(code, 1, out)
+        self.assertIn('an approval or question is open', out)
+        self.assertNotIn('READY', out)
+        self.assertNotIn('worker', [r for r, _, _ in self.hermes.submits])
+
+    def test_permissions_full_refuses_a_role_guard_bound_to_this_desk_and_standard_requires_it(self):
+        bound = {'desk_root': self.desk.as_posix(), 'worker_session_id': SIDS['worker'],
+                 'director_session_id': SIDS['director'], 'continuity_session_id': SIDS['continuity']}
+        self.settings[('default', 'plugins.entries.ethos-role-scope.settings')] = bound
+        self.settings[('default', 'plugins.enabled')] = ['ethos-role-scope']
+        code, out = self.run_start()
+        self.assertEqual(code, 1, out)
+        self.assertIn('the optional role guard ethos-role-scope is enabled for this desk', out)
+        self.assertIn('hermes plugins disable ethos-role-scope', out)
+        code, out = self.run_start(permissions='standard')
+        self.assertEqual(code, 0, out)
+        self.assertIn('enabled for this desk (allow-list)', out)
+        self.settings[('default', 'plugins.enabled')] = []
+        code, out = self.run_start(permissions='standard')
+        self.assertEqual(code, 1, out)
+        self.assertIn('--role-guard', out)
+
+    def test_the_enrollment_messages_are_operational_and_ask_for_access_problems(self):
+        worker = start.enrollment_text('worker', self.desk)
+        for needed in (f'{self.desk.as_posix()}/current-objectives.json', 'operator/SKILLS.md', 'AGENTS.md',
+                       'ACCESS PROBLEM:', 'grants no authorization', 'do not turn Run on', 'signs start'):
+            self.assertIn(needed, worker)
+        intake = start.enrollment_text('intake', self.desk)
+        self.assertIn('Do not use tools', intake)
+        self.assertIn('not an inbox item', intake)
+        for role in ROLES:
+            text = start.enrollment_text(role, self.desk, held=False)
+            self.assertNotIn('signs start', text)
+            for forbidden in ('reply.py', 'inbox/', 'originals', 'owner_controls', 'Turn Run on', 'set Run on'):
+                self.assertNotIn(forbidden, text)
+
+    def test_a_working_desk_without_a_setup_record_gets_no_enrollment_message(self):
+        self.fake_enroll(None, [])
+        objectives.resume(self.desk, 'owner said go', None, 'owner reference')
+        code, out = self.run_start()
+        self.assertEqual(code, 0, out)
+        self.assertIn('no enrollment message is sent to a working desk', out)
+        self.assertEqual(self.hermes.submits, [])
+        self.assertTrue(objectives.load(self.desk)['run']['enabled'])
+
+
+class BootstrapStartFlagsTest(unittest.TestCase):
+    def test_prepare_only_stays_the_default_and_start_flags_need_start(self):
+        with mock.patch.object(bootstrap, 'start_desk') as started, \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()), \
+                self.assertRaises(SystemExit):
+            bootstrap.main(['--permissions', 'standard'])
+        started.assert_not_called()
+        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+            bootstrap.main(['--start', '--smtp-port', '80'])
+
+    def test_the_rerun_command_repeats_the_choices_with_an_absolute_desk(self):
+        args = argparse.Namespace(smtp_port=21125, provider='custom', model='m', reasoning=None, permissions='standard',
+                                  no_mailpit=True, timeout=900)
+        line = bootstrap.rerun_command(Path('C:/x/desk'), args)
+        self.assertEqual(line, 'Setup.cmd --start --desk "C:\\x\\desk" --smtp-port 21125 --provider custom --model m '
+                               '--permissions standard --no-mailpit' if os.name == 'nt' else line)
+        self.assertIn('--smtp-port 21125', line)
+
+    def test_compose_pins_the_smtp_port_only_when_asked(self):
+        compose = (ETHOS / 'compose.yaml').read_text(encoding='utf-8')
+        self.assertIn("'127.0.0.1:${AGENTWARE_SMTP_PORT:-}:1025'", compose)
+        self.assertIn("'127.0.0.1::8025'", compose)
+
+
+if __name__ == '__main__':
+    unittest.main()

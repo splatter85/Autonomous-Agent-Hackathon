@@ -66,7 +66,7 @@ What still holds:
 
 What it is: a Hermes `pre_tool_call` plugin running inside the gateway process. For a role session it is an allow-list; any tool it does not name is refused. Side-effecting calls (writes, side-effecting commands, web research, peer sends) recheck the owner STOP each time, in the desk record and in the owner ledger outside the desk. Reads and `objectives.py` status commands stay available under STOP, and `objectives.py stop` is allowed under STOP on purpose. An idle pause (Run off, no owner hold) is not a STOP.
 
-How it is installed: copy the plugin directory into the default profile's plugins folder, set `desk_root`, `ethos_runtime` and the three `*_session_id` settings with `hermes config set`, then `hermes plugins enable ethos-role-scope`. Exact steps and the qualification probe are in `runtime/ethos/install.json` (`role-scope`). `Setup.cmd` never installs it, and `setup/enroll.py` installs it only with `--role-guard`.
+How it is installed: copy the plugin directory into the default profile's plugins folder, set `desk_root`, `ethos_runtime` and the three `*_session_id` settings with `hermes config set`, then `hermes plugins enable ethos-role-scope`. Exact steps and the qualification probe are in `runtime/ethos/install.json` (`role-scope`). `Setup.cmd` never installs it, except `Setup.cmd --start --permissions standard`, which passes `--role-guard` to enroll; `setup/enroll.py` installs it only with `--role-guard`.
 
 Limits, each checked against the code unless it says otherwise:
 

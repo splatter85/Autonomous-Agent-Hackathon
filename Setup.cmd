@@ -1,6 +1,7 @@
 @echo off
 rem One-step setup for Windows. Paths are relative to this file.
-rem Usage: Setup.cmd [--desk PATH] [--dry-run] [--no-mailpit] [--verify]
+rem Usage: Setup.cmd [--desk PATH] [--dry-run] [--no-mailpit] [--smtp-port N] [--verify]
+rem        Setup.cmd --start [--desk PATH] [--smtp-port N] [--permissions full or standard]  (one-command start)
 rem Python: the first of `python` and `py -3` that is 64-bit Python 3.12 or newer. Setup installs
 rem requirements.txt into that interpreter and prints it, and every later step uses the same one.
 setlocal
