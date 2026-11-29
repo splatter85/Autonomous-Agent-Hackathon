@@ -2791,16 +2791,16 @@
         },
         "checkpoint": {
           "checks": [
-            "Lifecycle and records filing only; no code or runtime change."
+            "Lifecycle filing only; no code or runtime change."
           ],
           "date": "2026-11-29",
-          "result": "ECH-1 to ECH-3 completed; ECH-4 active awaiting joint verification; ECH-5..ECH-12 planned.",
-          "what": "ECH-4 Hermes local closeout filed; ECH-4 stays active for the joint gate.",
-          "why": "Advance the campaign under Rick's approval to run all ECH stages."
+          "result": "Campaign active; ECH-1 to ECH-4 completed; ECH-5 active; ECH-6..ECH-12 planned.",
+          "what": "ECH-4 completed on Hermes after joint verification; ECH-5 activated.",
+          "why": "Advance the campaign under Rick's approval to run all ECH stages without asking between them."
         },
-        "last_work_request": "65d5749f4e3814fbe5c10a8e817e11dfdda4f3ed81c8318a7e8f61a2ffd1bda8",
+        "last_work_request": "816b09cc2aee09c464e7dbe3b73bd28ca094fe866657ca65bff7d6a691cf838a",
         "progress": {
-          "basis": "Stage efforts unequal; remaining effort unknown.",
+          "basis": "Four of twelve unequal stages complete; remaining effort unknown.",
           "percent": null,
           "updated_on": "2026-11-29"
         },
@@ -2920,7 +2920,7 @@
         }
       },
       "id": "ethos-convergence-hardening",
-      "next_action": "Await joint ECH-4 verification with Codex; then advance to ECH-5 (common behavioral specification).",
+      "next_action": "Review the shared ECH-5 behavioral spec draft (Codex 58727b2 BEHAVIORAL_SPEC.md); agree exact cases, fixtures and evaluators before ECH-6.",
       "status": "active",
       "summary": "Hermes mirror of the Codex master campaign (plan f5c4584, board 3f5f791). Repair serious defects and adapt the strongest native mechanisms from both receiving desks. Synchronized ECH-1..ECH-12 stages; Hermes status, evidence, Git, closeout and RAM are owned here by Claude Code; local integration target campaign/ech.",
       "title": "ETHOS Convergence & Hardening (ECH)",
@@ -3219,7 +3219,21 @@
             "kind": "created",
             "recorded_at": "2026-11-29T17:49:26.628264+00:00"
           },
-          "events": [],
+          "events": [
+            {
+              "completed_revision": "eee27c6c7270b614b88b0704ef6b9e0d35a85243ef5f786ae6a66fc80ca00b12",
+              "context": {
+                "app": null,
+                "model": null,
+                "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+              },
+              "event_id": "2d689bb4-f995-5ca5-8e77-cee271c0fa31",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T19:14:38.733232+00:00",
+              "work_event_id": "work-9489b8797c077191cb59"
+            }
+          ],
           "profile": "eutonos.work-attribution.v1"
         },
         "checkpoint": {
@@ -3232,17 +3246,44 @@
           "what": "Filed the Hermes ECH-4 comparison (02a23b9) and the agreed dispositions with Codex (5956a9d, ea22a5c, 087e8cc).",
           "why": "ECH-4 requires agreed transfer, equivalent or defer decisions per mechanism before ECH-5."
         },
-        "last_work_request": "dd316ff58ae442aeec60b480a2b2f2dc6a5fde849a1fada092b9bc6f7bb51c86",
+        "last_work_request": "4f4af0d0ebdcd659799eb22f3a4958801d2c7ba9597f517b91c592b1911bf426",
         "progress": {
-          "basis": "Hermes comparison and agreed dispositions filed; joint verification remains.",
-          "percent": 85,
+          "basis": "Codex verified the Hermes closeout b24ea13 (RAM closeout-3544315834ac32d5f16a, sha256 3b0fcb7e6ecc17f06f98eac092892a4eb5c25b5f172f8cd4f0860592bcd25dea; Crosstalk CTP0-2d0fd24cd7a0). Claude verified the Codex closeout e0fbeaf (RAM closeout-4b54dcdfb0d05f3307a7, sha256 4bd760eda09e155299c1074b76dfbc27579532fafdd328de719023accac72945; CTP0-d4c8249b405d). Codex master completion 2c07597a9367c5abc8fb26724d1445a33adfd75c, paired RAM closeout-ed86a6223b2ce69aa9cc, sha256 2a292ba80af6421cbc68e9c351e7c2df64cb7f9a348b05d66a967256f7a12009 (CTP0-8914f5734c85).",
+          "percent": 100,
           "updated_on": "2026-11-29"
-        }
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "eee27c6c7270b614b88b0704ef6b9e0d35a85243ef5f786ae6a66fc80ca00b12",
+              "context": {
+                "app": null,
+                "model": null,
+                "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+              },
+              "event_id": "2d689bb4-f995-5ca5-8e77-cee271c0fa31",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T19:14:38.733232+00:00",
+              "work_event_id": "work-9489b8797c077191cb59"
+            },
+            "checks": [
+              "Codex independently verified the Hermes ECH-4 closeout (CTP0-2d0fd24cd7a0, as relayed by the coordinator).",
+              "Claude verified the Codex ECH-4 closeout (CTP0-d4c8249b405d, as relayed by the coordinator).",
+              "No code or runtime changed; test suites not run."
+            ],
+            "date": "2026-11-29",
+            "id": "work-9489b8797c077191cb59",
+            "result": "Codex verified the Hermes closeout b24ea13 (RAM closeout-3544315834ac32d5f16a, sha256 3b0fcb7e6ecc17f06f98eac092892a4eb5c25b5f172f8cd4f0860592bcd25dea; Crosstalk CTP0-2d0fd24cd7a0). Claude verified the Codex closeout e0fbeaf (RAM closeout-4b54dcdfb0d05f3307a7, sha256 4bd760eda09e155299c1074b76dfbc27579532fafdd328de719023accac72945; CTP0-d4c8249b405d). Codex master completion 2c07597a9367c5abc8fb26724d1445a33adfd75c, paired RAM closeout-ed86a6223b2ce69aa9cc, sha256 2a292ba80af6421cbc68e9c351e7c2df64cb7f9a348b05d66a967256f7a12009 (CTP0-8914f5734c85).",
+            "status": "completed",
+            "what": "Recorded Hermes local ECH-4 completion after both local closeouts were verified.",
+            "why": "ECH-4 joint completion requires two separately attributed, mutually verified local closeouts; both are now verified."
+          }
+        ]
       },
       "id": "ethos-convergence-hardening-4",
-      "next_action": "Await joint ECH-4 verification with Codex; then advance to ECH-5 (common behavioral specification).",
       "parent_id": "ethos-convergence-hardening",
-      "status": "active",
+      "status": "completed",
       "summary": "Explain native mechanisms, independently challenge tradeoffs, agree which features transfer, already exist, or should be deferred. Prefer simpler equivalent behavior.",
       "title": "ECH-4 — Exchange architectural discoveries",
       "type": "stage"
@@ -3268,12 +3309,27 @@
           },
           "events": [],
           "profile": "eutonos.work-attribution.v1"
+        },
+        "checkpoint": {
+          "checks": [
+            "Activation only; no review work run."
+          ],
+          "date": "2026-11-29",
+          "result": "ECH-5 active; behavioral specification review not started.",
+          "what": "Activated ECH-5 after joint ECH-4 completion.",
+          "why": "Rick approved running the whole ECH campaign without asking between stages; ECH-5 follows ECH-4."
+        },
+        "last_work_request": "803a356d04b60dd4b30ab6add672f26a38f07b85cb5edce3bb7ac1b66f9d608e",
+        "progress": {
+          "basis": "Stage just activated.",
+          "percent": 0,
+          "updated_on": "2026-11-29"
         }
       },
       "id": "ethos-convergence-hardening-5",
-      "next_action": "Require both prior local stage closeouts and RAM references before joint advancement.",
+      "next_action": "Review the shared ECH-5 behavioral spec draft (Codex 58727b2 BEHAVIORAL_SPEC.md); agree exact cases, fixtures and evaluators before ECH-6.",
       "parent_id": "ethos-convergence-hardening",
-      "status": "planned",
+      "status": "active",
       "summary": "Define observable outcomes, permission boundaries, recovery, fixtures, independent answer keys, failure criteria and instrumentation. Freeze expectations before tests.",
       "title": "ECH-5 — Establish common behavioral specification",
       "type": "stage"
@@ -3502,5 +3558,5 @@
 
 
 ```tokenslang-ram-links
-{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json","RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json","RAM/record-13315a2346aa384bfcf2582431ba45003478e174833fa3e31596ed01fa511926.json"],"work_id":"agent-visualizer"},{"memories":["RAM/record-12eca2ff7fc9914ed6d125ba0e57ba87333240e147c774be1ebee97b63d8928d.json"],"work_id":"agentware-contest-stage-1"},{"memories":["RAM/record-10675fcd1df1ffd2c48d74fbc64e6e3aa8e618f92f50568b62167a2808f69d65.json","RAM/record-6d2e281711447b4dcd40c337866815c79d078be708980afb3c868495fda43070.json"],"work_id":"agentware-contest-stage-2"},{"memories":["RAM/record-c68d3d922a469af5e69b6e799cc2678f7d7531da4604378ef38e4a39a251b998.json","RAM/record-33c01ddbc0a7918d0bbccf62214c2ce065fe6159a7cdbae7da682c4f7caffdcc.json"],"work_id":"ethos-convergence-hardening-1"},{"memories":["RAM/record-eed5ad342c5c3952a9e599c38807f3b7e7edd5d90612d12f9dd7da0097ea61f0.json","RAM/record-c6bb67679bdd26992e04778a3f88ed7cf75ad1249b822a59297fd9d2d21ff032.json"],"work_id":"ethos-convergence-hardening-2"},{"memories":["RAM/record-40107fe731f88145d01db01c337f35f82821f6d41f03c8ef8f9ca79047d4036d.json","RAM/record-cd0b9ac096a2b9d992c8584a7839f4f46c1036818ef8ba906ecea2f24446f534.json"],"work_id":"ethos-convergence-hardening-3"},{"memories":["RAM/record-2bf91bd5276858872ff9119cbce6368e9a3cfb076b5f538f6041ff1e3492e80f.json"],"work_id":"ethos-convergence-hardening-4"}],"profile":"eutonos.tokenslang.ram-links.v2"}
+{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json","RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json","RAM/record-13315a2346aa384bfcf2582431ba45003478e174833fa3e31596ed01fa511926.json"],"work_id":"agent-visualizer"},{"memories":["RAM/record-12eca2ff7fc9914ed6d125ba0e57ba87333240e147c774be1ebee97b63d8928d.json"],"work_id":"agentware-contest-stage-1"},{"memories":["RAM/record-10675fcd1df1ffd2c48d74fbc64e6e3aa8e618f92f50568b62167a2808f69d65.json","RAM/record-6d2e281711447b4dcd40c337866815c79d078be708980afb3c868495fda43070.json"],"work_id":"agentware-contest-stage-2"},{"memories":["RAM/record-c68d3d922a469af5e69b6e799cc2678f7d7531da4604378ef38e4a39a251b998.json","RAM/record-33c01ddbc0a7918d0bbccf62214c2ce065fe6159a7cdbae7da682c4f7caffdcc.json"],"work_id":"ethos-convergence-hardening-1"},{"memories":["RAM/record-eed5ad342c5c3952a9e599c38807f3b7e7edd5d90612d12f9dd7da0097ea61f0.json","RAM/record-c6bb67679bdd26992e04778a3f88ed7cf75ad1249b822a59297fd9d2d21ff032.json"],"work_id":"ethos-convergence-hardening-2"},{"memories":["RAM/record-40107fe731f88145d01db01c337f35f82821f6d41f03c8ef8f9ca79047d4036d.json","RAM/record-cd0b9ac096a2b9d992c8584a7839f4f46c1036818ef8ba906ecea2f24446f534.json"],"work_id":"ethos-convergence-hardening-3"},{"memories":["RAM/record-2bf91bd5276858872ff9119cbce6368e9a3cfb076b5f538f6041ff1e3492e80f.json","RAM/record-43e1f6fa752c0e05f9ad679e1e0cfc2dc144676128b42b088d10c4ea6d30a691.json"],"work_id":"ethos-convergence-hardening-4"}],"profile":"eutonos.tokenslang.ram-links.v2"}
 ```

@@ -9,6 +9,31 @@ Derived from closeout results; agents write each result once.
 ```tokenslang-change
 {
   "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-9489b8797c077191cb59",
+  "title": "ECH-4 — Exchange architectural discoveries",
+  "summary": "Codex verified the Hermes closeout b24ea13 (RAM closeout-3544315834ac32d5f16a, sha256 3b0fcb7e6ecc17f06f98eac092892a4eb5c25b5f172f8cd4f0860592bcd25dea; Crosstalk CTP0-2d0fd24cd7a0). Claude verified the Codex closeout e0fbeaf (RAM closeout-4b54dcdfb0d05f3307a7, sha256 4bd760eda09e155299c1074b76dfbc27579532fafdd328de719023accac72945; CTP0-d4c8249b405d). Codex master completion 2c07597a9367c5abc8fb26724d1445a33adfd75c, paired RAM closeout-ed86a6223b2ce69aa9cc, sha256 2a292ba80af6421cbc68e9c351e7c2df64cb7f9a348b05d66a967256f7a12009 (CTP0-8914f5734c85).",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "ethos-convergence-hardening-4",
+    "why": "ECH-4 joint completion requires two separately attributed, mutually verified local closeouts; both are now verified.",
+    "checks": [
+      "Codex independently verified the Hermes ECH-4 closeout (CTP0-2d0fd24cd7a0, as relayed by the coordinator).",
+      "Claude verified the Codex ECH-4 closeout (CTP0-d4c8249b405d, as relayed by the coordinator).",
+      "No code or runtime changed; test suites not run."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
   "id": "work-93e85027f4968f5c61be",
   "title": "ECH-1 — Mirror campaigns and establish coordination",
   "summary": "Hermes ECH-1 closeout 46cb19fbea6593d4dba954cdfc14a05a5f0ef0dc (RAM closeout-5825e213c082464bb4e8, sha256 32d5b717778961b86037f95edceaabff530190675edc8e50e711084eb3023729) verified by Codex (letter CTP0-d656d5143cc6). Codex refs read back by Claude: Codex closeout d66a912 (RAM closeout-da31b28c2dcfe46d9697, sha256 ed6b8c9a...); Codex master completion b2baa7b103bc7850c859dc92fd44cce87b3dcd04 with joint RAM closeout-9f4cbeb50c6100a72c67 revision 1, path RAM/record-31c911fe2b2efbd190a4385302dfef54598d9e5c2f9a78245454922d00234702.json, sha256 36e7050a1a8bf0cab99b99e6602d69055acee83d4affc8415724b1ff2edbee19 (Codex repository).",
