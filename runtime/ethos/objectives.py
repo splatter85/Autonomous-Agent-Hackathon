@@ -3,9 +3,11 @@ import argparse
 import asyncio
 import hashlib
 import json
+import math
 import ntpath
 import re
 import time
+import uuid
 from pathlib import Path, PureWindowsPath
 
 from local_files import canonical_order, is_redirected, local_directory, regular_file, serialized, write_json
@@ -82,12 +84,127 @@ class Superseded(ValueError):
     """A STOP given after this owner start is in force; the most recent owner action wins."""
 
 
-def owner_release(root: Path, receipt: dict, given_at: float | None = None) -> dict:
+# --- one-shot owner run timer ---------------------------------------------------------------------
+# An owner start may carry a duration (owner_controls.py sign-control --action start
+# --duration-minutes N). The deadline is computed once, when the start is applied, and lives in the
+# run object with the run id that carried it, so it survives a monitor restart and can never end a
+# later run. Only an owner start sets or replaces a timer; role transitions keep it unchanged.
+
+TIMER_MAX_MINUTES = 10080  # one week
+TIMER_STATES = ('none', 'running', 'draining', 'expired')
+# Draining is bounded: this long after the deadline Run turns off even with a task still open (the
+# task stays recorded, open, for the next run) or a Worker turn still reported active.
+TIMER_DRAIN_GRACE_SECONDS = 30 * 60
+
+
+def timer_minutes(value) -> int:
+    """A positive whole number of minutes, at most one week; anything else is refused."""
+    if type(value) is not int or not 1 <= value <= TIMER_MAX_MINUTES:
+        raise ValueError(f'--duration-minutes must be a whole number from 1 to {TIMER_MAX_MINUTES}')
+    return value
+
+
+def utc_stamp(seconds: float) -> str:
+    return time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(seconds))
+
+
+def owner_run(receipt: dict, channel: str, minutes: int | None, applied_at: float) -> dict:
+    """The run object for an owner start: a fresh run id, and a timer when a duration was signed."""
+    run = {'enabled': True, 'owner_hold': False, 'set_by': f'owner:{channel}',
+           'reason': f'Owner start via {channel}', 'owner_input': receipt, 'run_id': uuid.uuid4().hex}
+    if minutes is not None:
+        deadline = applied_at + timer_minutes(minutes) * 60
+        run['timer'] = {'minutes': minutes, 'started_at': applied_at, 'started_utc': utc_stamp(applied_at),
+                        'deadline': deadline, 'deadline_utc': utc_stamp(deadline)}
+    return run
+
+
+def timer_expired_by_timer(run) -> bool:
+    return (isinstance(run, dict) and isinstance(run.get('run_id'), str)
+            and run.get('set_by') == f"timer:{run['run_id']}" and run.get('enabled') is False)
+
+
+def timer_state(run, now: float | None = None) -> dict:
+    """Fixed-vocabulary view of the run timer: none, running, draining or expired.
+
+    draining: the deadline has passed but the run is still on (or idle-paused) because work it had
+    already taken is finishing; no new work is offered. A held desk has no timer.
+    """
+    now = time.time() if now is None else now
+    timer = run.get('timer') if isinstance(run, dict) else None
+    deadline = timer.get('deadline') if isinstance(timer, dict) else None
+    if (not isinstance(timer, dict) or type(deadline) not in (int, float) or not math.isfinite(deadline)
+            or run.get('owner_hold') is not False or not isinstance(run.get('run_id'), str)):
+        return {'state': 'none'}
+    view = {'run_id': run['run_id'], 'minutes': timer.get('minutes'), 'deadline_utc': timer.get('deadline_utc'),
+            'remaining_seconds': max(0, int(deadline - now)),
+            'drain_cap_utc': utc_stamp(deadline + TIMER_DRAIN_GRACE_SECONDS)}
+    if timer_expired_by_timer(run):
+        return dict(view, state='expired', remaining_seconds=0)
+    return dict(view, state='running' if now < deadline else 'draining')
+
+
+def timer_blocks_new_work(run, now: float | None = None) -> bool:
+    return timer_state(run, now)['state'] in ('draining', 'expired')
+
+
+def drain_overdue(run, now: float | None = None) -> bool:
+    """The drain grace has run out: Run turns off whatever work is still open."""
+    now = time.time() if now is None else now
+    return (timer_state(run, now)['state'] == 'draining'
+            and now >= run['timer']['deadline'] + TIMER_DRAIN_GRACE_SECONDS)
+
+
+def draining_work(data: dict) -> bool:
+    """Work the run had already taken and may finish after the deadline: an open current task while
+    Run is on. A waiting, parked or paused task does not keep the run going."""
+    task, run = data.get('current_task'), data.get('run')
+    return (isinstance(task, dict) and task.get('state') == 'open'
+            and isinstance(run, dict) and run.get('enabled') is True)
+
+
+def expire_timer(root: Path, run_id: str, now: float | None = None) -> dict | None:
+    """Monitor-only: turn Run off for the timed run `run_id` once its deadline has passed.
+
+    Distinct from STOP: no owner hold, set_by timer:<run_id>. Under the lock it does nothing unless
+    the desk still holds that exact run, its deadline has passed and no owner hold is in force, so an
+    old deadline (or a stale monitor holding an old run id) never ends a newer run or touches a STOP.
+    An open task holds expiry off only until the drain grace runs out; the task itself stays open.
+    """
+    now = time.time() if now is None else now
+    with serialized(root, '.objectives-lock.sqlite'):
+        data = load(root)
+        run = data.get('run')
+        if (not isinstance(run, dict) or run.get('run_id') != run_id or timer_expired_by_timer(run)
+                or timer_state(run, now)['state'] != 'draining'
+                or (draining_work(data) and not drain_overdue(run, now))):
+            return None
+        data['run'] = {'enabled': False, 'owner_hold': False, 'set_by': f'timer:{run_id}',
+                       'reason': 'timer expired', 'run_id': run_id, 'timer': dict(run['timer'], expired_at=now,
+                                                                              expired_utc=utc_stamp(now)),
+                       'expired_from': {key: run.get(key) for key in ('set_by', 'enabled', 'reason')}}
+        data['revision'] += 1
+        write_json(root / RECORD, data, replace=True)
+        return data
+
+
+def keep_timer(previous, run: dict) -> dict:
+    """Role transitions (pause, run, idle resume) keep the owner's run id and deadline unchanged."""
+    if isinstance(previous, dict) and isinstance(previous.get('run_id'), str):
+        run['run_id'] = previous['run_id']
+        if isinstance(previous.get('timer'), dict):
+            run['timer'] = previous['timer']
+    return run
+
+
+def owner_release(root: Path, receipt: dict, given_at: float | None = None,
+                  minutes: int | None = None, applied_at: float | None = None) -> dict:
     """Release an owner hold from a verified owner input. Library only: no CLI path reaches this.
 
     With given_at (when the owner typed or signed the start) the hold is released only if it was
     placed before that moment, checked under the same lock that writes the release, so a STOP given
     later always wins however the two interleave. A hold with no recorded time predates this rule.
+    `minutes` (signed by the owner) makes the new run a timed run from `applied_at`.
     """
     channel = owner_channel(receipt)
     with serialized(root, '.objectives-lock.sqlite'):
@@ -98,8 +215,26 @@ def owner_release(root: Path, receipt: dict, given_at: float | None = None) -> d
             raise Superseded('a STOP given after this owner start is in force')
         if data['run'].get('owner_hold') is not True:
             raise ValueError('no owner hold in force; nothing to release')
-        data['run'] = {'enabled': True, 'owner_hold': False, 'set_by': f'owner:{channel}',
-                       'reason': f'Owner start via {channel}', 'owner_input': receipt}
+        data['run'] = owner_run(receipt, channel, minutes, time.time() if applied_at is None else applied_at)
+        data['revision'] += 1
+        write_json(root / RECORD, data, replace=True)
+        return data
+
+
+def owner_start_unheld(root: Path, receipt: dict, minutes: int | None, applied_at: float) -> dict:
+    """An owner start with no hold in force: a timed start, or a start replacing a timed run.
+
+    Library only (owner_controls.py). It replaces the run id, so any earlier timer stops counting.
+    Refused under an owner hold: that is released only by owner_release, ordered against the STOP.
+    """
+    channel = owner_channel(receipt)
+    with serialized(root, '.objectives-lock.sqlite'):
+        data = load(root)
+        if data['run'].get('owner_hold') is not False:
+            raise Superseded('an owner hold is in force; only a release ordered against it may start')
+        if minutes is None and not isinstance(data['run'].get('timer'), dict):
+            raise ValueError('no owner hold in force')
+        data['run'] = owner_run(receipt, channel, minutes, applied_at)
         data['revision'] += 1
         write_json(root / RECORD, data, replace=True)
         return data
@@ -136,7 +271,11 @@ def resume(root: Path, reason: str, session: str | None, owner_input: str | None
         data = load(root)
         if data['run'].get('owner_hold') is not False:
             raise ValueError('owner hold in force or unknown; a verified owner continuation is required')
-        data['run'] = {'enabled': True, 'owner_hold': False, 'set_by': identity, 'reason': reason}
+        if timer_expired_by_timer(data['run']):
+            raise ValueError('the owner run timer expired; a new signed owner start is required')
+        # A role run never sets, extends or clears an owner timer: the run id and deadline stay.
+        data['run'] = keep_timer(data['run'], {'enabled': True, 'owner_hold': False, 'set_by': identity,
+                                               'reason': reason})
         data['revision'] += 1
         write_json(root / RECORD, data, replace=True)
         return data
@@ -148,14 +287,16 @@ def idle_pause(run) -> bool:
             and isinstance(run.get('set_by'), str) and run['set_by'].startswith('role:'))
 
 
-def idle_resume(root: Path, expected_revision: int, reason: str) -> dict | None:
-    """Monitor-only: turn Run back on for new work after a role's idle pause. Never touches a hold."""
+def idle_resume(root: Path, expected_revision: int, reason: str, now: float | None = None) -> dict | None:
+    """Monitor-only: turn Run back on for new work after a role's idle pause. Never touches a hold,
+    and never after a run timer's deadline: no new work is taken then."""
     with serialized(root, '.objectives-lock.sqlite'):
         data = load(root)
-        if data.get('revision') != expected_revision or not idle_pause(data.get('run')):
+        if (data.get('revision') != expected_revision or not idle_pause(data.get('run'))
+                or timer_blocks_new_work(data.get('run'), now)):
             return None
-        data['run'] = {'enabled': True, 'owner_hold': False, 'set_by': 'monitor:new-work', 'reason': reason,
-                       'resumed_from': data['run']}
+        data['run'] = keep_timer(data['run'], {'enabled': True, 'owner_hold': False, 'set_by': 'monitor:new-work',
+                                               'reason': reason, 'resumed_from': data['run']})
         data['revision'] += 1
         write_json(root / RECORD, data, replace=True)
         return data
@@ -179,7 +320,10 @@ def pause(root: Path, reason: str, session_id: str) -> dict:
         data = load(root)
         if data['run'].get('owner_hold') is not False:
             raise ValueError('owner hold in force or unknown; leave it unchanged')
-        run = {'enabled': False, 'owner_hold': False, 'set_by': identity, 'reason': reason.strip()}
+        if timer_expired_by_timer(data['run']):
+            return data  # already off by the run timer; a pause would only hide that record
+        run = keep_timer(data['run'], {'enabled': False, 'owner_hold': False, 'set_by': identity,
+                                       'reason': reason.strip()})
         if data['run'] != run:
             data['run'] = run
             data['revision'] += 1
@@ -231,6 +375,9 @@ def resume_parked(root: Path, task_id: str, session_id: str) -> dict:
         data = load(root)
         if data['run'].get('owner_hold') is not False:
             raise ValueError('owner hold in force or unknown; a parked task is not resumed under it')
+        if timer_blocks_new_work(data.get('run')):
+            raise ValueError('the owner run timer has passed its deadline; a parked task is not resumed '
+                             'until the owner starts a new run')
         parked = data.get('parked_tasks') or []
         match = [task for task in parked if task.get('id') == task_id]
         if not match:
@@ -273,6 +420,10 @@ def refuse_second_task(data: dict, task_id: str, order: str, root: Path) -> None
                          'continue that task instead of opening a second one')
 
 
+def previous_order(task) -> str | None:
+    return task.get('order') if isinstance(task, dict) else None
+
+
 def set_task(root: Path, task_id: str, order: str | None, state: str | None,
              evidence: list[str], dependencies: list[str], close: bool, no_order: bool = False) -> dict:
     """Worker-owned task transition on the one Current Objectives record.
@@ -304,6 +455,12 @@ def set_task(root: Path, task_id: str, order: str | None, state: str | None,
             raise ValueError('task is parked; use resume-parked to make it active again')
         if close and current is None:
             raise ValueError('no matching open task to close')
+        if current is None and timer_blocks_new_work(data.get('run')):
+            raise ValueError('the owner run timer has passed its deadline; no new task is admitted '
+                             'until the owner starts a new run')
+        if order and order != previous_order(current) and timer_blocks_new_work(data.get('run')):
+            raise ValueError('the owner run timer has passed its deadline; an open task cannot take a '
+                             'different work order until the owner starts a new run')
         if order:
             refuse_second_task(data, task_id, order, root)
         previous = current or {}
@@ -407,7 +564,11 @@ def main():
         root = local_directory(args.root.absolute())
         match args.action:
             case 'init': result = prepare(root, args.objective, args.mode)
-            case 'status': result = load(root)
+            case 'status':
+                result = load(root)
+                timer = timer_state(result.get('run'))
+                if timer['state'] != 'none':
+                    result['run_timer'] = timer  # computed for display (phase, time left); not stored
             case 'peer-status': result = asyncio.run(inspect_peer(root, args.role))
             case 'receipt': result = asyncio.run(inspect_peer(root, args.role, args.admission_id))
             case 'task':

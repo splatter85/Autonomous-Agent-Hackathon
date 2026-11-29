@@ -55,7 +55,8 @@ For entry distribution, keep the applicable credits and provenance alongside the
 
 Facts the viewer has no word for go in `/desk-summary.json` (`--summary-out`). The page does not render them. They are:
 
-- run state and who set it
+- run state and who set it (`run.setBy` is one of `owner`, `role`, `monitor`, `timer`, `setup`, `local-operator`, `other`, `unknown`)
+- the owner run timer, `runTimer`: `state` is one of `none`, `running`, `draining`, `expired` (`unknown` when the record cannot be read) and `minutesRemaining` is a whole number while running or draining (0 once the deadline has passed), otherwise null. No run id, deadline text or reason is published. Setting a timer is a signed owner command, never a page control.
 - the current task's number and state
 - Worker and Intake execution and last monitor action
 - monitor and supervisor state, monitor age, attention and parked counts
@@ -141,6 +142,7 @@ desk_view.py starts a new run itself if a cumulative fact goes backwards or a su
 
 - The output contains none of the fixture strings.
 - Owner stop, run off, waiting and idle are mapped correctly.
+- The run timer summary (`runTimer`) maps none, running, draining and expired, and a STOP shows no timer.
 - Missing or unreadable source files can leave individual facts unavailable. Malformed fields inside readable JSON can produce empty lists or a derived activity such as `idle`.
 - `--out` inside the desk is refused.
 - Non-loopback binds and Mailpit addresses are refused.

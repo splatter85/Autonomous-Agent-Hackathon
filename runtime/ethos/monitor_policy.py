@@ -38,6 +38,7 @@ class Observation:
     retry_in: float = 0.0  # seconds left before a failed turn may be retried
     passed_over: tuple[str, ...] = ()  # older items or orders the monitor parked; the wake names them
     task_waiting: bool = False  # the Worker's current task waits on a dependency while a new order is offered
+    timer_draining: bool = False  # the owner's run timer passed its deadline: only work already taken continues
 
 
 @dataclass(frozen=True)

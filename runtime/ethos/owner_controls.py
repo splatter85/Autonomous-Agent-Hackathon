@@ -16,6 +16,7 @@ forges a Desktop row in the Hermes store or reads the key can defeat it. It stop
 
     python -B runtime/ethos/owner_controls.py --root DESK init-owner-key
     python -B runtime/ethos/owner_controls.py --root DESK sign-control --action stop|start
+    python -B runtime/ethos/owner_controls.py --root DESK sign-control --action start --duration-minutes N
     python -B runtime/ethos/owner_controls.py --root DESK status
 """
 from __future__ import annotations
@@ -49,6 +50,7 @@ STEER_WRAP = re.compile(r'\[OUT-OF-BAND USER MESSAGE[^\]\n]*\]\n(.*)\n\[/OUT-OF-
 UUID = re.compile(r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
 DESKTOP_KEYS = {'text', 'cli_turn_v1', 'surface_v1'}
 CONTROL_KEYS = {'action', 'desk_id', 'issued_at', 'nonce', 'mac'}
+TIMED_KEYS = CONTROL_KEYS | {'duration_minutes'}  # a timed start: the duration is inside the signature
 REFUSED_KEEP = 200
 
 
@@ -267,8 +269,10 @@ def canonical(value: dict) -> bytes:
                       allow_nan=False).encode('utf-8')
 
 
-def control_mac(key: bytes, action, desk, issued_at, nonce) -> str:
+def control_mac(key: bytes, action, desk, issued_at, nonce, duration_minutes=None) -> str:
     body = {'action': action, 'desk_id': desk, 'issued_at': issued_at, 'nonce': nonce}
+    if duration_minutes is not None:
+        body['duration_minutes'] = duration_minutes  # so the duration cannot be added, changed or removed
     return hmac.new(key, canonical(body), hashlib.sha256).hexdigest()
 
 
@@ -299,13 +303,19 @@ def init_owner_key(root: Path, hermes_home: Path, key_path: Path | None = None) 
 
 
 def sign_control(root: Path, action: str, hermes_home: Path, key_path: Path | None = None,
-                 now: float | None = None) -> Path:
+                 now: float | None = None, duration_minutes: int | None = None) -> Path:
     if action not in COMMANDS:
         raise ValueError('action must be stop or start')
+    if duration_minutes is not None:
+        if action != 'start':
+            raise ValueError('--duration-minutes applies only to --action start')
+        objectives.timer_minutes(duration_minutes)
     key = load_key(Path(key_path or default_key_path(root)).absolute(), root, hermes_home)
     issued_at, nonce, desk = (time.time() if now is None else now), secrets.token_hex(16), desk_id(root)
     record = {'action': action, 'desk_id': desk, 'issued_at': issued_at, 'nonce': nonce,
-              'mac': control_mac(key, action, desk, issued_at, nonce)}
+              'mac': control_mac(key, action, desk, issued_at, nonce, duration_minutes)}
+    if duration_minutes is not None:
+        record['duration_minutes'] = duration_minutes
     folder = local_directory(root / '.monitor' / CONTROLS_DIR, create=True)
     target = folder / f'{time.time_ns()}.json'
     with target.open('xb') as stream:
@@ -317,16 +327,24 @@ def sign_control(root: Path, action: str, hermes_home: Path, key_path: Path | No
 
 def verify_control(data, key: bytes | None, desk: str, ledger: dict, now: float) -> str | None:
     """Return a refusal reason, or None when the control is authentic, fresh and unused."""
-    if not isinstance(data, dict) or set(data) != CONTROL_KEYS:
+    if not isinstance(data, dict) or set(data) not in (CONTROL_KEYS, TIMED_KEYS):
         return 'not an owner control record'
     action, issued, nonce, mac = data['action'], data['issued_at'], data['nonce'], data['mac']
+    duration = data.get('duration_minutes')
+    if 'duration_minutes' in data:
+        try:
+            objectives.timer_minutes(duration)
+        except ValueError:
+            return 'invalid run duration'
+        if action != 'start':
+            return 'a run duration is only valid on a start'
     if (action not in COMMANDS or data['desk_id'] != desk or type(issued) not in (int, float)
             or not math.isfinite(issued) or not isinstance(nonce, str) or not re.fullmatch(r'[0-9a-f]{32}', nonce)
             or not isinstance(mac, str)):
         return 'not an owner control for this desk'
     if key is None:
         return 'no usable owner key'
-    if not hmac.compare_digest(control_mac(key, action, desk, issued, nonce), mac):
+    if not hmac.compare_digest(control_mac(key, action, desk, issued, nonce, duration), mac):
         return 'bad signature'
     if now - issued > STALE_SECONDS:
         return 'stale control'
@@ -368,6 +386,8 @@ def visualizer_events(root: Path, hermes_home: Path, ledger_dir: Path, ledger: d
             else:
                 event.update(action=data['action'], time=data['issued_at'])
                 receipt.update(nonce=data['nonce'], issued_at=data['issued_at'])
+                if 'duration_minutes' in data:
+                    receipt['duration_minutes'] = data['duration_minutes']
         events.append(event)
     return events
 
@@ -427,7 +447,10 @@ def release_pending(root: Path, ledger: dict, ledger_dir: Path, pending: dict, n
         if given_at is None:
             raise objectives.Superseded('owner start has no time; cannot order it against a STOP')
         if objectives.load(root)['run'].get('owner_hold') is True:
-            objectives.owner_release(root, pending, given_at=given_at)
+            # The deadline counts from when the start was applied (recorded in the receipt), so a
+            # start recovered after a crash keeps the deadline it was first given.
+            objectives.owner_release(root, pending, given_at=given_at, minutes=pending.get('duration_minutes'),
+                                     applied_at=pending.get('applied_at'))
     except objectives.Superseded as exc:
         ledger.pop('pending_start', None)
         ledger['stopped'] = True
@@ -437,6 +460,35 @@ def release_pending(root: Path, ledger: dict, ledger_dir: Path, pending: dict, n
         return entry
     finish_start(ledger, ledger_dir, pending)
     return None
+
+
+def start_unheld_pending(root: Path, ledger: dict, ledger_dir: Path, pending: dict, now: float) -> dict | None:
+    """Apply a recorded unheld start (see apply_owner_inputs). The receipt was saved as pending, with
+    its applied_at and spent nonce, before the desk write, so a crash in between is finished here
+    with the same deadline; a desk that already carries this receipt is not written again.
+    Returns the refusal entry when a STOP or hold landed first, or the desk no longer allows it."""
+    try:
+        if objectives.load(root)['run'].get('owner_input') != pending:
+            objectives.owner_start_unheld(root, pending, pending.get('duration_minutes'), pending['applied_at'])
+    except ValueError as exc:  # a STOP or hold landed first: the STOP wins
+        ledger.pop('pending_start', None)
+        entry = dict(pending, refused_at=now, reason=f'superseded: {exc}')
+        ledger['refused'].append(entry)
+        save_ledger(ledger_dir, ledger)
+        return entry
+    ledger['applied'].append(pending)
+    ledger.pop('pending_start', None)
+    save_ledger(ledger_dir, ledger)
+    return None
+
+
+def timed_start_allowed(root: Path, receipt: dict) -> bool:
+    """With no hold in force, a start applies only if it carries a signed duration or replaces a
+    timed run (including one its timer ended). An ordinary start with nothing to release stays refused."""
+    if receipt.get('duration_minutes') is not None:
+        return True
+    run = objectives.load(root).get('run')
+    return isinstance(run, dict) and run.get('owner_hold') is False and isinstance(run.get('timer'), dict)
 
 
 def apply_owner_inputs(root: Path, hermes_home: Path, ledger_dir: Path | None = None,
@@ -464,7 +516,8 @@ def apply_owner_inputs(root: Path, hermes_home: Path, ledger_dir: Path | None = 
     # start is abandoned and recorded, never replayed over it.
     pending = ledger.get('pending_start')
     if isinstance(pending, dict):
-        superseded = release_pending(root, ledger, ledger_dir, pending, now)
+        recover = start_unheld_pending if pending.get('unheld') is True else release_pending
+        superseded = recover(root, ledger, ledger_dir, pending, now)
         if superseded:
             summary['refused'].append(superseded)
         else:
@@ -496,17 +549,33 @@ def apply_owner_inputs(root: Path, hermes_home: Path, ledger_dir: Path | None = 
                     or receipt.get('nonce'))
         if action and identity in done:
             action, refusal = None, None  # never apply one admission twice; nothing new to record
-        if action == 'start' and not ledger['stopped']:
+        unheld_start = action == 'start' and not ledger['stopped']
+        if unheld_start and not timed_start_allowed(root, receipt):
             action, refusal = None, 'no owner hold in force'
+            unheld_start = False
         if event.get('cursor'):
             session, mid = event['cursor']
             ledger['cursors'][session] = max(ledger['cursors'].get(session, 0), mid)
         if 'nonce' in receipt:
             ledger['nonces'][receipt['nonce']] = receipt['issued_at']
         if action:
-            receipt = dict(receipt, action=action, applied_at=time.time())
+            receipt = dict(receipt, action=action, applied_at=now)
             done.add(identity)
-            if action == 'stop':
+            if unheld_start:
+                # A timed start, or a start replacing a timed run, with no hold to release: the run
+                # gets a new run id, so an earlier timer can no longer end it. Pending first (with
+                # applied_at, the spent nonce and the chat cursor), so a crash before the receipt is
+                # recorded finishes on the next pass with the same deadline, never a second run.
+                receipt['unheld'] = True
+                ledger['pending_start'] = receipt
+                save_ledger(ledger_dir, ledger)
+                entry = start_unheld_pending(root, ledger, ledger_dir, receipt, now)
+                if entry:
+                    summary['refused'].append(entry)
+                    if 'file' in event:
+                        settle_file(event['file'], 'rejected', entry['reason'])
+                    continue
+            elif action == 'stop':
                 # Ledger first: a crash before the desk changes is re-asserted on the next pass.
                 given_at = owner_time(receipt) or now
                 previous = ledger.get('held_since') if ledger['stopped'] else None
@@ -555,6 +624,13 @@ def apply_safely(root: Path, hermes_home: Path, ledger_dir: Path | None = None) 
 
 # --- CLI -----------------------------------------------------------------------------------------
 
+def desk_timer(root: Path) -> dict:
+    try:
+        return objectives.timer_state(objectives.load(root).get('run'))
+    except (OSError, ValueError):
+        return {'state': 'unknown'}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--root', type=Path, required=True)
@@ -562,7 +638,11 @@ def main() -> int:
     parser.add_argument('--key', type=Path, help='owner key path (default: %%USERPROFILE%%/.ethos-owner/DESK.key)')
     actions = parser.add_subparsers(dest='action', required=True)
     actions.add_parser('init-owner-key')
-    actions.add_parser('sign-control').add_argument('--action', dest='control', choices=COMMANDS, required=True)
+    sign = actions.add_parser('sign-control')
+    sign.add_argument('--action', dest='control', choices=COMMANDS, required=True)
+    sign.add_argument('--duration-minutes', type=int, default=None,
+                      help=f'start only: a one-shot timed run of N minutes (1..{objectives.TIMER_MAX_MINUTES}); '
+                           'omit for an indefinite run')
     actions.add_parser('status')
     args = parser.parse_args()
     try:
@@ -570,13 +650,17 @@ def main() -> int:
         if args.action == 'init-owner-key':
             result = init_owner_key(root, args.hermes_home, args.key)
         elif args.action == 'sign-control':
-            result = {'written': str(sign_control(root, args.control, args.hermes_home, args.key))}
+            result = {'written': str(sign_control(root, args.control, args.hermes_home, args.key,
+                                                  duration_minutes=args.duration_minutes))}
+            if args.duration_minutes is not None:
+                result['duration_minutes'] = args.duration_minutes
         else:
             ledger = read_ledger(root, default_ledger_dir(root))
             result = {'ledger': str(ledger_path(default_ledger_dir(root))), 'present': ledger is not None,
                       'stopped': bool(ledger and ledger['stopped']),
                       'last_applied': (ledger or {}).get('applied', [])[-1:],
-                      'last_refused': (ledger or {}).get('refused', [])[-3:]}
+                      'last_refused': (ledger or {}).get('refused', [])[-3:],
+                      'run_timer': desk_timer(root)}
         print(json.dumps(result, indent=1))
         return 0
     except (OSError, ValueError) as exc:

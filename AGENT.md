@@ -30,7 +30,7 @@ All of it is Python and standard library, no model calls in any of it.
 - `runtime/ethos/inbox.py`: ingress from Mailpit and `desk-drop/`, one numbered sequence, byte-exact copies, sender records.
 - `runtime/ethos/monitor.py`, `monitor_policy.py`: wakes a role's native session when there is eligible work; records receipts; never resends a wake whose delivery is unknown.
 - `runtime/ethos/objectives.py`: the objective and task record (`current-objectives.json`), Run on/off, owner hold.
-- `runtime/ethos/owner_controls.py`: owner STOP/start (Worker chat, signed visualizer control).
+- `runtime/ethos/owner_controls.py`: owner STOP/start (Worker chat, signed visualizer control), and the one-shot timed Run (`sign-control --action start --duration-minutes N`; the deadline lives in `run.timer` with its `run_id`, past it no new work is taken and Run turns off with `set_by: timer:<run_id>`, which is not a STOP). No role CLI command can set or extend a timer. Draining is capped 30 minutes past the deadline; the open task stays open. See `runtime/ethos/README.md`, "Timed run".
 - `runtime/ethos/peer_send.py`: the reviewed role-to-role sender (receipt first, never resends a sent or uncertain id). It carries the operator principal, so it proves transport, not who sent a message.
 - `runtime/ethos/plugins/ethos-intake-scope`: the Intake write/read scope hook, plus the order-notice tool and a read-only `tool_describe` for it (a Hermes plugin; the live Intake profile runs with the notice on).
 - `runtime/ethos/plugins/ethos-role-scope`: an optional allow-list hook for the Worker, Director and Continuity sessions (a Hermes plugin). Not installed by default and not in force on the live desk since 2026-11-29 (owner decision); `setup/enroll.py --role-guard` installs it.
