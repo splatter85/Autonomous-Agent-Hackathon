@@ -1,0 +1,643 @@
+{
+  "run": {
+    "schemaVersion": 1,
+    "timingVersion": 2,
+    "id": "0fea85e0-3838-4c8b-9ef6-a8ca21698b65",
+    "sourceCommit": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+    "sourceTree": "aeb959f338e9e2bdf80368be42a4d5e9604cf010",
+    "browser": "Chrome/158.0.8127.37",
+    "headed": true,
+    "muted": true
+  },
+  "utc": "2026-11-28T18:27:17.015Z",
+  "expected": 64,
+  "unique": 64,
+  "normal": 32,
+  "reduced": 32,
+  "failures": [
+    {
+      "name": "pixel-bright-local-normal.json",
+      "check": [
+        "Missing scheduled thought"
+      ]
+    },
+    {
+      "name": "pixel-bright-dispatch-normal.json",
+      "check": [
+        "Missing scheduled thought"
+      ]
+    },
+    {
+      "name": "pixel-bright-split-normal.json",
+      "check": [
+        "Missing scheduled thought"
+      ]
+    },
+    {
+      "name": "pixel-study-split-normal.json",
+      "check": [
+        "Missing scheduled thought"
+      ]
+    },
+    {
+      "name": "nexus-bright-dispatch-normal.json",
+      "check": [
+        "Missing scheduled thought"
+      ]
+    },
+    {
+      "name": "nexus-bright-local-normal.json",
+      "check": [
+        "Missing scheduled thought"
+      ]
+    },
+    {
+      "name": "nexus-bright-split-normal.json",
+      "check": [
+        "Missing scheduled thought"
+      ]
+    },
+    {
+      "name": "nexus-study-local-normal.json",
+      "check": [
+        "Missing scheduled thought"
+      ]
+    },
+    {
+      "name": "nexus-study-split-normal.json",
+      "check": [
+        "Missing scheduled thought"
+      ]
+    },
+    {
+      "name": "atlas-bright-dispatch-normal.json",
+      "check": [
+        "Missing scheduled thought"
+      ]
+    },
+    {
+      "name": "atlas-bright-local-normal.json",
+      "check": [
+        "Missing scheduled thought"
+      ]
+    },
+    {
+      "name": "atlas-study-dispatch-normal.json",
+      "check": [
+        "Missing scheduled thought"
+      ]
+    },
+    {
+      "name": "atlas-bright-split-normal.json",
+      "check": [
+        "Missing scheduled thought"
+      ]
+    }
+  ],
+  "synchronization": {
+    "count": 408,
+    "maxAbsMs": 42.6,
+    "outlierCount": 0,
+    "outliers": []
+  },
+  "rows": [
+    {
+      "case": "atlas-bright-dispatch-normal",
+      "durationMs": 32642,
+      "contactError": 0.00006827408177722302,
+      "frames": 784,
+      "cues": 50,
+      "failures": [
+        "Missing scheduled thought"
+      ]
+    },
+    {
+      "case": "atlas-bright-dispatch-reduced",
+      "durationMs": 14391,
+      "contactError": 0.00004598880794531993,
+      "frames": 346,
+      "cues": 49,
+      "failures": []
+    },
+    {
+      "case": "atlas-bright-local-normal",
+      "durationMs": 19789,
+      "contactError": 0.000060025840705598686,
+      "frames": 475,
+      "cues": 29,
+      "failures": [
+        "Missing scheduled thought"
+      ]
+    },
+    {
+      "case": "atlas-bright-local-reduced",
+      "durationMs": 8265,
+      "contactError": 0.000039338659803923345,
+      "frames": 199,
+      "cues": 28,
+      "failures": []
+    },
+    {
+      "case": "atlas-bright-review-normal",
+      "durationMs": 11079,
+      "contactError": 0.00007725630685296111,
+      "frames": 266,
+      "cues": 12,
+      "failures": []
+    },
+    {
+      "case": "atlas-bright-review-reduced",
+      "durationMs": 4247,
+      "contactError": 0.00002129674538986237,
+      "frames": 102,
+      "cues": 12,
+      "failures": []
+    },
+    {
+      "case": "atlas-bright-split-normal",
+      "durationMs": 35706,
+      "contactError": 0.00007619330076429355,
+      "frames": 857,
+      "cues": 55,
+      "failures": [
+        "Missing scheduled thought"
+      ]
+    },
+    {
+      "case": "atlas-bright-split-reduced",
+      "durationMs": 15747,
+      "contactError": 0.000048679489970115884,
+      "frames": 378,
+      "cues": 54,
+      "failures": []
+    },
+    {
+      "case": "atlas-study-dispatch-normal",
+      "durationMs": 32643,
+      "contactError": 0.00006827408177722302,
+      "frames": 784,
+      "cues": 50,
+      "failures": [
+        "Missing scheduled thought"
+      ]
+    },
+    {
+      "case": "atlas-study-dispatch-reduced",
+      "durationMs": 14393,
+      "contactError": 0.00004598880794531993,
+      "frames": 346,
+      "cues": 49,
+      "failures": []
+    },
+    {
+      "case": "atlas-study-local-normal",
+      "durationMs": 19746,
+      "contactError": 0.00006827408177722302,
+      "frames": 474,
+      "cues": 28,
+      "failures": []
+    },
+    {
+      "case": "atlas-study-local-reduced",
+      "durationMs": 8452,
+      "contactError": 0.000039338659803923345,
+      "frames": 203,
+      "cues": 28,
+      "failures": []
+    },
+    {
+      "case": "atlas-study-review-normal",
+      "durationMs": 11057,
+      "contactError": 0.0000832924745065299,
+      "frames": 266,
+      "cues": 12,
+      "failures": []
+    },
+    {
+      "case": "atlas-study-review-reduced",
+      "durationMs": 4246,
+      "contactError": 0.00002129674538986237,
+      "frames": 102,
+      "cues": 12,
+      "failures": []
+    },
+    {
+      "case": "atlas-study-split-normal",
+      "durationMs": 35705,
+      "contactError": 0.00006827408177722302,
+      "frames": 857,
+      "cues": 54,
+      "failures": []
+    },
+    {
+      "case": "atlas-study-split-reduced",
+      "durationMs": 15663,
+      "contactError": 0.000048679489970115884,
+      "frames": 376,
+      "cues": 54,
+      "failures": []
+    },
+    {
+      "case": "aureus-bright-dispatch-normal",
+      "durationMs": 32516,
+      "contactError": 0.00005944209167872442,
+      "frames": 781,
+      "cues": 49,
+      "failures": []
+    },
+    {
+      "case": "aureus-bright-dispatch-reduced",
+      "durationMs": 14391,
+      "contactError": 0.00004754289059268491,
+      "frames": 346,
+      "cues": 49,
+      "failures": []
+    },
+    {
+      "case": "aureus-bright-local-normal",
+      "durationMs": 19997,
+      "contactError": 0.000058738557280021614,
+      "frames": 480,
+      "cues": 28,
+      "failures": []
+    },
+    {
+      "case": "aureus-bright-local-reduced",
+      "durationMs": 8263,
+      "contactError": 0.000041524400887723,
+      "frames": 199,
+      "cues": 28,
+      "failures": []
+    },
+    {
+      "case": "aureus-bright-review-normal",
+      "durationMs": 11078,
+      "contactError": 0.000056772234819574766,
+      "frames": 266,
+      "cues": 12,
+      "failures": []
+    },
+    {
+      "case": "aureus-bright-review-reduced",
+      "durationMs": 4246,
+      "contactError": 0.000019936370606177854,
+      "frames": 102,
+      "cues": 12,
+      "failures": []
+    },
+    {
+      "case": "aureus-bright-split-normal",
+      "durationMs": 35580,
+      "contactError": 0.0000617826665788081,
+      "frames": 854,
+      "cues": 54,
+      "failures": []
+    },
+    {
+      "case": "aureus-bright-split-reduced",
+      "durationMs": 15579,
+      "contactError": 0.00004754289059268491,
+      "frames": 374,
+      "cues": 54,
+      "failures": []
+    },
+    {
+      "case": "aureus-study-dispatch-normal",
+      "durationMs": 32725,
+      "contactError": 0.00006318553244399833,
+      "frames": 786,
+      "cues": 50,
+      "failures": []
+    },
+    {
+      "case": "aureus-study-dispatch-reduced",
+      "durationMs": 14309,
+      "contactError": 0.00004754289059268491,
+      "frames": 344,
+      "cues": 49,
+      "failures": []
+    },
+    {
+      "case": "aureus-study-local-normal",
+      "durationMs": 19872,
+      "contactError": 0.000053099801830840475,
+      "frames": 477,
+      "cues": 28,
+      "failures": []
+    },
+    {
+      "case": "aureus-study-local-reduced",
+      "durationMs": 8391,
+      "contactError": 0.000041524400887723,
+      "frames": 202,
+      "cues": 28,
+      "failures": []
+    },
+    {
+      "case": "aureus-study-review-normal",
+      "durationMs": 11079,
+      "contactError": 0.000056772234819574766,
+      "frames": 266,
+      "cues": 12,
+      "failures": []
+    },
+    {
+      "case": "aureus-study-review-reduced",
+      "durationMs": 4247,
+      "contactError": 0.000019936370606177854,
+      "frames": 102,
+      "cues": 12,
+      "failures": []
+    },
+    {
+      "case": "aureus-study-split-normal",
+      "durationMs": 35747,
+      "contactError": 0.00007721678114871314,
+      "frames": 858,
+      "cues": 54,
+      "failures": []
+    },
+    {
+      "case": "aureus-study-split-reduced",
+      "durationMs": 15622,
+      "contactError": 0.00004754289059268491,
+      "frames": 375,
+      "cues": 54,
+      "failures": []
+    },
+    {
+      "case": "nexus-bright-dispatch-normal",
+      "durationMs": 32641,
+      "contactError": 0.00006710808884439646,
+      "frames": 784,
+      "cues": 50,
+      "failures": [
+        "Missing scheduled thought"
+      ]
+    },
+    {
+      "case": "nexus-bright-dispatch-reduced",
+      "durationMs": 14495,
+      "contactError": 0.00005584929230860811,
+      "frames": 348,
+      "cues": 49,
+      "failures": []
+    },
+    {
+      "case": "nexus-bright-local-normal",
+      "durationMs": 19789,
+      "contactError": 0.00008725294669366377,
+      "frames": 475,
+      "cues": 29,
+      "failures": [
+        "Missing scheduled thought"
+      ]
+    },
+    {
+      "case": "nexus-bright-local-reduced",
+      "durationMs": 8369,
+      "contactError": 0.00005584929230860811,
+      "frames": 201,
+      "cues": 28,
+      "failures": []
+    },
+    {
+      "case": "nexus-bright-review-normal",
+      "durationMs": 11120,
+      "contactError": 0.000046870072411764,
+      "frames": 267,
+      "cues": 12,
+      "failures": []
+    },
+    {
+      "case": "nexus-bright-review-reduced",
+      "durationMs": 4247,
+      "contactError": 0.00002030367704018654,
+      "frames": 102,
+      "cues": 12,
+      "failures": []
+    },
+    {
+      "case": "nexus-bright-split-normal",
+      "durationMs": 35789,
+      "contactError": 0.00008725294669366377,
+      "frames": 859,
+      "cues": 55,
+      "failures": [
+        "Missing scheduled thought"
+      ]
+    },
+    {
+      "case": "nexus-bright-split-reduced",
+      "durationMs": 15538,
+      "contactError": 0.00005584929230860811,
+      "frames": 373,
+      "cues": 54,
+      "failures": []
+    },
+    {
+      "case": "nexus-study-dispatch-normal",
+      "durationMs": 32725,
+      "contactError": 0.00007039130237739287,
+      "frames": 786,
+      "cues": 49,
+      "failures": []
+    },
+    {
+      "case": "nexus-study-dispatch-reduced",
+      "durationMs": 14559,
+      "contactError": 0.00005584929230860811,
+      "frames": 350,
+      "cues": 49,
+      "failures": []
+    },
+    {
+      "case": "nexus-study-local-normal",
+      "durationMs": 19872,
+      "contactError": 0.0000735497467896971,
+      "frames": 477,
+      "cues": 29,
+      "failures": [
+        "Missing scheduled thought"
+      ]
+    },
+    {
+      "case": "nexus-study-local-reduced",
+      "durationMs": 8495,
+      "contactError": 0.00005584929230860811,
+      "frames": 204,
+      "cues": 28,
+      "failures": []
+    },
+    {
+      "case": "nexus-study-review-normal",
+      "durationMs": 11058,
+      "contactError": 0.00005548688024971602,
+      "frames": 266,
+      "cues": 12,
+      "failures": []
+    },
+    {
+      "case": "nexus-study-review-reduced",
+      "durationMs": 4247,
+      "contactError": 0.00002030367704018654,
+      "frames": 102,
+      "cues": 12,
+      "failures": []
+    },
+    {
+      "case": "nexus-study-split-normal",
+      "durationMs": 35706,
+      "contactError": 0.00008725294669366377,
+      "frames": 857,
+      "cues": 55,
+      "failures": [
+        "Missing scheduled thought"
+      ]
+    },
+    {
+      "case": "nexus-study-split-reduced",
+      "durationMs": 15580,
+      "contactError": 0.00005584929230860811,
+      "frames": 374,
+      "cues": 54,
+      "failures": []
+    },
+    {
+      "case": "pixel-bright-dispatch-normal",
+      "durationMs": 32671,
+      "contactError": 0.00005847036071226882,
+      "frames": 785,
+      "cues": 50,
+      "failures": [
+        "Missing scheduled thought"
+      ]
+    },
+    {
+      "case": "pixel-bright-dispatch-reduced",
+      "durationMs": 14422,
+      "contactError": 0.00004699005368444757,
+      "frames": 346,
+      "cues": 49,
+      "failures": []
+    },
+    {
+      "case": "pixel-bright-local-normal",
+      "durationMs": 19910,
+      "contactError": 0.000041326794303508814,
+      "frames": 477,
+      "cues": 29,
+      "failures": [
+        "Missing scheduled thought"
+      ]
+    },
+    {
+      "case": "pixel-bright-local-reduced",
+      "durationMs": 8359,
+      "contactError": 0.00003839405579247092,
+      "frames": 201,
+      "cues": 28,
+      "failures": []
+    },
+    {
+      "case": "pixel-bright-review-normal",
+      "durationMs": 11101,
+      "contactError": 0.00005947448858075009,
+      "frames": 267,
+      "cues": 12,
+      "failures": []
+    },
+    {
+      "case": "pixel-bright-review-reduced",
+      "durationMs": 4225,
+      "contactError": 0.00004154130512842638,
+      "frames": 102,
+      "cues": 12,
+      "failures": []
+    },
+    {
+      "case": "pixel-bright-split-normal",
+      "durationMs": 35623,
+      "contactError": 0.00007558840911977297,
+      "frames": 855,
+      "cues": 55,
+      "failures": [
+        "Missing scheduled thought"
+      ]
+    },
+    {
+      "case": "pixel-bright-split-reduced",
+      "durationMs": 15640,
+      "contactError": 0.00004699005368444757,
+      "frames": 376,
+      "cues": 54,
+      "failures": []
+    },
+    {
+      "case": "pixel-study-dispatch-normal",
+      "durationMs": 32558,
+      "contactError": 0.00005847036071226882,
+      "frames": 782,
+      "cues": 49,
+      "failures": []
+    },
+    {
+      "case": "pixel-study-dispatch-reduced",
+      "durationMs": 14393,
+      "contactError": 0.00004699005368444757,
+      "frames": 346,
+      "cues": 49,
+      "failures": []
+    },
+    {
+      "case": "pixel-study-local-normal",
+      "durationMs": 19913,
+      "contactError": 0.000043421143000566964,
+      "frames": 478,
+      "cues": 28,
+      "failures": []
+    },
+    {
+      "case": "pixel-study-local-reduced",
+      "durationMs": 8266,
+      "contactError": 0.00003839405579247092,
+      "frames": 199,
+      "cues": 28,
+      "failures": []
+    },
+    {
+      "case": "pixel-study-review-normal",
+      "durationMs": 11078,
+      "contactError": 0.00005947448858075009,
+      "frames": 266,
+      "cues": 12,
+      "failures": []
+    },
+    {
+      "case": "pixel-study-review-reduced",
+      "durationMs": 4247,
+      "contactError": 0.00004154130512842638,
+      "frames": 102,
+      "cues": 12,
+      "failures": []
+    },
+    {
+      "case": "pixel-study-split-normal",
+      "durationMs": 35622,
+      "contactError": 0.00005847036071226882,
+      "frames": 855,
+      "cues": 55,
+      "failures": [
+        "Missing scheduled thought"
+      ]
+    },
+    {
+      "case": "pixel-study-split-reduced",
+      "durationMs": 15539,
+      "contactError": 0.00004699005368444757,
+      "frames": 373,
+      "cues": 54,
+      "failures": []
+    }
+  ]
+}

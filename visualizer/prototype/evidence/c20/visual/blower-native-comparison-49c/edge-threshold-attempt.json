@@ -1,0 +1,17 @@
+{
+    "attempt":  "Initial exact intensity-threshold boundary equality stopped before Pixel output.",
+    "stockStagePx":  [
+                         45,
+                         213,
+                         1258,
+                         708
+                     ],
+    "sameStampWidthPx":  160,
+    "pixelAfterThresholdStagePx":  [
+                                       45,
+                                       213,
+                                       1259,
+                                       709
+                                   ],
+    "resolution":  "Retain detected boundaries. Apply identical baseline crop to both only when an independent four-region photographic registration finds zero pixel translation and zero scale change, and threshold edges differ by \u003c=1 px."
+}

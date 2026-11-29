@@ -1,0 +1,4957 @@
+{
+ "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+ "mode": "native automatic office, no life previews",
+ "samples": [
+  {
+   "factsUnchanged": true,
+   "t": 9199.699999988079,
+   "office": null,
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 0.002
+  },
+  {
+   "factsUnchanged": true,
+   "t": 9867.899999976158,
+   "office": null,
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 0.67
+  },
+  {
+   "factsUnchanged": true,
+   "t": 10332.5,
+   "office": null,
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 1.135
+  },
+  {
+   "factsUnchanged": true,
+   "t": 10800.5,
+   "office": null,
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 1.603
+  },
+  {
+   "factsUnchanged": true,
+   "t": 11254,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 2.056
+  },
+  {
+   "factsUnchanged": true,
+   "t": 11710.799999982119,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 2.513
+  },
+  {
+   "factsUnchanged": true,
+   "t": 12175.59999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 2.978
+  },
+  {
+   "factsUnchanged": true,
+   "t": 12630.299999982119,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 3.433
+  },
+  {
+   "factsUnchanged": true,
+   "t": 13095.899999976158,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 3.898
+  },
+  {
+   "factsUnchanged": true,
+   "t": 13560,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 4.362
+  },
+  {
+   "factsUnchanged": true,
+   "t": 14013.09999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 4.815
+  },
+  {
+   "factsUnchanged": true,
+   "t": 14478,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 5.28
+  },
+  {
+   "factsUnchanged": true,
+   "t": 14944.199999988079,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 5.746
+  },
+  {
+   "factsUnchanged": true,
+   "t": 15410.699999988079,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 6.213
+  },
+  {
+   "factsUnchanged": true,
+   "t": 15872.199999988079,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 6.674
+  },
+  {
+   "factsUnchanged": true,
+   "t": 16340.59999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 7.143
+  },
+  {
+   "factsUnchanged": true,
+   "t": 16807.5,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 7.61
+  },
+  {
+   "factsUnchanged": true,
+   "t": 17272.399999976158,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 8.075
+  },
+  {
+   "factsUnchanged": true,
+   "t": 17725.399999976158,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 8.527
+  },
+  {
+   "factsUnchanged": true,
+   "t": 18193.399999976158,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 8.996
+  },
+  {
+   "factsUnchanged": true,
+   "t": 18658.29999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 9.46
+  },
+  {
+   "factsUnchanged": true,
+   "t": 19112.899999976158,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 9.915
+  },
+  {
+   "factsUnchanged": true,
+   "t": 19577.19999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 10.379
+  },
+  {
+   "factsUnchanged": true,
+   "t": 20043.59999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 10.846
+  },
+  {
+   "factsUnchanged": true,
+   "t": 20510.09999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 11.312
+  },
+  {
+   "factsUnchanged": true,
+   "t": 20977.79999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 11.78
+  },
+  {
+   "factsUnchanged": true,
+   "t": 21444.69999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 12.247
+  },
+  {
+   "factsUnchanged": true,
+   "t": 21914.899999976158,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 12.717
+  },
+  {
+   "factsUnchanged": true,
+   "t": 22375.899999976158,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 13.178
+  },
+  {
+   "factsUnchanged": true,
+   "t": 22843.899999976158,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 13.646
+  },
+  {
+   "factsUnchanged": true,
+   "t": 23297.69999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 14.1
+  },
+  {
+   "factsUnchanged": true,
+   "t": 23761.29999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 14.563
+  },
+  {
+   "factsUnchanged": true,
+   "t": 24229.5,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 15.032
+  },
+  {
+   "factsUnchanged": true,
+   "t": 24696.69999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 15.499
+  },
+  {
+   "factsUnchanged": true,
+   "t": 25164.79999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 15.967
+  },
+  {
+   "factsUnchanged": true,
+   "t": 25630,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 16.432
+  },
+  {
+   "factsUnchanged": true,
+   "t": 26095.09999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 16.897
+  },
+  {
+   "factsUnchanged": true,
+   "t": 26562,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 17.364
+  },
+  {
+   "factsUnchanged": true,
+   "t": 27029.69999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 17.832
+  },
+  {
+   "factsUnchanged": true,
+   "t": 27494,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 18.296
+  },
+  {
+   "factsUnchanged": true,
+   "t": 27947.79999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 18.75
+  },
+  {
+   "factsUnchanged": true,
+   "t": 28414,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 19.216
+  },
+  {
+   "factsUnchanged": true,
+   "t": 28878.79999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 19.681
+  },
+  {
+   "factsUnchanged": true,
+   "t": 29344.5,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 20.147
+  },
+  {
+   "factsUnchanged": true,
+   "t": 29810.09999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 20.612
+  },
+  {
+   "factsUnchanged": true,
+   "t": 30274.69999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 21.077
+  },
+  {
+   "factsUnchanged": true,
+   "t": 30737.29999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 21.539
+  },
+  {
+   "factsUnchanged": true,
+   "t": 31202.19999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 22.004
+  },
+  {
+   "factsUnchanged": true,
+   "t": 31666.19999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 22.469
+  },
+  {
+   "factsUnchanged": true,
+   "t": 32134.29999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 22.937
+  },
+  {
+   "factsUnchanged": true,
+   "t": 32602.59999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 23.405
+  },
+  {
+   "factsUnchanged": true,
+   "t": 33056.09999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 23.858
+  },
+  {
+   "factsUnchanged": true,
+   "t": 33522,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 24.324
+  },
+  {
+   "factsUnchanged": true,
+   "t": 33986.59999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 24.789
+  },
+  {
+   "factsUnchanged": true,
+   "t": 34449.69999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 25.252
+  },
+  {
+   "factsUnchanged": true,
+   "t": 34917,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 25.719
+  },
+  {
+   "factsUnchanged": true,
+   "t": 35376.39999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 26.179
+  },
+  {
+   "factsUnchanged": true,
+   "t": 35841.79999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 26.644
+  },
+  {
+   "factsUnchanged": true,
+   "t": 36307.29999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 27.109
+  },
+  {
+   "factsUnchanged": true,
+   "t": 36771.79999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 27.574
+  },
+  {
+   "factsUnchanged": true,
+   "t": 37235.39999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 28.038
+  },
+  {
+   "factsUnchanged": true,
+   "t": 37701.79999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 28.504
+  },
+  {
+   "factsUnchanged": true,
+   "t": 38169.29999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 28.971
+  },
+  {
+   "factsUnchanged": true,
+   "t": 38636.5,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 29.439
+  },
+  {
+   "factsUnchanged": true,
+   "t": 39101.89999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 29.904
+  },
+  {
+   "factsUnchanged": true,
+   "t": 39568.5,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 30.371
+  },
+  {
+   "factsUnchanged": true,
+   "t": 40035.09999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 30.838
+  },
+  {
+   "factsUnchanged": true,
+   "t": 40489.5,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 31.292
+  },
+  {
+   "factsUnchanged": true,
+   "t": 40954.69999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 31.757
+  },
+  {
+   "factsUnchanged": true,
+   "t": 41422.09999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Reaching for the pen",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 32.224
+  },
+  {
+   "factsUnchanged": true,
+   "t": 41875.09999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Reaching for the pen",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 32.677
+  },
+  {
+   "factsUnchanged": true,
+   "t": 42341.19999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Reaching for the pen",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 33.143
+  },
+  {
+   "factsUnchanged": true,
+   "t": 42808.39999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Tapping the pen",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 33.61
+  },
+  {
+   "factsUnchanged": true,
+   "t": 43275.39999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Tapping the pen",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 34.078
+  },
+  {
+   "factsUnchanged": true,
+   "t": 43743.39999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Tapping the pen",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 34.546
+  },
+  {
+   "factsUnchanged": true,
+   "t": 44208.89999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Tapping the pen",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 35.011
+  },
+  {
+   "factsUnchanged": true,
+   "t": 44675.19999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Tapping the pen",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 35.477
+  },
+  {
+   "factsUnchanged": true,
+   "t": 45140.89999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Tapping the pen",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 35.943
+  },
+  {
+   "factsUnchanged": true,
+   "t": 45607.69999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Tapping the pen",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 36.41
+  },
+  {
+   "factsUnchanged": true,
+   "t": 46073.89999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Tapping the pen",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 36.876
+  },
+  {
+   "factsUnchanged": true,
+   "t": 46539.89999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Tapping the pen",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 37.342
+  },
+  {
+   "factsUnchanged": true,
+   "t": 46993.19999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Tapping the pen",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 37.796
+  },
+  {
+   "factsUnchanged": true,
+   "t": 47457.19999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Tapping the pen",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 38.259
+  },
+  {
+   "factsUnchanged": true,
+   "t": 47925.69999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Returning the pen",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 38.728
+  },
+  {
+   "factsUnchanged": true,
+   "t": 48378.69999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Returning the pen",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 39.181
+  },
+  {
+   "factsUnchanged": true,
+   "t": 48844.69999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Returning the pen",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 39.647
+  },
+  {
+   "factsUnchanged": true,
+   "t": 49297.19999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 40.099
+  },
+  {
+   "factsUnchanged": true,
+   "t": 49763,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 40.565
+  },
+  {
+   "factsUnchanged": true,
+   "t": 50227.39999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 41.029
+  },
+  {
+   "factsUnchanged": true,
+   "t": 50692,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 41.494
+  },
+  {
+   "factsUnchanged": true,
+   "t": 51155.09999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 41.957
+  },
+  {
+   "factsUnchanged": true,
+   "t": 51623.09999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 42.425
+  },
+  {
+   "factsUnchanged": true,
+   "t": 52076.09999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 42.878
+  },
+  {
+   "factsUnchanged": true,
+   "t": 52542.39999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 43.345
+  },
+  {
+   "factsUnchanged": true,
+   "t": 53009.69999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 43.812
+  },
+  {
+   "factsUnchanged": true,
+   "t": 53478.19999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 44.28
+  },
+  {
+   "factsUnchanged": true,
+   "t": 53931.79999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 44.734
+  },
+  {
+   "factsUnchanged": true,
+   "t": 54395.89999997616,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 45.198
+  },
+  {
+   "factsUnchanged": true,
+   "t": 55032.89999997616,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 45.835
+  },
+  {
+   "factsUnchanged": true,
+   "t": 55499.79999998212,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 46.302
+  },
+  {
+   "factsUnchanged": true,
+   "t": 55961.39999997616,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 46.764
+  },
+  {
+   "factsUnchanged": true,
+   "t": 56425,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 47.227
+  },
+  {
+   "factsUnchanged": true,
+   "t": 56879.59999999404,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 47.682
+  },
+  {
+   "factsUnchanged": true,
+   "t": 57346.69999998808,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 48.149
+  },
+  {
+   "factsUnchanged": true,
+   "t": 57808.19999998808,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 48.61
+  },
+  {
+   "factsUnchanged": true,
+   "t": 58448.5,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 49.251
+  },
+  {
+   "factsUnchanged": true,
+   "t": 58914.09999999404,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 49.716
+  },
+  {
+   "factsUnchanged": true,
+   "t": 59374.5,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 50.177
+  },
+  {
+   "factsUnchanged": true,
+   "t": 59839.39999997616,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 50.642
+  },
+  {
+   "factsUnchanged": true,
+   "t": 60307.19999998808,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 51.109
+  },
+  {
+   "factsUnchanged": true,
+   "t": 60774.89999997616,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 51.577
+  },
+  {
+   "factsUnchanged": true,
+   "t": 61236.89999997616,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 52.039
+  },
+  {
+   "factsUnchanged": true,
+   "t": 61701.09999999404,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 52.503
+  },
+  {
+   "factsUnchanged": true,
+   "t": 62156.59999999404,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 52.959
+  },
+  {
+   "factsUnchanged": true,
+   "t": 62610.29999998212,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 53.413
+  },
+  {
+   "factsUnchanged": true,
+   "t": 63064.59999999404,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 53.867
+  },
+  {
+   "factsUnchanged": true,
+   "t": 63527.39999997616,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 54.329
+  },
+  {
+   "factsUnchanged": true,
+   "t": 63992.5,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 54.795
+  },
+  {
+   "factsUnchanged": true,
+   "t": 64457.39999997616,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 55.26
+  },
+  {
+   "factsUnchanged": true,
+   "t": 64920.59999999404,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 55.723
+  },
+  {
+   "factsUnchanged": true,
+   "t": 65387,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 56.189
+  },
+  {
+   "factsUnchanged": true,
+   "t": 65842.39999997616,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 56.645
+  },
+  {
+   "factsUnchanged": true,
+   "t": 66297.09999999404,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 57.099
+  },
+  {
+   "factsUnchanged": true,
+   "t": 66759,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 57.561
+  },
+  {
+   "factsUnchanged": true,
+   "t": 67213.29999998212,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 58.016
+  },
+  {
+   "factsUnchanged": true,
+   "t": 67678.79999998212,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 58.481
+  },
+  {
+   "factsUnchanged": true,
+   "t": 68131.79999998212,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 58.934
+  },
+  {
+   "factsUnchanged": true,
+   "t": 68600.19999998808,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 59.402
+  },
+  {
+   "factsUnchanged": true,
+   "t": 69065.19999998808,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 59.867
+  },
+  {
+   "factsUnchanged": true,
+   "t": 69532.09999999404,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 60.334
+  },
+  {
+   "factsUnchanged": true,
+   "t": 69998.39999997616,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 60.8
+  },
+  {
+   "factsUnchanged": true,
+   "t": 70465,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 61.267
+  },
+  {
+   "factsUnchanged": true,
+   "t": 70932.39999997616,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 61.734
+  },
+  {
+   "factsUnchanged": true,
+   "t": 71398.89999997616,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 62.201
+  },
+  {
+   "factsUnchanged": true,
+   "t": 71865.89999997616,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 62.668
+  },
+  {
+   "factsUnchanged": true,
+   "t": 72318.79999998212,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 63.121
+  },
+  {
+   "factsUnchanged": true,
+   "t": 72784.19999998808,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 63.586
+  },
+  {
+   "factsUnchanged": true,
+   "t": 73249.29999998212,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 64.052
+  },
+  {
+   "factsUnchanged": true,
+   "t": 73717.19999998808,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 64.519
+  },
+  {
+   "factsUnchanged": true,
+   "t": 74172.59999999404,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 64.975
+  },
+  {
+   "factsUnchanged": true,
+   "t": 74635.09999999404,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 65.437
+  },
+  {
+   "factsUnchanged": true,
+   "t": 75090.5,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 65.893
+  },
+  {
+   "factsUnchanged": true,
+   "t": 75555.19999998808,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 66.357
+  },
+  {
+   "factsUnchanged": true,
+   "t": 76019.29999998212,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 66.821
+  },
+  {
+   "factsUnchanged": true,
+   "t": 76483.79999998212,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 67.286
+  },
+  {
+   "factsUnchanged": true,
+   "t": 76937.19999998808,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 67.739
+  },
+  {
+   "factsUnchanged": true,
+   "t": 77402.69999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 68.205
+  },
+  {
+   "factsUnchanged": true,
+   "t": 78087.5,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 68.89
+  },
+  {
+   "factsUnchanged": true,
+   "t": 78554.19999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 69.356
+  },
+  {
+   "factsUnchanged": true,
+   "t": 79020.79999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 69.823
+  },
+  {
+   "factsUnchanged": true,
+   "t": 79486.89999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 70.289
+  },
+  {
+   "factsUnchanged": true,
+   "t": 79954.89999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 70.757
+  },
+  {
+   "factsUnchanged": true,
+   "t": 80421.59999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 71.224
+  },
+  {
+   "factsUnchanged": true,
+   "t": 80884.09999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 71.686
+  },
+  {
+   "factsUnchanged": true,
+   "t": 81338.79999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 72.141
+  },
+  {
+   "factsUnchanged": true,
+   "t": 81791.39999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 72.593
+  },
+  {
+   "factsUnchanged": true,
+   "t": 82258.69999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 73.061
+  },
+  {
+   "factsUnchanged": true,
+   "t": 82723.59999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 73.526
+  },
+  {
+   "factsUnchanged": true,
+   "t": 83189.5,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Dozing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 73.992
+  },
+  {
+   "factsUnchanged": true,
+   "t": 83643.89999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Dozing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 74.446
+  },
+  {
+   "factsUnchanged": true,
+   "t": 84111.09999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Dozing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 74.913
+  },
+  {
+   "factsUnchanged": true,
+   "t": 84574.09999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Dozing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 75.377
+  },
+  {
+   "factsUnchanged": true,
+   "t": 85030,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Dozing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 75.832
+  },
+  {
+   "factsUnchanged": true,
+   "t": 85485.19999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Dozing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 76.287
+  },
+  {
+   "factsUnchanged": true,
+   "t": 85952.29999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Dozing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 76.754
+  },
+  {
+   "factsUnchanged": true,
+   "t": 86418.79999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Dozing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 77.221
+  },
+  {
+   "factsUnchanged": true,
+   "t": 86871.19999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Dozing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 77.674
+  },
+  {
+   "factsUnchanged": true,
+   "t": 87338.09999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Dozing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 78.14
+  },
+  {
+   "factsUnchanged": true,
+   "t": 87804.19999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Dozing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 78.606
+  },
+  {
+   "factsUnchanged": true,
+   "t": 88271.29999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Dozing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 79.073
+  },
+  {
+   "factsUnchanged": true,
+   "t": 88724.89999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Dozing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 79.527
+  },
+  {
+   "factsUnchanged": true,
+   "t": 89178.19999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Dozing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 79.98
+  },
+  {
+   "factsUnchanged": true,
+   "t": 89633.09999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Dozing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 80.435
+  },
+  {
+   "factsUnchanged": true,
+   "t": 90094.69999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Dozing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 80.897
+  },
+  {
+   "factsUnchanged": true,
+   "t": 90561.19999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Dozing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 81.363
+  },
+  {
+   "factsUnchanged": true,
+   "t": 91025.09999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Dozing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 81.827
+  },
+  {
+   "factsUnchanged": true,
+   "t": 91490.29999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Dozing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 82.292
+  },
+  {
+   "factsUnchanged": true,
+   "t": 91959.89999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Dozing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 82.762
+  },
+  {
+   "factsUnchanged": true,
+   "t": 92425.19999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Dozing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 83.227
+  },
+  {
+   "factsUnchanged": true,
+   "t": 92890.29999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Dozing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 83.692
+  },
+  {
+   "factsUnchanged": true,
+   "t": 93355.79999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Dozing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 84.158
+  },
+  {
+   "factsUnchanged": true,
+   "t": 93810,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Dozing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 84.612
+  },
+  {
+   "factsUnchanged": true,
+   "t": 94276.5,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Waking",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 85.078
+  },
+  {
+   "factsUnchanged": true,
+   "t": 94741.89999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Waking",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 85.544
+  },
+  {
+   "factsUnchanged": true,
+   "t": 95197.09999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Waking",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 85.999
+  },
+  {
+   "factsUnchanged": true,
+   "t": 95658.69999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Waking",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 86.461
+  },
+  {
+   "factsUnchanged": true,
+   "t": 96125.29999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Waking",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 86.927
+  },
+  {
+   "factsUnchanged": true,
+   "t": 96590.69999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 87.393
+  },
+  {
+   "factsUnchanged": true,
+   "t": 97058.5,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 87.861
+  },
+  {
+   "factsUnchanged": true,
+   "t": 97525.59999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 88.328
+  },
+  {
+   "factsUnchanged": true,
+   "t": 97991.79999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 88.794
+  },
+  {
+   "factsUnchanged": true,
+   "t": 98444.69999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 89.247
+  },
+  {
+   "factsUnchanged": true,
+   "t": 98912.89999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 89.715
+  },
+  {
+   "factsUnchanged": true,
+   "t": 99381.29999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 90.183
+  },
+  {
+   "factsUnchanged": true,
+   "t": 99834.59999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 90.637
+  },
+  {
+   "factsUnchanged": true,
+   "t": 100299.5,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 91.102
+  },
+  {
+   "factsUnchanged": true,
+   "t": 100763.09999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 91.565
+  },
+  {
+   "factsUnchanged": true,
+   "t": 101216.19999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 92.018
+  },
+  {
+   "factsUnchanged": true,
+   "t": 101668.89999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 92.471
+  },
+  {
+   "factsUnchanged": true,
+   "t": 102134.69999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 92.937
+  },
+  {
+   "factsUnchanged": true,
+   "t": 102601.29999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 93.403
+  },
+  {
+   "factsUnchanged": true,
+   "t": 103068.59999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 93.871
+  },
+  {
+   "factsUnchanged": true,
+   "t": 103522.09999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 94.324
+  },
+  {
+   "factsUnchanged": true,
+   "t": 103988.19999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 94.79
+  },
+  {
+   "factsUnchanged": true,
+   "t": 104454.79999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 95.257
+  },
+  {
+   "factsUnchanged": true,
+   "t": 104920,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 95.722
+  },
+  {
+   "factsUnchanged": true,
+   "t": 105386.19999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 96.188
+  },
+  {
+   "factsUnchanged": true,
+   "t": 105851.59999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 96.654
+  },
+  {
+   "factsUnchanged": true,
+   "t": 106318.5,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 97.121
+  },
+  {
+   "factsUnchanged": true,
+   "t": 106785.59999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 97.588
+  },
+  {
+   "factsUnchanged": true,
+   "t": 107249.5,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 98.051
+  },
+  {
+   "factsUnchanged": true,
+   "t": 107714.39999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 98.516
+  },
+  {
+   "factsUnchanged": true,
+   "t": 108179.09999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 98.982
+  },
+  {
+   "factsUnchanged": true,
+   "t": 108634.09999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 99.436
+  },
+  {
+   "factsUnchanged": true,
+   "t": 109100.5,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 99.902
+  },
+  {
+   "factsUnchanged": true,
+   "t": 109555.29999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 100.357
+  },
+  {
+   "factsUnchanged": true,
+   "t": 110020.29999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 100.823
+  },
+  {
+   "factsUnchanged": true,
+   "t": 110487.29999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 101.289
+  },
+  {
+   "factsUnchanged": true,
+   "t": 110950.89999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 101.753
+  },
+  {
+   "factsUnchanged": true,
+   "t": 111418.69999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 102.221
+  },
+  {
+   "factsUnchanged": true,
+   "t": 111883.39999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 102.685
+  },
+  {
+   "factsUnchanged": true,
+   "t": 112351.19999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 103.153
+  },
+  {
+   "factsUnchanged": true,
+   "t": 112818,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 103.62
+  },
+  {
+   "factsUnchanged": true,
+   "t": 113284.09999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 104.086
+  },
+  {
+   "factsUnchanged": true,
+   "t": 113751.19999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 104.553
+  },
+  {
+   "factsUnchanged": true,
+   "t": 114203.89999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 105.006
+  },
+  {
+   "factsUnchanged": true,
+   "t": 114658.09999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 105.46
+  },
+  {
+   "factsUnchanged": true,
+   "t": 115111.19999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 105.914
+  },
+  {
+   "factsUnchanged": true,
+   "t": 115573.19999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 106.375
+  },
+  {
+   "factsUnchanged": true,
+   "t": 116039.19999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 106.841
+  },
+  {
+   "factsUnchanged": true,
+   "t": 116506.29999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 107.308
+  },
+  {
+   "factsUnchanged": true,
+   "t": 116970.09999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 107.772
+  },
+  {
+   "factsUnchanged": true,
+   "t": 117434.5,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 108.237
+  },
+  {
+   "factsUnchanged": true,
+   "t": 117888,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 108.69
+  },
+  {
+   "factsUnchanged": true,
+   "t": 118353.59999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 109.156
+  },
+  {
+   "factsUnchanged": true,
+   "t": 118809.69999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 109.612
+  },
+  {
+   "factsUnchanged": true,
+   "t": 119275.69999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 110.078
+  },
+  {
+   "factsUnchanged": true,
+   "t": 119737.69999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 110.54
+  },
+  {
+   "factsUnchanged": true,
+   "t": 120190.59999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 110.993
+  },
+  {
+   "factsUnchanged": true,
+   "t": 120656.59999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 111.459
+  },
+  {
+   "factsUnchanged": true,
+   "t": 121109.69999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 111.912
+  },
+  {
+   "factsUnchanged": true,
+   "t": 121575.59999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 112.378
+  },
+  {
+   "factsUnchanged": true,
+   "t": 122039.29999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 112.841
+  },
+  {
+   "factsUnchanged": true,
+   "t": 122498.29999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 113.3
+  },
+  {
+   "factsUnchanged": true,
+   "t": 122962.09999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 113.764
+  },
+  {
+   "factsUnchanged": true,
+   "t": 123425.09999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 114.227
+  },
+  {
+   "factsUnchanged": true,
+   "t": 123889.69999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 114.692
+  },
+  {
+   "factsUnchanged": true,
+   "t": 124356.19999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 115.158
+  },
+  {
+   "factsUnchanged": true,
+   "t": 124823.39999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 115.625
+  },
+  {
+   "factsUnchanged": true,
+   "t": 125277.79999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 116.08
+  },
+  {
+   "factsUnchanged": true,
+   "t": 125733.69999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 116.536
+  },
+  {
+   "factsUnchanged": true,
+   "t": 126196.39999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 116.999
+  },
+  {
+   "factsUnchanged": true,
+   "t": 126662,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 117.465
+  },
+  {
+   "factsUnchanged": true,
+   "t": 127128.5,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 117.931
+  },
+  {
+   "factsUnchanged": true,
+   "t": 127590.89999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 118.393
+  },
+  {
+   "factsUnchanged": true,
+   "t": 128044.79999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 118.847
+  },
+  {
+   "factsUnchanged": true,
+   "t": 128508.19999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 119.31
+  },
+  {
+   "factsUnchanged": true,
+   "t": 128972.69999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 119.775
+  },
+  {
+   "factsUnchanged": true,
+   "t": 129437.09999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 120.239
+  },
+  {
+   "factsUnchanged": true,
+   "t": 129901.69999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 120.704
+  },
+  {
+   "factsUnchanged": true,
+   "t": 130355.69999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 121.158
+  },
+  {
+   "factsUnchanged": true,
+   "t": 130822,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 121.624
+  },
+  {
+   "factsUnchanged": true,
+   "t": 131287.89999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 122.09
+  },
+  {
+   "factsUnchanged": true,
+   "t": 131755.89999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 122.558
+  },
+  {
+   "factsUnchanged": true,
+   "t": 132223.5,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 123.026
+  },
+  {
+   "factsUnchanged": true,
+   "t": 132683.09999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 123.485
+  },
+  {
+   "factsUnchanged": true,
+   "t": 133150,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 123.952
+  },
+  {
+   "factsUnchanged": true,
+   "t": 133619,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 124.421
+  },
+  {
+   "factsUnchanged": true,
+   "t": 134071.39999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 124.873
+  },
+  {
+   "factsUnchanged": true,
+   "t": 134538,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 125.34
+  },
+  {
+   "factsUnchanged": true,
+   "t": 134992.29999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 125.794
+  },
+  {
+   "factsUnchanged": true,
+   "t": 135454.19999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 126.256
+  },
+  {
+   "factsUnchanged": true,
+   "t": 135922.19999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 126.724
+  },
+  {
+   "factsUnchanged": true,
+   "t": 136388.19999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 127.19
+  },
+  {
+   "factsUnchanged": true,
+   "t": 136841.19999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 127.643
+  },
+  {
+   "factsUnchanged": true,
+   "t": 137308.59999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 128.111
+  },
+  {
+   "factsUnchanged": true,
+   "t": 137773.59999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Chin in hand",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 128.576
+  },
+  {
+   "factsUnchanged": true,
+   "t": 138226.89999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 129.029
+  },
+  {
+   "factsUnchanged": true,
+   "t": 138694.59999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 129.497
+  },
+  {
+   "factsUnchanged": true,
+   "t": 139160.39999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 129.962
+  },
+  {
+   "factsUnchanged": true,
+   "t": 139626.39999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 130.428
+  },
+  {
+   "factsUnchanged": true,
+   "t": 140088.79999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 130.891
+  },
+  {
+   "factsUnchanged": true,
+   "t": 140545.09999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 131.348
+  },
+  {
+   "factsUnchanged": true,
+   "t": 141011.19999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 131.814
+  },
+  {
+   "factsUnchanged": true,
+   "t": 141475,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 132.277
+  },
+  {
+   "factsUnchanged": true,
+   "t": 141941.89999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 132.744
+  },
+  {
+   "factsUnchanged": true,
+   "t": 142395.19999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 133.197
+  },
+  {
+   "factsUnchanged": true,
+   "t": 142861.69999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 133.664
+  },
+  {
+   "factsUnchanged": true,
+   "t": 143314.59999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 134.117
+  },
+  {
+   "factsUnchanged": true,
+   "t": 143767.69999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 134.57
+  },
+  {
+   "factsUnchanged": true,
+   "t": 144235.29999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 135.037
+  },
+  {
+   "factsUnchanged": true,
+   "t": 144688.89999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 135.491
+  },
+  {
+   "factsUnchanged": true,
+   "t": 145157.09999999404,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 135.959
+  },
+  {
+   "factsUnchanged": true,
+   "t": 145622,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 136.424
+  },
+  {
+   "factsUnchanged": true,
+   "t": 146086.29999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 136.888
+  },
+  {
+   "factsUnchanged": true,
+   "t": 146540.39999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 137.342
+  },
+  {
+   "factsUnchanged": true,
+   "t": 146995.39999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 137.797
+  },
+  {
+   "factsUnchanged": true,
+   "t": 147458.29999998212,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 138.261
+  },
+  {
+   "factsUnchanged": true,
+   "t": 147924.69999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 138.727
+  },
+  {
+   "factsUnchanged": true,
+   "t": 148385.89999997616,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 139.188
+  },
+  {
+   "factsUnchanged": true,
+   "t": 148850.5,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Relaxing",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 139.652
+  }
+ ],
+ "changes": [
+  {
+   "factsUnchanged": true,
+   "t": 9199.699999988079,
+   "office": null,
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 0.002
+  },
+  {
+   "factsUnchanged": true,
+   "t": 54395.89999997616,
+   "office": "coffee",
+   "foreground": null,
+   "phase": "At rest",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [
+    "walking",
+    "rolling"
+   ],
+   "officeProps": [
+    "copier"
+   ],
+   "elapsed": 45.198
+  },
+  {
+   "factsUnchanged": true,
+   "t": 77402.69999998808,
+   "office": null,
+   "foreground": null,
+   "phase": "Idle \u00b7 Patient sitting",
+   "visible": "visible",
+   "screen": [
+    -1950,
+    20
+   ],
+   "actors": [],
+   "officeProps": [],
+   "elapsed": 68.205
+  }
+ ],
+ "pictures": [
+  "passive-0000.00-clear.jpg",
+  "passive-0045.20-coffee.jpg",
+  "passive-0048.61-coffee.jpg",
+  "passive-0068.20-clear.jpg"
+ ],
+ "errors": [],
+ "chrome": "158.0.8127.37",
+ "bounds": {
+  "left": -1950,
+  "top": 20,
+  "width": 902,
+  "height": 606,
+  "windowState": "normal"
+ },
+ "nativeWindow": {
+  "pid": 81716,
+  "hwnd": 8524954,
+  "rect": [
+   -3411,
+   35,
+   -1835,
+   1094
+  ],
+  "workArea": [
+   -3840,
+   0,
+   0,
+   2076
+  ],
+  "visible": true,
+  "minimized": false,
+  "allOnMonitor": true
+ },
+ "initialFacts": {
+  "received": [
+   "sample-1"
+  ],
+  "queued": [],
+  "completed": [
+   "sample-1"
+  ],
+  "dispatched": [],
+  "delivered": [],
+  "departures": [],
+  "reviews": [],
+  "seen": [
+   "run-1-event-1",
+   "run-1-event-2",
+   "run-1-event-3",
+   "run-1-event-4"
+  ],
+  "history": [
+   {
+    "id": "run-1-event-1",
+    "type": "intake",
+    "label": "New assignment received at INTAKE",
+    "item": "sample-1",
+    "reviewId": "review-1"
+   },
+   {
+    "id": "run-1-event-2",
+    "type": "work.started",
+    "label": "Worker started reading the assignment",
+    "item": "sample-1"
+   },
+   {
+    "id": "run-1-event-3",
+    "type": "work.completed",
+    "label": "Work completed locally; sending is still separate",
+    "item": "sample-1"
+   },
+   {
+    "id": "run-1-event-4",
+    "type": "idle",
+    "label": "Worker explicitly idle; outstanding review membership preserved"
+   }
+  ],
+  "phase": "idle",
+  "intake": "off",
+  "director": false,
+  "continuity": false,
+  "activeItem": null,
+  "paper": "completed",
+  "status": "At rest"
+ },
+ "finalFacts": {
+  "received": [
+   "sample-1"
+  ],
+  "queued": [],
+  "completed": [
+   "sample-1"
+  ],
+  "dispatched": [],
+  "delivered": [],
+  "departures": [],
+  "reviews": [],
+  "seen": [
+   "run-1-event-1",
+   "run-1-event-2",
+   "run-1-event-3",
+   "run-1-event-4"
+  ],
+  "history": [
+   {
+    "id": "run-1-event-1",
+    "type": "intake",
+    "label": "New assignment received at INTAKE",
+    "item": "sample-1",
+    "reviewId": "review-1"
+   },
+   {
+    "id": "run-1-event-2",
+    "type": "work.started",
+    "label": "Worker started reading the assignment",
+    "item": "sample-1"
+   },
+   {
+    "id": "run-1-event-3",
+    "type": "work.completed",
+    "label": "Work completed locally; sending is still separate",
+    "item": "sample-1"
+   },
+   {
+    "id": "run-1-event-4",
+    "type": "idle",
+    "label": "Worker explicitly idle; outstanding review membership preserved"
+   }
+  ],
+  "phase": "idle",
+  "intake": "off",
+  "director": false,
+  "continuity": false,
+  "activeItem": null,
+  "paper": "completed",
+  "status": "At rest"
+ },
+ "factEquality": true
+}

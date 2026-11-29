@@ -1,0 +1,65 @@
+{
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "vp8",
+        "width": 1600,
+        "height": 1000,
+        "r_frame_rate": "25/1"
+      }
+    ],
+    "format": {
+      "duration": "78.520000"
+    }
+  },
+  "decodedFrames": 1963,
+  "decodedEvenFrames": 982,
+  "stampedEvenFrames": 970,
+  "repeatedStampCount": 41,
+  "invalidOrReversedAfterFirst": [],
+  "cadenceMs": {
+    "160": 272,
+    "80": 421
+  },
+  "chronologicalShots": 694,
+  "phases": {
+    "work / At rest": 4,
+    "work / Assignment capsule travelling into INTAKE": 11,
+    "work / The intake prints a new assignment": 4,
+    "work / Reaching for the edge of the sheet": 21,
+    "work / Lifting and reading the assignment": 31,
+    "work / Lowering the sheet onto the work mat": 19,
+    "work / Picking up the pen": 20,
+    "work / Considering the assignment with the pen clear of the paper": 8,
+    "work / Writing with the nib on the paper": 43,
+    "work / Returning the pen to its resting place": 9,
+    "work / Taking the sheet by its rear edge": 15,
+    "work / Placing the completed result in the holding area": 29,
+    "settled / At rest": 2,
+    "idle / At rest": 13,
+    "idle / Idle \u00b7 Patient sitting": 132,
+    "idle / Idle \u00b7 Relaxing": 57,
+    "idle / Idle \u00b7 Reaching for the pen": 16,
+    "idle / Idle \u00b7 Tapping the pen": 65,
+    "idle / Idle \u00b7 Returning the pen": 8,
+    "hat / At rest": 103,
+    "hat / Idle \u00b7 Patient sitting": 4,
+    "popper / At rest": 21,
+    "popper / Idle \u00b7 Patient sitting": 2,
+    "hat-stop-before / At rest": 29,
+    "hat-stop-after / At rest": 28
+  },
+  "source": "aureus-conservatory-local-normal",
+  "sourceSHA256": "214a7072c117212ce5335c7d608e9fcb1190c8056d2b1cc76aba73f9e6703779",
+  "stageNativePixels": [
+    1129,
+    636
+  ],
+  "nativeCropPixels": [
+    300,
+    151
+  ],
+  "transport": "Actual WebM playback timestamps and visual 16-bit frame ID painted outside the stage."
+}

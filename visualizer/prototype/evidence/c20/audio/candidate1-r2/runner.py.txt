@@ -1,0 +1,404 @@
+"""C20 installed-Chrome qualification of effects, automatic music and generated fixtures."""
+import argparse
+import base64
+import hashlib
+import json
+import os
+import runpy
+import subprocess
+import time
+import traceback
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import urlsplit
+from urllib.request import urlopen
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+QA = ROOT / 'qa'
+BASE = os.environ.get('C20_AUDIO_SOURCE', 'bdc87a2440fb0f05f5d13a0d3911d62a938601dd')
+assert len(BASE)==40 and set(BASE)<=set('0123456789abcdef'), 'Expected an exact Git commit'
+URL = os.environ.get('C20_AUDIO_URL', 'http://127.0.0.1:56020/prototype/')
+CHROME = Path(os.environ['PROGRAMFILES']) / 'Google/Chrome/Application/chrome.exe'
+os.environ['C19_AUDIO_URL'] = URL
+C18 = runpy.run_path(str(QA/'c18-audio-chrome.py'))
+C19 = runpy.run_path(str(QA/'c19-audio-review-chrome.py'))
+SETUP = runpy.run_path(str(QA/'c18-ledger-dj-chrome.py'))
+FILES = ('app.js','index.html','scene-calibration.json','sound.js','c18-idle.mjs','living-workshop.mjs',
+         'motion.js','personality.js','automatic-dj-core.mjs','automatic-dj.mjs','automatic-dj.config.json',
+         'c18-dj-library.mjs','c18-dj-prepare.mjs','c18-dj-setup.mjs','music-setup.html','observation-feed.mjs')
+HELPERS = ['c18-audio-chrome.py','c16-recovery-fixture-chrome.py','c19-audio-review-chrome.py',
+           'c18-ledger-dj-chrome.py','c18-dj-feed-chrome.py','automatic-dj-browser.py',
+           'c20-audio-graph.mjs','c20-audio-qualification.py']
+
+def utc():
+    return datetime.now(timezone.utc).isoformat()
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+def verify_sources():
+    paths=list(FILES)+['qa/'+name for name in HELPERS]
+    hashes={name:sha((ROOT/name).read_bytes()) for name in paths}
+    for name in FILES:
+        assert sha(urlopen(URL+name,timeout=10).read())==hashes[name], 'Served bytes differ: '+name
+    subprocess.run(['git','diff','--exit-code',BASE,'--',*FILES],cwd=ROOT,check=True,stdout=subprocess.DEVNULL)
+    return hashes
+
+def clean_page(browser, errors):
+    page=browser.new_page(viewport={'width':1440,'height':960},reduced_motion='no-preference')
+    page.on('pageerror',lambda exc:errors.append(str(exc)))
+    return page
+
+def unlock(page):
+    page.locator('#sound-toggle').focus()
+    page.keyboard.press('Enter')
+    page.wait_for_function("pixelPreview.sound.snapshot().context==='running'",polling=50)
+
+def ready(page):
+    page.add_init_script(C18['CLOCK'])
+    page.goto(URL,wait_until='domcontentloaded')
+    page.wait_for_function('!!window.pixelPreview',polling=50)
+    page.evaluate('advance(2)')
+    unlock(page)
+
+def effects(browser, out, errors, save):
+    page=clean_page(browser,errors)
+    try:
+        a=C18['exercise'](page,URL,out)
+        assert max(c['row']['scheduledMs']-c['row']['visualMs'] for c in a['contacts'])<=80
+        save('penTap',a)
+    finally: page.close()
+    page=clean_page(browser,errors)
+    try:
+        a=C19['observed_idle_exit'](page)
+        assert a['decorativeVoiceCancelled']
+        save('maintainedIdleExit',a)
+        trim=C19['trimmed_late_handoff'](page)
+        assert trim['trimmedAudioRemainedSilent']
+        save('lateTrim',trim)
+    finally: page.close()
+    page=clean_page(browser,errors)
+    try:
+        a=C19['intake_panning'](page)
+        assert a['matches']
+        save('intakePannerAutomation',a)
+    finally: page.close()
+
+def foley(browser,out,errors,save):
+    page=clean_page(browser,errors)
+    try:
+        ready(page)
+        a=page.evaluate("import('./qa/c20-audio-graph.mjs').then(m=>m.captureEffects())")
+        media=base64.b64decode(a.pop('base64'),validate=True)
+        (out/'effects-stereo.webm').write_bytes(media)
+        save('stereoGraph',{**a,'recording':'effects-stereo.webm','bytes':len(media),'sha256':sha(media)})
+        wakes=page.evaluate("import('./qa/c20-audio-graph.mjs').then(m=>m.wakeCases())")
+        save('wakeComponentAndGraph',wakes)
+    finally: page.close()
+
+def life(browser,out,errors,save):
+    for kind in ('thumbs','hat','popper','blower','fireworks','desk-pop'):
+        page=clean_page(browser,errors)
+        try:
+            ready(page)
+            page.evaluate("""() => {document.querySelector('#reduced-motion').checked=false;
+              document.querySelector('#office-life').checked=true;
+              document.querySelector('.office-preview').open=true;}""")
+            save('life-'+kind,page.evaluate("k=>import('./qa/c20-audio-graph.mjs').then(m=>m.decorations(k))",kind))
+        finally: page.close()
+
+def setup(browser,out,errors,save):
+    page=clean_page(browser,errors)
+    try:
+        config=SETUP['select_music'](page,URL)
+        result=SETUP['play_music'](page,URL,config)
+        ui=page.locator('.music-control').evaluate("""e=>({inputs:[...e.querySelectorAll('input,button,select')].map(x=>[x.id,x.type]),
+            setupLinks:[...document.querySelectorAll('a[href$="music-setup.html"]')].map(a=>({href:a.getAttribute('href'),details:!!a.closest('details')}))})""")
+        assert ui['inputs']==[['music-volume','range']] and len(ui['setupLinks'])==1
+        save('ownerSetup',{'trackCount':len(config['tracks']),'groups':config['groups'],'timing':[t['timing'] for t in config['tracks']],
+            'invalidReplacementPreservedPrevious':True,'ui':ui,**result})
+    finally: page.close()
+
+def synthetic_fixture():
+    # Reuse only the generated input and offline analyser definitions from the historical probe.
+    # Stop before its top-level server or browser launcher. All launch and routing are explicit below.
+    path=QA/'automatic-dj-browser.py'
+    source,marker,_=path.read_text(encoding='utf8').partition("\nserver = ThreadingHTTPServer(")
+    assert marker and 'chromium.launch' not in source
+    scope={'__file__':str(path)}
+    exec(compile(source,str(path),'exec'),scope)
+    return scope
+
+def dj_context(browser,fixture,errors,soak=False):
+    context=browser.new_context()
+    config=json.loads(json.dumps(fixture['config']))
+    html=fixture['html'].decode()
+    failed=[]
+    if soak:
+        # All three are owner-authorized test identifiers. No local music is opened.
+        tracks=config['tracks'][:2]
+        for t in tracks:
+            t.pop('timing',None)
+            t['trim']={'in':0,'out':12}
+        config={'version':1,'groups':{'calm':['unreadable','calm','ramp'],'ramp':[],'high':[]},
+                'tracks':[{'id':'unreadable','src':'music/unreadable.wav','label':'missing fixture'}]+tracks}
+        html=html.replace('now:()=>mono','random:()=>0,now:()=>performance.now()')
+        assert 'random:()=>0,now:()=>performance.now()' in html
+        context.add_init_script("""Object.defineProperty(window,'indexedDB',{get(){throw new DOMException('Optional storage denied','SecurityError')}});""")
+    context.add_init_script("localStorage.setItem('operator-workshop.music-volume.v1','.45')")
+    def serve(route):
+        name=urlsplit(route.request.url).path
+        if name.endswith('/qa-dj-player.html'):
+            route.fulfill(content_type='text/html',body=html)
+        elif name.endswith('/automatic-dj.config.json'):
+            route.fulfill(json=config)
+        elif '/music/' in name:
+            key=name[name.index('/music/'):]
+            if key in fixture['audio']:
+                route.fulfill(content_type='audio/wav',body=fixture['audio'][key])
+            else:
+                failed.append({'path':key,'utc':utc()})
+                route.fulfill(status=404,body='authored missing fixture')
+        else: route.continue_()
+    context.route('**/*',serve)
+    context.on('page',lambda p:p.on('pageerror',lambda e:errors.append(str(e))))
+    return context,failed
+
+def dispose(p):
+    result=p.evaluate("""async()=>{const old=window.musicContext;dj.dispose();
+      if(old){for(let i=0;i<30&&old.state!=='closed';i++)await new Promise(r=>setTimeout(r,5));}
+      return {after:dj.getState(),oldContext:old?.state??null};}""")
+    assert not result['after']['ownsPlayback'] and not result['after']['planned'] and result['after']['context']=='none'
+    assert result['oldContext'] in (None,'closed')
+    return result
+
+def lifecycle(browser,out,errors,save):
+    context,_=dj_context(browser,synthetic_fixture(),errors)
+    try:
+        first=context.new_page()
+        first.goto(URL+'qa-dj-player.html')
+        first.wait_for_function("window.dj?.getState().status==='permission'")
+        denied=first.evaluate('dj.getState()')
+        first.locator('input').press('ArrowRight')
+        first.wait_for_function("dj.getState().status==='playing' && rms()>.018")
+        before=first.evaluate('({state:dj.getState(),rms:rms()})')
+        assert before['state']['volume']==.46
+        second=context.new_page()
+        second.goto(URL+'qa-dj-player.html')
+        second.locator('input').press('ArrowRight')
+        second.wait_for_function("dj.getState().status==='other'")
+        waiting=second.evaluate('rms()')
+        assert waiting==0 and first.evaluate('dj.getState().ownsPlayback')
+        first.evaluate("cut(1,1);mono=8500")
+        first.wait_for_function("dj.getState().planned?.technique==='beat-eq'",timeout=15000)
+        plan=first.evaluate('dj.getState().planned')
+        first.wait_for_function("musicContext.currentTime>dj.getState().planned.startsAt+.2",timeout=17000)
+        t=first.evaluate('musicContext.currentTime')
+        first.locator('input').press('Home')
+        first.wait_for_function('rms()<1e-7',polling=10)
+        zero=first.evaluate('({rms:rms(),t:musicContext.currentTime})')
+        assert zero['t']-t<.25
+        first.wait_for_function('!dj.getState().ownsPlayback')
+        second.wait_for_function("dj.getState().status==='playing' && rms()>.018")
+        contrast=second.evaluate('rms()')
+        # Advance only the authored workload clock. The deck and graph remain on native audio time.
+        second.evaluate('cut(1,5);mono=8500;cut(2,5)')
+        second.wait_for_function("dj.getState().target==='ramp'")
+        second.evaluate('cut(3,5);mono=40000;cut(4,5)')
+        second.wait_for_function("dj.getState().target==='high'")
+        second.wait_for_function("dj.getState().trackId==='high' && rms()>.009",timeout=50000)
+        save('highWorkloadPlayback',second.evaluate('({state:dj.getState(),rms:rms(),audioTime:musicContext.currentTime,workloadClock:mono})'))
+        echo=first.evaluate('render()')
+        dry=first.evaluate('render(false)')
+        residuals=first.evaluate('render(false,true)')
+        assert max(map(abs,residuals))<20 and echo['plan']['technique']=='beat-eq-echo'
+        assert abs(echo['credibleTail']-dry['credibleTail'])>.0001 and abs(echo['afterTail']-dry['afterTail'])<1e-6
+        assert .05<echo['peak']<.8 and echo['peakStep']<.05 and echo['overlap']>.02
+        save('djLifecycle',{'autoplay':denied,'firstOwner':before,'waitingRms':waiting,'plan':plan,
+            'zeroRms':zero['rms'],'zeroElapsedSeconds':zero['t']-t,'successorRms':contrast,
+            'beatResidualMs':residuals,'echo':echo,'dry':dry,'disposed':[dispose(first),dispose(second)]})
+    finally: context.close()
+ 
+def maintained(browser,out,errors,save):
+    producer=runpy.run_path(str(QA/'c16-recovery-fixture-chrome.py'))
+    page=clean_page(browser,errors)
+    endpoint='/qa-c20-pressure.json'
+    cut=[producer['publication'](20,ttl=13)]
+    polls=[]
+    def respond(route):
+        polls.append(utc())
+        route.fulfill(json=cut[0])
+    page.route('**/observation-source.json',lambda r:r.fulfill(json={'enabled':True,'endpoint':endpoint,
+        'provenance':'fixture','producer':'c16-browser-fixture','version':2,'scope':producer['SCOPE']}))
+    page.route('**'+endpoint,respond)
+    state='pixelPreview.dj.getState()'
+    try:
+        page.goto(URL)
+        page.wait_for_function("window.pixelPreview && "+state+".mode==='replay' && "+state+".pressureReason==='workload'")
+        fresh=page.evaluate(state)
+        page.wait_for_function(state+".target==='ramp'",timeout=14500)
+        ramp=page.evaluate(state)
+        assert page.evaluate('pixelPreview.getObservation().workload.pending')==5
+        page.wait_for_function("document.querySelector('#source-mode').textContent.includes('Last known') && "+state+".mode===null",timeout=9000)
+        stale=page.evaluate(state)
+        page.wait_for_function(state+".target==='calm'",timeout=11000)
+        calm=page.evaluate(state)
+        cut[0]=producer['publication'](21,phase='idle',ttl=15)
+        facts=cut[0]['packets'][0]['facts']
+        facts['activity']={'phase':'idle'}
+        facts['workerQueue']['pending']=[]
+        page.wait_for_function(state+".mode==='replay' && "+state+".pressureReason==='idle'",timeout=8000)
+        recovered=page.evaluate(state)
+        assert recovered['volume']==0 and len(polls)>=4
+        save('maintainedPressure',dict(fresh=fresh,ramp=ramp,stale=stale,calm=calm,recovered=recovered,polls=polls))
+    finally: page.close()
+
+def soak(browser,out,errors,save):
+    context,failed=dj_context(browser,synthetic_fixture(),errors,soak=True)
+    try:
+        p=context.new_page()
+        p.goto(URL+'qa-dj-player.html')
+        p.wait_for_function("window.dj?.getState().status==='permission'")
+        p.locator('input').press('ArrowRight')
+        p.wait_for_function("dj.getState().status==='playing' && rms()>.004")
+        assert failed,'Missing-candidate failure was not exercised'
+        assert p.evaluate("try { window.indexedDB; false } catch(e) {e.name==='SecurityError'}")
+        p.evaluate("""() => {
+          window.observations=[];
+          window.sampleTimer=setInterval(()=>{
+            const state=dj.getState();
+            observations.push({t:musicContext.currentTime,at:performance.now(),rms:rms(),track:state.trackId,
+              status:state.status,owns:state.ownsPlayback,method:state.planned?.technique??null});
+          },250);
+        }""")
+        start=time.monotonic()
+        seconds=int(os.environ.get('C20_AUDIO_SOAK_SECONDS','600'))
+        assert seconds>=15
+        while (remaining:=seconds-(time.monotonic()-start))>0:
+            p.wait_for_timeout(min(30,remaining)*1000)
+            progress=p.evaluate("({samples:observations.length,t:musicContext.currentTime,state:dj.getState()})")
+            print('soak',int(time.monotonic()-start),progress,flush=True)
+        rows=p.evaluate('clearInterval(sampleTimer);observations')
+        ids=list(dict.fromkeys(r['track'] for r in rows))
+        boundaries=sum(a['track']!=b['track'] for a,b in zip(rows,rows[1:]))
+        peak=max(r['rms'] for r in rows)
+        quiet=sum(r['rms']<1e-7 for r in rows)
+        audio_elapsed=rows[-1]['t']-rows[0]['t']
+        gaps=[(b['at']-a['at']) for a,b in zip(rows,rows[1:])]
+        now=time.monotonic()-start
+        result={'requestedSeconds':seconds,'elapsedWallSeconds':now,'audioSeconds':audio_elapsed,'samples':len(rows),
+            'sampleIntervalMs':250,'largestSamplingGapMs':max(gaps),'maxRms':peak,'silentSamples':quiet,
+            'naturalBoundaries':boundaries,'tracks':ids,'techniques':sorted({r['method'] for r in rows if r['method']}),
+            'failedCandidateRequests':failed,'optionalIndexedDbDenied':True,'disposed':dispose(p)}
+        (out/'soak-samples.json').write_text(json.dumps(rows,separators=(',',':'))+'\n',encoding='utf8')
+        save('soak',result)
+        assert audio_elapsed>=seconds*.96 and len(rows)>=seconds*3 and quiet==0 and peak>.01
+        assert all(r['owns'] and r['status']=='playing' for r in rows) and 'fade' in result['techniques']
+        assert set(ids)=={'calm','ramp'} and boundaries>=max(1,seconds//15)
+    finally: context.close()
+
+def interruptions(browser,out,errors,save):
+    context=browser.new_context(viewport={'width':1440,'height':960})
+    page=context.new_page()
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    try:
+        ready(page)
+        page.evaluate("""() => {
+          const s=pixelPreview.sound;
+          window.emitFx=(id)=>s.cue('roll',{id,epoch:s.snapshot().epoch});
+          window.events=[];
+          document.addEventListener('visibilitychange',e=>events.push({hidden:document.hidden,trusted:e.isTrusted}));
+          document.querySelector('#play-cycle').click();
+        }""")
+        paused=page.evaluate("""() => {
+          const s=pixelPreview.sound;
+          const played=emitFx('before-pause');
+          document.querySelector('#pause-cycle').click();
+          const silenced=s.snapshot();
+          const held=emitFx('during-pause');
+          document.querySelector('#pause-cycle').click();
+          return {played,silenced,held,replay:emitFx('during-pause')};
+        }""")
+        assert paused['played'] and paused['silenced']['paused'] and paused['silenced']['active']==0 and not paused['held'] and not paused['replay']
+        stopped=page.evaluate("""()=>{const s=pixelPreview.sound,epoch=s.snapshot().epoch;
+          const played=emitFx('before-stop');document.querySelector('#stop-cycle').click();
+          return {played,epoch,after:s.snapshot(),old:s.cue('paper',{id:'stale',epoch})};}""")
+        assert stopped['played'] and stopped['after']['active']==0 and not stopped['old']
+        assert page.evaluate("emitFx('before-mute')")
+        page.locator('#sound-toggle').press('Enter')
+        muted=page.evaluate("({snapshot:pixelPreview.sound.snapshot(),during:emitFx('during-mute')})")
+        assert not muted['snapshot']['enabled'] and not muted['snapshot']['active'] and not muted['during']
+        unlock(page)
+        assert not page.evaluate("emitFx('during-mute')")
+        cdp=context.new_cdp_session(page)
+        cdp.send('Emulation.setFocusEmulationEnabled',{'enabled':False})
+        assert page.evaluate("emitFx('before-hide')")
+        # A minimized Windows window can still report visible. Observe native Chrome events at dispatch;
+        # a frozen document cannot answer a polling read until resumed.
+        page.evaluate("""() => {
+          document.addEventListener('visibilitychange',e=>{
+            if(document.hidden)window.freezeCapture={trusted:e.isTrusted,snapshot:pixelPreview.sound.snapshot(),during:emitFx('while-hidden')};
+          });
+        }""")
+        try:
+            cdp.send('Page.setWebLifecycleState',{'state':'frozen'})
+            time.sleep(.25)
+        finally:
+            cdp.send('Page.setWebLifecycleState',{'state':'active'})
+            page.bring_to_front()
+        page.wait_for_function('Boolean(window.freezeCapture)',polling=50,timeout=3000)
+        hidden=page.evaluate('freezeCapture')
+        assert hidden['trusted'] and hidden['snapshot']['hidden'] and not hidden['snapshot']['active'] and not hidden['during']
+        page.wait_for_function('!document.hidden && !pixelPreview.sound.snapshot().hidden',polling=40)
+        restored=page.evaluate("""() => {const s=pixelPreview.sound,duplicate=emitFx('while-hidden');
+          const stream=s.createCaptureStream().stream,track=stream.getAudioTracks()[0];
+          const before=track.readyState;pixelPreview.dispose();
+          return {duplicate,before,after:track.readyState,snapshot:s.snapshot(),events};}""")
+        assert not restored['duplicate'] and restored['before']=='live' and restored['after']=='ended'
+        assert not restored['snapshot']['active'] and restored['snapshot']['context']=='unopened'
+        assert all(any(r['trusted'] and r['hidden']==value for r in restored['events']) for value in (True,False))
+        save('effectsLifecycle',dict(paused=paused,stopped=stopped,muted=muted,hidden=hidden,restored=restored))
+    finally: context.close()
+
+GROUPS={f.__name__:f for f in (effects,foley,life,interruptions,setup,lifecycle,maintained,soak)}
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--out',required=True,type=Path)
+    parser.add_argument('--groups',nargs='+',required=True,choices=GROUPS)
+    args=parser.parse_args()
+    args.out.mkdir(parents=True,exist_ok=False)
+    report={'utcStart':utc(),'sourceBase':BASE,'checkoutAtStart':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+            'installedChrome':str(CHROME),'headed':True,'physicalOutputMuted':True,'temporaryProfile':True,
+            'fixture':'Loopback authored data and algorithmically generated music only','groups':args.groups,
+            'sourceHashes':verify_sources(),'results':{},'failedGroups':{},'pageErrors':[]}
+    def write():
+        (args.out/'receipt.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')
+    def save(name,data):
+        report['results'][name]=data
+        write()
+        print('measured',name,flush=True)
+    try:
+        with sync_playwright() as pw:
+            browser=pw.chromium.launch(executable_path=str(CHROME),headless=False,args=['--mute-audio'],
+                ignore_default_args=['--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows'])
+            try:
+                report['chromeVersion']=browser.version
+                for group in args.groups:
+                    print('starting',group,utc(),flush=True)
+                    try: GROUPS[group](browser,args.out,report['pageErrors'],save)
+                    except Exception:
+                        report['failedGroups'][group]=traceback.format_exc()
+                        print(report['failedGroups'][group],flush=True)
+                        write()
+            finally: browser.close()
+    finally:
+        report['utcEnd']=utc()
+        report['sourceStable']=verify_sources()==report['sourceHashes']
+        write()
+    if report['failedGroups'] or report['pageErrors'] or not report['sourceStable']:
+        raise SystemExit(1)
+
+if __name__=='__main__': main()

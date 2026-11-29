@@ -1,0 +1,47 @@
+{
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "vp8",
+        "width": 1600,
+        "height": 1000,
+        "r_frame_rate": "25/1"
+      }
+    ],
+    "format": {
+      "duration": "13.600000"
+    }
+  },
+  "decodedFrames": 340,
+  "decodedEvenFrames": 170,
+  "stampedEvenFrames": 157,
+  "repeatedStampCount": 13,
+  "invalidOrReversedAfterFirst": [],
+  "cadenceMs": {
+    "160": 26,
+    "80": 100
+  },
+  "chronologicalShots": 127,
+  "phases": {
+    "work / At rest": 5,
+    "work / Assignment capsule travelling into INTAKE": 11,
+    "work / The intake prints a new assignment": 5,
+    "work / Reaching for the edge of the sheet": 21,
+    "work / Passing the flagged sheet directly to the other hand": 31,
+    "work / Carrying the sheet to review": 47,
+    "settled / At rest": 7
+  },
+  "source": "aureus-observatory-review-normal",
+  "sourceSHA256": "8dd8acb43fd22db06e37ec0bd0839772819918a503e31f0560507ba46d9fdc9e",
+  "stageNativePixels": [
+    1129,
+    636
+  ],
+  "nativeCropPixels": [
+    300,
+    151
+  ],
+  "transport": "Actual WebM playback timestamps and visual 16-bit frame ID painted outside the stage."
+}

@@ -1,0 +1,739 @@
+{
+ "case": "nexus-observatory-local-normal",
+ "before": {
+  "head": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "files": {
+   "app.js": "b8b764181cd6ebd8b7ab022b33cf55dae56aa780e183b58ecd29b53fad054870",
+   "cast-rig.js": "7771339f653c4152f25ef3b5cb422e99c5ede48c73266c79e8a36719b38f535e",
+   "cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+   "grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+   "scene.js": "d192195a267369464793fe8b179c18ceccbf8b10dc769e936d06bce69f0eede3",
+   "living-workshop.mjs": "5cfd2824c52ec088a8d72d68ce5020170ce5bbad8474f89661ea121068508a91",
+   "c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+   "observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+   "qa/av15-probe.js": "ed99b10120abaf10d95861ec69a2978cea3c6575d16b6156761e49f1a228fafa"
+  },
+  "videoSHA256": "3c773c8f9764c5a794f87c641fad9256f9e4f72121bdb2d7dacafeac4f7d2e88"
+ },
+ "after": {
+  "head": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "files": {
+   "app.js": "e34a4bd5168a9f7cfbda183f56310d3e4bd91de54899e0ae918a320c69c38b97",
+   "cast-rig.js": "7771339f653c4152f25ef3b5cb422e99c5ede48c73266c79e8a36719b38f535e",
+   "cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+   "grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+   "scene.js": "d192195a267369464793fe8b179c18ceccbf8b10dc769e936d06bce69f0eede3",
+   "living-workshop.mjs": "4b17bd773fcb4974a739fa43fd57ddb1e4ebcc966534571c19a697b1e943578e",
+   "c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+   "observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+   "qa/av15-probe.js": "ed99b10120abaf10d95861ec69a2978cea3c6575d16b6156761e49f1a228fafa"
+  },
+  "videoSHA256": "869a53e7b476b6af36cd9b88a39b2bfcfa90be3e00354c13352264fdc401dfd9"
+ },
+ "pairs": [
+  [
+   {
+    "label": "hat +1.55s",
+    "pts": 63.2,
+    "id": 1495,
+    "phase": "At rest",
+    "held": {},
+    "hat": "right",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     407,
+     205,
+     864,
+     558
+    ]
+   },
+   {
+    "label": "hat +1.55s",
+    "pts": 63.2,
+    "id": 1495,
+    "phase": "At rest",
+    "held": {},
+    "hat": "right",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     407,
+     205,
+     864,
+     558
+    ]
+   }
+  ],
+  [
+   {
+    "label": "hat +2.08s",
+    "pts": 63.68,
+    "id": 1507,
+    "phase": "At rest",
+    "held": {},
+    "hat": "right",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     407,
+     205,
+     864,
+     558
+    ]
+   },
+   {
+    "label": "hat +2.08s",
+    "pts": 63.68,
+    "id": 1507,
+    "phase": "At rest",
+    "held": {},
+    "hat": "right",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     407,
+     205,
+     864,
+     558
+    ]
+   }
+  ],
+  [
+   {
+    "label": "hat +2.40s",
+    "pts": 64.0,
+    "id": 1514,
+    "phase": "At rest",
+    "held": {},
+    "hat": "right",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     407,
+     205,
+     864,
+     558
+    ]
+   },
+   {
+    "label": "hat +2.40s",
+    "pts": 64.0,
+    "id": 1514,
+    "phase": "At rest",
+    "held": {},
+    "hat": "right",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     407,
+     205,
+     864,
+     558
+    ]
+   }
+  ],
+  [
+   {
+    "label": "hat +2.72s",
+    "pts": 64.32,
+    "id": 1522,
+    "phase": "At rest",
+    "held": {},
+    "hat": "right",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     407,
+     205,
+     864,
+     558
+    ]
+   },
+   {
+    "label": "hat +2.72s",
+    "pts": 64.32,
+    "id": 1522,
+    "phase": "At rest",
+    "held": {},
+    "hat": "right",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     407,
+     205,
+     864,
+     558
+    ]
+   }
+  ],
+  [
+   {
+    "label": "hat +3.04s",
+    "pts": 64.64,
+    "id": 1530,
+    "phase": "At rest",
+    "held": {},
+    "hat": "right",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     407,
+     205,
+     864,
+     558
+    ]
+   },
+   {
+    "label": "hat +3.04s",
+    "pts": 64.64,
+    "id": 1530,
+    "phase": "At rest",
+    "held": {},
+    "hat": "right",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     407,
+     205,
+     864,
+     558
+    ]
+   }
+  ],
+  [
+   {
+    "label": "hat +3.36s",
+    "pts": 64.96,
+    "id": 1538,
+    "phase": "At rest",
+    "held": {},
+    "hat": "head",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     407,
+     205,
+     864,
+     558
+    ]
+   },
+   {
+    "label": "hat +3.36s",
+    "pts": 64.96,
+    "id": 1538,
+    "phase": "At rest",
+    "held": {},
+    "hat": "head",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     407,
+     205,
+     864,
+     558
+    ]
+   }
+  ],
+  [
+   {
+    "label": "hat +3.68s",
+    "pts": 65.28,
+    "id": 1545,
+    "phase": "At rest",
+    "held": {},
+    "hat": "head",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     407,
+     205,
+     864,
+     558
+    ]
+   },
+   {
+    "label": "hat +3.68s",
+    "pts": 65.28,
+    "id": 1545,
+    "phase": "At rest",
+    "held": {},
+    "hat": "head",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     407,
+     205,
+     864,
+     558
+    ]
+   }
+  ],
+  [
+   {
+    "label": "hat +4.16s",
+    "pts": 65.76,
+    "id": 1557,
+    "phase": "At rest",
+    "held": {},
+    "hat": "head",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     407,
+     205,
+     864,
+     558
+    ]
+   },
+   {
+    "label": "hat +4.16s",
+    "pts": 65.76,
+    "id": 1557,
+    "phase": "At rest",
+    "held": {},
+    "hat": "head",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     407,
+     205,
+     864,
+     558
+    ]
+   }
+  ],
+  [
+   {
+    "label": "hat +4.80s",
+    "pts": 66.4,
+    "id": 1572,
+    "phase": "At rest",
+    "held": {},
+    "hat": "head",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     407,
+     205,
+     864,
+     558
+    ]
+   },
+   {
+    "label": "hat +4.80s",
+    "pts": 66.4,
+    "id": 1572,
+    "phase": "At rest",
+    "held": {},
+    "hat": "head",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     407,
+     205,
+     864,
+     558
+    ]
+   }
+  ],
+  [
+   {
+    "label": "hat +5.55s",
+    "pts": 67.2,
+    "id": 1591,
+    "phase": "At rest",
+    "held": {},
+    "hat": "right",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     407,
+     205,
+     864,
+     558
+    ]
+   },
+   {
+    "label": "hat +5.55s",
+    "pts": 67.2,
+    "id": 1591,
+    "phase": "At rest",
+    "held": {},
+    "hat": "right",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     407,
+     205,
+     864,
+     558
+    ]
+   }
+  ],
+  [
+   {
+    "label": "hat +5.80s",
+    "pts": 67.44,
+    "id": 1597,
+    "phase": "At rest",
+    "held": {},
+    "hat": "right",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     407,
+     205,
+     864,
+     558
+    ]
+   },
+   {
+    "label": "hat +5.80s",
+    "pts": 67.44,
+    "id": 1597,
+    "phase": "At rest",
+    "held": {},
+    "hat": "right",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     407,
+     205,
+     864,
+     558
+    ]
+   }
+  ],
+  [
+   {
+    "label": "hat +6.10s",
+    "pts": 67.68,
+    "id": 1603,
+    "phase": "At rest",
+    "held": {},
+    "hat": "right",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     407,
+     205,
+     864,
+     558
+    ]
+   },
+   {
+    "label": "hat +6.10s",
+    "pts": 67.68,
+    "id": 1603,
+    "phase": "At rest",
+    "held": {},
+    "hat": "right",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     407,
+     205,
+     864,
+     558
+    ]
+   }
+  ],
+  [
+   {
+    "label": "hat +6.40s",
+    "pts": 68.0,
+    "id": 1610,
+    "phase": "At rest",
+    "held": {},
+    "hat": "right",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     407,
+     205,
+     864,
+     558
+    ]
+   },
+   {
+    "label": "hat +6.40s",
+    "pts": 68.0,
+    "id": 1610,
+    "phase": "At rest",
+    "held": {},
+    "hat": "right",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     407,
+     205,
+     864,
+     558
+    ]
+   }
+  ],
+  [
+   {
+    "label": "hat +7.35s",
+    "pts": 68.96,
+    "id": 1634,
+    "phase": "At rest",
+    "held": {},
+    "hat": "right",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     407,
+     205,
+     864,
+     558
+    ]
+   },
+   {
+    "label": "hat +7.35s",
+    "pts": 68.96,
+    "id": 1634,
+    "phase": "At rest",
+    "held": {},
+    "hat": "right",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     407,
+     205,
+     864,
+     558
+    ]
+   }
+  ],
+  [
+   {
+    "label": "hat-stop-before +2.15s",
+    "pts": 76.32,
+    "id": 1810,
+    "phase": "At rest",
+    "held": {},
+    "hat": "right",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     407,
+     205,
+     864,
+     558
+    ]
+   },
+   {
+    "label": "hat-stop-before +2.15s",
+    "pts": 76.32,
+    "id": 1810,
+    "phase": "At rest",
+    "held": {},
+    "hat": "right",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     407,
+     205,
+     864,
+     558
+    ]
+   }
+  ],
+  [
+   {
+    "label": "hat-stop-after +0.27s",
+    "pts": 76.72,
+    "id": 1820,
+    "phase": "At rest",
+    "held": {},
+    "hat": null,
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     407,
+     205,
+     864,
+     558
+    ]
+   },
+   {
+    "label": "hat-stop-after +0.27s",
+    "pts": 76.72,
+    "id": 1820,
+    "phase": "At rest",
+    "held": {},
+    "hat": null,
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "crop": [
+     407,
+     205,
+     864,
+     558
+    ]
+   }
+  ]
+ ]
+}

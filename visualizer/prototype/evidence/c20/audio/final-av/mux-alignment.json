@@ -1,0 +1,70 @@
+{
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "mediaSha256": "5d94e15f8c27385f8f01ec68fb807a71c733356fd6ebc81dfe4a3fdd102441e9",
+  "captureCallPerfMs": {
+    "before": 2860,
+    "after": 2861.800000011921,
+    "stage": {
+      "x": 28,
+      "y": 224,
+      "width": 729.5625,
+      "height": 410.84375,
+      "top": 224,
+      "right": 757.5625,
+      "bottom": 634.84375,
+      "left": 28
+    },
+    "viewport": [
+      1080,
+      800
+    ]
+  },
+  "captureCallWidthMs": 1.800000011920929,
+  "firstCueName": "intake",
+  "firstCueExpectedMs": 724.2,
+  "firstAboveThreshold10msAudioWindowMs": 740.0,
+  "streamStartMs": 33.0,
+  "definition": "Start of first 10 ms window above -66.0 dBFS RMS across two decoded channels; encoder sampling, MediaRecorder startup and device output buffer contribute uncertainty.",
+  "printerCueExpectedMs": 2429.5,
+  "decodedVideoFrames": 417,
+  "printerFrameBracket": [
+    {
+      "frame": 17,
+      "ptsMs": 2185.0,
+      "relativeToPrinterMs": -244.5
+    },
+    {
+      "frame": 18,
+      "ptsMs": 2269.0,
+      "relativeToPrinterMs": -160.5
+    },
+    {
+      "frame": 19,
+      "ptsMs": 2353.0,
+      "relativeToPrinterMs": -76.5
+    },
+    {
+      "frame": 20,
+      "ptsMs": 2436.0,
+      "relativeToPrinterMs": 6.5
+    },
+    {
+      "frame": 21,
+      "ptsMs": 2519.0,
+      "relativeToPrinterMs": 89.5
+    },
+    {
+      "frame": 22,
+      "ptsMs": 2602.0,
+      "relativeToPrinterMs": 172.5
+    },
+    {
+      "frame": 23,
+      "ptsMs": 2686.0,
+      "relativeToPrinterMs": 256.5
+    }
+  ],
+  "firstPcmWindowMinusFirstCueMs": 15.8,
+  "firstEncodedAudioWindowOnMuxClockMs": 773.0,
+  "firstMuxAudioWindowMinusFirstCueMs": 48.8
+}

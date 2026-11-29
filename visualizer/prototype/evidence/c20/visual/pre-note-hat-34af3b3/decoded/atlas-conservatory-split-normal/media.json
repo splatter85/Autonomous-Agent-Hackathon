@@ -1,0 +1,64 @@
+{
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "vp8",
+        "width": 1600,
+        "height": 1000,
+        "r_frame_rate": "25/1"
+      }
+    ],
+    "format": {
+      "duration": "38.440000"
+    }
+  },
+  "decodedFrames": 961,
+  "decodedEvenFrames": 481,
+  "stampedEvenFrames": 467,
+  "repeatedStampCount": 21,
+  "invalidOrReversedAfterFirst": [],
+  "cadenceMs": {
+    "160": 44,
+    "80": 374
+  },
+  "chronologicalShots": 419,
+  "phases": {
+    "work / At rest": 5,
+    "work / Assignment capsule travelling into INTAKE": 11,
+    "work / The intake prints a new assignment": 4,
+    "work / Reaching for the edge of the sheet": 21,
+    "work / Lifting and reading the assignment": 31,
+    "work / Lowering the sheet onto the work mat": 19,
+    "work / Picking up the pen": 20,
+    "work / Considering the assignment with the pen clear of the paper": 7,
+    "work / Writing with the nib on the paper": 42,
+    "work / Returning the pen to its resting place": 9,
+    "work / Taking the sheet by its rear edge": 15,
+    "work / Carrying the sheet to review": 23,
+    "work / Retrieving the empty carrier from beneath the desk": 15,
+    "work / Lifting the empty carrier above the desk": 9,
+    "work / Holding the carrier and unscrewing its cap": 22,
+    "work / Setting the cap on the desk": 11,
+    "work / Folding and rolling the finished sheet": 38,
+    "work / Aligning the rolled result with the open carrier": 11,
+    "work / Sliding the result into the carrier": 15,
+    "work / Picking up the cap": 10,
+    "work / Closing the carrier": 12,
+    "work / Carrying the closed capsule to the outbound tube": 25,
+    "work / Capsule travelling inside the outbound tube": 35,
+    "settled / At rest": 9
+  },
+  "source": "atlas-conservatory-split-normal",
+  "sourceSHA256": "53e3afeb8c26745e350796faa8390b00a0a93416898e05526f9c6d6d3fe6cc24",
+  "stageNativePixels": [
+    1129,
+    636
+  ],
+  "nativeCropPixels": [
+    300,
+    151
+  ],
+  "transport": "Actual WebM playback timestamps and visual 16-bit frame ID painted outside the stage."
+}

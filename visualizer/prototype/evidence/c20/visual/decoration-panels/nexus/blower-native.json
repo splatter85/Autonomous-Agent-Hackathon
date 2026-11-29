@@ -1,0 +1,120 @@
+{
+ "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+ "videoSHA256": "869a53e7b476b6af36cd9b88a39b2bfcfa90be3e00354c13352264fdc401dfd9",
+ "nativeCrop": [
+  510,
+  336,
+  813,
+  646
+ ],
+ "frames": [
+  {
+   "videoFrame": 1756,
+   "videoSeconds": 70.24,
+   "stateID": 1664,
+   "phase": "At rest",
+   "act": "blower",
+   "sheet": "sequence-067.jpg",
+   "tile": 9
+  },
+  {
+   "videoFrame": 1764,
+   "videoSeconds": 70.56,
+   "stateID": 1672,
+   "phase": "At rest",
+   "act": "blower",
+   "sheet": "sequence-068.jpg",
+   "tile": 1
+  },
+  {
+   "videoFrame": 1772,
+   "videoSeconds": 70.88,
+   "stateID": 1680,
+   "phase": "At rest",
+   "act": "blower",
+   "sheet": "sequence-068.jpg",
+   "tile": 3
+  },
+  {
+   "videoFrame": 1784,
+   "videoSeconds": 71.36,
+   "stateID": 1691,
+   "phase": "At rest",
+   "act": "blower",
+   "sheet": "sequence-068.jpg",
+   "tile": 6
+  },
+  {
+   "videoFrame": 1792,
+   "videoSeconds": 71.68,
+   "stateID": 1699,
+   "phase": "At rest",
+   "act": "blower",
+   "sheet": "sequence-068.jpg",
+   "tile": 8
+  },
+  {
+   "videoFrame": 1800,
+   "videoSeconds": 72.0,
+   "stateID": 1706,
+   "phase": "At rest",
+   "act": "blower",
+   "sheet": "sequence-069.jpg",
+   "tile": 0
+  },
+  {
+   "videoFrame": 1808,
+   "videoSeconds": 72.32,
+   "stateID": 1714,
+   "phase": "At rest",
+   "act": "blower",
+   "sheet": "sequence-069.jpg",
+   "tile": 2
+  },
+  {
+   "videoFrame": 1816,
+   "videoSeconds": 72.64,
+   "stateID": 1722,
+   "phase": "At rest",
+   "act": "blower",
+   "sheet": "sequence-069.jpg",
+   "tile": 4
+  },
+  {
+   "videoFrame": 1824,
+   "videoSeconds": 72.96,
+   "stateID": 1730,
+   "phase": "At rest",
+   "act": "blower",
+   "sheet": "sequence-069.jpg",
+   "tile": 6
+  },
+  {
+   "videoFrame": 1836,
+   "videoSeconds": 73.44,
+   "stateID": 1741,
+   "phase": "At rest",
+   "act": "blower",
+   "sheet": "sequence-069.jpg",
+   "tile": 9
+  },
+  {
+   "videoFrame": 1844,
+   "videoSeconds": 73.76,
+   "stateID": 1749,
+   "phase": "At rest",
+   "act": "blower",
+   "sheet": "sequence-070.jpg",
+   "tile": 1
+  },
+  {
+   "videoFrame": 1852,
+   "videoSeconds": 74.08,
+   "stateID": 1756,
+   "phase": "Idle \u00b7 Patient sitting",
+   "act": "blower",
+   "sheet": "sequence-070.jpg",
+   "tile": 3
+  }
+ ]
+}

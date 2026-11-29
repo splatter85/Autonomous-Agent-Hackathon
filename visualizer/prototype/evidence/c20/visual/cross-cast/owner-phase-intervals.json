@@ -1,0 +1,6102 @@
+[
+ {
+  "phase": 1,
+  "action": "Reaching toward the intake tray",
+  "case": "aureus-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "9768a9a9e1606298c551c58912e34184a50edf7895fb8dc32424b70944426b99",
+  "first": {
+   "videoFrame": 94,
+   "videoSeconds": 3.76,
+   "stateID": 81,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-003.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 134,
+   "videoSeconds": 5.36,
+   "stateID": 119,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 0
+  }
+ },
+ {
+  "phase": 2,
+  "action": "Initial finger contact with the paper\u2019s left edge",
+  "case": "aureus-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "9768a9a9e1606298c551c58912e34184a50edf7895fb8dc32424b70944426b99",
+  "first": {
+   "videoFrame": 128,
+   "videoSeconds": 5.12,
+   "stateID": 113,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 7
+  },
+  "last": {
+   "videoFrame": 138,
+   "videoSeconds": 5.52,
+   "stateID": 123,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 3,
+  "action": "Closing the grip",
+  "case": "aureus-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "9768a9a9e1606298c551c58912e34184a50edf7895fb8dc32424b70944426b99",
+  "first": {
+   "videoFrame": 132,
+   "videoSeconds": 5.28,
+   "stateID": 117,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 144,
+   "videoSeconds": 5.76,
+   "stateID": 129,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 5
+  }
+ },
+ {
+  "phase": 4,
+  "action": "Lifting the paper from the tray",
+  "case": "aureus-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "9768a9a9e1606298c551c58912e34184a50edf7895fb8dc32424b70944426b99",
+  "first": {
+   "videoFrame": 136,
+   "videoSeconds": 5.44,
+   "stateID": 121,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 158,
+   "videoSeconds": 6.32,
+   "stateID": 142,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 5,
+  "action": "Paper bending during pickup",
+  "case": "aureus-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "9768a9a9e1606298c551c58912e34184a50edf7895fb8dc32424b70944426b99",
+  "first": {
+   "videoFrame": 136,
+   "videoSeconds": 5.44,
+   "stateID": 121,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 160,
+   "videoSeconds": 6.4,
+   "stateID": 144,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 3
+  }
+ },
+ {
+  "phase": 6,
+  "action": "Raising it into the reading position",
+  "case": "aureus-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "9768a9a9e1606298c551c58912e34184a50edf7895fb8dc32424b70944426b99",
+  "first": {
+   "videoFrame": 140,
+   "videoSeconds": 5.6,
+   "stateID": 125,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 3
+  },
+  "last": {
+   "videoFrame": 168,
+   "videoSeconds": 6.72,
+   "stateID": 152,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 7
+  }
+ },
+ {
+  "phase": 7,
+  "action": "Holding and visually examining the document",
+  "case": "aureus-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "9768a9a9e1606298c551c58912e34184a50edf7895fb8dc32424b70944426b99",
+  "first": {
+   "videoFrame": 166,
+   "videoSeconds": 6.64,
+   "stateID": 150,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 6
+  },
+  "last": {
+   "videoFrame": 196,
+   "videoSeconds": 7.84,
+   "stateID": 179,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-008.jpg",
+   "tile": 1
+  }
+ },
+ {
+  "phase": 8,
+  "action": "Lowering it toward the desk",
+  "case": "aureus-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "9768a9a9e1606298c551c58912e34184a50edf7895fb8dc32424b70944426b99",
+  "first": {
+   "videoFrame": 198,
+   "videoSeconds": 7.92,
+   "stateID": 181,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-008.jpg",
+   "tile": 2
+  },
+  "last": {
+   "videoFrame": 226,
+   "videoSeconds": 9.04,
+   "stateID": 207,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-009.jpg",
+   "tile": 6
+  }
+ },
+ {
+  "phase": 9,
+  "action": "Placing it on the desk and releasing the grip",
+  "case": "aureus-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "9768a9a9e1606298c551c58912e34184a50edf7895fb8dc32424b70944426b99",
+  "first": {
+   "videoFrame": 220,
+   "videoSeconds": 8.8,
+   "stateID": 202,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-009.jpg",
+   "tile": 3
+  },
+  "last": {
+   "videoFrame": 238,
+   "videoSeconds": 9.52,
+   "stateID": 219,
+   "phase": "Picking up the pen",
+   "act": "work",
+   "sheet": "sequence-010.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 10,
+  "action": "Retrieving and holding the pen",
+  "case": "aureus-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "9768a9a9e1606298c551c58912e34184a50edf7895fb8dc32424b70944426b99",
+  "first": {
+   "videoFrame": 236,
+   "videoSeconds": 9.44,
+   "stateID": 217,
+   "phase": "Picking up the pen",
+   "act": "work",
+   "sheet": "sequence-010.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 304,
+   "videoSeconds": 12.16,
+   "stateID": 282,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "act": "work",
+   "sheet": "sequence-012.jpg",
+   "tile": 8
+  }
+ },
+ {
+  "phase": 11,
+  "action": "Writing while maintaining correct nib contact",
+  "case": "aureus-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "9768a9a9e1606298c551c58912e34184a50edf7895fb8dc32424b70944426b99",
+  "first": {
+   "videoFrame": 308,
+   "videoSeconds": 12.32,
+   "stateID": 286,
+   "phase": "Writing with the nib on the paper",
+   "act": "work",
+   "sheet": "sequence-012.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 390,
+   "videoSeconds": 15.6,
+   "stateID": 365,
+   "phase": "Writing with the nib on the paper",
+   "act": "work",
+   "sheet": "sequence-017.jpg",
+   "tile": 0
+  }
+ },
+ {
+  "phase": 12,
+  "action": "Repositioning or retrieving the paper",
+  "case": "aureus-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "9768a9a9e1606298c551c58912e34184a50edf7895fb8dc32424b70944426b99",
+  "first": {
+   "videoFrame": 540,
+   "videoSeconds": 21.6,
+   "stateID": 509,
+   "phase": "Folding and rolling the finished sheet",
+   "act": "work",
+   "sheet": "sequence-023.jpg",
+   "tile": 7
+  },
+  "last": {
+   "videoFrame": 562,
+   "videoSeconds": 22.48,
+   "stateID": 530,
+   "phase": "Folding and rolling the finished sheet",
+   "act": "work",
+   "sheet": "sequence-024.jpg",
+   "tile": 8
+  }
+ },
+ {
+  "phase": 13,
+  "action": "Rolling the paper into a cylinder",
+  "case": "aureus-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "9768a9a9e1606298c551c58912e34184a50edf7895fb8dc32424b70944426b99",
+  "first": {
+   "videoFrame": 540,
+   "videoSeconds": 21.6,
+   "stateID": 509,
+   "phase": "Folding and rolling the finished sheet",
+   "act": "work",
+   "sheet": "sequence-023.jpg",
+   "tile": 7
+  },
+  "last": {
+   "videoFrame": 614,
+   "videoSeconds": 24.56,
+   "stateID": 580,
+   "phase": "Folding and rolling the finished sheet",
+   "act": "work",
+   "sheet": "sequence-027.jpg",
+   "tile": 4
+  }
+ },
+ {
+  "phase": 14,
+  "action": "Transferring the rolled paper into its loading position",
+  "case": "aureus-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "9768a9a9e1606298c551c58912e34184a50edf7895fb8dc32424b70944426b99",
+  "first": {
+   "videoFrame": 616,
+   "videoSeconds": 24.64,
+   "stateID": 582,
+   "phase": "Aligning the rolled result with the open carrier",
+   "act": "work",
+   "sheet": "sequence-027.jpg",
+   "tile": 5
+  },
+  "last": {
+   "videoFrame": 638,
+   "videoSeconds": 25.52,
+   "stateID": 603,
+   "phase": "Aligning the rolled result with the open carrier",
+   "act": "work",
+   "sheet": "sequence-028.jpg",
+   "tile": 6
+  }
+ },
+ {
+  "phase": 15,
+  "action": "Inserting the paper into the outbound capsule",
+  "case": "aureus-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "9768a9a9e1606298c551c58912e34184a50edf7895fb8dc32424b70944426b99",
+  "first": {
+   "videoFrame": 640,
+   "videoSeconds": 25.6,
+   "stateID": 605,
+   "phase": "Sliding the result into the carrier",
+   "act": "work",
+   "sheet": "sequence-028.jpg",
+   "tile": 7
+  },
+  "last": {
+   "videoFrame": 666,
+   "videoSeconds": 26.64,
+   "stateID": 630,
+   "phase": "Sliding the result into the carrier",
+   "act": "work",
+   "sheet": "sequence-030.jpg",
+   "tile": 0
+  }
+ },
+ {
+  "phase": 16,
+  "action": "Retrieving and gripping the capsule",
+  "case": "aureus-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "9768a9a9e1606298c551c58912e34184a50edf7895fb8dc32424b70944426b99",
+  "first": {
+   "videoFrame": 426,
+   "videoSeconds": 17.04,
+   "stateID": 399,
+   "phase": "Retrieving the empty carrier from beneath the desk",
+   "act": "work",
+   "sheet": "sequence-018.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 474,
+   "videoSeconds": 18.96,
+   "stateID": 445,
+   "phase": "Lifting the empty carrier above the desk",
+   "act": "work",
+   "sheet": "sequence-020.jpg",
+   "tile": 4
+  }
+ },
+ {
+  "phase": 17,
+  "action": "Transporting it toward the outbound tube",
+  "case": "aureus-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "9768a9a9e1606298c551c58912e34184a50edf7895fb8dc32424b70944426b99",
+  "first": {
+   "videoFrame": 718,
+   "videoSeconds": 28.72,
+   "stateID": 680,
+   "phase": "Carrying the closed capsule to the outbound tube",
+   "act": "work",
+   "sheet": "sequence-032.jpg",
+   "tile": 6
+  },
+  "last": {
+   "videoFrame": 760,
+   "videoSeconds": 30.4,
+   "stateID": 720,
+   "phase": "Carrying the closed capsule to the outbound tube",
+   "act": "work",
+   "sheet": "sequence-034.jpg",
+   "tile": 7
+  }
+ },
+ {
+  "phase": 18,
+  "action": "Inserting it behind the tube\u2019s rim and releasing it",
+  "case": "aureus-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "9768a9a9e1606298c551c58912e34184a50edf7895fb8dc32424b70944426b99",
+  "first": {
+   "videoFrame": 752,
+   "videoSeconds": 30.08,
+   "stateID": 712,
+   "phase": "Carrying the closed capsule to the outbound tube",
+   "act": "work",
+   "sheet": "sequence-034.jpg",
+   "tile": 3
+  },
+  "last": {
+   "videoFrame": 784,
+   "videoSeconds": 31.36,
+   "stateID": 743,
+   "phase": "Capsule travelling inside the outbound tube",
+   "act": "work",
+   "sheet": "sequence-035.jpg",
+   "tile": 9
+  }
+ },
+ {
+  "phase": 20,
+  "action": "Returning the hands and arms naturally to their resting positions",
+  "case": "aureus-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "9768a9a9e1606298c551c58912e34184a50edf7895fb8dc32424b70944426b99",
+  "first": {
+   "videoFrame": 818,
+   "videoSeconds": 32.72,
+   "stateID": 776,
+   "phase": "Capsule travelling inside the outbound tube",
+   "act": "work",
+   "sheet": "sequence-037.jpg",
+   "tile": 6
+  },
+  "last": {
+   "videoFrame": 868,
+   "videoSeconds": 34.72,
+   "stateID": 799,
+   "phase": "At rest",
+   "act": "settled",
+   "sheet": "sequence-039.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 1,
+  "action": "Reaching toward the intake tray",
+  "case": "nexus-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "618b97fd6b8f5b0f36c2bbe5895391530829d0f77b530906b3e20a02747c1497",
+  "first": {
+   "videoFrame": 108,
+   "videoSeconds": 4.32,
+   "stateID": 81,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-002.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 148,
+   "videoSeconds": 5.92,
+   "stateID": 120,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 9
+  }
+ },
+ {
+  "phase": 2,
+  "action": "Initial finger contact with the paper\u2019s left edge",
+  "case": "nexus-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "618b97fd6b8f5b0f36c2bbe5895391530829d0f77b530906b3e20a02747c1497",
+  "first": {
+   "videoFrame": 142,
+   "videoSeconds": 5.68,
+   "stateID": 114,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 6
+  },
+  "last": {
+   "videoFrame": 152,
+   "videoSeconds": 6.08,
+   "stateID": 124,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 1
+  }
+ },
+ {
+  "phase": 3,
+  "action": "Closing the grip",
+  "case": "nexus-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "618b97fd6b8f5b0f36c2bbe5895391530829d0f77b530906b3e20a02747c1497",
+  "first": {
+   "videoFrame": 146,
+   "videoSeconds": 5.84,
+   "stateID": 118,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 8
+  },
+  "last": {
+   "videoFrame": 158,
+   "videoSeconds": 6.32,
+   "stateID": 130,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 4
+  }
+ },
+ {
+  "phase": 4,
+  "action": "Lifting the paper from the tray",
+  "case": "nexus-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "618b97fd6b8f5b0f36c2bbe5895391530829d0f77b530906b3e20a02747c1497",
+  "first": {
+   "videoFrame": 150,
+   "videoSeconds": 6.0,
+   "stateID": 122,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 172,
+   "videoSeconds": 6.88,
+   "stateID": 143,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 1
+  }
+ },
+ {
+  "phase": 5,
+  "action": "Paper bending during pickup",
+  "case": "nexus-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "618b97fd6b8f5b0f36c2bbe5895391530829d0f77b530906b3e20a02747c1497",
+  "first": {
+   "videoFrame": 150,
+   "videoSeconds": 6.0,
+   "stateID": 122,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 174,
+   "videoSeconds": 6.96,
+   "stateID": 145,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 6,
+  "action": "Raising it into the reading position",
+  "case": "nexus-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "618b97fd6b8f5b0f36c2bbe5895391530829d0f77b530906b3e20a02747c1497",
+  "first": {
+   "videoFrame": 154,
+   "videoSeconds": 6.16,
+   "stateID": 126,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 2
+  },
+  "last": {
+   "videoFrame": 182,
+   "videoSeconds": 7.28,
+   "stateID": 153,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 6
+  }
+ },
+ {
+  "phase": 7,
+  "action": "Holding and visually examining the document",
+  "case": "nexus-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "618b97fd6b8f5b0f36c2bbe5895391530829d0f77b530906b3e20a02747c1497",
+  "first": {
+   "videoFrame": 180,
+   "videoSeconds": 7.2,
+   "stateID": 151,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 5
+  },
+  "last": {
+   "videoFrame": 210,
+   "videoSeconds": 8.4,
+   "stateID": 180,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-008.jpg",
+   "tile": 0
+  }
+ },
+ {
+  "phase": 8,
+  "action": "Lowering it toward the desk",
+  "case": "nexus-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "618b97fd6b8f5b0f36c2bbe5895391530829d0f77b530906b3e20a02747c1497",
+  "first": {
+   "videoFrame": 212,
+   "videoSeconds": 8.48,
+   "stateID": 182,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-008.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 240,
+   "videoSeconds": 9.6,
+   "stateID": 209,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-009.jpg",
+   "tile": 5
+  }
+ },
+ {
+  "phase": 9,
+  "action": "Placing it on the desk and releasing the grip",
+  "case": "nexus-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "618b97fd6b8f5b0f36c2bbe5895391530829d0f77b530906b3e20a02747c1497",
+  "first": {
+   "videoFrame": 234,
+   "videoSeconds": 9.36,
+   "stateID": 203,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-009.jpg",
+   "tile": 2
+  },
+  "last": {
+   "videoFrame": 252,
+   "videoSeconds": 10.08,
+   "stateID": 220,
+   "phase": "Picking up the pen",
+   "act": "work",
+   "sheet": "sequence-010.jpg",
+   "tile": 1
+  }
+ },
+ {
+  "phase": 10,
+  "action": "Retrieving and holding the pen",
+  "case": "nexus-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "618b97fd6b8f5b0f36c2bbe5895391530829d0f77b530906b3e20a02747c1497",
+  "first": {
+   "videoFrame": 250,
+   "videoSeconds": 10.0,
+   "stateID": 218,
+   "phase": "Picking up the pen",
+   "act": "work",
+   "sheet": "sequence-010.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 316,
+   "videoSeconds": 12.64,
+   "stateID": 281,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "act": "work",
+   "sheet": "sequence-012.jpg",
+   "tile": 6
+  }
+ },
+ {
+  "phase": 11,
+  "action": "Writing while maintaining correct nib contact",
+  "case": "nexus-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "618b97fd6b8f5b0f36c2bbe5895391530829d0f77b530906b3e20a02747c1497",
+  "first": {
+   "videoFrame": 320,
+   "videoSeconds": 12.8,
+   "stateID": 285,
+   "phase": "Writing with the nib on the paper",
+   "act": "work",
+   "sheet": "sequence-012.jpg",
+   "tile": 7
+  },
+  "last": {
+   "videoFrame": 408,
+   "videoSeconds": 16.32,
+   "stateID": 365,
+   "phase": "Writing with the nib on the paper",
+   "act": "work",
+   "sheet": "sequence-017.jpg",
+   "tile": 1
+  }
+ },
+ {
+  "phase": 12,
+  "action": "Repositioning or retrieving the paper",
+  "case": "nexus-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "618b97fd6b8f5b0f36c2bbe5895391530829d0f77b530906b3e20a02747c1497",
+  "first": {
+   "videoFrame": 556,
+   "videoSeconds": 22.24,
+   "stateID": 512,
+   "phase": "Folding and rolling the finished sheet",
+   "act": "work",
+   "sheet": "sequence-023.jpg",
+   "tile": 8
+  },
+  "last": {
+   "videoFrame": 576,
+   "videoSeconds": 23.04,
+   "stateID": 531,
+   "phase": "Folding and rolling the finished sheet",
+   "act": "work",
+   "sheet": "sequence-024.jpg",
+   "tile": 8
+  }
+ },
+ {
+  "phase": 13,
+  "action": "Rolling the paper into a cylinder",
+  "case": "nexus-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "618b97fd6b8f5b0f36c2bbe5895391530829d0f77b530906b3e20a02747c1497",
+  "first": {
+   "videoFrame": 556,
+   "videoSeconds": 22.24,
+   "stateID": 512,
+   "phase": "Folding and rolling the finished sheet",
+   "act": "work",
+   "sheet": "sequence-023.jpg",
+   "tile": 8
+  },
+  "last": {
+   "videoFrame": 626,
+   "videoSeconds": 25.04,
+   "stateID": 579,
+   "phase": "Folding and rolling the finished sheet",
+   "act": "work",
+   "sheet": "sequence-027.jpg",
+   "tile": 3
+  }
+ },
+ {
+  "phase": 14,
+  "action": "Transferring the rolled paper into its loading position",
+  "case": "nexus-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "618b97fd6b8f5b0f36c2bbe5895391530829d0f77b530906b3e20a02747c1497",
+  "first": {
+   "videoFrame": 628,
+   "videoSeconds": 25.12,
+   "stateID": 581,
+   "phase": "Aligning the rolled result with the open carrier",
+   "act": "work",
+   "sheet": "sequence-027.jpg",
+   "tile": 4
+  },
+  "last": {
+   "videoFrame": 648,
+   "videoSeconds": 25.92,
+   "stateID": 600,
+   "phase": "Aligning the rolled result with the open carrier",
+   "act": "work",
+   "sheet": "sequence-028.jpg",
+   "tile": 4
+  }
+ },
+ {
+  "phase": 15,
+  "action": "Inserting the paper into the outbound capsule",
+  "case": "nexus-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "618b97fd6b8f5b0f36c2bbe5895391530829d0f77b530906b3e20a02747c1497",
+  "first": {
+   "videoFrame": 650,
+   "videoSeconds": 26.0,
+   "stateID": 602,
+   "phase": "Sliding the result into the carrier",
+   "act": "work",
+   "sheet": "sequence-028.jpg",
+   "tile": 5
+  },
+  "last": {
+   "videoFrame": 678,
+   "videoSeconds": 27.12,
+   "stateID": 629,
+   "phase": "Sliding the result into the carrier",
+   "act": "work",
+   "sheet": "sequence-029.jpg",
+   "tile": 9
+  }
+ },
+ {
+  "phase": 16,
+  "action": "Retrieving and gripping the capsule",
+  "case": "nexus-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "618b97fd6b8f5b0f36c2bbe5895391530829d0f77b530906b3e20a02747c1497",
+  "first": {
+   "videoFrame": 438,
+   "videoSeconds": 17.52,
+   "stateID": 399,
+   "phase": "Retrieving the empty carrier from beneath the desk",
+   "act": "work",
+   "sheet": "sequence-017.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 484,
+   "videoSeconds": 19.36,
+   "stateID": 443,
+   "phase": "Lifting the empty carrier above the desk",
+   "act": "work",
+   "sheet": "sequence-020.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 17,
+  "action": "Transporting it toward the outbound tube",
+  "case": "nexus-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "618b97fd6b8f5b0f36c2bbe5895391530829d0f77b530906b3e20a02747c1497",
+  "first": {
+   "videoFrame": 730,
+   "videoSeconds": 29.2,
+   "stateID": 679,
+   "phase": "Carrying the closed capsule to the outbound tube",
+   "act": "work",
+   "sheet": "sequence-032.jpg",
+   "tile": 5
+  },
+  "last": {
+   "videoFrame": 772,
+   "videoSeconds": 30.88,
+   "stateID": 719,
+   "phase": "Carrying the closed capsule to the outbound tube",
+   "act": "work",
+   "sheet": "sequence-034.jpg",
+   "tile": 6
+  }
+ },
+ {
+  "phase": 18,
+  "action": "Inserting it behind the tube\u2019s rim and releasing it",
+  "case": "nexus-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "618b97fd6b8f5b0f36c2bbe5895391530829d0f77b530906b3e20a02747c1497",
+  "first": {
+   "videoFrame": 764,
+   "videoSeconds": 30.56,
+   "stateID": 712,
+   "phase": "Carrying the closed capsule to the outbound tube",
+   "act": "work",
+   "sheet": "sequence-034.jpg",
+   "tile": 2
+  },
+  "last": {
+   "videoFrame": 796,
+   "videoSeconds": 31.84,
+   "stateID": 742,
+   "phase": "Capsule travelling inside the outbound tube",
+   "act": "work",
+   "sheet": "sequence-035.jpg",
+   "tile": 8
+  }
+ },
+ {
+  "phase": 20,
+  "action": "Returning the hands and arms naturally to their resting positions",
+  "case": "nexus-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "618b97fd6b8f5b0f36c2bbe5895391530829d0f77b530906b3e20a02747c1497",
+  "first": {
+   "videoFrame": 830,
+   "videoSeconds": 33.2,
+   "stateID": 775,
+   "phase": "Capsule travelling inside the outbound tube",
+   "act": "work",
+   "sheet": "sequence-037.jpg",
+   "tile": 5
+  },
+  "last": {
+   "videoFrame": 880,
+   "videoSeconds": 35.2,
+   "stateID": 798,
+   "phase": "At rest",
+   "act": "settled",
+   "sheet": "sequence-039.jpg",
+   "tile": 1
+  }
+ },
+ {
+  "phase": 1,
+  "action": "Reaching toward the intake tray",
+  "case": "atlas-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "43b5b0b9e9c4956f0855827824ee188e5e51bc49018c494a28156d0229f01514",
+  "first": {
+   "videoFrame": 108,
+   "videoSeconds": 4.32,
+   "stateID": 81,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-002.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 148,
+   "videoSeconds": 5.92,
+   "stateID": 120,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 9
+  }
+ },
+ {
+  "phase": 2,
+  "action": "Initial finger contact with the paper\u2019s left edge",
+  "case": "atlas-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "43b5b0b9e9c4956f0855827824ee188e5e51bc49018c494a28156d0229f01514",
+  "first": {
+   "videoFrame": 142,
+   "videoSeconds": 5.68,
+   "stateID": 114,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 6
+  },
+  "last": {
+   "videoFrame": 152,
+   "videoSeconds": 6.08,
+   "stateID": 123,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 1
+  }
+ },
+ {
+  "phase": 3,
+  "action": "Closing the grip",
+  "case": "atlas-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "43b5b0b9e9c4956f0855827824ee188e5e51bc49018c494a28156d0229f01514",
+  "first": {
+   "videoFrame": 146,
+   "videoSeconds": 5.84,
+   "stateID": 118,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 8
+  },
+  "last": {
+   "videoFrame": 158,
+   "videoSeconds": 6.32,
+   "stateID": 129,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 4
+  }
+ },
+ {
+  "phase": 4,
+  "action": "Lifting the paper from the tray",
+  "case": "atlas-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "43b5b0b9e9c4956f0855827824ee188e5e51bc49018c494a28156d0229f01514",
+  "first": {
+   "videoFrame": 150,
+   "videoSeconds": 6.0,
+   "stateID": 121,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 172,
+   "videoSeconds": 6.88,
+   "stateID": 143,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 1
+  }
+ },
+ {
+  "phase": 5,
+  "action": "Paper bending during pickup",
+  "case": "atlas-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "43b5b0b9e9c4956f0855827824ee188e5e51bc49018c494a28156d0229f01514",
+  "first": {
+   "videoFrame": 150,
+   "videoSeconds": 6.0,
+   "stateID": 121,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 174,
+   "videoSeconds": 6.96,
+   "stateID": 144,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 6,
+  "action": "Raising it into the reading position",
+  "case": "atlas-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "43b5b0b9e9c4956f0855827824ee188e5e51bc49018c494a28156d0229f01514",
+  "first": {
+   "videoFrame": 154,
+   "videoSeconds": 6.16,
+   "stateID": 125,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 2
+  },
+  "last": {
+   "videoFrame": 182,
+   "videoSeconds": 7.28,
+   "stateID": 152,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 6
+  }
+ },
+ {
+  "phase": 7,
+  "action": "Holding and visually examining the document",
+  "case": "atlas-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "43b5b0b9e9c4956f0855827824ee188e5e51bc49018c494a28156d0229f01514",
+  "first": {
+   "videoFrame": 180,
+   "videoSeconds": 7.2,
+   "stateID": 150,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 5
+  },
+  "last": {
+   "videoFrame": 210,
+   "videoSeconds": 8.4,
+   "stateID": 179,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-008.jpg",
+   "tile": 0
+  }
+ },
+ {
+  "phase": 8,
+  "action": "Lowering it toward the desk",
+  "case": "atlas-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "43b5b0b9e9c4956f0855827824ee188e5e51bc49018c494a28156d0229f01514",
+  "first": {
+   "videoFrame": 212,
+   "videoSeconds": 8.48,
+   "stateID": 181,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-008.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 240,
+   "videoSeconds": 9.6,
+   "stateID": 208,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-009.jpg",
+   "tile": 5
+  }
+ },
+ {
+  "phase": 9,
+  "action": "Placing it on the desk and releasing the grip",
+  "case": "atlas-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "43b5b0b9e9c4956f0855827824ee188e5e51bc49018c494a28156d0229f01514",
+  "first": {
+   "videoFrame": 234,
+   "videoSeconds": 9.36,
+   "stateID": 202,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-009.jpg",
+   "tile": 2
+  },
+  "last": {
+   "videoFrame": 252,
+   "videoSeconds": 10.08,
+   "stateID": 219,
+   "phase": "Picking up the pen",
+   "act": "work",
+   "sheet": "sequence-010.jpg",
+   "tile": 1
+  }
+ },
+ {
+  "phase": 10,
+  "action": "Retrieving and holding the pen",
+  "case": "atlas-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "43b5b0b9e9c4956f0855827824ee188e5e51bc49018c494a28156d0229f01514",
+  "first": {
+   "videoFrame": 250,
+   "videoSeconds": 10.0,
+   "stateID": 217,
+   "phase": "Picking up the pen",
+   "act": "work",
+   "sheet": "sequence-010.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 320,
+   "videoSeconds": 12.8,
+   "stateID": 285,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "act": "work",
+   "sheet": "sequence-012.jpg",
+   "tile": 7
+  }
+ },
+ {
+  "phase": 11,
+  "action": "Writing while maintaining correct nib contact",
+  "case": "atlas-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "43b5b0b9e9c4956f0855827824ee188e5e51bc49018c494a28156d0229f01514",
+  "first": {
+   "videoFrame": 322,
+   "videoSeconds": 12.88,
+   "stateID": 287,
+   "phase": "Writing with the nib on the paper",
+   "act": "work",
+   "sheet": "sequence-012.jpg",
+   "tile": 8
+  },
+  "last": {
+   "videoFrame": 402,
+   "videoSeconds": 16.08,
+   "stateID": 363,
+   "phase": "Writing with the nib on the paper",
+   "act": "work",
+   "sheet": "sequence-016.jpg",
+   "tile": 8
+  }
+ },
+ {
+  "phase": 12,
+  "action": "Repositioning or retrieving the paper",
+  "case": "atlas-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "43b5b0b9e9c4956f0855827824ee188e5e51bc49018c494a28156d0229f01514",
+  "first": {
+   "videoFrame": 552,
+   "videoSeconds": 22.08,
+   "stateID": 507,
+   "phase": "Folding and rolling the finished sheet",
+   "act": "work",
+   "sheet": "sequence-023.jpg",
+   "tile": 5
+  },
+  "last": {
+   "videoFrame": 574,
+   "videoSeconds": 22.96,
+   "stateID": 528,
+   "phase": "Folding and rolling the finished sheet",
+   "act": "work",
+   "sheet": "sequence-024.jpg",
+   "tile": 6
+  }
+ },
+ {
+  "phase": 13,
+  "action": "Rolling the paper into a cylinder",
+  "case": "atlas-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "43b5b0b9e9c4956f0855827824ee188e5e51bc49018c494a28156d0229f01514",
+  "first": {
+   "videoFrame": 552,
+   "videoSeconds": 22.08,
+   "stateID": 507,
+   "phase": "Folding and rolling the finished sheet",
+   "act": "work",
+   "sheet": "sequence-023.jpg",
+   "tile": 5
+  },
+  "last": {
+   "videoFrame": 626,
+   "videoSeconds": 25.04,
+   "stateID": 578,
+   "phase": "Folding and rolling the finished sheet",
+   "act": "work",
+   "sheet": "sequence-027.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 14,
+  "action": "Transferring the rolled paper into its loading position",
+  "case": "atlas-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "43b5b0b9e9c4956f0855827824ee188e5e51bc49018c494a28156d0229f01514",
+  "first": {
+   "videoFrame": 628,
+   "videoSeconds": 25.12,
+   "stateID": 580,
+   "phase": "Aligning the rolled result with the open carrier",
+   "act": "work",
+   "sheet": "sequence-027.jpg",
+   "tile": 3
+  },
+  "last": {
+   "videoFrame": 648,
+   "videoSeconds": 25.92,
+   "stateID": 600,
+   "phase": "Aligning the rolled result with the open carrier",
+   "act": "work",
+   "sheet": "sequence-028.jpg",
+   "tile": 3
+  }
+ },
+ {
+  "phase": 15,
+  "action": "Inserting the paper into the outbound capsule",
+  "case": "atlas-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "43b5b0b9e9c4956f0855827824ee188e5e51bc49018c494a28156d0229f01514",
+  "first": {
+   "videoFrame": 650,
+   "videoSeconds": 26.0,
+   "stateID": 601,
+   "phase": "Sliding the result into the carrier",
+   "act": "work",
+   "sheet": "sequence-028.jpg",
+   "tile": 4
+  },
+  "last": {
+   "videoFrame": 678,
+   "videoSeconds": 27.12,
+   "stateID": 628,
+   "phase": "Sliding the result into the carrier",
+   "act": "work",
+   "sheet": "sequence-029.jpg",
+   "tile": 8
+  }
+ },
+ {
+  "phase": 16,
+  "action": "Retrieving and gripping the capsule",
+  "case": "atlas-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "43b5b0b9e9c4956f0855827824ee188e5e51bc49018c494a28156d0229f01514",
+  "first": {
+   "videoFrame": 436,
+   "videoSeconds": 17.44,
+   "stateID": 396,
+   "phase": "Retrieving the empty carrier from beneath the desk",
+   "act": "work",
+   "sheet": "sequence-017.jpg",
+   "tile": 7
+  },
+  "last": {
+   "videoFrame": 484,
+   "videoSeconds": 19.36,
+   "stateID": 442,
+   "phase": "Lifting the empty carrier above the desk",
+   "act": "work",
+   "sheet": "sequence-020.jpg",
+   "tile": 1
+  }
+ },
+ {
+  "phase": 17,
+  "action": "Transporting it toward the outbound tube",
+  "case": "atlas-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "43b5b0b9e9c4956f0855827824ee188e5e51bc49018c494a28156d0229f01514",
+  "first": {
+   "videoFrame": 722,
+   "videoSeconds": 28.88,
+   "stateID": 671,
+   "phase": "Carrying the closed capsule to the outbound tube",
+   "act": "work",
+   "sheet": "sequence-032.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 772,
+   "videoSeconds": 30.88,
+   "stateID": 719,
+   "phase": "Carrying the closed capsule to the outbound tube",
+   "act": "work",
+   "sheet": "sequence-034.jpg",
+   "tile": 5
+  }
+ },
+ {
+  "phase": 18,
+  "action": "Inserting it behind the tube\u2019s rim and releasing it",
+  "case": "atlas-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "43b5b0b9e9c4956f0855827824ee188e5e51bc49018c494a28156d0229f01514",
+  "first": {
+   "videoFrame": 762,
+   "videoSeconds": 30.48,
+   "stateID": 709,
+   "phase": "Carrying the closed capsule to the outbound tube",
+   "act": "work",
+   "sheet": "sequence-034.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 796,
+   "videoSeconds": 31.84,
+   "stateID": 742,
+   "phase": "Capsule travelling inside the outbound tube",
+   "act": "work",
+   "sheet": "sequence-035.jpg",
+   "tile": 7
+  }
+ },
+ {
+  "phase": 20,
+  "action": "Returning the hands and arms naturally to their resting positions",
+  "case": "atlas-observatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "43b5b0b9e9c4956f0855827824ee188e5e51bc49018c494a28156d0229f01514",
+  "first": {
+   "videoFrame": 830,
+   "videoSeconds": 33.2,
+   "stateID": 774,
+   "phase": "Capsule travelling inside the outbound tube",
+   "act": "work",
+   "sheet": "sequence-037.jpg",
+   "tile": 4
+  },
+  "last": {
+   "videoFrame": 880,
+   "videoSeconds": 35.2,
+   "stateID": 797,
+   "phase": "At rest",
+   "act": "settled",
+   "sheet": "sequence-039.jpg",
+   "tile": 0
+  }
+ },
+ {
+  "phase": 1,
+  "action": "Reaching toward the intake tray",
+  "case": "pixel-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "e050f0a1531d09a174e12d40af68ac13f8f96067649949bdc280257190f6d54d",
+  "first": {
+   "videoFrame": 106,
+   "videoSeconds": 4.24,
+   "stateID": 81,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-003.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 146,
+   "videoSeconds": 5.84,
+   "stateID": 119,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 0
+  }
+ },
+ {
+  "phase": 2,
+  "action": "Initial finger contact with the paper\u2019s left edge",
+  "case": "pixel-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "e050f0a1531d09a174e12d40af68ac13f8f96067649949bdc280257190f6d54d",
+  "first": {
+   "videoFrame": 140,
+   "videoSeconds": 5.6,
+   "stateID": 113,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 7
+  },
+  "last": {
+   "videoFrame": 150,
+   "videoSeconds": 6.0,
+   "stateID": 122,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 3,
+  "action": "Closing the grip",
+  "case": "pixel-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "e050f0a1531d09a174e12d40af68ac13f8f96067649949bdc280257190f6d54d",
+  "first": {
+   "videoFrame": 144,
+   "videoSeconds": 5.76,
+   "stateID": 117,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 156,
+   "videoSeconds": 6.24,
+   "stateID": 128,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 5
+  }
+ },
+ {
+  "phase": 4,
+  "action": "Lifting the paper from the tray",
+  "case": "pixel-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "e050f0a1531d09a174e12d40af68ac13f8f96067649949bdc280257190f6d54d",
+  "first": {
+   "videoFrame": 148,
+   "videoSeconds": 5.92,
+   "stateID": 121,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 170,
+   "videoSeconds": 6.8,
+   "stateID": 142,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 5,
+  "action": "Paper bending during pickup",
+  "case": "pixel-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "e050f0a1531d09a174e12d40af68ac13f8f96067649949bdc280257190f6d54d",
+  "first": {
+   "videoFrame": 148,
+   "videoSeconds": 5.92,
+   "stateID": 121,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 172,
+   "videoSeconds": 6.88,
+   "stateID": 144,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 3
+  }
+ },
+ {
+  "phase": 6,
+  "action": "Raising it into the reading position",
+  "case": "pixel-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "e050f0a1531d09a174e12d40af68ac13f8f96067649949bdc280257190f6d54d",
+  "first": {
+   "videoFrame": 152,
+   "videoSeconds": 6.08,
+   "stateID": 124,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 3
+  },
+  "last": {
+   "videoFrame": 180,
+   "videoSeconds": 7.2,
+   "stateID": 151,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 7
+  }
+ },
+ {
+  "phase": 7,
+  "action": "Holding and visually examining the document",
+  "case": "pixel-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "e050f0a1531d09a174e12d40af68ac13f8f96067649949bdc280257190f6d54d",
+  "first": {
+   "videoFrame": 178,
+   "videoSeconds": 7.12,
+   "stateID": 149,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 6
+  },
+  "last": {
+   "videoFrame": 208,
+   "videoSeconds": 8.32,
+   "stateID": 178,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-008.jpg",
+   "tile": 1
+  }
+ },
+ {
+  "phase": 8,
+  "action": "Lowering it toward the desk",
+  "case": "pixel-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "e050f0a1531d09a174e12d40af68ac13f8f96067649949bdc280257190f6d54d",
+  "first": {
+   "videoFrame": 210,
+   "videoSeconds": 8.4,
+   "stateID": 180,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-008.jpg",
+   "tile": 2
+  },
+  "last": {
+   "videoFrame": 236,
+   "videoSeconds": 9.44,
+   "stateID": 205,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-009.jpg",
+   "tile": 5
+  }
+ },
+ {
+  "phase": 9,
+  "action": "Placing it on the desk and releasing the grip",
+  "case": "pixel-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "e050f0a1531d09a174e12d40af68ac13f8f96067649949bdc280257190f6d54d",
+  "first": {
+   "videoFrame": 232,
+   "videoSeconds": 9.28,
+   "stateID": 201,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-009.jpg",
+   "tile": 3
+  },
+  "last": {
+   "videoFrame": 250,
+   "videoSeconds": 10.0,
+   "stateID": 218,
+   "phase": "Picking up the pen",
+   "act": "work",
+   "sheet": "sequence-010.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 10,
+  "action": "Retrieving and holding the pen",
+  "case": "pixel-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "e050f0a1531d09a174e12d40af68ac13f8f96067649949bdc280257190f6d54d",
+  "first": {
+   "videoFrame": 246,
+   "videoSeconds": 9.84,
+   "stateID": 215,
+   "phase": "Picking up the pen",
+   "act": "work",
+   "sheet": "sequence-010.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 316,
+   "videoSeconds": 12.64,
+   "stateID": 282,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "act": "work",
+   "sheet": "sequence-012.jpg",
+   "tile": 7
+  }
+ },
+ {
+  "phase": 11,
+  "action": "Writing while maintaining correct nib contact",
+  "case": "pixel-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "e050f0a1531d09a174e12d40af68ac13f8f96067649949bdc280257190f6d54d",
+  "first": {
+   "videoFrame": 318,
+   "videoSeconds": 12.72,
+   "stateID": 284,
+   "phase": "Writing with the nib on the paper",
+   "act": "work",
+   "sheet": "sequence-012.jpg",
+   "tile": 8
+  },
+  "last": {
+   "videoFrame": 402,
+   "videoSeconds": 16.08,
+   "stateID": 364,
+   "phase": "Writing with the nib on the paper",
+   "act": "work",
+   "sheet": "sequence-017.jpg",
+   "tile": 0
+  }
+ },
+ {
+  "phase": 12,
+  "action": "Repositioning or retrieving the paper",
+  "case": "pixel-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "e050f0a1531d09a174e12d40af68ac13f8f96067649949bdc280257190f6d54d",
+  "first": {
+   "videoFrame": 552,
+   "videoSeconds": 22.08,
+   "stateID": 508,
+   "phase": "Folding and rolling the finished sheet",
+   "act": "work",
+   "sheet": "sequence-023.jpg",
+   "tile": 7
+  },
+  "last": {
+   "videoFrame": 574,
+   "videoSeconds": 22.96,
+   "stateID": 529,
+   "phase": "Folding and rolling the finished sheet",
+   "act": "work",
+   "sheet": "sequence-024.jpg",
+   "tile": 8
+  }
+ },
+ {
+  "phase": 13,
+  "action": "Rolling the paper into a cylinder",
+  "case": "pixel-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "e050f0a1531d09a174e12d40af68ac13f8f96067649949bdc280257190f6d54d",
+  "first": {
+   "videoFrame": 552,
+   "videoSeconds": 22.08,
+   "stateID": 508,
+   "phase": "Folding and rolling the finished sheet",
+   "act": "work",
+   "sheet": "sequence-023.jpg",
+   "tile": 7
+  },
+  "last": {
+   "videoFrame": 626,
+   "videoSeconds": 25.04,
+   "stateID": 579,
+   "phase": "Folding and rolling the finished sheet",
+   "act": "work",
+   "sheet": "sequence-027.jpg",
+   "tile": 4
+  }
+ },
+ {
+  "phase": 14,
+  "action": "Transferring the rolled paper into its loading position",
+  "case": "pixel-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "e050f0a1531d09a174e12d40af68ac13f8f96067649949bdc280257190f6d54d",
+  "first": {
+   "videoFrame": 628,
+   "videoSeconds": 25.12,
+   "stateID": 581,
+   "phase": "Aligning the rolled result with the open carrier",
+   "act": "work",
+   "sheet": "sequence-027.jpg",
+   "tile": 5
+  },
+  "last": {
+   "videoFrame": 648,
+   "videoSeconds": 25.92,
+   "stateID": 601,
+   "phase": "Aligning the rolled result with the open carrier",
+   "act": "work",
+   "sheet": "sequence-028.jpg",
+   "tile": 5
+  }
+ },
+ {
+  "phase": 15,
+  "action": "Inserting the paper into the outbound capsule",
+  "case": "pixel-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "e050f0a1531d09a174e12d40af68ac13f8f96067649949bdc280257190f6d54d",
+  "first": {
+   "videoFrame": 650,
+   "videoSeconds": 26.0,
+   "stateID": 602,
+   "phase": "Sliding the result into the carrier",
+   "act": "work",
+   "sheet": "sequence-028.jpg",
+   "tile": 6
+  },
+  "last": {
+   "videoFrame": 678,
+   "videoSeconds": 27.12,
+   "stateID": 629,
+   "phase": "Sliding the result into the carrier",
+   "act": "work",
+   "sheet": "sequence-030.jpg",
+   "tile": 0
+  }
+ },
+ {
+  "phase": 16,
+  "action": "Retrieving and gripping the capsule",
+  "case": "pixel-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "e050f0a1531d09a174e12d40af68ac13f8f96067649949bdc280257190f6d54d",
+  "first": {
+   "videoFrame": 436,
+   "videoSeconds": 17.44,
+   "stateID": 397,
+   "phase": "Retrieving the empty carrier from beneath the desk",
+   "act": "work",
+   "sheet": "sequence-017.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 484,
+   "videoSeconds": 19.36,
+   "stateID": 443,
+   "phase": "Lifting the empty carrier above the desk",
+   "act": "work",
+   "sheet": "sequence-020.jpg",
+   "tile": 3
+  }
+ },
+ {
+  "phase": 17,
+  "action": "Transporting it toward the outbound tube",
+  "case": "pixel-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "e050f0a1531d09a174e12d40af68ac13f8f96067649949bdc280257190f6d54d",
+  "first": {
+   "videoFrame": 722,
+   "videoSeconds": 28.88,
+   "stateID": 672,
+   "phase": "Carrying the closed capsule to the outbound tube",
+   "act": "work",
+   "sheet": "sequence-032.jpg",
+   "tile": 2
+  },
+  "last": {
+   "videoFrame": 770,
+   "videoSeconds": 30.8,
+   "stateID": 718,
+   "phase": "Carrying the closed capsule to the outbound tube",
+   "act": "work",
+   "sheet": "sequence-034.jpg",
+   "tile": 6
+  }
+ },
+ {
+  "phase": 18,
+  "action": "Inserting it behind the tube\u2019s rim and releasing it",
+  "case": "pixel-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "e050f0a1531d09a174e12d40af68ac13f8f96067649949bdc280257190f6d54d",
+  "first": {
+   "videoFrame": 760,
+   "videoSeconds": 30.4,
+   "stateID": 708,
+   "phase": "Carrying the closed capsule to the outbound tube",
+   "act": "work",
+   "sheet": "sequence-034.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 794,
+   "videoSeconds": 31.76,
+   "stateID": 741,
+   "phase": "Capsule travelling inside the outbound tube",
+   "act": "work",
+   "sheet": "sequence-035.jpg",
+   "tile": 8
+  }
+ },
+ {
+  "phase": 20,
+  "action": "Returning the hands and arms naturally to their resting positions",
+  "case": "pixel-conservatory-dispatch-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "e050f0a1531d09a174e12d40af68ac13f8f96067649949bdc280257190f6d54d",
+  "first": {
+   "videoFrame": 828,
+   "videoSeconds": 33.12,
+   "stateID": 773,
+   "phase": "Capsule travelling inside the outbound tube",
+   "act": "work",
+   "sheet": "sequence-037.jpg",
+   "tile": 5
+  },
+  "last": {
+   "videoFrame": 880,
+   "videoSeconds": 35.2,
+   "stateID": 797,
+   "phase": "At rest",
+   "act": "settled",
+   "sheet": "sequence-039.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 1,
+  "action": "Reaching toward the intake tray",
+  "case": "aureus-observatory-review-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "8dd8acb43fd22db06e37ec0bd0839772819918a503e31f0560507ba46d9fdc9e",
+  "first": {
+   "videoFrame": 110,
+   "videoSeconds": 4.4,
+   "stateID": 81,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-003.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 150,
+   "videoSeconds": 6.0,
+   "stateID": 120,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 0
+  }
+ },
+ {
+  "phase": 2,
+  "action": "Initial finger contact with the paper\u2019s left edge",
+  "case": "aureus-observatory-review-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "8dd8acb43fd22db06e37ec0bd0839772819918a503e31f0560507ba46d9fdc9e",
+  "first": {
+   "videoFrame": 144,
+   "videoSeconds": 5.76,
+   "stateID": 115,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 7
+  },
+  "last": {
+   "videoFrame": 154,
+   "videoSeconds": 6.16,
+   "stateID": 124,
+   "phase": "Passing the flagged sheet directly to the other hand",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 3,
+  "action": "Closing the grip",
+  "case": "aureus-observatory-review-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "8dd8acb43fd22db06e37ec0bd0839772819918a503e31f0560507ba46d9fdc9e",
+  "first": {
+   "videoFrame": 148,
+   "videoSeconds": 5.92,
+   "stateID": 119,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 160,
+   "videoSeconds": 6.4,
+   "stateID": 130,
+   "phase": "Passing the flagged sheet directly to the other hand",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 5
+  }
+ },
+ {
+  "phase": 4,
+  "action": "Lifting the paper from the tray",
+  "case": "aureus-observatory-review-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "8dd8acb43fd22db06e37ec0bd0839772819918a503e31f0560507ba46d9fdc9e",
+  "first": {
+   "videoFrame": 152,
+   "videoSeconds": 6.08,
+   "stateID": 122,
+   "phase": "Passing the flagged sheet directly to the other hand",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 174,
+   "videoSeconds": 6.96,
+   "stateID": 144,
+   "phase": "Passing the flagged sheet directly to the other hand",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 5,
+  "action": "Paper bending during pickup",
+  "case": "aureus-observatory-review-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "8dd8acb43fd22db06e37ec0bd0839772819918a503e31f0560507ba46d9fdc9e",
+  "first": {
+   "videoFrame": 152,
+   "videoSeconds": 6.08,
+   "stateID": 122,
+   "phase": "Passing the flagged sheet directly to the other hand",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 176,
+   "videoSeconds": 7.04,
+   "stateID": 145,
+   "phase": "Passing the flagged sheet directly to the other hand",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 3
+  }
+ },
+ {
+  "phase": 12,
+  "action": "Repositioning or retrieving the paper",
+  "case": "aureus-observatory-review-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "8dd8acb43fd22db06e37ec0bd0839772819918a503e31f0560507ba46d9fdc9e",
+  "first": {
+   "videoFrame": 152,
+   "videoSeconds": 6.08,
+   "stateID": 122,
+   "phase": "Passing the flagged sheet directly to the other hand",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 212,
+   "videoSeconds": 8.48,
+   "stateID": 180,
+   "phase": "Passing the flagged sheet directly to the other hand",
+   "act": "work",
+   "sheet": "sequence-008.jpg",
+   "tile": 1
+  }
+ },
+ {
+  "phase": 19,
+  "action": "Placing review notes into the appropriate holder",
+  "case": "aureus-observatory-review-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "8dd8acb43fd22db06e37ec0bd0839772819918a503e31f0560507ba46d9fdc9e",
+  "first": {
+   "videoFrame": 214,
+   "videoSeconds": 8.56,
+   "stateID": 182,
+   "phase": "Carrying the sheet to review",
+   "act": "work",
+   "sheet": "sequence-008.jpg",
+   "tile": 2
+  },
+  "last": {
+   "videoFrame": 306,
+   "videoSeconds": 12.24,
+   "stateID": 270,
+   "phase": "Carrying the sheet to review",
+   "act": "work",
+   "sheet": "sequence-012.jpg",
+   "tile": 8
+  }
+ },
+ {
+  "phase": 20,
+  "action": "Returning the hands and arms naturally to their resting positions",
+  "case": "aureus-observatory-review-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "8dd8acb43fd22db06e37ec0bd0839772819918a503e31f0560507ba46d9fdc9e",
+  "first": {
+   "videoFrame": 286,
+   "videoSeconds": 11.44,
+   "stateID": 251,
+   "phase": "Carrying the sheet to review",
+   "act": "work",
+   "sheet": "sequence-011.jpg",
+   "tile": 8
+  },
+  "last": {
+   "videoFrame": 336,
+   "videoSeconds": 13.44,
+   "stateID": 279,
+   "phase": "At rest",
+   "act": "settled",
+   "sheet": "sequence-013.jpg",
+   "tile": 6
+  }
+ },
+ {
+  "phase": 1,
+  "action": "Reaching toward the intake tray",
+  "case": "nexus-conservatory-review-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "33e18184ceadf53342ff5ef4a7ee6fd483de0c7a06719b89b44d6a954b761d19",
+  "first": {
+   "videoFrame": 108,
+   "videoSeconds": 4.32,
+   "stateID": 81,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-002.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 146,
+   "videoSeconds": 5.84,
+   "stateID": 119,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 8
+  }
+ },
+ {
+  "phase": 2,
+  "action": "Initial finger contact with the paper\u2019s left edge",
+  "case": "nexus-conservatory-review-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "33e18184ceadf53342ff5ef4a7ee6fd483de0c7a06719b89b44d6a954b761d19",
+  "first": {
+   "videoFrame": 140,
+   "videoSeconds": 5.6,
+   "stateID": 113,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 5
+  },
+  "last": {
+   "videoFrame": 150,
+   "videoSeconds": 6.0,
+   "stateID": 122,
+   "phase": "Passing the flagged sheet directly to the other hand",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 0
+  }
+ },
+ {
+  "phase": 3,
+  "action": "Closing the grip",
+  "case": "nexus-conservatory-review-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "33e18184ceadf53342ff5ef4a7ee6fd483de0c7a06719b89b44d6a954b761d19",
+  "first": {
+   "videoFrame": 144,
+   "videoSeconds": 5.76,
+   "stateID": 117,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 7
+  },
+  "last": {
+   "videoFrame": 156,
+   "videoSeconds": 6.24,
+   "stateID": 128,
+   "phase": "Passing the flagged sheet directly to the other hand",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 3
+  }
+ },
+ {
+  "phase": 4,
+  "action": "Lifting the paper from the tray",
+  "case": "nexus-conservatory-review-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "33e18184ceadf53342ff5ef4a7ee6fd483de0c7a06719b89b44d6a954b761d19",
+  "first": {
+   "videoFrame": 148,
+   "videoSeconds": 5.92,
+   "stateID": 121,
+   "phase": "Passing the flagged sheet directly to the other hand",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 170,
+   "videoSeconds": 6.8,
+   "stateID": 142,
+   "phase": "Passing the flagged sheet directly to the other hand",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 0
+  }
+ },
+ {
+  "phase": 5,
+  "action": "Paper bending during pickup",
+  "case": "nexus-conservatory-review-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "33e18184ceadf53342ff5ef4a7ee6fd483de0c7a06719b89b44d6a954b761d19",
+  "first": {
+   "videoFrame": 148,
+   "videoSeconds": 5.92,
+   "stateID": 121,
+   "phase": "Passing the flagged sheet directly to the other hand",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 174,
+   "videoSeconds": 6.96,
+   "stateID": 145,
+   "phase": "Passing the flagged sheet directly to the other hand",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 12,
+  "action": "Repositioning or retrieving the paper",
+  "case": "nexus-conservatory-review-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "33e18184ceadf53342ff5ef4a7ee6fd483de0c7a06719b89b44d6a954b761d19",
+  "first": {
+   "videoFrame": 148,
+   "videoSeconds": 5.92,
+   "stateID": 121,
+   "phase": "Passing the flagged sheet directly to the other hand",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 210,
+   "videoSeconds": 8.4,
+   "stateID": 180,
+   "phase": "Passing the flagged sheet directly to the other hand",
+   "act": "work",
+   "sheet": "sequence-008.jpg",
+   "tile": 0
+  }
+ },
+ {
+  "phase": 19,
+  "action": "Placing review notes into the appropriate holder",
+  "case": "nexus-conservatory-review-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "33e18184ceadf53342ff5ef4a7ee6fd483de0c7a06719b89b44d6a954b761d19",
+  "first": {
+   "videoFrame": 212,
+   "videoSeconds": 8.48,
+   "stateID": 182,
+   "phase": "Carrying the sheet to review",
+   "act": "work",
+   "sheet": "sequence-008.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 304,
+   "videoSeconds": 12.16,
+   "stateID": 270,
+   "phase": "Carrying the sheet to review",
+   "act": "work",
+   "sheet": "sequence-012.jpg",
+   "tile": 7
+  }
+ },
+ {
+  "phase": 20,
+  "action": "Returning the hands and arms naturally to their resting positions",
+  "case": "nexus-conservatory-review-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "33e18184ceadf53342ff5ef4a7ee6fd483de0c7a06719b89b44d6a954b761d19",
+  "first": {
+   "videoFrame": 284,
+   "videoSeconds": 11.36,
+   "stateID": 251,
+   "phase": "Carrying the sheet to review",
+   "act": "work",
+   "sheet": "sequence-011.jpg",
+   "tile": 7
+  },
+  "last": {
+   "videoFrame": 336,
+   "videoSeconds": 13.44,
+   "stateID": 280,
+   "phase": "At rest",
+   "act": "settled",
+   "sheet": "sequence-013.jpg",
+   "tile": 5
+  }
+ },
+ {
+  "phase": 1,
+  "action": "Reaching toward the intake tray",
+  "case": "atlas-observatory-review-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "6a9db4f321803d170a460ba25312fa100418d0fb9a824c2ba45ef9ccb44cf458",
+  "first": {
+   "videoFrame": 110,
+   "videoSeconds": 4.4,
+   "stateID": 81,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-003.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 150,
+   "videoSeconds": 6.0,
+   "stateID": 119,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 0
+  }
+ },
+ {
+  "phase": 2,
+  "action": "Initial finger contact with the paper\u2019s left edge",
+  "case": "atlas-observatory-review-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "6a9db4f321803d170a460ba25312fa100418d0fb9a824c2ba45ef9ccb44cf458",
+  "first": {
+   "videoFrame": 144,
+   "videoSeconds": 5.76,
+   "stateID": 113,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 7
+  },
+  "last": {
+   "videoFrame": 154,
+   "videoSeconds": 6.16,
+   "stateID": 123,
+   "phase": "Passing the flagged sheet directly to the other hand",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 3,
+  "action": "Closing the grip",
+  "case": "atlas-observatory-review-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "6a9db4f321803d170a460ba25312fa100418d0fb9a824c2ba45ef9ccb44cf458",
+  "first": {
+   "videoFrame": 148,
+   "videoSeconds": 5.92,
+   "stateID": 117,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 160,
+   "videoSeconds": 6.4,
+   "stateID": 129,
+   "phase": "Passing the flagged sheet directly to the other hand",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 5
+  }
+ },
+ {
+  "phase": 4,
+  "action": "Lifting the paper from the tray",
+  "case": "atlas-observatory-review-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "6a9db4f321803d170a460ba25312fa100418d0fb9a824c2ba45ef9ccb44cf458",
+  "first": {
+   "videoFrame": 152,
+   "videoSeconds": 6.08,
+   "stateID": 121,
+   "phase": "Passing the flagged sheet directly to the other hand",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 174,
+   "videoSeconds": 6.96,
+   "stateID": 142,
+   "phase": "Passing the flagged sheet directly to the other hand",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 5,
+  "action": "Paper bending during pickup",
+  "case": "atlas-observatory-review-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "6a9db4f321803d170a460ba25312fa100418d0fb9a824c2ba45ef9ccb44cf458",
+  "first": {
+   "videoFrame": 152,
+   "videoSeconds": 6.08,
+   "stateID": 121,
+   "phase": "Passing the flagged sheet directly to the other hand",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 178,
+   "videoSeconds": 7.12,
+   "stateID": 146,
+   "phase": "Passing the flagged sheet directly to the other hand",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 4
+  }
+ },
+ {
+  "phase": 12,
+  "action": "Repositioning or retrieving the paper",
+  "case": "atlas-observatory-review-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "6a9db4f321803d170a460ba25312fa100418d0fb9a824c2ba45ef9ccb44cf458",
+  "first": {
+   "videoFrame": 152,
+   "videoSeconds": 6.08,
+   "stateID": 121,
+   "phase": "Passing the flagged sheet directly to the other hand",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 214,
+   "videoSeconds": 8.56,
+   "stateID": 181,
+   "phase": "Passing the flagged sheet directly to the other hand",
+   "act": "work",
+   "sheet": "sequence-008.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 19,
+  "action": "Placing review notes into the appropriate holder",
+  "case": "atlas-observatory-review-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "6a9db4f321803d170a460ba25312fa100418d0fb9a824c2ba45ef9ccb44cf458",
+  "first": {
+   "videoFrame": 216,
+   "videoSeconds": 8.64,
+   "stateID": 182,
+   "phase": "Carrying the sheet to review",
+   "act": "work",
+   "sheet": "sequence-008.jpg",
+   "tile": 3
+  },
+  "last": {
+   "videoFrame": 308,
+   "videoSeconds": 12.32,
+   "stateID": 271,
+   "phase": "Carrying the sheet to review",
+   "act": "work",
+   "sheet": "sequence-012.jpg",
+   "tile": 9
+  }
+ },
+ {
+  "phase": 20,
+  "action": "Returning the hands and arms naturally to their resting positions",
+  "case": "atlas-observatory-review-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "6a9db4f321803d170a460ba25312fa100418d0fb9a824c2ba45ef9ccb44cf458",
+  "first": {
+   "videoFrame": 288,
+   "videoSeconds": 11.52,
+   "stateID": 252,
+   "phase": "Carrying the sheet to review",
+   "act": "work",
+   "sheet": "sequence-011.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 340,
+   "videoSeconds": 13.6,
+   "stateID": 279,
+   "phase": "At rest",
+   "act": "settled",
+   "sheet": "sequence-013.jpg",
+   "tile": 7
+  }
+ },
+ {
+  "phase": 1,
+  "action": "Reaching toward the intake tray",
+  "case": "pixel-conservatory-review-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "ec04e255fe95423c3721442c10f5ea3dc3a04eafee1f90c828ecf97c5227442c",
+  "first": {
+   "videoFrame": 108,
+   "videoSeconds": 4.32,
+   "stateID": 82,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-002.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 146,
+   "videoSeconds": 5.84,
+   "stateID": 119,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 8
+  }
+ },
+ {
+  "phase": 2,
+  "action": "Initial finger contact with the paper\u2019s left edge",
+  "case": "pixel-conservatory-review-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "ec04e255fe95423c3721442c10f5ea3dc3a04eafee1f90c828ecf97c5227442c",
+  "first": {
+   "videoFrame": 140,
+   "videoSeconds": 5.6,
+   "stateID": 113,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 5
+  },
+  "last": {
+   "videoFrame": 150,
+   "videoSeconds": 6.0,
+   "stateID": 122,
+   "phase": "Passing the flagged sheet directly to the other hand",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 0
+  }
+ },
+ {
+  "phase": 3,
+  "action": "Closing the grip",
+  "case": "pixel-conservatory-review-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "ec04e255fe95423c3721442c10f5ea3dc3a04eafee1f90c828ecf97c5227442c",
+  "first": {
+   "videoFrame": 144,
+   "videoSeconds": 5.76,
+   "stateID": 117,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 7
+  },
+  "last": {
+   "videoFrame": 156,
+   "videoSeconds": 6.24,
+   "stateID": 128,
+   "phase": "Passing the flagged sheet directly to the other hand",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 3
+  }
+ },
+ {
+  "phase": 4,
+  "action": "Lifting the paper from the tray",
+  "case": "pixel-conservatory-review-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "ec04e255fe95423c3721442c10f5ea3dc3a04eafee1f90c828ecf97c5227442c",
+  "first": {
+   "videoFrame": 148,
+   "videoSeconds": 5.92,
+   "stateID": 121,
+   "phase": "Passing the flagged sheet directly to the other hand",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 170,
+   "videoSeconds": 6.8,
+   "stateID": 142,
+   "phase": "Passing the flagged sheet directly to the other hand",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 0
+  }
+ },
+ {
+  "phase": 5,
+  "action": "Paper bending during pickup",
+  "case": "pixel-conservatory-review-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "ec04e255fe95423c3721442c10f5ea3dc3a04eafee1f90c828ecf97c5227442c",
+  "first": {
+   "videoFrame": 148,
+   "videoSeconds": 5.92,
+   "stateID": 121,
+   "phase": "Passing the flagged sheet directly to the other hand",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 174,
+   "videoSeconds": 6.96,
+   "stateID": 145,
+   "phase": "Passing the flagged sheet directly to the other hand",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 12,
+  "action": "Repositioning or retrieving the paper",
+  "case": "pixel-conservatory-review-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "ec04e255fe95423c3721442c10f5ea3dc3a04eafee1f90c828ecf97c5227442c",
+  "first": {
+   "videoFrame": 148,
+   "videoSeconds": 5.92,
+   "stateID": 121,
+   "phase": "Passing the flagged sheet directly to the other hand",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 210,
+   "videoSeconds": 8.4,
+   "stateID": 180,
+   "phase": "Passing the flagged sheet directly to the other hand",
+   "act": "work",
+   "sheet": "sequence-008.jpg",
+   "tile": 0
+  }
+ },
+ {
+  "phase": 19,
+  "action": "Placing review notes into the appropriate holder",
+  "case": "pixel-conservatory-review-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "ec04e255fe95423c3721442c10f5ea3dc3a04eafee1f90c828ecf97c5227442c",
+  "first": {
+   "videoFrame": 212,
+   "videoSeconds": 8.48,
+   "stateID": 182,
+   "phase": "Carrying the sheet to review",
+   "act": "work",
+   "sheet": "sequence-008.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 304,
+   "videoSeconds": 12.16,
+   "stateID": 270,
+   "phase": "Carrying the sheet to review",
+   "act": "work",
+   "sheet": "sequence-012.jpg",
+   "tile": 7
+  }
+ },
+ {
+  "phase": 20,
+  "action": "Returning the hands and arms naturally to their resting positions",
+  "case": "pixel-conservatory-review-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "ec04e255fe95423c3721442c10f5ea3dc3a04eafee1f90c828ecf97c5227442c",
+  "first": {
+   "videoFrame": 284,
+   "videoSeconds": 11.36,
+   "stateID": 251,
+   "phase": "Carrying the sheet to review",
+   "act": "work",
+   "sheet": "sequence-011.jpg",
+   "tile": 7
+  },
+  "last": {
+   "videoFrame": 336,
+   "videoSeconds": 13.44,
+   "stateID": 278,
+   "phase": "At rest",
+   "act": "settled",
+   "sheet": "sequence-013.jpg",
+   "tile": 5
+  }
+ },
+ {
+  "phase": 1,
+  "action": "Reaching toward the intake tray",
+  "case": "aureus-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "d612a08683015db7fac8ea844b6ed77a16428b02651454570c484a83478b209d",
+  "first": {
+   "videoFrame": 90,
+   "videoSeconds": 3.6,
+   "stateID": 80,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-003.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 130,
+   "videoSeconds": 5.2,
+   "stateID": 118,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 0
+  }
+ },
+ {
+  "phase": 2,
+  "action": "Initial finger contact with the paper\u2019s left edge",
+  "case": "aureus-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "d612a08683015db7fac8ea844b6ed77a16428b02651454570c484a83478b209d",
+  "first": {
+   "videoFrame": 124,
+   "videoSeconds": 4.96,
+   "stateID": 112,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 7
+  },
+  "last": {
+   "videoFrame": 134,
+   "videoSeconds": 5.36,
+   "stateID": 122,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 3,
+  "action": "Closing the grip",
+  "case": "aureus-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "d612a08683015db7fac8ea844b6ed77a16428b02651454570c484a83478b209d",
+  "first": {
+   "videoFrame": 128,
+   "videoSeconds": 5.12,
+   "stateID": 116,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 140,
+   "videoSeconds": 5.6,
+   "stateID": 128,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 5
+  }
+ },
+ {
+  "phase": 4,
+  "action": "Lifting the paper from the tray",
+  "case": "aureus-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "d612a08683015db7fac8ea844b6ed77a16428b02651454570c484a83478b209d",
+  "first": {
+   "videoFrame": 132,
+   "videoSeconds": 5.28,
+   "stateID": 120,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 154,
+   "videoSeconds": 6.16,
+   "stateID": 141,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 5,
+  "action": "Paper bending during pickup",
+  "case": "aureus-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "d612a08683015db7fac8ea844b6ed77a16428b02651454570c484a83478b209d",
+  "first": {
+   "videoFrame": 132,
+   "videoSeconds": 5.28,
+   "stateID": 120,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 156,
+   "videoSeconds": 6.24,
+   "stateID": 143,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 3
+  }
+ },
+ {
+  "phase": 6,
+  "action": "Raising it into the reading position",
+  "case": "aureus-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "d612a08683015db7fac8ea844b6ed77a16428b02651454570c484a83478b209d",
+  "first": {
+   "videoFrame": 136,
+   "videoSeconds": 5.44,
+   "stateID": 124,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 3
+  },
+  "last": {
+   "videoFrame": 164,
+   "videoSeconds": 6.56,
+   "stateID": 151,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 7
+  }
+ },
+ {
+  "phase": 7,
+  "action": "Holding and visually examining the document",
+  "case": "aureus-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "d612a08683015db7fac8ea844b6ed77a16428b02651454570c484a83478b209d",
+  "first": {
+   "videoFrame": 162,
+   "videoSeconds": 6.48,
+   "stateID": 149,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 6
+  },
+  "last": {
+   "videoFrame": 192,
+   "videoSeconds": 7.68,
+   "stateID": 178,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-008.jpg",
+   "tile": 1
+  }
+ },
+ {
+  "phase": 8,
+  "action": "Lowering it toward the desk",
+  "case": "aureus-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "d612a08683015db7fac8ea844b6ed77a16428b02651454570c484a83478b209d",
+  "first": {
+   "videoFrame": 194,
+   "videoSeconds": 7.76,
+   "stateID": 180,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-008.jpg",
+   "tile": 2
+  },
+  "last": {
+   "videoFrame": 222,
+   "videoSeconds": 8.88,
+   "stateID": 207,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-009.jpg",
+   "tile": 6
+  }
+ },
+ {
+  "phase": 9,
+  "action": "Placing it on the desk and releasing the grip",
+  "case": "aureus-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "d612a08683015db7fac8ea844b6ed77a16428b02651454570c484a83478b209d",
+  "first": {
+   "videoFrame": 216,
+   "videoSeconds": 8.64,
+   "stateID": 201,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-009.jpg",
+   "tile": 3
+  },
+  "last": {
+   "videoFrame": 234,
+   "videoSeconds": 9.36,
+   "stateID": 218,
+   "phase": "Picking up the pen",
+   "act": "work",
+   "sheet": "sequence-010.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 10,
+  "action": "Retrieving and holding the pen",
+  "case": "aureus-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "d612a08683015db7fac8ea844b6ed77a16428b02651454570c484a83478b209d",
+  "first": {
+   "videoFrame": 232,
+   "videoSeconds": 9.28,
+   "stateID": 216,
+   "phase": "Picking up the pen",
+   "act": "work",
+   "sheet": "sequence-010.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 300,
+   "videoSeconds": 12.0,
+   "stateID": 281,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "act": "work",
+   "sheet": "sequence-012.jpg",
+   "tile": 8
+  }
+ },
+ {
+  "phase": 11,
+  "action": "Writing while maintaining correct nib contact",
+  "case": "aureus-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "d612a08683015db7fac8ea844b6ed77a16428b02651454570c484a83478b209d",
+  "first": {
+   "videoFrame": 304,
+   "videoSeconds": 12.16,
+   "stateID": 285,
+   "phase": "Writing with the nib on the paper",
+   "act": "work",
+   "sheet": "sequence-012.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 382,
+   "videoSeconds": 15.28,
+   "stateID": 360,
+   "phase": "Writing with the nib on the paper",
+   "act": "work",
+   "sheet": "sequence-016.jpg",
+   "tile": 8
+  }
+ },
+ {
+  "phase": 12,
+  "action": "Repositioning or retrieving the paper",
+  "case": "aureus-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "d612a08683015db7fac8ea844b6ed77a16428b02651454570c484a83478b209d",
+  "first": {
+   "videoFrame": 418,
+   "videoSeconds": 16.72,
+   "stateID": 395,
+   "phase": "Taking the sheet by its rear edge",
+   "act": "work",
+   "sheet": "sequence-017.jpg",
+   "tile": 8
+  },
+  "last": {
+   "videoFrame": 446,
+   "videoSeconds": 17.84,
+   "stateID": 422,
+   "phase": "Taking the sheet by its rear edge",
+   "act": "work",
+   "sheet": "sequence-019.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 12,
+  "action": "Repositioning or retrieving the paper",
+  "case": "aureus-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "d612a08683015db7fac8ea844b6ed77a16428b02651454570c484a83478b209d",
+  "first": {
+   "videoFrame": 610,
+   "videoSeconds": 24.4,
+   "stateID": 579,
+   "phase": "Folding and rolling the finished sheet",
+   "act": "work",
+   "sheet": "sequence-027.jpg",
+   "tile": 4
+  },
+  "last": {
+   "videoFrame": 626,
+   "videoSeconds": 25.04,
+   "stateID": 594,
+   "phase": "Folding and rolling the finished sheet",
+   "act": "work",
+   "sheet": "sequence-028.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 13,
+  "action": "Rolling the paper into a cylinder",
+  "case": "aureus-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "d612a08683015db7fac8ea844b6ed77a16428b02651454570c484a83478b209d",
+  "first": {
+   "videoFrame": 610,
+   "videoSeconds": 24.4,
+   "stateID": 579,
+   "phase": "Folding and rolling the finished sheet",
+   "act": "work",
+   "sheet": "sequence-027.jpg",
+   "tile": 4
+  },
+  "last": {
+   "videoFrame": 684,
+   "videoSeconds": 27.36,
+   "stateID": 650,
+   "phase": "Folding and rolling the finished sheet",
+   "act": "work",
+   "sheet": "sequence-031.jpg",
+   "tile": 1
+  }
+ },
+ {
+  "phase": 14,
+  "action": "Transferring the rolled paper into its loading position",
+  "case": "aureus-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "d612a08683015db7fac8ea844b6ed77a16428b02651454570c484a83478b209d",
+  "first": {
+   "videoFrame": 686,
+   "videoSeconds": 27.44,
+   "stateID": 652,
+   "phase": "Aligning the rolled result with the open carrier",
+   "act": "work",
+   "sheet": "sequence-031.jpg",
+   "tile": 2
+  },
+  "last": {
+   "videoFrame": 706,
+   "videoSeconds": 28.24,
+   "stateID": 671,
+   "phase": "Aligning the rolled result with the open carrier",
+   "act": "work",
+   "sheet": "sequence-032.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 15,
+  "action": "Inserting the paper into the outbound capsule",
+  "case": "aureus-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "d612a08683015db7fac8ea844b6ed77a16428b02651454570c484a83478b209d",
+  "first": {
+   "videoFrame": 708,
+   "videoSeconds": 28.32,
+   "stateID": 673,
+   "phase": "Sliding the result into the carrier",
+   "act": "work",
+   "sheet": "sequence-032.jpg",
+   "tile": 3
+  },
+  "last": {
+   "videoFrame": 736,
+   "videoSeconds": 29.44,
+   "stateID": 700,
+   "phase": "Sliding the result into the carrier",
+   "act": "work",
+   "sheet": "sequence-033.jpg",
+   "tile": 7
+  }
+ },
+ {
+  "phase": 16,
+  "action": "Retrieving and gripping the capsule",
+  "case": "aureus-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "d612a08683015db7fac8ea844b6ed77a16428b02651454570c484a83478b209d",
+  "first": {
+   "videoFrame": 494,
+   "videoSeconds": 19.76,
+   "stateID": 468,
+   "phase": "Retrieving the empty carrier from beneath the desk",
+   "act": "work",
+   "sheet": "sequence-021.jpg",
+   "tile": 6
+  },
+  "last": {
+   "videoFrame": 540,
+   "videoSeconds": 21.6,
+   "stateID": 512,
+   "phase": "Lifting the empty carrier above the desk",
+   "act": "work",
+   "sheet": "sequence-023.jpg",
+   "tile": 9
+  }
+ },
+ {
+  "phase": 17,
+  "action": "Transporting it toward the outbound tube",
+  "case": "aureus-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "d612a08683015db7fac8ea844b6ed77a16428b02651454570c484a83478b209d",
+  "first": {
+   "videoFrame": 786,
+   "videoSeconds": 31.44,
+   "stateID": 748,
+   "phase": "Carrying the closed capsule to the outbound tube",
+   "act": "work",
+   "sheet": "sequence-036.jpg",
+   "tile": 2
+  },
+  "last": {
+   "videoFrame": 830,
+   "videoSeconds": 33.2,
+   "stateID": 790,
+   "phase": "Carrying the closed capsule to the outbound tube",
+   "act": "work",
+   "sheet": "sequence-038.jpg",
+   "tile": 4
+  }
+ },
+ {
+  "phase": 18,
+  "action": "Inserting it behind the tube\u2019s rim and releasing it",
+  "case": "aureus-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "d612a08683015db7fac8ea844b6ed77a16428b02651454570c484a83478b209d",
+  "first": {
+   "videoFrame": 822,
+   "videoSeconds": 32.88,
+   "stateID": 783,
+   "phase": "Carrying the closed capsule to the outbound tube",
+   "act": "work",
+   "sheet": "sequence-038.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 854,
+   "videoSeconds": 34.16,
+   "stateID": 813,
+   "phase": "Capsule travelling inside the outbound tube",
+   "act": "work",
+   "sheet": "sequence-039.jpg",
+   "tile": 6
+  }
+ },
+ {
+  "phase": 19,
+  "action": "Placing review notes into the appropriate holder",
+  "case": "aureus-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "d612a08683015db7fac8ea844b6ed77a16428b02651454570c484a83478b209d",
+  "first": {
+   "videoFrame": 448,
+   "videoSeconds": 17.92,
+   "stateID": 424,
+   "phase": "Carrying the sheet to review",
+   "act": "work",
+   "sheet": "sequence-019.jpg",
+   "tile": 3
+  },
+  "last": {
+   "videoFrame": 492,
+   "videoSeconds": 19.68,
+   "stateID": 466,
+   "phase": "Carrying the sheet to review",
+   "act": "work",
+   "sheet": "sequence-021.jpg",
+   "tile": 5
+  }
+ },
+ {
+  "phase": 20,
+  "action": "Returning the hands and arms naturally to their resting positions",
+  "case": "aureus-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "d612a08683015db7fac8ea844b6ed77a16428b02651454570c484a83478b209d",
+  "first": {
+   "videoFrame": 888,
+   "videoSeconds": 35.52,
+   "stateID": 846,
+   "phase": "Capsule travelling inside the outbound tube",
+   "act": "work",
+   "sheet": "sequence-041.jpg",
+   "tile": 3
+  },
+  "last": {
+   "videoFrame": 936,
+   "videoSeconds": 37.44,
+   "stateID": 869,
+   "phase": "At rest",
+   "act": "settled",
+   "sheet": "sequence-042.jpg",
+   "tile": 9
+  }
+ },
+ {
+  "phase": 1,
+  "action": "Reaching toward the intake tray",
+  "case": "nexus-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "44d674e44a48cafa8000864354eaf1af6393b68021d2fcac0232b16fc464cae1",
+  "first": {
+   "videoFrame": 110,
+   "videoSeconds": 4.4,
+   "stateID": 81,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-003.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 150,
+   "videoSeconds": 6.0,
+   "stateID": 120,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 0
+  }
+ },
+ {
+  "phase": 2,
+  "action": "Initial finger contact with the paper\u2019s left edge",
+  "case": "nexus-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "44d674e44a48cafa8000864354eaf1af6393b68021d2fcac0232b16fc464cae1",
+  "first": {
+   "videoFrame": 144,
+   "videoSeconds": 5.76,
+   "stateID": 115,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 7
+  },
+  "last": {
+   "videoFrame": 154,
+   "videoSeconds": 6.16,
+   "stateID": 124,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 3,
+  "action": "Closing the grip",
+  "case": "nexus-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "44d674e44a48cafa8000864354eaf1af6393b68021d2fcac0232b16fc464cae1",
+  "first": {
+   "videoFrame": 148,
+   "videoSeconds": 5.92,
+   "stateID": 119,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 160,
+   "videoSeconds": 6.4,
+   "stateID": 130,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 5
+  }
+ },
+ {
+  "phase": 4,
+  "action": "Lifting the paper from the tray",
+  "case": "nexus-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "44d674e44a48cafa8000864354eaf1af6393b68021d2fcac0232b16fc464cae1",
+  "first": {
+   "videoFrame": 152,
+   "videoSeconds": 6.08,
+   "stateID": 122,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 174,
+   "videoSeconds": 6.96,
+   "stateID": 143,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 5,
+  "action": "Paper bending during pickup",
+  "case": "nexus-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "44d674e44a48cafa8000864354eaf1af6393b68021d2fcac0232b16fc464cae1",
+  "first": {
+   "videoFrame": 152,
+   "videoSeconds": 6.08,
+   "stateID": 122,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 176,
+   "videoSeconds": 7.04,
+   "stateID": 145,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 3
+  }
+ },
+ {
+  "phase": 6,
+  "action": "Raising it into the reading position",
+  "case": "nexus-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "44d674e44a48cafa8000864354eaf1af6393b68021d2fcac0232b16fc464cae1",
+  "first": {
+   "videoFrame": 156,
+   "videoSeconds": 6.24,
+   "stateID": 126,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 3
+  },
+  "last": {
+   "videoFrame": 184,
+   "videoSeconds": 7.36,
+   "stateID": 153,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 7
+  }
+ },
+ {
+  "phase": 7,
+  "action": "Holding and visually examining the document",
+  "case": "nexus-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "44d674e44a48cafa8000864354eaf1af6393b68021d2fcac0232b16fc464cae1",
+  "first": {
+   "videoFrame": 182,
+   "videoSeconds": 7.28,
+   "stateID": 151,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 6
+  },
+  "last": {
+   "videoFrame": 212,
+   "videoSeconds": 8.48,
+   "stateID": 180,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-008.jpg",
+   "tile": 1
+  }
+ },
+ {
+  "phase": 8,
+  "action": "Lowering it toward the desk",
+  "case": "nexus-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "44d674e44a48cafa8000864354eaf1af6393b68021d2fcac0232b16fc464cae1",
+  "first": {
+   "videoFrame": 214,
+   "videoSeconds": 8.56,
+   "stateID": 182,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-008.jpg",
+   "tile": 2
+  },
+  "last": {
+   "videoFrame": 242,
+   "videoSeconds": 9.68,
+   "stateID": 209,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-009.jpg",
+   "tile": 6
+  }
+ },
+ {
+  "phase": 9,
+  "action": "Placing it on the desk and releasing the grip",
+  "case": "nexus-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "44d674e44a48cafa8000864354eaf1af6393b68021d2fcac0232b16fc464cae1",
+  "first": {
+   "videoFrame": 236,
+   "videoSeconds": 9.44,
+   "stateID": 203,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-009.jpg",
+   "tile": 3
+  },
+  "last": {
+   "videoFrame": 254,
+   "videoSeconds": 10.16,
+   "stateID": 220,
+   "phase": "Picking up the pen",
+   "act": "work",
+   "sheet": "sequence-010.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 10,
+  "action": "Retrieving and holding the pen",
+  "case": "nexus-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "44d674e44a48cafa8000864354eaf1af6393b68021d2fcac0232b16fc464cae1",
+  "first": {
+   "videoFrame": 252,
+   "videoSeconds": 10.08,
+   "stateID": 218,
+   "phase": "Picking up the pen",
+   "act": "work",
+   "sheet": "sequence-010.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 320,
+   "videoSeconds": 12.8,
+   "stateID": 284,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "act": "work",
+   "sheet": "sequence-012.jpg",
+   "tile": 8
+  }
+ },
+ {
+  "phase": 11,
+  "action": "Writing while maintaining correct nib contact",
+  "case": "nexus-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "44d674e44a48cafa8000864354eaf1af6393b68021d2fcac0232b16fc464cae1",
+  "first": {
+   "videoFrame": 322,
+   "videoSeconds": 12.88,
+   "stateID": 286,
+   "phase": "Writing with the nib on the paper",
+   "act": "work",
+   "sheet": "sequence-012.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 412,
+   "videoSeconds": 16.48,
+   "stateID": 367,
+   "phase": "Writing with the nib on the paper",
+   "act": "work",
+   "sheet": "sequence-017.jpg",
+   "tile": 4
+  }
+ },
+ {
+  "phase": 12,
+  "action": "Repositioning or retrieving the paper",
+  "case": "nexus-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "44d674e44a48cafa8000864354eaf1af6393b68021d2fcac0232b16fc464cae1",
+  "first": {
+   "videoFrame": 442,
+   "videoSeconds": 17.68,
+   "stateID": 401,
+   "phase": "Taking the sheet by its rear edge",
+   "act": "work",
+   "sheet": "sequence-018.jpg",
+   "tile": 2
+  },
+  "last": {
+   "videoFrame": 470,
+   "videoSeconds": 18.8,
+   "stateID": 428,
+   "phase": "Taking the sheet by its rear edge",
+   "act": "work",
+   "sheet": "sequence-019.jpg",
+   "tile": 6
+  }
+ },
+ {
+  "phase": 12,
+  "action": "Repositioning or retrieving the paper",
+  "case": "nexus-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "44d674e44a48cafa8000864354eaf1af6393b68021d2fcac0232b16fc464cae1",
+  "first": {
+   "videoFrame": 638,
+   "videoSeconds": 25.52,
+   "stateID": 589,
+   "phase": "Folding and rolling the finished sheet",
+   "act": "work",
+   "sheet": "sequence-028.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 654,
+   "videoSeconds": 26.16,
+   "stateID": 604,
+   "phase": "Folding and rolling the finished sheet",
+   "act": "work",
+   "sheet": "sequence-028.jpg",
+   "tile": 8
+  }
+ },
+ {
+  "phase": 13,
+  "action": "Rolling the paper into a cylinder",
+  "case": "nexus-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "44d674e44a48cafa8000864354eaf1af6393b68021d2fcac0232b16fc464cae1",
+  "first": {
+   "videoFrame": 638,
+   "videoSeconds": 25.52,
+   "stateID": 589,
+   "phase": "Folding and rolling the finished sheet",
+   "act": "work",
+   "sheet": "sequence-028.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 706,
+   "videoSeconds": 28.24,
+   "stateID": 654,
+   "phase": "Folding and rolling the finished sheet",
+   "act": "work",
+   "sheet": "sequence-031.jpg",
+   "tile": 4
+  }
+ },
+ {
+  "phase": 14,
+  "action": "Transferring the rolled paper into its loading position",
+  "case": "nexus-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "44d674e44a48cafa8000864354eaf1af6393b68021d2fcac0232b16fc464cae1",
+  "first": {
+   "videoFrame": 708,
+   "videoSeconds": 28.32,
+   "stateID": 656,
+   "phase": "Aligning the rolled result with the open carrier",
+   "act": "work",
+   "sheet": "sequence-031.jpg",
+   "tile": 5
+  },
+  "last": {
+   "videoFrame": 730,
+   "videoSeconds": 29.2,
+   "stateID": 677,
+   "phase": "Aligning the rolled result with the open carrier",
+   "act": "work",
+   "sheet": "sequence-032.jpg",
+   "tile": 6
+  }
+ },
+ {
+  "phase": 15,
+  "action": "Inserting the paper into the outbound capsule",
+  "case": "nexus-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "44d674e44a48cafa8000864354eaf1af6393b68021d2fcac0232b16fc464cae1",
+  "first": {
+   "videoFrame": 732,
+   "videoSeconds": 29.28,
+   "stateID": 679,
+   "phase": "Sliding the result into the carrier",
+   "act": "work",
+   "sheet": "sequence-032.jpg",
+   "tile": 7
+  },
+  "last": {
+   "videoFrame": 758,
+   "videoSeconds": 30.32,
+   "stateID": 704,
+   "phase": "Sliding the result into the carrier",
+   "act": "work",
+   "sheet": "sequence-034.jpg",
+   "tile": 0
+  }
+ },
+ {
+  "phase": 16,
+  "action": "Retrieving and gripping the capsule",
+  "case": "nexus-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "44d674e44a48cafa8000864354eaf1af6393b68021d2fcac0232b16fc464cae1",
+  "first": {
+   "videoFrame": 518,
+   "videoSeconds": 20.72,
+   "stateID": 474,
+   "phase": "Retrieving the empty carrier from beneath the desk",
+   "act": "work",
+   "sheet": "sequence-022.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 564,
+   "videoSeconds": 22.56,
+   "stateID": 518,
+   "phase": "Lifting the empty carrier above the desk",
+   "act": "work",
+   "sheet": "sequence-024.jpg",
+   "tile": 3
+  }
+ },
+ {
+  "phase": 17,
+  "action": "Transporting it toward the outbound tube",
+  "case": "nexus-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "44d674e44a48cafa8000864354eaf1af6393b68021d2fcac0232b16fc464cae1",
+  "first": {
+   "videoFrame": 810,
+   "videoSeconds": 32.4,
+   "stateID": 754,
+   "phase": "Carrying the closed capsule to the outbound tube",
+   "act": "work",
+   "sheet": "sequence-036.jpg",
+   "tile": 6
+  },
+  "last": {
+   "videoFrame": 854,
+   "videoSeconds": 34.16,
+   "stateID": 796,
+   "phase": "Carrying the closed capsule to the outbound tube",
+   "act": "work",
+   "sheet": "sequence-038.jpg",
+   "tile": 8
+  }
+ },
+ {
+  "phase": 18,
+  "action": "Inserting it behind the tube\u2019s rim and releasing it",
+  "case": "nexus-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "44d674e44a48cafa8000864354eaf1af6393b68021d2fcac0232b16fc464cae1",
+  "first": {
+   "videoFrame": 846,
+   "videoSeconds": 33.84,
+   "stateID": 789,
+   "phase": "Carrying the closed capsule to the outbound tube",
+   "act": "work",
+   "sheet": "sequence-038.jpg",
+   "tile": 4
+  },
+  "last": {
+   "videoFrame": 878,
+   "videoSeconds": 35.12,
+   "stateID": 819,
+   "phase": "Capsule travelling inside the outbound tube",
+   "act": "work",
+   "sheet": "sequence-040.jpg",
+   "tile": 0
+  }
+ },
+ {
+  "phase": 19,
+  "action": "Placing review notes into the appropriate holder",
+  "case": "nexus-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "44d674e44a48cafa8000864354eaf1af6393b68021d2fcac0232b16fc464cae1",
+  "first": {
+   "videoFrame": 472,
+   "videoSeconds": 18.88,
+   "stateID": 430,
+   "phase": "Carrying the sheet to review",
+   "act": "work",
+   "sheet": "sequence-019.jpg",
+   "tile": 7
+  },
+  "last": {
+   "videoFrame": 516,
+   "videoSeconds": 20.64,
+   "stateID": 472,
+   "phase": "Carrying the sheet to review",
+   "act": "work",
+   "sheet": "sequence-021.jpg",
+   "tile": 9
+  }
+ },
+ {
+  "phase": 20,
+  "action": "Returning the hands and arms naturally to their resting positions",
+  "case": "nexus-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "44d674e44a48cafa8000864354eaf1af6393b68021d2fcac0232b16fc464cae1",
+  "first": {
+   "videoFrame": 912,
+   "videoSeconds": 36.48,
+   "stateID": 852,
+   "phase": "Capsule travelling inside the outbound tube",
+   "act": "work",
+   "sheet": "sequence-041.jpg",
+   "tile": 7
+  },
+  "last": {
+   "videoFrame": 964,
+   "videoSeconds": 38.56,
+   "stateID": 874,
+   "phase": "At rest",
+   "act": "settled",
+   "sheet": "sequence-043.jpg",
+   "tile": 4
+  }
+ },
+ {
+  "phase": 1,
+  "action": "Reaching toward the intake tray",
+  "case": "atlas-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f6c3036e276a8482ffe74558a4561c3ee9505ea0a5c25ebfb86a947344d7f23f",
+  "first": {
+   "videoFrame": 110,
+   "videoSeconds": 4.4,
+   "stateID": 81,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-003.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 150,
+   "videoSeconds": 6.0,
+   "stateID": 119,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 0
+  }
+ },
+ {
+  "phase": 2,
+  "action": "Initial finger contact with the paper\u2019s left edge",
+  "case": "atlas-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f6c3036e276a8482ffe74558a4561c3ee9505ea0a5c25ebfb86a947344d7f23f",
+  "first": {
+   "videoFrame": 144,
+   "videoSeconds": 5.76,
+   "stateID": 114,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 7
+  },
+  "last": {
+   "videoFrame": 154,
+   "videoSeconds": 6.16,
+   "stateID": 123,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 3,
+  "action": "Closing the grip",
+  "case": "atlas-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f6c3036e276a8482ffe74558a4561c3ee9505ea0a5c25ebfb86a947344d7f23f",
+  "first": {
+   "videoFrame": 148,
+   "videoSeconds": 5.92,
+   "stateID": 118,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 160,
+   "videoSeconds": 6.4,
+   "stateID": 129,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 5
+  }
+ },
+ {
+  "phase": 4,
+  "action": "Lifting the paper from the tray",
+  "case": "atlas-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f6c3036e276a8482ffe74558a4561c3ee9505ea0a5c25ebfb86a947344d7f23f",
+  "first": {
+   "videoFrame": 152,
+   "videoSeconds": 6.08,
+   "stateID": 121,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 174,
+   "videoSeconds": 6.96,
+   "stateID": 142,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 5,
+  "action": "Paper bending during pickup",
+  "case": "atlas-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f6c3036e276a8482ffe74558a4561c3ee9505ea0a5c25ebfb86a947344d7f23f",
+  "first": {
+   "videoFrame": 152,
+   "videoSeconds": 6.08,
+   "stateID": 121,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 176,
+   "videoSeconds": 7.04,
+   "stateID": 144,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 3
+  }
+ },
+ {
+  "phase": 6,
+  "action": "Raising it into the reading position",
+  "case": "atlas-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f6c3036e276a8482ffe74558a4561c3ee9505ea0a5c25ebfb86a947344d7f23f",
+  "first": {
+   "videoFrame": 156,
+   "videoSeconds": 6.24,
+   "stateID": 125,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 3
+  },
+  "last": {
+   "videoFrame": 184,
+   "videoSeconds": 7.36,
+   "stateID": 152,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 7
+  }
+ },
+ {
+  "phase": 7,
+  "action": "Holding and visually examining the document",
+  "case": "atlas-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f6c3036e276a8482ffe74558a4561c3ee9505ea0a5c25ebfb86a947344d7f23f",
+  "first": {
+   "videoFrame": 180,
+   "videoSeconds": 7.2,
+   "stateID": 148,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 5
+  },
+  "last": {
+   "videoFrame": 210,
+   "videoSeconds": 8.4,
+   "stateID": 177,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-008.jpg",
+   "tile": 0
+  }
+ },
+ {
+  "phase": 8,
+  "action": "Lowering it toward the desk",
+  "case": "atlas-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f6c3036e276a8482ffe74558a4561c3ee9505ea0a5c25ebfb86a947344d7f23f",
+  "first": {
+   "videoFrame": 212,
+   "videoSeconds": 8.48,
+   "stateID": 179,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-008.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 240,
+   "videoSeconds": 9.6,
+   "stateID": 206,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-009.jpg",
+   "tile": 5
+  }
+ },
+ {
+  "phase": 9,
+  "action": "Placing it on the desk and releasing the grip",
+  "case": "atlas-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f6c3036e276a8482ffe74558a4561c3ee9505ea0a5c25ebfb86a947344d7f23f",
+  "first": {
+   "videoFrame": 234,
+   "videoSeconds": 9.36,
+   "stateID": 200,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-009.jpg",
+   "tile": 2
+  },
+  "last": {
+   "videoFrame": 252,
+   "videoSeconds": 10.08,
+   "stateID": 217,
+   "phase": "Picking up the pen",
+   "act": "work",
+   "sheet": "sequence-010.jpg",
+   "tile": 1
+  }
+ },
+ {
+  "phase": 10,
+  "action": "Retrieving and holding the pen",
+  "case": "atlas-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f6c3036e276a8482ffe74558a4561c3ee9505ea0a5c25ebfb86a947344d7f23f",
+  "first": {
+   "videoFrame": 250,
+   "videoSeconds": 10.0,
+   "stateID": 215,
+   "phase": "Picking up the pen",
+   "act": "work",
+   "sheet": "sequence-010.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 316,
+   "videoSeconds": 12.64,
+   "stateID": 279,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "act": "work",
+   "sheet": "sequence-012.jpg",
+   "tile": 6
+  }
+ },
+ {
+  "phase": 11,
+  "action": "Writing while maintaining correct nib contact",
+  "case": "atlas-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f6c3036e276a8482ffe74558a4561c3ee9505ea0a5c25ebfb86a947344d7f23f",
+  "first": {
+   "videoFrame": 320,
+   "videoSeconds": 12.8,
+   "stateID": 283,
+   "phase": "Writing with the nib on the paper",
+   "act": "work",
+   "sheet": "sequence-012.jpg",
+   "tile": 7
+  },
+  "last": {
+   "videoFrame": 404,
+   "videoSeconds": 16.16,
+   "stateID": 363,
+   "phase": "Writing with the nib on the paper",
+   "act": "work",
+   "sheet": "sequence-016.jpg",
+   "tile": 9
+  }
+ },
+ {
+  "phase": 12,
+  "action": "Repositioning or retrieving the paper",
+  "case": "atlas-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f6c3036e276a8482ffe74558a4561c3ee9505ea0a5c25ebfb86a947344d7f23f",
+  "first": {
+   "videoFrame": 438,
+   "videoSeconds": 17.52,
+   "stateID": 396,
+   "phase": "Taking the sheet by its rear edge",
+   "act": "work",
+   "sheet": "sequence-017.jpg",
+   "tile": 8
+  },
+  "last": {
+   "videoFrame": 466,
+   "videoSeconds": 18.64,
+   "stateID": 423,
+   "phase": "Taking the sheet by its rear edge",
+   "act": "work",
+   "sheet": "sequence-019.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 12,
+  "action": "Repositioning or retrieving the paper",
+  "case": "atlas-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f6c3036e276a8482ffe74558a4561c3ee9505ea0a5c25ebfb86a947344d7f23f",
+  "first": {
+   "videoFrame": 628,
+   "videoSeconds": 25.12,
+   "stateID": 578,
+   "phase": "Folding and rolling the finished sheet",
+   "act": "work",
+   "sheet": "sequence-027.jpg",
+   "tile": 3
+  },
+  "last": {
+   "videoFrame": 644,
+   "videoSeconds": 25.76,
+   "stateID": 594,
+   "phase": "Folding and rolling the finished sheet",
+   "act": "work",
+   "sheet": "sequence-028.jpg",
+   "tile": 1
+  }
+ },
+ {
+  "phase": 13,
+  "action": "Rolling the paper into a cylinder",
+  "case": "atlas-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f6c3036e276a8482ffe74558a4561c3ee9505ea0a5c25ebfb86a947344d7f23f",
+  "first": {
+   "videoFrame": 628,
+   "videoSeconds": 25.12,
+   "stateID": 578,
+   "phase": "Folding and rolling the finished sheet",
+   "act": "work",
+   "sheet": "sequence-027.jpg",
+   "tile": 3
+  },
+  "last": {
+   "videoFrame": 702,
+   "videoSeconds": 28.08,
+   "stateID": 649,
+   "phase": "Folding and rolling the finished sheet",
+   "act": "work",
+   "sheet": "sequence-031.jpg",
+   "tile": 0
+  }
+ },
+ {
+  "phase": 14,
+  "action": "Transferring the rolled paper into its loading position",
+  "case": "atlas-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f6c3036e276a8482ffe74558a4561c3ee9505ea0a5c25ebfb86a947344d7f23f",
+  "first": {
+   "videoFrame": 704,
+   "videoSeconds": 28.16,
+   "stateID": 651,
+   "phase": "Aligning the rolled result with the open carrier",
+   "act": "work",
+   "sheet": "sequence-031.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 726,
+   "videoSeconds": 29.04,
+   "stateID": 672,
+   "phase": "Aligning the rolled result with the open carrier",
+   "act": "work",
+   "sheet": "sequence-032.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 15,
+  "action": "Inserting the paper into the outbound capsule",
+  "case": "atlas-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f6c3036e276a8482ffe74558a4561c3ee9505ea0a5c25ebfb86a947344d7f23f",
+  "first": {
+   "videoFrame": 728,
+   "videoSeconds": 29.12,
+   "stateID": 674,
+   "phase": "Sliding the result into the carrier",
+   "act": "work",
+   "sheet": "sequence-032.jpg",
+   "tile": 3
+  },
+  "last": {
+   "videoFrame": 754,
+   "videoSeconds": 30.16,
+   "stateID": 699,
+   "phase": "Sliding the result into the carrier",
+   "act": "work",
+   "sheet": "sequence-033.jpg",
+   "tile": 6
+  }
+ },
+ {
+  "phase": 16,
+  "action": "Retrieving and gripping the capsule",
+  "case": "atlas-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f6c3036e276a8482ffe74558a4561c3ee9505ea0a5c25ebfb86a947344d7f23f",
+  "first": {
+   "videoFrame": 514,
+   "videoSeconds": 20.56,
+   "stateID": 469,
+   "phase": "Retrieving the empty carrier from beneath the desk",
+   "act": "work",
+   "sheet": "sequence-021.jpg",
+   "tile": 6
+  },
+  "last": {
+   "videoFrame": 562,
+   "videoSeconds": 22.48,
+   "stateID": 515,
+   "phase": "Lifting the empty carrier above the desk",
+   "act": "work",
+   "sheet": "sequence-024.jpg",
+   "tile": 0
+  }
+ },
+ {
+  "phase": 17,
+  "action": "Transporting it toward the outbound tube",
+  "case": "atlas-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f6c3036e276a8482ffe74558a4561c3ee9505ea0a5c25ebfb86a947344d7f23f",
+  "first": {
+   "videoFrame": 802,
+   "videoSeconds": 32.08,
+   "stateID": 745,
+   "phase": "Carrying the closed capsule to the outbound tube",
+   "act": "work",
+   "sheet": "sequence-036.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 850,
+   "videoSeconds": 34.0,
+   "stateID": 791,
+   "phase": "Carrying the closed capsule to the outbound tube",
+   "act": "work",
+   "sheet": "sequence-038.jpg",
+   "tile": 4
+  }
+ },
+ {
+  "phase": 18,
+  "action": "Inserting it behind the tube\u2019s rim and releasing it",
+  "case": "atlas-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f6c3036e276a8482ffe74558a4561c3ee9505ea0a5c25ebfb86a947344d7f23f",
+  "first": {
+   "videoFrame": 840,
+   "videoSeconds": 33.6,
+   "stateID": 782,
+   "phase": "Carrying the closed capsule to the outbound tube",
+   "act": "work",
+   "sheet": "sequence-037.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 872,
+   "videoSeconds": 34.88,
+   "stateID": 813,
+   "phase": "Capsule travelling inside the outbound tube",
+   "act": "work",
+   "sheet": "sequence-039.jpg",
+   "tile": 5
+  }
+ },
+ {
+  "phase": 19,
+  "action": "Placing review notes into the appropriate holder",
+  "case": "atlas-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f6c3036e276a8482ffe74558a4561c3ee9505ea0a5c25ebfb86a947344d7f23f",
+  "first": {
+   "videoFrame": 468,
+   "videoSeconds": 18.72,
+   "stateID": 425,
+   "phase": "Carrying the sheet to review",
+   "act": "work",
+   "sheet": "sequence-019.jpg",
+   "tile": 3
+  },
+  "last": {
+   "videoFrame": 512,
+   "videoSeconds": 20.48,
+   "stateID": 467,
+   "phase": "Carrying the sheet to review",
+   "act": "work",
+   "sheet": "sequence-021.jpg",
+   "tile": 5
+  }
+ },
+ {
+  "phase": 20,
+  "action": "Returning the hands and arms naturally to their resting positions",
+  "case": "atlas-conservatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f6c3036e276a8482ffe74558a4561c3ee9505ea0a5c25ebfb86a947344d7f23f",
+  "first": {
+   "videoFrame": 906,
+   "videoSeconds": 36.24,
+   "stateID": 845,
+   "phase": "Capsule travelling inside the outbound tube",
+   "act": "work",
+   "sheet": "sequence-041.jpg",
+   "tile": 2
+  },
+  "last": {
+   "videoFrame": 956,
+   "videoSeconds": 38.24,
+   "stateID": 869,
+   "phase": "At rest",
+   "act": "settled",
+   "sheet": "sequence-042.jpg",
+   "tile": 8
+  }
+ },
+ {
+  "phase": 1,
+  "action": "Reaching toward the intake tray",
+  "case": "pixel-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "db4e43c4ee00379768d27d0591b31705cccbc5f4fcd32810583e26710a45bdda",
+  "first": {
+   "videoFrame": 106,
+   "videoSeconds": 4.24,
+   "stateID": 81,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-003.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 146,
+   "videoSeconds": 5.84,
+   "stateID": 119,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 0
+  }
+ },
+ {
+  "phase": 2,
+  "action": "Initial finger contact with the paper\u2019s left edge",
+  "case": "pixel-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "db4e43c4ee00379768d27d0591b31705cccbc5f4fcd32810583e26710a45bdda",
+  "first": {
+   "videoFrame": 140,
+   "videoSeconds": 5.6,
+   "stateID": 113,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 7
+  },
+  "last": {
+   "videoFrame": 150,
+   "videoSeconds": 6.0,
+   "stateID": 122,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 3,
+  "action": "Closing the grip",
+  "case": "pixel-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "db4e43c4ee00379768d27d0591b31705cccbc5f4fcd32810583e26710a45bdda",
+  "first": {
+   "videoFrame": 144,
+   "videoSeconds": 5.76,
+   "stateID": 117,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 156,
+   "videoSeconds": 6.24,
+   "stateID": 128,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 5
+  }
+ },
+ {
+  "phase": 4,
+  "action": "Lifting the paper from the tray",
+  "case": "pixel-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "db4e43c4ee00379768d27d0591b31705cccbc5f4fcd32810583e26710a45bdda",
+  "first": {
+   "videoFrame": 148,
+   "videoSeconds": 5.92,
+   "stateID": 121,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 170,
+   "videoSeconds": 6.8,
+   "stateID": 142,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 5,
+  "action": "Paper bending during pickup",
+  "case": "pixel-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "db4e43c4ee00379768d27d0591b31705cccbc5f4fcd32810583e26710a45bdda",
+  "first": {
+   "videoFrame": 148,
+   "videoSeconds": 5.92,
+   "stateID": 121,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 174,
+   "videoSeconds": 6.96,
+   "stateID": 145,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 4
+  }
+ },
+ {
+  "phase": 6,
+  "action": "Raising it into the reading position",
+  "case": "pixel-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "db4e43c4ee00379768d27d0591b31705cccbc5f4fcd32810583e26710a45bdda",
+  "first": {
+   "videoFrame": 152,
+   "videoSeconds": 6.08,
+   "stateID": 124,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 3
+  },
+  "last": {
+   "videoFrame": 182,
+   "videoSeconds": 7.28,
+   "stateID": 153,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 8
+  }
+ },
+ {
+  "phase": 7,
+  "action": "Holding and visually examining the document",
+  "case": "pixel-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "db4e43c4ee00379768d27d0591b31705cccbc5f4fcd32810583e26710a45bdda",
+  "first": {
+   "videoFrame": 178,
+   "videoSeconds": 7.12,
+   "stateID": 149,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 6
+  },
+  "last": {
+   "videoFrame": 210,
+   "videoSeconds": 8.4,
+   "stateID": 180,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-008.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 8,
+  "action": "Lowering it toward the desk",
+  "case": "pixel-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "db4e43c4ee00379768d27d0591b31705cccbc5f4fcd32810583e26710a45bdda",
+  "first": {
+   "videoFrame": 212,
+   "videoSeconds": 8.48,
+   "stateID": 182,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-008.jpg",
+   "tile": 3
+  },
+  "last": {
+   "videoFrame": 238,
+   "videoSeconds": 9.52,
+   "stateID": 207,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-009.jpg",
+   "tile": 6
+  }
+ },
+ {
+  "phase": 9,
+  "action": "Placing it on the desk and releasing the grip",
+  "case": "pixel-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "db4e43c4ee00379768d27d0591b31705cccbc5f4fcd32810583e26710a45bdda",
+  "first": {
+   "videoFrame": 234,
+   "videoSeconds": 9.36,
+   "stateID": 203,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-009.jpg",
+   "tile": 4
+  },
+  "last": {
+   "videoFrame": 252,
+   "videoSeconds": 10.08,
+   "stateID": 220,
+   "phase": "Picking up the pen",
+   "act": "work",
+   "sheet": "sequence-010.jpg",
+   "tile": 3
+  }
+ },
+ {
+  "phase": 10,
+  "action": "Retrieving and holding the pen",
+  "case": "pixel-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "db4e43c4ee00379768d27d0591b31705cccbc5f4fcd32810583e26710a45bdda",
+  "first": {
+   "videoFrame": 248,
+   "videoSeconds": 9.92,
+   "stateID": 217,
+   "phase": "Picking up the pen",
+   "act": "work",
+   "sheet": "sequence-010.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 316,
+   "videoSeconds": 12.64,
+   "stateID": 282,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "act": "work",
+   "sheet": "sequence-012.jpg",
+   "tile": 8
+  }
+ },
+ {
+  "phase": 11,
+  "action": "Writing while maintaining correct nib contact",
+  "case": "pixel-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "db4e43c4ee00379768d27d0591b31705cccbc5f4fcd32810583e26710a45bdda",
+  "first": {
+   "videoFrame": 320,
+   "videoSeconds": 12.8,
+   "stateID": 286,
+   "phase": "Writing with the nib on the paper",
+   "act": "work",
+   "sheet": "sequence-012.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 404,
+   "videoSeconds": 16.16,
+   "stateID": 366,
+   "phase": "Writing with the nib on the paper",
+   "act": "work",
+   "sheet": "sequence-017.jpg",
+   "tile": 1
+  }
+ },
+ {
+  "phase": 12,
+  "action": "Repositioning or retrieving the paper",
+  "case": "pixel-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "db4e43c4ee00379768d27d0591b31705cccbc5f4fcd32810583e26710a45bdda",
+  "first": {
+   "videoFrame": 438,
+   "videoSeconds": 17.52,
+   "stateID": 399,
+   "phase": "Taking the sheet by its rear edge",
+   "act": "work",
+   "sheet": "sequence-018.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 466,
+   "videoSeconds": 18.64,
+   "stateID": 426,
+   "phase": "Taking the sheet by its rear edge",
+   "act": "work",
+   "sheet": "sequence-019.jpg",
+   "tile": 4
+  }
+ },
+ {
+  "phase": 12,
+  "action": "Repositioning or retrieving the paper",
+  "case": "pixel-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "db4e43c4ee00379768d27d0591b31705cccbc5f4fcd32810583e26710a45bdda",
+  "first": {
+   "videoFrame": 630,
+   "videoSeconds": 25.2,
+   "stateID": 583,
+   "phase": "Folding and rolling the finished sheet",
+   "act": "work",
+   "sheet": "sequence-027.jpg",
+   "tile": 6
+  },
+  "last": {
+   "videoFrame": 646,
+   "videoSeconds": 25.84,
+   "stateID": 599,
+   "phase": "Folding and rolling the finished sheet",
+   "act": "work",
+   "sheet": "sequence-028.jpg",
+   "tile": 4
+  }
+ },
+ {
+  "phase": 13,
+  "action": "Rolling the paper into a cylinder",
+  "case": "pixel-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "db4e43c4ee00379768d27d0591b31705cccbc5f4fcd32810583e26710a45bdda",
+  "first": {
+   "videoFrame": 630,
+   "videoSeconds": 25.2,
+   "stateID": 583,
+   "phase": "Folding and rolling the finished sheet",
+   "act": "work",
+   "sheet": "sequence-027.jpg",
+   "tile": 6
+  },
+  "last": {
+   "videoFrame": 704,
+   "videoSeconds": 28.16,
+   "stateID": 654,
+   "phase": "Folding and rolling the finished sheet",
+   "act": "work",
+   "sheet": "sequence-031.jpg",
+   "tile": 3
+  }
+ },
+ {
+  "phase": 14,
+  "action": "Transferring the rolled paper into its loading position",
+  "case": "pixel-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "db4e43c4ee00379768d27d0591b31705cccbc5f4fcd32810583e26710a45bdda",
+  "first": {
+   "videoFrame": 706,
+   "videoSeconds": 28.24,
+   "stateID": 656,
+   "phase": "Aligning the rolled result with the open carrier",
+   "act": "work",
+   "sheet": "sequence-031.jpg",
+   "tile": 4
+  },
+  "last": {
+   "videoFrame": 726,
+   "videoSeconds": 29.04,
+   "stateID": 675,
+   "phase": "Aligning the rolled result with the open carrier",
+   "act": "work",
+   "sheet": "sequence-032.jpg",
+   "tile": 4
+  }
+ },
+ {
+  "phase": 15,
+  "action": "Inserting the paper into the outbound capsule",
+  "case": "pixel-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "db4e43c4ee00379768d27d0591b31705cccbc5f4fcd32810583e26710a45bdda",
+  "first": {
+   "videoFrame": 728,
+   "videoSeconds": 29.12,
+   "stateID": 677,
+   "phase": "Sliding the result into the carrier",
+   "act": "work",
+   "sheet": "sequence-032.jpg",
+   "tile": 5
+  },
+  "last": {
+   "videoFrame": 756,
+   "videoSeconds": 30.24,
+   "stateID": 704,
+   "phase": "Sliding the result into the carrier",
+   "act": "work",
+   "sheet": "sequence-033.jpg",
+   "tile": 9
+  }
+ },
+ {
+  "phase": 16,
+  "action": "Retrieving and gripping the capsule",
+  "case": "pixel-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "db4e43c4ee00379768d27d0591b31705cccbc5f4fcd32810583e26710a45bdda",
+  "first": {
+   "videoFrame": 514,
+   "videoSeconds": 20.56,
+   "stateID": 472,
+   "phase": "Retrieving the empty carrier from beneath the desk",
+   "act": "work",
+   "sheet": "sequence-021.jpg",
+   "tile": 8
+  },
+  "last": {
+   "videoFrame": 562,
+   "videoSeconds": 22.48,
+   "stateID": 518,
+   "phase": "Lifting the empty carrier above the desk",
+   "act": "work",
+   "sheet": "sequence-024.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 17,
+  "action": "Transporting it toward the outbound tube",
+  "case": "pixel-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "db4e43c4ee00379768d27d0591b31705cccbc5f4fcd32810583e26710a45bdda",
+  "first": {
+   "videoFrame": 802,
+   "videoSeconds": 32.08,
+   "stateID": 748,
+   "phase": "Carrying the closed capsule to the outbound tube",
+   "act": "work",
+   "sheet": "sequence-036.jpg",
+   "tile": 2
+  },
+  "last": {
+   "videoFrame": 850,
+   "videoSeconds": 34.0,
+   "stateID": 794,
+   "phase": "Carrying the closed capsule to the outbound tube",
+   "act": "work",
+   "sheet": "sequence-038.jpg",
+   "tile": 6
+  }
+ },
+ {
+  "phase": 18,
+  "action": "Inserting it behind the tube\u2019s rim and releasing it",
+  "case": "pixel-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "db4e43c4ee00379768d27d0591b31705cccbc5f4fcd32810583e26710a45bdda",
+  "first": {
+   "videoFrame": 840,
+   "videoSeconds": 33.6,
+   "stateID": 785,
+   "phase": "Carrying the closed capsule to the outbound tube",
+   "act": "work",
+   "sheet": "sequence-038.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 874,
+   "videoSeconds": 34.96,
+   "stateID": 817,
+   "phase": "Capsule travelling inside the outbound tube",
+   "act": "work",
+   "sheet": "sequence-039.jpg",
+   "tile": 8
+  }
+ },
+ {
+  "phase": 19,
+  "action": "Placing review notes into the appropriate holder",
+  "case": "pixel-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "db4e43c4ee00379768d27d0591b31705cccbc5f4fcd32810583e26710a45bdda",
+  "first": {
+   "videoFrame": 468,
+   "videoSeconds": 18.72,
+   "stateID": 428,
+   "phase": "Carrying the sheet to review",
+   "act": "work",
+   "sheet": "sequence-019.jpg",
+   "tile": 5
+  },
+  "last": {
+   "videoFrame": 512,
+   "videoSeconds": 20.48,
+   "stateID": 470,
+   "phase": "Carrying the sheet to review",
+   "act": "work",
+   "sheet": "sequence-021.jpg",
+   "tile": 7
+  }
+ },
+ {
+  "phase": 20,
+  "action": "Returning the hands and arms naturally to their resting positions",
+  "case": "pixel-observatory-split-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "db4e43c4ee00379768d27d0591b31705cccbc5f4fcd32810583e26710a45bdda",
+  "first": {
+   "videoFrame": 908,
+   "videoSeconds": 36.32,
+   "stateID": 850,
+   "phase": "Capsule travelling inside the outbound tube",
+   "act": "work",
+   "sheet": "sequence-041.jpg",
+   "tile": 5
+  },
+  "last": {
+   "videoFrame": 960,
+   "videoSeconds": 38.4,
+   "stateID": 873,
+   "phase": "At rest",
+   "act": "settled",
+   "sheet": "sequence-043.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 1,
+  "action": "Reaching toward the intake tray",
+  "case": "aureus-conservatory-local-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "214a7072c117212ce5335c7d608e9fcb1190c8056d2b1cc76aba73f9e6703779",
+  "first": {
+   "videoFrame": 108,
+   "videoSeconds": 4.32,
+   "stateID": 81,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-002.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 148,
+   "videoSeconds": 5.92,
+   "stateID": 120,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 9
+  }
+ },
+ {
+  "phase": 2,
+  "action": "Initial finger contact with the paper\u2019s left edge",
+  "case": "aureus-conservatory-local-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "214a7072c117212ce5335c7d608e9fcb1190c8056d2b1cc76aba73f9e6703779",
+  "first": {
+   "videoFrame": 142,
+   "videoSeconds": 5.68,
+   "stateID": 114,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 6
+  },
+  "last": {
+   "videoFrame": 152,
+   "videoSeconds": 6.08,
+   "stateID": 123,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 1
+  }
+ },
+ {
+  "phase": 3,
+  "action": "Closing the grip",
+  "case": "aureus-conservatory-local-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "214a7072c117212ce5335c7d608e9fcb1190c8056d2b1cc76aba73f9e6703779",
+  "first": {
+   "videoFrame": 146,
+   "videoSeconds": 5.84,
+   "stateID": 118,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 8
+  },
+  "last": {
+   "videoFrame": 158,
+   "videoSeconds": 6.32,
+   "stateID": 129,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 4
+  }
+ },
+ {
+  "phase": 4,
+  "action": "Lifting the paper from the tray",
+  "case": "aureus-conservatory-local-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "214a7072c117212ce5335c7d608e9fcb1190c8056d2b1cc76aba73f9e6703779",
+  "first": {
+   "videoFrame": 150,
+   "videoSeconds": 6.0,
+   "stateID": 121,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 172,
+   "videoSeconds": 6.88,
+   "stateID": 143,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 1
+  }
+ },
+ {
+  "phase": 5,
+  "action": "Paper bending during pickup",
+  "case": "aureus-conservatory-local-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "214a7072c117212ce5335c7d608e9fcb1190c8056d2b1cc76aba73f9e6703779",
+  "first": {
+   "videoFrame": 150,
+   "videoSeconds": 6.0,
+   "stateID": 121,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 174,
+   "videoSeconds": 6.96,
+   "stateID": 144,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 6,
+  "action": "Raising it into the reading position",
+  "case": "aureus-conservatory-local-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "214a7072c117212ce5335c7d608e9fcb1190c8056d2b1cc76aba73f9e6703779",
+  "first": {
+   "videoFrame": 154,
+   "videoSeconds": 6.16,
+   "stateID": 125,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 2
+  },
+  "last": {
+   "videoFrame": 182,
+   "videoSeconds": 7.28,
+   "stateID": 152,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 6
+  }
+ },
+ {
+  "phase": 7,
+  "action": "Holding and visually examining the document",
+  "case": "aureus-conservatory-local-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "214a7072c117212ce5335c7d608e9fcb1190c8056d2b1cc76aba73f9e6703779",
+  "first": {
+   "videoFrame": 180,
+   "videoSeconds": 7.2,
+   "stateID": 150,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 5
+  },
+  "last": {
+   "videoFrame": 210,
+   "videoSeconds": 8.4,
+   "stateID": 179,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-008.jpg",
+   "tile": 0
+  }
+ },
+ {
+  "phase": 8,
+  "action": "Lowering it toward the desk",
+  "case": "aureus-conservatory-local-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "214a7072c117212ce5335c7d608e9fcb1190c8056d2b1cc76aba73f9e6703779",
+  "first": {
+   "videoFrame": 212,
+   "videoSeconds": 8.48,
+   "stateID": 181,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-008.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 240,
+   "videoSeconds": 9.6,
+   "stateID": 208,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-009.jpg",
+   "tile": 5
+  }
+ },
+ {
+  "phase": 9,
+  "action": "Placing it on the desk and releasing the grip",
+  "case": "aureus-conservatory-local-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "214a7072c117212ce5335c7d608e9fcb1190c8056d2b1cc76aba73f9e6703779",
+  "first": {
+   "videoFrame": 234,
+   "videoSeconds": 9.36,
+   "stateID": 202,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-009.jpg",
+   "tile": 2
+  },
+  "last": {
+   "videoFrame": 252,
+   "videoSeconds": 10.08,
+   "stateID": 219,
+   "phase": "Picking up the pen",
+   "act": "work",
+   "sheet": "sequence-010.jpg",
+   "tile": 1
+  }
+ },
+ {
+  "phase": 10,
+  "action": "Retrieving and holding the pen",
+  "case": "aureus-conservatory-local-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "214a7072c117212ce5335c7d608e9fcb1190c8056d2b1cc76aba73f9e6703779",
+  "first": {
+   "videoFrame": 250,
+   "videoSeconds": 10.0,
+   "stateID": 217,
+   "phase": "Picking up the pen",
+   "act": "work",
+   "sheet": "sequence-010.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 320,
+   "videoSeconds": 12.8,
+   "stateID": 285,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "act": "work",
+   "sheet": "sequence-012.jpg",
+   "tile": 7
+  }
+ },
+ {
+  "phase": 11,
+  "action": "Writing while maintaining correct nib contact",
+  "case": "aureus-conservatory-local-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "214a7072c117212ce5335c7d608e9fcb1190c8056d2b1cc76aba73f9e6703779",
+  "first": {
+   "videoFrame": 322,
+   "videoSeconds": 12.88,
+   "stateID": 287,
+   "phase": "Writing with the nib on the paper",
+   "act": "work",
+   "sheet": "sequence-012.jpg",
+   "tile": 8
+  },
+  "last": {
+   "videoFrame": 406,
+   "videoSeconds": 16.24,
+   "stateID": 367,
+   "phase": "Writing with the nib on the paper",
+   "act": "work",
+   "sheet": "sequence-017.jpg",
+   "tile": 0
+  }
+ },
+ {
+  "phase": 12,
+  "action": "Repositioning or retrieving the paper",
+  "case": "aureus-conservatory-local-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "214a7072c117212ce5335c7d608e9fcb1190c8056d2b1cc76aba73f9e6703779",
+  "first": {
+   "videoFrame": 442,
+   "videoSeconds": 17.68,
+   "stateID": 402,
+   "phase": "Taking the sheet by its rear edge",
+   "act": "work",
+   "sheet": "sequence-018.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 488,
+   "videoSeconds": 19.52,
+   "stateID": 446,
+   "phase": "Placing the completed result in the holding area",
+   "act": "work",
+   "sheet": "sequence-020.jpg",
+   "tile": 3
+  }
+ },
+ {
+  "phase": 20,
+  "action": "Returning the hands and arms naturally to their resting positions",
+  "case": "aureus-conservatory-local-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "214a7072c117212ce5335c7d608e9fcb1190c8056d2b1cc76aba73f9e6703779",
+  "first": {
+   "videoFrame": 516,
+   "videoSeconds": 20.64,
+   "stateID": 473,
+   "phase": "Placing the completed result in the holding area",
+   "act": "work",
+   "sheet": "sequence-021.jpg",
+   "tile": 7
+  },
+  "last": {
+   "videoFrame": 536,
+   "videoSeconds": 21.44,
+   "stateID": 492,
+   "phase": "At rest",
+   "act": "settled",
+   "sheet": "sequence-022.jpg",
+   "tile": 5
+  }
+ },
+ {
+  "phase": 1,
+  "action": "Reaching toward the intake tray",
+  "case": "nexus-observatory-local-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "869a53e7b476b6af36cd9b88a39b2bfcfa90be3e00354c13352264fdc401dfd9",
+  "first": {
+   "videoFrame": 108,
+   "videoSeconds": 4.32,
+   "stateID": 81,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-002.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 146,
+   "videoSeconds": 5.84,
+   "stateID": 119,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 8
+  }
+ },
+ {
+  "phase": 2,
+  "action": "Initial finger contact with the paper\u2019s left edge",
+  "case": "nexus-observatory-local-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "869a53e7b476b6af36cd9b88a39b2bfcfa90be3e00354c13352264fdc401dfd9",
+  "first": {
+   "videoFrame": 140,
+   "videoSeconds": 5.6,
+   "stateID": 113,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 5
+  },
+  "last": {
+   "videoFrame": 150,
+   "videoSeconds": 6.0,
+   "stateID": 122,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 0
+  }
+ },
+ {
+  "phase": 3,
+  "action": "Closing the grip",
+  "case": "nexus-observatory-local-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "869a53e7b476b6af36cd9b88a39b2bfcfa90be3e00354c13352264fdc401dfd9",
+  "first": {
+   "videoFrame": 144,
+   "videoSeconds": 5.76,
+   "stateID": 117,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 7
+  },
+  "last": {
+   "videoFrame": 156,
+   "videoSeconds": 6.24,
+   "stateID": 128,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 3
+  }
+ },
+ {
+  "phase": 4,
+  "action": "Lifting the paper from the tray",
+  "case": "nexus-observatory-local-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "869a53e7b476b6af36cd9b88a39b2bfcfa90be3e00354c13352264fdc401dfd9",
+  "first": {
+   "videoFrame": 148,
+   "videoSeconds": 5.92,
+   "stateID": 121,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 170,
+   "videoSeconds": 6.8,
+   "stateID": 142,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 0
+  }
+ },
+ {
+  "phase": 5,
+  "action": "Paper bending during pickup",
+  "case": "nexus-observatory-local-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "869a53e7b476b6af36cd9b88a39b2bfcfa90be3e00354c13352264fdc401dfd9",
+  "first": {
+   "videoFrame": 148,
+   "videoSeconds": 5.92,
+   "stateID": 121,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 174,
+   "videoSeconds": 6.96,
+   "stateID": 145,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 6,
+  "action": "Raising it into the reading position",
+  "case": "nexus-observatory-local-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "869a53e7b476b6af36cd9b88a39b2bfcfa90be3e00354c13352264fdc401dfd9",
+  "first": {
+   "videoFrame": 152,
+   "videoSeconds": 6.08,
+   "stateID": 124,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 182,
+   "videoSeconds": 7.28,
+   "stateID": 153,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 6
+  }
+ },
+ {
+  "phase": 7,
+  "action": "Holding and visually examining the document",
+  "case": "nexus-observatory-local-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "869a53e7b476b6af36cd9b88a39b2bfcfa90be3e00354c13352264fdc401dfd9",
+  "first": {
+   "videoFrame": 178,
+   "videoSeconds": 7.12,
+   "stateID": 149,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 4
+  },
+  "last": {
+   "videoFrame": 210,
+   "videoSeconds": 8.4,
+   "stateID": 180,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-008.jpg",
+   "tile": 0
+  }
+ },
+ {
+  "phase": 8,
+  "action": "Lowering it toward the desk",
+  "case": "nexus-observatory-local-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "869a53e7b476b6af36cd9b88a39b2bfcfa90be3e00354c13352264fdc401dfd9",
+  "first": {
+   "videoFrame": 212,
+   "videoSeconds": 8.48,
+   "stateID": 182,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-008.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 238,
+   "videoSeconds": 9.52,
+   "stateID": 207,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-009.jpg",
+   "tile": 4
+  }
+ },
+ {
+  "phase": 9,
+  "action": "Placing it on the desk and releasing the grip",
+  "case": "nexus-observatory-local-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "869a53e7b476b6af36cd9b88a39b2bfcfa90be3e00354c13352264fdc401dfd9",
+  "first": {
+   "videoFrame": 234,
+   "videoSeconds": 9.36,
+   "stateID": 203,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-009.jpg",
+   "tile": 2
+  },
+  "last": {
+   "videoFrame": 252,
+   "videoSeconds": 10.08,
+   "stateID": 220,
+   "phase": "Picking up the pen",
+   "act": "work",
+   "sheet": "sequence-010.jpg",
+   "tile": 1
+  }
+ },
+ {
+  "phase": 10,
+  "action": "Retrieving and holding the pen",
+  "case": "nexus-observatory-local-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "869a53e7b476b6af36cd9b88a39b2bfcfa90be3e00354c13352264fdc401dfd9",
+  "first": {
+   "videoFrame": 248,
+   "videoSeconds": 9.92,
+   "stateID": 217,
+   "phase": "Picking up the pen",
+   "act": "work",
+   "sheet": "sequence-009.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 316,
+   "videoSeconds": 12.64,
+   "stateID": 282,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "act": "work",
+   "sheet": "sequence-012.jpg",
+   "tile": 6
+  }
+ },
+ {
+  "phase": 11,
+  "action": "Writing while maintaining correct nib contact",
+  "case": "nexus-observatory-local-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "869a53e7b476b6af36cd9b88a39b2bfcfa90be3e00354c13352264fdc401dfd9",
+  "first": {
+   "videoFrame": 320,
+   "videoSeconds": 12.8,
+   "stateID": 286,
+   "phase": "Writing with the nib on the paper",
+   "act": "work",
+   "sheet": "sequence-012.jpg",
+   "tile": 7
+  },
+  "last": {
+   "videoFrame": 408,
+   "videoSeconds": 16.32,
+   "stateID": 366,
+   "phase": "Writing with the nib on the paper",
+   "act": "work",
+   "sheet": "sequence-017.jpg",
+   "tile": 1
+  }
+ },
+ {
+  "phase": 12,
+  "action": "Repositioning or retrieving the paper",
+  "case": "nexus-observatory-local-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "869a53e7b476b6af36cd9b88a39b2bfcfa90be3e00354c13352264fdc401dfd9",
+  "first": {
+   "videoFrame": 438,
+   "videoSeconds": 17.52,
+   "stateID": 399,
+   "phase": "Taking the sheet by its rear edge",
+   "act": "work",
+   "sheet": "sequence-017.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 484,
+   "videoSeconds": 19.36,
+   "stateID": 443,
+   "phase": "Placing the completed result in the holding area",
+   "act": "work",
+   "sheet": "sequence-020.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 20,
+  "action": "Returning the hands and arms naturally to their resting positions",
+  "case": "nexus-observatory-local-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "869a53e7b476b6af36cd9b88a39b2bfcfa90be3e00354c13352264fdc401dfd9",
+  "first": {
+   "videoFrame": 512,
+   "videoSeconds": 20.48,
+   "stateID": 470,
+   "phase": "Placing the completed result in the holding area",
+   "act": "work",
+   "sheet": "sequence-021.jpg",
+   "tile": 6
+  },
+  "last": {
+   "videoFrame": 532,
+   "videoSeconds": 21.28,
+   "stateID": 489,
+   "phase": "At rest",
+   "act": "settled",
+   "sheet": "sequence-022.jpg",
+   "tile": 4
+  }
+ },
+ {
+  "phase": 1,
+  "action": "Reaching toward the intake tray",
+  "case": "atlas-conservatory-local-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "a74dc1b2ea2584c4531b77aae9469ac4020425ab98ace69ed28a80490e96c901",
+  "first": {
+   "videoFrame": 108,
+   "videoSeconds": 4.32,
+   "stateID": 81,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-002.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 148,
+   "videoSeconds": 5.92,
+   "stateID": 120,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 9
+  }
+ },
+ {
+  "phase": 2,
+  "action": "Initial finger contact with the paper\u2019s left edge",
+  "case": "atlas-conservatory-local-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "a74dc1b2ea2584c4531b77aae9469ac4020425ab98ace69ed28a80490e96c901",
+  "first": {
+   "videoFrame": 142,
+   "videoSeconds": 5.68,
+   "stateID": 114,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 6
+  },
+  "last": {
+   "videoFrame": 152,
+   "videoSeconds": 6.08,
+   "stateID": 123,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 1
+  }
+ },
+ {
+  "phase": 3,
+  "action": "Closing the grip",
+  "case": "atlas-conservatory-local-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "a74dc1b2ea2584c4531b77aae9469ac4020425ab98ace69ed28a80490e96c901",
+  "first": {
+   "videoFrame": 146,
+   "videoSeconds": 5.84,
+   "stateID": 118,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 8
+  },
+  "last": {
+   "videoFrame": 158,
+   "videoSeconds": 6.32,
+   "stateID": 129,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 4
+  }
+ },
+ {
+  "phase": 4,
+  "action": "Lifting the paper from the tray",
+  "case": "atlas-conservatory-local-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "a74dc1b2ea2584c4531b77aae9469ac4020425ab98ace69ed28a80490e96c901",
+  "first": {
+   "videoFrame": 150,
+   "videoSeconds": 6.0,
+   "stateID": 121,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 172,
+   "videoSeconds": 6.88,
+   "stateID": 143,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 1
+  }
+ },
+ {
+  "phase": 5,
+  "action": "Paper bending during pickup",
+  "case": "atlas-conservatory-local-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "a74dc1b2ea2584c4531b77aae9469ac4020425ab98ace69ed28a80490e96c901",
+  "first": {
+   "videoFrame": 150,
+   "videoSeconds": 6.0,
+   "stateID": 121,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 174,
+   "videoSeconds": 6.96,
+   "stateID": 145,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 6,
+  "action": "Raising it into the reading position",
+  "case": "atlas-conservatory-local-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "a74dc1b2ea2584c4531b77aae9469ac4020425ab98ace69ed28a80490e96c901",
+  "first": {
+   "videoFrame": 154,
+   "videoSeconds": 6.16,
+   "stateID": 125,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 2
+  },
+  "last": {
+   "videoFrame": 182,
+   "videoSeconds": 7.28,
+   "stateID": 152,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 6
+  }
+ },
+ {
+  "phase": 7,
+  "action": "Holding and visually examining the document",
+  "case": "atlas-conservatory-local-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "a74dc1b2ea2584c4531b77aae9469ac4020425ab98ace69ed28a80490e96c901",
+  "first": {
+   "videoFrame": 180,
+   "videoSeconds": 7.2,
+   "stateID": 150,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 5
+  },
+  "last": {
+   "videoFrame": 210,
+   "videoSeconds": 8.4,
+   "stateID": 179,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-008.jpg",
+   "tile": 0
+  }
+ },
+ {
+  "phase": 8,
+  "action": "Lowering it toward the desk",
+  "case": "atlas-conservatory-local-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "a74dc1b2ea2584c4531b77aae9469ac4020425ab98ace69ed28a80490e96c901",
+  "first": {
+   "videoFrame": 212,
+   "videoSeconds": 8.48,
+   "stateID": 181,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-008.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 238,
+   "videoSeconds": 9.52,
+   "stateID": 206,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-009.jpg",
+   "tile": 4
+  }
+ },
+ {
+  "phase": 9,
+  "action": "Placing it on the desk and releasing the grip",
+  "case": "atlas-conservatory-local-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "a74dc1b2ea2584c4531b77aae9469ac4020425ab98ace69ed28a80490e96c901",
+  "first": {
+   "videoFrame": 234,
+   "videoSeconds": 9.36,
+   "stateID": 202,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-009.jpg",
+   "tile": 2
+  },
+  "last": {
+   "videoFrame": 252,
+   "videoSeconds": 10.08,
+   "stateID": 219,
+   "phase": "Picking up the pen",
+   "act": "work",
+   "sheet": "sequence-010.jpg",
+   "tile": 1
+  }
+ },
+ {
+  "phase": 10,
+  "action": "Retrieving and holding the pen",
+  "case": "atlas-conservatory-local-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "a74dc1b2ea2584c4531b77aae9469ac4020425ab98ace69ed28a80490e96c901",
+  "first": {
+   "videoFrame": 248,
+   "videoSeconds": 9.92,
+   "stateID": 216,
+   "phase": "Picking up the pen",
+   "act": "work",
+   "sheet": "sequence-009.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 316,
+   "videoSeconds": 12.64,
+   "stateID": 281,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "act": "work",
+   "sheet": "sequence-012.jpg",
+   "tile": 6
+  }
+ },
+ {
+  "phase": 11,
+  "action": "Writing while maintaining correct nib contact",
+  "case": "atlas-conservatory-local-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "a74dc1b2ea2584c4531b77aae9469ac4020425ab98ace69ed28a80490e96c901",
+  "first": {
+   "videoFrame": 320,
+   "videoSeconds": 12.8,
+   "stateID": 285,
+   "phase": "Writing with the nib on the paper",
+   "act": "work",
+   "sheet": "sequence-012.jpg",
+   "tile": 7
+  },
+  "last": {
+   "videoFrame": 402,
+   "videoSeconds": 16.08,
+   "stateID": 363,
+   "phase": "Writing with the nib on the paper",
+   "act": "work",
+   "sheet": "sequence-016.jpg",
+   "tile": 8
+  }
+ },
+ {
+  "phase": 12,
+  "action": "Repositioning or retrieving the paper",
+  "case": "atlas-conservatory-local-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "a74dc1b2ea2584c4531b77aae9469ac4020425ab98ace69ed28a80490e96c901",
+  "first": {
+   "videoFrame": 438,
+   "videoSeconds": 17.52,
+   "stateID": 398,
+   "phase": "Taking the sheet by its rear edge",
+   "act": "work",
+   "sheet": "sequence-017.jpg",
+   "tile": 8
+  },
+  "last": {
+   "videoFrame": 484,
+   "videoSeconds": 19.36,
+   "stateID": 442,
+   "phase": "Placing the completed result in the holding area",
+   "act": "work",
+   "sheet": "sequence-020.jpg",
+   "tile": 1
+  }
+ },
+ {
+  "phase": 20,
+  "action": "Returning the hands and arms naturally to their resting positions",
+  "case": "atlas-conservatory-local-normal",
+  "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+  "webm": "a74dc1b2ea2584c4531b77aae9469ac4020425ab98ace69ed28a80490e96c901",
+  "first": {
+   "videoFrame": 512,
+   "videoSeconds": 20.48,
+   "stateID": 469,
+   "phase": "Placing the completed result in the holding area",
+   "act": "work",
+   "sheet": "sequence-021.jpg",
+   "tile": 5
+  },
+  "last": {
+   "videoFrame": 532,
+   "videoSeconds": 21.28,
+   "stateID": 488,
+   "phase": "At rest",
+   "act": "settled",
+   "sheet": "sequence-022.jpg",
+   "tile": 3
+  }
+ },
+ {
+  "phase": 1,
+  "action": "Reaching toward the intake tray",
+  "case": "pixel-observatory-local-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f0dbd7f3472dc3a2c798faf7bff6d566ea5c8ea9c7455778fd083cdc16453c69",
+  "first": {
+   "videoFrame": 108,
+   "videoSeconds": 4.32,
+   "stateID": 81,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-002.jpg",
+   "tile": 9
+  },
+  "last": {
+   "videoFrame": 148,
+   "videoSeconds": 5.92,
+   "stateID": 119,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 9
+  }
+ },
+ {
+  "phase": 2,
+  "action": "Initial finger contact with the paper\u2019s left edge",
+  "case": "pixel-observatory-local-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f0dbd7f3472dc3a2c798faf7bff6d566ea5c8ea9c7455778fd083cdc16453c69",
+  "first": {
+   "videoFrame": 142,
+   "videoSeconds": 5.68,
+   "stateID": 113,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 6
+  },
+  "last": {
+   "videoFrame": 152,
+   "videoSeconds": 6.08,
+   "stateID": 123,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 1
+  }
+ },
+ {
+  "phase": 3,
+  "action": "Closing the grip",
+  "case": "pixel-observatory-local-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f0dbd7f3472dc3a2c798faf7bff6d566ea5c8ea9c7455778fd083cdc16453c69",
+  "first": {
+   "videoFrame": 146,
+   "videoSeconds": 5.84,
+   "stateID": 117,
+   "phase": "Reaching for the edge of the sheet",
+   "act": "work",
+   "sheet": "sequence-004.jpg",
+   "tile": 8
+  },
+  "last": {
+   "videoFrame": 158,
+   "videoSeconds": 6.32,
+   "stateID": 129,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 4
+  }
+ },
+ {
+  "phase": 4,
+  "action": "Lifting the paper from the tray",
+  "case": "pixel-observatory-local-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f0dbd7f3472dc3a2c798faf7bff6d566ea5c8ea9c7455778fd083cdc16453c69",
+  "first": {
+   "videoFrame": 150,
+   "videoSeconds": 6.0,
+   "stateID": 121,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 172,
+   "videoSeconds": 6.88,
+   "stateID": 142,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 1
+  }
+ },
+ {
+  "phase": 5,
+  "action": "Paper bending during pickup",
+  "case": "pixel-observatory-local-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f0dbd7f3472dc3a2c798faf7bff6d566ea5c8ea9c7455778fd083cdc16453c69",
+  "first": {
+   "videoFrame": 150,
+   "videoSeconds": 6.0,
+   "stateID": 121,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 174,
+   "videoSeconds": 6.96,
+   "stateID": 144,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 6,
+  "action": "Raising it into the reading position",
+  "case": "pixel-observatory-local-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f0dbd7f3472dc3a2c798faf7bff6d566ea5c8ea9c7455778fd083cdc16453c69",
+  "first": {
+   "videoFrame": 154,
+   "videoSeconds": 6.16,
+   "stateID": 125,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-005.jpg",
+   "tile": 2
+  },
+  "last": {
+   "videoFrame": 182,
+   "videoSeconds": 7.28,
+   "stateID": 152,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 6
+  }
+ },
+ {
+  "phase": 7,
+  "action": "Holding and visually examining the document",
+  "case": "pixel-observatory-local-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f0dbd7f3472dc3a2c798faf7bff6d566ea5c8ea9c7455778fd083cdc16453c69",
+  "first": {
+   "videoFrame": 180,
+   "videoSeconds": 7.2,
+   "stateID": 150,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-006.jpg",
+   "tile": 5
+  },
+  "last": {
+   "videoFrame": 210,
+   "videoSeconds": 8.4,
+   "stateID": 179,
+   "phase": "Lifting and reading the assignment",
+   "act": "work",
+   "sheet": "sequence-008.jpg",
+   "tile": 0
+  }
+ },
+ {
+  "phase": 8,
+  "action": "Lowering it toward the desk",
+  "case": "pixel-observatory-local-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f0dbd7f3472dc3a2c798faf7bff6d566ea5c8ea9c7455778fd083cdc16453c69",
+  "first": {
+   "videoFrame": 212,
+   "videoSeconds": 8.48,
+   "stateID": 181,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-008.jpg",
+   "tile": 1
+  },
+  "last": {
+   "videoFrame": 240,
+   "videoSeconds": 9.6,
+   "stateID": 207,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-009.jpg",
+   "tile": 5
+  }
+ },
+ {
+  "phase": 9,
+  "action": "Placing it on the desk and releasing the grip",
+  "case": "pixel-observatory-local-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f0dbd7f3472dc3a2c798faf7bff6d566ea5c8ea9c7455778fd083cdc16453c69",
+  "first": {
+   "videoFrame": 236,
+   "videoSeconds": 9.44,
+   "stateID": 204,
+   "phase": "Lowering the sheet onto the work mat",
+   "act": "work",
+   "sheet": "sequence-009.jpg",
+   "tile": 3
+  },
+  "last": {
+   "videoFrame": 254,
+   "videoSeconds": 10.16,
+   "stateID": 221,
+   "phase": "Picking up the pen",
+   "act": "work",
+   "sheet": "sequence-010.jpg",
+   "tile": 2
+  }
+ },
+ {
+  "phase": 10,
+  "action": "Retrieving and holding the pen",
+  "case": "pixel-observatory-local-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f0dbd7f3472dc3a2c798faf7bff6d566ea5c8ea9c7455778fd083cdc16453c69",
+  "first": {
+   "videoFrame": 250,
+   "videoSeconds": 10.0,
+   "stateID": 217,
+   "phase": "Picking up the pen",
+   "act": "work",
+   "sheet": "sequence-010.jpg",
+   "tile": 0
+  },
+  "last": {
+   "videoFrame": 320,
+   "videoSeconds": 12.8,
+   "stateID": 284,
+   "phase": "Considering the assignment with the pen clear of the paper",
+   "act": "work",
+   "sheet": "sequence-012.jpg",
+   "tile": 7
+  }
+ },
+ {
+  "phase": 11,
+  "action": "Writing while maintaining correct nib contact",
+  "case": "pixel-observatory-local-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f0dbd7f3472dc3a2c798faf7bff6d566ea5c8ea9c7455778fd083cdc16453c69",
+  "first": {
+   "videoFrame": 322,
+   "videoSeconds": 12.88,
+   "stateID": 286,
+   "phase": "Writing with the nib on the paper",
+   "act": "work",
+   "sheet": "sequence-012.jpg",
+   "tile": 8
+  },
+  "last": {
+   "videoFrame": 402,
+   "videoSeconds": 16.08,
+   "stateID": 363,
+   "phase": "Writing with the nib on the paper",
+   "act": "work",
+   "sheet": "sequence-016.jpg",
+   "tile": 8
+  }
+ },
+ {
+  "phase": 12,
+  "action": "Repositioning or retrieving the paper",
+  "case": "pixel-observatory-local-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f0dbd7f3472dc3a2c798faf7bff6d566ea5c8ea9c7455778fd083cdc16453c69",
+  "first": {
+   "videoFrame": 438,
+   "videoSeconds": 17.52,
+   "stateID": 398,
+   "phase": "Taking the sheet by its rear edge",
+   "act": "work",
+   "sheet": "sequence-017.jpg",
+   "tile": 8
+  },
+  "last": {
+   "videoFrame": 484,
+   "videoSeconds": 19.36,
+   "stateID": 442,
+   "phase": "Placing the completed result in the holding area",
+   "act": "work",
+   "sheet": "sequence-020.jpg",
+   "tile": 1
+  }
+ },
+ {
+  "phase": 20,
+  "action": "Returning the hands and arms naturally to their resting positions",
+  "case": "pixel-observatory-local-normal",
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "webm": "f0dbd7f3472dc3a2c798faf7bff6d566ea5c8ea9c7455778fd083cdc16453c69",
+  "first": {
+   "videoFrame": 512,
+   "videoSeconds": 20.48,
+   "stateID": 469,
+   "phase": "Placing the completed result in the holding area",
+   "act": "work",
+   "sheet": "sequence-021.jpg",
+   "tile": 5
+  },
+  "last": {
+   "videoFrame": 532,
+   "videoSeconds": 21.28,
+   "stateID": 488,
+   "phase": "At rest",
+   "act": "settled",
+   "sheet": "sequence-022.jpg",
+   "tile": 3
+  }
+ }
+]

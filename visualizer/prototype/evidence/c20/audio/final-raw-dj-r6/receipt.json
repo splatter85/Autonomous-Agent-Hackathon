@@ -1,0 +1,452 @@
+{
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "sourceHashes": {
+    "app.js": "e34a4bd5168a9f7cfbda183f56310d3e4bd91de54899e0ae918a320c69c38b97",
+    "index.html": "0239a25e5328680ec237fe83c724e310e1e85fa23dc8443f408bc8b00401a0c8",
+    "scene-calibration.json": "28851ccd5ece7a3098a8560b8d72c1a5721d0e69342b402b62f4486704c35c8b",
+    "sound.js": "35a415fc8693b67f6c9a9bacac9939cba8a951fb30ddd22c898904da8bb07dc9",
+    "c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+    "living-workshop.mjs": "4b17bd773fcb4974a739fa43fd57ddb1e4ebcc966534571c19a697b1e943578e",
+    "motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+    "personality.js": "adde1ab29133eee8e9357dfc923d41e2044f2c12496af6cf5644f9c3b6ca526a",
+    "cast-rig.js": "7771339f653c4152f25ef3b5cb422e99c5ede48c73266c79e8a36719b38f535e",
+    "cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+    "automatic-dj-core.mjs": "5f07c933453217238c3184c759c7094c98e8df7a1c994173dee5a4815ffe06d0",
+    "automatic-dj.mjs": "633544ec351476e6706f27e31c072453af67b510dcf84cded3e2b91007b33455",
+    "automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f",
+    "c18-dj-library.mjs": "4af1a0e2daf7d8d9c5a30efcfab05f3444d0215bdef05448436fbd136ecf13d9",
+    "c18-dj-prepare.mjs": "65555e35fcc00537073d0fdf95140599eafcdd1da7c2d327f5781bb4e6fa64fe",
+    "c18-dj-setup.mjs": "420bbe4a62a0e17372b6213a208c64ef354b27aeb6ec757c9e67a5bf2b40a83d",
+    "music-setup.html": "a131ecb3343f501e2cd31665e4352c8301c7b8228385f384132e9046dd76cf32",
+    "observation-feed.mjs": "e2f1bf00d7411836529e606d0dc7976fa6ffe02808e1fa3be4347d2b6158e787",
+    "qa/c18-audio-chrome.py": "79e5c66428b504f35f27b1cfe91367661d94041f40ef414a872295f1a0fb1544",
+    "qa/c16-recovery-fixture-chrome.py": "3f8c65cf5040ec3c44236a28616ce20a1c1017514100eaa2099585559fcf61d2",
+    "qa/c19-audio-review-chrome.py": "2ebfbc10d8bfc1800dcef23b5b334f294797247c2317241bf66178be984f5c36",
+    "qa/c18-ledger-dj-chrome.py": "687d2cdd9b0e1cca4f18f99a1bb20aa075d16e6007b92869890df26af9667024",
+    "qa/c18-dj-feed-chrome.py": "84cbd3b9bc6a51909915b9c42892f507715a344aa980eb5c3895dbecb5d4e3a3",
+    "qa/automatic-dj-browser.py": "995e49426924c7f3eb8094e55190350523cc4bd5f401b7a0a56b2afa65a65573",
+    "qa/c20-audio-graph.mjs": "41801de4c697bdcf34114fa9d88fd706afbb0f846c479e94436d902c943166a4",
+    "qa/c20-audio-qualification.py": "9fe24607ef1a24f5c866cafa8d0243680ce754bb735829d7ddc81fcd50a5a768"
+  },
+  "sampleSourceSha256": "1a18cadc041d0ee5454b57a2b82c3ffea986ddcf0844db5a4fe1ad1d052d146d",
+  "rawCdpHelperSha256": "5078b3588bf9c5857c9d92dbd03a43b367373c1d5cf643331c57407657a80c61",
+  "servedBytes": {
+    "/qa-player.html": "e50a04d1c40f1266e6759a2f284b456e56de40765f1871c65250418ad48b2e3c",
+    "/automatic-dj.config.json": "8860896b02bd0496cdf99fc5b32c8cf6aa158e7d63d10e96b03d29675520cdb3",
+    "/music/calm.wav": "4e020c3128cc8ae79f17f51d0144e0f5f6e8d50e906ded5e187ed30c98aa88cf",
+    "/music/ramp.wav": "97cdcbb23b52b94ea0efc60581408130349426d6c57b31d6c2f0cc6fd20c0a61",
+    "/music/high.wav": "14b2708b46ee033c95f84e0feb99d30a8a972796ee5d9d13103f07b18614830c",
+    "/automatic-dj.mjs": "633544ec351476e6706f27e31c072453af67b510dcf84cded3e2b91007b33455",
+    "/automatic-dj-core.mjs": "5f07c933453217238c3184c759c7094c98e8df7a1c994173dee5a4815ffe06d0",
+    "/c18-dj-library.mjs": "4af1a0e2daf7d8d9c5a30efcfab05f3444d0215bdef05448436fbd136ecf13d9",
+    "/c18-dj-prepare.mjs": "65555e35fcc00537073d0fdf95140599eafcdd1da7c2d327f5781bb4e6fa64fe"
+  },
+  "testFlags": [
+    "--user-data-dir=<temporary>",
+    "--remote-debugging-port=0",
+    "--remote-debugging-address=127.0.0.1",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--mute-audio",
+    "--new-window",
+    "--window-position=-4250,20",
+    "--window-size=850,600",
+    "--autoplay-policy=document-user-activation-required",
+    "--disable-features=PreloadMediaEngagementData,MediaEngagementBypassAutoplayPolicies",
+    "about:blank"
+  ],
+  "muted": true,
+  "headed": true,
+  "exclusiveThirdDisplay": true,
+  "url": "http://127.0.0.1:64705/qa-player.html",
+  "passed": true,
+  "chrome": "Chrome/158.0.8127.37",
+  "nativeWindowBounds": {
+    "left": -4250,
+    "top": 20,
+    "width": 1489,
+    "height": 1051,
+    "windowState": "normal"
+  },
+  "verifiedNativeWindowBounds": {
+    "left": -4250,
+    "top": 20,
+    "width": 1489,
+    "height": 1051,
+    "windowState": "normal"
+  },
+  "display": {
+    "screenLeft": -4390,
+    "screenTop": 0,
+    "screenWidth": 2195,
+    "screenHeight": 1187,
+    "x": -4250,
+    "y": 20,
+    "w": 1489,
+    "h": 1051,
+    "visibility": "visible"
+  },
+  "preGesture": {
+    "bootActivation": {
+      "active": false,
+      "ever": false
+    },
+    "state": {
+      "status": "permission",
+      "message": "Music is waiting for browser permission. Adjust volume to start.",
+      "volume": 0.45,
+      "target": "calm",
+      "pressureReason": "unknown",
+      "mode": null,
+      "context": "suspended",
+      "ownsPlayback": false,
+      "trackId": null,
+      "planned": null
+    },
+    "now": {
+      "active": false,
+      "ever": false
+    },
+    "inputs": [],
+    "rms": 0
+  },
+  "afterTrustedKey": {
+    "inputs": [
+      {
+        "event": "input",
+        "trusted": true,
+        "active": true,
+        "value": "46"
+      }
+    ],
+    "state": {
+      "status": "playing",
+      "message": "",
+      "volume": 0.46,
+      "target": "calm",
+      "pressureReason": "unknown",
+      "mode": null,
+      "context": "running",
+      "ownsPlayback": true,
+      "trackId": "calm",
+      "planned": null
+    },
+    "rms": 0.022418414051652385
+  },
+  "secondBeforeInput": {
+    "state": {
+      "status": "permission",
+      "message": "Music is waiting for browser permission. Adjust volume to start.",
+      "volume": 0.45,
+      "target": "calm",
+      "pressureReason": "unknown",
+      "mode": null,
+      "context": "suspended",
+      "ownsPlayback": false,
+      "trackId": null,
+      "planned": null
+    },
+    "rms": 0,
+    "inputs": [],
+    "focus": true,
+    "visibility": "visible",
+    "active": false,
+    "ever": false
+  },
+  "secondInputDiagnostics": {
+    "owner": {
+      "state": {
+        "status": "playing",
+        "message": "",
+        "volume": 0.46,
+        "target": "calm",
+        "pressureReason": "unknown",
+        "mode": null,
+        "context": "running",
+        "ownsPlayback": true,
+        "trackId": "calm",
+        "planned": null
+      },
+      "rms": 0.008396299705865912,
+      "inputs": [
+        {
+          "event": "input",
+          "trusted": true,
+          "active": true,
+          "value": "46"
+        }
+      ],
+      "focus": true,
+      "visibility": "hidden",
+      "active": true,
+      "ever": true
+    },
+    "second": {
+      "state": {
+        "status": "other",
+        "message": "Music is active in another Workshop tab.",
+        "volume": 0.46,
+        "target": "calm",
+        "pressureReason": "unknown",
+        "mode": null,
+        "context": "running",
+        "ownsPlayback": false,
+        "trackId": null,
+        "planned": null
+      },
+      "rms": 0,
+      "inputs": [
+        {
+          "event": "input",
+          "trusted": true,
+          "active": true,
+          "value": "46"
+        }
+      ],
+      "focus": true,
+      "visibility": "visible",
+      "active": true,
+      "ever": true
+    },
+    "locks": {
+      "held": [
+        {
+          "clientId": "1808F150BC59B6A0F89B4722016242A0",
+          "mode": "exclusive",
+          "name": "operator-workshop.automatic-dj.v1"
+        }
+      ],
+      "pending": [
+        {
+          "clientId": "960CE121CECC21103220B8BD290FDE40",
+          "mode": "exclusive",
+          "name": "operator-workshop.automatic-dj.v1"
+        }
+      ]
+    }
+  },
+  "waitingTab": {
+    "rms": 0,
+    "state": {
+      "status": "other",
+      "message": "Music is active in another Workshop tab.",
+      "volume": 0.46,
+      "target": "calm",
+      "pressureReason": "unknown",
+      "mode": null,
+      "context": "running",
+      "ownsPlayback": false,
+      "trackId": null,
+      "planned": null
+    }
+  },
+  "beatPlan": {
+    "technique": "beat-eq",
+    "successorId": "ramp",
+    "startsAt": 12.162562358276645,
+    "endsAt": 16.162562358276645,
+    "rate": 0.975609756097561
+  },
+  "mutedOwner": {
+    "rms": 0,
+    "elapsedSeconds": 0.07836734693877467,
+    "state": {
+      "status": "muted",
+      "message": "",
+      "volume": 0,
+      "target": "ramp",
+      "pressureReason": "workload",
+      "mode": "demo",
+      "context": "running",
+      "ownsPlayback": false,
+      "trackId": null,
+      "planned": null
+    }
+  },
+  "successorBeforeRefocus": {
+    "detectedSignal": false,
+    "player": {
+      "state": {
+        "status": "preparing",
+        "message": "Preparing music.",
+        "volume": 0.46,
+        "target": "calm",
+        "pressureReason": "unknown",
+        "mode": null,
+        "context": "running",
+        "ownsPlayback": true,
+        "trackId": null,
+        "planned": null
+      },
+      "rms": 0,
+      "inputs": [
+        {
+          "event": "input",
+          "trusted": true,
+          "active": true,
+          "value": "46"
+        }
+      ],
+      "focus": false,
+      "visibility": "hidden",
+      "active": false,
+      "ever": true
+    },
+    "locks": {
+      "held": [
+        {
+          "clientId": "960CE121CECC21103220B8BD290FDE40",
+          "mode": "exclusive",
+          "name": "operator-workshop.automatic-dj.v1"
+        }
+      ],
+      "pending": []
+    }
+  },
+  "successorVisibleDiagnostics": {
+    "player": {
+      "state": {
+        "status": "playing",
+        "message": "",
+        "volume": 0.46,
+        "target": "calm",
+        "pressureReason": "unknown",
+        "mode": null,
+        "context": "running",
+        "ownsPlayback": true,
+        "trackId": "calm",
+        "planned": null
+      },
+      "rms": 0.02035816078078127,
+      "inputs": [
+        {
+          "event": "input",
+          "trusted": true,
+          "active": true,
+          "value": "46"
+        }
+      ],
+      "focus": true,
+      "visibility": "visible",
+      "active": false,
+      "ever": true
+    },
+    "locks": {
+      "held": [
+        {
+          "clientId": "960CE121CECC21103220B8BD290FDE40",
+          "mode": "exclusive",
+          "name": "operator-workshop.automatic-dj.v1"
+        }
+      ],
+      "pending": []
+    }
+  },
+  "successor": {
+    "rms": 0.02035816078078127,
+    "state": {
+      "status": "playing",
+      "message": "",
+      "volume": 0.46,
+      "target": "calm",
+      "pressureReason": "unknown",
+      "mode": null,
+      "context": "running",
+      "ownsPlayback": true,
+      "trackId": "calm",
+      "planned": null
+    }
+  },
+  "high": {
+    "state": {
+      "status": "playing",
+      "message": "",
+      "volume": 0.46,
+      "target": "high",
+      "pressureReason": "workload",
+      "mode": "demo",
+      "context": "running",
+      "ownsPlayback": true,
+      "trackId": "high",
+      "planned": {
+        "technique": "beat-eq",
+        "successorId": "high",
+        "startsAt": 26.741791383219955,
+        "endsAt": 30.741791383219955,
+        "rate": 0.967741935483871
+      }
+    },
+    "rms": 0.06814097462996403,
+    "audioTime": 26.79002267573696,
+    "authoredWorkloadClock": 40000
+  },
+  "offlineBeatAndEcho": {
+    "echo": {
+      "plan": {
+        "technique": "beat-eq-echo",
+        "at": 15.609756097560975,
+        "duration": 3.902439024390244,
+        "offset": 0,
+        "rate": 1.025,
+        "beatSeconds": 0.4878048780487805
+      },
+      "peak": 0.30813199281692505,
+      "peakStep": 0.004799142479896545,
+      "overlap": 0.03229086582614188,
+      "credibleTail": 0.025674767235187117,
+      "afterTail": 0.10725104095543048
+    },
+    "dry": {
+      "plan": {
+        "technique": "beat-eq",
+        "at": 15.609756097560975,
+        "duration": 3.902439024390244,
+        "offset": 0,
+        "rate": 1.025,
+        "beatSeconds": 0.4878048780487805
+      },
+      "peak": 0.30813199281692505,
+      "peakStep": 0.004799142479896545,
+      "overlap": 0.03227051516523411,
+      "credibleTail": 0.02587779011672383,
+      "afterTail": 0.10725104095542297
+    },
+    "beatResidualMs": [
+      2.0408163265308588,
+      0,
+      1.3605442176896076,
+      -0.6802721088448038
+    ]
+  },
+  "disposed-outgoing": {
+    "state": {
+      "status": "muted",
+      "message": "",
+      "volume": 0,
+      "target": "ramp",
+      "pressureReason": "workload",
+      "mode": "demo",
+      "context": "none",
+      "ownsPlayback": false,
+      "trackId": null,
+      "planned": null
+    },
+    "contextState": "closed"
+  },
+  "disposed-successor": {
+    "state": {
+      "status": "muted",
+      "message": "",
+      "volume": 0.46,
+      "target": "high",
+      "pressureReason": "workload",
+      "mode": "demo",
+      "context": "none",
+      "ownsPlayback": false,
+      "trackId": null,
+      "planned": null
+    },
+    "contextState": "closed"
+  },
+  "sourceStable": true
+}

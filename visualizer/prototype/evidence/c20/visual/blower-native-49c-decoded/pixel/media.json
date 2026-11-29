@@ -1,0 +1,43 @@
+{
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "vp8",
+        "width": 1600,
+        "height": 1000,
+        "r_frame_rate": "25/1"
+      }
+    ],
+    "format": {
+      "duration": "8.520000"
+    }
+  },
+  "decodedFrames": 213,
+  "decodedEvenFrames": 107,
+  "stampedEvenFrames": 97,
+  "repeatedStampCount": 13,
+  "invalidOrReversedAfterFirst": [],
+  "cadenceMs": {
+    "80": 76,
+    "160": 8
+  },
+  "chronologicalShots": 85,
+  "phases": {
+    "blower / At rest": 53,
+    "blower-stop / At rest": 24,
+    "settled / At rest": 8
+  },
+  "source": "pixel",
+  "sourceSHA256": "c7096a49f2c19bef748aae7e8010565c2f71a1e4a755f5bcde5223eba53cc561",
+  "stageNativePixels": [
+    1129,
+    636
+  ],
+  "nativeCropPixels": [
+    300,
+    151
+  ],
+  "transport": "Actual WebM playback timestamps and visual 16-bit frame ID painted outside the stage."
+}

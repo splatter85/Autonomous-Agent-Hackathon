@@ -1,0 +1,5010 @@
+{
+  "caseCount": 15,
+  "totalSeconds": 584.6,
+  "decodedVideoFrames": 14615,
+  "chronologicalScreenshots": 5850,
+  "sourcePins": [
+    "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc"
+  ],
+  "cases": [
+    {
+      "case": "atlas-conservatory-local-normal",
+      "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+      "videoSeconds": 78.88,
+      "decodedVideoFrames": 1972,
+      "shots": 692,
+      "intervalsMs": {
+        "160": 278,
+        "80": 413
+      },
+      "badStampFrames": [],
+      "phases": [
+        "At rest",
+        "Assignment capsule travelling into INTAKE",
+        "The intake prints a new assignment",
+        "Reaching for the edge of the sheet",
+        "Lifting and reading the assignment",
+        "Lowering the sheet onto the work mat",
+        "Picking up the pen",
+        "Considering the assignment with the pen clear of the paper",
+        "Writing with the nib on the paper",
+        "Returning the pen to its resting place",
+        "Taking the sheet by its rear edge",
+        "Placing the completed result in the holding area"
+      ],
+      "camera": [
+        41,
+        190,
+        1129,
+        636
+      ],
+      "telemetryFrames": 1836,
+      "measuredMaxProjectedLinkExtension": {
+        "left": {
+          "value": 1,
+          "phase": "At rest",
+          "id": 0
+        },
+        "right": {
+          "value": 1,
+          "phase": "At rest",
+          "id": 0
+        }
+      },
+      "armLinkExtensionByPhase": {
+        "setup / At rest": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / At rest": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Assignment capsule travelling into INTAKE": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / The intake prints a new assignment": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Reaching for the edge of the sheet": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Lifting and reading the assignment": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Lowering the sheet onto the work mat": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Picking up the pen": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Considering the assignment with the pen clear of the paper": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Writing with the nib on the paper": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Returning the pen to its resting place": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Taking the sheet by its rear edge": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Placing the completed result in the holding area": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "settled / At rest": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "idle / At rest": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "idle / Idle \u00b7 Patient sitting": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "idle / Idle \u00b7 Resting against one hand": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "idle / Idle \u00b7 Relaxing": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "idle / Idle \u00b7 Reaching for the pen": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "idle / Idle \u00b7 Tapping the pen": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "idle / Idle \u00b7 Returning the pen": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "hat / At rest": {
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "hat / Idle \u00b7 Patient sitting": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "thumbs / Idle \u00b7 Patient sitting": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "thumbs / At rest": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "hat-stop-before / At rest": {
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "hat-stop-after / At rest": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        }
+      },
+      "phasesSheets": [
+        "phases-01.jpg",
+        "phases-02.jpg",
+        "phases-03.jpg"
+      ],
+      "workCounts": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "unadjudicatedProbe": [],
+      "idleSupportPhases": [
+        "At rest",
+        "Idle \u00b7 Patient sitting",
+        "Idle \u00b7 Reaching for the pen",
+        "Idle \u00b7 Relaxing",
+        "Idle \u00b7 Resting against one hand",
+        "Idle \u00b7 Returning the pen",
+        "Idle \u00b7 Tapping the pen"
+      ],
+      "idlePenOwnedSamples": 125,
+      "idleTapWindows": [
+        {
+          "startState": 1326,
+          "lastState": 1330,
+          "msFromIdle": 34832.3,
+          "minimumCSSPixelGap": 0.467
+        },
+        {
+          "startState": 1343,
+          "lastState": 1348,
+          "msFromIdle": 35540.7,
+          "minimumCSSPixelGap": 0.467
+        },
+        {
+          "startState": 1366,
+          "lastState": 1371,
+          "msFromIdle": 36499.0,
+          "minimumCSSPixelGap": 0.467
+        }
+      ],
+      "hatOwnership": [
+        "right",
+        "head",
+        "right",
+        null
+      ],
+      "decoratedStop": {
+        "beforeOwner": "right",
+        "afterProp": false,
+        "afterNative": false,
+        "sameFacts": true
+      },
+      "settledFactsStable": true
+    },
+    {
+      "case": "atlas-conservatory-split-normal",
+      "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+      "videoSeconds": 38.44,
+      "decodedVideoFrames": 961,
+      "shots": 419,
+      "intervalsMs": {
+        "160": 44,
+        "80": 374
+      },
+      "badStampFrames": [],
+      "phases": [
+        "At rest",
+        "Assignment capsule travelling into INTAKE",
+        "The intake prints a new assignment",
+        "Reaching for the edge of the sheet",
+        "Lifting and reading the assignment",
+        "Lowering the sheet onto the work mat",
+        "Picking up the pen",
+        "Considering the assignment with the pen clear of the paper",
+        "Writing with the nib on the paper",
+        "Returning the pen to its resting place",
+        "Taking the sheet by its rear edge",
+        "Carrying the sheet to review",
+        "Retrieving the empty carrier from beneath the desk",
+        "Lifting the empty carrier above the desk",
+        "Holding the carrier and unscrewing its cap",
+        "Setting the cap on the desk",
+        "Folding and rolling the finished sheet",
+        "Aligning the rolled result with the open carrier",
+        "Sliding the result into the carrier",
+        "Picking up the cap",
+        "Closing the carrier",
+        "Carrying the closed capsule to the outbound tube",
+        "Capsule travelling inside the outbound tube"
+      ],
+      "camera": [
+        41,
+        190,
+        1129,
+        636
+      ],
+      "telemetryFrames": 870,
+      "measuredMaxProjectedLinkExtension": {
+        "left": {
+          "value": 1,
+          "phase": "At rest",
+          "id": 0
+        },
+        "right": {
+          "value": 1,
+          "phase": "At rest",
+          "id": 0
+        }
+      },
+      "armLinkExtensionByPhase": {
+        "setup / At rest": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / At rest": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Assignment capsule travelling into INTAKE": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / The intake prints a new assignment": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Reaching for the edge of the sheet": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Lifting and reading the assignment": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Lowering the sheet onto the work mat": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Picking up the pen": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Considering the assignment with the pen clear of the paper": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Writing with the nib on the paper": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Returning the pen to its resting place": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Taking the sheet by its rear edge": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Carrying the sheet to review": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Retrieving the empty carrier from beneath the desk": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Lifting the empty carrier above the desk": {
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Holding the carrier and unscrewing its cap": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Setting the cap on the desk": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Folding and rolling the finished sheet": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Aligning the rolled result with the open carrier": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Sliding the result into the carrier": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Picking up the cap": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Closing the carrier": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Carrying the closed capsule to the outbound tube": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Capsule travelling inside the outbound tube": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "settled / At rest": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        }
+      },
+      "phasesSheets": [
+        "phases-01.jpg",
+        "phases-02.jpg"
+      ],
+      "workCounts": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "unadjudicatedProbe": []
+    },
+    {
+      "case": "atlas-observatory-dispatch-normal",
+      "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+      "videoSeconds": 35.24,
+      "decodedVideoFrames": 881,
+      "shots": 381,
+      "intervalsMs": {
+        "160": 44,
+        "80": 336
+      },
+      "badStampFrames": [],
+      "phases": [
+        "At rest",
+        "Assignment capsule travelling into INTAKE",
+        "The intake prints a new assignment",
+        "Reaching for the edge of the sheet",
+        "Lifting and reading the assignment",
+        "Lowering the sheet onto the work mat",
+        "Picking up the pen",
+        "Considering the assignment with the pen clear of the paper",
+        "Writing with the nib on the paper",
+        "Returning the pen to its resting place",
+        "Retrieving the empty carrier from beneath the desk",
+        "Lifting the empty carrier above the desk",
+        "Holding the carrier and unscrewing its cap",
+        "Setting the cap on the desk",
+        "Folding and rolling the finished sheet",
+        "Aligning the rolled result with the open carrier",
+        "Sliding the result into the carrier",
+        "Picking up the cap",
+        "Closing the carrier",
+        "Carrying the closed capsule to the outbound tube",
+        "Capsule travelling inside the outbound tube"
+      ],
+      "camera": [
+        41,
+        190,
+        1129,
+        636
+      ],
+      "telemetryFrames": 798,
+      "measuredMaxProjectedLinkExtension": {
+        "left": {
+          "value": 1,
+          "phase": "At rest",
+          "id": 0
+        },
+        "right": {
+          "value": 1,
+          "phase": "At rest",
+          "id": 0
+        }
+      },
+      "armLinkExtensionByPhase": {
+        "setup / At rest": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / At rest": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Assignment capsule travelling into INTAKE": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / The intake prints a new assignment": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Reaching for the edge of the sheet": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Lifting and reading the assignment": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Lowering the sheet onto the work mat": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Picking up the pen": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Considering the assignment with the pen clear of the paper": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Writing with the nib on the paper": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Returning the pen to its resting place": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Retrieving the empty carrier from beneath the desk": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Lifting the empty carrier above the desk": {
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Holding the carrier and unscrewing its cap": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Setting the cap on the desk": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Folding and rolling the finished sheet": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Aligning the rolled result with the open carrier": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Sliding the result into the carrier": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Picking up the cap": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Closing the carrier": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Carrying the closed capsule to the outbound tube": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Capsule travelling inside the outbound tube": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "settled / At rest": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        }
+      },
+      "phasesSheets": [
+        "phases-01.jpg",
+        "phases-02.jpg"
+      ],
+      "workCounts": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "unadjudicatedProbe": []
+    },
+    {
+      "case": "atlas-observatory-review-normal",
+      "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+      "videoSeconds": 13.68,
+      "decodedVideoFrames": 342,
+      "shots": 128,
+      "intervalsMs": {
+        "160": 27,
+        "80": 100
+      },
+      "badStampFrames": [],
+      "phases": [
+        "At rest",
+        "Assignment capsule travelling into INTAKE",
+        "The intake prints a new assignment",
+        "Reaching for the edge of the sheet",
+        "Passing the flagged sheet directly to the other hand",
+        "Carrying the sheet to review"
+      ],
+      "camera": [
+        41,
+        190,
+        1129,
+        636
+      ],
+      "telemetryFrames": 281,
+      "measuredMaxProjectedLinkExtension": {
+        "left": {
+          "value": 1,
+          "phase": "At rest",
+          "id": 0
+        },
+        "right": {
+          "value": 1,
+          "phase": "At rest",
+          "id": 0
+        }
+      },
+      "armLinkExtensionByPhase": {
+        "setup / At rest": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / At rest": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Assignment capsule travelling into INTAKE": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / The intake prints a new assignment": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Reaching for the edge of the sheet": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Passing the flagged sheet directly to the other hand": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Carrying the sheet to review": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "settled / At rest": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        }
+      },
+      "phasesSheets": [
+        "phases-01.jpg"
+      ],
+      "workCounts": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "unadjudicatedProbe": []
+    },
+    {
+      "case": "aureus-conservatory-local-normal",
+      "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+      "videoSeconds": 78.52,
+      "decodedVideoFrames": 1963,
+      "shots": 694,
+      "intervalsMs": {
+        "160": 272,
+        "80": 421
+      },
+      "badStampFrames": [],
+      "phases": [
+        "At rest",
+        "Assignment capsule travelling into INTAKE",
+        "The intake prints a new assignment",
+        "Reaching for the edge of the sheet",
+        "Lifting and reading the assignment",
+        "Lowering the sheet onto the work mat",
+        "Picking up the pen",
+        "Considering the assignment with the pen clear of the paper",
+        "Writing with the nib on the paper",
+        "Returning the pen to its resting place",
+        "Taking the sheet by its rear edge",
+        "Placing the completed result in the holding area"
+      ],
+      "camera": [
+        41,
+        190,
+        1129,
+        636
+      ],
+      "telemetryFrames": 1821,
+      "measuredMaxProjectedLinkExtension": {
+        "left": {
+          "value": 1.03,
+          "phase": "At rest",
+          "id": 0
+        },
+        "right": {
+          "value": 1,
+          "phase": "At rest",
+          "id": 0
+        }
+      },
+      "armLinkExtensionByPhase": {
+        "setup / At rest": {
+          "left": {
+            "min": 1.03,
+            "max": 1.03,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / At rest": {
+          "left": {
+            "min": 1.03,
+            "max": 1.03,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Assignment capsule travelling into INTAKE": {
+          "left": {
+            "min": 1.03,
+            "max": 1.03,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / The intake prints a new assignment": {
+          "left": {
+            "min": 1.03,
+            "max": 1.03,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Reaching for the edge of the sheet": {
+          "left": {
+            "min": 1,
+            "max": 1.03,
+            "maxAdjacentChange": 0.01,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              86,
+              87
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Lifting and reading the assignment": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Lowering the sheet onto the work mat": {
+          "left": {
+            "min": 1,
+            "max": 1.016,
+            "maxAdjacentChange": 0.007,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              205,
+              206
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Picking up the pen": {
+          "left": {
+            "min": 1,
+            "max": 1.016,
+            "maxAdjacentChange": 0.003,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              227,
+              228
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Considering the assignment with the pen clear of the paper": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Writing with the nib on the paper": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Returning the pen to its resting place": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Taking the sheet by its rear edge": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Placing the completed result in the holding area": {
+          "left": {
+            "min": 1,
+            "max": 1.03,
+            "maxAdjacentChange": 0.009,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              479,
+              480
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "settled / At rest": {
+          "left": {
+            "min": 1.03,
+            "max": 1.03,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "idle / At rest": {
+          "left": {
+            "min": 1.03,
+            "max": 1.03,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "idle / Idle \u00b7 Patient sitting": {
+          "left": {
+            "min": 1.005,
+            "max": 1.03,
+            "maxAdjacentChange": 0.002,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              639,
+              640
+            ],
+            "maxAdjacentChangeDtMs": 41.6
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "idle / Idle \u00b7 Relaxing": {
+          "left": {
+            "min": 1,
+            "max": 1.03,
+            "maxAdjacentChange": 0.002,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              1214,
+              1215
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "idle / Idle \u00b7 Reaching for the pen": {
+          "left": {
+            "min": 1.03,
+            "max": 1.03,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "idle / Idle \u00b7 Tapping the pen": {
+          "left": {
+            "min": 1.03,
+            "max": 1.03,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "idle / Idle \u00b7 Returning the pen": {
+          "left": {
+            "min": 1.03,
+            "max": 1.03,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "hat / Idle \u00b7 Patient sitting": {
+          "left": {
+            "min": 1.03,
+            "max": 1.03,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "hat / At rest": {
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "left": {
+            "min": 1.03,
+            "max": 1.03,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "popper / At rest": {
+          "left": {
+            "min": 1.03,
+            "max": 1.03,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "popper / Idle \u00b7 Patient sitting": {
+          "left": {
+            "min": 1.03,
+            "max": 1.03,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "hat-stop-before / At rest": {
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "left": {
+            "min": 1.03,
+            "max": 1.03,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "hat-stop-after / At rest": {
+          "left": {
+            "min": 1.03,
+            "max": 1.03,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        }
+      },
+      "phasesSheets": [
+        "phases-01.jpg",
+        "phases-02.jpg",
+        "phases-03.jpg"
+      ],
+      "workCounts": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "unadjudicatedProbe": [],
+      "idleSupportPhases": [
+        "At rest",
+        "Idle \u00b7 Patient sitting",
+        "Idle \u00b7 Reaching for the pen",
+        "Idle \u00b7 Relaxing",
+        "Idle \u00b7 Returning the pen",
+        "Idle \u00b7 Tapping the pen"
+      ],
+      "idlePenOwnedSamples": 125,
+      "idleTapWindows": [
+        {
+          "startState": 1330,
+          "lastState": 1334,
+          "msFromIdle": 34832.3,
+          "minimumCSSPixelGap": 0.467
+        },
+        {
+          "startState": 1347,
+          "lastState": 1352,
+          "msFromIdle": 35540.7,
+          "minimumCSSPixelGap": 0.467
+        },
+        {
+          "startState": 1370,
+          "lastState": 1375,
+          "msFromIdle": 36499.0,
+          "minimumCSSPixelGap": 0.467
+        }
+      ],
+      "hatOwnership": [
+        null,
+        "right",
+        "head",
+        "right",
+        null
+      ],
+      "decoratedStop": {
+        "beforeOwner": "right",
+        "afterProp": false,
+        "afterNative": false,
+        "sameFacts": true
+      },
+      "settledFactsStable": true
+    },
+    {
+      "case": "aureus-conservatory-split-normal",
+      "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+      "videoSeconds": 38.4,
+      "decodedVideoFrames": 960,
+      "shots": 419,
+      "intervalsMs": {
+        "160": 44,
+        "80": 374
+      },
+      "badStampFrames": [],
+      "phases": [
+        "At rest",
+        "Assignment capsule travelling into INTAKE",
+        "The intake prints a new assignment",
+        "Reaching for the edge of the sheet",
+        "Lifting and reading the assignment",
+        "Lowering the sheet onto the work mat",
+        "Picking up the pen",
+        "Considering the assignment with the pen clear of the paper",
+        "Writing with the nib on the paper",
+        "Returning the pen to its resting place",
+        "Taking the sheet by its rear edge",
+        "Carrying the sheet to review",
+        "Retrieving the empty carrier from beneath the desk",
+        "Lifting the empty carrier above the desk",
+        "Holding the carrier and unscrewing its cap",
+        "Setting the cap on the desk",
+        "Folding and rolling the finished sheet",
+        "Aligning the rolled result with the open carrier",
+        "Sliding the result into the carrier",
+        "Picking up the cap",
+        "Closing the carrier",
+        "Carrying the closed capsule to the outbound tube",
+        "Capsule travelling inside the outbound tube"
+      ],
+      "camera": [
+        41,
+        190,
+        1129,
+        636
+      ],
+      "telemetryFrames": 873,
+      "measuredMaxProjectedLinkExtension": {
+        "left": {
+          "value": 1.035,
+          "phase": "Picking up the cap",
+          "id": 716
+        },
+        "right": {
+          "value": 1,
+          "phase": "At rest",
+          "id": 0
+        }
+      },
+      "armLinkExtensionByPhase": {
+        "setup / At rest": {
+          "left": {
+            "min": 1.03,
+            "max": 1.03,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / At rest": {
+          "left": {
+            "min": 1.03,
+            "max": 1.03,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Assignment capsule travelling into INTAKE": {
+          "left": {
+            "min": 1.03,
+            "max": 1.03,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / The intake prints a new assignment": {
+          "left": {
+            "min": 1.03,
+            "max": 1.03,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Reaching for the edge of the sheet": {
+          "left": {
+            "min": 1,
+            "max": 1.03,
+            "maxAdjacentChange": 0.01,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              86,
+              87
+            ],
+            "maxAdjacentChangeDtMs": 41.8
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Lifting and reading the assignment": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Lowering the sheet onto the work mat": {
+          "left": {
+            "min": 1,
+            "max": 1.016,
+            "maxAdjacentChange": 0.007,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              205,
+              206
+            ],
+            "maxAdjacentChangeDtMs": 41.6
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Picking up the pen": {
+          "left": {
+            "min": 1,
+            "max": 1.016,
+            "maxAdjacentChange": 0.003,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              227,
+              228
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Considering the assignment with the pen clear of the paper": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Writing with the nib on the paper": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Returning the pen to its resting place": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Taking the sheet by its rear edge": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Carrying the sheet to review": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Retrieving the empty carrier from beneath the desk": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Lifting the empty carrier above the desk": {
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Holding the carrier and unscrewing its cap": {
+          "left": {
+            "min": 1,
+            "max": 1.028,
+            "maxAdjacentChange": 0.012,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              551,
+              552
+            ],
+            "maxAdjacentChangeDtMs": 41.6
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Setting the cap on the desk": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Folding and rolling the finished sheet": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Aligning the rolled result with the open carrier": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Sliding the result into the carrier": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Picking up the cap": {
+          "left": {
+            "min": 1,
+            "max": 1.035,
+            "maxAdjacentChange": 0.015,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              712,
+              713
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Closing the carrier": {
+          "left": {
+            "min": 1,
+            "max": 1.035,
+            "maxAdjacentChange": 0.017,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              730,
+              731
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Carrying the closed capsule to the outbound tube": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Capsule travelling inside the outbound tube": {
+          "left": {
+            "min": 1,
+            "max": 1.03,
+            "maxAdjacentChange": 0.012,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              834,
+              835
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "settled / At rest": {
+          "left": {
+            "min": 1.03,
+            "max": 1.03,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        }
+      },
+      "phasesSheets": [
+        "phases-01.jpg",
+        "phases-02.jpg"
+      ],
+      "workCounts": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "unadjudicatedProbe": []
+    },
+    {
+      "case": "aureus-observatory-dispatch-normal",
+      "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+      "videoSeconds": 34.76,
+      "decodedVideoFrames": 869,
+      "shots": 383,
+      "intervalsMs": {
+        "160": 44,
+        "80": 338
+      },
+      "badStampFrames": [],
+      "phases": [
+        "At rest",
+        "Assignment capsule travelling into INTAKE",
+        "The intake prints a new assignment",
+        "Reaching for the edge of the sheet",
+        "Lifting and reading the assignment",
+        "Lowering the sheet onto the work mat",
+        "Picking up the pen",
+        "Considering the assignment with the pen clear of the paper",
+        "Writing with the nib on the paper",
+        "Returning the pen to its resting place",
+        "Retrieving the empty carrier from beneath the desk",
+        "Lifting the empty carrier above the desk",
+        "Holding the carrier and unscrewing its cap",
+        "Setting the cap on the desk",
+        "Folding and rolling the finished sheet",
+        "Aligning the rolled result with the open carrier",
+        "Sliding the result into the carrier",
+        "Picking up the cap",
+        "Closing the carrier",
+        "Carrying the closed capsule to the outbound tube",
+        "Capsule travelling inside the outbound tube"
+      ],
+      "camera": [
+        41,
+        190,
+        1129,
+        636
+      ],
+      "telemetryFrames": 800,
+      "measuredMaxProjectedLinkExtension": {
+        "left": {
+          "value": 1.035,
+          "phase": "Picking up the cap",
+          "id": 644
+        },
+        "right": {
+          "value": 1,
+          "phase": "At rest",
+          "id": 0
+        }
+      },
+      "armLinkExtensionByPhase": {
+        "setup / At rest": {
+          "left": {
+            "min": 1.03,
+            "max": 1.03,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / At rest": {
+          "left": {
+            "min": 1.03,
+            "max": 1.03,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Assignment capsule travelling into INTAKE": {
+          "left": {
+            "min": 1.03,
+            "max": 1.03,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / The intake prints a new assignment": {
+          "left": {
+            "min": 1.03,
+            "max": 1.03,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Reaching for the edge of the sheet": {
+          "left": {
+            "min": 1,
+            "max": 1.03,
+            "maxAdjacentChange": 0.01,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              86,
+              87
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Lifting and reading the assignment": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Lowering the sheet onto the work mat": {
+          "left": {
+            "min": 1,
+            "max": 1.016,
+            "maxAdjacentChange": 0.007,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              204,
+              205
+            ],
+            "maxAdjacentChangeDtMs": 41.8
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Picking up the pen": {
+          "left": {
+            "min": 1,
+            "max": 1.016,
+            "maxAdjacentChange": 0.003,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              226,
+              227
+            ],
+            "maxAdjacentChangeDtMs": 41.6
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Considering the assignment with the pen clear of the paper": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Writing with the nib on the paper": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Returning the pen to its resting place": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Retrieving the empty carrier from beneath the desk": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Lifting the empty carrier above the desk": {
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Holding the carrier and unscrewing its cap": {
+          "left": {
+            "min": 1,
+            "max": 1.028,
+            "maxAdjacentChange": 0.012,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              480,
+              481
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Setting the cap on the desk": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Folding and rolling the finished sheet": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Aligning the rolled result with the open carrier": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Sliding the result into the carrier": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Picking up the cap": {
+          "left": {
+            "min": 1,
+            "max": 1.035,
+            "maxAdjacentChange": 0.015,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              640,
+              641
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Closing the carrier": {
+          "left": {
+            "min": 1,
+            "max": 1.035,
+            "maxAdjacentChange": 0.017,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              657,
+              658
+            ],
+            "maxAdjacentChangeDtMs": 41.8
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Carrying the closed capsule to the outbound tube": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Capsule travelling inside the outbound tube": {
+          "left": {
+            "min": 1,
+            "max": 1.03,
+            "maxAdjacentChange": 0.012,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              761,
+              762
+            ],
+            "maxAdjacentChangeDtMs": 41.6
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "settled / At rest": {
+          "left": {
+            "min": 1.03,
+            "max": 1.03,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        }
+      },
+      "phasesSheets": [
+        "phases-01.jpg",
+        "phases-02.jpg"
+      ],
+      "workCounts": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "unadjudicatedProbe": []
+    },
+    {
+      "case": "aureus-observatory-review-normal",
+      "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+      "videoSeconds": 13.6,
+      "decodedVideoFrames": 340,
+      "shots": 127,
+      "intervalsMs": {
+        "160": 26,
+        "80": 100
+      },
+      "badStampFrames": [],
+      "phases": [
+        "At rest",
+        "Assignment capsule travelling into INTAKE",
+        "The intake prints a new assignment",
+        "Reaching for the edge of the sheet",
+        "Passing the flagged sheet directly to the other hand",
+        "Carrying the sheet to review"
+      ],
+      "camera": [
+        41,
+        190,
+        1129,
+        636
+      ],
+      "telemetryFrames": 280,
+      "measuredMaxProjectedLinkExtension": {
+        "left": {
+          "value": 1.03,
+          "phase": "At rest",
+          "id": 0
+        },
+        "right": {
+          "value": 1,
+          "phase": "At rest",
+          "id": 0
+        }
+      },
+      "armLinkExtensionByPhase": {
+        "setup / At rest": {
+          "left": {
+            "min": 1.03,
+            "max": 1.03,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / At rest": {
+          "left": {
+            "min": 1.03,
+            "max": 1.03,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Assignment capsule travelling into INTAKE": {
+          "left": {
+            "min": 1.03,
+            "max": 1.03,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / The intake prints a new assignment": {
+          "left": {
+            "min": 1.03,
+            "max": 1.03,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Reaching for the edge of the sheet": {
+          "left": {
+            "min": 1,
+            "max": 1.03,
+            "maxAdjacentChange": 0.01,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              86,
+              87
+            ],
+            "maxAdjacentChangeDtMs": 41.6
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Passing the flagged sheet directly to the other hand": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Carrying the sheet to review": {
+          "left": {
+            "min": 1,
+            "max": 1.03,
+            "maxAdjacentChange": 0.017,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              245,
+              246
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "settled / At rest": {
+          "left": {
+            "min": 1.03,
+            "max": 1.03,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        }
+      },
+      "phasesSheets": [
+        "phases-01.jpg"
+      ],
+      "workCounts": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "unadjudicatedProbe": []
+    },
+    {
+      "case": "nexus-conservatory-dispatch-normal",
+      "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+      "videoSeconds": 35.32,
+      "decodedVideoFrames": 883,
+      "shots": 382,
+      "intervalsMs": {
+        "160": 43,
+        "80": 338
+      },
+      "badStampFrames": [],
+      "phases": [
+        "At rest",
+        "Assignment capsule travelling into INTAKE",
+        "The intake prints a new assignment",
+        "Reaching for the edge of the sheet",
+        "Lifting and reading the assignment",
+        "Lowering the sheet onto the work mat",
+        "Picking up the pen",
+        "Considering the assignment with the pen clear of the paper",
+        "Writing with the nib on the paper",
+        "Returning the pen to its resting place",
+        "Retrieving the empty carrier from beneath the desk",
+        "Lifting the empty carrier above the desk",
+        "Holding the carrier and unscrewing its cap",
+        "Setting the cap on the desk",
+        "Folding and rolling the finished sheet",
+        "Aligning the rolled result with the open carrier",
+        "Sliding the result into the carrier",
+        "Picking up the cap",
+        "Closing the carrier",
+        "Carrying the closed capsule to the outbound tube",
+        "Capsule travelling inside the outbound tube"
+      ],
+      "camera": [
+        41,
+        190,
+        1129,
+        636
+      ],
+      "telemetryFrames": 799,
+      "measuredMaxProjectedLinkExtension": {
+        "left": {
+          "value": 1.131,
+          "phase": "Holding the carrier and unscrewing its cap",
+          "id": 464
+        },
+        "right": {
+          "value": 1.112,
+          "phase": "Lifting the empty carrier above the desk",
+          "id": 430
+        }
+      },
+      "armLinkExtensionByPhase": {
+        "setup / At rest": {
+          "left": {
+            "min": 1.001,
+            "max": 1.001,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1.002,
+            "max": 1.002,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / At rest": {
+          "left": {
+            "min": 1.001,
+            "max": 1.001,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1.002,
+            "max": 1.002,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Assignment capsule travelling into INTAKE": {
+          "left": {
+            "min": 1.001,
+            "max": 1.001,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1.002,
+            "max": 1.002,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / The intake prints a new assignment": {
+          "left": {
+            "min": 1.001,
+            "max": 1.001,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1.002,
+            "max": 1.002,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Reaching for the edge of the sheet": {
+          "left": {
+            "min": 1,
+            "max": 1.001,
+            "maxAdjacentChange": 0.001,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              87,
+              88
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          },
+          "right": {
+            "min": 1,
+            "max": 1.002,
+            "maxAdjacentChange": 0.001,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              93,
+              94
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          }
+        },
+        "work / Lifting and reading the assignment": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Lowering the sheet onto the work mat": {
+          "left": {
+            "min": 1,
+            "max": 1.08,
+            "maxAdjacentChange": 0.021,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              200,
+              201
+            ],
+            "maxAdjacentChangeDtMs": 41.6
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Picking up the pen": {
+          "left": {
+            "min": 1.061,
+            "max": 1.08,
+            "maxAdjacentChange": 0.002,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              226,
+              227
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          },
+          "right": {
+            "min": 1,
+            "max": 1.053,
+            "maxAdjacentChange": 0.007,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              227,
+              228
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          }
+        },
+        "work / Considering the assignment with the pen clear of the paper": {
+          "left": {
+            "min": 1.061,
+            "max": 1.061,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1.053,
+            "maxAdjacentChange": 0.024,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              260,
+              261
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          }
+        },
+        "work / Writing with the nib on the paper": {
+          "left": {
+            "min": 1.061,
+            "max": 1.072,
+            "maxAdjacentChange": 0.002,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              288,
+              289
+            ],
+            "maxAdjacentChangeDtMs": 41.6
+          },
+          "right": {
+            "min": 1,
+            "max": 1.087,
+            "maxAdjacentChange": 0.034,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              290,
+              291
+            ],
+            "maxAdjacentChangeDtMs": 41.8
+          }
+        },
+        "work / Returning the pen to its resting place": {
+          "left": {
+            "min": 1.072,
+            "max": 1.072,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1.051,
+            "max": 1.091,
+            "maxAdjacentChange": 0.007,
+            "travelAtTransition": 0.001,
+            "travelAtTransitionAtStates": [
+              365,
+              366
+            ],
+            "travelAtTransitionDtMs": 41.7,
+            "maxAdjacentChangeAtStates": [
+              377,
+              378
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          }
+        },
+        "work / Retrieving the empty carrier from beneath the desk": {
+          "left": {
+            "min": 1.072,
+            "max": 1.072,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1.051,
+            "max": 1.111,
+            "maxAdjacentChange": 0.006,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              405,
+              406
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          }
+        },
+        "work / Lifting the empty carrier above the desk": {
+          "right": {
+            "min": 1,
+            "max": 1.112,
+            "maxAdjacentChange": 0.045,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              435,
+              436
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          },
+          "left": {
+            "min": 1.072,
+            "max": 1.072,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Holding the carrier and unscrewing its cap": {
+          "left": {
+            "min": 1.049,
+            "max": 1.131,
+            "maxAdjacentChange": 0.016,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              482,
+              483
+            ],
+            "maxAdjacentChangeDtMs": 41.6
+          },
+          "right": {
+            "min": 1,
+            "max": 1.112,
+            "maxAdjacentChange": 0.032,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              457,
+              458
+            ],
+            "maxAdjacentChangeDtMs": 42.2
+          }
+        },
+        "work / Setting the cap on the desk": {
+          "left": {
+            "min": 1.049,
+            "max": 1.114,
+            "maxAdjacentChange": 0.019,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              491,
+              492
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          },
+          "right": {
+            "min": 1.111,
+            "max": 1.111,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Folding and rolling the finished sheet": {
+          "left": {
+            "min": 1.05,
+            "max": 1.073,
+            "maxAdjacentChange": 0.003,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              518,
+              519
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          },
+          "right": {
+            "min": 1,
+            "max": 1.111,
+            "maxAdjacentChange": 0.026,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              519,
+              520
+            ],
+            "maxAdjacentChangeDtMs": 41.6
+          }
+        },
+        "work / Aligning the rolled result with the open carrier": {
+          "left": {
+            "min": 1,
+            "max": 1.063,
+            "maxAdjacentChange": 0.019,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              590,
+              591
+            ],
+            "maxAdjacentChangeDtMs": 41.6
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Sliding the result into the carrier": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Picking up the cap": {
+          "left": {
+            "min": 1,
+            "max": 1.098,
+            "maxAdjacentChange": 0.036,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              637,
+              638
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Closing the carrier": {
+          "left": {
+            "min": 1,
+            "max": 1.098,
+            "maxAdjacentChange": 0.03,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              657,
+              658
+            ],
+            "maxAdjacentChangeDtMs": 41.5
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Carrying the closed capsule to the outbound tube": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Capsule travelling inside the outbound tube": {
+          "left": {
+            "min": 1,
+            "max": 1.001,
+            "maxAdjacentChange": 0.001,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              759,
+              760
+            ],
+            "maxAdjacentChangeDtMs": 41.8
+          },
+          "right": {
+            "min": 1,
+            "max": 1.002,
+            "maxAdjacentChange": 0.001,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              761,
+              762
+            ],
+            "maxAdjacentChangeDtMs": 41.6
+          }
+        },
+        "settled / At rest": {
+          "left": {
+            "min": 1.001,
+            "max": 1.001,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1.002,
+            "max": 1.002,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        }
+      },
+      "phasesSheets": [
+        "phases-01.jpg",
+        "phases-02.jpg"
+      ],
+      "workCounts": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "unadjudicatedProbe": []
+    },
+    {
+      "case": "nexus-conservatory-review-normal",
+      "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+      "videoSeconds": 13.56,
+      "decodedVideoFrames": 339,
+      "shots": 126,
+      "intervalsMs": {
+        "160": 27,
+        "80": 98
+      },
+      "badStampFrames": [],
+      "phases": [
+        "At rest",
+        "Assignment capsule travelling into INTAKE",
+        "The intake prints a new assignment",
+        "Reaching for the edge of the sheet",
+        "Passing the flagged sheet directly to the other hand",
+        "Carrying the sheet to review"
+      ],
+      "camera": [
+        41,
+        190,
+        1129,
+        636
+      ],
+      "telemetryFrames": 281,
+      "measuredMaxProjectedLinkExtension": {
+        "left": {
+          "value": 1.001,
+          "phase": "At rest",
+          "id": 0
+        },
+        "right": {
+          "value": 1.009,
+          "phase": "Carrying the sheet to review",
+          "id": 229
+        }
+      },
+      "armLinkExtensionByPhase": {
+        "setup / At rest": {
+          "left": {
+            "min": 1.001,
+            "max": 1.001,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1.002,
+            "max": 1.002,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / At rest": {
+          "left": {
+            "min": 1.001,
+            "max": 1.001,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1.002,
+            "max": 1.002,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Assignment capsule travelling into INTAKE": {
+          "left": {
+            "min": 1.001,
+            "max": 1.001,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1.002,
+            "max": 1.002,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / The intake prints a new assignment": {
+          "left": {
+            "min": 1.001,
+            "max": 1.001,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1.002,
+            "max": 1.002,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Reaching for the edge of the sheet": {
+          "left": {
+            "min": 1,
+            "max": 1.001,
+            "maxAdjacentChange": 0.001,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              87,
+              88
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          },
+          "right": {
+            "min": 1,
+            "max": 1.002,
+            "maxAdjacentChange": 0.001,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              93,
+              94
+            ],
+            "maxAdjacentChangeDtMs": 41.6
+          }
+        },
+        "work / Passing the flagged sheet directly to the other hand": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1.002,
+            "maxAdjacentChange": 0.001,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              136,
+              137
+            ],
+            "maxAdjacentChangeDtMs": 41.6
+          }
+        },
+        "work / Carrying the sheet to review": {
+          "left": {
+            "min": 1,
+            "max": 1.001,
+            "maxAdjacentChange": 0.001,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              246,
+              247
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          },
+          "right": {
+            "min": 1,
+            "max": 1.009,
+            "maxAdjacentChange": 0.004,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              216,
+              217
+            ],
+            "maxAdjacentChangeDtMs": 41.6
+          }
+        },
+        "settled / At rest": {
+          "left": {
+            "min": 1.001,
+            "max": 1.001,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1.002,
+            "max": 1.002,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        }
+      },
+      "phasesSheets": [
+        "phases-01.jpg"
+      ],
+      "workCounts": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "unadjudicatedProbe": []
+    },
+    {
+      "case": "nexus-observatory-local-normal",
+      "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+      "videoSeconds": 78.6,
+      "decodedVideoFrames": 1965,
+      "shots": 750,
+      "intervalsMs": {
+        "160": 217,
+        "80": 532
+      },
+      "badStampFrames": [],
+      "phases": [
+        "At rest",
+        "Assignment capsule travelling into INTAKE",
+        "The intake prints a new assignment",
+        "Reaching for the edge of the sheet",
+        "Lifting and reading the assignment",
+        "Lowering the sheet onto the work mat",
+        "Picking up the pen",
+        "Considering the assignment with the pen clear of the paper",
+        "Writing with the nib on the paper",
+        "Returning the pen to its resting place",
+        "Taking the sheet by its rear edge",
+        "Placing the completed result in the holding area"
+      ],
+      "camera": [
+        41,
+        190,
+        1129,
+        636
+      ],
+      "telemetryFrames": 1826,
+      "measuredMaxProjectedLinkExtension": {
+        "left": {
+          "value": 1.08,
+          "phase": "Lowering the sheet onto the work mat",
+          "id": 208
+        },
+        "right": {
+          "value": 1.091,
+          "phase": "Returning the pen to its resting place",
+          "id": 375
+        }
+      },
+      "armLinkExtensionByPhase": {
+        "setup / At rest": {
+          "left": {
+            "min": 1.001,
+            "max": 1.001,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1.002,
+            "max": 1.002,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / At rest": {
+          "left": {
+            "min": 1.001,
+            "max": 1.001,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1.002,
+            "max": 1.002,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Assignment capsule travelling into INTAKE": {
+          "left": {
+            "min": 1.001,
+            "max": 1.001,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1.002,
+            "max": 1.002,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / The intake prints a new assignment": {
+          "left": {
+            "min": 1.001,
+            "max": 1.001,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1.002,
+            "max": 1.002,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Reaching for the edge of the sheet": {
+          "left": {
+            "min": 1,
+            "max": 1.001,
+            "maxAdjacentChange": 0.001,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              87,
+              88
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          },
+          "right": {
+            "min": 1,
+            "max": 1.002,
+            "maxAdjacentChange": 0.001,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              93,
+              94
+            ],
+            "maxAdjacentChangeDtMs": 41.6
+          }
+        },
+        "work / Lifting and reading the assignment": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Lowering the sheet onto the work mat": {
+          "left": {
+            "min": 1,
+            "max": 1.08,
+            "maxAdjacentChange": 0.021,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              200,
+              201
+            ],
+            "maxAdjacentChangeDtMs": 41.8
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Picking up the pen": {
+          "left": {
+            "min": 1.061,
+            "max": 1.08,
+            "maxAdjacentChange": 0.002,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              226,
+              227
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          },
+          "right": {
+            "min": 1,
+            "max": 1.053,
+            "maxAdjacentChange": 0.007,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              227,
+              228
+            ],
+            "maxAdjacentChangeDtMs": 41.8
+          }
+        },
+        "work / Considering the assignment with the pen clear of the paper": {
+          "left": {
+            "min": 1.061,
+            "max": 1.061,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1.053,
+            "maxAdjacentChange": 0.024,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              260,
+              261
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          }
+        },
+        "work / Writing with the nib on the paper": {
+          "left": {
+            "min": 1.061,
+            "max": 1.072,
+            "maxAdjacentChange": 0.002,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              288,
+              289
+            ],
+            "maxAdjacentChangeDtMs": 41.6
+          },
+          "right": {
+            "min": 1,
+            "max": 1.087,
+            "maxAdjacentChange": 0.035,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              290,
+              291
+            ],
+            "maxAdjacentChangeDtMs": 41.6
+          }
+        },
+        "work / Returning the pen to its resting place": {
+          "left": {
+            "min": 1.072,
+            "max": 1.072,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1.051,
+            "max": 1.091,
+            "maxAdjacentChange": 0.007,
+            "travelAtTransition": 0.001,
+            "travelAtTransitionAtStates": [
+              366,
+              367
+            ],
+            "travelAtTransitionDtMs": 41.7,
+            "maxAdjacentChangeAtStates": [
+              378,
+              379
+            ],
+            "maxAdjacentChangeDtMs": 41.6
+          }
+        },
+        "work / Taking the sheet by its rear edge": {
+          "left": {
+            "min": 1.072,
+            "max": 1.072,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1.051,
+            "max": 1.088,
+            "maxAdjacentChange": 0.007,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              405,
+              406
+            ],
+            "maxAdjacentChangeDtMs": 41.6
+          }
+        },
+        "work / Placing the completed result in the holding area": {
+          "left": {
+            "min": 1.001,
+            "max": 1.072,
+            "maxAdjacentChange": 0.006,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              471,
+              472
+            ],
+            "maxAdjacentChangeDtMs": 41.8
+          },
+          "right": {
+            "min": 1.002,
+            "max": 1.064,
+            "maxAdjacentChange": 0.006,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              472,
+              473
+            ],
+            "maxAdjacentChangeDtMs": 41.5
+          }
+        },
+        "settled / At rest": {
+          "left": {
+            "min": 1.001,
+            "max": 1.001,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1.002,
+            "max": 1.002,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "idle / At rest": {
+          "left": {
+            "min": 1.001,
+            "max": 1.001,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1.002,
+            "max": 1.002,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "idle / Idle \u00b7 Patient sitting": {
+          "left": {
+            "min": 1,
+            "max": 1.004,
+            "maxAdjacentChange": 0.001,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              597,
+              598
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          },
+          "right": {
+            "min": 1.002,
+            "max": 1.002,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "idle / Idle \u00b7 Chin in hand": {
+          "left": {
+            "min": 1.001,
+            "max": 1.001,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1.002,
+            "maxAdjacentChange": 0.001,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              685,
+              686
+            ],
+            "maxAdjacentChangeDtMs": 41.8
+          }
+        },
+        "idle / Idle \u00b7 Relaxing": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1.002,
+            "maxAdjacentChange": 0.001,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              1119,
+              1120
+            ],
+            "maxAdjacentChangeDtMs": 41.8
+          }
+        },
+        "idle / Idle \u00b7 Reaching for the pen": {
+          "left": {
+            "min": 1.001,
+            "max": 1.001,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0.001,
+            "travelAtTransitionAtStates": [
+              1260,
+              1261
+            ],
+            "travelAtTransitionDtMs": 41.7
+          },
+          "right": {
+            "min": 1.003,
+            "max": 1.085,
+            "maxAdjacentChange": 0.006,
+            "travelAtTransition": 0.003,
+            "travelAtTransitionAtStates": [
+              1260,
+              1261
+            ],
+            "travelAtTransitionDtMs": 41.7,
+            "maxAdjacentChangeAtStates": [
+              1266,
+              1267
+            ],
+            "maxAdjacentChangeDtMs": 41.6
+          }
+        },
+        "idle / Idle \u00b7 Tapping the pen": {
+          "left": {
+            "min": 1.001,
+            "max": 1.001,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1.087,
+            "maxAdjacentChange": 0.01,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              1304,
+              1305
+            ],
+            "maxAdjacentChangeDtMs": 41.8
+          }
+        },
+        "idle / Idle \u00b7 Returning the pen": {
+          "left": {
+            "min": 1.001,
+            "max": 1.001,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1.002,
+            "max": 1.085,
+            "maxAdjacentChange": 0.007,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              1437,
+              1438
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          }
+        },
+        "hat / At rest": {
+          "right": {
+            "min": 1,
+            "max": 1.002,
+            "maxAdjacentChange": 0.001,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              1467,
+              1468
+            ],
+            "maxAdjacentChangeDtMs": 41.6
+          },
+          "left": {
+            "min": 1.001,
+            "max": 1.001,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "hat / Idle \u00b7 Patient sitting": {
+          "left": {
+            "min": 1.001,
+            "max": 1.001,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1.002,
+            "max": 1.002,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "blower / At rest": {
+          "left": {
+            "min": 1.001,
+            "max": 1.001,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1.002,
+            "maxAdjacentChange": 0.002,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              1663,
+              1664
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          }
+        },
+        "blower / Idle \u00b7 Patient sitting": {
+          "left": {
+            "min": 1.001,
+            "max": 1.001,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1.002,
+            "max": 1.002,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "hat-stop-before / At rest": {
+          "right": {
+            "min": 1,
+            "max": 1.002,
+            "maxAdjacentChange": 0.001,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              1768,
+              1769
+            ],
+            "maxAdjacentChangeDtMs": 41.6
+          },
+          "left": {
+            "min": 1.001,
+            "max": 1.001,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "hat-stop-after / At rest": {
+          "left": {
+            "min": 1.001,
+            "max": 1.001,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1.002,
+            "max": 1.002,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0.002,
+            "travelAtTransitionAtStates": [
+              1813,
+              1814
+            ],
+            "travelAtTransitionDtMs": 41.6
+          }
+        }
+      },
+      "phasesSheets": [
+        "phases-01.jpg",
+        "phases-02.jpg",
+        "phases-03.jpg"
+      ],
+      "workCounts": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "unadjudicatedProbe": [],
+      "idleSupportPhases": [
+        "At rest",
+        "Idle \u00b7 Chin in hand",
+        "Idle \u00b7 Patient sitting",
+        "Idle \u00b7 Reaching for the pen",
+        "Idle \u00b7 Relaxing",
+        "Idle \u00b7 Returning the pen",
+        "Idle \u00b7 Tapping the pen"
+      ],
+      "idlePenOwnedSamples": 125,
+      "idleTapWindows": [
+        {
+          "startState": 1328,
+          "lastState": 1332,
+          "msFromIdle": 34832.5,
+          "minimumCSSPixelGap": 0.467
+        },
+        {
+          "startState": 1345,
+          "lastState": 1350,
+          "msFromIdle": 35540.7,
+          "minimumCSSPixelGap": 0.467
+        },
+        {
+          "startState": 1368,
+          "lastState": 1373,
+          "msFromIdle": 36499.0,
+          "minimumCSSPixelGap": 0.467
+        }
+      ],
+      "hatOwnership": [
+        "right",
+        "head",
+        "right",
+        null
+      ],
+      "decoratedStop": {
+        "beforeOwner": "right",
+        "afterProp": false,
+        "afterNative": false,
+        "sameFacts": true
+      },
+      "settledFactsStable": true
+    },
+    {
+      "case": "nexus-observatory-split-normal",
+      "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+      "videoSeconds": 38.4,
+      "decodedVideoFrames": 960,
+      "shots": 420,
+      "intervalsMs": {
+        "160": 43,
+        "80": 376
+      },
+      "badStampFrames": [],
+      "phases": [
+        "At rest",
+        "Assignment capsule travelling into INTAKE",
+        "The intake prints a new assignment",
+        "Reaching for the edge of the sheet",
+        "Lifting and reading the assignment",
+        "Lowering the sheet onto the work mat",
+        "Picking up the pen",
+        "Considering the assignment with the pen clear of the paper",
+        "Writing with the nib on the paper",
+        "Returning the pen to its resting place",
+        "Taking the sheet by its rear edge",
+        "Carrying the sheet to review",
+        "Retrieving the empty carrier from beneath the desk",
+        "Lifting the empty carrier above the desk",
+        "Holding the carrier and unscrewing its cap",
+        "Setting the cap on the desk",
+        "Folding and rolling the finished sheet",
+        "Aligning the rolled result with the open carrier",
+        "Sliding the result into the carrier",
+        "Picking up the cap",
+        "Closing the carrier",
+        "Carrying the closed capsule to the outbound tube",
+        "Capsule travelling inside the outbound tube"
+      ],
+      "camera": [
+        41,
+        190,
+        1129,
+        636
+      ],
+      "telemetryFrames": 871,
+      "measuredMaxProjectedLinkExtension": {
+        "left": {
+          "value": 1.131,
+          "phase": "Holding the carrier and unscrewing its cap",
+          "id": 536
+        },
+        "right": {
+          "value": 1.112,
+          "phase": "Lifting the empty carrier above the desk",
+          "id": 502
+        }
+      },
+      "armLinkExtensionByPhase": {
+        "setup / At rest": {
+          "left": {
+            "min": 1.001,
+            "max": 1.001,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1.002,
+            "max": 1.002,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / At rest": {
+          "left": {
+            "min": 1.001,
+            "max": 1.001,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1.002,
+            "max": 1.002,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Assignment capsule travelling into INTAKE": {
+          "left": {
+            "min": 1.001,
+            "max": 1.001,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1.002,
+            "max": 1.002,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / The intake prints a new assignment": {
+          "left": {
+            "min": 1.001,
+            "max": 1.001,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1.002,
+            "max": 1.002,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Reaching for the edge of the sheet": {
+          "left": {
+            "min": 1,
+            "max": 1.001,
+            "maxAdjacentChange": 0.001,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              87,
+              88
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          },
+          "right": {
+            "min": 1,
+            "max": 1.002,
+            "maxAdjacentChange": 0.001,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              93,
+              94
+            ],
+            "maxAdjacentChangeDtMs": 41.8
+          }
+        },
+        "work / Lifting and reading the assignment": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Lowering the sheet onto the work mat": {
+          "left": {
+            "min": 1,
+            "max": 1.08,
+            "maxAdjacentChange": 0.021,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              199,
+              200
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Picking up the pen": {
+          "left": {
+            "min": 1.061,
+            "max": 1.08,
+            "maxAdjacentChange": 0.002,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              225,
+              226
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          },
+          "right": {
+            "min": 1,
+            "max": 1.053,
+            "maxAdjacentChange": 0.007,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              226,
+              227
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          }
+        },
+        "work / Considering the assignment with the pen clear of the paper": {
+          "left": {
+            "min": 1.061,
+            "max": 1.061,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1.053,
+            "maxAdjacentChange": 0.023,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              259,
+              260
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          }
+        },
+        "work / Writing with the nib on the paper": {
+          "left": {
+            "min": 1.061,
+            "max": 1.072,
+            "maxAdjacentChange": 0.002,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              287,
+              288
+            ],
+            "maxAdjacentChangeDtMs": 41.6
+          },
+          "right": {
+            "min": 1,
+            "max": 1.087,
+            "maxAdjacentChange": 0.034,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              289,
+              290
+            ],
+            "maxAdjacentChangeDtMs": 42.0
+          }
+        },
+        "work / Returning the pen to its resting place": {
+          "left": {
+            "min": 1.072,
+            "max": 1.072,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1.051,
+            "max": 1.091,
+            "maxAdjacentChange": 0.007,
+            "travelAtTransition": 0.001,
+            "travelAtTransitionAtStates": [
+              364,
+              365
+            ],
+            "travelAtTransitionDtMs": 41.7,
+            "maxAdjacentChangeAtStates": [
+              376,
+              377
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          }
+        },
+        "work / Taking the sheet by its rear edge": {
+          "left": {
+            "min": 1.072,
+            "max": 1.072,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1.051,
+            "max": 1.088,
+            "maxAdjacentChange": 0.007,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              403,
+              404
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          }
+        },
+        "work / Carrying the sheet to review": {
+          "left": {
+            "min": 1.072,
+            "max": 1.072,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1.059,
+            "maxAdjacentChange": 0.01,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              441,
+              442
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          }
+        },
+        "work / Retrieving the empty carrier from beneath the desk": {
+          "left": {
+            "min": 1.072,
+            "max": 1.072,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1.008,
+            "max": 1.111,
+            "maxAdjacentChange": 0.01,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              478,
+              479
+            ],
+            "maxAdjacentChangeDtMs": 41.8
+          }
+        },
+        "work / Lifting the empty carrier above the desk": {
+          "right": {
+            "min": 1,
+            "max": 1.112,
+            "maxAdjacentChange": 0.045,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              507,
+              508
+            ],
+            "maxAdjacentChangeDtMs": 41.6
+          },
+          "left": {
+            "min": 1.072,
+            "max": 1.072,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Holding the carrier and unscrewing its cap": {
+          "left": {
+            "min": 1.049,
+            "max": 1.131,
+            "maxAdjacentChange": 0.016,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              554,
+              555
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          },
+          "right": {
+            "min": 1,
+            "max": 1.112,
+            "maxAdjacentChange": 0.032,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              529,
+              530
+            ],
+            "maxAdjacentChangeDtMs": 41.6
+          }
+        },
+        "work / Setting the cap on the desk": {
+          "left": {
+            "min": 1.049,
+            "max": 1.114,
+            "maxAdjacentChange": 0.019,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              564,
+              565
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          },
+          "right": {
+            "min": 1.111,
+            "max": 1.111,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Folding and rolling the finished sheet": {
+          "left": {
+            "min": 1.05,
+            "max": 1.073,
+            "maxAdjacentChange": 0.003,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              591,
+              592
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          },
+          "right": {
+            "min": 1,
+            "max": 1.111,
+            "maxAdjacentChange": 0.027,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              592,
+              593
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          }
+        },
+        "work / Aligning the rolled result with the open carrier": {
+          "left": {
+            "min": 1,
+            "max": 1.063,
+            "maxAdjacentChange": 0.019,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              663,
+              664
+            ],
+            "maxAdjacentChangeDtMs": 41.6
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Sliding the result into the carrier": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Picking up the cap": {
+          "left": {
+            "min": 1,
+            "max": 1.098,
+            "maxAdjacentChange": 0.036,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              710,
+              711
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Closing the carrier": {
+          "left": {
+            "min": 1,
+            "max": 1.098,
+            "maxAdjacentChange": 0.03,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              729,
+              730
+            ],
+            "maxAdjacentChangeDtMs": 41.7
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Carrying the closed capsule to the outbound tube": {
+          "left": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1,
+            "max": 1,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        },
+        "work / Capsule travelling inside the outbound tube": {
+          "left": {
+            "min": 1,
+            "max": 1.001,
+            "maxAdjacentChange": 0.001,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              831,
+              832
+            ],
+            "maxAdjacentChangeDtMs": 41.8
+          },
+          "right": {
+            "min": 1,
+            "max": 1.002,
+            "maxAdjacentChange": 0.001,
+            "travelAtTransition": 0,
+            "maxAdjacentChangeAtStates": [
+              833,
+              834
+            ],
+            "maxAdjacentChangeDtMs": 41.6
+          }
+        },
+        "settled / At rest": {
+          "left": {
+            "min": 1.001,
+            "max": 1.001,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          },
+          "right": {
+            "min": 1.002,
+            "max": 1.002,
+            "maxAdjacentChange": 0,
+            "travelAtTransition": 0
+          }
+        }
+      },
+      "phasesSheets": [
+        "phases-01.jpg",
+        "phases-02.jpg"
+      ],
+      "workCounts": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "unadjudicatedProbe": []
+    },
+    {
+      "case": "pixel-conservatory-dispatch-normal",
+      "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+      "videoSeconds": 35.24,
+      "decodedVideoFrames": 881,
+      "shots": 383,
+      "intervalsMs": {
+        "160": 44,
+        "80": 338
+      },
+      "badStampFrames": [],
+      "phases": [
+        "At rest",
+        "Assignment capsule travelling into INTAKE",
+        "The intake prints a new assignment",
+        "Reaching for the edge of the sheet",
+        "Lifting and reading the assignment",
+        "Lowering the sheet onto the work mat",
+        "Picking up the pen",
+        "Considering the assignment with the pen clear of the paper",
+        "Writing with the nib on the paper",
+        "Returning the pen to its resting place",
+        "Retrieving the empty carrier from beneath the desk",
+        "Lifting the empty carrier above the desk",
+        "Holding the carrier and unscrewing its cap",
+        "Setting the cap on the desk",
+        "Folding and rolling the finished sheet",
+        "Aligning the rolled result with the open carrier",
+        "Sliding the result into the carrier",
+        "Picking up the cap",
+        "Closing the carrier",
+        "Carrying the closed capsule to the outbound tube",
+        "Capsule travelling inside the outbound tube"
+      ],
+      "camera": [
+        41,
+        190,
+        1129,
+        636
+      ],
+      "telemetryFrames": 798,
+      "measuredMaxProjectedLinkExtension": {},
+      "armLinkExtensionByPhase": {},
+      "phasesSheets": [
+        "phases-01.jpg",
+        "phases-02.jpg"
+      ],
+      "workCounts": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "unadjudicatedProbe": [
+        "Missing scheduled thought"
+      ]
+    },
+    {
+      "case": "pixel-conservatory-review-normal",
+      "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+      "videoSeconds": 13.48,
+      "decodedVideoFrames": 337,
+      "shots": 126,
+      "intervalsMs": {
+        "160": 27,
+        "80": 98
+      },
+      "badStampFrames": [],
+      "phases": [
+        "At rest",
+        "Assignment capsule travelling into INTAKE",
+        "The intake prints a new assignment",
+        "Reaching for the edge of the sheet",
+        "Passing the flagged sheet directly to the other hand",
+        "Carrying the sheet to review"
+      ],
+      "camera": [
+        41,
+        190,
+        1129,
+        636
+      ],
+      "telemetryFrames": 280,
+      "measuredMaxProjectedLinkExtension": {},
+      "armLinkExtensionByPhase": {},
+      "phasesSheets": [
+        "phases-01.jpg"
+      ],
+      "workCounts": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "unadjudicatedProbe": []
+    },
+    {
+      "case": "pixel-observatory-split-normal",
+      "source": "34af3b3a7b8e615583bcd548f8a0f8774aa4a3cc",
+      "videoSeconds": 38.48,
+      "decodedVideoFrames": 962,
+      "shots": 420,
+      "intervalsMs": {
+        "160": 45,
+        "80": 374
+      },
+      "badStampFrames": [],
+      "phases": [
+        "At rest",
+        "Assignment capsule travelling into INTAKE",
+        "The intake prints a new assignment",
+        "Reaching for the edge of the sheet",
+        "Lifting and reading the assignment",
+        "Lowering the sheet onto the work mat",
+        "Picking up the pen",
+        "Considering the assignment with the pen clear of the paper",
+        "Writing with the nib on the paper",
+        "Returning the pen to its resting place",
+        "Taking the sheet by its rear edge",
+        "Carrying the sheet to review",
+        "Retrieving the empty carrier from beneath the desk",
+        "Lifting the empty carrier above the desk",
+        "Holding the carrier and unscrewing its cap",
+        "Setting the cap on the desk",
+        "Folding and rolling the finished sheet",
+        "Aligning the rolled result with the open carrier",
+        "Sliding the result into the carrier",
+        "Picking up the cap",
+        "Closing the carrier",
+        "Carrying the closed capsule to the outbound tube",
+        "Capsule travelling inside the outbound tube"
+      ],
+      "camera": [
+        41,
+        190,
+        1129,
+        636
+      ],
+      "telemetryFrames": 873,
+      "measuredMaxProjectedLinkExtension": {},
+      "armLinkExtensionByPhase": {},
+      "phasesSheets": [
+        "phases-01.jpg",
+        "phases-02.jpg"
+      ],
+      "workCounts": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "unadjudicatedProbe": [
+        "Missing scheduled thought"
+      ]
+    }
+  ]
+}

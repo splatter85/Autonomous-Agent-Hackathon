@@ -1,0 +1,45 @@
+{
+  "runtime": "49c6163f31981b0e672c352dedc6237a2a72ec69",
+  "headed": true,
+  "physicalOutputMuted": true,
+  "sourceHashes": {
+    "app.js": "e34a4bd5168a9f7cfbda183f56310d3e4bd91de54899e0ae918a320c69c38b97",
+    "living-workshop.mjs": "0fe4c6a6f7c7af9c522f8ed42d7f94b492adaaa23ca267335880daf7e58c559c",
+    "index.html": "0239a25e5328680ec237fe83c724e310e1e85fa23dc8443f408bc8b00401a0c8",
+    "styles.css": "2ba064d973a29c59fae2abac89f5c0889c2cf0f16c481c0403770fd5cec6e430"
+  },
+  "errors": [],
+  "chrome": "158.0.8127.37",
+  "touch": {
+    "events": [
+      {
+        "trusted": true,
+        "id": "character-toggle",
+        "cast": null
+      },
+      {
+        "trusted": true,
+        "id": "",
+        "cast": "atlas"
+      }
+    ],
+    "maxTouchPoints": 1,
+    "displayed": "Atlas",
+    "visibility": "visible"
+  },
+  "glyphs": [
+    {
+      "status": "review",
+      "title": "Needs review",
+      "image": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 2.8 9.2 17.1H2.8z' fill='%23f5d28c' stroke='%23835613' stroke-width='1.55' stroke-linejoin='round'/%3E%3Cpath d='M12 8v5.6' stroke='%236d420b' stroke-width='1.9' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='16.6' r='1.1' fill='%236d420b'/%3E%3C/svg%3E\")",
+      "visible": true
+    },
+    {
+      "status": "completed",
+      "title": "Completion recorded",
+      "image": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m5 12 4.6 4.8L19 7.1' fill='none' stroke='%232a713e' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\")",
+      "visible": true
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,111 @@
+{
+  "schema": "c20-publication-boundary.v1",
+  "recorded_utc": "2026-11-28T19:28:31Z",
+  "repository": "https://github.com/splatter85/Autonomous-Agent-Hackathon",
+  "branch": "work/agent-visualizer-c20-qualified-20261128",
+  "qualified_runtime": "49c6163f31981b0e672c352dedc6237a2a72ec69",
+  "payload_commit": "c2014ef9ee87436765b595ff95b35dd59f16bbc5",
+  "payload_publication": {
+    "native_push_exit": 0,
+    "native_push_result": "New dedicated branch created and upstream set; source ref HEAD resolved to c2014ef9ee87436765b595ff95b35dd59f16bbc5.",
+    "github_api_ref": "refs/heads/work/agent-visualizer-c20-qualified-20261128",
+    "github_api_sha": "c2014ef9ee87436765b595ff95b35dd59f16bbc5",
+    "first_native_ls_remote_after_push": "Failed to connect github.com:443 after 21094ms. This read failure is preserved; the successful push was not repeated. GitHub ref API independently returned the exact payload commit.",
+    "worktree_after_payload": "Clean: native git status --porcelain emitted no entries."
+  },
+  "main": {
+    "verified_pickup": "bdc87a2440fb0f05f5d13a0d3911d62a938601dd",
+    "github_api_before_publication": "bdc87a2440fb0f05f5d13a0d3911d62a938601dd",
+    "changed_by_this_campaign": false
+  },
+  "scope": {
+    "runtime_files_verified": 125,
+    "original_art_files_unchanged": 50,
+    "historical_evidence_changes": 0,
+    "canonical_work_movies": 16,
+    "full_package_tests": {
+      "pass": 131,
+      "fail": 0,
+      "source": "49c6163f31981b0e672c352dedc6237a2a72ec69"
+    },
+    "matrix": {
+      "pass": 128,
+      "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92"
+    },
+    "source_inventory_sha256": "602f5eea44857069a2a28eadb0b5bf5974de8a3fc3326c6a882944553d1d1467"
+  },
+  "payload_evidence_audit": {
+    "commit": "c2014ef9ee87436765b595ff95b35dd59f16bbc5",
+    "path": "visualizer/prototype/evidence/c20/integration/final-file-audit.json",
+    "sha256": "dea77f858dc4cfde490a0585faca3030cfa60db607103fa3e3626a060bf65310",
+    "file_manifest_sha256": "bebd75aac4ba706abf4d037a286566fd3af611421bc0431e1d4d97207e31cef5",
+    "passed": true,
+    "documents": 30,
+    "local_links": 2897,
+    "broken_links": 0,
+    "unindexed_deliverables": 0,
+    "index_worktree_differences": 0,
+    "evidence_files_excluding_two_audit_outputs": 2873,
+    "evidence_bytes_excluding_two_audit_outputs": 852291109
+  },
+  "owner_preview": {
+    "url": "http://127.0.0.1:56024/prototype/",
+    "review_url": "http://127.0.0.1:56024/prototype/evidence/c20/index.html",
+    "receipt": "owner-preview/20261128T191727539792Z/receipt.json",
+    "chrome": "158.0.8127.37",
+    "pid": 36524,
+    "visible": true,
+    "open_after_disconnect": true,
+    "page_errors": 0,
+    "failed_resources": 0,
+    "actual_render_opened_by": [
+      "lead",
+      "visual"
+    ],
+    "demo_counts": {
+      "received": 1,
+      "completed": 1,
+      "dispatched": 1,
+      "delivered": 1
+    },
+    "sound": "off; context unopened",
+    "music": "empty configuration; volume zero",
+    "source": "Demonstration; no live connection"
+  },
+  "preserved_preflight": {
+    "failed_link_audit": "preflight/final-file-audit.json",
+    "finding": "Three misnamed README case links. Corrected before payload; original audit preserved.",
+    "text_gate": "An optional broad whitespace check found a trailing-space blank line in qa/c20-audio-qualification.py and work-notes/c20-runtime-real-time-review.md plus an extra EOF blank line in qa/c20-blower-cue.py. Original tested/archive bytes were retained. Root-authored final source/audit/navigation/closeout text passed its scoped whitespace check; no application test or acceptance assertion was waived."
+  },
+  "metadata_commit_boundary": "The commit containing this receipt records publication of the immutable payload above. Its own hash is obtained from Git/remote ref after publication, avoiding a self-referential in-file hash. Only delivery documentation, this receipt and refreshed evidence inventories change afterward; production remains byte-identical to qualified runtime.",
+  "decision": "READY for C21 integration and owner acceptance review within the standalone fixture scope.",
+  "remaining_gates": [
+    "Owner visual acceptance",
+    "Music preference and physical headphone/speaker listening/fatigue",
+    "C-3PO and Sonny artwork/name rights",
+    "Pixel worn-hat partial request and documented fixed-camera limits",
+    "Universal decoded-optical/physical80ms timing unestablished",
+    "Hidden successor audible DJ takeover unestablished",
+    "Live ETHOS and unattended contest qualification outside C20"
+  ],
+  "reserved_for_c21": [
+    "GitHub main integration",
+    "Comprehensive EUTONOS native lifecycle filing"
+  ],
+  "isolation_receipt": "isolated-delivery-boundary.json",
+  "independent_payload_verification": {
+    "reviewer": "audio, native GPT-6.2 Astra Ultra",
+    "git_smart_https_sha": "c2014ef9ee87436765b595ff95b35dd59f16bbc5",
+    "github_ref_api_sha": "c2014ef9ee87436765b595ff95b35dd59f16bbc5",
+    "main_sha": "bdc87a2440fb0f05f5d13a0d3911d62a938601dd",
+    "github_contents_matches_local_committed_blobs": 6,
+    "paths": [
+      "visualizer/prototype/work-notes/c20-closeout.md",
+      "visualizer/prototype/evidence/c20/README.md",
+      "visualizer/prototype/evidence/c20/integration/file-manifest.json",
+      "visualizer/prototype/evidence/c20/integration/final-file-audit.json",
+      "visualizer/prototype/evidence/c20/visual/matrix-audit.json",
+      "visualizer/prototype/evidence/c20/audio/final-pump-49c6163/receipt.json"
+    ]
+  }
+}

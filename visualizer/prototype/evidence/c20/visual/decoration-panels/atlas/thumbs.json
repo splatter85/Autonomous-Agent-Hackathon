@@ -1,0 +1,178 @@
+[
+ {
+  "videoFrame": 1756,
+  "videoSeconds": 70.24,
+  "stateID": 1663,
+  "phase": "At rest",
+  "act": "thumbs",
+  "sheet": "sequence-062.jpg",
+  "tile": 1,
+  "elapsedMs": 166.6,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1764,
+  "videoSeconds": 70.56,
+  "stateID": 1671,
+  "phase": "At rest",
+  "act": "thumbs",
+  "sheet": "sequence-062.jpg",
+  "tile": 3,
+  "elapsedMs": 500.0,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1772,
+  "videoSeconds": 70.88,
+  "stateID": 1679,
+  "phase": "At rest",
+  "act": "thumbs",
+  "sheet": "sequence-062.jpg",
+  "tile": 5,
+  "elapsedMs": 833.3,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1780,
+  "videoSeconds": 71.2,
+  "stateID": 1686,
+  "phase": "At rest",
+  "act": "thumbs",
+  "sheet": "sequence-062.jpg",
+  "tile": 7,
+  "elapsedMs": 1125.0,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1788,
+  "videoSeconds": 71.52,
+  "stateID": 1694,
+  "phase": "At rest",
+  "act": "thumbs",
+  "sheet": "sequence-062.jpg",
+  "tile": 9,
+  "elapsedMs": 1458.3,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1796,
+  "videoSeconds": 71.84,
+  "stateID": 1702,
+  "phase": "At rest",
+  "act": "thumbs",
+  "sheet": "sequence-063.jpg",
+  "tile": 1,
+  "elapsedMs": 1791.6,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1804,
+  "videoSeconds": 72.16,
+  "stateID": 1709,
+  "phase": "At rest",
+  "act": "thumbs",
+  "sheet": "sequence-063.jpg",
+  "tile": 3,
+  "elapsedMs": 2083.2,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1816,
+  "videoSeconds": 72.64,
+  "stateID": 1721,
+  "phase": "At rest",
+  "act": "thumbs",
+  "sheet": "sequence-063.jpg",
+  "tile": 6,
+  "elapsedMs": 2583.3,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1820,
+  "videoSeconds": 72.8,
+  "stateID": 1725,
+  "phase": "At rest",
+  "act": "thumbs",
+  "sheet": "sequence-063.jpg",
+  "tile": 7,
+  "elapsedMs": 2749.9,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1828,
+  "videoSeconds": 73.12,
+  "stateID": 1732,
+  "phase": "Idle \u00b7 Patient sitting",
+  "act": "thumbs",
+  "sheet": "sequence-063.jpg",
+  "tile": 9,
+  "elapsedMs": 3041.6,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 1836,
+  "videoSeconds": 73.44,
+  "stateID": 1740,
+  "phase": "Idle \u00b7 Patient sitting",
+  "act": "thumbs",
+  "sheet": "sequence-064.jpg",
+  "tile": 1,
+  "elapsedMs": 3374.9,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1,
+   "right": 1
+  }
+ }
+]

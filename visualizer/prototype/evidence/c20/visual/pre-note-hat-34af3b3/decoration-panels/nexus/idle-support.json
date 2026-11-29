@@ -1,0 +1,146 @@
+[
+ {
+  "videoFrame": 580,
+  "videoSeconds": 23.2,
+  "stateID": 535,
+  "phase": "At rest",
+  "act": "idle",
+  "sheet": "sequence-023.jpg",
+  "tile": 6,
+  "elapsedMs": 1791.7,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1.001,
+   "right": 1.002
+  }
+ },
+ {
+  "videoFrame": 636,
+  "videoSeconds": 25.44,
+  "stateID": 589,
+  "phase": "Idle \u00b7 Patient sitting",
+  "act": "idle",
+  "sheet": "sequence-025.jpg",
+  "tile": 0,
+  "elapsedMs": 4041.5,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1.001,
+   "right": 1.002
+  }
+ },
+ {
+  "videoFrame": 732,
+  "videoSeconds": 29.28,
+  "stateID": 681,
+  "phase": "Idle \u00b7 Patient sitting",
+  "act": "idle",
+  "sheet": "sequence-027.jpg",
+  "tile": 4,
+  "elapsedMs": 7874.8,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1.001,
+   "right": 1.002
+  }
+ },
+ {
+  "videoFrame": 776,
+  "videoSeconds": 31.04,
+  "stateID": 723,
+  "phase": "Idle \u00b7 Chin in hand",
+  "act": "idle",
+  "sheet": "sequence-029.jpg",
+  "tile": 5,
+  "elapsedMs": 9624.7,
+  "hatOwner": null,
+  "rightSupport": true,
+  "armScale": {
+   "left": 1.001,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 820,
+  "videoSeconds": 32.8,
+  "stateID": 766,
+  "phase": "Idle \u00b7 Chin in hand",
+  "act": "idle",
+  "sheet": "sequence-031.jpg",
+  "tile": 7,
+  "elapsedMs": 11416.3,
+  "hatOwner": null,
+  "rightSupport": true,
+  "armScale": {
+   "left": 1.001,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 864,
+  "videoSeconds": 34.56,
+  "stateID": 808,
+  "phase": "Idle \u00b7 Chin in hand",
+  "act": "idle",
+  "sheet": "sequence-033.jpg",
+  "tile": 9,
+  "elapsedMs": 13166.4,
+  "hatOwner": null,
+  "rightSupport": true,
+  "armScale": {
+   "left": 1.001,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 910,
+  "videoSeconds": 36.4,
+  "stateID": 852,
+  "phase": "Idle \u00b7 Chin in hand",
+  "act": "idle",
+  "sheet": "sequence-036.jpg",
+  "tile": 2,
+  "elapsedMs": 14999.6,
+  "hatOwner": null,
+  "rightSupport": true,
+  "armScale": {
+   "left": 1.001,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 950,
+  "videoSeconds": 38.0,
+  "stateID": 890,
+  "phase": "Idle \u00b7 Chin in hand",
+  "act": "idle",
+  "sheet": "sequence-038.jpg",
+  "tile": 2,
+  "elapsedMs": 16582.9,
+  "hatOwner": null,
+  "rightSupport": true,
+  "armScale": {
+   "left": 1.001,
+   "right": 1
+  }
+ },
+ {
+  "videoFrame": 996,
+  "videoSeconds": 39.84,
+  "stateID": 935,
+  "phase": "Idle \u00b7 Patient sitting",
+  "act": "idle",
+  "sheet": "sequence-039.jpg",
+  "tile": 6,
+  "elapsedMs": 18457.8,
+  "hatOwner": null,
+  "rightSupport": false,
+  "armScale": {
+   "left": 1.001,
+   "right": 1.002
+  }
+ }
+]

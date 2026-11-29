@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: disabled setup stays inert on a remote origin and endpoint is a fixed loopback GET
+ok 1 - disabled setup stays inert on a remote origin and endpoint is a fixed loopback GET
+  ---
+  duration_ms: 15.2181
+  type: 'test'
+  ...
+# Subtest: retained contradictions reject an entire polled batch and a covering snapshot quietly recovers
+ok 2 - retained contradictions reject an entire polled batch and a covering snapshot quietly recovers
+  ---
+  duration_ms: 2.1139
+  type: 'test'
+  ...
+# Subtest: heartbeat repeats cannot extend original expiry and mismatched provenance can never attach
+ok 3 - heartbeat repeats cannot extend original expiry and mismatched provenance can never attach
+  ---
+  duration_ms: 2.0785
+  type: 'test'
+  ...
+# Subtest: timeout, stop and restart never overlap a request or accept its late response
+ok 4 - timeout, stop and restart never overlap a request or accept its late response
+  ---
+  duration_ms: 1.0506
+  type: 'test'
+  ...
+# Subtest: oversize streamed bodies, HTTP failure and invalid UTF-8 cannot replace accepted facts
+ok 5 - oversize streamed bodies, HTTP failure and invalid UTF-8 cannot replace accepted facts
+  ---
+  duration_ms: 2.264
+  type: 'test'
+  ...
+# Subtest: streamed valid JSON at the byte limit is accepted and one byte over is rejected atomically
+ok 6 - streamed valid JSON at the byte limit is accepted and one byte over is rejected atomically
+  ---
+  duration_ms: 6.0061
+  type: 'test'
+  ...
+# Subtest: newer response times cannot refresh a rollback or replace the initial snapshot
+ok 7 - newer response times cannot refresh a rollback or replace the initial snapshot
+  ---
+  duration_ms: 1.1602
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 99.5969

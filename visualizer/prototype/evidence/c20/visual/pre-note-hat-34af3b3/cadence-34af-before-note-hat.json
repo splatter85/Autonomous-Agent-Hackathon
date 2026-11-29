@@ -1,0 +1,917 @@
+[
+  {
+    "case": "atlas-conservatory-local-normal",
+    "position": "per-video; server timing and encoder/compositor duplication are distinct",
+    "validVideoFrames": 1942,
+    "repeatedStampFrames": 179,
+    "expectedVideoFrameMs": 40,
+    "distinctStampRuns": 1763,
+    "longestInActivePhases": [
+      {
+        "ms": 320,
+        "startPTS": 3.92,
+        "endPTS": 4.24,
+        "act": "work",
+        "phase": "The intake prints a new assignment",
+        "stateID": 72,
+        "nextID": 79
+      },
+      {
+        "ms": 320,
+        "startPTS": 36.76,
+        "endPTS": 37.08,
+        "act": "idle",
+        "phase": "Idle \u00b7 Resting against one hand",
+        "stateID": 860,
+        "nextID": 867
+      },
+      {
+        "ms": 280,
+        "startPTS": 24.36,
+        "endPTS": 24.64,
+        "act": "idle",
+        "phase": "Idle \u00b7 Patient sitting",
+        "stateID": 562,
+        "nextID": 569
+      },
+      {
+        "ms": 280,
+        "startPTS": 28.88,
+        "endPTS": 29.16,
+        "act": "idle",
+        "phase": "Idle \u00b7 Patient sitting",
+        "stateID": 671,
+        "nextID": 677
+      },
+      {
+        "ms": 280,
+        "startPTS": 42.96,
+        "endPTS": 43.24,
+        "act": "idle",
+        "phase": "Idle \u00b7 Patient sitting",
+        "stateID": 1009,
+        "nextID": 1015
+      }
+    ],
+    "activeRuns120msOrLonger": 10,
+    "activeRuns200msOrLonger": 9,
+    "allMaxSampledTelemetryGapMs": 44.5,
+    "medianSampledTelemetryGapMs": 41.7,
+    "markerSkippedCount": 67,
+    "maxSkippedOnOneVideoChange": 6
+  },
+  {
+    "case": "atlas-conservatory-split-normal",
+    "position": "per-video; server timing and encoder/compositor duplication are distinct",
+    "validVideoFrames": 927,
+    "repeatedStampFrames": 86,
+    "expectedVideoFrameMs": 40,
+    "distinctStampRuns": 841,
+    "longestInActivePhases": [
+      {
+        "ms": 280,
+        "startPTS": 28.48,
+        "endPTS": 28.76,
+        "act": "work",
+        "phase": "Aligning the rolled result with the open carrier",
+        "stateID": 657,
+        "nextID": 664
+      },
+      {
+        "ms": 240,
+        "startPTS": 4.12,
+        "endPTS": 4.36,
+        "act": "work",
+        "phase": "The intake prints a new assignment",
+        "stateID": 72,
+        "nextID": 78
+      },
+      {
+        "ms": 240,
+        "startPTS": 25.28,
+        "endPTS": 25.52,
+        "act": "work",
+        "phase": "Folding and rolling the finished sheet",
+        "stateID": 580,
+        "nextID": 586
+      },
+      {
+        "ms": 160,
+        "startPTS": 25.08,
+        "endPTS": 25.24,
+        "act": "work",
+        "phase": "Setting the cap on the desk",
+        "stateID": 575,
+        "nextID": 579
+      },
+      {
+        "ms": 80,
+        "startPTS": 2.96,
+        "endPTS": 3.04,
+        "act": "work",
+        "phase": "Assignment capsule travelling into INTAKE",
+        "stateID": 45,
+        "nextID": 46
+      }
+    ],
+    "activeRuns120msOrLonger": 4,
+    "activeRuns200msOrLonger": 3,
+    "allMaxSampledTelemetryGapMs": 44.2,
+    "medianSampledTelemetryGapMs": 41.7,
+    "markerSkippedCount": 23,
+    "maxSkippedOnOneVideoChange": 6
+  },
+  {
+    "case": "atlas-observatory-dispatch-normal",
+    "position": "per-video; server timing and encoder/compositor duplication are distinct",
+    "validVideoFrames": 852,
+    "repeatedStampFrames": 84,
+    "expectedVideoFrameMs": 40,
+    "distinctStampRuns": 768,
+    "longestInActivePhases": [
+      {
+        "ms": 320,
+        "startPTS": 3.92,
+        "endPTS": 4.24,
+        "act": "work",
+        "phase": "The intake prints a new assignment",
+        "stateID": 72,
+        "nextID": 79
+      },
+      {
+        "ms": 280,
+        "startPTS": 22.08,
+        "endPTS": 22.36,
+        "act": "work",
+        "phase": "Folding and rolling the finished sheet",
+        "stateID": 507,
+        "nextID": 514
+      },
+      {
+        "ms": 280,
+        "startPTS": 25.28,
+        "endPTS": 25.56,
+        "act": "work",
+        "phase": "Aligning the rolled result with the open carrier",
+        "stateID": 584,
+        "nextID": 591
+      },
+      {
+        "ms": 200,
+        "startPTS": 21.84,
+        "endPTS": 22.04,
+        "act": "work",
+        "phase": "Setting the cap on the desk",
+        "stateID": 502,
+        "nextID": 506
+      },
+      {
+        "ms": 80,
+        "startPTS": 1.92,
+        "endPTS": 2.0,
+        "act": "work",
+        "phase": "Assignment capsule travelling into INTAKE",
+        "stateID": 24,
+        "nextID": 25
+      }
+    ],
+    "activeRuns120msOrLonger": 4,
+    "activeRuns200msOrLonger": 4,
+    "allMaxSampledTelemetryGapMs": 44.8,
+    "medianSampledTelemetryGapMs": 41.7,
+    "markerSkippedCount": 24,
+    "maxSkippedOnOneVideoChange": 6
+  },
+  {
+    "case": "atlas-observatory-review-normal",
+    "position": "per-video; server timing and encoder/compositor duplication are distinct",
+    "validVideoFrames": 310,
+    "repeatedStampFrames": 44,
+    "expectedVideoFrameMs": 40,
+    "distinctStampRuns": 266,
+    "longestInActivePhases": [
+      {
+        "ms": 240,
+        "startPTS": 4.04,
+        "endPTS": 4.28,
+        "act": "work",
+        "phase": "The intake prints a new assignment",
+        "stateID": 72,
+        "nextID": 78
+      },
+      {
+        "ms": 80,
+        "startPTS": 2.56,
+        "endPTS": 2.64,
+        "act": "work",
+        "phase": "Assignment capsule travelling into INTAKE",
+        "stateID": 37,
+        "nextID": 38
+      },
+      {
+        "ms": 80,
+        "startPTS": 3.08,
+        "endPTS": 3.16,
+        "act": "work",
+        "phase": "Assignment capsule travelling into INTAKE",
+        "stateID": 49,
+        "nextID": 51
+      },
+      {
+        "ms": 80,
+        "startPTS": 3.44,
+        "endPTS": 3.52,
+        "act": "work",
+        "phase": "Assignment capsule travelling into INTAKE",
+        "stateID": 58,
+        "nextID": 60
+      },
+      {
+        "ms": 80,
+        "startPTS": 3.56,
+        "endPTS": 3.64,
+        "act": "work",
+        "phase": "Assignment capsule travelling into INTAKE",
+        "stateID": 61,
+        "nextID": 62
+      }
+    ],
+    "activeRuns120msOrLonger": 1,
+    "activeRuns200msOrLonger": 1,
+    "allMaxSampledTelemetryGapMs": 42.2,
+    "medianSampledTelemetryGapMs": 41.7,
+    "markerSkippedCount": 8,
+    "maxSkippedOnOneVideoChange": 5
+  },
+  {
+    "case": "aureus-conservatory-local-normal",
+    "position": "per-video; server timing and encoder/compositor duplication are distinct",
+    "validVideoFrames": 1933,
+    "repeatedStampFrames": 167,
+    "expectedVideoFrameMs": 40,
+    "distinctStampRuns": 1766,
+    "longestInActivePhases": [
+      {
+        "ms": 280,
+        "startPTS": 4.32,
+        "endPTS": 4.6,
+        "act": "work",
+        "phase": "Reaching for the edge of the sheet",
+        "stateID": 81,
+        "nextID": 88
+      },
+      {
+        "ms": 280,
+        "startPTS": 25.52,
+        "endPTS": 25.8,
+        "act": "idle",
+        "phase": "Idle \u00b7 Patient sitting",
+        "stateID": 590,
+        "nextID": 597
+      },
+      {
+        "ms": 280,
+        "startPTS": 43.16,
+        "endPTS": 43.44,
+        "act": "idle",
+        "phase": "Idle \u00b7 Patient sitting",
+        "stateID": 1013,
+        "nextID": 1020
+      },
+      {
+        "ms": 280,
+        "startPTS": 45.72,
+        "endPTS": 46.0,
+        "act": "idle",
+        "phase": "Idle \u00b7 Relaxing",
+        "stateID": 1075,
+        "nextID": 1081
+      },
+      {
+        "ms": 280,
+        "startPTS": 47.88,
+        "endPTS": 48.16,
+        "act": "idle",
+        "phase": "Idle \u00b7 Relaxing",
+        "stateID": 1127,
+        "nextID": 1133
+      }
+    ],
+    "activeRuns120msOrLonger": 9,
+    "activeRuns200msOrLonger": 8,
+    "allMaxSampledTelemetryGapMs": 45.0,
+    "medianSampledTelemetryGapMs": 41.7,
+    "markerSkippedCount": 49,
+    "maxSkippedOnOneVideoChange": 6
+  },
+  {
+    "case": "aureus-conservatory-split-normal",
+    "position": "per-video; server timing and encoder/compositor duplication are distinct",
+    "validVideoFrames": 931,
+    "repeatedStampFrames": 88,
+    "expectedVideoFrameMs": 40,
+    "distinctStampRuns": 843,
+    "longestInActivePhases": [
+      {
+        "ms": 320,
+        "startPTS": 31.92,
+        "endPTS": 32.24,
+        "act": "work",
+        "phase": "Closing the carrier",
+        "stateID": 745,
+        "nextID": 752
+      },
+      {
+        "ms": 280,
+        "startPTS": 4.28,
+        "endPTS": 4.56,
+        "act": "work",
+        "phase": "Reaching for the edge of the sheet",
+        "stateID": 81,
+        "nextID": 88
+      },
+      {
+        "ms": 160,
+        "startPTS": 30.72,
+        "endPTS": 30.88,
+        "act": "work",
+        "phase": "Picking up the cap",
+        "stateID": 716,
+        "nextID": 720
+      },
+      {
+        "ms": 160,
+        "startPTS": 31.68,
+        "endPTS": 31.84,
+        "act": "work",
+        "phase": "Closing the carrier",
+        "stateID": 739,
+        "nextID": 743
+      },
+      {
+        "ms": 120,
+        "startPTS": 2.92,
+        "endPTS": 3.04,
+        "act": "work",
+        "phase": "Assignment capsule travelling into INTAKE",
+        "stateID": 49,
+        "nextID": 51
+      }
+    ],
+    "activeRuns120msOrLonger": 7,
+    "activeRuns200msOrLonger": 2,
+    "allMaxSampledTelemetryGapMs": 44.4,
+    "medianSampledTelemetryGapMs": 41.7,
+    "markerSkippedCount": 24,
+    "maxSkippedOnOneVideoChange": 6
+  },
+  {
+    "case": "aureus-observatory-dispatch-normal",
+    "position": "per-video; server timing and encoder/compositor duplication are distinct",
+    "validVideoFrames": 854,
+    "repeatedStampFrames": 82,
+    "expectedVideoFrameMs": 40,
+    "distinctStampRuns": 772,
+    "longestInActivePhases": [
+      {
+        "ms": 320,
+        "startPTS": 3.76,
+        "endPTS": 4.08,
+        "act": "work",
+        "phase": "Reaching for the edge of the sheet",
+        "stateID": 81,
+        "nextID": 88
+      },
+      {
+        "ms": 280,
+        "startPTS": 28.4,
+        "endPTS": 28.68,
+        "act": "work",
+        "phase": "Closing the carrier",
+        "stateID": 672,
+        "nextID": 679
+      },
+      {
+        "ms": 160,
+        "startPTS": 28.16,
+        "endPTS": 28.32,
+        "act": "work",
+        "phase": "Closing the carrier",
+        "stateID": 666,
+        "nextID": 670
+      },
+      {
+        "ms": 120,
+        "startPTS": 3.0,
+        "endPTS": 3.12,
+        "act": "work",
+        "phase": "Assignment capsule travelling into INTAKE",
+        "stateID": 62,
+        "nextID": 65
+      },
+      {
+        "ms": 120,
+        "startPTS": 27.24,
+        "endPTS": 27.36,
+        "act": "work",
+        "phase": "Picking up the cap",
+        "stateID": 644,
+        "nextID": 647
+      }
+    ],
+    "activeRuns120msOrLonger": 6,
+    "activeRuns200msOrLonger": 2,
+    "allMaxSampledTelemetryGapMs": 45.0,
+    "medianSampledTelemetryGapMs": 41.7,
+    "markerSkippedCount": 23,
+    "maxSkippedOnOneVideoChange": 6
+  },
+  {
+    "case": "aureus-observatory-review-normal",
+    "position": "per-video; server timing and encoder/compositor duplication are distinct",
+    "validVideoFrames": 309,
+    "repeatedStampFrames": 45,
+    "expectedVideoFrameMs": 40,
+    "distinctStampRuns": 264,
+    "longestInActivePhases": [
+      {
+        "ms": 280,
+        "startPTS": 4.36,
+        "endPTS": 4.64,
+        "act": "work",
+        "phase": "Reaching for the edge of the sheet",
+        "stateID": 81,
+        "nextID": 88
+      },
+      {
+        "ms": 120,
+        "startPTS": 3.56,
+        "endPTS": 3.68,
+        "act": "work",
+        "phase": "Assignment capsule travelling into INTAKE",
+        "stateID": 62,
+        "nextID": 65
+      },
+      {
+        "ms": 80,
+        "startPTS": 1.92,
+        "endPTS": 2.0,
+        "act": "work",
+        "phase": "Assignment capsule travelling into INTAKE",
+        "stateID": 23,
+        "nextID": 24
+      },
+      {
+        "ms": 80,
+        "startPTS": 2.92,
+        "endPTS": 3.0,
+        "act": "work",
+        "phase": "Assignment capsule travelling into INTAKE",
+        "stateID": 47,
+        "nextID": 48
+      },
+      {
+        "ms": 80,
+        "startPTS": 3.04,
+        "endPTS": 3.12,
+        "act": "work",
+        "phase": "Assignment capsule travelling into INTAKE",
+        "stateID": 49,
+        "nextID": 51
+      }
+    ],
+    "activeRuns120msOrLonger": 2,
+    "activeRuns200msOrLonger": 1,
+    "allMaxSampledTelemetryGapMs": 42.4,
+    "medianSampledTelemetryGapMs": 41.7,
+    "markerSkippedCount": 10,
+    "maxSkippedOnOneVideoChange": 6
+  },
+  {
+    "case": "nexus-conservatory-dispatch-normal",
+    "position": "per-video; server timing and encoder/compositor duplication are distinct",
+    "validVideoFrames": 854,
+    "repeatedStampFrames": 92,
+    "expectedVideoFrameMs": 40,
+    "distinctStampRuns": 762,
+    "longestInActivePhases": [
+      {
+        "ms": 240,
+        "startPTS": 4.28,
+        "endPTS": 4.52,
+        "act": "work",
+        "phase": "Reaching for the edge of the sheet",
+        "stateID": 81,
+        "nextID": 87
+      },
+      {
+        "ms": 240,
+        "startPTS": 16.12,
+        "endPTS": 16.36,
+        "act": "work",
+        "phase": "Writing with the nib on the paper",
+        "stateID": 365,
+        "nextID": 371
+      },
+      {
+        "ms": 240,
+        "startPTS": 22.0,
+        "endPTS": 22.24,
+        "act": "work",
+        "phase": "Setting the cap on the desk",
+        "stateID": 506,
+        "nextID": 512
+      },
+      {
+        "ms": 240,
+        "startPTS": 28.92,
+        "endPTS": 29.16,
+        "act": "work",
+        "phase": "Closing the carrier",
+        "stateID": 672,
+        "nextID": 678
+      },
+      {
+        "ms": 160,
+        "startPTS": 28.6,
+        "endPTS": 28.76,
+        "act": "work",
+        "phase": "Closing the carrier",
+        "stateID": 665,
+        "nextID": 668
+      }
+    ],
+    "activeRuns120msOrLonger": 7,
+    "activeRuns200msOrLonger": 4,
+    "allMaxSampledTelemetryGapMs": 42.2,
+    "medianSampledTelemetryGapMs": 41.7,
+    "markerSkippedCount": 31,
+    "maxSkippedOnOneVideoChange": 5
+  },
+  {
+    "case": "nexus-conservatory-review-normal",
+    "position": "per-video; server timing and encoder/compositor duplication are distinct",
+    "validVideoFrames": 310,
+    "repeatedStampFrames": 42,
+    "expectedVideoFrameMs": 40,
+    "distinctStampRuns": 268,
+    "longestInActivePhases": [
+      {
+        "ms": 280,
+        "startPTS": 4.28,
+        "endPTS": 4.56,
+        "act": "work",
+        "phase": "Reaching for the edge of the sheet",
+        "stateID": 81,
+        "nextID": 88
+      },
+      {
+        "ms": 80,
+        "startPTS": 1.92,
+        "endPTS": 2.0,
+        "act": "work",
+        "phase": "Assignment capsule travelling into INTAKE",
+        "stateID": 25,
+        "nextID": 26
+      },
+      {
+        "ms": 80,
+        "startPTS": 2.92,
+        "endPTS": 3.0,
+        "act": "work",
+        "phase": "Assignment capsule travelling into INTAKE",
+        "stateID": 49,
+        "nextID": 50
+      },
+      {
+        "ms": 80,
+        "startPTS": 3.48,
+        "endPTS": 3.56,
+        "act": "work",
+        "phase": "Assignment capsule travelling into INTAKE",
+        "stateID": 62,
+        "nextID": 64
+      },
+      {
+        "ms": 80,
+        "startPTS": 3.92,
+        "endPTS": 4.0,
+        "act": "work",
+        "phase": "The intake prints a new assignment",
+        "stateID": 73,
+        "nextID": 74
+      }
+    ],
+    "activeRuns120msOrLonger": 1,
+    "activeRuns200msOrLonger": 1,
+    "allMaxSampledTelemetryGapMs": 44.2,
+    "medianSampledTelemetryGapMs": 41.7,
+    "markerSkippedCount": 7,
+    "maxSkippedOnOneVideoChange": 6
+  },
+  {
+    "case": "nexus-observatory-local-normal",
+    "position": "per-video; server timing and encoder/compositor duplication are distinct",
+    "validVideoFrames": 1936,
+    "repeatedStampFrames": 175,
+    "expectedVideoFrameMs": 40,
+    "distinctStampRuns": 1761,
+    "longestInActivePhases": [
+      {
+        "ms": 320,
+        "startPTS": 28.88,
+        "endPTS": 29.2,
+        "act": "idle",
+        "phase": "Idle \u00b7 Patient sitting",
+        "stateID": 672,
+        "nextID": 679
+      },
+      {
+        "ms": 320,
+        "startPTS": 36.8,
+        "endPTS": 37.12,
+        "act": "idle",
+        "phase": "Idle \u00b7 Chin in hand",
+        "stateID": 862,
+        "nextID": 869
+      },
+      {
+        "ms": 280,
+        "startPTS": 4.28,
+        "endPTS": 4.56,
+        "act": "work",
+        "phase": "Reaching for the edge of the sheet",
+        "stateID": 81,
+        "nextID": 88
+      },
+      {
+        "ms": 280,
+        "startPTS": 43.04,
+        "endPTS": 43.32,
+        "act": "idle",
+        "phase": "Idle \u00b7 Patient sitting",
+        "stateID": 1011,
+        "nextID": 1018
+      },
+      {
+        "ms": 280,
+        "startPTS": 49.6,
+        "endPTS": 49.88,
+        "act": "idle",
+        "phase": "Idle \u00b7 Relaxing",
+        "stateID": 1169,
+        "nextID": 1176
+      }
+    ],
+    "activeRuns120msOrLonger": 11,
+    "activeRuns200msOrLonger": 9,
+    "allMaxSampledTelemetryGapMs": 44.4,
+    "medianSampledTelemetryGapMs": 41.7,
+    "markerSkippedCount": 59,
+    "maxSkippedOnOneVideoChange": 6
+  },
+  {
+    "case": "nexus-observatory-split-normal",
+    "position": "per-video; server timing and encoder/compositor duplication are distinct",
+    "validVideoFrames": 930,
+    "repeatedStampFrames": 98,
+    "expectedVideoFrameMs": 40,
+    "distinctStampRuns": 832,
+    "longestInActivePhases": [
+      {
+        "ms": 280,
+        "startPTS": 4.32,
+        "endPTS": 4.6,
+        "act": "work",
+        "phase": "Reaching for the edge of the sheet",
+        "stateID": 81,
+        "nextID": 88
+      },
+      {
+        "ms": 280,
+        "startPTS": 16.12,
+        "endPTS": 16.4,
+        "act": "work",
+        "phase": "Writing with the nib on the paper",
+        "stateID": 364,
+        "nextID": 371
+      },
+      {
+        "ms": 240,
+        "startPTS": 25.08,
+        "endPTS": 25.32,
+        "act": "work",
+        "phase": "Setting the cap on the desk",
+        "stateID": 579,
+        "nextID": 585
+      },
+      {
+        "ms": 240,
+        "startPTS": 31.96,
+        "endPTS": 32.2,
+        "act": "work",
+        "phase": "Closing the carrier",
+        "stateID": 744,
+        "nextID": 750
+      },
+      {
+        "ms": 120,
+        "startPTS": 15.56,
+        "endPTS": 15.68,
+        "act": "work",
+        "phase": "Writing with the nib on the paper",
+        "stateID": 351,
+        "nextID": 354
+      }
+    ],
+    "activeRuns120msOrLonger": 8,
+    "activeRuns200msOrLonger": 4,
+    "allMaxSampledTelemetryGapMs": 44.9,
+    "medianSampledTelemetryGapMs": 41.7,
+    "markerSkippedCount": 33,
+    "maxSkippedOnOneVideoChange": 6
+  },
+  {
+    "case": "pixel-conservatory-dispatch-normal",
+    "position": "per-video; server timing and encoder/compositor duplication are distinct",
+    "validVideoFrames": 853,
+    "repeatedStampFrames": 66,
+    "expectedVideoFrameMs": 40,
+    "distinctStampRuns": 787,
+    "longestInActivePhases": [
+      {
+        "ms": 240,
+        "startPTS": 3.44,
+        "endPTS": 3.68,
+        "act": "work",
+        "phase": "Assignment capsule travelling into INTAKE",
+        "stateID": 62,
+        "nextID": 68
+      },
+      {
+        "ms": 80,
+        "startPTS": 1.92,
+        "endPTS": 2.0,
+        "act": "work",
+        "phase": "Assignment capsule travelling into INTAKE",
+        "stateID": 26,
+        "nextID": 27
+      },
+      {
+        "ms": 80,
+        "startPTS": 2.92,
+        "endPTS": 3.0,
+        "act": "work",
+        "phase": "Assignment capsule travelling into INTAKE",
+        "stateID": 50,
+        "nextID": 51
+      },
+      {
+        "ms": 80,
+        "startPTS": 3.92,
+        "endPTS": 4.0,
+        "act": "work",
+        "phase": "The intake prints a new assignment",
+        "stateID": 74,
+        "nextID": 75
+      },
+      {
+        "ms": 80,
+        "startPTS": 4.32,
+        "endPTS": 4.4,
+        "act": "work",
+        "phase": "Reaching for the edge of the sheet",
+        "stateID": 83,
+        "nextID": 84
+      }
+    ],
+    "activeRuns120msOrLonger": 1,
+    "activeRuns200msOrLonger": 1,
+    "allMaxSampledTelemetryGapMs": 83.2,
+    "medianSampledTelemetryGapMs": 41.7,
+    "markerSkippedCount": 5,
+    "maxSkippedOnOneVideoChange": 5
+  },
+  {
+    "case": "pixel-conservatory-review-normal",
+    "position": "per-video; server timing and encoder/compositor duplication are distinct",
+    "validVideoFrames": 308,
+    "repeatedStampFrames": 41,
+    "expectedVideoFrameMs": 40,
+    "distinctStampRuns": 267,
+    "longestInActivePhases": [
+      {
+        "ms": 280,
+        "startPTS": 3.48,
+        "endPTS": 3.76,
+        "act": "work",
+        "phase": "Assignment capsule travelling into INTAKE",
+        "stateID": 62,
+        "nextID": 69
+      },
+      {
+        "ms": 80,
+        "startPTS": 1.92,
+        "endPTS": 2.0,
+        "act": "work",
+        "phase": "Assignment capsule travelling into INTAKE",
+        "stateID": 25,
+        "nextID": 26
+      },
+      {
+        "ms": 80,
+        "startPTS": 2.92,
+        "endPTS": 3.0,
+        "act": "work",
+        "phase": "Assignment capsule travelling into INTAKE",
+        "stateID": 49,
+        "nextID": 50
+      },
+      {
+        "ms": 80,
+        "startPTS": 3.92,
+        "endPTS": 4.0,
+        "act": "work",
+        "phase": "The intake prints a new assignment",
+        "stateID": 73,
+        "nextID": 74
+      },
+      {
+        "ms": 80,
+        "startPTS": 4.92,
+        "endPTS": 5.0,
+        "act": "work",
+        "phase": "Reaching for the edge of the sheet",
+        "stateID": 97,
+        "nextID": 98
+      }
+    ],
+    "activeRuns120msOrLonger": 1,
+    "activeRuns200msOrLonger": 1,
+    "allMaxSampledTelemetryGapMs": 42.8,
+    "medianSampledTelemetryGapMs": 41.7,
+    "markerSkippedCount": 6,
+    "maxSkippedOnOneVideoChange": 6
+  },
+  {
+    "case": "pixel-observatory-split-normal",
+    "position": "per-video; server timing and encoder/compositor duplication are distinct",
+    "validVideoFrames": 933,
+    "repeatedStampFrames": 72,
+    "expectedVideoFrameMs": 40,
+    "distinctStampRuns": 861,
+    "longestInActivePhases": [
+      {
+        "ms": 280,
+        "startPTS": 3.48,
+        "endPTS": 3.76,
+        "act": "work",
+        "phase": "Assignment capsule travelling into INTAKE",
+        "stateID": 62,
+        "nextID": 69
+      },
+      {
+        "ms": 80,
+        "startPTS": 1.92,
+        "endPTS": 2.0,
+        "act": "work",
+        "phase": "Assignment capsule travelling into INTAKE",
+        "stateID": 25,
+        "nextID": 26
+      },
+      {
+        "ms": 80,
+        "startPTS": 2.92,
+        "endPTS": 3.0,
+        "act": "work",
+        "phase": "Assignment capsule travelling into INTAKE",
+        "stateID": 49,
+        "nextID": 50
+      },
+      {
+        "ms": 80,
+        "startPTS": 3.92,
+        "endPTS": 4.0,
+        "act": "work",
+        "phase": "The intake prints a new assignment",
+        "stateID": 73,
+        "nextID": 74
+      },
+      {
+        "ms": 80,
+        "startPTS": 4.92,
+        "endPTS": 5.0,
+        "act": "work",
+        "phase": "Reaching for the edge of the sheet",
+        "stateID": 97,
+        "nextID": 98
+      }
+    ],
+    "activeRuns120msOrLonger": 1,
+    "activeRuns200msOrLonger": 1,
+    "allMaxSampledTelemetryGapMs": 45.0,
+    "medianSampledTelemetryGapMs": 41.7,
+    "markerSkippedCount": 6,
+    "maxSkippedOnOneVideoChange": 6
+  }
+]

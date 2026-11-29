@@ -1,0 +1,10 @@
+{
+  "passed": false,
+  "scope": "Preflight before any video was opened",
+  "requestedMonitorOrigin": [
+    -1950,
+    20
+  ],
+  "observedFailure": "Page.wait_for_function('screen.availLeft<0') timed out after 3500ms on the blank pre-navigation tab.",
+  "nextMeasurement": "DPI-aware Win32 bounds and visibility for this browser's own PID and native HWND."
+}

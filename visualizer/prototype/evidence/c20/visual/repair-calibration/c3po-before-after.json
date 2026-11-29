@@ -1,0 +1,178 @@
+[
+  [
+    {
+      "label": "Approach",
+      "videoFrame": 114,
+      "videoSeconds": 4.56,
+      "stateID": 100,
+      "phase": "Reaching for the edge of the sheet",
+      "act": "work",
+      "sheet": "sequence-004.jpg",
+      "tile": 0
+    },
+    {
+      "label": "Approach",
+      "videoFrame": 118,
+      "videoSeconds": 4.72,
+      "stateID": 101,
+      "phase": "Reaching for the edge of the sheet",
+      "act": "work",
+      "sheet": "sequence-004.jpg",
+      "tile": 0
+    }
+  ],
+  [
+    {
+      "label": "Just before handoff",
+      "videoFrame": 134,
+      "videoSeconds": 5.36,
+      "stateID": 119,
+      "phase": "Reaching for the edge of the sheet",
+      "act": "work",
+      "sheet": "sequence-005.jpg",
+      "tile": 0
+    },
+    {
+      "label": "Just before handoff",
+      "videoFrame": 138,
+      "videoSeconds": 5.52,
+      "stateID": 120,
+      "phase": "Reaching for the edge of the sheet",
+      "act": "work",
+      "sheet": "sequence-005.jpg",
+      "tile": 0
+    }
+  ],
+  [
+    {
+      "label": "Newly owned",
+      "videoFrame": 140,
+      "videoSeconds": 5.6,
+      "stateID": 125,
+      "phase": "Lifting and reading the assignment",
+      "act": "work",
+      "sheet": "sequence-005.jpg",
+      "tile": 3
+    },
+    {
+      "label": "Newly owned",
+      "videoFrame": 144,
+      "videoSeconds": 5.76,
+      "stateID": 126,
+      "phase": "Lifting and reading the assignment",
+      "act": "work",
+      "sheet": "sequence-005.jpg",
+      "tile": 3
+    }
+  ],
+  [
+    {
+      "label": "Read hold",
+      "videoFrame": 188,
+      "videoSeconds": 7.52,
+      "stateID": 171,
+      "phase": "Lifting and reading the assignment",
+      "act": "work",
+      "sheet": "sequence-007.jpg",
+      "tile": 7
+    },
+    {
+      "label": "Read hold",
+      "videoFrame": 192,
+      "videoSeconds": 7.68,
+      "stateID": 172,
+      "phase": "Lifting and reading the assignment",
+      "act": "work",
+      "sheet": "sequence-007.jpg",
+      "tile": 7
+    }
+  ],
+  [
+    {
+      "label": "Laydown",
+      "videoFrame": 222,
+      "videoSeconds": 8.88,
+      "stateID": 204,
+      "phase": "Lowering the sheet onto the work mat",
+      "act": "work",
+      "sheet": "sequence-009.jpg",
+      "tile": 4
+    },
+    {
+      "label": "Laydown",
+      "videoFrame": 226,
+      "videoSeconds": 9.04,
+      "stateID": 204,
+      "phase": "Lowering the sheet onto the work mat",
+      "act": "work",
+      "sheet": "sequence-009.jpg",
+      "tile": 4
+    }
+  ],
+  [
+    {
+      "label": "Just before release",
+      "videoFrame": 234,
+      "videoSeconds": 9.36,
+      "stateID": 215,
+      "phase": "Lowering the sheet onto the work mat",
+      "act": "work",
+      "sheet": "sequence-010.jpg",
+      "tile": 0
+    },
+    {
+      "label": "Just before release",
+      "videoFrame": 236,
+      "videoSeconds": 9.44,
+      "stateID": 214,
+      "phase": "Lowering the sheet onto the work mat",
+      "act": "work",
+      "sheet": "sequence-009.jpg",
+      "tile": 9
+    }
+  ],
+  [
+    {
+      "label": "Released / open",
+      "videoFrame": 248,
+      "videoSeconds": 9.92,
+      "stateID": 229,
+      "phase": "Picking up the pen",
+      "act": "work",
+      "sheet": "sequence-010.jpg",
+      "tile": 7
+    },
+    {
+      "label": "Released / open",
+      "videoFrame": 250,
+      "videoSeconds": 10.0,
+      "stateID": 227,
+      "phase": "Picking up the pen",
+      "act": "work",
+      "sheet": "sequence-010.jpg",
+      "tile": 6
+    }
+  ],
+  [
+    {
+      "label": "Writing",
+      "videoFrame": 352,
+      "videoSeconds": 14.08,
+      "stateID": 328,
+      "phase": "Writing with the nib on the paper",
+      "act": "work",
+      "sheet": "sequence-015.jpg",
+      "tile": 1
+    },
+    {
+      "label": "Writing",
+      "videoFrame": 352,
+      "videoSeconds": 14.08,
+      "stateID": 325,
+      "phase": "Writing with the nib on the paper",
+      "act": "work",
+      "sheet": "sequence-014.jpg",
+      "tile": 9
+    }
+  ]
+]

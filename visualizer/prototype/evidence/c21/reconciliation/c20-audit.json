@@ -1,0 +1,140 @@
+{
+  "schema": "c21-c20-source-tree-audit.v1",
+  "timestamp_utc": "2026-11-29T15:11:56.969102+00:00",
+  "source": "Windows Splatter; full Git object trees and sizes read from the existing polish checkout",
+  "refs": {
+    "frozen_base": {
+      "commit": "49c6163f31981b0e672c352dedc6237a2a72ec69",
+      "tree": "3a3a3595ca75d0be872a47903306557f90425242"
+    },
+    "original": {
+      "commit": "61023edc7abc62b3fa0f98939e329ff407c38f6d",
+      "tree": "34241f9b47ae4285fd685c212aa4c448b5ba1008"
+    },
+    "qualified": {
+      "commit": "119aed1c28cf104459035ccce24920ea83e65137",
+      "tree": "aef65bee6f24591da65accafbb4b0f2590a46122"
+    },
+    "polish": {
+      "commit": "f17219fc8d28c741bf6d2f402f6cd41ac39ac812",
+      "tree": "27785f9379049d154b43334d55ad18aa032bc5e6"
+    },
+    "main_at_pickup": {
+      "commit": "99500e870ddec3b691b37a02a65569b6dbe67090",
+      "tree": "d6313516f79e5bb70513cfe7e0311bcfcf4567c9"
+    }
+  },
+  "ancestry": "49c6163 common frozen production for both C20 refs and ancestor of polish; original contains one evidence successor and qualified contains two",
+  "canonical_evidence_root": "visualizer/prototype/evidence/c20",
+  "evidence_inventories": {
+    "original": {
+      "tree": "405b1b2cff9e5c30029acd3f1c4f959bbc3a59f2",
+      "entries": 927,
+      "blob_bytes": 279198799,
+      "modes": [
+        "100644"
+      ]
+    },
+    "qualified": {
+      "tree": "a880d041083d26428b9ae38daa5e957dac28c542",
+      "entries": 2876,
+      "blob_bytes": 852929412,
+      "modes": [
+        "100644"
+      ]
+    }
+  },
+  "paths_in_union": 2951,
+  "classes": {
+    "variant": {
+      "paths": 34,
+      "areas": {
+        "docs/campaigns/AGENT-VISUALIZER/README.md": 1,
+        "visualizer/CHECKPOINTS.md": 1,
+        "visualizer/prototype/evidence/c20/": 13,
+        "visualizer/prototype/qa/": 8,
+        "visualizer/prototype/work-notes/": 11
+      }
+    },
+    "original_only": {
+      "paths": 5,
+      "areas": {
+        "visualizer/prototype/evidence/c20/": 3,
+        "visualizer/prototype/qa/": 1,
+        "visualizer/prototype/work-notes/": 1
+      }
+    },
+    "both_same": {
+      "paths": 958,
+      "areas": {
+        "visualizer/prototype/evidence/c20/": 911,
+        "visualizer/prototype/qa/": 44,
+        "visualizer/prototype/work-notes/": 3
+      }
+    },
+    "qualified_only": {
+      "paths": 1954,
+      "areas": {
+        "visualizer/prototype/evidence/c20/": 1952,
+        "visualizer/prototype/qa/": 2
+      }
+    }
+  },
+  "matrix": {
+    "file": "c20-paths.tsv",
+    "sha256": "5d9481f1a25e167f87bbba1563f43a36e9c16fe2d1a7ce21c1f15c4cb0968878",
+    "bytes": 567868,
+    "blank_cell": "absent at that source ref",
+    "classification": "compared to frozen common base, independent of paths added by later polish or main"
+  },
+  "original_only": [
+    "visualizer/prototype/evidence/c20/.gitattributes",
+    "visualizer/prototype/evidence/c20/.gitignore",
+    "visualizer/prototype/evidence/c20/local-evidence-manifest.json",
+    "visualizer/prototype/qa/c20-touch-glyph.py",
+    "visualizer/prototype/work-notes/C20_CODEX_HANDOFF_20261128.md"
+  ],
+  "variants": [
+    "docs/campaigns/AGENT-VISUALIZER/README.md",
+    "visualizer/CHECKPOINTS.md",
+    "visualizer/prototype/evidence/c20/README.md",
+    "visualizer/prototype/evidence/c20/index.html",
+    "visualizer/prototype/evidence/c20/integration/file-manifest.json",
+    "visualizer/prototype/evidence/c20/integration/final-file-audit.json",
+    "visualizer/prototype/evidence/c20/robots/atlas.html",
+    "visualizer/prototype/evidence/c20/robots/atlas.md",
+    "visualizer/prototype/evidence/c20/robots/aureus.html",
+    "visualizer/prototype/evidence/c20/robots/aureus.md",
+    "visualizer/prototype/evidence/c20/robots/nexus.html",
+    "visualizer/prototype/evidence/c20/robots/nexus.md",
+    "visualizer/prototype/evidence/c20/robots/pixel.html",
+    "visualizer/prototype/evidence/c20/robots/pixel.md",
+    "visualizer/prototype/evidence/c20/visual/README.md",
+    "visualizer/prototype/qa/c20-audio-pump.py",
+    "visualizer/prototype/qa/c20-audio-qualification.py",
+    "visualizer/prototype/qa/c20-blower-cue.py",
+    "visualizer/prototype/qa/c20-build-index.py",
+    "visualizer/prototype/qa/c20-evidence-audit.py",
+    "visualizer/prototype/qa/c20-owner-preview.py",
+    "visualizer/prototype/qa/c20-source-audit.py",
+    "visualizer/prototype/qa/c20-visual-pump-native-compare.py",
+    "visualizer/prototype/work-notes/c20-audio-qualification.md",
+    "visualizer/prototype/work-notes/c20-closeout.md",
+    "visualizer/prototype/work-notes/c20-contract.md",
+    "visualizer/prototype/work-notes/c20-defect-register.md",
+    "visualizer/prototype/work-notes/c20-independent-review.md",
+    "visualizer/prototype/work-notes/c20-owner-reconciliation.md",
+    "visualizer/prototype/work-notes/c20-q1-preparation.md",
+    "visualizer/prototype/work-notes/c20-runtime-qualification.md",
+    "visualizer/prototype/work-notes/c20-runtime-real-time-review.md",
+    "visualizer/prototype/work-notes/c20-visual-qualification.md",
+    "visualizer/prototype/work-notes/c20-visual-review.md"
+  ],
+  "qualification_authority": "The qualified branch C20 closeout and isolated-delivery-boundary record credit only the original Astra qualification lanes; the recovery branch remains ancillary. Historical capture sources and times stand. C20 does not qualify the integrated D or live producer.",
+  "recommendation": [
+    "Preserve the qualified evidence subtree at its canonical path with exact Git object/tree equality. Take qualified C20 QA and work notes. Two preexisting C20 note blobs on polish equal the frozen base.",
+    "Preserve current campaign and CHECKPOINTS with C20 historical entries integrated separately and C21 current pickup. Preserve unrelated Builder/main work and all integrated polish runtime.",
+    "Keep the five original-only files and 34 variants independently addressable via immutable refs/blobs. The original ignore rule would hide new canonical evidence if activated. Prefer a scoped ancillary snapshot for unique recovery data.",
+    "Verify C21 unit suite, source/destination checks at integrated target, Git blob/tree readback, one consolidated native board/NAV/RAM and remote publication. Keep subjective owner acceptance separated."
+  ]
+}

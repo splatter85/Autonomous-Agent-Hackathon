@@ -1,0 +1,26 @@
+{
+  "config": {
+    "robot": "aureus",
+    "room": "observatory",
+    "outcome": "dispatch",
+    "reduced": true,
+    "desk": "maple",
+    "tube": "original",
+    "record": false
+  },
+  "source": "a61fc64e13aa12c3a1a85e660ff3d617aae1cc92",
+  "chrome": "158.0.8127.37",
+  "physicalAudioMuted": true,
+  "headed": true,
+  "viewport": {
+    "width": 1600,
+    "height": 1000
+  },
+  "deviceScaleFactor": 1,
+  "calibration": null,
+  "clock": "native",
+  "errors": [
+    "TimeoutError('Page.wait_for_function: Timeout 30000ms exceeded.')"
+  ],
+  "sourceURL": "http://127.0.0.1:56020/prototype/"
+}
