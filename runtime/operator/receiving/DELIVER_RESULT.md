@@ -6,11 +6,11 @@ Put the result where the order says. Email gets one same-thread reply to the ori
 
 ## When to use
 
-After the report is written and verified, for an order that [Match the shipment](MATCH_SHIPMENT.md) registered as `new` or `revision`. Duplicates and stale items get no reply.
+After the report is written and verified, for an order that [Match the shipment](MATCH_SHIPMENT.md) registered as `new` or `revision` and that is still the current submission for its shipment. Duplicates, stale items and superseded orders get no reply.
 
 ## Inputs and outputs
 
-- **In:** the order number; the reply body, which you write to a file in `output/` (for example `output/replies/000003-body.txt`); the original sender exactly as registered; the desk's own sandbox address (the mailbox the inbox reads); the loopback SMTP host and port of the desk's Mailpit.
+- **In:** the order number; the reply body, which you write to a file in `output/` (for example `output/replies/000003-body.txt`); the original sender from the order's labelled `From:` line, exactly as registered; the desk's own sandbox address (the mailbox the inbox reads); the loopback SMTP host and port of the desk's Mailpit.
 - **Out:** for email, one message with `In-Reply-To` and `References` set to the original Message-ID, a copy at `output/replies/N.eml`, and the reply state in the ledger. For a desk drop, the report at its output path and nothing sent.
 
 ## Needs
@@ -41,4 +41,12 @@ A terminal with Python 3.12 or later, and the desk's Mailpit on loopback: SMTP f
 
 ## If something fails
 
-The script refuses a recipient other than the original sender, any address outside the reserved test domains, a non-loopback SMTP host or Mailpit, a desk drop, a duplicate or stale order, and a second send. A refusal is the intended limit. Do not get round it with another tool, the shell or a browser. If the order's reply destination looks wrong, for example because the order names a different Reply-To, that is Intake's to leave out: put a note in the review pile and ask the Director. Report a script defect to the Builder.
+The script refuses:
+
+- a recipient other than the original sender;
+- any address outside the reserved test domains;
+- a non-loopback SMTP host;
+- a Mailpit address that is not `http://` on a numeric loopback address with a port (it follows no redirect);
+- a desk drop;
+- a duplicate, stale or superseded order;
+- a second send. A refusal is the intended limit. Do not get round it with another tool, the shell or a browser. If the order's reply destination looks wrong, for example because the order names a different Reply-To, that is Intake's to leave out: put a note in the review pile and ask the Director. Report a script defect to the Builder.

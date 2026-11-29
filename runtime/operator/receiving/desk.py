@@ -1,7 +1,7 @@
-"""Shared, model-free helpers for the receiving skills: desk path guard and table reading.
+"""Shared, model-free helpers for the receiving skills: desk path guard, order fields and table reading.
 
 Every path is resolved inside the desk root. Outside material (inbox, originals, raw desk drops
-and the inbox staging area) is refused, and writes are limited to the desk's output folder.
+and the inbox staging area) is refused at any depth, and writes are limited to the output folder.
 """
 import csv
 import hashlib
@@ -29,6 +29,8 @@ QUANTITY = {
              'received_units', 'received_qty', 'qty_received'),
 }
 GENERIC_QUANTITY = ('quantity', 'qty', 'units')
+# A whole number, or one with clean thousands groups (1,500). "1,5" is unreadable, not 15.
+WHOLE_NUMBER = re.compile(r'\d+|\d{1,3}(?:,\d{3})+')
 
 
 class DeskError(ValueError):
@@ -52,8 +54,9 @@ def inside(root: Path, value, *, write: bool = False) -> Path:
         raise DeskError(f'path is outside the desk: {value}') from None
     if not parts:
         raise DeskError(f'path names the desk root itself: {value}')
-    if parts[0].lower() in FORBIDDEN:
-        raise DeskError(f'{parts[0]}/ holds outside material; work from the order folder instead: {value}')
+    for part in parts:
+        if part.lower() in FORBIDDEN:
+            raise DeskError(f'{part}/ holds outside material; work from the order folder instead: {value}')
     if write and parts[0].lower() != 'output':
         raise DeskError(f'writes are limited to the desk output folder: {value}')
     return path
@@ -76,6 +79,32 @@ def complete_order_text(root: Path, order: str) -> str:
     return text
 
 
+def order_field(text: str, label: str) -> str | None:
+    """The value of the order's own labelled line, e.g. `From: a@b.test` or `- **Message-ID:** <x@y>`.
+
+    Only a line that starts with the label counts; an address mentioned in a sentence does not.
+    Two different values for one label are a conflict to resolve, not a choice.
+    """
+    pattern = re.compile(rf'\s*(?:[-*]\s+)?(?:\*\*)?{re.escape(label)}\s*:\s*(?:\*\*)?\s*(.*?)\s*',
+                         re.IGNORECASE)
+    values = set()
+    for line in text.splitlines():
+        match = pattern.fullmatch(line)
+        if match and match[1].strip('`* '):
+            values.add(match[1].strip('`* '))
+    if len(values) > 1:
+        raise DeskError(f'the order has more than one {label} line ({", ".join(sorted(values))}); ask Intake')
+    return values.pop() if values else None
+
+
+def norm_id(value: str) -> str:
+    """Purchase order, shipment and item IDs match regardless of case and spacing."""
+    return re.sub(r'\s+', ' ', value or '').strip().upper()
+
+
+sku_key = norm_id
+
+
 def write_text(path: Path, text: str) -> None:
     """Write through a temporary sibling and replace, so a reader never sees half a file."""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -96,7 +125,12 @@ def _rows(path: Path) -> list[list[str]]:
     text = path.read_text(encoding='utf-8-sig')
     if path.suffix.lower() == '.csv':
         return [row for row in csv.reader(io.StringIO(text, newline='')) if any(c.strip() for c in row)]
-    table = [line.strip() for line in text.splitlines() if line.strip().startswith('|')]
+    table = []
+    for line in text.splitlines():  # the first table only; a later table is not data rows
+        if line.strip().startswith('|'):
+            table.append(line.strip())
+        elif table:
+            break
     rows = []
     for line in table:
         cells = [cell.strip() for cell in line.strip('|').split('|')]
@@ -144,8 +178,7 @@ def read_table(path: Path, kind: str, overrides: dict | None = None) -> dict:
         if not cell['sku']:
             issues.append(f'{path.name} row {number}: blank item code; row not used')
             continue
-        quantity = cell['qty'].replace(',', '')
-        qty = int(quantity) if re.fullmatch(r'\d+', quantity) else None
+        qty = int(cell['qty'].replace(',', '')) if WHOLE_NUMBER.fullmatch(cell['qty']) else None
         if qty is None:
             issues.append(f'{path.name} row {number}: quantity {cell["qty"]!r} for {cell["sku"]} '
                           'is not a whole number; left unreadable')
@@ -154,33 +187,34 @@ def read_table(path: Path, kind: str, overrides: dict | None = None) -> dict:
     return {'path': path, 'columns': chosen, 'rows': out, 'issues': issues}
 
 
-def sku_key(sku: str) -> str:
-    return re.sub(r'\s+', ' ', sku).strip().upper()
+def add_line(totals: dict, issues: list, label: str, row: dict) -> None:
+    """Add one row to per-item totals; a repeated item is added and noted, never silently merged."""
+    key = sku_key(row['sku'])
+    if key in totals:
+        issues.append(f'{label}: {row["sku"]} appears on more than one line; lines added')
+        totals[key] = None if totals[key] is None or row['qty'] is None else totals[key] + row['qty']
+    else:
+        totals[key] = row['qty']
 
 
 def slip_lines(table: dict, po: str, shipment: str) -> tuple[dict, list[str]]:
     """Total a slip's lines per item for one PO and shipment. Returns ({sku: qty|None}, issues)."""
     lines, issues = {}, list(table['issues'])
+    name = table['path'].name
     for row in table['rows']:
-        if row['po'] and row['po'] != po:
-            issues.append(f'{table["path"].name} row {row["row"]}: purchase order {row["po"]} is not {po}; '
-                          'row not used')
+        if row['po'] and norm_id(row['po']) != norm_id(po):
+            issues.append(f'{name} row {row["row"]}: purchase order {row["po"]} is not {po}; row not used')
             continue
-        if row['shipment'] and row['shipment'] != shipment:
-            issues.append(f'{table["path"].name} row {row["row"]}: shipment {row["shipment"]} is not '
-                          f'{shipment}; row not used')
+        if row['shipment'] and norm_id(row['shipment']) != norm_id(shipment):
+            issues.append(f'{name} row {row["row"]}: shipment {row["shipment"]} is not {shipment}; row not used')
             continue
-        key = sku_key(row['sku'])
-        if key in lines:
-            issues.append(f'{table["path"].name}: {row["sku"]} appears on more than one line; lines added')
-            lines[key] = None if lines[key] is None or row['qty'] is None else lines[key] + row['qty']
-        else:
-            lines[key] = row['qty']
+        add_line(lines, issues, name, row)
     return lines, issues
 
 
 def fingerprint(po: str, shipment: str, lines: dict) -> str:
-    body = json.dumps([po, shipment, sorted((k, v) for k, v in lines.items())], separators=(',', ':'))
+    body = json.dumps([norm_id(po), norm_id(shipment), sorted((k, v) for k, v in lines.items())],
+                      separators=(',', ':'))
     return hashlib.sha256(body.encode('utf-8')).hexdigest()
 
 

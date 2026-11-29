@@ -8,37 +8,41 @@
 --from-ledger uses only the current slip of each shipment for the PO, so a revision replaces the
 earlier slip instead of adding to it. Two slips for one shipment are refused. Each item gets three
 comparisons: slip vs PO (paperwork), dock count vs slip (physical) and dock count vs PO (received
-against ordered). Over, short, wrong-item, unlisted and unreadable lines are flagged; nothing is
-invented for a missing or unreadable value. Judgment about what a difference means stays with the
-Worker. --verify-report checks that a written report names the PO, each shipment, the order number
-of each current slip (with --from-ledger) and every flagged item; it exits 1 and lists what is
-missing otherwise.
+against ordered). Over, short, wrong-item, unlisted, not-listed and unreadable lines are flagged. An
+item missing from one source is reported as not listed there, never as a computed shortfall, and
+nothing is invented for an unreadable value. A repeated item line in any source is added and noted.
+Judgment about what a difference means stays with the Worker.
+
+--verify-report checks that a written report names the PO, each shipment, the order number of each
+current slip (with --from-ledger) and every flagged item as whole tokens; that the lines naming each
+flagged item carry its quantities and difference amounts; and that the report is not older than the
+latest ledger change for the PO. It exits 1 and lists what is missing otherwise.
 """
 import argparse
 import hashlib
 import json
+import re
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import ledger as ledger_module
-from desk import (DeskError, desk_root, fingerprint, inside, parse_columns, read_table, sku_key, slip_lines,
-                  write_text)
+from desk import (DeskError, add_line, desk_root, fingerprint, inside, norm_id, parse_columns, read_table,
+                  slip_lines, write_text)
+
+AGE_SLACK_SECONDS = 2
 
 
 def _totals(table: dict, po: str, shipments: set | None, label: str) -> tuple[dict, list[str]]:
     totals, issues, other = {}, list(table['issues']), set()
     for row in table['rows']:
-        if row['po'] and row['po'] != po:
+        if row['po'] and norm_id(row['po']) != norm_id(po):
             issues.append(f'{label} row {row["row"]}: purchase order {row["po"]} is not {po}; row not used')
             continue
-        if shipments is not None and row['shipment'] and row['shipment'] not in shipments:
+        if shipments is not None and row['shipment'] and norm_id(row['shipment']) not in shipments:
             other.add(row['shipment'])
             continue
-        key = sku_key(row['sku'])
-        if key in totals:
-            totals[key] = None if totals[key] is None or row['qty'] is None else totals[key] + row['qty']
-        else:
-            totals[key] = row['qty']
+        add_line(totals, issues, label, row)
     for shipment in sorted(other):
         issues.append(f'{label} has rows for shipment {shipment}, which has no current slip; not compared')
     return totals, issues
@@ -47,14 +51,18 @@ def _totals(table: dict, po: str, shipments: set | None, label: str) -> tuple[di
 def _compare(left, right, has_left: bool, has_right: bool, names: tuple) -> dict | None:
     """Compare LEFT (e.g. shipped) with RIGHT (e.g. ordered).
 
-    NAMES = (over text, short text, flag and text for an item present on the left only).
+    NAMES = (over text, short text, flag and text for an item on the left only, text for an item on
+    the right only). An item missing from one side is never treated as a quantity of zero.
     """
-    over, short, missing_flag, missing_text = names
+    over, short, left_only_flag, left_only_text, right_only_text = names
     if has_left and not has_right:
-        return {'flag': missing_flag, 'text': missing_text}
-    if left is None and has_left or right is None and has_right:
+        return {'flag': left_only_flag, 'text': left_only_text}
+    if has_right and not has_left:
+        return {'flag': 'not-listed', 'text': right_only_text}
+    if not has_left:
+        return None
+    if left is None or right is None:
         return {'flag': 'unreadable', 'text': 'quantity unreadable; check the source'}
-    left, right = left or 0, right or 0
     if left > right:
         return {'flag': 'over', 'by': left - right, 'text': f'{over} by {left - right}'}
     if left < right:
@@ -64,28 +72,29 @@ def _compare(left, right, has_left: bool, has_right: bool, names: tuple) -> dict
 
 def reconcile(root: Path, *, po: str, purchase_order, dock_count, slips=None, from_ledger: bool = False,
               columns: dict | None = None) -> dict:
-    columns = columns or {}
+    columns, po = columns or {}, norm_id(po)
     if from_ledger == bool(slips):
         raise DeskError('give either --from-ledger or one or more --slip SHIPMENT=PATH')
     sources = []
     if from_ledger:
         for item in ledger_module.current(root, po):
-            sources.append((item['shipment'], item['slip'], item['order'], item['fingerprint']))
+            sources.append((item['shipment'], item['slip'], item['order'], item['fingerprint'],
+                            item['registered_at']))
         if not sources:
             raise DeskError(f'the ledger has no registered shipment for {po}')
     else:
         for value in slips:
             shipment, sep, path = value.partition('=')
-            if not sep or not shipment or not path:
+            if not sep or not shipment.strip() or not path:
                 raise DeskError(f'--slip expects SHIPMENT=PATH, got {value!r}')
-            sources.append((shipment, path, None, None))
+            sources.append((norm_id(shipment), path, None, None, None))
     names = [s[0] for s in sources]
     repeated = sorted({n for n in names if names.count(n) > 1})
     if repeated:
         raise DeskError(f'more than one slip for shipment {", ".join(repeated)}; use the current one only '
                         '(the ledger knows which) so the shipment is not counted twice')
     shipped, issues, used = {}, [], []
-    for shipment, path, order, expected in sources:
+    for shipment, path, order, expected, registered_at in sources:
         slip_path = inside(root, path)
         lines, slip_issues = slip_lines(read_table(slip_path, 'slip', columns.get('slip')), po, shipment)
         if expected and fingerprint(po, shipment, lines) != expected:
@@ -97,7 +106,7 @@ def reconcile(root: Path, *, po: str, purchase_order, dock_count, slips=None, fr
             else:
                 shipped[key] = qty
         used.append({'shipment': shipment, 'slip': slip_path.relative_to(root).as_posix(), 'order': order,
-                     'sha256': hashlib.sha256(slip_path.read_bytes()).hexdigest()})
+                     'registered_at': registered_at, 'sha256': hashlib.sha256(slip_path.read_bytes()).hexdigest()})
     po_path, dock_path = inside(root, purchase_order), inside(root, dock_count)
     ordered, po_issues = _totals(read_table(po_path, 'po', columns.get('po')), po, None, po_path.name)
     counted, dock_issues = _totals(read_table(dock_path, 'dock', columns.get('dock')), po, set(names),
@@ -109,11 +118,11 @@ def reconcile(root: Path, *, po: str, purchase_order, dock_count, slips=None, fr
         in_po, in_slip, in_dock = sku in ordered, sku in shipped, sku in counted
         checks = {
             'slip_vs_po': _compare(s, o, in_slip, in_po, ('over-shipped', 'short-shipped', 'wrong-item',
-                                                          'wrong item: on slip, not on PO')),
+                                                          'wrong item: on slip, not on PO', 'not on slip')),
             'dock_vs_slip': _compare(c, s, in_dock, in_slip, ('dock over slip', 'dock short of slip', 'unlisted',
-                                                               'received but not on slip')),
+                                                               'received but not on slip', 'not in dock count')),
             'dock_vs_po': _compare(c, o, in_dock, in_po, ('over-received', 'short-received', 'wrong-item',
-                                                           'wrong item received: not on PO')),
+                                                           'wrong item received: not on PO', 'not in dock count')),
         }
         lines.append({'sku': sku, 'ordered': o if in_po else None, 'shipped': s if in_slip else None,
                       'counted': c if in_dock else None, 'on_po': in_po, 'on_slip': in_slip, 'counted_at_dock': in_dock,
@@ -152,15 +161,45 @@ def markdown(result: dict) -> str:
     return '\n'.join(out) + '\n'
 
 
+def _has_token(text: str, token: str) -> bool:
+    """TOKEN as a whole word: PO-1 does not match PO-10, A1 does not match A10."""
+    return re.search(rf'(?<![A-Z0-9_-]){re.escape(token.upper())}(?![A-Z0-9_-])', text) is not None
+
+
+def _has_number(text: str, number: int) -> bool:
+    forms = {str(number), f'{number:,}'}
+    # Not part of a larger number or an ID such as PO-OP2-731; a signed "-1" still counts.
+    return any(re.search(rf'(?<![\dA-Z,])(?<![A-Z0-9]-){re.escape(form)}(?![\d,]|\.\d)', text) for form in forms)
+
+
 def verify_report(root: Path, result: dict, report) -> list[str]:
     path = inside(root, report, write=True)
     if not path.is_file():
         return [f'report not found at {path}']
+    missing = []
+    # File times can lag the precise clock by a timer tick; the slack covers that, not a stale report.
+    written = datetime.fromtimestamp(path.stat().st_mtime, timezone.utc) + timedelta(seconds=AGE_SLACK_SECONDS)
+    for slip in result['slips']:
+        if slip.get('registered_at') and written < datetime.fromisoformat(slip['registered_at']):
+            missing.append(f'report is older than order {slip["order"]} registered for {slip["shipment"]}; '
+                           'rewrite it from the ledger')
     text = path.read_text(encoding='utf-8-sig').upper()
     # The current order numbers catch a report that was not rewritten after a revision.
     wanted = ([result['po']] + [s['shipment'] for s in result['slips']]
               + [s['order'] for s in result['slips'] if s['order']] + result['flagged'])
-    return [f'report does not mention {item}' for item in wanted if item.upper() not in text]
+    missing += [f'report does not mention {item}' for item in wanted if not _has_token(text, item)]
+    lines = text.splitlines()
+    for line in result['lines']:
+        if not line['flagged'] or not _has_token(text, line['sku']):
+            continue
+        context = '\n'.join(row for row in lines if _has_token(row, line['sku']))
+        numbers = [line[k] for k in ('ordered', 'shipped', 'counted') if line[k] is not None]
+        numbers += [check['by'] for check in (line['slip_vs_po'], line['dock_vs_slip'], line['dock_vs_po'])
+                    if check and 'by' in check]
+        for number in dict.fromkeys(numbers):
+            if not _has_number(context, number):
+                missing.append(f'report lines for {line["sku"]} do not show {number}')
+    return missing
 
 
 def main(argv=None) -> int:
@@ -174,7 +213,7 @@ def main(argv=None) -> int:
     parser.add_argument('--columns', action='append', help='KIND:ROLE=HEADER when a header is not recognised')
     parser.add_argument('--format', choices=('md', 'json'), default='md')
     parser.add_argument('--out', help='also write the Markdown table to this path in the output folder')
-    parser.add_argument('--verify-report', help='check a written report names the PO, shipments and flagged items')
+    parser.add_argument('--verify-report', help='check a written report against the current reconciliation')
     args = parser.parse_args(argv)
     try:
         root = desk_root(args.root)

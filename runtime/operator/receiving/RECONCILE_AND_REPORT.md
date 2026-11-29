@@ -33,7 +33,7 @@ File reads in the desk, a terminal with Python 3.12 or later, and writes to `out
    - **Dock vs slip (physical):** what was counted against what the slip claims.
    - **Dock vs PO:** what was received against what was ordered.
 
-   `unreadable` means a quantity could not be read. It is never treated as zero.
+   `unreadable` means a quantity could not be read, and `not on slip` or `not in dock count` means the item is missing from that source. Neither is ever treated as zero or turned into a shortfall. An item that appears on more than one line in any source is added up and listed in the data notes.
 4. Write the report at its destination:
    - the purchase order, each shipment with its order number, and any superseded order;
    - the difference table;
@@ -46,7 +46,13 @@ File reads in the desk, a terminal with Python 3.12 or later, and writes to `out
 
 ## Verify
 
-Run the same command with `--verify-report output/receiving-report-PO-1.md`. It exits 0 only when the report names the purchase order, every current shipment with the order number of its current slip, and every flagged item. A report not rewritten after a revision fails this check. Then read the report at its destination to the end, and check that its numbers match the reconciler's table.
+Run the same command with `--verify-report output/receiving-report-PO-1.md`. It exits 0 only when all of the following hold:
+
+- the report names the purchase order, every current shipment with the order number of its current slip, and every flagged item, each as a whole word;
+- the lines that name each flagged item show its quantities and difference amounts;
+- the report is newer than the latest ledger registration for the purchase order.
+
+A report not rewritten after a revision fails this check. Then read the report at its destination to the end, and check that its numbers match the reconciler's table.
 
 ## If something fails
 

@@ -7,6 +7,9 @@ ROOT = Path(__file__).resolve().parent
 PROMPT = ROOT.parents[1] / 'setup/PROMPT_02_BUILD_OPERATOR_V0_14.md'
 EXPECTED_COMPONENTS = {'OPERATOR.md', 'SKILLS.md', 'LESSONS.md',
                        'DIRECTOR_ADVICE.md', 'ITERATIVE_RESEARCH.md', 'TASK_BOUNDARY.md', 'README.md'}
+# Prompt 3 skill procedures the menu may link, exactly.
+RECEIVING_SKILLS = {'receiving/MATCH_SHIPMENT.md', 'receiving/RECONCILE_AND_REPORT.md',
+                    'receiving/DELIVER_RESULT.md'}
 
 
 class OperatorSourceTest(unittest.TestCase):
@@ -23,10 +26,7 @@ class OperatorSourceTest(unittest.TestCase):
             text = (ROOT / name).read_text(encoding='utf-8')
             for link in re.findall(r'\]\(([^)]+)\)', text):
                 with self.subTest(document=name, link=link):
-                    # Prompt 3 skill procedures live in receiving/; everything else is a suit component.
-                    if not link.startswith('receiving/'):
-                        self.assertIn(link, EXPECTED_COMPONENTS)
-                    self.assertTrue((ROOT / link).resolve().is_relative_to(ROOT))
+                    self.assertIn(link, EXPECTED_COMPONENTS | RECEIVING_SKILLS)
                     self.assertTrue((ROOT / link).is_file())
 
     def test_task_boundary_names_the_objective_guide_menu_and_notes(self):

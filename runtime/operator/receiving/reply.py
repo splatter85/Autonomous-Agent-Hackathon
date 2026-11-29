@@ -7,15 +7,17 @@
   python -B reply.py --root DESK settle --order 000003 --not-sent
 
 send refuses unless the order is registered in the ledger as new or revised information that came
-by email, the address is exactly the sender recorded from the order, both addresses use reserved
-test domains, and the SMTP host is loopback. It sets In-Reply-To and References to the original
-Message-ID, keeps a copy in output/replies/ORDER.eml, and records the reply in the ledger before
-sending, so a second send for the same order is refused. A send whose outcome is unknown stays
-"pending": run check (read-only, counts this reply's Message-ID in the loopback Mailpit) before
-anything else. settle --not-sent is for a pending reply that check did not find.
+by email and is still the current submission for its shipment, the address is exactly the sender
+from the order's labelled From: line, both addresses use reserved test domains, and the SMTP host
+is loopback. It sets In-Reply-To and References to the order's Message-ID, keeps a copy in
+output/replies/ORDER.eml, and records the reply in the ledger before sending, so a second send for
+the same order is refused. A send whose outcome is unknown stays "pending": run check (read-only,
+counts this reply's Message-ID in the numeric-loopback Mailpit over plain HTTP, following no
+redirect) before anything else. settle --not-sent is for a pending reply that check did not find.
 """
 import argparse
 import hashlib
+import http.client
 import ipaddress
 import json
 import re
@@ -25,8 +27,7 @@ from email import policy
 from email.message import EmailMessage
 from email.utils import formatdate
 from pathlib import Path
-from urllib.parse import urlsplit
-from urllib.request import urlopen
+from urllib.parse import urlencode, urlsplit
 
 import ledger as ledger_module
 from desk import DeskError, complete_order_text, desk_root, inside
@@ -83,6 +84,9 @@ def send(root: Path, *, order: str, to: str, from_address: str, body_file, smtp_
         raise DeskError(f'order {order} is {entry["status"]}'
                         + (f' of order {entry["duplicate_of"]}' if entry.get('duplicate_of') else '')
                         + ': no new receiving work, so no reply')
+    if record['current'] != order:
+        raise DeskError(f'order {order} has been superseded by order {record["current"]} for {record["shipment"]}; '
+                        'answer the current information only')
     reply = entry['reply']
     if reply['state'] == 'sent':
         return {'status': 'already-sent', 'order': order, 'message_id': reply['reply_message_id']}
@@ -91,8 +95,9 @@ def send(root: Path, *, order: str, to: str, from_address: str, body_file, smtp_
     to = sandbox_address(to, 'recipient')
     if to.lower() != reply['to'].lower():
         raise DeskError(f'order {order} may be answered only to its original sender {reply["to"]}, not {to}')
-    if reply['to'].lower() not in complete_order_text(root, order).lower():
-        raise DeskError(f'the recorded sender no longer appears in order {order}; check the order')
+    target = ledger_module.reply_target(complete_order_text(root, order), order)
+    if (target['to'].lower(), target['message_id']) != (reply['to'].lower(), reply['message_id']):
+        raise DeskError(f'order {order} From:/Message-ID: lines no longer match the ledger; check the order')
     from_address = sandbox_address(from_address, 'from address')
     host = loopback_host(smtp_host)
     if not 0 < int(smtp_port) < 65536:
@@ -134,15 +139,36 @@ def send(root: Path, *, order: str, to: str, from_address: str, body_file, smtp_
     return dict(result, status='sent')
 
 
-def mailpit_count(endpoint: str, message_id: str, opener=urlopen) -> int:
+def mailpit_getter(endpoint: str):
+    """GET over plain http.client to a numeric loopback host: no proxy, no redirect is followed."""
     parts = urlsplit(endpoint)
-    if parts.scheme != 'http' or not parts.hostname:
-        raise DeskError(f'Mailpit endpoint must be http://LOOPBACK:PORT, got {endpoint!r}')
-    loopback_host(parts.hostname)
+    try:
+        permitted = (parts.scheme == 'http' and ipaddress.ip_address(parts.hostname or '').is_loopback
+                     and parts.port is not None and parts.username is None and parts.password is None
+                     and parts.path in ('', '/') and not parts.query and not parts.fragment)
+    except ValueError:
+        permitted = False
+    if not permitted:
+        raise DeskError(f'Mailpit must be an http:// numeric loopback endpoint with a port, not {endpoint!r}')
+
+    def get(path: str) -> bytes:
+        connection = http.client.HTTPConnection(parts.hostname, parts.port, timeout=10)
+        try:
+            connection.request('GET', path)
+            with connection.getresponse() as response:
+                if response.status != 200:
+                    raise DeskError(f'Mailpit returned HTTP {response.status}; nothing was followed')
+                return response.read()
+        finally:
+            connection.close()
+    return get
+
+
+def mailpit_count(endpoint: str, message_id: str, get=None) -> int:
+    get = get or mailpit_getter(endpoint)  # GET is a test seam; check() validates the endpoint either way
     wanted, found, start = message_id.strip('<>'), 0, 0
     while True:
-        with opener(f'{endpoint.rstrip("/")}/api/v1/messages?start={start}&limit=200', timeout=10) as response:
-            page = json.loads(response.read())
+        page = json.loads(get('/api/v1/messages?' + urlencode({'start': start, 'limit': 200})))
         rows = page.get('messages') or []
         found += sum(1 for row in rows if (row.get('MessageID') or '').strip('<>') == wanted)
         start += len(rows)
@@ -150,13 +176,15 @@ def mailpit_count(endpoint: str, message_id: str, opener=urlopen) -> int:
             return found
 
 
-def check(root: Path, *, order: str, mailpit: str, opener=urlopen) -> dict:
+def check(root: Path, *, order: str, mailpit: str, get=None) -> dict:
+    default = mailpit_getter(mailpit)  # validates the endpoint even when a test supplies GET
+    get = get or default
     ledger = ledger_module.load(root)
     _, entry = ledger_module.find(ledger, order)
     reply = entry.get('reply') or {}
     if not reply.get('reply_message_id'):
         return {'order': order, 'state': reply.get('state', 'none'), 'found': 0, 'note': 'no reply was attempted'}
-    found = mailpit_count(mailpit, reply['reply_message_id'], opener)
+    found = mailpit_count(mailpit, reply['reply_message_id'], get)
     if found and reply['state'] == 'pending':
         reply['state'] = 'sent'
         ledger_module.save(root, ledger)
