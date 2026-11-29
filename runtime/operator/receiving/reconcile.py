@@ -250,21 +250,34 @@ def approved_sources(root: Path, po: str) -> tuple[dict, list[str]]:
             config = json.loads(config_path.read_text(encoding='utf-8-sig'))
         except (OSError, ValueError):
             config = None
-        if not isinstance(config, dict) or any(not isinstance(config.get(k, ''), str) for k in DEFAULT_SOURCES):
-            return {}, [f'DESK/{SOURCES_CONFIG} is not readable JSON naming purchase_order and dock_count paths; '
-                        'ask the owner to fix it']
-        templates.update({k: config[k] for k in DEFAULT_SOURCES if config.get(k)})
+        if not isinstance(config, dict):
+            return {}, [f'DESK/{SOURCES_CONFIG} is not a readable JSON object; ask the owner to fix it']
+        bad = [k for k in DEFAULT_SOURCES if k in config and not (isinstance(config[k], str) and config[k].strip())]
+        if bad:
+            return {}, [f'DESK/{SOURCES_CONFIG}: {", ".join(bad)} must be a non-empty path (a "{{po}}" template '
+                        'is allowed); ask the owner to fix it']
+        templates.update({k: config[k] for k in DEFAULT_SOURCES if k in config})
+    segment = norm_id(po)
+    # The PO is registered by the Worker, so it is a single folder name or nothing: never "..", a separator,
+    # a drive or anything else that could lead a template out of its folder.
+    if segment in ('', '.', '..') or re.search(r'[/\\:\x00-\x1f]', segment):
+        return {}, [f'purchase order {po!r} is not a single folder name, so it has no approved records']
+    records = (root / 'records').resolve()
     paths = {}
     for kind, template in templates.items():
         label = SOURCE_LABELS[kind]
         try:
-            paths[kind] = inside(root, template.replace('{po}', norm_id(po)))
+            path = inside(root, template.replace('{po}', segment))
         except DeskError as error:
             problems.append(f'approved {label} location {template!r} is not usable: {error}')
             continue
-        problem = _source_folder_problem(root, paths[kind], f'approved {label} location')
+        problem = _source_folder_problem(root, path, f'approved {label} location')
+        if problem is None and template == DEFAULT_SOURCES[kind] and not path.is_relative_to(records):
+            problem = f'approved {label} location {path.relative_to(root).as_posix()} is outside records/'
         if problem:
             problems.append(problem)
+        else:
+            paths[kind] = path
     return paths, problems
 
 

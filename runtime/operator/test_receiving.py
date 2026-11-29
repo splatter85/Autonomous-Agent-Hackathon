@@ -658,6 +658,25 @@ class SourceBindingTest(DeskCase):
         with self.assertRaisesRegex(desk.DeskError, 'no longer verifies'):
             self.drafted(name)
 
+    def test_a_po_that_is_not_one_path_segment_is_never_a_records_folder(self):
+        for po in ('..', '../operator/x', '../records2', 'a/b', 'a\\b', 'C:x', '.', ''):
+            with self.subTest(po=po):
+                paths, problems = reconcile.approved_sources(self.root, po)
+                self.assertEqual(paths, {})
+                self.assertTrue(problems)
+        self.owner_sources(purchase_order='records/approved/{po}/po.csv')
+        for po in ('..', '../x'):
+            with self.subTest(template=po):
+                paths, problems = reconcile.approved_sources(self.root, po)
+                self.assertNotIn('purchase_order', paths)
+                self.assertTrue(problems)
+
+    def test_a_malformed_sources_file_names_the_problem(self):
+        self.owner_sources(purchase_order=None)
+        name = self.report_on()
+        problems = self.verify(name)
+        self.assertTrue(any('purchase_order' in p and 'receiving-sources.json' in p for p in problems), problems)
+
     def owner_sources(self, **paths) -> None:
         (self.root / reconcile.SOURCES_CONFIG).write_text(json.dumps(paths), encoding='utf-8')
 
