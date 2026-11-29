@@ -11,7 +11,7 @@ cd visualizer
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Then open `http://127.0.0.1:8000/prototype/`. For the retained APL archive, first change to `docs/contests/AGENTWARE-2026/Agent Visualizer` and run the same server command. All art paths remain relative to this component. The ES modules require a static server; opening `index.html` directly with `file://` is not supported. Stop the manually started server when finished. The current B/C qualification uses the isolated Mac worktree and loopback Chromium servers. Earlier C19 review used the isolated Windows worktree, and C7 used a separate cloud preview. These review routes do not deploy a contest application.
+Then open `http://127.0.0.1:8000/prototype/`. For the retained APL archive, first change to `docs/contests/AGENTWARE-2026/Agent Visualizer` and run the same server command. All art paths remain relative to this component. The ES modules require a static server; opening `index.html` directly with `file://` is not supported. Stop the manually started server when finished. Current development and qualification use the isolated Windows Splatter worktree and loopback Chromium servers. Historical B/C measurements were made on the Mac; their complete archive has been verified on Splatter. D1 uses fresh paired Windows measurements. C7 used a separate cloud preview. These review routes do not deploy a contest application.
 
 ## The workstation and Work list
 
@@ -129,3 +129,18 @@ Production `e1e17ee0df071a55c2392aa8092db85de3897df5` adds credible viewer-right
 The Director still decides at no more than 4 Hz. The journal contains 25 discoveries; its existing counts drive the two new encounter variants. No extra network/inference or scheduler is used. The [consolidated closeout](work-notes/polish-bc-closeout.md) and [evidence index](evidence/polish-bc/README.md) contain exact pins, tests, independent image reviews, native media and performance limits.
 
 Reproduce the combined checks with `qa/polish-bc-qualify.py` groups `regression`, `visual`, `native` and `performance`, using a fresh absolute output directory per group and an installed Playwright module. Run performance alone after screenshots and decoders stop. The visual group reuses the existing audit tools, with 32 ms phase/ownership/depth boundaries and a second-natural-encounter audit. These engineering checks remain separate from actual ETHOS source and human listening/visual acceptance. D, replay, sandbox Start/Stop and main integration are not part of this checkpoint.
+
+
+## Automatic closeups (D1 / P34)
+
+The header's **Auto closeups** button controls occasional camera visits independently of **Cinema**. Automatic closeups are on initially and the choice persists with appearance preferences. Reduced motion pauses them, including an operating-system preference even if the demonstration checkbox is off. The button shows the paused state; its saved preference is retained.
+
+The workstation stays wide for at least 20 seconds initially and at least 55 seconds between visits. Normal-speed writing has a short 650 ms approach, 550 ms hold and 650 ms return, beginning only after the first landed nib. Safe duck, keepsake, wrist and registered window moments use an 850 ms approach, 2.2-second hold and 1.05-second return. Every occurrence is consumed once; an event skipped during a quiet interval does not queue for later replay. Cast-specific fixed compositions retain the face/optic, hands, paper or object. The window composition includes the surrounding architecture.
+
+User input, Stop/pause, source priority, active Director/Continuity, cast/room changes, hidden pages and active artwork failure take precedence. Pointer activation and keyboard focus hold the current physical target position; activating the target returns the camera after the existing action. Hitboxes use the same frame's SVG screen transform. The scene still uses the original artwork and rig; no new drawing engine, animation loop, service or camera timer is introduced.
+
+Camera nominations describe actual rendered actions. The existing work choreography is an authored demonstration. Saved/imported observations remain settled, and attached-source decorations require accepted current idle evidence. A camera event creates no work record, role activity, discovery or sound. P40 physical status navigation is the next separate D2 task.
+
+The pure controller is in presentation-camera.mjs, and fixed composition/eligibility is in presentation-shots.mjs. The app owns source, transport and input gates. Future P40 buttons should join the same physical-target interaction path and reproject after camera changes.
+
+See the [D1 closeout](work-notes/polish-d1-closeout.md), [defect record](work-notes/polish-d1-defects.md) and [source-pinned evidence](evidence/polish-d1/README.md). Focused reruns use npm test, qa/polish-d1-browser.mjs (including --edges), qa/polish-d1-edges.mjs and qa/polish-d1-native.mjs (--video or --perf). All QA runs on Splatter; keep full media in the existing Windows audit archive and retain its manifests.

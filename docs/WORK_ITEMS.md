@@ -1003,11 +1003,11 @@
           "what": "Polish-B completion and Polish-C P16/P24 scoped engineering PASS. Published isolated result a1f082c1fdc7126324b29f2e504ecb0852e93887; production e1e17ee0df071a55c2392aa8092db85de3897df5; regression/visual/native QA 70d9266d1b762c7bb0d256bf4d1c4b018526b4a2; successful performance QA cd096526c2342b7c8f4eb9cdb48a16861433705c.",
           "why": "Complete the owner's authorized alternate-arm choreography and two character comedy stories while preserving actual-work authority, lightweight rendering and previously qualified A/B behavior."
         },
-        "last_work_request": "2592007682d9cf2f94d69b53d5031d4ca1a907a5c245145c2857b2f01577f02b",
+        "last_work_request": "a977e4bcf78d4cf37f894d9c5761d2c1510cd68f1e0e2d81007e88d991b18a1d",
         "progress": {
-          "basis": "Bounded standalone engineering completed. Overall effort remains unknown pending the authorized producer, owner tracks, physical listening and owner acceptance.",
+          "basis": "D1/P34 is active with accepted scope; D2/P40, combined D3, actual producer and owner acceptance remain separate. Overall campaign effort is unknown.",
           "percent": null,
-          "updated_on": "2026-11-28"
+          "updated_on": "2026-11-29"
         },
         "stage_order": {
           "history": [
@@ -1200,7 +1200,7 @@
         }
       },
       "id": "agent-visualizer",
-      "next_action": "Owner visual/listening/fatigue acceptance and actual ETHOS producer qualification remain separate. Package D requires a separate owner assignment. Keep the parent campaign active; no C21 or main integration is performed by this checkpoint.",
+      "next_action": "Owner authorized D1/P34 automatic cinematic closeups on Windows Splatter with three native GPT-6.2 Astra Ultra helpers and one Git integration owner. Implement and independently verify restrained safe shots, preference/reduced-motion controls, input interruption and same-PC regression/performance, then publish the isolated branch. D2/P40 and combined D3 qualification remain later work; preserve qualified A/B/C and no C21/main integration.",
       "status": "active",
       "summary": "Continue the existing visualizer from C7/C8, preserve artwork/provenance, integrate with the contest repository and EUTONOS, refine observed defects and qualify a read-only connection to actual ETHOS activity. The original receiving-desk campaign and role contracts remain owned by the contest Builder.",
       "title": "Agent Visualizer contest integration",

@@ -1,6 +1,6 @@
 # Operator's Workshop — polish and quality-of-life backlog
 
-**Current isolated-branch delivery:** Packages A, B and C are engineering-qualified. The [B completion / C closeout](prototype/work-notes/polish-bc-closeout.md) records the selected alternate-arm intake and P16/P24 at production e1e17ee0df071a55c2392aa8092db85de3897df5. Package D is authorized and ready to resume on Windows Splatter; no D implementation has begun. Use the [corrected Windows handoff](prototype/work-notes/polish-d-handoff.md) and [verified archive transfer](prototype/evidence/polish-bc/windows-transfer.json). Other deferred scopes remain separate. Earlier dated entries below preserve the sequence of owner decisions.
+**Current isolated-branch delivery:** Packages A, B and C remain engineering-qualified. D1/P34 automatic cinematics are now scoped-qualified on Windows Splatter: [D1 closeout](prototype/work-notes/polish-d1-closeout.md), [evidence](prototype/evidence/polish-d1/README.md). P40 physical status interaction is D2; consolidated Package D qualification is D3. Use the [Windows handoff](prototype/work-notes/polish-d-handoff.md). The full historical archive migration is complete. Earlier dated entries preserve the sequence of owner decisions.
 
 Owner direction, 2026-11-28: preserve all forty proposals; implement the thirteen remaining Small items first, plus the separately requested sandbox Start/Stop control (P35 replacement). Medium and Large items remain proposals, not authorization to implement. Build on C20's qualified runtime without disturbing C21 publication or changing ETHOS.
 
@@ -92,7 +92,7 @@ The [native campaign scope and acceptance](../docs/campaigns/AGENT-VISUALIZER/RE
 | 1 | Polish-A — Desk personality | P04, P10, P11, P15, P37 | Engineering-qualified; [closeout](prototype/work-notes/polish-a-closeout.md) |
 | 2 | Polish-B — Background characters | P20, P21, P22 | Engineering-qualified; [closeout](prototype/work-notes/polish-b-closeout.md) |
 | 3 | Polish-C — Animated storytelling | P16, P24 | Engineering-qualified; [B/C closeout](prototype/work-notes/polish-bc-closeout.md) |
-| Next | Polish-D - Presentation | P34, P40 | Authorized; resume on Splatter, implementation not started |
+| Current | Polish-D - Presentation | P34, P40 | D1/P34 scoped-qualified; D2/P40 next, then combined D3 |
 | Separate | Activity replay / sandbox control | P38 / P35 | Outstanding; separate scope |
 
 **Owner constraint:** the desk remains work-focused. One optional toy and one personal keepsake at most, normally hidden under the desk/in side storage; only one recreational item out at a time. Retrieve, handle or briefly play, then physically put it away. No permanent toy display, work obstruction, or stranded props. New entertainment uses the existing lightweight director, quiet audio and discovery journal. See the campaign for complete physical, source-truth, performance and acceptance requirements. Packages A, B and C are engineering-qualified; later packages remain separate assignments.
@@ -136,3 +136,10 @@ The owner authorized the remaining alternate-arm evaluation and all P16/P24 work
 This supersedes the earlier open alternate-hand and planned-C status. D, replay, sandbox control, shifts, general camera/room redesign, C21 and main integration remain outside this delivery. Human listening/visual acceptance and actual ETHOS producer qualification stay separate.
 
 Qualified payload `a1f082c1fdc7126324b29f2e504ecb0852e93887` is published on the isolated branch. The scoped native checkpoint and memory are filed, with the parent active and other stages unchanged. [Publication receipt](prototype/evidence/polish-bc/publication.json).
+
+
+### D1 / P34 closeout (2026-11-29)
+
+Automatic closeups are implemented and focused-qualified on Splatter. Three native GPT-6.2 Astra Ultra helpers developed/criticized shot concepts, implemented disjoint modules and rotated through non-author verification. 205/205 tests, nine four-cast sequences/45 actual stills, 26 browser/edge checks, four native-time recordings and a new paired Windows B/C comparison pass. Four product findings and one evidence-labeling finding are independently closed. Wide-view dwell, persistent control, OS reduced motion, source/role priority, active-art failure and mouse/keyboard/touch interruption are verified. See [closeout](prototype/work-notes/polish-d1-closeout.md).
+
+Next is D2/P40 through the existing source-specific work interface, followed by D3 consolidated regression/performance. No replay, sandbox controls, shifts, scheduling, C21 or main integration.

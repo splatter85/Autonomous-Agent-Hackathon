@@ -24,6 +24,9 @@ test('appearance preferences validate and tolerate blocked storage',()=>{
  let saved='{}';const store={getItem:()=>saved,setItem:(_,v)=>saved=v};
  createPreferences(store).save({character:'nexus',tube:'nickel'});
  assert.deepEqual(createPreferences(store).get(),{character:'nexus',tube:'nickel'});
+ createPreferences(store).save({autoCinematics:false,cinema:true});
+ assert.deepEqual(createPreferences(store).get(),{character:'nexus',tube:'nickel',autoCinematics:false,cinema:true});
+ assert.deepEqual(validatedPreferences({autoCinematics:'true',cinema:false}),{cinema:false});
  const blocked=createPreferences({getItem(){throw Error()},setItem(){throw Error()}});
  blocked.save({room:'bright'});assert.equal(blocked.get().room,'bright');
 });

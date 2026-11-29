@@ -292,3 +292,16 @@ Native checkpoint `closeout-cli-f0f935652c5d799219eee9b3` filed once; memory `cl
 PC isolated polish worktree: C:\Users\splat\source\repos\autonomous-agent-hackathon-visualizer-polish-20261128 (contest repository, branch work/agent-visualizer-polish-small-20261128). Fast-forwarded 29 commits from 9fa78ca to 8221749, preserving 151 untracked paths. 193/193 unit tests pass on PC. Full historical audit archive copied directly to C:\Users\splat\agent-visualizer-visual-audits; all 19,416 files / 4,741,011,184 bytes verified by SHA-256. Mac original archive remains intact. [Transfer receipt](prototype/evidence/polish-bc/windows-transfer.json).
 
 **Windows Splatter is the required host going forward.** [Package D handoff](prototype/work-notes/polish-d-handoff.md) is the next pickup. Historical B/C source pins and Mac measurements remain valid for their original host; make new paired PC performance measurements for D. No P34/P40 production edits, no main merge, no C21 or Builder changes.
+
+
+## D1 / P34 automatic cinematics - scoped engineering PASS (2026-11-29)
+
+Windows Splatter, isolated work/agent-visualizer-polish-small-20261128, from pickup 86ce15839b5a65197b5c40c91cbc29bc4671a652; immutable B/C baseline e1e17ee0df071a55c2392aa8092db85de3897df5. [Closeout](prototype/work-notes/polish-d1-closeout.md), [three non-author reviews and defects](prototype/work-notes/polish-d1-defects.md), [evidence/publication pins](prototype/evidence/polish-d1/README.md).
+
+Implemented occasional safe character-specific writing/desk/window closeups using the existing SVG and clock. Separate persistent automatic control, OS reduced-motion guard, wide dwell/cooldown, bounded no-replay history and priority/cancellation recovery. Physical controls retain accurate mouse, keyboard and touch activation through camera movement. Manual Cinema and A/B/C remain intact; no rig or art replacement.
+
+205/205 tests; 9 rendered sequences/45 originals; 16 core +6 supplementary +4 defect checks; four native-time recordings/435 camera changes. Independent actual-image reviews closed Pixel blend magnification, raw SVG focus, role priority and active-art gates. A mislabeled derived filmstrip was corrected with image geometry, preserving its original. Every one of 67 served runtime files matches. Full D1 archive: 160 files / 48,827,574 bytes, individually hashed.
+
+Windows ABBA has 2,164 native intervals, ~60.002 FPS, p95 16.7-16.8ms/max16.8ms, none >25ms. Task/frame 1.153 to 1.382ms; script/frame .371 to .397ms. Limited active-scene process measurements; no old Mac timing comparison or long-run/hardware CPU claim.
+
+Next: D2/P40 physical indicators, then combined D3. Native parent remains active. No replay, sandbox controls, shifts, scheduling, C21, main merge or concurrent Builder modification. Final native/RAM and remote publication are retained separately from the tested source.

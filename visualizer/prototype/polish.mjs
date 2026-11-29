@@ -112,7 +112,7 @@ export function createMicroActing(){
   };
 }
 const preferenceKey='operator-workshop.appearance.v1';
-const allowed={character:['pixel','nexus','atlas','aureus'],room:['bright','study','observatory','conservatory'],desk:['original','slate','maple'],tube:['original','nickel','copper'],cinema:[true,false],autoRotate:[true,false]};
+const allowed={character:['pixel','nexus','atlas','aureus'],room:['bright','study','observatory','conservatory'],desk:['original','slate','maple'],tube:['original','nickel','copper'],cinema:[true,false],autoRotate:[true,false],autoCinematics:[true,false]};
 export function validatedPreferences(value){
   const result={};
   for(const [key,choices] of Object.entries(allowed))if(choices.includes(value?.[key]))result[key]=value[key];

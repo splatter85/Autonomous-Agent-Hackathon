@@ -1,0 +1,7 @@
+{
+  "status": "qualified-payload-prepared-for-publication",
+  "branch": "work/agent-visualizer-polish-small-20261128",
+  "baseline": "e1e17ee0df071a55c2392aa8092db85de3897df5",
+  "source_integrity": "source-integrity.json",
+  "scope": "D1/P34; D2/P40 and D3 remain separate; no main integration"
+}

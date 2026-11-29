@@ -1,5 +1,7 @@
 [data-polish-count]{transform-box:fill-box;transform-origin:center;}
-#cinema-toggle{font-size:13px;white-space:nowrap}
+#cinema-toggle,#auto-cinematics{font-size:13px;white-space:nowrap}
+#auto-cinematics{min-height:44px}
+#auto-cinematics[aria-pressed="true"]{border-color:var(--green)}
 .sandbox-control{display:grid;gap:4px;max-width:240px;font-size:11px;color:var(--muted)}
 .sandbox-control button{font-size:13px;font-weight:650}
 .sandbox-control button[data-running="true"]{background:#7b3935;color:white;border-color:#7b3935}
