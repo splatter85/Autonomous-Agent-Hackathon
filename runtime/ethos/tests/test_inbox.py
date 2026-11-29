@@ -348,6 +348,16 @@ class InboxTest(unittest.TestCase):
                                    'scan.pdf': unreadable, 'slip.csv': None, 'text.pdf': None})
         self.assertEqual(len(manifest['needs_human_review']), 3)
 
+    def test_an_edge_mailpit_timestamp_is_a_bad_row_not_a_scan_stop(self):
+        inbox = load_inbox()
+        raw = b'From: sam@supplier.example\r\nTo: r@x\r\n\r\nbody\r\n'
+        messages = [('edge', '0001-01-01T00:00:00+05:00', raw), ('good', '2026-01-01T00:00:00+00:00', raw)]
+        result = inbox.scan(self.root, fake_mail(inbox, messages))
+        self.assertEqual(result['saved'], ['000001'])
+        self.assertEqual((result['failed'][0]['source_id'], result['failed'][0]['reason']),
+                         ('edge', 'malformed list row (OverflowError)'))
+        self.assertNotIn('mail_error', result)
+
     def test_a_failing_drop_listing_does_not_stop_mail(self):
         from unittest.mock import patch
         inbox = load_inbox()
@@ -471,7 +481,8 @@ class InboxTest(unittest.TestCase):
                  f'a@{punycode}.test.invalid': ('unknown', lookalike),
                  'a@ourhsop.test.invalid': ('unknown', lookalike), 'a@ourshopp.test.invalid': ('unknown', lookalike),
                  'a@ourshop.test.invalid.billing.example': ('unknown', lookalike),
-                 'a@mail.ourshop.test.invalid': ('unknown', None), 'a@faraway.example': ('unknown', None)}
+                 'a@mail.ourshop.test.invalid': ('unknown', None), 'a@faraway.example': ('unknown', None),
+                 'a@ourshop.test.invalid.' + 'x' * 250 + '.example': ('unknown', None)}  # over 255: not compared
         for sender, expected in cases.items():
             with self.subTest(sender=sender):
                 self.assertEqual(inbox.classify_sender(sender, None, False, policy), expected)

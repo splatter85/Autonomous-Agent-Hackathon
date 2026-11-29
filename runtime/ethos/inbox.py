@@ -19,7 +19,7 @@ from local_files import (LockBusy, has_complete_order, is_redirected, local_dire
                          order_predates_capture, process_lock, regular_file, serialized, write_json)
 
 # A scan failure that must not kill the watcher: files, Mailpit, and the SQLite scan lock.
-SCAN_ERRORS = (OSError, ValueError, KeyError, http.client.HTTPException, sqlite3.Error)
+SCAN_ERRORS = (OSError, ValueError, OverflowError, KeyError, http.client.HTTPException, sqlite3.Error)
 
 
 @dataclass(frozen=True)
@@ -83,13 +83,14 @@ class Mailpit:
                     created = datetime.fromisoformat(row['Created'])
                     if created.tzinfo is None:
                         raise ValueError('Mailpit provided a timestamp with no timezone')
-                except (AttributeError, KeyError, TypeError, ValueError) as exc:
+                    created = created.astimezone(timezone.utc)  # an edge date can overflow here
+                except (AttributeError, KeyError, TypeError, ValueError, OverflowError) as exc:
                     row_id = row.get('ID') if isinstance(row, dict) else None
                     failed.append({'source': 'mailpit', 'reason': f'malformed list row ({type(exc).__name__})',
                                    'source_id': row_id if isinstance(row_id, str)
                                    and re.fullmatch(r'[A-Za-z0-9_-]{1,64}', row_id) else None})
                     continue
-                yield Submission('mailpit', row_id, created.astimezone(timezone.utc))
+                yield Submission('mailpit', row_id, created)
             start += len(page)
 
     def save(self, entry: Submission, target: Path) -> list[dict]:
@@ -184,9 +185,9 @@ def desk_drops(drop: Path, failed: list) -> list[Submission]:
             if is_redirected(directory) or not directory.is_dir():
                 continue
             received = datetime.fromtimestamp(directory.stat().st_mtime, timezone.utc)
-        except OSError as exc:
+        except (OSError, ValueError, OverflowError) as exc:  # an edge timestamp cannot stop the scan
             failed.append({'source': 'desk-drop', 'source_id': directory.name, 'reason': type(exc).__name__,
-                           'retry': True})
+                           'retry': isinstance(exc, OSError)})
             continue
         found.append(Submission('desk-drop', directory.name, received, directory))
     return found
@@ -317,7 +318,10 @@ def classify_sender(sender: str | None, reply_to: str | None, has_reply_to: bool
         return 'internal', None
     if domain in policy['known_external_domains']:
         return 'known_external', None
-    shape = _skeleton(sender.rpartition('@')[2])
+    raw = sender.rpartition('@')[2]
+    if len(raw) > 255:  # longer than any real domain: unknown, and no quadratic edit-distance work
+        return 'unknown', None
+    shape = _skeleton(raw)
     for own in sorted(internal):  # a near spelling, a homoglyph, or the real name used as a prefix
         own_shape = _skeleton(own)
         if _distance(shape, own_shape) <= 2 or shape.startswith(own_shape + '.'):
@@ -485,7 +489,7 @@ def scan(root: Path, mail: Mailpit | None) -> dict:
         if mail:
             try:
                 submissions += list(mail.list_messages(failed))
-            except (OSError, ValueError, KeyError, TypeError, http.client.HTTPException) as exc:
+            except (OSError, ValueError, OverflowError, KeyError, TypeError, http.client.HTTPException) as exc:
                 mail_error = f'Mailpit list unavailable ({type(exc).__name__}); desk drops still scanned'
         saved = []
         mail_down = False
