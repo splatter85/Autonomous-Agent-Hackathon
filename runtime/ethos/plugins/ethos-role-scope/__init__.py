@@ -450,8 +450,15 @@ class RoleScope:
             raise Refused('arguments must be an object')
         if tool_name in ARGUMENTS and set(args) - ARGUMENTS[tool_name]:
             raise Refused('argument not allowed')
-        if tool_name in ('read_file', 'search_files') and re.search(r'[\s,]', str(args.get('path', ''))):
-            raise Refused('whitespace and commas are not allowed in a path')
+        if tool_name in ('read_file', 'search_files'):
+            # Hermes search splits a missing path on whitespace and commas. Check only the part below
+            # the desk root, so a root such as "C:/Users/x/My Desk" still works.
+            raw = args.get('path', '')
+            rel = str(raw)
+            if isinstance(raw, str) and Path(raw).is_absolute() and Path(raw).is_relative_to(self.root):
+                rel = str(Path(raw).relative_to(self.root))
+            if re.search(r'[\s,]', rel):
+                raise Refused('whitespace and commas are not allowed in a path below the desk root')
         if tool_name == 'read_file':
             p, parts = self._readable(args.get('path'))
             self._chain(parts[:-1])

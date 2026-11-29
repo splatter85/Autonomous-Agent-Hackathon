@@ -235,6 +235,17 @@ class RoleScopeTest(unittest.TestCase):
             for name in ('output/a b.md', 'output/a,b.md', 'output/ x', 'output/x\t'):
                 self.assertIn('whitespace', self.blocked(tool, self.root / name))
 
+    def test_a_desk_root_with_a_space_still_reads_and_runs(self):
+        spaced = self.root.parent / 'My Desk, two'
+        self.root.rename(spaced)
+        self.root, self.gate = spaced, plugin.RoleScope(spaced, ROOT, SESSIONS)
+        self.allowed('read_file', 'work-orders/000001/order.md')
+        self.allowed('search_files', 'work-orders', pattern='Work requested', target='content')
+        self.assertIn('whitespace', self.blocked('search_files', spaced / 'output inbox'))
+        self.blocked('read_file', 'inbox/000001/ticket.md')
+        script = (spaced / 'operator/receiving/ledger.py').as_posix()
+        self.assertIsNone(self.sh(f'python -B "{script}" --root "{spaced.as_posix()}" current --po PO-1'))
+
     def peer(self, rest):
         return f'python -B {(ROOT / "peer_send.py").as_posix()} --root {self.root.as_posix()} {rest}'
 
