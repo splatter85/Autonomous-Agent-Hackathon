@@ -1,5 +1,23 @@
 # Autonomous Agent Hackathon
 
+## Quick start (Windows)
+
+Draft: not yet followed by an independent person from a clean checkout (setup time UNVERIFIED).
+
+Needs: Windows, Python 3.12+, Hermes Agent (tested v0.23.4), Docker Desktop (only for the Mailpit email sandbox). Judge-supplied model keys go into Hermes (`hermes model`), never into this repository; see [.env.example](.env.example).
+
+1. Run `Setup.cmd` from the repository root (`Setup.cmd --dry-run` first to see what it would do). It checks the prerequisites, prepares an empty desk folder next to the checkout (`--desk PATH` to choose another), starts Mailpit on loopback only, and prints the remaining owner steps: creating and enrolling the four Hermes role sessions, entering your key, and starting the inbox watcher and monitor with their start/status/stop commands. It does not create profiles, enroll roles, store keys or start the monitor. On failure it names the failing step and the next action.
+2. `Setup.cmd --verify` runs both unit suites.
+3. Sandbox sample (after enrollment): copy `checks/operator/quote-case/desk-drop` into `<desk>\desk-drop\SAMPLE-1.ready`, put `checks/operator/quote-case/owner-records` where the Worker's order points (UNVERIFIED exact location), then `python -B runtime/ethos/inbox.py --root <desk> scan`. Intake writes an order in `<desk>\work-orders\`, the Worker writes a receiving report to `<desk>\output\`.
+4. Where to look: reports and the receiving ledger in `<desk>\output\` (email replies in `output\replies\` and in Mailpit's web UI), monitor decisions via `monitor.py --status`, and the role transcripts in Hermes. A sanitized trace per run is not yet committed (UNVERIFIED).
+
+Details: [AGENT.md](AGENT.md) (roles, tools, permission scope), [SAFETY.md](SAFETY.md) (controls, STOP scope, limits), [runtime/ethos/README.md](runtime/ethos/README.md), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), [LICENSE](LICENSE) (MIT). Track: TODO-RICK. Observed run cost: unknown.
+
+Trap Pack credit: the official test cases are the "Agentware 2026 Trap Pack, Hackathon Raptors", licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We added our own cases.
+
+---
+
+
 A receiving desk that takes supplier email through local Mailpit and synthetic desk drops through the same inbox. Intake checks each submission and gives the Worker a work order. The Worker reconciles the packing slip, purchase order and dock count, writes a receiving report, and replies to email in the original sandbox thread.
 
 This repository starts with the prompts and rule books for a fresh Hermes build.
