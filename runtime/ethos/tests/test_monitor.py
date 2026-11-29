@@ -70,10 +70,10 @@ class GatewayTransportTest(unittest.TestCase):
 
 class MonitorTest(unittest.TestCase):
     def setUp(self):
-        scratch = tempfile.TemporaryDirectory(dir=Path(os.environ['TMPDIR']).resolve())
+        scratch = tempfile.TemporaryDirectory(dir=Path((os.environ.get('TMPDIR') or tempfile.gettempdir())).resolve())
         self.addCleanup(scratch.cleanup)
         self.root = Path(scratch.name)
-        owner_dir = tempfile.TemporaryDirectory(dir=Path(os.environ['TMPDIR']).resolve())
+        owner_dir = tempfile.TemporaryDirectory(dir=Path((os.environ.get('TMPDIR') or tempfile.gettempdir())).resolve())
         self.addCleanup(owner_dir.cleanup)
         env = patch.dict(os.environ, {'ETHOS_OWNER_HOME': owner_dir.name})  # never the real owner folder
         env.start()
@@ -1250,7 +1250,7 @@ class MonitorTest(unittest.TestCase):
 if __name__ == '__main__':
     if len(sys.argv) == 3 and sys.argv[1] == '--isolated-scan':
         root = Path(sys.argv[2]).resolve(strict=True)
-        scratch = Path(os.environ['TMPDIR']).resolve(strict=True)
+        scratch = Path((os.environ.get('TMPDIR') or tempfile.gettempdir())).resolve(strict=True)
         if root.parent != scratch:
             raise ValueError('scan fixture must be in the test scratch directory')
         gateway = FakeGateway()

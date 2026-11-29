@@ -89,7 +89,7 @@ class FakeGateway:
 
 class OwnerControlsBase(unittest.TestCase):
     def setUp(self):
-        scratch = tempfile.TemporaryDirectory(dir=Path(os.environ['TMPDIR']).resolve())
+        scratch = tempfile.TemporaryDirectory(dir=Path((os.environ.get('TMPDIR') or tempfile.gettempdir())).resolve())
         self.addCleanup(scratch.cleanup)
         base = Path(scratch.name)
         self.root = base / 'desk'

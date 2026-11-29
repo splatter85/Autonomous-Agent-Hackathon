@@ -15,7 +15,7 @@ from peer_inspection import inspect_peer
 
 class ObjectivesTest(unittest.TestCase):
     def setUp(self):
-        temp_root = Path(os.environ['TMPDIR']).resolve()
+        temp_root = Path((os.environ.get('TMPDIR') or tempfile.gettempdir())).resolve()
         self.assertFalse(temp_root.is_relative_to(SCRIPT.parents[2]))
         scratch = tempfile.TemporaryDirectory(dir=temp_root)
         self.addCleanup(scratch.cleanup)
