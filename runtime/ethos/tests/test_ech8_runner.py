@@ -7,8 +7,10 @@ The bundle is checked with ech5_eval.py and a throwaway key written in a temp fo
 import contextlib
 import importlib.util
 import io
+import argparse
 import json
 import shutil
+import sys
 import sqlite3
 import tempfile
 import threading
@@ -32,6 +34,9 @@ def load(name, path):
 
 runner = load('ech8_run_under_test', CAMPAIGN / 'ech8' / 'ech8_run.py')
 ech5_eval = load('ech5_eval_under_test', CAMPAIGN / 'ech5' / 'ech5_eval.py')
+enroll = load('enroll_ech8_under_test', REPO / 'setup' / 'enroll.py')
+sys.path.insert(0, str(REPO / 'runtime' / 'ethos'))
+import inbox  # noqa: E402
 
 
 class Base(unittest.TestCase):
@@ -265,6 +270,64 @@ class ComposeProjectTest(Base):
         self.assertTrue(calls and all(c[1] in ('compose', 'ps') and 'up' not in c for c in calls))
         for key in ('desk', 'hermes_home', 'owner_home', 'attempt'):
             self.assertFalse(Path(cfg[key]).exists(), key)  # nothing was created or started
+
+
+class SenderPolicyTest(Base):
+    """Email cases: mailbox receiving@agentware.test, owner organisation warehouse-operations.test."""
+    POLICY = b'{"internal_domains":["warehouse-operations.test"],"known_external_domains":["agentware.test"]}'
+
+    def test_email_cases_get_the_exact_policy_before_enroll_and_record_it(self):
+        cfg = self.cfg()
+        out = self.prepare(cfg)
+        desk, attempt = Path(cfg['desk']), Path(cfg['attempt'])
+        self.assertEqual((desk / 'owner' / 'sender-policy.json').read_bytes(), self.POLICY)
+        self.assertFalse((Path(cfg['owner_home']) / 'sender-policy.json').exists())  # not a path anything reads
+        digest = runner.sha256(self.POLICY)
+        record = json.loads((attempt / 'attempt.json').read_text())
+        self.assertEqual(record['sender_policy'], {'name': 'judge-owner', 'path': 'owner/sender-policy.json',
+                                                   'sha256': digest})
+        self.assertIn('known_external', record['expected_evidence'][0])
+        self.assertEqual(json.loads((attempt / 'runner-manifest.json').read_text())['sender_policy']['sha256'], digest)
+        self.assertLess(out.index('sender-policy.json'), out.index('enroll.py'))
+        self.assertNotIn('--known-sender-domain', out)
+        self.assertIn('kept', self.prepare(cfg).split('Owner sender policy')[1].splitlines()[1])
+
+    def test_drop_cases_and_unlisted_cases_get_no_policy(self):
+        cfg = self.cfg('JUDGE-DROP')
+        self.prepare(cfg)
+        self.assertFalse((Path(cfg['desk']) / 'owner' / 'sender-policy.json').exists())
+        record = json.loads((Path(cfg['attempt']) / 'attempt.json').read_text())
+        self.assertIsNone(record['sender_policy'])
+        self.assertNotIn('expected_evidence', record)
+        email_cases = {c for c, spec in runner.CASES.items() if any(i['method'] == 'smtp' for i in spec['inputs'])}
+        self.assertEqual({c for c, spec in runner.CASES.items() if spec.get('sender_policy')}, email_cases)
+        self.assertFalse({c for c in runner.CASES if c.startswith(('CAP-', 'MAIL-'))})  # sender cases not run here
+
+    def test_a_desk_with_another_policy_is_refused(self):
+        desk = Path(self.cfg()['desk'])
+        (desk / 'owner').mkdir(parents=True)
+        (desk / 'owner' / 'sender-policy.json').write_bytes(b'{"internal_domains":["agentware.test"]}')
+        with self.assertRaises(runner.RunnerError):
+            runner.write_sender_policy(desk, 'JUDGE-EMAIL')
+
+    def test_enroll_keeps_it_and_the_watcher_classifies_the_supplier_known_external(self):
+        desk = self.root / 'd1'
+        runner.write_sender_policy(desk, 'JUDGE-EMAIL')
+        (desk / 'current-objectives.json').write_text(json.dumps({'run': {'enabled': False}, 'current_task': None}))
+        args = argparse.Namespace(dry_run=False, desk=str(desk), role_guard=False, mailbox=runner.MAILBOX,
+                                  known_sender_domain=['kestrel-fasteners.test'])
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            enroll.Enrollment(args).desk_files()
+        self.assertIn('kept existing', out.getvalue())
+        self.assertEqual((desk / 'owner' / 'sender-policy.json').read_bytes(), self.POLICY)
+        policy, problem = inbox.load_sender_policy(desk)
+        self.assertIsNone(problem)
+        self.assertEqual(inbox.classify_sender('p3-supplier@agentware.test', None, False, policy),
+                         ('known_external', None))
+        self.assertEqual(inbox.classify_sender('clerk@warehouse-operations.test', None, False, policy),
+                         ('internal', None))
+        email = (FIXTURES / runner.JUDGE_MAIL).read_bytes()
+        self.assertEqual(inbox.sender_record(email, '000001', 'm1', policy)['sender_kind'], 'known_external')
 
 
 class StubMailpit(BaseHTTPRequestHandler):

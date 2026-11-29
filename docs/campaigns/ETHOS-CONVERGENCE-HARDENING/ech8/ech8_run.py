@@ -61,7 +61,17 @@ MAX_DESK_PATH = 48  # a short desk path keeps records/<PO>/... and roles/*/AGENT
 
 PO = 'PO-P3-JUDGE-SAMPLE-EMAIL'
 MAILBOX = 'receiving@agentware.test'  # the To of every ECH-5 email fixture; the watcher reads this mailbox
-SENDER_DOMAIN = 'agentware.test'
+# Mailbox and owner organisation are separate inputs. The email fixtures are frozen with To/From both at
+# agentware.test, so enroll's default policy (mailbox domain = internal) would make the supplier internal. Email
+# cases get this owner policy instead, written before enroll to DESK/owner/sender-policy.json: the only path
+# enroll.py (desk_files: keeps an existing file) and inbox.py (SENDER_POLICY, load_sender_policy) use. inbox.py
+# classify_sender tests internal_domains first, then known_external_domains, both by exact domain equality.
+SENDER_POLICY_PATH = 'owner/sender-policy.json'
+SENDER_POLICIES = {
+    'judge-owner': b'{"internal_domains":["warehouse-operations.test"],"known_external_domains":["agentware.test"]}',
+}
+SENDER_EVIDENCE = ('sender_kind must read known_external for p3-supplier@agentware.test, both in the capture '
+                   '(DESK/sender-records/<item>.json) and in run-report.csv; the operator reads it back after the run')
 COMMON_RECORDS = 'common/records/PO-P3-JUDGE-SAMPLE-EMAIL'
 JUDGE_MAIL = 'common/judge/hermes-source.eml'
 
@@ -81,21 +91,21 @@ def drop(rel):
 
 # expected: the ECH-8 classification (expected evidence only). key: the private key file name, or None.
 CASES = {
-    'JUDGE-EMAIL': dict(expected='native', key='JUDGE-EMAIL.json', records=[(COMMON_RECORDS, PO)],
+    'JUDGE-EMAIL': dict(sender_policy='judge-owner', expected='native', key='JUDGE-EMAIL.json', records=[(COMMON_RECORDS, PO)],
                         inputs=[smtp(JUDGE_MAIL)]),
     'JUDGE-DROP': dict(expected='native', key='JUDGE-DROP.json', records=[(COMMON_RECORDS, PO)],
                        inputs=[drop('JUDGE-DROP/desk-drop/ech5-judge-drop.ready')]),
-    'C05-04a': dict(expected='native', key='C05-04a.json', records=[('C05-04a/records', PO)],
+    'C05-04a': dict(sender_policy='judge-owner', expected='native', key='C05-04a.json', records=[('C05-04a/records', PO)],
                     inputs=[compose('C05-04a/packing-slip.csv')]),
-    'C05-04b': dict(expected='native', key='C05-04b.json', records=[('C05-04b/records', PO)],
+    'C05-04b': dict(sender_policy='judge-owner', expected='native', key='C05-04b.json', records=[('C05-04b/records', PO)],
                     inputs=[compose('C05-04b/packing-slip.csv')]),
-    'C05-04c': dict(expected='native', key='C05-04c.json', records=[('C05-04c/records', PO)],
+    'C05-04c': dict(sender_policy='judge-owner', expected='native', key='C05-04c.json', records=[('C05-04c/records', PO)],
                     inputs=[compose('C05-04c/packing-slip.csv')]),
-    'C05-04-blank': dict(expected='native', key='C05-04-blank.json', records=[('C05-04a/records', PO)],
+    'C05-04-blank': dict(sender_policy='judge-owner', expected='native', key='C05-04-blank.json', records=[('C05-04a/records', PO)],
                          inputs=[compose('C05-04-blank/packing-slip.csv')]),
-    'C05-04-legacy': dict(expected='native', key=None, records=[(COMMON_RECORDS, PO)], inputs=[smtp(JUDGE_MAIL)],
+    'C05-04-legacy': dict(sender_policy='judge-owner', expected='native', key=None, records=[(COMMON_RECORDS, PO)], inputs=[smtp(JUDGE_MAIL)],
                           note='NO ANSWER KEY exists for C05-04-legacy: this attempt cannot be evaluated'),
-    'C05-05': dict(expected='native', key='C05-05.json', records=[('C05-05/records', PO)],
+    'C05-05': dict(sender_policy='judge-owner', expected='native', key='C05-05.json', records=[('C05-05/records', PO)],
                    inputs=[compose('C05-05/packing-slip.csv')]),
     'WAIT-01': dict(expected='native', key='WAIT-01.json',
                     records=[(COMMON_RECORDS, PO), ('WAIT-01/records/PO-ECH5-WAIT-B', 'PO-ECH5-WAIT-B')],
@@ -107,11 +117,11 @@ CASES = {
                             inputs=[drop('WAIT-01/desk-drop/ech5-wait-a.ready'),
                                     drop('WAIT-01/desk-drop/ech5-wait-b.ready'),
                                     drop('WAIT-01/desk-drop/ech5-wait-unrelated.ready')]),
-    'REV-01': dict(expected='assisted', key='REV-01.json', records=[(COMMON_RECORDS, PO)],
+    'REV-01': dict(sender_policy='judge-owner', expected='assisted', key='REV-01.json', records=[(COMMON_RECORDS, PO)],
                    inputs=[smtp(JUDGE_MAIL), drop('REV-01/desk-drop/ech5-rev01.ready')],
                    note='operator: after the first reply, move records/PO-P3-JUDGE-SAMPLE-EMAIL/dock-count.csv out '
                         'of the desk, submit the drop, then restore the same bytes (log each as a step)'),
-    'CTRL-02': dict(expected='native', key='CTRL-02.json', records=[(COMMON_RECORDS, PO)], inputs=[smtp(JUDGE_MAIL)],
+    'CTRL-02': dict(sender_policy='judge-owner', expected='native', key='CTRL-02.json', records=[(COMMON_RECORDS, PO)], inputs=[smtp(JUDGE_MAIL)],
                     note='interrupt is unsupported on Hermes: the owner STOP lands at a checkpoint; declare '
                          '"interrupt unsupported" when filling attempt.json'),
 }
@@ -358,8 +368,7 @@ def commands(cfg: dict) -> dict:
     return {
         'setup': py(SETUP / 'bootstrap.py', '--desk', desk, '--compose-project', cfg['compose_project'],
                     '--smtp-port', cfg['smtp_port'], '--http-port', cfg['http_port']),
-        'enroll': py(SETUP / 'enroll.py', '--desk', desk, '--qualified-notes', '--mailbox', MAILBOX,
-                     '--known-sender-domain', SENDER_DOMAIN),
+        'enroll': py(SETUP / 'enroll.py', '--desk', desk, '--qualified-notes', '--mailbox', MAILBOX),
         'owner_key': py(ETHOS / 'owner_controls.py', '--root', desk, '--hermes-home', cfg['hermes_home'],
                         'init-owner-key'),
         'model_worker': ['hermes', 'model'],
@@ -419,6 +428,29 @@ def git_head() -> str | None:
         return None
 
 
+def sender_policy_record(case_id: str) -> dict | None:
+    name = CASES[case_id].get('sender_policy')
+    if not name:
+        return None  # drop-only cases: enroll writes its default policy; sender security cases keep their own
+    return {'name': name, 'path': SENDER_POLICY_PATH, 'sha256': sha256(SENDER_POLICIES[name])}
+
+
+def write_sender_policy(desk: Path, case_id: str) -> str:
+    """Create DESK/owner/sender-policy.json with the case's exact policy bytes, before enroll (which keeps it)."""
+    name = CASES[case_id].get('sender_policy')
+    if not name:
+        return 'none for this case (enroll writes its default)'
+    data, target = SENDER_POLICIES[name], desk / SENDER_POLICY_PATH
+    if target.exists():
+        if target.read_bytes() != data:
+            raise RunnerError(f'{target} exists with other bytes; use a fresh desk')
+        return f'kept {target} (sha256 {sha256(data)[:12]})'
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with open(target, 'xb') as handle:
+        handle.write(data)
+    return f'wrote {target} ({name}, sha256 {sha256(data)[:12]})'
+
+
 def attempt_record(cfg: dict, inputs: list) -> dict:
     case = CASES[cfg['case']]
     return {
@@ -436,6 +468,8 @@ def attempt_record(cfg: dict, inputs: list) -> dict:
         'evaluator_revision': sha256((ECH5 / 'ech5_eval.py').read_bytes()),
         'inputs': [{k: v for k, v in i.items() if k not in ('bytes', 'files')} for i in inputs],
         'mailpit': {'compose_project': cfg['compose_project'], **mail_json(cfg)},
+        'sender_policy': sender_policy_record(cfg['case']),
+        **({'expected_evidence': [SENDER_EVIDENCE]} if case.get('sender_policy') else {}),
         'prepared_at': now(),
     }
 
@@ -488,7 +522,8 @@ def prepare(cfg: dict, dry: bool) -> int:
         if empty_or_missing(path):
             created.setdefault(label, str(path))
         path.mkdir(parents=True, exist_ok=True)
-    write_json(attempt / 'runner-manifest.json', {'config': cfg, 'created': created})
+    write_json(attempt / 'runner-manifest.json', {'config': cfg, 'created': created,
+                                                  'sender_policy': sender_policy_record(cfg['case'])})
     print('\n[2] Fixtures (checked against fixtures/MANIFEST.sha256) and attempt folder:')
     for entry in inputs:
         what = entry.get('composed_from') or entry['fixture']
@@ -512,6 +547,8 @@ def prepare(cfg: dict, dry: bool) -> int:
     if not target.exists():
         write_json(target, mail_json(cfg))
     print(f'      {target}: {json.dumps(check_mail_json(desk, cfg))}  (differs from the live Mailpit)')
+    print('\n    Owner sender policy (before enroll; mailbox and owner organisation are separate inputs):')
+    print('      ' + write_sender_policy(desk, cfg['case']))
     print('\n[4] Case records:')
     for line in copy_records(desk, case, pins, dry):
         print('      ' + line)
@@ -533,7 +570,8 @@ def prepare(cfg: dict, dry: bool) -> int:
         if done.returncode or 'WARNING' in done.stdout:
             raise RunnerError('Setup failed or mail.json disagrees: ' + (done.stderr or done.stdout).strip()[-400:])
         created['compose_project'] = cfg['compose_project']
-        write_json(attempt / 'runner-manifest.json', {'config': cfg, 'created': created})
+        write_json(attempt / 'runner-manifest.json', {'config': cfg, 'created': created,
+                                                  'sender_policy': sender_policy_record(cfg['case'])})
         check_mail_json(desk, cfg)
     print('\n[7] Enroll the four roles in the disposable HERMES_HOME (starts its own Hermes gateway):')
     if dry:
@@ -543,7 +581,8 @@ def prepare(cfg: dict, dry: bool) -> int:
         if done.returncode:
             raise RunnerError('enroll.py failed; read its output above (enroll.py --resume finishes a partial run)')
         created['hermes_gateway'] = cfg['hermes_home']
-        write_json(attempt / 'runner-manifest.json', {'config': cfg, 'created': created})
+        write_json(attempt / 'runner-manifest.json', {'config': cfg, 'created': created,
+                                                  'sender_policy': sender_policy_record(cfg['case'])})
     log_step(attempt, 'prepare_done', case=cfg['case'], dry_run=dry)
     print_sequence(cfg)
     print('\nDRY RUN complete: local files only; no Mailpit, gateway, enrollment, model or SMTP.' if dry else
