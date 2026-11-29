@@ -29,3 +29,62 @@ The two retrieval seams follow the depth changes in `visualizer/prototype/app.js
 - The cap returns to the open rim and the capsule appears closed by `0388.jpg` on all four. The released capsule is visibly inside the upper glass in `0426.jpg`, and each cast returns to the desk by `0441.jpg`.
 - Current intake and dispatch already use opposite viewer-relative arms. Swapping them would add a cross-body reach at each fixture and require newly staged contacts. Addressing the observed depth changes and elbow paths is the smaller first repair.
 - After those repairs, compare the same ownership and depth boundaries with denser captures and normal-speed playback. Use the full scene to judge spatial continuity and the original frames to judge grip and masking. No production changes were made in this review.
+
+## Choreography repair and author verification
+
+The app repair stages the open carrier hand above the rear desktop before changing depth. The same cleared pose is used as the hand rises with the carrier. The carrier stays in one viewer-right grip from pickup through seating. Atlas and C-3PO now approach the intake from the desk side and pull the paper out along the tray before moving into the reading or placement pose. The revised paper pinch follows the existing bend. Stamp, review placement, and dispatch paths keep the working elbow clear of the solid outlet. Atlas uses the cast rig’s continuous inward elbow control only around the affected work. Direct-review pickup uses the ordinary bend until the held sheet reaches an open area beside the shell.
+
+Working tree reference was `41805325d6f2dea040e7c82af67632027c46be20`. The handoff SHA-256 is `95e56c954e12161a9201d672d429eaaebae15e3a10a0e3314917ebf57ebcc80f` for `visualizer/prototype/app.js`. The capture receipts record the actual bytes served, including `73fddba5a11e0c9aa5d6cc84ce60e07aba65152e574c77236a35b672ac04a0e4` for `cast-rig.js` during the fixture and final depth captures. Syntax and scoped diff checks passed.
+
+Evidence is under `/Users/rickkaplan/agent-visualizer-visual-audits/20261128-repair-work/`. Each case has its own receipt and 32 ms trace. The fixture and depth captures below precede the final change restricted to direct flagged review pickup and swivel staging. Their audit manifests pin the exact earlier app bytes.
+
+| Case | Evidence and result |
+| --- | --- |
+| All four normal split cycles | `depth-final/{cast}/split/`, 160 captures. Pixel and Nexus depth pairs are `0848.jpg`–`0849.jpg` and `0896.jpg`–`0897.jpg`. Atlas pairs are `0876.jpg`–`0877.jpg` and `0924.jpg`–`0925.jpg`. C-3PO pairs are `0864.jpg`–`0865.jpg` and `0912.jpg`–`0913.jpg`. Adjacent rendered frames keep the arm visible at each clear transfer. Both stamps landed, one viewer-right carrier grip was acquired, and each cycle reached one receive, completion, dispatch, delivery, and retained review. |
+| Atlas and C-3PO split fixture routes | `fixture-v3/{atlas,aureus}/split/`, 300 captures. Both casts use `0137.jpg`–`0148.jpg` for intake acquisition and `0700.jpg`–`0707.jpg` for the side-note stamp. Atlas tray release is `0853.jpg`–`0854.jpg`, and seating is sampled in `1266.jpg` and `1272.jpg`. C-3PO tray release is `0841.jpg`–`0842.jpg`, and seating is sampled in `1242.jpg` and `1245.jpg`. The fixture-side link reads continuously at the cited work contacts. Both cases reached expected split facts with no browser errors. |
+| Atlas and C-3PO direct flagged review | `fixture-final/{atlas,aureus}/review/`, 170 captures on the handoff app bytes. Atlas `0362.jpg` and `0368.jpg` show the pickup below the optic, `0388.jpg` shows the clear transfer area, and `0428.jpg`–`0433.jpg` show tray placement. C-3PO `0416.jpg`–`0417.jpg` capture the release. Each flagged sheet landed one stamp and went to review without completion or dispatch. |
+| Additional path and interruption checks | `fixture-final/atlas/dispatch/` completed one dispatch and one delivery with no retained review. `fixture-final/atlas/stop/` retained the viewer-right carrier grip and behind-desk pose when stopped during retrieval, with no dispatch or delivery. `fixture-v3/atlas/reduced/` completed the split cycle with reduced motion. |
+
+The Atlas tucked elbow can come close to the lower shell at the tray seat. Recheck that silhouette and the swivel in the non-author pass. Controlled captures cover the indicated poses and transitions. Native-speed cadence, audio, all room combinations, and broader qualification remain outside this author check.
+
+## Independent Package B review
+
+Scope covered the colleague exchange, both office vehicles, the director and discovery gates, and the living workshop and sound lifecycle. The saved visual and native receipt candidate is `1c40ee098e548599a9fbc7e38c20f458a4f75cce` under `../evidence/polish-b/`. The working review was on `41805325d6f2dea040e7c82af67632027c46be20` with concurrent capsule and ceiling repairs. Source SHA-256 for `colleague-exchange.mjs` is `18c69722d546e14481a2345825dd4c9bbcd4301449cba84903f4b66fd07f9697`, `office-vehicles.mjs` is `70ad462de1d567fd4d7ea1f33b216dff818dd746c0c5da5e4128649fa02490f5`, and `entertainment-director.mjs` is `bed407469d09581d887f626971104c31ccb946ed2ba3f7e613116ea7f3f7d57c`.
+
+- The new routines are clock-sampled. Colleague interpolation uses the existing presentation update, and each vehicle mounts a fixed set of SVG nodes, tracks at most three cues, and keeps one retirement sample. No routine adds a timer or animation loop. The director keeps the 250 ms admission floor, a single reservation, and bounded recent history. The app samples the office channel once per existing frame and marks admitted work busy before the next decorative sample. The deterministic policy can track only one office foreground/background/reaction at admission.
+- Work removes the active office task immediately. Vehicle retirement is visual-only, lasts 700–2000 ms on the same clock, and does not hold the worker or emit another cue. Stop, pause, hidden, reduced-motion, disabled office life, and observed loss of freshness clear decorative rendering through the app/policy gates. In-scope routines pass presentation and sound data and have no work-fact write path.
+- Manual preview sets the preview bit and excludes journal credit. A natural vehicle needs its route-specific visible window, a qualifying progress threshold, and the existing visible-stage check. The catalog and occurrence history remain bounded. Sound cues use the existing decorative scheduling, voice gate and cancellation path. The native receipt records eight cues marked `played`, two for the colleague and three per vehicle, with zero browser errors and host audio muted. This establishes Web Audio scheduling and dispatch, with no human listening judgment.
+- I examined saved wave/answer/clear frames across the four rooms and upper-body vehicle frames through entry, stop or turnaround, return, and clear. The visitor is visible beside the Worker and the wave reads in the sampled frames. The cart’s parcels and mast are visible in the left gap and right aisle, and the cleaner’s silhouette narrows at its turn and moves back right. The fixed camera deliberately masks the wheels, brush, and floor and leaves the dock offscreen. The images establish visible movement and disappearance of the upper bodies. The route and SVG rotate/dock state are separately inspectable in the source and receipts. The images give no direct view of wheel contact or docking.
+
+### Confirmed disposal defect and repair verification
+
+The original `office-vehicles.mjs:61–76` moves an interrupted actor to a direct child of the office layer. The pre-fix `living-workshop.mjs` dispose removed the foreground and rear containers while leaving that direct child and its retirement state alive. On both the immutable B candidate and the working pre-fix source, preview a delivery cart for 7100 ms or cleaner for 6200 ms, start Play cycle, and call `pixelPreview.dispose()` while its one node is in `interrupted-egress`. The node and `retiring:true` persisted immediately and after 2400 ms. Isolated renderer disposal reproduced the same leak. The initial failure is saved in `/Users/rickkaplan/agent-visualizer-visual-audits/20261128-repair-work/b-acceptance/dispose-before.json`.
+
+The living-workshop author called its existing rear cleanup during disposal. I independently verified the fix at living-workshop SHA-256 `efb89bcbf0756e1c9fb876b6b19f021f1b80fe5cc16ba1396e5dca9f37818fa3` using `qa/vehicle-disposal.mjs`. Both vehicles pass through public app disposal and the isolated renderer. Repeated disposal leaves zero actor nodes and `retiring:false`. Direct active disposal also cancels the outstanding cue, while disposing after retirement does not cancel it twice. The completed Chromium receipt, including served hashes, is `/Users/rickkaplan/agent-visualizer-visual-audits/20261128-repair-work/b-acceptance/after/receipt.json`. Browser errors were zero.
+
+No remaining confirmed publication blocker surfaced within this B scope after the fix. The owner’s separate consolidated regression and active native performance checks remain the basis for the release decision.
+
+## Independent QA sanity review
+
+- `qa/visual-audit-performance.mjs` initially allowed inactive preview runs to complete. Verify foreground or background admission for each applicable scenario before accumulating a sample, while keeping A’s absent-feature vehicle comparisons identified as idle.
+- `qa/desk-pop-native.mjs` initially waited for cast and room but lacked a check for the applied desk and tube materials. Its appearance-loading property was absent from the exposed idle snapshot. Wait for the rendered workstation’s material attributes so the selected combination matches the receipt.
+- `qa/visual-audit.mjs` plans the before-depth image from the census and observes the after-depth image on replay. Track and annotate depth discrepancies between the runs. Require matching replay depth for adjacent transfer evidence. Validate action filters to prevent a typo producing an empty successful capture.
+- `qa/desk-pop-ceiling.mjs` should assert the work cycle actually becomes busy in each work-preemption case. Include the ordinary 1952 ms sample before impact to bracket the 128 ms delay on the 32 ms clock. The late-frame fixture already verifies the delay from the actual shot.
+- Receipt writes should use a nested cleanup so a write failure still closes the browser. The native visual and audio schedule measurements share the page clock. A frozen checkout and the hashes of served files provide the source record.
+
+I sent these findings to the QA owner before the frozen run. With the admission, configuration, and replay checks in place, the four programs are suitable for their stated capture, lifecycle, and performance purposes. The audit still requires visual review of the captured frames.
+
+### QA guard recheck
+
+Read-only recheck of the updated sources confirmed the preview admission guard runs before performance measurement, the native test waits for both applied material attributes, and all four work-interruption cases require an active work cycle. The ordinary impact check includes the preceding 1952 ms frame. All four programs close the browser even if writing the receipt fails.
+
+The capture validates action filters, derives the case count from the selected cases, and sets `completed:true` only after checking that count and browser errors. An unfiltered four-cast quick run expects 72 cases and a full run expects 76. `--strict-depth` counts depth differences at corresponding census and replay samples, marks divergent images, and fails the run if the depth series differs. For adjacent-boundary proof, the case receipts supply the actual pose depth and capture reasons. This recheck used the intended unique cast list and read source only.
+
+| QA file | Reviewed SHA-256 |
+| --- | --- |
+| `visual-audit.mjs` | `f2aaf637d0bf0badba4c5d095f02363b8e8d958e5078b005c505466ad4eeb812` |
+| `desk-pop-ceiling.mjs` | `c5fb7f78fb0656b3454e20b5c285abacf8cfb642e3cebfb69b98cb5959f18077` |
+| `desk-pop-native.mjs` | `eefd08da8dc9190612b8846555c149865a7c2a6f00f3222b96d24145e16bbc4c` |
+| `visual-audit-performance.mjs` | `f5035be35e09d8100c808e889cc1621f7e63f3d64c41f67c8e301ac670432877` |
+
+The identified guards are in place for the frozen qualification. I did not launch a browser in this readback.

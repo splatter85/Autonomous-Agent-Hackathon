@@ -10,7 +10,7 @@ Owner retry on 2026-11-28 successfully launched three native `gpt-6.2-sol` agent
 
 Coverage overlaps; these counts must not be added as unique images. All reviewers disclosed seeing the author's earlier triage in the required handoff note. These are independent non-author reviews, not blinded reviews. They established findings from actual pixels before source checks. Original evidence remains `/Users/rickkaplan/agent-visualizer-visual-audits/20261128-full-cast/`; all 72 cases/1,576 originals and earlier qualification receipts are preserved.
 
-## Reconciled defects — repair in progress
+## Reconciled defects — original findings and repair design
 
 | ID | Confirmed visible problem | Key originals (relative to original evidence root) | Disposition |
 | --- | --- | --- | --- |
@@ -33,3 +33,23 @@ Exclusive production ownership: paper reviewer `cast-rig.js`; capsule reviewer `
 ## Qualification boundary
 
 First reviews are complete and saved; repairs and the newly requested effect are IN PROGRESS. Use focused before/after rendered checks during implementation, rotate agents into non-author verification, then freeze the combined source and run one consolidated regression/capture/performance pass. No new PASS, repaired-state test total or publication is claimed by this checkpoint. B remains HOLD and remote A stays intact until combined qualification. Exact result commits and final evidence will be appended here.
+
+## Focused repair handback
+
+All three reviewers have completed their scoped repairs and non-author verification. The all-cast hand/storage depth transfers, Atlas/C-3PO intake and review/outlet routes, Atlas tabletop link, Atlas desk-pop shoulder and all-cast approval gestures passed the focused rendered checks recorded in the individual reports. Final C-3PO approval uses a wrist roll with the original thumb artwork at natural length; the earlier enlarged candidate is superseded. Ordinary Atlas optic occlusion remains a disclosed projection limitation.
+
+V08 was found by the independent B code review: disposing the viewer during a cart/cleaner exit left the retiring vehicle outside its removed rear group. `living-workshop.dispose()` now invokes the existing rear cleanup; public-app and standalone reproductions for both vehicles, repeated disposal and audio cancellation passed non-author verification. `qa/vehicle-disposal.mjs` preserves the regression.
+
+The bounded ceiling effect passed four-cast focused pixel review, work/Stop/reduced/cast/dispose cleanup and a delayed-frame check. It latches the actual rendered shot and impacts 128 ms later, with five chips and four dust puffs. The first 128 ms of the composed sound remain PCM-identical to the prior shot across four rooms, four takes and two sample rates; representative existing cues remain unchanged. These measurements do not establish human speaker audition.
+
+Frozen runtime file SHA256 values before consolidated qualification:
+
+| File | SHA256 |
+| --- | --- |
+| app.js | `95e56c954e12161a9201d672d429eaaebae15e3a10a0e3314917ebf57ebcc80f` |
+| cast-rig.js | `d579e8a07281ec7c80dfe37e5483cfd40533d25570cca0aea342acd06744a571` |
+| living-workshop.mjs | `efb89bcbf0756e1c9fb876b6b19f021f1b80fe5cc16ba1396e5dca9f37818fa3` |
+| sound.js | `f29a7abe44f692689fc144d07368ae46e477f0060610e40cb63aac3bbebb0a32` |
+| ceiling-impact.mjs | `aa869271b3c5657459c8aee886d3930c13065adead02476f5a47bb7200a7a3c2` |
+
+Independent review also hardened the new QA: verify actual event admission and material application, fail on unknown filters or strict depth-census divergence, assert actual incoming work, capture the frame before the impact, record incomplete receipts and close browsers on write failure. The two meaningful ceiling ray tests are included in `npm test`; native A/V timing is checked through the rendered browser instead of a literal constant assertion. Consolidated qualification and publication remain pending.

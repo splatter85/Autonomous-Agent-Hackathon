@@ -107,7 +107,7 @@ let pendingCharacter=null,appearanceLoading=false,lastRotationCycle=0;
 const castRotation=createCastRotation();
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
 $('#reduced-motion').checked=motionPreference.matches;
-const basePose={leftShoulder:0,leftElbow:0,leftWrist:0,rightShoulder:0,rightElbow:0,rightWrist:0,recline:0,lean:0,shiftX:0,armDepth:'front',leftArmDepth:'front',rightArmDepth:'front',leftGrip:'open',rightGrip:'open',leftGripAmount:0,rightGripAmount:0,view:'front',expression:'neutral',tilt:0,gazeX:0,gazeY:0,blink:false};
+const basePose={leftShoulder:0,leftElbow:0,leftWrist:0,leftElbowInward:0,rightShoulder:0,rightElbow:0,rightWrist:0,rightElbowInward:0,recline:0,lean:0,shiftX:0,armDepth:'front',leftArmDepth:'front',rightArmDepth:'front',leftGrip:'open',rightGrip:'open',leftGripAmount:0,rightGripAmount:0,view:'front',expression:'neutral',tilt:0,gazeX:0,gazeY:0,blink:false};
 const presets={
  rest:{...basePose},
  working:{...basePose,lean:-2,leftShoulder:-35.8,leftElbow:41.5,leftWrist:-.5,rightShoulder:9,rightElbow:-4,rightWrist:4,view:'working',expression:'focused'},
@@ -424,19 +424,59 @@ async function openGrip(side,token){await movePose({[side+'GripAmount']:0},220,t
 function deskReset(){for(const n of Object.keys(held))detach(n);held={};hide('paper');hide('note');hide('cap');hide('incoming');put('queued',{visible:false,...A.intake,rotation:0,scale:1});scene.setPaperShape(0);scene.setInk(0);scene.setDocumentStamp('paper',null);scene.setDocumentStamp('note',null);put('stamp',{visible:true,...STAMP_REST});scene.setCapsuleGlint('intake',0);scene.setCapsuleGlint('outlet',0);scene.setCapsuleOpen(false);scene.setCapsuleLoaded(false);put('pen',{visible:true,...A.restingPen,scale:1});scene.placeProp('capsule',scene.storageLayer);put('capsule',{visible:true,...A.capsuleStorage,rotation:0,scale:1});}
 function pointOnProp(name,point){const p=propPoses[name],r=p.rotation*Math.PI/180;return{x:p.x+p.scale*(point.x*Math.cos(r)-point.y*Math.sin(r)),y:p.y+p.scale*(point.x*Math.sin(r)+point.y*Math.cos(r))};}
 // All side IDs are viewer-relative: the robot's left arm is 'right'.
-const intakePinch={x:-58,y:-18},rightPinch={x:30,y:-31},penPinch={x:-26,y:0};
-async function layPaper(token){phase('Lowering the sheet onto the work mat');await reach({left:{x:A.writing.x+intakePinch.x,y:A.writing.y+intakePinch.y,angle:0}},{shiftX:-48,lean:4,view:'working'},1150,token,t=>{held.paper.rotation=lerp(held.paper.startRotation??-12,0,t);scene.setPaperBend?.(.7*(1-t));syncHeld();});detach('paper');put('paper',{visible:true,...A.writing,rotation:0,scale:1});await openGrip('left',token);}
-async function pickRight(name,token){
+const intakePinch={x:-58,y:-18},nearIntakePinch={x:50,y:-15};
+const rightPinch={x:30,y:-31},reviewPinch={x:-40,y:-31},penPinch={x:-26,y:0};
+const outletClearance={x:930,y:470,angle:-15};
+const clearOutletBody={shiftX:60,lean:0};
+function intakeBendPoint(pinch,amount){
+ if(pinch===intakePinch)return pinch;
+ // Match the flat sheet's skew and scale around its far edge in scene.js.
+ const dx=(pinch.x-intakePinch.x)*(1-.08*amount);
+ return {x:intakePinch.x+dx,y:pinch.y+Math.tan(-8*amount*Math.PI/180)*dx};
+}
+function bendIntakePaper(pinch,amount){
+ scene.setPaperBend(amount);
+ held.paper.point=intakeBendPoint(pinch,amount);
+}
+async function layPaper(token,pinch){
+ phase('Lowering the sheet onto the work mat');
+ await reach({left:{x:A.writing.x+pinch.x,y:A.writing.y+pinch.y,angle:0}},
+   {shiftX:pinch===nearIntakePinch?65:-48,lean:pinch===nearIntakePinch?-6:4,view:'working',leftElbowInward:0},1150,token,t=>{
+    held.paper.rotation=lerp(held.paper.startRotation??-12,0,t);
+    bendIntakePaper(pinch,.7*(1-t));syncHeld();
+   });
+ detach('paper');put('paper',{visible:true,...A.writing,rotation:0,scale:1});await openGrip('left',token);
+}
+async function pickRight(name,token,pinch=rightPinch){
  phase('Taking the sheet by its rear edge');
- const contact=pointOnProp(name,rightPinch);
- const body=name==='note'?{shiftX:128,lean:4}:{shiftX:-30,lean:4};
- await reach({right:{...contact,angle:15}},{...body,view:'working'},850,token);
- await closeGrip('right','sheet',token);hold(name,'right',rightPinch,0);
+ const contact=pointOnProp(name,pinch);
+ const routing=pinch===reviewPinch;
+ const body=name==='note'?{shiftX:routing?100:128,lean:4}:{shiftX:routing?-100:-30,lean:4};
+ const inward=routing&&character==='atlas'&&name==='note'?1:0;
+ if(inward){
+  await reach({right:outletClearance},{...clearOutletBody,view:'working',rightElbowInward:1},350,token);
+ }
+ await reach({right:{...contact,angle:15}},{...body,view:'working',rightElbowInward:inward},850,token);
+ await closeGrip('right','sheet',token);hold(name,'right',pinch,0);
 }
 async function fileReview(name,reviewId,item,token,retainedNote=false,stamped=false){
- if(!held[name])await pickRight(name,token);phase('Carrying the sheet to review');const y=A.review.y-Math.min(7,state.reviews.length)*2.7;
- await reach({right:{x:A.review.x+rightPinch.x,y:y+rightPinch.y-24,angle:-16}},{shiftX:180,lean:8,view:'right'},1120,token,t=>{held[name].rotation=-8*Math.sin(Math.PI*t);if(name==='paper')scene.setPaperBend?.(.45*t);syncHeld();});
- await reach({right:{x:A.review.x+rightPinch.x,y:y+rightPinch.y,angle:-8}},{},330,token,t=>{if(name==='paper')scene.setPaperBend?.(.45*(1-t));syncHeld();});
+ const atlas=character==='atlas',aureus=character==='aureus';
+ if(!held[name])await pickRight(name,token,atlas||aureus?reviewPinch:rightPinch);
+ phase('Carrying the sheet to review');
+ const turnClear=atlas&&!pose.rightElbowInward;
+ if(turnClear){
+  // Leave the mat with the usual bend and swivel alongside the shell.
+  await reach({right:{x:920,y:490,angle:-65}},{shiftX:40,lean:0,view:'right'},540,token);
+  await movePose({rightElbowInward:1},220,token);
+ }
+ const y=A.review.y-Math.min(7,state.reviews.length)*2.7;
+ const pinch=held[name].point;
+ const approach=atlas?{shiftX:100,lean:5}:aureus?{shiftX:110,lean:-5}:{shiftX:180,lean:8};
+ const seat=atlas?{shiftX:160,lean:5}:aureus?{shiftX:120,lean:5}:{};
+ await reach({right:{x:A.review.x+pinch.x,y:y+pinch.y-24,angle:aureus?-40:-16}},
+   {...approach,view:'right'},turnClear?680:1120,token,t=>{held[name].rotation=-8*Math.sin(Math.PI*t);if(name==='paper')scene.setPaperBend?.(.45*t);syncHeld();});
+ await reach({right:{x:A.review.x+pinch.x,y:y+pinch.y,angle:atlas?-20:aureus?-100:-8}},
+   seat,330,token,t=>{if(name==='paper')scene.setPaperBend?.(.45*(1-t));syncHeld();});
  detach(name);put(name,{visible:true,x:A.review.x,y,rotation:0,scale:1});await openGrip('right',token);hide(name);
  if(stamped)stampedReviewIds.add(reviewId);
  record('review.open',{item,reviewId,retainedNote,label:retainedNote?'Separate review note placed on the unresolved pile':'Flagged paper placed directly on the unresolved review pile'});
@@ -445,13 +485,19 @@ async function stampPaper(name,type,token){
  const sheet=propPoses[name],target=stampContact(sheet);
  if(!target||Object.keys(held).length)return false;
  const park={x:STAMP_REST.x+STAMP_GRIP.x,y:STAMP_REST.y+STAMP_GRIP.y,angle:12};
- const down={x:target.x+STAMP_GRIP.x,y:target.y+STAMP_GRIP.y,angle:12};
- const lift={...park,y:park.y-26},above={...down,y:down.y-30};
- const home={shiftX:30,lean:2,view:'working'},work={shiftX:name==='note'?128:-60,lean:4,view:'working'};
+ const atlasNote=name==='note'&&character==='atlas';
+ const aureusNote=name==='note'&&character==='aureus';
+ const down={x:target.x+STAMP_GRIP.x,y:target.y+STAMP_GRIP.y,angle:atlasNote?20:aureusNote?-40:12};
+ const lift={...park,y:park.y-26},above={...down,y:down.y-30,angle:atlasNote?80:down.angle};
+ const home={shiftX:30,lean:2,view:'working',rightElbowInward:0};
+ const liftBody={...home,rightElbowInward:atlasNote?1:0};
+ const work=atlasNote?{shiftX:100,lean:5,view:'working',rightElbowInward:1}
+   :aureusNote?{shiftX:80,lean:0,view:'working'}
+   :{shiftX:name==='note'?128:-60,lean:4,view:'working'};
  // Preflight the same canonical contacts used by the established cast rigs.
  let planned={...pose};
  try{
-  for(const [point,body]of [[park,home],[lift,home],[above,work],[down,work],[above,work],[lift,home],[park,home]]){
+  for(const [point,body]of [[park,home],[lift,liftBody],[above,work],[down,work],[above,work],[lift,home],[park,home]]){
    const solved=solveContact('right',point,{...planned,...body,recline:0},{preferElbowOut:character==='pixel'});
    if(solved.error>3)throw Error('Stamp contact outside registered reach');
    planned=solved.pose;
@@ -462,7 +508,7 @@ async function stampPaper(name,type,token){
  await closeGrip('right','capsule',token);
  hold('stamp','right',STAMP_GRIP,0);
  phase('Lifting the stamp clear of the desk');
- await reach({right:lift},home,320,token);
+ await reach({right:lift},liftBody,320,token);
  phase('Positioning the stamp above the document');
  await reach({right:above},work,570,token);
  phase('Pressing the rubber stamp against the paper');
@@ -541,15 +587,17 @@ async function loadCapsule(token) {
  const support={...supportAt(center),angle:15};
  const rollPinch={x:-25,y:0};
  phase('Retrieving the empty carrier from beneath the desk');
- // The stored carrier is always rendered behind the opaque desk. The robot's
- // left arm (viewer right) enters that layer, takes it, and raises it into view.
+ // The elbow and fingers both clear the painted desktop at this waypoint.
+ // Change depth there so the same arm can lower behind the desk and rise again.
+ const clearance={x:892,y:482,angle:-15};
+ await reach({right:clearance},{shiftX:90,lean:0,view:'working',rightArmDepth:'front',rightElbowInward:0},440,token);
+ showPose({rightArmDepth:'behind'});
  await reach({right:{...supportAt(A.capsuleStorage),angle:20}},
-   {shiftX:118,lean:0,view:'working',rightArmDepth:'behind'},850,token);
+   {rightArmDepth:'behind'},510,token);
  await closeGrip('right','capsule',token);
  hold('capsule','right',carrierSupport,0);
  phase('Lifting the empty carrier above the desk');
- await reach({right:{...supportAt({x:dock.x,y:500}),angle:5}},
-   {rightArmDepth:'behind'},680,token);
+ await reach({right:clearance},{rightArmDepth:'behind'},680,token);
  showPose({rightArmDepth:'front'});
  phase('Holding the carrier and unscrewing its cap');
  await reach({right:{...supportAt(dock),angle:20},left:{...capOnDock,angle:-35}},
@@ -629,24 +677,44 @@ async function playCycle(){
   hide('incoming');vent('intake','vent-'+item);phase('The intake prints a new assignment');record('intake',{item,flagged:outcome==='review',reviewRoute:outcome==='review',reviewId,label:outcome==='review'?'Flagged intake observed with an established review route':'New assignment received at INTAKE'});
   scene.placeProp('paper',scene.intakePaperLayer);
   await tween(650,t=>{put('paper',{visible:true,x:A.intake.x-14*(1-t),y:A.intake.y-22*(1-t),rotation:A.intake.rotation,scale:1});if(!printerSound){printerSound=true;cue('printer',{id:`printer-${item}`,x:A.intake.x});}},token);
-  phase('Reaching for the edge of the sheet');await reach({left:{...pointOnProp('paper',intakePinch),angle:20}},{shiftX:-280,lean:-8,view:'left'},1300,token);
-  await closeGrip('left','sheet',token);hold('paper','left',intakePinch,A.intake.rotation);scene.setPaperBend(.7);
+  phase('Reaching for the edge of the sheet');
+  const atlas=character==='atlas',aureus=character==='aureus';
+  const pinch=atlas||aureus?nearIntakePinch:intakePinch;
+  const intakeBody=atlas?{shiftX:-175,lean:-5,leftElbowInward:1}:aureus?{shiftX:-180,lean:5}:{shiftX:-280,lean:-8};
+  if(atlas||aureus){
+   await reach({left:{x:490,y:568,angle:atlas?20:65}},
+     {shiftX:-130,lean:0,view:'left',leftElbowInward:atlas?1:0},690,token);
+  }
+  await reach({left:{...pointOnProp('paper',pinch),angle:atlas?140:aureus?120:20}},
+    {...intakeBody,view:'left'},atlas||aureus?610:1300,token);
+  await closeGrip('left','sheet',token);hold('paper','left',pinch,A.intake.rotation);
+  bendIntakePaper(pinch,.7);syncHeld();
+  if(atlas||aureus){
+   await reach({left:{x:490,y:568,angle:atlas?20:65}},
+     {shiftX:-130,lean:0,view:'working'},400,token);
+  }
   if(outcome==='review'){
-   held.paper.startRotation=A.intake.rotation;await layPaper(token);const stamped=await stampPaper('paper','review',token);await fileReview('paper',reviewId,item,token,false,stamped);record('role',{role:'director',active:true,label:'Director independently reviewing the flagged note'});await movePose(presets.rest,900,token);await tween(900,()=>{},token,{semantic:true});record('role',{role:'director',active:false,label:'Director activity ended; the review note remains unresolved'});
+   held.paper.startRotation=A.intake.rotation;await layPaper(token,pinch);const stamped=await stampPaper('paper','review',token);await fileReview('paper',reviewId,item,token,false,stamped);record('role',{role:'director',active:true,label:'Director independently reviewing the flagged note'});await movePose(presets.rest,900,token);await tween(900,()=>{},token,{semantic:true});record('role',{role:'director',active:false,label:'Director activity ended; the review note remains unresolved'});
   }else{
-   const readingGrip=character==='atlas'
+   const readingGrip=atlas
     ? {x:A.reading.x-98,y:A.reading.y+40,angle:10}
     : {x:A.reading.x-60,y:A.reading.y-5,angle:10};
-   phase('Lifting and reading the assignment');await reach({left:readingGrip,right:{x:788,y:564}},{shiftX:-64,lean:-2,view:'working'},1500,token,t=>{held.paper.rotation=lerp(A.intake.rotation,-12,t);scene.setPaperBend?.(.7);syncHeld();});
+   const bentPinch=intakeBendPoint(pinch,.7);
+   const dx=bentPinch.x-intakePinch.x,dy=bentPinch.y-intakePinch.y,r=-12*Math.PI/180;
+   readingGrip.x+=dx*Math.cos(r)-dy*Math.sin(r);
+   readingGrip.y+=dx*Math.sin(r)+dy*Math.cos(r);
+   phase('Lifting and reading the assignment');
+   await reach({left:readingGrip,right:{x:788,y:564}},{shiftX:-64,lean:-2,view:'working',leftElbowInward:0},
+    1500,token,t=>{held.paper.rotation=lerp(A.intake.rotation,-12,t);bendIntakePaper(pinch,.7);syncHeld();});
    record('work.started',{item,label:'Worker started reading the assignment'});
    const readingBase={...pose};let paperRustled=false,inspectionVariant;
    await tween(850,p=>{
     const inspection=samplePaperInspection({character,sequence:runNumber-1,progress:p,basePose:readingBase});
     if(inspectionVariant!==inspection.variant){inspectionVariant=inspection.variant;trace('paper.inspection',{item,variant:inspectionVariant});}
-    held.paper.rotation=inspection.rotation;scene.setPaperBend(inspection.bend);showPose({...readingBase,...inspection.pose},false);
+    held.paper.rotation=inspection.rotation;bendIntakePaper(pinch,inspection.bend);showPose({...readingBase,...inspection.pose},false);
     if(!paperRustled&&p>=PAPER_RUSTLE_PROGRESS){paperRustled=true;if(p<1&&!$('#reduced-motion').checked)cue('paper',{id:'inspect-'+item,x:propPoses.paper.x,intensity:.5});}
    },token,{linear:true});
-   held.paper.startRotation=-12;await layPaper(token);await writePaper(token);
+   held.paper.startRotation=-12;await layPaper(token,pinch);await writePaper(token);
    record('work.completed',{item,label:'Work completed locally; sending is still separate'});
    await stampPaper('paper','done',token);
    if(outcome==='split'){
@@ -656,12 +724,35 @@ async function playCycle(){
     await pickRight('paper',token);phase('Placing the completed result in the holding area');await reach({right:{x:A.localResult.x+30,y:A.localResult.y-31,angle:5}},{shiftX:40,lean:8,view:'working'},950,token);detach('paper');put('paper',{visible:true,...A.localResult,rotation:0,scale:1});await openGrip('right',token);
    }else{
     await loadCapsule(token);phase('Carrying the closed capsule to the outbound tube');
-    await reach({right:{...supportAt({x:1070,y:512},-24),angle:-24}},{shiftX:180,lean:6,view:'right'},1000,token,t=>{held.capsule.rotation=-24*t;syncHeld();});
-    await reach({right:{...supportAt(A.outlet,-39),angle:-40}},{shiftX:180,lean:8,view:'right'},600,token,t=>{held.capsule.rotation=lerp(-24,-39,t);syncHeld();});
+    if(atlas)await reach({right:outletClearance},{...clearOutletBody,view:'right',rightElbowInward:1},420,token);
+    const approachCenter=atlas?{x:1042,y:523}:aureus?{x:1042,y:515}:{x:1070,y:512};
+    const approach={...supportAt(approachCenter,-24),angle:atlas?-80:aureus?-60:-24};
+    const approachBody=atlas?{shiftX:130,lean:-5}:aureus?{shiftX:80,lean:0}:{shiftX:180,lean:6};
+    const seatBody=atlas?{shiftX:170,lean:-10}:aureus?{shiftX:170,lean:0}:{shiftX:180,lean:8};
+    await reach({right:approach},{...approachBody,view:'right'},1000,token,t=>{held.capsule.rotation=-24*t;syncHeld();});
+    await reach({right:{...supportAt(A.outlet,-39),angle:atlas?-160:-40}},
+      {...seatBody,view:'right'},600,token,t=>{held.capsule.rotation=lerp(-24,-39,t);syncHeld();});
     detach('capsule',scene.propsLayer);put('capsule',{visible:true,...A.outlet,rotation:-39,scale:1});await openGrip('right',token);
     record('dispatch',{item,label:'One outbound dispatch observed at the tube release'});vent('outlet','vent-outlet-'+item);phase('Capsule travelling inside the outbound tube');
     const departurePose={...pose};let outletSound=false;
-    await tween(1800,t=>{travelCapsule('outlet',t);if(!outletSound){outletSound=true;cue('outlet',{id:`outlet-${item}`,x:A.outlet.x,endX:A.outboundRoute.at(-1)[0],travelRoute:A.outboundRoute,easedTravel:true});}if(t>.16){const k=smoothstep(Math.min(1,(t-.16)/.84));const returned={...departurePose,view:'right'};for(const key of Object.keys(presets.rest))if(typeof presets.rest[key]==='number'&&!['gazeX','gazeY','tilt'].includes(key))returned[key]=lerp(departurePose[key]??0,presets.rest[key],k);showPose(returned,false);}},token,{linear:true});hide('capsule');record('delivery',{item,label:'Delivery separately confirmed; no second departure'});
+    const retreatPose=atlas||aureus?contactPose({right:approach},{...approachBody,view:'right'}):null;
+    await tween(1800,t=>{
+      travelCapsule('outlet',t);
+      if(!outletSound){
+       outletSound=true;cue('outlet',{id:`outlet-${item}`,x:A.outlet.x,endX:A.outboundRoute.at(-1)[0],travelRoute:A.outboundRoute,easedTravel:true});
+      }
+      if(t>.16){
+       const progress=(t-.16)/.84;
+       const retreating=retreatPose&&progress<.42;
+       const from=retreatPose&&!retreating?retreatPose:departurePose;
+       const to=retreating?retreatPose:presets.rest;
+       const k=smoothstep(!retreatPose?progress:retreating?progress/.42:(progress-.42)/.58);
+       const returned={...departurePose,view:'right'};
+       for(const key of Object.keys(presets.rest))
+        if(typeof presets.rest[key]==='number'&&!['gazeX','gazeY','tilt'].includes(key))returned[key]=lerp(from[key]??0,to[key]??0,k);
+       showPose(returned,false);
+      }
+    },token,{linear:true});hide('capsule');record('delivery',{item,label:'Delivery separately confirmed; no second departure'});
    }
    if(state.director)record('role',{role:'director',active:false,label:'Director activity ended independently'});
    await movePose(presets.rest,950,token);

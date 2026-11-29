@@ -2,6 +2,7 @@ import {acousticProfile,applyAcoustics,characterVoice,isCharacterVoice,motifSamp
 import {synthesizeWeatherBed} from './atmosphere.mjs';
 import {travelTime} from './mechanical-polish.mjs';
 import {takeVariation,fatiguePolicy,synthesizeAmbience} from './polish.mjs';
+import {CEILING_IMPACT_DELAY_MS} from './ceiling-impact.mjs';
 // Original Workshop Foley. Every sample is computed locally from these score recipes.
 // Durations are seconds. Gains are linear. No sampled recordings or network assets.
 export const SOUND_GAINS = Object.freeze({master:.72, machinery:.82, foley:.8, robot:.58, roles:.85});
@@ -19,7 +20,7 @@ const definitions = {
   'pen-tap':['foley',.105,.31], 'wake-soft':['robot',.34,.24],
   'wake-alarm':['machinery',.42,.25], 'wake-bird':['foley',.24,.26],
   hat:['foley',.18,.26], fireworks:['foley',.54,.25],
-  'desk-pop':['foley',.26,.26],popper:['foley',.40,.23],blower:['foley',.52,.23],
+  'desk-pop':['foley',.94,.26],popper:['foley',.40,.23],blower:['foley',.52,.23],
   'motif-success':['foley',.94,.32], 'motif-wonder':['foley',.94,.26], 'motif-rhythm':['foley',.82,.40],
   director: ['roles', .35, .35], continuity: ['roles', .35, .12]
 };
@@ -217,8 +218,19 @@ export function synthesizeCue(name, {variant = 0, character = 'pixel', sampleRat
         y = .70*env(t,.16,.016,.071)*sin(tau*first*t) + .74*env(t-.133,.206,.022,.11)*sin(tau*second*(t-.133));
         break;
       }
-      case 'desk-pop': case 'popper':
-        y=(name==='desk-pop'?1:1.4)*exp(-t*31)*(.52*mid+.23*low+.12*sin(tau*130*t))+.12*sin(Math.PI*u)*hiss;
+      case 'desk-pop': {
+        // One quiet voice owns the shot and the synchronized plaster fracture.
+        // Keep the original shot envelope; the falling grit uses the same
+        // registered delay as the ceiling pixels, with no second admission.
+        const shot=t<.26?(exp(-t*31)*(.52*mid+.23*low+.12*sin(tau*130*t))+.12*sin(Math.PI*t/.26)*hiss)*clamp((.26-t)/.018,0,1):0;
+        const q=t-CEILING_IMPACT_DELAY_MS/1000;
+        const fracture=q<0?0:clamp(q/.003,0,1)*.44*exp(-q*42)*(.62*mid+.20*hiss+.12*sin(tau*tune*(920*q+175*q*q)));
+        const grit=q<0?0:env(q,.78,.012,.14)*exp(-q*1.3)*(.36*mid+.18*hiss)*(.56+.44*pulse(q,.068/tune,.019));
+        y=shot+fracture+grit;
+        break;
+      }
+      case 'popper':
+        y=1.4*exp(-t*31)*(.52*mid+.23*low+.12*sin(tau*130*t))+.12*sin(Math.PI*u)*hiss;
         break;
       case 'blower':
         y=Math.sin(Math.PI*u)**1.4*(.52*sin(tau*voice*(260*t+140*t*t))+.12*mid+.09*sin(tau*530*t));
