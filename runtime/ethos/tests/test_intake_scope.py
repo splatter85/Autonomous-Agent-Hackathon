@@ -222,6 +222,19 @@ class IntakeScopeTest(unittest.TestCase):
             asyncio.run(send_notice(self.gate, args, **host))
         gateway.rpc.assert_not_awaited()
 
+    def test_no_notice_for_an_order_already_closed_or_held_by_a_parked_task(self):
+        args, host, gateway, _ = self.notice_fixture()
+        record = self.root / 'current-objectives.json'
+        task = {'id': 'earlier', 'order': 'work-orders/000001/order.md'}
+        for field, reason in (('closed_tasks', 'already closed'), ('parked_tasks', 'parked task')):
+            data = json.loads(record.read_bytes())
+            data.update(closed_tasks=[], parked_tasks=[], current_task=None)
+            data[field] = [task]
+            record.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError, reason):
+                asyncio.run(send_notice(self.gate, args, **host))
+        gateway.rpc.assert_not_awaited()
+
 
 if __name__ == '__main__':
     unittest.main()

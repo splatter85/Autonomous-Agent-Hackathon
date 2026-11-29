@@ -226,6 +226,33 @@ class ObjectivesTest(unittest.TestCase):
         self.run_cli('task', '--id', 'c', '--close', '--no-order')
         self.assertTrue(self.run_cli('status')['closed_tasks'][-1]['no_order'])
 
+    def test_one_task_per_work_order_closed_or_still_held(self):
+        worker = self.bind()
+        self.run_cli('task', '--id', 'first', '--order', '000001', '--state', 'open')
+        self.run_cli('task', '--id', 'first', '--close')
+        # A closed order gets no new task, in any spelling, opened or closed straight away.
+        for spelling in ('000001', 'work-orders\\000001\\order.md', str(self.root / 'work-orders/000001/order.md')):
+            self.assertIn('already closed as task first',
+                          self.run_cli('task', '--id', 'again', '--order', spelling, '--state', 'open', ok=False))
+        self.run_cli('task', '--id', 'other', '--state', 'open')
+        self.assertIn('already closed', self.run_cli('task', '--id', 'other', '--order', '000001',
+                                                     '--state', 'open', ok=False))
+        self.assertIn('already closed', self.run_cli('task', '--id', 'other', '--close', '--order', '000001',
+                                                     ok=False))
+        self.run_cli('task', '--id', 'other', '--close', '--no-order')
+        # An order held by a parked task gets no second task; the parked one is resumed instead.
+        self.run_cli('task', '--id', 'second', '--order', '000002', '--state', 'waiting')
+        self.run_cli('park', '--session', worker, '--id', 'second')
+        self.assertIn('already has parked task second',
+                      self.run_cli('task', '--id', 'copy', '--order', '000002', '--state', 'open', ok=False))
+        status = self.run_cli('status')
+        self.assertIsNone(status['current_task'])
+        self.assertEqual([t['id'] for t in status['closed_tasks']], ['first', 'other'])
+        # The task that holds an order still records its own transitions.
+        self.run_cli('task', '--id', 'third', '--order', '000003', '--state', 'open')
+        self.run_cli('task', '--id', 'third', '--order', '000003', '--state', 'waiting')
+        self.assertEqual(self.run_cli('task', '--id', 'third', '--close', '--order', '000003')['closed_tasks'], 3)
+
     def test_stop_survives_a_reader_briefly_holding_the_record(self):
         import threading
         import time

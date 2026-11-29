@@ -53,6 +53,8 @@ def destination(scope, host_session, host_profile, host_route, path):
     relative = path.relative_to(scope.root).as_posix()
     if any(task.get('order') == relative for task in desk.get('closed_tasks', [])):
         raise ValueError('this work order has already closed')
+    if any(task.get('order') == relative for task in desk.get('parked_tasks') or []):
+        raise ValueError('this work order already has a parked task')
     number = path.parent.name
     for folder in ('inbox', 'originals'):
         manifest = scope.root / folder / number / 'source.json'
