@@ -31,6 +31,8 @@ HOLD_NO = 'held: archived order in originals reads Work requested: No'
 HOLD_NO_WORK = 'held: order was archived as no work'
 HOLD_UNARCHIVED = 'held: order is not archived in originals yet'
 HOLD_SOURCE = 'held: archived item source.json is missing, linked or redirected'
+HOLD_SOURCE_INVALID = 'held: archived item source.json is unreadable or does not name this item'
+SOURCES = ('mailpit', 'desk-drop')
 
 
 def redirected(path: Path) -> bool:
@@ -227,16 +229,38 @@ def check_package(root: Path, number: str, archive: Path):
                      'manifest_sha256': hashlib.sha256(data).hexdigest(), 'files': len(files)}
 
 
+def source_hold(archive: Path, number: str):
+    """A hold text when the archived item's source.json is not a single-link regular file naming this item."""
+    source = archive / 'source.json'
+    try:
+        m = source.lstat()
+    except OSError:
+        return HOLD_SOURCE
+    if redirected(source) or not stat.S_ISREG(m.st_mode) or m.st_nlink != 1:
+        return HOLD_SOURCE
+    try:
+        data = json.loads(source.read_bytes())
+    except (OSError, ValueError):
+        return HOLD_SOURCE_INVALID
+    if not isinstance(data, dict) or data.get('number') != number or data.get('source') not in SOURCES:
+        return HOLD_SOURCE_INVALID
+    return None
+
+
 def admission_hold(root: Path, number: str):
     """(None, evidence) when the archived package may be offered or admitted, else (hold text, None).
 
-    Order of checks: where the item is archived, then the manifest (a full-access change), then the
-    order's completeness and header, then a missing manifest (a pre-ECH-6 archive).
+    Order of checks: where the item is archived, then its source.json, then the manifest (a
+    full-access change), then the order's completeness and header, then a missing manifest (a
+    pre-ECH-6 archive). The offer (monitor) and the consume boundary (objectives) share this check.
     """
     archive = root / 'originals' / number
     if redirected(archive) or not archive.is_dir():
         no_work = root / 'no-work' / number
         return (HOLD_NO_WORK if no_work.is_dir() and not redirected(no_work) else HOLD_UNARCHIVED), None
+    hold = source_hold(archive, number)
+    if hold:
+        return hold, None
     status, detail = check_package(root, number, archive)
     if status == 'held':
         return detail, None
