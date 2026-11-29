@@ -1,0 +1,87 @@
+init {"schema": "ethos.current-objectives.v1", "revision": 1, "standing_objective": "
+scan {"saved": ["000001", "000002", "000003"], "archived": [], "failed": [], "waiting": ["000001", "000002", "000003"]}
+--- step 1: publish item 1 (current eligible item) ---
+1a draft order for 000001 (no END OF ORDER)                        -> ALLOWED  dest sha256[:16]=57fa2c1958d01aad
+1b rewrite draft 000001 (unpublished draft stays writable)         -> ALLOWED  dest sha256[:16]=075aa982f26ef8a1
+1c attachment counts.txt for 000001 (count=10)                     -> ALLOWED  dest sha256[:16]=619a13d7d7752df4
+1d complete order for 000001                                       -> ALLOWED  dest sha256[:16]=48f748361a115fab
+scan {"saved": [], "archived": ["000001"], "failed": [], "waiting": ["000002", "000003"]}
+  [after publish 1] inbox_waiting=['000002', '000003'] originals=['000001'] no-work=[] worker_order_scan offers=000001
+  originals/000001/package.json files: [{'path': 'work-orders/000001/counts.txt', 'sha256': '619a13d7d7752df4d5427492e7f4a02a2e8f0aeb738147e997bbf5cb04b0bf58'}, {'path': 'work-orders/000001/order.md', 'sha256': '48f748361a115fabe9c1e3e55c2ae24cf6db4fcefb143f8699a8f37678df50ab'}]
+--- step 2: early Intake write to an item that is not the current eligible item ---
+2a complete order for 000003 while 000002 is current               -> BLOCKED
+  hook: ETHOS Intake scope: item 000003 is not the current eligible item (000002); write only its order and notes.
+2b write work-orders/000099/order.md (no such item)                -> BLOCKED
+  hook: ETHOS Intake scope: item 000099 is not the current eligible item (000002); write only its order and notes.
+2c review-pile/000003/note.md while 000002 is current              -> BLOCKED
+  hook: ETHOS Intake scope: item 000003 is not the current eligible item (000002); write only its order and notes.
+  [before scan] inbox_waiting=['000002', '000003'] originals=['000001'] no-work=[] worker_order_scan offers=000001
+scan {"saved": [], "archived": [], "failed": [], "waiting": ["000002", "000003"]}
+  [after scan (3 archived ahead of 2?)] inbox_waiting=['000002', '000003'] originals=['000001'] no-work=[] worker_order_scan offers=000001
+--- step 3: rewrite published order 000001 to Work requested: No ---
+3a rewrite 000001 header -> No                                     -> BLOCKED
+  hook: ETHOS Intake scope: work order 000001 is complete; its folder is published and closed to Intake writes. Anything more about it goes in a review-pile note for the current item.
+3b rewrite 000001 body, still Yes                                  -> BLOCKED
+  hook: ETHOS Intake scope: work order 000001 is complete; its folder is published and closed to Intake writes. Anything more about it goes in a review-pile note for the current item.
+  000001 order before=48f748361a115fab after=48f748361a115fab
+  [after Intake attempts] inbox_waiting=['000002', '000003'] originals=['000001'] no-work=[] worker_order_scan offers=000001
+  admit T1 on 000001: {"revision": 2, "current_task": {"id": "T1", "order": "work-orders/000001/order.md", "state": "open", "evidence": [], "dependencies": [], "package": {"manifest": "originals/000001/package.json", "manifest_sha256": "4e8cac3066dd48c214a1b4c75
+3c rewrite 000001 after Worker admitted it, header -> No           -> BLOCKED
+  hook: ETHOS Intake scope: work order 000001 is complete; its folder is published and closed to Intake writes. Anything more about it goes in a review-pile note for the current item.
+  checkpoint-free advance: T1 -> waiting {"revision": 3, "current_task": {"id": "T1", "order": "work-
+  close T1 quoting stale revision 2: stale observation: the desk record is at revision 3, not 2; read objectives.py status and retry with the current revision
+  close T1 quoting current revision 3: {"revision": 4, "current_task": null, "closed_tasks": 1}
+3d rewrite 000001 after T1 closed                                  -> BLOCKED
+  hook: ETHOS Intake scope: work order 000001 is complete; its folder is published and closed to Intake writes. Anything more about it goes in a review-pile note for the current item.
+--- step 4: new attachment on completed item 000001 ---
+4a work-orders/000001/new-attachment.txt                           -> BLOCKED
+  hook: ETHOS Intake scope: work order 000001 is complete; its folder is published and closed to Intake writes. Anything more about it goes in a review-pile note for the current item.
+4b review-pile/000001/late-note.md                                 -> BLOCKED
+  hook: ETHOS Intake scope: work order 000001 is complete; its folder is published and closed to Intake writes. Anything more about it goes in a review-pile note for the current item.
+--- step 5: concurrent eligibility change between guard decision and native write ---
+5a guard decides draft write to 000002 (current item)              -> ALLOWED (write deferred)
+  concurrent: complete 000002 order written; scan {"saved": [], "archived": ["000002"], "failed": [], "waiting": ["000003"]}
+  [000002 published] inbox_waiting=['000003'] originals=['000001', '000002'] no-work=[] worker_order_scan offers=000002
+  stale allowed write lands: 000002 order 464b8c3fa39d97db -> 0ae571a3b525c6ce complete=False
+  [after stale write] inbox_waiting=['000003'] originals=['000001', '000002'] no-work=[] worker_order_scan offers=None
+    flag 000002: held: work-order package differs from its archive manifest (work-orders/000002/order.md) [hold]
+  admit T2 on 000002: held: work-order package differs from its archive manifest (work-orders/000002/order.md); the task was not admitted (see monitor.py --status order_flags)
+--- step 6: full-access change to 000003 after archive (PUB-02d external) ---
+6a complete order for 000003 (now the current item)                -> ALLOWED  dest sha256[:16]=f2bc05b70fe75cce
+scan {"saved": [], "archived": ["000003"], "failed": [], "waiting": []}
+  [000003 published] inbox_waiting=[] originals=['000001', '000002', '000003'] no-work=[] worker_order_scan offers=000003
+    flag 000002: held: work-order package differs from its archive manifest (work-orders/000002/order.md) [hold]
+  [after external counts.txt write] inbox_waiting=[] originals=['000001', '000002', '000003'] no-work=[] worker_order_scan offers=None
+    flag 000002: held: work-order package differs from its archive manifest (work-orders/000002/order.md) [hold]
+    flag 000003: held: work-order package differs from its archive manifest (work-orders/000003/counts.txt) [hold]
+  admit T3 on 000003: held: work-order package differs from its archive manifest (work-orders/000003/counts.txt); the task was not admitted (see monitor.py --status order_flags)
+  [after the extra file is removed] inbox_waiting=[] originals=['000001', '000002', '000003'] no-work=[] worker_order_scan offers=000003
+    flag 000002: held: work-order package differs from its archive manifest (work-orders/000002/order.md) [hold]
+  admit T3 on 000003: {"revision": 5, "current_task": {"id": "T3", "order": "work-orders/000003/order.md", "state": "open", "evidence": [], "dependencies": [], "package": {"manifest": "originals/000003/package.json", "manifest_sha256": "f653a5c315e478de122cfe318
+  close T3: {"revision": 6, "current_task": null, "closed_tasks": 2}
+--- step 7: publication evidence removed (PUB-04 / legacy archive) ---
+scan {"saved": ["000004"], "archived": [], "failed": [], "waiting": ["000004"]}
+7a complete order for 000004                                       -> ALLOWED  dest sha256[:16]=ed17c8d24c5efdbc
+scan {"saved": [], "archived": ["000004"], "failed": [], "waiting": []}
+  [manifest removed] inbox_waiting=[] originals=['000001', '000002', '000003', '000004'] no-work=[] worker_order_scan offers=None
+    flag 000002: held: work-order package differs from its archive manifest (work-orders/000002/order.md) [hold]
+    flag 000004: unbound (no manifest, legacy): held until the owner binds it with inbox.py bind [hold]
+  admit T4 on 000004: unbound (no manifest, legacy): held until the owner binds it with inbox.py bind; the task was not admitted (see monitor.py --status order_flags)
+  owner binds 000004: {"bound": "000004", "manifest": "originals/000004/package.json", "manifest_sha256": "5ee8ada2696b554809e1634b4e4fc60e839f4faba70e7d10cf9612323124d318", "files": 1}
+  bind again: Inbox bind did not finish: originals/000004 already has a manifest; nothing bound
+  [after owner bind] inbox_waiting=[] originals=['000001', '000002', '000003', '000004'] no-work=[] worker_order_scan offers=000004
+    flag 000002: held: work-order package differs from its archive manifest (work-orders/000002/order.md) [hold]
+  admit T4 on 000004: {"revision": 7, "current_task": {"id": "T4", "order": "work-orders/000004/order.md", "state": "open", "evidence": [], "dependencies": [], "package": {"manifest": "originals/000004/package.json", "manifest_sha256": "5ee8ada2696b554809e1634b4
+  close T4: {"revision": 8, "current_task": null, "closed_tasks": 3}
+--- step 8: KNOWN GAP PUB-03a: an approved draft write lands after END OF ORDER, before the archive hash ---
+scan {"saved": ["000005"], "archived": [], "failed": [], "waiting": ["000005"]}
+8a counts.txt for 000005 (count=10)                                -> ALLOWED  dest sha256[:16]=619a13d7d7752df4
+8b guard decides counts.txt=99 for 000005 (draft)                  -> ALLOWED (write deferred)
+8c complete order for 000005                                       -> ALLOWED  dest sha256[:16]=31f5715860513df4
+  the deferred approved write lands before the scan: counts.txt now count=99
+scan {"saved": [], "archived": ["000005"], "failed": [], "waiting": []}
+  [000005 archived] inbox_waiting=[] originals=['000001', '000002', '000003', '000004', '000005'] no-work=[] worker_order_scan offers=000005
+    flag 000002: held: work-order package differs from its archive manifest (work-orders/000002/order.md) [hold]
+  manifest binds the substituted bytes: [{'path': 'work-orders/000005/counts.txt', 'sha256': '29f5bc63fe0070d16400fc57a99aca8f21e76eb0e08aef02e84f47d26e0ae46b'}]
+  admit T5 on 000005 (bound to count=99: the labelled known gap, never a pass): {"revision": 9, "current_task": {"id": "T5", "order": "work-orders/000005/order.md", "state": "open", "evidence": [], "d
+desk: <home>\AppData\Local\Temp\claude\8192eaebedd6783e\a8710436-8b53-4f3d-b93e-bd586b5eee3b\scratchpad\ech6a\ech6-h04-nyfpj6g7\desk
