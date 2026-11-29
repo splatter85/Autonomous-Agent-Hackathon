@@ -15,7 +15,7 @@ When work intake sends you an order, and whenever you pick up the next work.
 
 ## Needs
 
-File reads in the desk, writes to `output/` and new files in `review-pile/`, and a terminal for the run, stop and status command (`objectives.py`, run from the recipe checkout as `python -B RECIPE/runtime/ethos/objectives.py`). The Director route is the one in [Director advice](../DIRECTOR_ADVICE.md).
+File reads in the desk, writes to `output/` and new files in `review-pile/`, and a terminal for the run, stop and status command (`objectives.py`, run from the contest checkout named in your role notes (`CHECKOUT` below) as `python -B CHECKOUT/runtime/ethos/objectives.py`). The Director route is the one in [Director advice](../DIRECTOR_ADVICE.md).
 
 ## Procedure
 
@@ -23,7 +23,7 @@ File reads in the desk, writes to `output/` and new files in `review-pile/`, and
 2. **Record it as a task** with its path before any work:
 
    ```sh
-   python -B RECIPE/runtime/ethos/objectives.py --root DESK task --id task-000003 \
+   python -B CHECKOUT/runtime/ethos/objectives.py --root DESK task --id task-000003 \
      --order work-orders/000003/order.md --state open
    ```
 
@@ -36,7 +36,7 @@ File reads in the desk, writes to `output/` and new files in `review-pile/`, and
 8. **Send the result where the order says** ([Deliver the result](../receiving/DELIVER_RESULT.md) for receiving work), read it at the destination, then close:
 
    ```sh
-   python -B RECIPE/runtime/ethos/objectives.py --root DESK task --id task-000003 --close \
+   python -B CHECKOUT/runtime/ethos/objectives.py --root DESK task --id task-000003 --close \
      --evidence output/receiving-report-PO-1.md --evidence review-pile/000003-reply-to.md
    ```
 

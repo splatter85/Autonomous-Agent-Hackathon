@@ -32,7 +32,7 @@ File reads in the desk, the run, stop and status command (`objectives.py`, as in
 6. **Keep an unresolved item open** in the existing task record and continue the other authorized work:
 
    ```sh
-   python -B RECIPE/runtime/ethos/objectives.py --root DESK task --id task-000003 --state waiting \
+   python -B CHECKOUT/runtime/ethos/objectives.py --root DESK task --id task-000003 --state waiting \
      --dependency 'Director: which shipment ID is right, slip SH-7 or order SH-1'
    ```
 
