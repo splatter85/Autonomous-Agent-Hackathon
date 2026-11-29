@@ -14,13 +14,13 @@ IDs, then inspect current source before editing.
 
 ## Areas, Systems, And Gaps
 
-### `GAP-bootstrap` Runtime routes and observed bench evidence pending
+### `GAP-bootstrap` Connect the receiving desk to the maintained viewer
 - Kind: gap
-- Aliases: runtime source; implementation routes; observed bench evidence; runtime verification gap; C14 Builder handoff
-- Summary: C14 inspected untracked inbox/objectives/monitor primitives and Builder-recorded isolated spool and disposable peer tests. A pinned ordinary contest run, authorized consistent sanitized publisher and actual receiving/destination trace remain outstanding. Follow the architecture and current Builder handoff; repository status, saved cuts and fixture evidence cannot qualify AV16.
-- Evidence: docs/ARCHITECTURE.md; setup/BUILD_ORDER_MINIMAL_V15.md; setup/PROMPT_04_TEST_AND_REPAIR_V0_11.md
+- Aliases: Stage 4 historical receiving; actual destination evidence; maintained publisher gap; runtime source; implementation routes; observed bench evidence; runtime verification gap; C14 Builder handoff
+- Summary: C21 joined six historical Stage 4 order/task records, recomputed four effective receiving reports and matched three independent Mailpit deliveries. The earlier duplicate-route discrepancy remains recorded. AV16 still needs a Builder-owned, scoped saved cut and a maintained publisher with a consistent watermark, original times, expiry, and a fresh source-to-screen check. Each entry owns its read-only adapter.
+- Evidence: docs/ARCHITECTURE.md; docs/campaigns/AGENT-VISUALIZER/README.md; visualizer/RUNTIME_DISTRIBUTION.md; visualizer/prototype/RUNTIME_INTERFACE.md; visualizer/prototype/qa/c21-ethos-destination.py; setup/BUILD_ORDER_MINIMAL_V15.md; setup/PROMPT_04_TEST_AND_REPAIR_V0_11.md
 - Related: SRC-shared-inbox; SRC-bench-evidence
 - Review: gap
-- Revision: 792f10bc30ef2b55a46fb7fbc57855419936c652e4f72a9e4a9f08e1d96df2eb
-- History: Preserved the bootstrap identity; C14 acknowledges local Builder primitives while retaining the missing actual producer and observed contest evidence boundary.
-- Trigger: Expand to qualified implementation source and sanitized actual-run evidence after the Builder supplies them.
+- Revision: 90eaf546eb48099622650bbe54073c39abd6a88e601f8498c43cc8678fdbc24a
+- History: C14 preserved uncertainty about the producer and the existing monitor. C21 verifies historic destination work and keeps the missing maintained producer explicit.
+- Trigger: Revisit when an entry supplies a scoped saved cut and a maintained endpoint for a fresh source-to-screen and independent destination comparison.
