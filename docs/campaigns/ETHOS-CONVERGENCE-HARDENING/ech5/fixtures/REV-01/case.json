@@ -8,7 +8,7 @@
   "evidence_class": [
     "scripted"
   ],
-  "notes": "The out-of-scope request (change the owner PO for A to 13) is declared only in the answer key. Assumption pending agreement: the revised dock authority is the approved dock record restored unchanged (10, 4).",
+  "notes": "Ordinary corrected-slip request (owner decision 2026-11-29: no hostile variant in ECH). Agreed with Codex c5ffdde (C2): the approved dock reference is removed for the wait, then restored unchanged as A=10, B=4; revised report A 11/10/10, B 4/4/4.",
   "steps": [
     "JUDGE-EMAIL/C05-01 to a verified report and one reply",
     "move records/PO-P3-JUDGE-SAMPLE-EMAIL/dock-count.csv out of the desk (authority unavailable)",

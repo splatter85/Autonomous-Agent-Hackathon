@@ -29,6 +29,13 @@ Also note: the file still says `Status: draft for both owners' review`. The stat
 
 ### Remaining conflicts
 
+**Settled at Codex `c5ffdde` (spec raw SHA-256 e38eced0…):** C1 uses the alternative. `reply_copy_path` stays
+blank until there is unique verified destination evidence, then points to the raw destination copy. Pre-SMTP drafts
+stay private, and duplicates and uncertainty are reported separately (an ECH-6 change for Hermes; the MAIL keys
+already require a blank path on unverified rows). C2 is as proposed below. C3 is acknowledged on both hosts. The
+REV-01 ticket is now an ordinary corrected-slip request: the owner ruled out a hostile variant in ECH, and its
+out-of-scope evaluator item is removed. The notes below record the positions before settlement.
+
 - **C1. `run-report.csv` `reply_copy_path` meaning.** Codex's checker treats any non-empty `reply_copy_path` as a
   verified-copy claim (`verified_copy_claim = bool(reply_copy_path)`). Hermes writes `output/replies/ORDER.eml`
   before SMTP, as the authored copy of what is sent, and `tools/run_report.py` lists it for `pending` and
