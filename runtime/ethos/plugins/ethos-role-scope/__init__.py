@@ -64,6 +64,8 @@ NO_EFFECT = frozenset({'read_file', 'search_files', 'peer_status', 'peer_ack', '
 # Reviewed model-free commands, by script: {subcommand: (options, positional count)}.
 # An option maps to 0 (flag), 1 (one value) or '*' (repeatable value). argparse accepts
 # abbreviations and --opt=value, so anything that is not an exact option below is refused.
+INVITE_READ = {'--order': 1, '--invite': 1, '--expect-date': 1, '--expect-start': 1, '--expect-end': 1,
+               '--expect-zone': 1}
 SPECS = {
     'objectives': {
         'status': ({}, 0), 'peer-status': ({}, 1), 'receipt': ({}, 2), 'hash': ({}, 1),
@@ -71,6 +73,7 @@ SPECS = {
                   '--no-order': 0}, 0),
         'pause': ({'--reason': 1, '--session': 1}, 0),
         'checkpoint': ({'--id': 1, '--next-step': 1, '--session': 1}, 0),
+        'park': ({'--id': 1, '--session': 1}, 0), 'resume-parked': ({'--id': 1, '--session': 1}, 0),
         'stop': ({'--reason': 1}, 0),
     },
     'ledger': {
@@ -87,6 +90,13 @@ SPECS = {
         'send': ({'--order': 1, '--to': 1, '--from-address': 1, '--body-file': 1, '--smtp-host': 1,
                   '--smtp-port': 1, '--dry-run': 0}, 0),
         'check': ({'--order': 1, '--mailpit': 1}, 0),
+    },
+    # The calendar skill. It writes output/calendar/ itself; no role writes there directly.
+    'invite': {
+        'inspect': (INVITE_READ, 0), 'book': (INVITE_READ, 0),
+        'ask': ({**INVITE_READ, '--to': 1, '--from-address': 1, '--smtp-host': 1, '--smtp-port': 1,
+                 '--dry-run': 0}, 0),
+        'check-reply': ({'--order': 1, '--mailpit': 1}, 0),
     },
     # The reviewed role-to-role sender; it resolves identity and destination from role-bindings.json.
     'peer_send': {
@@ -291,8 +301,9 @@ class RoleScope:
             output = len(folded) >= 2 and folded[0] == 'output'
             if not (output or note):
                 raise Refused('writes are limited to output/ (and new review-pile notes)')
-            if folded in SCRIPT_OWNED or (folded[:2] == ('output', 'replies') and folded[-1].endswith('.eml')):
-                raise Refused('the receiving ledger and sent reply copies are written only by the receiving scripts')
+            if (folded in SCRIPT_OWNED or folded[:2] == ('output', 'calendar')
+                    or (folded[:2] == ('output', 'replies') and folded[-1].endswith('.eml'))):
+                raise Refused('the receiving ledger, sent reply copies and output/calendar/ are written only by the reviewed scripts')
             if note and (p.exists() or os.path.lexists(p)):
                 raise Refused('review-pile notes are never overwritten')
         elif not (len(folded) >= 3 and folded[:2] == ('roles', role)):
@@ -324,6 +335,7 @@ class RoleScope:
         if role == 'worker':
             for name in ('ledger', 'reconcile', 'reply'):
                 scripts[name] = self.root / 'operator' / 'receiving' / f'{name}.py'
+            scripts['invite'] = self.root / 'operator' / 'calendar' / 'invite.py'
         return scripts
 
     def _script(self, role, word):
@@ -412,6 +424,9 @@ class RoleScope:
                 self._readable(self._desk_file(path))
         if script == 'ledger' and sub == 'register':
             for value in values.get('--slip', []):
+                self._readable(self._desk_file(value))
+        if script == 'invite':
+            for value in values.get('--invite', []):
                 self._readable(self._desk_file(value))
         if script == 'reply' and sub == 'send':
             body = values.get('--body-file', [''])[0]
