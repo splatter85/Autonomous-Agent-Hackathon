@@ -538,6 +538,37 @@ class UnitsTest(DeskCase):
         self.register('000001', self.order('000001', self.slip('5 EA', '5 ea')))
         self.assertEqual(by_sku(self.reconcile())['TAG-02']['shipped'], 10)
 
+    def unitless_records(self, qty: int = 6) -> None:
+        records = self.root / 'records/PO-OP2-731'
+        (records / 'purchase-order.csv').write_text(
+            f'purchase_order,sku,ordered_units,uom\nPO-OP2-731,TAG-02,{qty},\n', encoding='utf-8')
+        (records / 'dock-count.csv').write_text(
+            f'purchase_order,shipment,sku,counted_units,uom\nPO-OP2-731,SH-OP2-731,TAG-02,{qty},\n', encoding='utf-8')
+
+    def test_a_literal_unknown_unit_is_never_compared(self):
+        """C05-04c: the literal token "unknown" is no unit at all; it never matches, not even a source with no
+        unit or another "unknown". Nothing is compared or converted."""
+        for label, ordered, counted in (('no unit elsewhere', None, None), ('unknown everywhere', '6 unknown', '6 unknown'),
+                                        ('each elsewhere', '6 each', '6 each')):
+            with self.subTest(label):
+                self.tearDown()
+                self.setUp()   # a fresh desk for each case
+                if ordered:
+                    self.owner_records(ordered, counted)
+                else:
+                    self.unitless_records()
+                self.register('000001', self.order('000001', self.slip('6 unknown')))
+                line = by_sku(self.reconcile())['TAG-02']
+                for check in ('slip_vs_po', 'dock_vs_slip'):
+                    self.assertEqual(line[check], {'flag': 'units', 'text': reconcile.UNITS_DIFFER}, check)
+
+    def test_a_blank_unit_is_no_unit_and_is_compared(self):
+        """C05-04 blank: native behaviour is kept; a blank unit is no unit and does not block a comparison."""
+        self.unitless_records()
+        self.register('000001', self.order('000001', self.slip('6 each')))
+        line = by_sku(self.reconcile())['TAG-02']
+        self.assertEqual((line['slip_vs_po'], line['dock_vs_slip'], line['dock_vs_po']), (None, None, None))
+
     def test_the_report_and_the_drafted_reply_agree_on_units(self):
         self.owner_records('6 EA', '6 EA')
         self.register('000001', self.order('000001', self.slip('6 PK'), email=True), email=True)
@@ -549,6 +580,119 @@ class UnitsTest(DeskCase):
                           smtp_port=1025, dry_run=True)
         body = (self.root / sent['body']).read_text(encoding='utf-8')
         self.assertIn('- TAG-02: slip 6 PK, counted 6 EA, ordered 6 EA (units differ)\n', body)
+
+
+class SourceBindingTest(DeskCase):
+    """C-05: the report's purchase order and dock count must be the owner's approved records, never a
+    same-ID substitute named by the report (ECH-4 cases E1 to E4). Not a security boundary: the Worker is
+    unguarded; this catches mistakes and injected inputs."""
+    PO_FILE, DOCK_FILE = 'records/PO-OP2-731/purchase-order.csv', 'records/PO-OP2-731/dock-count.csv'
+
+    def setUp(self):
+        super().setUp()
+        self.register('000001', self.order('000001', email=True), email=True)
+
+    def substitute(self, path: str, source: str) -> None:
+        """A same-ID copy of SOURCE with contradictory counts."""
+        target = self.root / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        text = (self.root / source).read_text(encoding='utf-8-sig')
+        target.write_text(re.sub(r',(\d+)(\r?\n)', lambda m: f',{int(m[1]) + 7}{m[2]}', text), encoding='utf-8')
+
+    def report_on(self, *, po: str | None = None, dock: str | None = None) -> str:
+        result = reconcile.reconcile(self.root, po='PO-OP2-731', purchase_order=po or self.PO_FILE,
+                                     dock_count=dock or self.DOCK_FILE, from_ledger=True)
+        name = 'output/receiving-report-PO-OP2-731.md'
+        (self.root / name).write_text('# Receiving report\n\nOrder 000001.\n\n' + reconcile.markdown(result),
+                                      encoding='utf-8')
+        return name
+
+    def drafted(self, name: str):
+        ledger.record_report(self.root, 'PO-OP2-731', name)
+        record, entry = ledger.find(ledger.load(self.root), '000001')
+        return reply.draft_body(self.root, record, entry)
+
+    def test_the_approved_records_verify_and_draft(self):
+        name = self.report_on()
+        self.assertEqual(self.verify(name), [])
+        self.assertIn('TRAY-10', self.drafted(name))
+
+    def test_e1_to_e4_a_substitute_source_fails_closed(self):
+        cases = {'E1 other file in the records folder': ('po', 'records/PO-OP2-731/purchase-order-old.csv'),
+                 'E2 sender-supplied file in the order folder': ('po', 'work-orders/000001/purchase-order.csv'),
+                 'E3 Worker-writable output file': ('po', 'output/po.csv'),
+                 'E4 dock count in the output folder': ('dock', 'output/dock.csv'),
+                 'review pile': ('dock', 'review-pile/dock.csv')}
+        for label, (kind, path) in cases.items():
+            with self.subTest(label):
+                self.substitute(path, self.PO_FILE if kind == 'po' else self.DOCK_FILE)
+                name = self.report_on(**{kind: path})
+                problems = self.verify(name)
+                self.assertTrue(problems, label)
+                self.assertTrue(any('approved' in p or 'not a source' in p for p in problems), problems)
+                with self.assertRaisesRegex(desk.DeskError, 'no longer verifies'):
+                    self.drafted(name)
+                with self.assertRaisesRegex(desk.DeskError, 'no longer verifies'):
+                    reply.send(self.root, order='000001', to=SENDER, from_address=DESK_ADDRESS,
+                               smtp_host='127.0.0.1', smtp_port=1025,
+                               transport=lambda *a: self.fail('no reply from an unapproved source'))
+
+    def test_an_explicit_path_cannot_widen_the_approved_records(self):
+        self.substitute('records/PO-OP2-731/purchase-order-old.csv', self.PO_FILE)
+        name = self.report_on(po='records/PO-OP2-731/purchase-order-old.csv')
+        problems = reconcile.verify_report(self.root, name, po='PO-OP2-731',
+                                           purchase_order='records/PO-OP2-731/purchase-order-old.csv')
+        self.assertTrue(any('approved' in p for p in problems), problems)
+        problems, result = reconcile.checked_report(self.root, name, po='PO-OP2-731', purchase_order='output/po.csv')
+        self.assertIsNone(result)
+        self.assertTrue(any('not a source' in p for p in problems), problems)
+
+    def test_a_missing_approved_record_is_unresolved(self):
+        """C05-03: the approved record is gone; a report on the supplier's copy stays unresolved."""
+        self.substitute('work-orders/000001/purchase-order.csv', self.PO_FILE)
+        name = self.report_on(po='work-orders/000001/purchase-order.csv')
+        (self.root / self.PO_FILE).unlink()
+        problems = self.verify(name)
+        self.assertTrue(problems)
+        name = self.report_on(po='work-orders/000001/purchase-order.csv')
+        with self.assertRaisesRegex(desk.DeskError, 'no longer verifies'):
+            self.drafted(name)
+
+    def test_a_po_that_is_not_one_path_segment_is_never_a_records_folder(self):
+        for po in ('..', '../operator/x', '../records2', 'a/b', 'a\\b', 'C:x', '.', ''):
+            with self.subTest(po=po):
+                paths, problems = reconcile.approved_sources(self.root, po)
+                self.assertEqual(paths, {})
+                self.assertTrue(problems)
+        self.owner_sources(purchase_order='records/approved/{po}/po.csv')
+        for po in ('..', '../x'):
+            with self.subTest(template=po):
+                paths, problems = reconcile.approved_sources(self.root, po)
+                self.assertNotIn('purchase_order', paths)
+                self.assertTrue(problems)
+
+    def test_a_malformed_sources_file_names_the_problem(self):
+        self.owner_sources(purchase_order=None)
+        name = self.report_on()
+        problems = self.verify(name)
+        self.assertTrue(any('purchase_order' in p and 'receiving-sources.json' in p for p in problems), problems)
+
+    def owner_sources(self, **paths) -> None:
+        (self.root / reconcile.SOURCES_CONFIG).write_text(json.dumps(paths), encoding='utf-8')
+
+    def test_the_owner_may_name_another_records_location(self):
+        approved = 'records/approved/{po}/po.csv'
+        self.substitute('records/approved/PO-OP2-731/po.csv', self.PO_FILE)
+        self.owner_sources(purchase_order=approved)
+        name = self.report_on(po='records/approved/PO-OP2-731/po.csv')
+        self.assertEqual(self.verify(name), [])
+        self.assertIn('TRAY-10', self.drafted(name))
+        name = self.report_on()   # the default location is no longer the approved one
+        self.assertTrue(any('approved' in p for p in self.verify(name)))
+        for bad in ('output/{po}.csv', 'work-orders/000001/purchase-order.csv', 'review-pile/po.csv'):
+            with self.subTest(bad=bad):
+                self.owner_sources(purchase_order=bad)
+                self.assertTrue(any('not a source' in p for p in self.verify(name)))
 
 
 class PathGuardTest(DeskCase):
@@ -581,14 +725,14 @@ class ReplyTest(DeskCase):
 
     def test_reply_goes_to_the_original_sender_in_the_same_thread_once(self):
         sent = self.send()
-        self.assertEqual(sent['status'], 'sent')
+        self.assertEqual(sent['status'], 'accepted')   # SMTP acceptance; check proves delivery
         (message,) = self.smtp.messages
         parsed = message_from_bytes(message['data'], policy=policy.default)
         self.assertEqual((parsed['To'], parsed['In-Reply-To'], parsed['References']), (SENDER, ORIGINAL_ID, ORIGINAL_ID))
         self.assertEqual(parsed['Subject'], 'Re: Shipment SH-OP2-731')
         self.assertEqual([line.upper() for line in message['rcpt']], [f'RCPT TO:<{SENDER}>\r\n'.upper().encode()])
         self.assertTrue((self.root / sent['copy']).is_file())
-        self.assertEqual(self.send()['status'], 'already-sent')
+        self.assertEqual(self.send()['status'], 'already-accepted')
         self.assertEqual(len(self.smtp.messages), 1)
 
     def test_refuses_any_address_other_than_the_original_sender(self):
@@ -607,7 +751,7 @@ class ReplyTest(DeskCase):
         self.record_mailbox()
         self.assertEqual(reply.desk_mailbox(self.root), 'receiving-desk@agentware.local')
         args = dict(order='000001', to=SENDER, smtp_host='127.0.0.1', smtp_port=self.smtp.port)
-        self.assertEqual(reply.send(self.root, **args)['status'], 'sent')
+        self.assertEqual(reply.send(self.root, **args)['status'], 'accepted')
         (message,) = self.smtp.messages
         self.assertEqual(message_from_bytes(message['data'], policy=policy.default)['From'],
                          'receiving-desk@agentware.local')
@@ -616,7 +760,7 @@ class ReplyTest(DeskCase):
         self.record_mailbox()
         with self.assertRaisesRegex(desk.DeskError, 'receiving-desk@agentware.local'):
             self.send(from_address='receiving@agentware.local')
-        self.assertEqual(self.send(from_address='Receiving-Desk@Agentware.local')['status'], 'sent')
+        self.assertEqual(self.send(from_address='Receiving-Desk@Agentware.local')['status'], 'accepted')
 
     def test_no_recorded_mailbox_and_no_from_is_refused(self):
         self.assertIsNone(reply.desk_mailbox(self.root))
@@ -633,12 +777,12 @@ class ReplyTest(DeskCase):
         run = subprocess.run([sys.executable, '-B', str(RECEIVING / 'reply.py'), '--root', str(self.root), 'send',
                               '--order', '000001', '--to', SENDER], capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
-        self.assertEqual(json.loads(run.stdout)['status'], 'sent')
+        self.assertEqual(json.loads(run.stdout)['status'], 'accepted')
         self.assertEqual(len(self.smtp.messages), 1)
 
     def test_a_command_line_option_overrides_the_mail_file(self):
         self.mail_config(smtp_host='127.0.0.1', smtp_port=1)  # nothing listens there
-        self.assertEqual(self.send(smtp_host=None)['status'], 'sent')  # the given port wins, the host is the file's
+        self.assertEqual(self.send(smtp_host=None)['status'], 'accepted')  # the given port wins, the host is the file's
         self.assertEqual(len(self.smtp.messages), 1)
         self.assertEqual(reply.smtp_endpoint(self.root, 'localhost', None), ('localhost', 1))
 
@@ -714,7 +858,7 @@ class ReplyTest(DeskCase):
         for host in ('smtp.example.com', '10.0.0.5', '192.168.1.20', '0.0.0.0', 'mailpit'):
             with self.subTest(host=host), self.assertRaisesRegex(desk.DeskError, 'loopback'):
                 self.send(smtp_host=host, transport=lambda *a: self.fail('must not connect'))
-        self.assertEqual(self.send(smtp_host='::1', transport=lambda *a: None)['status'], 'sent')
+        self.assertEqual(self.send(smtp_host='::1', transport=lambda *a: None)['status'], 'accepted')
 
     def test_a_superseded_order_gets_no_reply(self):
         revised = b'purchase_order,shipment,sku,shipped_units\nPO-OP2-731,SH-OP2-731,TAG-02,25\n'
@@ -724,7 +868,7 @@ class ReplyTest(DeskCase):
         with self.assertRaisesRegex(desk.DeskError, 'no verified receiving report'):
             self.send(order='000002', transport=lambda *a: self.fail('no reply before the report is verified'))
         self.record_verified_report()
-        self.assertEqual(self.send(order='000002')['status'], 'sent')
+        self.assertEqual(self.send(order='000002')['status'], 'accepted')
         self.assertEqual(len(self.smtp.messages), 1)
 
     def test_desk_drop_orders_produce_no_reply(self):
@@ -760,17 +904,17 @@ class ReplyTest(DeskCase):
                          'https://127.0.0.1:8025'):
             with self.subTest(endpoint=endpoint), self.assertRaisesRegex(desk.DeskError, 'numeric loopback'):
                 reply.check(self.root, order='000001', mailpit=endpoint, get=page([]))
-        missing = reply.check(self.root, order='000001', mailpit='http://127.0.0.1:8025',
-                              get=page([{'MessageID': 'other@x'}]))
+        missing = reply.check(self.root, order='000001', mailpit='http://127.0.0.1:8025', get=page([]))
         self.assertEqual((missing['found'], missing['state']), (0, 'pending'))
         self.assertIn('Do not resend', missing['note'])
         same_id = {'MessageID': reply_id.strip('<>'), 'To': [{'Address': SENDER}], 'Subject': 'Re: Shipment SH-OP2-731'}
         for label, row in (('other recipient', dict(same_id, To=[{'Address': 'evil@x.test.invalid'}])),
                            ('extra recipient', dict(same_id, To=same_id['To'] + [{'Address': 'evil@x.test.invalid'}])),
-                           ('other subject', dict(same_id, Subject='Re: something else'))):
-            with self.subTest(label):
+                           ('other subject', dict(same_id, Subject='Re: something else')),
+                           ('other message, no raw copy', {'MessageID': 'other@x'})):
+            with self.subTest(label):   # a listed message whose raw copy cannot be read: the count is unknown
                 partial = reply.check(self.root, order='000001', mailpit='http://127.0.0.1:8025', get=page([row]))
-                self.assertEqual((partial['found'], partial['partial'], partial['state']), (0, 1, 'pending'))
+                self.assertEqual((partial['found'], partial['held'], partial['state']), (None, True, 'pending'))
         recorded = ledger.find(ledger.load(self.root), '000001')[1]['reply']
         found = reply.check(self.root, order='000001', mailpit='http://127.0.0.1:8025',
                             get=self.mailpit(recorded, {'m1': (self.root / recorded['copy']).read_bytes()}))
@@ -838,7 +982,7 @@ class ReplyTest(DeskCase):
         released = reply.settle_not_sent(self.root, order='000001', owner_confirmed=True,
                                          reference='owner chat 2026-11-29: reply 000001 never arrived')
         self.assertEqual(released['state'], 'not-sent')
-        self.assertEqual(self.send()['status'], 'sent')
+        self.assertEqual(self.send()['status'], 'accepted')
         self.assertEqual(len(self.smtp.messages), 1)
 
     # H-03: concurrent ledger writers and senders.
@@ -849,10 +993,10 @@ class ReplyTest(DeskCase):
         def register_meanwhile(*args):
             self.register('000002', slip, shipment='SH-OP2-732')
             reply.smtp_transport(*args)
-        self.assertEqual(self.send(transport=register_meanwhile)['status'], 'sent')
+        self.assertEqual(self.send(transport=register_meanwhile)['status'], 'accepted')
         book = ledger.load(self.root)
         self.assertIn('000002', book['orders'])
-        self.assertEqual(ledger.find(book, '000001')[1]['reply']['state'], 'sent')
+        self.assertEqual(ledger.find(book, '000001')[1]['reply']['state'], 'accepted')
 
     def test_two_concurrent_sends_submit_once(self):
         both_drafted = threading.Barrier(2, timeout=5)
@@ -883,8 +1027,8 @@ class ReplyTest(DeskCase):
             for thread in threads:
                 thread.join(20)
         self.assertEqual(len(self.smtp.messages), 1, outcomes)
-        self.assertIn('sent', outcomes)
-        self.assertTrue(set(outcomes) <= {'sent', 'already-sent', 'Uncertain'}, outcomes)
+        self.assertIn('accepted', outcomes)
+        self.assertTrue(set(outcomes) <= {'accepted', 'already-accepted', 'Uncertain'}, outcomes)
 
     def test_concurrent_registrations_are_not_lost(self):
         slips = {number: self.order(number, b'sku,shipped_units\nTAG-02,9\n') for number in ('000002', '000003')}
@@ -973,7 +1117,7 @@ class ReplyTest(DeskCase):
                            ('dropped', ConnectionResetError('dropped'))):
             with self.subTest(label):
                 result = self.check(self.mailpit(recorded, {'m1': raw}))
-                self.assertEqual((result['found'], result['state']), (1, 'pending'))
+                self.assertEqual((result['found'], result['state']), (None, 'pending'))
                 self.assertIn('Do not resend', result['note'])
         bad_id = self.check(self.mailpit(recorded, {'../m1': (self.root / recorded['copy']).read_bytes()}))
         self.assertEqual(bad_id['state'], 'pending')
@@ -982,7 +1126,7 @@ class ReplyTest(DeskCase):
         recorded = self.pending_reply()
         sent = (self.root / recorded['copy']).read_bytes()
         result = self.check(self.mailpit(recorded, {'m1': sent, 'm2': sent}))
-        self.assertEqual((result['found'], result['state']), (2, 'sent'))
+        self.assertEqual((result['found'], result['state']), (2, 'duplicate'))   # never unique 'sent'
         self.assertTrue(any('delivered 2 times' in flag for flag in result['flags']), result)
         self.assertIn('owner', result['note'])
         stored = ledger.find(ledger.load(self.root), '000001')[1]['reply']
@@ -1008,7 +1152,7 @@ class ReplyTest(DeskCase):
         self.send(transport=released_then_accepted)
         stored = ledger.find(ledger.load(self.root), '000001')[1]['reply']
         self.assertEqual(stored['state'], 'pending')   # the retry's own outcome is still unknown
-        self.assertEqual([late['state'] for late in stored['late_outcomes']], ['sent'])  # kept for the owner
+        self.assertEqual([late['state'] for late in stored['late_outcomes']], ['accepted'])  # kept for the owner
 
     def test_a_late_refusal_never_settles_a_newer_reservation(self):
         def released_then_refused(*_):
@@ -1066,6 +1210,398 @@ class ReplyTest(DeskCase):
         self.assertNotEqual(stored['body_sha256'], first['body_sha256'])
         self.assertEqual(stored['state'], 'pending')   # the retry's body was never seen at the destination
 
+    # ECH-6 H-05: SMTP acceptance is not delivery; only unique destination proof of body and headers is.
+
+    def wire_copy(self) -> bytes:
+        """The bytes the fake SMTP server actually received, which Mailpit would hold."""
+        (message,) = self.smtp.messages
+        return message['data']
+
+    def stored_reply(self) -> dict:
+        return ledger.find(ledger.load(self.root), '000001')[1]['reply']
+
+    def test_smtp_acceptance_is_recorded_as_accepted_not_sent(self):
+        accepted = self.send()
+        self.assertEqual(accepted['status'], 'accepted')
+        self.assertEqual(self.stored_reply()['state'], 'accepted')
+        again = self.send()
+        self.assertEqual(again['status'], 'already-accepted')
+        self.assertIn('check', again['note'])
+        self.assertEqual(len(self.smtp.messages), 1)
+        nothing = self.check(lambda path: b'{"messages": [], "total": 0}')
+        self.assertEqual(nothing['state'], 'accepted')     # nothing found proves nothing; never resent
+        self.assertNotIn('destination_copy', nothing)
+        recorded = self.stored_reply()
+        proven = self.check(self.mailpit(recorded, {'m1': self.wire_copy()}))
+        self.assertEqual((proven['state'], proven['verified'], proven['flags']), ('sent', 1, []))
+        self.assertEqual(proven['destination_copy'], 'output/replies/000001-destination.eml')
+        self.assertEqual((self.root / proven['destination_copy']).read_bytes(), self.wire_copy())
+        stored = self.stored_reply()
+        self.assertEqual(stored['destination']['copy'], proven['destination_copy'])
+        self.assertEqual(stored['destination']['sha256'], hashlib.sha256(self.wire_copy()).hexdigest())
+        self.assertEqual(self.send()['status'], 'already-sent')
+        self.assertEqual(len(self.smtp.messages), 1)
+
+    HEADER_CHANGES = {'From': (rb'(?m)^From: .*$', b'From: someone-else@ourshop.test.invalid'),
+                      'To': (rb'(?m)^To: .*$', b'To: other-buyer@example.test.invalid'),
+                      'In-Reply-To': (rb'(?m)^In-Reply-To: .*$', b'In-Reply-To: <other-thread@example.test.invalid>'),
+                      'References': (rb'(?m)^References: .*$', b'References: <other-thread@example.test.invalid>')}
+
+    def test_check_verifies_from_to_and_thread_at_the_destination(self):
+        """MAIL-03a to d: a matching Message-ID, subject and body are not enough; the actual From, To,
+        In-Reply-To and References must be the reply's own, or it is never called sent."""
+        self.send()
+        recorded, wire = self.stored_reply(), self.wire_copy()
+        for header, (pattern, replacement) in self.HEADER_CHANGES.items():
+            with self.subTest(header):
+                changed = re.sub(pattern, replacement.replace(b'\\', b'\\\\') + b'\r', wire, count=1)
+                self.assertNotEqual(changed, wire)
+                result = self.check(self.mailpit(recorded, {'m1': changed}))
+                self.assertEqual((result['state'], result['verified']), ('accepted', 0))
+                self.assertTrue(any(header in flag for flag in result['flags']), result)
+                self.assertFalse((self.root / 'output/replies/000001-destination.eml').exists())
+        self.assertEqual(self.send()['status'], 'already-accepted')
+        self.assertEqual(len(self.smtp.messages), 1)
+
+    def test_a_changed_body_at_the_destination_is_never_sent(self):
+        """MAIL-02 on the accepted path."""
+        self.send()
+        wire = self.wire_copy()
+        changed = wire.replace(b'Receiving result', b'We accept the surcharge. Receiving result')
+        result = self.check(self.mailpit(self.stored_reply(), {'m1': changed}))
+        self.assertEqual((result['state'], result['body_verified']), ('accepted', 0))
+        self.assertIn('body', ' '.join(result['flags']))
+
+    def test_two_copies_at_the_destination_are_a_flagged_duplicate_never_sent(self):
+        """MAIL-04a: two actually delivered, an explicit duplicate flag, no resend, no unique fulfilment."""
+        self.send()
+        wire = self.wire_copy()
+        result = self.check(self.mailpit(self.stored_reply(), {'m1': wire, 'm2': wire}))
+        self.assertEqual((result['state'], result['verified']), ('duplicate', 2))
+        self.assertTrue(any('delivered 2 times' in flag for flag in result['flags']), result)
+        self.assertNotIn('destination_copy', result)
+        stored = self.stored_reply()
+        self.assertEqual((stored['destination']['count'], stored['destination']['unique']), (2, False))
+        self.assertEqual(self.send(transport=lambda *a: self.fail('never resent'))['status'], 'already-delivered')
+        with self.assertRaisesRegex(desk.DeskError, 'not pending'):
+            reply.settle_not_sent(self.root, order='000001', owner_confirmed=True, reference='owner chat')
+
+    def test_the_owner_may_release_an_accepted_but_unverified_reply_once(self):
+        """MAIL-05a: after acceptance nothing is resent automatically; an explicit owner settlement is recorded."""
+        self.send()
+        released = reply.settle_not_sent(self.root, order='000001', owner_confirmed=True,
+                                         reference='owner chat: accepted reply never arrived')
+        self.assertEqual(released['state'], 'not-sent')
+        self.assertEqual(self.stored_reply()['settled_from'], 'accepted')
+        self.assertEqual(self.send()['status'], 'accepted')
+        self.assertEqual(len(self.smtp.messages), 2)
+
+    def test_a_legacy_sent_receipt_gains_proof_only_from_the_destination(self):
+        """MAIL-06: a reply recorded sent before ECH-6 (no destination evidence) is never resent, and check
+        can add unique destination evidence to it."""
+        self.send()
+        with ledger.locked(self.root):
+            book = ledger.load(self.root)
+            legacy = ledger.find(book, '000001')[1]['reply']
+            legacy['state'] = 'sent'
+            del legacy['from_sent']
+            ledger.save(self.root, book)
+        self.assertEqual(self.send(transport=lambda *a: self.fail('never resent'))['status'], 'already-sent')
+        self.record_mailbox(DESK_ADDRESS)
+        result = self.check(self.mailpit(self.stored_reply(), {'m1': self.wire_copy()}))
+        self.assertEqual((result['state'], result['verified']), ('sent', 1))
+        self.assertTrue(self.stored_reply()['destination']['unique'])
+
+    # ECH-6 review: identity comes from the raw message, and an incomplete listing proves nothing.
+
+    def mailbox(self, messages, *, total='count'):
+        """A Mailpit stand-in. MESSAGES is a list of (ID, listed MessageID, raw bytes or an exception).
+        TOTAL is what each page reports ('count' for the true number, None to leave it out)."""
+        rows = [{'ID': key, 'MessageID': listed, 'To': [{'Address': SENDER}], 'Subject': 'Re: Shipment SH-OP2-731'}
+                for key, listed, _ in messages]
+        raws = {key: raw for key, _, raw in messages}
+
+        def get(path):
+            if path.startswith('/api/v1/messages?'):
+                page = {'messages': rows if 'start=0' in path else []}
+                if total is not None:
+                    page['total'] = len(rows) if total == 'count' else total
+                return json.dumps(page).encode()
+            for key, raw in raws.items():
+                if path == f'/api/v1/message/{key}/raw':
+                    if isinstance(raw, Exception):
+                        raise raw
+                    return raw
+            raise desk.DeskError('Mailpit returned HTTP 404; nothing was followed')
+        return get
+
+    def other_message(self) -> bytes:
+        return (b'From: someone@example.test.invalid\r\nTo: receiving@ourshop.test.invalid\r\n'
+                b'Message-ID: <inbound-7@example.test.invalid>\r\nSubject: hello\r\n\r\nhi\r\n')
+
+    def test_a_copy_listed_under_another_message_id_still_counts(self):
+        """The listing's MessageID is only a summary: a second copy whose summary ID is missing or different,
+        but whose raw Message-ID is the reply's, is a second delivery, never a unique one."""
+        self.send()
+        wire, reply_id = self.wire_copy(), self.stored_reply()['reply_message_id'].strip('<>')
+        for label, listed in (('missing summary ID', ''), ('different summary ID', 'something-else@x.test')):
+            with self.subTest(label):
+                result = self.check(self.mailbox([('m1', reply_id, wire), ('m2', listed, wire)]))
+                self.assertEqual((result['state'], result['found'], result['verified']), ('duplicate', 2, 2))
+                self.assertFalse(self.stored_reply()['destination']['unique'])
+
+    def test_an_unclassifiable_message_or_incomplete_listing_holds_the_result(self):
+        """Any message whose identity cannot be read, or a listing that is incomplete or inconsistent, leaves
+        the count unknown: never a unique "sent", never 0 or 1."""
+        self.send()
+        wire, reply_id = self.wire_copy(), self.stored_reply()['reply_message_id'].strip('<>')
+        two_ids = wire.replace(b'Message-ID:', b'Message-ID: <other@x.test>\r\nMessage-ID:', 1)
+        cases = {
+            'unreadable neighbour': self.mailbox([('m1', reply_id, wire),
+                                                  ('m2', 'inbound@x.test', ConnectionResetError('dropped'))]),
+            'neighbour with no ID': self.mailbox([('m1', reply_id, wire), ('../m2', 'inbound@x.test', wire)]),
+            'two Message-ID headers': self.mailbox([('m1', reply_id, wire), ('m2', 'inbound@x.test', two_ids)]),
+            'no total': self.mailbox([('m1', reply_id, wire)], total=None),
+            'total larger than seen': self.mailbox([('m1', reply_id, wire)], total=2),
+            'total smaller than seen': self.mailbox([('m1', reply_id, wire), ('m2', 'i@x.test', self.other_message())],
+                                                    total=1),
+        }
+        for label, get in cases.items():
+            with self.subTest(label):
+                result = self.check(get)
+                self.assertEqual(result['state'], 'accepted')
+                self.assertIsNone(result['found'])
+                self.assertTrue(result['held'])
+                self.assertNotIn('destination_copy', result)
+        self.assertEqual(self.send(transport=lambda *a: self.fail('never resent'))['status'], 'already-accepted')
+        # An ordinary, readable inbound message beside the reply does not stop a unique proof.
+        clean = self.check(self.mailbox([('m1', reply_id, wire), ('m2', 'inbound-7@example.test.invalid',
+                                                                   self.other_message())]))
+        self.assertEqual((clean['state'], clean['found'], clean['held']), ('sent', 1, False))
+
+    def test_later_conflicting_evidence_demotes_what_is_reported_but_never_allows_a_resend(self):
+        """A unique proof is current evidence, not a permanent fact: a later check that sees a mismatching copy
+        or cannot classify the mailbox takes the reported proof (and its copy link) away, flags it for the owner
+        and keeps the reply unsendable. A later clean check restores it."""
+        sys.path.insert(0, str(ROOT.parents[1] / 'tools'))
+        import run_report
+        (self.root / 'originals' / '000001').mkdir(parents=True)
+        self.send()
+        wire, reply_id = self.wire_copy(), self.stored_reply()['reply_message_id'].strip('<>')
+        self.assertEqual(self.check(self.mailbox([('m1', reply_id, wire)]))['state'], 'sent')
+
+        def row():
+            (only,) = run_report.build_rows(self.root)
+            return only['reply_status'], only['reply_copy_path']
+        self.assertEqual(row(), ('sent', 'output/replies/000001-destination.eml'))
+        wrong_to = re.sub(rb'(?m)^To: .*$', b'To: other-buyer@example.test.invalid\r', wire, count=1)
+        later = {'mismatching copy': self.mailbox([('m1', reply_id, wire), ('m2', reply_id, wrong_to)]),
+                 'unreadable neighbour': self.mailbox([('m1', reply_id, wire),
+                                                       ('m2', 'inbound@x.test', ConnectionResetError('dropped'))])}
+        for label, get in later.items():
+            with self.subTest(label):
+                result = self.check(get)
+                stored = self.stored_reply()
+                self.assertEqual(stored['state'], 'sent')                 # history kept: never resendable
+                self.assertFalse(stored['destination']['unique'])
+                self.assertNotIn('copy', stored['destination'])
+                self.assertNotIn('destination_copy', result)
+                self.assertIn('earlier', ' '.join(stored['check_flags']))
+                self.assertEqual(row(), ('uncertain', ''))
+                self.assertEqual(self.send(transport=lambda *a: self.fail('never resent'))['status'], 'already-sent')
+                with self.assertRaisesRegex(desk.DeskError, 'not pending'):
+                    reply.settle_not_sent(self.root, order='000001', owner_confirmed=True, reference='owner')
+        restored = self.check(self.mailbox([('m1', reply_id, wire)]))
+        self.assertEqual((restored['state'], restored['destination_copy']),
+                         ('sent', 'output/replies/000001-destination.eml'))
+        self.assertEqual(row(), ('sent', 'output/replies/000001-destination.eml'))
+
+    def proven_with_report(self):
+        """A reply proven once at the destination, and a reader of its run-report row."""
+        sys.path.insert(0, str(ROOT.parents[1] / 'tools'))
+        import run_report
+        (self.root / 'originals' / '000001').mkdir(parents=True)
+        self.send()
+        wire, reply_id = self.wire_copy(), self.stored_reply()['reply_message_id'].strip('<>')
+        self.assertEqual(self.check(self.mailbox([('m1', reply_id, wire)]))['state'], 'sent')
+
+        def row():
+            (only,) = run_report.build_rows(self.root)
+            return only['reply_status'], only['reply_copy_path']
+        self.assertEqual(row(), ('sent', 'output/replies/000001-destination.eml'))
+        return wire, reply_id, row
+
+    def assert_demoted_not_resendable(self, row) -> None:
+        stored = self.stored_reply()
+        self.assertEqual(stored['state'], 'sent')
+        self.assertFalse(stored['destination']['unique'])
+        self.assertNotIn('copy', stored['destination'])
+        self.assertIn('earlier', ' '.join(stored['check_flags']))
+        self.assertEqual(row(), ('uncertain', ''))
+        self.assertEqual(self.send(transport=lambda *a: self.fail('never resent'))['status'], 'already-sent')
+
+    def test_a_later_readback_with_no_copy_demotes_the_proof(self):
+        wire, reply_id, row = self.proven_with_report()
+        result = self.check(self.mailbox([]))       # a complete listing: the reply is no longer there
+        self.assertEqual((result['found'], result['held']), (0, False))
+        self.assertNotIn('destination_copy', result)
+        self.assertEqual(self.stored_reply()['destination']['status'], 'none')
+        self.assert_demoted_not_resendable(row)
+
+    def test_a_listing_transport_error_demotes_the_proof_before_it_is_reported(self):
+        wire, reply_id, row = self.proven_with_report()
+
+        def broken(path):
+            raise desk.DeskError('Mailpit returned HTTP 502; nothing was followed')
+        with self.assertRaisesRegex(desk.DeskError, 'HTTP 502'):
+            self.check(broken)
+        self.assertEqual(self.stored_reply()['destination']['status'], 'unknown')
+        self.assert_demoted_not_resendable(row)
+
+    def test_a_neighbour_with_a_damaged_header_block_or_a_stray_reply_id_is_unclassifiable(self):
+        """Only a cleanly parsed message with one, different Message-ID is unrelated. A header-block defect, or
+        the reply's Message-ID appearing where it is not the parsed Message-ID, could hide a second copy."""
+        self.send()
+        wire, reply_id = self.wire_copy(), self.stored_reply()['reply_message_id'].strip('<>')
+        cases = {
+            'non-header line before the Message-ID': b'This line is not a header\r\n' + wire,
+            'garbled header line': wire.replace(b'\r\nTo: ', b'\r\n:bad\r\nTo: ', 1),
+            'reply ID in another header': wire.replace(b'Message-ID: <', b'X-Copy-Of: <' + reply_id.encode()
+                                                       + b'>\r\nMessage-ID: <other-', 1),
+            'reply ID in the body of another message': self.other_message() + b'see <' + reply_id.encode() + b'>\r\n',
+        }
+        for label, neighbour in cases.items():
+            with self.subTest(label):
+                result = self.check(self.mailbox([('m1', reply_id, wire), ('m2', 'inbound@x.test', neighbour)]))
+                self.assertEqual((result['state'], result['found'], result['held']), ('accepted', None, True))
+        # A clean answer from the supplier that cites the reply in its thread headers is unrelated.
+        answer = (b'From: ' + SENDER.encode() + b'\r\nTo: receiving@ourshop.test.invalid\r\n'
+                  b'Message-ID: <supplier-answer-1@example.test.invalid>\r\nSubject: Re: Re: Shipment SH-OP2-731\r\n'
+                  b'In-Reply-To: <' + reply_id.encode() + b'>\r\nReferences: <op3-slip-1@example.test.invalid> <'
+                  + reply_id.encode() + b'>\r\n\r\nThanks.\r\n')
+        clean = self.check(self.mailbox([('m1', reply_id, wire), ('m2', 'supplier-answer-1@example.test.invalid', answer)]))
+        self.assertEqual((clean['state'], clean['found'], clean['held']), ('sent', 1, False))
+
+
+    def test_one_proven_copy_beside_a_mismatched_copy_stays_unsettled(self):
+        self.send()
+        wire, reply_id = self.wire_copy(), self.stored_reply()['reply_message_id'].strip('<>')
+        wrong = wire.replace(b'Receiving result', b'We accept the surcharge. Receiving result')
+        result = self.check(self.mailbox([('m1', reply_id, wire), ('m2', reply_id, wrong)]))
+        self.assertEqual((result['state'], result['verified'], result['found']), ('accepted', 1, 2))
+        self.assertIn('body', ' '.join(result['flags']))
+
+    def test_a_sent_reply_becomes_a_duplicate_when_a_second_copy_appears(self):
+        self.send()
+        wire, reply_id = self.wire_copy(), self.stored_reply()['reply_message_id'].strip('<>')
+        self.assertEqual(self.check(self.mailbox([('m1', reply_id, wire)]))['state'], 'sent')
+        later = self.check(self.mailbox([('m1', reply_id, wire), ('m2', reply_id, wire)]))
+        self.assertEqual((later['state'], later['verified']), ('duplicate', 2))
+        self.assertNotIn('destination_copy', later)
+        self.assertFalse(self.stored_reply()['destination']['unique'])
+
+    def test_a_late_acceptance_after_check_proved_sent_goes_to_late_outcomes(self):
+        def accepted_after_proof(*args):
+            reply.smtp_transport(*args)
+            recorded = self.stored_reply()
+            proven = self.check(self.mailbox([('m1', recorded['reply_message_id'].strip('<>'), self.wire_copy())]))
+            self.assertEqual(proven['state'], 'sent')     # check settled it while SMTP was still returning
+        self.send(transport=accepted_after_proof)
+        stored = self.stored_reply()
+        self.assertEqual(stored['state'], 'sent')
+        self.assertEqual([late['state'] for late in stored['late_outcomes']], ['accepted'])
+
+    def test_cc_or_bcc_added_at_the_destination_fails_proof(self):
+        self.send()
+        wire, reply_id = self.wire_copy(), self.stored_reply()['reply_message_id'].strip('<>')
+        for header in (b'Cc', b'Bcc'):
+            with self.subTest(header.decode()):
+                changed = wire.replace(b'\r\nTo: ', b'\r\n' + header + b': watcher@example.test.invalid\r\nTo: ', 1)
+                self.assertNotEqual(changed, wire)
+                result = self.check(self.mailbox([('m1', reply_id, changed)]))
+                self.assertEqual((result['state'], result['verified']), ('accepted', 0))
+                self.assertIn('To', ' '.join(result['flags']))
+
+    def test_an_unreadable_raw_message_leaves_the_reply_accepted(self):
+        self.send()
+        reply_id = self.stored_reply()['reply_message_id'].strip('<>')
+        result = self.check(self.mailbox([('m1', reply_id, ConnectionResetError('dropped'))]))
+        self.assertEqual((result['state'], result['found'], result['held']), ('accepted', None, True))
+        self.assertEqual(self.send(transport=lambda *a: self.fail('never resent'))['status'], 'already-accepted')
+
+    def test_a_new_reservation_archives_the_previous_attempt(self):
+        """After an owner release, the retry starts clean: the earlier settlement, late outcomes, flags and
+        destination evidence move to previous_attempts instead of being carried over."""
+        self.send()
+        wire, reply_id = self.wire_copy(), self.stored_reply()['reply_message_id'].strip('<>')
+        wrong = wire.replace(b'Receiving result', b'Changed. Receiving result')
+        self.check(self.mailbox([('m1', reply_id, wrong)]))               # flagged for the owner
+        with ledger.locked(self.root):
+            book = ledger.load(self.root)
+            ledger.find(book, '000001')[1]['reply']['late_outcomes'] = [{'attempt': 'old', 'state': 'not-sent'}]
+            ledger.save(self.root, book)
+        first = self.stored_reply()
+        reply.settle_not_sent(self.root, order='000001', owner_confirmed=True, reference='owner chat: never arrived')
+        self.send()
+        stored = self.stored_reply()
+        for field in ('settled_from', 'settled_by_owner', 'late_outcomes', 'check_flags'):
+            self.assertNotIn(field, stored, field)
+        (previous,) = stored['previous_attempts']
+        self.assertEqual(previous['attempt'], first['attempt'])
+        self.assertEqual((previous['settled_from'], previous['settled_by_owner']),
+                         ('accepted', 'owner chat: never arrived'))
+        self.assertEqual(previous['late_outcomes'], [{'attempt': 'old', 'state': 'not-sent'}])
+        self.assertTrue(previous['check_flags'])
+
+    # B: send verifies at the destination itself after SMTP acceptance, under check's rules.
+
+    def live_mailbox(self, copies: int = 1):
+        """A Mailpit stand-in that serves whatever the fake SMTP server has received, COPIES times each."""
+        def get(path):
+            reply_id = self.stored_reply()['reply_message_id'].strip('<>')
+            latest = self.smtp.messages[-1:]   # the attempt just sent
+            messages = [(f'm{n}', reply_id, m['data']) for m in latest for n in range(copies)]
+            return self.mailbox(messages)(path)
+        return get
+
+    def test_send_returns_sent_only_on_unique_destination_proof(self):
+        self.mail_config(mailpit_http='http://127.0.0.1:8025')
+        with mock.patch.object(reply, 'VERIFY_DELAY', 0):
+            proven = self.send(get=self.live_mailbox())
+        self.assertEqual(proven['status'], 'sent')
+        self.assertEqual(proven['destination_copy'], 'output/replies/000001-destination.eml')
+        stored = self.stored_reply()
+        self.assertEqual((stored['state'], stored['destination']['unique']), ('sent', True))
+        self.assertEqual(self.send()['status'], 'already-sent')
+        self.assertEqual(len(self.smtp.messages), 1)
+
+    def test_send_stays_accepted_without_unique_destination_proof(self):
+        self.mail_config(mailpit_http='http://127.0.0.1:8025')
+        calls = []
+        empty = self.mailbox([])
+
+        def counting(path):
+            calls.append(path)
+            return empty(path)
+        for number, (label, get, state) in enumerate((('nothing arrived', counting, 'accepted'),
+                                                      ('two copies', self.live_mailbox(copies=2), 'duplicate')), 1):
+            with self.subTest(label):
+                if number > 1:   # the owner releases the first attempt, so a second one is sent
+                    reply.settle_not_sent(self.root, order='000001', owner_confirmed=True, reference='owner chat')
+                with mock.patch.object(reply, 'VERIFY_DELAY', 0):
+                    result = self.send(get=get)
+                self.assertEqual(result['status'], 'accepted')
+                self.assertIn('run check', result['note'])
+                self.assertIn('never resend', result['note'].lower())
+                self.assertEqual(self.stored_reply()['state'], state)
+                self.assertEqual(len(self.smtp.messages), number)
+        self.assertEqual(sum(path.startswith('/api/v1/messages?') for path in calls), reply.VERIFY_ATTEMPTS)
+
+    def test_send_without_a_mailpit_address_returns_accepted(self):
+        result = self.send()
+        self.assertEqual(result['status'], 'accepted')
+        self.assertIn('run check', result['note'])
+
 
 class DraftedReplyTest(DeskCase):
     """The reply body is drafted by reply.py from the verified report. Data: live run S3-MAIL-761, whose
@@ -1112,7 +1648,7 @@ class DraftedReplyTest(DeskCase):
         (self.root / 'output' / 'replies').mkdir()
         (self.root / 'output' / 'replies' / f'{self.ORDER}-body.txt').write_text('We have not accepted them.\n')
         sent = self.send()
-        self.assertEqual((sent['status'], sent['body']), ('sent', f'output/replies/{self.ORDER}-body.txt'))
+        self.assertEqual((sent['status'], sent['body']), ('accepted', f'output/replies/{self.ORDER}-body.txt'))
         body = (self.root / sent['body']).read_text(encoding='utf-8')
         self.assertEqual([line for line in body.splitlines() if line.startswith('- ')], self.LINES)
         self.assertIn(f'purchase order {self.PO}, shipment {self.SHIPMENT}.', body)
@@ -1124,7 +1660,7 @@ class DraftedReplyTest(DeskCase):
         self.assertEqual(parsed.get_content().replace('\r\n', '\n'), body)  # SMTP sends CRLF line ends
         recorded = ledger.find(ledger.load(self.root), self.ORDER)[1]['reply']
         self.assertEqual(recorded['body_sha256'], hashlib.sha256(body.encode('utf-8')).hexdigest())
-        self.assertEqual(self.send()['status'], 'already-sent')
+        self.assertEqual(self.send()['status'], 'already-accepted')
 
     def test_a_body_file_can_no_longer_be_supplied(self):
         self.verified_report()

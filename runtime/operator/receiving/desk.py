@@ -216,10 +216,16 @@ def unit_set(units) -> set:
     return {unit.strip().upper() for unit in units or ()}
 
 
+UNKNOWN_UNIT = 'UNKNOWN'
+
+
 def units_agree(left, right) -> bool:
     """False when two sources give different units, or either gives more than one; a source with no
-    unit is no conflict. Quantities whose units do not agree are never compared, added or converted."""
+    unit is no conflict. Quantities whose units do not agree are never compared, added or converted.
+    The literal unit "unknown" is a stated unknown, not a blank: it agrees with nothing, itself included."""
     left, right = unit_set(left), unit_set(right)
+    if UNKNOWN_UNIT in left | right:
+        return False
     return len(left) <= 1 and len(right) <= 1 and (not left or not right or left == right)
 
 

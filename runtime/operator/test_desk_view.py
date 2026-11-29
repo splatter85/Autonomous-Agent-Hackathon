@@ -3,6 +3,7 @@
 Runs in the operator suite. The reader-acceptance tests run the viewer's own observation-feed.mjs
 under node when node is installed, and are skipped otherwise.
 """
+import hashlib
 import http.client
 import http.server
 import json
@@ -134,7 +135,7 @@ class DeskViewBase(unittest.TestCase):
         self.desk = self.tmp / 'desk'
         self.outside = self.tmp / 'elsewhere'
 
-    def hostile_desk(self):
+    def hostile_desk(self, verified: bool = True, state: str = 'sent'):
         """A desk whose every content-bearing file is hostile: none of it may reach the output."""
         d = self.desk
         init_desk(d)
@@ -156,11 +157,17 @@ class DeskViewBase(unittest.TestCase):
         put(d / 'review-pile' / f'monitor-parked-intake-{MARK}-1.md', f'note {MARK}')
         put(d / 'output' / 'replies' / '000001.eml', f'To: x-{MARK}@evil.test\n\nreply {MARK}\n')
         key = json.dumps([f'PO-{MARK}-1', f'SH-{MARK}-1'])
+        sent = {'state': state, 'reply_message_id': f'<reply-1-{MARK}@desk.test>'}
+        if verified:   # ECH-6: a current unique destination record, as reply.py check writes it
+            copy = d / 'output' / 'replies' / '000001-destination.eml'
+            put(copy, f'To: x-{MARK}@evil.test\n\nreply {MARK}\n')
+            sent['destination'] = {'unique': True, 'count': 1, 'copy': 'output/replies/000001-destination.eml',
+                                   'sha256': hashlib.sha256(copy.read_bytes()).hexdigest()}
         put(d / 'output' / 'receiving-ledger.json', json.dumps({'version': 1, 'orders': {'000001': key, '000002': key},
             'shipments': {key: {'current': f'cur-{MARK}', 'po': f'PO-{MARK}-1', 'shipment': f'SH-{MARK}-1',
                                 'submissions': [
                                     {'order': '000001', 'report': f'output/report-{MARK}.md',
-                                     'reply': {'state': 'sent', 'reply_message_id': f'<reply-1-{MARK}@desk.test>'}},
+                                     'reply': sent},
                                     {'order': '000002', 'reply': {'state': 'pending'}}]}}}))
         put(d / '.monitor' / 'monitor.json', json.dumps({
             'state': 'running', 'guarded': True, 'pid': 1, 'watched': ['worker', 'intake'], 'at': time.time(),
@@ -219,6 +226,31 @@ class DeskFacts(DeskViewBase):
             text = path.read_text(encoding='utf-8')
             for needle in (MARK, '@', 'AGW-CANARY', 'PO-', 'SH-', 'evil', 'price', 'reason', 'task-'):
                 self.assertNotIn(needle, text, f'{needle!r} leaked into {path.name}')
+
+    def test_a_reply_without_current_unique_destination_proof_is_not_delivered(self):
+        """ECH-6: a legacy "sent" (SMTP acceptance and a Message-ID only), or one whose copy no longer matches,
+        is neither dispatched nor delivered, even when Mailpit lists its Message-ID; it counts as uncertain."""
+        cases = {'legacy sent': dict(verified=False), 'changed copy': dict(verified=True),
+                 'accepted': dict(verified=False, state='accepted'), 'duplicate': dict(verified=False, state='duplicate'),
+                 'sent with a non-unique record': dict(verified=False)}
+        for label, shape in cases.items():
+            with self.subTest(label):
+                if self.desk.exists():
+                    shutil.rmtree(self.desk)
+                self.hostile_desk(**shape)
+                if label == 'sent with a non-unique record':
+                    path = self.desk / 'output' / 'receiving-ledger.json'
+                    data = json.loads(path.read_text(encoding='utf-8'))
+                    (shipment,) = data['shipments'].values()
+                    shipment['submissions'][0]['reply']['destination'] = {'unique': False, 'count': None}
+                    path.write_text(json.dumps(data), encoding='utf-8')
+                if label == 'changed copy':
+                    put(self.desk / 'output' / 'replies' / '000001-destination.eml', 'changed\n')
+                mail = FakeMailpit([f'reply-1-{MARK}@desk.test'])
+                self.addCleanup(mail.close)
+                facts, summary = desk_view.read_desk(self.desk, mail.url)
+                self.assertEqual((facts['dispatched'], facts['delivered']), ([], []))
+                self.assertEqual((summary['counts']['repliesSent'], summary['counts']['repliesUncertain']), (0, 1))
 
     def test_owner_stop_and_off_and_waiting(self):
         init_desk(self.desk)

@@ -221,10 +221,73 @@ def verify_report(root: Path, report, *, po: str, purchase_order=None, dock_coun
                           columns=columns)[0]
 
 
+# C-05: the purchase order and dock count a report may use are the owner's approved records, by default
+# records/<PO>/purchase-order.csv and records/<PO>/dock-count.csv. The owner may name another location in
+# DESK/receiving-sources.json ({"purchase_order": "...{po}...", "dock_count": "...{po}..."}), which no role writes.
+# A report naming any other file, or a source in an order folder, the output folder or the review pile, does not
+# verify. This catches mistakes and injected inputs (a same-ID PO supplied by the sender); it is not a security
+# boundary against a role that can edit the owner's records.
+SOURCES_CONFIG = 'receiving-sources.json'
+DEFAULT_SOURCES = {'purchase_order': 'records/{po}/purchase-order.csv', 'dock_count': 'records/{po}/dock-count.csv'}
+NOT_SOURCES = ('work-orders', 'output', 'review-pile')
+SOURCE_LABELS = {'purchase_order': 'purchase order', 'dock_count': 'dock count'}
+
+
+def _source_folder_problem(root: Path, path: Path, label: str) -> str | None:
+    top = path.relative_to(root).parts[0].lower()
+    if top in NOT_SOURCES:
+        return (f'{label} {path.relative_to(root).as_posix()} is not a source: {top}/ holds orders or desk output, '
+                "never the owner's records")
+    return None
+
+
+def approved_sources(root: Path, po: str) -> tuple[dict, list[str]]:
+    """({'purchase_order': Path, 'dock_count': Path}, problems): the owner's approved records for PO."""
+    config_path = inside(root, SOURCES_CONFIG)
+    templates, problems = dict(DEFAULT_SOURCES), []
+    if config_path.is_file():
+        try:
+            config = json.loads(config_path.read_text(encoding='utf-8-sig'))
+        except (OSError, ValueError):
+            config = None
+        if not isinstance(config, dict):
+            return {}, [f'DESK/{SOURCES_CONFIG} is not a readable JSON object; ask the owner to fix it']
+        bad = [k for k in DEFAULT_SOURCES if k in config and not (isinstance(config[k], str) and config[k].strip())]
+        if bad:
+            return {}, [f'DESK/{SOURCES_CONFIG}: {", ".join(bad)} must be a non-empty path (a "{{po}}" template '
+                        'is allowed); ask the owner to fix it']
+        templates.update({k: config[k] for k in DEFAULT_SOURCES if k in config})
+    segment = norm_id(po)
+    # The PO is registered by the Worker, so it is a single folder name or nothing: never "..", a separator,
+    # a drive or anything else that could lead a template out of its folder.
+    if segment in ('', '.', '..') or re.search(r'[/\\:\x00-\x1f]', segment):
+        return {}, [f'purchase order {po!r} is not a single folder name, so it has no approved records']
+    records = (root / 'records').resolve()
+    paths = {}
+    for kind, template in templates.items():
+        label = SOURCE_LABELS[kind]
+        try:
+            path = inside(root, template.replace('{po}', segment))
+        except DeskError as error:
+            problems.append(f'approved {label} location {template!r} is not usable: {error}')
+            continue
+        problem = _source_folder_problem(root, path, f'approved {label} location')
+        if problem is None and template == DEFAULT_SOURCES[kind] and not path.is_relative_to(records):
+            problem = f'approved {label} location {path.relative_to(root).as_posix()} is outside records/'
+        if problem:
+            problems.append(problem)
+        else:
+            paths[kind] = path
+    return paths, problems
+
+
 def checked_report(root: Path, report, *, po: str, purchase_order=None, dock_count=None,
                    columns: dict | None = None) -> tuple[list[str], dict | None]:
     """verify_report's problems, and the reconcile result recomputed from the report's sources (None when
-    the report names no usable sources). The result is what the report must say; use it only with no problems."""
+    the report names no usable sources). The result is what the report must say; use it only with no problems.
+
+    The report's purchase order and dock count must be the owner's approved records (approved_sources);
+    PURCHASE_ORDER and DOCK_COUNT, when given, are cross-checks and must name those same files."""
     path = inside(root, report, write=True)
     if not path.is_file():
         return [f'report not found at {path}'], None
@@ -242,6 +305,25 @@ def checked_report(root: Path, report, *, po: str, purchase_order=None, dock_cou
     for given, listed, label in ((purchase_order, po_named, 'purchase order'), (dock_count, dock_named, 'dock count')):
         if given is not None and inside(root, given).relative_to(root).as_posix() != listed:
             problems.append(f'report used {label} {listed}, not {given}')
+    # Bind both sources to the owner's approved records before reading any of them (fail closed).
+    approved, binding = approved_sources(root, po)
+    for kind, listed, given in (('purchase_order', po_named, purchase_order), ('dock_count', dock_named, dock_count)):
+        label = SOURCE_LABELS[kind]
+        for candidate in (listed, given):
+            if candidate is not None:
+                problem = _source_folder_problem(root, inside(root, candidate), label)
+                if problem and problem not in binding:
+                    binding.append(problem)
+        if kind in approved:
+            want = approved[kind].relative_to(root).as_posix()
+            if inside(root, listed) != approved[kind]:
+                binding.append(f'report used {label} {listed}, not the approved record {want} (the owner\'s records '
+                               f'area, or DESK/{SOURCES_CONFIG})')
+            elif not approved[kind].is_file():
+                binding.append(f'the approved {label} {want} is missing; the result stays unresolved until the owner '
+                               'supplies it')
+    if binding:
+        return problems + binding, None
     result = reconcile(root, po=po, purchase_order=po_named, dock_count=dock_named, from_ledger=True,
                        columns=columns)
     if po_digest != result['purchase_order']['sha256']:
