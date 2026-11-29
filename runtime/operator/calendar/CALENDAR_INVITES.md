@@ -52,10 +52,10 @@ File reads in the desk, a terminal with Python 3.12 or later and the `tzdata` pa
 
      ```sh
      python -B DESK/operator/calendar/invite.py --root DESK ask --order 000007 [same --expect options] \
-       --to SENDER --from-address DESK_ADDRESS --smtp-host 127.0.0.1 --smtp-port SMTP_PORT
+       --to SENDER --smtp-host 127.0.0.1 --smtp-port SMTP_PORT
      ```
 
-     The reply text is fixed. It gives the reasons in plain words, asks for a corrected invitation or a new time, and repeats nothing from the invitation or from other calendar entries. The script sends it once, in the same thread, only to the sender in `sender-records/N.json`, and only through loopback SMTP. `--dry-run` writes the draft and copy without sending.
+     Do not pass `--from-address`: the script sends From the desk's own mailbox and refuses any other. The reply text is fixed, so you write nothing in it and promise nothing for the owner. It gives the reasons in plain words, asks for a corrected invitation or a new time, and repeats nothing from the invitation or from other calendar entries. The script sends it once, in the same thread, only to the sender in `sender-records/N.json`, and only through loopback SMTP. `--dry-run` writes the draft and copy without sending.
      - `blocked`: the sender cannot be reached by our scoped mail route, for example a desk drop, or no sender record. Nothing is sent. Report the blocked delivery in the task and leave the draft at `output/calendar/replies/N-body.txt` for the owner.
      - Exit 3, `uncertain`: run `check-reply --order N --mailpit http://127.0.0.1:HTTP_PORT`. Never resend on your own; the rules are the same as in [Deliver the result](../receiving/DELIVER_RESULT.md).
    - **Report:** for `cancel`, `not-a-request` and `duplicate`, close the task with the result as evidence and add a short note in the review pile if the sender expects an answer.

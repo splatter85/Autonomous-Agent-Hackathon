@@ -24,6 +24,7 @@ read. The status is one of:
   booked         this order is already on the calendar: nothing more to do
   bookable       valid and free: book it
 
+ask sends From the desk's own mailbox (DESK/.inbox-watch.json), as reply.py does; --from-address is optional.
 ask drafts a fixed-text reply (no model writes it) for invalid or conflict invites and sends it once in the
 same thread to the original sender recorded in DESK/sender-records/ORDER.json (the order must agree), over
 loopback SMTP only, to reserved test domains only. Without a reachable sender it keeps the draft in
@@ -680,7 +681,7 @@ def _message_id(order: str, original: str, from_address: str) -> str:
     return f'<calendar-{order}-{digest}@{from_address.split("@", 1)[1]}>'
 
 
-def ask(root: Path, *, order: str, to: str, from_address: str, smtp_host: str, smtp_port: int, invite=None,
+def ask(root: Path, *, order: str, to: str, from_address: str | None = None, smtp_host: str, smtp_port: int, invite=None,
         expect: dict | None = None, dry_run: bool = False, transport=reply_module.smtp_transport) -> dict:
     state = load_requests(root)
     entry = state['orders'].get(order)
@@ -708,7 +709,7 @@ def ask(root: Path, *, order: str, to: str, from_address: str, smtp_host: str, s
     to = sandbox_address(to, 'recipient')
     if to.casefold() != route['to'].casefold():
         raise DeskError(f'order {order} may be answered only to its original sender {route["to"]}, not {to}')
-    from_address = sandbox_address(from_address, 'from address')
+    from_address = reply_module.resolve_from(root, from_address)
     host = loopback_host(smtp_host)
     if not 0 < int(smtp_port) < 65536:
         raise DeskError(f'bad SMTP port {smtp_port}')
@@ -803,7 +804,7 @@ def main(argv=None) -> int:
     asking = commands.add_parser('ask')
     invite_options(asking)
     asking.add_argument('--to', required=True)
-    asking.add_argument('--from-address', required=True)
+    asking.add_argument('--from-address', default=None, help="optional; must be the desk's own mailbox")
     asking.add_argument('--smtp-host', required=True)
     asking.add_argument('--smtp-port', required=True, type=int)
     asking.add_argument('--dry-run', action='store_true', help='write the draft and copy only; send nothing')

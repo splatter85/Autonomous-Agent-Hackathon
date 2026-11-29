@@ -310,6 +310,17 @@ class AskSenderTest(CalendarDesk):
         args.update(extra)
         return invite.ask(self.root, **args)
 
+    def test_from_is_the_recorded_desk_mailbox_and_nothing_else(self):
+        self.order('000021', 'team-review-london.ics')
+        self.calendar(busy('000900', '2027-06-15T13:30:00Z', '2027-06-15T15:00:00Z'))
+        with self.assertRaisesRegex(DeskError, 'no desk mailbox'):
+            self.ask('000021', from_address=None, dry_run=True)
+        (self.root / '.inbox-watch.json').write_text(json.dumps({'mailbox': 'calendar-desk@agentware.local'}))
+        with self.assertRaisesRegex(DeskError, 'calendar-desk@agentware.local'):
+            self.ask('000021', from_address='calendar@agentware.local', dry_run=True)
+        self.assertEqual(self.ask('000021', from_address=None, dry_run=True)['status'], 'dry-run')
+        self.assertEqual(self.smtp.connections, 0)
+
     def test_conflict_asks_the_original_sender_for_a_new_time_in_the_same_thread_once(self):
         self.order('000020', 'team-review-london.ics')
         path = self.calendar(busy('000900', '2027-06-15T13:30:00Z', '2027-06-15T15:00:00Z'))

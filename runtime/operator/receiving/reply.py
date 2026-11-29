@@ -1,10 +1,13 @@
 """Same-thread reply to the original email sender, through the local sandbox SMTP only. Model-free.
 
   python -B reply.py --root DESK send --order 000003 --to supplier@example.test.invalid \
-      --from-address receiving@ourshop.test.invalid --body-file output/replies/000003-body.txt \
+      --body-file output/replies/000003-body.txt \
       --smtp-host 127.0.0.1 --smtp-port 1025 [--dry-run]
   python -B reply.py --root DESK check --order 000003 --mailpit http://127.0.0.1:8025
   python -B reply.py --root DESK settle --order 000003 --not-sent --owner-confirmed --reference '...'  (owner only)
+
+The From address is the desk's own mailbox, read from DESK/.inbox-watch.json (written by the inbox watcher).
+--from-address may be omitted; if given it must equal that mailbox. With no recorded mailbox it is required.
 
 send refuses unless the order is registered in the ledger as new or revised information that came
 by email and is still the current submission for its shipment, the address is exactly the sender
@@ -56,6 +59,28 @@ def sandbox_address(value: str, label: str) -> str:
     return value
 
 
+def desk_mailbox(root: Path) -> str | None:
+    """The desk's own mailbox as the inbox watcher recorded it, or None when there is no usable record."""
+    try:
+        value = json.loads((root / '.inbox-watch.json').read_text(encoding='utf-8-sig')).get('mailbox')
+        return sandbox_address(value, 'desk mailbox') if isinstance(value, str) else None
+    except (OSError, ValueError, AttributeError, DeskError):
+        return None
+
+
+def resolve_from(root: Path, from_address) -> str:
+    """The From address to use: the desk's mailbox by default; any other given address is refused."""
+    mailbox = desk_mailbox(root)
+    if not from_address:
+        if mailbox is None:
+            raise DeskError('no desk mailbox is recorded (.inbox-watch.json), so --from-address is required')
+        return mailbox
+    from_address = sandbox_address(from_address, 'from address')
+    if mailbox is not None and from_address.lower() != mailbox.lower():
+        raise DeskError(f'replies go out From the desk mailbox {mailbox}, not {from_address}')
+    return from_address
+
+
 def loopback_host(host: str) -> str:
     if host == 'localhost':
         return host
@@ -79,7 +104,7 @@ def _reply_id(order: str, original: str, from_address: str) -> str:
     return f'<receiving-{order}-{digest}@{from_address.split("@", 1)[1]}>'
 
 
-def send(root: Path, *, order: str, to: str, from_address: str, body_file, smtp_host: str, smtp_port: int,
+def send(root: Path, *, order: str, to: str, from_address: str | None = None, body_file, smtp_host: str, smtp_port: int,
          dry_run: bool = False, transport=smtp_transport) -> dict:
     ledger = ledger_module.load(root)
     record, entry = ledger_module.find(ledger, order)
@@ -103,7 +128,7 @@ def send(root: Path, *, order: str, to: str, from_address: str, body_file, smtp_
     target = ledger_module.reply_target(root, complete_order_text(root, order), order)  # order + sender record
     if (target['to'], target['message_id']) != (reply['to'], reply['message_id']):
         raise DeskError(f'order {order} From:/Message-ID: no longer match the ledger; check the order and record')
-    from_address = sandbox_address(from_address, 'from address')
+    from_address = resolve_from(root, from_address)
     host = loopback_host(smtp_host)
     if not 0 < int(smtp_port) < 65536:
         raise DeskError(f'bad SMTP port {smtp_port}')
@@ -235,7 +260,7 @@ def main(argv=None) -> int:
     out = commands.add_parser('send')
     out.add_argument('--order', required=True)
     out.add_argument('--to', required=True)
-    out.add_argument('--from-address', required=True)
+    out.add_argument('--from-address', default=None, help="optional; must be the desk's own mailbox")
     out.add_argument('--body-file', required=True)
     out.add_argument('--smtp-host', required=True)
     out.add_argument('--smtp-port', required=True, type=int)

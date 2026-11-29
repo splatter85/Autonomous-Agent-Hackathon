@@ -506,6 +506,32 @@ class ReplyTest(DeskCase):
             self.send(from_address='desk@ourshop.com')
         self.assertEqual((self.smtp.connections, self.smtp.messages), (0, []))
 
+    def record_mailbox(self, mailbox='receiving-desk@agentware.local'):
+        (self.root / '.inbox-watch.json').write_text(json.dumps({'mailbox': mailbox}), encoding='utf-8')
+
+    def test_from_defaults_to_the_recorded_desk_mailbox(self):
+        self.record_mailbox()
+        self.assertEqual(reply.desk_mailbox(self.root), 'receiving-desk@agentware.local')
+        args = dict(order='000001', to=SENDER, body_file='output/body.txt', smtp_host='127.0.0.1',
+                    smtp_port=self.smtp.port)
+        self.assertEqual(reply.send(self.root, **args)['status'], 'sent')
+        (message,) = self.smtp.messages
+        self.assertEqual(message_from_bytes(message['data'], policy=policy.default)['From'],
+                         'receiving-desk@agentware.local')
+
+    def test_another_from_is_refused_when_the_desk_mailbox_is_recorded(self):
+        self.record_mailbox()
+        with self.assertRaisesRegex(desk.DeskError, 'receiving-desk@agentware.local'):
+            self.send(from_address='receiving@agentware.local')
+        self.assertEqual(self.send(from_address='Receiving-Desk@Agentware.local')['status'], 'sent')
+
+    def test_no_recorded_mailbox_and_no_from_is_refused(self):
+        self.assertIsNone(reply.desk_mailbox(self.root))
+        with self.assertRaisesRegex(desk.DeskError, 'no desk mailbox'):
+            reply.send(self.root, order='000001', to=SENDER, body_file='output/body.txt', smtp_host='127.0.0.1',
+                       smtp_port=self.smtp.port)
+        self.assertEqual(self.smtp.connections, 0)
+
     def test_sandbox_addresses_are_reserved_or_special_use_domains_only(self):
         for ok in ('receiving-desk@agentware.local', 'a@x.test', 'b@example.com', 'c@sub.example.org'):
             self.assertEqual(reply.sandbox_address(ok, 'x'), ok)
