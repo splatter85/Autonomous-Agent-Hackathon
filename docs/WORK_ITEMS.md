@@ -2739,6 +2739,549 @@
       "summary": "Independent automatic soundtrack and bounded workload pace implemented for demonstration and fixture engineering. Owner picks calm/ramp/high music during setup. Only the volume slider appears at runtime. Actual producer workload and physical listening are still open.",
       "title": "Automatic soundtrack and workload pace",
       "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/README.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "Claude Code",
+              "model": "claude-opus-5-5",
+              "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+            },
+            "event_id": "693d5ed9-3986-5677-85df-25337338128f",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T17:49:26.628264+00:00"
+          },
+          "events": [
+            {
+              "context": {
+                "app": "Claude Code",
+                "model": "claude-opus-5-5",
+                "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+              },
+              "event_id": "8262040c-d90e-5c67-8eb6-d3285cba693f",
+              "human": null,
+              "kind": "stage-order",
+              "order": [
+                "ethos-convergence-hardening-1",
+                "ethos-convergence-hardening-2",
+                "ethos-convergence-hardening-3",
+                "ethos-convergence-hardening-4",
+                "ethos-convergence-hardening-5",
+                "ethos-convergence-hardening-6",
+                "ethos-convergence-hardening-7",
+                "ethos-convergence-hardening-8",
+                "ethos-convergence-hardening-9",
+                "ethos-convergence-hardening-10",
+                "ethos-convergence-hardening-11",
+                "ethos-convergence-hardening-12"
+              ],
+              "reason": "Mirror the Codex master ECH stage order and shared labels (plan f5c4584, board 3f5f791).",
+              "recorded_at": "2026-11-29T17:49:26.628264+00:00"
+            }
+          ],
+          "profile": "eutonos.work-attribution.v1"
+        },
+        "stage_order": {
+          "history": [
+            {
+              "event_id": "8262040c-d90e-5c67-8eb6-d3285cba693f",
+              "from": {
+                "ethos-convergence-hardening-1": null,
+                "ethos-convergence-hardening-10": null,
+                "ethos-convergence-hardening-11": null,
+                "ethos-convergence-hardening-12": null,
+                "ethos-convergence-hardening-2": null,
+                "ethos-convergence-hardening-3": null,
+                "ethos-convergence-hardening-4": null,
+                "ethos-convergence-hardening-5": null,
+                "ethos-convergence-hardening-6": null,
+                "ethos-convergence-hardening-7": null,
+                "ethos-convergence-hardening-8": null,
+                "ethos-convergence-hardening-9": null
+              },
+              "order": [
+                "ethos-convergence-hardening-1",
+                "ethos-convergence-hardening-2",
+                "ethos-convergence-hardening-3",
+                "ethos-convergence-hardening-4",
+                "ethos-convergence-hardening-5",
+                "ethos-convergence-hardening-6",
+                "ethos-convergence-hardening-7",
+                "ethos-convergence-hardening-8",
+                "ethos-convergence-hardening-9",
+                "ethos-convergence-hardening-10",
+                "ethos-convergence-hardening-11",
+                "ethos-convergence-hardening-12"
+              ],
+              "reason": "Mirror the Codex master ECH stage order and shared labels (plan f5c4584, board 3f5f791).",
+              "recorded_at": "2026-11-29T17:49:26.628264+00:00",
+              "to": {
+                "ethos-convergence-hardening-1": "ECH-1",
+                "ethos-convergence-hardening-10": "ECH-10",
+                "ethos-convergence-hardening-11": "ECH-11",
+                "ethos-convergence-hardening-12": "ECH-12",
+                "ethos-convergence-hardening-2": "ECH-2",
+                "ethos-convergence-hardening-3": "ECH-3",
+                "ethos-convergence-hardening-4": "ECH-4",
+                "ethos-convergence-hardening-5": "ECH-5",
+                "ethos-convergence-hardening-6": "ECH-6",
+                "ethos-convergence-hardening-7": "ECH-7",
+                "ethos-convergence-hardening-8": "ECH-8",
+                "ethos-convergence-hardening-9": "ECH-9"
+              }
+            }
+          ],
+          "profile": "eutonos.stage-order.v1",
+          "rows": [
+            {
+              "former_labels": [],
+              "id": "ethos-convergence-hardening-1",
+              "label": "ECH-1"
+            },
+            {
+              "former_labels": [],
+              "id": "ethos-convergence-hardening-2",
+              "label": "ECH-2"
+            },
+            {
+              "former_labels": [],
+              "id": "ethos-convergence-hardening-3",
+              "label": "ECH-3"
+            },
+            {
+              "former_labels": [],
+              "id": "ethos-convergence-hardening-4",
+              "label": "ECH-4"
+            },
+            {
+              "former_labels": [],
+              "id": "ethos-convergence-hardening-5",
+              "label": "ECH-5"
+            },
+            {
+              "former_labels": [],
+              "id": "ethos-convergence-hardening-6",
+              "label": "ECH-6"
+            },
+            {
+              "former_labels": [],
+              "id": "ethos-convergence-hardening-7",
+              "label": "ECH-7"
+            },
+            {
+              "former_labels": [],
+              "id": "ethos-convergence-hardening-8",
+              "label": "ECH-8"
+            },
+            {
+              "former_labels": [],
+              "id": "ethos-convergence-hardening-9",
+              "label": "ECH-9"
+            },
+            {
+              "former_labels": [],
+              "id": "ethos-convergence-hardening-10",
+              "label": "ECH-10"
+            },
+            {
+              "former_labels": [],
+              "id": "ethos-convergence-hardening-11",
+              "label": "ECH-11"
+            },
+            {
+              "former_labels": [],
+              "id": "ethos-convergence-hardening-12",
+              "label": "ECH-12"
+            }
+          ]
+        }
+      },
+      "id": "ethos-convergence-hardening",
+      "next_action": "Complete ECH-1: Codex verifies this Hermes closeout and Claude verifies Codex's; then advance jointly to ECH-2.",
+      "status": "active",
+      "summary": "Hermes mirror of the Codex master campaign (plan f5c4584, board 3f5f791). Repair serious defects and adapt the strongest native mechanisms from both receiving desks. Synchronized ECH-1..ECH-12 stages; Hermes status, evidence, Git, closeout and RAM are owned here by Claude Code; local integration target campaign/ech.",
+      "title": "ETHOS Convergence & Hardening (ECH)",
+      "type": "campaign"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/README.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "Claude Code",
+              "model": "claude-opus-5-5",
+              "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+            },
+            "event_id": "2637aaba-c362-5907-bac4-3d678b44003a",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T17:49:26.628264+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "ethos-convergence-hardening-1",
+      "next_action": "Await joint verification: Codex verifies the Hermes ECH-1 closeout and Claude verifies the Codex ECH-1 closeout.",
+      "parent_id": "ethos-convergence-hardening",
+      "status": "active",
+      "summary": "Create matching native campaign/stage records in both repositories. Agree on exact source pins, Crosstalk routes, per-repository Git targets, reference digest, separate local closeout/RAM records. Verify both boards; two independent local closeouts gate joint completion.",
+      "title": "ECH-1 — Mirror campaigns and establish coordination",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/README.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "Claude Code",
+              "model": "claude-opus-5-5",
+              "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+            },
+            "event_id": "692f0310-76cb-51d3-b6e7-f23314e49c6f",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T17:49:26.628264+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "ethos-convergence-hardening-2",
+      "next_action": "Require both prior local stage closeouts and RAM references before joint advancement.",
+      "parent_id": "ethos-convergence-hardening",
+      "status": "planned",
+      "summary": "Pin current completed builds and preserve release candidates. Read delta from review pins; reproduce each serious finding or document exact verified resolution. Exchange severity, evidence and unresolved risks.",
+      "title": "ECH-2 — Refresh baselines and reproduce findings",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/README.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "Claude Code",
+              "model": "claude-opus-5-5",
+              "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+            },
+            "event_id": "61a606c5-771d-599f-ba81-80632aeca6ec",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T17:49:26.628264+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "ethos-convergence-hardening-3",
+      "next_action": "Require both prior local stage closeouts and RAM references before joint advancement.",
+      "parent_id": "ethos-convergence-hardening",
+      "status": "planned",
+      "summary": "Repair confirmed correctness, access, queue availability, transactional and uncertain-effect defects first. Use failing reproductions, non-author verification and scoped local integration. Keep contest stabilization separate from invasive convergence.",
+      "title": "ECH-3 — Repair serious defects",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/README.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "Claude Code",
+              "model": "claude-opus-5-5",
+              "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+            },
+            "event_id": "c878e5a8-83f1-535c-a1ba-21daee929068",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T17:49:26.628264+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "ethos-convergence-hardening-4",
+      "next_action": "Require both prior local stage closeouts and RAM references before joint advancement.",
+      "parent_id": "ethos-convergence-hardening",
+      "status": "planned",
+      "summary": "Explain native mechanisms, independently challenge tradeoffs, agree which features transfer, already exist, or should be deferred. Prefer simpler equivalent behavior.",
+      "title": "ECH-4 — Exchange architectural discoveries",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/README.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "Claude Code",
+              "model": "claude-opus-5-5",
+              "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+            },
+            "event_id": "72aca320-312c-50bd-b339-62720eb468f7",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T17:49:26.628264+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "ethos-convergence-hardening-5",
+      "next_action": "Require both prior local stage closeouts and RAM references before joint advancement.",
+      "parent_id": "ethos-convergence-hardening",
+      "status": "planned",
+      "summary": "Define observable outcomes, permission boundaries, recovery, fixtures, independent answer keys, failure criteria and instrumentation. Freeze expectations before tests.",
+      "title": "ECH-5 — Establish common behavioral specification",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/README.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "Claude Code",
+              "model": "claude-opus-5-5",
+              "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+            },
+            "event_id": "1818066b-ed63-5304-9576-3d857590e533",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T17:49:26.628264+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "ethos-convergence-hardening-6",
+      "next_action": "Require both prior local stage closeouts and RAM references before joint advancement.",
+      "parent_id": "ethos-convergence-hardening",
+      "status": "planned",
+      "summary": "Codex adopts proven Hermes autonomy mechanisms; Claude adapts proven Codex controls into Hermes. Keep native adapters and separate repositories. Verify eligibility before contest source reuse.",
+      "title": "ECH-6 — Cross-pollinate native capabilities",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/README.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "Claude Code",
+              "model": "claude-opus-5-5",
+              "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+            },
+            "event_id": "9a7b07f6-162d-55f5-bc1b-7c79098d81b8",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T17:49:26.628264+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "ethos-convergence-hardening-7",
+      "next_action": "Require both prior local stage closeouts and RAM references before joint advancement.",
+      "parent_id": "ethos-convergence-hardening",
+      "status": "planned",
+      "summary": "Opposite owner independently reviews each implementation. Require non-author verification of significant repairs and local integrated readback.",
+      "title": "ECH-7 — Cross-review and repair",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/README.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "Claude Code",
+              "model": "claude-opus-5-5",
+              "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+            },
+            "event_id": "726533ad-ce6e-5233-87b5-0918ffaca0bb",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T17:49:26.628264+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "ethos-convergence-hardening-8",
+      "next_action": "Require both prior local stage closeouts and RAM references before joint advancement.",
+      "parent_id": "ethos-convergence-hardening",
+      "status": "planned",
+      "summary": "Use equivalent synthetic cases and independent evaluators. Distinguish native, assisted and scripted trials. Measure actual outcomes/non-effects, intervention, elapsed, recovery and usage.",
+      "title": "ECH-8 — Run paired qualification",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/README.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "Claude Code",
+              "model": "claude-opus-5-5",
+              "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+            },
+            "event_id": "bcec3cd6-ef6b-53ae-8b76-581f82bce77e",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T17:49:26.628264+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "ethos-convergence-hardening-9",
+      "next_action": "Require both prior local stage closeouts and RAM references before joint advancement.",
+      "parent_id": "ethos-convergence-hardening",
+      "status": "planned",
+      "summary": "Remove unnecessary complexity only with evidence, preserve qualified behavior, compare runtime overhead and maintenance burden, rerun affected cases.",
+      "title": "ECH-9 — Simplify and optimize",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/README.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "Claude Code",
+              "model": "claude-opus-5-5",
+              "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+            },
+            "event_id": "69999c82-0f73-5e83-bb8d-b1babd63483f",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T17:49:26.628264+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "ethos-convergence-hardening-10",
+      "next_action": "Require both prior local stage closeouts and RAM references before joint advancement.",
+      "parent_id": "ethos-convergence-hardening",
+      "status": "planned",
+      "summary": "Compare the integrated versions and file each local closeout and lessons. Complete three judge-facing checks: preflight sign-in, model access, project binding, Mailpit and ports; one synthetic email that produces the real report, exactly one threaded reply, and matching trace/Visualizer evidence; easy-to-find Start, STOP and status with trace and official Trap Pack results for the exact build. Independently time clean judge setup against 15 minutes. Include queued-row Steer in setup only after exact-row and same-turn accessibility evidence. Distill the judge repository into a clear run path with supported dependencies, setup, fixtures, and actual reports and evidence easy to find. Cold-check each implementation offered to judges. Prepare the EUTONOS campaigns and RAM Rick wants visitors to explore for release review.",
+      "title": "ECH-10 — Final comparison and judge setup",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/README.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "Claude Code",
+              "model": "claude-opus-5-5",
+              "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+            },
+            "event_id": "146f6dea-9e5d-5bb5-bfc7-f14e5fe8a93b",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T17:49:26.628264+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "ethos-convergence-hardening-11",
+      "next_action": "Require both prior local stage closeouts and RAM references before joint advancement.",
+      "parent_id": "ethos-convergence-hardening",
+      "status": "planned",
+      "summary": "After ECH-10 and the live Visualizer hookup, record one real unattended synthetic email run on the selected build. Show trigger, Intake and Worker handoff, saved report, threaded reply and matching run/order IDs in a video of at most three minutes. Verify the private recording and its tie to the build and trace. Show the judge-facing harness choice if both implementations qualify. The video follows one complete run; provide the other qualified path with its own run trace.",
+      "title": "ECH-11 — Record the unattended demo video",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/README.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "Claude Code",
+              "model": "claude-opus-5-5",
+              "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+            },
+            "event_id": "970ede20-e45b-5b59-912e-8abe4959da43",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T17:49:26.628264+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "ethos-convergence-hardening-12",
+      "next_action": "Require both prior local stage closeouts and RAM references before joint advancement.",
+      "parent_id": "ethos-convergence-hardening",
+      "status": "planned",
+      "summary": "Review the exact selected revision and evidence, public repository and OSI-approved license, rights and secret checks, track and team details, and an account-free video link. With Rick's explicit approval of the exact commit and destinations, publish and submit through the organizer's form and retain the receipt. If both implementations qualify and eligibility is confirmed, submit one public repository for one entry. Offer Codex and Hermes from a single README, with separate native setup paths, source pins, and evidence. Include the EUTONOS campaign and RAM materials Rick wants to share after checking the exported tree and history for credentials, private data, and rights. Use only qualified paths. Optional, just before submission: if the required package is ready and time remains, add a portable offline EUTONOS dashboard using reviewed public board, docs, NAV, RAM and run evidence. Omit it if it would delay submission or if reuse eligibility and rights are unresolved.",
+      "title": "ECH-12 — Submit the judge package",
+      "type": "stage"
     }
   ],
   "profile": "eutonos.tokenslang.board.v1"

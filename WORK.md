@@ -32,3 +32,7 @@ The [Agent Visualizer campaign](docs/campaigns/AGENT-VISUALIZER/README.md), nati
 The actual Hermes Stage4 readback verifies six historical order/task joins, four effective report tables and three independent deliveries, with Builder's recorded partial findings retained. The later Hermes adapter now passes bounded actual source-to-screen and poll-recovery checks. AV16 still needs qualification of source coverage, consistent cuts, freshness meaning and restart history. The canonical static reader remains disabled; the adapter supplies an explicit loopback configuration when served. The Codex backup was inspected read-only; C21 does not deploy a copy or change either desk.
 
 AV11 and AV15 retain listening and fatigue checks. AV17 retains final owner acceptance. The visualizer work runs alongside the receiving-desk build above. Use `python -X utf8 tools/eutonos_project.py workflow expert precheck agent-visualizer` for the native checkpoint and linked RAM.
+
+## ETHOS Convergence & Hardening (ECH)
+
+The [ECH campaign](docs/campaigns/ETHOS-CONVERGENCE-HARDENING/README.md), native ID `ethos-convergence-hardening`, mirrors the Codex master in twelve stages, ECH-1 to ECH-12. Hermes ECH work integrates on the local branch `campaign/ech` and reaches Hermes `main` only on Rick's go; the public GitHub `main` is not an ECH target. Use `python -X utf8 tools/eutonos_project.py workflow expert precheck ethos-convergence-hardening` for the native checkpoint and linked RAM.
