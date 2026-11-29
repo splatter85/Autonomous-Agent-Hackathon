@@ -3,6 +3,7 @@ import argparse
 import asyncio
 import hashlib
 import json
+import math
 import ntpath
 import re
 import time
@@ -91,6 +92,9 @@ class Superseded(ValueError):
 
 TIMER_MAX_MINUTES = 10080  # one week
 TIMER_STATES = ('none', 'running', 'draining', 'expired')
+# Draining is bounded: this long after the deadline Run turns off even with a task still open (the
+# task stays recorded, open, for the next run) or a Worker turn still reported active.
+TIMER_DRAIN_GRACE_SECONDS = 30 * 60
 
 
 def timer_minutes(value) -> int:
@@ -129,11 +133,12 @@ def timer_state(run, now: float | None = None) -> dict:
     now = time.time() if now is None else now
     timer = run.get('timer') if isinstance(run, dict) else None
     deadline = timer.get('deadline') if isinstance(timer, dict) else None
-    if (not isinstance(timer, dict) or type(deadline) not in (int, float) or run.get('owner_hold') is not False
-            or not isinstance(run.get('run_id'), str)):
+    if (not isinstance(timer, dict) or type(deadline) not in (int, float) or not math.isfinite(deadline)
+            or run.get('owner_hold') is not False or not isinstance(run.get('run_id'), str)):
         return {'state': 'none'}
     view = {'run_id': run['run_id'], 'minutes': timer.get('minutes'), 'deadline_utc': timer.get('deadline_utc'),
-            'remaining_seconds': max(0, int(deadline - now))}
+            'remaining_seconds': max(0, int(deadline - now)),
+            'drain_cap_utc': utc_stamp(deadline + TIMER_DRAIN_GRACE_SECONDS)}
     if timer_expired_by_timer(run):
         return dict(view, state='expired', remaining_seconds=0)
     return dict(view, state='running' if now < deadline else 'draining')
@@ -141,6 +146,13 @@ def timer_state(run, now: float | None = None) -> dict:
 
 def timer_blocks_new_work(run, now: float | None = None) -> bool:
     return timer_state(run, now)['state'] in ('draining', 'expired')
+
+
+def drain_overdue(run, now: float | None = None) -> bool:
+    """The drain grace has run out: Run turns off whatever work is still open."""
+    now = time.time() if now is None else now
+    return (timer_state(run, now)['state'] == 'draining'
+            and now >= run['timer']['deadline'] + TIMER_DRAIN_GRACE_SECONDS)
 
 
 def draining_work(data: dict) -> bool:
@@ -157,13 +169,15 @@ def expire_timer(root: Path, run_id: str, now: float | None = None) -> dict | No
     Distinct from STOP: no owner hold, set_by timer:<run_id>. Under the lock it does nothing unless
     the desk still holds that exact run, its deadline has passed and no owner hold is in force, so an
     old deadline (or a stale monitor holding an old run id) never ends a newer run or touches a STOP.
+    An open task holds expiry off only until the drain grace runs out; the task itself stays open.
     """
     now = time.time() if now is None else now
     with serialized(root, '.objectives-lock.sqlite'):
         data = load(root)
         run = data.get('run')
         if (not isinstance(run, dict) or run.get('run_id') != run_id or timer_expired_by_timer(run)
-                or timer_state(run, now)['state'] != 'draining' or draining_work(data)):
+                or timer_state(run, now)['state'] != 'draining'
+                or (draining_work(data) and not drain_overdue(run, now))):
             return None
         data['run'] = {'enabled': False, 'owner_hold': False, 'set_by': f'timer:{run_id}',
                        'reason': 'timer expired', 'run_id': run_id, 'timer': dict(run['timer'], expired_at=now,
@@ -406,6 +420,10 @@ def refuse_second_task(data: dict, task_id: str, order: str, root: Path) -> None
                          'continue that task instead of opening a second one')
 
 
+def previous_order(task) -> str | None:
+    return task.get('order') if isinstance(task, dict) else None
+
+
 def set_task(root: Path, task_id: str, order: str | None, state: str | None,
              evidence: list[str], dependencies: list[str], close: bool, no_order: bool = False) -> dict:
     """Worker-owned task transition on the one Current Objectives record.
@@ -440,6 +458,9 @@ def set_task(root: Path, task_id: str, order: str | None, state: str | None,
         if current is None and timer_blocks_new_work(data.get('run')):
             raise ValueError('the owner run timer has passed its deadline; no new task is admitted '
                              'until the owner starts a new run')
+        if order and order != previous_order(current) and timer_blocks_new_work(data.get('run')):
+            raise ValueError('the owner run timer has passed its deadline; an open task cannot take a '
+                             'different work order until the owner starts a new run')
         if order:
             refuse_second_task(data, task_id, order, root)
         previous = current or {}

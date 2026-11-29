@@ -975,8 +975,9 @@ def settle_run_timer(root: Path, role: str, o: Observation, dry_run: bool, now: 
     """The owner's run timer as this cycle sees it, re-read from the desk (never held in memory).
 
     Past the deadline the run drains: nothing new is offered, and Run is turned off (set_by
-    timer:<run_id>, no owner hold) once the Worker is not mid-turn and has no open active task.
-    Only the Worker's cycle can see both, so only it expires the run; a dry run only reports.
+    timer:<run_id>, no owner hold) once the Worker is not mid-turn and has no open active task, or
+    in any case once the drain grace (objectives.TIMER_DRAIN_GRACE_SECONDS) has run out; an open
+    task then stays recorded, open. Only the Worker's cycle expires the run; a dry run only reports.
     """
     now = time.time() if now is None else now
     desk = read_json(root / 'current-objectives.json', {})
@@ -985,7 +986,9 @@ def settle_run_timer(root: Path, role: str, o: Observation, dry_run: bool, now: 
     timer = objectives.timer_state(run, now)
     if timer['state'] != 'draining' or role != 'worker':
         return timer
-    if o.execution in ('active', 'unknown') or not o.route_verified or objectives.draining_work(desk):
+    if objectives.drain_overdue(run, now):
+        pass  # the grace has run out: Run turns off whatever is still open or reported active
+    elif o.execution in ('active', 'unknown') or not o.route_verified or objectives.draining_work(desk):
         return dict(timer, waiting_for='active work to finish, checkpoint or pause')
     if dry_run:
         return dict(timer, would_expire=True)

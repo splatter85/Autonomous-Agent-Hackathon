@@ -462,6 +462,26 @@ def release_pending(root: Path, ledger: dict, ledger_dir: Path, pending: dict, n
     return None
 
 
+def start_unheld_pending(root: Path, ledger: dict, ledger_dir: Path, pending: dict, now: float) -> dict | None:
+    """Apply a recorded unheld start (see apply_owner_inputs). The receipt was saved as pending, with
+    its applied_at and spent nonce, before the desk write, so a crash in between is finished here
+    with the same deadline; a desk that already carries this receipt is not written again.
+    Returns the refusal entry when a STOP or hold landed first, or the desk no longer allows it."""
+    try:
+        if objectives.load(root)['run'].get('owner_input') != pending:
+            objectives.owner_start_unheld(root, pending, pending.get('duration_minutes'), pending['applied_at'])
+    except ValueError as exc:  # a STOP or hold landed first: the STOP wins
+        ledger.pop('pending_start', None)
+        entry = dict(pending, refused_at=now, reason=f'superseded: {exc}')
+        ledger['refused'].append(entry)
+        save_ledger(ledger_dir, ledger)
+        return entry
+    ledger['applied'].append(pending)
+    ledger.pop('pending_start', None)
+    save_ledger(ledger_dir, ledger)
+    return None
+
+
 def timed_start_allowed(root: Path, receipt: dict) -> bool:
     """With no hold in force, a start applies only if it carries a signed duration or replaces a
     timed run (including one its timer ended). An ordinary start with nothing to release stays refused."""
@@ -496,7 +516,8 @@ def apply_owner_inputs(root: Path, hermes_home: Path, ledger_dir: Path | None = 
     # start is abandoned and recorded, never replayed over it.
     pending = ledger.get('pending_start')
     if isinstance(pending, dict):
-        superseded = release_pending(root, ledger, ledger_dir, pending, now)
+        recover = start_unheld_pending if pending.get('unheld') is True else release_pending
+        superseded = recover(root, ledger, ledger_dir, pending, now)
         if superseded:
             summary['refused'].append(superseded)
         else:
@@ -542,19 +563,18 @@ def apply_owner_inputs(root: Path, hermes_home: Path, ledger_dir: Path | None = 
             done.add(identity)
             if unheld_start:
                 # A timed start, or a start replacing a timed run, with no hold to release: the run
-                # gets a new run id, so an earlier timer can no longer end it.
-                try:
-                    objectives.owner_start_unheld(root, receipt, receipt.get('duration_minutes'), now)
-                except ValueError as exc:  # a STOP or hold landed first: the STOP wins
-                    entry = dict(receipt, refused_at=now, reason=f'superseded: {exc}')
-                    ledger['refused'].append(entry)
+                # gets a new run id, so an earlier timer can no longer end it. Pending first (with
+                # applied_at, the spent nonce and the chat cursor), so a crash before the receipt is
+                # recorded finishes on the next pass with the same deadline, never a second run.
+                receipt['unheld'] = True
+                ledger['pending_start'] = receipt
+                save_ledger(ledger_dir, ledger)
+                entry = start_unheld_pending(root, ledger, ledger_dir, receipt, now)
+                if entry:
                     summary['refused'].append(entry)
                     if 'file' in event:
-                        save_ledger(ledger_dir, ledger)
                         settle_file(event['file'], 'rejected', entry['reason'])
                     continue
-                ledger['applied'].append(receipt)
-                save_ledger(ledger_dir, ledger)
             elif action == 'stop':
                 # Ledger first: a crash before the desk changes is re-asserted on the next pass.
                 given_at = owner_time(receipt) or now

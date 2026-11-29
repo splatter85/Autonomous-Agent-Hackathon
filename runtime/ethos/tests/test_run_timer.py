@@ -236,6 +236,52 @@ class SignedTimer(OwnerControlsBase):
         self.apply(now=applied_at + 500)
         self.assertEqual(self.run_state()['timer']['deadline'], applied_at + 900)
 
+    def test_an_unheld_start_recovered_after_a_crash_keeps_its_run_and_deadline(self):
+        self.sign(minutes=15)
+        applied_at = time.time()
+        with patch.object(owner_controls.objectives, 'owner_start_unheld', side_effect=OSError('crash')):
+            with self.assertRaises(OSError):
+                self.apply(now=applied_at)  # crash before the desk write
+        pending = self.ledger()['pending_start']
+        self.assertEqual((pending['applied_at'], pending['duration_minutes']), (applied_at, 15))
+        self.assertIn(pending['nonce'], self.ledger()['nonces'])
+        self.assertFalse(self.run_state()['enabled'])
+        result = self.apply(now=applied_at + 500)
+        self.assertTrue(result['applied'][0]['recovered'])
+        self.assertEqual(self.run_state()['timer']['deadline'], applied_at + 900)
+        self.assertNotIn('pending_start', self.ledger())
+
+        # A crash after the desk write but before the receipt is recorded: not applied a second time.
+        later = applied_at + 600
+        self.sign(minutes=20, now=later)
+        real = objectives.owner_start_unheld
+
+        def write_then_crash(*args, **kwargs):
+            real(*args, **kwargs)
+            raise OSError('crash')
+
+        with patch.object(owner_controls.objectives, 'owner_start_unheld', side_effect=write_then_crash):
+            with self.assertRaises(OSError):
+                self.apply(now=later)
+        written = self.run_state()
+        self.assertEqual(written['timer']['deadline'], later + 1200)
+        self.apply(now=later + 300)
+        self.assertEqual(self.run_state(), written, 'same run id and deadline after recovery')
+        starts = [r for r in self.ledger()['applied'] if r.get('action') == 'start']
+        self.assertEqual(len(starts), 2)
+        self.assertNotIn('pending_start', self.ledger())
+
+    def test_a_stop_after_a_crashed_unheld_start_wins(self):
+        self.sign(minutes=15)
+        with patch.object(owner_controls.objectives, 'owner_start_unheld', side_effect=OSError('crash')):
+            with self.assertRaises(OSError):
+                self.apply()
+        objectives.stop(self.root, 'owner STOP by hand')
+        result = self.apply()
+        self.assertIn('superseded', result['refused'][0]['reason'])
+        self.assertTrue(self.run_state()['owner_hold'])
+        self.assertNotIn('pending_start', self.ledger())
+
     def test_status_commands_show_the_timer(self):
         self.sign(minutes=30)
         self.apply()
@@ -297,6 +343,52 @@ class RoleCannotTouchTheTimer(OwnerControlsBase):
         objectives.set_task(self.root, 'taken', None, None, [], [], True, no_order=True)
         with self.assertRaisesRegex(ValueError, 'no new task'):
             objectives.set_task(self.root, 'next', None, 'open', [], [], False)
+
+    def test_an_open_task_cannot_take_a_new_order_after_the_deadline(self):
+        self.timed(minutes=1)
+        objectives.set_task(self.root, 'taken', 'work-orders/000001/order.md', 'open', [], [], False)
+        data = objectives.load(self.root)
+        data['run']['timer']['deadline'] -= 3600
+        (self.root / objectives.RECORD).write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError, 'different work order'):
+            objectives.set_task(self.root, 'taken', 'work-orders/000002/order.md', 'open', [], [], False)
+        with self.assertRaisesRegex(ValueError, 'different work order'):
+            objectives.set_task(self.root, 'taken', '000002', None, [], [], True)
+        self.assertEqual(objectives.load(self.root)['current_task']['order'], 'work-orders/000001/order.md')
+        objectives.set_task(self.root, 'taken', '000001', 'waiting', [], ['reply'], False)  # same order
+        objectives.set_task(self.root, 'taken', 'work-orders/000001/order.md', None, [], [], True)
+
+    def test_draining_ends_at_the_grace_cap_and_leaves_the_task_open(self):
+        run = self.timed(minutes=1)
+        objectives.set_task(self.root, 'taken', None, 'open', [], [], False)  # taken before the deadline
+        cap = run['timer']['deadline'] + objectives.TIMER_DRAIN_GRACE_SECONDS
+        self.assertEqual(objectives.TIMER_DRAIN_GRACE_SECONDS, 1800)
+        self.assertIsNone(objectives.expire_timer(self.root, run['run_id'], cap - 0.001))
+        self.assertIsNone(objectives.expire_timer(self.root, 'e' * 32, cap), 'only the exact run')
+        expired = objectives.expire_timer(self.root, run['run_id'], cap)
+        self.assertEqual((expired['run']['enabled'], expired['run']['owner_hold'], expired['run']['set_by']),
+                         (False, False, f"timer:{run['run_id']}"))
+        self.assertEqual(expired['current_task']['state'], 'open', 'nothing is lost')
+
+    def test_the_grace_cap_never_touches_a_hold(self):
+        run = self.timed(minutes=1)
+        objectives.set_task(self.root, 'taken', None, 'open', [], [], False)
+        objectives.stop(self.root, 'owner STOP')
+        self.assertIsNone(objectives.expire_timer(self.root, run['run_id'], 10**9))
+        self.assertTrue(self.run_state()['owner_hold'])
+
+    def test_a_non_finite_deadline_is_no_timer(self):
+        run = self.timed(minutes=1)
+        for bad in (float('inf'), float('-inf'), float('nan')):
+            with self.subTest(bad=bad):
+                data = objectives.load(self.root)
+                data['run']['timer']['deadline'] = bad
+                (self.root / objectives.RECORD).write_text(json.dumps(data))
+                state = self.run_state()
+                self.assertEqual(objectives.timer_state(state), {'state': 'none'})
+                self.assertFalse(objectives.timer_blocks_new_work(state))
+                self.assertIsNone(objectives.expire_timer(self.root, run['run_id']))
+                self.assertEqual(owner_controls.desk_timer(self.root), {'state': 'none'})
 
     def test_clock_edges(self):
         run = self.timed(minutes=1, applied_at=1000.0)
@@ -389,6 +481,18 @@ class TimerMonitor(unittest.TestCase):
         self.assertTrue(objectives.load(self.root)['run']['enabled'])
         gw, record = self.once('worker')
         self.assertEqual(record['run_timer']['state'], 'expired')
+
+    def test_the_grace_cap_expires_past_an_open_task_and_an_active_turn(self):
+        run = self.timed(1, time.time() - 2 * 3600)
+        data = objectives.load(self.root)
+        data['current_task'] = {'id': 'taken', 'state': 'open', 'order': None}
+        (self.root / objectives.RECORD).write_text(json.dumps(data))
+        gw, record = self.once('worker', gw=Gateway(running=True))
+        self.assertEqual(gw.submits, [])
+        self.assertEqual(record['run_timer']['state'], 'expired')
+        after = objectives.load(self.root)
+        self.assertEqual((after['run']['enabled'], after['run']['set_by']), (False, f"timer:{run['run_id']}"))
+        self.assertEqual(after['current_task']['state'], 'open')
 
     def test_dry_run_reports_but_never_expires(self):
         self.timed(1, time.time() - 120)
