@@ -1,5 +1,10 @@
 {
-  "status": "awaiting-verified-readback",
+  "status": "published-and-read-back",
+  "branch": "work/agent-visualizer-polish-small-20261128",
   "production_commit": "900276b04b60e148d2acfbd8a57165160c999730",
-  "branch": "work/agent-visualizer-polish-small-20261128"
+  "qualified_payload_commit": "f13641fc72c032ce7b12eba3bca5175ee5d7c563",
+  "remote_readback": "f13641fc72c032ce7b12eba3bca5175ee5d7c563",
+  "verified_at_utc": "2026-11-29T09:42:30.748766+00:00",
+  "records_only_successor": "Native filing and verified delivery receipts are committed separately after payload publication.",
+  "runtime_changed_since_qualification": false
 }

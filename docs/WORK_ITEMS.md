@@ -996,16 +996,16 @@
         },
         "checkpoint": {
           "checks": [
-            "205/205 tests; 9 sequences/45 stills; 16 core +6 lifecycle/mobile +4 defect checks; 4 native videos/435 camera changes; 67 runtime hashes; 160 archive files/48827574 bytes individually verified. Paired Windows ABBA:2164 intervals about60FPS max16.8ms zero>25ms; task/frame1.153 to1.382ms. Four product findings and QA01 independently closed. Exact receipts and limits in visualizer/prototype/evidence/polish-d1."
+            "213/213 unit tests; 36 six-indicator/input/view routes plus supplemental keyboard/responsive/source checks; six D1 lifecycle and four original defect checks; 45 controlled four-cast images, 16 affordance renders, four silent native films/435 camera changes, 52 independently reviewed decoded samples. 24 same-PC ABBA windows/10104 intervals: p95 16.7-16.8ms, max16.8ms, zero>25ms; duck task +0.382ms/interval vs B/C and +0.184 vs D1. Independent arithmetic/source verification passes. 122 original files/55487531 bytes hashed; all151 unrelated files preserved. Exact receipts and limitations: visualizer/prototype/evidence/polish-d3/README.md."
           ],
           "date": "2026-11-29",
-          "result": "D1/P34 automatic cinematic closeups are scoped engineering PASS at e949f395d94d4e6e2480f21168985d2266be42d3 on Windows Splatter. 205 tests, 9 four-cast rendered sequences/45 originals, 26 browser/edge checks, four native recordings and independent repair reviews pass. No existing stage status changes; the parent remains active.",
-          "what": "D1/P34 automatic cinematic closeups are scoped engineering PASS at e949f395d94d4e6e2480f21168985d2266be42d3 on Windows Splatter. 205 tests, 9 four-cast rendered sequences/45 originals, 26 browser/edge checks, four native recordings and independent repair reviews pass. No existing stage status changes; the parent remains active.",
-          "why": "Complete the owner-authorized D1 slice with three native GPT-6.2 Astra Ultra helpers, preserving A/B/C, source authority, physical interaction and the Windows-only contest worktree."
+          "result": "Package D engineering PASS on Windows Splatter: D2/P40 implemented and D1+D2 jointly qualified by D3. Frozen production 900276b04b60e148d2acfbd8a57165160c999730; published qualified payload f13641fc72c032ce7b12eba3bca5175ee5d7c563 verified on work/agent-visualizer-polish-small-20261128. Six physical indicators open truthful source-specific Work views. Four product defects repaired and independently retested. No existing native stage status changed; parent remains active.",
+          "what": "Package D engineering PASS on Windows Splatter: D2/P40 implemented and D1+D2 jointly qualified by D3. Frozen production 900276b04b60e148d2acfbd8a57165160c999730; published qualified payload f13641fc72c032ce7b12eba3bca5175ee5d7c563 verified on work/agent-visualizer-polish-small-20261128. Six physical indicators open truthful source-specific Work views. Four product defects repaired and independently retested. No existing native stage status changed; parent remains active.",
+          "why": "Complete owner-authorized remaining Package D with three native GPT-6.2 Astra Ultra helpers, disjoint ownership and non-author review; preserve A/B/C/D1, source authority, Windows-only worktree and concurrent Builder."
         },
-        "last_work_request": "b155c1446d6ebd2cfdf2b9aaea63c20b6f521d9205aeed2f347c57cfe3823753",
+        "last_work_request": "529e5c02c7dee9b4b029cfae2ebed61414e2c0289a300a1a4f65ba240575c9bc",
         "progress": {
-          "basis": "A/B/C/D1 qualified; D2 implementation and D3 qualification underway. Actual producer and owner acceptance remain separate; overall campaign effort unknown.",
+          "basis": "A/B/C retain prior qualification; D1 and D2 are jointly engineering-qualified by D3 on Splatter. Actual producer/destination and owner listening/fatigue/acceptance remain open. Overall campaign effort is unknown.",
           "percent": null,
           "updated_on": "2026-11-29"
         },
@@ -1200,7 +1200,7 @@
         }
       },
       "id": "agent-visualizer",
-      "next_action": "Complete authorized Polish-D2/P40 and combined D3 on Windows Splatter using three native Astra Ultra helpers; independent design, input/source checks, four-cast rendered/native review and same-PC comparison. Contract: visualizer/prototype/work-notes/polish-d2-contract.md. Publish isolated branch only; no main/C21.",
+      "next_action": "Package D engineering complete: review isolated payload f13641fc72c032ce7b12eba3bca5175ee5d7c563 and retained media for owner visual/listening/fatigue acceptance; actual ETHOS producer/destination qualification remains separately authorized. Preserve A/B/C/D and concurrent Builder. Do not repeat D2/D3, begin C21, merge main or add replay/sandbox/shifts/scheduling without authorization.",
       "status": "active",
       "summary": "Continue the existing visualizer from C7/C8, preserve artwork/provenance, integrate with the contest repository and EUTONOS, refine observed defects and qualify a read-only connection to actual ETHOS activity. The original receiving-desk campaign and role contracts remain owned by the contest Builder.",
       "title": "Agent Visualizer contest integration",
@@ -2662,5 +2662,5 @@
 
 
 ```tokenslang-ram-links
-{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json","RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json","RAM/record-81b7413b3798b5b784d9ba0c178afa46c589c24c59a85236cebce0fc4c7b9ca3.json","RAM/record-a678d9e8534a2ee56ccfc52b39df306e38171c21429162ab1cb0336da2b508b4.json"],"work_id":"agent-visualizer"}],"profile":"eutonos.tokenslang.ram-links.v2"}
+{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json","RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json","RAM/record-81b7413b3798b5b784d9ba0c178afa46c589c24c59a85236cebce0fc4c7b9ca3.json","RAM/record-a678d9e8534a2ee56ccfc52b39df306e38171c21429162ab1cb0336da2b508b4.json","RAM/record-a5d8ab48935573813e1f1ddb95b06cdf2b3a858e44a8252b5b95982df66def7a.json"],"work_id":"agent-visualizer"}],"profile":"eutonos.tokenslang.ram-links.v2"}
 ```
