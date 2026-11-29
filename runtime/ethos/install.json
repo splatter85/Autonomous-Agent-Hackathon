@@ -13,9 +13,9 @@
       "settings": {
         "plugins.entries.ethos-intake-scope.settings.desk_root": "<operator-selected desk root>",
         "plugins.entries.ethos-intake-scope.settings.session_id": "<role-bindings.json roles.intake.session_id>",
-        "plugins.entries.ethos-intake-scope.settings.order_notice": false
+        "plugins.entries.ethos-intake-scope.settings.order_notice": true
       },
-      "order_notice": "The candidate file-only plugin exposes one native order pointer when order_notice is explicitly true, plus a read-only `tool_describe` for that pointer's schema only (names must be exactly [\"peer_send\"]; Hermes defers the schema on real model turns). Both stay refused when order_notice is not true. The installed live copy already behaves this way. The disposable named-profile dispatch fixture verified the host session and route and one pointer at a simulated gateway. The enrolled Intake has not been upgraded or qualified. Keep it disabled until protected enrollment repair is approved and the receiving Worker can take the notice.",
+      "order_notice": "The plugin exposes one native order pointer (peer_send) and a read-only tool_describe for that pointer's schema only, both refused unless order_notice is exactly true. The live Intake profile runs with order_notice true and used it for items 000005 to 000007 (docs/evidence/STAGE1_LIVE_2026-11-29.md). The pointer only reaches the Worker when the Worker is idle; the monitor order scan is the fallback. Set false to turn the notice off.",
       "apply": [
         "install the plugin directory into the intake profile's plugins folder",
         "hermes -p agentware-v15-work-intake config set plugins.entries.ethos-intake-scope.settings.desk_root '<desk root>'",
