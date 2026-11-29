@@ -1,0 +1,58 @@
+[
+  {
+    "character": "atlas",
+    "action": "decor-cart-double-take-v1",
+    "frames": 46,
+    "location": "atlas/decor-cart-double-take-v1",
+    "sheetPairs": 4
+  },
+  {
+    "character": "atlas",
+    "action": "decor-duck-squeak-v1",
+    "frames": 95,
+    "location": "atlas/decor-duck-squeak-v1",
+    "sheetPairs": 8
+  },
+  {
+    "character": "aureus",
+    "action": "decor-cart-double-take-v1",
+    "frames": 46,
+    "location": "aureus/decor-cart-double-take-v1",
+    "sheetPairs": 4
+  },
+  {
+    "character": "aureus",
+    "action": "decor-duck-squeak-v1",
+    "frames": 95,
+    "location": "aureus/decor-duck-squeak-v1",
+    "sheetPairs": 8
+  },
+  {
+    "character": "nexus",
+    "action": "decor-cart-double-take-v1",
+    "frames": 46,
+    "location": "nexus/decor-cart-double-take-v1",
+    "sheetPairs": 4
+  },
+  {
+    "character": "nexus",
+    "action": "decor-duck-squeak-v1",
+    "frames": 94,
+    "location": "nexus/decor-duck-squeak-v1",
+    "sheetPairs": 8
+  },
+  {
+    "character": "pixel",
+    "action": "decor-cart-double-take-v1",
+    "frames": 46,
+    "location": "pixel/decor-cart-double-take-v1",
+    "sheetPairs": 4
+  },
+  {
+    "character": "pixel",
+    "action": "decor-duck-squeak-v1",
+    "frames": 96,
+    "location": "pixel/decor-duck-squeak-v1",
+    "sheetPairs": 8
+  }
+]

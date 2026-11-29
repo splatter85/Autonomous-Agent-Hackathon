@@ -1,0 +1,27 @@
+{
+  "source": "/Users/rickkaplan/agent-visualizer-visual-audits",
+  "destination": "C:\\Users\\splat\\agent-visualizer-visual-audits",
+  "archive_sha256": "a9375050a6e01623d85d61e261fa18d574dbc5441a2070ba5695b7411d1bb684",
+  "archive_bytes": 4780625920,
+  "verified_file_count": 19416,
+  "verified_file_bytes": 4741011184,
+  "method": "TLS certificate-pinned direct LAN transfer; archive hash and every extracted file SHA-256 independently verified",
+  "source_preserved": true,
+  "verified_at_utc": "2026-11-29T06:16:11Z",
+  "full_manifest_receipt": "C:\\Users\\splat\\agent-visualizer-audit-transfer-20261129.json",
+  "full_manifest_receipt_sha256": "5d79ea6f114174a1e12baccff1b21755809e229d154f889e92133822e48657ad",
+  "verified_repository_checkpoint": "8221749e6bc9e3e64579c8094dbf941a04e77347",
+  "worktree": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-20261128",
+  "branch": "work/agent-visualizer-polish-small-20261128",
+  "pc_prior_checkpoint": "9fa78ca75f7a14ea51d80e50a0657b806a3cf43e",
+  "recovered_commits": 29,
+  "preexisting_untracked_paths_preserved": 151,
+  "pc_unit_test": {
+    "command": "npm test",
+    "node": "v26.13.0",
+    "passed": 193,
+    "failed": 0,
+    "skipped": 0
+  },
+  "scope": "Host migration only; no P34/P40 implementation, no C21 or main merge. Historical Mac measurements retain original provenance."
+}

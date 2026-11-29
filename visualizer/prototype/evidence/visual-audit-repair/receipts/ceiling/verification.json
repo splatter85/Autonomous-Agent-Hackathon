@@ -1,0 +1,261 @@
+{
+  "completed": true,
+  "sourceCommit": "302248f8cb209a9e28ab67ad805517b4fbc9a6f1",
+  "browser": "151.0.7922.34",
+  "method": "controlled 32ms Chromium presentation clock with rendered phase screenshots and lifecycle fixtures; no live source or audible audition",
+  "receipts": [
+    {
+      "character": "pixel",
+      "action": "desk-pop",
+      "frames": 17,
+      "firstImpact": "translate(922.9999555677564 18)"
+    },
+    {
+      "character": "pixel",
+      "action": "thumbs",
+      "frames": 6,
+      "firstImpact": null
+    },
+    {
+      "character": "nexus",
+      "action": "desk-pop",
+      "frames": 17,
+      "firstImpact": "translate(914.000013657493 19)"
+    },
+    {
+      "character": "nexus",
+      "action": "thumbs",
+      "frames": 6,
+      "firstImpact": null
+    },
+    {
+      "character": "atlas",
+      "action": "desk-pop",
+      "frames": 17,
+      "firstImpact": "translate(915.000002528846 22)"
+    },
+    {
+      "character": "atlas",
+      "action": "thumbs",
+      "frames": 6,
+      "firstImpact": null
+    },
+    {
+      "character": "aureus",
+      "action": "desk-pop",
+      "frames": 17,
+      "firstImpact": "translate(927.9999792509678 55)"
+    },
+    {
+      "character": "aureus",
+      "action": "thumbs",
+      "frames": 6,
+      "firstImpact": null
+    }
+  ],
+  "lifecycle": [
+    {
+      "character": "pixel",
+      "mode": "stop",
+      "cleared": true,
+      "before": {
+        "file": "before.jpg",
+        "sha256": "a77d26fcf2335a3ca1efe1de30ec249326e7f401902bbe70cb3452a3807147ca"
+      },
+      "after": {
+        "file": "after.jpg",
+        "sha256": "b20c4cb8fd1dd94a80af548d23c8d922e8712699fb3324e1e5b7fe31a397f96d"
+      }
+    },
+    {
+      "character": "pixel",
+      "mode": "work",
+      "cleared": true,
+      "before": {
+        "file": "before.jpg",
+        "sha256": "6897cf6bc9fb550164d1bb950a76bf2e1aa08bd2e61c88d9c5fc6ea6c6b5bec8"
+      },
+      "after": {
+        "file": "after.jpg",
+        "sha256": "5a84a8f4c3a81be14d9888ef164da98cba2b3bc2988573a1963483264ff17b26"
+      }
+    },
+    {
+      "character": "nexus",
+      "mode": "work",
+      "cleared": true,
+      "before": {
+        "file": "before.jpg",
+        "sha256": "a7fd576fe2e9c4f4840d57079d420c75bdabf6c39d03a530d91017f97fd53fb9"
+      },
+      "after": {
+        "file": "after.jpg",
+        "sha256": "8e13f7557ec3797e0ffe1edf81f9ebc6fe6955bd7396938b23de9abea7d8ec6e"
+      }
+    },
+    {
+      "character": "atlas",
+      "mode": "work",
+      "cleared": true,
+      "before": {
+        "file": "before.jpg",
+        "sha256": "cab4eee75ac5a81dec2eb4218a6c3579825a7501a85549a53a7462c8c6cec3d3"
+      },
+      "after": {
+        "file": "after.jpg",
+        "sha256": "8746e00814c2d40e86129ecd62de3f046b083854a34e6b992595391dba22b78d"
+      }
+    },
+    {
+      "character": "aureus",
+      "mode": "work",
+      "cleared": true,
+      "before": {
+        "file": "before.jpg",
+        "sha256": "4ced7e499be39b8acd4e994e6fbb349e5794634e1a3d5ff8d695a745b1e104f3"
+      },
+      "after": {
+        "file": "after.jpg",
+        "sha256": "783d20cadca35ab44441da814c1137f1447626ea3d3fe3bc407fbb7f21626b81"
+      }
+    },
+    {
+      "character": "pixel",
+      "mode": "reduced",
+      "cleared": true,
+      "before": {
+        "file": "before.jpg",
+        "sha256": "6897cf6bc9fb550164d1bb950a76bf2e1aa08bd2e61c88d9c5fc6ea6c6b5bec8"
+      },
+      "after": {
+        "file": "after.jpg",
+        "sha256": "661cd31248fc45c589df610698f281d6a297226bbe86765b9e0c32dc9c9c6c75"
+      }
+    },
+    {
+      "character": "pixel",
+      "mode": "hidden",
+      "cleared": true,
+      "before": {
+        "file": "before.jpg",
+        "sha256": "a77d26fcf2335a3ca1efe1de30ec249326e7f401902bbe70cb3452a3807147ca"
+      },
+      "after": {
+        "file": "after.jpg",
+        "sha256": "661cd31248fc45c589df610698f281d6a297226bbe86765b9e0c32dc9c9c6c75"
+      }
+    },
+    {
+      "character": "pixel",
+      "mode": "cast",
+      "cleared": true,
+      "before": {
+        "file": "before.jpg",
+        "sha256": "6897cf6bc9fb550164d1bb950a76bf2e1aa08bd2e61c88d9c5fc6ea6c6b5bec8"
+      },
+      "after": {
+        "file": "after.jpg",
+        "sha256": "5e025d037a881269a235f3fdd4354238267862804cc66853336d8ce89f4af94b"
+      }
+    },
+    {
+      "character": "pixel",
+      "mode": "dispose",
+      "cleared": true,
+      "before": {
+        "file": "before.jpg",
+        "sha256": "6897cf6bc9fb550164d1bb950a76bf2e1aa08bd2e61c88d9c5fc6ea6c6b5bec8"
+      },
+      "after": {
+        "file": "after.jpg",
+        "sha256": "1bbe13f1325c1e641244e2c1399527a73688597bf4de59a06157999b55dad409"
+      }
+    },
+    {
+      "mode": "late-frame",
+      "shotElapsed": 1884,
+      "impactElapsed": 2012,
+      "delay": 128,
+      "frames": [
+        {
+          "file": "shot.jpg",
+          "sha256": "5e6f0a7c9804233737d0e37ec22c90735f6122aee8821e78f124dd38838be37a"
+        },
+        {
+          "file": "before-impact.jpg",
+          "sha256": "6ba391e1d0478d5ce5f0fa64d17991b998d309ed85ead635fbd56a5aeac02b5d"
+        },
+        {
+          "file": "impact.jpg",
+          "sha256": "94f92e32fee9990e6a0fc105cd89d9e76274ba01a295f76fbc1004d7ba2062a8"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "servedSourceSha256": {
+    "visualizer/prototype/index.html": "d1eeb0a0f6ce6fed250113bcc999f4cb08e6fcfa353fd389edb8670c4bbd71ff",
+    "visualizer/prototype/styles.css": "45c0f071815e7a1e627f3c5badfc8c478250ec68d88bb67955da203cf3b1b013",
+    "visualizer/prototype/c18-ledger.css": "e6369775253251d2bf03e6f14bec2e7d592261defd2248cd9ffe270b40219d97",
+    "visualizer/prototype/polish.css": "9eba8799a2bfa20aafc385914959f818be4fd77e5b385d1104bd1313b4a3670b",
+    "visualizer/prototype/c18-controls.css": "b985f6cbb88d378f1806a68ae670cc022a1adbb4596f93c50a498e1c8b298eb0",
+    "visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg": "37007858b0f0e36d354ac445a2b4fc9e5947586a6bab405c5f12906eb2bdb260",
+    "visualizer/assets/continuation-20261127/cast-and-room/nexus-portrait.png": "af2d55e7e593f955115bc4948e2ea132df88b6284a0e93d926bc3c19f509a85c",
+    "visualizer/prototype/app.js": "95e56c954e12161a9201d672d429eaaebae15e3a10a0e3314917ebf57ebcc80f",
+    "visualizer/assets/continuation-20261127/cast-and-room/atlas-portrait.png": "dee9899ddaff9d29508afbff26ab0188030f75279517062899a769e845ccccf8",
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-portrait.png": "667e356ae5de76f8930555f7642e8fb45392ee745389c59b691718368d610602",
+    "visualizer/assets/recovered-20261127/bright-room-intake-role-panels.jpeg": "b907612aa28c3250a91790ffc324681e897fb3bce7ea6a79fe16d2dd60af7495",
+    "visualizer/assets/continuation-20261127/cast-and-room/study-registered.png": "d96df1b2865fddd1baae6c87cdcfc156165e4a883a3a069ee7e8344a3534e775",
+    "visualizer/prototype/entertainment-director.mjs": "bed407469d09581d887f626971104c31ccb946ed2ba3f7e613116ea7f3f7d57c",
+    "visualizer/prototype/desk-props.mjs": "78d002ce05126a5890a255d34317e0070ff6fc8918b5ef5082174a672d7911a8",
+    "visualizer/prototype/desk-gestures.mjs": "3e793d5968b9b7a072625b23e4738dbcbd6b2c17b2f67315bb15675a04dabb97",
+    "visualizer/prototype/desk-policy.mjs": "25eeedb5ee3a2055d2998aff71fe1adfbf953fbb493458d9dd9dd35264aaa260",
+    "visualizer/prototype/character-audio-polish.mjs": "db6a7e2a55889fcfe384d9905c1ef7e1e22cf41d06ca6e765ebb86d57a6ebcfc",
+    "visualizer/prototype/atmosphere.mjs": "4afa4678227fee4025aec00af0c84df3085cda674f241f84b5108b24a59b0d1c",
+    "visualizer/prototype/mechanical-polish.mjs": "5e40f9ce3e13ad2aeb329ccbd787b596c1144530ecacafc8c40975ec5a6221eb",
+    "visualizer/prototype/polish.mjs": "c9c35e6c1540df60920cc2b013522c30a8f83d1d7a1f398397a96e92d8956d74",
+    "visualizer/prototype/pixel-rig.js": "016e56647a1dc9f93b327c5368d2119051d9511e795546268e5a5ee81aeaa19f",
+    "visualizer/prototype/scene.js": "454b3cbd64605dccbc32c77315187c47a04bd2df0b197b6704342d5ce837e431",
+    "visualizer/prototype/sandbox-control.mjs": "ac29502f5a003a8d69041bc001c7c03edb59875c6106ea9c99552c44f540e416",
+    "visualizer/prototype/preview-state.js": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+    "visualizer/prototype/pixel-head.js": "5fc75c454c3f5f588bf1ecdcc9d211216ec62deda99255a5ccda253d50655f10",
+    "visualizer/prototype/motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+    "visualizer/prototype/c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+    "visualizer/prototype/observations.js": "ef3f8efe21194eb73624c004067cce39eec9452e12e489e3923ad9912df19207",
+    "visualizer/prototype/work-list.js": "6d23d34299175563a9eca7e7ddc2c91770577afcfa57359eb337ea71992dc7da",
+    "visualizer/prototype/awareness.js": "5ba2fde585a049042530a2526a55d46f1ba46325906350eb70731f59790ad2f6",
+    "visualizer/prototype/appearance.js": "a1d63b7119f29aa0fffda2edc46ce518629a2c22b29edcb0f0162bead9594782",
+    "visualizer/prototype/sound.js": "f29a7abe44f692689fc144d07368ae46e477f0060610e40cb63aac3bbebb0a32",
+    "visualizer/prototype/environment.js": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+    "visualizer/prototype/living-workshop.mjs": "efb89bcbf0756e1c9fb876b6b19f021f1b80fe5cc16ba1396e5dca9f37818fa3",
+    "visualizer/prototype/automatic-dj.mjs": "27506f978d80404b27af6620e00913b4ccc13b1da43a89a5a1f0780396d786a4",
+    "visualizer/prototype/observation-feed.mjs": "e2f1bf00d7411836529e606d0dc7976fa6ffe02808e1fa3be4347d2b6158e787",
+    "visualizer/prototype/grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+    "visualizer/prototype/scene-finishing.js": "d8f306b10af3f3e4d8e4b9c595a387db855d9e35e046b0f3c4c33e5412204ce5",
+    "visualizer/prototype/personality.js": "f720e6b83cac30c24237280c8ca4164566eea296ff503652e5f48b1709ef8e68",
+    "visualizer/prototype/ceiling-impact.mjs": "aa869271b3c5657459c8aee886d3930c13065adead02476f5a47bb7200a7a3c2",
+    "visualizer/prototype/colleague-exchange.mjs": "18c69722d546e14481a2345825dd4c9bbcd4301449cba84903f4b66fd07f9697",
+    "visualizer/prototype/c18-dj-library.mjs": "4af1a0e2daf7d8d9c5a30efcfab05f3444d0215bdef05448436fbd136ecf13d9",
+    "visualizer/prototype/automatic-dj-core.mjs": "5f07c933453217238c3184c759c7094c98e8df7a1c994173dee5a4815ffe06d0",
+    "visualizer/prototype/office-vehicles.mjs": "70ad462de1d567fd4d7ea1f33b216dff818dd746c0c5da5e4128649fa02490f5",
+    "visualizer/assets/recovered-20261127/pixel-armless-body-with-head.jpeg": "3604581b82be629799e0c212685472a920ffa1a3b24e224378cca194d649e9df",
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-left.png": "3d4e5c65d9d708cd02d3375abcb791d6091858de30369924947010a850e242ad",
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-right.png": "ca3bcd08ff47c57b3fb74ac4013757015d201f7ae9b37cb54dd2289236261793",
+    "visualizer/prototype/observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+    "visualizer/assets/recovered-20261127/shared-chair-brown-brass.png": "4de5eed93e13c081d090036dc3629d4e2ae0e2a61b3a5bdc528162d758eacd31",
+    "visualizer/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png": "602f74cbaa99d31900fde944689c68670679f3929cf732fabec39d3576cb77c8",
+    "visualizer/assets/generated-20261127/pixel-front-expression-study-v1.png": "7c909f869336b3947e0ee03195f4c9ca2d1489e65a0bebbe76413025c4c5c991",
+    "visualizer/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png": "c949e0868ca369909d9d06911ce68cee62169ad057f657013c9a1514a98e9ef6",
+    "visualizer/assets/generated-20261127/pixel-head-down-thinking-hard-v1.png": "e41b7e989dd7b411fb2d3fa14d988d5c2a86382b77faeca9f0102b344ebe7db6",
+    "visualizer/assets/generated-20261127/pixel-head-down-working-v1.png": "cfbdaf40fd1a31207af854e5565d2ddecab4f325a3c63c81c4d8f740eac210ef",
+    "visualizer/assets/c18-environments/observatory.webp": "44b64d0e09eac0a5bda3d28358e710aa9a2ab380125555cab0cc7db6c6d0ce95",
+    "visualizer/assets/c18-environments/conservatory.webp": "8eda962797984c8649e928561df8705a82fb9afdc586a7580b2b13fc73a8a40d",
+    "visualizer/prototype/automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f",
+    "visualizer/prototype/cast-rig.js": "d579e8a07281ec7c80dfe37e5483cfd40533d25570cca0aea342acd06744a571",
+    "visualizer/prototype/cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+    "visualizer/prototype/cast-registration.json": "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26",
+    "visualizer/assets/continuation-20261127/cast-and-room/nexus-parts.png": "af5fb03ea5f86182701ffea25c8f873f18828e7422c54f85f466557183866049",
+    "visualizer/assets/continuation-20261127/cast-and-room/atlas-parts.png": "fd70a72ecd14afa82a22473d6a5e529f398f156e451e6267285cd0f0ed1faf85",
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-parts.png": "9b0a8e1b1e9bdb809fe8ded714673969947f8ac2e4b7a237d1d0d505a53b7ad8"
+  }
+}

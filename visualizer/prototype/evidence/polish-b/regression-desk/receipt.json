@@ -1,0 +1,3141 @@
+{
+  "baseline": "295c7c361db8c4289a7c2f2e4d71ba5dcb106b79",
+  "checkoutHead": "1c40ee098e548599a9fbc7e38c20f458a4f75cce",
+  "browser": "151.0.7922.34",
+  "clock": "32 ms controlled RAF, real browser layout and Web Audio scheduling; speaker output muted",
+  "source": {
+    "app.js": "35ca7fe86f631f1491714156b04a79d3e27c86444f5122fa62f9cd9a547c81c6",
+    "appearance.js": "a1d63b7119f29aa0fffda2edc46ce518629a2c22b29edcb0f0162bead9594782",
+    "atmosphere.mjs": "d48949b360cc2f141b2c2baffef51d3ff6cfbf484cf8013dca26e79ccf9551f5",
+    "automatic-dj-core.mjs": "5f07c933453217238c3184c759c7094c98e8df7a1c994173dee5a4815ffe06d0",
+    "automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f",
+    "automatic-dj.mjs": "27506f978d80404b27af6620e00913b4ccc13b1da43a89a5a1f0780396d786a4",
+    "awareness.js": "3cd32f5c5f0cbd4b5f14420c55e2868de2e4f1c92c0d0674ceea6140e9f18149",
+    "c18-controls.css": "b985f6cbb88d378f1806a68ae670cc022a1adbb4596f93c50a498e1c8b298eb0",
+    "c18-dj-library.mjs": "4af1a0e2daf7d8d9c5a30efcfab05f3444d0215bdef05448436fbd136ecf13d9",
+    "c18-dj-prepare.mjs": "65555e35fcc00537073d0fdf95140599eafcdd1da7c2d327f5781bb4e6fa64fe",
+    "c18-dj-setup.mjs": "420bbe4a62a0e17372b6213a208c64ef354b27aeb6ec757c9e67a5bf2b40a83d",
+    "c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+    "c18-ledger.css": "e6369775253251d2bf03e6f14bec2e7d592261defd2248cd9ffe270b40219d97",
+    "cast-registration.json": "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26",
+    "cast-rig.js": "7771339f653c4152f25ef3b5cb422e99c5ede48c73266c79e8a36719b38f535e",
+    "character-audio-polish.mjs": "db6a7e2a55889fcfe384d9905c1ef7e1e22cf41d06ca6e765ebb86d57a6ebcfc",
+    "checkpoint.json": "a498f09b9f407b1ae3d0f5ee043fab97d020a44254afc5c88c13348ebb9ef182",
+    "cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+    "colleague-exchange.mjs": "18c69722d546e14481a2345825dd4c9bbcd4301449cba84903f4b66fd07f9697",
+    "continuation-checkpoint.json": "163734edf38cbf86252585183a0d9ab7c02f5f33c6095d0efe683c5f28d8a888",
+    "desk-gestures.mjs": "3e793d5968b9b7a072625b23e4738dbcbd6b2c17b2f67315bb15675a04dabb97",
+    "desk-policy.mjs": "25eeedb5ee3a2055d2998aff71fe1adfbf953fbb493458d9dd9dd35264aaa260",
+    "desk-props.mjs": "78d002ce05126a5890a255d34317e0070ff6fc8918b5ef5082174a672d7911a8",
+    "entertainment-director.mjs": "bed407469d09581d887f626971104c31ccb946ed2ba3f7e613116ea7f3f7d57c",
+    "environment.js": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+    "grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+    "head-registration.json": "d1c5ded37adc8236527f99e7ed913fe199045a90bba0e9b83e836d0dad68f019",
+    "index.html": "d1eeb0a0f6ce6fed250113bcc999f4cb08e6fcfa353fd389edb8670c4bbd71ff",
+    "living-workshop.mjs": "27c85730882807813c5001f402f0d917aecfdf2d9af9aed509ec84a1e9f25da2",
+    "mechanical-polish.mjs": "5e40f9ce3e13ad2aeb329ccbd787b596c1144530ecacafc8c40975ec5a6221eb",
+    "motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+    "music-setup.html": "a131ecb3343f501e2cd31665e4352c8301c7b8228385f384132e9046dd76cf32",
+    "observation-feed.mjs": "e2f1bf00d7411836529e606d0dc7976fa6ffe02808e1fa3be4347d2b6158e787",
+    "observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+    "observations.js": "ef3f8efe21194eb73624c004067cce39eec9452e12e489e3923ad9912df19207",
+    "office-vehicles.mjs": "70ad462de1d567fd4d7ea1f33b216dff818dd746c0c5da5e4128649fa02490f5",
+    "package.json": "67be3de35f01c171d690f52c3c9257fce914a3313b532082ad540a3fa845ed1d",
+    "personality.js": "adde1ab29133eee8e9357dfc923d41e2044f2c12496af6cf5644f9c3b6ca526a",
+    "pixel-head.js": "5fc75c454c3f5f588bf1ecdcc9d211216ec62deda99255a5ccda253d50655f10",
+    "pixel-rig.js": "016e56647a1dc9f93b327c5368d2119051d9511e795546268e5a5ee81aeaa19f",
+    "polish.css": "9eba8799a2bfa20aafc385914959f818be4fd77e5b385d1104bd1313b4a3670b",
+    "polish.mjs": "c9c35e6c1540df60920cc2b013522c30a8f83d1d7a1f398397a96e92d8956d74",
+    "preview-state.js": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+    "sandbox-control.mjs": "ac29502f5a003a8d69041bc001c7c03edb59875c6106ea9c99552c44f540e416",
+    "scene-calibration.json": "28851ccd5ece7a3098a8560b8d72c1a5721d0e69342b402b62f4486704c35c8b",
+    "scene-finishing.js": "d8f306b10af3f3e4d8e4b9c595a387db855d9e35e046b0f3c4c33e5412204ce5",
+    "scene.js": "454b3cbd64605dccbc32c77315187c47a04bd2df0b197b6704342d5ce837e431",
+    "sound.js": "3697c32bff21fba7aa9f755c25b340762872a33e6b1cdb0412ed8339f702f4d1",
+    "styles.css": "45c0f071815e7a1e627f3c5badfc8c478250ec68d88bb67955da203cf3b1b013",
+    "work-list.js": "6d23d34299175563a9eca7e7ddc2c91770577afcfa57359eb337ea71992dc7da"
+  },
+  "smoke": false,
+  "checks": [
+    "pixel desk-top completed seven rendered stages, one accessible interaction and unique support cues",
+    "pixel desk-keepsake completed seven rendered stages, one accessible interaction and unique support cues",
+    "nexus desk-top completed seven rendered stages, one accessible interaction and unique support cues",
+    "nexus desk-keepsake completed seven rendered stages, one accessible interaction and unique support cues",
+    "atlas desk-top completed seven rendered stages, one accessible interaction and unique support cues",
+    "atlas desk-keepsake completed seven rendered stages, one accessible interaction and unique support cues",
+    "aureus desk-top completed seven rendered stages, one accessible interaction and unique support cues",
+    "aureus desk-keepsake completed seven rendered stages, one accessible interaction and unique support cues",
+    "Transient hit target aligns with desk-top in ordinary, wide Cinema and narrow views",
+    "desk-top input changes rendered art at matched progress while preserving its supporting owner",
+    "desk-keepsake input changes rendered art at matched progress while preserving its supporting owner",
+    "Natural director desk-top qualified once in view, survived reload, unchanged work receipts",
+    "Natural director desk-keepsake qualified once in view, survived reload, unchanged work receipts",
+    "Natural director wrist-check qualified once in view, survived reload, unchanged work receipts",
+    "work clears optional prop, shadow, action and unsounded beats",
+    "pause clears optional prop, shadow, action and unsounded beats",
+    "stop clears optional prop, shadow, action and unsounded beats",
+    "reduced clears optional prop, shadow, action and unsounded beats",
+    "hidden clears optional prop, shadow, action and unsounded beats",
+    "room clears optional prop, shadow, action and unsounded beats",
+    "cast clears optional prop, shadow, action and unsounded beats",
+    "material clears optional prop, shadow, action and unsounded beats",
+    "reset clears optional prop, shadow, action and unsounded beats",
+    "import clears optional prop, shadow, action and unsounded beats",
+    "disable clears optional prop, shadow, action and unsounded beats",
+    "dispose clears optional prop, shadow, action and unsounded beats"
+  ],
+  "captures": [
+    {
+      "file": "pixel-desk-top-storage-reach.jpg",
+      "sha256": "8e7ef4b64e4ed8f8eb3afcd875afc472445f5c3856f51af4c353e1b64c2eb29b",
+      "cast": "pixel",
+      "kind": "desk-top",
+      "stage": "storage-reach",
+      "room": "bright",
+      "material": "original"
+    },
+    {
+      "file": "pixel-desk-top-grasp.jpg",
+      "sha256": "32c1e0a0b39662ed60c0f6f1574658deb5a85acbc35a443337323d1384e033de",
+      "cast": "pixel",
+      "kind": "desk-top",
+      "stage": "grasp",
+      "room": "bright",
+      "material": "original"
+    },
+    {
+      "file": "pixel-desk-top-lift.jpg",
+      "sha256": "3d81d14362cf3785e9b2cfd26b2b430782689493da5c976a14e821b1b06a958a",
+      "cast": "pixel",
+      "kind": "desk-top",
+      "stage": "lift",
+      "room": "bright",
+      "material": "original"
+    },
+    {
+      "file": "pixel-desk-top-use.jpg",
+      "sha256": "8d34c65fad7fc3ecb3e111a46a3bef43bf4bac8bb0f5d7e752616674c1f3ac32",
+      "cast": "pixel",
+      "kind": "desk-top",
+      "stage": "use",
+      "room": "bright",
+      "material": "original"
+    },
+    {
+      "file": "pixel-desk-top-put-away.jpg",
+      "sha256": "350ac9f1670804b570e6d6e8e88644f7ff07f71b94c66c02a1991f43a20bf29e",
+      "cast": "pixel",
+      "kind": "desk-top",
+      "stage": "put-away",
+      "room": "bright",
+      "material": "original"
+    },
+    {
+      "file": "pixel-desk-top-empty-hand.jpg",
+      "sha256": "f999b256ccc0c121ebe850bea72cb834d8cb114398da7daf401e6df6563fd045",
+      "cast": "pixel",
+      "kind": "desk-top",
+      "stage": "empty-hand",
+      "room": "bright",
+      "material": "original"
+    },
+    {
+      "file": "pixel-desk-top-restored.jpg",
+      "sha256": "045ac9c0d3933c24fc9b6876cb6a06b44a3522801a97d7099d74a5f81950845c",
+      "cast": "pixel",
+      "kind": "desk-top",
+      "stage": "restored",
+      "room": "bright",
+      "material": "original"
+    },
+    {
+      "file": "pixel-desk-keepsake-storage-reach.jpg",
+      "sha256": "02bd2faf655820e42c97ea96af5bbeda4084a087509d2a580dc67827ebb18187",
+      "cast": "pixel",
+      "kind": "desk-keepsake",
+      "stage": "storage-reach",
+      "room": "bright",
+      "material": "original"
+    },
+    {
+      "file": "pixel-desk-keepsake-grasp.jpg",
+      "sha256": "b7fb93ad104694fbbd2d642ed0dc06b910be591ab1260a06961e43cdd7525a5b",
+      "cast": "pixel",
+      "kind": "desk-keepsake",
+      "stage": "grasp",
+      "room": "bright",
+      "material": "original"
+    },
+    {
+      "file": "pixel-desk-keepsake-lift.jpg",
+      "sha256": "c71e4b5b58f45f102f332d44bcc13a4e9049792024cfa39ffc5225025ba804eb",
+      "cast": "pixel",
+      "kind": "desk-keepsake",
+      "stage": "lift",
+      "room": "bright",
+      "material": "original"
+    },
+    {
+      "file": "pixel-desk-keepsake-use.jpg",
+      "sha256": "cbf6aac78bb99ae9e4b82bea37ed7783e18e081fe0c4c9bec6ceaa117bf2480c",
+      "cast": "pixel",
+      "kind": "desk-keepsake",
+      "stage": "use",
+      "room": "bright",
+      "material": "original"
+    },
+    {
+      "file": "keyboard-keepsake-focus.jpg",
+      "sha256": "4745fcd34bc62bd94e1c9757c0fabc6efe5e2b6639fef5e3be785176d5211ee2",
+      "cast": "pixel",
+      "kind": "desk-keepsake",
+      "stage": "keyboard-focus"
+    },
+    {
+      "file": "pixel-desk-keepsake-put-away.jpg",
+      "sha256": "edabc9a972719b0acf3cebe07f1638c19375eb70a503720c496393764bf376f4",
+      "cast": "pixel",
+      "kind": "desk-keepsake",
+      "stage": "put-away",
+      "room": "bright",
+      "material": "original"
+    },
+    {
+      "file": "pixel-desk-keepsake-empty-hand.jpg",
+      "sha256": "3be157a8d18005835d883396ae7cc3fe72a98fcced1c3fcf92a4bae0bae18479",
+      "cast": "pixel",
+      "kind": "desk-keepsake",
+      "stage": "empty-hand",
+      "room": "bright",
+      "material": "original"
+    },
+    {
+      "file": "pixel-desk-keepsake-restored.jpg",
+      "sha256": "e6cdbd54b759349fbdcd43edbbbf95c653a8a65845e8e1810f9de67413564667",
+      "cast": "pixel",
+      "kind": "desk-keepsake",
+      "stage": "restored",
+      "room": "bright",
+      "material": "original"
+    },
+    {
+      "file": "nexus-desk-top-storage-reach.jpg",
+      "sha256": "f520634f731b18f7d394d4240750d409b59b3bdf0277fd58d4be772d57faeca2",
+      "cast": "nexus",
+      "kind": "desk-top",
+      "stage": "storage-reach",
+      "room": "study",
+      "material": "maple"
+    },
+    {
+      "file": "nexus-desk-top-grasp.jpg",
+      "sha256": "0ca9b408c590bc62a1b093410cf24f82ae96751d0c80b8f2f5b5e7af38d4af57",
+      "cast": "nexus",
+      "kind": "desk-top",
+      "stage": "grasp",
+      "room": "study",
+      "material": "maple"
+    },
+    {
+      "file": "nexus-desk-top-lift.jpg",
+      "sha256": "e0ffd938ccd61d146cfb86d8170ea658700574250f0a904086d9fb71a06190a0",
+      "cast": "nexus",
+      "kind": "desk-top",
+      "stage": "lift",
+      "room": "study",
+      "material": "maple"
+    },
+    {
+      "file": "nexus-desk-top-use.jpg",
+      "sha256": "9d4a6e68ef2a69b5a60fc4530d629aff8757c3db1abcccc5f1b5190dc39ba7cf",
+      "cast": "nexus",
+      "kind": "desk-top",
+      "stage": "use",
+      "room": "study",
+      "material": "maple"
+    },
+    {
+      "file": "nexus-desk-top-put-away.jpg",
+      "sha256": "fa387d4ef0c127e11d2a713b0c12a4ff575de2f1224b0c80a0317b69e5d23728",
+      "cast": "nexus",
+      "kind": "desk-top",
+      "stage": "put-away",
+      "room": "study",
+      "material": "maple"
+    },
+    {
+      "file": "nexus-desk-top-empty-hand.jpg",
+      "sha256": "c48fdff2901aa427de551302c0e12b3532af7c48c61ab7434b14664efff2cb6e",
+      "cast": "nexus",
+      "kind": "desk-top",
+      "stage": "empty-hand",
+      "room": "study",
+      "material": "maple"
+    },
+    {
+      "file": "nexus-desk-top-restored.jpg",
+      "sha256": "a251c5882557d058b70f6c1c939d3a318a55d81c515fab833d1ff73f60562092",
+      "cast": "nexus",
+      "kind": "desk-top",
+      "stage": "restored",
+      "room": "study",
+      "material": "maple"
+    },
+    {
+      "file": "nexus-desk-keepsake-storage-reach.jpg",
+      "sha256": "fc3046b793635850c6a85b25d4da0e7a959d79eb6dfd6c0ab94c4b8b0449505b",
+      "cast": "nexus",
+      "kind": "desk-keepsake",
+      "stage": "storage-reach",
+      "room": "study",
+      "material": "maple"
+    },
+    {
+      "file": "nexus-desk-keepsake-grasp.jpg",
+      "sha256": "34089480a4e303afb8c5cb6bcabf5843e1414312b71638ba13f693cdedf5bed7",
+      "cast": "nexus",
+      "kind": "desk-keepsake",
+      "stage": "grasp",
+      "room": "study",
+      "material": "maple"
+    },
+    {
+      "file": "nexus-desk-keepsake-lift.jpg",
+      "sha256": "5974caa1e801f228c5ca1540cc3564ba04b79ac6df629eb6b878021b10f929ef",
+      "cast": "nexus",
+      "kind": "desk-keepsake",
+      "stage": "lift",
+      "room": "study",
+      "material": "maple"
+    },
+    {
+      "file": "nexus-desk-keepsake-use.jpg",
+      "sha256": "f5ac3b6d144365816ccca468f664e693a0b0a48afac131e71734140865bf4510",
+      "cast": "nexus",
+      "kind": "desk-keepsake",
+      "stage": "use",
+      "room": "study",
+      "material": "maple"
+    },
+    {
+      "file": "nexus-desk-keepsake-put-away.jpg",
+      "sha256": "8c7db33df0f4cb4bd64ad3a2bc0aabfb5c172e2fcb5bf64dad308fbf6da309c5",
+      "cast": "nexus",
+      "kind": "desk-keepsake",
+      "stage": "put-away",
+      "room": "study",
+      "material": "maple"
+    },
+    {
+      "file": "nexus-desk-keepsake-empty-hand.jpg",
+      "sha256": "18852fb87c1a0fbacbe0b280c995bf558f5f533b62a28117f0de90607fd950a6",
+      "cast": "nexus",
+      "kind": "desk-keepsake",
+      "stage": "empty-hand",
+      "room": "study",
+      "material": "maple"
+    },
+    {
+      "file": "nexus-desk-keepsake-restored.jpg",
+      "sha256": "8954955295d04f8eb75a9fb691e53d5df4f37d29400b8957311f7efd1ea467c1",
+      "cast": "nexus",
+      "kind": "desk-keepsake",
+      "stage": "restored",
+      "room": "study",
+      "material": "maple"
+    },
+    {
+      "file": "atlas-desk-top-storage-reach.jpg",
+      "sha256": "bfea96e9aa8f9a505a43a66c6b2dc213610769b963890a2284bef19e0a731f70",
+      "cast": "atlas",
+      "kind": "desk-top",
+      "stage": "storage-reach",
+      "room": "observatory",
+      "material": "slate"
+    },
+    {
+      "file": "atlas-desk-top-grasp.jpg",
+      "sha256": "cc3f23f1864d21751a9ec18e8545f6a5a4a312943e41f4bcff14f4ff3f1de658",
+      "cast": "atlas",
+      "kind": "desk-top",
+      "stage": "grasp",
+      "room": "observatory",
+      "material": "slate"
+    },
+    {
+      "file": "atlas-desk-top-lift.jpg",
+      "sha256": "97064b7275b42b067f3516a39e61b1867c0cac7dd37190ced47917ef48c6ad27",
+      "cast": "atlas",
+      "kind": "desk-top",
+      "stage": "lift",
+      "room": "observatory",
+      "material": "slate"
+    },
+    {
+      "file": "atlas-desk-top-use.jpg",
+      "sha256": "dd4ae2b9ddf61240d26b1c1cbf58e7834430369bddf237890e2e6d3c781c7443",
+      "cast": "atlas",
+      "kind": "desk-top",
+      "stage": "use",
+      "room": "observatory",
+      "material": "slate"
+    },
+    {
+      "file": "atlas-desk-top-put-away.jpg",
+      "sha256": "c93d8de6e66b51696a6692216480aaadcecd9e8700286c46ef32c9b8dee85d07",
+      "cast": "atlas",
+      "kind": "desk-top",
+      "stage": "put-away",
+      "room": "observatory",
+      "material": "slate"
+    },
+    {
+      "file": "atlas-desk-top-empty-hand.jpg",
+      "sha256": "b4a4acd59ac16c58e1f9a059271fa7460fe1cf0f6b28029f6ed82ee778060084",
+      "cast": "atlas",
+      "kind": "desk-top",
+      "stage": "empty-hand",
+      "room": "observatory",
+      "material": "slate"
+    },
+    {
+      "file": "atlas-desk-top-restored.jpg",
+      "sha256": "e76df0b9663a69c73213a6859a3f3fb50ef9a2c5a88393e3b93e5172c3e04888",
+      "cast": "atlas",
+      "kind": "desk-top",
+      "stage": "restored",
+      "room": "observatory",
+      "material": "slate"
+    },
+    {
+      "file": "atlas-desk-keepsake-storage-reach.jpg",
+      "sha256": "90576696dda3b84228d8d597457ae30505682cf54bfc43509ed7d419344430c5",
+      "cast": "atlas",
+      "kind": "desk-keepsake",
+      "stage": "storage-reach",
+      "room": "observatory",
+      "material": "slate"
+    },
+    {
+      "file": "atlas-desk-keepsake-grasp.jpg",
+      "sha256": "4de8c8140027e23bfd2369d6f225433104873c8a8017e6baadfeca04ae4e65fa",
+      "cast": "atlas",
+      "kind": "desk-keepsake",
+      "stage": "grasp",
+      "room": "observatory",
+      "material": "slate"
+    },
+    {
+      "file": "atlas-desk-keepsake-lift.jpg",
+      "sha256": "ccf1668827e0b5ca9f817971903c590e4a7c6b1bbeb7f8702b9852f95d4f2648",
+      "cast": "atlas",
+      "kind": "desk-keepsake",
+      "stage": "lift",
+      "room": "observatory",
+      "material": "slate"
+    },
+    {
+      "file": "atlas-desk-keepsake-use.jpg",
+      "sha256": "c0187d8563f43c454a9cc3b8edd96322fb204046997fe73f7efb281147e99932",
+      "cast": "atlas",
+      "kind": "desk-keepsake",
+      "stage": "use",
+      "room": "observatory",
+      "material": "slate"
+    },
+    {
+      "file": "atlas-desk-keepsake-put-away.jpg",
+      "sha256": "53b8fdc5f4277017e94665426c6cfd19663a39d95fb9577a6f6f9af7d5cad78c",
+      "cast": "atlas",
+      "kind": "desk-keepsake",
+      "stage": "put-away",
+      "room": "observatory",
+      "material": "slate"
+    },
+    {
+      "file": "atlas-desk-keepsake-empty-hand.jpg",
+      "sha256": "543b17026e3afafc38d7ec69459fff4093d462df6b75f09a2d58605efe4f9663",
+      "cast": "atlas",
+      "kind": "desk-keepsake",
+      "stage": "empty-hand",
+      "room": "observatory",
+      "material": "slate"
+    },
+    {
+      "file": "atlas-desk-keepsake-restored.jpg",
+      "sha256": "dafb75a4141c50f715037c0cbf14b05cdcbe19110be85f075a65fa6aa2959e86",
+      "cast": "atlas",
+      "kind": "desk-keepsake",
+      "stage": "restored",
+      "room": "observatory",
+      "material": "slate"
+    },
+    {
+      "file": "aureus-desk-top-storage-reach.jpg",
+      "sha256": "dd5c6ae5386666ed26fddd080e7ff3b5f6346ccb00455b93c3fdce8a7c56a83e",
+      "cast": "aureus",
+      "kind": "desk-top",
+      "stage": "storage-reach",
+      "room": "conservatory",
+      "material": "maple"
+    },
+    {
+      "file": "aureus-desk-top-grasp.jpg",
+      "sha256": "9c1b32964bcb2538efc37878f5dde5934a74ccbbd4e8962e0bc5fb2942b84d0d",
+      "cast": "aureus",
+      "kind": "desk-top",
+      "stage": "grasp",
+      "room": "conservatory",
+      "material": "maple"
+    },
+    {
+      "file": "aureus-desk-top-lift.jpg",
+      "sha256": "44fb9164f037b44ebb580dd57dc368b983a6ba82352a1e04d206e7c4038ce2e9",
+      "cast": "aureus",
+      "kind": "desk-top",
+      "stage": "lift",
+      "room": "conservatory",
+      "material": "maple"
+    },
+    {
+      "file": "aureus-desk-top-use.jpg",
+      "sha256": "eadc9c62828de087fac32b8f115e60178ad22a84161a54de2a8ab2d5d93c73ba",
+      "cast": "aureus",
+      "kind": "desk-top",
+      "stage": "use",
+      "room": "conservatory",
+      "material": "maple"
+    },
+    {
+      "file": "aureus-desk-top-put-away.jpg",
+      "sha256": "8d30fcbb316a187e94a7a1291c78efc3ee494d4376327598c1b509cec64410b7",
+      "cast": "aureus",
+      "kind": "desk-top",
+      "stage": "put-away",
+      "room": "conservatory",
+      "material": "maple"
+    },
+    {
+      "file": "aureus-desk-top-empty-hand.jpg",
+      "sha256": "76de0b26739ebb8ccef2c73e90418a28a872c03e7dfd17fce36c83f99504f07b",
+      "cast": "aureus",
+      "kind": "desk-top",
+      "stage": "empty-hand",
+      "room": "conservatory",
+      "material": "maple"
+    },
+    {
+      "file": "aureus-desk-top-restored.jpg",
+      "sha256": "5a295654edf85331cad35f3a935bb90fea648d735c646d5c752f2e9ae6db00d7",
+      "cast": "aureus",
+      "kind": "desk-top",
+      "stage": "restored",
+      "room": "conservatory",
+      "material": "maple"
+    },
+    {
+      "file": "aureus-desk-keepsake-storage-reach.jpg",
+      "sha256": "9ca18b3599ab16c9559ab3c76affab070a2b417c36114af7da874aaea0f0e739",
+      "cast": "aureus",
+      "kind": "desk-keepsake",
+      "stage": "storage-reach",
+      "room": "conservatory",
+      "material": "maple"
+    },
+    {
+      "file": "aureus-desk-keepsake-grasp.jpg",
+      "sha256": "8f9444156e0ce5611c78e686d40ffd600e4bf36efa16a6aa3a5c933c4251052c",
+      "cast": "aureus",
+      "kind": "desk-keepsake",
+      "stage": "grasp",
+      "room": "conservatory",
+      "material": "maple"
+    },
+    {
+      "file": "aureus-desk-keepsake-lift.jpg",
+      "sha256": "a3c25c0d1a7e90539db414c30d1cb15dde254fdad8796fa5ada3f01848d8b7f5",
+      "cast": "aureus",
+      "kind": "desk-keepsake",
+      "stage": "lift",
+      "room": "conservatory",
+      "material": "maple"
+    },
+    {
+      "file": "aureus-desk-keepsake-use.jpg",
+      "sha256": "79c0020b2747a0ee0050d56129926ee3f087a01936591c4e7b00035afa691e26",
+      "cast": "aureus",
+      "kind": "desk-keepsake",
+      "stage": "use",
+      "room": "conservatory",
+      "material": "maple"
+    },
+    {
+      "file": "aureus-desk-keepsake-put-away.jpg",
+      "sha256": "494a7fb56746410b12d1d7466f706330ff5d5602cae51d6714cfd4881f0df351",
+      "cast": "aureus",
+      "kind": "desk-keepsake",
+      "stage": "put-away",
+      "room": "conservatory",
+      "material": "maple"
+    },
+    {
+      "file": "aureus-desk-keepsake-empty-hand.jpg",
+      "sha256": "d819ea5668a65eab16e14f9a9749217453d186404f9ccd9b39b16b205a0f7978",
+      "cast": "aureus",
+      "kind": "desk-keepsake",
+      "stage": "empty-hand",
+      "room": "conservatory",
+      "material": "maple"
+    },
+    {
+      "file": "aureus-desk-keepsake-restored.jpg",
+      "sha256": "d298f0b5fa85c8f5e24c8e2ef8542b7143772bb3daf1d736bcd62dd0258df7b7",
+      "cast": "aureus",
+      "kind": "desk-keepsake",
+      "stage": "restored",
+      "room": "conservatory",
+      "material": "maple"
+    },
+    {
+      "file": "pixel-desk-top-reaction.jpg",
+      "sha256": "88ff0e18a836c49fa7d0670050c6eadacd2b7728716a0e90cfcee14c0df4d646",
+      "kind": "desk-top",
+      "stage": "play",
+      "quiet": "rotate(-0.43586013144110386 0 27)",
+      "reacting": "rotate(-1.026031704681976 0 27)"
+    },
+    {
+      "file": "pixel-desk-keepsake-reaction.jpg",
+      "sha256": "54f4695042e9fbdbbb3d6cbcf427815db8fd3a455f7e6d75cb25b6811d0c2b21",
+      "kind": "desk-keepsake",
+      "stage": "inspect",
+      "quiet": "rotate(0.9624679150158091)",
+      "reacting": "rotate(4.952206561799599)"
+    },
+    {
+      "file": "natural-desk-top.jpg",
+      "sha256": "e06170a6bc0608b1c25b3681dfbb5104019ae07f416ac633920a7695c24f4069",
+      "kind": "desk-top",
+      "stage": "natural-use"
+    },
+    {
+      "file": "work-interrupt-stow.jpg",
+      "sha256": "5d44ca58db75548ce9586ce20201cbb25a21b372d7d4f23ad5e85b10b0f556f1",
+      "mode": "work",
+      "stage": "raise-to-stow"
+    }
+  ],
+  "geometry": [
+    {
+      "file": "pixel-desk-top-storage-reach.jpg",
+      "moment": {
+        "id": "desk-preview-1",
+        "kind": "desk-top",
+        "preview": true,
+        "character": "pixel",
+        "stage": "storage-reach",
+        "progress": 0.10666666666666667,
+        "visible": false,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "storage",
+        "depth": "behind",
+        "position": {
+          "x": 906.5156287456323,
+          "y": 572.4168311550294
+        }
+      },
+      "origin": {
+        "x": 906.5156250000001,
+        "y": 572.4168090820312
+      },
+      "grip": {
+        "x": 920.399119445117,
+        "y": 531.1100365019404
+      },
+      "room": "bright",
+      "material": "original",
+      "layer": "behind-desk-storage",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Play with the visible desk object"
+    },
+    {
+      "file": "pixel-desk-top-grasp.jpg",
+      "moment": {
+        "id": "desk-preview-1",
+        "kind": "desk-top",
+        "preview": true,
+        "character": "pixel",
+        "stage": "grasp",
+        "progress": 0.15855855855855855,
+        "visible": false,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "storage",
+        "depth": "behind",
+        "position": {
+          "x": 906.5156287456323,
+          "y": 572.4168311550294
+        }
+      },
+      "origin": {
+        "x": 906.5156250000001,
+        "y": 572.4168090820312
+      },
+      "grip": {
+        "x": 906.5156356929494,
+        "y": 572.4168223167744
+      },
+      "room": "bright",
+      "material": "original",
+      "layer": "behind-desk-storage",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Play with the visible desk object"
+    },
+    {
+      "file": "pixel-desk-top-lift.jpg",
+      "moment": {
+        "id": "desk-preview-1",
+        "kind": "desk-top",
+        "preview": true,
+        "character": "pixel",
+        "stage": "lift",
+        "progress": 0.24504504504504504,
+        "visible": true,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "hand",
+        "depth": "behind",
+        "position": {
+          "x": 901.4062680585366,
+          "y": 477.74417123106895
+        }
+      },
+      "origin": {
+        "x": 901.4063320981356,
+        "y": 477.74417531197156
+      },
+      "grip": {
+        "x": 901.4062680585366,
+        "y": 477.74417123106895
+      },
+      "room": "bright",
+      "material": "original",
+      "layer": "robot-body",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Play with the visible desk object"
+    },
+    {
+      "file": "pixel-desk-top-use.jpg",
+      "moment": {
+        "id": "desk-preview-1",
+        "kind": "desk-top",
+        "preview": true,
+        "character": "pixel",
+        "stage": "play",
+        "progress": 0.5333333333333333,
+        "visible": true,
+        "canInteract": true,
+        "interrupted": false,
+        "owner": "desk",
+        "depth": "front",
+        "position": {
+          "x": 954.372002164156,
+          "y": 547.0684338864963
+        }
+      },
+      "origin": {
+        "x": 954.3720092773438,
+        "y": 547.0684204101562
+      },
+      "grip": {
+        "x": 972.5994851655994,
+        "y": 504.3977220319313
+      },
+      "room": "bright",
+      "material": "original",
+      "layer": "desk-props",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": 574.7184338864963,
+      "actionable": true,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "pixel-desk-top-put-away.jpg",
+      "moment": {
+        "id": "desk-preview-1",
+        "kind": "desk-top",
+        "preview": true,
+        "character": "pixel",
+        "stage": "put-away",
+        "progress": 0.7754954954954955,
+        "visible": true,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "hand",
+        "depth": "behind",
+        "position": {
+          "x": 907.5951963594734,
+          "y": 486.3859696393768
+        }
+      },
+      "origin": {
+        "x": 907.595225510652,
+        "y": 486.38596406863
+      },
+      "grip": {
+        "x": 907.5951963594734,
+        "y": 486.3859696393768
+      },
+      "room": "bright",
+      "material": "original",
+      "layer": "robot-body",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "pixel-desk-top-empty-hand.jpg",
+      "moment": {
+        "id": "desk-preview-1",
+        "kind": "desk-top",
+        "preview": true,
+        "character": "pixel",
+        "stage": "empty-hand",
+        "progress": 0.8965765765765765,
+        "visible": false,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "storage",
+        "depth": "behind",
+        "position": {
+          "x": 906.5156287456323,
+          "y": 572.4168311550294
+        }
+      },
+      "origin": {
+        "x": 906.5156250000001,
+        "y": 572.4168090820312
+      },
+      "grip": {
+        "x": 919.9734911851297,
+        "y": 521.5663485623961
+      },
+      "room": "bright",
+      "material": "original",
+      "layer": "behind-desk-storage",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "pixel-desk-top-restored.jpg",
+      "moment": null,
+      "origin": null,
+      "grip": {
+        "x": 864.0000078976154,
+        "y": 593.1599906980991
+      },
+      "room": "bright",
+      "material": "original",
+      "layer": null,
+      "count": 0,
+      "shadows": 0,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "pixel-desk-keepsake-storage-reach.jpg",
+      "moment": {
+        "id": "desk-preview-2",
+        "kind": "desk-keepsake",
+        "preview": true,
+        "character": "pixel",
+        "stage": "storage-reach",
+        "progress": 0.10666666666666667,
+        "visible": false,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "storage",
+        "depth": "behind",
+        "position": {
+          "x": 906.5156287456323,
+          "y": 572.4168311550294
+        }
+      },
+      "origin": {
+        "x": 906.5156250000001,
+        "y": 572.4168090820312
+      },
+      "grip": {
+        "x": 920.399119445117,
+        "y": 531.1100365019404
+      },
+      "room": "bright",
+      "material": "original",
+      "layer": "behind-desk-storage",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "pixel-desk-keepsake-grasp.jpg",
+      "moment": {
+        "id": "desk-preview-2",
+        "kind": "desk-keepsake",
+        "preview": true,
+        "character": "pixel",
+        "stage": "grasp",
+        "progress": 0.15855855855855855,
+        "visible": false,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "storage",
+        "depth": "behind",
+        "position": {
+          "x": 906.5156287456323,
+          "y": 572.4168311550294
+        }
+      },
+      "origin": {
+        "x": 906.5156250000001,
+        "y": 572.4168090820312
+      },
+      "grip": {
+        "x": 906.5156356929494,
+        "y": 572.4168223167744
+      },
+      "room": "bright",
+      "material": "original",
+      "layer": "behind-desk-storage",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "pixel-desk-keepsake-lift.jpg",
+      "moment": {
+        "id": "desk-preview-2",
+        "kind": "desk-keepsake",
+        "preview": true,
+        "character": "pixel",
+        "stage": "lift",
+        "progress": 0.24504504504504504,
+        "visible": true,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "hand",
+        "depth": "behind",
+        "position": {
+          "x": 901.4062680585366,
+          "y": 477.74417123106895
+        }
+      },
+      "origin": {
+        "x": 901.4063320981356,
+        "y": 477.74417531197156
+      },
+      "grip": {
+        "x": 901.4062680585366,
+        "y": 477.74417123106895
+      },
+      "room": "bright",
+      "material": "original",
+      "layer": "robot-body",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "pixel-desk-keepsake-use.jpg",
+      "moment": {
+        "id": "desk-preview-2",
+        "kind": "desk-keepsake",
+        "preview": true,
+        "character": "pixel",
+        "stage": "inspect",
+        "progress": 0.5333333333333333,
+        "visible": true,
+        "canInteract": true,
+        "interrupted": false,
+        "owner": "hand",
+        "depth": "front",
+        "position": {
+          "x": 881.9576366718145,
+          "y": 471.46332585455366
+        }
+      },
+      "origin": {
+        "x": 881.9576223837923,
+        "y": 471.46318274476954
+      },
+      "grip": {
+        "x": 881.9576366718145,
+        "y": 471.46332585455366
+      },
+      "room": "bright",
+      "material": "original",
+      "layer": "foreground-arms",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": 574.7184338864963,
+      "actionable": true,
+      "accessName": "Gently bob the rubber duck"
+    },
+    {
+      "file": "pixel-desk-keepsake-put-away.jpg",
+      "moment": {
+        "id": "desk-preview-2",
+        "kind": "desk-keepsake",
+        "preview": true,
+        "character": "pixel",
+        "stage": "put-away",
+        "progress": 0.7754954954954955,
+        "visible": true,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "hand",
+        "depth": "behind",
+        "position": {
+          "x": 907.5951963594734,
+          "y": 486.3859696393768
+        }
+      },
+      "origin": {
+        "x": 907.595225510652,
+        "y": 486.38596406863
+      },
+      "grip": {
+        "x": 907.5951963594734,
+        "y": 486.3859696393768
+      },
+      "room": "bright",
+      "material": "original",
+      "layer": "robot-body",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Gently bob the rubber duck"
+    },
+    {
+      "file": "pixel-desk-keepsake-empty-hand.jpg",
+      "moment": {
+        "id": "desk-preview-2",
+        "kind": "desk-keepsake",
+        "preview": true,
+        "character": "pixel",
+        "stage": "empty-hand",
+        "progress": 0.8965765765765765,
+        "visible": false,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "storage",
+        "depth": "behind",
+        "position": {
+          "x": 906.5156287456323,
+          "y": 572.4168311550294
+        }
+      },
+      "origin": {
+        "x": 906.5156250000001,
+        "y": 572.4168090820312
+      },
+      "grip": {
+        "x": 919.9734911851297,
+        "y": 521.5663485623961
+      },
+      "room": "bright",
+      "material": "original",
+      "layer": "behind-desk-storage",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Gently bob the rubber duck"
+    },
+    {
+      "file": "pixel-desk-keepsake-restored.jpg",
+      "moment": null,
+      "origin": null,
+      "grip": {
+        "x": 864.0000078976154,
+        "y": 593.1599906980991
+      },
+      "room": "bright",
+      "material": "original",
+      "layer": null,
+      "count": 0,
+      "shadows": 0,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Gently bob the rubber duck"
+    },
+    {
+      "file": "nexus-desk-top-storage-reach.jpg",
+      "moment": {
+        "id": "desk-preview-1",
+        "kind": "desk-top",
+        "preview": true,
+        "character": "nexus",
+        "stage": "storage-reach",
+        "progress": 0.10666666666666667,
+        "visible": false,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "storage",
+        "depth": "behind",
+        "position": {
+          "x": 906.5156287456323,
+          "y": 572.4168311550294
+        }
+      },
+      "origin": {
+        "x": 906.5156250000001,
+        "y": 572.4168090820312
+      },
+      "grip": {
+        "x": 920.399119445117,
+        "y": 531.1100365019404
+      },
+      "room": "study",
+      "material": "maple",
+      "layer": "behind-desk-storage",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Play with the visible desk object"
+    },
+    {
+      "file": "nexus-desk-top-grasp.jpg",
+      "moment": {
+        "id": "desk-preview-1",
+        "kind": "desk-top",
+        "preview": true,
+        "character": "nexus",
+        "stage": "grasp",
+        "progress": 0.15855855855855855,
+        "visible": false,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "storage",
+        "depth": "behind",
+        "position": {
+          "x": 906.5156287456323,
+          "y": 572.4168311550294
+        }
+      },
+      "origin": {
+        "x": 906.5156250000001,
+        "y": 572.4168090820312
+      },
+      "grip": {
+        "x": 906.5156356929494,
+        "y": 572.4168223167744
+      },
+      "room": "study",
+      "material": "maple",
+      "layer": "behind-desk-storage",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Play with the visible desk object"
+    },
+    {
+      "file": "nexus-desk-top-lift.jpg",
+      "moment": {
+        "id": "desk-preview-1",
+        "kind": "desk-top",
+        "preview": true,
+        "character": "nexus",
+        "stage": "lift",
+        "progress": 0.24504504504504504,
+        "visible": true,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "hand",
+        "depth": "behind",
+        "position": {
+          "x": 901.4062680585366,
+          "y": 477.74417123106895
+        }
+      },
+      "origin": {
+        "x": 901.40625,
+        "y": 477.74417114257807
+      },
+      "grip": {
+        "x": 901.4062680585366,
+        "y": 477.74417123106895
+      },
+      "room": "study",
+      "material": "maple",
+      "layer": "robot-body",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Play with the visible desk object"
+    },
+    {
+      "file": "nexus-desk-top-use.jpg",
+      "moment": {
+        "id": "desk-preview-1",
+        "kind": "desk-top",
+        "preview": true,
+        "character": "nexus",
+        "stage": "play",
+        "progress": 0.5333333333333333,
+        "visible": true,
+        "canInteract": true,
+        "interrupted": false,
+        "owner": "desk",
+        "depth": "front",
+        "position": {
+          "x": 954.372002164156,
+          "y": 547.0684338864963
+        }
+      },
+      "origin": {
+        "x": 954.3720092773438,
+        "y": 547.0684204101562
+      },
+      "grip": {
+        "x": 972.5994851655994,
+        "y": 504.3977220319313
+      },
+      "room": "study",
+      "material": "maple",
+      "layer": "desk-props",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": 574.7184338864963,
+      "actionable": true,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "nexus-desk-top-put-away.jpg",
+      "moment": {
+        "id": "desk-preview-1",
+        "kind": "desk-top",
+        "preview": true,
+        "character": "nexus",
+        "stage": "put-away",
+        "progress": 0.7754954954954955,
+        "visible": true,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "hand",
+        "depth": "behind",
+        "position": {
+          "x": 907.5951963594734,
+          "y": 486.3859696393768
+        }
+      },
+      "origin": {
+        "x": 907.59521484375,
+        "y": 486.3859558105468
+      },
+      "grip": {
+        "x": 907.5951963594734,
+        "y": 486.3859696393768
+      },
+      "room": "study",
+      "material": "maple",
+      "layer": "robot-body",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "nexus-desk-top-empty-hand.jpg",
+      "moment": {
+        "id": "desk-preview-1",
+        "kind": "desk-top",
+        "preview": true,
+        "character": "nexus",
+        "stage": "empty-hand",
+        "progress": 0.8965765765765765,
+        "visible": false,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "storage",
+        "depth": "behind",
+        "position": {
+          "x": 906.5156287456323,
+          "y": 572.4168311550294
+        }
+      },
+      "origin": {
+        "x": 906.5156250000001,
+        "y": 572.4168090820312
+      },
+      "grip": {
+        "x": 919.9734911851297,
+        "y": 521.5663485623961
+      },
+      "room": "study",
+      "material": "maple",
+      "layer": "behind-desk-storage",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "nexus-desk-top-restored.jpg",
+      "moment": null,
+      "origin": null,
+      "grip": {
+        "x": 864.0000078976154,
+        "y": 593.1599906980991
+      },
+      "room": "study",
+      "material": "maple",
+      "layer": null,
+      "count": 0,
+      "shadows": 0,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "nexus-desk-keepsake-storage-reach.jpg",
+      "moment": {
+        "id": "desk-preview-2",
+        "kind": "desk-keepsake",
+        "preview": true,
+        "character": "nexus",
+        "stage": "storage-reach",
+        "progress": 0.10666666666666667,
+        "visible": false,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "storage",
+        "depth": "behind",
+        "position": {
+          "x": 906.5156287456323,
+          "y": 572.4168311550294
+        }
+      },
+      "origin": {
+        "x": 906.5156250000001,
+        "y": 572.4168090820312
+      },
+      "grip": {
+        "x": 920.399119445117,
+        "y": 531.1100365019404
+      },
+      "room": "study",
+      "material": "maple",
+      "layer": "behind-desk-storage",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "nexus-desk-keepsake-grasp.jpg",
+      "moment": {
+        "id": "desk-preview-2",
+        "kind": "desk-keepsake",
+        "preview": true,
+        "character": "nexus",
+        "stage": "grasp",
+        "progress": 0.15855855855855855,
+        "visible": false,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "storage",
+        "depth": "behind",
+        "position": {
+          "x": 906.5156287456323,
+          "y": 572.4168311550294
+        }
+      },
+      "origin": {
+        "x": 906.5156250000001,
+        "y": 572.4168090820312
+      },
+      "grip": {
+        "x": 906.5156356929494,
+        "y": 572.4168223167744
+      },
+      "room": "study",
+      "material": "maple",
+      "layer": "behind-desk-storage",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "nexus-desk-keepsake-lift.jpg",
+      "moment": {
+        "id": "desk-preview-2",
+        "kind": "desk-keepsake",
+        "preview": true,
+        "character": "nexus",
+        "stage": "lift",
+        "progress": 0.24504504504504504,
+        "visible": true,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "hand",
+        "depth": "behind",
+        "position": {
+          "x": 901.4062680585366,
+          "y": 477.74417123106895
+        }
+      },
+      "origin": {
+        "x": 901.40625,
+        "y": 477.74417114257807
+      },
+      "grip": {
+        "x": 901.4062680585366,
+        "y": 477.74417123106895
+      },
+      "room": "study",
+      "material": "maple",
+      "layer": "robot-body",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "nexus-desk-keepsake-use.jpg",
+      "moment": {
+        "id": "desk-preview-2",
+        "kind": "desk-keepsake",
+        "preview": true,
+        "character": "nexus",
+        "stage": "inspect",
+        "progress": 0.5333333333333333,
+        "visible": true,
+        "canInteract": true,
+        "interrupted": false,
+        "owner": "hand",
+        "depth": "front",
+        "position": {
+          "x": 881.9576366718145,
+          "y": 471.46332585455366
+        }
+      },
+      "origin": {
+        "x": 881.9576416015625,
+        "y": 471.4633178710937
+      },
+      "grip": {
+        "x": 881.9576366718145,
+        "y": 471.46332585455366
+      },
+      "room": "study",
+      "material": "maple",
+      "layer": "foreground-arms",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": 574.7184338864963,
+      "actionable": true,
+      "accessName": "Gently bob the rubber duck"
+    },
+    {
+      "file": "nexus-desk-keepsake-put-away.jpg",
+      "moment": {
+        "id": "desk-preview-2",
+        "kind": "desk-keepsake",
+        "preview": true,
+        "character": "nexus",
+        "stage": "put-away",
+        "progress": 0.7754954954954955,
+        "visible": true,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "hand",
+        "depth": "behind",
+        "position": {
+          "x": 907.5951963594734,
+          "y": 486.3859696393768
+        }
+      },
+      "origin": {
+        "x": 907.59521484375,
+        "y": 486.3859558105468
+      },
+      "grip": {
+        "x": 907.5951963594734,
+        "y": 486.3859696393768
+      },
+      "room": "study",
+      "material": "maple",
+      "layer": "robot-body",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Gently bob the rubber duck"
+    },
+    {
+      "file": "nexus-desk-keepsake-empty-hand.jpg",
+      "moment": {
+        "id": "desk-preview-2",
+        "kind": "desk-keepsake",
+        "preview": true,
+        "character": "nexus",
+        "stage": "empty-hand",
+        "progress": 0.8965765765765765,
+        "visible": false,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "storage",
+        "depth": "behind",
+        "position": {
+          "x": 906.5156287456323,
+          "y": 572.4168311550294
+        }
+      },
+      "origin": {
+        "x": 906.5156250000001,
+        "y": 572.4168090820312
+      },
+      "grip": {
+        "x": 919.9734911851297,
+        "y": 521.5663485623961
+      },
+      "room": "study",
+      "material": "maple",
+      "layer": "behind-desk-storage",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Gently bob the rubber duck"
+    },
+    {
+      "file": "nexus-desk-keepsake-restored.jpg",
+      "moment": null,
+      "origin": null,
+      "grip": {
+        "x": 864.0000078976154,
+        "y": 593.1599906980991
+      },
+      "room": "study",
+      "material": "maple",
+      "layer": null,
+      "count": 0,
+      "shadows": 0,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Gently bob the rubber duck"
+    },
+    {
+      "file": "atlas-desk-top-storage-reach.jpg",
+      "moment": {
+        "id": "desk-preview-1",
+        "kind": "desk-top",
+        "preview": true,
+        "character": "atlas",
+        "stage": "storage-reach",
+        "progress": 0.10666666666666667,
+        "visible": false,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "storage",
+        "depth": "behind",
+        "position": {
+          "x": 906.5156287456323,
+          "y": 572.4168311550294
+        }
+      },
+      "origin": {
+        "x": 906.5156250000001,
+        "y": 572.4168090820312
+      },
+      "grip": {
+        "x": 920.399119445117,
+        "y": 531.1100365019404
+      },
+      "room": "observatory",
+      "material": "slate",
+      "layer": "behind-desk-storage",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Play with the visible desk object"
+    },
+    {
+      "file": "atlas-desk-top-grasp.jpg",
+      "moment": {
+        "id": "desk-preview-1",
+        "kind": "desk-top",
+        "preview": true,
+        "character": "atlas",
+        "stage": "grasp",
+        "progress": 0.15855855855855855,
+        "visible": false,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "storage",
+        "depth": "behind",
+        "position": {
+          "x": 906.5156287456323,
+          "y": 572.4168311550294
+        }
+      },
+      "origin": {
+        "x": 906.5156250000001,
+        "y": 572.4168090820312
+      },
+      "grip": {
+        "x": 906.5156356929494,
+        "y": 572.4168223167744
+      },
+      "room": "observatory",
+      "material": "slate",
+      "layer": "behind-desk-storage",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Play with the visible desk object"
+    },
+    {
+      "file": "atlas-desk-top-lift.jpg",
+      "moment": {
+        "id": "desk-preview-1",
+        "kind": "desk-top",
+        "preview": true,
+        "character": "atlas",
+        "stage": "lift",
+        "progress": 0.24504504504504504,
+        "visible": true,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "hand",
+        "depth": "behind",
+        "position": {
+          "x": 901.4062680585366,
+          "y": 477.74417123106895
+        }
+      },
+      "origin": {
+        "x": 901.40625,
+        "y": 477.74417114257807
+      },
+      "grip": {
+        "x": 901.4062680585366,
+        "y": 477.74417123106895
+      },
+      "room": "observatory",
+      "material": "slate",
+      "layer": "robot-body",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Play with the visible desk object"
+    },
+    {
+      "file": "atlas-desk-top-use.jpg",
+      "moment": {
+        "id": "desk-preview-1",
+        "kind": "desk-top",
+        "preview": true,
+        "character": "atlas",
+        "stage": "play",
+        "progress": 0.5333333333333333,
+        "visible": true,
+        "canInteract": true,
+        "interrupted": false,
+        "owner": "desk",
+        "depth": "front",
+        "position": {
+          "x": 954.372002164156,
+          "y": 547.0684338864963
+        }
+      },
+      "origin": {
+        "x": 954.3720092773438,
+        "y": 547.0684204101562
+      },
+      "grip": {
+        "x": 972.5994851655994,
+        "y": 504.3977220319313
+      },
+      "room": "observatory",
+      "material": "slate",
+      "layer": "desk-props",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": 574.7184338864963,
+      "actionable": true,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "atlas-desk-top-put-away.jpg",
+      "moment": {
+        "id": "desk-preview-1",
+        "kind": "desk-top",
+        "preview": true,
+        "character": "atlas",
+        "stage": "put-away",
+        "progress": 0.7754954954954955,
+        "visible": true,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "hand",
+        "depth": "behind",
+        "position": {
+          "x": 907.5951963594734,
+          "y": 486.3859696393768
+        }
+      },
+      "origin": {
+        "x": 907.59521484375,
+        "y": 486.3859558105468
+      },
+      "grip": {
+        "x": 907.5951963594734,
+        "y": 486.3859696393768
+      },
+      "room": "observatory",
+      "material": "slate",
+      "layer": "robot-body",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "atlas-desk-top-empty-hand.jpg",
+      "moment": {
+        "id": "desk-preview-1",
+        "kind": "desk-top",
+        "preview": true,
+        "character": "atlas",
+        "stage": "empty-hand",
+        "progress": 0.8965765765765765,
+        "visible": false,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "storage",
+        "depth": "behind",
+        "position": {
+          "x": 906.5156287456323,
+          "y": 572.4168311550294
+        }
+      },
+      "origin": {
+        "x": 906.5156250000001,
+        "y": 572.4168090820312
+      },
+      "grip": {
+        "x": 919.9734911851297,
+        "y": 521.5663485623961
+      },
+      "room": "observatory",
+      "material": "slate",
+      "layer": "behind-desk-storage",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "atlas-desk-top-restored.jpg",
+      "moment": null,
+      "origin": null,
+      "grip": {
+        "x": 864.0000078976154,
+        "y": 593.1599906980991
+      },
+      "room": "observatory",
+      "material": "slate",
+      "layer": null,
+      "count": 0,
+      "shadows": 0,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "atlas-desk-keepsake-storage-reach.jpg",
+      "moment": {
+        "id": "desk-preview-2",
+        "kind": "desk-keepsake",
+        "preview": true,
+        "character": "atlas",
+        "stage": "storage-reach",
+        "progress": 0.10666666666666667,
+        "visible": false,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "storage",
+        "depth": "behind",
+        "position": {
+          "x": 906.5156287456323,
+          "y": 572.4168311550294
+        }
+      },
+      "origin": {
+        "x": 906.5156250000001,
+        "y": 572.4168090820312
+      },
+      "grip": {
+        "x": 920.399119445117,
+        "y": 531.1100365019404
+      },
+      "room": "observatory",
+      "material": "slate",
+      "layer": "behind-desk-storage",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "atlas-desk-keepsake-grasp.jpg",
+      "moment": {
+        "id": "desk-preview-2",
+        "kind": "desk-keepsake",
+        "preview": true,
+        "character": "atlas",
+        "stage": "grasp",
+        "progress": 0.15855855855855855,
+        "visible": false,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "storage",
+        "depth": "behind",
+        "position": {
+          "x": 906.5156287456323,
+          "y": 572.4168311550294
+        }
+      },
+      "origin": {
+        "x": 906.5156250000001,
+        "y": 572.4168090820312
+      },
+      "grip": {
+        "x": 906.5156356929494,
+        "y": 572.4168223167744
+      },
+      "room": "observatory",
+      "material": "slate",
+      "layer": "behind-desk-storage",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "atlas-desk-keepsake-lift.jpg",
+      "moment": {
+        "id": "desk-preview-2",
+        "kind": "desk-keepsake",
+        "preview": true,
+        "character": "atlas",
+        "stage": "lift",
+        "progress": 0.24504504504504504,
+        "visible": true,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "hand",
+        "depth": "behind",
+        "position": {
+          "x": 901.4062680585366,
+          "y": 477.74417123106895
+        }
+      },
+      "origin": {
+        "x": 901.40625,
+        "y": 477.74417114257807
+      },
+      "grip": {
+        "x": 901.4062680585366,
+        "y": 477.74417123106895
+      },
+      "room": "observatory",
+      "material": "slate",
+      "layer": "robot-body",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "atlas-desk-keepsake-use.jpg",
+      "moment": {
+        "id": "desk-preview-2",
+        "kind": "desk-keepsake",
+        "preview": true,
+        "character": "atlas",
+        "stage": "inspect",
+        "progress": 0.5333333333333333,
+        "visible": true,
+        "canInteract": true,
+        "interrupted": false,
+        "owner": "hand",
+        "depth": "front",
+        "position": {
+          "x": 881.9576366718145,
+          "y": 471.46332585455366
+        }
+      },
+      "origin": {
+        "x": 881.9576416015625,
+        "y": 471.4633178710937
+      },
+      "grip": {
+        "x": 881.9576366718145,
+        "y": 471.46332585455366
+      },
+      "room": "observatory",
+      "material": "slate",
+      "layer": "foreground-arms",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": 574.7184338864963,
+      "actionable": true,
+      "accessName": "Gently bob the rubber duck"
+    },
+    {
+      "file": "atlas-desk-keepsake-put-away.jpg",
+      "moment": {
+        "id": "desk-preview-2",
+        "kind": "desk-keepsake",
+        "preview": true,
+        "character": "atlas",
+        "stage": "put-away",
+        "progress": 0.7754954954954955,
+        "visible": true,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "hand",
+        "depth": "behind",
+        "position": {
+          "x": 907.5951963594734,
+          "y": 486.3859696393768
+        }
+      },
+      "origin": {
+        "x": 907.59521484375,
+        "y": 486.3859558105468
+      },
+      "grip": {
+        "x": 907.5951963594734,
+        "y": 486.3859696393768
+      },
+      "room": "observatory",
+      "material": "slate",
+      "layer": "robot-body",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Gently bob the rubber duck"
+    },
+    {
+      "file": "atlas-desk-keepsake-empty-hand.jpg",
+      "moment": {
+        "id": "desk-preview-2",
+        "kind": "desk-keepsake",
+        "preview": true,
+        "character": "atlas",
+        "stage": "empty-hand",
+        "progress": 0.8965765765765765,
+        "visible": false,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "storage",
+        "depth": "behind",
+        "position": {
+          "x": 906.5156287456323,
+          "y": 572.4168311550294
+        }
+      },
+      "origin": {
+        "x": 906.5156250000001,
+        "y": 572.4168090820312
+      },
+      "grip": {
+        "x": 919.9734911851297,
+        "y": 521.5663485623961
+      },
+      "room": "observatory",
+      "material": "slate",
+      "layer": "behind-desk-storage",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Gently bob the rubber duck"
+    },
+    {
+      "file": "atlas-desk-keepsake-restored.jpg",
+      "moment": null,
+      "origin": null,
+      "grip": {
+        "x": 864.0000078976154,
+        "y": 593.1599906980991
+      },
+      "room": "observatory",
+      "material": "slate",
+      "layer": null,
+      "count": 0,
+      "shadows": 0,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Gently bob the rubber duck"
+    },
+    {
+      "file": "aureus-desk-top-storage-reach.jpg",
+      "moment": {
+        "id": "desk-preview-1",
+        "kind": "desk-top",
+        "preview": true,
+        "character": "aureus",
+        "stage": "storage-reach",
+        "progress": 0.10666666666666667,
+        "visible": false,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "storage",
+        "depth": "behind",
+        "position": {
+          "x": 906.5156287456323,
+          "y": 572.4168311550294
+        }
+      },
+      "origin": {
+        "x": 906.5156250000001,
+        "y": 572.4168090820312
+      },
+      "grip": {
+        "x": 920.399119445117,
+        "y": 531.1100365019404
+      },
+      "room": "conservatory",
+      "material": "maple",
+      "layer": "behind-desk-storage",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Play with the visible desk object"
+    },
+    {
+      "file": "aureus-desk-top-grasp.jpg",
+      "moment": {
+        "id": "desk-preview-1",
+        "kind": "desk-top",
+        "preview": true,
+        "character": "aureus",
+        "stage": "grasp",
+        "progress": 0.15855855855855855,
+        "visible": false,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "storage",
+        "depth": "behind",
+        "position": {
+          "x": 906.5156287456323,
+          "y": 572.4168311550294
+        }
+      },
+      "origin": {
+        "x": 906.5156250000001,
+        "y": 572.4168090820312
+      },
+      "grip": {
+        "x": 906.5156356929494,
+        "y": 572.4168223167744
+      },
+      "room": "conservatory",
+      "material": "maple",
+      "layer": "behind-desk-storage",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Play with the visible desk object"
+    },
+    {
+      "file": "aureus-desk-top-lift.jpg",
+      "moment": {
+        "id": "desk-preview-1",
+        "kind": "desk-top",
+        "preview": true,
+        "character": "aureus",
+        "stage": "lift",
+        "progress": 0.24504504504504504,
+        "visible": true,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "hand",
+        "depth": "behind",
+        "position": {
+          "x": 901.4062680585366,
+          "y": 477.74417123106895
+        }
+      },
+      "origin": {
+        "x": 901.40625,
+        "y": 477.74417114257807
+      },
+      "grip": {
+        "x": 901.4062680585366,
+        "y": 477.74417123106895
+      },
+      "room": "conservatory",
+      "material": "maple",
+      "layer": "robot-body",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Play with the visible desk object"
+    },
+    {
+      "file": "aureus-desk-top-use.jpg",
+      "moment": {
+        "id": "desk-preview-1",
+        "kind": "desk-top",
+        "preview": true,
+        "character": "aureus",
+        "stage": "play",
+        "progress": 0.5333333333333333,
+        "visible": true,
+        "canInteract": true,
+        "interrupted": false,
+        "owner": "desk",
+        "depth": "front",
+        "position": {
+          "x": 954.372002164156,
+          "y": 547.0684338864963
+        }
+      },
+      "origin": {
+        "x": 954.3720092773438,
+        "y": 547.0684204101562
+      },
+      "grip": {
+        "x": 972.5994851655994,
+        "y": 504.3977220319313
+      },
+      "room": "conservatory",
+      "material": "maple",
+      "layer": "desk-props",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": 574.7184338864963,
+      "actionable": true,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "aureus-desk-top-put-away.jpg",
+      "moment": {
+        "id": "desk-preview-1",
+        "kind": "desk-top",
+        "preview": true,
+        "character": "aureus",
+        "stage": "put-away",
+        "progress": 0.7754954954954955,
+        "visible": true,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "hand",
+        "depth": "behind",
+        "position": {
+          "x": 907.5951963594734,
+          "y": 486.3859696393768
+        }
+      },
+      "origin": {
+        "x": 907.59521484375,
+        "y": 486.3859558105468
+      },
+      "grip": {
+        "x": 907.5951963594734,
+        "y": 486.3859696393768
+      },
+      "room": "conservatory",
+      "material": "maple",
+      "layer": "robot-body",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "aureus-desk-top-empty-hand.jpg",
+      "moment": {
+        "id": "desk-preview-1",
+        "kind": "desk-top",
+        "preview": true,
+        "character": "aureus",
+        "stage": "empty-hand",
+        "progress": 0.8965765765765765,
+        "visible": false,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "storage",
+        "depth": "behind",
+        "position": {
+          "x": 906.5156287456323,
+          "y": 572.4168311550294
+        }
+      },
+      "origin": {
+        "x": 906.5156250000001,
+        "y": 572.4168090820312
+      },
+      "grip": {
+        "x": 919.9734911851297,
+        "y": 521.5663485623961
+      },
+      "room": "conservatory",
+      "material": "maple",
+      "layer": "behind-desk-storage",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "aureus-desk-top-restored.jpg",
+      "moment": null,
+      "origin": null,
+      "grip": {
+        "x": 864.0000078976154,
+        "y": 593.1599906980991
+      },
+      "room": "conservatory",
+      "material": "maple",
+      "layer": null,
+      "count": 0,
+      "shadows": 0,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "aureus-desk-keepsake-storage-reach.jpg",
+      "moment": {
+        "id": "desk-preview-2",
+        "kind": "desk-keepsake",
+        "preview": true,
+        "character": "aureus",
+        "stage": "storage-reach",
+        "progress": 0.10666666666666667,
+        "visible": false,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "storage",
+        "depth": "behind",
+        "position": {
+          "x": 906.5156287456323,
+          "y": 572.4168311550294
+        }
+      },
+      "origin": {
+        "x": 906.5156250000001,
+        "y": 572.4168090820312
+      },
+      "grip": {
+        "x": 920.399119445117,
+        "y": 531.1100365019404
+      },
+      "room": "conservatory",
+      "material": "maple",
+      "layer": "behind-desk-storage",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "aureus-desk-keepsake-grasp.jpg",
+      "moment": {
+        "id": "desk-preview-2",
+        "kind": "desk-keepsake",
+        "preview": true,
+        "character": "aureus",
+        "stage": "grasp",
+        "progress": 0.15855855855855855,
+        "visible": false,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "storage",
+        "depth": "behind",
+        "position": {
+          "x": 906.5156287456323,
+          "y": 572.4168311550294
+        }
+      },
+      "origin": {
+        "x": 906.5156250000001,
+        "y": 572.4168090820312
+      },
+      "grip": {
+        "x": 906.5156356929494,
+        "y": 572.4168223167744
+      },
+      "room": "conservatory",
+      "material": "maple",
+      "layer": "behind-desk-storage",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "aureus-desk-keepsake-lift.jpg",
+      "moment": {
+        "id": "desk-preview-2",
+        "kind": "desk-keepsake",
+        "preview": true,
+        "character": "aureus",
+        "stage": "lift",
+        "progress": 0.24504504504504504,
+        "visible": true,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "hand",
+        "depth": "behind",
+        "position": {
+          "x": 901.4062680585366,
+          "y": 477.74417123106895
+        }
+      },
+      "origin": {
+        "x": 901.40625,
+        "y": 477.74417114257807
+      },
+      "grip": {
+        "x": 901.4062680585366,
+        "y": 477.74417123106895
+      },
+      "room": "conservatory",
+      "material": "maple",
+      "layer": "robot-body",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "aureus-desk-keepsake-use.jpg",
+      "moment": {
+        "id": "desk-preview-2",
+        "kind": "desk-keepsake",
+        "preview": true,
+        "character": "aureus",
+        "stage": "inspect",
+        "progress": 0.5333333333333333,
+        "visible": true,
+        "canInteract": true,
+        "interrupted": false,
+        "owner": "hand",
+        "depth": "front",
+        "position": {
+          "x": 904.7340918852833,
+          "y": 493.59232262339754
+        }
+      },
+      "origin": {
+        "x": 904.7340698242188,
+        "y": 493.5923156738282
+      },
+      "grip": {
+        "x": 904.7340918852833,
+        "y": 493.59232262339754
+      },
+      "room": "conservatory",
+      "material": "maple",
+      "layer": "foreground-arms",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": 574.7184338864963,
+      "actionable": true,
+      "accessName": "Gently bob the rubber duck"
+    },
+    {
+      "file": "aureus-desk-keepsake-put-away.jpg",
+      "moment": {
+        "id": "desk-preview-2",
+        "kind": "desk-keepsake",
+        "preview": true,
+        "character": "aureus",
+        "stage": "put-away",
+        "progress": 0.7754954954954955,
+        "visible": true,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "hand",
+        "depth": "behind",
+        "position": {
+          "x": 907.5951963594734,
+          "y": 486.3859696393768
+        }
+      },
+      "origin": {
+        "x": 907.59521484375,
+        "y": 486.3859558105468
+      },
+      "grip": {
+        "x": 907.5951963594734,
+        "y": 486.3859696393768
+      },
+      "room": "conservatory",
+      "material": "maple",
+      "layer": "robot-body",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Gently bob the rubber duck"
+    },
+    {
+      "file": "aureus-desk-keepsake-empty-hand.jpg",
+      "moment": {
+        "id": "desk-preview-2",
+        "kind": "desk-keepsake",
+        "preview": true,
+        "character": "aureus",
+        "stage": "empty-hand",
+        "progress": 0.8965765765765765,
+        "visible": false,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "storage",
+        "depth": "behind",
+        "position": {
+          "x": 906.5156287456323,
+          "y": 572.4168311550294
+        }
+      },
+      "origin": {
+        "x": 906.5156250000001,
+        "y": 572.4168090820312
+      },
+      "grip": {
+        "x": 919.9734911851297,
+        "y": 521.5663485623961
+      },
+      "room": "conservatory",
+      "material": "maple",
+      "layer": "behind-desk-storage",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Gently bob the rubber duck"
+    },
+    {
+      "file": "aureus-desk-keepsake-restored.jpg",
+      "moment": null,
+      "origin": null,
+      "grip": {
+        "x": 864.0000078976154,
+        "y": 593.1599906980991
+      },
+      "room": "conservatory",
+      "material": "maple",
+      "layer": null,
+      "count": 0,
+      "shadows": 0,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Gently bob the rubber duck"
+    }
+  ],
+  "audio": [
+    {
+      "cast": "pixel",
+      "kind": "desk-top",
+      "occurrence": "desk-preview-1",
+      "notes": [
+        {
+          "epoch": 0,
+          "id": "desk-preview-1-pickup",
+          "name": "top-contact",
+          "category": "foley",
+          "visualMs": 1741.7999999821186,
+          "variant": 0,
+          "decorative": true,
+          "intensity": 0.3,
+          "robotId": "pixel",
+          "acousticKey": "bright/walnut",
+          "room": "bright",
+          "material": "walnut",
+          "pan": 0.1803591033190838,
+          "endPan": 0.1803591033190838,
+          "appliedIntensity": 0.3,
+          "pitchCents": 0,
+          "scheduledMs": 1745,
+          "audioTime": 1.008,
+          "disposition": "played"
+        },
+        {
+          "epoch": 0,
+          "id": "desk-preview-1-placement",
+          "name": "top-contact",
+          "category": "foley",
+          "visualMs": 1855.8999999761581,
+          "variant": 1,
+          "decorative": true,
+          "intensity": 0.52,
+          "robotId": "pixel",
+          "acousticKey": "bright/walnut",
+          "room": "bright",
+          "material": "walnut",
+          "pan": 0.24267187781791147,
+          "endPan": 0.24267187781791147,
+          "disposition": "coalesced"
+        },
+        {
+          "epoch": 0,
+          "id": "desk-preview-1-interact",
+          "name": "top-contact",
+          "category": "foley",
+          "visualMs": 1969.5,
+          "variant": 2,
+          "decorative": true,
+          "intensity": 0.32,
+          "robotId": "pixel",
+          "acousticKey": "bright/walnut",
+          "room": "bright",
+          "material": "walnut",
+          "pan": 0.24267187781791147,
+          "endPan": 0.24267187781791147,
+          "disposition": "coalesced"
+        },
+        {
+          "epoch": 0,
+          "id": "desk-preview-1-return",
+          "name": "top-contact",
+          "category": "foley",
+          "visualMs": 2070.899999976158,
+          "variant": 2,
+          "decorative": true,
+          "intensity": 0.35,
+          "robotId": "pixel",
+          "acousticKey": "bright/walnut",
+          "room": "bright",
+          "material": "walnut",
+          "pan": 0.18035889159587537,
+          "endPan": 0.18035889159587537,
+          "disposition": "coalesced"
+        }
+      ],
+      "timings": {
+        "pickup": 1856,
+        "placement": 4416,
+        "interact": 5952,
+        "return": 9280
+      }
+    },
+    {
+      "cast": "pixel",
+      "kind": "desk-keepsake",
+      "occurrence": "desk-preview-2",
+      "notes": [
+        {
+          "epoch": 0,
+          "id": "desk-preview-2-pickup",
+          "name": "keepsake-contact",
+          "category": "foley",
+          "visualMs": 3250.2999999821186,
+          "variant": 3,
+          "decorative": true,
+          "intensity": 0.3,
+          "robotId": "pixel",
+          "acousticKey": "bright/walnut",
+          "room": "bright",
+          "material": "walnut",
+          "pan": 0.1803591033190838,
+          "endPan": 0.1803591033190838,
+          "appliedIntensity": 0.3,
+          "pitchCents": 0,
+          "scheduledMs": 3252.899999976158,
+          "audioTime": 2.517333333333333,
+          "disposition": "played"
+        },
+        {
+          "epoch": 0,
+          "id": "desk-preview-2-interact",
+          "name": "keepsake-contact",
+          "category": "foley",
+          "visualMs": 3513,
+          "variant": 1,
+          "decorative": true,
+          "intensity": 0.32,
+          "robotId": "pixel",
+          "acousticKey": "bright/walnut",
+          "room": "bright",
+          "material": "walnut",
+          "pan": 0.14838233941642512,
+          "endPan": 0.14838233941642512,
+          "disposition": "coalesced"
+        },
+        {
+          "epoch": 0,
+          "id": "desk-preview-2-return",
+          "name": "keepsake-contact",
+          "category": "foley",
+          "visualMs": 3618.5,
+          "variant": 1,
+          "decorative": true,
+          "intensity": 0.35,
+          "robotId": "pixel",
+          "acousticKey": "bright/walnut",
+          "room": "bright",
+          "material": "walnut",
+          "pan": 0.18035889159587537,
+          "endPan": 0.18035889159587537,
+          "disposition": "coalesced"
+        }
+      ],
+      "timings": {
+        "pickup": 1856,
+        "interact": 5952,
+        "return": 9280
+      }
+    },
+    {
+      "cast": "nexus",
+      "kind": "desk-top",
+      "occurrence": "desk-preview-1",
+      "notes": [
+        {
+          "epoch": 0,
+          "id": "desk-preview-1-pickup",
+          "name": "top-contact",
+          "category": "foley",
+          "visualMs": 1690.1000000238419,
+          "variant": 0,
+          "decorative": true,
+          "intensity": 0.3,
+          "robotId": "nexus",
+          "acousticKey": "study/maple",
+          "room": "study",
+          "material": "maple",
+          "pan": 0.1803591033190838,
+          "endPan": 0.1803591033190838,
+          "appliedIntensity": 0.3,
+          "pitchCents": 0,
+          "scheduledMs": 1692.6000000238419,
+          "audioTime": 0.9653333333333334,
+          "disposition": "played"
+        },
+        {
+          "epoch": 0,
+          "id": "desk-preview-1-placement",
+          "name": "top-contact",
+          "category": "foley",
+          "visualMs": 1788.5,
+          "variant": 1,
+          "decorative": true,
+          "intensity": 0.52,
+          "robotId": "nexus",
+          "acousticKey": "study/maple",
+          "room": "study",
+          "material": "maple",
+          "pan": 0.24267187781791147,
+          "endPan": 0.24267187781791147,
+          "disposition": "coalesced"
+        },
+        {
+          "epoch": 0,
+          "id": "desk-preview-1-interact",
+          "name": "top-contact",
+          "category": "foley",
+          "visualMs": 1877.9000000059605,
+          "variant": 2,
+          "decorative": true,
+          "intensity": 0.32,
+          "robotId": "nexus",
+          "acousticKey": "study/maple",
+          "room": "study",
+          "material": "maple",
+          "pan": 0.24267187781791147,
+          "endPan": 0.24267187781791147,
+          "disposition": "coalesced"
+        },
+        {
+          "epoch": 0,
+          "id": "desk-preview-1-return",
+          "name": "top-contact",
+          "category": "foley",
+          "visualMs": 1993.7000000178814,
+          "variant": 2,
+          "decorative": true,
+          "intensity": 0.35,
+          "robotId": "nexus",
+          "acousticKey": "study/maple",
+          "room": "study",
+          "material": "maple",
+          "pan": 0.18035889159587537,
+          "endPan": 0.18035889159587537,
+          "disposition": "coalesced"
+        }
+      ],
+      "timings": {
+        "pickup": 1856,
+        "placement": 4416,
+        "interact": 5952,
+        "return": 9280
+      }
+    },
+    {
+      "cast": "nexus",
+      "kind": "desk-keepsake",
+      "occurrence": "desk-preview-2",
+      "notes": [
+        {
+          "epoch": 0,
+          "id": "desk-preview-2-pickup",
+          "name": "keepsake-contact",
+          "category": "foley",
+          "visualMs": 3155.800000011921,
+          "variant": 3,
+          "decorative": true,
+          "intensity": 0.3,
+          "robotId": "nexus",
+          "acousticKey": "study/maple",
+          "room": "study",
+          "material": "maple",
+          "pan": 0.1803591033190838,
+          "endPan": 0.1803591033190838,
+          "appliedIntensity": 0.3,
+          "pitchCents": 0,
+          "scheduledMs": 3157.5,
+          "audioTime": 2.432,
+          "disposition": "played"
+        },
+        {
+          "epoch": 0,
+          "id": "desk-preview-2-interact",
+          "name": "keepsake-contact",
+          "category": "foley",
+          "visualMs": 3346.100000023842,
+          "variant": 1,
+          "decorative": true,
+          "intensity": 0.32,
+          "robotId": "nexus",
+          "acousticKey": "study/maple",
+          "room": "study",
+          "material": "maple",
+          "pan": 0.14838233941642512,
+          "endPan": 0.14838233941642512,
+          "disposition": "coalesced"
+        },
+        {
+          "epoch": 0,
+          "id": "desk-preview-2-return",
+          "name": "keepsake-contact",
+          "category": "foley",
+          "visualMs": 3444.100000023842,
+          "variant": 1,
+          "decorative": true,
+          "intensity": 0.35,
+          "robotId": "nexus",
+          "acousticKey": "study/maple",
+          "room": "study",
+          "material": "maple",
+          "pan": 0.18035889159587537,
+          "endPan": 0.18035889159587537,
+          "disposition": "coalesced"
+        }
+      ],
+      "timings": {
+        "pickup": 1856,
+        "interact": 5952,
+        "return": 9280
+      }
+    },
+    {
+      "cast": "atlas",
+      "kind": "desk-top",
+      "occurrence": "desk-preview-1",
+      "notes": [
+        {
+          "epoch": 0,
+          "id": "desk-preview-1-pickup",
+          "name": "top-contact",
+          "category": "foley",
+          "visualMs": 1708.7999999821186,
+          "variant": 0,
+          "decorative": true,
+          "intensity": 0.3,
+          "robotId": "atlas",
+          "acousticKey": "observatory/slate",
+          "room": "observatory",
+          "material": "slate",
+          "pan": 0.1803591033190838,
+          "endPan": 0.1803591033190838,
+          "appliedIntensity": 0.3,
+          "pitchCents": 0,
+          "scheduledMs": 1711.2999999821186,
+          "audioTime": 1.0026666666666666,
+          "disposition": "played"
+        },
+        {
+          "epoch": 0,
+          "id": "desk-preview-1-placement",
+          "name": "top-contact",
+          "category": "foley",
+          "visualMs": 1813.5999999940395,
+          "variant": 1,
+          "decorative": true,
+          "intensity": 0.52,
+          "robotId": "atlas",
+          "acousticKey": "observatory/slate",
+          "room": "observatory",
+          "material": "slate",
+          "pan": 0.24267187781791147,
+          "endPan": 0.24267187781791147,
+          "disposition": "coalesced"
+        },
+        {
+          "epoch": 0,
+          "id": "desk-preview-1-interact",
+          "name": "top-contact",
+          "category": "foley",
+          "visualMs": 1914,
+          "variant": 2,
+          "decorative": true,
+          "intensity": 0.32,
+          "robotId": "atlas",
+          "acousticKey": "observatory/slate",
+          "room": "observatory",
+          "material": "slate",
+          "pan": 0.24267187781791147,
+          "endPan": 0.24267187781791147,
+          "disposition": "coalesced"
+        },
+        {
+          "epoch": 0,
+          "id": "desk-preview-1-return",
+          "name": "top-contact",
+          "category": "foley",
+          "visualMs": 2050.5999999940395,
+          "variant": 2,
+          "decorative": true,
+          "intensity": 0.35,
+          "robotId": "atlas",
+          "acousticKey": "observatory/slate",
+          "room": "observatory",
+          "material": "slate",
+          "pan": 0.18035889159587537,
+          "endPan": 0.18035889159587537,
+          "disposition": "coalesced"
+        }
+      ],
+      "timings": {
+        "pickup": 1856,
+        "placement": 4416,
+        "interact": 5952,
+        "return": 9280
+      }
+    },
+    {
+      "cast": "atlas",
+      "kind": "desk-keepsake",
+      "occurrence": "desk-preview-2",
+      "notes": [
+        {
+          "epoch": 0,
+          "id": "desk-preview-2-pickup",
+          "name": "keepsake-contact",
+          "category": "foley",
+          "visualMs": 3208.5999999940395,
+          "variant": 3,
+          "decorative": true,
+          "intensity": 0.3,
+          "robotId": "atlas",
+          "acousticKey": "observatory/slate",
+          "room": "observatory",
+          "material": "slate",
+          "pan": 0.1803591033190838,
+          "endPan": 0.1803591033190838,
+          "appliedIntensity": 0.3,
+          "pitchCents": 0,
+          "scheduledMs": 3210.199999988079,
+          "audioTime": 2.501333333333333,
+          "disposition": "played"
+        },
+        {
+          "epoch": 0,
+          "id": "desk-preview-2-interact",
+          "name": "keepsake-contact",
+          "category": "foley",
+          "visualMs": 3414.899999976158,
+          "variant": 1,
+          "decorative": true,
+          "intensity": 0.32,
+          "robotId": "atlas",
+          "acousticKey": "observatory/slate",
+          "room": "observatory",
+          "material": "slate",
+          "pan": 0.14838233941642512,
+          "endPan": 0.14838233941642512,
+          "disposition": "coalesced"
+        },
+        {
+          "epoch": 0,
+          "id": "desk-preview-2-return",
+          "name": "keepsake-contact",
+          "category": "foley",
+          "visualMs": 3532.5,
+          "variant": 1,
+          "decorative": true,
+          "intensity": 0.35,
+          "robotId": "atlas",
+          "acousticKey": "observatory/slate",
+          "room": "observatory",
+          "material": "slate",
+          "pan": 0.18035889159587537,
+          "endPan": 0.18035889159587537,
+          "disposition": "coalesced"
+        }
+      ],
+      "timings": {
+        "pickup": 1856,
+        "interact": 5952,
+        "return": 9280
+      }
+    },
+    {
+      "cast": "aureus",
+      "kind": "desk-top",
+      "occurrence": "desk-preview-1",
+      "notes": [
+        {
+          "epoch": 0,
+          "id": "desk-preview-1-pickup",
+          "name": "top-contact",
+          "category": "foley",
+          "visualMs": 1709.7000000178814,
+          "variant": 0,
+          "decorative": true,
+          "intensity": 0.3,
+          "robotId": "aureus",
+          "acousticKey": "conservatory/maple",
+          "room": "conservatory",
+          "material": "maple",
+          "pan": 0.1803591033190838,
+          "endPan": 0.1803591033190838,
+          "appliedIntensity": 0.3,
+          "pitchCents": 0,
+          "scheduledMs": 1713.5,
+          "audioTime": 0.9813333333333333,
+          "disposition": "played"
+        },
+        {
+          "epoch": 0,
+          "id": "desk-preview-1-placement",
+          "name": "top-contact",
+          "category": "foley",
+          "visualMs": 1825.5,
+          "variant": 1,
+          "decorative": true,
+          "intensity": 0.52,
+          "robotId": "aureus",
+          "acousticKey": "conservatory/maple",
+          "room": "conservatory",
+          "material": "maple",
+          "pan": 0.24267187781791147,
+          "endPan": 0.24267187781791147,
+          "disposition": "coalesced"
+        },
+        {
+          "epoch": 0,
+          "id": "desk-preview-1-interact",
+          "name": "top-contact",
+          "category": "foley",
+          "visualMs": 1931,
+          "variant": 2,
+          "decorative": true,
+          "intensity": 0.32,
+          "robotId": "aureus",
+          "acousticKey": "conservatory/maple",
+          "room": "conservatory",
+          "material": "maple",
+          "pan": 0.24267187781791147,
+          "endPan": 0.24267187781791147,
+          "disposition": "coalesced"
+        },
+        {
+          "epoch": 0,
+          "id": "desk-preview-1-return",
+          "name": "top-contact",
+          "category": "foley",
+          "visualMs": 2063.9000000059605,
+          "variant": 2,
+          "decorative": true,
+          "intensity": 0.35,
+          "robotId": "aureus",
+          "acousticKey": "conservatory/maple",
+          "room": "conservatory",
+          "material": "maple",
+          "pan": 0.18035889159587537,
+          "endPan": 0.18035889159587537,
+          "disposition": "coalesced"
+        }
+      ],
+      "timings": {
+        "pickup": 1856,
+        "placement": 4416,
+        "interact": 5952,
+        "return": 9280
+      }
+    },
+    {
+      "cast": "aureus",
+      "kind": "desk-keepsake",
+      "occurrence": "desk-preview-2",
+      "notes": [
+        {
+          "epoch": 0,
+          "id": "desk-preview-2-pickup",
+          "name": "keepsake-contact",
+          "category": "foley",
+          "visualMs": 3223.800000011921,
+          "variant": 3,
+          "decorative": true,
+          "intensity": 0.3,
+          "robotId": "aureus",
+          "acousticKey": "conservatory/maple",
+          "room": "conservatory",
+          "material": "maple",
+          "pan": 0.1803591033190838,
+          "endPan": 0.1803591033190838,
+          "appliedIntensity": 0.3,
+          "pitchCents": 0,
+          "scheduledMs": 3225.7000000178814,
+          "audioTime": 2.490666666666667,
+          "disposition": "played"
+        },
+        {
+          "epoch": 0,
+          "id": "desk-preview-2-interact",
+          "name": "keepsake-contact",
+          "category": "foley",
+          "visualMs": 3434.300000011921,
+          "variant": 1,
+          "decorative": true,
+          "intensity": 0.32,
+          "robotId": "aureus",
+          "acousticKey": "conservatory/maple",
+          "room": "conservatory",
+          "material": "maple",
+          "pan": 0.17803918214229597,
+          "endPan": 0.17803918214229597,
+          "disposition": "coalesced"
+        },
+        {
+          "epoch": 0,
+          "id": "desk-preview-2-return",
+          "name": "keepsake-contact",
+          "category": "foley",
+          "visualMs": 3546.300000011921,
+          "variant": 1,
+          "decorative": true,
+          "intensity": 0.35,
+          "robotId": "aureus",
+          "acousticKey": "conservatory/maple",
+          "room": "conservatory",
+          "material": "maple",
+          "pan": 0.18035889159587537,
+          "endPan": 0.18035889159587537,
+          "disposition": "coalesced"
+        }
+      ],
+      "timings": {
+        "pickup": 1856,
+        "interact": 5952,
+        "return": 9280
+      }
+    }
+  ],
+  "errors": [],
+  "repairs": [
+    {
+      "id": "DESK-SUPPORT",
+      "severity": "P2",
+      "reproduction": "Pixel spinning top overlapped the right keyboard corner in the use frame.",
+      "firstVerifiedRepairedCommit": "933a467a7fe4bdf6e7071ddb1404621a78fb7ab8",
+      "verify": "Inspect Pixel desk-top use and every support shadow in geometry."
+    },
+    {
+      "id": "DESK-PREVIEW",
+      "severity": "P2",
+      "reproduction": "Requesting a second manual preview during use replaced the visible prop without stowing.",
+      "firstVerifiedRepairedCommit": "933a467a7fe4bdf6e7071ddb1404621a78fb7ab8",
+      "verify": "All eight preview-use cases require the original occurrence to remain active."
+    },
+    {
+      "id": "DESK-TARGET",
+      "severity": "P2",
+      "reproduction": "The transient button center landed 86.15 CSS px right of the top in 1536 × 560 Cinema.",
+      "firstVerifiedRepairedCommit": "933a467a7fe4bdf6e7071ddb1404621a78fb7ab8",
+      "verify": "Project actual viewBox position and compare target center at three viewport/presentation combinations."
+    },
+    {
+      "id": "DESK-TRACE",
+      "severity": "P3",
+      "reproduction": "Desk kind overwrote begin/interaction trace type and prevented per-beat attribution.",
+      "firstVerifiedRepairedCommit": "933a467a7fe4bdf6e7071ddb1404621a78fb7ab8",
+      "verify": "Attribute all contact traces once to begin/input and the 32 ms presentation clock."
+    }
+  ],
+  "limits": [
+    "The 32 ms controlled RAF excludes native-time scheduling jitter and human listening.",
+    "A real Chromium document receives a synthetic visibilitychange and hidden flag in the hide/restore case.",
+    "The Pause control becomes available immediately on work admission. Its test pauses during the returning optional prop, then resumes the local work outcome."
+  ],
+  "sourceUnchanged": true
+}

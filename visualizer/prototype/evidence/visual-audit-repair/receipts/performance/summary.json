@@ -1,0 +1,304 @@
+{
+  "sourceCommit": "8d626e5b4b24ef30c3f0ecf34d8cc70a1771f929",
+  "baseline": "131a18320923a142a9b9e89d87d1c3b8784120ee",
+  "method": "sequential interleaved base/current/current/base; two runs per version/scenario in controlled and native clocks; native vehicle intervals sample active motion; sound disabled; no CPU-percent or leak-free claim; vehicle baseline is idle because A lacks those features",
+  "rawReceiptSha256": "3adf16fabf2827ae1bb64dc03b92d68fbd1597fde7de7588481ca758546a6bf1",
+  "rows": [
+    {
+      "mode": "controlled",
+      "kind": "idle",
+      "base": {
+        "taskMsMean": 0.016036666666666668,
+        "taskMsRange": [
+          0.013873333333333333,
+          0.0182
+        ],
+        "scriptMsMean": 0.00013000000000000002,
+        "frames": 600
+      },
+      "current": {
+        "taskMsMean": 0.014691666666666665,
+        "taskMsRange": [
+          0.014676666666666666,
+          0.014706666666666666
+        ],
+        "scriptMsMean": 0.000115,
+        "frames": 600
+      },
+      "taskMsDelta": -0.0013450000000000024
+    },
+    {
+      "mode": "controlled",
+      "kind": "desk-pop",
+      "base": {
+        "taskMsMean": 0.0689475,
+        "taskMsRange": [
+          0.068225,
+          0.06967
+        ],
+        "scriptMsMean": 2.4999999999999964e-05,
+        "frames": 400
+      },
+      "current": {
+        "taskMsMean": 0.06827250000000001,
+        "taskMsRange": [
+          0.06796500000000001,
+          0.06858
+        ],
+        "scriptMsMean": 1.7499999999999985e-05,
+        "frames": 400
+      },
+      "taskMsDelta": -0.0006749999999999812
+    },
+    {
+      "mode": "controlled",
+      "kind": "passer",
+      "base": {
+        "taskMsMean": 0.02352,
+        "taskMsRange": [
+          0.017206666666666665,
+          0.02983333333333333
+        ],
+        "scriptMsMean": 0.00017333333333333334,
+        "frames": 600
+      },
+      "current": {
+        "taskMsMean": 0.030359999999999998,
+        "taskMsRange": [
+          0.026760000000000003,
+          0.03396
+        ],
+        "scriptMsMean": 8.499999999999998e-05,
+        "frames": 600
+      },
+      "taskMsDelta": 0.006839999999999999
+    },
+    {
+      "mode": "controlled",
+      "kind": "cleaner",
+      "base": {
+        "taskMsMean": 0.024856,
+        "taskMsRange": [
+          0.02412,
+          0.025592
+        ],
+        "scriptMsMean": 0.000117,
+        "frames": 1000
+      },
+      "current": {
+        "taskMsMean": 0.023439,
+        "taskMsRange": [
+          0.022756000000000002,
+          0.024122
+        ],
+        "scriptMsMean": 8.899999999999998e-05,
+        "frames": 1000
+      },
+      "taskMsDelta": -0.0014169999999999981
+    },
+    {
+      "mode": "controlled",
+      "kind": "delivery-cart",
+      "base": {
+        "taskMsMean": 0.025222,
+        "taskMsRange": [
+          0.023455999999999998,
+          0.026988
+        ],
+        "scriptMsMean": 0.000111,
+        "frames": 1000
+      },
+      "current": {
+        "taskMsMean": 0.02589,
+        "taskMsRange": [
+          0.025658,
+          0.026122
+        ],
+        "scriptMsMean": 0.000155,
+        "frames": 1000
+      },
+      "taskMsDelta": 0.0006679999999999985
+    },
+    {
+      "mode": "native",
+      "kind": "idle",
+      "base": {
+        "taskMsMean": 1.2144783333333335,
+        "taskMsRange": [
+          1.0260266666666669,
+          1.40293
+        ],
+        "scriptMsMean": 0.2831966666666667,
+        "frames": 600,
+        "fps": 59.998800023999515,
+        "p95IntervalRange": [
+          18.59999999999991,
+          18.600000000000136
+        ],
+        "over25ms": 0
+      },
+      "current": {
+        "taskMsMean": 1.159475,
+        "taskMsRange": [
+          0.8953300000000002,
+          1.4236199999999999
+        ],
+        "scriptMsMean": 0.27767166666666665,
+        "frames": 600,
+        "fps": 60.0030001500075,
+        "p95IntervalRange": [
+          18.300000000000182,
+          18.599999999999454
+        ],
+        "over25ms": 0
+      },
+      "taskMsDelta": -0.055003333333333515
+    },
+    {
+      "mode": "native",
+      "kind": "desk-pop",
+      "base": {
+        "taskMsMean": 2.2016216666666666,
+        "taskMsRange": [
+          2.01695,
+          2.386293333333333
+        ],
+        "scriptMsMean": 0.8182516666666666,
+        "frames": 600,
+        "fps": 60.0030001500075,
+        "p95IntervalRange": [
+          18.59999999999991,
+          18.600000000000023
+        ],
+        "over25ms": 0
+      },
+      "current": {
+        "taskMsMean": 1.7876900000000002,
+        "taskMsRange": [
+          1.6570233333333335,
+          1.918356666666667
+        ],
+        "scriptMsMean": 0.6261016666666667,
+        "frames": 600,
+        "fps": 60.0,
+        "p95IntervalRange": [
+          18.300000000000182,
+          18.5
+        ],
+        "over25ms": 0
+      },
+      "taskMsDelta": -0.41393166666666636
+    },
+    {
+      "mode": "native",
+      "kind": "passer",
+      "base": {
+        "taskMsMean": 1.3792947916666667,
+        "taskMsRange": [
+          1.3707791666666667,
+          1.3878104166666667
+        ],
+        "scriptMsMean": 0.25084791666666667,
+        "frames": 960,
+        "fps": 59.99962500234374,
+        "p95IntervalRange": [
+          18.59999999999991,
+          18.600000000000364
+        ],
+        "over25ms": 0
+      },
+      "current": {
+        "taskMsMean": 1.9450427083333333,
+        "taskMsRange": [
+          1.89085,
+          1.9992354166666668
+        ],
+        "scriptMsMean": 0.48380208333333335,
+        "frames": 960,
+        "fps": 59.99625023436035,
+        "p95IntervalRange": [
+          18.199999999999818,
+          18.59999999999991
+        ],
+        "over25ms": 0
+      },
+      "taskMsDelta": 0.5657479166666666
+    },
+    {
+      "mode": "native",
+      "kind": "cleaner",
+      "base": {
+        "taskMsMean": 1.1107783333333332,
+        "taskMsRange": [
+          0.9460666666666665,
+          1.27549
+        ],
+        "scriptMsMean": 0.2531741666666667,
+        "frames": 1200,
+        "fps": 60.004200294020585,
+        "p95IntervalRange": [
+          18.5,
+          18.600000000000364
+        ],
+        "over25ms": 0
+      },
+      "current": {
+        "taskMsMean": 1.5731733333333333,
+        "taskMsRange": [
+          1.5704233333333333,
+          1.5759233333333333
+        ],
+        "scriptMsMean": 0.29844499999999996,
+        "frames": 1200,
+        "fps": 60.0,
+        "p95IntervalRange": [
+          18.399999999999636,
+          18.600000000000364
+        ],
+        "over25ms": 0
+      },
+      "taskMsDelta": 0.4623950000000001
+    },
+    {
+      "mode": "native",
+      "kind": "delivery-cart",
+      "base": {
+        "taskMsMean": 1.0897058333333334,
+        "taskMsRange": [
+          0.8585566666666667,
+          1.3208550000000001
+        ],
+        "scriptMsMean": 0.2563508333333333,
+        "frames": 1200,
+        "fps": 60.00540048604374,
+        "p95IntervalRange": [
+          18.59999999999991,
+          18.600000000000364
+        ],
+        "over25ms": 0
+      },
+      "current": {
+        "taskMsMean": 1.7086766666666664,
+        "taskMsRange": [
+          1.4171416666666665,
+          2.0002116666666665
+        ],
+        "scriptMsMean": 0.32354166666666667,
+        "frames": 1200,
+        "fps": 60.0,
+        "p95IntervalRange": [
+          18.200000000000273,
+          18.200000000000728
+        ],
+        "over25ms": 0
+      },
+      "taskMsDelta": 0.618970833333333
+    }
+  ],
+  "limitations": [
+    "two runs per version/scenario; short intervals",
+    "browser task/script cost, not hardware CPU percentage",
+    "heap deltas include allocation and garbage collection; no long-run leak claim",
+    "new vehicle baseline is idle because absent in A"
+  ]
+}

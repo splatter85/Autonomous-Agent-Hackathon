@@ -1,0 +1,111 @@
+{
+  "source": "900276b04b60e148d2acfbd8a57165160c999730",
+  "archive": "C:\\Users\\splat\\agent-visualizer-visual-audits\\polish-d2-20261129",
+  "d3Archive": "C:\\Users\\splat\\agent-visualizer-visual-audits\\polish-d3-20261129\\qa-regressions-01",
+  "receipts": [
+    {
+      "file": "qualification.json",
+      "original": "C:\\Users\\splat\\agent-visualizer-visual-audits\\polish-d2-20261129\\qa-combined-01\\qualification.json",
+      "sha256": "3951a83c8e035a9ea22ff086df20452bfd40670761fae62328a6e6f0e249b785",
+      "servedByteMatches": 67,
+      "harness": {
+        "polish-d1-browser.mjs": "0a12a9dc57a8298c303c462fa590063d702906a102761056d452a334813d2e69",
+        "polish-d1-native.mjs": "e50b18fceb2ef546f5fe7902c0073e12e966bb79288ae281ff036c61d2fe1aa1",
+        "polish-a-review-browser.mjs": "c04753496d9ac8d3c58b37b7512d0118b9753f2ccb0b8eb861eef9320994c10c",
+        "polish-d2-browser.mjs": "0f5dbf45f9ed62042daa7b8a4615bef7017804657463339a7b98a0c755f951e7"
+      },
+      "testedHeadAtCapture": "8c11f762b26dd43974dfa32fdf498b1fee739c7d"
+    },
+    {
+      "file": "input-boundaries.json",
+      "original": "C:\\Users\\splat\\agent-visualizer-visual-audits\\polish-d2-20261129\\qa-input-boundaries-01\\qualification.json",
+      "sha256": "32a849f64b263633e616bf25a342be43bbec3570630aa7149bd3b79d3ead1e58",
+      "servedByteMatches": 61,
+      "harness": {
+        "polish-d1-browser.mjs": "0a12a9dc57a8298c303c462fa590063d702906a102761056d452a334813d2e69",
+        "polish-d1-native.mjs": "e50b18fceb2ef546f5fe7902c0073e12e966bb79288ae281ff036c61d2fe1aa1",
+        "polish-a-review-browser.mjs": "c04753496d9ac8d3c58b37b7512d0118b9753f2ccb0b8eb861eef9320994c10c",
+        "polish-d2-browser.mjs": "eb6169604c840f1a694e659cb0a4f56551158e2762df10ae0b0fc79bc398bd5f"
+      },
+      "testedHeadAtCapture": "900276b04b60e148d2acfbd8a57165160c999730"
+    },
+    {
+      "file": "d3-lifecycle-edges.json",
+      "original": "C:\\Users\\splat\\agent-visualizer-visual-audits\\polish-d3-20261129\\qa-regressions-01\\edges.json",
+      "sha256": "8e5fdf93a0c52d4bc2153b7fd8e8c151b32248ff631fc5ed838bb9ae80142f10",
+      "servedByteMatches": 61,
+      "harness": {
+        "polish-d1-browser.mjs": "0a12a9dc57a8298c303c462fa590063d702906a102761056d452a334813d2e69",
+        "polish-d1-native.mjs": "e50b18fceb2ef546f5fe7902c0073e12e966bb79288ae281ff036c61d2fe1aa1",
+        "polish-a-review-browser.mjs": "c04753496d9ac8d3c58b37b7512d0118b9753f2ccb0b8eb861eef9320994c10c"
+      },
+      "testedHeadAtCapture": "8c11f762b26dd43974dfa32fdf498b1fee739c7d"
+    },
+    {
+      "file": "d3-defect-regressions.json",
+      "original": "C:\\Users\\splat\\agent-visualizer-visual-audits\\polish-d3-20261129\\qa-regressions-01\\reported-defects.json",
+      "sha256": "495dce0cc261e3e3e0b03d7336bf91d2c0a8d473a550e83e3cf4fe4b6bc5e352",
+      "servedByteMatches": 65,
+      "harness": {
+        "polish-d1-browser.mjs": "0a12a9dc57a8298c303c462fa590063d702906a102761056d452a334813d2e69",
+        "polish-d1-native.mjs": "e50b18fceb2ef546f5fe7902c0073e12e966bb79288ae281ff036c61d2fe1aa1",
+        "polish-a-review-browser.mjs": "c04753496d9ac8d3c58b37b7512d0118b9753f2ccb0b8eb861eef9320994c10c",
+        "polish-d1-edges.mjs": "78638a3f8231251c49fc61d883903455e5a606b18d4a3bbca4544e04144d4772"
+      },
+      "testedHeadAtCapture": "8c11f762b26dd43974dfa32fdf498b1fee739c7d"
+    }
+  ],
+  "curated": [
+    {
+      "file": "touch-review-panel.png",
+      "sha256": "b0ebe59efbe5abf74bee872151f557f746bc823af119278364c17109ed071b46",
+      "bytes": 166278
+    },
+    {
+      "file": "saved-last-known-role.png",
+      "sha256": "d65935db80f1e3bce64013a3baa0ffa56936fb3405ed1ee16956a4f11c569634",
+      "bytes": 949742
+    },
+    {
+      "file": "keyboard-focused-indicator.png",
+      "sha256": "657955cc20e5c72db8be153893e94d1da99a4873cab7bc57a61480dcb6582ada",
+      "bytes": 936208
+    }
+  ],
+  "historical": {
+    "qa-initial-01": {
+      "completed": false,
+      "receipt": "C:\\Users\\splat\\agent-visualizer-visual-audits\\polish-d2-20261129\\qa-initial-01\\qualification.json",
+      "sha256": "a639ab2c32f81ab161d78b45b276eff587d964bb1fcd339e4e0e26d593d87cb0",
+      "failure": [
+        "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+        "",
+        "false !== true",
+        ""
+      ]
+    },
+    "qa-initial-cameras": {
+      "completed": false,
+      "receipt": "C:\\Users\\splat\\agent-visualizer-visual-audits\\polish-d2-20261129\\qa-initial-cameras\\qualification.json",
+      "sha256": "2d2d79dbf97c20f4fa880b22c73c2dfffa28f42f1c6b2808a00204f63fa7f32e",
+      "failure": [
+        "AssertionError [ERR_ASSERTION]: Expected \"actual\" to be strictly unequal to:",
+        "",
+        "'0 0 1536 865'",
+        "    at cameraCase (file:///C:/Users/splat/source/repos/autonomous-agent-hackathon-visualizer-polish-20261128/visualizer/prototype/qa/polish-d2-browser.mjs:357:10)"
+      ]
+    },
+    "qa-cameras-02": {
+      "completed": true,
+      "receipt": "C:\\Users\\splat\\agent-visualizer-visual-audits\\polish-d2-20261129\\qa-cameras-02\\qualification.json",
+      "sha256": "75cb1582722e56da345033759eb2df71c9799b63554fc06d63bd31e80a4235c2",
+      "failure": []
+    },
+    "qa-cinema-mobile-01": {
+      "completed": true,
+      "receipt": "C:\\Users\\splat\\agent-visualizer-visual-audits\\polish-d2-20261129\\qa-cinema-mobile-01\\qualification.json",
+      "sha256": "e991ac934ec594f3b8e94f656d446564a590b192ed5739c825c6a181af456c76",
+      "failure": []
+    }
+  }
+}

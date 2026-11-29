@@ -231,3 +231,91 @@ This is focused C18 engineering acceptance. Human visual/music/listening accepta
 - **Limits and next scope:** fixed-view anatomy and projected paper, Pixel handheld hat, brief Sonny forearm occlusion, owner visual/listening/music acceptance and unresolved character artwork/name rights remain recorded. C19 delivers a stable engineering candidate for **C20 comprehensive qualification**, which has not begun. C21 native filing and live ETHOS remain separate; stop after C19 delivery.
 
 C19 publication boundary: the supplied local main is clean at aa9a1d44764879978a4659b014f3df188baee357 with seven additional ETHOS Operator commits outside the visualizer. Preserve it unchanged. Publish C19 directly from its isolated branch to GitHub main; pick up C20 from that delivered revision, not the differing local main tree. [Boundary receipt](prototype/evidence/c19/integration/publication-boundary.json).
+
+## Polish-A — desk personality (2026-11-28)
+
+Frozen qualified implementation `20df416e619ea2af52b154a5d484f70e668c67f5`; planning `daa1a153fd36828477725964db0529e25a45be12`; prior implementation `295c7c361db8c4289a7c2f2e4d71ba5dcb106b79`. 173/173 tests, 26 browser desk checks, five work cases and independent rendered review. [Closeout](prototype/work-notes/polish-a-closeout.md), [evidence index](prototype/evidence/polish-a/README.md). Isolated polish branch only; B not started; human audition, live source and final integration remain separate.
+
+
+## Polish-B — original local candidate / historical HOLD
+
+- **Baseline:** published A `131a18320923a142a9b9e89d87d1c3b8784120ee`. **Runtime:** `1c40ee098e548599a9fbc7e38c20f458a4f75cce`.
+- **Scope:** P20 cleaner, P21 colleague greeting, P22 delivery cart; same director and work priority, 23 discoveries.
+- **Evidence:** [candidate report](prototype/work-notes/polish-b-candidate.md), [evidence](prototype/evidence/polish-b/README.md), 181/181 automated, 12 character-room sequences, 26 desk checks, five work cases, eight source checks, eight native cues, source hash audit.
+- **HOLD:** same-author only, no native Astra spawning; fixed camera hides floor and dock, independent review and follow-up performance/visual qualification required. Keep remote A until B verified.
+
+### Polish-B owner-feedback follow-up — local / HOLD
+
+Runtime `0c137335e33e05548dd858afa8629903f2afbd98` follows local B candidate `362347a15681840326f7bd4ad13af7db1f1fb7d5`. Wider Aureus elbow projection at open rest (viewer-left elbow moves 45.9 scene px outward, viewer-right 42.2; grip and wrist unchanged), Atlas idle scan interval 7.8s vs 15.8s and travel limit ±30 vs ±21 source px, quieter rain gain .18 vs .40 with a half-second overlapped seamless loop and continuous storm/rain gain. Demo work admission preserves underlying weather audio. 183/183 tests, four before/after/gaze captures, five complete work regressions and eight authored source checks pass. [Evidence](prototype/evidence/polish-b-owner-feedback/). Opposite-arm choreography recorded in backlog; numerical reach probes show existing body positions cannot simply be reused. It remains unimplemented. Native agent review and owner listening remain pending; B is still HOLD, remote A unchanged.
+
+
+### Full-cast visual audit — capture complete / independent scrutiny OPEN
+
+Reusable capture and gallery tooling at `3d6a66a8427b20a03f6b3b1d188bce4611cac5bc`. [Audit receipt, concrete triage, and three-Sol reviewer assignments](prototype/work-notes/visual-audit-20261128.md). 72 quick-mode cases, 1,576 originals captured in 189.256s, 344 scene/detail sheets, 29 cross-cast comparisons, 62/62 source and 1,576/1,576 image hashes, zero browser errors. Durable Mac evidence `/Users/rickkaplan/agent-visualizer-visual-audits/20261128-full-cast/index.html`. Native Sol XHigh unavailable; no independent review or repairs claimed, no runtime change.
+
+
+### Independent full-cast visual review — reports saved / repairs IN PROGRESS
+
+The owner's retry successfully launched three native GPT-6.2 Sol XHigh reviewers. Each wrote and read back its own report; [reconciled findings and exclusive repair scopes](prototype/work-notes/visual-audit-review-20261128.md). Independent pixel review confirmed shared capsule layer cuts, Atlas/C-3PO fixture seams, Atlas's bare-tabletop elbow seam and raised desk-pop arm detachment, and weak approval gestures. Source e1162a22852d42e673f78b2171e22d7e5d5b5418; original 1,576-image evidence unchanged. The owner additionally authorized a localized ceiling hit with falling drywall/dust during the existing fictional desk-pop event. Repairs are assigned by exclusive file ownership, with later non-author review and consolidated qualification. No runtime PASS or remote promotion at this checkpoint; B remains HOLD, C/D and main integration remain unstarted.
+
+
+## Polish-B and full-cast repair qualification — PASS (2026-11-28)
+
+Final production `84c62e1db61b2fe5ac478c86b396002331c5f73c`; final QA-only successor `8d626e5b4b24ef30c3f0ecf34d8cc70a1771f929`. The [qualified closeout](prototype/work-notes/polish-b-closeout.md), [reconciled register](prototype/work-notes/visual-audit-review-20261128.md), three native Sol XHigh reviewer reports and [evidence archive](prototype/evidence/visual-audit-repair/README.md) supersede earlier B/review HOLDs.
+
+185 unit tests, 72 full-cast cases/1,580 originals, two final Atlas routes/236 originals, 26 desk checks, five work cases/eight source gates, 12 B sequences, disposal regression, eight native B cues and four native ceiling cases pass. Forty interleaved A/final performance samples show approximately 60 FPS and no intervals over 25 ms across 4,560 native intervals per version. Active background motion has measured task cost; this is not CPU percentage or a long-run leak guarantee. Earlier failed attempts are retained with exact repairs and follow-up evidence.
+
+P20/P21/P22, owner elbow/gaze/rain feedback, eight confirmed visual/cleanup repairs and the bounded ceiling debris addition are complete in scope. Fixed-camera floor/dock and Atlas carrier-overlap limits, opposite-arm redesign, owner audition and actual ETHOS source remain separate. Isolated polish branch only; general C/D, replay, sandbox, C21 and main integration not started.
+
+Published qualified implementation/evidence result: `e2d21e97167e876658683902d081546bc05e6bf4` on `work/agent-visualizer-polish-small-20261128`; exact remote readback is recorded in the [publication receipt](prototype/evidence/visual-audit-repair/publication.json). Tested production remains `84c62e1db61b2fe5ac478c86b396002331c5f73c`; this result pinning is documentation-only.
+
+## Polish-B completion and Polish-C — scoped engineering PASS
+
+Owner assignment November 28, 2026 America/Chicago; evidence paths dated November 29 UTC. Pickup `595dc209617004336c2da67698267ed306fb63a0` and qualified B `84c62e1db61b2fe5ac478c86b396002331c5f73c` were verified without disturbing the concurrent Windows worktrees or the Mac's unrelated helper.
+
+**Production:** `e1e17ee0df071a55c2392aa8092db85de3897df5`. **Regression/visual/native QA:** `70d9266d1b762c7bb0d256bf4d1c4b018526b4a2`. **Performance QA:** `cd096526c2342b7c8f4eb9cdb48a16861433705c` (test-readiness polling repair only). [Consolidated closeout](prototype/work-notes/polish-bc-closeout.md), [defect ledger](prototype/work-notes/polish-bc-defects-20261129.md), [evidence](prototype/evidence/polish-bc/README.md).
+
+Three native GPT-6.2 Sol XHigh agents evaluated alternate arms, developed and challenged two stories, implemented disjoint files/QA and rotated into non-author image review. Pixel/Sonny viewer-right intake is adopted. Atlas/Aureus viewer-left intake and all four viewer-right capsule dispatches are retained after actual image comparison. No original art or joint calibration was changed. P16's confidential duck squeak and P24's cart correction use existing assets, the unchanged <=4 Hz Director, bounded safe interruption and existing journal counts for two encounters.
+
+Final checks: 193/193 unit tests; 26 A desk checks; five work routes/eight source gates; 12 B sequences; two disposal cases; 64 C work interruptions, 18 C lifecycle cases, two recurrence/reload checks, six source gates and four same-clock source interruptions; six focused reader/camera/keyboard UI checks. The source-callback cancellation defect C01 is independently repaired. The full 84-case/4,563-original audit and separate 8-case/564-original natural recurrence audit retain 5,127 verified images, complete indexes and source/pose metadata for all captured frames, 954 contact sheets and cross-cast comparisons. Three reports record actual inspected coverage rather than treating capture as visual qualification.
+
+Native receipts retain eight C story videos and stereo mixer recordings, two changed-paper videos, three B videos and four ceiling videos. All 17 C cues match their traced rendered frame with 0.1–23.4 ms scheduling lag. Human listening is separate. The 32-sample interleaved B/C comparison measured about 59.98 FPS for both; each has one 33.3 ms rain/cart interval. The largest added task cost is +0.138 ms/frame for the duck. Controlled repeated lifecycle samples retain about 32.4 KiB more post-GC growth than B with stable document/listener counts. These are bounded measurements, not hardware CPU or a long-run leak guarantee.
+
+The first zero-sample performance failure, the initial UI assertion failure, historical presentation-mock failure and rejected choreography candidates are retained separately. Existing eight B repairs, wider Aureus elbows, Atlas gaze and continuous quiet rain remain intact. Fixed-camera floor/dock coverage, inherited Atlas carrier overlap and subtle duck acting remain documented limits.
+
+Next: use the isolated branch's retained previews/media for owner visual/listening acceptance; actual ETHOS qualification and final C21/main integration remain separate. Package D requires its own assignment. No D, replay, sandbox Start/Stop, shift system or room/camera redesign was added. Native/Git delivery details are recorded in the closeout and evidence publication receipt.
+
+Native checkpoint `closeout-cli-f0f935652c5d799219eee9b3` filed once; memory `closeout-7d05e35e346bf9013016` read back independently at revision 1 with matching actual bytes. The parent remains active with unknown total progress; 28 other items are unchanged. Published qualified payload `a1f082c1fdc7126324b29f2e504ecb0852e93887` matches remote readback. [Publication receipt](prototype/evidence/polish-bc/publication.json) and [native summary](prototype/evidence/polish-bc/native-filing/summary.json) retain the exact delivery distinction.
+
+## Windows polish host recovery - owner correction (2026-11-29)
+
+PC isolated polish worktree: C:\Users\splat\source\repos\autonomous-agent-hackathon-visualizer-polish-20261128 (contest repository, branch work/agent-visualizer-polish-small-20261128). Fast-forwarded 29 commits from 9fa78ca to 8221749, preserving 151 untracked paths. 193/193 unit tests pass on PC. Full historical audit archive copied directly to C:\Users\splat\agent-visualizer-visual-audits; all 19,416 files / 4,741,011,184 bytes verified by SHA-256. Mac original archive remains intact. [Transfer receipt](prototype/evidence/polish-bc/windows-transfer.json).
+
+**Windows Splatter is the required host going forward.** [Package D handoff](prototype/work-notes/polish-d-handoff.md) is the next pickup. Historical B/C source pins and Mac measurements remain valid for their original host; make new paired PC performance measurements for D. No P34/P40 production edits, no main merge, no C21 or Builder changes.
+
+
+## D1 / P34 automatic cinematics - scoped engineering PASS (2026-11-29)
+
+Windows Splatter, isolated work/agent-visualizer-polish-small-20261128, from pickup 86ce15839b5a65197b5c40c91cbc29bc4671a652; immutable B/C baseline e1e17ee0df071a55c2392aa8092db85de3897df5. [Closeout](prototype/work-notes/polish-d1-closeout.md), [three non-author reviews and defects](prototype/work-notes/polish-d1-defects.md), [evidence/publication pins](prototype/evidence/polish-d1/README.md).
+
+Implemented occasional safe character-specific writing/desk/window closeups using the existing SVG and clock. Separate persistent automatic control, OS reduced-motion guard, wide dwell/cooldown, bounded no-replay history and priority/cancellation recovery. Physical controls retain accurate mouse, keyboard and touch activation through camera movement. Manual Cinema and A/B/C remain intact; no rig or art replacement.
+
+205/205 tests; 9 rendered sequences/45 originals; 16 core +6 supplementary +4 defect checks; four native-time recordings/435 camera changes. Independent actual-image reviews closed Pixel blend magnification, raw SVG focus, role priority and active-art gates. A mislabeled derived filmstrip was corrected with image geometry, preserving its original. Every one of 67 served runtime files matches. Full D1 archive: 160 files / 48,827,574 bytes, individually hashed.
+
+Windows ABBA has 2,164 native intervals, ~60.002 FPS, p95 16.7-16.8ms/max16.8ms, none >25ms. Task/frame 1.153 to 1.382ms; script/frame .371 to .397ms. Limited active-scene process measurements; no old Mac timing comparison or long-run/hardware CPU claim.
+
+Next: D2/P40 physical indicators, then combined D3. Native parent remains active. No replay, sandbox controls, shifts, scheduling, C21, main merge or concurrent Builder modification. Final native/RAM and remote publication are retained separately from the tested source.
+
+## Complete Package D / D2-P40 + combined D3 — engineering PASS (2026-11-29)
+
+Windows Splatter only, isolated `work/agent-visualizer-polish-small-20261128`, pickup `8c11f762b26dd43974dfa32fdf498b1fee739c7d`. Frozen production: **`900276b04b60e148d2acfbd8a57165160c999730`**. [Closeout](prototype/work-notes/polish-d-closeout.md), [repaired defects](prototype/work-notes/polish-d2-defects.md), [source-pinned evidence](prototype/evidence/polish-d3/README.md), [exact publication/native delivery](prototype/evidence/polish-d3/delivery.md).
+
+Six physical controls reveal accepted Intake/Pending, Completed, Dispatch, Review, Director and Continuity facts through the existing Work panel. D1 camera projection/press hold, source truth, keyboard/touch access, Cinema reveal, native selector navigation and latest-opener restoration are qualified together. All-work behavior is preserved.
+
+Three native GPT-6.2 Astra Ultra helpers completed independent pre-implementation critique, disjoint ownership, non-author repairs and actual-render review. Four product defects closed. 213/213 unit tests; 36 source/input/view routes plus source, responsive and keyboard supplements; six existing D1 lifecycle and four original defect regressions. Four-robot media: 45 controlled originals, 16 affordance renders, four native films/435 traced camera changes, 20 calibrated and 32 extra independently reviewed decoded samples.
+
+Same-Splatter ABBA against immutable B/C `e1e17ee0df071a55c2392aa8092db85de3897df5` and D1 `e949f395d94d4e6e2480f21168985d2266be42d3`: 24 unrecorded runs, 10,104 intervals, p95 16.7–16.8 ms/max 16.8 ms, zero >25 ms. Duck/camera task cost +0.382 ms/interval over B/C and +0.184 over D1. No frame-pacing regression detected in these bounded samples. Current-only click-to-next-animation-callback range 12.1–14.9 ms; no hardware latency claim.
+
+151 pre-existing untracked files preserved. The native parent stays active with unknown overall progress; actual producer/destination, listening/fatigue and owner acceptance remain separate. Physical hardware touch, spoken assistive technology, continuous human playback and long-run performance are not newly qualified. The documented analytical 83–85px stage-padding edge is not reproduced in the usable tested layouts. No C21, main merge, replay, sandbox, shifts, scheduling or Builder changes.
+
+Published qualified payload `f13641fc72c032ce7b12eba3bca5175ee5d7c563` matches remote readback. Native checkpoint `closeout-cli-6c82fb72553a200e53dcae88` and RAM `closeout-52607aeceee8cee568be` revision 1 are independently verified; all 28 other board items remain unchanged. The [delivery receipt](prototype/evidence/polish-d3/delivery.md) distinguishes tested production, qualified payload and its records-only successor, and retains the resolved native RAM read-budget correction.

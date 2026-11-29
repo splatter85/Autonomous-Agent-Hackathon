@@ -1,0 +1,1784 @@
+{
+  "completed": true,
+  "failure": null,
+  "head": "8c11f762b26dd43974dfa32fdf498b1fee739c7d",
+  "harness": {
+    "polish-d1-browser.mjs": "0a12a9dc57a8298c303c462fa590063d702906a102761056d452a334813d2e69",
+    "polish-d1-native.mjs": "e50b18fceb2ef546f5fe7902c0073e12e966bb79288ae281ff036c61d2fe1aa1",
+    "polish-a-review-browser.mjs": "c04753496d9ac8d3c58b37b7512d0118b9753f2ccb0b8eb861eef9320994c10c",
+    "polish-d2-browser.mjs": "0f5dbf45f9ed62042daa7b8a4615bef7017804657463339a7b98a0c755f951e7"
+  },
+  "browser": "147.0.7727.15",
+  "selected": [],
+  "results": [
+    {
+      "kind": "registered-wide-targets",
+      "cast": "pixel",
+      "targets": [
+        {
+          "key": "intake",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 283.34375,
+            "y": 603.953125
+          },
+          "box": {
+            "left": 227.9375,
+            "right": 338.75,
+            "top": 581.953125,
+            "bottom": 625.953125,
+            "width": 110.8125,
+            "height": 44
+          },
+          "label": "Inspect Intake · pending 0; received 0",
+          "physical": {
+            "x": 283.35718930635835,
+            "y": 603.96055816474
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.015357958635340641
+        },
+        {
+          "key": "completed",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 893.8828125,
+            "y": 197.046875
+          },
+          "box": {
+            "left": 842.8125,
+            "right": 944.953125,
+            "top": 175.046875,
+            "bottom": 219.046875,
+            "width": 102.140625,
+            "height": 44
+          },
+          "label": "Inspect Completed work · 0",
+          "physical": {
+            "x": 893.8883580202313,
+            "y": 197.05104768786128
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.006940037364698208
+        },
+        {
+          "key": "dispatch",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 799.75,
+            "y": 482.7734375
+          },
+          "box": {
+            "left": 738,
+            "right": 861.5,
+            "top": 454.734375,
+            "bottom": 510.8125,
+            "width": 123.5,
+            "height": 56.078125
+          },
+          "label": "Inspect Dispatch · 0 dispatches",
+          "physical": {
+            "x": 799.7550668352601,
+            "y": 482.78898121387283
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.016348695988162455
+        },
+        {
+          "key": "review",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 726.640625,
+            "y": 651.6875
+          },
+          "box": {
+            "left": 673.90625,
+            "right": 779.375,
+            "top": 629.6875,
+            "bottom": 673.6875,
+            "width": 105.46875,
+            "height": 44
+          },
+          "label": "Inspect Needs review · 0 review slips",
+          "physical": {
+            "x": 726.6515534682081,
+            "y": 651.694815751445
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.013151107808164008
+        },
+        {
+          "key": "director",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 342.0859375,
+            "y": 203.71875
+          },
+          "box": {
+            "left": 276,
+            "right": 408.171875,
+            "top": 180.359375,
+            "bottom": 227.078125,
+            "width": 132.171875,
+            "height": 46.71875
+          },
+          "label": "Inspect Director · inactive in demonstration",
+          "physical": {
+            "x": 342.1070447976878,
+            "y": 203.7271676300578
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.022723875362101773
+        },
+        {
+          "key": "continuity",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 756.6796875,
+            "y": 203.71875
+          },
+          "box": {
+            "left": 690.59375,
+            "right": 822.765625,
+            "top": 180.359375,
+            "bottom": 227.078125,
+            "width": 132.171875,
+            "height": 46.71875
+          },
+          "label": "Inspect Continuity · inactive in demonstration",
+          "physical": {
+            "x": 756.6940932080925,
+            "y": 203.7271676300578
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.01668475116491349
+        }
+      ],
+      "hover": [
+        {
+          "key": "intake",
+          "rgba": "rgba(241, 223, 186, 0.06)",
+          "alpha": 0.06
+        },
+        {
+          "key": "completed",
+          "rgba": "rgba(241, 223, 186, 0.06)",
+          "alpha": 0.06
+        },
+        {
+          "key": "dispatch",
+          "rgba": "rgba(241, 223, 186, 0.06)",
+          "alpha": 0.06
+        },
+        {
+          "key": "review",
+          "rgba": "rgba(241, 223, 186, 0.06)",
+          "alpha": 0.06
+        },
+        {
+          "key": "director",
+          "rgba": "rgba(241, 223, 186, 0.06)",
+          "alpha": 0.06
+        },
+        {
+          "key": "continuity",
+          "rgba": "rgba(241, 223, 186, 0.06)",
+          "alpha": 0.06
+        }
+      ]
+    },
+    {
+      "kind": "registered-wide-targets",
+      "cast": "nexus",
+      "targets": [
+        {
+          "key": "intake",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 283.34375,
+            "y": 603.953125
+          },
+          "box": {
+            "left": 227.9375,
+            "right": 338.75,
+            "top": 581.953125,
+            "bottom": 625.953125,
+            "width": 110.8125,
+            "height": 44
+          },
+          "label": "Inspect Intake · pending 0; received 0",
+          "physical": {
+            "x": 283.35718930635835,
+            "y": 603.96055816474
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.015357958635340641
+        },
+        {
+          "key": "completed",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 893.8828125,
+            "y": 197.046875
+          },
+          "box": {
+            "left": 842.8125,
+            "right": 944.953125,
+            "top": 175.046875,
+            "bottom": 219.046875,
+            "width": 102.140625,
+            "height": 44
+          },
+          "label": "Inspect Completed work · 0",
+          "physical": {
+            "x": 893.8883580202313,
+            "y": 197.05104768786128
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.006940037364698208
+        },
+        {
+          "key": "dispatch",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 799.75,
+            "y": 482.7734375
+          },
+          "box": {
+            "left": 738,
+            "right": 861.5,
+            "top": 454.734375,
+            "bottom": 510.8125,
+            "width": 123.5,
+            "height": 56.078125
+          },
+          "label": "Inspect Dispatch · 0 dispatches",
+          "physical": {
+            "x": 799.7550668352601,
+            "y": 482.78898121387283
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.016348695988162455
+        },
+        {
+          "key": "review",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 726.640625,
+            "y": 651.6875
+          },
+          "box": {
+            "left": 673.90625,
+            "right": 779.375,
+            "top": 629.6875,
+            "bottom": 673.6875,
+            "width": 105.46875,
+            "height": 44
+          },
+          "label": "Inspect Needs review · 0 review slips",
+          "physical": {
+            "x": 726.6515534682081,
+            "y": 651.694815751445
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.013151107808164008
+        },
+        {
+          "key": "director",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 342.0859375,
+            "y": 203.71875
+          },
+          "box": {
+            "left": 276,
+            "right": 408.171875,
+            "top": 180.359375,
+            "bottom": 227.078125,
+            "width": 132.171875,
+            "height": 46.71875
+          },
+          "label": "Inspect Director · inactive in demonstration",
+          "physical": {
+            "x": 342.1070447976878,
+            "y": 203.7271676300578
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.022723875362101773
+        },
+        {
+          "key": "continuity",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 756.6796875,
+            "y": 203.71875
+          },
+          "box": {
+            "left": 690.59375,
+            "right": 822.765625,
+            "top": 180.359375,
+            "bottom": 227.078125,
+            "width": 132.171875,
+            "height": 46.71875
+          },
+          "label": "Inspect Continuity · inactive in demonstration",
+          "physical": {
+            "x": 756.6940932080925,
+            "y": 203.7271676300578
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.01668475116491349
+        }
+      ],
+      "hover": []
+    },
+    {
+      "kind": "registered-wide-targets",
+      "cast": "atlas",
+      "targets": [
+        {
+          "key": "intake",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 283.34375,
+            "y": 603.953125
+          },
+          "box": {
+            "left": 227.9375,
+            "right": 338.75,
+            "top": 581.953125,
+            "bottom": 625.953125,
+            "width": 110.8125,
+            "height": 44
+          },
+          "label": "Inspect Intake · pending 0; received 0",
+          "physical": {
+            "x": 283.35718930635835,
+            "y": 603.96055816474
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.015357958635340641
+        },
+        {
+          "key": "completed",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 893.8828125,
+            "y": 197.046875
+          },
+          "box": {
+            "left": 842.8125,
+            "right": 944.953125,
+            "top": 175.046875,
+            "bottom": 219.046875,
+            "width": 102.140625,
+            "height": 44
+          },
+          "label": "Inspect Completed work · 0",
+          "physical": {
+            "x": 893.8883580202313,
+            "y": 197.05104768786128
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.006940037364698208
+        },
+        {
+          "key": "dispatch",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 799.75,
+            "y": 482.7734375
+          },
+          "box": {
+            "left": 738,
+            "right": 861.5,
+            "top": 454.734375,
+            "bottom": 510.8125,
+            "width": 123.5,
+            "height": 56.078125
+          },
+          "label": "Inspect Dispatch · 0 dispatches",
+          "physical": {
+            "x": 799.7550668352601,
+            "y": 482.78898121387283
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.016348695988162455
+        },
+        {
+          "key": "review",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 726.640625,
+            "y": 651.6875
+          },
+          "box": {
+            "left": 673.90625,
+            "right": 779.375,
+            "top": 629.6875,
+            "bottom": 673.6875,
+            "width": 105.46875,
+            "height": 44
+          },
+          "label": "Inspect Needs review · 0 review slips",
+          "physical": {
+            "x": 726.6515534682081,
+            "y": 651.694815751445
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.013151107808164008
+        },
+        {
+          "key": "director",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 342.0859375,
+            "y": 203.71875
+          },
+          "box": {
+            "left": 276,
+            "right": 408.171875,
+            "top": 180.359375,
+            "bottom": 227.078125,
+            "width": 132.171875,
+            "height": 46.71875
+          },
+          "label": "Inspect Director · inactive in demonstration",
+          "physical": {
+            "x": 342.1070447976878,
+            "y": 203.7271676300578
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.022723875362101773
+        },
+        {
+          "key": "continuity",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 756.6796875,
+            "y": 203.71875
+          },
+          "box": {
+            "left": 690.59375,
+            "right": 822.765625,
+            "top": 180.359375,
+            "bottom": 227.078125,
+            "width": 132.171875,
+            "height": 46.71875
+          },
+          "label": "Inspect Continuity · inactive in demonstration",
+          "physical": {
+            "x": 756.6940932080925,
+            "y": 203.7271676300578
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.01668475116491349
+        }
+      ],
+      "hover": []
+    },
+    {
+      "kind": "registered-wide-targets",
+      "cast": "aureus",
+      "targets": [
+        {
+          "key": "intake",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 283.34375,
+            "y": 603.953125
+          },
+          "box": {
+            "left": 227.9375,
+            "right": 338.75,
+            "top": 581.953125,
+            "bottom": 625.953125,
+            "width": 110.8125,
+            "height": 44
+          },
+          "label": "Inspect Intake · pending 0; received 0",
+          "physical": {
+            "x": 283.35718930635835,
+            "y": 603.96055816474
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.015357958635340641
+        },
+        {
+          "key": "completed",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 893.8828125,
+            "y": 197.046875
+          },
+          "box": {
+            "left": 842.8125,
+            "right": 944.953125,
+            "top": 175.046875,
+            "bottom": 219.046875,
+            "width": 102.140625,
+            "height": 44
+          },
+          "label": "Inspect Completed work · 0",
+          "physical": {
+            "x": 893.8883580202313,
+            "y": 197.05104768786128
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.006940037364698208
+        },
+        {
+          "key": "dispatch",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 799.75,
+            "y": 482.7734375
+          },
+          "box": {
+            "left": 738,
+            "right": 861.5,
+            "top": 454.734375,
+            "bottom": 510.8125,
+            "width": 123.5,
+            "height": 56.078125
+          },
+          "label": "Inspect Dispatch · 0 dispatches",
+          "physical": {
+            "x": 799.7550668352601,
+            "y": 482.78898121387283
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.016348695988162455
+        },
+        {
+          "key": "review",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 726.640625,
+            "y": 651.6875
+          },
+          "box": {
+            "left": 673.90625,
+            "right": 779.375,
+            "top": 629.6875,
+            "bottom": 673.6875,
+            "width": 105.46875,
+            "height": 44
+          },
+          "label": "Inspect Needs review · 0 review slips",
+          "physical": {
+            "x": 726.6515534682081,
+            "y": 651.694815751445
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.013151107808164008
+        },
+        {
+          "key": "director",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 342.0859375,
+            "y": 203.71875
+          },
+          "box": {
+            "left": 276,
+            "right": 408.171875,
+            "top": 180.359375,
+            "bottom": 227.078125,
+            "width": 132.171875,
+            "height": 46.71875
+          },
+          "label": "Inspect Director · inactive in demonstration",
+          "physical": {
+            "x": 342.1070447976878,
+            "y": 203.7271676300578
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.022723875362101773
+        },
+        {
+          "key": "continuity",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 756.6796875,
+            "y": 203.71875
+          },
+          "box": {
+            "left": 690.59375,
+            "right": 822.765625,
+            "top": 180.359375,
+            "bottom": 227.078125,
+            "width": 132.171875,
+            "height": 46.71875
+          },
+          "label": "Inspect Continuity · inactive in demonstration",
+          "physical": {
+            "x": 756.6940932080925,
+            "y": 203.7271676300578
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.01668475116491349
+        }
+      ],
+      "hover": []
+    },
+    {
+      "kind": "native-keyboard-focus-and-return",
+      "order": [
+        "intake",
+        "completed",
+        "dispatch",
+        "review",
+        "director",
+        "continuity"
+      ],
+      "space": true,
+      "enter": true,
+      "escape": true
+    },
+    {
+      "kind": "six-real-touch-targets",
+      "viewport": [
+        390,
+        844
+      ],
+      "geometry": [
+        {
+          "key": "intake",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 102.515625,
+            "y": 475.875
+          },
+          "box": {
+            "left": 80.515625,
+            "right": 124.515625,
+            "top": 453.875,
+            "bottom": 497.875,
+            "width": 44,
+            "height": 44
+          },
+          "label": "Inspect Intake · pending 0; received 0",
+          "physical": {
+            "x": 102.5294436416185,
+            "y": 475.8793352601156
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.014482725449674346
+        },
+        {
+          "key": "completed",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 314.46875,
+            "y": 344.109375
+          },
+          "box": {
+            "left": 292.46875,
+            "right": 336.46875,
+            "top": 322.109375,
+            "bottom": 366.109375,
+            "width": 44,
+            "height": 44
+          },
+          "label": "Inspect Completed work · 0",
+          "physical": {
+            "x": 314.47010476878614,
+            "y": 334.6241871387283
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 9.485187958022467
+        },
+        {
+          "key": "dispatch",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 281.78125,
+            "y": 433.8125
+          },
+          "box": {
+            "left": 259.78125,
+            "right": 303.78125,
+            "top": 411.8125,
+            "bottom": 455.8125,
+            "width": 44,
+            "height": 44
+          },
+          "label": "Inspect Dispatch · 0 dispatches",
+          "physical": {
+            "x": 281.79253973988443,
+            "y": 433.81566112716763
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.011723947783407795
+        },
+        {
+          "key": "review",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 256.40625,
+            "y": 492.4375
+          },
+          "box": {
+            "left": 234.40625,
+            "right": 278.40625,
+            "top": 470.4375,
+            "bottom": 514.4375,
+            "width": 44,
+            "height": 44
+          },
+          "label": "Inspect Needs review · 0 review slips",
+          "physical": {
+            "x": 256.4152817919075,
+            "y": 492.4498735549133
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.015319207755404329
+        },
+        {
+          "key": "director",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 122.90625,
+            "y": 344.109375
+          },
+          "box": {
+            "left": 99.96875,
+            "right": 145.84375,
+            "top": 322.109375,
+            "bottom": 366.109375,
+            "width": 45.875,
+            "height": 44
+          },
+          "label": "Inspect Director · inactive in demonstration",
+          "physical": {
+            "x": 122.92395231213872,
+            "y": 336.9417449421965
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 7.167651917984226
+        },
+        {
+          "key": "continuity",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 266.828125,
+            "y": 344.109375
+          },
+          "box": {
+            "left": 243.890625,
+            "right": 289.765625,
+            "top": 322.109375,
+            "bottom": 366.109375,
+            "width": 45.875,
+            "height": 44
+          },
+          "label": "Inspect Continuity · inactive in demonstration",
+          "physical": {
+            "x": 266.84429190751445,
+            "y": 336.9417449421965
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 7.1676482903687795
+        }
+      ],
+      "events": [
+        {
+          "kind": "pointerdown",
+          "trusted": true,
+          "pointer": "touch",
+          "key": null,
+          "target": "<button id=\"status-intake\" class=\"physical-status-action\" data-status-target=\"intake\" type=\"button\" aria-label=\"Inspect Intake · pending 0; received 0\" aria-controls=\"work-panel\" aria-expanded=\"false\" title=\"Inspect Intake · pending 0; received 0\" style=\"left: 63.5294px; top: 131.77px; width: 44px; height: 44px;\">"
+        },
+        {
+          "kind": "pointerup",
+          "trusted": true,
+          "pointer": "touch",
+          "key": null,
+          "target": "<button id=\"status-intake\" class=\"physical-status-action\" data-status-target=\"intake\" type=\"button\" aria-label=\"Inspect Intake · pending 0; received 0\" aria-controls=\"work-panel\" aria-expanded=\"false\" title=\"Inspect Intake · pending 0; received 0\" style=\"left: 63.5294px; top: 131.77px; width: 44px; height: 44px;\">"
+        },
+        {
+          "kind": "click",
+          "trusted": true,
+          "pointer": "touch",
+          "key": null,
+          "target": "<button id=\"status-intake\" class=\"physical-status-action\" data-status-target=\"intake\" type=\"button\" aria-label=\"Inspect Intake · pending 0; received 0\" aria-controls=\"work-panel\" aria-expanded=\"false\" title=\"Inspect Intake · pending 0; received 0\" style=\"left: 63.5294px; top: 131.77px; width: 44px; height: 44px;\">"
+        },
+        {
+          "kind": "pointerdown",
+          "trusted": true,
+          "pointer": "touch",
+          "key": null,
+          "target": "<button id=\"status-completed\" class=\"physical-status-action\" data-status-target=\"completed\" type=\"button\" aria-label=\"Inspect Completed work · 0\" aria-controls=\"work-panel\" aria-expanded=\"false\" title=\"Inspect Completed work · 0\" style=\"left: 275.47px; top: 0px; width: 44px; height: 44px;\">"
+        },
+        {
+          "kind": "pointerup",
+          "trusted": true,
+          "pointer": "touch",
+          "key": null,
+          "target": "<button id=\"status-completed\" class=\"physical-status-action\" data-status-target=\"completed\" type=\"button\" aria-label=\"Inspect Completed work · 0\" aria-controls=\"work-panel\" aria-expanded=\"false\" title=\"Inspect Completed work · 0\" style=\"left: 275.47px; top: 0px; width: 44px; height: 44px;\">"
+        },
+        {
+          "kind": "click",
+          "trusted": true,
+          "pointer": "touch",
+          "key": null,
+          "target": "<button id=\"status-completed\" class=\"physical-status-action\" data-status-target=\"completed\" type=\"button\" aria-label=\"Inspect Completed work · 0\" aria-controls=\"work-panel\" aria-expanded=\"false\" title=\"Inspect Completed work · 0\" style=\"left: 275.47px; top: 0px; width: 44px; height: 44px;\">"
+        },
+        {
+          "kind": "pointerdown",
+          "trusted": true,
+          "pointer": "touch",
+          "key": null,
+          "target": "<button id=\"status-dispatch\" class=\"physical-status-action\" data-status-target=\"dispatch\" type=\"button\" aria-label=\"Inspect Dispatch · 0 dispatches\" aria-controls=\"work-panel\" aria-expanded=\"false\" title=\"Inspect Dispatch · 0 dispatches\" style=\"left: 242.793px; top: 89.7063px; width: 44px; height: 44px;\">"
+        },
+        {
+          "kind": "pointerup",
+          "trusted": true,
+          "pointer": "touch",
+          "key": null,
+          "target": "<button id=\"status-dispatch\" class=\"physical-status-action\" data-status-target=\"dispatch\" type=\"button\" aria-label=\"Inspect Dispatch · 0 dispatches\" aria-controls=\"work-panel\" aria-expanded=\"false\" title=\"Inspect Dispatch · 0 dispatches\" style=\"left: 242.793px; top: 89.7063px; width: 44px; height: 44px;\">"
+        },
+        {
+          "kind": "click",
+          "trusted": true,
+          "pointer": "touch",
+          "key": null,
+          "target": "<button id=\"status-dispatch\" class=\"physical-status-action\" data-status-target=\"dispatch\" type=\"button\" aria-label=\"Inspect Dispatch · 0 dispatches\" aria-controls=\"work-panel\" aria-expanded=\"false\" title=\"Inspect Dispatch · 0 dispatches\" style=\"left: 242.793px; top: 89.7063px; width: 44px; height: 44px;\">"
+        },
+        {
+          "kind": "pointerdown",
+          "trusted": true,
+          "pointer": "touch",
+          "key": null,
+          "target": "<button id=\"status-review\" class=\"physical-status-action\" data-status-target=\"review\" type=\"button\" aria-label=\"Inspect Needs review · 0 review slips\" aria-controls=\"work-panel\" aria-expanded=\"false\" title=\"Inspect Needs review · 0 review slips\" style=\"left: 217.415px; top: 148.34px; width: 44px; height: 44px;\">"
+        },
+        {
+          "kind": "pointerup",
+          "trusted": true,
+          "pointer": "touch",
+          "key": null,
+          "target": "<button id=\"status-review\" class=\"physical-status-action\" data-status-target=\"review\" type=\"button\" aria-label=\"Inspect Needs review · 0 review slips\" aria-controls=\"work-panel\" aria-expanded=\"false\" title=\"Inspect Needs review · 0 review slips\" style=\"left: 217.415px; top: 148.34px; width: 44px; height: 44px;\">"
+        },
+        {
+          "kind": "click",
+          "trusted": true,
+          "pointer": "touch",
+          "key": null,
+          "target": "<button id=\"status-review\" class=\"physical-status-action\" data-status-target=\"review\" type=\"button\" aria-label=\"Inspect Needs review · 0 review slips\" aria-controls=\"work-panel\" aria-expanded=\"false\" title=\"Inspect Needs review · 0 review slips\" style=\"left: 217.415px; top: 148.34px; width: 44px; height: 44px;\">"
+        },
+        {
+          "kind": "pointerdown",
+          "trusted": true,
+          "pointer": "touch",
+          "key": null,
+          "target": "<button id=\"status-director\" class=\"physical-status-action\" data-status-target=\"director\" type=\"button\" aria-label=\"Inspect Director · inactive in demonstration\" aria-controls=\"work-panel\" aria-expanded=\"false\" title=\"Inspect Director · inactive in demonstration\" style=\"left: 82.9801px; top: 0px; width: 45.8876px; height: 44px;\">"
+        },
+        {
+          "kind": "pointerup",
+          "trusted": true,
+          "pointer": "touch",
+          "key": null,
+          "target": "<button id=\"status-director\" class=\"physical-status-action\" data-status-target=\"director\" type=\"button\" aria-label=\"Inspect Director · inactive in demonstration\" aria-controls=\"work-panel\" aria-expanded=\"false\" title=\"Inspect Director · inactive in demonstration\" style=\"left: 82.9801px; top: 0px; width: 45.8876px; height: 44px;\">"
+        },
+        {
+          "kind": "click",
+          "trusted": true,
+          "pointer": "touch",
+          "key": null,
+          "target": "<button id=\"status-director\" class=\"physical-status-action\" data-status-target=\"director\" type=\"button\" aria-label=\"Inspect Director · inactive in demonstration\" aria-controls=\"work-panel\" aria-expanded=\"false\" title=\"Inspect Director · inactive in demonstration\" style=\"left: 82.9801px; top: 0px; width: 45.8876px; height: 44px;\">"
+        },
+        {
+          "kind": "pointerdown",
+          "trusted": true,
+          "pointer": "touch",
+          "key": null,
+          "target": "<button id=\"status-continuity\" class=\"physical-status-action\" data-status-target=\"continuity\" type=\"button\" aria-label=\"Inspect Continuity · inactive in demonstration\" aria-controls=\"work-panel\" aria-expanded=\"false\" title=\"Inspect Continuity · inactive in demonstration\" style=\"left: 226.9px; top: 0px; width: 45.8876px; height: 44px;\">"
+        },
+        {
+          "kind": "pointerup",
+          "trusted": true,
+          "pointer": "touch",
+          "key": null,
+          "target": "<button id=\"status-continuity\" class=\"physical-status-action\" data-status-target=\"continuity\" type=\"button\" aria-label=\"Inspect Continuity · inactive in demonstration\" aria-controls=\"work-panel\" aria-expanded=\"false\" title=\"Inspect Continuity · inactive in demonstration\" style=\"left: 226.9px; top: 0px; width: 45.8876px; height: 44px;\">"
+        },
+        {
+          "kind": "click",
+          "trusted": true,
+          "pointer": "touch",
+          "key": null,
+          "target": "<button id=\"status-continuity\" class=\"physical-status-action\" data-status-target=\"continuity\" type=\"button\" aria-label=\"Inspect Continuity · inactive in demonstration\" aria-controls=\"work-panel\" aria-expanded=\"false\" title=\"Inspect Continuity · inactive in demonstration\" style=\"left: 226.9px; top: 0px; width: 45.8876px; height: 44px;\">"
+        }
+      ],
+      "widths": {
+        "viewport": 390,
+        "document": 390
+      }
+    },
+    {
+      "kind": "settled-demo-local-and-split",
+      "facets": {
+        "intake": [
+          "work:sample-1",
+          "work:sample-2"
+        ],
+        "completed": [
+          "work:sample-1",
+          "work:sample-2"
+        ],
+        "dispatch": [
+          "work:sample-2"
+        ],
+        "review": [
+          "review:review-2"
+        ],
+        "director": [],
+        "continuity": []
+      }
+    },
+    {
+      "kind": "filtered-source-pages-and-role-independence",
+      "intakePages": [
+        50,
+        8
+      ],
+      "completed": "work:received-56",
+      "dispatch": [
+        "transfer:unbound-slip",
+        "transfer:dispatched-result"
+      ],
+      "review": "review:received-56"
+    },
+    {
+      "kind": "known-empty",
+      "key": "review",
+      "visible": "Needs review\nShow\nAll work\nIntake\nCompleted work\nDispatch\nNeeds review\nDirector\nContinuity\nAll work\nReturn to workstation\n\nUnresolved review slips 0\n\nReview queue as of sequence 5\n\nSaved observations · Not live · Source p40-browser-fixture · Run known-empty · Worker authored-worker · Queue review-desk · Position 5\n\nNo named unresolved review slips.",
+      "rows": []
+    },
+    {
+      "kind": "missing-review",
+      "key": "review",
+      "visible": "Needs review\nShow\nAll work\nIntake\nCompleted work\nDispatch\nNeeds review\nDirector\nContinuity\nAll work\nReturn to workstation\n\nUnresolved review slips unavailable\n\nSaved observations · Not live · Source p40-browser-fixture · Run missing-review · Worker authored-worker · Queue review-desk · Position 6\n\nNo named unresolved review slips.",
+      "rows": []
+    },
+    {
+      "kind": "previous-review",
+      "key": "review",
+      "visible": "Needs review\nShow\nAll work\nIntake\nCompleted work\nDispatch\nNeeds review\nDirector\nContinuity\nAll work\nReturn to workstation\n\nUnresolved review slips 1 (last known)\n\nReview queue as of sequence 7\n\nSaved observations · Not live · Source p40-browser-fixture · Run previous-review · Worker authored-worker · Queue review-desk · Position 8\n\nretained-note\nNeeds review (last known)",
+      "rows": [
+        "review:retained-note"
+      ]
+    },
+    {
+      "kind": "total-only",
+      "key": "completed",
+      "visible": "Completed work\nShow\nAll work\nIntake\nCompleted work\nDispatch\nNeeds review\nDirector\nContinuity\nAll work\nReturn to workstation\n\nCompleted 31\n\nCompleted as of sequence 9\n\nThe reported completion total and the named completions have different coverage.\n\nSaved observations · Not live · Source p40-browser-fixture · Run total-only · Worker authored-worker · Queue review-desk · Position 9\n\nNo named completion records.",
+      "rows": []
+    },
+    {
+      "kind": "stale-role",
+      "key": "continuity",
+      "visible": "Continuity\nShow\nAll work\nIntake\nCompleted work\nDispatch\nNeeds review\nDirector\nContinuity\nAll work\nReturn to workstation\n\nContinuity active (last known)\n\nContinuity as of sequence 10\n\nSaved observations · Not live · Source p40-browser-fixture · Run stale-role · Worker authored-worker · Queue review-desk · Position 11",
+      "rows": []
+    },
+    {
+      "kind": "unknown-role",
+      "key": "continuity",
+      "visible": "Continuity\nShow\nAll work\nIntake\nCompleted work\nDispatch\nNeeds review\nDirector\nContinuity\nAll work\nReturn to workstation\n\nContinuity unavailable\n\nSaved observations · Not live · Source p40-browser-fixture · Run unknown-role · Worker authored-worker · Queue review-desk · Position 12",
+      "rows": []
+    },
+    {
+      "kind": "open-facet-tracks-accepted-and-interrupted-fixture",
+      "first": "Needs review\nShow\nAll work\nIntake\nCompleted work\nDispatch\nNeeds review\nDirector\nContinuity\nAll work\nReturn to workstation\n\nUnresolved review slips 1\n\nReview queue as of sequence 2\n\nObservation fixture · Current · Source p40-browser-fixture · Run maintained-p40 · Worker authored-worker · Queue review-desk · Position 2\n\nnew-review",
+      "last": "Needs review\nShow\nAll work\nIntake\nCompleted work\nDispatch\nNeeds review\nDirector\nContinuity\nAll work\nReturn to workstation\n\nUnresolved review slips 1 (last known)\n\nReview queue as of sequence 2\n\nObservation fixture · Last known · Source p40-browser-fixture · Run maintained-p40 · Worker authored-worker · Queue review-desk · Position 2\n\nnew-review\nNeeds review (last known)",
+      "mode": "Observation fixture · Last known"
+    },
+    {
+      "kind": "manual-cinema-and-text-alternative",
+      "focusRestored": true,
+      "inspectionPreservedCinema": true,
+      "nativeSelections": [
+        "intake",
+        "completed"
+      ]
+    },
+    {
+      "kind": "cropped-indicators-and-equivalent-work-route",
+      "omitted": [
+        "completed",
+        "review",
+        "director",
+        "continuity"
+      ],
+      "targets": [
+        {
+          "key": "intake",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 161.078125,
+            "y": 692.6875
+          },
+          "box": {
+            "left": 75.96875,
+            "right": 246.1875,
+            "top": 670.6875,
+            "bottom": 714.6875,
+            "width": 170.21875,
+            "height": 44
+          },
+          "label": "Inspect Intake · pending 0; received 0",
+          "physical": {
+            "x": 161.0880301556109,
+            "y": 692.6969124058463
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.01366402179053252
+        },
+        {
+          "key": "completed",
+          "visible": false,
+          "enabled": true,
+          "center": null,
+          "box": null,
+          "label": "Inspect Completed work · 0",
+          "physical": {
+            "x": 1098.863973058497,
+            "y": 67.68385915345803
+          },
+          "inWorld": false,
+          "overStage": false,
+          "anchorHit": false,
+          "centerHit": false,
+          "error": null
+        },
+        {
+          "key": "dispatch",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 954.2578125,
+            "y": 506.5625
+          },
+          "box": {
+            "left": 859.40625,
+            "right": 1049.109375,
+            "top": 463.5,
+            "bottom": 549.625,
+            "width": 189.703125,
+            "height": 86.125
+          },
+          "label": "Inspect Dispatch · 0 dispatches",
+          "physical": {
+            "x": 954.2752273512176,
+            "y": 506.57735676136974
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.0228910550505852
+        },
+        {
+          "key": "review",
+          "visible": false,
+          "enabled": true,
+          "center": null,
+          "box": null,
+          "label": "Inspect Needs review · 0 review slips",
+          "physical": {
+            "x": 841.9882227062028,
+            "y": 766.0167373567008
+          },
+          "inWorld": false,
+          "overStage": false,
+          "anchorHit": false,
+          "centerHit": false,
+          "error": null
+        },
+        {
+          "key": "director",
+          "visible": false,
+          "enabled": true,
+          "center": null,
+          "box": null,
+          "label": "Inspect Director · inactive in demonstration",
+          "physical": {
+            "x": 251.32781471050868,
+            "y": 77.9383801256055
+          },
+          "inWorld": false,
+          "overStage": false,
+          "anchorHit": false,
+          "centerHit": false,
+          "error": null
+        },
+        {
+          "key": "continuity",
+          "visible": false,
+          "enabled": true,
+          "center": null,
+          "box": null,
+          "label": "Inspect Continuity · inactive in demonstration",
+          "physical": {
+            "x": 888.1335670808664,
+            "y": 77.9383801256055
+          },
+          "inWorld": false,
+          "overStage": false,
+          "anchorHit": false,
+          "centerHit": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "kind": "existing-character-prop-hover",
+      "rgba": "rgba(111, 194, 206, 0.08)",
+      "hover": true
+    },
+    {
+      "kind": "camera-activation",
+      "view": "0.943 0.551 1533.962 863.853",
+      "chosen": "review",
+      "geometry": [
+        {
+          "key": "intake",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 283.046875,
+            "y": 604.171875
+          },
+          "box": {
+            "left": 227.5625,
+            "right": 338.53125,
+            "top": 582.171875,
+            "bottom": 626.171875,
+            "width": 110.96875,
+            "height": 44
+          },
+          "label": "Inspect Intake · pending 0; received 0",
+          "physical": {
+            "x": 283.0543032763455,
+            "y": 604.1803522175799
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.011271313470984394
+        },
+        {
+          "key": "completed",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 894.3828125,
+            "y": 196.71875
+          },
+          "box": {
+            "left": 843.25,
+            "right": 945.515625,
+            "top": 174.71875,
+            "bottom": 218.71875,
+            "width": 102.265625,
+            "height": 44
+          },
+          "label": "Inspect Completed work · 0",
+          "physical": {
+            "x": 894.3960989535299,
+            "y": 196.73057150107473
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.017784199027828403
+        },
+        {
+          "key": "dispatch",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 800.1328125,
+            "y": 482.8359375
+          },
+          "box": {
+            "left": 738.296875,
+            "right": 861.96875,
+            "top": 454.765625,
+            "bottom": 510.90625,
+            "width": 123.671875,
+            "height": 56.140625
+          },
+          "label": "Inspect Dispatch · 0 dispatches",
+          "physical": {
+            "x": 800.1378231848224,
+            "y": 482.84789085573294
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.012961083120940018
+        },
+        {
+          "key": "review",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 726.9296875,
+            "y": 651.96875
+          },
+          "box": {
+            "left": 674.125,
+            "right": 779.734375,
+            "top": 629.96875,
+            "bottom": 673.96875,
+            "width": 105.609375,
+            "height": 44
+          },
+          "label": "Inspect Needs review · 0 review slips",
+          "physical": {
+            "x": 726.9372473218899,
+            "y": 651.9779885116407
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.011937378453489127
+        },
+        {
+          "key": "director",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 341.8671875,
+            "y": 203.40625
+          },
+          "box": {
+            "left": 275.6875,
+            "right": 408.046875,
+            "top": 180.015625,
+            "bottom": 226.796875,
+            "width": 132.359375,
+            "height": 46.78125
+          },
+          "label": "Inspect Director · inactive in demonstration",
+          "physical": {
+            "x": 341.88216333057426,
+            "y": 203.41555559814617
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.017631496199894327
+        },
+        {
+          "key": "continuity",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 757.0078125,
+            "y": 203.40625
+          },
+          "box": {
+            "left": 690.828125,
+            "right": 823.1875,
+            "top": 180.015625,
+            "bottom": 226.796875,
+            "width": 132.359375,
+            "height": 46.78125
+          },
+          "label": "Inspect Continuity · inactive in demonstration",
+          "physical": {
+            "x": 757.0196757587115,
+            "y": 203.41555559814617
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.015077501918896565
+        }
+      ]
+    },
+    {
+      "kind": "camera-cancel",
+      "view": "0.943 0.551 1533.962 863.853",
+      "chosen": "review",
+      "geometry": [
+        {
+          "key": "intake",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 283.046875,
+            "y": 604.171875
+          },
+          "box": {
+            "left": 227.5625,
+            "right": 338.53125,
+            "top": 582.171875,
+            "bottom": 626.171875,
+            "width": 110.96875,
+            "height": 44
+          },
+          "label": "Inspect Intake · pending 0; received 0",
+          "physical": {
+            "x": 283.0543032763455,
+            "y": 604.1803522175799
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.011271313470984394
+        },
+        {
+          "key": "completed",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 894.3828125,
+            "y": 196.71875
+          },
+          "box": {
+            "left": 843.25,
+            "right": 945.515625,
+            "top": 174.71875,
+            "bottom": 218.71875,
+            "width": 102.265625,
+            "height": 44
+          },
+          "label": "Inspect Completed work · 0",
+          "physical": {
+            "x": 894.3960989535299,
+            "y": 196.73057150107473
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.017784199027828403
+        },
+        {
+          "key": "dispatch",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 800.1328125,
+            "y": 482.8359375
+          },
+          "box": {
+            "left": 738.296875,
+            "right": 861.96875,
+            "top": 454.765625,
+            "bottom": 510.90625,
+            "width": 123.671875,
+            "height": 56.140625
+          },
+          "label": "Inspect Dispatch · 0 dispatches",
+          "physical": {
+            "x": 800.1378231848224,
+            "y": 482.84789085573294
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.012961083120940018
+        },
+        {
+          "key": "review",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 726.9296875,
+            "y": 651.96875
+          },
+          "box": {
+            "left": 674.125,
+            "right": 779.734375,
+            "top": 629.96875,
+            "bottom": 673.96875,
+            "width": 105.609375,
+            "height": 44
+          },
+          "label": "Inspect Needs review · 0 review slips",
+          "physical": {
+            "x": 726.9372473218899,
+            "y": 651.9779885116407
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.011937378453489127
+        },
+        {
+          "key": "director",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 341.8671875,
+            "y": 203.40625
+          },
+          "box": {
+            "left": 275.6875,
+            "right": 408.046875,
+            "top": 180.015625,
+            "bottom": 226.796875,
+            "width": 132.359375,
+            "height": 46.78125
+          },
+          "label": "Inspect Director · inactive in demonstration",
+          "physical": {
+            "x": 341.88216333057426,
+            "y": 203.41555559814617
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.017631496199894327
+        },
+        {
+          "key": "continuity",
+          "visible": true,
+          "enabled": true,
+          "center": {
+            "x": 757.0078125,
+            "y": 203.40625
+          },
+          "box": {
+            "left": 690.828125,
+            "right": 823.1875,
+            "top": 180.015625,
+            "bottom": 226.796875,
+            "width": 132.359375,
+            "height": 46.78125
+          },
+          "label": "Inspect Continuity · inactive in demonstration",
+          "physical": {
+            "x": 757.0196757587115,
+            "y": 203.41555559814617
+          },
+          "inWorld": true,
+          "overStage": true,
+          "anchorHit": true,
+          "centerHit": true,
+          "error": 0.015077501918896565
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "run": "different-identities",
+      "sha256": "e25a3902130faa1954da5e6f7c69f1fb2de9b2104f0ae489cb81ddcc85a56d6a",
+      "mode": "Saved observations · Not live"
+    },
+    {
+      "run": "known-empty",
+      "sha256": "c0ead8a2d796ea4cc557136143df23a3d1fbc69ac647359d941a45e8d11d32bd",
+      "mode": "Saved observations · Not live"
+    },
+    {
+      "run": "missing-review",
+      "sha256": "fa85b76715af02737f3e2989d96841261d331417e28873cdefd55f9a0f20b341",
+      "mode": "Saved observations · Not live"
+    },
+    {
+      "run": "previous-review",
+      "sha256": "ca139c02a901c124ced6941d0cca52b7de411b8af0fa1a4f4db724c113acee28",
+      "mode": "Saved observations · Not live"
+    },
+    {
+      "run": "total-only",
+      "sha256": "1c557c77d701b7e601a6312b15a5b80c462ad5791474a35deb10d3d02867c61f",
+      "mode": "Saved observations · Not live"
+    },
+    {
+      "run": "stale-role",
+      "sha256": "3be5fd616cb53656d5b18be31ba21944cd0cece02f4c0205a20704929dbebc71",
+      "mode": "Saved observations · Not live"
+    },
+    {
+      "run": "unknown-role",
+      "sha256": "cb008b8304fd154b0f60fa430c62bcf64bd50c425d3465e93c35df8b3c92dab9",
+      "mode": "Saved observations · Not live"
+    }
+  ],
+  "evidence": [
+    {
+      "file": "keyboard-focused-indicator.png",
+      "sha256": "657955cc20e5c72db8be153893e94d1da99a4873cab7bc57a61480dcb6582ada",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "view": "0 0 1536 865"
+    },
+    {
+      "file": "touch-review-panel.png",
+      "sha256": "b0ebe59efbe5abf74bee872151f557f746bc823af119278364c17109ed071b46",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "view": "0 0 1536 865"
+    },
+    {
+      "file": "saved-completed-panel.png",
+      "sha256": "595ec3cfdf06616312554da4199f4f671e2a9103be05c79a1193c9985559d313",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "view": "0 0 1536 865"
+    },
+    {
+      "file": "saved-dispatch-panel.png",
+      "sha256": "e3f99d4236f103fd00a89e3bcc8b123651746620d156b5360549f689fe312a4d",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "view": "0 0 1536 865"
+    },
+    {
+      "file": "saved-last-known-role.png",
+      "sha256": "d65935db80f1e3bce64013a3baa0ffa56936fb3405ed1ee16956a4f11c569634",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "view": "0 0 1536 865"
+    },
+    {
+      "file": "cinema-dispatch-panel.png",
+      "sha256": "0474a49ea348e0e26a6d3dfaa245f170c266c164f540094b2b2567c7333113c2",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "view": "0 0 1536 865"
+    },
+    {
+      "file": "held-target-geometry.png",
+      "sha256": "7bbb3cf8ffcd9af4527a38616b59f4f35a17c4ca03c4f86981e925f45d00b682",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "view": "248 145 1000 563.151"
+    },
+    {
+      "file": "camera-activation-work.png",
+      "sha256": "c46afddc5e59e4a1df68538331c35026e0ca391c7ad78848f7931c05368cfb7d",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "view": "0 0 1536 865"
+    }
+  ],
+  "served": {
+    "visualizer/prototype/index.html": "36daaf5e50041bae29509963b861459949675a4f014ea84d0bbc5fcf1d0db26a",
+    "visualizer/prototype/styles.css": "121bd00603557d1479dc177e7c271614fafdc91fddfaedb47859c5cc0139a9d2",
+    "visualizer/prototype/c18-ledger.css": "e6369775253251d2bf03e6f14bec2e7d592261defd2248cd9ffe270b40219d97",
+    "visualizer/prototype/c18-controls.css": "b985f6cbb88d378f1806a68ae670cc022a1adbb4596f93c50a498e1c8b298eb0",
+    "visualizer/prototype/polish.css": "ffac8cf379da26e78b242d1355b07d0b857ec063ffc61c2212acb0b65c78b66b",
+    "visualizer/prototype/app.js": "d943451d4e757f9a74e598814eba9003c113dfa08cf0d4887d081253794929be",
+    "visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg": "37007858b0f0e36d354ac445a2b4fc9e5947586a6bab405c5f12906eb2bdb260",
+    "visualizer/assets/continuation-20261127/cast-and-room/nexus-portrait.png": "af2d55e7e593f955115bc4948e2ea132df88b6284a0e93d926bc3c19f509a85c",
+    "visualizer/assets/continuation-20261127/cast-and-room/atlas-portrait.png": "dee9899ddaff9d29508afbff26ab0188030f75279517062899a769e845ccccf8",
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-portrait.png": "667e356ae5de76f8930555f7642e8fb45392ee745389c59b691718368d610602",
+    "visualizer/assets/recovered-20261127/bright-room-intake-role-panels.jpeg": "b907612aa28c3250a91790ffc324681e897fb3bce7ea6a79fe16d2dd60af7495",
+    "visualizer/assets/continuation-20261127/cast-and-room/study-registered.png": "d96df1b2865fddd1baae6c87cdcfc156165e4a883a3a069ee7e8344a3534e775",
+    "visualizer/prototype/entertainment-director.mjs": "18c4be5a8ff7dcfd6d7d389dbeae61233674dc2037c7f569ebdea015e97e02a2",
+    "visualizer/prototype/desk-props.mjs": "59db17ab824ed8e778b5238761dedfa2b3134e826db3eff734c2511472182a74",
+    "visualizer/prototype/presentation-camera.mjs": "fdad4ed7e36b722dd6b3734ccd994bbb154c64a8a549f7d1e8b760b8cfc099f3",
+    "visualizer/prototype/physical-status.mjs": "d24f0d33db336cf2e808b5e72f92e7bc7b27bb08f98bc919985b1ef61c5ea412",
+    "visualizer/prototype/presentation-shots.mjs": "8f4963b3482c908d48e0721ad3e0c150d0e19467b98db4edf59c180d2a533005",
+    "visualizer/prototype/desk-gestures.mjs": "4f2f94e17526b2bdd62a9756bdedf79945e88e1ae9d8014a9f6713959e784e9d",
+    "visualizer/prototype/desk-policy.mjs": "25eeedb5ee3a2055d2998aff71fe1adfbf953fbb493458d9dd9dd35264aaa260",
+    "visualizer/prototype/atmosphere.mjs": "4afa4678227fee4025aec00af0c84df3085cda674f241f84b5108b24a59b0d1c",
+    "visualizer/prototype/character-audio-polish.mjs": "db6a7e2a55889fcfe384d9905c1ef7e1e22cf41d06ca6e765ebb86d57a6ebcfc",
+    "visualizer/prototype/polish.mjs": "72998e2046ce2d0026dc5c1c65b5032274e39b3b4ecc65de4f3b397b29b517d0",
+    "visualizer/prototype/sandbox-control.mjs": "ac29502f5a003a8d69041bc001c7c03edb59875c6106ea9c99552c44f540e416",
+    "visualizer/prototype/mechanical-polish.mjs": "5e40f9ce3e13ad2aeb329ccbd787b596c1144530ecacafc8c40975ec5a6221eb",
+    "visualizer/prototype/scene.js": "622edc6ff767573e8752720ea5de5178b3bfb3ec702e87703024ab777d631c37",
+    "visualizer/prototype/pixel-rig.js": "016e56647a1dc9f93b327c5368d2119051d9511e795546268e5a5ee81aeaa19f",
+    "visualizer/prototype/pixel-head.js": "5fc75c454c3f5f588bf1ecdcc9d211216ec62deda99255a5ccda253d50655f10",
+    "visualizer/prototype/preview-state.js": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+    "visualizer/prototype/observations.js": "ef3f8efe21194eb73624c004067cce39eec9452e12e489e3923ad9912df19207",
+    "visualizer/prototype/motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+    "visualizer/prototype/c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+    "visualizer/prototype/work-list.js": "4d5a463aaaec82de5c545cc5629232ebcd460eda492b0efe4fd07307c88f9867",
+    "visualizer/prototype/sound.js": "faf63409c8c378051b737b404fe14bb754fea185f5c75fb32666a34868691346",
+    "visualizer/prototype/awareness.js": "5ba2fde585a049042530a2526a55d46f1ba46325906350eb70731f59790ad2f6",
+    "visualizer/prototype/appearance.js": "a1d63b7119f29aa0fffda2edc46ce518629a2c22b29edcb0f0162bead9594782",
+    "visualizer/prototype/environment.js": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+    "visualizer/prototype/living-workshop.mjs": "2f025cdc9acd1f81b1abecd5723d7859b9c95fab4aa16084e954c8a9285df479",
+    "visualizer/prototype/automatic-dj.mjs": "27506f978d80404b27af6620e00913b4ccc13b1da43a89a5a1f0780396d786a4",
+    "visualizer/prototype/office-comedy.mjs": "235aa21d90e2e9dba623b289cf00a455247bb7004c8e146372c31df55c761ec4",
+    "visualizer/prototype/observation-feed.mjs": "e2f1bf00d7411836529e606d0dc7976fa6ffe02808e1fa3be4347d2b6158e787",
+    "visualizer/prototype/grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+    "visualizer/prototype/scene-finishing.js": "d8f306b10af3f3e4d8e4b9c595a387db855d9e35e046b0f3c4c33e5412204ce5",
+    "visualizer/prototype/personality.js": "f720e6b83cac30c24237280c8ca4164566eea296ff503652e5f48b1709ef8e68",
+    "visualizer/prototype/ceiling-impact.mjs": "aa869271b3c5657459c8aee886d3930c13065adead02476f5a47bb7200a7a3c2",
+    "visualizer/prototype/colleague-exchange.mjs": "18c69722d546e14481a2345825dd4c9bbcd4301449cba84903f4b66fd07f9697",
+    "visualizer/prototype/office-vehicles.mjs": "734349a2e6ef132eed973135299e311779f111c86e8dd98c2ba05bac1eee6d31",
+    "visualizer/prototype/automatic-dj-core.mjs": "5f07c933453217238c3184c759c7094c98e8df7a1c994173dee5a4815ffe06d0",
+    "visualizer/prototype/c18-dj-library.mjs": "4af1a0e2daf7d8d9c5a30efcfab05f3444d0215bdef05448436fbd136ecf13d9",
+    "visualizer/prototype/observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+    "visualizer/assets/recovered-20261127/pixel-armless-body-with-head.jpeg": "3604581b82be629799e0c212685472a920ffa1a3b24e224378cca194d649e9df",
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-left.png": "3d4e5c65d9d708cd02d3375abcb791d6091858de30369924947010a850e242ad",
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-right.png": "ca3bcd08ff47c57b3fb74ac4013757015d201f7ae9b37cb54dd2289236261793",
+    "visualizer/assets/recovered-20261127/shared-chair-brown-brass.png": "4de5eed93e13c081d090036dc3629d4e2ae0e2a61b3a5bdc528162d758eacd31",
+    "visualizer/assets/generated-20261127/pixel-front-expression-study-v1.png": "7c909f869336b3947e0ee03195f4c9ca2d1489e65a0bebbe76413025c4c5c991",
+    "visualizer/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png": "602f74cbaa99d31900fde944689c68670679f3929cf732fabec39d3576cb77c8",
+    "visualizer/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png": "c949e0868ca369909d9d06911ce68cee62169ad057f657013c9a1514a98e9ef6",
+    "visualizer/assets/generated-20261127/pixel-head-down-thinking-hard-v1.png": "e41b7e989dd7b411fb2d3fa14d988d5c2a86382b77faeca9f0102b344ebe7db6",
+    "visualizer/assets/generated-20261127/pixel-head-down-working-v1.png": "cfbdaf40fd1a31207af854e5565d2ddecab4f325a3c63c81c4d8f740eac210ef",
+    "visualizer/assets/c18-environments/observatory.webp": "44b64d0e09eac0a5bda3d28358e710aa9a2ab380125555cab0cc7db6c6d0ce95",
+    "visualizer/assets/c18-environments/conservatory.webp": "8eda962797984c8649e928561df8705a82fb9afdc586a7580b2b13fc73a8a40d",
+    "visualizer/prototype/automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f",
+    "visualizer/prototype/cast-rig.js": "d579e8a07281ec7c80dfe37e5483cfd40533d25570cca0aea342acd06744a571",
+    "visualizer/prototype/cast-registration.json": "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26",
+    "visualizer/prototype/cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+    "visualizer/assets/continuation-20261127/cast-and-room/nexus-parts.png": "af5fb03ea5f86182701ffea25c8f873f18828e7422c54f85f466557183866049",
+    "visualizer/assets/continuation-20261127/cast-and-room/atlas-parts.png": "fd70a72ecd14afa82a22473d6a5e529f398f156e451e6267285cd0f0ed1faf85",
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-parts.png": "9b0a8e1b1e9bdb809fe8ded714673969947f8ac2e4b7a237d1d0d505a53b7ad8"
+  },
+  "errors": [],
+  "method": "Headless Chromium on Windows Splatter. Native mouse and keyboard, Chromium-emulated coarse-pointer touch, controlled animation clock, actual SVG screen transform, authored saved and maintained fixture sources."
+}

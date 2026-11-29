@@ -1,0 +1,63 @@
+{
+  "scope": "Independent non-author integration review on Windows Splatter",
+  "timestamp": "2026-11-29T09:14:32.633629+00:00",
+  "browser": "147.0.7727.15",
+  "url": "http://127.0.0.1:8813/prototype/",
+  "viewport": [
+    1440,
+    960
+  ],
+  "reducedMotion": "reduce",
+  "before": {
+    "method": "Fresh context, physical clicks and native ArrowDown via Playwright. The initial run did not capture its own served-byte digest.",
+    "evidence": [
+      "ArrowDown selected intake and moved focus to work-heading. A second ArrowDown left intake selected.",
+      "Physical Intake then Director then Return focused status-intake.",
+      "Header Work details then Return focused workstation.",
+      "Saved All work showed source, run, worker, queue and Position 20 without either previous role-state label."
+    ]
+  },
+  "after": {
+    "passed": true,
+    "servedAppSha256": "d943451d4e757f9a74e598814eba9003c113dfa08cf0d4887d081253794929be",
+    "diskAppSha256": "d943451d4e757f9a74e598814eba9003c113dfa08cf0d4887d081253794929be",
+    "selectorArrowSteps": [
+      [
+        "intake",
+        "work-view"
+      ],
+      [
+        "completed",
+        "work-view"
+      ],
+      [
+        "dispatch",
+        "work-view"
+      ],
+      [
+        "review",
+        "work-view"
+      ],
+      [
+        "director",
+        "work-view"
+      ],
+      [
+        "continuity",
+        "work-view"
+      ]
+    ],
+    "physicalReturnFocus": "status-director",
+    "headerReturnFocus": "inspect-work",
+    "allWorkSource": "Saved observations · Not live · Source authored-example · Run sample-run · Worker sample-worker · Queue sample-review · Position 20 · Director: active · Continuity: active",
+    "cinemaFirstEscape": [
+      "workshop-cinema",
+      "status-director"
+    ],
+    "cinemaSecondEscape": [
+      "",
+      "cinema-toggle"
+    ]
+  },
+  "scopeLimits": "Keyboard and click assertions in Chromium. The independent D2 harness owns trusted touch, source fixtures, camera phases and full rendered regression."
+}

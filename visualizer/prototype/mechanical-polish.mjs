@@ -1,0 +1,161 @@
+// Fixed-camera mechanical polish. The caller owns the factual sequence and the hands.
+import {routePoint} from './motion.js';
+const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
+const tau=2*Math.PI;
+export const STAMP_REST=Object.freeze({x:870,y:578,rotation:0,scale:1});
+export const STAMP_GRIP=Object.freeze({x:0,y:-34});
+export const STAMP_MARK=Object.freeze({x:32,y:20});
+// Exactly monotonic, with a gentle accelerating middle and braked ends.
+export function travelProgress(time){
+ const t=clamp(time);
+ if(t===0||t===1)return t;
+ return t-.078*Math.sin(tau*t);
+}
+export function travelTime(distance){
+ if(distance<=0)return 0;if(distance>=1)return 1;
+ let lo=0,hi=1;
+ for(let i=0;i<32;i++){const mid=(lo+hi)/2;if(travelProgress(mid)<distance)lo=mid;else hi=mid;}
+ return (lo+hi)/2;
+}
+export function capsulePose(route,time,{reduced=false}={}){
+ const progress=reduced?clamp(time):travelProgress(time);
+ const p=routePoint(route,progress);
+ if(!p)return null;
+ if(reduced||progress===0||progress===1)return {...p,progress};
+ const before=routePoint(route,Math.max(0,progress-.018)),after=routePoint(route,Math.min(1,progress+.018));
+ const tangent=Math.atan2(after.y-before.y,after.x-before.x)*180/Math.PI;
+ const recoil=2.2*Math.sin(progress*10*Math.PI)*Math.sin(Math.PI*progress);
+ return {...p,rotation:tangent+recoil,progress};
+}
+// The preprinted form contains generic prompts, never actual task contents.
+const rows=[
+ [[-3,-18],[0,-15],[3,-12],[7,-18],[10,-21]],
+ [[13,-18],[16,-15],[19,-12],[22,-18],[25,-21]],
+ [[-3,-7],[4,-4],[11,-6],[18,-3],[25,-4]]
+];
+export function documentStroke(row,index){
+ const point=rows[row]?.[index];
+ if(!point)throw RangeError('Unknown generic document stroke');
+ return {x:point[0],y:point[1]};
+}
+export function stampContact(paper){
+ if(!paper?.visible||paper.rotation!==0||paper.scale!==1)return null;
+ return {x:paper.x+STAMP_MARK.x,y:paper.y+STAMP_MARK.y};
+}
+export function stampImpression(paper,stamp,tolerance=3){
+ const target=stampContact(paper);
+ if(!target||!stamp?.visible||stamp.rotation!==0||stamp.scale!==1)return null;
+ if(Math.hypot(stamp.x-target.x,stamp.y-target.y)>tolerance)return null;
+ return {x:stamp.x-paper.x,y:stamp.y-paper.y};
+}
+const ns='http://www.w3.org/2000/svg';
+function add(parent,tag,attrs={},text){
+ const el=parent.ownerDocument.createElementNS(ns,tag);
+ for(const [key,v] of Object.entries(attrs))el.setAttribute(key,String(v));
+ if(text!==undefined)el.textContent=text;
+ parent.append(el);return el;
+}
+export function drawStamp(parent){
+ // Local origin is the centre of the pad on the desk/paper; pinch is on its handle.
+ add(parent,'ellipse',{cx:1,cy:2,rx:21,ry:6,fill:'#30291f',opacity:.27});
+ add(parent,'rect',{x:-20,y:-9,width:40,height:10,rx:3,fill:'#43352e',stroke:'#271d17','stroke-width':1});
+ add(parent,'ellipse',{cx:0,cy:-9,rx:19.5,ry:4.8,fill:'#997654',stroke:'#523c2a','stroke-width':.9});
+ add(parent,'path',{d:'M-8 -9 L-7 -33 Q-8 -40 0 -42 Q8 -40 7 -33 L8 -9Z',fill:'#a36f3c',stroke:'#55351d','stroke-width':1});
+ add(parent,'rect',{x:-13,y:-39,width:26,height:10,rx:4.5,fill:'#6f4b31',stroke:'#49301e','stroke-width':1});
+ add(parent,'path',{d:'M-10 -37 H8 M-16 -10 H14',fill:'none',stroke:'#e6bb83','stroke-width':1,opacity:.75});
+}
+export function drawGenericForm(parent){
+ const g=add(parent,'g',{'data-document-form':'generic'});
+ add(g,'path',{d:'M-49 -9 H-17 M-51 4 H-17 M-53 14 H-16',stroke:'#86817a','stroke-width':1.6,fill:'none'});
+ add(g,'path',{d:'M-8 -24 H11 V-10 H-8Z M12 -24 H30 V-10 H12Z',stroke:'#88918a','stroke-width':.9,fill:'none'});
+ add(g,'path',{d:'M-8 -9 V2 H28 M-8 -4 H28',stroke:'#aca99c','stroke-width':.7,fill:'none'});
+ add(g,'text',{x:-44,y:-22,fill:'#5c645e','font-size':4.8,'letter-spacing':.45},'WORK SHEET');
+ return g;
+}
+export function createImpression(parent){
+ const g=add(parent,'g',{'data-document-stamp':'none',display:'none','pointer-events':'none'});
+ const outline=add(g,'rect',{x:-18,y:-5,width:36,height:10,rx:1.3,fill:'none','stroke-width':1.15});
+ const word=add(g,'text',{x:0,y:2.5,'font-size':7,'font-family':'Arial, sans-serif','font-weight':700,'text-anchor':'middle','letter-spacing':.8});
+ return (type,position=STAMP_MARK)=>{
+  const valid=type==='done'||type==='review';
+  g.setAttribute('data-document-stamp',valid?type:'none');
+  g.setAttribute('display',valid?'inline':'none');
+  if(!valid)return;
+  const color=type==='done'?'#3e7560':'#a44e40';
+  g.setAttribute('transform','translate('+position.x+' '+position.y+')');
+  outline.setAttribute('stroke',color);word.setAttribute('fill',color);
+  word.textContent=type==='done'?'DONE':'REVIEW';
+ };
+}
+export function createMechanicalEffects({tubeLayer,fixtureLayer,anchors}){
+ const families={};
+ for(const kind of ['intake','outlet']){
+  const route=kind==='intake'?anchors.intakeRoute:anchors.outboundRoute;
+  const flow=add(tubeLayer,'g',{'data-mechanical-flow':kind,display:'none'});
+  const rings=Array.from({length:4},()=>add(flow,'ellipse',{rx:5,ry:23,fill:'none',stroke:'#d2f8f2','stroke-width':1.8}));
+  const mist=Array.from({length:7},()=>add(flow,'circle',{r:1.8,fill:'#c3ebe8'}));
+  const at=kind==='intake'?{x:276,y:423,rotation:24}:{x:1152,y:478,rotation:-39};
+  const valve=add(fixtureLayer,'g',{'data-mechanical-valve':kind,transform:'translate('+at.x+' '+at.y+') rotate('+at.rotation+')',display:'none'});
+  // Two small opposed catches move away from the fixed rim, never cover a hand.
+  const jaws=[-1,1].map(side=>add(valve,'g',{'data-catch-side':side}));
+  for(const jaw of jaws){
+   add(jaw,'rect',{x:-7,y:-2,width:14,height:4,rx:1.6,fill:'#b18b56',stroke:'#68482f','stroke-width':.6});
+   add(jaw,'path',{d:'M-5 -1 H5',stroke:'#f6d7a3','stroke-width':.8});
+  }
+  const puff=add(fixtureLayer,'g',{'data-mechanical-vent':kind,display:'none','pointer-events':'none'});
+  const particles=Array.from({length:5},()=>add(puff,'ellipse',{rx:5,ry:2.5,fill:'#d4eee9',opacity:0}));
+  families[kind]={route,flow,rings,mist,valve,jaws,at,puff,particles,ventStart:null};
+ }
+ function valveAt(f,openness){
+  f.valve.setAttribute('display','inline');
+  f.jaws.forEach((jaw,i)=>jaw.setAttribute('transform','translate(0 '+((i?1:-1)*(12+openness*7))+')'));
+ }
+ function travel(kind,progress,reduced=false){
+  const f=families[kind];if(!f)return;
+  if(reduced||progress>=1){f.flow.setAttribute('display','none');f.valve.setAttribute('display','none');return;}
+  f.flow.setAttribute('display','inline');
+  for(let i=0;i<f.rings.length;i++){
+   const q=progress-.07-i*.063,el=f.rings[i];
+   el.setAttribute('display',q>=0?'inline':'none');
+   if(q<0)continue;
+   const pos=routePoint(f.route,q);
+   el.setAttribute('transform','translate('+pos.x+' '+pos.y+') rotate('+pos.rotation+')');
+   el.setAttribute('opacity',String(.39-i*.07));
+  }
+  for(let i=0;i<f.mist.length;i++){
+   const q=progress-.045-i*.028,el=f.mist[i];
+   el.setAttribute('display',q>=0?'inline':'none');
+   if(q<0)continue;
+   const pos=routePoint(f.route,q),a=pos.rotation*Math.PI/180,offset=Math.sin(i*2.3+progress*9)*15;
+   el.setAttribute('cx',pos.x-Math.sin(a)*offset);el.setAttribute('cy',pos.y+Math.cos(a)*offset);
+   el.setAttribute('opacity',String(.15-i*.012));
+  }
+  if(kind==='intake'&&progress>.76)valveAt(f,clamp((progress-.76)/.14));
+  else if(kind==='outlet'&&progress<.25)valveAt(f,1-clamp(progress/.25));
+  else f.valve.setAttribute('display','none');
+ }
+ function vent(kind,time,reduced=false){
+  if(reduced)return;
+  const f=families[kind];if(f)f.ventStart=time;
+ }
+ function tick(time,reduced=false){
+  if(reduced){clear();return;}
+  for(const f of Object.values(families)){
+   const t=f.ventStart===null?2:(time-f.ventStart)/530;
+   f.puff.setAttribute('display',t>=0&&t<1?'inline':'none');
+   if(t<0||t>=1){f.ventStart=null;continue;}
+   f.particles.forEach((el,i)=>{
+    const spread=(i-2)*7,dx=(i-2)*9*t;
+    el.setAttribute('cx',f.at.x+spread+dx);
+    el.setAttribute('cy',f.at.y-10-23*t-i*1.4);
+    el.setAttribute('rx',String(4+t*9));el.setAttribute('ry',String(2+t*4));
+    el.setAttribute('opacity',String(.27*Math.sin(Math.PI*t)*(1-i*.09)));
+   });
+  }
+ }
+ function clear(){
+  for(const f of Object.values(families)){f.ventStart=null;for(const el of [f.flow,f.valve,f.puff])el.setAttribute('display','none');}
+ }
+ function dispose(){clear();for(const f of Object.values(families))for(const el of [f.flow,f.valve,f.puff])el.remove();}
+ return {travel,vent,tick,clear,dispose};
+}

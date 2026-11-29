@@ -1,0 +1,4156 @@
+{
+  "completed": true,
+  "failure": null,
+  "head": "8c11f762b26dd43974dfa32fdf498b1fee739c7d",
+  "harness": {
+    "polish-d1-browser.mjs": "0a12a9dc57a8298c303c462fa590063d702906a102761056d452a334813d2e69",
+    "polish-d1-native.mjs": "e50b18fceb2ef546f5fe7902c0073e12e966bb79288ae281ff036c61d2fe1aa1",
+    "polish-a-review-browser.mjs": "c04753496d9ac8d3c58b37b7512d0118b9753f2ccb0b8eb861eef9320994c10c"
+  },
+  "browser": "147.0.7727.15",
+  "method": "Actual Chromium, controlled presentation clock in 32 ms frames. Hidden is a synthetic visibilitychange. Saved observations use the checked-in fixture.",
+  "samples": [
+    {
+      "cast": "pixel",
+      "action": "work",
+      "id": "work/pen-work/0/1",
+      "shot": "pen-work",
+      "hardWideBeforeMs": 20704,
+      "enter": 34144,
+      "hold": 34848,
+      "return": 35296,
+      "wide": 36032,
+      "holdView": "220 139 1024 576.667"
+    },
+    {
+      "cast": "pixel",
+      "action": "duck-squeak",
+      "id": "desk/duck-squeak/desk-preview-1",
+      "shot": "duck-squeak",
+      "hardWideBeforeMs": 20704,
+      "enter": 24288,
+      "hold": 25120,
+      "return": 27360,
+      "wide": 28352,
+      "holdView": "248 145 1000 563.151"
+    },
+    {
+      "cast": "nexus",
+      "action": "work",
+      "id": "work/pen-work/0/1",
+      "shot": "pen-work",
+      "hardWideBeforeMs": 20704,
+      "enter": 34144,
+      "hold": 34848,
+      "return": 35296,
+      "wide": 36032,
+      "holdView": "190 71 1088 612.708"
+    },
+    {
+      "cast": "nexus",
+      "action": "desk-keepsake",
+      "id": "desk/desk-keepsake/desk-preview-1",
+      "shot": "desk-keepsake",
+      "hardWideBeforeMs": 20704,
+      "enter": 24288,
+      "hold": 25120,
+      "return": 27360,
+      "wide": 28352,
+      "holdView": "226 76 1064 599.193"
+    },
+    {
+      "cast": "atlas",
+      "action": "work",
+      "id": "work/pen-work/0/1",
+      "shot": "pen-work",
+      "hardWideBeforeMs": 20704,
+      "enter": 32992,
+      "hold": 33696,
+      "return": 34272,
+      "wide": 34880,
+      "holdView": "202 208 1008 567.656"
+    },
+    {
+      "cast": "atlas",
+      "action": "wrist-check",
+      "id": "desk/wrist-check/desk-preview-1",
+      "shot": "wrist-check",
+      "hardWideBeforeMs": 20704,
+      "enter": 20832,
+      "hold": 21664,
+      "return": 23008,
+      "wide": 24000,
+      "holdView": "244 218 992 558.646"
+    },
+    {
+      "cast": "aureus",
+      "action": "work",
+      "id": "work/pen-work/0/1",
+      "shot": "pen-work",
+      "hardWideBeforeMs": 20704,
+      "enter": 32992,
+      "hold": 33696,
+      "return": 34272,
+      "wide": 34880,
+      "holdView": "215 113 1024 576.667"
+    },
+    {
+      "cast": "aureus",
+      "action": "window",
+      "id": "window/conservatory/butterfly/1",
+      "shot": "window-event",
+      "hardWideBeforeMs": 20704,
+      "enter": 22176,
+      "hold": 23008,
+      "return": 25248,
+      "wide": 26368,
+      "holdView": "145 0 1246 701.686"
+    },
+    {
+      "cast": "pixel",
+      "action": "pen",
+      "id": "work/pen-work/0/1",
+      "shot": "pen-work",
+      "hardWideBeforeMs": 20704,
+      "enter": 37216,
+      "hold": 37920,
+      "return": 38496,
+      "wide": 39104,
+      "holdView": "220 139 1024 576.667"
+    }
+  ],
+  "files": [
+    {
+      "file": "pixel-work-wide.jpg",
+      "sha256": "7a2f275d929f19bf58dbc764d522e50579a48b0b7eb2f06e9a2c1cc295584a3b",
+      "state": {
+        "c": {
+          "viewBox": "0 0 1536 865",
+          "phase": "wide",
+          "shot": null,
+          "occurrence": null,
+          "reason": "initial",
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "0 0 1536 865",
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "char": "pixel",
+        "room": "bright",
+        "time": 20704,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.5000000065386606,
+            "y": 0.23907513787291643
+          },
+          "neck": {
+            "x": 0.5000000065386606,
+            "y": 0.5015028835376563
+          },
+          "left": {
+            "x": 0.44156250784484047,
+            "y": 0.6857340932926002
+          },
+          "right": {
+            "x": 0.5625000051416768,
+            "y": 0.6857340932926002
+          },
+          "paper": null,
+          "pen": null,
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [],
+          "history": [],
+          "phase": "idle",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": null,
+          "paper": null,
+          "status": "Ready for work"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "pixel-work-enter.jpg",
+      "sha256": "92b2dc2370e1b54458b34c1753115a57d84b5ff2254a85f09d764ef3feb2cf14",
+      "state": {
+        "c": {
+          "viewBox": "146.628 92.642 1194.757 672.829",
+          "phase": "enter",
+          "shot": "pen-work",
+          "occurrence": "work/pen-work/0/1",
+          "reason": null,
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "146.628 92.642 1194.757 672.829",
+        "phase": "Writing with the nib on the paper",
+        "busy": true,
+        "paused": false,
+        "char": "pixel",
+        "room": "bright",
+        "time": 34464,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.49318861896977234,
+            "y": 0.1700770546179127
+          },
+          "neck": {
+            "x": 0.49318861896977234,
+            "y": 0.5074584797927417
+          },
+          "left": {
+            "x": 0.43376651072327393,
+            "y": 0.7646878186334196
+          },
+          "right": {
+            "x": 0.49060650743743806,
+            "y": 0.7420971842971095
+          },
+          "paper": {
+            "x": 0.4765588433717509,
+            "y": 0.798654662756279
+          },
+          "pen": {
+            "x": 0.48072688052745105,
+            "y": 0.776528176919309
+          },
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [
+            "sample-1"
+          ],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [
+            "run-1-event-1",
+            "run-1-event-2"
+          ],
+          "history": [
+            {
+              "id": "run-1-event-1",
+              "type": "intake",
+              "label": "New assignment received at INTAKE",
+              "item": "sample-1",
+              "reviewId": "review-1"
+            },
+            {
+              "id": "run-1-event-2",
+              "type": "work.started",
+              "label": "Worker started reading the assignment",
+              "item": "sample-1"
+            }
+          ],
+          "phase": "working",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": "sample-1",
+          "paper": "working",
+          "status": "Working on the paper"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "pixel-work-hold.jpg",
+      "sha256": "d3df6f75729ae5398442d7ad7aca66495bf35ecf32883112dab9468ef40536b3",
+      "state": {
+        "c": {
+          "viewBox": "220 139 1024 576.667",
+          "phase": "hold",
+          "shot": "pen-work",
+          "occurrence": "work/pen-work/0/1",
+          "reason": null,
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "220 139 1024 576.667",
+        "phase": "Writing with the nib on the paper",
+        "busy": true,
+        "paused": false,
+        "char": "pixel",
+        "room": "bright",
+        "time": 34848,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.5037778711971139,
+            "y": 0.1180486663999814
+          },
+          "neck": {
+            "x": 0.5037778711971139,
+            "y": 0.5116900626916426
+          },
+          "left": {
+            "x": 0.43446814908967024,
+            "y": 0.8119247346424747
+          },
+          "right": {
+            "x": 0.5064443494175288,
+            "y": 0.7762009652372746
+          },
+          "paper": {
+            "x": 0.484375,
+            "y": 0.8514446060757959
+          },
+          "pen": {
+            "x": 0.49491724688507943,
+            "y": 0.8163734910498239
+          },
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [
+            "sample-1"
+          ],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [
+            "run-1-event-1",
+            "run-1-event-2"
+          ],
+          "history": [
+            {
+              "id": "run-1-event-1",
+              "type": "intake",
+              "label": "New assignment received at INTAKE",
+              "item": "sample-1",
+              "reviewId": "review-1"
+            },
+            {
+              "id": "run-1-event-2",
+              "type": "work.started",
+              "label": "Worker started reading the assignment",
+              "item": "sample-1"
+            }
+          ],
+          "phase": "working",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": "sample-1",
+          "paper": "working",
+          "status": "Working on the paper"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "pixel-work-return.jpg",
+      "sha256": "a68ddcb3fdd16ce5225bd5a864f2ac2cb05fc33317c9a7dd1e0f42a598faf4de",
+      "state": {
+        "c": {
+          "viewBox": "83.028 52.459 1342.771 756.182",
+          "phase": "return",
+          "shot": "pen-work",
+          "occurrence": "work/pen-work/0/1",
+          "reason": null,
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "83.028 52.459 1342.771 756.182",
+        "phase": "Writing with the nib on the paper",
+        "busy": true,
+        "paused": false,
+        "char": "pixel",
+        "room": "bright",
+        "time": 35648,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.4861890390298055,
+            "y": 0.20446898809161893
+          },
+          "neck": {
+            "x": 0.4861890390298055,
+            "y": 0.5046612671301366
+          },
+          "left": {
+            "x": 0.43337877296149285,
+            "y": 0.7338603544230938
+          },
+          "right": {
+            "x": 0.4977345117006386,
+            "y": 0.7072599042962968
+          },
+          "paper": {
+            "x": 0.4713923684406699,
+            "y": 0.7637592473044855
+          },
+          "pen": {
+            "x": 0.4889439189431495,
+            "y": 0.7378956102764362
+          },
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [
+            "sample-1"
+          ],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [
+            "run-1-event-1",
+            "run-1-event-2"
+          ],
+          "history": [
+            {
+              "id": "run-1-event-1",
+              "type": "intake",
+              "label": "New assignment received at INTAKE",
+              "item": "sample-1",
+              "reviewId": "review-1"
+            },
+            {
+              "id": "run-1-event-2",
+              "type": "work.started",
+              "label": "Worker started reading the assignment",
+              "item": "sample-1"
+            }
+          ],
+          "phase": "working",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": "sample-1",
+          "paper": "working",
+          "status": "Working on the paper"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "pixel-work-settled.jpg",
+      "sha256": "e2f792919c2ca8cda78c64f2278915cb701203d78286be26cc46aa0139da75d8",
+      "state": {
+        "c": {
+          "viewBox": "0 0 1536 865",
+          "phase": "wide",
+          "shot": null,
+          "occurrence": null,
+          "reason": "finished",
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "0 0 1536 865",
+        "phase": "Writing with the nib on the paper",
+        "busy": true,
+        "paused": false,
+        "char": "pixel",
+        "room": "bright",
+        "time": 36032,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.47908108079807593,
+            "y": 0.2393927969764426
+          },
+          "neck": {
+            "x": 0.47908108079807593,
+            "y": 0.5018205426411825
+          },
+          "left": {
+            "x": 0.4329143532117972,
+            "y": 0.7021861215939613
+          },
+          "right": {
+            "x": 0.47298908102771803,
+            "y": 0.6919457239895833
+          },
+          "paper": {
+            "x": 0.4661458333333333,
+            "y": 0.7283236994219653
+          },
+          "pen": {
+            "x": 0.4653043460060851,
+            "y": 0.7187274229825286
+          },
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [
+            "sample-1"
+          ],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [
+            "run-1-event-1",
+            "run-1-event-2"
+          ],
+          "history": [
+            {
+              "id": "run-1-event-1",
+              "type": "intake",
+              "label": "New assignment received at INTAKE",
+              "item": "sample-1",
+              "reviewId": "review-1"
+            },
+            {
+              "id": "run-1-event-2",
+              "type": "work.started",
+              "label": "Worker started reading the assignment",
+              "item": "sample-1"
+            }
+          ],
+          "phase": "working",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": "sample-1",
+          "paper": "working",
+          "status": "Working on the paper"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "pixel-duck-squeak-wide.jpg",
+      "sha256": "7a2f275d929f19bf58dbc764d522e50579a48b0b7eb2f06e9a2c1cc295584a3b",
+      "state": {
+        "c": {
+          "viewBox": "0 0 1536 865",
+          "phase": "wide",
+          "shot": null,
+          "occurrence": null,
+          "reason": "initial",
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "0 0 1536 865",
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "char": "pixel",
+        "room": "bright",
+        "time": 20704,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.5000000065386606,
+            "y": 0.23907513787291643
+          },
+          "neck": {
+            "x": 0.5000000065386606,
+            "y": 0.5015028835376563
+          },
+          "left": {
+            "x": 0.44156250784484047,
+            "y": 0.6857340932926002
+          },
+          "right": {
+            "x": 0.5625000051416768,
+            "y": 0.6857340932926002
+          },
+          "paper": null,
+          "pen": null,
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [],
+          "history": [],
+          "phase": "idle",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": null,
+          "paper": null,
+          "status": "Ready for work"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "pixel-duck-squeak-enter.jpg",
+      "sha256": "01f98266ced2d11addf0fe1c7bee884189f062019467371e102043503128e093",
+      "state": {
+        "c": {
+          "viewBox": "101.709 59.467 1316.177 741.206",
+          "phase": "enter",
+          "shot": "duck-squeak",
+          "occurrence": "desk/duck-squeak/desk-preview-1",
+          "reason": null,
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "101.709 59.467 1316.177 741.206",
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "char": "pixel",
+        "room": "bright",
+        "time": 24608,
+        "source": "Demonstration · No live connection",
+        "desk": {
+          "kind": "duck-squeak",
+          "stage": "squeeze",
+          "canInteract": false,
+          "visible": true
+        },
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.5062320716900988,
+            "y": 0.1987746948457933
+          },
+          "neck": {
+            "x": 0.5062320716900988,
+            "y": 0.5050323370451525
+          },
+          "left": {
+            "x": 0.43803455884759396,
+            "y": 0.7200332919791096
+          },
+          "right": {
+            "x": 0.5928143675814004,
+            "y": 0.5558459191222378
+          },
+          "paper": null,
+          "pen": null,
+          "object": {
+            "x": 0.5928143675814004,
+            "y": 0.5558459191222378
+          }
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [],
+          "history": [],
+          "phase": "idle",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": null,
+          "paper": null,
+          "status": "Ready for work"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "pixel-duck-squeak-hold.jpg",
+      "sha256": "0cf20c77ea911b3c93e7ceacc84e89d46178deabf03da7f6f01bf6303e33e7a2",
+      "state": {
+        "c": {
+          "viewBox": "248 145 1000 563.151",
+          "phase": "hold",
+          "shot": "duck-squeak",
+          "occurrence": "desk/duck-squeak/desk-preview-1",
+          "reason": null,
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "248 145 1000 563.151",
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "char": "pixel",
+        "room": "bright",
+        "time": 25120,
+        "source": "Demonstration · No live connection",
+        "desk": {
+          "kind": "duck-squeak",
+          "stage": "listen",
+          "canInteract": false,
+          "visible": true
+        },
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.5200000100433827,
+            "y": 0.109739650915838
+          },
+          "neck": {
+            "x": 0.5200000100433827,
+            "y": 0.5128286973818096
+          },
+          "left": {
+            "x": 0.430240012049675,
+            "y": 0.7958078560118743
+          },
+          "right": {
+            "x": 0.6339576366718145,
+            "y": 0.579708329184237
+          },
+          "paper": null,
+          "pen": null,
+          "object": {
+            "x": 0.6339576366718145,
+            "y": 0.579708329184237
+          }
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [],
+          "history": [],
+          "phase": "idle",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": null,
+          "paper": null,
+          "status": "Ready for work"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "pixel-duck-squeak-return.jpg",
+      "sha256": "378876a67b1e3ea797c1a496a750797e524e444dc03c06e3874e34b6fe6ef68d",
+      "state": {
+        "c": {
+          "viewBox": "161.829 94.618 1186.241 668.032",
+          "phase": "return",
+          "shot": "duck-squeak",
+          "occurrence": "desk/duck-squeak/desk-preview-1",
+          "reason": null,
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "161.829 94.618 1186.241 668.032",
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "char": "pixel",
+        "room": "bright",
+        "time": 27712,
+        "source": "Demonstration · No live connection",
+        "desk": {
+          "kind": "duck-squeak",
+          "stage": "reconsider",
+          "canInteract": false,
+          "visible": true
+        },
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.5110015858997081,
+            "y": 0.1679290827327595
+          },
+          "neck": {
+            "x": 0.5110015858997081,
+            "y": 0.5077331729157429
+          },
+          "left": {
+            "x": 0.4353339934744689,
+            "y": 0.7462846204980648
+          },
+          "right": {
+            "x": 0.6066659615379435,
+            "y": 0.5639996649227095
+          },
+          "paper": null,
+          "pen": null,
+          "object": {
+            "x": 0.6066659615379435,
+            "y": 0.5639996649227095
+          }
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [],
+          "history": [],
+          "phase": "idle",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": null,
+          "paper": null,
+          "status": "Ready for work"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "pixel-duck-squeak-settled.jpg",
+      "sha256": "c5f14b19d68c157bc20e513dbdad39dc6d54135194a3f8a6c77ff4bbfecd0aec",
+      "state": {
+        "c": {
+          "viewBox": "0 0 1536 865",
+          "phase": "wide",
+          "shot": null,
+          "occurrence": null,
+          "reason": "finished",
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "0 0 1536 865",
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "char": "pixel",
+        "room": "bright",
+        "time": 28352,
+        "source": "Demonstration · No live connection",
+        "desk": {
+          "kind": "duck-squeak",
+          "stage": "raise-to-stow",
+          "canInteract": false,
+          "visible": true
+        },
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.5000000065386606,
+            "y": 0.23907513787291643
+          },
+          "neck": {
+            "x": 0.5000000065386606,
+            "y": 0.5015028835376563
+          },
+          "left": {
+            "x": 0.44156250784484047,
+            "y": 0.6857340932926002
+          },
+          "right": {
+            "x": 0.5742038763246792,
+            "y": 0.5450568247385058
+          },
+          "paper": null,
+          "pen": null,
+          "object": {
+            "x": 0.5742038763246792,
+            "y": 0.5450568247385058
+          }
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [],
+          "history": [],
+          "phase": "idle",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": null,
+          "paper": null,
+          "status": "Ready for work"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "nexus-work-wide.jpg",
+      "sha256": "540c1b4aee43f1a4a3f2150abd9f0d2290514ea746a962645e90fdfa48237639",
+      "state": {
+        "c": {
+          "viewBox": "0 0 1536 865",
+          "phase": "wide",
+          "shot": null,
+          "occurrence": null,
+          "reason": "context",
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "0 0 1536 865",
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "char": "nexus",
+        "room": "study",
+        "time": 20704,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.5010546889776984,
+            "y": 0.15107512377590113
+          },
+          "neck": {
+            "x": 0.5010546889776984,
+            "y": 0.3244855284001786
+          },
+          "left": {
+            "x": 0.44156250784484047,
+            "y": 0.6857340932926002
+          },
+          "right": {
+            "x": 0.5625000051416768,
+            "y": 0.6857340932926002
+          },
+          "paper": null,
+          "pen": null,
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [],
+          "history": [],
+          "phase": "idle",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": null,
+          "paper": null,
+          "status": "Ready for work"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "nexus-work-enter.jpg",
+      "sha256": "318d010bbe2c2b975882fc52eee97fbf3af8fd8bae2a3c13c4e358445b8bdb5a",
+      "state": {
+        "c": {
+          "viewBox": "126.633 47.321 1237.413 696.85",
+          "phase": "enter",
+          "shot": "pen-work",
+          "occurrence": "work/pen-work/0/1",
+          "reason": null,
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "126.633 47.321 1237.413 696.85",
+        "phase": "Writing with the nib on the paper",
+        "busy": true,
+        "paused": false,
+        "char": "nexus",
+        "room": "study",
+        "time": 34464,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.4988599143076032,
+            "y": 0.12055611885265853
+          },
+          "neck": {
+            "x": 0.4988599143076032,
+            "y": 0.33581048529483914
+          },
+          "left": {
+            "x": 0.434972458912879,
+            "y": 0.8033653489275314
+          },
+          "right": {
+            "x": 0.48979312285786836,
+            "y": 0.7816010160288209
+          },
+          "paper": {
+            "x": 0.47628965751517205,
+            "y": 0.8361613277873102
+          },
+          "pen": {
+            "x": 0.4802540656975661,
+            "y": 0.8148451438045572
+          },
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [
+            "sample-1"
+          ],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [
+            "run-1-event-1",
+            "run-1-event-2"
+          ],
+          "history": [
+            {
+              "id": "run-1-event-1",
+              "type": "intake",
+              "label": "New assignment received at INTAKE",
+              "item": "sample-1",
+              "reviewId": "review-1"
+            },
+            {
+              "id": "run-1-event-2",
+              "type": "work.started",
+              "label": "Worker started reading the assignment",
+              "item": "sample-1"
+            }
+          ],
+          "phase": "working",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": "sample-1",
+          "paper": "working",
+          "status": "Working on the paper"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "nexus-work-hold.jpg",
+      "sha256": "722f65da8030861c161a780dd152751d0fe5b55f5bb5be19670f67406f6fe5d9",
+      "state": {
+        "c": {
+          "viewBox": "190 71 1088 612.708",
+          "phase": "hold",
+          "shot": "pen-work",
+          "occurrence": "work/pen-work/0/1",
+          "reason": null,
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "190 71 1088 612.708",
+        "phase": "Writing with the nib on the paper",
+        "busy": true,
+        "paused": false,
+        "char": "nexus",
+        "room": "study",
+        "time": 34848,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.5091256694418802,
+            "y": 0.09846538131615304
+          },
+          "neck": {
+            "x": 0.5091256694418802,
+            "y": 0.3432802002631624
+          },
+          "left": {
+            "x": 0.43648472855498377,
+            "y": 0.8751480114048065
+          },
+          "right": {
+            "x": 0.5042065189105651,
+            "y": 0.8416950190985348
+          },
+          "paper": {
+            "x": 0.4834558823529412,
+            "y": 0.912343225275855
+          },
+          "pen": {
+            "x": 0.49335748123296574,
+            "y": 0.87950449658783
+          },
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [
+            "sample-1"
+          ],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [
+            "run-1-event-1",
+            "run-1-event-2"
+          ],
+          "history": [
+            {
+              "id": "run-1-event-1",
+              "type": "intake",
+              "label": "New assignment received at INTAKE",
+              "item": "sample-1",
+              "reviewId": "review-1"
+            },
+            {
+              "id": "run-1-event-2",
+              "type": "work.started",
+              "label": "Worker started reading the assignment",
+              "item": "sample-1"
+            }
+          ],
+          "phase": "working",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": "sample-1",
+          "paper": "working",
+          "status": "Working on the paper"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "nexus-work-return.jpg",
+      "sha256": "9584853cc040ab84cb62d7207f246cae34806497cc3c7177870a207d2c9d251e",
+      "state": {
+        "c": {
+          "viewBox": "71.706 26.796 1366.924 769.784",
+          "phase": "return",
+          "shot": "pen-work",
+          "occurrence": "work/pen-work/0/1",
+          "reason": null,
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "71.706 26.796 1366.924 769.784",
+        "phase": "Writing with the nib on the paper",
+        "busy": true,
+        "paused": false,
+        "char": "nexus",
+        "room": "study",
+        "time": 35648,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.49177770787831837,
+            "y": 0.13579722176856288
+          },
+          "neck": {
+            "x": 0.49177770787831837,
+            "y": 0.3306570794247689
+          },
+          "left": {
+            "x": 0.4340039876884269,
+            "y": 0.7542310547241007
+          },
+          "right": {
+            "x": 0.4972149721506596,
+            "y": 0.7281061831907487
+          },
+          "paper": {
+            "x": 0.4713458994015007,
+            "y": 0.783601637798848
+          },
+          "pen": {
+            "x": 0.4885797053594518,
+            "y": 0.7582005599662588
+          },
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [
+            "sample-1"
+          ],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [
+            "run-1-event-1",
+            "run-1-event-2"
+          ],
+          "history": [
+            {
+              "id": "run-1-event-1",
+              "type": "intake",
+              "label": "New assignment received at INTAKE",
+              "item": "sample-1",
+              "reviewId": "review-1"
+            },
+            {
+              "id": "run-1-event-2",
+              "type": "work.started",
+              "label": "Worker started reading the assignment",
+              "item": "sample-1"
+            }
+          ],
+          "phase": "working",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": "sample-1",
+          "paper": "working",
+          "status": "Working on the paper"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "nexus-work-settled.jpg",
+      "sha256": "610b777248b2203f264f6115b5e6f18aaf8909a6518eaec5ed0ffcaaeb387768",
+      "state": {
+        "c": {
+          "viewBox": "0 0 1536 865",
+          "phase": "wide",
+          "shot": null,
+          "occurrence": null,
+          "reason": "finished",
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "0 0 1536 865",
+        "phase": "Writing with the nib on the paper",
+        "busy": true,
+        "paused": false,
+        "char": "nexus",
+        "room": "study",
+        "time": 36032,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.4843285991879985,
+            "y": 0.15182719956614832
+          },
+          "neck": {
+            "x": 0.4843285991879985,
+            "y": 0.32523760419042574
+          },
+          "left": {
+            "x": 0.4329143532117972,
+            "y": 0.7021861215939613
+          },
+          "right": {
+            "x": 0.47298908102771803,
+            "y": 0.6919457239895833
+          },
+          "paper": {
+            "x": 0.4661458333333333,
+            "y": 0.7283236994219653
+          },
+          "pen": {
+            "x": 0.4653043460060851,
+            "y": 0.7187274229825286
+          },
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [
+            "sample-1"
+          ],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [
+            "run-1-event-1",
+            "run-1-event-2"
+          ],
+          "history": [
+            {
+              "id": "run-1-event-1",
+              "type": "intake",
+              "label": "New assignment received at INTAKE",
+              "item": "sample-1",
+              "reviewId": "review-1"
+            },
+            {
+              "id": "run-1-event-2",
+              "type": "work.started",
+              "label": "Worker started reading the assignment",
+              "item": "sample-1"
+            }
+          ],
+          "phase": "working",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": "sample-1",
+          "paper": "working",
+          "status": "Working on the paper"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "nexus-desk-keepsake-wide.jpg",
+      "sha256": "540c1b4aee43f1a4a3f2150abd9f0d2290514ea746a962645e90fdfa48237639",
+      "state": {
+        "c": {
+          "viewBox": "0 0 1536 865",
+          "phase": "wide",
+          "shot": null,
+          "occurrence": null,
+          "reason": "context",
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "0 0 1536 865",
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "char": "nexus",
+        "room": "study",
+        "time": 20704,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.5010546889776984,
+            "y": 0.15107512377590113
+          },
+          "neck": {
+            "x": 0.5010546889776984,
+            "y": 0.3244855284001786
+          },
+          "left": {
+            "x": 0.44156250784484047,
+            "y": 0.6857340932926002
+          },
+          "right": {
+            "x": 0.5625000051416768,
+            "y": 0.6857340932926002
+          },
+          "paper": null,
+          "pen": null,
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [],
+          "history": [],
+          "phase": "idle",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": null,
+          "paper": null,
+          "status": "Ready for work"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "nexus-desk-keepsake-enter.jpg",
+      "sha256": "0a44b403372766fb0abedb570f7e37705dcb57b168a2c70a9d7ed427acdac785",
+      "state": {
+        "c": {
+          "viewBox": "92.687 31.169 1342.424 755.988",
+          "phase": "enter",
+          "shot": "desk-keepsake",
+          "occurrence": "desk/desk-keepsake/desk-preview-1",
+          "reason": null,
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "92.687 31.169 1342.424 755.988",
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "char": "nexus",
+        "room": "study",
+        "time": 24608,
+        "source": "Demonstration · No live connection",
+        "desk": {
+          "kind": "desk-keepsake",
+          "stage": "inspect",
+          "canInteract": true,
+          "visible": true
+        },
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.5042617168080883,
+            "y": 0.13163037586562712
+          },
+          "neck": {
+            "x": 0.5042617168080883,
+            "y": 0.33004623001576483
+          },
+          "left": {
+            "x": 0.43619082891401073,
+            "y": 0.7433861487994295
+          },
+          "right": {
+            "x": 0.5879443972204315,
+            "y": 0.5824091641183955
+          },
+          "paper": null,
+          "pen": null,
+          "object": {
+            "x": 0.5879443972204315,
+            "y": 0.5824091641183955
+          }
+        },
+        "hitError": 0.011560844144365963,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [],
+          "history": [],
+          "phase": "idle",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": null,
+          "paper": null,
+          "status": "Ready for work"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "nexus-desk-keepsake-hold.jpg",
+      "sha256": "aba7da280a955978020971504f3d57b359a26afa8653fb1d44ad5652b0fab592",
+      "state": {
+        "c": {
+          "viewBox": "226 76 1064 599.193",
+          "phase": "hold",
+          "shot": "desk-keepsake",
+          "occurrence": "desk/desk-keepsake/desk-preview-1",
+          "reason": null,
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "226 76 1064 599.193",
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "char": "nexus",
+        "room": "study",
+        "time": 25120,
+        "source": "Demonstration · No live connection",
+        "desk": {
+          "kind": "desk-keepsake",
+          "stage": "inspect",
+          "canInteract": true,
+          "visible": true
+        },
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.5109210547647978,
+            "y": 0.0912560438622866
+          },
+          "neck": {
+            "x": 0.5109210547647978,
+            "y": 0.34159274958362523
+          },
+          "left": {
+            "x": 0.4250376053098449,
+            "y": 0.8630941893482685
+          },
+          "right": {
+            "x": 0.6165015382253896,
+            "y": 0.6599932415202218
+          },
+          "paper": null,
+          "pen": null,
+          "object": {
+            "x": 0.6165015382253896,
+            "y": 0.6599932415202218
+          }
+        },
+        "hitError": 0.017322816907520123,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [],
+          "history": [],
+          "phase": "idle",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": null,
+          "paper": null,
+          "status": "Ready for work"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "nexus-desk-keepsake-return.jpg",
+      "sha256": "b19ebba14964be2d7370a741f37bc2dc52dc5cdd86e8299d938ae951c99c1445",
+      "state": {
+        "c": {
+          "viewBox": "147.473 49.593 1228.003 691.551",
+          "phase": "return",
+          "shot": "desk-keepsake",
+          "occurrence": "desk/desk-keepsake/desk-preview-1",
+          "reason": null,
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "147.473 49.593 1228.003 691.551",
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "char": "nexus",
+        "room": "study",
+        "time": 27712,
+        "source": "Demonstration · No live connection",
+        "desk": {
+          "kind": "desk-keepsake",
+          "stage": "inspect",
+          "canInteract": true,
+          "visible": true
+        },
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.5066331017476141,
+            "y": 0.11725379702201084
+          },
+          "neck": {
+            "x": 0.5066331017476141,
+            "y": 0.33415753151545907
+          },
+          "left": {
+            "x": 0.43221961385825997,
+            "y": 0.7860114036942173
+          },
+          "right": {
+            "x": 0.5981130327146138,
+            "y": 0.610034996494467
+          },
+          "paper": null,
+          "pen": null,
+          "object": {
+            "x": 0.5981130327146138,
+            "y": 0.610034996494467
+          }
+        },
+        "hitError": 0.004511020704581215,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [],
+          "history": [],
+          "phase": "idle",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": null,
+          "paper": null,
+          "status": "Ready for work"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "nexus-desk-keepsake-settled.jpg",
+      "sha256": "904e01fb1b0529b727d4b3bb578c904f81c5c9fb75df93e4b45a150f37c2dac0",
+      "state": {
+        "c": {
+          "viewBox": "0 0 1536 865",
+          "phase": "wide",
+          "shot": null,
+          "occurrence": null,
+          "reason": "finished",
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "0 0 1536 865",
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "char": "nexus",
+        "room": "study",
+        "time": 28352,
+        "source": "Demonstration · No live connection",
+        "desk": {
+          "kind": "desk-keepsake",
+          "stage": "raise-to-stow",
+          "canInteract": false,
+          "visible": true
+        },
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.5010546889776984,
+            "y": 0.15107512377590113
+          },
+          "neck": {
+            "x": 0.5010546889776984,
+            "y": 0.3244855284001786
+          },
+          "left": {
+            "x": 0.44156250784484047,
+            "y": 0.6857340932926002
+          },
+          "right": {
+            "x": 0.5742038763246792,
+            "y": 0.5450568247385058
+          },
+          "paper": null,
+          "pen": null,
+          "object": {
+            "x": 0.5742038763246792,
+            "y": 0.5450568247385058
+          }
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [],
+          "history": [],
+          "phase": "idle",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": null,
+          "paper": null,
+          "status": "Ready for work"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "atlas-work-wide.jpg",
+      "sha256": "04e2749203f07e912fdd562238b0bf6046408db5ee97c7a49c2b12e547c6bf1f",
+      "state": {
+        "c": {
+          "viewBox": "0 0 1536 865",
+          "phase": "wide",
+          "shot": null,
+          "occurrence": null,
+          "reason": "context",
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "0 0 1536 865",
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "char": "atlas",
+        "room": "observatory",
+        "time": 20704,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.5010156274462739,
+            "y": 0.4535028920697339
+          },
+          "neck": {
+            "x": 0.5010156274462739,
+            "y": 0.5471445105668438
+          },
+          "left": {
+            "x": 0.44156250784484047,
+            "y": 0.6857340932926002
+          },
+          "right": {
+            "x": 0.5625000051416768,
+            "y": 0.6857340932926002
+          },
+          "paper": null,
+          "pen": null,
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [],
+          "history": [],
+          "phase": "idle",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": null,
+          "paper": null,
+          "status": "Ready for work"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "atlas-work-enter.jpg",
+      "sha256": "414436cb00596a2c2a4cecae0bfbee9e465d6206cfb8a49cc7fb73a19ad9b4c5",
+      "state": {
+        "c": {
+          "viewBox": "98.087 101 1279.614 720.617",
+          "phase": "enter",
+          "shot": "pen-work",
+          "occurrence": "work/pen-work/0/1",
+          "reason": null,
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "98.087 101 1279.614 720.617",
+        "phase": "Writing with the nib on the paper",
+        "busy": true,
+        "paused": false,
+        "char": "atlas",
+        "room": "observatory",
+        "time": 33312,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.4976815083157601,
+            "y": 0.40451964820385966
+          },
+          "neck": {
+            "x": 0.4976815083157601,
+            "y": 0.5169233238124541
+          },
+          "left": {
+            "x": 0.4430131427261172,
+            "y": 0.7016466091432827
+          },
+          "right": {
+            "x": 0.494380178201437,
+            "y": 0.6852802731456245
+          },
+          "paper": {
+            "x": 0.4828901492263655,
+            "y": 0.734093140703043
+          },
+          "pen": {
+            "x": 0.48515571452167694,
+            "y": 0.7174279597636526
+          },
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [
+            "sample-1"
+          ],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [
+            "run-1-event-1",
+            "run-1-event-2"
+          ],
+          "history": [
+            {
+              "id": "run-1-event-1",
+              "type": "intake",
+              "label": "New assignment received at INTAKE",
+              "item": "sample-1",
+              "reviewId": "review-1"
+            },
+            {
+              "id": "run-1-event-2",
+              "type": "work.started",
+              "label": "Worker started reading the assignment",
+              "item": "sample-1"
+            }
+          ],
+          "phase": "working",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": "sample-1",
+          "paper": "working",
+          "status": "Working on the paper"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "atlas-work-hold.jpg",
+      "sha256": "3f748cabbb76fb9347c35dabf7158890866b185814d5a4c96277b1af9f7d11fc",
+      "state": {
+        "c": {
+          "viewBox": "202 208 1008 567.656",
+          "phase": "hold",
+          "shot": "pen-work",
+          "occurrence": "work/pen-work/0/1",
+          "reason": null,
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "202 208 1008 567.656",
+        "phase": "Writing with the nib on the paper",
+        "busy": true,
+        "paused": false,
+        "char": "atlas",
+        "room": "observatory",
+        "time": 33696,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.5286976491786133,
+            "y": 0.32502736728394965
+          },
+          "neck": {
+            "x": 0.5286976491786133,
+            "y": 0.46771941874454154
+          },
+          "left": {
+            "x": 0.4592981538790044,
+            "y": 0.7022205041463218
+          },
+          "right": {
+            "x": 0.5317069387906682,
+            "y": 0.6660661516563203
+          },
+          "paper": {
+            "x": 0.5099206349206349,
+            "y": 0.7434079718070344
+          },
+          "pen": {
+            "x": 0.5199968663767514,
+            "y": 0.7068763771974494
+          },
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [
+            "sample-1"
+          ],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [
+            "run-1-event-1",
+            "run-1-event-2"
+          ],
+          "history": [
+            {
+              "id": "run-1-event-1",
+              "type": "intake",
+              "label": "New assignment received at INTAKE",
+              "item": "sample-1",
+              "reviewId": "review-1"
+            },
+            {
+              "id": "run-1-event-2",
+              "type": "work.started",
+              "label": "Worker started reading the assignment",
+              "item": "sample-1"
+            }
+          ],
+          "phase": "working",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": "sample-1",
+          "paper": "working",
+          "status": "Working on the paper"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "atlas-work-return.jpg",
+      "sha256": "ad316c392e457f9173de5dd4d38d425104d1a381423b84e02f8b21dfe773e6d7",
+      "state": {
+        "c": {
+          "viewBox": "43.011 44.288 1423.576 801.688",
+          "phase": "return",
+          "shot": "pen-work",
+          "occurrence": "work/pen-work/0/1",
+          "reason": null,
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "43.011 44.288 1423.576 801.688",
+        "phase": "Writing with the nib on the paper",
+        "busy": true,
+        "paused": false,
+        "char": "atlas",
+        "room": "observatory",
+        "time": 34624,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.4860409311325925,
+            "y": 0.43435319475657436
+          },
+          "neck": {
+            "x": 0.4860409311325925,
+            "y": 0.5353900085594816
+          },
+          "left": {
+            "x": 0.43689531188363334,
+            "y": 0.70146052527795
+          },
+          "right": {
+            "x": 0.4986500050135198,
+            "y": 0.6754178457547947
+          },
+          "paper": {
+            "x": 0.4727453784470587,
+            "y": 0.730598450222827
+          },
+          "pen": {
+            "x": 0.49035838406720816,
+            "y": 0.7043145860920971
+          },
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [
+            "sample-1"
+          ],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [
+            "run-1-event-1",
+            "run-1-event-2"
+          ],
+          "history": [
+            {
+              "id": "run-1-event-1",
+              "type": "intake",
+              "label": "New assignment received at INTAKE",
+              "item": "sample-1",
+              "reviewId": "review-1"
+            },
+            {
+              "id": "run-1-event-2",
+              "type": "work.started",
+              "label": "Worker started reading the assignment",
+              "item": "sample-1"
+            }
+          ],
+          "phase": "working",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": "sample-1",
+          "paper": "working",
+          "status": "Working on the paper"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "atlas-work-settled.jpg",
+      "sha256": "680a93a601ec08a9d6fef5d52451af2cc26266d17e2a388e398139aa0b07cdfe",
+      "state": {
+        "c": {
+          "viewBox": "0 0 1536 865",
+          "phase": "wide",
+          "shot": null,
+          "occurrence": null,
+          "reason": "finished",
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "0 0 1536 865",
+        "phase": "Writing with the nib on the paper",
+        "busy": true,
+        "paused": false,
+        "char": "atlas",
+        "room": "observatory",
+        "time": 34880,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.4784682489401317,
+            "y": 0.4537615457888959
+          },
+          "neck": {
+            "x": 0.4784682489401317,
+            "y": 0.5474031642860058
+          },
+          "left": {
+            "x": 0.4329203808012849,
+            "y": 0.7013070454223802
+          },
+          "right": {
+            "x": 0.47641828514638956,
+            "y": 0.6906488289285515
+          },
+          "paper": {
+            "x": 0.4661458333333333,
+            "y": 0.7283236994219653
+          },
+          "pen": {
+            "x": 0.46873355012475665,
+            "y": 0.7174305279214966
+          },
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [
+            "sample-1"
+          ],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [
+            "run-1-event-1",
+            "run-1-event-2"
+          ],
+          "history": [
+            {
+              "id": "run-1-event-1",
+              "type": "intake",
+              "label": "New assignment received at INTAKE",
+              "item": "sample-1",
+              "reviewId": "review-1"
+            },
+            {
+              "id": "run-1-event-2",
+              "type": "work.started",
+              "label": "Worker started reading the assignment",
+              "item": "sample-1"
+            }
+          ],
+          "phase": "working",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": "sample-1",
+          "paper": "working",
+          "status": "Working on the paper"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "atlas-wrist-check-wide.jpg",
+      "sha256": "04e2749203f07e912fdd562238b0bf6046408db5ee97c7a49c2b12e547c6bf1f",
+      "state": {
+        "c": {
+          "viewBox": "0 0 1536 865",
+          "phase": "wide",
+          "shot": null,
+          "occurrence": null,
+          "reason": "context",
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "0 0 1536 865",
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "char": "atlas",
+        "room": "observatory",
+        "time": 20704,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.5010156274462739,
+            "y": 0.4535028920697339
+          },
+          "neck": {
+            "x": 0.5010156274462739,
+            "y": 0.5471445105668438
+          },
+          "left": {
+            "x": 0.44156250784484047,
+            "y": 0.6857340932926002
+          },
+          "right": {
+            "x": 0.5625000051416768,
+            "y": 0.6857340932926002
+          },
+          "paper": null,
+          "pen": null,
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [],
+          "history": [],
+          "phase": "idle",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": null,
+          "paper": null,
+          "status": "Ready for work"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "atlas-wrist-check-enter.jpg",
+      "sha256": "604cc95ae9e880518825a3ea09f3fca0129d0fcb239c81835c45fd84333d8778",
+      "state": {
+        "c": {
+          "viewBox": "117.157 104.673 1274.797 717.903",
+          "phase": "enter",
+          "shot": "wrist-check",
+          "occurrence": "desk/wrist-check/desk-preview-1",
+          "reason": null,
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "117.157 104.673 1274.797 717.903",
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "char": "atlas",
+        "room": "observatory",
+        "time": 21152,
+        "source": "Demonstration · No live connection",
+        "desk": {
+          "kind": "wrist-check",
+          "stage": "raise",
+          "canInteract": false,
+          "visible": true
+        },
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.5117701152231604,
+            "y": 0.4006209739410989
+          },
+          "neck": {
+            "x": 0.5117701152231604,
+            "y": 0.5134495848984916
+          },
+          "left": {
+            "x": 0.4401351867461796,
+            "y": 0.6804359138735121
+          },
+          "right": {
+            "x": 0.5760489359326717,
+            "y": 0.6553825699588643
+          },
+          "paper": null,
+          "pen": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [],
+          "history": [],
+          "phase": "idle",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": null,
+          "paper": null,
+          "status": "Ready for work"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "atlas-wrist-check-hold.jpg",
+      "sha256": "639d0d8f6ea2e6ade40e2937d8b0f9f1e8191f1be61ecf9d08438ff70f378377",
+      "state": {
+        "c": {
+          "viewBox": "244 218 992 558.646",
+          "phase": "hold",
+          "shot": "wrist-check",
+          "occurrence": "desk/wrist-check/desk-preview-1",
+          "reason": null,
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "244 218 992 558.646",
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "char": "atlas",
+        "room": "observatory",
+        "time": 21664,
+        "source": "Demonstration · No live connection",
+        "desk": {
+          "kind": "wrist-check",
+          "stage": "raise",
+          "canInteract": false,
+          "visible": true
+        },
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.5297983908845533,
+            "y": 0.31196858629426705
+          },
+          "neck": {
+            "x": 0.5297983908845533,
+            "y": 0.456962017852679
+          },
+          "left": {
+            "x": 0.4377419476307208,
+            "y": 0.6715522769720901
+          },
+          "right": {
+            "x": 0.6019713392941554,
+            "y": 0.5763468589337072
+          },
+          "paper": null,
+          "pen": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [],
+          "history": [],
+          "phase": "idle",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": null,
+          "paper": null,
+          "status": "Ready for work"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "atlas-wrist-check-return.jpg",
+      "sha256": "0e12f40ab2cd9725a7748165b86785f7f8847a55e7d95337963bb59a0a8a5d20",
+      "state": {
+        "c": {
+          "viewBox": "168.146 150.229 1161.117 653.884",
+          "phase": "return",
+          "shot": "wrist-check",
+          "occurrence": "desk/wrist-check/desk-preview-1",
+          "reason": null,
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "168.146 150.229 1161.117 653.884",
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "char": "atlas",
+        "room": "observatory",
+        "time": 23360,
+        "source": "Demonstration · No live connection",
+        "desk": {
+          "kind": "wrist-check",
+          "stage": "lower",
+          "canInteract": false,
+          "visible": true
+        },
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.5179616154111915,
+            "y": 0.37017423279476275
+          },
+          "neck": {
+            "x": 0.5179616154111915,
+            "y": 0.49404942082153525
+          },
+          "left": {
+            "x": 0.4393132137750976,
+            "y": 0.6773846823669654
+          },
+          "right": {
+            "x": 0.5846048131489665,
+            "y": 0.6336542449998069
+          },
+          "paper": null,
+          "pen": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [],
+          "history": [],
+          "phase": "idle",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": null,
+          "paper": null,
+          "status": "Ready for work"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "atlas-wrist-check-settled.jpg",
+      "sha256": "5cdc1aa6956ef280ba9655047c834b02e4f1d0d3a40879124b5d05b9c59c37aa",
+      "state": {
+        "c": {
+          "viewBox": "0 0 1536 865",
+          "phase": "wide",
+          "shot": null,
+          "occurrence": null,
+          "reason": "finished",
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "0 0 1536 865",
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "char": "atlas",
+        "room": "observatory",
+        "time": 24000,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.5010156274462739,
+            "y": 0.4535028920697339
+          },
+          "neck": {
+            "x": 0.5010156274462739,
+            "y": 0.5471445105668438
+          },
+          "left": {
+            "x": 0.44156250784484047,
+            "y": 0.6857340932926002
+          },
+          "right": {
+            "x": 0.5625000051416768,
+            "y": 0.6857340932926002
+          },
+          "paper": null,
+          "pen": null,
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [],
+          "history": [],
+          "phase": "idle",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": null,
+          "paper": null,
+          "status": "Ready for work"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "aureus-work-wide.jpg",
+      "sha256": "f5b45f66c08990cf9e89c0b4405e061b3aa6caeda215f31e590c5aa7b83cd09a",
+      "state": {
+        "c": {
+          "viewBox": "0 0 1536 865",
+          "phase": "wide",
+          "shot": null,
+          "occurrence": null,
+          "reason": "context",
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "0 0 1536 865",
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "char": "aureus",
+        "room": "conservatory",
+        "time": 20704,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.5047460925998166,
+            "y": 0.25001154717682417
+          },
+          "neck": {
+            "x": 0.5047460925998166,
+            "y": 0.37255489977798023
+          },
+          "left": {
+            "x": 0.44156250784484047,
+            "y": 0.6857340932926002
+          },
+          "right": {
+            "x": 0.5625000051416768,
+            "y": 0.6857340932926002
+          },
+          "paper": null,
+          "pen": null,
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [],
+          "history": [],
+          "phase": "idle",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": null,
+          "paper": null,
+          "status": "Ready for work"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "aureus-work-enter.jpg",
+      "sha256": "a5a9f24511e7c27115e65a2afdccc2afac9e27ff22e5b1b922cb9777b926620d",
+      "state": {
+        "c": {
+          "viewBox": "104.4 54.87 1287.383 724.992",
+          "phase": "enter",
+          "shot": "pen-work",
+          "occurrence": "work/pen-work/0/1",
+          "reason": null,
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "104.4 54.87 1287.383 724.992",
+        "phase": "Writing with the nib on the paper",
+        "busy": true,
+        "paused": false,
+        "char": "aureus",
+        "room": "conservatory",
+        "time": 33312,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.5018394883676687,
+            "y": 0.22451052439633568
+          },
+          "neck": {
+            "x": 0.5018394883676687,
+            "y": 0.3707190333971
+          },
+          "left": {
+            "x": 0.43543591725986475,
+            "y": 0.7610407774818352
+          },
+          "right": {
+            "x": 0.4864929651959463,
+            "y": 0.7447732049457817
+          },
+          "paper": {
+            "x": 0.475072275745237,
+            "y": 0.7932915088469541
+          },
+          "pen": {
+            "x": 0.47732416890618495,
+            "y": 0.7767268947637053
+          },
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [
+            "sample-1"
+          ],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [
+            "run-1-event-1",
+            "run-1-event-2"
+          ],
+          "history": [
+            {
+              "id": "run-1-event-1",
+              "type": "intake",
+              "label": "New assignment received at INTAKE",
+              "item": "sample-1",
+              "reviewId": "review-1"
+            },
+            {
+              "id": "run-1-event-2",
+              "type": "work.started",
+              "label": "Worker started reading the assignment",
+              "item": "sample-1"
+            }
+          ],
+          "phase": "working",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": "sample-1",
+          "paper": "working",
+          "status": "Working on the paper"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "aureus-work-hold.jpg",
+      "sha256": "c0bbd26517f98a036c4af46a7fd5fa2485706af3e06859b19d7c26605f63d118",
+      "state": {
+        "c": {
+          "viewBox": "215 113 1024 576.667",
+          "phase": "hold",
+          "shot": "pen-work",
+          "occurrence": "work/pen-work/0/1",
+          "reason": null,
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "215 113 1024 576.667",
+        "phase": "Writing with the nib on the paper",
+        "busy": true,
+        "paused": false,
+        "char": "aureus",
+        "room": "conservatory",
+        "time": 33696,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.5229098203160308,
+            "y": 0.18145365599081995
+          },
+          "neck": {
+            "x": 0.5229098203160308,
+            "y": 0.36526858113141947
+          },
+          "left": {
+            "x": 0.43942630772464497,
+            "y": 0.8559874126725812
+          },
+          "right": {
+            "x": 0.510703705372064,
+            "y": 0.8203980073364888
+          },
+          "paper": {
+            "x": 0.4892578125,
+            "y": 0.8965312858272637
+          },
+          "pen": {
+            "x": 0.4991766028396146,
+            "y": 0.8605705331490382
+          },
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [
+            "sample-1"
+          ],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [
+            "run-1-event-1",
+            "run-1-event-2"
+          ],
+          "history": [
+            {
+              "id": "run-1-event-1",
+              "type": "intake",
+              "label": "New assignment received at INTAKE",
+              "item": "sample-1",
+              "reviewId": "review-1"
+            },
+            {
+              "id": "run-1-event-2",
+              "type": "work.started",
+              "label": "Worker started reading the assignment",
+              "item": "sample-1"
+            }
+          ],
+          "phase": "working",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": "sample-1",
+          "paper": "working",
+          "status": "Working on the paper"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "aureus-work-return.jpg",
+      "sha256": "fea33687e3a32c4c72089e75a2fb818073487c9d460425693d4b29577503e8fe",
+      "state": {
+        "c": {
+          "viewBox": "45.779 24.061 1426.982 803.606",
+          "phase": "return",
+          "shot": "pen-work",
+          "occurrence": "work/pen-work/0/1",
+          "reason": null,
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "45.779 24.061 1426.982 803.606",
+        "phase": "Writing with the nib on the paper",
+        "busy": true,
+        "paused": false,
+        "char": "aureus",
+        "room": "conservatory",
+        "time": 34624,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.49382587109483383,
+            "y": 0.24088586800712652
+          },
+          "neck": {
+            "x": 0.49382587109483383,
+            "y": 0.3727913012877925
+          },
+          "left": {
+            "x": 0.43391274758507403,
+            "y": 0.7249565852506287
+          },
+          "right": {
+            "x": 0.4955200409310534,
+            "y": 0.6989760638421313
+          },
+          "paper": {
+            "x": 0.46967724507193725,
+            "y": 0.7540249644147805
+          },
+          "pen": {
+            "x": 0.48724821092003395,
+            "y": 0.72780383405301
+          },
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [
+            "sample-1"
+          ],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [
+            "run-1-event-1",
+            "run-1-event-2"
+          ],
+          "history": [
+            {
+              "id": "run-1-event-1",
+              "type": "intake",
+              "label": "New assignment received at INTAKE",
+              "item": "sample-1",
+              "reviewId": "review-1"
+            },
+            {
+              "id": "run-1-event-2",
+              "type": "work.started",
+              "label": "Worker started reading the assignment",
+              "item": "sample-1"
+            }
+          ],
+          "phase": "working",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": "sample-1",
+          "paper": "working",
+          "status": "Working on the paper"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "aureus-work-settled.jpg",
+      "sha256": "e2cc453ee88e05e26cfb4244090eb2e1a2d2331eb278c61e10353a2a4d710a0c",
+      "state": {
+        "c": {
+          "viewBox": "0 0 1536 865",
+          "phase": "wide",
+          "shot": null,
+          "occurrence": null,
+          "reason": "finished",
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "0 0 1536 865",
+        "phase": "Writing with the nib on the paper",
+        "busy": true,
+        "paused": false,
+        "char": "aureus",
+        "room": "conservatory",
+        "time": 34880,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.48858050521068724,
+            "y": 0.2516050104296549
+          },
+          "neck": {
+            "x": 0.48858050521068724,
+            "y": 0.37414836303081095
+          },
+          "left": {
+            "x": 0.4329203808012849,
+            "y": 0.7013070454223802
+          },
+          "right": {
+            "x": 0.47641828514638956,
+            "y": 0.6906488289285515
+          },
+          "paper": {
+            "x": 0.4661458333333333,
+            "y": 0.7283236994219653
+          },
+          "pen": {
+            "x": 0.46873355012475665,
+            "y": 0.7174305279214966
+          },
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [
+            "sample-1"
+          ],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [
+            "run-1-event-1",
+            "run-1-event-2"
+          ],
+          "history": [
+            {
+              "id": "run-1-event-1",
+              "type": "intake",
+              "label": "New assignment received at INTAKE",
+              "item": "sample-1",
+              "reviewId": "review-1"
+            },
+            {
+              "id": "run-1-event-2",
+              "type": "work.started",
+              "label": "Worker started reading the assignment",
+              "item": "sample-1"
+            }
+          ],
+          "phase": "working",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": "sample-1",
+          "paper": "working",
+          "status": "Working on the paper"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "aureus-window-wide.jpg",
+      "sha256": "f5b45f66c08990cf9e89c0b4405e061b3aa6caeda215f31e590c5aa7b83cd09a",
+      "state": {
+        "c": {
+          "viewBox": "0 0 1536 865",
+          "phase": "wide",
+          "shot": null,
+          "occurrence": null,
+          "reason": "context",
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "0 0 1536 865",
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "char": "aureus",
+        "room": "conservatory",
+        "time": 20704,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.5047460925998166,
+            "y": 0.25001154717682417
+          },
+          "neck": {
+            "x": 0.5047460925998166,
+            "y": 0.37255489977798023
+          },
+          "left": {
+            "x": 0.44156250784484047,
+            "y": 0.6857340932926002
+          },
+          "right": {
+            "x": 0.5625000051416768,
+            "y": 0.6857340932926002
+          },
+          "paper": null,
+          "pen": null,
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [],
+          "history": [],
+          "phase": "idle",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": null,
+          "paper": null,
+          "status": "Ready for work"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "aureus-window-enter.jpg",
+      "sha256": "8f1bd7ab7cf9adc6b578dd81b373d666b0e7f7280744a3381004f2f1123b7038",
+      "state": {
+        "c": {
+          "viewBox": "49.606 0 1436.788 809.129",
+          "phase": "enter",
+          "shot": "window-event",
+          "occurrence": "window/conservatory/butterfly/1",
+          "reason": null,
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "49.606 0 1436.788 809.129",
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "char": "aureus",
+        "room": "conservatory",
+        "time": 22496,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "butterfly",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.5050738296047409,
+            "y": 0.2672750336950479
+          },
+          "neck": {
+            "x": 0.5050738296047409,
+            "y": 0.39828009752281285
+          },
+          "left": {
+            "x": 0.43752733796903115,
+            "y": 0.733084551334726
+          },
+          "right": {
+            "x": 0.5668157232558608,
+            "y": 0.733084551334726
+          },
+          "paper": null,
+          "pen": null,
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [],
+          "history": [],
+          "phase": "idle",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": null,
+          "paper": null,
+          "status": "Ready for work"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "aureus-window-hold.jpg",
+      "sha256": "29b7af05f34147ade348a56f2c6546c1281c6c08d5b9554e1b17d375c9dd7e9a",
+      "state": {
+        "c": {
+          "viewBox": "145 0 1246 701.686",
+          "phase": "hold",
+          "shot": "window-event",
+          "occurrence": "window/conservatory/butterfly/1",
+          "reason": null,
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "145 0 1246 701.686",
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "char": "aureus",
+        "room": "conservatory",
+        "time": 23008,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "butterfly",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.5058507208935139,
+            "y": 0.30820052884601584
+          },
+          "neck": {
+            "x": 0.5058507208935139,
+            "y": 0.4592652556745259
+          },
+          "left": {
+            "x": 0.42796148639620785,
+            "y": 0.8453353958529237
+          },
+          "right": {
+            "x": 0.5770465552950365,
+            "y": 0.8453353958529237
+          },
+          "paper": null,
+          "pen": null,
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [],
+          "history": [],
+          "phase": "idle",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": null,
+          "paper": null,
+          "status": "Ready for work"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "aureus-window-return.jpg",
+      "sha256": "d79d742f7c9ae05c7ad6a55cd178c052456cae4dc41a02bcbac4c4a30c21b2a1",
+      "state": {
+        "c": {
+          "viewBox": "102.273 0 1331.454 749.809",
+          "phase": "return",
+          "shot": "window-event",
+          "occurrence": "window/conservatory/butterfly/1",
+          "reason": null,
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "102.273 0 1331.454 749.809",
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "char": "aureus",
+        "room": "conservatory",
+        "time": 25600,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "butterfly",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.5054752218063844,
+            "y": 0.2884200939869454
+          },
+          "neck": {
+            "x": 0.5054752218063844,
+            "y": 0.4297894254190785
+          },
+          "left": {
+            "x": 0.43258499226900454,
+            "y": 0.7910814275215146
+          },
+          "right": {
+            "x": 0.572101640015845,
+            "y": 0.7910814275215146
+          },
+          "paper": null,
+          "pen": null,
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [],
+          "history": [],
+          "phase": "idle",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": null,
+          "paper": null,
+          "status": "Ready for work"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "aureus-window-settled.jpg",
+      "sha256": "ff57147fdbb6b0b77981c1febc24766109d3cba4d7b1a18eb3723f49b804a42b",
+      "state": {
+        "c": {
+          "viewBox": "0 0 1536 865",
+          "phase": "wide",
+          "shot": null,
+          "occurrence": null,
+          "reason": "finished",
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "0 0 1536 865",
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "char": "aureus",
+        "room": "conservatory",
+        "time": 26368,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "butterfly",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.5047460925998166,
+            "y": 0.25001154717682417
+          },
+          "neck": {
+            "x": 0.5047460925998166,
+            "y": 0.37255489977798023
+          },
+          "left": {
+            "x": 0.44156250784484047,
+            "y": 0.6857340932926002
+          },
+          "right": {
+            "x": 0.5625000051416768,
+            "y": 0.6857340932926002
+          },
+          "paper": null,
+          "pen": null,
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [],
+          "history": [],
+          "phase": "idle",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": null,
+          "paper": null,
+          "status": "Ready for work"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "pixel-pen-wide.jpg",
+      "sha256": "7a2f275d929f19bf58dbc764d522e50579a48b0b7eb2f06e9a2c1cc295584a3b",
+      "state": {
+        "c": {
+          "viewBox": "0 0 1536 865",
+          "phase": "wide",
+          "shot": null,
+          "occurrence": null,
+          "reason": "initial",
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "0 0 1536 865",
+        "phase": "At rest",
+        "busy": false,
+        "paused": false,
+        "char": "pixel",
+        "room": "bright",
+        "time": 20704,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.5000000065386606,
+            "y": 0.23907513787291643
+          },
+          "neck": {
+            "x": 0.5000000065386606,
+            "y": 0.5015028835376563
+          },
+          "left": {
+            "x": 0.44156250784484047,
+            "y": 0.6857340932926002
+          },
+          "right": {
+            "x": 0.5625000051416768,
+            "y": 0.6857340932926002
+          },
+          "paper": null,
+          "pen": null,
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [],
+          "history": [],
+          "phase": "idle",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": null,
+          "paper": null,
+          "status": "Ready for work"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "pixel-pen-enter.jpg",
+      "sha256": "e492f010f775338d93997554e0fc837aee442caedee3b79a694cc9a314c4eea4",
+      "state": {
+        "c": {
+          "viewBox": "127.056 80.276 1240.306 698.48",
+          "phase": "enter",
+          "shot": "pen-work",
+          "occurrence": "work/pen-work/0/1",
+          "reason": null,
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "127.056 80.276 1240.306 698.48",
+        "phase": "Writing with the nib on the paper",
+        "busy": true,
+        "paused": false,
+        "char": "pixel",
+        "room": "bright",
+        "time": 37536,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.49085671236780704,
+            "y": 0.18153529371445362
+          },
+          "neck": {
+            "x": 0.49085671236780704,
+            "y": 0.5065267127207081
+          },
+          "left": {
+            "x": 0.433616825151145,
+            "y": 0.7543095531558416
+          },
+          "right": {
+            "x": 0.48702775167434403,
+            "y": 0.7358535540201446
+          },
+          "paper": {
+            "x": 0.47483764963579367,
+            "y": 0.7870289978168274
+          },
+          "pen": {
+            "x": 0.4775109447693369,
+            "y": 0.769020101776246
+          },
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [
+            "sample-1"
+          ],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [
+            "run-1-event-1",
+            "run-1-event-2"
+          ],
+          "history": [
+            {
+              "id": "run-1-event-1",
+              "type": "intake",
+              "label": "New assignment received at INTAKE",
+              "item": "sample-1",
+              "reviewId": "review-1"
+            },
+            {
+              "id": "run-1-event-2",
+              "type": "work.started",
+              "label": "Worker started reading the assignment",
+              "item": "sample-1"
+            }
+          ],
+          "phase": "working",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": "sample-1",
+          "paper": "working",
+          "status": "Working on the paper"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "pixel-pen-hold.jpg",
+      "sha256": "e7c1113f458d60dae9fd00765b550feda2f39c6a07d0310ba40709c5e2bbe436",
+      "state": {
+        "c": {
+          "viewBox": "220 139 1024 576.667",
+          "phase": "hold",
+          "shot": "pen-work",
+          "occurrence": "work/pen-work/0/1",
+          "reason": null,
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "220 139 1024 576.667",
+        "phase": "Writing with the nib on the paper",
+        "busy": true,
+        "paused": false,
+        "char": "pixel",
+        "room": "bright",
+        "time": 37920,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.5037778711971139,
+            "y": 0.1180486663999814
+          },
+          "neck": {
+            "x": 0.5037778711971139,
+            "y": 0.5116900626916426
+          },
+          "left": {
+            "x": 0.43445757734956914,
+            "y": 0.8118695557395035
+          },
+          "right": {
+            "x": 0.5060851152953092,
+            "y": 0.7755266161826081
+          },
+          "paper": {
+            "x": 0.484375,
+            "y": 0.8514446060757959
+          },
+          "pen": {
+            "x": 0.4945580127628598,
+            "y": 0.8156991419951576
+          },
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [
+            "sample-1"
+          ],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [
+            "run-1-event-1",
+            "run-1-event-2"
+          ],
+          "history": [
+            {
+              "id": "run-1-event-1",
+              "type": "intake",
+              "label": "New assignment received at INTAKE",
+              "item": "sample-1",
+              "reviewId": "review-1"
+            },
+            {
+              "id": "run-1-event-2",
+              "type": "work.started",
+              "label": "Worker started reading the assignment",
+              "item": "sample-1"
+            }
+          ],
+          "phase": "working",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": "sample-1",
+          "paper": "working",
+          "status": "Working on the paper"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "pixel-pen-return.jpg",
+      "sha256": "dd31134b03441ace44e1f2185ce22cbbf7a7a03dac48121719b18f371c198e70",
+      "state": {
+        "c": {
+          "viewBox": "31.955 20.19 1461.632 823.119",
+          "phase": "return",
+          "shot": "pen-work",
+          "occurrence": "work/pen-work/0/1",
+          "reason": null,
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "31.955 20.19 1461.632 823.119",
+        "phase": "Writing with the nib on the paper",
+        "busy": true,
+        "paused": false,
+        "char": "pixel",
+        "room": "bright",
+        "time": 38848,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.48159424561403585,
+            "y": 0.22704464924005247
+          },
+          "neck": {
+            "x": 0.48159424561403585,
+            "y": 0.5028249372457757
+          },
+          "left": {
+            "x": 0.43307854835932036,
+            "y": 0.7133852837901663
+          },
+          "right": {
+            "x": 0.49323100941091275,
+            "y": 0.6871088614510564
+          },
+          "paper": {
+            "x": 0.4680008509177915,
+            "y": 0.7408527633545707
+          },
+          "pen": {
+            "x": 0.48515527397795427,
+            "y": 0.7152532356019234
+          },
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [
+            "sample-1"
+          ],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [
+            "run-1-event-1",
+            "run-1-event-2"
+          ],
+          "history": [
+            {
+              "id": "run-1-event-1",
+              "type": "intake",
+              "label": "New assignment received at INTAKE",
+              "item": "sample-1",
+              "reviewId": "review-1"
+            },
+            {
+              "id": "run-1-event-2",
+              "type": "work.started",
+              "label": "Worker started reading the assignment",
+              "item": "sample-1"
+            }
+          ],
+          "phase": "working",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": "sample-1",
+          "paper": "working",
+          "status": "Working on the paper"
+        },
+        "journal": {}
+      }
+    },
+    {
+      "file": "pixel-pen-settled.jpg",
+      "sha256": "3b52ce0946509009fb369fa5e5e4a165c023c71a99581c6ae4e8c815b885e0e8",
+      "state": {
+        "c": {
+          "viewBox": "0 0 1536 865",
+          "phase": "wide",
+          "shot": null,
+          "occurrence": null,
+          "reason": "finished",
+          "preference": true,
+          "reduced": false,
+          "interactionActive": false
+        },
+        "view": "0 0 1536 865",
+        "phase": "Writing with the nib on the paper",
+        "busy": true,
+        "paused": false,
+        "char": "pixel",
+        "room": "bright",
+        "time": 39104,
+        "source": "Demonstration · No live connection",
+        "desk": null,
+        "event": "none",
+        "visible": {
+          "crownEstimate": {
+            "x": 0.47908108079807593,
+            "y": 0.2393927969764426
+          },
+          "neck": {
+            "x": 0.47908108079807593,
+            "y": 0.5018205426411825
+          },
+          "left": {
+            "x": 0.4329143532117972,
+            "y": 0.7021861215939613
+          },
+          "right": {
+            "x": 0.4743094477330749,
+            "y": 0.6915639462347973
+          },
+          "paper": {
+            "x": 0.4661458333333333,
+            "y": 0.7283236994219653
+          },
+          "pen": {
+            "x": 0.46662471271144196,
+            "y": 0.7183456452277426
+          },
+          "object": null
+        },
+        "hitError": null,
+        "stageSize": [
+          1025.46875,
+          577.484375
+        ],
+        "facts": {
+          "received": [
+            "sample-1"
+          ],
+          "queued": [],
+          "completed": [],
+          "dispatched": [],
+          "delivered": [],
+          "departures": [],
+          "reviews": [],
+          "seen": [
+            "run-1-event-1",
+            "run-1-event-2"
+          ],
+          "history": [
+            {
+              "id": "run-1-event-1",
+              "type": "intake",
+              "label": "New assignment received at INTAKE",
+              "item": "sample-1",
+              "reviewId": "review-1"
+            },
+            {
+              "id": "run-1-event-2",
+              "type": "work.started",
+              "label": "Worker started reading the assignment",
+              "item": "sample-1"
+            }
+          ],
+          "phase": "working",
+          "intake": "off",
+          "director": false,
+          "continuity": false,
+          "activeItem": "sample-1",
+          "paper": "working",
+          "status": "Working on the paper"
+        },
+        "journal": {}
+      }
+    }
+  ],
+  "checks": [
+    {
+      "kind": "pixel-face-while-magnified",
+      "action": "work",
+      "frames": 49,
+      "doubleExposures": 0
+    },
+    {
+      "kind": "wide-dominates",
+      "startedWideMs": 20704,
+      "firstWideAt": 28352,
+      "nextHoldAt": 85760,
+      "suppressedFreshWrist": true,
+      "noQueuedReplay": true
+    },
+    {
+      "kind": "pixel-face-while-magnified",
+      "action": "pen",
+      "frames": 49,
+      "doubleExposures": 0
+    },
+    {
+      "kind": "pause",
+      "active": {
+        "viewBox": "220 139 1024 576.667",
+        "phase": "hold",
+        "shot": "pen-work",
+        "occurrence": "work/pen-work/0/1",
+        "reason": null,
+        "preference": true,
+        "reduced": false,
+        "interactionActive": false
+      },
+      "resetBeforeNextAnimation": true,
+      "source": "Demonstration · No live connection"
+    },
+    {
+      "kind": "stop",
+      "active": {
+        "viewBox": "220 139 1024 576.667",
+        "phase": "hold",
+        "shot": "pen-work",
+        "occurrence": "work/pen-work/0/1",
+        "reason": null,
+        "preference": true,
+        "reduced": false,
+        "interactionActive": false
+      },
+      "resetBeforeNextAnimation": true,
+      "source": "Demonstration · No live connection"
+    },
+    {
+      "kind": "hidden",
+      "active": {
+        "viewBox": "248 145 1000 563.151",
+        "phase": "hold",
+        "shot": "duck-squeak",
+        "occurrence": "desk/duck-squeak/desk-preview-1",
+        "reason": null,
+        "preference": true,
+        "reduced": false,
+        "interactionActive": false
+      },
+      "resetBeforeNextAnimation": true,
+      "source": "Demonstration · No live connection"
+    },
+    {
+      "kind": "reduced",
+      "active": {
+        "viewBox": "248 145 1000 563.151",
+        "phase": "hold",
+        "shot": "duck-squeak",
+        "occurrence": "desk/duck-squeak/desk-preview-1",
+        "reason": null,
+        "preference": true,
+        "reduced": false,
+        "interactionActive": false
+      },
+      "resetBeforeNextAnimation": true,
+      "source": "Demonstration · No live connection"
+    },
+    {
+      "kind": "toggle",
+      "active": {
+        "viewBox": "248 145 1000 563.151",
+        "phase": "hold",
+        "shot": "duck-squeak",
+        "occurrence": "desk/duck-squeak/desk-preview-1",
+        "reason": null,
+        "preference": true,
+        "reduced": false,
+        "interactionActive": false
+      },
+      "resetBeforeNextAnimation": true,
+      "source": "Demonstration · No live connection"
+    },
+    {
+      "kind": "keyboard",
+      "active": {
+        "viewBox": "0.943 0.551 1533.962 863.853",
+        "phase": "enter",
+        "shot": "duck-squeak",
+        "occurrence": "desk/duck-squeak/desk-preview-1",
+        "reason": null,
+        "preference": true,
+        "reduced": false,
+        "interactionActive": false
+      },
+      "resetBeforeNextAnimation": true,
+      "source": "Demonstration · No live connection"
+    },
+    {
+      "kind": "work",
+      "active": {
+        "viewBox": "248 145 1000 563.151",
+        "phase": "hold",
+        "shot": "duck-squeak",
+        "occurrence": "desk/duck-squeak/desk-preview-1",
+        "reason": null,
+        "preference": true,
+        "reduced": false,
+        "interactionActive": false
+      },
+      "resetBeforeNextAnimation": true,
+      "source": "Demonstration · No live connection"
+    },
+    {
+      "kind": "source",
+      "active": {
+        "viewBox": "248 145 1000 563.151",
+        "phase": "hold",
+        "shot": "duck-squeak",
+        "occurrence": "desk/duck-squeak/desk-preview-1",
+        "reason": null,
+        "preference": true,
+        "reduced": false,
+        "interactionActive": false
+      },
+      "resetBeforeNextAnimation": true,
+      "source": "Saved observations · Not live"
+    },
+    {
+      "kind": "physical-keyboard",
+      "active": {
+        "viewBox": "0.943 0.551 1533.962 863.853",
+        "phase": "enter",
+        "shot": "desk-keepsake",
+        "occurrence": "desk/desk-keepsake/desk-preview-1",
+        "reason": null,
+        "preference": true,
+        "reduced": false,
+        "interactionActive": false
+      },
+      "resetBeforeNextAnimation": false,
+      "source": "Demonstration · No live connection"
+    },
+    {
+      "kind": "physical-pointer",
+      "active": {
+        "viewBox": "0.943 0.551 1533.962 863.853",
+        "phase": "enter",
+        "shot": "desk-keepsake",
+        "occurrence": "desk/desk-keepsake/desk-preview-1",
+        "reason": null,
+        "preference": true,
+        "reduced": false,
+        "interactionActive": false
+      },
+      "resetBeforeNextAnimation": false,
+      "source": "Demonstration · No live connection"
+    },
+    {
+      "kind": "maintained-review",
+      "shot": "wrist-check",
+      "source": "Observation fixture · Current",
+      "at": 63456,
+      "sameClock": true
+    },
+    {
+      "kind": "maintained-stale",
+      "shot": "wrist-check",
+      "source": "Observation fixture · Last known",
+      "at": 63456,
+      "sameClock": true
+    },
+    {
+      "kind": "manual-cinema",
+      "keyboardReturn": true
+    }
+  ],
+  "sources": {
+    "visualizer/prototype/index.html": "36daaf5e50041bae29509963b861459949675a4f014ea84d0bbc5fcf1d0db26a",
+    "visualizer/prototype/styles.css": "121bd00603557d1479dc177e7c271614fafdc91fddfaedb47859c5cc0139a9d2",
+    "visualizer/prototype/c18-ledger.css": "e6369775253251d2bf03e6f14bec2e7d592261defd2248cd9ffe270b40219d97",
+    "visualizer/prototype/c18-controls.css": "b985f6cbb88d378f1806a68ae670cc022a1adbb4596f93c50a498e1c8b298eb0",
+    "visualizer/prototype/polish.css": "ffac8cf379da26e78b242d1355b07d0b857ec063ffc61c2212acb0b65c78b66b",
+    "visualizer/prototype/app.js": "d943451d4e757f9a74e598814eba9003c113dfa08cf0d4887d081253794929be",
+    "visualizer/assets/continuation-20261127/cast-and-room/nexus-portrait.png": "af2d55e7e593f955115bc4948e2ea132df88b6284a0e93d926bc3c19f509a85c",
+    "visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg": "37007858b0f0e36d354ac445a2b4fc9e5947586a6bab405c5f12906eb2bdb260",
+    "visualizer/assets/continuation-20261127/cast-and-room/atlas-portrait.png": "dee9899ddaff9d29508afbff26ab0188030f75279517062899a769e845ccccf8",
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-portrait.png": "667e356ae5de76f8930555f7642e8fb45392ee745389c59b691718368d610602",
+    "visualizer/assets/recovered-20261127/bright-room-intake-role-panels.jpeg": "b907612aa28c3250a91790ffc324681e897fb3bce7ea6a79fe16d2dd60af7495",
+    "visualizer/assets/continuation-20261127/cast-and-room/study-registered.png": "d96df1b2865fddd1baae6c87cdcfc156165e4a883a3a069ee7e8344a3534e775",
+    "visualizer/prototype/entertainment-director.mjs": "18c4be5a8ff7dcfd6d7d389dbeae61233674dc2037c7f569ebdea015e97e02a2",
+    "visualizer/prototype/desk-props.mjs": "59db17ab824ed8e778b5238761dedfa2b3134e826db3eff734c2511472182a74",
+    "visualizer/prototype/physical-status.mjs": "d24f0d33db336cf2e808b5e72f92e7bc7b27bb08f98bc919985b1ef61c5ea412",
+    "visualizer/prototype/presentation-camera.mjs": "fdad4ed7e36b722dd6b3734ccd994bbb154c64a8a549f7d1e8b760b8cfc099f3",
+    "visualizer/prototype/presentation-shots.mjs": "8f4963b3482c908d48e0721ad3e0c150d0e19467b98db4edf59c180d2a533005",
+    "visualizer/prototype/desk-gestures.mjs": "4f2f94e17526b2bdd62a9756bdedf79945e88e1ae9d8014a9f6713959e784e9d",
+    "visualizer/prototype/desk-policy.mjs": "25eeedb5ee3a2055d2998aff71fe1adfbf953fbb493458d9dd9dd35264aaa260",
+    "visualizer/prototype/mechanical-polish.mjs": "5e40f9ce3e13ad2aeb329ccbd787b596c1144530ecacafc8c40975ec5a6221eb",
+    "visualizer/prototype/character-audio-polish.mjs": "db6a7e2a55889fcfe384d9905c1ef7e1e22cf41d06ca6e765ebb86d57a6ebcfc",
+    "visualizer/prototype/atmosphere.mjs": "4afa4678227fee4025aec00af0c84df3085cda674f241f84b5108b24a59b0d1c",
+    "visualizer/prototype/polish.mjs": "72998e2046ce2d0026dc5c1c65b5032274e39b3b4ecc65de4f3b397b29b517d0",
+    "visualizer/prototype/sandbox-control.mjs": "ac29502f5a003a8d69041bc001c7c03edb59875c6106ea9c99552c44f540e416",
+    "visualizer/prototype/scene.js": "622edc6ff767573e8752720ea5de5178b3bfb3ec702e87703024ab777d631c37",
+    "visualizer/prototype/pixel-rig.js": "016e56647a1dc9f93b327c5368d2119051d9511e795546268e5a5ee81aeaa19f",
+    "visualizer/prototype/pixel-head.js": "5fc75c454c3f5f588bf1ecdcc9d211216ec62deda99255a5ccda253d50655f10",
+    "visualizer/prototype/preview-state.js": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+    "visualizer/prototype/motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+    "visualizer/prototype/observations.js": "ef3f8efe21194eb73624c004067cce39eec9452e12e489e3923ad9912df19207",
+    "visualizer/prototype/c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+    "visualizer/prototype/work-list.js": "4d5a463aaaec82de5c545cc5629232ebcd460eda492b0efe4fd07307c88f9867",
+    "visualizer/prototype/sound.js": "faf63409c8c378051b737b404fe14bb754fea185f5c75fb32666a34868691346",
+    "visualizer/prototype/awareness.js": "5ba2fde585a049042530a2526a55d46f1ba46325906350eb70731f59790ad2f6",
+    "visualizer/prototype/appearance.js": "a1d63b7119f29aa0fffda2edc46ce518629a2c22b29edcb0f0162bead9594782",
+    "visualizer/prototype/environment.js": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+    "visualizer/prototype/living-workshop.mjs": "2f025cdc9acd1f81b1abecd5723d7859b9c95fab4aa16084e954c8a9285df479",
+    "visualizer/prototype/automatic-dj.mjs": "27506f978d80404b27af6620e00913b4ccc13b1da43a89a5a1f0780396d786a4",
+    "visualizer/prototype/observation-feed.mjs": "e2f1bf00d7411836529e606d0dc7976fa6ffe02808e1fa3be4347d2b6158e787",
+    "visualizer/prototype/office-comedy.mjs": "235aa21d90e2e9dba623b289cf00a455247bb7004c8e146372c31df55c761ec4",
+    "visualizer/prototype/grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+    "visualizer/prototype/scene-finishing.js": "d8f306b10af3f3e4d8e4b9c595a387db855d9e35e046b0f3c4c33e5412204ce5",
+    "visualizer/prototype/personality.js": "f720e6b83cac30c24237280c8ca4164566eea296ff503652e5f48b1709ef8e68",
+    "visualizer/prototype/ceiling-impact.mjs": "aa869271b3c5657459c8aee886d3930c13065adead02476f5a47bb7200a7a3c2",
+    "visualizer/prototype/automatic-dj-core.mjs": "5f07c933453217238c3184c759c7094c98e8df7a1c994173dee5a4815ffe06d0",
+    "visualizer/prototype/c18-dj-library.mjs": "4af1a0e2daf7d8d9c5a30efcfab05f3444d0215bdef05448436fbd136ecf13d9",
+    "visualizer/prototype/colleague-exchange.mjs": "18c69722d546e14481a2345825dd4c9bbcd4301449cba84903f4b66fd07f9697",
+    "visualizer/prototype/office-vehicles.mjs": "734349a2e6ef132eed973135299e311779f111c86e8dd98c2ba05bac1eee6d31",
+    "visualizer/prototype/observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+    "visualizer/assets/recovered-20261127/pixel-armless-body-with-head.jpeg": "3604581b82be629799e0c212685472a920ffa1a3b24e224378cca194d649e9df",
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-right.png": "ca3bcd08ff47c57b3fb74ac4013757015d201f7ae9b37cb54dd2289236261793",
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-left.png": "3d4e5c65d9d708cd02d3375abcb791d6091858de30369924947010a850e242ad",
+    "visualizer/assets/recovered-20261127/shared-chair-brown-brass.png": "4de5eed93e13c081d090036dc3629d4e2ae0e2a61b3a5bdc528162d758eacd31",
+    "visualizer/assets/generated-20261127/pixel-front-expression-study-v1.png": "7c909f869336b3947e0ee03195f4c9ca2d1489e65a0bebbe76413025c4c5c991",
+    "visualizer/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png": "602f74cbaa99d31900fde944689c68670679f3929cf732fabec39d3576cb77c8",
+    "visualizer/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png": "c949e0868ca369909d9d06911ce68cee62169ad057f657013c9a1514a98e9ef6",
+    "visualizer/assets/generated-20261127/pixel-head-down-working-v1.png": "cfbdaf40fd1a31207af854e5565d2ddecab4f325a3c63c81c4d8f740eac210ef",
+    "visualizer/assets/generated-20261127/pixel-head-down-thinking-hard-v1.png": "e41b7e989dd7b411fb2d3fa14d988d5c2a86382b77faeca9f0102b344ebe7db6",
+    "visualizer/assets/c18-environments/observatory.webp": "44b64d0e09eac0a5bda3d28358e710aa9a2ab380125555cab0cc7db6c6d0ce95",
+    "visualizer/assets/c18-environments/conservatory.webp": "8eda962797984c8649e928561df8705a82fb9afdc586a7580b2b13fc73a8a40d",
+    "visualizer/prototype/automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f",
+    "visualizer/prototype/cast-rig.js": "d579e8a07281ec7c80dfe37e5483cfd40533d25570cca0aea342acd06744a571",
+    "visualizer/prototype/cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+    "visualizer/prototype/cast-registration.json": "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26",
+    "visualizer/assets/continuation-20261127/cast-and-room/nexus-parts.png": "af5fb03ea5f86182701ffea25c8f873f18828e7422c54f85f466557183866049",
+    "visualizer/assets/continuation-20261127/cast-and-room/atlas-parts.png": "fd70a72ecd14afa82a22473d6a5e529f398f156e451e6267285cd0f0ed1faf85",
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-parts.png": "9b0a8e1b1e9bdb809fe8ded714673969947f8ac2e4b7a237d1d0d505a53b7ad8",
+    "visualizer/prototype/fixtures/observations-example.json": "85a0d20b35ea330136c7c1db967911c81ede28435acad469dc11ebb3c45132a4"
+  },
+  "errors": []
+}

@@ -1,0 +1,478 @@
+{
+  "sourcePin": "900276b04b60e148d2acfbd8a57165160c999730",
+  "archiveRoot": "C:\\Users\\splat\\agent-visualizer-visual-audits\\polish-d2-d3-20261129",
+  "directories": [
+    "visual",
+    "native",
+    "perf"
+  ],
+  "files": 93,
+  "bytes": 40592447,
+  "entries": [
+    {
+      "path": "visual/affordances-01/affordance-contact.jpg",
+      "bytes": 948920,
+      "sha256": "d35a72d47c0a07b34ca378fdb7505ee3329654b4147ba8bb76c48465b0e95248"
+    },
+    {
+      "path": "visual/affordances-01/affordances.json",
+      "bytes": 13355,
+      "sha256": "14f167757f53262dcc03dca1492915182faa568b4862bf28287c70400455524e"
+    },
+    {
+      "path": "visual/affordances-01/atlas-review-before-hover.jpg",
+      "bytes": 224231,
+      "sha256": "57cf4ed07b4aff042adff8350fd6781160a08d6ae1d57bb0c4349a7f4e6ebac9"
+    },
+    {
+      "path": "visual/affordances-01/atlas-review-hover.jpg",
+      "bytes": 224386,
+      "sha256": "c15f3b05e5d09e9c8fcc0b57e04f182a63f2f4a8f7d5e864dde9a430dd903c35"
+    },
+    {
+      "path": "visual/affordances-01/atlas-review-rest.jpg",
+      "bytes": 222777,
+      "sha256": "318c8a5b5c46430f9ed8add2c3f069aa66c9279c14d5a9a0ac023b3d97b193f0"
+    },
+    {
+      "path": "visual/affordances-01/atlas-review-returned-focus.jpg",
+      "bytes": 224476,
+      "sha256": "6415a72ceb4757a192d17772c5c2f221a10c0695b7d0ae36e070a893adc7545c"
+    },
+    {
+      "path": "visual/affordances-01/aureus-continuity-before-hover.jpg",
+      "bytes": 271074,
+      "sha256": "3bf16a69145c837407ce56e055f5d1378e7184863d47c3ea37ca26430e2d5ab3"
+    },
+    {
+      "path": "visual/affordances-01/aureus-continuity-hover.jpg",
+      "bytes": 271298,
+      "sha256": "2343a186ad0da3668b546f82cf4921a9ed5681730eae0260e33aea8906fe709d"
+    },
+    {
+      "path": "visual/affordances-01/aureus-continuity-rest.jpg",
+      "bytes": 271074,
+      "sha256": "3bf16a69145c837407ce56e055f5d1378e7184863d47c3ea37ca26430e2d5ab3"
+    },
+    {
+      "path": "visual/affordances-01/aureus-continuity-returned-focus.jpg",
+      "bytes": 271856,
+      "sha256": "58cdeb3d9846bf378bee0a3398bbe1d713fd4218180f02f3e4f5ec55f83b0794"
+    },
+    {
+      "path": "visual/affordances-01/bound-source.json",
+      "bytes": 196,
+      "sha256": "9aac2fa35378826847013963fa208d8ca57465aa9de91110d0f57fb031e393b8"
+    },
+    {
+      "path": "visual/affordances-01/hover-pixels.json",
+      "bytes": 1802,
+      "sha256": "5577f00cbc5bddf7b280b4dcc61b7b5b51655e357df2845ae906eaad4cfb948b"
+    },
+    {
+      "path": "visual/affordances-01/nexus-dispatch-before-hover.jpg",
+      "bytes": 241292,
+      "sha256": "80e81b503466707c126c90c4cd9b82ffa0540efd952cb300073c03a7c8167e0b"
+    },
+    {
+      "path": "visual/affordances-01/nexus-dispatch-hover.jpg",
+      "bytes": 241458,
+      "sha256": "dccbd885e50fabe0dcc3143d5d96ed39ea7cd476942e1c1c0aa262abe12a186c"
+    },
+    {
+      "path": "visual/affordances-01/nexus-dispatch-rest.jpg",
+      "bytes": 239951,
+      "sha256": "32dd2f53c58e1672858a34d4aff841db05c5afb8988adb160611ba576ce18802"
+    },
+    {
+      "path": "visual/affordances-01/nexus-dispatch-returned-focus.jpg",
+      "bytes": 241526,
+      "sha256": "e4d03f725ba970aeed695f511f260dd526aa5bc63dde88762ec113001f70a84b"
+    },
+    {
+      "path": "visual/affordances-01/pixel-completed-before-hover.jpg",
+      "bytes": 208650,
+      "sha256": "d69d53c707c6062b1c179816d0ae6cbab560e07f18f91f645f01e77f630ccc90"
+    },
+    {
+      "path": "visual/affordances-01/pixel-completed-hover.jpg",
+      "bytes": 208748,
+      "sha256": "92b164f67e44a1da326b3231ecf93daa70ac3bbf0875f1b525ede3c1526356e0"
+    },
+    {
+      "path": "visual/affordances-01/pixel-completed-rest.jpg",
+      "bytes": 207212,
+      "sha256": "58df2c1312e65382cde2e3df7f554314748031ee1d3555e85f69508ebc2d88a0"
+    },
+    {
+      "path": "visual/affordances-01/pixel-completed-returned-focus.jpg",
+      "bytes": 208869,
+      "sha256": "0bae3d5b0e39587c82530baca6e4f680a9f1c32740a8668568e8c37aaf3b475e"
+    },
+    {
+      "path": "visual/controlled-01/atlas-work-enter.jpg",
+      "bytes": 174803,
+      "sha256": "414436cb00596a2c2a4cecae0bfbee9e465d6206cfb8a49cc7fb73a19ad9b4c5"
+    },
+    {
+      "path": "visual/controlled-01/atlas-work-hold.jpg",
+      "bytes": 160150,
+      "sha256": "3f748cabbb76fb9347c35dabf7158890866b185814d5a4c96277b1af9f7d11fc"
+    },
+    {
+      "path": "visual/controlled-01/atlas-work-return.jpg",
+      "bytes": 182459,
+      "sha256": "ad316c392e457f9173de5dd4d38d425104d1a381423b84e02f8b21dfe773e6d7"
+    },
+    {
+      "path": "visual/controlled-01/atlas-work-settled.jpg",
+      "bytes": 183663,
+      "sha256": "680a93a601ec08a9d6fef5d52451af2cc26266d17e2a388e398139aa0b07cdfe"
+    },
+    {
+      "path": "visual/controlled-01/atlas-work-wide.jpg",
+      "bytes": 183758,
+      "sha256": "04e2749203f07e912fdd562238b0bf6046408db5ee97c7a49c2b12e547c6bf1f"
+    },
+    {
+      "path": "visual/controlled-01/atlas-wrist-check-enter.jpg",
+      "bytes": 175703,
+      "sha256": "604cc95ae9e880518825a3ea09f3fca0129d0fcb239c81835c45fd84333d8778"
+    },
+    {
+      "path": "visual/controlled-01/atlas-wrist-check-hold.jpg",
+      "bytes": 159786,
+      "sha256": "639d0d8f6ea2e6ade40e2937d8b0f9f1e8191f1be61ecf9d08438ff70f378377"
+    },
+    {
+      "path": "visual/controlled-01/atlas-wrist-check-return.jpg",
+      "bytes": 165530,
+      "sha256": "0e12f40ab2cd9725a7748165b86785f7f8847a55e7d95337963bb59a0a8a5d20"
+    },
+    {
+      "path": "visual/controlled-01/atlas-wrist-check-settled.jpg",
+      "bytes": 183844,
+      "sha256": "5cdc1aa6956ef280ba9655047c834b02e4f1d0d3a40879124b5d05b9c59c37aa"
+    },
+    {
+      "path": "visual/controlled-01/atlas-wrist-check-wide.jpg",
+      "bytes": 183758,
+      "sha256": "04e2749203f07e912fdd562238b0bf6046408db5ee97c7a49c2b12e547c6bf1f"
+    },
+    {
+      "path": "visual/controlled-01/aureus-window-enter.jpg",
+      "bytes": 221344,
+      "sha256": "8f1bd7ab7cf9adc6b578dd81b373d666b0e7f7280744a3381004f2f1123b7038"
+    },
+    {
+      "path": "visual/controlled-01/aureus-window-hold.jpg",
+      "bytes": 216942,
+      "sha256": "29b7af05f34147ade348a56f2c6546c1281c6c08d5b9554e1b17d375c9dd7e9a"
+    },
+    {
+      "path": "visual/controlled-01/aureus-window-return.jpg",
+      "bytes": 221529,
+      "sha256": "d79d742f7c9ae05c7ad6a55cd178c052456cae4dc41a02bcbac4c4a30c21b2a1"
+    },
+    {
+      "path": "visual/controlled-01/aureus-window-settled.jpg",
+      "bytes": 223164,
+      "sha256": "ff57147fdbb6b0b77981c1febc24766109d3cba4d7b1a18eb3723f49b804a42b"
+    },
+    {
+      "path": "visual/controlled-01/aureus-window-wide.jpg",
+      "bytes": 224712,
+      "sha256": "f5b45f66c08990cf9e89c0b4405e061b3aa6caeda215f31e590c5aa7b83cd09a"
+    },
+    {
+      "path": "visual/controlled-01/aureus-work-enter.jpg",
+      "bytes": 213413,
+      "sha256": "a5a9f24511e7c27115e65a2afdccc2afac9e27ff22e5b1b922cb9777b926620d"
+    },
+    {
+      "path": "visual/controlled-01/aureus-work-hold.jpg",
+      "bytes": 196445,
+      "sha256": "c0bbd26517f98a036c4af46a7fd5fa2485706af3e06859b19d7c26605f63d118"
+    },
+    {
+      "path": "visual/controlled-01/aureus-work-return.jpg",
+      "bytes": 220490,
+      "sha256": "fea33687e3a32c4c72089e75a2fb818073487c9d460425693d4b29577503e8fe"
+    },
+    {
+      "path": "visual/controlled-01/aureus-work-settled.jpg",
+      "bytes": 222227,
+      "sha256": "e2cc453ee88e05e26cfb4244090eb2e1a2d2331eb278c61e10353a2a4d710a0c"
+    },
+    {
+      "path": "visual/controlled-01/aureus-work-wide.jpg",
+      "bytes": 224712,
+      "sha256": "f5b45f66c08990cf9e89c0b4405e061b3aa6caeda215f31e590c5aa7b83cd09a"
+    },
+    {
+      "path": "visual/controlled-01/bound-source.json",
+      "bytes": 192,
+      "sha256": "1670c892a55f51ca8150df5e9fabbe53b5926db6ef3f9c5eb7485bd29e2a4c04"
+    },
+    {
+      "path": "visual/controlled-01/browser.json",
+      "bytes": 118779,
+      "sha256": "fbccdb12f996c70ebb739914060bceac0a6a9cef4465357b4229cf0805b85a2d"
+    },
+    {
+      "path": "visual/controlled-01/controlled-a.jpg",
+      "bytes": 724956,
+      "sha256": "a8f353f1340706f4822704de5e5e790a7baf6f38dbc25cbfe015a3f67a1c8c0e"
+    },
+    {
+      "path": "visual/controlled-01/controlled-b.jpg",
+      "bytes": 912360,
+      "sha256": "b4758e3148d84ca477577207b94478a200b722547c815129c7b33c469f6dc6e1"
+    },
+    {
+      "path": "visual/controlled-01/controlled-verification.json",
+      "bytes": 520,
+      "sha256": "9a903f7e0c131d1e798a53ca6de89b5716339b62c79dccb17b6a6a26680a3370"
+    },
+    {
+      "path": "visual/controlled-01/nexus-desk-keepsake-enter.jpg",
+      "bytes": 196619,
+      "sha256": "0a44b403372766fb0abedb570f7e37705dcb57b168a2c70a9d7ed427acdac785"
+    },
+    {
+      "path": "visual/controlled-01/nexus-desk-keepsake-hold.jpg",
+      "bytes": 179284,
+      "sha256": "aba7da280a955978020971504f3d57b359a26afa8653fb1d44ad5652b0fab592"
+    },
+    {
+      "path": "visual/controlled-01/nexus-desk-keepsake-return.jpg",
+      "bytes": 190502,
+      "sha256": "b19ebba14964be2d7370a741f37bc2dc52dc5cdd86e8299d938ae951c99c1445"
+    },
+    {
+      "path": "visual/controlled-01/nexus-desk-keepsake-settled.jpg",
+      "bytes": 197737,
+      "sha256": "904e01fb1b0529b727d4b3bb578c904f81c5c9fb75df93e4b45a150f37c2dac0"
+    },
+    {
+      "path": "visual/controlled-01/nexus-desk-keepsake-wide.jpg",
+      "bytes": 197821,
+      "sha256": "540c1b4aee43f1a4a3f2150abd9f0d2290514ea746a962645e90fdfa48237639"
+    },
+    {
+      "path": "visual/controlled-01/nexus-work-enter.jpg",
+      "bytes": 193917,
+      "sha256": "318d010bbe2c2b975882fc52eee97fbf3af8fd8bae2a3c13c4e358445b8bdb5a"
+    },
+    {
+      "path": "visual/controlled-01/nexus-work-hold.jpg",
+      "bytes": 181769,
+      "sha256": "722f65da8030861c161a780dd152751d0fe5b55f5bb5be19670f67406f6fe5d9"
+    },
+    {
+      "path": "visual/controlled-01/nexus-work-return.jpg",
+      "bytes": 198495,
+      "sha256": "9584853cc040ab84cb62d7207f246cae34806497cc3c7177870a207d2c9d251e"
+    },
+    {
+      "path": "visual/controlled-01/nexus-work-settled.jpg",
+      "bytes": 198828,
+      "sha256": "610b777248b2203f264f6115b5e6f18aaf8909a6518eaec5ed0ffcaaeb387768"
+    },
+    {
+      "path": "visual/controlled-01/nexus-work-wide.jpg",
+      "bytes": 197821,
+      "sha256": "540c1b4aee43f1a4a3f2150abd9f0d2290514ea746a962645e90fdfa48237639"
+    },
+    {
+      "path": "visual/controlled-01/pixel-duck-squeak-enter.jpg",
+      "bytes": 160576,
+      "sha256": "01f98266ced2d11addf0fe1c7bee884189f062019467371e102043503128e093"
+    },
+    {
+      "path": "visual/controlled-01/pixel-duck-squeak-hold.jpg",
+      "bytes": 140396,
+      "sha256": "0cf20c77ea911b3c93e7ceacc84e89d46178deabf03da7f6f01bf6303e33e7a2"
+    },
+    {
+      "path": "visual/controlled-01/pixel-duck-squeak-return.jpg",
+      "bytes": 151435,
+      "sha256": "378876a67b1e3ea797c1a496a750797e524e444dc03c06e3874e34b6fe6ef68d"
+    },
+    {
+      "path": "visual/controlled-01/pixel-duck-squeak-settled.jpg",
+      "bytes": 169905,
+      "sha256": "c5f14b19d68c157bc20e513dbdad39dc6d54135194a3f8a6c77ff4bbfecd0aec"
+    },
+    {
+      "path": "visual/controlled-01/pixel-duck-squeak-wide.jpg",
+      "bytes": 169711,
+      "sha256": "7a2f275d929f19bf58dbc764d522e50579a48b0b7eb2f06e9a2c1cc295584a3b"
+    },
+    {
+      "path": "visual/controlled-01/pixel-pen-enter.jpg",
+      "bytes": 155226,
+      "sha256": "e492f010f775338d93997554e0fc837aee442caedee3b79a694cc9a314c4eea4"
+    },
+    {
+      "path": "visual/controlled-01/pixel-pen-hold.jpg",
+      "bytes": 142082,
+      "sha256": "e7c1113f458d60dae9fd00765b550feda2f39c6a07d0310ba40709c5e2bbe436"
+    },
+    {
+      "path": "visual/controlled-01/pixel-pen-return.jpg",
+      "bytes": 168900,
+      "sha256": "dd31134b03441ace44e1f2185ce22cbbf7a7a03dac48121719b18f371c198e70"
+    },
+    {
+      "path": "visual/controlled-01/pixel-pen-settled.jpg",
+      "bytes": 170223,
+      "sha256": "3b52ce0946509009fb369fa5e5e4a165c023c71a99581c6ae4e8c815b885e0e8"
+    },
+    {
+      "path": "visual/controlled-01/pixel-pen-wide.jpg",
+      "bytes": 169711,
+      "sha256": "7a2f275d929f19bf58dbc764d522e50579a48b0b7eb2f06e9a2c1cc295584a3b"
+    },
+    {
+      "path": "visual/controlled-01/pixel-work-enter.jpg",
+      "bytes": 153670,
+      "sha256": "92b2dc2370e1b54458b34c1753115a57d84b5ff2254a85f09d764ef3feb2cf14"
+    },
+    {
+      "path": "visual/controlled-01/pixel-work-hold.jpg",
+      "bytes": 142032,
+      "sha256": "d3df6f75729ae5398442d7ad7aca66495bf35ecf32883112dab9468ef40536b3"
+    },
+    {
+      "path": "visual/controlled-01/pixel-work-return.jpg",
+      "bytes": 163489,
+      "sha256": "a68ddcb3fdd16ce5225bd5a864f2ac2cb05fc33317c9a7dd1e0f42a598faf4de"
+    },
+    {
+      "path": "visual/controlled-01/pixel-work-settled.jpg",
+      "bytes": 170199,
+      "sha256": "e2f792919c2ca8cda78c64f2278915cb701203d78286be26cc46aa0139da75d8"
+    },
+    {
+      "path": "visual/controlled-01/pixel-work-wide.jpg",
+      "bytes": 169711,
+      "sha256": "7a2f275d929f19bf58dbc764d522e50579a48b0b7eb2f06e9a2c1cc295584a3b"
+    },
+    {
+      "path": "native/native-01/native.json",
+      "bytes": 10492,
+      "sha256": "d5341730da5569270dcc9ff154f287417860dd958eadf8c8096a5355a26af8cd"
+    },
+    {
+      "path": "native/native-01/nexus-duck-squeak-native.json",
+      "bytes": 45331,
+      "sha256": "df7153e4314e40aa1a625da4ec4d93f167f5b5c1fafab156ac64a45aa03939d0"
+    },
+    {
+      "path": "native/native-01/nexus-duck-squeak.webm",
+      "bytes": 3162175,
+      "sha256": "caa3b8e604e11db6ed9fd479847b06a0fae471d272a1f67089241326843d7fd7"
+    },
+    {
+      "path": "native/native-01/page@7c33c3bfa1b292c08485195521ddcecf.webm",
+      "bytes": 2679378,
+      "sha256": "5200c8a5d221659fed9212b9f2948975d7b2779c65134021582ddd9fce9558fd"
+    },
+    {
+      "path": "native/native-01/pixel-work-native.json",
+      "bytes": 32686,
+      "sha256": "4f2beda29eebc205fd1fc4f4bda163f32a7e0779e68adfd148e961caefe129bf"
+    },
+    {
+      "path": "native/native-01/pixel-work.webm",
+      "bytes": 3940412,
+      "sha256": "be3170d52f6021eef6f9f5167c06629e83a266a4b1ad218e8e470b1015de06b2"
+    },
+    {
+      "path": "native/native-02/atlas-motion.jpg",
+      "bytes": 378965,
+      "sha256": "7b9a2d03b482c591e96a10de44f8b80a5b05820e76e0e2d9812c5702a0c374a5"
+    },
+    {
+      "path": "native/native-02/atlas-wrist-check-native.json",
+      "bytes": 45756,
+      "sha256": "391a9fd79359244ea6fbd20ef61d966ea2edf47e25de5ae65518225c5a95002a"
+    },
+    {
+      "path": "native/native-02/atlas-wrist-check.webm",
+      "bytes": 2722032,
+      "sha256": "b734012ca364b40a9d76e34be6e176f54f4a4816c1805ee06d485124a9bb9ac6"
+    },
+    {
+      "path": "native/native-02/aureus-motion.jpg",
+      "bytes": 438666,
+      "sha256": "87bffc9771e1dd3195d417612b5d5d82e6b14943420ce59f4dc72a81748441ed"
+    },
+    {
+      "path": "native/native-02/aureus-window-native.json",
+      "bytes": 44452,
+      "sha256": "971e6f09ff6f3a16bfd1b88cc08f07accc5f71a51f9accd9908c6681186f2ae7"
+    },
+    {
+      "path": "native/native-02/aureus-window.webm",
+      "bytes": 3026093,
+      "sha256": "9226050b5440ef4a8bf72d306eacd55ec9f6f4371440bedf9250699f711df6f3"
+    },
+    {
+      "path": "native/native-02/decoded-geometry.json",
+      "bytes": 35466,
+      "sha256": "de08d06d543dfd13b7be5f6bf32afc162169889ee199a9f81b9abe2931aa8e7e"
+    },
+    {
+      "path": "native/native-02/native-geometry-contact.jpg",
+      "bytes": 931992,
+      "sha256": "27b0793a58530d337631ba1ef50a6993ae4d8270d104b2c2e83e34212bb3ad2d"
+    },
+    {
+      "path": "native/native-02/native-verification.json",
+      "bytes": 2814,
+      "sha256": "1c09c659ebf5d30c42e6ac1d0727cb3dba27af6a73c6db3c84427814aabded90"
+    },
+    {
+      "path": "native/native-02/native.json",
+      "bytes": 11045,
+      "sha256": "de57d4ba6e418d3320bc3138efe5ee565eb988a48c2000027be2a810331323db"
+    },
+    {
+      "path": "native/native-02/nexus-duck-squeak-native.json",
+      "bytes": 46493,
+      "sha256": "96fbf62f915e28048f58da989b952fb827dce7d34d11eea70859314f107cc57b"
+    },
+    {
+      "path": "native/native-02/nexus-duck-squeak.webm",
+      "bytes": 3164962,
+      "sha256": "7397961ea3d2c21346e31b6772d4587790c39bc02750962f8a87bc2f9b1f846d"
+    },
+    {
+      "path": "native/native-02/nexus-motion.jpg",
+      "bytes": 418217,
+      "sha256": "8668263a8b28e2da0b4a6a1435109e10eb0ea011e709e7a49b61e6714af3d60d"
+    },
+    {
+      "path": "native/native-02/pixel-motion.jpg",
+      "bytes": 364647,
+      "sha256": "15c53ed1905529a9aafe8f8f36b8c0fe78383cd4130a8c6fc814f5b088e583ac"
+    },
+    {
+      "path": "native/native-02/pixel-work-native.json",
+      "bytes": 32580,
+      "sha256": "ee306d08048de0fce33aa980b0fe4a6b787ad7f010b5c7c27570093faf4f515b"
+    },
+    {
+      "path": "native/native-02/pixel-work.webm",
+      "bytes": 3950037,
+      "sha256": "17ec9946b856a0b493f9c994d787b10175d80ab591eda2f93d18b59ed049ee49"
+    },
+    {
+      "path": "perf/perf-01/perf.json",
+      "bytes": 339307,
+      "sha256": "bea56608b4d918cf5dd9de451371b8f8e9c6cdf51ad4d03d6382613f1bf077e4"
+    }
+  ]
+}

@@ -1,0 +1,734 @@
+{
+  "baseline": "295c7c361db8c4289a7c2f2e4d71ba5dcb106b79",
+  "checkoutHead": "daa1a153fd36828477725964db0529e25a45be12",
+  "browser": "151.0.7922.34",
+  "clock": "32 ms controlled RAF, real browser layout and Web Audio scheduling; speaker output muted",
+  "source": {
+    "app.js": "eb189b846d513d04958b949c9ecbf6a2669960eba30bee3a402bb49046aa01e9",
+    "appearance.js": "a1d63b7119f29aa0fffda2edc46ce518629a2c22b29edcb0f0162bead9594782",
+    "atmosphere.mjs": "d48949b360cc2f141b2c2baffef51d3ff6cfbf484cf8013dca26e79ccf9551f5",
+    "automatic-dj-core.mjs": "5f07c933453217238c3184c759c7094c98e8df7a1c994173dee5a4815ffe06d0",
+    "automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f",
+    "automatic-dj.mjs": "27506f978d80404b27af6620e00913b4ccc13b1da43a89a5a1f0780396d786a4",
+    "awareness.js": "3cd32f5c5f0cbd4b5f14420c55e2868de2e4f1c92c0d0674ceea6140e9f18149",
+    "c18-controls.css": "b985f6cbb88d378f1806a68ae670cc022a1adbb4596f93c50a498e1c8b298eb0",
+    "c18-dj-library.mjs": "4af1a0e2daf7d8d9c5a30efcfab05f3444d0215bdef05448436fbd136ecf13d9",
+    "c18-dj-prepare.mjs": "65555e35fcc00537073d0fdf95140599eafcdd1da7c2d327f5781bb4e6fa64fe",
+    "c18-dj-setup.mjs": "420bbe4a62a0e17372b6213a208c64ef354b27aeb6ec757c9e67a5bf2b40a83d",
+    "c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+    "c18-ledger.css": "e6369775253251d2bf03e6f14bec2e7d592261defd2248cd9ffe270b40219d97",
+    "cast-registration.json": "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26",
+    "cast-rig.js": "7771339f653c4152f25ef3b5cb422e99c5ede48c73266c79e8a36719b38f535e",
+    "character-audio-polish.mjs": "db6a7e2a55889fcfe384d9905c1ef7e1e22cf41d06ca6e765ebb86d57a6ebcfc",
+    "checkpoint.json": "a498f09b9f407b1ae3d0f5ee043fab97d020a44254afc5c88c13348ebb9ef182",
+    "cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+    "continuation-checkpoint.json": "163734edf38cbf86252585183a0d9ab7c02f5f33c6095d0efe683c5f28d8a888",
+    "desk-gestures.mjs": "3e793d5968b9b7a072625b23e4738dbcbd6b2c17b2f67315bb15675a04dabb97",
+    "desk-policy.mjs": "25eeedb5ee3a2055d2998aff71fe1adfbf953fbb493458d9dd9dd35264aaa260",
+    "desk-props.mjs": "b59a6b1c3765b9d73acfe7ea5e250f727ecf31b9a8294ed6b881a6b4be46a9b4",
+    "entertainment-director.mjs": "3bcc24710e543e977e4b867ca5420df9ea8bbe80653732f060fd2d13d2227f2a",
+    "environment.js": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+    "grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+    "head-registration.json": "d1c5ded37adc8236527f99e7ed913fe199045a90bba0e9b83e836d0dad68f019",
+    "index.html": "129872e795eb1f2091816ecdaf96a65fe3cf510620136be8e9f48c75f7397f32",
+    "living-workshop.mjs": "f57a63915ebe71d75f4aea0037489d6d29f6144b74fb747619e485280d8515c5",
+    "mechanical-polish.mjs": "5e40f9ce3e13ad2aeb329ccbd787b596c1144530ecacafc8c40975ec5a6221eb",
+    "motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+    "music-setup.html": "a131ecb3343f501e2cd31665e4352c8301c7b8228385f384132e9046dd76cf32",
+    "observation-feed.mjs": "e2f1bf00d7411836529e606d0dc7976fa6ffe02808e1fa3be4347d2b6158e787",
+    "observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+    "observations.js": "ef3f8efe21194eb73624c004067cce39eec9452e12e489e3923ad9912df19207",
+    "package.json": "42a166813321fa6d0cd072e29b1feedd9e9c4b4bfa46c5aeb3b00946ae4e3517",
+    "personality.js": "adde1ab29133eee8e9357dfc923d41e2044f2c12496af6cf5644f9c3b6ca526a",
+    "pixel-head.js": "5fc75c454c3f5f588bf1ecdcc9d211216ec62deda99255a5ccda253d50655f10",
+    "pixel-rig.js": "016e56647a1dc9f93b327c5368d2119051d9511e795546268e5a5ee81aeaa19f",
+    "polish.css": "9eba8799a2bfa20aafc385914959f818be4fd77e5b385d1104bd1313b4a3670b",
+    "polish.mjs": "c9c35e6c1540df60920cc2b013522c30a8f83d1d7a1f398397a96e92d8956d74",
+    "preview-state.js": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+    "sandbox-control.mjs": "ac29502f5a003a8d69041bc001c7c03edb59875c6106ea9c99552c44f540e416",
+    "scene-calibration.json": "28851ccd5ece7a3098a8560b8d72c1a5721d0e69342b402b62f4486704c35c8b",
+    "scene-finishing.js": "d8f306b10af3f3e4d8e4b9c595a387db855d9e35e046b0f3c4c33e5412204ce5",
+    "scene.js": "454b3cbd64605dccbc32c77315187c47a04bd2df0b197b6704342d5ce837e431",
+    "sound.js": "ea3aafe6e4a0e459e22988f79b28b3c8b3894a3fb86fabb49c6850fd6338e76d",
+    "styles.css": "45c0f071815e7a1e627f3c5badfc8c478250ec68d88bb67955da203cf3b1b013",
+    "work-list.js": "6d23d34299175563a9eca7e7ddc2c91770577afcfa57359eb337ea71992dc7da"
+  },
+  "smoke": true,
+  "checks": [
+    "pixel desk-top completed seven rendered stages, one accessible interaction and unique support cues",
+    "pixel desk-keepsake completed seven rendered stages, one accessible interaction and unique support cues"
+  ],
+  "captures": [
+    {
+      "file": "pixel-desk-top-storage-reach.jpg",
+      "sha256": "2511c7d482f5efbc38218216847e16721bc465999642d677d3d7eab9b666ed1e",
+      "cast": "pixel",
+      "kind": "desk-top",
+      "stage": "storage-reach",
+      "room": "bright",
+      "material": "original"
+    },
+    {
+      "file": "pixel-desk-top-grasp.jpg",
+      "sha256": "32c1e0a0b39662ed60c0f6f1574658deb5a85acbc35a443337323d1384e033de",
+      "cast": "pixel",
+      "kind": "desk-top",
+      "stage": "grasp",
+      "room": "bright",
+      "material": "original"
+    },
+    {
+      "file": "pixel-desk-top-lift.jpg",
+      "sha256": "249515287228257eecaf47fe23e2abc7bd12616af33cefa833f2df9cbf3a8b55",
+      "cast": "pixel",
+      "kind": "desk-top",
+      "stage": "lift",
+      "room": "bright",
+      "material": "original"
+    },
+    {
+      "file": "pixel-desk-top-use.jpg",
+      "sha256": "2d716dd27acd6de324fe995e86796d0d6ab85888c4b72a9e539e808127852d96",
+      "cast": "pixel",
+      "kind": "desk-top",
+      "stage": "use",
+      "room": "bright",
+      "material": "original"
+    },
+    {
+      "file": "pixel-desk-top-put-away.jpg",
+      "sha256": "350ac9f1670804b570e6d6e8e88644f7ff07f71b94c66c02a1991f43a20bf29e",
+      "cast": "pixel",
+      "kind": "desk-top",
+      "stage": "put-away",
+      "room": "bright",
+      "material": "original"
+    },
+    {
+      "file": "pixel-desk-top-empty-hand.jpg",
+      "sha256": "f999b256ccc0c121ebe850bea72cb834d8cb114398da7daf401e6df6563fd045",
+      "cast": "pixel",
+      "kind": "desk-top",
+      "stage": "empty-hand",
+      "room": "bright",
+      "material": "original"
+    },
+    {
+      "file": "pixel-desk-top-restored.jpg",
+      "sha256": "045ac9c0d3933c24fc9b6876cb6a06b44a3522801a97d7099d74a5f81950845c",
+      "cast": "pixel",
+      "kind": "desk-top",
+      "stage": "restored",
+      "room": "bright",
+      "material": "original"
+    },
+    {
+      "file": "pixel-desk-keepsake-storage-reach.jpg",
+      "sha256": "02bd2faf655820e42c97ea96af5bbeda4084a087509d2a580dc67827ebb18187",
+      "cast": "pixel",
+      "kind": "desk-keepsake",
+      "stage": "storage-reach",
+      "room": "bright",
+      "material": "original"
+    },
+    {
+      "file": "pixel-desk-keepsake-grasp.jpg",
+      "sha256": "b7fb93ad104694fbbd2d642ed0dc06b910be591ab1260a06961e43cdd7525a5b",
+      "cast": "pixel",
+      "kind": "desk-keepsake",
+      "stage": "grasp",
+      "room": "bright",
+      "material": "original"
+    },
+    {
+      "file": "pixel-desk-keepsake-lift.jpg",
+      "sha256": "c71e4b5b58f45f102f332d44bcc13a4e9049792024cfa39ffc5225025ba804eb",
+      "cast": "pixel",
+      "kind": "desk-keepsake",
+      "stage": "lift",
+      "room": "bright",
+      "material": "original"
+    },
+    {
+      "file": "pixel-desk-keepsake-use.jpg",
+      "sha256": "f73b47436eb0728564cd47c6ecd2399bdbc5184e6afe93ad9b055203c1473031",
+      "cast": "pixel",
+      "kind": "desk-keepsake",
+      "stage": "use",
+      "room": "bright",
+      "material": "original"
+    },
+    {
+      "file": "pixel-desk-keepsake-put-away.jpg",
+      "sha256": "7e2d566549e8ca741074f8b66cc24348ca0860fa988ca46b299c4cbdda4d3abf",
+      "cast": "pixel",
+      "kind": "desk-keepsake",
+      "stage": "put-away",
+      "room": "bright",
+      "material": "original"
+    },
+    {
+      "file": "pixel-desk-keepsake-empty-hand.jpg",
+      "sha256": "2185b606a9fe226dec9513adc7b1c95227e1820ceaaec944d63a602aef655e96",
+      "cast": "pixel",
+      "kind": "desk-keepsake",
+      "stage": "empty-hand",
+      "room": "bright",
+      "material": "original"
+    },
+    {
+      "file": "pixel-desk-keepsake-restored.jpg",
+      "sha256": "65b83f7e9b27abe2e1e444549c7417815da34e02dbd8ad937da5e9f8554db40d",
+      "cast": "pixel",
+      "kind": "desk-keepsake",
+      "stage": "restored",
+      "room": "bright",
+      "material": "original"
+    }
+  ],
+  "geometry": [
+    {
+      "file": "pixel-desk-top-storage-reach.jpg",
+      "moment": {
+        "id": "desk-preview-1",
+        "kind": "desk-top",
+        "preview": true,
+        "character": "pixel",
+        "stage": "storage-reach",
+        "progress": 0.10666666666666667,
+        "visible": false,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "storage",
+        "depth": "behind",
+        "position": {
+          "x": 906.5156287456323,
+          "y": 572.4168311550294
+        }
+      },
+      "origin": {
+        "x": 906.5156250000001,
+        "y": 572.4168090820312
+      },
+      "grip": {
+        "x": 920.399119445117,
+        "y": 531.1100365019404
+      },
+      "room": "bright",
+      "material": "original",
+      "layer": "behind-desk-storage",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Play with the visible desk object"
+    },
+    {
+      "file": "pixel-desk-top-grasp.jpg",
+      "moment": {
+        "id": "desk-preview-1",
+        "kind": "desk-top",
+        "preview": true,
+        "character": "pixel",
+        "stage": "grasp",
+        "progress": 0.15855855855855855,
+        "visible": false,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "storage",
+        "depth": "behind",
+        "position": {
+          "x": 906.5156287456323,
+          "y": 572.4168311550294
+        }
+      },
+      "origin": {
+        "x": 906.5156250000001,
+        "y": 572.4168090820312
+      },
+      "grip": {
+        "x": 906.5156356929494,
+        "y": 572.4168223167744
+      },
+      "room": "bright",
+      "material": "original",
+      "layer": "behind-desk-storage",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Play with the visible desk object"
+    },
+    {
+      "file": "pixel-desk-top-lift.jpg",
+      "moment": {
+        "id": "desk-preview-1",
+        "kind": "desk-top",
+        "preview": true,
+        "character": "pixel",
+        "stage": "lift",
+        "progress": 0.24504504504504504,
+        "visible": true,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "hand",
+        "depth": "behind",
+        "position": {
+          "x": 901.4062680585366,
+          "y": 477.74417123106895
+        }
+      },
+      "origin": {
+        "x": 901.4063320981356,
+        "y": 477.74417531197156
+      },
+      "grip": {
+        "x": 901.4062680585366,
+        "y": 477.74417123106895
+      },
+      "room": "bright",
+      "material": "original",
+      "layer": "robot-body",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Play with the visible desk object"
+    },
+    {
+      "file": "pixel-desk-top-use.jpg",
+      "moment": {
+        "id": "desk-preview-1",
+        "kind": "desk-top",
+        "preview": true,
+        "character": "pixel",
+        "stage": "play",
+        "progress": 0.5333333333333333,
+        "visible": true,
+        "canInteract": true,
+        "interrupted": false,
+        "owner": "desk",
+        "depth": "front",
+        "position": {
+          "x": 915.4697835275994,
+          "y": 548.4545506845161
+        }
+      },
+      "origin": {
+        "x": 915.4697875976564,
+        "y": 548.4545288085938
+      },
+      "grip": {
+        "x": 944.3248731225683,
+        "y": 510.0444947913718
+      },
+      "room": "bright",
+      "material": "original",
+      "layer": "desk-props",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": 576.1045506845161,
+      "actionable": true,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "pixel-desk-top-put-away.jpg",
+      "moment": {
+        "id": "desk-preview-1",
+        "kind": "desk-top",
+        "preview": true,
+        "character": "pixel",
+        "stage": "put-away",
+        "progress": 0.7754954954954955,
+        "visible": true,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "hand",
+        "depth": "behind",
+        "position": {
+          "x": 907.5951963594734,
+          "y": 486.3859696393768
+        }
+      },
+      "origin": {
+        "x": 907.595225510652,
+        "y": 486.38596406863
+      },
+      "grip": {
+        "x": 907.5951963594734,
+        "y": 486.3859696393768
+      },
+      "room": "bright",
+      "material": "original",
+      "layer": "robot-body",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "pixel-desk-top-empty-hand.jpg",
+      "moment": {
+        "id": "desk-preview-1",
+        "kind": "desk-top",
+        "preview": true,
+        "character": "pixel",
+        "stage": "empty-hand",
+        "progress": 0.8965765765765765,
+        "visible": false,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "storage",
+        "depth": "behind",
+        "position": {
+          "x": 906.5156287456323,
+          "y": 572.4168311550294
+        }
+      },
+      "origin": {
+        "x": 906.5156250000001,
+        "y": 572.4168090820312
+      },
+      "grip": {
+        "x": 919.9734911851297,
+        "y": 521.5663485623961
+      },
+      "room": "bright",
+      "material": "original",
+      "layer": "behind-desk-storage",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "pixel-desk-top-restored.jpg",
+      "moment": null,
+      "origin": null,
+      "grip": {
+        "x": 864.0000078976154,
+        "y": 593.1599906980991
+      },
+      "room": "bright",
+      "material": "original",
+      "layer": null,
+      "count": 0,
+      "shadows": 0,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "pixel-desk-keepsake-storage-reach.jpg",
+      "moment": {
+        "id": "desk-preview-2",
+        "kind": "desk-keepsake",
+        "preview": true,
+        "character": "pixel",
+        "stage": "storage-reach",
+        "progress": 0.10666666666666667,
+        "visible": false,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "storage",
+        "depth": "behind",
+        "position": {
+          "x": 906.5156287456323,
+          "y": 572.4168311550294
+        }
+      },
+      "origin": {
+        "x": 906.5156250000001,
+        "y": 572.4168090820312
+      },
+      "grip": {
+        "x": 920.399119445117,
+        "y": 531.1100365019404
+      },
+      "room": "bright",
+      "material": "original",
+      "layer": "behind-desk-storage",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "pixel-desk-keepsake-grasp.jpg",
+      "moment": {
+        "id": "desk-preview-2",
+        "kind": "desk-keepsake",
+        "preview": true,
+        "character": "pixel",
+        "stage": "grasp",
+        "progress": 0.15855855855855855,
+        "visible": false,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "storage",
+        "depth": "behind",
+        "position": {
+          "x": 906.5156287456323,
+          "y": 572.4168311550294
+        }
+      },
+      "origin": {
+        "x": 906.5156250000001,
+        "y": 572.4168090820312
+      },
+      "grip": {
+        "x": 906.5156356929494,
+        "y": 572.4168223167744
+      },
+      "room": "bright",
+      "material": "original",
+      "layer": "behind-desk-storage",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "pixel-desk-keepsake-lift.jpg",
+      "moment": {
+        "id": "desk-preview-2",
+        "kind": "desk-keepsake",
+        "preview": true,
+        "character": "pixel",
+        "stage": "lift",
+        "progress": 0.24504504504504504,
+        "visible": true,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "hand",
+        "depth": "behind",
+        "position": {
+          "x": 901.4062680585366,
+          "y": 477.74417123106895
+        }
+      },
+      "origin": {
+        "x": 901.4063320981356,
+        "y": 477.74417531197156
+      },
+      "grip": {
+        "x": 901.4062680585366,
+        "y": 477.74417123106895
+      },
+      "room": "bright",
+      "material": "original",
+      "layer": "robot-body",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Give the spinning top a gentle nudge"
+    },
+    {
+      "file": "pixel-desk-keepsake-use.jpg",
+      "moment": {
+        "id": "desk-preview-2",
+        "kind": "desk-keepsake",
+        "preview": true,
+        "character": "pixel",
+        "stage": "inspect",
+        "progress": 0.5333333333333333,
+        "visible": true,
+        "canInteract": true,
+        "interrupted": false,
+        "owner": "hand",
+        "depth": "front",
+        "position": {
+          "x": 881.9576366718145,
+          "y": 471.46332585455366
+        }
+      },
+      "origin": {
+        "x": 881.9576223837923,
+        "y": 471.46318274476954
+      },
+      "grip": {
+        "x": 881.9576366718145,
+        "y": 471.46332585455366
+      },
+      "room": "bright",
+      "material": "original",
+      "layer": "foreground-arms",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": 576.1045506845161,
+      "actionable": true,
+      "accessName": "Gently bob the rubber duck"
+    },
+    {
+      "file": "pixel-desk-keepsake-put-away.jpg",
+      "moment": {
+        "id": "desk-preview-2",
+        "kind": "desk-keepsake",
+        "preview": true,
+        "character": "pixel",
+        "stage": "put-away",
+        "progress": 0.7754954954954955,
+        "visible": true,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "hand",
+        "depth": "behind",
+        "position": {
+          "x": 907.5951963594734,
+          "y": 486.3859696393768
+        }
+      },
+      "origin": {
+        "x": 907.595225510652,
+        "y": 486.38596406863
+      },
+      "grip": {
+        "x": 907.5951963594734,
+        "y": 486.3859696393768
+      },
+      "room": "bright",
+      "material": "original",
+      "layer": "robot-body",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Gently bob the rubber duck"
+    },
+    {
+      "file": "pixel-desk-keepsake-empty-hand.jpg",
+      "moment": {
+        "id": "desk-preview-2",
+        "kind": "desk-keepsake",
+        "preview": true,
+        "character": "pixel",
+        "stage": "empty-hand",
+        "progress": 0.8965765765765765,
+        "visible": false,
+        "canInteract": false,
+        "interrupted": false,
+        "owner": "storage",
+        "depth": "behind",
+        "position": {
+          "x": 906.5156287456323,
+          "y": 572.4168311550294
+        }
+      },
+      "origin": {
+        "x": 906.5156250000001,
+        "y": 572.4168090820312
+      },
+      "grip": {
+        "x": 919.9734911851297,
+        "y": 521.5663485623961
+      },
+      "room": "bright",
+      "material": "original",
+      "layer": "behind-desk-storage",
+      "count": 1,
+      "shadows": 1,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Gently bob the rubber duck"
+    },
+    {
+      "file": "pixel-desk-keepsake-restored.jpg",
+      "moment": null,
+      "origin": null,
+      "grip": {
+        "x": 864.0000078976154,
+        "y": 593.1599906980991
+      },
+      "room": "bright",
+      "material": "original",
+      "layer": null,
+      "count": 0,
+      "shadows": 0,
+      "shadowY": null,
+      "actionable": false,
+      "accessName": "Gently bob the rubber duck"
+    }
+  ],
+  "audio": [
+    {
+      "cast": "pixel",
+      "kind": "desk-top",
+      "occurrence": "desk-preview-1",
+      "notes": [
+        {
+          "epoch": 0,
+          "id": "desk-preview-1-placement",
+          "name": "top-contact",
+          "category": "foley",
+          "visualMs": 1148.300000011921,
+          "variant": 1,
+          "decorative": true,
+          "intensity": 0.52,
+          "robotId": "pixel",
+          "acousticKey": "bright/walnut",
+          "room": "bright",
+          "material": "walnut",
+          "pan": 0.19201794730156166,
+          "endPan": 0.19201794730156166,
+          "appliedIntensity": 0.52,
+          "pitchCents": 0,
+          "scheduledMs": 1151.5999999940395,
+          "audioTime": 0,
+          "disposition": "played"
+        },
+        {
+          "epoch": 0,
+          "id": "desk-preview-1-return",
+          "name": "top-contact",
+          "category": "foley",
+          "visualMs": 1422.800000011921,
+          "variant": 2,
+          "decorative": true,
+          "intensity": 0.35,
+          "robotId": "pixel",
+          "acousticKey": "bright/walnut",
+          "room": "bright",
+          "material": "walnut",
+          "pan": 0.18035889159587537,
+          "endPan": 0.18035889159587537,
+          "disposition": "coalesced"
+        }
+      ]
+    },
+    {
+      "cast": "pixel",
+      "kind": "desk-keepsake",
+      "occurrence": "desk-preview-2",
+      "notes": [
+        {
+          "epoch": 0,
+          "id": "desk-preview-2-return",
+          "name": "keepsake-contact",
+          "category": "foley",
+          "visualMs": 2069.300000011921,
+          "variant": 1,
+          "decorative": true,
+          "intensity": 0.35,
+          "robotId": "pixel",
+          "acousticKey": "bright/walnut",
+          "room": "bright",
+          "material": "walnut",
+          "pan": 0.18035889159587537,
+          "endPan": 0.18035889159587537,
+          "appliedIntensity": 0.35,
+          "pitchCents": 0,
+          "scheduledMs": 2071,
+          "audioTime": 0,
+          "disposition": "played"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "sourceUnchanged": true
+}

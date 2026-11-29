@@ -93,3 +93,12 @@ An authored version 2 snapshot may include the complete `facts.assignmentOrigins
 ```
 
 A newer complete list replaces the prior origin facts. An empty list clears them. Omission from a later snapshot or a disconnect marks retained origins as last known. Matching repeats at the same sequence compare independent of list order. Conflicting origin records at the same cut reject the entire input. Gaps and older snapshots follow normal replay rules. Attribution metadata can label an independently evidenced work row. A metadata-only ID, an identically named review, a queue or an observation publisher cannot establish the sender or create a work item. The UI labels the publisher separately and can show an unknown sender alongside a known assignment source. Demo data, imported observations and maintained fixtures retain their original source labels. Actual producer adoption and destination qualification remain AV16 dependencies.
+
+
+## P40 read-only physical navigation
+
+The physical status controls open source-specific projections in the existing Work panel without changing the observation interface or acceptance rules. `projectStatusWorkPage({observation,demoState},facet,pageIndex)` supports intake, completed, dispatch, review, director and continuity. It selects typed accepted identities before the existing bounded paging and detail formatting.
+
+The Pending plaque opens Intake: the pending Worker queue and cumulative Received count retain separate values, quality and watermarks. Completion remains independent of dispatch and delivery. Dispatch rows use transfer identity; an unnamed work binding is explicitly unavailable, and delivery-only evidence does not add dispatch membership. Reviews remain slip identities, including when their text matches another namespace. Each role retains its own accepted boolean, quality and field position; the panel creates no role work rows or invented history. Aggregate-only counts do not create individual work records.
+
+All views retain source/run/worker/queue provenance and distinguish authored demonstration, saved observations and a maintained fixture or producer. User inspection changes only presentation and focus. Actual ETHOS producer qualification, authorized attachment and independent destination evidence remain required under AV16. [D2 source projection review](work-notes/polish-d2-projection.md).

@@ -1,0 +1,57 @@
+--- a/visualizer/prototype/app.js
++++ b/visualizer/prototype/app.js
+@@ -687,6 +687,31 @@
+  }
+  const carryBody={shiftX:145,lean:8,view:'right'};
+  await carry('across desk',{x:934,y:539},-13,-35,carryBody,840);
++ async function directAtlas(label,center,rotation,angle,body,duration) {
++   const hand=rig.getGripPose('left'), fromPose={...pose};
++   const fromRotation=held.capsule.rotation, {x,y}=held.capsule.point;
++   const r=rotation*Math.PI/180;
++   const point={x:center.x+x*Math.cos(r)-y*Math.sin(r),y:center.y+x*Math.sin(r)+y*Math.cos(r),angle};
++   phase('Capsule study · '+label);
++   await tween(duration,t=>{
++    const studyLeftContact={x:lerp(hand.x,point.x,t),y:lerp(hand.y,point.y,t),angle:lerp(hand.angle,point.angle,t)};
++    held.capsule.rotation=lerp(fromRotation,rotation,t);
++    showPose({...body,shiftX:lerp(fromPose.shiftX,body.shiftX,t),lean:lerp(fromPose.lean,body.lean,t),
++      leftElbowInward:lerp(fromPose.leftElbowInward,body.leftElbowInward,t),studyLeftContact});
++   },token);
++ }
++ if(character==='atlas'){
++   const settings={shiftX:170,lean:-6,view:'right',leftElbowInward:0};
++   await directAtlas('Atlas direct approach',{x:1050,y:537},-24,-55,settings,900);
++   await directAtlas('Atlas direct seat',A.outlet,-39,-65,settings,760);
++   phase('Capsule study · Atlas direct hold');
++   await tween(600,()=>{},token);
++   const swiveled={...settings,leftElbowInward:1};
++   await directAtlas('Atlas direct elbow swivel',A.outlet,-39,-65,swiveled,1000);
++   phase('Capsule study · Atlas inward hold');
++   await tween(600,()=>{},token);
++   return;
++ }
+  await carry('approved-limit approach',{x:1048,y:510},-30,-41,{shiftX:180,lean:10,view:'right'},720);
+  phase('Capsule study · approved-limit hold');
+  await tween(330,()=>{},token);
+--- a/visualizer/prototype/cast-rig.js
++++ b/visualizer/prototype/cast-rig.js
+@@ -322,7 +322,8 @@
+       const shoulder=project(character==='atlas'?bodyFrame.translate(0,20):bodyFrame,shoulderSource);
+       // An omitted decorative contact always restores the ordinary work driver.
+       const decorative=supportsDecorativeReach&&side==='right'&&next.rightContact;
+-      const grip=decorative||driver.getGripPose(side);
++      const study=side==='left'&&character==='atlas'&&next.studyLeftContact;
++      const grip=study||decorative||driver.getGripPose(side);
+       const mode=pose[side+'Grip']??'open';
+       const amount=mode==='open'?0:Math.min(1,Math.max(0,pose[side+'GripAmount']??1));
+       const restWeight=mode==='open'?Math.max(0,1-(Math.abs(pose[side+'Shoulder']||0)+Math.abs(pose[side+'Elbow']||0)+Math.abs(pose[side+'Wrist']||0))/35):0;
+--- a/visualizer/prototype/qa/capsule-reach-study.mjs
++++ b/visualizer/prototype/qa/capsule-reach-study.mjs
+@@ -81,7 +81,7 @@
+     }
+     if(!item.busy){
+       assert.deepEqual(item.facts,version==='base'?[1,1,1,1,0]:[1,1,0,0,0],version+' '+character+' '+item.phase);
+-      if(version==='current')assert.ok(trace.some(f=>f.phase==='Capsule study · chair-overtravel hold'),'Overtravel comparison was never reached');
++      if(version==='current')assert.ok(trace.some(f=>f.phase==='Capsule study · Atlas inward hold'),'Atlas direct seat comparison was never reached');
+       break;
+     }
+   }

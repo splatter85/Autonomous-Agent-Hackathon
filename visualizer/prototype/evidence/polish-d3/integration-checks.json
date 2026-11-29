@@ -1,0 +1,30 @@
+{
+  "source_commit": "900276b04b60e148d2acfbd8a57165160c999730",
+  "unit_tests": {
+    "passed": 213,
+    "failed": 0,
+    "sha256": "d4ce24eb677cfc62b87f575e318c809dedc89c8cfeea9d4d1e7441c12755295a"
+  },
+  "syntax": [
+    {
+      "file": "app.js",
+      "exit_code": 0
+    },
+    {
+      "file": "scene.js",
+      "exit_code": 0
+    },
+    {
+      "file": "physical-status.mjs",
+      "exit_code": 0
+    },
+    {
+      "file": "work-list.js",
+      "exit_code": 0
+    }
+  ],
+  "preserved_untracked": 151,
+  "untracked_hash_mismatches": [],
+  "main_ref_before": "77bb9f0f1758aa956f1383341ba705a790e2b983",
+  "builder_head_before": "33d26c30cc5ad67440f2b42b6859ff0842ff2cdd"
+}

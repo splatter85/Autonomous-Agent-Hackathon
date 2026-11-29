@@ -1,0 +1,148 @@
+{
+  "planningCommit": "daa1a153fd36828477725964db0529e25a45be12",
+  "priorQualifiedImplementation": "295c7c361db8c4289a7c2f2e4d71ba5dcb106b79",
+  "initialImplementation": "933a467a7fe4bdf6e7071ddb1404621a78fb7ab8",
+  "frozenSource": "20df416e619ea2af52b154a5d484f70e668c67f5",
+  "headAtTest": "20df416e619ea2af52b154a5d484f70e668c67f5",
+  "runtimeFiles": {
+    "app.js": "4c4d672b26b311016ed92d65b54858ce588a03d41246fe3914f92130f7e5bcda",
+    "appearance.js": "a1d63b7119f29aa0fffda2edc46ce518629a2c22b29edcb0f0162bead9594782",
+    "atmosphere.mjs": "d48949b360cc2f141b2c2baffef51d3ff6cfbf484cf8013dca26e79ccf9551f5",
+    "automatic-dj-core.mjs": "5f07c933453217238c3184c759c7094c98e8df7a1c994173dee5a4815ffe06d0",
+    "automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f",
+    "automatic-dj.mjs": "27506f978d80404b27af6620e00913b4ccc13b1da43a89a5a1f0780396d786a4",
+    "awareness.js": "3cd32f5c5f0cbd4b5f14420c55e2868de2e4f1c92c0d0674ceea6140e9f18149",
+    "c18-controls.css": "b985f6cbb88d378f1806a68ae670cc022a1adbb4596f93c50a498e1c8b298eb0",
+    "c18-dj-library.mjs": "4af1a0e2daf7d8d9c5a30efcfab05f3444d0215bdef05448436fbd136ecf13d9",
+    "c18-dj-prepare.mjs": "65555e35fcc00537073d0fdf95140599eafcdd1da7c2d327f5781bb4e6fa64fe",
+    "c18-dj-setup.mjs": "420bbe4a62a0e17372b6213a208c64ef354b27aeb6ec757c9e67a5bf2b40a83d",
+    "c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+    "c18-ledger.css": "e6369775253251d2bf03e6f14bec2e7d592261defd2248cd9ffe270b40219d97",
+    "cast-registration.json": "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26",
+    "cast-rig.js": "7771339f653c4152f25ef3b5cb422e99c5ede48c73266c79e8a36719b38f535e",
+    "character-audio-polish.mjs": "db6a7e2a55889fcfe384d9905c1ef7e1e22cf41d06ca6e765ebb86d57a6ebcfc",
+    "checkpoint.json": "a498f09b9f407b1ae3d0f5ee043fab97d020a44254afc5c88c13348ebb9ef182",
+    "cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+    "continuation-checkpoint.json": "163734edf38cbf86252585183a0d9ab7c02f5f33c6095d0efe683c5f28d8a888",
+    "desk-gestures.mjs": "3e793d5968b9b7a072625b23e4738dbcbd6b2c17b2f67315bb15675a04dabb97",
+    "desk-policy.mjs": "25eeedb5ee3a2055d2998aff71fe1adfbf953fbb493458d9dd9dd35264aaa260",
+    "desk-props.mjs": "78d002ce05126a5890a255d34317e0070ff6fc8918b5ef5082174a672d7911a8",
+    "entertainment-director.mjs": "3bcc24710e543e977e4b867ca5420df9ea8bbe80653732f060fd2d13d2227f2a",
+    "environment.js": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+    "grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+    "head-registration.json": "d1c5ded37adc8236527f99e7ed913fe199045a90bba0e9b83e836d0dad68f019",
+    "index.html": "129872e795eb1f2091816ecdaf96a65fe3cf510620136be8e9f48c75f7397f32",
+    "living-workshop.mjs": "f57a63915ebe71d75f4aea0037489d6d29f6144b74fb747619e485280d8515c5",
+    "mechanical-polish.mjs": "5e40f9ce3e13ad2aeb329ccbd787b596c1144530ecacafc8c40975ec5a6221eb",
+    "motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+    "music-setup.html": "a131ecb3343f501e2cd31665e4352c8301c7b8228385f384132e9046dd76cf32",
+    "observation-feed.mjs": "e2f1bf00d7411836529e606d0dc7976fa6ffe02808e1fa3be4347d2b6158e787",
+    "observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+    "observations.js": "ef3f8efe21194eb73624c004067cce39eec9452e12e489e3923ad9912df19207",
+    "package.json": "42a166813321fa6d0cd072e29b1feedd9e9c4b4bfa46c5aeb3b00946ae4e3517",
+    "personality.js": "adde1ab29133eee8e9357dfc923d41e2044f2c12496af6cf5644f9c3b6ca526a",
+    "pixel-head.js": "5fc75c454c3f5f588bf1ecdcc9d211216ec62deda99255a5ccda253d50655f10",
+    "pixel-rig.js": "016e56647a1dc9f93b327c5368d2119051d9511e795546268e5a5ee81aeaa19f",
+    "polish.css": "9eba8799a2bfa20aafc385914959f818be4fd77e5b385d1104bd1313b4a3670b",
+    "polish.mjs": "c9c35e6c1540df60920cc2b013522c30a8f83d1d7a1f398397a96e92d8956d74",
+    "preview-state.js": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+    "sandbox-control.mjs": "ac29502f5a003a8d69041bc001c7c03edb59875c6106ea9c99552c44f540e416",
+    "scene-calibration.json": "28851ccd5ece7a3098a8560b8d72c1a5721d0e69342b402b62f4486704c35c8b",
+    "scene-finishing.js": "d8f306b10af3f3e4d8e4b9c595a387db855d9e35e046b0f3c4c33e5412204ce5",
+    "scene.js": "454b3cbd64605dccbc32c77315187c47a04bd2df0b197b6704342d5ce837e431",
+    "sound.js": "ea3aafe6e4a0e459e22988f79b28b3c8b3894a3fb86fabb49c6850fd6338e76d",
+    "styles.css": "45c0f071815e7a1e627f3c5badfc8c478250ec68d88bb67955da203cf3b1b013",
+    "work-list.js": "6d23d34299175563a9eca7e7ddc2c91770577afcfa57359eb337ea71992dc7da"
+  },
+  "preserved": {
+    "visualizer/assets": {
+      "baselineGitObject": "b1959f7df6d4d930c0a466be9cb4ff141ac04ce4",
+      "resultGitObject": "b1959f7df6d4d930c0a466be9cb4ff141ac04ce4",
+      "same": true
+    },
+    "setup": {
+      "baselineGitObject": "f2c78a4f3c975c8f02cee54e9902a335a73d10b3",
+      "resultGitObject": "f2c78a4f3c975c8f02cee54e9902a335a73d10b3",
+      "same": true
+    },
+    "visualizer/prototype/observations.js": {
+      "baselineGitObject": "2485b3929d3ec8249a6a0571f98fe8e7c34b56f2",
+      "resultGitObject": "2485b3929d3ec8249a6a0571f98fe8e7c34b56f2",
+      "same": true
+    },
+    "visualizer/prototype/preview-state.js": {
+      "baselineGitObject": "8e5062ed9a33bcc2af5eddaeaa8631c8addf93e4",
+      "resultGitObject": "8e5062ed9a33bcc2af5eddaeaa8631c8addf93e4",
+      "same": true
+    },
+    "visualizer/prototype/observation-feed.mjs": {
+      "baselineGitObject": "33c13a5936f385f45d20e7c307f14fef0c17e1f2",
+      "resultGitObject": "33c13a5936f385f45d20e7c307f14fef0c17e1f2",
+      "same": true
+    },
+    "visualizer/prototype/observation-source.json": {
+      "baselineGitObject": "491f90e7a93ecbe04768f2aaf9cd3658345efbef",
+      "resultGitObject": "491f90e7a93ecbe04768f2aaf9cd3658345efbef",
+      "same": true
+    },
+    "visualizer/prototype/RUNTIME_INTERFACE.md": {
+      "baselineGitObject": "876dd64bececb310faa04ab617206949d6cc54d2",
+      "resultGitObject": "876dd64bececb310faa04ab617206949d6cc54d2",
+      "same": true
+    },
+    "visualizer/prototype/automatic-dj.mjs": {
+      "baselineGitObject": "fc7896832289f4fc45d0b4ec482b0bce7799cc4a",
+      "resultGitObject": "fc7896832289f4fc45d0b4ec482b0bce7799cc4a",
+      "same": true
+    },
+    "visualizer/prototype/automatic-dj-core.mjs": {
+      "baselineGitObject": "f6fe7fa5747ed2b18a50bf4a3896e8681441a109",
+      "resultGitObject": "f6fe7fa5747ed2b18a50bf4a3896e8681441a109",
+      "same": true
+    },
+    "visualizer/prototype/scene.js": {
+      "baselineGitObject": "0a3846fc7170781556b900dd1f54734379d6d062",
+      "resultGitObject": "0a3846fc7170781556b900dd1f54734379d6d062",
+      "same": true
+    },
+    "visualizer/prototype/pixel-rig.js": {
+      "baselineGitObject": "e5e0f98e3f121f3988ececb91de5c2f5fb203479",
+      "resultGitObject": "e5e0f98e3f121f3988ececb91de5c2f5fb203479",
+      "same": true
+    },
+    "visualizer/prototype/cast-rig.js": {
+      "baselineGitObject": "747c2ac56ce6e175580db9bfca5750fed16c49e6",
+      "resultGitObject": "747c2ac56ce6e175580db9bfca5750fed16c49e6",
+      "same": true
+    },
+    "visualizer/prototype/grips.js": {
+      "baselineGitObject": "704c69e72b441496805fa53df0280eab5f20ede3",
+      "resultGitObject": "704c69e72b441496805fa53df0280eab5f20ede3",
+      "same": true
+    },
+    "visualizer/prototype/mechanical-polish.mjs": {
+      "baselineGitObject": "4cddc964fac88db53d97c2cc8c1c9f0e69f8a8e2",
+      "resultGitObject": "4cddc964fac88db53d97c2cc8c1c9f0e69f8a8e2",
+      "same": true
+    },
+    "visualizer/prototype/evidence": {
+      "baselineGitObject": "e0d59d95aa6116928366b4731dadaac5f5f5e52c",
+      "resultGitObject": "e0d59d95aa6116928366b4731dadaac5f5f5e52c",
+      "same": true
+    }
+  },
+  "test": {
+    "command": "npm test",
+    "passed": 173,
+    "failed": 0,
+    "skipped": 0,
+    "log": "npm-test.txt",
+    "logSha256": "c70cdaad644dae71d82cc8e6018bd3950ad0333e1978b40ee681c1a1ab94ae34"
+  },
+  "toolchain": {
+    "node": "v26.8.1",
+    "npm": "11.19.0",
+    "architecture": "arm64",
+    "macOS": "26.7.3"
+  }
+}

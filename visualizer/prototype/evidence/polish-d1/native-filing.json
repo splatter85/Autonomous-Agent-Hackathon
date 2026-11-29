@@ -1,0 +1,46 @@
+{
+  "outcome": "completed-and-independently-read-back",
+  "operation": "closeout-cli-23f2fa99ff32adbd9d69553c",
+  "source_commit": "e949f395d94d4e6e2480f21168985d2266be42d3",
+  "native_record": {
+    "id": "agent-visualizer",
+    "status": "active",
+    "next_action": "D2/P40 truthful clickable physical status indicators, then D3 consolidated Package D qualification. Preserve D1 and A/B/C; no replay, sandbox controls, shifts, scheduling, C21 or main merge. Actual producer and owner listening/fatigue/acceptance remain separate.",
+    "checkpoint": {
+      "checks": [
+        "205/205 tests; 9 sequences/45 stills; 16 core +6 lifecycle/mobile +4 defect checks; 4 native videos/435 camera changes; 67 runtime hashes; 160 archive files/48827574 bytes individually verified. Paired Windows ABBA:2164 intervals about60FPS max16.8ms zero>25ms; task/frame1.153 to1.382ms. Four product findings and QA01 independently closed. Exact receipts and limits in visualizer/prototype/evidence/polish-d1."
+      ],
+      "date": "2026-11-29",
+      "result": "D1/P34 automatic cinematic closeups are scoped engineering PASS at e949f395d94d4e6e2480f21168985d2266be42d3 on Windows Splatter. 205 tests, 9 four-cast rendered sequences/45 originals, 26 browser/edge checks, four native recordings and independent repair reviews pass. No existing stage status changes; the parent remains active.",
+      "what": "D1/P34 automatic cinematic closeups are scoped engineering PASS at e949f395d94d4e6e2480f21168985d2266be42d3 on Windows Splatter. 205 tests, 9 four-cast rendered sequences/45 originals, 26 browser/edge checks, four native recordings and independent repair reviews pass. No existing stage status changes; the parent remains active.",
+      "why": "Complete the owner-authorized D1 slice with three native GPT-6.2 Astra Ultra helpers, preserving A/B/C, source authority, physical interaction and the Windows-only contest worktree."
+    },
+    "progress": {
+      "basis": "D1/P34 complete; D2/P40, combined D3, actual producer and owner listening/fatigue/acceptance remain open. Overall campaign effort is unknown.",
+      "percent": null,
+      "updated_on": "2026-11-29"
+    }
+  },
+  "other_native_records_preserved": 28,
+  "RAM": {
+    "identity": {
+      "issuer_id": "root",
+      "memory_id": "closeout-62d28e5b3b1e70fa323f",
+      "session_id": "minted-e7590527749c47a9bd573d6f306df65a",
+      "work_id": "agent-visualizer"
+    },
+    "path": "RAM/record-a678d9e8534a2ee56ccfc52b39df306e38171c21429162ab1cb0336da2b508b4.json",
+    "revision": 1,
+    "sha256": "46d0232cf3ef6ce883af442f856c9656f2b028834bc92a5d22b411722f7b8bd9",
+    "independent_byte_readback": true,
+    "current_verified": true
+  },
+  "context_correction": {
+    "initial_operation": "closeout-cli-71dd499753f0a528fe86c272",
+    "initial_outcome": "actor-format validation failed before any native or RAM write",
+    "correction": "Closed and retained original host attempt, enrolled portable root actor, reused the CLI-issued session and supported amended closeout. No journal reset or successful filing replay.",
+    "supersedes": "closeout-cli-71dd499753f0a528fe86c272"
+  },
+  "receipt_state": "landed",
+  "required_attention": false
+}

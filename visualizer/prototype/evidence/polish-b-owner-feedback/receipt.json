@@ -1,0 +1,3244 @@
+{
+  "baseline": "362347a15681840326f7bd4ad13af7db1f1fb7d5",
+  "rest": {
+    "base": {
+      "neck": {
+        "x": 283,
+        "y": 216
+      },
+      "seat": {
+        "x": 768.0000100433826,
+        "y": 608.9999903440475
+      },
+      "sceneNeck": {
+        "x": 775.2899982333183,
+        "y": 322.2599883079529
+      },
+      "leftShoulder": {
+        "x": 663.5099979043007,
+        "y": 376.52998846769333
+      },
+      "leftElbow": {
+        "x": 645.2783419224442,
+        "y": 483.37121649449756
+      },
+      "leftWrist": {
+        "x": 637.7402110880299,
+        "y": 578.0919441704127
+      },
+      "leftGrip": {
+        "x": 678.240012049675,
+        "y": 593.1599906980991
+      },
+      "leftFingertip": {
+        "x": 697.5698894477533,
+        "y": 605.2386347384677
+      },
+      "rightShoulder": {
+        "x": 876.5399985313416,
+        "y": 385.4399884939194
+      },
+      "rightElbow": {
+        "x": 911.507289166298,
+        "y": 480.5838557397408
+      },
+      "rightWrist": {
+        "x": 911.4023525170563,
+        "y": 584.0177793952787
+      },
+      "rightGrip": {
+        "x": 864.0000078976154,
+        "y": 593.1599906980991
+      },
+      "rightFingertip": {
+        "x": 844.6701007866216,
+        "y": 605.2386347384677
+      }
+    },
+    "current": {
+      "neck": {
+        "x": 283,
+        "y": 216
+      },
+      "seat": {
+        "x": 768.0000100433826,
+        "y": 608.9999903440475
+      },
+      "sceneNeck": {
+        "x": 775.2899982333183,
+        "y": 322.2599883079529
+      },
+      "leftShoulder": {
+        "x": 663.5099979043007,
+        "y": 376.52998846769333
+      },
+      "leftElbow": {
+        "x": 599.379477390318,
+        "y": 479.167699610923
+      },
+      "leftWrist": {
+        "x": 637.7402110880299,
+        "y": 578.0919441704127
+      },
+      "leftGrip": {
+        "x": 678.240012049675,
+        "y": 593.1599906980991
+      },
+      "leftFingertip": {
+        "x": 697.5698894477533,
+        "y": 605.2386347384677
+      },
+      "rightShoulder": {
+        "x": 876.5399985313416,
+        "y": 385.4399884939194
+      },
+      "rightElbow": {
+        "x": 953.6809404694377,
+        "y": 472.83593254966024
+      },
+      "rightWrist": {
+        "x": 911.4023525170563,
+        "y": 584.0177793952787
+      },
+      "rightGrip": {
+        "x": 864.0000078976154,
+        "y": 593.1599906980991
+      },
+      "rightFingertip": {
+        "x": 844.6701007866216,
+        "y": 605.2386347384677
+      }
+    }
+  },
+  "scan": [
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(0.000 0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(0.000 0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(0.000 0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(0.000 0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(0.000 0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(0.000 0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -0.025984505161173312,
+        "gazeY": -0.020267914025715185,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-0.780 -0.221) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -0.16241844999434352,
+        "gazeY": -0.12668639099558796,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-4.873 -1.332) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -0.3740699488291654,
+        "gazeY": -0.291774560086749,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-11.222 -2.882) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -0.6117881372385077,
+        "gazeY": -0.47719474704603604,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-18.354 -4.373) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -0.82642101525971,
+        "gazeY": -0.6446083919025738,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-24.793 -5.493) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -0.9598465064719093,
+        "gazeY": -0.7486802750480893,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-28.795 -6.080) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0.05038392507025077,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -0.6125409855571919,
+        "gazeY": -0.47778196873460976,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-18.376 -4.378) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 1.1839403777655864,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -0.10566885058142149,
+        "gazeY": -0.08242170345350876,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-3.170 -0.881) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 1.4629224494823838,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -0.000020605680447597956,
+        "gazeY": -0.000016072430749126405,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-0.001 -0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": -1.4226590662863776,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -6.775590451504103e-10,
+        "gazeY": -5.284960552173201e-10,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-0.000 -0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": -3.272861136433507,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -2.2279597164123367e-14,
+        "gazeY": -1.7378085788016226e-14,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-0.000 -0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": -1.7996725249926109,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -7.326010232590478e-19,
+        "gazeY": -5.714287981420574e-19,
+        "blink": true,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-0.000 -0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 1.5006963053920495,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -2.40894956639725e-23,
+        "gazeY": -1.878980661789855e-23,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-0.000 -0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 3.2774309380130906,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -7.921143745650411e-28,
+        "gazeY": -6.178492121607323e-28,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-0.000 -0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 1.4335397061448565,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -2.604642252145418e-32,
+        "gazeY": -2.031620956673427e-32,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-0.000 -0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": -0.6643129317123743,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -8.564623341656205e-37,
+        "gazeY": -6.680406206491843e-37,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-0.000 -0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": -0.21548617993965605,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -2.8162321686988827e-41,
+        "gazeY": -2.1966610915851286e-41,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-0.000 -0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -9.260376448126088e-46,
+        "gazeY": -7.223093629538353e-46,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-0.000 -0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -3.045010738607801e-50,
+        "gazeY": -2.3751083761140865e-50,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-0.000 -0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": -6.11967653281596,
+        "rightElbow": 5.898264748413959,
+        "rightWrist": 2.2685633647745997,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -1.0012649539871685e-54,
+        "gazeY": -7.809866641099922e-55,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-0.000 -0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": -22.989520676564094,
+        "rightElbow": 22.157752728005132,
+        "rightWrist": 8.522212587694282,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -3.292374294027254e-59,
+        "gazeY": -2.568051949341263e-59,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-0.000 -0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": -43.57574504897188,
+        "rightElbow": 41.99916115336851,
+        "rightWrist": 16.15352352052635,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -1.0826034057025802e-63,
+        "gazeY": -8.444306564480149e-64,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-0.000 -0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": -60.757142026260254,
+        "rightElbow": 58.55892988889259,
+        "rightWrist": 22.52266534188177,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 0.08334197096530789,
+        "gazeY": -0.02166891245098005,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(2.500 -0.233) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": -67.44,
+        "rightElbow": 65,
+        "rightWrist": 25,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 0.6479051301527143,
+        "gazeY": -0.16845533383970573,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(19.437 -1.526) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": -67.44,
+        "rightElbow": 65,
+        "rightWrist": 25,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 0.9982672272263344,
+        "gazeY": -0.25954947907884696,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(29.948 -2.078) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": -67.44,
+        "rightElbow": 65,
+        "rightWrist": 25,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 0.9999999430227083,
+        "gazeY": -0.25999998518590417,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(30.000 -2.080) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": -67.44,
+        "rightElbow": 65,
+        "rightWrist": 25,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 0.9999999999981265,
+        "gazeY": -0.2599999999995129,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(30.000 -2.080) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": -67.44,
+        "rightElbow": 65,
+        "rightWrist": 25,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 1,
+        "gazeY": -0.26,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(30.000 -2.080) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": -67.44,
+        "rightElbow": 65,
+        "rightWrist": 25,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 1,
+        "gazeY": -0.26,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(30.000 -2.080) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": -67.44,
+        "rightElbow": 65,
+        "rightWrist": 25,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 1,
+        "gazeY": -0.26,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(30.000 -2.080) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": -67.44,
+        "rightElbow": 65,
+        "rightWrist": 25,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 0.8036485458715377,
+        "gazeY": -0.2089486219265998,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(24.109 -1.795) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": -67.44,
+        "rightElbow": 65,
+        "rightWrist": 25,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 0.2702794503873402,
+        "gazeY": -0.07027265710070846,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(8.108 -0.716) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": -67.44,
+        "rightElbow": 65,
+        "rightWrist": 25,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 0.000985028018821373,
+        "gazeY": -0.000256107284893557,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(0.030 -0.003) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": -67.44,
+        "rightElbow": 65,
+        "rightWrist": 25,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 3.23898376263916e-8,
+        "gazeY": -8.421357782861818e-9,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(0.000 -0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": -67.44,
+        "rightElbow": 65,
+        "rightWrist": 25,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 1.0650474518677208e-12,
+        "gazeY": -2.7691233748560736e-13,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(0.000 -0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": -67.44,
+        "rightElbow": 65,
+        "rightWrist": 25,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 3.502104850953818e-17,
+        "gazeY": -9.10547261247993e-18,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(0.000 -0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": -67.44,
+        "rightElbow": 65,
+        "rightWrist": 25,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 1.1515673189552444e-21,
+        "gazeY": -2.9940750292836364e-22,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(0.000 -0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": -67.44,
+        "rightElbow": 65,
+        "rightWrist": 25,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 3.7866007630371117e-26,
+        "gazeY": -9.845161983896493e-27,
+        "blink": true,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(0.000 -0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": -67.44,
+        "rightElbow": 65,
+        "rightWrist": 25,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 1.2451156873435464e-30,
+        "gazeY": -3.2373007870932192e-31,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(0.000 -0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": -67.44,
+        "rightElbow": 65,
+        "rightWrist": 25,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 4.0942078974957357e-35,
+        "gazeY": -1.0644940533488899e-35,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(0.000 -0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": -67.44,
+        "rightElbow": 65,
+        "rightWrist": 25,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 1.3462635222016447e-39,
+        "gazeY": -3.5002851577242728e-40,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(0.000 -0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": -67.44,
+        "rightElbow": 65,
+        "rightWrist": 25,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 4.426803710479302e-44,
+        "gazeY": -1.150968964724617e-44,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(0.000 -0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": -64.41969825758383,
+        "rightElbow": 62.08897370615287,
+        "rightWrist": 23.88037450236649,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 1.455628171449343e-48,
+        "gazeY": -3.7846332457682874e-49,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(0.000 -0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": -49.878155200204084,
+        "rightElbow": 48.073548161525295,
+        "rightWrist": 18.489826215971267,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 4.786418174587514e-53,
+        "gazeY": -1.2444687253927528e-53,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(0.000 -0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": -29.61739226997682,
+        "rightElbow": 28.545825882984776,
+        "rightWrist": 10.97916380114799,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 1.5738771336921008e-57,
+        "gazeY": -4.09208054759946e-58,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(0.000 -0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": -10.758617090681051,
+        "rightElbow": 10.369367006142769,
+        "rightWrist": 3.9882180792856805,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 5.175246168649558e-62,
+        "gazeY": -1.3455640038488849e-62,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(0.000 -0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": -0.4230372860957912,
+        "rightElbow": 0.4077316666107122,
+        "rightWrist": 0.15681987177335086,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -0.00262493591021398,
+        "gazeY": 0.0012599692369027102,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-0.079 0.014) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -0.41185420659722183,
+        "gazeY": 0.19769001916666645,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-12.356 1.930) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -0.9485154235198502,
+        "gazeY": 0.45528740328952805,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-28.455 3.713) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -0.9999972661815693,
+        "gazeY": 0.4799986877671532,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-30.000 3.840) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -0.9999999999101061,
+        "gazeY": 0.47999999995685094,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-30.000 3.840) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -0.999999999999997,
+        "gazeY": 0.47999999999999854,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-30.000 3.840) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -1,
+        "gazeY": 0.48,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-30.000 3.840) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0.04127939210195685,
+        "leftElbow": -0.0648676161602179,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -1,
+        "gazeY": 0.48,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-30.000 3.840) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0.318435707513882,
+        "leftElbow": -0.500398968950386,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -0.9428321212862877,
+        "gazeY": 0.4525594182174181,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-28.285 3.698) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0.7911071348056437,
+        "leftElbow": -1.2431683546945829,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -0.47295880679345775,
+        "gazeY": 0.2270202272608597,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-14.189 2.175) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 1.3822433835812469,
+        "leftElbow": -2.1720967456276736,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -0.033751889641106814,
+        "gazeY": 0.01620090702773127,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-1.013 0.177) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 2.014794163444698,
+        "leftElbow": -3.1661051139845253,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -0.0000015363445139218014,
+        "gazeY": 7.374453666824646e-7,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-0.000 0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 2.611709184000001,
+        "leftElbow": -4.104114432000001,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -5.0518308508286786e-11,
+        "gazeY": 2.4248788083977662e-11,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-0.000 0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 3.095938154851162,
+        "leftElbow": -4.865045671908968,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -1.661150524125439e-15,
+        "gazeY": 7.973522515802101e-16,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-0.000 0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 3.390430785602186,
+        "leftElbow": -5.327819805946291,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -5.462219827391047e-20,
+        "gazeY": 2.6218655171477006e-20,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-0.000 0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 3.444,
+        "leftElbow": -5.411999999999999,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -1.7960952369714846e-24,
+        "gazeY": 8.621257137463125e-25,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-0.000 0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 3.444,
+        "leftElbow": -5.411999999999999,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -5.905947036577783e-29,
+        "gazeY": 2.834854577557335e-29,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-0.000 0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 3.444,
+        "leftElbow": -5.411999999999999,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -1.9420022769881473e-33,
+        "gazeY": 9.32161092954311e-34,
+        "blink": true,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-0.000 0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 3.444,
+        "leftElbow": -5.411999999999999,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -6.38572073279628e-38,
+        "gazeY": 3.065145951742214e-38,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-0.000 0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 3.444,
+        "leftElbow": -5.411999999999999,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -2.0997621764123774e-42,
+        "gazeY": 0.000005350210347308634,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-0.000 0.000) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 3.444,
+        "leftElbow": -5.411999999999999,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -6.9044691773756285e-47,
+        "gazeY": 0.01143883942692209,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-0.000 0.126) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 3.444,
+        "leftElbow": -5.411999999999999,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -2.2703378104839108e-51,
+        "gazeY": 0.0418855266500296,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-0.000 0.461) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 3.444,
+        "leftElbow": -5.411999999999999,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -7.465358510981243e-56,
+        "gazeY": 0.08371523367392597,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-0.000 0.921) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 3.444,
+        "leftElbow": -5.411999999999999,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -2.454770274279191e-60,
+        "gazeY": 0.1291729533336685,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-0.000 1.421) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 3.444,
+        "leftElbow": -5.411999999999999,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": -8.071812077907419e-65,
+        "gazeY": 0.17050367435967015,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(-0.000 1.876) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 3.444,
+        "leftElbow": -5.411999999999999,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 0.1941101941954754,
+        "gazeY": 0.06019304566146662,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(5.823 0.627) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 3.444,
+        "leftElbow": -5.411999999999999,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 0.7911726355177273,
+        "gazeY": -0.3596766595422121,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(23.735 -3.103) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 3.444,
+        "leftElbow": -5.411999999999999,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 0.9998702726807476,
+        "gazeY": -0.5099065973942694,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(29.996 -4.079) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 3.444,
+        "leftElbow": -5.411999999999999,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 0.999999995734287,
+        "gazeY": -0.5099999969287217,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(30.000 -4.080) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 3.444,
+        "leftElbow": -5.411999999999999,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 0.9999999999998598,
+        "gazeY": -0.509999999999899,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(30.000 -4.080) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 3.4197805253855265,
+        "leftElbow": -5.3739408256058265,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 1,
+        "gazeY": -0.51,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(30.000 -4.080) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 3.1724811975020497,
+        "leftElbow": -4.985327596074649,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 1,
+        "gazeY": -0.51,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(30.000 -4.080) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 2.7200354714392363,
+        "leftElbow": -4.274341455118799,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 0.9991461072721637,
+        "gazeY": -0.5093851972359579,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(29.974 -4.076) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 2.1394936375930818,
+        "leftElbow": -3.362061430503414,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 0.6799418995456677,
+        "gazeY": -0.2795581676728807,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(20.398 -2.505) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 1.5079059863595818,
+        "leftElbow": -2.3695665499936283,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 0.154224922878085,
+        "gazeY": 0.09895805552777878,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(4.627 1.043) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0.9023228081347288,
+        "leftElbow": -1.4179358413545737,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 0.00007392722778234802,
+        "gazeY": 0.2099467723959967,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(0.002 2.309) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0.39979439331451927,
+        "leftElbow": -0.6282483323513873,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 2.430886084747747e-9,
+        "gazeY": 0.209999998249762,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(0.000 2.310) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0.07737103229494721,
+        "leftElbow": -0.12158305074920275,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 7.993275731125414e-14,
+        "gazeY": 0.20999999999994245,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(0.000 2.310) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 2.6283607987508252e-18,
+        "gazeY": 0.21,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(0.000 2.310) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 8.64261501890843e-23,
+        "gazeY": 0.21,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(0.000 2.310) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 2.8418775078581893e-27,
+        "gazeY": 0.2088237032752574,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(0.000 2.297) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 9.344703833273734e-32,
+        "gazeY": 0.19459208863869268,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(0.000 2.141) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 3.072739394648049e-36,
+        "gazeY": 0.1675934385895499,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(0.000 1.844) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 1.0103827318531863e-40,
+        "gazeY": 0.1325241082099377,
+        "blink": true,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(0.000 1.458) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 3.3223555066375516e-45,
+        "gazeY": 0.09408228587835163,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(0.000 1.035) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 1.092461872565806e-49,
+        "gazeY": 0.05696616003356986,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(0.000 0.627) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 3.592249356294391e-54,
+        "gazeY": 0.025873919114372555,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(0.000 0.285) translate(572 361) scale(1) translate(-572 -361)"
+    },
+    {
+      "pose": {
+        "leftShoulder": 0,
+        "leftElbow": 0,
+        "leftWrist": 0,
+        "rightShoulder": 0,
+        "rightElbow": 0,
+        "rightWrist": 0,
+        "recline": 0,
+        "lean": 0,
+        "shiftX": 0,
+        "armDepth": "front",
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "leftGrip": "open",
+        "rightGrip": "open",
+        "leftGripAmount": 0,
+        "rightGripAmount": 0,
+        "view": "front",
+        "expression": "neutral",
+        "tilt": 0,
+        "gazeX": 1.181208769097812e-58,
+        "gazeY": 0.005503751559539914,
+        "blink": false,
+        "viewWeights": {
+          "front": 1
+        }
+      },
+      "lens": "translate(0.000 0.061) translate(572 361) scale(1) translate(-572 -361)"
+    }
+  ],
+  "sources": {
+    "base": {
+      "visualizer/prototype/index.html": "d1eeb0a0f6ce6fed250113bcc999f4cb08e6fcfa353fd389edb8670c4bbd71ff",
+      "visualizer/prototype/styles.css": "45c0f071815e7a1e627f3c5badfc8c478250ec68d88bb67955da203cf3b1b013",
+      "visualizer/assets/continuation-20261127/cast-and-room/nexus-portrait.png": "af2d55e7e593f955115bc4948e2ea132df88b6284a0e93d926bc3c19f509a85c",
+      "visualizer/prototype/c18-ledger.css": "e6369775253251d2bf03e6f14bec2e7d592261defd2248cd9ffe270b40219d97",
+      "visualizer/assets/continuation-20261127/cast-and-room/atlas-portrait.png": "dee9899ddaff9d29508afbff26ab0188030f75279517062899a769e845ccccf8",
+      "visualizer/assets/continuation-20261127/cast-and-room/aureus-portrait.png": "667e356ae5de76f8930555f7642e8fb45392ee745389c59b691718368d610602",
+      "visualizer/prototype/c18-controls.css": "b985f6cbb88d378f1806a68ae670cc022a1adbb4596f93c50a498e1c8b298eb0",
+      "visualizer/assets/recovered-20261127/bright-room-intake-role-panels.jpeg": "b907612aa28c3250a91790ffc324681e897fb3bce7ea6a79fe16d2dd60af7495",
+      "visualizer/assets/continuation-20261127/cast-and-room/study-registered.png": "d96df1b2865fddd1baae6c87cdcfc156165e4a883a3a069ee7e8344a3534e775",
+      "visualizer/prototype/polish.css": "9eba8799a2bfa20aafc385914959f818be4fd77e5b385d1104bd1313b4a3670b",
+      "visualizer/prototype/app.js": "35ca7fe86f631f1491714156b04a79d3e27c86444f5122fa62f9cd9a547c81c6",
+      "visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg": "37007858b0f0e36d354ac445a2b4fc9e5947586a6bab405c5f12906eb2bdb260",
+      "visualizer/prototype/atmosphere.mjs": "d48949b360cc2f141b2c2baffef51d3ff6cfbf484cf8013dca26e79ccf9551f5",
+      "visualizer/prototype/entertainment-director.mjs": "bed407469d09581d887f626971104c31ccb946ed2ba3f7e613116ea7f3f7d57c",
+      "visualizer/prototype/desk-props.mjs": "78d002ce05126a5890a255d34317e0070ff6fc8918b5ef5082174a672d7911a8",
+      "visualizer/prototype/desk-gestures.mjs": "3e793d5968b9b7a072625b23e4738dbcbd6b2c17b2f67315bb15675a04dabb97",
+      "visualizer/prototype/desk-policy.mjs": "25eeedb5ee3a2055d2998aff71fe1adfbf953fbb493458d9dd9dd35264aaa260",
+      "visualizer/prototype/character-audio-polish.mjs": "db6a7e2a55889fcfe384d9905c1ef7e1e22cf41d06ca6e765ebb86d57a6ebcfc",
+      "visualizer/prototype/mechanical-polish.mjs": "5e40f9ce3e13ad2aeb329ccbd787b596c1144530ecacafc8c40975ec5a6221eb",
+      "visualizer/prototype/polish.mjs": "c9c35e6c1540df60920cc2b013522c30a8f83d1d7a1f398397a96e92d8956d74",
+      "visualizer/prototype/sandbox-control.mjs": "ac29502f5a003a8d69041bc001c7c03edb59875c6106ea9c99552c44f540e416",
+      "visualizer/prototype/scene.js": "454b3cbd64605dccbc32c77315187c47a04bd2df0b197b6704342d5ce837e431",
+      "visualizer/prototype/pixel-rig.js": "016e56647a1dc9f93b327c5368d2119051d9511e795546268e5a5ee81aeaa19f",
+      "visualizer/prototype/pixel-head.js": "5fc75c454c3f5f588bf1ecdcc9d211216ec62deda99255a5ccda253d50655f10",
+      "visualizer/prototype/preview-state.js": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+      "visualizer/prototype/motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+      "visualizer/prototype/observations.js": "ef3f8efe21194eb73624c004067cce39eec9452e12e489e3923ad9912df19207",
+      "visualizer/prototype/c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+      "visualizer/prototype/work-list.js": "6d23d34299175563a9eca7e7ddc2c91770577afcfa57359eb337ea71992dc7da",
+      "visualizer/prototype/sound.js": "3697c32bff21fba7aa9f755c25b340762872a33e6b1cdb0412ed8339f702f4d1",
+      "visualizer/prototype/awareness.js": "3cd32f5c5f0cbd4b5f14420c55e2868de2e4f1c92c0d0674ceea6140e9f18149",
+      "visualizer/prototype/appearance.js": "a1d63b7119f29aa0fffda2edc46ce518629a2c22b29edcb0f0162bead9594782",
+      "visualizer/prototype/environment.js": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+      "visualizer/prototype/living-workshop.mjs": "27c85730882807813c5001f402f0d917aecfdf2d9af9aed509ec84a1e9f25da2",
+      "visualizer/prototype/automatic-dj.mjs": "27506f978d80404b27af6620e00913b4ccc13b1da43a89a5a1f0780396d786a4",
+      "visualizer/prototype/observation-feed.mjs": "e2f1bf00d7411836529e606d0dc7976fa6ffe02808e1fa3be4347d2b6158e787",
+      "visualizer/prototype/scene-finishing.js": "d8f306b10af3f3e4d8e4b9c595a387db855d9e35e046b0f3c4c33e5412204ce5",
+      "visualizer/prototype/grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+      "visualizer/prototype/personality.js": "adde1ab29133eee8e9357dfc923d41e2044f2c12496af6cf5644f9c3b6ca526a",
+      "visualizer/prototype/colleague-exchange.mjs": "18c69722d546e14481a2345825dd4c9bbcd4301449cba84903f4b66fd07f9697",
+      "visualizer/prototype/office-vehicles.mjs": "70ad462de1d567fd4d7ea1f33b216dff818dd746c0c5da5e4128649fa02490f5",
+      "visualizer/prototype/automatic-dj-core.mjs": "5f07c933453217238c3184c759c7094c98e8df7a1c994173dee5a4815ffe06d0",
+      "visualizer/prototype/c18-dj-library.mjs": "4af1a0e2daf7d8d9c5a30efcfab05f3444d0215bdef05448436fbd136ecf13d9",
+      "visualizer/assets/recovered-20261127/shared-chair-brown-brass.png": "4de5eed93e13c081d090036dc3629d4e2ae0e2a61b3a5bdc528162d758eacd31",
+      "visualizer/assets/recovered-20261127/pixel-armless-body-with-head.jpeg": "3604581b82be629799e0c212685472a920ffa1a3b24e224378cca194d649e9df",
+      "visualizer/assets/recovered-20261127/pixel-arm-viewer-left.png": "3d4e5c65d9d708cd02d3375abcb791d6091858de30369924947010a850e242ad",
+      "visualizer/assets/recovered-20261127/pixel-arm-viewer-right.png": "ca3bcd08ff47c57b3fb74ac4013757015d201f7ae9b37cb54dd2289236261793",
+      "visualizer/assets/c18-environments/conservatory.webp": "8eda962797984c8649e928561df8705a82fb9afdc586a7580b2b13fc73a8a40d",
+      "visualizer/prototype/automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f",
+      "visualizer/assets/generated-20261127/pixel-front-expression-study-v1.png": "7c909f869336b3947e0ee03195f4c9ca2d1489e65a0bebbe76413025c4c5c991",
+      "visualizer/assets/c18-environments/observatory.webp": "44b64d0e09eac0a5bda3d28358e710aa9a2ab380125555cab0cc7db6c6d0ce95",
+      "visualizer/prototype/observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+      "visualizer/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png": "c949e0868ca369909d9d06911ce68cee62169ad057f657013c9a1514a98e9ef6",
+      "visualizer/assets/generated-20261127/pixel-head-down-working-v1.png": "cfbdaf40fd1a31207af854e5565d2ddecab4f325a3c63c81c4d8f740eac210ef",
+      "visualizer/assets/generated-20261127/pixel-head-down-thinking-hard-v1.png": "e41b7e989dd7b411fb2d3fa14d988d5c2a86382b77faeca9f0102b344ebe7db6",
+      "visualizer/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png": "602f74cbaa99d31900fde944689c68670679f3929cf732fabec39d3576cb77c8",
+      "visualizer/prototype/cast-rig.js": "7771339f653c4152f25ef3b5cb422e99c5ede48c73266c79e8a36719b38f535e",
+      "visualizer/prototype/cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+      "visualizer/prototype/cast-registration.json": "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26",
+      "visualizer/assets/continuation-20261127/cast-and-room/aureus-parts.png": "9b0a8e1b1e9bdb809fe8ded714673969947f8ac2e4b7a237d1d0d505a53b7ad8"
+    },
+    "current": {
+      "visualizer/prototype/index.html": "d1eeb0a0f6ce6fed250113bcc999f4cb08e6fcfa353fd389edb8670c4bbd71ff",
+      "visualizer/prototype/styles.css": "45c0f071815e7a1e627f3c5badfc8c478250ec68d88bb67955da203cf3b1b013",
+      "visualizer/prototype/c18-ledger.css": "e6369775253251d2bf03e6f14bec2e7d592261defd2248cd9ffe270b40219d97",
+      "visualizer/prototype/c18-controls.css": "b985f6cbb88d378f1806a68ae670cc022a1adbb4596f93c50a498e1c8b298eb0",
+      "visualizer/prototype/polish.css": "9eba8799a2bfa20aafc385914959f818be4fd77e5b385d1104bd1313b4a3670b",
+      "visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg": "37007858b0f0e36d354ac445a2b4fc9e5947586a6bab405c5f12906eb2bdb260",
+      "visualizer/assets/continuation-20261127/cast-and-room/nexus-portrait.png": "af2d55e7e593f955115bc4948e2ea132df88b6284a0e93d926bc3c19f509a85c",
+      "visualizer/prototype/app.js": "8080939d25c314daae3a6a7f73f1e70d2f99e412d176f009209a2a78886b4e46",
+      "visualizer/assets/continuation-20261127/cast-and-room/atlas-portrait.png": "dee9899ddaff9d29508afbff26ab0188030f75279517062899a769e845ccccf8",
+      "visualizer/assets/continuation-20261127/cast-and-room/aureus-portrait.png": "667e356ae5de76f8930555f7642e8fb45392ee745389c59b691718368d610602",
+      "visualizer/assets/recovered-20261127/bright-room-intake-role-panels.jpeg": "b907612aa28c3250a91790ffc324681e897fb3bce7ea6a79fe16d2dd60af7495",
+      "visualizer/assets/continuation-20261127/cast-and-room/study-registered.png": "d96df1b2865fddd1baae6c87cdcfc156165e4a883a3a069ee7e8344a3534e775",
+      "visualizer/prototype/entertainment-director.mjs": "bed407469d09581d887f626971104c31ccb946ed2ba3f7e613116ea7f3f7d57c",
+      "visualizer/prototype/desk-gestures.mjs": "3e793d5968b9b7a072625b23e4738dbcbd6b2c17b2f67315bb15675a04dabb97",
+      "visualizer/prototype/desk-props.mjs": "78d002ce05126a5890a255d34317e0070ff6fc8918b5ef5082174a672d7911a8",
+      "visualizer/prototype/desk-policy.mjs": "25eeedb5ee3a2055d2998aff71fe1adfbf953fbb493458d9dd9dd35264aaa260",
+      "visualizer/prototype/character-audio-polish.mjs": "db6a7e2a55889fcfe384d9905c1ef7e1e22cf41d06ca6e765ebb86d57a6ebcfc",
+      "visualizer/prototype/atmosphere.mjs": "4afa4678227fee4025aec00af0c84df3085cda674f241f84b5108b24a59b0d1c",
+      "visualizer/prototype/mechanical-polish.mjs": "5e40f9ce3e13ad2aeb329ccbd787b596c1144530ecacafc8c40975ec5a6221eb",
+      "visualizer/prototype/polish.mjs": "c9c35e6c1540df60920cc2b013522c30a8f83d1d7a1f398397a96e92d8956d74",
+      "visualizer/prototype/sandbox-control.mjs": "ac29502f5a003a8d69041bc001c7c03edb59875c6106ea9c99552c44f540e416",
+      "visualizer/prototype/pixel-head.js": "5fc75c454c3f5f588bf1ecdcc9d211216ec62deda99255a5ccda253d50655f10",
+      "visualizer/prototype/scene.js": "454b3cbd64605dccbc32c77315187c47a04bd2df0b197b6704342d5ce837e431",
+      "visualizer/prototype/pixel-rig.js": "016e56647a1dc9f93b327c5368d2119051d9511e795546268e5a5ee81aeaa19f",
+      "visualizer/prototype/preview-state.js": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+      "visualizer/prototype/motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+      "visualizer/prototype/observations.js": "ef3f8efe21194eb73624c004067cce39eec9452e12e489e3923ad9912df19207",
+      "visualizer/prototype/c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+      "visualizer/prototype/work-list.js": "6d23d34299175563a9eca7e7ddc2c91770577afcfa57359eb337ea71992dc7da",
+      "visualizer/prototype/sound.js": "55e73fa6b4bbf690a5e0884a6f81a50c6ddd470fb8382bad9982e8645be9873a",
+      "visualizer/prototype/environment.js": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+      "visualizer/prototype/awareness.js": "5ba2fde585a049042530a2526a55d46f1ba46325906350eb70731f59790ad2f6",
+      "visualizer/prototype/appearance.js": "a1d63b7119f29aa0fffda2edc46ce518629a2c22b29edcb0f0162bead9594782",
+      "visualizer/prototype/living-workshop.mjs": "27c85730882807813c5001f402f0d917aecfdf2d9af9aed509ec84a1e9f25da2",
+      "visualizer/prototype/automatic-dj.mjs": "27506f978d80404b27af6620e00913b4ccc13b1da43a89a5a1f0780396d786a4",
+      "visualizer/prototype/observation-feed.mjs": "e2f1bf00d7411836529e606d0dc7976fa6ffe02808e1fa3be4347d2b6158e787",
+      "visualizer/prototype/scene-finishing.js": "d8f306b10af3f3e4d8e4b9c595a387db855d9e35e046b0f3c4c33e5412204ce5",
+      "visualizer/prototype/grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+      "visualizer/prototype/personality.js": "f720e6b83cac30c24237280c8ca4164566eea296ff503652e5f48b1709ef8e68",
+      "visualizer/prototype/office-vehicles.mjs": "70ad462de1d567fd4d7ea1f33b216dff818dd746c0c5da5e4128649fa02490f5",
+      "visualizer/prototype/colleague-exchange.mjs": "18c69722d546e14481a2345825dd4c9bbcd4301449cba84903f4b66fd07f9697",
+      "visualizer/prototype/automatic-dj-core.mjs": "5f07c933453217238c3184c759c7094c98e8df7a1c994173dee5a4815ffe06d0",
+      "visualizer/prototype/c18-dj-library.mjs": "4af1a0e2daf7d8d9c5a30efcfab05f3444d0215bdef05448436fbd136ecf13d9",
+      "visualizer/assets/recovered-20261127/pixel-arm-viewer-right.png": "ca3bcd08ff47c57b3fb74ac4013757015d201f7ae9b37cb54dd2289236261793",
+      "visualizer/prototype/observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+      "visualizer/assets/recovered-20261127/pixel-armless-body-with-head.jpeg": "3604581b82be629799e0c212685472a920ffa1a3b24e224378cca194d649e9df",
+      "visualizer/assets/recovered-20261127/pixel-arm-viewer-left.png": "3d4e5c65d9d708cd02d3375abcb791d6091858de30369924947010a850e242ad",
+      "visualizer/assets/recovered-20261127/shared-chair-brown-brass.png": "4de5eed93e13c081d090036dc3629d4e2ae0e2a61b3a5bdc528162d758eacd31",
+      "visualizer/assets/generated-20261127/pixel-front-expression-study-v1.png": "7c909f869336b3947e0ee03195f4c9ca2d1489e65a0bebbe76413025c4c5c991",
+      "visualizer/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png": "602f74cbaa99d31900fde944689c68670679f3929cf732fabec39d3576cb77c8",
+      "visualizer/assets/c18-environments/observatory.webp": "44b64d0e09eac0a5bda3d28358e710aa9a2ab380125555cab0cc7db6c6d0ce95",
+      "visualizer/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png": "c949e0868ca369909d9d06911ce68cee62169ad057f657013c9a1514a98e9ef6",
+      "visualizer/assets/generated-20261127/pixel-head-down-working-v1.png": "cfbdaf40fd1a31207af854e5565d2ddecab4f325a3c63c81c4d8f740eac210ef",
+      "visualizer/assets/generated-20261127/pixel-head-down-thinking-hard-v1.png": "e41b7e989dd7b411fb2d3fa14d988d5c2a86382b77faeca9f0102b344ebe7db6",
+      "visualizer/assets/c18-environments/conservatory.webp": "8eda962797984c8649e928561df8705a82fb9afdc586a7580b2b13fc73a8a40d",
+      "visualizer/prototype/automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f",
+      "visualizer/prototype/cast-rig.js": "387fc048318514fe99b0e29f5fa69365d605640863d0ce03fb56bad0ae155e1f",
+      "visualizer/prototype/cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+      "visualizer/prototype/cast-registration.json": "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26",
+      "visualizer/assets/continuation-20261127/cast-and-room/aureus-parts.png": "9b0a8e1b1e9bdb809fe8ded714673969947f8ac2e4b7a237d1d0d505a53b7ad8",
+      "visualizer/assets/continuation-20261127/cast-and-room/atlas-parts.png": "fd70a72ecd14afa82a22473d6a5e529f398f156e451e6267285cd0f0ed1faf85"
+    }
+  },
+  "errors": [],
+  "method": "controlled real Chromium rendering; author verification"
+}

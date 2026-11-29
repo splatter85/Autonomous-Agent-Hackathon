@@ -1,0 +1,20 @@
+{
+  "note": "Pre-freeze independent review evidence. Served-source SHA-256s identify dirty intermediate builds; these are separate from final frozen qualification.",
+  "files": {
+    "independent-work-review/atlas-split-inspection.png": "e1b188744f1edb1d8c8483eda13ea1d5a6a05baff2e3ae9d982a84827ece13b7",
+    "independent-work-review/atlas-split-lowering.png": "a6808360888d988e4945dcddd1028b4c9d8be2310fb05d18bcd612b3e83bbe8f",
+    "independent-work-review/atlas-split-pickup.png": "e045277567f06e9d6ee49d178977a84a4f59d21f09fe419ae8c407cee89fbd73",
+    "independent-work-review/aureus-review-lowering.png": "b30871e153e4535534f7307b43df517ecc78be46a05d40051d6da1844a6e4f27",
+    "independent-work-review/aureus-review-pickup.png": "f62bf582df9eec57801f9fba05634bf01e760afc38f6285845fc0297e7a147ff",
+    "independent-work-review/nexus-dispatch-inspection.png": "58874486002a3b6a2b406cdf1c907430ed9d28ea5bda8f1a564c09dd253e9f72",
+    "independent-work-review/nexus-dispatch-lowering.png": "3c959054866b973db43b1ccfbef27ad1ff4b027e3053d6aa845f1090268e8f9a",
+    "independent-work-review/nexus-dispatch-pickup.png": "4bdb13257b6ca10c553fe345219538e703053a8e6e834ce7749c8de1616b0001",
+    "independent-work-review/pixel-local-inspection.png": "e0cb4e052bb39c3e7bd5e921114d6e3ff2df1bf8bfae4fc12da696f974c72f09",
+    "independent-work-review/pixel-local-lowering.png": "ac8464cdc74615cd544008f664fd0fd6cad30f1348003de72efbfbbcaa33d660",
+    "independent-work-review/pixel-local-pickup.png": "1c1bf3fa603ad2f7cf53f0feb62efb06584c63ae1412e82c0f8e23444663279d",
+    "independent-work-review/review.json": "585dfa767a418cb53ae89ba39fb2e72a5a8eac4713ccbc9f52479e3fb0e6004b",
+    "performance/baseline-initial.json": "36a0a296f3491225696a2f355175794e963613da7a5678db43e804c7536ee655",
+    "review-before-repairs/pixel-desk-top-use.jpg": "2d716dd27acd6de324fe995e86796d0d6ab85888c4b72a9e539e808127852d96",
+    "review-before-repairs/receipt.json": "c98ef9f7be2834858c97f9b12ce066870711b5957287bf77d2149ed9d51582fb"
+  }
+}

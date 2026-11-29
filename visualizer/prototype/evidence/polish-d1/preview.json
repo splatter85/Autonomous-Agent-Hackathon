@@ -1,0 +1,29 @@
+{
+  "url": "http://127.0.0.1:8813/prototype/",
+  "host": "Windows Splatter",
+  "bind": "127.0.0.1",
+  "root": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-20261128\\visualizer",
+  "launcher_pid": 82480,
+  "verified_resources": {
+    "index.html": {
+      "status": 200,
+      "mime": "text/html",
+      "sha256": "4b522f70f8e18498d24e39fc0e75f643b996e29ae59385515da3c952df9fe836"
+    },
+    "app.js": {
+      "status": 200,
+      "mime": "text/javascript",
+      "sha256": "61adc0c1e52e3e42230f06cc3c3dd14ad06b024b0d19a263e85c330b671d7e78"
+    },
+    "presentation-camera.mjs": {
+      "status": 200,
+      "mime": "text/javascript",
+      "sha256": "fdad4ed7e36b722dd6b3734ccd994bbb154c64a8a549f7d1e8b760b8cfc099f3"
+    },
+    "presentation-shots.mjs": {
+      "status": 200,
+      "mime": "text/javascript",
+      "sha256": "8f4963b3482c908d48e0721ad3e0c150d0e19467b98db4edf59c180d2a533005"
+    }
+  }
+}

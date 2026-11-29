@@ -1,0 +1,1817 @@
+{
+  "method": "Estimated camera fraction by fitting 201 registered crops to static peripheral room pixels of the same video. Actual encoded frame PTS, every second frame in final eight seconds. Full-resolution chosen source frames. Frame correspondence is independent of the browser presentation clock.",
+  "videos": [
+    {
+      "cast": "pixel",
+      "action": "work",
+      "file": "pixel-work.webm",
+      "stageBoxAt432px": [
+        11,
+        70,
+        308,
+        173
+      ],
+      "wideRegistrationError": 9.252777777777778,
+      "targetView": "220 139 1024 576.667",
+      "frames": [
+        {
+          "phase": "wide",
+          "pts": 33.84,
+          "index": 846,
+          "fraction": 0.0,
+          "estimatedMagnification": 1.0
+        },
+        {
+          "phase": "push",
+          "pts": 34.4,
+          "index": 860,
+          "fraction": 0.575,
+          "estimatedMagnification": 1.2371134020618557
+        },
+        {
+          "phase": "hold",
+          "pts": 34.96,
+          "index": 874,
+          "fraction": 1.0,
+          "estimatedMagnification": 1.5
+        },
+        {
+          "phase": "return",
+          "pts": 35.6,
+          "index": 890,
+          "fraction": 0.43,
+          "estimatedMagnification": 1.1673151750972763
+        },
+        {
+          "phase": "settled",
+          "pts": 36.96,
+          "index": 924,
+          "fraction": 0.0,
+          "estimatedMagnification": 1.0
+        }
+      ],
+      "sampledDecodedGeometry": [
+        {
+          "pts": 28.96,
+          "fraction": 0.0
+        },
+        {
+          "pts": 29.04,
+          "fraction": 0.0
+        },
+        {
+          "pts": 29.12,
+          "fraction": 0.0
+        },
+        {
+          "pts": 29.2,
+          "fraction": 0.0
+        },
+        {
+          "pts": 29.28,
+          "fraction": 0.0
+        },
+        {
+          "pts": 29.36,
+          "fraction": 0.0
+        },
+        {
+          "pts": 29.44,
+          "fraction": 0.0
+        },
+        {
+          "pts": 29.52,
+          "fraction": 0.0
+        },
+        {
+          "pts": 29.6,
+          "fraction": 0.0
+        },
+        {
+          "pts": 29.68,
+          "fraction": 0.0
+        },
+        {
+          "pts": 29.76,
+          "fraction": 0.0
+        },
+        {
+          "pts": 29.84,
+          "fraction": 0.0
+        },
+        {
+          "pts": 29.92,
+          "fraction": 0.0
+        },
+        {
+          "pts": 30.0,
+          "fraction": 0.0
+        },
+        {
+          "pts": 30.08,
+          "fraction": 0.0
+        },
+        {
+          "pts": 30.16,
+          "fraction": 0.0
+        },
+        {
+          "pts": 30.24,
+          "fraction": 0.0
+        },
+        {
+          "pts": 30.32,
+          "fraction": 0.0
+        },
+        {
+          "pts": 30.4,
+          "fraction": 0.0
+        },
+        {
+          "pts": 30.48,
+          "fraction": 0.0
+        },
+        {
+          "pts": 30.56,
+          "fraction": 0.0
+        },
+        {
+          "pts": 30.64,
+          "fraction": 0.0
+        },
+        {
+          "pts": 30.72,
+          "fraction": 0.0
+        },
+        {
+          "pts": 30.8,
+          "fraction": 0.0
+        },
+        {
+          "pts": 30.88,
+          "fraction": 0.0
+        },
+        {
+          "pts": 30.96,
+          "fraction": 0.0
+        },
+        {
+          "pts": 31.04,
+          "fraction": 0.0
+        },
+        {
+          "pts": 31.12,
+          "fraction": 0.0
+        },
+        {
+          "pts": 31.2,
+          "fraction": 0.0
+        },
+        {
+          "pts": 31.28,
+          "fraction": 0.0
+        },
+        {
+          "pts": 31.36,
+          "fraction": 0.0
+        },
+        {
+          "pts": 31.44,
+          "fraction": 0.0
+        },
+        {
+          "pts": 31.52,
+          "fraction": 0.0
+        },
+        {
+          "pts": 31.6,
+          "fraction": 0.0
+        },
+        {
+          "pts": 31.68,
+          "fraction": 0.0
+        },
+        {
+          "pts": 31.76,
+          "fraction": 0.0
+        },
+        {
+          "pts": 31.84,
+          "fraction": 0.0
+        },
+        {
+          "pts": 31.92,
+          "fraction": 0.0
+        },
+        {
+          "pts": 32.0,
+          "fraction": 0.0
+        },
+        {
+          "pts": 32.08,
+          "fraction": 0.0
+        },
+        {
+          "pts": 32.16,
+          "fraction": 0.0
+        },
+        {
+          "pts": 32.24,
+          "fraction": 0.0
+        },
+        {
+          "pts": 32.32,
+          "fraction": 0.0
+        },
+        {
+          "pts": 32.4,
+          "fraction": 0.0
+        },
+        {
+          "pts": 32.48,
+          "fraction": 0.0
+        },
+        {
+          "pts": 32.56,
+          "fraction": 0.0
+        },
+        {
+          "pts": 32.64,
+          "fraction": 0.0
+        },
+        {
+          "pts": 32.72,
+          "fraction": 0.0
+        },
+        {
+          "pts": 32.8,
+          "fraction": 0.0
+        },
+        {
+          "pts": 32.88,
+          "fraction": 0.0
+        },
+        {
+          "pts": 32.96,
+          "fraction": 0.0
+        },
+        {
+          "pts": 33.04,
+          "fraction": 0.0
+        },
+        {
+          "pts": 33.12,
+          "fraction": 0.0
+        },
+        {
+          "pts": 33.2,
+          "fraction": 0.0
+        },
+        {
+          "pts": 33.28,
+          "fraction": 0.0
+        },
+        {
+          "pts": 33.36,
+          "fraction": 0.0
+        },
+        {
+          "pts": 33.44,
+          "fraction": 0.0
+        },
+        {
+          "pts": 33.52,
+          "fraction": 0.0
+        },
+        {
+          "pts": 33.6,
+          "fraction": 0.0
+        },
+        {
+          "pts": 33.68,
+          "fraction": 0.0
+        },
+        {
+          "pts": 33.76,
+          "fraction": 0.0
+        },
+        {
+          "pts": 33.84,
+          "fraction": 0.0
+        },
+        {
+          "pts": 33.92,
+          "fraction": 0.0
+        },
+        {
+          "pts": 34.0,
+          "fraction": 0.0
+        },
+        {
+          "pts": 34.08,
+          "fraction": 0.0
+        },
+        {
+          "pts": 34.16,
+          "fraction": 0.04
+        },
+        {
+          "pts": 34.24,
+          "fraction": 0.14
+        },
+        {
+          "pts": 34.32,
+          "fraction": 0.34
+        },
+        {
+          "pts": 34.4,
+          "fraction": 0.575
+        },
+        {
+          "pts": 34.48,
+          "fraction": 0.785
+        },
+        {
+          "pts": 34.56,
+          "fraction": 0.915
+        },
+        {
+          "pts": 34.64,
+          "fraction": 0.99
+        },
+        {
+          "pts": 34.72,
+          "fraction": 1.0
+        },
+        {
+          "pts": 34.8,
+          "fraction": 1.0
+        },
+        {
+          "pts": 34.88,
+          "fraction": 1.0
+        },
+        {
+          "pts": 34.96,
+          "fraction": 1.0
+        },
+        {
+          "pts": 35.04,
+          "fraction": 1.0
+        },
+        {
+          "pts": 35.12,
+          "fraction": 1.0
+        },
+        {
+          "pts": 35.2,
+          "fraction": 1.0
+        },
+        {
+          "pts": 35.28,
+          "fraction": 1.0
+        },
+        {
+          "pts": 35.36,
+          "fraction": 0.96
+        },
+        {
+          "pts": 35.44,
+          "fraction": 0.855
+        },
+        {
+          "pts": 35.52,
+          "fraction": 0.665
+        },
+        {
+          "pts": 35.6,
+          "fraction": 0.43
+        },
+        {
+          "pts": 35.68,
+          "fraction": 0.205
+        },
+        {
+          "pts": 35.76,
+          "fraction": 0.08
+        },
+        {
+          "pts": 35.84,
+          "fraction": 0.0
+        },
+        {
+          "pts": 35.92,
+          "fraction": 0.0
+        },
+        {
+          "pts": 36.0,
+          "fraction": 0.0
+        },
+        {
+          "pts": 36.08,
+          "fraction": 0.0
+        },
+        {
+          "pts": 36.16,
+          "fraction": 0.0
+        },
+        {
+          "pts": 36.24,
+          "fraction": 0.0
+        },
+        {
+          "pts": 36.32,
+          "fraction": 0.0
+        },
+        {
+          "pts": 36.4,
+          "fraction": 0.0
+        },
+        {
+          "pts": 36.48,
+          "fraction": 0.0
+        },
+        {
+          "pts": 36.56,
+          "fraction": 0.0
+        },
+        {
+          "pts": 36.64,
+          "fraction": 0.0
+        },
+        {
+          "pts": 36.72,
+          "fraction": 0.0
+        },
+        {
+          "pts": 36.8,
+          "fraction": 0.0
+        },
+        {
+          "pts": 36.88,
+          "fraction": 0.0
+        },
+        {
+          "pts": 36.96,
+          "fraction": 0.0
+        }
+      ]
+    },
+    {
+      "cast": "nexus",
+      "action": "duck-squeak",
+      "file": "nexus-duck-squeak.webm",
+      "stageBoxAt432px": [
+        11,
+        70,
+        308,
+        173
+      ],
+      "wideRegistrationError": 11.297222222222222,
+      "targetView": "226 76 1064 599.193",
+      "frames": [
+        {
+          "phase": "wide",
+          "pts": 24.56,
+          "index": 614,
+          "fraction": 0.0,
+          "estimatedMagnification": 1.0
+        },
+        {
+          "phase": "push",
+          "pts": 25.2,
+          "index": 630,
+          "fraction": 0.52,
+          "estimatedMagnification": 1.1901810066947682
+        },
+        {
+          "phase": "hold",
+          "pts": 26.72,
+          "index": 668,
+          "fraction": 1.0,
+          "estimatedMagnification": 1.443609022556391
+        },
+        {
+          "phase": "return",
+          "pts": 28.32,
+          "index": 708,
+          "fraction": 0.52,
+          "estimatedMagnification": 1.1901810066947682
+        },
+        {
+          "phase": "settled",
+          "pts": 29.84,
+          "index": 746,
+          "fraction": 0.0,
+          "estimatedMagnification": 1.0
+        }
+      ],
+      "sampledDecodedGeometry": [
+        {
+          "pts": 21.92,
+          "fraction": 0.0
+        },
+        {
+          "pts": 22.0,
+          "fraction": 0.0
+        },
+        {
+          "pts": 22.08,
+          "fraction": 0.0
+        },
+        {
+          "pts": 22.16,
+          "fraction": 0.0
+        },
+        {
+          "pts": 22.24,
+          "fraction": 0.0
+        },
+        {
+          "pts": 22.32,
+          "fraction": 0.0
+        },
+        {
+          "pts": 22.4,
+          "fraction": 0.0
+        },
+        {
+          "pts": 22.48,
+          "fraction": 0.0
+        },
+        {
+          "pts": 22.56,
+          "fraction": 0.0
+        },
+        {
+          "pts": 22.64,
+          "fraction": 0.0
+        },
+        {
+          "pts": 22.72,
+          "fraction": 0.0
+        },
+        {
+          "pts": 22.8,
+          "fraction": 0.0
+        },
+        {
+          "pts": 22.88,
+          "fraction": 0.0
+        },
+        {
+          "pts": 22.96,
+          "fraction": 0.0
+        },
+        {
+          "pts": 23.04,
+          "fraction": 0.0
+        },
+        {
+          "pts": 23.12,
+          "fraction": 0.0
+        },
+        {
+          "pts": 23.2,
+          "fraction": 0.0
+        },
+        {
+          "pts": 23.28,
+          "fraction": 0.0
+        },
+        {
+          "pts": 23.36,
+          "fraction": 0.0
+        },
+        {
+          "pts": 23.44,
+          "fraction": 0.0
+        },
+        {
+          "pts": 23.52,
+          "fraction": 0.0
+        },
+        {
+          "pts": 23.6,
+          "fraction": 0.0
+        },
+        {
+          "pts": 23.68,
+          "fraction": 0.0
+        },
+        {
+          "pts": 23.76,
+          "fraction": 0.0
+        },
+        {
+          "pts": 23.84,
+          "fraction": 0.0
+        },
+        {
+          "pts": 23.92,
+          "fraction": 0.0
+        },
+        {
+          "pts": 24.0,
+          "fraction": 0.0
+        },
+        {
+          "pts": 24.08,
+          "fraction": 0.0
+        },
+        {
+          "pts": 24.16,
+          "fraction": 0.0
+        },
+        {
+          "pts": 24.24,
+          "fraction": 0.0
+        },
+        {
+          "pts": 24.32,
+          "fraction": 0.0
+        },
+        {
+          "pts": 24.4,
+          "fraction": 0.0
+        },
+        {
+          "pts": 24.48,
+          "fraction": 0.0
+        },
+        {
+          "pts": 24.56,
+          "fraction": 0.0
+        },
+        {
+          "pts": 24.64,
+          "fraction": 0.0
+        },
+        {
+          "pts": 24.72,
+          "fraction": 0.0
+        },
+        {
+          "pts": 24.8,
+          "fraction": 0.0
+        },
+        {
+          "pts": 24.88,
+          "fraction": 0.025
+        },
+        {
+          "pts": 24.96,
+          "fraction": 0.09
+        },
+        {
+          "pts": 25.04,
+          "fraction": 0.205
+        },
+        {
+          "pts": 25.12,
+          "fraction": 0.375
+        },
+        {
+          "pts": 25.2,
+          "fraction": 0.52
+        },
+        {
+          "pts": 25.28,
+          "fraction": 0.695
+        },
+        {
+          "pts": 25.36,
+          "fraction": 0.85
+        },
+        {
+          "pts": 25.44,
+          "fraction": 0.945
+        },
+        {
+          "pts": 25.52,
+          "fraction": 0.995
+        },
+        {
+          "pts": 25.6,
+          "fraction": 1.0
+        },
+        {
+          "pts": 25.68,
+          "fraction": 1.0
+        },
+        {
+          "pts": 25.76,
+          "fraction": 1.0
+        },
+        {
+          "pts": 25.84,
+          "fraction": 1.0
+        },
+        {
+          "pts": 25.92,
+          "fraction": 1.0
+        },
+        {
+          "pts": 26.0,
+          "fraction": 1.0
+        },
+        {
+          "pts": 26.08,
+          "fraction": 1.0
+        },
+        {
+          "pts": 26.16,
+          "fraction": 1.0
+        },
+        {
+          "pts": 26.24,
+          "fraction": 1.0
+        },
+        {
+          "pts": 26.32,
+          "fraction": 1.0
+        },
+        {
+          "pts": 26.4,
+          "fraction": 1.0
+        },
+        {
+          "pts": 26.48,
+          "fraction": 1.0
+        },
+        {
+          "pts": 26.56,
+          "fraction": 1.0
+        },
+        {
+          "pts": 26.64,
+          "fraction": 1.0
+        },
+        {
+          "pts": 26.72,
+          "fraction": 1.0
+        },
+        {
+          "pts": 26.8,
+          "fraction": 1.0
+        },
+        {
+          "pts": 26.88,
+          "fraction": 1.0
+        },
+        {
+          "pts": 26.96,
+          "fraction": 1.0
+        },
+        {
+          "pts": 27.04,
+          "fraction": 1.0
+        },
+        {
+          "pts": 27.12,
+          "fraction": 1.0
+        },
+        {
+          "pts": 27.2,
+          "fraction": 1.0
+        },
+        {
+          "pts": 27.28,
+          "fraction": 1.0
+        },
+        {
+          "pts": 27.36,
+          "fraction": 1.0
+        },
+        {
+          "pts": 27.44,
+          "fraction": 1.0
+        },
+        {
+          "pts": 27.52,
+          "fraction": 1.0
+        },
+        {
+          "pts": 27.6,
+          "fraction": 1.0
+        },
+        {
+          "pts": 27.68,
+          "fraction": 1.0
+        },
+        {
+          "pts": 27.76,
+          "fraction": 1.0
+        },
+        {
+          "pts": 27.84,
+          "fraction": 1.0
+        },
+        {
+          "pts": 27.92,
+          "fraction": 0.985
+        },
+        {
+          "pts": 28.0,
+          "fraction": 0.955
+        },
+        {
+          "pts": 28.08,
+          "fraction": 0.895
+        },
+        {
+          "pts": 28.16,
+          "fraction": 0.79
+        },
+        {
+          "pts": 28.24,
+          "fraction": 0.665
+        },
+        {
+          "pts": 28.32,
+          "fraction": 0.52
+        },
+        {
+          "pts": 28.4,
+          "fraction": 0.395
+        },
+        {
+          "pts": 28.48,
+          "fraction": 0.26
+        },
+        {
+          "pts": 28.56,
+          "fraction": 0.15
+        },
+        {
+          "pts": 28.64,
+          "fraction": 0.065
+        },
+        {
+          "pts": 28.72,
+          "fraction": 0.025
+        },
+        {
+          "pts": 28.8,
+          "fraction": 0.0
+        },
+        {
+          "pts": 28.88,
+          "fraction": 0.0
+        },
+        {
+          "pts": 28.96,
+          "fraction": 0.0
+        },
+        {
+          "pts": 29.04,
+          "fraction": 0.0
+        },
+        {
+          "pts": 29.12,
+          "fraction": 0.0
+        },
+        {
+          "pts": 29.2,
+          "fraction": 0.0
+        },
+        {
+          "pts": 29.28,
+          "fraction": 0.0
+        },
+        {
+          "pts": 29.36,
+          "fraction": 0.0
+        },
+        {
+          "pts": 29.44,
+          "fraction": 0.0
+        },
+        {
+          "pts": 29.52,
+          "fraction": 0.0
+        },
+        {
+          "pts": 29.6,
+          "fraction": 0.0
+        },
+        {
+          "pts": 29.68,
+          "fraction": 0.0
+        },
+        {
+          "pts": 29.76,
+          "fraction": 0.0
+        },
+        {
+          "pts": 29.84,
+          "fraction": 0.0
+        }
+      ]
+    },
+    {
+      "cast": "atlas",
+      "action": "wrist-check",
+      "file": "atlas-wrist-check.webm",
+      "stageBoxAt432px": [
+        11,
+        70,
+        308,
+        173
+      ],
+      "wideRegistrationError": 10.616666666666667,
+      "targetView": "244 218 992 558.646",
+      "frames": [
+        {
+          "phase": "wide",
+          "pts": 21.12,
+          "index": 528,
+          "fraction": 0.0,
+          "estimatedMagnification": 1.0
+        },
+        {
+          "phase": "push",
+          "pts": 21.68,
+          "index": 542,
+          "fraction": 0.41,
+          "estimatedMagnification": 1.1698757007068
+        },
+        {
+          "phase": "hold",
+          "pts": 22.88,
+          "index": 572,
+          "fraction": 1.0,
+          "estimatedMagnification": 1.5483870967741935
+        },
+        {
+          "phase": "return",
+          "pts": 24.08,
+          "index": 602,
+          "fraction": 0.455,
+          "estimatedMagnification": 1.1921023221159817
+        },
+        {
+          "phase": "settled",
+          "pts": 25.52,
+          "index": 638,
+          "fraction": 0.0,
+          "estimatedMagnification": 1.0
+        }
+      ],
+      "sampledDecodedGeometry": [
+        {
+          "pts": 17.6,
+          "fraction": 0.0
+        },
+        {
+          "pts": 17.68,
+          "fraction": 0.0
+        },
+        {
+          "pts": 17.76,
+          "fraction": 0.0
+        },
+        {
+          "pts": 17.84,
+          "fraction": 0.0
+        },
+        {
+          "pts": 17.92,
+          "fraction": 0.0
+        },
+        {
+          "pts": 18.0,
+          "fraction": 0.0
+        },
+        {
+          "pts": 18.08,
+          "fraction": 0.0
+        },
+        {
+          "pts": 18.16,
+          "fraction": 0.0
+        },
+        {
+          "pts": 18.24,
+          "fraction": 0.0
+        },
+        {
+          "pts": 18.32,
+          "fraction": 0.0
+        },
+        {
+          "pts": 18.4,
+          "fraction": 0.0
+        },
+        {
+          "pts": 18.48,
+          "fraction": 0.0
+        },
+        {
+          "pts": 18.56,
+          "fraction": 0.0
+        },
+        {
+          "pts": 18.64,
+          "fraction": 0.0
+        },
+        {
+          "pts": 18.72,
+          "fraction": 0.0
+        },
+        {
+          "pts": 18.8,
+          "fraction": 0.0
+        },
+        {
+          "pts": 18.88,
+          "fraction": 0.0
+        },
+        {
+          "pts": 18.96,
+          "fraction": 0.0
+        },
+        {
+          "pts": 19.04,
+          "fraction": 0.0
+        },
+        {
+          "pts": 19.12,
+          "fraction": 0.0
+        },
+        {
+          "pts": 19.2,
+          "fraction": 0.0
+        },
+        {
+          "pts": 19.28,
+          "fraction": 0.0
+        },
+        {
+          "pts": 19.36,
+          "fraction": 0.0
+        },
+        {
+          "pts": 19.44,
+          "fraction": 0.0
+        },
+        {
+          "pts": 19.52,
+          "fraction": 0.0
+        },
+        {
+          "pts": 19.6,
+          "fraction": 0.0
+        },
+        {
+          "pts": 19.68,
+          "fraction": 0.0
+        },
+        {
+          "pts": 19.76,
+          "fraction": 0.0
+        },
+        {
+          "pts": 19.84,
+          "fraction": 0.0
+        },
+        {
+          "pts": 19.92,
+          "fraction": 0.0
+        },
+        {
+          "pts": 20.0,
+          "fraction": 0.0
+        },
+        {
+          "pts": 20.08,
+          "fraction": 0.0
+        },
+        {
+          "pts": 20.16,
+          "fraction": 0.0
+        },
+        {
+          "pts": 20.24,
+          "fraction": 0.0
+        },
+        {
+          "pts": 20.32,
+          "fraction": 0.0
+        },
+        {
+          "pts": 20.4,
+          "fraction": 0.0
+        },
+        {
+          "pts": 20.48,
+          "fraction": 0.0
+        },
+        {
+          "pts": 20.56,
+          "fraction": 0.0
+        },
+        {
+          "pts": 20.64,
+          "fraction": 0.0
+        },
+        {
+          "pts": 20.72,
+          "fraction": 0.0
+        },
+        {
+          "pts": 20.8,
+          "fraction": 0.0
+        },
+        {
+          "pts": 20.88,
+          "fraction": 0.0
+        },
+        {
+          "pts": 20.96,
+          "fraction": 0.0
+        },
+        {
+          "pts": 21.04,
+          "fraction": 0.0
+        },
+        {
+          "pts": 21.12,
+          "fraction": 0.0
+        },
+        {
+          "pts": 21.2,
+          "fraction": 0.0
+        },
+        {
+          "pts": 21.28,
+          "fraction": 0.0
+        },
+        {
+          "pts": 21.36,
+          "fraction": 0.0
+        },
+        {
+          "pts": 21.44,
+          "fraction": 0.045
+        },
+        {
+          "pts": 21.52,
+          "fraction": 0.135
+        },
+        {
+          "pts": 21.6,
+          "fraction": 0.27
+        },
+        {
+          "pts": 21.68,
+          "fraction": 0.41
+        },
+        {
+          "pts": 21.76,
+          "fraction": 0.59
+        },
+        {
+          "pts": 21.84,
+          "fraction": 0.76
+        },
+        {
+          "pts": 21.92,
+          "fraction": 0.89
+        },
+        {
+          "pts": 22.0,
+          "fraction": 0.955
+        },
+        {
+          "pts": 22.08,
+          "fraction": 0.995
+        },
+        {
+          "pts": 22.16,
+          "fraction": 1.0
+        },
+        {
+          "pts": 22.24,
+          "fraction": 1.0
+        },
+        {
+          "pts": 22.32,
+          "fraction": 1.0
+        },
+        {
+          "pts": 22.4,
+          "fraction": 1.0
+        },
+        {
+          "pts": 22.48,
+          "fraction": 1.0
+        },
+        {
+          "pts": 22.56,
+          "fraction": 1.0
+        },
+        {
+          "pts": 22.64,
+          "fraction": 1.0
+        },
+        {
+          "pts": 22.72,
+          "fraction": 1.0
+        },
+        {
+          "pts": 22.8,
+          "fraction": 1.0
+        },
+        {
+          "pts": 22.88,
+          "fraction": 1.0
+        },
+        {
+          "pts": 22.96,
+          "fraction": 1.0
+        },
+        {
+          "pts": 23.04,
+          "fraction": 1.0
+        },
+        {
+          "pts": 23.12,
+          "fraction": 1.0
+        },
+        {
+          "pts": 23.2,
+          "fraction": 1.0
+        },
+        {
+          "pts": 23.28,
+          "fraction": 1.0
+        },
+        {
+          "pts": 23.36,
+          "fraction": 1.0
+        },
+        {
+          "pts": 23.44,
+          "fraction": 1.0
+        },
+        {
+          "pts": 23.52,
+          "fraction": 1.0
+        },
+        {
+          "pts": 23.6,
+          "fraction": 0.995
+        },
+        {
+          "pts": 23.68,
+          "fraction": 0.98
+        },
+        {
+          "pts": 23.76,
+          "fraction": 0.93
+        },
+        {
+          "pts": 23.84,
+          "fraction": 0.835
+        },
+        {
+          "pts": 23.92,
+          "fraction": 0.71
+        },
+        {
+          "pts": 24.0,
+          "fraction": 0.6
+        },
+        {
+          "pts": 24.08,
+          "fraction": 0.455
+        },
+        {
+          "pts": 24.16,
+          "fraction": 0.315
+        },
+        {
+          "pts": 24.24,
+          "fraction": 0.185
+        },
+        {
+          "pts": 24.32,
+          "fraction": 0.085
+        },
+        {
+          "pts": 24.4,
+          "fraction": 0.045
+        },
+        {
+          "pts": 24.48,
+          "fraction": 0.0
+        },
+        {
+          "pts": 24.56,
+          "fraction": 0.0
+        },
+        {
+          "pts": 24.64,
+          "fraction": 0.0
+        },
+        {
+          "pts": 24.72,
+          "fraction": 0.0
+        },
+        {
+          "pts": 24.8,
+          "fraction": 0.0
+        },
+        {
+          "pts": 24.88,
+          "fraction": 0.0
+        },
+        {
+          "pts": 24.96,
+          "fraction": 0.0
+        },
+        {
+          "pts": 25.04,
+          "fraction": 0.0
+        },
+        {
+          "pts": 25.12,
+          "fraction": 0.0
+        },
+        {
+          "pts": 25.2,
+          "fraction": 0.0
+        },
+        {
+          "pts": 25.28,
+          "fraction": 0.0
+        },
+        {
+          "pts": 25.36,
+          "fraction": 0.0
+        },
+        {
+          "pts": 25.44,
+          "fraction": 0.0
+        },
+        {
+          "pts": 25.52,
+          "fraction": 0.0
+        }
+      ]
+    },
+    {
+      "cast": "aureus",
+      "action": "window",
+      "file": "aureus-window.webm",
+      "stageBoxAt432px": [
+        11,
+        70,
+        308,
+        173
+      ],
+      "wideRegistrationError": 13.488888888888889,
+      "targetView": "145 0 1246 701.686",
+      "frames": [
+        {
+          "phase": "wide",
+          "pts": 22.48,
+          "index": 562,
+          "fraction": 0.0,
+          "estimatedMagnification": 1.0
+        },
+        {
+          "phase": "push",
+          "pts": 23.04,
+          "index": 576,
+          "fraction": 0.445,
+          "estimatedMagnification": 1.0917232311027398
+        },
+        {
+          "phase": "hold",
+          "pts": 24.64,
+          "index": 616,
+          "fraction": 1.0,
+          "estimatedMagnification": 1.232744783306581
+        },
+        {
+          "phase": "return",
+          "pts": 26.24,
+          "index": 656,
+          "fraction": 0.465,
+          "estimatedMagnification": 1.0962423723370087
+        },
+        {
+          "phase": "settled",
+          "pts": 27.68,
+          "index": 692,
+          "fraction": 0.0,
+          "estimatedMagnification": 1.0
+        }
+      ],
+      "sampledDecodedGeometry": [
+        {
+          "pts": 19.76,
+          "fraction": 0.0
+        },
+        {
+          "pts": 19.84,
+          "fraction": 0.0
+        },
+        {
+          "pts": 19.92,
+          "fraction": 0.0
+        },
+        {
+          "pts": 20.0,
+          "fraction": 0.0
+        },
+        {
+          "pts": 20.08,
+          "fraction": 0.0
+        },
+        {
+          "pts": 20.16,
+          "fraction": 0.0
+        },
+        {
+          "pts": 20.24,
+          "fraction": 0.0
+        },
+        {
+          "pts": 20.32,
+          "fraction": 0.0
+        },
+        {
+          "pts": 20.4,
+          "fraction": 0.0
+        },
+        {
+          "pts": 20.48,
+          "fraction": 0.0
+        },
+        {
+          "pts": 20.56,
+          "fraction": 0.0
+        },
+        {
+          "pts": 20.64,
+          "fraction": 0.0
+        },
+        {
+          "pts": 20.72,
+          "fraction": 0.0
+        },
+        {
+          "pts": 20.8,
+          "fraction": 0.0
+        },
+        {
+          "pts": 20.88,
+          "fraction": 0.0
+        },
+        {
+          "pts": 20.96,
+          "fraction": 0.0
+        },
+        {
+          "pts": 21.04,
+          "fraction": 0.0
+        },
+        {
+          "pts": 21.12,
+          "fraction": 0.0
+        },
+        {
+          "pts": 21.2,
+          "fraction": 0.0
+        },
+        {
+          "pts": 21.28,
+          "fraction": 0.0
+        },
+        {
+          "pts": 21.36,
+          "fraction": 0.0
+        },
+        {
+          "pts": 21.44,
+          "fraction": 0.0
+        },
+        {
+          "pts": 21.52,
+          "fraction": 0.0
+        },
+        {
+          "pts": 21.6,
+          "fraction": 0.0
+        },
+        {
+          "pts": 21.68,
+          "fraction": 0.0
+        },
+        {
+          "pts": 21.76,
+          "fraction": 0.0
+        },
+        {
+          "pts": 21.84,
+          "fraction": 0.0
+        },
+        {
+          "pts": 21.92,
+          "fraction": 0.0
+        },
+        {
+          "pts": 22.0,
+          "fraction": 0.0
+        },
+        {
+          "pts": 22.08,
+          "fraction": 0.0
+        },
+        {
+          "pts": 22.16,
+          "fraction": 0.0
+        },
+        {
+          "pts": 22.24,
+          "fraction": 0.0
+        },
+        {
+          "pts": 22.32,
+          "fraction": 0.0
+        },
+        {
+          "pts": 22.4,
+          "fraction": 0.0
+        },
+        {
+          "pts": 22.48,
+          "fraction": 0.0
+        },
+        {
+          "pts": 22.56,
+          "fraction": 0.0
+        },
+        {
+          "pts": 22.64,
+          "fraction": 0.0
+        },
+        {
+          "pts": 22.72,
+          "fraction": 0.0
+        },
+        {
+          "pts": 22.8,
+          "fraction": 0.055
+        },
+        {
+          "pts": 22.88,
+          "fraction": 0.15
+        },
+        {
+          "pts": 22.96,
+          "fraction": 0.27
+        },
+        {
+          "pts": 23.04,
+          "fraction": 0.445
+        },
+        {
+          "pts": 23.12,
+          "fraction": 0.635
+        },
+        {
+          "pts": 23.2,
+          "fraction": 0.79
+        },
+        {
+          "pts": 23.28,
+          "fraction": 0.915
+        },
+        {
+          "pts": 23.36,
+          "fraction": 0.975
+        },
+        {
+          "pts": 23.44,
+          "fraction": 1.0
+        },
+        {
+          "pts": 23.52,
+          "fraction": 1.0
+        },
+        {
+          "pts": 23.6,
+          "fraction": 1.0
+        },
+        {
+          "pts": 23.68,
+          "fraction": 1.0
+        },
+        {
+          "pts": 23.76,
+          "fraction": 1.0
+        },
+        {
+          "pts": 23.84,
+          "fraction": 1.0
+        },
+        {
+          "pts": 23.92,
+          "fraction": 1.0
+        },
+        {
+          "pts": 24.0,
+          "fraction": 1.0
+        },
+        {
+          "pts": 24.08,
+          "fraction": 1.0
+        },
+        {
+          "pts": 24.16,
+          "fraction": 1.0
+        },
+        {
+          "pts": 24.24,
+          "fraction": 1.0
+        },
+        {
+          "pts": 24.32,
+          "fraction": 1.0
+        },
+        {
+          "pts": 24.4,
+          "fraction": 1.0
+        },
+        {
+          "pts": 24.48,
+          "fraction": 1.0
+        },
+        {
+          "pts": 24.56,
+          "fraction": 1.0
+        },
+        {
+          "pts": 24.64,
+          "fraction": 1.0
+        },
+        {
+          "pts": 24.72,
+          "fraction": 1.0
+        },
+        {
+          "pts": 24.8,
+          "fraction": 1.0
+        },
+        {
+          "pts": 24.88,
+          "fraction": 1.0
+        },
+        {
+          "pts": 24.96,
+          "fraction": 1.0
+        },
+        {
+          "pts": 25.04,
+          "fraction": 1.0
+        },
+        {
+          "pts": 25.12,
+          "fraction": 1.0
+        },
+        {
+          "pts": 25.2,
+          "fraction": 1.0
+        },
+        {
+          "pts": 25.28,
+          "fraction": 1.0
+        },
+        {
+          "pts": 25.36,
+          "fraction": 1.0
+        },
+        {
+          "pts": 25.44,
+          "fraction": 1.0
+        },
+        {
+          "pts": 25.52,
+          "fraction": 1.0
+        },
+        {
+          "pts": 25.6,
+          "fraction": 1.0
+        },
+        {
+          "pts": 25.68,
+          "fraction": 1.0
+        },
+        {
+          "pts": 25.76,
+          "fraction": 1.0
+        },
+        {
+          "pts": 25.84,
+          "fraction": 0.975
+        },
+        {
+          "pts": 25.92,
+          "fraction": 0.92
+        },
+        {
+          "pts": 26.0,
+          "fraction": 0.84
+        },
+        {
+          "pts": 26.08,
+          "fraction": 0.72
+        },
+        {
+          "pts": 26.16,
+          "fraction": 0.605
+        },
+        {
+          "pts": 26.24,
+          "fraction": 0.465
+        },
+        {
+          "pts": 26.32,
+          "fraction": 0.31
+        },
+        {
+          "pts": 26.4,
+          "fraction": 0.185
+        },
+        {
+          "pts": 26.48,
+          "fraction": 0.08
+        },
+        {
+          "pts": 26.56,
+          "fraction": 0.04
+        },
+        {
+          "pts": 26.64,
+          "fraction": 0.0
+        },
+        {
+          "pts": 26.72,
+          "fraction": 0.0
+        },
+        {
+          "pts": 26.8,
+          "fraction": 0.0
+        },
+        {
+          "pts": 26.88,
+          "fraction": 0.0
+        },
+        {
+          "pts": 26.96,
+          "fraction": 0.0
+        },
+        {
+          "pts": 27.04,
+          "fraction": 0.0
+        },
+        {
+          "pts": 27.12,
+          "fraction": 0.0
+        },
+        {
+          "pts": 27.2,
+          "fraction": 0.0
+        },
+        {
+          "pts": 27.28,
+          "fraction": 0.0
+        },
+        {
+          "pts": 27.36,
+          "fraction": 0.0
+        },
+        {
+          "pts": 27.44,
+          "fraction": 0.0
+        },
+        {
+          "pts": 27.52,
+          "fraction": 0.0
+        },
+        {
+          "pts": 27.6,
+          "fraction": 0.0
+        },
+        {
+          "pts": 27.68,
+          "fraction": 0.0
+        }
+      ]
+    }
+  ]
+}

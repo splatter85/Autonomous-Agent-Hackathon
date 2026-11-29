@@ -1,0 +1,122 @@
+{
+  "frozenSource": "20df416e619ea2af52b154a5d484f70e668c67f5",
+  "baseline": "295c7c361db8c4289a7c2f2e4d71ba5dcb106b79",
+  "sourceHashMatches": {
+    "desk": 48,
+    "work": 40,
+    "visual": 64,
+    "visual-work": 60,
+    "visual-mask": 60,
+    "native": 58,
+    "perf-current": 54,
+    "perf-baseline": 51,
+    "unit-source": 48,
+    "desk-captures": 61,
+    "work-captures": 19,
+    "native-video-captures": 2,
+    "solo-base": 51,
+    "solo-current": 54,
+    "native-audio-base": 0,
+    "native-audio-current": 58
+  },
+  "performanceMedians": {
+    "controlled-32ms": {
+      "base": {
+        "wallMsPerFrame": 0.14833333333333334,
+        "mainThreadTaskMsPerFrame": 0.08981,
+        "scriptMsPerFrame": 6.000000000000001e-05
+      },
+      "current": {
+        "wallMsPerFrame": 0.13333333333333333,
+        "mainThreadTaskMsPerFrame": 0.07466666666666666,
+        "scriptMsPerFrame": 4.3333333333333334e-05
+      }
+    },
+    "native-RAF": {
+      "base": {
+        "wallMsPerFrame": 16.666666666666668,
+        "mainThreadTaskMsPerFrame": 1.2622166666666665,
+        "scriptMsPerFrame": 0.34730833333333333,
+        "p95FrameIntervalMs": 18.299999999999955,
+        "over25ms": 0
+      },
+      "current": {
+        "wallMsPerFrame": 16.655833333333334,
+        "mainThreadTaskMsPerFrame": 1.1281083333333333,
+        "scriptMsPerFrame": 0.3136333333333334,
+        "p95FrameIntervalMs": 18.200000000000045,
+        "over25ms": 0
+      }
+    }
+  },
+  "errors": [],
+  "soloNativeMedians": {
+    "base": {
+      "mainThreadTaskMsPerFrame": 1.2842083333333332,
+      "scriptMsPerFrame": 0.35085000000000005,
+      "p95FrameIntervalMs": 18.299999999999955,
+      "wallMsPerFrame": 16.665833333333335,
+      "over25ms": 0
+    },
+    "current": {
+      "mainThreadTaskMsPerFrame": 1.4815833333333333,
+      "scriptMsPerFrame": 0.4190583333333333,
+      "p95FrameIntervalMs": 18.40000000000009,
+      "wallMsPerFrame": 16.654999999999998,
+      "over25ms": 0
+    }
+  },
+  "nativeAudio": {
+    "played": 7,
+    "minScheduleOffsetMs": 0.10000002384185791,
+    "maxScheduleOffsetMs": 4.0
+  },
+  "canonicalPerformance": {
+    "receipt": "performance/solo-frame-comparison.json",
+    "sha256": "b198e2ecd2ab7d6ac775ca0f55436223c69c5043a670b27be813db0f4cae0a1f",
+    "scope": "Final isolated pre-admission idle comparison; earlier samples retained separately, not pooled.",
+    "medians": {
+      "controlled-32ms": {
+        "base": {
+          "frames": 300,
+          "elapsedMs": 42.69999998807907,
+          "wallMsPerFrame": 0.1423333332935969,
+          "mainThreadTaskMsPerFrame": 0.08368666666666666,
+          "scriptMsPerFrame": 2.9999999999999997e-05
+        },
+        "current": {
+          "frames": 300,
+          "elapsedMs": 43,
+          "wallMsPerFrame": 0.14333333333333334,
+          "mainThreadTaskMsPerFrame": 0.08389666666666667,
+          "scriptMsPerFrame": 5.333333333333333e-05
+        }
+      },
+      "native-RAF": {
+        "base": {
+          "frames": 120,
+          "elapsedMs": 1999.9,
+          "p95FrameIntervalMs": 18.299999999999955,
+          "over25ms": 0,
+          "wallMsPerFrame": 16.665833333333335,
+          "mainThreadTaskMsPerFrame": 1.2842083333333332,
+          "scriptMsPerFrame": 0.35085000000000005
+        },
+        "current": {
+          "frames": 120,
+          "elapsedMs": 1998.6,
+          "p95FrameIntervalMs": 18.40000000000009,
+          "over25ms": 0,
+          "wallMsPerFrame": 16.654999999999998,
+          "mainThreadTaskMsPerFrame": 1.4815833333333333,
+          "scriptMsPerFrame": 0.4190583333333333
+        }
+      }
+    }
+  },
+  "supplementalAudioRunner": {
+    "path": "../../qa/polish-a-review-audio.mjs",
+    "sha256": "58628ed658cd873ec91ab6917f6213b62c252b5edc4455f5ae8cabc0f335e1e7",
+    "postRunAdaptation": "Portable helper import and output-directory argument only; exact sequences and assertions preserved; Node syntax check passed."
+  }
+}

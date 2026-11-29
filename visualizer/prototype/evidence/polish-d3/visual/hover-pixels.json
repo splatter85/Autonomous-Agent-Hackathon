@@ -1,0 +1,69 @@
+{
+  "method": "Matched source/room/clock before and during actual mouse hover; inspected target interior omitting five image pixels of outline. Luminance standard deviation and RGB difference measure preservation of the original physical paint.",
+  "metrics": [
+    {
+      "cast": "pixel",
+      "facet": "completed",
+      "interiorPixelBox": [
+        811,
+        19,
+        903,
+        53
+      ],
+      "luminanceStdRatio": 0.9459695396259452,
+      "meanAbsoluteRgbDelta": 6.874467178175618,
+      "hoverStyle": {
+        "fill": "rgba(241, 223, 186, 0.06)",
+        "border": "rgba(238, 213, 164, 0.7)"
+      }
+    },
+    {
+      "cast": "nexus",
+      "facet": "dispatch",
+      "interiorPixelBox": [
+        706,
+        299,
+        820,
+        345
+      ],
+      "luminanceStdRatio": 0.9415299742144978,
+      "meanAbsoluteRgbDelta": 8.222540045766591,
+      "hoverStyle": {
+        "fill": "rgba(241, 223, 186, 0.06)",
+        "border": "rgba(238, 213, 164, 0.7)"
+      }
+    },
+    {
+      "cast": "atlas",
+      "facet": "review",
+      "interiorPixelBox": [
+        642,
+        474,
+        738,
+        508
+      ],
+      "luminanceStdRatio": 0.9421023091978334,
+      "meanAbsoluteRgbDelta": 7.310763888888889,
+      "hoverStyle": {
+        "fill": "rgba(241, 223, 186, 0.06)",
+        "border": "rgba(238, 213, 164, 0.7)"
+      }
+    },
+    {
+      "cast": "aureus",
+      "facet": "continuity",
+      "interiorPixelBox": [
+        659,
+        24,
+        781,
+        61
+      ],
+      "luminanceStdRatio": 0.9493706292446551,
+      "meanAbsoluteRgbDelta": 9.786072958204105,
+      "hoverStyle": {
+        "fill": "rgba(241, 223, 186, 0.06)",
+        "border": "rgba(238, 213, 164, 0.7)"
+      }
+    }
+  ]
+}

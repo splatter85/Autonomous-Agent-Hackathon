@@ -1,0 +1,17 @@
+{
+  "sourcePin": "working",
+  "driverSha256": "cdcc4ebd6964cd2d5aa033ab983d16d9db0132a06c1031ef4642c5db16ecd95d",
+  "servedCount": 68,
+  "originals": 45,
+  "browserSha256": "fbccdb12f996c70ebb739914060bceac0a6a9cef4465357b4229cf0805b85a2d",
+  "sheets": [
+    {
+      "file": "controlled-a.jpg",
+      "sha256": "a8f353f1340706f4822704de5e5e790a7baf6f38dbc25cbfe015a3f67a1c8c0e"
+    },
+    {
+      "file": "controlled-b.jpg",
+      "sha256": "b4758e3148d84ca477577207b94478a200b722547c815129c7b33c469f6dc6e1"
+    }
+  ]
+}

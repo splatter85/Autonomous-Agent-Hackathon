@@ -8,6 +8,8 @@ const SIDES = ['left', 'right'];
 const FRONT_FACES = ['neutral', 'focused', 'curious', 'happy', 'concerned', 'sleepy', 'wake'];
 const HEAD_VIEWS = ['left', 'right', 'working', 'thinking'];
 const DEG = 180 / Math.PI;
+// The straight tabletop span in scene.js's desk mask, between the fixtures.
+const FLAT_TABLETOP = {left:451,right:1039,top:530,bottom:865};
 let nextInstance = 0;
 
 export const CAST_CAPABILITIES = Object.freeze({
@@ -46,7 +48,7 @@ function placeLink(node, a, b, from, to, thickness) {
   transform(node,m);
 }
 
-function elbowBetween(shoulder, wrist, upper, lower, side) {
+function elbowBetween(shoulder, wrist, upper, lower, side, inwardAmount = 0) {
   const dx=wrist.x-shoulder.x, dy=wrist.y-shoulder.y;
   const d=Math.max(.0001,Math.hypot(dx,dy));
   // A fixed-view source cannot articulate perspective and depth. Long reaches
@@ -56,7 +58,9 @@ function elbowBetween(shoulder, wrist, upper, lower, side) {
   const a=Math.min(upper*stretch,lower*stretch+d*.97);
   const b=Math.min(lower*stretch,a+d*.97);
   const along=(a*a-b*b+d*d)/(2*d);
-  const across=Math.sqrt(Math.max(0,a*a-along*along))*(side==='left'?1:-1);
+  // Turning the elbow through depth foreshortens its projected bend.
+  const swivel=Math.cos(Math.PI*inwardAmount);
+  const across=Math.sqrt(Math.max(0,a*a-along*along))*(side==='left'?1:-1)*swivel;
   return { x:shoulder.x+(along*dx-across*dy)/d, y:shoulder.y+(along*dy+across*dx)/d, stretch };
 }
 
@@ -198,11 +202,29 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
 
   const behind=element(body,'g',{'data-cast-part':'arms-behind'});
   const front=element(armLayer,'g',{'data-cast':character,'data-cast-part':'arms-front','pointer-events':'none'});
+  const tabletopClip=character==='atlas'?element(defs,'clipPath',{
+    id:uid+'-flat-tabletop',clipPathUnits:'userSpaceOnUse'
+  }):null;
+  if(tabletopClip){
+    const {left,right,top,bottom}=FLAT_TABLETOP;
+    element(tabletopClip,'rect',{x:left,y:top,width:right-left,height:bottom-top});
+  }
   const arms={};
   for(const side of SIDES){
     const group=element(front,'g',{'data-arm':side});
     const splitUpper=character==='aureus'||character==='atlas';
-    const upper=element(splitUpper?rearUpper:group,'g',{'data-cast-link':side+'-upper'}), fore=element(group,'g',{'data-cast-link':side+'-fore'}), palm=element(group,'g');
+    const upper=element(splitUpper?rearUpper:group,'g',{'data-cast-link':side+'-upper'});
+    let tabletopUpper;
+    if(tabletopClip){
+      // Reuse the transformed link while its shoulder stays behind the shell.
+      const upperId=uid+'-'+side+'-upper';
+      upper.setAttribute('id',upperId);
+      tabletopUpper=element(group,'g',{
+        'data-cast-part':'tabletop-upper-link','clip-path':'url(#'+tabletopClip.id+')',display:'none'
+      });
+      element(tabletopUpper,'use',{href:'#'+upperId});
+    }
+    const fore=element(group,'g',{'data-cast-link':side+'-fore'}), palm=element(group,'g');
     const propLayer=element(group,'g',{'data-grip-layer':side});
     const [gripX,gripY]=spec[side][3];
     const fingers=element(group,'g',{'data-grip-origin':side,'data-grip-x':gripX,'data-grip-y':gripY});
@@ -233,12 +255,12 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
         thumb.setAttribute('display',raised?'inline':'none');
         if(raised){
           palmFace.setAttribute('clip-path','url(#'+uid+'-palm-outline)');
-          articulation.setAttribute('transform',`rotate(${158*amount} 365 649)`);
+          articulation.setAttribute('transform',`rotate(${98*amount} 365 649)`);
         } else palmFace.removeAttribute('clip-path');
       };
     }else sprite(palm,side+'Palm');
     const setDigits=installCastFingers({character,side,curl,defs,sprite,uid,spec});
-    arms[side]={group,upper,fore,palm,propLayer,fingers,curl,setDigits,setPalmThumb};
+    arms[side]={group,upper,tabletopUpper,fore,palm,propLayer,fingers,curl,setDigits,setPalmThumb};
   }
 
   const pose={lean:0,recline:0,tilt:0,gazeX:0,gazeY:0,view:'front',expression:'neutral',blink:false};
@@ -302,18 +324,39 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
       const decorative=supportsDecorativeReach&&side==='right'&&next.rightContact;
       const grip=decorative||driver.getGripPose(side);
       const mode=pose[side+'Grip']??'open';
+      const amount=mode==='open'?0:Math.min(1,Math.max(0,pose[side+'GripAmount']??1));
       const restWeight=mode==='open'?Math.max(0,1-(Math.abs(pose[side+'Shoulder']||0)+Math.abs(pose[side+'Elbow']||0)+Math.abs(pose[side+'Wrist']||0))/35):0;
       const restAngle=character==='aureus'&&!decorative?-inward*58*restWeight:0;
       const handFrame=handMatrix(side,grip,restAngle);
       const wrist=project(handFrame,srcWrist);
+      const approvalRoll=character==='aureus'&&side==='right'&&mode==='thumbs-up'?80*amount:0;
+      let visibleGrip=grip;
+      if(approvalRoll){
+        // Roll the approving fist around the same wrist joint as the forearm.
+        const [x,y]=srcWrist;
+        handFrame.translateSelf(x,y).rotateSelf(approvalRoll).translateSelf(-x,-y);
+        visibleGrip={...project(handFrame,srcGrip),angle:grip.angle+approvalRoll};
+      }
       const [upper,lower]=armLengths(side);
-      const elbow=elbowBetween(shoulder,wrist,upper,lower,side);
-      visibleGrips[side]={...grip};
+      // C-3PO's relaxed elbows need a little more projected link length
+      // to bend outward while the palms stay registered to the desk.
+      // Ease it away with the resting pose; all held-object reaches retain
+      // the original calibrated links and exact grip coordinates.
+      const relaxedLength=character==='aureus'&&!decorative?1+.15*restWeight:1;
+      const requestedInward=next[side+'ElbowInward'];
+      const inwardAmount=character==='atlas'&&Number.isFinite(requestedInward)
+        ?Math.max(0,Math.min(1,requestedInward)):0;
+      const elbow=elbowBetween(shoulder,wrist,upper*relaxedLength,lower*relaxedLength,side,inwardAmount);
+      visibleGrips[side]={...visibleGrip};
       placeLink(arm.upper,srcShoulder,srcElbow,shoulder,elbow,spec.scale);
+      if(arm.tabletopUpper){
+        const {left,right,top}=FLAT_TABLETOP;
+        const overTabletop=depth===front&&shoulder.y<top&&elbow.y>=top&&elbow.x>left&&elbow.x<right;
+        arm.tabletopUpper.setAttribute('display',overTabletop?'inline':'none');
+      }
       placeLink(arm.fore,srcElbow,srcWrist,elbow,wrist,spec.scale);
       transform(arm.palm,handFrame);
       transform(arm.fingers,handFrame);
-      const amount=mode==='open'?0:Math.min(1,Math.max(0,pose[side+'GripAmount']??1));
       const [gx,gy]=srcGrip;
       const bend=(character==='aureus'?{sheet:.16,pen:.25,capsule:.22}:{sheet:.28,pen:.48,capsule:.38})[mode]??0;
       // The opposed-digit salute is articulated at each knuckle; avoid
@@ -327,7 +370,7 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
       arm.group.setAttribute('data-grip-mode',mode);
       arm.group.setAttribute('data-link-extension',elbow.stretch.toFixed(3));
       world[side+'Shoulder']=shoulder;world[side+'Elbow']={x:elbow.x,y:elbow.y};world[side+'Wrist']=wrist;
-      world[side+'Grip']={x:grip.x,y:grip.y};
+      world[side+'Grip']={x:visibleGrip.x,y:visibleGrip.y};
       world[side+'Fingertip']=project(handFrame.multiply(curlFrame),[gx,gy+42]);
     }
   }

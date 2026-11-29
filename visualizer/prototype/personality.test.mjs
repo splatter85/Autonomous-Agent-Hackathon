@@ -38,7 +38,7 @@ test('four deterministic performances use supported anatomy and contain only cos
         assert.ok(allowed.has(key));
         if(typeof v==='number')assert.ok(Number.isFinite(v));
       }
-      assert.ok(Math.abs(pose.gazeX??0)<=.7 && Math.abs(pose.gazeY??0)<=.73);
+      assert.ok(Math.abs(pose.gazeX??0)<=(id==='atlas'?1:.7) && Math.abs(pose.gazeY??0)<=(id==='atlas'?1:.73));
       assert.ok(Math.abs(pose.tilt??0)<4 && (pose.recline??0)<=11);
       if(id==='atlas') assert.deepEqual(Object.keys(pose).sort(),['blink','gazeX','gazeY']);
       if(id==='aureus') for(const key of ['expression','gazeX','gazeY'])assert.ok(!(key in pose));
@@ -55,7 +55,7 @@ test('four deterministic performances use supported anatomy and contain only cos
 
 test('crossing glance and cycle boundaries preserves continuous numeric posture', () => {
   const cases={pixel:[11.3,22.6,74,85,112],nexus:[14.1,28.2,88,100,130],
-    atlas:[15.8,31.6,67,85,108],aureus:[17.3,34.6,99,109,146]};
+    atlas:[7.8,15.6,23.4,67,85,108],aureus:[17.3,34.6,99,109,146]};
   for(const [id,boundaries] of Object.entries(cases)){
     for(const t of boundaries){
       const before=sample(id,t-.0001)?.pose??{}, after=sample(id,t+.0001)?.pose??{};
@@ -63,4 +63,14 @@ test('crossing glance and cycle boundaries preserves continuous numeric posture'
         assert.ok(Math.abs((before[field]??0)-(after[field]??0))<.003,id+' '+t+' '+field);
     }
   }
+});
+
+test('Atlas scans both sides of the room and varies elevation more frequently during awake idle',()=>{
+ const samples=Array.from({length:640},(_,i)=>sample('atlas',2+i*.1)?.pose).filter(Boolean);
+ assert.ok(samples.some(p=>p.gazeX>.95&&p.gazeY<-.2));
+ assert.ok(samples.some(p=>p.gazeX<-.95&&p.gazeY<-.2));
+ assert.ok(samples.some(p=>Math.abs(p.gazeX)>.9&&p.gazeY>.35));
+ let visits=0,active=false;
+ for(const p of samples){const next=Math.abs(p.gazeX)>.8;if(next&&!active)visits++;active=next;}
+ assert.ok(visits>=7);
 });

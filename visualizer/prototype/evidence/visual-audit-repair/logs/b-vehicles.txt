@@ -1,0 +1,8 @@
+pixel cleaner PASS
+pixel delivery-cart PASS
+nexus cleaner PASS
+nexus delivery-cart PASS
+atlas cleaner PASS
+atlas delivery-cart PASS
+aureus cleaner PASS
+aureus delivery-cart PASS

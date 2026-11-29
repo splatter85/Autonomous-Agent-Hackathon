@@ -1,0 +1,649 @@
+{
+  "sourceHashes": {
+    "app.js": "d54a6ab405faf40398b0b65744b3dcb1ac164c13ba968e4c2331d6bf730b3436",
+    "appearance.js": "a1d63b7119f29aa0fffda2edc46ce518629a2c22b29edcb0f0162bead9594782",
+    "atmosphere.mjs": "43ff6512db2e8d2f24835620dc488f09108cc66fda85ffea8149d3e72d8c4574",
+    "atmosphere.test.mjs": "ed2c59539ce22103a36fa26da51207b6e33c187ee66c0e896a95c3c256a0b283",
+    "automatic-dj-core.mjs": "5f07c933453217238c3184c759c7094c98e8df7a1c994173dee5a4815ffe06d0",
+    "automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f",
+    "automatic-dj.mjs": "27506f978d80404b27af6620e00913b4ccc13b1da43a89a5a1f0780396d786a4",
+    "automatic-dj.test.mjs": "1972d8ae14392b46d133ebfc89914ea10d6dbbdddf8a2161183e4e139a737f9c",
+    "av15-coverage.test.mjs": "5347554b932f13d15684a763a099d201bf37acd1f0fcf493079d3e4a0c0434ee",
+    "awareness.js": "494fcc8e79835911e2467db1f00c515ad68917cf879032f1e8c9210538031a60",
+    "awareness.test.mjs": "0d6bec6e586f16e23ad2b3b509edac1d134e44bf4d4fbd6968d100f298d25ace",
+    "c18-controls.css": "b985f6cbb88d378f1806a68ae670cc022a1adbb4596f93c50a498e1c8b298eb0",
+    "c18-dj-library.mjs": "4af1a0e2daf7d8d9c5a30efcfab05f3444d0215bdef05448436fbd136ecf13d9",
+    "c18-dj-prepare.mjs": "65555e35fcc00537073d0fdf95140599eafcdd1da7c2d327f5781bb4e6fa64fe",
+    "c18-dj-setup.mjs": "420bbe4a62a0e17372b6213a208c64ef354b27aeb6ec757c9e67a5bf2b40a83d",
+    "c18-dj.test.mjs": "260a1a5d1d23cb37df71a4be65042e24e90253a75d66574d4e7a571039163cdb",
+    "c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+    "c18-idle.test.mjs": "71de58f2fba9c2c6c1205fa9cb3f941cb56ff144f66b549f1c9f58e4f4ecc215",
+    "c18-ledger.css": "e6369775253251d2bf03e6f14bec2e7d592261defd2248cd9ffe270b40219d97",
+    "c18-ledger.test.mjs": "466a8c4c9c1c111b082c6ebf4acd15df5098f12885c897a4eb83be856aa6904f",
+    "cast-registration.json": "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26",
+    "cast-rig.js": "7771339f653c4152f25ef3b5cb422e99c5ede48c73266c79e8a36719b38f535e",
+    "checkpoint.json": "a498f09b9f407b1ae3d0f5ee043fab97d020a44254afc5c88c13348ebb9ef182",
+    "cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+    "cinematic.test.mjs": "3d2cfb5a4746af13d438819f92c805fec3e1549afef86d4c6cd48babd98da48f",
+    "continuation-checkpoint.json": "163734edf38cbf86252585183a0d9ab7c02f5f33c6095d0efe683c5f28d8a888",
+    "environment.js": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+    "grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+    "head-registration.json": "d1c5ded37adc8236527f99e7ed913fe199045a90bba0e9b83e836d0dad68f019",
+    "index.html": "0ba5468c06217430b0eca2f4c126be278b93ff641faabd0d08cbf685f46a684f",
+    "living-workshop.mjs": "0fe4c6a6f7c7af9c522f8ed42d7f94b492adaaa23ca267335880daf7e58c559c",
+    "living-workshop.test.mjs": "c14f9ce6af0494f11ecdf4c2f91250af1789a91c431d7ac84c26d9593c0cb6be",
+    "mechanical-polish.mjs": "5e40f9ce3e13ad2aeb329ccbd787b596c1144530ecacafc8c40975ec5a6221eb",
+    "mechanical-polish.test.mjs": "53c63d6db11e8a8bff9adbdeed6f4b2c0831809dbdb7086e9eeaa12f568409c2",
+    "motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+    "motion.test.mjs": "b14c9733f6b47446fad6da7f09fed46eae71ef32cfdcf909b4410ef107edc674",
+    "music-setup.html": "a131ecb3343f501e2cd31665e4352c8301c7b8228385f384132e9046dd76cf32",
+    "observation-feed.mjs": "e2f1bf00d7411836529e606d0dc7976fa6ffe02808e1fa3be4347d2b6158e787",
+    "observation-feed.test.mjs": "ac2f5a090d02d1b2d72c76c4161f19ed3b92da973ebd81839ce11277d096763f",
+    "observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+    "observations.js": "ef3f8efe21194eb73624c004067cce39eec9452e12e489e3923ad9912df19207",
+    "observations.test.mjs": "fc0879baf931f6eb3e75b100615ce8edb476177bdd9f2cd09a2799fece546f9a",
+    "package.json": "8f52a7ab42410d2a1cf8ba5d65b388d16215ad0a155cea9c676abd884d0cf899",
+    "personality.js": "adde1ab29133eee8e9357dfc923d41e2044f2c12496af6cf5644f9c3b6ca526a",
+    "personality.test.mjs": "2ff2e8c1b162d92fab0c8b808ff9a979f310ade19a5d7072f27952144f35439c",
+    "pixel-head.js": "5fc75c454c3f5f588bf1ecdcc9d211216ec62deda99255a5ccda253d50655f10",
+    "pixel-rig.js": "016e56647a1dc9f93b327c5368d2119051d9511e795546268e5a5ee81aeaa19f",
+    "polish.css": "4755d861a7620003618a2075052bf59a39507104cdebcf4b85aeca3d12589a42",
+    "polish.mjs": "c9c35e6c1540df60920cc2b013522c30a8f83d1d7a1f398397a96e92d8956d74",
+    "polish.test.mjs": "558f0803ec86034ae4bcc8e8e874a4e1460340752c091b8eeca82b547c262a83",
+    "preview-state.js": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+    "preview-state.test.mjs": "4f8c4d55aaabbfe13ca1c1b7013c30f1f33e927a38ad463ff6c73437188865b0",
+    "sandbox-control.mjs": "ac29502f5a003a8d69041bc001c7c03edb59875c6106ea9c99552c44f540e416",
+    "sandbox-control.test.mjs": "a092e4b4f109237594ba508d724e3d7dc75f3528fc9c553b3c4e31154295db3c",
+    "scene-calibration.json": "28851ccd5ece7a3098a8560b8d72c1a5721d0e69342b402b62f4486704c35c8b",
+    "scene-finishing.js": "d8f306b10af3f3e4d8e4b9c595a387db855d9e35e046b0f3c4c33e5412204ce5",
+    "scene.js": "454b3cbd64605dccbc32c77315187c47a04bd2df0b197b6704342d5ce837e431",
+    "sound.js": "cc06f56aa58d90032183e3508a32ed3f6aeb83f18ac2b0fcf11cb22444bfcd66",
+    "sound.test.mjs": "7a6d858402692bdae324c3a7c79ea3106a8b556f3e3278be50777f6b97b65273",
+    "styles.css": "2ba064d973a29c59fae2abac89f5c0889c2cf0f16c481c0403770fd5cec6e430",
+    "work-list.js": "6d23d34299175563a9eca7e7ddc2c91770577afcfa57359eb337ea71992dc7da",
+    "work-list.test.mjs": "43607a4ead5ffdc2810e684ff6cc40b46c7b9f3ce558c904ac6d97944cbbf474"
+  },
+  "clock": "controlled 32 ms; not native audio latency",
+  "checks": [
+    {
+      "name": "bright dawn",
+      "detail": {
+        "hour": 6.199999999999999,
+        "label": "Dawn",
+        "rgb": [
+          0.96,
+          0.79,
+          0.67
+        ],
+        "night": 0.31999999999999995,
+        "warmth": 0.86,
+        "daylight": 0.68
+      }
+    },
+    {
+      "name": "bright day",
+      "detail": {
+        "hour": 13,
+        "label": "Afternoon",
+        "rgb": [
+          1,
+          1,
+          1
+        ],
+        "night": 0,
+        "warmth": 0,
+        "daylight": 1
+      }
+    },
+    {
+      "name": "bright dusk",
+      "detail": {
+        "hour": 18.25,
+        "label": "Golden hour",
+        "rgb": [
+          1,
+          0.79,
+          0.65
+        ],
+        "night": 0.24,
+        "warmth": 0.96,
+        "daylight": 0.76
+      }
+    },
+    {
+      "name": "bright dust drifts",
+      "detail": null
+    },
+    {
+      "name": "bright night",
+      "detail": {
+        "hour": 23,
+        "label": "Night",
+        "rgb": [
+          0.52,
+          0.62,
+          0.82
+        ],
+        "night": 0.88,
+        "warmth": 0,
+        "daylight": 0.12
+      }
+    },
+    {
+      "name": "bright lighting leaves facts unchanged",
+      "detail": null
+    },
+    {
+      "name": "study dawn",
+      "detail": {
+        "hour": 6.199999999999999,
+        "label": "Dawn",
+        "rgb": [
+          0.9672,
+          0.8278000000000001,
+          0.7294
+        ],
+        "night": 0.31999999999999995,
+        "warmth": 0.86,
+        "daylight": 0.68
+      }
+    },
+    {
+      "name": "study day",
+      "detail": {
+        "hour": 13,
+        "label": "Afternoon",
+        "rgb": [
+          1,
+          1,
+          1
+        ],
+        "night": 0,
+        "warmth": 0,
+        "daylight": 1
+      }
+    },
+    {
+      "name": "study dusk",
+      "detail": {
+        "hour": 18.25,
+        "label": "Golden hour",
+        "rgb": [
+          1,
+          0.8278000000000001,
+          0.7130000000000001
+        ],
+        "night": 0.24,
+        "warmth": 0.96,
+        "daylight": 0.76
+      }
+    },
+    {
+      "name": "study dust drifts",
+      "detail": null
+    },
+    {
+      "name": "study night",
+      "detail": {
+        "hour": 23,
+        "label": "Night",
+        "rgb": [
+          0.6064,
+          0.6884,
+          0.8523999999999999
+        ],
+        "night": 0.88,
+        "warmth": 0,
+        "daylight": 0.12
+      }
+    },
+    {
+      "name": "study lighting leaves facts unchanged",
+      "detail": null
+    },
+    {
+      "name": "observatory dawn",
+      "detail": {
+        "hour": 6.199999999999999,
+        "label": "Dawn",
+        "rgb": [
+          1.001,
+          0.8973000000000001,
+          0.8119000000000001
+        ],
+        "night": 0.31999999999999995,
+        "warmth": 0.86,
+        "daylight": 0.68
+      }
+    },
+    {
+      "name": "observatory day",
+      "detail": {
+        "hour": 13,
+        "label": "Afternoon",
+        "rgb": [
+          1.035,
+          1.025,
+          1
+        ],
+        "night": 0,
+        "warmth": 0,
+        "daylight": 1
+      }
+    },
+    {
+      "name": "observatory dusk",
+      "detail": {
+        "hour": 18.25,
+        "label": "Golden hour",
+        "rgb": [
+          1.0266,
+          0.8993000000000001,
+          0.8005
+        ],
+        "night": 0.24,
+        "warmth": 0.96,
+        "daylight": 0.76
+      }
+    },
+    {
+      "name": "observatory dust drifts",
+      "detail": null
+    },
+    {
+      "name": "observatory night",
+      "detail": {
+        "hour": 23,
+        "label": "Night",
+        "rgb": [
+          0.7306,
+          0.7864,
+          0.8974
+        ],
+        "night": 0.88,
+        "warmth": 0,
+        "daylight": 0.12
+      }
+    },
+    {
+      "name": "observatory lighting leaves facts unchanged",
+      "detail": null
+    },
+    {
+      "name": "conservatory dawn",
+      "detail": {
+        "hour": 6.199999999999999,
+        "label": "Dawn",
+        "rgb": [
+          0.96,
+          0.79,
+          0.67
+        ],
+        "night": 0.31999999999999995,
+        "warmth": 0.86,
+        "daylight": 0.68
+      }
+    },
+    {
+      "name": "conservatory day",
+      "detail": {
+        "hour": 13,
+        "label": "Afternoon",
+        "rgb": [
+          1,
+          1,
+          1
+        ],
+        "night": 0,
+        "warmth": 0,
+        "daylight": 1
+      }
+    },
+    {
+      "name": "conservatory dusk",
+      "detail": {
+        "hour": 18.25,
+        "label": "Golden hour",
+        "rgb": [
+          1,
+          0.79,
+          0.65
+        ],
+        "night": 0.24,
+        "warmth": 0.96,
+        "daylight": 0.76
+      }
+    },
+    {
+      "name": "conservatory dust drifts",
+      "detail": null
+    },
+    {
+      "name": "conservatory night",
+      "detail": {
+        "hour": 23,
+        "label": "Night",
+        "rgb": [
+          0.52,
+          0.62,
+          0.82
+        ],
+        "night": 0.88,
+        "warmth": 0,
+        "daylight": 0.12
+      }
+    },
+    {
+      "name": "conservatory lighting leaves facts unchanged",
+      "detail": null
+    },
+    {
+      "name": "sound remains off by default",
+      "detail": null
+    },
+    {
+      "name": "weather cloudy",
+      "detail": {
+        "kind": "cloudy",
+        "label": "Passing clouds",
+        "age": 256,
+        "strength": 0,
+        "coverage": 0.62,
+        "rainbow": 0,
+        "lightning": 0,
+        "thunder": null,
+        "key": "0:-1:cloudy",
+        "sound": "wind",
+        "soundStrength": 0.217
+      }
+    },
+    {
+      "name": "weather bed cloudy",
+      "detail": null
+    },
+    {
+      "name": "weather rain",
+      "detail": {
+        "kind": "rain",
+        "label": "Rain",
+        "age": 256,
+        "strength": 0.78,
+        "coverage": 0.67,
+        "rainbow": 0,
+        "lightning": 0,
+        "thunder": null,
+        "key": "0:-1:rain",
+        "sound": "rain",
+        "soundStrength": 0.78
+      }
+    },
+    {
+      "name": "weather bed rain",
+      "detail": null
+    },
+    {
+      "name": "weather snow",
+      "detail": {
+        "kind": "snow",
+        "label": "Snow",
+        "age": 256,
+        "strength": 0.68,
+        "coverage": 0.58,
+        "rainbow": 0,
+        "lightning": 0,
+        "thunder": null,
+        "key": "0:-1:snow",
+        "sound": "snow",
+        "soundStrength": 0.68
+      }
+    },
+    {
+      "name": "weather bed snow",
+      "detail": null
+    },
+    {
+      "name": "weather rainbow",
+      "detail": {
+        "kind": "rainbow",
+        "label": "Clearing rainbow",
+        "age": 256,
+        "strength": 0,
+        "coverage": 0.12,
+        "rainbow": 1,
+        "lightning": 0,
+        "thunder": null,
+        "key": "0:-1:rainbow",
+        "sound": null,
+        "soundStrength": 0
+      }
+    },
+    {
+      "name": "one thunder cue",
+      "detail": null
+    },
+    {
+      "name": "mute stops weather",
+      "detail": null
+    },
+    {
+      "name": "room event balloon",
+      "detail": {
+        "room": "bright",
+        "progress": 0.4266666666666667
+      }
+    },
+    {
+      "name": "room event birds",
+      "detail": {
+        "room": "bright",
+        "progress": 0.4352
+      }
+    },
+    {
+      "name": "room event leaf",
+      "detail": {
+        "room": "study",
+        "progress": 0.432
+      }
+    },
+    {
+      "name": "room event fireflies",
+      "detail": {
+        "room": "study",
+        "progress": 0.42742857142857144
+      }
+    },
+    {
+      "name": "room event satellite",
+      "detail": {
+        "room": "observatory",
+        "progress": 0.42742857142857144
+      }
+    },
+    {
+      "name": "room event meteor",
+      "detail": {
+        "room": "observatory",
+        "progress": 0.4430769230769231
+      }
+    },
+    {
+      "name": "room event butterfly",
+      "detail": {
+        "room": "conservatory",
+        "progress": 0.432
+      }
+    },
+    {
+      "name": "room event dragonfly",
+      "detail": {
+        "room": "conservatory",
+        "progress": 0.4352
+      }
+    },
+    {
+      "name": "room event balloon",
+      "detail": {
+        "room": "bright",
+        "progress": 0.4266666666666667
+      }
+    },
+    {
+      "name": "new work cancels optional room event",
+      "detail": null
+    },
+    {
+      "name": "weather remains decorative during work",
+      "detail": null
+    },
+    {
+      "name": "complete dispatch under atmospheric effects",
+      "detail": null
+    },
+    {
+      "name": "reduced motion clears atmosphere",
+      "detail": null
+    },
+    {
+      "name": "office-life toggle clears atmosphere",
+      "detail": null
+    },
+    {
+      "name": "independent atmosphere toggle clears effects",
+      "detail": null
+    },
+    {
+      "name": "saved observations remain static and silent",
+      "detail": null
+    }
+  ],
+  "pageErrors": [],
+  "failedResources": [],
+  "captures": [
+    {
+      "file": "bright-dawn.jpg",
+      "sha256": "908b83cec176675d0268bbb2e79f22b1788931ac2860ba97903986470b65274f"
+    },
+    {
+      "file": "bright-day.jpg",
+      "sha256": "1d05f4e862f265b5b10cba29cda0b99fdaf726be2af36c3d844ea5cbb2125fb7"
+    },
+    {
+      "file": "bright-dusk.jpg",
+      "sha256": "233a68f764e5a981445ff17bb026e920f999f4212bdb1a018dc6327624f3cf9d"
+    },
+    {
+      "file": "bright-night.jpg",
+      "sha256": "bbc04526b09b91adecf16e646e961211f6d849b8fe0896588b81e7bf312bc6be"
+    },
+    {
+      "file": "study-dawn.jpg",
+      "sha256": "cfb0a5a647b0bd2b7e129c2f916d0c4a4ef3ffd7349a96707596756f033f236d"
+    },
+    {
+      "file": "study-day.jpg",
+      "sha256": "88071707b3f918a9cc114818cac265d64e4083ee066b8cfbf30d5abae0b694d2"
+    },
+    {
+      "file": "study-dusk.jpg",
+      "sha256": "106e2b9ecc0217a95e82a41bb8382babec61c36ebce29b0e2ec86aeb93166f94"
+    },
+    {
+      "file": "study-night.jpg",
+      "sha256": "9e80b7a9af83bce651cb330a13e8952ab3f7da32be6d3c5c7a63e4954b38584c"
+    },
+    {
+      "file": "observatory-dawn.jpg",
+      "sha256": "3c83942264aae6e00acceedba4c0f201cfb4d52eae198e79ba8a428d771d60ae"
+    },
+    {
+      "file": "observatory-day.jpg",
+      "sha256": "1015f7eb3ea0983ac2fc92f05a514d95fc41c7e67daf26677d42b9b488e3e50f"
+    },
+    {
+      "file": "observatory-dusk.jpg",
+      "sha256": "f05fb812378a0c33967efce8600e1fe347498ddbb5665db6d375019816472a0a"
+    },
+    {
+      "file": "observatory-night.jpg",
+      "sha256": "0320bb7f39a8782a46dfaf6a77d4271eeb03ec50406708e1e6156b4e02711395"
+    },
+    {
+      "file": "conservatory-dawn.jpg",
+      "sha256": "5f5e551e386d7aec6e6dc637f8fa3697dfb7d093c5a548edbd576db37c6991e0"
+    },
+    {
+      "file": "conservatory-day.jpg",
+      "sha256": "f1e0e8787df5bbb655f0d397c996fc13917c77e3d42e31b18c921250beacc6fd"
+    },
+    {
+      "file": "conservatory-dusk.jpg",
+      "sha256": "bbffcd8f57b8cb3714c6e3dd85719fe0ebb8c316b01a8fbab9e1a94405227cdb"
+    },
+    {
+      "file": "conservatory-night.jpg",
+      "sha256": "8d6737b8876e0354f53b4e2a4433a84dccc02e7eabb519b3c282de67a41b276c"
+    },
+    {
+      "file": "weather-cloudy.jpg",
+      "sha256": "1b68c1fd6ef76f923289e22a185185d8a61c361a0969bd4d1401ee721b9b1e65"
+    },
+    {
+      "file": "weather-rain.jpg",
+      "sha256": "a4754d277f3c48ef3455566b7d9cb919b9350e73ed289fecd11be06a51febfa7"
+    },
+    {
+      "file": "weather-snow.jpg",
+      "sha256": "6ef99cb9c5536c27d3c10d69e046ba357290c31ae473353ca89b5c4a2db607ca"
+    },
+    {
+      "file": "weather-rainbow.jpg",
+      "sha256": "160d3ed55c55003f7e66772aa9ff553c1357a3d61822439931c91cc338ebb814"
+    },
+    {
+      "file": "weather-storm-lightning.jpg",
+      "sha256": "d51c7c2a34d0b1b2cb5eb9870d6e9c959e825dfd06c74dd81065b66edcbe43cc"
+    },
+    {
+      "file": "event-balloon.jpg",
+      "sha256": "cf344067666138ccb0b4d2a397abc699c33d28bf38e868d3a7a7472139a4026c"
+    },
+    {
+      "file": "event-birds.jpg",
+      "sha256": "56558e147d4ea6decdd90a34e18166c65405ecfdbf905da6ced835adfb11cfd5"
+    },
+    {
+      "file": "event-leaf.jpg",
+      "sha256": "8ebedbc4ea5343d6a73aed472a8d2d7f7eeadfa40e55e19bcc0ecc9bcd3342d5"
+    },
+    {
+      "file": "event-fireflies.jpg",
+      "sha256": "8f3d8aaf79c68a8a2513e11bffbbb24741455bfce106a1ef4873ddda7e33812f"
+    },
+    {
+      "file": "event-satellite.jpg",
+      "sha256": "087b8a4142612dc3b9edd130bcf126dc75939e85c19023447de0800902b58351"
+    },
+    {
+      "file": "event-meteor.jpg",
+      "sha256": "1337fb2ca9268700e888519265300cde85e479e3f441846135ae77144539b080"
+    },
+    {
+      "file": "event-butterfly.jpg",
+      "sha256": "09f98f94efb4c39f59f032d5f32e5d7871b0c5bd350d2e6c1824613498a38477"
+    },
+    {
+      "file": "event-dragonfly.jpg",
+      "sha256": "96dad525c1accb1913cb3a297524a7770a45280995f4b044a47bc1422592a610"
+    },
+    {
+      "file": "event-balloon-repeat-29.jpg",
+      "sha256": "38d7cdd383fa7d21d322aae349c55ca7a3ea8063d696975f8ea2f8dcbc34596d"
+    },
+    {
+      "file": "settled-dispatch-with-weather.jpg",
+      "sha256": "c5e7307b0d8d9fc911f1fdb12b449f487b37d4d25efeabbe8bad75a5ad1d3510"
+    }
+  ],
+  "result": "passed"
+}

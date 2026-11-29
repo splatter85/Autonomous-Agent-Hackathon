@@ -1,0 +1,9 @@
+{
+  "parent": "595dc209617004336c2da67698267ed306fb63a0",
+  "files": {
+    "visualizer/prototype/app.js": "1938deebbbc3a8b4a3af383a83f315b3b813dd4b73a24949db045a68a01b7517",
+    "visualizer/prototype/pixel-rig.js": "a11aae8dc9150c569daf817fc31c786b0bcfbf37f52a549c3ddbf38d4ca7ce35",
+    "visualizer/prototype/qa/polish-a-review-browser.mjs": "06f5ff88de6567daae7e809ac1ccd0376c370b532fc4c67f3a6095b101512afe",
+    "visualizer/prototype/qa/capsule-reach-study.mjs": "8b2d4d1c85dd95d7a64382a3cf704398af0d13183431b55353abe1376abe0622"
+  }
+}

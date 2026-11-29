@@ -6,7 +6,13 @@ Choose one of four robots and four rooms, with independent desk and tube finishe
 
 Rick approved the [implementation game plan](IMPLEMENTATION_PLAN.md). Three native Astra xhigh helpers worked on the November 27 APL continuation. Its branch, `work/agent-visualizer-motion-20261127`, started from merged APL main `ff7db7d67c25ff83ce9d997a640260e4e1bf2ea9`. The preserved art baseline is recovery commit `3ee4aa375084efa877ef305ff91bf30b61235f2d`. The [checkpoint ledger](CHECKPOINTS.md) records progress, exact sources and open work.
 
-## Current continuation — C19 release candidate
+## Current isolated-polish delivery — Package D qualified
+
+Packages A–C retain their prior engineering qualification; Package D is now engineering-qualified on Windows Splatter. P40 makes Intake/Pending, Completed, Dispatch, Review, Director and Continuity open source-specific records in the existing Work reader. P34's camera projection, interruption and physical activation safeguards are retained. [Package D closeout](prototype/work-notes/polish-d-closeout.md), [evidence and exact delivery receipts](prototype/evidence/polish-d3/README.md), and [Windows handoff](prototype/work-notes/polish-d-handoff.md) are the current pickup. Frozen production is `900276b04b60e148d2acfbd8a57165160c999730` on `work/agent-visualizer-polish-small-20261128`.
+
+213 unit tests, combined input/source/camera regressions, four-robot rendered/native media and paired same-PC performance checks pass within their documented bounds. Owner visual/listening acceptance and actual ETHOS producer/destination qualification remain separate. No C21/main integration was performed.
+
+## Historical C19 release candidate
 
 C19 independently reviewed the complete C18 implementation and repaired confirmed observation, interruption, UI, audio and native-contact defects. The [C19 consolidated checkpoint](prototype/work-notes/c19-closeout.md) records the source-pinned tests, targeted visible Chrome checks, actual animation evidence and remaining limits. The [defect register](prototype/work-notes/c19-defect-register.md) preserves reproduction evidence and dispositions. C20 comprehensive qualification is the next stage; it has not started.
 

@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="c18-ledger.css">
   <link rel="stylesheet" href="c18-controls.css">
+  <link rel="stylesheet" href="polish.css">
 </head>
 <body>
   <main>
@@ -20,6 +21,10 @@
         <span id="source-mode" class="source-mode">Demonstration · No live connection</span>
         <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false" title="Enable local workshop sounds">Sound off</button>
         <div class="music-control"><label for="music-volume">Music volume <output id="music-volume-value" for="music-volume">0%</output></label><input id="music-volume" type="range" min="0" max="100" value="0" aria-describedby="music-status"><span id="music-status" role="status">Choose music during setup to use the automatic soundtrack.</span></div>
+        <button id="auto-cinematics" type="button" aria-pressed="true" title="Occasional closeups during work and quiet desk moments">Auto closeups on</button>
+        <button id="inspect-work" type="button" aria-controls="work-panel" aria-expanded="false">Work details</button>
+        <button id="cinema-toggle" type="button" aria-pressed="false">Cinema</button>
+        <div class="sandbox-control"><button id="sandbox-toggle" type="button" disabled>Start sandbox jobs</button><span id="sandbox-status" role="status">Sandbox controller unavailable</span></div>
         <button id="preview-demo" class="primary" type="button">
           <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="m4.5 2.8 8.2 5.2-8.2 5.2z" fill="currentColor"/></svg>
           Preview a work cycle
@@ -46,10 +51,19 @@
         </div>
         <div class="material-bar"><label for="desk-style">Desk <select id="desk-style" aria-label="Desk finish"></select></label><label for="tube-style">Tubes <select id="tube-style" aria-label="Tube finish"></select></label></div>
         <div class="stage-wrap">
-          <svg id="workstation" viewBox="0 0 1536 865" role="img" aria-labelledby="scene-title scene-description">
+          <svg id="workstation" viewBox="0 0 1536 865" role="img" tabindex="-1" aria-labelledby="scene-title scene-description">
             <title id="scene-title">Pixel seated in the bright studio</title>
             <desc id="scene-description">A white robot with cyan eyes sits in a brown chair behind a wooden desk. Paper arrives at the left intake, review slips stay in a tray, and outgoing capsules use the right tube.</desc>
           </svg>
+          <div id="physical-status-controls" role="group" aria-label="Physical work indicators">
+            <button id="status-intake" class="physical-status-action" data-status-target="intake" type="button" aria-label="Inspect Intake" aria-controls="work-panel" aria-expanded="false" hidden></button>
+            <button id="status-completed" class="physical-status-action" data-status-target="completed" type="button" aria-label="Inspect Completed work" aria-controls="work-panel" aria-expanded="false" hidden></button>
+            <button id="status-dispatch" class="physical-status-action" data-status-target="dispatch" type="button" aria-label="Inspect Dispatch" aria-controls="work-panel" aria-expanded="false" hidden></button>
+            <button id="status-review" class="physical-status-action" data-status-target="review" type="button" aria-label="Inspect Needs review" aria-controls="work-panel" aria-expanded="false" hidden></button>
+            <button id="status-director" class="physical-status-action" data-status-target="director" type="button" aria-label="Inspect Director" aria-controls="work-panel" aria-expanded="false" hidden></button>
+            <button id="status-continuity" class="physical-status-action" data-status-target="continuity" type="button" aria-label="Inspect Continuity" aria-controls="work-panel" aria-expanded="false" hidden></button>
+          </div>
+          <button id="desk-object-action" class="desk-object-action" type="button" hidden aria-label="Play with the visible desk object"></button>
           <p class="media-fallback" id="media-fallback" hidden>Some artwork could not load. Work details and status remain available.</p>
         </div>
         <div class="status-strip">
@@ -59,8 +73,22 @@
         <p id="desk-pop-count" class="desk-pop-count">Desk pops 0</p>
         <p id="role-receipt" class="role-receipt" role="status" hidden></p>
       </section>
-      <aside class="work-panel" aria-labelledby="work-heading">
-        <header><h2 id="work-heading">Work</h2></header>
+      <aside id="work-panel" class="work-panel" aria-labelledby="work-heading">
+        <header><h2 id="work-heading" tabindex="-1">Work</h2></header>
+        <label class="work-view-label" for="work-view">Show
+          <select id="work-view">
+            <option value="all">All work</option>
+            <option value="intake">Intake</option>
+            <option value="completed">Completed work</option>
+            <option value="dispatch">Dispatch</option>
+            <option value="review">Needs review</option>
+            <option value="director">Director</option>
+            <option value="continuity">Continuity</option>
+          </select>
+        </label>
+        <div class="work-inspection-actions"><button id="work-all" type="button" hidden>All work</button><button id="work-return" type="button" hidden>Return to workstation</button></div>
+        <p id="work-inspection-summary" class="work-inspection-summary" hidden></p>
+        <div id="work-inspection-details" class="work-inspection-details" hidden></div>
         <p id="work-source-status" class="work-source-status" hidden></p>
         <div id="work-list">
           <p id="work-empty" class="work-empty">No work items yet.</p>
@@ -68,6 +96,14 @@
         <nav id="work-paging" class="work-paging" aria-label="Work pages" hidden><button id="work-previous" type="button">Previous</button><span id="work-page"></span><button id="work-next" type="button">Next</button></nav>
       </aside>
     </div>
+    <details id="discovery-journal" class="discovery-journal">
+      <summary><span>Workshop discoveries</span><span id="discovery-count" class="discovery-count">0 / 18 discoveries</span></summary>
+      <div class="discovery-content">
+        <p>Small surprises from the workshop. Discoveries appear after an event reaches its visible moment; previews are just for testing.</p>
+        <div id="discovery-groups" class="discovery-groups"></div>
+        <p id="discovery-notice" role="status" aria-live="polite"></p>
+      </div>
+    </details>
     <details id="animation-lab" class="animation-lab">
       <summary>Animation lab</summary>
       <div class="lab-grid">
@@ -110,7 +146,19 @@
                 <button id="demo-continuity" disabled>Preview Continuity acknowledgment</button>
               </div>
             </details>
-            <details class="office-preview"><summary>Decorative previews</summary><label for="life-kind">Vignette</label><select id="life-kind"><option value="thumbs">Approval gesture</option><option value="hat">Party hat</option><option value="popper">Party popper</option><option value="blower">Paper blower</option><option value="fireworks">Fireworks</option><option value="desk-pop">Fictional desk pop</option><option value="passer">Passing colleague</option><option value="coffee">Copier coffee</option><option value="birthday">Birthday gathering</option></select><button id="preview-life">Preview decoration</button><p id="life-preview-status">These previews are office fiction and do not change work facts.</p></details>
+            <details class="office-preview"><summary>Decorative previews</summary><label for="life-kind">Vignette</label><select id="life-kind"><option value="thumbs">Approval gesture</option><option value="hat">Party hat</option><option value="popper">Party popper</option><option value="blower">Paper blower</option><option value="fireworks">Fireworks</option><option value="desk-pop">Fictional desk pop</option><option value="passer">Passing colleague</option><option value="cleaner">Cleaning robot</option><option value="delivery-cart">Delivery cart</option><option value="coffee">Copier coffee</option><option value="birthday">Birthday gathering</option><option value="desk-top">Hidden spinning top</option><option value="desk-keepsake">Rubber duck keepsake</option><option value="wrist-check">Wrist maintenance</option><option value="duck-squeak">A confidential squeak</option><option value="cart-double-take">The cart has second thoughts</option></select><button id="preview-life">Preview decoration</button><p id="life-preview-status">These previews are office fiction and do not change work facts.</p></details>
+            <details class="office-preview" id="atmosphere-settings">
+              <summary>Window, time &amp; weather</summary>
+              <label class="check-label"><input id="atmosphere-enabled" type="checkbox" checked> Animated sunlight and weather</label>
+              <div class="atmosphere-controls">
+                <label for="atmosphere-time">Time of day</label>
+                <select id="atmosphere-time"><option value="auto">Automatic · 18-minute day</option><option value="local">Local clock</option><option value="dawn">Dawn preview</option><option value="day">Daylight preview</option><option value="dusk">Sunset preview</option><option value="night">Night preview</option></select>
+                <label for="atmosphere-weather">Weather</label><select id="atmosphere-weather"><option value="auto">Automatic</option></select>
+                <label for="atmosphere-event">Room surprise</label><select id="atmosphere-event"></select><button id="preview-atmosphere-event" type="button" disabled>Preview event</button>
+              </div>
+              <p id="atmosphere-status" aria-live="off">Decorative atmosphere. Time and weather are simulated; work facts never change.</p>
+              <p class="control-hint">Sunlight moves across the actual window, with illuminated floating dust. Local clock uses this device's clock; weather is always fictional. Office life and reduced motion controls also govern the atmosphere.</p>
+            </details>
             <div class="cycle-footer"><span id="sample-note">Completion and sending are separate steps. Review slips stay until explicitly cleared.</span><button id="clear-review" class="text-button" disabled>Resolve one review slip</button></div>
             <details class="event-details"><summary>Sample event history <span id="event-count">0 events</span></summary><ol id="event-log"><li class="empty">Run a sample to see its events.</li></ol></details>
           </div>

@@ -1,0 +1,163 @@
+{
+  "recordedAt": "2026-11-29T02:34:15.463240+00:00",
+  "operation": "closeout-cli-f0f935652c5d799219eee9b3",
+  "kind": "checkpoint",
+  "state": "landed",
+  "work": "agent-visualizer",
+  "sourceCommit": "a1f082c1fdc7126324b29f2e504ecb0852e93887",
+  "sourceRuntime": "e1e17ee0df071a55c2392aa8092db85de3897df5",
+  "parentStatus": "active",
+  "overallProgress": null,
+  "otherBoardItemsPreserved": 28,
+  "boardRevision": "a5c6032701d1a0b3a4b13b44f941c6826e90eb81c50a52aebe96da35e2bfe5cb",
+  "ram": {
+    "id": "closeout-7d05e35e346bf9013016",
+    "path": "RAM/record-81b7413b3798b5b784d9ba0c178afa46c589c24c59a85236cebce0fc4c7b9ca3.json",
+    "currentVerifiedAtFiling": true,
+    "readback": {
+      "historical": false,
+      "path": "RAM/record-81b7413b3798b5b784d9ba0c178afa46c589c24c59a85236cebce0fc4c7b9ca3.json",
+      "revision": 1,
+      "sha256": "370be47df286caf9561956f45efea507e6e20af1da50e4601d74341b328345b3"
+    }
+  },
+  "nativeStatus": {
+    "exit": 0,
+    "line": "closeout: closeout-cli-f0f935652c5d799219eee9b3 recorded | queue green | original recorded | original board filed",
+    "queue": {
+      "attention": [],
+      "counts": {
+        "complete": 1,
+        "dismissed": 0,
+        "failed": 0,
+        "pending": 0,
+        "waiting": 0,
+        "working": 0
+      },
+      "failed": [],
+      "label": "Ready",
+      "profile": "eutonos.write-retry.v1",
+      "recoveries": [],
+      "requests": [
+        {
+          "actor": "eutonos-agent",
+          "attempts": 1,
+          "created_at": "2026-11-29T02:28:04.649332+00:00",
+          "error": null,
+          "id": "write-batch-5d18b3c8ae2743ea2c656c02",
+          "kind": "batch",
+          "next_attempt": "2026-11-29T02:28:04.649332+00:00",
+          "state": "complete",
+          "updated_at": "2026-11-29T02:28:05.276562+00:00"
+        }
+      ],
+      "signal": "green",
+      "status": "available",
+      "worker": {
+        "error": null,
+        "heartbeat": "2026-11-29T02:28:05.276631+00:00",
+        "request_id": null,
+        "stage": "idle",
+        "state": "ready"
+      }
+    },
+    "receipt": {
+      "content": "753f8a41674a90cabbc91375a15b44a8cfb71ddfe11b62fd8ca04fd7116ba226",
+      "context": {
+        "actor": "eutonos-agent",
+        "host": "C:\\Users\\splat\\.eutonos\\hosts\\agent-visualizer-polish-bc-20261129",
+        "root": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-polish-bc-native-20261129",
+        "session_id": "minted-2512a453bb194d84b7629f4756a618d0",
+        "work_id": "agent-visualizer"
+      },
+      "exit": 0,
+      "kind": "checkpoint",
+      "op": "closeout-cli-f0f935652c5d799219eee9b3",
+      "original_status": {
+        "exit": 0,
+        "filing_state": "filed",
+        "outcome": "completed",
+        "receipt_state": "landed",
+        "request_ids": [
+          "write-batch-5d18b3c8ae2743ea2c656c02"
+        ],
+        "state": "recorded"
+      },
+      "outcome": "completed",
+      "profile": "eutonos.closeout-cli-receipt.v1",
+      "provenance": {
+        "actor": "host-admission",
+        "client": "ChatGPT Desktop Commander",
+        "host": "flag",
+        "root": "git-toplevel",
+        "session": "minted-for-client"
+      },
+      "receipt_state": "landed",
+      "request_ids": [
+        "write-batch-5d18b3c8ae2743ea2c656c02"
+      ],
+      "session_id": "minted-2512a453bb194d84b7629f4756a618d0",
+      "state": "recorded",
+      "work_id": "agent-visualizer"
+    }
+  },
+  "rawReceiptArchive": {
+    "file": "original-native-receipts.zip",
+    "sha256": "e5208cc37fc377baaaec3755519726b097373722dadc63ff1c8dded61a8bc803",
+    "files": [
+      {
+        "file": "dry-run.json",
+        "bytes": 4518,
+        "sha256": "4f34f11200c94c682e4e56d06b7b3069cd5d83a4f24b7dc875212954e75fcd69"
+      },
+      {
+        "file": "dry-run-v2.json",
+        "bytes": 4520,
+        "sha256": "cdafa924b1f1c6d8df40bb99c5d107e8b3405887cc32236c398bd5fd2d53e31c"
+      },
+      {
+        "file": "enrollment.json",
+        "bytes": 1164,
+        "sha256": "082e05aba0601ebbdabec8bce848df732f66db242c7b0af1e8b40cd546c317d9"
+      },
+      {
+        "file": "dry-run-v3.json",
+        "bytes": 762769,
+        "sha256": "2ab0881797461b66c72294834bb7bec7a14f21ac8ea9c227478bff012277406c"
+      },
+      {
+        "file": "execute-v3.json",
+        "bytes": 39070,
+        "sha256": "8bea80e29c56b5b659c560d6b2132305abfd299a80b8ff1ef19bd5bcc69ad2b5"
+      },
+      {
+        "file": "status-v3.json",
+        "bytes": 5082,
+        "sha256": "b9b6a2512aea78daea8a1e9b576424a957e8c9f0acbdaad1a17ba6f94bf99524"
+      },
+      {
+        "file": "board-readback.json",
+        "bytes": 2461,
+        "sha256": "5372d99d03e466f44b569b926638c4e08948a6796df64a5ad62e1f8e343d5057"
+      },
+      {
+        "file": "agent-visualizer-bc-closeout-request-20261129.json",
+        "bytes": 3660,
+        "sha256": "fde52d6fa06b5416bb1dc5a6907ed7fdc45caf730ab1214397f8e2a4126f500a"
+      },
+      {
+        "file": "agent-visualizer-bc-closeout-request-v2-20261129.json",
+        "bytes": 3917,
+        "sha256": "bd05e107695ce394f8bfecccd29243dc3b709e240b860cffe4913ab8572f706e"
+      },
+      {
+        "file": "agent-visualizer-bc-closeout-request-v3-20261129.json",
+        "bytes": 3970,
+        "sha256": "02c8f5d415671df5c40ee2e7e7aa0cf2f00b96844b2eba8245844a04fd5bb4bf"
+      }
+    ]
+  },
+  "scope": "Scoped B/C engineering checkpoint. No stage completion, C21, main integration, producer qualification or owner subjective acceptance. Native host registered only for the isolated worktree; existing admissions preserved.",
+  "preflight": "Two read-only refusals retained: missing exact-root host, then correctly rejected different-root admission. Fresh host enrollment and accepted dry-run followed. One initial v3 launcher ran before its queued request-file write arrived and failed before invoking native CLI; it caused no native write. Only one actual closeout execute call ran.",
+  "gitDelivery": "Manual, separately verified by root after this native record."
+}
