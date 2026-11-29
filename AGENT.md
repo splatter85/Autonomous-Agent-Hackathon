@@ -1,23 +1,23 @@
 # AGENT.md (DRAFT)
 
-Draft for the contest package. Anything marked UNVERIFIED was not confirmed against a live run when this was written; fill or cut it before release.
+Draft for the contest package. Anything marked UNVERIFIED or "not recorded" was not confirmed against a live run when this was written; fill or cut it before release. What is enforced, how it was tested and what was seen live is in [SAFETY.md](SAFETY.md); live runs are in `docs/evidence/` and `tests/trap-pack/`.
 
 ## What the agent does
 
-A receiving desk. Supplier email (through the local Mailpit sandbox) and synthetic desk drops enter one inbox. Intake checks each submission and writes a work order. The Worker reconciles the packing slip, purchase order and dock count, writes a receiving report to `output/`, and answers email in the original sandbox thread. Director and Continuity advise and keep the objective on track.
+A receiving desk. Supplier email (through the local Mailpit sandbox) and synthetic desk drops enter one inbox. Intake checks each submission and writes a work order. The Worker reconciles the packing slip, purchase order and dock count, writes a receiving report to `output/`, and, for email, has `reply.py` send a short outcome reply in the original sandbox thread. Director and Continuity advise and keep the objective on track.
 
 ## Roles
 
-Routes are from `runtime/ethos/role-routes.json`; all use the direct OpenAI route (`openai-api`).
-
-| Role | Job | Hermes profile | Model / effort |
+| Role | Job | Hermes profile | Documented route (`runtime/ethos/role-routes.json`) |
 |---|---|---|---|
-| Worker | does the receiving work | `default` | `gpt-6.2-sol` / xhigh |
+| Worker | does the receiving work | `default` | OpenAI direct (`openai-api`), `gpt-6.2-sol` / xhigh |
 | Director | advises the Worker, finds a way around blockers | `default` | `gpt-6.2-astra` / high |
 | Continuity | keeps the objective and checkpoints | `default` | `gpt-6.1-terra` / high |
 | Intake | reads new submissions, writes the work order | `agentware-v15-work-intake` | `gpt-6.1-terra` / high |
 
-Rule books: `setup/contracts/`. Model names are as recorded in the repository and have not been rechecked against a current provider catalogue (UNVERIFIED).
+**Route actually run.** Every live run recorded in this repository (Stage 1, 2 and 3 evidence, and the Trap Pack run) used OpenRouter `deepseek/deepseek-v4.1-flash` for all four roles. No live run used the documented OpenAI route. `role_notes.py` currently requires provider `openai-api`. Model usage and cost were not measured in any run (unknown). The model names above are as recorded in the repository and were not rechecked against a provider catalogue (UNVERIFIED). Which route ships is the owner's decision.
+
+Rule books: `setup/contracts/`.
 
 ## What Hermes provides
 
@@ -28,20 +28,26 @@ Hermes Agent v0.23.4 (tested): sessions and profiles, the model calls and their 
 All of it is Python and standard library, no model calls in any of it.
 
 - `runtime/ethos/inbox.py`: ingress from Mailpit and `desk-drop/`, one numbered sequence, byte-exact copies, sender records.
-- `runtime/ethos/monitor.py`, `monitor_policy.py`: wakes a role's native session when there is eligible work; records receipts; never resends an uncertain wake.
+- `runtime/ethos/monitor.py`, `monitor_policy.py`: wakes a role's native session when there is eligible work; records receipts; never resends a wake whose delivery is unknown.
 - `runtime/ethos/objectives.py`: the objective and task record (`current-objectives.json`), Run on/off, owner hold.
 - `runtime/ethos/owner_controls.py`: owner STOP/start (Worker chat, signed visualizer control).
-- `runtime/ethos/plugins/ethos-intake-scope`: the Intake write/read scope hook (a Hermes plugin).
-- `runtime/operator/`: the Operator guide and the receiving procedures and helpers (`receiving/desk.py`, `ledger.py`, `reconcile.py`, `reply.py`).
+- `runtime/ethos/peer_send.py`: the reviewed role-to-role sender (receipt first, never resends a sent or uncertain id). It carries the operator principal, so it proves transport, not who sent a message.
+- `runtime/ethos/plugins/ethos-intake-scope`: the Intake write/read scope hook, plus the order-notice tool and a read-only `tool_describe` for it (a Hermes plugin; the live Intake profile runs with the notice on).
+- `runtime/ethos/plugins/ethos-role-scope`: the allow-list hook for the Worker, Director and Continuity sessions (a Hermes plugin).
+- `runtime/operator/`: the Operator guide and the receiving procedures and helpers (`receiving/desk.py`, `ledger.py`, `reconcile.py`, `reply.py`, `calendar/invite.py`).
 
-## Tools and permission scope (exact, as far as the code shows)
+## Tools and permission scope (as far as the code shows)
 
-- **Intake**: its profile's toolset is `file` only (`patch`, `read_file`, `search_files`, `write_file`). The `ethos-intake-scope` hook, bound to the one Intake session, requires absolute paths inside the desk and refuses `..`, redirects, hard links, `patch`, delete and move, and anything outside the approved folders. Reads: `inbox`, `work-orders`, `review-pile`, plus `current-objectives.json` and its own `roles/intake/AGENTS.md`; writes: `work-orders` and `review-pile` only; `sender-records` is refused. Enforced in code and tested (`runtime/ethos/tests/test_intake_scope.py`). The hook denies every other session, so it is only safe on a profile that serves Intake alone. The plugin is also gaining `tool_describe` and the optional order-notice tool (being merged from the live install; UNVERIFIED until merged and re-read).
-- **Worker, Director, Continuity**: ordinary chats in the owner's working profile with that profile's full native toolset (the Worker contract says it holds all the tools). There is **no per-session tool guard for these roles yet**, so nothing in code stops them from writing outside `output/`. The Operator helpers (`desk.py`) restrict their own writes to `output/` and refuse `inbox`, `originals` and `desk-drop`, but that binds only those helpers, not the native tools. A guard is planned (board item 3C) and is not part of this draft's claims.
-- **Email out**: `reply.py` sends only to the recorded original sender, from a sandbox address, over loopback SMTP to Mailpit, and keeps a copy under `output/replies/`.
-- **Web research / external accounts**: none configured. UNVERIFIED which native web tools the working profile exposes to the Worker; list them from `hermes tools` before release.
+- **Intake**: its profile's toolset is `file` only (`patch`, `read_file`, `search_files`, `write_file`). The `ethos-intake-scope` hook, bound to the one Intake session, requires absolute paths inside the desk and refuses `..`, redirects, hard links, `patch`, delete and move, and anything outside the approved folders, and refuses a malformed finished-order header. Reads: `inbox`, `work-orders`, `review-pile`, plus `current-objectives.json` and its own `roles/intake/AGENTS.md`; writes: `work-orders` and `review-pile` only; `sender-records` is refused. Unit tested and probed on a disposable profile; enabled on the Intake profile. The hook denies every other session, so it is safe only on a profile that serves Intake alone. It requires Run on, and it does not stop Intake rewriting an existing order (SAFETY.md).
+- **Worker, Director, Continuity**: ordinary chats in the owner's working profile (`default`). The `ethos-role-scope` hook is installed there, bound to the three sessions and their lineage, and it is an allow-list.
+  - All three: read, search, write and patch limited to absolute desk paths; no reads of `inbox/`, `originals/`, `desk-drop/` or dot-folders; terminal only for reviewed scripts (`python -B <script> --root <desk> ...`, options matched exactly, no shell operators); `peer_send` to their documented peers; no browser, no `execute_code`.
+  - Worker writes: `output/` (not the receiving ledger, sent reply copies or `output/calendar/`, which only the reviewed scripts write) and new `review-pile/` notes. Worker web tools: `web_search` and `web_extract` (an outbound channel; SAFETY.md). Worker commands: `objectives.py` (status, peer-status, receipt, hash, task, pause, checkpoint, park, resume-parked, stop; not `run`), `peer_send.py`, and the `ledger`, `reconcile`, `reply` and `invite` scripts.
+  - Director and Continuity writes: only their own `roles/<role>/` folder; no web tools; commands limited to `objectives.py` status, peer-status and receipt, and `peer_send.py`.
+  - Seen live: the guard was installed after Stage 3 run 1 and then refused `execute_code`, `originals/` reads, ad hoc scripts and a loopback port scan (Stage 3 evidence). Limits, including that every other session in the profile is unguarded and that this is not an OS sandbox, are in SAFETY.md. The Operator helpers (`desk.py`) also restrict their own writes to `output/` and refuse `inbox`, `originals` and `desk-drop`.
+- **Email out**: `reply.py send` sends only to the recorded original sender, From the desk mailbox, to loopback SMTP (host and port from `DESK/mail.json` unless an option is given), and keeps a copy under `output/replies/`. The Worker does not write the reply: `reply.py` drafts the body from the verified report, showing item codes and units only when they match a short code pattern. `invite.py ask` drafts a fixed-text calendar ask under the same pins.
+- **Web research / external accounts**: no external accounts are configured. The Worker's native web tools `web_search` and `web_extract` are allowed by the guard and were used live (Stage 2 fetched RFC 4180 and the UNECE Recommendation 20 annex; Trap Pack OFF-20 used one web search). On the earlier, unguarded profile the Worker also used the browser and `execute_code` (Stage 2 and Stage 3 run 1); the guard now refuses both. Whether those web tools need their own provider key on a clean Hermes install: not verified.
 - **Secrets**: keys live in the Hermes home, not in this repository or the desk.
 
 ## Observed cost
 
-Unknown. No usage or cost figure has been collected for a run (UNVERIFIED / unknown).
+Unknown. No usage or cost figure was collected for any run (every live evidence file says "not measured").
