@@ -87,8 +87,8 @@ SPECS = {
     },
     # `reply.py settle` is the owner's release of an uncertain reply; no role may run it.
     'reply': {
-        'send': ({'--order': 1, '--to': 1, '--from-address': 1, '--body-file': 1, '--smtp-host': 1,
-                  '--smtp-port': 1, '--dry-run': 0}, 0),
+        'send': ({'--order': 1, '--to': 1, '--from-address': 1, '--smtp-host': 1, '--smtp-port': 1,
+                  '--dry-run': 0}, 0),
         'check': ({'--order': 1, '--mailpit': 1}, 0),
     },
     # The calendar skill. It writes output/calendar/ itself; no role writes there directly.
@@ -428,9 +428,6 @@ class RoleScope:
         if script == 'invite':
             for value in values.get('--invite', []):
                 self._readable(self._desk_file(value))
-        if script == 'reply' and sub == 'send':
-            body = values.get('--body-file', [''])[0]
-            self._writable('worker', self._desk_file(body))
         if script == 'peer_send':
             if seen == {'--check'}:
                 return True  # reads back one receipt

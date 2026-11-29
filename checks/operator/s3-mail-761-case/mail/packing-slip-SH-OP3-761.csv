@@ -1,0 +1,6 @@
+purchase_order,shipment,sku,description,shipped_qty,uom,units_per_pack
+PO-OP3-761,SH-OP3-761,BOLT-M8,"Hex bolt M8 x 30, zinc",500,EA,1
+PO-OP3-761,SH-OP3-761,WASHER-M8,Flat washer M8,500,EA,1
+PO-OP3-761,SH-OP3-761,BRACKET-L4,"Angle bracket L4, 40 mm",44,EA,1
+PO-OP3-761,SH-OP3-761,CABLE-TIE-200,Cable tie 200 mm,10,PK,100
+PO-OP3-761,SH-OP3-761,HINGE-PIN-6,Hinge pin 6 mm,96,EA,1

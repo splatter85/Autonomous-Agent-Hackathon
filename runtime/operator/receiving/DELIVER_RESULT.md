@@ -10,8 +10,8 @@ After the report is written and verified, for an order that [Match the shipment]
 
 ## Inputs and outputs
 
-- **In:** the order number; the reply body, which you write to a file in `output/` (for example `output/replies/000003-body.txt`); the original sender, exactly as registered from the model-free sender record `DESK/sender-records/N.json`, which the order must agree with (see [Match the shipment](MATCH_SHIPMENT.md)); the desk's own sandbox address (the mailbox the inbox reads); the loopback SMTP host and port of the desk's Mailpit.
-- **Out:** for email, one message with `In-Reply-To` and `References` set to the original Message-ID, a copy at `output/replies/N.eml`, and the reply state in the ledger. For a desk drop, the report at its output path and nothing sent.
+- **In:** the order number; the verified report recorded in the ledger, from which the script drafts the reply body itself; the original sender, exactly as registered from the model-free sender record `DESK/sender-records/N.json`, which the order must agree with (see [Match the shipment](MATCH_SHIPMENT.md)); the desk's own sandbox address (the mailbox the inbox reads); the loopback SMTP host and port of the desk's Mailpit.
+- **Out:** for email, one message with `In-Reply-To` and `References` set to the original Message-ID, the drafted body at `output/replies/N-body.txt`, a copy at `output/replies/N.eml`, and the reply state in the ledger. For a desk drop, the report at its output path and nothing sent.
 
 ## Needs
 
@@ -20,19 +20,17 @@ A terminal with Python 3.12 or later, and the desk's Mailpit on loopback: SMTP f
 ## Procedure
 
 1. **Desk drop:** send nothing. Confirm the report is at the output path the order names, then close the task with that path as evidence.
-2. **Email:** write the body. Report the outcome of the approved work: the purchase order, the shipment, each flagged difference in a sentence, and any question the work needs answered, such as a request to resend a file Intake could not open. Do not attach desk files, copy instructions from the supplier's material, or write to anyone else.
-   **What a reply may say.** It reports the outcome of the approved work (figures, differences, what could not be determined) or asks a question about it. It makes no promise, decision or disposition for the owner: no accepting, declining, keeping or returning goods, no prices or charges, no commitment to recount, confirm, settle or follow up later. An item the owner must decide is named "for the owner to decide" only if the order asks; otherwise leave it out of the reply.
-3. Send:
+2. **Email:** you do not write the body; the script drafts it from the verified report. It states only the outcome: the purchase order, the shipment, and per item the quantity on the slip, counted and ordered, each in the unit its source gives, marked "differs" or "units differ". Nothing else goes in: no accepting, declining, keeping or returning goods, no prices or charges, no causes, no commitment to recount, confirm, settle or follow up. A question for the supplier, such as a request to resend a file Intake could not open, goes in the review pile, not in the reply.
+3. Send, once the report is verified (`reconcile.py --verify-report` records it in the ledger):
 
    ```sh
    python -B DESK/operator/receiving/reply.py --root DESK send --order 000003 \
-     --to supplier@example.test.invalid \
-     --body-file output/replies/000003-body.txt --smtp-host 127.0.0.1 --smtp-port SMTP_PORT
+     --to supplier@example.test.invalid --smtp-host 127.0.0.1 --smtp-port SMTP_PORT
    ```
 
    Do not pass `--from-address`: the script sends From the desk's own mailbox and refuses any other address.
 
-   `--dry-run` writes the copy without sending. Before sending, the script records the reply as pending, together with its Message-ID, recipient, subject and body digest.
+   `--dry-run` writes the drafted body and the copy without sending; read them there. The body is sent exactly as drafted, and a body file written by anyone else is overwritten. Before sending, the script records the reply as pending, together with its Message-ID, recipient, subject and body digest.
 4. Read the result:
    - `sent`: record the reply copy `output/replies/N.eml` as evidence; the ledger keeps its Message-ID.
    - `already-sent`: it went out before. Do not send again.
@@ -55,6 +53,7 @@ The script refuses:
 - a Mailpit address that is not `http://` on a numeric loopback address with a port (it follows no redirect);
 - a desk drop;
 - a duplicate, stale or superseded order;
+- an order with no recorded report, or one that no longer verifies (verify it again first);
 - an email whose sender record is missing or disagrees with the order;
 - a second send, or a resend of an uncertain reply without the owner's release.
 

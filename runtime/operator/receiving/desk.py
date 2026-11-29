@@ -22,6 +22,8 @@ COLUMNS = {
     'shipment': ('shipment', 'shipment_id', 'shipment_number', 'shipment_no', 'asn'),
     'sku': ('sku', 'item', 'item_code', 'item_number', 'item_no', 'part', 'part_number', 'product',
             'product_code'),
+    # Optional: the unit each quantity is given in, kept as written and never converted.
+    'unit': ('uom', 'unit', 'unit_of_measure'),
 }
 QUANTITY = {
     'slip': ('shipped_units', 'shipped', 'shipped_qty', 'qty_shipped', 'quantity_shipped'),
@@ -160,7 +162,7 @@ def read_table(path: Path, kind: str, overrides: dict | None = None) -> dict:
         normal.setdefault(_normal(cell), cell)
     chosen = {}
     overrides = overrides or {}
-    for role in ('po', 'shipment', 'sku', 'qty'):
+    for role in ('po', 'shipment', 'sku', 'qty', 'unit'):
         if role in overrides:
             if overrides[role] not in header:
                 raise DeskError(f'{path.name}: column {overrides[role]!r} not in header {header}')
@@ -184,13 +186,19 @@ def read_table(path: Path, kind: str, overrides: dict | None = None) -> dict:
             issues.append(f'{path.name} row {number}: quantity {cell["qty"]!r} for {cell["sku"]} '
                           'is not a whole number; left unreadable')
         out.append({'po': cell.get('po') or None, 'shipment': cell.get('shipment') or None,
-                    'sku': cell['sku'], 'qty': qty, 'raw_qty': cell['qty'], 'row': number})
+                    'sku': cell['sku'], 'qty': qty, 'raw_qty': cell['qty'], 'unit': cell.get('unit') or None,
+                    'row': number})
     return {'path': path, 'columns': chosen, 'rows': out, 'issues': issues}
 
 
-def add_line(totals: dict, issues: list, label: str, row: dict) -> None:
-    """Add one row to per-item totals; a repeated item is added and noted, never silently merged."""
+def add_line(totals: dict, issues: list, label: str, row: dict, units: dict | None = None) -> None:
+    """Add one row to per-item totals; a repeated item is added and noted, never silently merged.
+
+    UNITS, when given, collects each item's units as the rows write them ({sku: [unit, ...]}).
+    """
     key = sku_key(row['sku'])
+    if units is not None and row.get('unit') and row['unit'] not in units.setdefault(key, []):
+        units[key].append(row['unit'])
     if key in totals:
         issues.append(f'{label}: {row["sku"]} appears on more than one line; lines added')
         totals[key] = None if totals[key] is None or row['qty'] is None else totals[key] + row['qty']
@@ -198,11 +206,12 @@ def add_line(totals: dict, issues: list, label: str, row: dict) -> None:
         totals[key] = row['qty']
 
 
-def slip_lines(table: dict, po: str, shipment: str) -> tuple[dict, list[str], dict]:
+def slip_lines(table: dict, po: str, shipment: str, units: dict | None = None) -> tuple[dict, list[str], dict]:
     """Total a slip's lines per item for one PO and shipment.
 
     Returns ({sku: qty|None}, issues, {sku: [raw quantity cells]}). The raw cells keep two different
-    unreadable values ("unknown", "damaged") apart, where both totals would be None.
+    unreadable values ("unknown", "damaged") apart, where both totals would be None. UNITS, when
+    given, collects the units of the lines used (see add_line).
     """
     lines, issues, raw = {}, list(table['issues']), {}
     name = table['path'].name
@@ -213,7 +222,7 @@ def slip_lines(table: dict, po: str, shipment: str) -> tuple[dict, list[str], di
         if row['shipment'] and norm_id(row['shipment']) != norm_id(shipment):
             issues.append(f'{name} row {row["row"]}: shipment {row["shipment"]} is not {shipment}; row not used')
             continue
-        add_line(lines, issues, name, row)
+        add_line(lines, issues, name, row, units)
         raw.setdefault(sku_key(row['sku']), []).append(row['raw_qty'])
     return lines, issues, raw
 

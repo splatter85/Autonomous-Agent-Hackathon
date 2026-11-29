@@ -11,6 +11,7 @@ comparisons: slip vs PO (paperwork), dock count vs slip (physical) and dock coun
 against ordered). Over, short, wrong-item, unlisted, not-listed and unreadable lines are flagged. An
 item missing from one source is reported as not listed there, never as a computed shortfall, and
 nothing is invented for an unreadable value. A repeated item line in any source is added and noted.
+Each line also carries the units its sources write (a uom/unit column), as written and never converted.
 Judgment about what a difference means stays with the Worker.
 
 The Markdown section this prints (or writes with --out) is machine-checkable: its table has one row
@@ -37,7 +38,8 @@ TABLE_HEADER = ['Item', 'Ordered (PO)', 'Shipped (slip)', 'Counted (dock)', 'Sli
 SOURCE_LINE = re.compile(r'- (Slip|Purchase order|Dock count) (\S+) \(sha256 ([0-9a-f]{64})\)')
 
 
-def _totals(table: dict, po: str, shipments: set | None, label: str) -> tuple[dict, list[str]]:
+def _totals(table: dict, po: str, shipments: set | None, label: str,
+            units: dict | None = None) -> tuple[dict, list[str]]:
     totals, issues, other = {}, list(table['issues']), set()
     for row in table['rows']:
         if row['po'] and norm_id(row['po']) != norm_id(po):
@@ -46,7 +48,7 @@ def _totals(table: dict, po: str, shipments: set | None, label: str) -> tuple[di
         if shipments is not None and row['shipment'] and norm_id(row['shipment']) not in shipments:
             other.add(row['shipment'])
             continue
-        add_line(totals, issues, label, row)
+        add_line(totals, issues, label, row, units)
     for shipment in sorted(other):
         issues.append(f'{label} has rows for shipment {shipment}, which has no current slip; not compared')
     return totals, issues
@@ -97,9 +99,11 @@ def reconcile(root: Path, *, po: str, purchase_order, dock_count, slips=None, fr
         raise DeskError(f'more than one slip for shipment {", ".join(repeated)}; use the current one only '
                         '(the ledger knows which) so the shipment is not counted twice')
     shipped, issues, used = {}, [], []
+    units = {'slip': {}, 'po': {}, 'dock': {}}  # {source: {sku: [unit as written]}}; never converted
     for shipment, path, order, expected in sources:
         slip_path = inside(root, path)
-        lines, slip_issues, raw = slip_lines(read_table(slip_path, 'slip', columns.get('slip')), po, shipment)
+        lines, slip_issues, raw = slip_lines(read_table(slip_path, 'slip', columns.get('slip')), po, shipment,
+                                             units['slip'])
         if expected and fingerprint(po, shipment, lines, raw) != expected:
             raise DeskError(f'{path} changed since order {order} was registered; register the change instead')
         issues += slip_issues
@@ -111,9 +115,10 @@ def reconcile(root: Path, *, po: str, purchase_order, dock_count, slips=None, fr
         used.append({'shipment': shipment, 'slip': slip_path.relative_to(root).as_posix(), 'order': order,
                      'sha256': sha256_file(slip_path)})
     po_path, dock_path = inside(root, purchase_order), inside(root, dock_count)
-    ordered, po_issues = _totals(read_table(po_path, 'po', columns.get('po')), po, None, po_path.name)
+    ordered, po_issues = _totals(read_table(po_path, 'po', columns.get('po')), po, None, po_path.name,
+                                 units['po'])
     counted, dock_issues = _totals(read_table(dock_path, 'dock', columns.get('dock')), po, set(names),
-                                   dock_path.name)
+                                   dock_path.name, units['dock'])
     issues += po_issues + dock_issues
     lines = []
     for sku in sorted(set(ordered) | set(shipped) | set(counted)):
@@ -129,6 +134,7 @@ def reconcile(root: Path, *, po: str, purchase_order, dock_count, slips=None, fr
         }
         lines.append({'sku': sku, 'ordered': o if in_po else None, 'shipped': s if in_slip else None,
                       'counted': c if in_dock else None, 'on_po': in_po, 'on_slip': in_slip, 'counted_at_dock': in_dock,
+                      'units': {source: found.get(sku, []) for source, found in units.items()},
                       **checks, 'flagged': any(checks.values())})
     return {'po': po, 'slips': used,
             'purchase_order': {'path': po_path.relative_to(root).as_posix(), 'sha256': sha256_file(po_path)},
@@ -187,9 +193,17 @@ def _report_table(text: str) -> dict | None:
 def verify_report(root: Path, report, *, po: str, purchase_order=None, dock_count=None,
                   columns: dict | None = None) -> list[str]:
     """Recompute from the sources the report names and compare by meaning. Returns the problems found."""
+    return checked_report(root, report, po=po, purchase_order=purchase_order, dock_count=dock_count,
+                          columns=columns)[0]
+
+
+def checked_report(root: Path, report, *, po: str, purchase_order=None, dock_count=None,
+                   columns: dict | None = None) -> tuple[list[str], dict | None]:
+    """verify_report's problems, and the reconcile result recomputed from the report's sources (None when
+    the report names no usable sources). The result is what the report must say; use it only with no problems."""
     path = inside(root, report, write=True)
     if not path.is_file():
-        return [f'report not found at {path}']
+        return [f'report not found at {path}'], None
     text = path.read_text(encoding='utf-8-sig')
     named = {'Slip': set(), 'Purchase order': set(), 'Dock count': set()}
     for line in text.splitlines():
@@ -198,7 +212,7 @@ def verify_report(root: Path, report, *, po: str, purchase_order=None, dock_coun
             named[match[1]].add((match[2], match[3]))
     if len(named['Purchase order']) != 1 or len(named['Dock count']) != 1 or not named['Slip']:
         return ['report has no machine-checkable Sources lines (one purchase order, one dock count, the slips); '
-                "keep the reconciler's section unchanged"]
+                "keep the reconciler's section unchanged"], None
     ((po_named, po_digest),), ((dock_named, dock_digest),) = named['Purchase order'], named['Dock count']
     problems = []
     for given, listed, label in ((purchase_order, po_named, 'purchase order'), (dock_count, dock_named, 'dock count')):
@@ -224,7 +238,7 @@ def verify_report(root: Path, report, *, po: str, purchase_order=None, dock_coun
         problems += [f'table has an extra row for {sku}' for sku in rows if sku not in expected]
     wanted = [result['po']] + [s['shipment'] for s in result['slips']] + [s['order'] for s in result['slips']]
     problems += [f'report does not mention {item}' for item in wanted if not _has_token(text, item)]
-    return problems
+    return problems, result
 
 
 def main(argv=None) -> int:
