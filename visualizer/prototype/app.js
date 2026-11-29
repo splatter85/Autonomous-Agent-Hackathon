@@ -451,12 +451,13 @@ async function pickRight(name,token,pinch=rightPinch){
  phase('Taking the sheet by its rear edge');
  const contact=pointOnProp(name,pinch);
  const routing=pinch===reviewPinch;
- const body=name==='note'?{shiftX:routing?100:128,lean:4}:{shiftX:routing?-100:-30,lean:4};
  const inward=routing&&character==='atlas'&&name==='note'?1:0;
+ const body=inward?{shiftX:55,lean:10}
+   :name==='note'?{shiftX:routing?100:128,lean:4}:{shiftX:routing?-100:-30,lean:4};
  if(inward){
   await reach({right:outletClearance},{...clearOutletBody,view:'working',rightElbowInward:1},350,token);
  }
- await reach({right:{...contact,angle:15}},{...body,view:'working',rightElbowInward:inward},850,token);
+ await reach({right:{...contact,angle:inward?-30:15}},{...body,view:'working',rightElbowInward:inward},850,token);
  await closeGrip('right','sheet',token);hold(name,'right',pinch,0);
 }
 async function fileReview(name,reviewId,item,token,retainedNote=false,stamped=false){
@@ -471,9 +472,10 @@ async function fileReview(name,reviewId,item,token,retainedNote=false,stamped=fa
  }
  const y=A.review.y-Math.min(7,state.reviews.length)*2.7;
  const pinch=held[name].point;
- const approach=atlas?{shiftX:100,lean:5}:aureus?{shiftX:110,lean:-5}:{shiftX:180,lean:8};
- const seat=atlas?{shiftX:160,lean:5}:aureus?{shiftX:120,lean:5}:{};
- await reach({right:{x:A.review.x+pinch.x,y:y+pinch.y-24,angle:aureus?-40:-16}},
+ // Atlas reaches past the shell along the clear tabletop before lowering into the tray.
+ const approach=atlas?{shiftX:85,lean:8,rightElbowInward:.8}:aureus?{shiftX:110,lean:-5}:{shiftX:180,lean:8};
+ const seat=atlas?{shiftX:105,lean:10,rightElbowInward:.6}:aureus?{shiftX:120,lean:5}:{};
+ await reach({right:{x:A.review.x+pinch.x,y:y+pinch.y-24,angle:atlas?0:aureus?-40:-16}},
    {...approach,view:'right'},turnClear?680:1120,token,t=>{held[name].rotation=-8*Math.sin(Math.PI*t);if(name==='paper')scene.setPaperBend?.(.45*t);syncHeld();});
  await reach({right:{x:A.review.x+pinch.x,y:y+pinch.y,angle:atlas?-20:aureus?-100:-8}},
    seat,330,token,t=>{if(name==='paper')scene.setPaperBend?.(.45*(1-t));syncHeld();});
