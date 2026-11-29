@@ -9,6 +9,29 @@ Derived from closeout results; agents write each result once.
 ```tokenslang-change
 {
   "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-99797c11a53063bc3f4b",
+  "title": "ECH-5 — Establish common behavioral specification",
+  "summary": "Hermes closeout 41f983e plus successor 4e0794f (RAM closeout-990db0677e6aaf44287e); Codex closeout b57731d (closeout-f9b6fadacd5e4f83b393); frozen spec commit 4c848ce; Codex master checkpoint 37a76971278706cb2b96c7fc79b261dc82a979d5, closeout-dc2b0c6c94eeea84c359 rev 1, RAM record SHA-256 4cd8da4497a0a3b4c88a028b827bad668e47b3c8923ec660a22daa46e75af541.",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "ethos-convergence-hardening-5",
+    "why": "ECH-5 joint completion requires two separately attributed, mutually verified local closeouts and a frozen spec; all are now recorded.",
+    "checks": [
+      "No code or runtime changed; test suites not run."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
   "id": "work-9489b8797c077191cb59",
   "title": "ECH-4 — Exchange architectural discoveries",
   "summary": "Codex verified the Hermes closeout b24ea13 (RAM closeout-3544315834ac32d5f16a, sha256 3b0fcb7e6ecc17f06f98eac092892a4eb5c25b5f172f8cd4f0860592bcd25dea; Crosstalk CTP0-2d0fd24cd7a0). Claude verified the Codex closeout e0fbeaf (RAM closeout-4b54dcdfb0d05f3307a7, sha256 4bd760eda09e155299c1074b76dfbc27579532fafdd328de719023accac72945; CTP0-d4c8249b405d). Codex master completion 2c07597a9367c5abc8fb26724d1445a33adfd75c, paired RAM closeout-ed86a6223b2ce69aa9cc, sha256 2a292ba80af6421cbc68e9c351e7c2df64cb7f9a348b05d66a967256f7a12009 (CTP0-8914f5734c85).",
