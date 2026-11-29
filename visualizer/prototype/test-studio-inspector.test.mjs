@@ -6,7 +6,7 @@ import {STUDIO_EVENTS} from './test-studio-catalog.mjs';
 test('phase bookmarks belong to continuous finite scene owners and increase within a case',()=>{
   const cases=new Map(STUDIO_EVENTS.map(item=>[item.id,item]));
   for(const [id,marks] of Object.entries(CAPTURE_RECIPES)){
-    assert.ok(['life','receiving','idle'].includes(cases.get(id)?.action));
+    assert.ok(['life','receiving','idle','wardrobe'].includes(cases.get(id)?.action));
     let previous=0;
     for(const mark of marks){assert.ok(mark.ms>previous);previous=mark.ms;assert.equal(bookmark(id,mark.ms),mark);}
     assert.throws(()=>bookmark(id,previous+1),RangeError);
@@ -30,6 +30,14 @@ test('increments walk forward to the same exact bookmark at three rates',()=>{
     assert.ok(Math.abs(now-origin-3410)<1e-6);
     clock.clear();assert.equal(clock.state,null);assert.equal(clock.limit(dt),dt);
   }
+});
+test('foreground story bookmarks use the occurrence clock when the first rendered frame is late',()=>{
+  const clock=createCaptureClock();clock.arm(2300);
+  clock.observe(1056,1000);
+  assert.equal(clock.state.elapsedMs,56);
+  assert.equal(clock.limit(5000),2244);
+  assert.equal(clock.observe(3300,1000),true);
+  assert.equal(clock.state.elapsedMs,2300);
 });
 test('performer origin uses the already started time and cancellation disarms the stop',()=>{
   const clock=createCaptureClock();clock.arm(1400,100);

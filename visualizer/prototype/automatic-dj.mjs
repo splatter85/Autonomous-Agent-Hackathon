@@ -1,6 +1,7 @@
 import { createWorkloadEnergy, validateDjConfig, chooseTrack, planHandoff, DJ_AUDIO } from './automatic-dj-core.mjs';
 
 import {createMusicMeter} from './music-motion.mjs';
+import {ORDINARY_TRACKS_PER_INTERLUDE} from './music-tags.mjs';
 import {readLocalDjManifest, readLocalDjBytes} from './c18-dj-library.mjs';
 
 const configUrl = new URL('./automatic-dj.config.json', import.meta.url);
@@ -174,7 +175,7 @@ function makeDeck(context, bus, incoming, { at, offset, rate, initialGain, rateR
   let disposed = false;
   const deck = { source, bass: bass.gain, filter: filter.frequency, gain: gain.gain, nodes, buffer,
     track, group, startAt: at, endAt, positionAt, rateSettledAt, ended: false,
-    audibleTrack: Object.freeze({trackId: track.id}),
+    audibleTrack: Object.freeze({trackId:track.id,country:track.country===true}),
     close() {
       if (disposed) return;
       disposed = true;
@@ -308,6 +309,7 @@ export function createAutomaticDj({
   let resumeAttempt = -Infinity;
   let gestureAttempt = -Infinity;
   let cachedGroup;
+  let ordinaryTracks = 0;
   let pageCached = false;
   let graphError = false;
   let blocked = false;
@@ -479,6 +481,7 @@ export function createAutomaticDj({
 
   function discardDecks() {
     bus?.meter.reset();
+    ordinaryTracks = 0;
     loading?.controller.abort();
     loading = null;
     standby = null;
@@ -527,9 +530,15 @@ export function createAutomaticDj({
     if (retainedGroup && config.fallback[pressure.target].includes(retainedGroup)) retainedGroup = null;
     const groups = new Set([pressure.target, ...config.fallback[pressure.target]]);
     if (retainedGroup) groups.add(retainedGroup);
+    const options = {current:current?.track,recent,failed,random};
     for (const group of groups) {
-      const track = chooseTrack(config.groups[group], { current: current?.track, recent, failed, random });
-      if (track) return { track, group };
+      const allowCountry = group===pressure.target && config.countryDuring.includes(group) && config.countryOnly.length>0;
+      // Always prefer the explicit energy folder on a pressure transition. A
+      // Country-only track can take its turn at the next natural song boundary.
+      const interlude = allowCountry && current?.group===group && ordinaryTracks>=ORDINARY_TRACKS_PER_INTERLUDE;
+      const track = (interlude && chooseTrack(config.countryOnly,options)) ||
+        chooseTrack(config.groups[group],options) || (allowCountry && chooseTrack(config.countryOnly,options));
+      if (track) return {track,group};
     }
     return null;
   }
@@ -566,6 +575,7 @@ export function createAutomaticDj({
 
   function remember(deck) {
     cachedGroup = deck.group;
+    ordinaryTracks = deck.track.country ? 0 : Math.min(ORDINARY_TRACKS_PER_INTERLUDE,ordinaryTracks+1);
     const id = deck.track.id;
     const previous = recent.indexOf(id);
     if (previous >= 0) recent.splice(previous, 1);

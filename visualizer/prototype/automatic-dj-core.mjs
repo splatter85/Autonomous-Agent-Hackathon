@@ -1,4 +1,5 @@
-export const DJ_GROUPS = Object.freeze(['calm', 'ramp', 'high']);
+import {DJ_GROUPS, MUSIC_FOLDER_LIMIT, readCountrySelection} from './music-tags.mjs';
+export {DJ_GROUPS} from './music-tags.mjs';
 export const DJ_POLICY = Object.freeze({
   maxPending: 10000, maxTtl: 60000, staleGrace: 8000,
   riseRamp: 8000, riseHigh: 15000, fallHigh: 20000, fallRamp: 20000, dwell: 30000,
@@ -146,12 +147,15 @@ export function validateDjConfig(value) {
     sources.add(track.src.toLowerCase());
   }
 
+  const country = readCountrySelection(value.country,tracks);
+  const countryIds = new Set(country.tracks);
+  for (const track of tracks.values()) track.country = countryIds.has(track.id);
   const groups = {};
   const fallback = {};
   for (const group of DJ_GROUPS) {
     const ids = value.groups[group];
     const alternatives = value.fallback?.[group] ?? [];
-    if (ids.length > 20 || new Set(ids).size !== ids.length || ids.some(id => !tracks.has(id)) ||
+    if (ids.length > MUSIC_FOLDER_LIMIT || new Set(ids).size !== ids.length || ids.some(id => !tracks.has(id)) ||
         !Array.isArray(alternatives) || new Set(alternatives).size !== alternatives.length ||
         alternatives.some(other => other === group || !DJ_GROUPS.includes(other))) {
       throw new Error('Invalid music group');
@@ -159,7 +163,11 @@ export function validateDjConfig(value) {
     groups[group] = ids.map(id => tracks.get(id));
     fallback[group] = [...alternatives];
   }
-  return { groups, fallback, selected: DJ_GROUPS.some(group => groups[group].length) };
+  const energyIds = new Set(Object.values(value.groups).flat());
+  const countryOnly = country.tracks.filter(id=>!energyIds.has(id)).map(id=>tracks.get(id));
+  return {groups,fallback,countryOnly,countryDuring:country.during,
+    selected:DJ_GROUPS.some(group=>groups[group].length>0) || (countryOnly.length>0 && country.during.length>0)};
+
 }
 
 export function chooseTrack(tracks, { current, recent, failed, random }) {

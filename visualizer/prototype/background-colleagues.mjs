@@ -1,3 +1,5 @@
+import {createColleagueWardrobe} from './cowboy-hats.mjs';
+
 // Original rear-room colleagues. Coordinates are local to the floor between their feet.
 const SVG = 'http://www.w3.org/2000/svg';
 const DESIGNS = {
@@ -186,11 +188,13 @@ function arm(p,sign,s,m){
   const wrist=node(grip,'g',{transform:'scale('+sign+' 1)'});
   path(wrist,'M-6 -4 L-1 -5 L4 -2 L4 2 L-2 4 L-7 1Z',m.steel,m.ink,1.1);
   const mug=cup(wrist,m);
+  // Undo the left palm's mirror so both sides carry unmirrored art between the digits.
+  const hatLayer=node(wrist,'g',{'data-colleague-held-layer':side,transform:'scale('+sign+' 1)'});
   const fingers=path(wrist,'',m.plate,m.ink,1.2);
   const thumb=path(wrist,'',m.trim,m.ink,1);
   const rest=relaxedHand(s,sign);
   let last='';
-  return (point=rest,mode='relax',sip=0)=>{
+  function set(point=rest,mode='relax',sip=0){
     const key=[point.x,point.y,mode,sip].join(',');
     if(key===last)return;last=key;
     const end={x:point.x-sign*3,y:point.y-1};
@@ -204,9 +208,10 @@ function arm(p,sign,s,m){
     mug.setAttribute('display',mode==='cup'?'inline':'none');
     if(mode==='cup')mug.setAttribute('transform','rotate('+round(sip*14)+')');
     const waving=mode==='wave';
-    fingers.setAttribute('d',waving?'M-3 2 L-5 -5 L-4 -12 Q-2 -14 0 -11 L1 -5 L4 -10 Q7 -12 7 -8 L5 1 L2 4Z':'M-4 -3 Q0 -6 4 -3 L6 1 L4 4 L1 1 L-3 1Z');
-    thumb.setAttribute('d',waving?'M-3 3 L-8 -1 L-9 -5 L-7 -6 L-2 -2Z':'M-4 1 L0 4 L5 3 L4 6 L0 7 L-5 4Z');
-  };
+    fingers.setAttribute('d',waving?'M-3 2 L-5 -5 L-4 -12 Q-2 -14 0 -11 L1 -5 L4 -10 Q7 -12 7 -8 L5 1 L2 4Z':mode==='hat'?'M-4 -3 Q0 -6 4 -3 L6 -.8 L3 .3 L1 -1 L-3 -1Z':'M-4 -3 Q0 -6 4 -3 L6 1 L4 4 L1 1 L-3 1Z');
+    thumb.setAttribute('d',waving?'M-3 3 L-8 -1 L-9 -5 L-7 -6 L-2 -2Z':mode==='hat'?'M-4 1 L0 3.8 L5 1 L5 3.2 L1 6 L-4 4Z':'M-4 1 L0 4 L5 3 L4 6 L0 7 L-5 4Z');
+  }
+  return {set,hatLayer};
 }
 
 export function mountColleague(parent,design,{service=false}={}){
@@ -221,6 +226,7 @@ export function mountColleague(parent,design,{service=false}={}){
   const support=supports.map((p,i)=>s.walk?leg(p,i?1:-1,s,m):wheel(p,i?1:-1,m));
   const body=node(g,'g',{'data-colleague-body':design});
   if(!s.walk)path(body,'M-29 -36 Q-4 -42 28 -35 L33 -23 Q14 -11 -12 -17 L-32 -25Z',m.steel,m.ink,2);
+  const stow=node(body,'g',{'data-colleague-stow':'hip'});
   const torso=node(body,'g'),head=node(body,'g',{'data-colleague-head':design});
   if(s.walk){
     // A visible hip carrier connects the narrow shell to both thigh bearings.
@@ -239,9 +245,27 @@ export function mountColleague(parent,design,{service=false}={}){
     else for(const turn of support)turn(x/scale);
     body.setAttribute('transform','rotate('+round(lean)+')');
   }
-  drive(0,0,0,1);arms.left();arms.right();
-  return {g,head,walking:s.walk,mouthY:s.mouth,
-    drive,arm:(side,...args)=>arms[side](...args),
-    restHand:side=>Object.hasOwn(arms,side)?relaxedHand(s,side==='left'?-1:1):undefined,
-    tiltHead:angle=>head.setAttribute('transform','rotate('+round(angle)+' 0 '+s.neck+')')};
+  const requested={left:[],right:[]};
+  let baseTilt=0,paintedTilt=null;
+  const restHand=side=>Object.hasOwn(arms,side)?relaxedHand(s,side==='left'?-1:1):undefined;
+  function paintTilt(value){
+    const angle=round(value??baseTilt);
+    if(angle===paintedTilt)return;paintedTilt=angle;
+    head.setAttribute('transform','rotate('+angle+' 0 '+s.neck+')');
+  }
+  const crown={lark:{x:4,y:-159},spool:{x:-2,y:-134},pip:{x:-1,y:-144}}[design];
+  const wardrobe=createColleagueWardrobe({design,geometry:{shoulder:s.shoulder,hip:s.hip,neck:s.neck,crown},
+    stow,head,handLayers:{left:arms.left.hatLayer,right:arms.right.hatLayer},restHand,
+    driveHand:(side,point,mode)=>arms[side].set(point,mode),
+    restoreHand:side=>arms[side].set(...requested[side]),tiltHead:paintTilt});
+  drive(0,0,0,1);arms.left.set();arms.right.set();paintTilt(0);
+  return {g,head,walking:s.walk,mouthY:s.mouth,drive,restHand,
+    arm(side,...args){requested[side]=args;arms[side].set(...args);},
+    tiltHead(angle){baseTilt=angle;paintTilt(angle);},
+    countryHat(options){
+      const freeHands=(options.freeHands??[]).filter(side=>Object.hasOwn(requested,side)
+        &&(!requested[side][1]||requested[side][1]==='relax'));
+      return wardrobe.update({...options,freeHands,baseTilt});
+    },
+    clearCountryHat:wardrobe.clear};
 }

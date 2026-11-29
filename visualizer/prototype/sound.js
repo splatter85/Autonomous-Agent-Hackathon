@@ -3,6 +3,7 @@ import {synthesizeWeatherBed} from './atmosphere.mjs';
 import {travelTime} from './mechanical-polish.mjs';
 import {takeVariation,fatiguePolicy,synthesizeAmbience} from './polish.mjs';
 import {CEILING_IMPACT_DELAY_MS} from './ceiling-impact.mjs';
+import {officeStorySamples} from './office-story-audio.mjs';
 // Original Workshop Foley. Every sample is computed locally from these score recipes.
 // Durations are seconds. Gains are linear. No sampled recordings or network assets.
 export const SOUND_GAINS = Object.freeze({master:.72, machinery:.82, foley:.8, robot:.58, roles:.85});
@@ -23,6 +24,8 @@ const definitions = {
   'duck-squeak':['foley',.27,.18],
   'pen-tap':['foley',.105,.31], 'wake-soft':['robot',.34,.24],
   'wake-alarm':['machinery',.42,.25], 'wake-bird':['foley',.24,.26],
+  'office-lighter':['foley',.25,.43], 'office-drag':['foley',.64,.33],
+  'office-boss':['robot',.71,.39], 'office-extinguish':['foley',.31,.42],
   hat:['foley',.18,.26], fireworks:['foley',.54,.25],
   'desk-pop':['foley',.94,.26],popper:['foley',.40,.23],blower:['foley',.52,.23],
   'motif-success':['foley',.94,.32], 'motif-wonder':['foley',.94,.26], 'motif-rhythm':['foley',.82,.40],
@@ -45,6 +48,8 @@ const quietFamily = {
   'duck-squeak':['desk-personality',750],
   thought:['thought',6000], hum:['thought',6000], 'pen-tap':['tap',260],
   'wake-soft':['wake',3500], 'wake-alarm':['wake',3500], 'wake-bird':['wake',3500],
+  'office-lighter':['office-story',250], 'office-drag':['office-story',250],
+  'office-boss':['office-story',250], 'office-extinguish':['office-story',250],
   hat:['celebration',2500], fireworks:['celebration',2500], affirmation:['celebration',2500],
   surprise:['reaction',1200], 'desk-pop':['celebration',2500], popper:['celebration',2500],
   blower:['celebration',2500]
@@ -52,6 +57,10 @@ const quietFamily = {
 const castFactors = {pixel:1, nexus:.84, atlas:.70, aureus:.60};
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const panAt = x => clamp((x - 768) / 768, -.92, .92);
+function cueCast(name,category,character) {
+  if (name==='office-boss') return 'bell';
+  return (category==='robot'||name==='duck-squeak') && Object.hasOwn(castFactors,character)?character:'pixel';
+}
 
 function routePanStops(route) {
   if (!Array.isArray(route) || route.length < 2 || route.some(point =>
@@ -90,9 +99,10 @@ export function synthesizeCue(name, {variant = 0, character = 'pixel', sampleRat
   if (!Number.isInteger(sampleRate) || sampleRate < 8000 || sampleRate > 96000) throw new RangeError('Unsupported sample rate');
   const [category, length, level] = definitions[name];
   const take = (variant >>> 0) % 4;
-  const cast = (category === 'robot' || name === 'duck-squeak') && Object.hasOwn(castFactors, character) ? character : 'pixel';
+  const cast = cueCast(name,category,character);
+  const storySample = officeStorySamples[name];
   let seed = hash(name + '/' + cast + '/' + take) || 1;
-  const tune = [1, .975, 1.036, .95][take], voice = castFactors[cast] * tune;
+  const tune = [1, .975, 1.036, .95][take], voice = (castFactors[cast] ?? 1) * tune;
   const samples = new Float32Array(Math.ceil(sampleRate * length));
   const lowMix = 1 - exp(-tau * 400 / sampleRate), highMix = 1 - exp(-tau * 3100 / sampleRate);
   let low = 0, high = 0;
@@ -103,7 +113,8 @@ export function synthesizeCue(name, {variant = 0, character = 'pixel', sampleRat
     high += highMix * (noise - high);
     const mid = high - low, hiss = noise - high, t = i / sampleRate, u = t / length;
     let y;
-    if(isCharacterVoice(name))y=characterVoice(name,cast,t,u,tune,low,mid);
+    if(storySample)y=storySample(t,tune,low,mid,hiss);
+    else if(isCharacterVoice(name))y=characterVoice(name,cast,t,u,tune,low,mid);
     else if(MOTIF_NAMES.includes(name))y=motifSample(name,t,u,tune,mid);
     else switch (name) {
       case 'intake': case 'outlet': {
@@ -514,7 +525,7 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
     const optional=!!(decorative||budget) && category!=='roles';
     const level=Number.isFinite(intensity)?clamp(intensity,0,1):1;
     const row = {epoch,id,name,category,visualMs,variant,decorative:optional,intensity:level,
-      robotId:character,acousticKey:acoustics.key,room:acoustics.room,material:acoustics.material,...(Number.isFinite(at)?{sourceAt:at}:{}),
+      robotId:name==='office-boss'?'bell':character,acousticKey:acoustics.key,room:acoustics.room,material:acoustics.material,...(Number.isFinite(at)?{sourceAt:at}:{}),
       pan:routeStops?.[0].pan ?? panAt(Number.isFinite(x)?x:768),
       endPan:routeStops?.at(-1).pan ?? panAt(Number.isFinite(endX)?endX:768)};
     const note = disposition => { addTrace({...row, disposition}); return false; };
@@ -524,14 +535,14 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
     if (reduced && category !== 'roles') return note('reduced');
     const now = clock();
     const cohort = budget?'quiet-'+budget[0]:reduced?'reduced-role':name;
-    const fatigue=optional&&(['desk-personality','courier-foot','receiving-feed'].includes(budget?.[0])||['thought','hum','surprise'].includes(name))?fatiguePolicy(optionalCount,now-(audibleSince??now)):{gain:1,spacing:1};
+    const fatigue=optional&&(['desk-personality','courier-foot','receiving-feed','office-story'].includes(budget?.[0])||['thought','hum','surprise'].includes(name))?fatiguePolicy(optionalCount,now-(audibleSince??now)):{gain:1,spacing:1};
     const spacing = budget?budget[1]*fatigue.spacing:category==='roles'?(reduced?850:1200):name==='servo'?450:0;
     if (level===0 || gains.master===0 || gains[category]===0) return note('muted');
     if (now-(last.get(cohort)??-Infinity)<spacing || active.size>=12) return note('coalesced');
     if (optional && (now-(last.get('decoration')??-Infinity)<230 ||
         [...active].some(voice=>voice.decorative && voice.until>now))) return note('coalesced');
     if (name==='intake'||name==='scanner'||category==='roles') cancelDecorative();
-    const cast = (category === 'robot' || name === 'duck-squeak') && Object.hasOwn(castFactors,character)?character:'pixel';
+    const cast = cueCast(name,category,character);
     const bufferKey = name+'/'+cast+'/'+variant+'/'+acoustics.key;
     let source, pan, gate;
     try {

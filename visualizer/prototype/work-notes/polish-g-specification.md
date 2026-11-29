@@ -25,8 +25,8 @@ Root is sole Git/native integration owner and owns app.js, living-workshop.mjs, 
 Three requested native GPT-6.2 Astra Ultra helpers are available.
 
 - Studio/story helper: test-studio modules and focused tests; office-stories.mjs and tests; G studio/story evidence and QA.
-- Art helper: background-colleagues.mjs and tests; cowboy-hats.mjs, office-boss.mjs, coffee-transport.mjs, hat-dressing.mjs and tests; G art evidence.
-- Music helper: automatic-dj modules and tests; c18-dj library/prepare/setup and music-setup.html; music-tags.mjs; sound.js, office-story-audio.mjs and focused tests; G music evidence.
+- Art helper: background-colleagues.mjs and tests; cowboy-hats.mjs, office-boss.mjs, hat-dressing.mjs and tests; G art evidence.
+- Music helper: automatic-dj modules and tests; c18-dj library/prepare/setup and music-setup.html; music-tags.mjs and country-wardrobe.mjs; sound.js, office-story-audio.mjs and focused tests; G music evidence.
 
 No helper writes outside its allocation without explicit reassignment. Helpers do not mutate Git or native boards/NAV/RAM. Rotate non-authors through actual Windows rendered frames, temporal clips and lifecycle checks. Root integrates only reviewed results, not unverified code handbacks.
 
@@ -60,3 +60,13 @@ Discovery only after the visible boss reaction. Studio recipes play continuously
 Qualify native UI cancellation during delayed art load, all seven hat designs in useful room/crop views, all four Worker story contacts, country transition/crossfade/cancel paths and both grip ownership. Compare timings/performance with frozen F on this PC.
 Original E/F exports, existing listener ports, all live desk entry copies/adapters, native unrelated campaign records, prior RAM and the contest Builder remain intact.
 No main merge, deployment, restart, submission, source-contract expansion or AV16 acceptance is included. Owner visual preference, physical listening and fatigue acceptance remain separate.
+
+## Later owner addition: desk-pop presentation
+
+The owner subsequently requested a later campaign stage while the existing three Astra Ultra helpers finish G2-G4. G6 follows the G5 checkpoint; G7 qualifies the expanded final runtime. This authorized addition retains the same isolated target and all preservation boundaries.
+
+G6 replaces the always-present fictional desk-pop counter with a digital board that descends from the top of the room window on two visibly connected chains after a witnessed shot. It displays the updated cumulative count, holds for about ten seconds, then retracts fully. It must not count a request or canceled pre-shot animation. Reset/source changes and repeated shots have explicit lifetime behavior; the board never implies real work facts.
+
+The firing performance includes a readable muzzle flash, registered firearm/hand recoil and a side-ejected spent casing. Use bounded per-occurrence variations in hand position and firing angle that retain each cast's reachable pose and clear eyes/props. Sample the actual composed muzzle and barrel direction at the visible shot; align impact and falling debris with that ray. Keep the existing fictional scene, sound controls and higher-priority interruption policy.
+
+G7 adds independent rendered temporal checks for variation, both chain anchors, display/hold/retract timing, recoil/casing continuity and exact impact alignment, then regression/performance/export refresh and final native/Git closeout. No new real firearm functionality, live-source fact, main merge or desk deployment is involved.

@@ -147,9 +147,16 @@ for (const [key,label,phases,requires,source] of [
 ]) add('worker',key,label,null,{},phases,requires,source);
 
 const lifeSource = 'living-workshop.mjs#createLivingWorkshop';
+add('office','country-hat','Country cowboy hat','wardrobe',{},
+  ['Lift the brim','Seat the hat','Wear it','Remove it','Put it away'],
+  ['All four Workers. This silent rehearsal follows the same hand and head attachments as a Country-tagged song.'],
+  'country-wardrobe.mjs#createCountryWardrobe');
+add('office','smoke-break','Smoke break with Bell','life',{kind:'smoke-break'},
+  ['Place the ashtray','Light the cigarette','Stow the lighter','Take a drag','Bell enters and reprimands','Extinguish the stub','Stow everything'],
+  [...free,'A rare settled desk moment, available to all four Workers.'],'office-stories.mjs#createOfficeStories');
 for (const [kind,label,phases] of [
   ['thumbs','Approval gesture',['Raise hand','Thumbs up and affirmation','Lower']],
-  ['hat','Party hat',['Lift hat','Wear or hold at reachable height','Remove','Lower']],
+  ['hat','Party hat',['Lift hat','Seat it on the head','Remove','Lower']],
   ['popper','Party popper',['Raise popper','Release confetti','Confetti falls','Lower']],
   ['blower','Paper blower',['Raise pump','Compress bellows','Paper ribbon unfolds','Retract and lower']],
   ['fireworks','Fireworks',['First burst','Second burst','Third burst','Fade']],
@@ -251,6 +258,7 @@ const audioNames = {
   'keepsake-contact':'Keepsake contact','joint-check':'Wrist check','duck-squeak':'Duck squeak',
   'pen-tap':'Pen tap','wake-soft':'Soft wake voice','wake-alarm':'Alarm clock','wake-bird':'Wake bird',
   hat:'Party hat',fireworks:'Fireworks','desk-pop':'Fictional desk pop',popper:'Party popper',blower:'Paper blower',
+  'office-lighter':'Lighter strike','office-drag':'Quiet drag','office-boss':'Bell’s reprimand','office-extinguish':'Stub extinguishes',
   'motif-success':'Success motif','motif-wonder':'Wonder motif','motif-rhythm':'Rhythm motif',
   director:'Director cue',continuity:'Continuity cue'
 };

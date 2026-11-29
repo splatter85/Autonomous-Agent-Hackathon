@@ -185,6 +185,7 @@ export function createPixelRig({ chairLayer, bodyLayer, armLayer, assetBase, idP
     for (const joint of Object.keys(rotationLimits)) pose[side + joint] = 0;
   }
   const scene = {};
+  let physicalHeadFrame=new DOMMatrix();
 
   function setPose(next = {}) {
     function setNumber(key, lo, hi) {
@@ -216,6 +217,7 @@ export function createPixelRig({ chairLayer, bodyLayer, armLayer, assetBase, idP
     setMatrix(movingSeat, pelvis);
     setMatrix(upperBody, trunk);
     const trunkScene = pelvis.multiply(trunk);
+    physicalHeadFrame=trunkScene;
     scene.seat = project(pelvis, [SEAT.x, SEAT.y]);
     scene.neck = project(trunkScene, [NECK.x, NECK.y]);
     for (const [side, spec] of Object.entries(ARMS)) {
@@ -252,6 +254,7 @@ export function createPixelRig({ chairLayer, bodyLayer, armLayer, assetBase, idP
   setPose();
   return {
     headMount, setPose,
+    getHeadFrame(){return physicalHeadFrame;},
     getGripLayer(side) { return armGroups[side]?.hand.propLayer; },
     getGripPose(side) { return gripPoses[side] && {...gripPoses[side]}; },
     getAnchors() {

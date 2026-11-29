@@ -1,4 +1,5 @@
 import {DJ_AUDIO, DJ_GROUPS, validateDjConfig} from './automatic-dj-core.mjs';
+import {MUSIC_FOLDERS, MUSIC_FOLDER_LIMIT} from './music-tags.mjs';
 
 const dbName = 'workshop-music-v1:' + new URL('.', import.meta.url).pathname;
 const storeName = 'library';
@@ -69,9 +70,9 @@ export async function readLocalDjBytes(track, signal) {
 
 // Merge only the selected groups against the manifest inside the write transaction.
 // Failed validation, storage quota or an interrupted write rolls back the old groups and blobs together.
-export async function saveLocalDjGroups(changes) {
+export async function saveLocalDjGroups(changes,{countryDuring}={}) {
   for (const [group, entries] of Object.entries(changes)) {
-    if (!DJ_GROUPS.includes(group) || !Array.isArray(entries) || entries.length > 20 ||
+    if (!Object.hasOwn(MUSIC_FOLDERS,group) || !Array.isArray(entries) || entries.length > MUSIC_FOLDER_LIMIT ||
         entries.some(({blob}) => !(blob instanceof Blob) || !blob.size || blob.size > DJ_AUDIO.maxBytes)) {
       throw new Error('Invalid local music selection');
     }
@@ -90,13 +91,16 @@ export async function saveLocalDjGroups(changes) {
         try {
           const previous = read.result ?? emptyMusicManifest();
           const groups = {...previous.groups};
+          const country = {tracks:previous.country?.tracks ?? [],during:countryDuring ?? previous.country?.during ?? [...DJ_GROUPS]};
           const tracks = new Map(previous.tracks.map(track => [track.id,track]));
           for (const [group, entries] of Object.entries(changes)) {
-            groups[group] = entries.map(({track}) => track.id);
+            const ids=entries.map(({track})=>track.id);
+            if (group==='country') country.tracks=ids;
+            else groups[group]=ids;
             for (const {track} of entries) tracks.set(track.id, track);
           }
-          const retained = new Set(Object.values(groups).flat());
-          result = {version:1,groups,tracks:[...tracks.values()].filter(track => retained.has(track.id))};
+          const retained = new Set([...Object.values(groups).flat(),...country.tracks]);
+          result = {version:1,groups,country,tracks:[...tracks.values()].filter(track=>retained.has(track.id))};
           validateDjConfig(result);
           for (const track of previous.tracks) if (!retained.has(track.id)) store.delete(track.id);
           for (const entries of Object.values(changes)) {

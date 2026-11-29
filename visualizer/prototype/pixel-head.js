@@ -1,4 +1,5 @@
 import {eyeFrameAt,installEyePatches,createViewBlend} from './awareness.js';
+import {mountHeadAttachment} from './worker-attachments.mjs';
 
 /* Pixel's five registered head views. Geometry is in the original raster pixels. */
 const SVG = 'http://www.w3.org/2000/svg';
@@ -106,6 +107,9 @@ export function createPixelHead(parent, {
   const paintViews=createViewBlend({defs,parent:host,layers,id:id+'-blend',
     bounds:{x:-headWidth*.6,y:-headWidth,width:headWidth*1.2,height:headWidth*1.2}});
   const state = { view: 'front', expression: 'neutral', tilt: 0, gazeX: 0, gazeY: 0, blink: false };
+  const attachment=mountHeadAttachment(host,.48);
+  let headMatrix=new DOMMatrix(),crown={x:0,y:-227/.48},mouthY=-56;
+  const crownViews={front:{x:0,y:-227/.48},...Object.fromEntries(Object.entries(ANGLES).map(([key,a])=>[key,{x:0,y:(a.crop[1]-a.neck[1])*headWidth/a.width+10}]))};
   let lastCell;
   function setPose(pose = {}) {
     if (pose.view === 'front' || Object.hasOwn(ANGLES, pose.view)) state.view = pose.view;
@@ -115,9 +119,14 @@ export function createPixelHead(parent, {
     if ('gazeY' in pose) state.gazeY = clamp(pose.gazeY, -1, 1);
     if ('blink' in pose) state.blink = Boolean(pose.blink);
     const bob = clamp(pose.headBob, 0, 1);
+    headMatrix=new DOMMatrix().translate(neck.x,neck.y+bob*9).rotate(state.tilt-bob*.8);
     host.setAttribute('transform', 'translate(' + neck.x + ' ' + (neck.y + bob * 9) + ') rotate(' + (state.tilt - bob * .8) + ')');
     host.setAttribute('data-view', state.view);
     const weights=pose.viewWeights || {[state.view]:1};
+    let total=0,crownX=0,crownY=0,mouthSum=0;
+    for(const [key,value] of Object.entries(weights)){const p=crownViews[key],w=clamp(value,0,1);if(p&&w){total+=w;crownX+=p.x*w;crownY+=p.y*w;mouthSum+=(key==='working'||key==='thinking'?-44:-56)*w;}}
+    crown=total?{x:crownX/total,y:crownY/total}:crownViews.front;
+    mouthY=total?mouthSum/total:-56;
     paintViews(weights,state.view);
     for(const [key,track] of Object.entries(trackers)) {
       if(weights[key]) track(state.gazeX,state.gazeY);
@@ -146,5 +155,7 @@ export function createPixelHead(parent, {
     // The authored eye midpoint sits 127 source pixels above the neck.
     return eyeFrameAt(viewport.inverse().multiply(body),neck.x,neck.y-127*frontScale);
   }
-  return {setPose,getGazeFrame,destroy() { host.remove(); }};
+  return {setPose,getGazeFrame,
+    getAttachments(parentFrame){return attachment.update(parentFrame.multiply(headMatrix),{crown,mouth:{x:0,y:mouthY}});},
+    destroy() { host.remove(); }};
 }

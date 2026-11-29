@@ -24,7 +24,9 @@
 <main>
   <a href="./index.html">Back to Workshop</a>
   <h1>Music setup</h1>
-  <p>Choose audio you can use for each workload. Files stay in this browser. Saving replaces the groups you change. Use up to 20 tracks per group and 30 distinct tracks overall. Each track must be mono or stereo, 4 seconds to 4 minutes and up to 20 MiB.</p>
+  <p>Choose your Idle, Work ramping up, Working hard and Country folders. The first three set the soundtrack for each workload. Tracks in Country cue cowboy hats whenever they play. Files stay in this browser.</p>
+  <p>A track in both Country and a workload folder plays in its assigned workload. Country-only tracks rotate in after two ordinary songs at a selected workload, or immediately if its folder has no playable tracks.</p>
+  <p>Saving replaces only the folders you choose or clear. Each folder accepts up to 20 audio files, with 30 distinct tracks overall. Use mono or stereo WAV, MP3, M4A, AAC, Ogg, Opus or FLAC files of 4 seconds to 4 minutes and up to 20 MiB.</p>
   <form id="setup">
     <div id="groups" style="display:grid;gap:12px"></div>
     <div class="save"><button class="primary" id="save" disabled>Save music</button><output id="message" role="status"></output></div>

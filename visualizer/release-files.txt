@@ -87,3 +87,10 @@ prototype/test-studio-runtime.mjs
 prototype/test-studio-inspector.mjs
 prototype/background-colleagues.mjs
 prototype/music-motion.mjs
+prototype/worker-attachments.mjs
+prototype/cowboy-hats.mjs
+prototype/office-boss.mjs
+prototype/office-stories.mjs
+prototype/music-tags.mjs
+prototype/office-story-audio.mjs
+prototype/country-wardrobe.mjs

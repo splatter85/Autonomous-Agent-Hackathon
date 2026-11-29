@@ -4,8 +4,14 @@ import {createStudioPerformers} from './test-studio-performers.mjs';
 import {bookmark, CAPTURE_RECIPES, createCaptureClock, createInspector} from './test-studio-inspector.mjs';
 
 const registry = new Map(STUDIO_EVENTS.map(item => [item.id,item]));
-const actions = new Set(['work','receiving','life','desk','idle','awareness','outdoor','environment','audio','camera','pose']);
+const actions = new Set(['work','receiving','life','wardrobe','desk','idle','awareness','outdoor','environment','audio','camera','pose']);
 const speeds = Object.freeze([.5,1,2]);
+function wardrobePhase(w) {
+  if(w.state==='don')return w.owner==='head'?'Seat the brim and lower the hand':'Lift the hat to the crown';
+  if(w.state==='doff')return w.owner==='head'?'Reach for the brim':'Carry the hat down';
+  if(w.state==='worn')return 'Wearing the cowboy hat';
+  return w.elapsedMs>6200?'Cowboy hat stowed':'Reach for the cowboy hat';
+}
 
 export function createStudioRuntime(env) {
   let ready=false, activeId=null, phase='Preparing the workshop', running=false, error=null;
@@ -24,11 +30,13 @@ export function createStudioRuntime(env) {
   function status() {
     const context=env.snapshot();
     // Work tweens can render after the idle callback in the same native frame.
-    const observedPhase=running&&mode==='work'?context.phase:phase;
+    const story=mode==='life'?context.life?.story??null:null;
+    const wardrobe=mode==='wardrobe'?context.wardrobe??null:null;
+    const observedPhase=running&&mode==='work'?context.phase:wardrobe?wardrobePhase(wardrobe):story?.stage??phase;
     return {version:1,ready,activeId,phase:observedPhase,running,paused:env.transport.paused,
       character:context.character,room:context.room,styles:context.styles,
       sound:context.sound,reducedMotion:context.reducedMotion,speed:env.transport.speed,
-      generation,inspection:inspector.state,capture:captureClock.state?{...captureClock.state,generation}:null,
+      generation,story,wardrobe,inspection:inspector.state,capture:captureClock.state?{...captureClock.state,generation}:null,
       repeat,iteration,
       capabilities:{repeat:running&&canRepeat(),capture:admitted&&registry.get(activeId)?.action!=='audio'&&(env.transport.paused||!running)&&!error,pause:running,resume:running&&env.transport.paused,stop:true,reset:true,speed:registry.get(activeId)?.action==='audio'?false:speeds},
       supportedIds,error,source:'synthetic-only'};
@@ -64,7 +72,7 @@ export function createStudioRuntime(env) {
   async function launch(item,token) {
     const a=item.args??{};
     const s=env.snapshot();
-    if((['life','desk','idle','outdoor','camera'].includes(item.action)||
+    if((['life','wardrobe','desk','idle','outdoor','camera'].includes(item.action)||
       item.action==='awareness'&&a.kind!=='pen-adjust')&&s.reducedMotion)
       throw new Error('This decorative case needs reduced motion off. Work and receiving cases can test reduced motion.');
     if(item.action==='idle'&&a.kind==='chin'&&s.character==='aureus')
@@ -85,6 +93,10 @@ export function createStudioRuntime(env) {
           if(guard(token))finish(value.completed?'Finished - '+item.label:'Delivery stopped');
         }).catch(reason=>fail(reason,token));break;
       }
+      case 'wardrobe':
+        mode='wardrobe';running=true;
+        if(env.wardrobe()===false)throw new Error('The Worker could not start the hat rehearsal.');
+        break;
       case 'life':
         mode='life';running=true;
         if(!env.life(a))throw new Error('Office scene is not currently eligible.');
@@ -142,6 +154,9 @@ export function createStudioRuntime(env) {
   async function startRun(id,context={},loop=false) {
     const item=registry.get(id);
     if(!item||!actions.has(item.action))throw new Error('This entry has no independent playback action.');
+    // This request supplies only the finite wardrobe signal, including when an
+    // earlier audition left the parent sound control checked.
+    if(item.action==='wardrobe')context={...context,sound:false};
     const point=context.captureAtMs===undefined?null:bookmark(id,context.captureAtMs);
     if(point&&(context.sound??env.snapshot().sound))throw new Error('Turn Preview sound off for a timed capture.');
     // Claim the request before yielding, so Stop, Reset or a newer play wins.
@@ -211,9 +226,17 @@ export function createStudioRuntime(env) {
     else if(mode==='desk'){
       if(s.desk){seenActive=true;phase=s.desk.stage??'Desk moment';}
       else if(seenActive)finish('Finished - '+registry.get(activeId).label);
+    }else if(mode==='wardrobe'){
+      const w=s.wardrobe;
+      if(w?.error){fail(new Error(w.error),generation);return false;}
+      if(Number.isFinite(w?.elapsedMs)){
+        seenActive=true;phase=wardrobePhase(w);
+        if(w.elapsedMs>=10000&&w.state==='absent')finish('Finished - '+registry.get(activeId).label);
+      }else if(seenActive)finish('Finished - '+registry.get(activeId).label);
     }else if(mode==='life'){
       const task=s.life;
-      if(task.foreground||task.background||task.reaction||task.pending){seenActive=true;phase=task.foreground??task.background??task.reaction??task.pending;}
+      if(activeId==='office.smoke-break'&&task.storyError){fail(new Error(task.storyError),generation);return false;}
+      if(task.foreground||task.background||task.reaction||task.pending){seenActive=true;phase=task.story?.stage??task.foreground??task.background??task.reaction??task.pending;}
       else if(seenActive)finish('Finished - '+registry.get(activeId).label);
     }else if(mode==='outdoor'){
       if(s.atmosphere?.event){seenActive=true;phase=s.atmosphere.event.label??s.atmosphere.event.id;}
@@ -224,10 +247,15 @@ export function createStudioRuntime(env) {
   function afterFrame(time) {
     if(!running||env.transport.paused||!captureClock.state)return;
     const state=env.snapshot();
-    if(mode==='receiving'&&!state.receiving||mode==='life'&&!state.life.background)return;
-    if(!captureClock.observe(time))return;
+    const story=mode==='life'&&activeId==='office.smoke-break'?state.life.story:null;
+    if(mode==='receiving'&&!state.receiving||mode==='life'&&!(activeId==='office.smoke-break'?story:state.life.background))return;
+    const wardrobe=mode==='wardrobe'?state.wardrobe:null;
+    if(mode==='wardrobe'&&!Number.isFinite(wardrobe?.elapsedMs))return;
+    const elapsed=story?.elapsedMs??wardrobe?.elapsedMs;
+    if(!captureClock.observe(time,Number.isFinite(elapsed)?time-elapsed:null))return;
+    if(wardrobe)phase=wardrobePhase(wardrobe);
     if(mode==='receiving')phase=state.receiving.stage;
-    if(mode==='life')phase=state.life.background;
+    if(mode==='life')phase=story?.stage??state.life.background;
     env.transport.paused=true;env.setPaused(true);
   }
   async function capture(){
@@ -239,7 +267,7 @@ export function createStudioRuntime(env) {
       elapsedMs:state.capture?.elapsedMs??Math.max(0,env.time()-started),generation,
       character:state.character,room:state.room,styles:{...state.styles},sound:state.sound,
       reducedMotion:state.reducedMotion,speed:state.speed,inspection:state.inspection,
-      viewBox:env.svg.getAttribute('viewBox'),width:1536,height:865,ownership:env.ownership()};
+      viewBox:env.svg.getAttribute('viewBox'),width:1536,height:865,ownership:{...env.ownership(),...(state.story?{story:state.story}:{}),...(state.wardrobe?{wardrobe:state.wardrobe}:{})}};
     const blob=await inspector.capture();
     if(!guard(token))throw new Error('Capture interrupted by another run.');
     return {blob,metadata};

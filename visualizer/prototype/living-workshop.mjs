@@ -3,6 +3,8 @@ import {solveContact,pixelContact,propAtGrip,smoothstep} from './motion.js';
 import {colleagueFrame} from './colleague-exchange.mjs';
 import {mountColleague} from './background-colleagues.mjs';
 import {planHatDressing,mountDressingClip} from './hat-dressing.mjs';
+import {createOfficeStories,SMOKE_STORY,SMOKE_DURATION_MS} from './office-stories.mjs';
+import {mountBoss} from './office-boss.mjs';
 import {VEHICLE_DURATION,VEHICLE_KINDS,mountOfficeVehicle} from './office-vehicles.mjs';
 import {CART_STORY,CART_STORY_DURATION,storyVariant} from './office-comedy.mjs';
 import {CEILING_IMPACT_DELAY_MS,ceilingAim,ceilingHit,mountCeilingImpact} from './ceiling-impact.mjs';
@@ -17,7 +19,7 @@ const APPROVAL_TARGETS={
  atlas:{x:941,y:505,angle:0},
  aureus:{x:942,y:543,angle:-42}
 };
-const DURATIONS={thumbs:2800,hat:8200,popper:3400,blower:3800,fireworks:4800,'desk-pop':DESK_POP_DURATION_MS,passer:7600,coffee:23000,birthday:42000,...VEHICLE_DURATION,[CART_STORY]:CART_STORY_DURATION};
+const DURATIONS={thumbs:2800,hat:8200,popper:3400,blower:3800,fireworks:4800,'desk-pop':DESK_POP_DURATION_MS,passer:7600,coffee:23000,birthday:42000,[SMOKE_STORY]:SMOKE_DURATION_MS,...VEHICLE_DURATION,[CART_STORY]:CART_STORY_DURATION};
 const OFFICE_VEHICLES=new Set([...VEHICLE_KINDS,CART_STORY]);
 const BACKGROUND=new Set(['passer','coffee','birthday',...OFFICE_VEHICLES]);
 const MAJOR=['hat','popper','blower','fireworks','desk-pop'];
@@ -57,7 +59,7 @@ export function createLifePolicy({seed=14741}={}){
   if(pending&&!foreground&&!background&&!reaction&&context.admit!==false){
    const {kind,id,preview}=pending,isBackground=BACKGROUND.has(kind),isMajor=MAJOR.includes(kind);
    const safe=isBackground?pressure<.5&&(context.automatic!==false||(!context.busy&&context.handsFree)):!context.busy&&context.handsFree;
-   if(safe&&(preview||now-lastMedium>=30000)&&(!isMajor||preview||now-lastMajor>=300000)){
+   if(safe&&!(kind==='hat'&&context.headwearOccupied)&&(preview||now-lastMedium>=30000)&&(!isMajor||preview||now-lastMajor>=300000)){
     const task={kind,id,start:now,popCounted:false,preview};
     if(kind===CART_STORY)task.variant=pending.variant;
     if(kind==='passer'&&typeof pending.walking==='boolean')task.walking=pending.walking;
@@ -199,8 +201,10 @@ function hatReachPath(resolve,base,crown,character){
 }
 
 /** Owns the permanent copier fixture and temporary office/celebration nodes. */
-export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},seed=14741}={}){
+export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},onCancelStory=()=>{},seed=14741}={}){
  const policy=createLifePolicy({seed});
+ const officeStory=createOfficeStories({scene,mountBoss,onCue,cancelCues:onCancelStory});
+ let storyError=null;
  // The copier belongs to the room, independently of transient colleague visits.
  const fixtures=node(scene.officeLayer,'g',{'data-life-layer':'fixtures','aria-hidden':'true'});
  const machine=copier(fixtures);move(machine,coffeeSet.x,coffeeSet.y,coffeeSet.scale);
@@ -209,7 +213,7 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
  let backgroundId=null,background=null,foregroundId=null,prop=null,lastCue=null,disposed=false,latest={deskPops:0,pace:1},hatOnHead=null,hatLow=false,gesturePlan=null,exchange=null,retirement=null,lastTime=0,deskPopShot=null;
  function clearRetirement(){retirement?.remove();retirement=null;}
  function clearRear({retire=false}={}){if((exchange&&(exchange.greet||exchange.respond)&&!exchange.finished)||background?.vehicle?.needsCancel())onCancelCue();exchange=null;if(retire&&background?.vehicle){clearRetirement();retirement=background.vehicle.retire(scene.officeLayer,lastTime);}else clearRetirement();rear.replaceChildren();backgroundId=null;background=null;}
- function clearFront(){gesturePlan?.clip?.remove();prop?.remove();front.replaceChildren();foregroundId=null;prop=null;hatOnHead=null;hatLow=false;gesturePlan=null;deskPopShot=null;if(!disposed&&front.parentNode!==scene.propsLayer)scene.propsLayer.append(front);}
+ function clearFront(){officeStory.cancel();gesturePlan?.clip?.remove();prop?.remove();front.replaceChildren();foregroundId=null;prop=null;hatOnHead=null;hatLow=false;gesturePlan=null;deskPopShot=null;if(!disposed&&front.parentNode!==scene.propsLayer)scene.propsLayer.append(front);}
  function updateRear(task,context){
   if(!task){if(backgroundId)clearRear({retire:context.busy&&!context.hidden&&!context.paused&&!context.reduced&&context.enabled!==false&&context.fresh!==false});return;}
   if(backgroundId!==task.id){clearRear();backgroundId=task.id;background=sceneBackground(rear,task,onCue);}
@@ -227,6 +231,7 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
    actor.drive(f.x,from,to,.69);
    actor.tiltHead(f.headTilt);
    actor.arm('right',{x:f.waveX,y:f.waveY},f.waveY<-78?'wave':'relax');
+   actor.countryHat({time:lastTime,wanted:!!context.country,freeHands:['left']});
    if(!exchange)exchange={greet:false,respond:false,finished:false};
    if(!exchange.greet&&t>=f.greetingAt&&t<.49){
     exchange.greet=true;onCue('wake-soft',{id:'colleague-'+task.id+'-greeting',x:f.x,character:f.voice,intensity:.55,decorative:true});
@@ -256,6 +261,7 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
     const sip=clamp((t-(i?.50:.28))/.035)-clamp((t-(i?.59:.37))/.035);
     const hand={x:(i?1:-1)*(33-10*sip),y:-57+(actor.mouthY+7+57)*sip};
     actor.arm(i?'right':'left',hand,'cup',sip);
+    actor.countryHat({time:lastTime,wanted:!!context.country,freeHands:settled?[]:[contactSide],canStart:!settled&&(leave>0||t<=.16-1900/23000)});
    });return;
   }
   // Enter -> table/cake -> erect banner -> quiet party -> lower -> remove -> exit.
@@ -278,6 +284,7 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
     if(t<.20||t>.82)handTo(actor,'left',{x:946+(1-entering+leaving)*160,y:484.5},{x,y:548,scale:.65,angle:0});
     else actor.arm('left');
    }
+   actor.countryHat({time:lastTime,wanted:!!context.country,freeHands:i===2?['right']:['left']});
   });
   show(table,t>.06&&t<.97);move(table,1000+(1-entering+leaving)*160,510,.75);
   show(cake,t>.06&&t<.97);move(cake,1000+(1-entering+leaving)*160,504,.75);
@@ -333,6 +340,15 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
  function gesture(task,context){
   if(!task)return {};
   const {kind,progress:t}=task,base=context.pose||{};
+  if(kind===SMOKE_STORY){
+   if(foregroundId!==task.id){
+    clearFront();foregroundId=task.id;storyError=null;
+    const basePose={...base,recline:0,view:'front',viewWeights:{front:1},tilt:0};
+    gesturePlan={basePose,pendingStory:{id:task.id,kind,character:context.character,start:task.start,basePose,resolveContact:context.solveHand,preview:task.preview,country:context.country}};
+   }
+   const frame=officeStory.sample(lastTime);task.phase=frame.stage??'Preparing the Worker';task.payoff=frame.payoff;
+   return {...gesturePlan.basePose,...frame.pose};
+  }
   const weight=kind==='hat'?smoothstep(clamp(t/.10))*(1-smoothstep(clamp((t-.90)/.10))):smoothstep(clamp(t/.2))*(1-smoothstep(clamp((t-.77)/.23)));
   if(foregroundId!==task.id){
    clearFront();foregroundId=task.id;if(kind!=='thumbs')prop=foregroundProp(kind);
@@ -492,18 +508,31 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
    deskPopShot.fallout.sample(impactAge);
   }
  }
- function updateContacts(grip,gripLayer){
+ function updateContacts(grip,gripLayer,attachments){
   if(disposed)return;
+  if(gesturePlan?.pendingStory&&attachments){
+   const options=gesturePlan.pendingStory;delete gesturePlan.pendingStory;
+   if(!officeStory.begin({...options,attachments})){
+    if(latest.foreground)latest.foreground.visible=false;
+    policy.cancel();clearFront();latest={...latest,foreground:null,background:null,reaction:null};
+    storyError='A smoke-break contact is outside the Worker\'s reach.';
+    return;
+   }
+  }
+  officeStory.updateContacts(attachments);
+  const story=officeStory.snapshot();
+  if(story&&latest.foreground?.kind===SMOKE_STORY){latest.foreground.phase=story.stage;latest.foreground.payoff=story.payoff;}
   if(prop){
    const handOwned=prop.getAttribute('data-hand-owned')==='right';
-   const parent=handOwned&&gripLayer?gripLayer:front;
+   const headOwned=prop.getAttribute('data-hand-owned')==='head'&&attachments?.head?.layer;
+   const parent=headOwned?attachments.head.layer:handOwned&&gripLayer?gripLayer:front;
    if(prop.parentNode!==parent)parent.append(prop);
    if(gesturePlan?.dressingFrame&&grip){
     const {dressingFrame,clip,crown}=gesturePlan;
     const placement=dressingFrame.placement(grip,crown);
     if(gripLayer&&clip.node.parentNode!==gripLayer)gripLayer.append(clip.node);
     if(prop.parentNode===clip.node.parentNode&&prop.nextSibling!==clip.node)prop.parentNode.insertBefore(prop,clip.node);
-    clip.set(placement);move(prop,placement.hat.x,placement.hat.y,1,placement.hat.angle);
+    clip.set(placement);if(!headOwned)move(prop,placement.hat.x,placement.hat.y,1,placement.hat.angle);
    }else if(handOwned&&grip){
     const kind=prop.getAttribute('data-celebration');
     if(kind==='desk-pop')updateDeskPop(grip,latest.foreground);
@@ -513,19 +542,20 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
      move(prop,at.x,at.y,1,at.rotation);
     }
    }
+   if(headOwned)prop.setAttribute('transform','translate(0 0)');
   }
   const target=hatLow?scene.bodyLayer:scene.propsLayer;
   if(front.parentNode!==target)target.append(front);
  }
  return {sample,observe:policy.request,updateContacts,
-  preview(kind,{variant=0,walking}={}){return policy.request(kind,'preview-'+Date.now()+'-'+Math.random(),{preview:true,variant,walking});},
-  cancel({retire=false}={}){if(disposed)return;policy.cancel();clearRear({retire});clearFront();latest={...latest,foreground:null,background:null,reaction:null};},
+  preview(kind,{variant=0,walking}={}){storyError=null;return policy.request(kind,'preview-'+Date.now()+'-'+Math.random(),{preview:true,variant,walking});},
+  cancel({retire=false}={}){if(disposed)return;storyError=null;policy.cancel();clearRear({retire});clearFront();latest={...latest,foreground:null,background:null,reaction:null};},
   snapshot(){
    const task=latest.background;
    return {...policy.snapshot(),foreground:latest.foreground?.kind??null,background:task?.kind??null,
-    reaction:latest.reaction?.kind??null,retiring:!!retirement,
+    reaction:latest.reaction?.kind??null,retiring:!!retirement,story:officeStory.snapshot(),storyError,
     ...(task?.kind===CART_STORY?{backgroundTask:{...task}}:{})};
   },
-  dispose(){if(disposed)return;disposed=true;clearRear();policy.dispose();clearFront();rear.remove();front.remove();fixtures.remove();latest={...latest,foreground:null,background:null,reaction:null};}
+  dispose(){if(disposed)return;disposed=true;clearRear();policy.dispose();clearFront();officeStory.dispose();rear.remove();front.remove();fixtures.remove();latest={...latest,foreground:null,background:null,reaction:null};}
  };
 }

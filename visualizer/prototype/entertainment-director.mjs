@@ -20,12 +20,13 @@ export const DISCOVERIES=Object.freeze([
  item('cleaner','A quiet cleaning round','Workshop',.34,1,true),
  item('delivery-cart','A passing delivery cart','Workshop',.40,1,true),
  Object.freeze({...deskMoment('duck-squeak','A confidential squeak',.47,'keepsake'),story:true,rare:true,weight:.65,cooldownMs:300000}),
- Object.freeze({...item('cart-double-take','The cart has second thoughts','Workshop',.66,.65,true),story:true,cooldownMs:360000})
+ Object.freeze({...item('cart-double-take','The cart has second thoughts','Workshop',.66,.65,true),story:true,cooldownMs:360000}),
+ Object.freeze({...item('smoke-break','Bell catches a smoke break','Workshop',.58,.45,true),story:true,cooldownMs:600000})
 ]);
 const catalog=new Map(DISCOVERIES.map(e=>[e.id,e]));
 const roomGroup={bright:'Bright studio',study:'Teal study',observatory:'Orbit observatory',conservatory:'Glasshouse atelier'};
 const windowIds=new Set(DISCOVERIES.filter(e=>e.group!=='Workshop').map(e=>e.id));
-const officeAuto=new Set(['passer-rolling','passer-walking','coffee','birthday','cleaner','delivery-cart','cart-double-take']);
+const officeAuto=new Set(['passer-rolling','passer-walking','coffee','birthday','cleaner','delivery-cart','cart-double-take','smoke-break']);
 export const DIRECTOR_INTERVAL=250;
 export const DISCOVERY_KEY='operator-workshop.discovery.v1';
 export function officeDiscovery(task){

@@ -3601,6 +3601,12 @@
           },
           "events": [],
           "profile": "eutonos.work-attribution.v1"
+        },
+        "last_work_request": "ce0fc621d22331033217a859ad4ad8d4bb7abb7da1fa12ed3d7f69cf550234aa",
+        "progress": {
+          "basis": "G1 defects are integrated and independently reviewed. G2 foundations, G3 hats/music folders and G4 Bell story now begin in exclusive scopes; G5 consolidated qualification remains.",
+          "percent": 25,
+          "updated_on": "2026-11-29"
         }
       },
       "id": "agent-visualizer-polish-g",
@@ -3623,13 +3629,63 @@
             "kind": "created",
             "recorded_at": "2026-11-29T22:06:41.103589+00:00"
           },
-          "events": [],
+          "events": [
+            {
+              "completed_revision": "6967c3273cf98f5fa8076b90abb105b424291ace76cd6596b49c172c22b102fb",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "f6d05dc1-b081-5206-96d8-bd9b3e796878",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T22:20:58.941046+00:00",
+              "work_event_id": "work-82452f04c400b8c9a1f2"
+            }
+          ],
           "profile": "eutonos.work-attribution.v1"
-        }
+        },
+        "last_work_request": "8c3bd6c4a6c1beb7577afdeaeaec39bb1322420b2eec76c78032ace714895aa2",
+        "progress": {
+          "basis": "G1 passes 283 Node tests and independent native UI/capture and four-cast/contact review. Integrated/pushed isolated target 98a213e09c78a1009f90e779e9e2e8a1c27996f6; GitHub readback agrees and main remains eefcaa2af4fb58d4824e2657c6e69523f64cc261.",
+          "percent": 100,
+          "updated_on": "2026-11-29"
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "6967c3273cf98f5fa8076b90abb105b424291ace76cd6596b49c172c22b102fb",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "gpt-6.2-astra",
+                "session": null
+              },
+              "event_id": "f6d05dc1-b081-5206-96d8-bd9b3e796878",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T22:20:58.941046+00:00",
+              "work_event_id": "work-82452f04c400b8c9a1f2"
+            },
+            "checks": [
+              "polish-g-g1-closeout.md and source-pinned evidence/polish-g/{studio,art,music}.",
+              "Independent Stop during delayed art and stale second-material preload: no obsolete writes/requests; exact cold/warm capture without duplicate image loads.",
+              "Four casts wear/remove; Pixel clip contacts <0.001 scene units; Nexus eyes unobscured; permanent copier; near-hand transitions <1.90 scene units per16ms and pads <0.004.",
+              "Native blocked playback picks wonder, actual owner playback rhythm; 2048 recent audio cue bound with producer no-replay and disposed-call rejection.",
+              "Preserved all37 prior work records/order,16 prior RAM,59 art files, selected Builder, qualified E/F history and protected source/adapters."
+            ],
+            "date": "2026-11-29",
+            "id": "work-82452f04c400b8c9a1f2",
+            "result": "G1 passes 283 Node tests and independent native UI/capture and four-cast/contact review. Integrated/pushed isolated target 98a213e09c78a1009f90e779e9e2e8a1c27996f6; GitHub readback agrees and main remains eefcaa2af4fb58d4824e2657c6e69523f64cc261.",
+            "status": "completed",
+            "what": "Repaired reproduced Studio start/Stop/preparation races, redundant SVG capture image loads, Pixel party-hat wear, Nexus eye obstruction, permanent copier and continuous colleague pad contacts; corrected actual-music punctuation and bounded audio cue lifetime.",
+            "why": "Close confirmed defects before the newly authorized architectural and office-story work."
+          }
+        ]
       },
       "id": "agent-visualizer-polish-g-g1",
       "parent_id": "agent-visualizer-polish-g",
-      "status": "active",
+      "status": "completed",
       "summary": "Repair studio cancellation/preparation races and redundant capture image requests; Pixel party-hat placement, Nexus eye occlusion, copier entrance/exit and actual-playing music cue gating. Qualify actual native UI/render/motion before broader changes.",
       "title": "G1 - Confirmed defect closure",
       "type": "stage"
@@ -3650,11 +3706,17 @@
           },
           "events": [],
           "profile": "eutonos.work-attribution.v1"
+        },
+        "last_work_request": "ff774c0ffc67446a618382d33ccb93320edb0460850422a2faa748ea7669b6b3",
+        "progress": {
+          "basis": "G1 verified and published; scoped parallel implementation begins. Shared attachment/occurrence contracts must be qualified before feature integration.",
+          "percent": 0,
+          "updated_on": "2026-11-29"
         }
       },
       "id": "agent-visualizer-polish-g-g2",
       "parent_id": "agent-visualizer-polish-g",
-      "status": "planned",
+      "status": "active",
       "summary": "Unify post-composition head/shell/mouth and both-grip attachments, exclusive headwear, cancellable multi-prop story ownership, audible-deck metadata and bounded audio deduplication without new perpetual loops or invented source facts.",
       "title": "G2 - Animation and music ownership foundations",
       "type": "stage"
@@ -3675,11 +3737,17 @@
           },
           "events": [],
           "profile": "eutonos.work-attribution.v1"
+        },
+        "last_work_request": "da54854091360dbf3472f64687224937bdd888f0f0ca5de16a57ec1a5d04fe4c",
+        "progress": {
+          "basis": "G1 verified and published; scoped parallel implementation begins. Shared attachment/occurrence contracts must be qualified before feature integration.",
+          "percent": 0,
+          "updated_on": "2026-11-29"
         }
       },
       "id": "agent-visualizer-polish-g-g3",
       "parent_id": "agent-visualizer-polish-g",
-      "status": "planned",
+      "status": "active",
       "summary": "Create original cowboy hats for four Workers and Lark/Spool/Pip; explicit local Country tags drive physical don/remove choreography from the actually audible deck, with safe hand availability and continuous head attachment.",
       "title": "G3 - Country cowboy wardrobe",
       "type": "stage"
@@ -3700,11 +3768,17 @@
           },
           "events": [],
           "profile": "eutonos.work-attribution.v1"
+        },
+        "last_work_request": "6a6ec019a71449b5afd60f97da4e4338ea8c4571a8a9aa53d96dcc10d607c94c",
+        "progress": {
+          "basis": "G1 verified and published; scoped parallel implementation begins. Shared attachment/occurrence contracts must be qualified before feature integration.",
+          "percent": 0,
+          "updated_on": "2026-11-29"
         }
       },
       "id": "agent-visualizer-polish-g-g4",
       "parent_id": "agent-visualizer-polish-g",
-      "status": "planned",
+      "status": "active",
       "summary": "Create a rare finite main-Worker sequence: retrieve/light/drag, fictional boss Bell enters and reprimands, visible extinguish/stow. All four casts, honest contacts, original local cues, immediate work/source/lifecycle cleanup.",
       "title": "G4 - Cigarette, lighter and Bell office gag",
       "type": "stage"
@@ -3732,6 +3806,56 @@
       "status": "planned",
       "summary": "Rotate all three Astra Ultra helpers into non-author actual-render/motion review; qualify regression, lifecycle, local metadata, performance and standalone export; publish isolated target and native closeout while preserving E/F and open AV16/owner acceptance.",
       "title": "G5 - Independent qualification and isolated delivery",
+      "type": "stage"
+    },
+    {
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "gpt-6.2-astra",
+              "session": null
+            },
+            "event_id": "49f6bd8b-5976-5cd1-ad3b-fef2b8c69a40",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T22:31:25.802510+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-polish-g-g6",
+      "parent_id": "agent-visualizer-polish-g",
+      "status": "planned",
+      "summary": "Owner-added later campaign stage: digital counter board lowers from the top of the window on two chains after an actual desk pop, updates witnessed count, holds about10s and retracts. Add/refine muzzle flash, side-ejected casing, visible recoil, bounded per-occurrence firing pose variation, and debris aligned to the gun's actual rendered ray.",
+      "title": "G6 - Chained digital desk-pop counter and physical firing polish",
+      "type": "stage"
+    },
+    {
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "gpt-6.2-astra",
+              "session": null
+            },
+            "event_id": "01bc57bb-17ab-5301-b95e-b8c3b8252546",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T22:31:25.802510+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-polish-g-g7",
+      "parent_id": "agent-visualizer-polish-g",
+      "status": "planned",
+      "summary": "After G6, independently qualify actual shot/contact/recoil/casing/trajectory and counter10s lifecycle; regress prior G1-G5, compare performance, refresh canonical standalone export and final isolated/native delivery while preserving E/F/live desks and separate AV16/owner gates.",
+      "title": "G7 - Extended qualification and final delivery",
       "type": "stage"
     }
   ],

@@ -10,14 +10,15 @@ function deferred() {
 }
 
 function fixture(initialize=async()=>{}) {
-  const started=[];
+  const started=[],prepared=[],life={},wardrobe={};
   const svg={style:{},getAttribute:()=>null,setAttribute(){},append(){},
     ownerDocument:{createElementNS:()=>({setAttribute(){}})}};
   const runtime=createStudioRuntime({svg,initialize,transport:{speed:1,paused:false},
-    time:()=>0,reset(){},prepare:async()=>{},setPaused(){},
-    snapshot:()=>({character:'pixel',room:'bright',styles:{},life:{},sound:false}),
+    time:()=>0,reset(){},prepare:async context=>{prepared.push(context);},setPaused(){},
+    snapshot:()=>({character:'pixel',room:'bright',styles:{},life,wardrobe,sound:false}),
+    wardrobe(){started.push('country-hat');return true;},
     life(args){started.push(args.kind);return true;}});
-  return {api:runtime.api,started};
+  return {api:runtime.api,frame:runtime.frame,afterFrame:runtime.afterFrame,life,wardrobe,started,prepared};
 }
 
 for(const command of ['stop','reset']) {
@@ -50,4 +51,37 @@ test('only the newest pre-boot request is admitted; a rejected choice preserves 
   await flush();
   assert.equal(api.status().generation,playing.generation);
   assert.equal(api.status().running,true);
+});
+
+test('failed story admission clears the capture clock and reports the reason',async()=>{
+  const {api,frame,life}=fixture();
+  await api.run('office.smoke-break',{captureAtMs:4680});
+  life.storyError='The worker cannot reach a required mark.';
+  frame(16,16);
+  const state=api.status();
+  assert.equal(state.running,false);
+  assert.equal(state.capture,null);
+  assert.equal(state.capabilities.capture,false);
+  assert.equal(state.error,life.storyError);
+  assert.equal(state.activeId,'office.smoke-break');
+});
+
+test('Country rehearsal follows its own clock and surfaces a failed reach',async()=>{
+  const {api,frame,afterFrame,wardrobe,started,prepared}=fixture();
+  await api.run('office.country-hat',{sound:true,captureAtMs:1600});
+  assert.equal(prepared[0].sound,false);
+  afterFrame(700);
+  assert.equal(api.status().capture.elapsedMs,0);
+  Object.assign(wardrobe,{state:'don',owner:'right',elapsedMs:40});
+  afterFrame(940);
+  wardrobe.elapsedMs=1600;afterFrame(2500);
+  assert.equal(api.status().paused,true);
+  assert.equal(api.status().capture.elapsedMs,1600);
+  assert.equal(api.status().wardrobe.owner,'right');
+  assert.deepEqual(started,['country-hat']);
+  api.command('resume');
+  wardrobe.error='Hat reach unavailable.';frame(2516,16);
+  assert.equal(api.status().error,wardrobe.error);
+  assert.equal(api.status().running,false);
+  assert.equal(api.status().capture,null);
 });

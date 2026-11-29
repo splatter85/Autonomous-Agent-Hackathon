@@ -87,6 +87,33 @@ Derived from closeout results; agents write each result once.
 ```tokenslang-change
 {
   "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-82452f04c400b8c9a1f2",
+  "title": "G1 - Confirmed defect closure",
+  "summary": "G1 passes 283 Node tests and independent native UI/capture and four-cast/contact review. Integrated/pushed isolated target 98a213e09c78a1009f90e779e9e2e8a1c27996f6; GitHub readback agrees and main remains eefcaa2af4fb58d4824e2657c6e69523f64cc261.",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "agent-visualizer-polish-g-g1",
+    "why": "Close confirmed defects before the newly authorized architectural and office-story work.",
+    "checks": [
+      "polish-g-g1-closeout.md and source-pinned evidence/polish-g/{studio,art,music}.",
+      "Independent Stop during delayed art and stale second-material preload: no obsolete writes/requests; exact cold/warm capture without duplicate image loads.",
+      "Four casts wear/remove; Pixel clip contacts <0.001 scene units; Nexus eyes unobscured; permanent copier; near-hand transitions <1.90 scene units per16ms and pads <0.004.",
+      "Native blocked playback picks wonder, actual owner playback rhythm; 2048 recent audio cue bound with producer no-replay and disposed-call rejection.",
+      "Preserved all37 prior work records/order,16 prior RAM,59 art files, selected Builder, qualified E/F history and protected source/adapters."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
   "id": "work-7da59ffa6b1f108124d2",
   "title": "F5 - Supporting scene visual polish",
   "summary": "F5 implemented, independently reviewed and published to isolated F target at f388f7965dcf217788f050db7e75ed5bad653961. Native phase-exit residual bob and redundant per-pulse rendering were repaired before the freeze. Main remains eefcaa2af4fb58d4824e2657c6e69523f64cc261.",

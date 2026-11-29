@@ -25,7 +25,7 @@ def main():
     after = block((root / "docs/WORK_ITEMS.md").read_text(encoding="utf-8-sig"), "tokenslang-board")
     old = {item["id"]: item for item in before["items"]}
     new = {item["id"]: item for item in after["items"]}
-    allowed = {"agent-visualizer-polish-g"} | {"agent-visualizer-polish-g-g" + str(i) for i in range(1, 6)}
+    allowed = {"agent-visualizer-polish-g"} | {"agent-visualizer-polish-g-g" + str(i) for i in range(1, 8)}
     differences = [key for key, value in old.items() if new.get(key) != value]
     additions = set(new) - set(old)
     prefix_preserved = [item["id"] for item in after["items"][:len(old)]] == list(old)

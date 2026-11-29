@@ -147,6 +147,44 @@ test('quiet squeeze has cast-specific PCM, one occurrence, room response and wor
  assert.equal(event('duck-squeak','reduced',{reduced:true}),false);
 });
 
+test('story contacts use effects gain, position and cancelable occurrence identity; Bell keeps its own voice',async()=>{
+  const {sound,event,advance,sources}=mockAudio();
+  const names=['office-lighter','office-drag','office-boss','office-extinguish'];
+  const categories=['foley','foley','robot','foley'];
+  for (const character of ['nexus','atlas','aureus']) {
+    assert.deepEqual(synthesizeCue('office-boss',{character}).samples,synthesizeCue('office-boss',{character:'pixel'}).samples);
+  }
+  await sound.setEnabled(true);
+  for (const [i,name] of names.entries()){
+    advance(1600);
+    const id='office-story-one-'+i;
+    const x=i===2?1050:650;
+    assert.equal(event(name,id,{x,character:'atlas'}),true);
+    const row=sound.trace().at(-1);
+    assert.deepEqual([row.category,row.robotId,row.decorative],[categories[i],i===2?'bell':'atlas',true]);
+    assert.equal(row.pan,(x-768)/768);
+    assert.equal(event(name,id),false);
+    const voice=sources.at(-1);
+    sound.cancelByPrefix('office-story-one-');
+    assert.ok(voice.stopTime>0);
+    assert.equal(sound.snapshot().active,0);
+    voice.onended();
+  }
+  sound.setGain('robot',0);
+  assert.equal(event('office-boss','quiet-boss'),false);
+  assert.equal(sound.trace().at(-1).disposition,'muted');
+  sound.setGain('robot',1);sound.setHidden(true);
+  assert.equal(event('office-drag','hidden-draw'),false);sound.setHidden(false);
+  assert.equal(event('office-drag','hidden-draw'),false);
+  assert.equal(event('office-lighter','reduced-strike',{reduced:true}),false);
+  assert.equal(sound.trace().at(-1).disposition,'reduced');
+  advance(1800);
+  assert.equal(event('office-drag','later-draw'),true);
+  const interrupted=sources.at(-1);
+  assert.equal(event('intake','new-work'),true);
+  assert.ok(interrupted.stopTime>0);
+});
+
 test('travel panning follows registered waypoints by cumulative distance',async()=>{
   const {sound,event,ctx,panners}=mockAudio();
   await sound.setEnabled(true);

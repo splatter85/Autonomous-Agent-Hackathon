@@ -1,6 +1,10 @@
 // Synthetic studio views and capture recipes use the canonical scene's coordinate system.
+import {SMOKE_BOOKMARKS} from './office-stories.mjs';
+
 const passage = [[1500,'Approach'],[3400,'Greeting'],[4450,'Worker reply']];
 export const CAPTURE_RECIPES = Object.freeze(Object.fromEntries(Object.entries({
+  'office.country-hat': [[1600,'Approach the crown'],[2400,'Seat the brim'],[4600,'Wear the hat'],[8000,'Remove the hat'],[9600,'Hat stowed']],
+  'office.smoke-break': SMOKE_BOOKMARKS.map(point=>[point.ms,point.label]),
   'office.passer-walking': passage,
   'office.passer-rolling': passage,
   'office.coffee': [[4800,'Copier contact'],[7700,'First sip'],[12700,'Second sip']],
@@ -11,10 +15,12 @@ export const CAPTURE_RECIPES = Object.freeze(Object.fromEntries(Object.entries({
 
 export const INSPECTION_VIEWS = Object.freeze({
   scene:     {label:'Production camera', box:null},
+  wardrobe:  {label:'Worker and headwear', box:'225 -64 1120 630.73'},
   worker:    {label:'Worker and desk', box:'345 170 830 467.42'},
   receiving: {label:'Feeder and courier', box:'0 345 490 275.95'},
   office:    {label:'Passer and copier', box:'222 362 545 306.92'},
-  gathering: {label:'Birthday gathering', box:'330 185 900 506.84'}
+  gathering: {label:'Birthday gathering', box:'330 185 900 506.84'},
+  story:     {label:'Worker and Bell', box:'410 145 900 506.84'}
 });
 
 export function bookmark(id,ms) {
@@ -38,9 +44,9 @@ export function createCaptureClock() {
       if(target===null||current===null||reached)return dt;
       return Math.min(dt,Math.max(0,origin+target-current));
     },
-    observe(now){
+    observe(now,start=null){
       if(target===null||reached)return false;
-      if(origin===null)origin=now;
+      if(origin===null)origin=Number.isFinite(start)?start:now;
       current=now;
       if(now+0.000001<origin+target)return false;
       reached=true;
@@ -52,8 +58,10 @@ export function createCaptureClock() {
 
 const allowedLayers={
   worker:['[data-layer="chair"]','[data-layer="robot-body"]','[data-layer="foreground-arms"]','[data-layer="desk-props"]','[data-layer="props"]','[data-layer="intake-paper"]'],
+  wardrobe:['[data-layer="chair"]','[data-layer="robot-body"]','[data-layer="foreground-arms"]','[data-layer="desk-props"]','[data-layer="props"]'],
   receiving:['[data-layer="office-life"]','[data-receiving-layer]'],
-  office:['[data-layer="office-life"]'], gathering:['[data-layer="office-life"]']
+  office:['[data-layer="office-life"]'], gathering:['[data-layer="office-life"]'],
+  story:['[data-layer="office-life"]','[data-layer="chair"]','[data-layer="robot-body"]','[data-layer="foreground-arms"]','[data-layer="desk-props"]','[data-layer="props"]']
 };
 
 // Keeping definitions in place preserves masks and filters used by the visible

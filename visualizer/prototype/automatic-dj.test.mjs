@@ -240,9 +240,11 @@ test('audio owner resumes only when allowed, schedules EQ/tempo on audio time an
   const values = new Map([['operator-workshop.music-volume.v1', '.34']]);
   const storage = { getItem: key => values.get(key), setItem: (key, value) => values.set(key, value) };
   let now = 0;
+  const config=configured();
+  config.country={tracks:['ramp-a'],during:['calm']};
   const dj = createAutomaticDj({ now: () => now, storage, locks: singleLock(), contextFactory: () => context,
     onStatus: state => reports.push(state),
-    fetchFile: fetchFixture(configured()), tickInterval: 5, inspectDuration: async () => 40 });
+    fetchFile: fetchFixture(config), tickInterval: 5, inspectDuration: async () => 40 });
   try {
     dj.start();
     await until(() => dj.getState().status === 'permission');
@@ -259,7 +261,7 @@ test('audio owner resumes only when allowed, schedules EQ/tempo on audio time an
     context.currentTime = 1;
     await until(() => dj.getState().status === 'playing');
     const outgoing = dj.getAudibleTrack();
-    assert.deepEqual(outgoing, {trackId:'calm-a'});
+    assert.deepEqual(outgoing, {trackId:'calm-a',country:false});
     assert.ok(Object.isFrozen(outgoing));
     assert.equal(dj.getAudibleTrack(), outgoing);
     const master = context.gains[1].gain;
@@ -283,9 +285,9 @@ test('audio owner resumes only when allowed, schedules EQ/tempo on audio time an
     assert.equal(dj.getState().trackId, 'ramp-a', 'existing handoff presentation contract');
     assert.equal(dj.getAudibleTrack(), outgoing, 'outgoing gain is still dominant');
     context.currentTime = (plan.startsAt + plan.endsAt) / 2;
-    assert.deepEqual(dj.getAudibleTrack(), {trackId:'ramp-a'});
+    assert.deepEqual(dj.getAudibleTrack(), {trackId:'ramp-a',country:true});
     context.currentTime = plan.endsAt + .01;
-    assert.deepEqual(dj.getAudibleTrack(), {trackId:'ramp-a'});
+    assert.deepEqual(dj.getAudibleTrack(), {trackId:'ramp-a',country:true});
     dj.setVolume(0);
     assert.equal(dj.getAudibleTrack(), null, 'mute takes effect before the release heartbeat');
     assert.deepEqual(master.events.at(-1), { method: 'ramp', at: context.currentTime + .035, value: 0 });
@@ -334,16 +336,86 @@ test('two instances serialize ownership and missing assets leave another selecte
     assert.equal(contexts[1].sources.length, 2);
     assert.equal(contexts[1].sources[1].startedAt, end);
     assert.equal(contexts[1].sources[0].stops[0], end);
-    assert.deepEqual(djs[1].getAudibleTrack(), {trackId:'ramp-a'});
+    assert.deepEqual(djs[1].getAudibleTrack(), {trackId:'ramp-a',country:false});
     contexts[1].currentTime = end;
     assert.equal(djs[1].getAudibleTrack(), null, 'sequential handoff boundary has zero gain');
     contexts[1].currentTime = end + .05;
-    assert.deepEqual(djs[1].getAudibleTrack(), {trackId:'ramp-a'});
+    assert.deepEqual(djs[1].getAudibleTrack(), {trackId:'ramp-a',country:false});
     await until(() => djs[1].getState().planned === null);
     assert.equal(contexts[1].sources.length, 2);
   } finally {
     djs.forEach(dj => dj.dispose());
   }
+});
+
+test('Country folder membership stays independent of workload and validates content references',()=>{
+  const legacy=validateDjConfig(configured());
+  assert.equal(legacy.groups.ramp[0].country,false);
+  assert.deepEqual(legacy.countryOnly,[]);
+  const config=configured();
+  config.tracks.push(item('interlude',90));
+  config.country={tracks:['ramp-a','interlude'],during:['calm']};
+  const parsed=validateDjConfig(config);
+  assert.deepEqual(parsed.countryOnly.map(track=>track.id),['interlude']);
+  assert.equal(parsed.groups.ramp[0].country,true,'explicit workload placement retains Country identity');
+  for(const country of [{tracks:['missing'],during:[]},{tracks:['interlude','interlude'],during:[]},
+    {tracks:[],during:['cold']},{tracks:[],during:['calm','calm']},null]){
+    assert.throws(()=>validateDjConfig({...config,country}));
+  }
+  config.groups={calm:[],ramp:[],high:[]};
+  assert.equal(validateDjConfig(config).selected,true,'enabled Country-only library');
+  config.country.during=[];
+  assert.equal(validateDjConfig(config).selected,false,'no assigned or scheduled music');
+});
+
+test('normal songs take the first two turns, Country interludes yield to workload changes',async()=>{
+  const context=new AudioContext(true);
+  const config=configured();
+  config.tracks.push(item('interlude',90));
+  config.country={tracks:['interlude','high-a'],during:['calm']};
+  let now=0;
+  const dj=createAutomaticDj({contextFactory:()=>context,locks:singleLock(),now:()=>now,
+    storage:{getItem:()=>'.4'},fetchFile:fetchFixture(config),tickInterval:5,inspectDuration:async()=>40});
+  try{
+    dj.start();await until(()=>context.sources.length===1);
+    const firstEnd=context.sources[0].stops[0];
+    context.currentTime=firstEnd-5;
+    await until(()=>dj.getState().planned?.technique==='sequential-repeat');
+    assert.equal(dj.getState().planned.successorId,'calm-a');
+    context.currentTime=firstEnd+.01;
+    await until(()=>dj.getState().planned===null);
+    context.currentTime=context.sources[1].stops[0]-6;
+    await until(()=>dj.getState().planned?.successorId==='interlude');
+    const interlude=dj.getState().planned;
+    context.currentTime=interlude.startsAt+.05;
+    assert.deepEqual(dj.getAudibleTrack(),{trackId:'calm-a',country:false});
+    context.currentTime=interlude.endsAt+.01;
+    await until(()=>dj.getState().planned===null);
+    assert.deepEqual(dj.getAudibleTrack(),{trackId:'interlude',country:true});
+    dj.observe(observation(1,1));now=8100;
+    await until(()=>dj.getState().target==='ramp'&&dj.getState().planned?.successorId==='ramp-a');
+    const ramp=dj.getState().planned;
+    context.currentTime=ramp.endsAt+.01;
+    assert.deepEqual(dj.getAudibleTrack(),{trackId:'ramp-a',country:false});
+  }finally{dj.dispose();}
+});
+
+test('empty workload folder admits only an authorized Country pace',async()=>{
+  const context=new AudioContext(true);
+  const config=configured();
+  config.groups={calm:[],ramp:[],high:[]};
+  config.country={tracks:['high-a'],during:['ramp']};
+  let now=0;
+  const dj=createAutomaticDj({contextFactory:()=>context,locks:singleLock(),now:()=>now,
+    storage:{getItem:()=>'.4'},fetchFile:fetchFixture(config),tickInterval:5,inspectDuration:async()=>40});
+  try{
+    dj.start();await until(()=>dj.getState().status==='missing');
+    assert.equal(context.sources.length,0);assert.equal(dj.getAudibleTrack(),null);
+    dj.observe(observation(1,1));now=8100;
+    await until(()=>context.sources.length===1);
+    context.currentTime=1;
+    assert.deepEqual(dj.getAudibleTrack(),{trackId:'high-a',country:true});
+  }finally{dj.dispose();}
 });
 
 test('empty selections keep the slider at zero and avoid constructing a context', async () => {
