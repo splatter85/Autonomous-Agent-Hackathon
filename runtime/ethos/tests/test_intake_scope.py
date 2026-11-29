@@ -53,6 +53,28 @@ class IntakeScopeTest(unittest.TestCase):
                      self.root / 'roles/intake/AGENTS.md', self.root / 'current-objectives.json'):
             self.assertEqual(self.decision('write_file', path, content='blocked')['action'], 'block')
 
+    def test_a_finished_order_needs_the_exact_header_line_but_a_draft_does_not(self):
+        def write(content, path=None):
+            return self.decision('write_file', path or self.order, content=content)
+        for line in ('Work requested: Yes.', 'Work requested: No.', '**Work requested:** Yes.',
+                     '**Work requested:** No.'):
+            self.assertIsNone(write(f'# Work order 000001\n\n{line}\n\nbody\n\nEND OF ORDER\n'), line)
+        self.assertIsNone(write('# Work order 000001\r\n\r\nWork requested: Yes.\r\n\r\nEND OF ORDER\r\n'))
+        # an unfinished draft may use any header
+        self.assertIsNone(write('Work requested: maybe, still thinking\n'))
+        for header in ("Work requested: Yes, but nothing in it falls on the owner's approved list.",
+                       'Work requested: Yes', 'Work requested: Maybe.', 'Work requested: Yes. '):
+            result = write(f'# Work order 000001\n\n{header}\n\nEND OF ORDER\n')
+            self.assertEqual(result['action'], 'block', header)
+        self.assertEqual(write('# Work order 000009\n\nWork requested: Yes.\n\nEND OF ORDER\n')['action'], 'block')
+        self.assertEqual(write('# Work order 000001\nWork requested: Yes.\n\nEND OF ORDER\n')['action'], 'block')
+        message = write('# Work order 000001\n\nWork requested: Yes, partly.\n\nEND OF ORDER\n')['message']
+        self.assertIn('`# Work order 000001`', message)
+        self.assertIn('`Work requested: Yes.` or `Work requested: No.`', message)
+        self.assertIn('belongs in the body', message)
+        # review notes are not orders
+        self.assertIsNone(write('free text\n\nEND OF ORDER\n', self.root / 'review-pile/000001.md'))
+
     def test_sender_records_are_not_writable_or_readable_by_intake(self):
         records = self.root / 'sender-records'
         records.mkdir()

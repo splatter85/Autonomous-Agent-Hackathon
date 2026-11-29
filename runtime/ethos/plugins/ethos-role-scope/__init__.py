@@ -512,6 +512,18 @@ class RoleScope:
         elif tool_name not in NO_EFFECT:  # web research
             self._open()
 
+    def hint(self, role):
+        """Where the role's allowed commands live on this desk, shown after a refused command."""
+        peers = ','.join(p for p in PEERS[role] if p != 'intake')
+        runtime, desk = self.runtime, self.root
+        lines = [f'Allowed commands, run with the terminal tool: python -B {runtime / "objectives.py"} --root {desk} '
+                 f'status|task|... ; to message a peer role: python -B {runtime / "peer_send.py"} --root {desk} '
+                 f'--from-session {self.own[role]} --to {peers} --text-file <file in your writable area> '
+                 f'--operation-id <new id> (then --check <id>; never resend a sent or uncertain id).']
+        if role == 'worker':
+            lines.append(f'Also the operator scripts named in {desk / "operator" / "SKILLS.md"}.')
+        return ' '.join(lines)
+
     def __call__(self, *, tool_name='', args=None, session_id='', conversation_id='', **_):
         role = self.role_for(session_id, conversation_id)
         if role is None:
@@ -519,7 +531,10 @@ class RoleScope:
         try:
             self.check(role, tool_name, args)
         except Refused as exc:
-            return _block(role, str(exc))
+            reason = str(exc)
+            if tool_name == 'terminal' or tool_name not in ALLOWED[role]:
+                reason = f'{reason}. {self.hint(role)}'
+            return _block(role, reason)
         except Exception:
             return _block(role, 'path, run state or arguments do not meet the desk policy')
         return None
