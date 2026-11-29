@@ -37,5 +37,29 @@
     "matching_source_bindings": 84,
     "unchanged_other_records": 4
   },
-  "report_sha256": "a20d7ba380d66b1348b7f4d5868266bcb873fc133e5b60589a92dd1bbef1220a"
+  "report_sha256": "a20d7ba380d66b1348b7f4d5868266bcb873fc133e5b60589a92dd1bbef1220a",
+  "adapter_arrival_followup": {
+    "nav_commit": "cb3ddd22d398604ab649a1227e0c62f6ad9d7dff",
+    "source_commit": "034d7bc9f83dfd063b2955af33f2d7355a114111",
+    "run_id": "c21-visualizer-adapter-20261129",
+    "record_ids": [
+      "SRC-visualizer-campaign",
+      "JRN-visualizer-observations",
+      "JRN-visualizer-av-qualification",
+      "SURF-operators-workshop",
+      "GAP-bootstrap"
+    ],
+    "state": "queue-complete",
+    "maps_current": true,
+    "source_current": true,
+    "maintenance": "no-op",
+    "host_closeout": "closed",
+    "postcommit_readback": {
+      "result": "pass",
+      "receipt": "nav/adapter-arrival/committed-readback.json",
+      "queries": 8,
+      "matching_source_bindings": 68,
+      "unchanged_other_records": 7
+    }
+  }
 }

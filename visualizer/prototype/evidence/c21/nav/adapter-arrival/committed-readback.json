@@ -1,0 +1,120 @@
+{
+  "schema": "c21-committed-nav-independent-readback.v1",
+  "observed_utc": "2026-11-29T16:33:39.942112+00:00",
+  "host": "Windows Splatter",
+  "nav_commit": "cb3ddd22d398604ab649a1227e0c62f6ad9d7dff",
+  "frozen_source": "034d7bc9f83dfd063b2955af33f2d7355a114111",
+  "source_fingerprint": "eb0595c066b8c4fbfe7e52e6ec454665f7ec6a626a485c4bd2a1932cd49e4a67",
+  "run": "c21-visualizer-adapter-20261129",
+  "mode": "correction",
+  "queue_state": "queue-complete",
+  "source_correction_records_verified_against_submitted_text": [
+    "GAP-bootstrap",
+    "JRN-visualizer-av-qualification",
+    "JRN-visualizer-observations",
+    "SRC-visualizer-campaign",
+    "SURF-operators-workshop"
+  ],
+  "unselected_records_content_and_map_match": [
+    "SRC-bench-evidence",
+    "SRC-ethos-rule-books",
+    "SRC-prompt-sequence",
+    "SRC-shared-inbox",
+    "SRC-visualizer-awareness",
+    "SRC-visualizer-rig",
+    "SRC-visualizer-sound"
+  ],
+  "native_unresolved_paths": [],
+  "native_unresolved_records": [],
+  "queries": [
+    {
+      "query": "C21 integration",
+      "expected_first": "SRC-visualizer-campaign",
+      "actual_first": "SRC-visualizer-campaign",
+      "binding_counts": {
+        "unchanged-from-run-baseline": 7
+      },
+      "route_count": 7,
+      "review": "candidate",
+      "record_revision": "eb0595c066b8c4fbfe7e52e6ec454665f7ec6a626a485c4bd2a1932cd49e4a67"
+    },
+    {
+      "query": "pinned viewer export",
+      "expected_first": "SRC-visualizer-campaign",
+      "actual_first": "SRC-visualizer-campaign",
+      "binding_counts": {
+        "unchanged-from-run-baseline": 7
+      },
+      "route_count": 7,
+      "review": "candidate",
+      "record_revision": "eb0595c066b8c4fbfe7e52e6ec454665f7ec6a626a485c4bd2a1932cd49e4a67"
+    },
+    {
+      "query": "Hermes source badge",
+      "expected_first": "SURF-operators-workshop",
+      "actual_first": "SURF-operators-workshop",
+      "binding_counts": {
+        "unchanged-from-run-baseline": 9
+      },
+      "route_count": 9,
+      "review": "candidate",
+      "record_revision": "eb0595c066b8c4fbfe7e52e6ec454665f7ec6a626a485c4bd2a1932cd49e4a67"
+    },
+    {
+      "query": "Hermes maintained feed",
+      "expected_first": "JRN-visualizer-observations",
+      "actual_first": "JRN-visualizer-observations",
+      "binding_counts": {
+        "unchanged-from-run-baseline": 10
+      },
+      "route_count": 10,
+      "review": "candidate",
+      "record_revision": "eb0595c066b8c4fbfe7e52e6ec454665f7ec6a626a485c4bd2a1932cd49e4a67"
+    },
+    {
+      "query": "source-to-screen recovery",
+      "expected_first": "JRN-visualizer-observations",
+      "actual_first": "JRN-visualizer-observations",
+      "binding_counts": {
+        "unchanged-from-run-baseline": 10
+      },
+      "route_count": 10,
+      "review": "candidate",
+      "record_revision": "eb0595c066b8c4fbfe7e52e6ec454665f7ec6a626a485c4bd2a1932cd49e4a67"
+    },
+    {
+      "query": "actual Hermes browser qualification",
+      "expected_first": "JRN-visualizer-av-qualification",
+      "actual_first": "JRN-visualizer-av-qualification",
+      "binding_counts": {
+        "unchanged-from-run-baseline": 11
+      },
+      "route_count": 11,
+      "review": "candidate",
+      "record_revision": "eb0595c066b8c4fbfe7e52e6ec454665f7ec6a626a485c4bd2a1932cd49e4a67"
+    },
+    {
+      "query": "AV16 adapter source coverage",
+      "expected_first": "GAP-bootstrap",
+      "actual_first": "GAP-bootstrap",
+      "binding_counts": {
+        "unchanged-from-run-baseline": 7
+      },
+      "route_count": 7,
+      "review": "gap",
+      "record_revision": "eb0595c066b8c4fbfe7e52e6ec454665f7ec6a626a485c4bd2a1932cd49e4a67"
+    },
+    {
+      "query": "cross-process resume",
+      "expected_first": "GAP-bootstrap",
+      "actual_first": "GAP-bootstrap",
+      "binding_counts": {
+        "unchanged-from-run-baseline": 7
+      },
+      "route_count": 7,
+      "review": "gap",
+      "record_revision": "eb0595c066b8c4fbfe7e52e6ec454665f7ec6a626a485c4bd2a1932cd49e4a67"
+    }
+  ],
+  "semantic_scope": "Five specified adapter-arrival records independently compared with the approved report. All seven other records kept their prior text and map. The three earlier viewer revisions and four unrelated setup records retain their original semantic scope."
+}

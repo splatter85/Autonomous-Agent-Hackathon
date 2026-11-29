@@ -1,0 +1,51 @@
+{
+  "outcome": "pass",
+  "capturedAt": "2026-11-29T16:36:48.911383+00:00",
+  "comparisonBase": "034d7bc9f83dfd063b2955af33f2d7355a114111",
+  "comparedBoard": "docs/WORK_ITEMS.md",
+  "method": "Compared the current structured board to independent protected-field hashes from the committed baseline. Verified the latest five lifecycle receipts for each of the three updated items, including the final AV17 correction.",
+  "itemCount": 29,
+  "unchangedItems": 26,
+  "sameOrderedStageRows": 20,
+  "allItemsInOriginalOrderAndStatusesPreserved": true,
+  "stageOrderSha256": "410a8201b3cd530d3ef6948197e7babb88d61529fe9033026a8d9a451217be36",
+  "unrelatedRowsSha256": "c9a100fc8212fdde2229d6c747ffc08f85f448dd49ede2c3f309c03657f8cda6",
+  "resultBoardSha256": "3c31644fd69a21216923b85c1d9f31191bdeb22fae4e5ed61f646057dfea1aa0",
+  "allowedChanges": [
+    "next_action",
+    "extensions.checkpoint",
+    "extensions.progress",
+    "extensions.last_work_request"
+  ],
+  "reviews": [
+    {
+      "id": "agent-visualizer",
+      "displayLabel": null,
+      "status": "active",
+      "resultingRevision": "8c27d813b85598e47e167006a135c69fff8ecb82e511f13a08ba02ae4b1079ce",
+      "submit": "write-05d9def2d9b715f487fd344d",
+      "workRequestFingerprint": "df010cbbc31b61d7af5caa403b2effdc33110a48b75d25000bffed747cf3d0a7",
+      "nextAction": "C21 engineering and canonical pinned distribution are qualified. The supplied Hermes adapter passed an actual stable-desk source-to-screen and poll-recovery check; full AV16 still needs source coverage, consistent-cut, facet meaning and restart-history qualification. Then obtain owner visual/listening/fatigue acceptance. Keep one canonical viewer, per-entry adapters and release copies; no Codex deployment or new polish scope."
+    },
+    {
+      "id": "agent-visualizer-av11",
+      "displayLabel": "AV16",
+      "status": "blocked",
+      "resultingRevision": "836601457e2cb6f00b50a5fb354b2702a1259a61709c302b028e6e844ea779ba",
+      "submit": "write-8e326648e22d754e65ecb8d3",
+      "workRequestFingerprint": "22e03c13d2b601305ed7aff5de469fbab66156b02ff510fad651f567d5bbd0e6",
+      "nextAction": "Qualify and repair the supplied Hermes adapter's partial/malformed input coverage, consistent snapshot cut, facet meaning and file-mode restart history. Bounded actual transport now passes; do not present that as full AV16. See c21-adapter-qualification.md and its independent review. Codex retains a separate adapter; canonical static source stays disabled."
+    },
+    {
+      "id": "agent-visualizer-av12",
+      "displayLabel": "AV17",
+      "status": "active",
+      "resultingRevision": "b17c99e9970e94851492a719bd6c66723bb38f15bf4991b3d95b034cbe4a7ee6",
+      "submit": "write-ab8557cf754282b11921602e",
+      "workRequestFingerprint": "cd63d54fd76c1ce057da6b3e177213474607754001098cc0682e2e86e995a721",
+      "nextAction": "Use C21 canonical viewer for owner visual acceptance and AV11/AV15 listening/fatigue review. The supplied Hermes adapter passed a stable-desk connection and poll recovery; complete its AV16 input-coverage, consistent-cut and restart-history qualification separately. Engineering defects in D/C21 are independently closed. Do not repeat qualified A-D or start unrelated backlog proposals."
+    }
+  ],
+  "qualification": "The three records retain the stable actual Hermes transport and poll recovery result, AV16 coverage/consistent-cut/restart gates, and outstanding owner visual/listening/fatigue acceptance.",
+  "shutdown": "The QA harness terminated and waited for its own temporary adapter child. A subsequent Win32 process query found no such Python server serving the qualified viewer release. No existing desk/service lifecycle or configuration action was issued."
+}
