@@ -9,7 +9,7 @@ EXPECTED_COMPONENTS = {'OPERATOR.md', 'SKILLS.md', 'LESSONS.md',
                        'DIRECTOR_ADVICE.md', 'ITERATIVE_RESEARCH.md', 'TASK_BOUNDARY.md', 'README.md'}
 # Prompt 3 skill procedures the menu may link, exactly.
 RECEIVING_SKILLS = {'receiving/MATCH_SHIPMENT.md', 'receiving/RECONCILE_AND_REPORT.md',
-                    'receiving/DELIVER_RESULT.md'}
+                    'receiving/DELIVER_RESULT.md', 'calendar/CALENDAR_INVITES.md'}
 
 
 class OperatorSourceTest(unittest.TestCase):
