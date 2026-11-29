@@ -649,10 +649,24 @@ class BootstrapComposeProjectTest(unittest.TestCase):
             with self.assertRaises(bootstrap.SetupError) as refused:
                 bootstrap.start_mailpit(None, None, bootstrap.PROJECT, self.desk)
             self.assertIn('stale mail.json', refused.exception.problem)
-            self.configured.clear()  # no container at all: its last ports are unknown
-            with self.assertRaises(bootstrap.SetupError):
-                bootstrap.start_mailpit(None, None, bootstrap.PROJECT, self.desk)
         self.assertFalse([c for c in self.calls if 'up' in c])
+
+    def live_desk_rerun(self):
+        """The machine's own desk (not the default path) re-runs Setup with its mail.json after a stop."""
+        (self.desk / 'mail.json').write_text(json.dumps({'smtp_host': '127.0.0.1', 'smtp_port': 57394,
+                                                         'mailpit_http': 'http://127.0.0.1:57395'}))
+        with mock.patch.object(bootstrap.subprocess, 'run', side_effect=self.fake_run):
+            ports = bootstrap.start_mailpit(None, None, bootstrap.PROJECT, self.desk)
+        # no evidence of another desk: the pre-change behaviour (`up` as before, Docker picks the ports)
+        self.assertEqual(self.envs, [{'AGENTWARE_SMTP_PORT': '', 'AGENTWARE_HTTP_PORT': ''}])
+        return ports
+
+    def test_the_live_desk_reruns_after_compose_down_removed_its_container(self):
+        self.assertEqual(self.live_desk_rerun()['smtp'], '127.0.0.1:49101')  # no container at all
+
+    def test_the_live_desk_reruns_when_its_container_had_docker_picked_ports(self):
+        self.configured[bootstrap.PROJECT] = {'1025': '', '8025': ''}  # stopped, HostPort left empty
+        self.assertEqual(self.live_desk_rerun()['smtp'], '127.0.0.1:49101')
 
     def test_the_environment_project_is_not_an_explicit_default(self):
         with mock.patch.dict(os.environ, {'AGENTWARE_COMPOSE_PROJECT': bootstrap.PROJECT}), \

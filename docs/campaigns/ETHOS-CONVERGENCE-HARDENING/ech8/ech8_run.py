@@ -395,8 +395,8 @@ def isolated_env(cfg: dict) -> dict:
             'HERMES_GATEWAY_LOCK_DIR': str(Path(cfg['hermes_home']) / 'gateway-locks')}
 
 
-CREDENTIAL_SUFFIXES = ('_API_KEY', '_TOKEN', '_SECRET')
-PROVIDER_PREFIXES = ('OPENAI_', 'ANTHROPIC_', 'OPENROUTER_', 'DEEPSEEK_')
+CREDENTIAL_SUFFIXES = ('_KEY', '_TOKEN', '_SECRET', '_PASSWORD', '_CREDENTIALS')
+PROVIDER_PREFIXES = ('OPENAI_', 'ANTHROPIC_', 'OPENROUTER_', 'DEEPSEEK_', 'AWS_')
 
 
 def is_credential(name: str) -> bool:

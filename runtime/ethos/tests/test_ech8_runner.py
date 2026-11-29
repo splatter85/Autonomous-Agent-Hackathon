@@ -420,13 +420,18 @@ class ExecTest(Base):
         shell = {'OPENAI_API_KEY': 'k1', 'OPENAI_BASE_URL': 'u', 'ANTHROPIC_API_KEY': 'k2', 'ANTHROPIC_AUTH': 'a',
                  'OPENROUTER_API_KEY': 'k3', 'DEEPSEEK_API_KEY': 'k4', 'DeepSeek_Region': 'r',
                  'HF_TOKEN': 't', 'GITHUB_TOKEN': 't2', 'SOME_SECRET': 's', 'GEMINI_API_KEY': 'g',
-                 'ECH8_KEEP_ME': 'kept'}
+                 'SSH_SIGNING_KEY': 'k5', 'DB_PASSWORD': 'p', 'AZURE_CREDENTIALS': 'c', 'AWS_REGION': 'r2',
+                 'AWS_PROFILE': 'r3', 'GOOGLE_APPLICATION_CREDENTIALS': 'C:/x.json',
+                 'ECH8_KEEP_ME': 'kept', 'HERMES_GIT_BASH_PATH': 'C:/git/bash.exe', 'HTTPS_PROXY': 'http://p:1',
+                 'NO_PROXY': 'localhost', 'SystemRoot': 'C:/Windows'}
+        kept = {'ECH8_KEEP_ME', 'HERMES_GIT_BASH_PATH', 'HTTPS_PROXY', 'NO_PROXY', 'SYSTEMROOT'}
         with mock.patch.dict(runner.os.environ, shell), \
                 mock.patch.object(runner.subprocess, 'run', side_effect=self.fake):
             runner.main(['exec', '--attempt', str(self.attempt), '--', 'hermes', 'model'])
             direct = runner.env_for(self.config)
         for env in (self.envs[0], direct):
-            self.assertEqual([k for k in shell if k in env], ['ECH8_KEEP_ME'])
+            names = {k.upper() for k in env}
+            self.assertEqual({k.upper() for k in shell if k.upper() in names}, kept)
             self.assertIn('PATH', {k.upper() for k in env})
             self.assertEqual(env['HERMES_HOME'], self.config['hermes_home'])
 

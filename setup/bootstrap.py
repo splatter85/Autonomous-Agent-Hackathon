@@ -218,13 +218,14 @@ def mail_config_names(desk: Path, ports) -> bool:
         return False
 
 
-def configured_ports(project: str) -> dict:
+def configured_ports(project: str) -> dict | None:
     """The host ports a project's (possibly stopped) Mailpit container was created with, as HOST:PORT, read from
-    `docker inspect` (read-only); {} when there is no single container or a port was left to Docker."""
+    `docker inspect` (read-only). None when that is no evidence either way: no single container (after
+    `docker compose down`) or ports left to Docker (an empty HostPort)."""
     ids = run(['docker', 'ps', '-a', '-q', '--filter', f'label=com.docker.compose.project={project}',
                '--filter', 'label=com.docker.compose.service=mailpit']).stdout.split()
     if len(ids) != 1:
-        return {}
+        return None
     try:
         bindings = json.loads(run(['docker', 'inspect', '--format', '{{json .HostConfig.PortBindings}}',
                                    ids[0]]).stdout or 'null') or {}
@@ -232,11 +233,11 @@ def configured_ports(project: str) -> dict:
         for name, inner in (('smtp', '1025'), ('http', '8025')):
             [binding] = bindings[f'{inner}/tcp']
             if not str(binding.get('HostPort') or '').isdigit():
-                return {}
+                return None
             ports[name] = f'{binding.get("HostIp") or "127.0.0.1"}:{binding["HostPort"]}'
         return ports
     except (ValueError, KeyError, TypeError, AttributeError):
-        return {}
+        return None
 
 
 def start_mailpit(smtp_port: int | None = None, http_port: int | None = None, project: str = PROJECT,
@@ -248,7 +249,9 @@ def start_mailpit(smtp_port: int | None = None, http_port: int | None = None, pr
     running one is refused. One Mailpit and its desk mailbox serve one desk: a second desk's watcher would
     read the same mailbox. So the default project, running or stopped (`up` revives its mailbox volume), serves
     another desk than the default one only when that desk's mail.json names its running ports, or, stopped,
-    the ports its container was last created with (then `up` reuses those ports, so nothing is recreated), or when
+    the ports its container was last created with (then `up` reuses those ports, so nothing is recreated); with no
+    such evidence (no container after `down`, or Docker-picked ports) a desk with a mail.json keeps the earlier
+    behaviour, since it may be the machine's own desk that owns the project's volume; or when
     the owner names the default project on purpose with the --compose-project flag (explicit_project); any other
     desk gives its own --compose-project and ports."""
     cmd = ['docker', 'compose', '-p', project, '-f', str(COMPOSE)]
@@ -279,7 +282,9 @@ def start_mailpit(smtp_port: int | None = None, http_port: int | None = None, pr
                        f'{desk.as_posix()}, which has no mail.json of its own: it may be another desk\'s Mailpit')
         elif not running.get('smtp'):
             last = configured_ports(project)
-            if not (last and mail_config_names(desk, last)):
+            if last is None:
+                problem = None  # no evidence of another desk: the earlier behaviour for the desk with a mail.json
+            elif not mail_config_names(desk, last):
                 problem = (f'{desk.as_posix()}/mail.json is a stale mail.json: it does not name the ports the stopped '
                            f'Mailpit of Compose project {project} was last created with '
                            f'({last.get("smtp", "unknown")} / {last.get("http", "unknown")}); starting it would revive '
