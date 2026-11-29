@@ -21,7 +21,7 @@ SID = 'local-' + 'a' * 64
 
 class IntakeScopeTest(unittest.TestCase):
     def setUp(self):
-        base = Path(os.environ['TMPDIR']).resolve()
+        base = Path((os.environ.get('TMPDIR') or tempfile.gettempdir())).resolve()
         self.assertFalse(base.is_relative_to(ROOT.parents[1]))
         temp = tempfile.TemporaryDirectory(dir=base)
         self.addCleanup(temp.cleanup)

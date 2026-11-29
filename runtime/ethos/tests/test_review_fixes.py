@@ -169,7 +169,7 @@ class StopHonesty(unittest.TestCase):
         from unittest.mock import patch
         clock = [1000.0]
         runs = []
-        with tempfile.TemporaryDirectory(dir=Path(os.environ['TMPDIR']).resolve()) as tmp:
+        with tempfile.TemporaryDirectory(dir=Path((os.environ.get('TMPDIR') or tempfile.gettempdir())).resolve()) as tmp:
             root = Path(tmp)
             directory = root / '.monitor'
             directory.mkdir()
