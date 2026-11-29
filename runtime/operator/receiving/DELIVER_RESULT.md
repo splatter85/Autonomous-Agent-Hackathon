@@ -31,7 +31,7 @@ A terminal with Python 3.12 or later, and the desk's Mailpit on loopback: SMTP f
 
    `--dry-run` writes the copy without sending. Before sending, the script records the reply as pending, together with its Message-ID, recipient, subject and body digest.
 4. Read the result:
-   - `sent`: record the reply's Message-ID as evidence.
+   - `sent`: record the reply copy `output/replies/N.eml` as evidence; the ledger keeps its Message-ID.
    - `already-sent`: it went out before. Do not send again.
    - Exit 3, `uncertain`: run `reply.py --root DESK check --order N --mailpit http://127.0.0.1:HTTP_PORT`. `check` records the reply as sent only when a Mailpit message matches its Message-ID, recipient and subject.
      - If nothing matches, delivery is still uncertain, because not finding it proves nothing. **Never resend on your own.** Record a dependency in the task for the Director or the owner, and keep other work moving.
