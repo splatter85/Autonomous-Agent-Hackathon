@@ -47,3 +47,12 @@ Ordinary queued Crosstalk between this Claude chat (`claude:a8710436-8b53-4f3d-b
 Rick decided that the planned judge setup excludes Crosstalk steering: each harness runs independently, and the labelled cross-harness acknowledgment is managed separately by EUTONOS. Codex plan delta `b1c6c2c498c904fff07f2b47cbfb0b4805f1dbb2`, `CAMPAIGN.md` sha256 `845849099d14979fc17f3a40fe62fc2be9786308cccc8b8701f61a9f512bef0f` (as reported by Codex; not yet verified by Hermes).
 
 ECH-2 Hermes evidence: [ECH2_BASELINE.md](ECH2_BASELINE.md).
+
+## ECH-9 receiving-core pilot (planned, owner-approved 2026-11-29)
+
+Rick approved a pilot inside ECH-9; nothing is activated. Master: Codex planning commit `959f0acce2eb53444371d9e02fac3635291bc851`, `CAMPAIGN.md` section "ECH-9", sha256 `df06eec9316f2f43d96ad9d497b4607d183ee4cf1c0ae3bbfb35eae819bfc73b`. It starts only after both ECH-8 baseline closeouts are verified, and it comes before ECH-10. The ECH-8 baselines are kept for comparison and rollback; only a qualified post-pilot revision replaces a baseline for judging.
+
+1. One shared pure calculation of a SKU's ordered, shipped and counted quantities, starting with a single shipment and unique rows. A missing row stays distinct from zero; units are compared only under agreed rules. Duplicate rows, partial or unfamiliar units and multi-shipment revisions stay on each host's existing path until agreed and tested.
+2. Agree the canonical source and attribution first. Both hosts call the same pinned implementation through their normal receiving tools. Each keeps its own source authorization, parsing, report format, queue, owner controls, state and reply receipts. No new durable schema or service.
+3. Compare the shared calculation against each native one in disposable shadow runs that write no second report and send no second reply, using independent answers from the frozen cases. Resolve any unexplained change before promotion.
+4. Integrate and verify one host at a time, with non-author checks and separate native evidence of an agreeing report and one correctly threaded reply. A path that cannot be qualified keeps its pre-pilot revision and the incomplete pilot is recorded. A rollback preserves the latest owner hold and send receipts.

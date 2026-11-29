@@ -3562,13 +3562,19 @@
           },
           "events": [],
           "profile": "eutonos.work-attribution.v1"
+        },
+        "last_work_request": "d0fc2ac3e4da45f867d35917a2668b47fdba5bc15c22239344fc7363442dd93e",
+        "progress": {
+          "basis": "Stage not started; pilot planned.",
+          "percent": 0,
+          "updated_on": "2026-11-29"
         }
       },
       "id": "ethos-convergence-hardening-9",
       "next_action": "Require both prior local stage closeouts and RAM references before joint advancement.",
       "parent_id": "ethos-convergence-hardening",
       "status": "planned",
-      "summary": "Remove unnecessary complexity only with evidence, preserve qualified behavior, compare runtime overhead and maintenance burden, rerun affected cases.",
+      "summary": "Remove unnecessary complexity only with evidence, preserve qualified behavior, compare runtime overhead and maintenance burden, rerun affected cases. Planned, owner-approved 2026-11-29: a shared receiving-core pilot (Codex planning commit 959f0acce2eb53444371d9e02fac3635291bc851, CAMPAIGN.md ECH-9 section, SHA-256 df06eec9316f2f43d96ad9d497b4607d183ee4cf1c0ae3bbfb35eae819bfc73b). One shared pure per-SKU ordered/shipped/counted calculation, called through both native receiving tools. It starts only after both ECH-8 baseline closeouts are verified and comes before ECH-10. The ECH-8 baselines are kept; only a qualified post-pilot revision replaces a baseline for judging.",
       "title": "ECH-9 — Simplify and optimize",
       "type": "stage"
     },
