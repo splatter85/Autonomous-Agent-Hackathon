@@ -1,0 +1,10 @@
+{
+    "sourceCommit":  "c87828096a3c27cc706d4e934f77c2f7df15a589",
+    "passed":  true,
+    "record":  "RAM/record-b9fc1a10961bd93e89f694446f0dda094d96a98f39348e98fa36999f9ecc202d.json",
+    "revision":  1,
+    "memoryId":  "closeout-08e24dc01b0836243b2a",
+    "sourcePins":  15,
+    "unfinished":  false,
+    "sha256":  "7fad800063d3d8fff19db52d4c858769ed88fb8c5990acee8219a86cd29b19c3"
+}

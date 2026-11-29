@@ -81,4 +81,6 @@ Run `package-g-final-20261129` is queue-complete with source/maps current, no ac
 
 [Independent NAV readback](nav-final/readback.json), [native status](nav-final/status.json), [submitted correction](nav-final/report.json) and [host closeout](nav-final/host-closeout.json) retain the exact evidence. The host closed at generation 2 and released all eight reserved paths. Native mechanical completion is separate from owner semantic/visual acceptance.
 
-Final source-pinned RAM and the records-only publication are reported below after exact readback; they do not change the qualified runtime.
+### Final RAM closeout
+
+Memory `closeout-08e24dc01b0836243b2a`, revision 1, landed with closeout `closeout-cli-ddf5534501261116432bea26`. All 15 source Git blob pins match the published NAV checkpoint `c87828096a3c27cc706d4e934f77c2f7df15a589`. [RAM readback](ram-final/readback.json) records the verified identity and SHA-256. Native board link is retained; no campaign was reopened. This records-only successor does not change the qualified runtime.
