@@ -198,6 +198,43 @@ class RoleScopeTest(unittest.TestCase):
         for extra in ({'background': True}, {'pty': True}, {'workdir': str(self.root / 'output')}):
             self.assertEqual(self.sh(allowed[0], **extra)['action'], 'block', extra)
 
+    def test_reconcile_and_ledger_path_options_are_checked_like_other_paths(self):
+        base = '--po P --from-ledger '
+        for rest in (
+                base + '--purchase-order records/PO-1/purchase-order.csv --dock-count output/dock.csv --out output/ok.md',
+                '--po P --purchase-order output/po.csv --dock-count output/dock.csv --slip S1=output/slip.csv '
+                '--out output/report.md'):
+            self.assertIsNone(self.sh(self.cmd('reconcile', rest)), rest)
+        for rest in (
+                base + '--purchase-order output/po.csv --dock-count output/dock.csv --out output/receiving-ledger.json',
+                base + '--purchase-order output/po.csv --dock-count output/dock.csv --out output/replies/x.eml',
+                base + '--purchase-order output/po.csv --dock-count output/dock.csv --out roles/director/x.md',
+                base + '--purchase-order output/po.csv --dock-count output/dock.csv --out output/AGENTS.md',
+                base + '--purchase-order output/po.csv --dock-count output/dock.csv --verify-report .monitor/r.md',
+                base + '--purchase-order .monitor/x.csv --dock-count output/dock.csv',
+                base + '--purchase-order output/po.csv --dock-count inbox/000001/ticket.md',
+                '--po P --purchase-order output/po.csv --dock-count output/dock.csv --slip S1=originals/000002/t.md',
+                '--po P --purchase-order output/po.csv --dock-count output/dock.csv --slip nopath'):
+            self.assertEqual((self.sh(self.cmd('reconcile', rest)) or {}).get('action'), 'block', rest)
+        self.assertEqual(self.sh(self.cmd('ledger', 'register --order 1 --slip inbox/000001/ticket.md --po P '
+                                                    '--shipment S --route email'))['action'], 'block')
+
+    def test_no_role_writes_claude_or_hermes_notes(self):
+        for sid, folder in ((WORKER, 'output'), (DIRECTOR, 'roles/director')):
+            for name in ('CLAUDE.md', 'claude.md', 'HERMES.md', 'hermes.MD'):
+                self.blocked('write_file', f'{folder}/{name}', sid=sid, content='x')
+
+    def test_terminal_timeout_is_a_small_whole_number(self):
+        line = self.cmd('objectives', 'status')
+        self.assertIsNone(self.sh(line, timeout=600))
+        for bad in (601, 86400, 0, -1, 1.5, '60', True, [1]):
+            self.assertEqual(self.sh(line, timeout=bad)['action'], 'block', bad)
+
+    def test_whitespace_and_commas_in_a_read_or_search_path_are_refused(self):
+        for tool in ('read_file', 'search_files'):
+            for name in ('output/a b.md', 'output/a,b.md', 'output/ x', 'output/x\t'):
+                self.assertIn('whitespace', self.blocked(tool, self.root / name))
+
     def peer(self, rest):
         return f'python -B {(ROOT / "peer_send.py").as_posix()} --root {self.root.as_posix()} {rest}'
 
@@ -315,6 +352,11 @@ class RoleScopeTest(unittest.TestCase):
         self.assertEqual(hook(tool_name='read_file', args={}, session_id=WORKER)['action'], 'block')
         self.assertEqual(hook(tool_name='read_file', args={}, session_id='x', conversation_id=WORKER)['action'], 'block')
         self.assertIsNone(hook(tool_name='terminal', args={'command': 'anything'}, session_id=OTHER))
+        with self.assertLogs(plugin.logger, 'ERROR') as logs:
+            plugin.register(Ctx({'desk_root': str(self.root), 'ethos_runtime': str(ROOT),
+                                 'worker_session_id': WORKER, 'director_session_id': WORKER}))
+        self.assertTrue(any('CONFIGURATION ERROR' in m and 'director' in m and 'continuity' in m
+                            for m in logs.output), logs.output)
         none = Ctx({'desk_root': str(self.root), 'ethos_runtime': str(ROOT)})
         with self.assertLogs(plugin.logger, 'ERROR'):
             plugin.register(none)

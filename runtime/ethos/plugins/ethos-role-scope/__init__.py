@@ -32,7 +32,9 @@ ALL_ROLES = ('worker', 'director', 'continuity', 'intake')
 NO_READ = frozenset({'inbox', 'originals', 'desk-drop'})
 # The no-resend ledger and the sent copies are written only by the reviewed receiving scripts.
 SCRIPT_OWNED = frozenset({('output', 'receiving-ledger.json'), ('output', 'receiving-ledger.json.tmp')})
-NOTES = frozenset({'agents.md', 'agents.override.md'})
+NOTES = frozenset({'agents.md', 'agents.override.md', 'claude.md', 'hermes.md'})
+# A foreground terminal command is capped so Hermes cannot promote a long one to a background process.
+MAX_TIMEOUT = 600
 
 ARGUMENTS = {
     'read_file': {'path', 'offset', 'limit'},
@@ -396,6 +398,21 @@ class RoleScope:
                 raise Refused('expected a 32-digit native admission ID')
             if '--session' in values and values['--session'] != [self.own[role]]:
                 raise Refused('--session must be this role\'s enrolled session')
+        if script == 'reconcile':
+            for option in ('--out', '--verify-report'):
+                for value in values.get(option, []):
+                    self._writable('worker', self._desk_file(value))
+            for option in ('--purchase-order', '--dock-count'):
+                for value in values.get(option, []):
+                    self._readable(self._desk_file(value))
+            for value in values.get('--slip', []):
+                shipment, equals, path = value.partition('=')
+                if not equals or not shipment:
+                    raise Refused('--slip expects SHIPMENT=PATH')
+                self._readable(self._desk_file(path))
+        if script == 'ledger' and sub == 'register':
+            for value in values.get('--slip', []):
+                self._readable(self._desk_file(value))
         if script == 'reply' and sub == 'send':
             body = values.get('--body-file', [''])[0]
             self._writable('worker', self._desk_file(body))
@@ -414,6 +431,9 @@ class RoleScope:
     def _terminal(self, role, args):
         if args.get('background') or args.get('pty') or args.get('persist_on_release'):
             raise Refused('background and interactive terminals are not allowed')
+        timeout = args.get('timeout')
+        if timeout is not None and (type(timeout) is not int or not 0 < timeout <= MAX_TIMEOUT):
+            raise Refused(f'timeout must be a whole number of seconds, at most {MAX_TIMEOUT}')
         workdir = args.get('workdir')
         cwd = self.root if role == 'worker' else self.root / 'roles' / role
         if workdir not in (None, '') and not _same(workdir, cwd):
@@ -430,6 +450,8 @@ class RoleScope:
             raise Refused('arguments must be an object')
         if tool_name in ARGUMENTS and set(args) - ARGUMENTS[tool_name]:
             raise Refused('argument not allowed')
+        if tool_name in ('read_file', 'search_files') and re.search(r'[\s,]', str(args.get('path', ''))):
+            raise Refused('whitespace and commas are not allowed in a path')
         if tool_name == 'read_file':
             p, parts = self._readable(args.get('path'))
             self._chain(parts[:-1])
@@ -501,10 +523,14 @@ def configured_sessions(ctx):
         if sid in (None, ''):
             continue
         if not isinstance(sid, str) or not SESSION.fullmatch(sid) or sid in sessions:
-            logger.error('ethos-role-scope: %s_session_id is not one exact local-<64 hex> session; '
-                         'that role is NOT guarded', role)
+            logger.error('ethos-role-scope: %s_session_id is not one exact local-<64 hex> session, or repeats '
+                         'another role's; that role is NOT guarded', role)
             continue
         sessions[sid] = role
+    unguarded = [role for role in ROLES if role not in sessions.values()]
+    if unguarded:
+        logger.error('ethos-role-scope: CONFIGURATION ERROR: roles with no guarded session: %s',
+                     ', '.join(unguarded))
     return sessions
 
 
