@@ -41,6 +41,8 @@ output/replies/ORDER-destination.eml. Finding nothing, or a message it cannot re
 is. A mismatch in any header or the body is flagged for the owner and never proves anything; more than one
 proven copy is "duplicate", flagged. check writes only the ledger and the destination copy. Only the owner
 can release a pending or accepted reply for one resend: settle --not-sent --owner-confirmed --reference.
+Until that resend, check still reads the destination for the settled attempt: one proven copy revokes the
+release (sent; two are duplicate), keeping the settlement under settlement_revoked, so it is never resent.
 """
 import argparse
 import hashlib
@@ -668,7 +670,7 @@ def check(root: Path, *, order: str, mailpit: str | None = None, get=None) -> di
     if not reply.get('reply_message_id'):
         if endpoint_error:
             raise endpoint_error
-        return {'order': order, 'state': reply.get('state', 'none'), 'found': 0, 'matched': 0,
+        return {'order': order, 'state': reply.get('state', 'none'), 'found': 0, 'proven': 0, 'matched': 0,
                 'current_proof': 'absent', 'note': 'no reply was attempted'}
     observed = _attempt(reply)   # the attempt this evidence is about
     if endpoint_error:
@@ -698,9 +700,24 @@ def check(root: Path, *, order: str, mailpit: str | None = None, get=None) -> di
                          + (evidence['held'] or {'mismatch': 'a mismatching copy', 'duplicate': 'a second copy',
                                                  'none': 'the reply is no longer found'}[status])
                          + '; the reply is not reported as sent until a check proves it again')
+        # An owner settlement of this same attempt rests on "not delivered" (re-reservation archives it, so a
+        # settlement here is always this attempt's). Proof of delivery revokes the release; anything short of
+        # proof leaves the owner's decision standing, flagged when the destination casts doubt on it.
+        settled = current and reply['state'] == 'not-sent' and bool(reply.get('settled_from'))
+        if settled and status in ('mismatch', 'held'):
+            flags.append('the owner release of this reply may rest on a premise the destination now contradicts: '
+                         + (evidence['held'] or "a copy with this reply's Message-ID was delivered")
+                         + '; the release stays, but confirm with the owner before any resend')
         changed = current and reply.get('check_flags', []) != flags
         already = reply['state'] == 'sent' and before.get('unique')
-        if current and outcome and reply['state'] in CHECKABLE and not (outcome == 'sent' and already):
+        if current and outcome and (reply['state'] in CHECKABLE or settled) and not (outcome == 'sent' and already):
+            if settled:
+                reply['settlement_revoked'] = {'settled_from': reply.pop('settled_from'),
+                                               'settled_by_owner': reply.pop('settled_by_owner', None),
+                                               'evidence': status}
+                flags.append('the owner release of this reply is revoked: the destination shows this attempt '
+                             + ('delivered once' if outcome == 'sent' else f'delivered {len(proven)} times')
+                             + '; never resend')
             destination = {'unique': outcome == 'sent', 'count': len(proven), 'status': status,
                            'mailpit_ids': [row.get('ID') for row, _ in proven]}
             if outcome == 'sent':
@@ -717,10 +734,12 @@ def check(root: Path, *, order: str, mailpit: str | None = None, get=None) -> di
         if changed:
             reply['check_flags'] = flags
             ledger_module.save(root, ledger)
-    # found counts only copies proven now (None when the count is unknown); matched counts every copy with the
-    # reply's Message-ID; current_proof names what the destination shows now, whatever the (historical) state.
+    # found counts copies proven now, and is None whenever the result is not a clean count (unknown, or a
+    # mismatch beside any proven copy), so it never reads as verification; proven and matched keep the counts.
+    # current_proof names what the destination shows now, whatever the (historical) state.
     result = {'order': order, 'message_id': reply['reply_message_id'],
-              'found': None if evidence['held'] else len(proven), 'matched': evidence['found'],
+              'found': None if status in ('held', 'mismatch') else len(proven), 'proven': len(proven),
+              'matched': evidence['found'],
               'current_proof': CURRENT_PROOF[status],
               'partial': len(evidence['mismatched']), 'body_verified': evidence['body_verified'],
               'verified': len(proven), 'unclassified': evidence['unclassified'], 'held': bool(evidence['held']),
@@ -741,7 +760,7 @@ def check(root: Path, *, order: str, mailpit: str | None = None, get=None) -> di
         result['note'] = ' '.join(notes)
     if not current:
         result.pop('destination_copy', None)
-        result.update(found=None, matched=None, current_proof='unknown', partial=0, body_verified=0, verified=0,
+        result.update(found=None, proven=None, matched=None, current_proof='unknown', partial=0, body_verified=0, verified=0,
                       unclassified=0, held=True, flags=[], note=(
             'the reply was reserved again while Mailpit was read, so this evidence was about an earlier attempt and '
             'was not applied. Run check again; do not resend'))
