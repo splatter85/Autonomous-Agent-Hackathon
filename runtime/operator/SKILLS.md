@@ -18,3 +18,11 @@ Use the Worker's existing native discovery for additional installed skills. This
 | Deliver the result | The report is verified: reply in the same thread to the original email sender, or leave a desk drop's report in the output folder. | [Deliver the result](receiving/DELIVER_RESULT.md) |
 
 A shipment order usually uses all three, in this order. Each script works only on desk paths outside `inbox/`, `originals/` and `desk-drop/`, and makes no model call.
+
+## Calendar
+
+| Skill | Open when | Procedure |
+| --- | --- | --- |
+| Calendar invitations | An approved order is about a meeting or carries a calendar file. Inspect it, then book it, ask the original sender for a new time, or report it. | [Calendar invitations](calendar/CALENDAR_INVITES.md) |
+
+The script works under the same desk path rules, reads the invitation without changing it, and writes only `output/calendar/`.

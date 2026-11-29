@@ -50,6 +50,24 @@ class FakeGateway:
         return [c for c in self.calls if c[0] == 'prompt.submit']
 
 
+class GatewayTransportTest(unittest.TestCase):
+    def test_a_dropped_socket_is_a_transport_error_not_an_exception(self):
+        from websockets.exceptions import ConnectionClosedError
+
+        class Closing:
+            async def send(self, _text):
+                pass
+
+            async def recv(self):
+                raise ConnectionClosedError(None, None)
+
+        gw = monitor.Gateway(Closing())
+        result, error = asyncio.run(gw.rpc('prompt.submit', session_id='x'))
+        self.assertIsNone(result)
+        self.assertIn('transport error', error)
+        self.assertTrue(gw.transport_failed)
+
+
 class MonitorTest(unittest.TestCase):
     def setUp(self):
         scratch = tempfile.TemporaryDirectory(dir=Path(os.environ['TMPDIR']).resolve())
@@ -644,6 +662,13 @@ class MonitorTest(unittest.TestCase):
         objectives.set_task(self.root, 'next', None, None, [], [], True)
         self.assertEqual(monitor.worker_order_scan(self.root, objectives.load(self.root)), (None, []),
                          'a parked task order is not offered again')
+        import io
+        from contextlib import redirect_stdout
+        out = io.StringIO()
+        with redirect_stdout(out):
+            monitor.status(self.root)
+        self.assertIn({'issue': 'Worker tasks parked while waiting; the Worker resumes them',
+                       'parked_tasks': ['pending']}, json.loads(out.getvalue())['attention'])
         objectives.resume_parked(self.root, 'pending', WORKER)
         self.assertEqual(objectives.load(self.root)['current_task']['state'], 'open')
 
@@ -907,6 +932,51 @@ class MonitorTest(unittest.TestCase):
         self.assertEqual(record['released'], ['intake:000001'])
         self.assertTrue(record['submitted'])
 
+    def test_a_failed_read_never_releases_a_parked_item(self):
+        self.exhaust()
+        self.once('intake', gw=FakeGateway(admission_id='note'))
+        parked = self.receipts()['intake:000001']['parked']
+        order = self.root / 'work-orders' / '000001' / 'order.md'
+        order.parent.mkdir(parents=True)
+        order.write_text('# Work order 000001\n', encoding='utf-8')  # a real change...
+        desk = self.root / 'current-objectives.json'
+        good = desk.read_bytes()
+        desk.write_text('{truncated', encoding='utf-8')  # ...seen through an unreadable desk record
+        self.assertIsNone(monitor.park_fingerprint(self.root, monitor.read_json(desk, {}), 'intake:000001'))
+        self.once('intake')
+        self.assertEqual(self.receipts()['intake:000001']['parked'], parked)
+        desk.write_bytes(good)
+        real_stat = Path.stat
+
+        def stat(path, *args, **kwargs):
+            if path.name == 'order.md':
+                raise PermissionError('briefly locked')
+            return real_stat(path, *args, **kwargs)
+
+        with patch.object(Path, 'stat', stat):
+            self.assertIsNone(monitor.park_fingerprint(self.root, json.loads(good), 'intake:000001'))
+        self.assertTrue(self.once('intake')[1]['released'], 'a readable change still releases it')
+
+    def junction_review_pile(self):
+        target = self.root / 'elsewhere'
+        target.mkdir()
+        subprocess.run(['cmd', '/c', 'mklink', '/J', str(self.root / 'review-pile'), str(target)],
+                       check=True, capture_output=True)
+        self.addCleanup(os.rmdir, self.root / 'review-pile')  # removes the link, never the target's files
+        return target
+
+    def test_redirected_review_pile_still_parks_and_flags_note_failed(self):
+        target = self.junction_review_pile()
+        self.exhaust()
+        self.item('000002')
+        _, record = self.once('intake', gw=FakeGateway(admission_id='note'))
+        self.assertEqual((record['parked']['note'], record['parked']['note_failed']), (None, True))
+        gw, record = self.once('intake')
+        self.assertEqual(record['identity'], 'intake:000002')
+        self.assertTrue(record['submitted'], 'the line moves on even without the note')
+        self.assertEqual([a['identity'] for a in record['attention'] if a.get('note_failed')], ['intake:000001'])
+        self.assertEqual(list(target.iterdir()), [])
+
     def test_no_parking_or_note_under_an_owner_hold(self):
         self.exhaust()
         self.desk(hold=True)
@@ -1007,6 +1077,16 @@ class MonitorTest(unittest.TestCase):
         with redirect_stdout(out):
             monitor.status(self.root)
         self.assertIn('supervisor restart limit', json.loads(out.getvalue())['attention'][0]['issue'])
+        # A redirected review pile: no note, no exception, note_failed shown.
+        note.unlink()
+        note.parent.rmdir()
+        target = self.junction_review_pile()
+        with patch.object(monitor.subprocess, 'Popen', Child), patch.object(monitor.time, 'sleep', sleep), \
+                patch.object(monitor.time, 'monotonic', lambda: clock[0]):
+            self.assertEqual(monitor.supervise_locked(self.root, directory, 'worker', self.home), 4)
+        exhausted = json.loads((directory / 'monitor.json').read_text())['supervisor_exhausted']
+        self.assertEqual((exhausted['note'], exhausted['note_failed']), (None, True))
+        self.assertEqual(list(target.iterdir()), [])
 
     def test_dry_run_submits_nothing_and_writes_no_state(self):
         self.desk(run=True)

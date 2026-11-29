@@ -118,6 +118,11 @@ class ObjectivesTest(unittest.TestCase):
         self.assertIn('close or park', self.run_cli('resume-parked', '--session', worker, '--id', 'first', ok=False))
         self.assertEqual([t['id'] for t in self.run_cli('task')['parked_tasks']], ['first'])
         self.run_cli('task', '--id', 'second', '--close')
+        self.run_cli('stop', '--reason', 'Owner STOP')
+        self.assertIn('owner hold', self.run_cli('resume-parked', '--session', worker, '--id', 'first', ok=False))
+        record = json.loads((self.root / 'current-objectives.json').read_text())
+        record['run'] = {'enabled': True, 'owner_hold': False, 'set_by': 'test', 'reason': 'fixture'}
+        (self.root / 'current-objectives.json').write_text(json.dumps(record))
         resumed = self.run_cli('resume-parked', '--session', worker, '--id', 'first')
         self.assertEqual((resumed['current_task']['id'], resumed['current_task']['state'],
                           resumed['current_task']['order']), ('first', 'open', 'work-orders/000001/order.md'))
@@ -194,6 +199,19 @@ class ObjectivesTest(unittest.TestCase):
         })
         self.assertEqual(self.run_cli('task', '--id', 'task-000001', '--close'), closed)
         self.assertEqual(self.run_cli('task')['closed_tasks'], 1)
+
+    def test_opening_a_task_names_the_installed_operator_files_and_nothing_else(self):
+        out = self.run_cli('task', '--id', 'a', '--state', 'open')
+        self.assertNotIn('task_boundary', out)  # no Operator files installed: output unchanged
+        (self.root / 'operator').mkdir()
+        for name in ('OPERATOR.md', 'SKILLS.md'):
+            (self.root / 'operator' / name).write_text('x', encoding='utf-8')
+        out = self.run_cli('task', '--id', 'a', '--state', 'waiting')
+        self.assertEqual(out['task_boundary']['read_now'], ['operator/OPERATOR.md', 'operator/SKILLS.md'])
+        self.assertNotIn('task_boundary', self.run_cli('status'))
+        self.assertNotIn('task_boundary', json.loads((self.root / 'current-objectives.json').read_text()))
+        closed = self.run_cli('task', '--id', 'a', '--close', '--no-order')
+        self.assertNotIn('task_boundary', closed)
 
     def test_close_records_the_order_in_one_spelling_or_says_there_was_none(self):
         self.run_cli('task', '--id', 'a', '--state', 'open')

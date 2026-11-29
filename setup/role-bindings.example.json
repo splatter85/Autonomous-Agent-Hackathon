@@ -1,0 +1,10 @@
+{
+  "schema": "ethos.role-bindings.v1",
+  "note": "Placeholders only. Copy to <desk>/role-bindings.json after creating the role sessions; never commit the real file. Field names follow runtime/ethos/peer_inspection.py; other fields the live file carries are UNVERIFIED here.",
+  "roles": {
+    "worker": {"session_id": "local-<64 hex>", "profile": "default", "route": "agent:default:local:dm:local-<64 hex>"},
+    "director": {"session_id": "local-<64 hex>", "profile": "default", "route": "agent:default:local:dm:local-<64 hex>"},
+    "continuity": {"session_id": "local-<64 hex>", "profile": "default", "route": "agent:default:local:dm:local-<64 hex>"},
+    "intake": {"session_id": "local-<64 hex>", "profile": "agentware-v15-work-intake", "route": "agent:agentware-v15-work-intake:local:dm:local-<64 hex>"}
+  }
+}

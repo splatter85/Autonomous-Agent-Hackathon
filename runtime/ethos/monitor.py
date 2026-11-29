@@ -29,8 +29,8 @@ from contextlib import contextmanager, suppress
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from local_files import (canonical_order, has_complete_order, is_redirected, local_directory, order_predates_capture,  # noqa: E402
-                         write_json)
+from local_files import (canonical_order, has_complete_order, is_redirected, local_directory, order_header,  # noqa: E402
+                         order_predates_capture, write_json)
 from monitor_policy import DRIFT_TOOL_ITEMS, WAKE_ATTEMPTS, Observation, choose  # noqa: E402
 import objectives  # noqa: E402
 import owner_controls  # noqa: E402
@@ -355,11 +355,13 @@ def notice_attention(root: Path, state: dict, role: str, write_notes: bool) -> l
 def write_review_note(root: Path, name: str, text: str) -> str | None:
     """One model-free review-pile note, created once and never rewritten. No item content."""
     note = root / 'review-pile' / name
-    with suppress(OSError):
-        local_directory(note.parent, create=True)
-        with note.open('x', encoding='utf-8') as stream:
+    try:
+        local_directory(note.parent, create=True)  # refuses a redirected review pile (ValueError)
+        with suppress(FileExistsError), note.open('x', encoding='utf-8') as stream:
             stream.write(text)
-    return f'review-pile/{name}' if note.is_file() else None
+        return f'review-pile/{name}' if note.is_file() and not is_redirected(note) else None
+    except (OSError, ValueError):
+        return None  # the caller records note_failed; a missing note never stops the monitor
 
 
 # --- parking: one stuck item never stalls the desk ------------------------------------------------
@@ -379,17 +381,22 @@ def owner_marker(root: Path):
 
 
 def park_fingerprint(root: Path, desk: dict, identity: str) -> str | None:
+    """None means unproven: a read that fails for any reason never releases a parked item."""
     marker = owner_marker(root)
-    if marker is None:
-        return None  # an unreadable ledger proves no change; the parked item stays parked
+    if marker is None or not isinstance(desk, dict) or desk.get('schema') != 'ethos.current-objectives.v1':
+        return None
     parts = identity.split(':')
     subject = None
     if parts[-1].isdigit() and (parts[0] == 'intake' or parts[1:2] == ['order']):
-        with suppress(OSError):
+        try:
             info = (root / 'work-orders' / parts[-1] / 'order.md').stat()
             subject = [info.st_size, info.st_mtime_ns]
+        except FileNotFoundError:
+            subject = None  # no order yet is a real state; one appearing is a change
+        except OSError:
+            return None
     elif parts[1:2] == ['task']:
-        task = desk.get('current_task') if isinstance(desk, dict) else None
+        task = desk.get('current_task')
         if isinstance(task, dict) and task.get('id') == parts[-1]:
             subject = [task.get(field) for field in ('state', 'order', 'checkpoint', 'dependencies')]
     return hashlib.sha256(json.dumps([marker, subject], sort_keys=True).encode()).hexdigest()
@@ -447,8 +454,10 @@ def park_exhausted(root: Path, state: dict, path: Path, directory: Path, role: s
                              'or the owner stops or starts the desk. This note carries no item content. '
                              'Check monitor.py --status and the role chat.\n')
     receipt.update(parked={'at': time.time(), 'fingerprint': fingerprint, 'note': note}, parks=parks)
+    if note is None:
+        receipt['parked']['note_failed'] = True
     write_json(path, state, replace=True)
-    return {'identity': identity, 'note': note}
+    return {'identity': identity, 'note': note, **({'note_failed': True} if note is None else {})}
 
 
 def refuse_notice(entry: dict, reason: str, now: float) -> None:
@@ -643,9 +652,9 @@ def quiet_worker_recovery(state, binding, db, admission, input_seq, continuation
 
 
 def ingested_drop_names(root: Path) -> set[str]:
-    """Drop names the spool has already recorded, from either the live or the archived item."""
+    """Drop names the spool has already recorded, from the live, archived or no-work item."""
     recorded = set()
-    for parent in ('inbox', 'originals'):
+    for parent in ('inbox', 'originals', 'no-work'):
         for source in (root / parent).glob('*/source.json'):
             try:
                 value = json.loads(source.read_bytes()).get('source_id')
@@ -700,33 +709,6 @@ def inbox_waiting(root: Path) -> list[str]:
         if not done:
             waiting.append(item.name)
     return waiting
-
-
-def _header_words(line: bytes) -> str:
-    text = line.decode('utf-8', errors='replace').lstrip('\ufeff').replace('*', '').strip()
-    return ' '.join(text.split()).casefold()
-
-
-def order_header(order: Path, number: str) -> tuple[str | None, str | None]:
-    """('yes'|'no', None) for a readable header, else (None, reason).
-
-    Tolerates trivial slips (case, bold, a missing or doubled full stop, spacing, extra blank
-    lines); a wrong item number or a missing Work requested line is a flag, not a guess.
-    """
-    with order.open('rb') as stream:
-        lines = [stream.readline(256) for _ in range(8)]
-    content = [_header_words(line) for line in lines if line.strip()]
-    if len(content) < 2:
-        return None, 'order header is incomplete'
-    heading = re.fullmatch(r'#*\s*work order\s+([0-9]{6,})\.*', content[0])
-    if not heading:
-        return None, 'first line is not "# Work order NNNNNN"'
-    if heading.group(1) != number:
-        return None, f'header names item {heading.group(1)}, not {number}'
-    marker = re.fullmatch(r'work requested\s*:\s*(yes|no)\s*\.*', content[1])
-    if not marker:
-        return None, 'no "Work requested: Yes." or "Work requested: No." line after the heading'
-    return marker.group(1), None
 
 
 def worker_order_scan(root: Path, desk: dict, parked=frozenset()) -> tuple[str | None, list[dict]]:
@@ -800,6 +782,7 @@ class Gateway:
 
     async def rpc(self, method, timeout: float = 30.0, **params):
         """Bound the whole exchange, even if the gateway keeps producing unrelated frames."""
+        from websockets.exceptions import ConnectionClosed
         self._id += 1
         rid = self._id
         try:
@@ -814,7 +797,7 @@ class Gateway:
         except TimeoutError:
             self.transport_failed = True
             return None, f'no response to {method} within {timeout:g}s'
-        except (OSError, ValueError):
+        except (OSError, ValueError, ConnectionClosed):
             self.transport_failed = True
             return None, f'transport error on {method}'
 
@@ -976,6 +959,10 @@ async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool
     parked_now = sorted(key for key in state['receipts'] if key.startswith(f'{role}:') and is_parked(state, key))
     if parked_now:
         record['parked_items'] = parked_now
+    unwritten = [{'identity': key, 'issue': 'parked; its review-pile note could not be written', 'note_failed': True}
+                 for key in parked_now if state['receipts'][key]['parked'].get('note_failed')]
+    if unwritten:
+        record['attention'] = [*record.get('attention', []), *unwritten]
     if dry_run or decision.action != 'propose_wake' or not (binding and identity):
         return record
 
@@ -1209,17 +1196,26 @@ def report_supervisor_exhausted(root: Path, directory: Path, restarts: int) -> N
                              'checking monitor.py --status. This note carries no item content.\n')
     child = read_json(directory / CHILD, {})
     child = child if isinstance(child, dict) else {}
+    exhausted = {'at': time.time(), 'restarts': restarts, 'note': note}
+    if note is None:
+        exhausted['note_failed'] = True
     write_json(directory / CHILD, dict(child, state='stopped', reason='supervisor-exhausted',
-                                       supervisor_exhausted={'at': time.time(), 'restarts': restarts,
-                                                             'note': note}), replace=True)
+                                       supervisor_exhausted=exhausted), replace=True)
 
 
-def status_attention(supervisor: dict, child: dict, records: dict) -> list:
+def status_attention(root: Path, supervisor: dict, child: dict, records: dict) -> list:
     found = [dict(item, role=role) for role, record in records.items() if isinstance(record, dict)
              for item in record.get('attention') or [] if isinstance(item, dict)]
     if supervisor.get('state') == 'exhausted' or child.get('supervisor_exhausted'):
+        exhausted = child.get('supervisor_exhausted') or {}
         found.append({'issue': 'supervisor restart limit reached; nothing is restarting the monitor',
-                      'note': (child.get('supervisor_exhausted') or {}).get('note')})
+                      'note': exhausted.get('note'),
+                      **({'note_failed': True} if exhausted.get('note_failed') else {})})
+    desk = read_json(root / 'current-objectives.json', {})
+    parked = desk.get('parked_tasks') if isinstance(desk, dict) else None
+    if isinstance(parked, list) and parked:
+        found.append({'issue': 'Worker tasks parked while waiting; the Worker resumes them',
+                      'parked_tasks': [task.get('id') for task in parked if isinstance(task, dict)]})
     return found
 
 
@@ -1248,7 +1244,7 @@ def status(root: Path) -> int:
     print(json.dumps({'state': state, 'running': running, 'supervisor': supervisor, 'child': child,
                       'supervisor_lock_live': supervising, 'monitor_lock_live': watching,
                       'stop_flag': stop_requested, 'records': records,
-                      'attention': status_attention(supervisor, child, records)}, indent=1))
+                      'attention': status_attention(root, supervisor, child, records)}, indent=1))
     return 0 if running else 1
 
 

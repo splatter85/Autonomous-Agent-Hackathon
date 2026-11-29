@@ -1,7 +1,8 @@
 """Shared, model-free helpers for the receiving skills: desk path guard, order fields and table reading.
 
-Every path is resolved inside the desk root. Outside material (inbox, originals, raw desk drops
-and the inbox staging area) is refused at any depth, and writes are limited to the output folder.
+Every path is resolved inside the desk root. Outside material (inbox, originals, no-work
+originals, raw desk drops and the inbox staging area) is refused at any depth, and writes are
+limited to the output folder.
 """
 import csv
 import hashlib
@@ -11,7 +12,7 @@ import os
 import re
 from pathlib import Path
 
-FORBIDDEN = {'inbox', 'originals', 'desk-drop', '.inbox-staging'}
+FORBIDDEN = {'inbox', 'originals', 'no-work', 'desk-drop', '.inbox-staging'}
 LEDGER = Path('output') / 'receiving-ledger.json'
 END_OF_ORDER = 'END OF ORDER'
 

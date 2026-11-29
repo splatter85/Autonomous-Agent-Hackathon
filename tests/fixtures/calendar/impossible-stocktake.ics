@@ -1,0 +1,12 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Fixture Planner//Calendar fixture 1.0//EN
+METHOD:REQUEST
+BEGIN:VEVENT
+UID:fixture-cal-stocktake@fixture-planner.example.test
+DTSTAMP:20261128T093000Z
+DTSTART;TZID=America/Chicago:20270231T090000
+DTEND;TZID=America/Chicago:20270231T070000
+SUMMARY:Warehouse stocktake
+END:VEVENT
+END:VCALENDAR

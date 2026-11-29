@@ -123,6 +123,18 @@ class IngestBacklog(unittest.TestCase):
                                                  encoding='utf-8')
             self.assertEqual(monitor.ingest_backlog(root), 0, 'a recorded drop is consumed')
 
+    def test_a_drop_filed_as_no_work_is_not_counted_as_backlog(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, drop = Path(tmp), Path(tmp) / 'desk-drop'
+            published = drop / 'no-work-drop.ready'
+            published.mkdir(parents=True)
+            old = time.time() - 600
+            os.utime(published, (old, old))
+            filed = root / 'no-work' / '000003'
+            filed.mkdir(parents=True)
+            (filed / 'source.json').write_text(json.dumps({'source_id': 'no-work-drop.ready'}), encoding='utf-8')
+            self.assertEqual(monitor.ingest_backlog(root), 0)
+
 
 class StopHonesty(unittest.TestCase):
     def test_stop_only_sets_the_flag_and_reports_an_active_owner(self):

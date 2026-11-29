@@ -229,6 +229,8 @@ def resume_parked(root: Path, task_id: str, session_id: str) -> dict:
     with serialized(root, '.objectives-lock.sqlite'):
         identity = worker_identity(root, session_id)
         data = load(root)
+        if data['run'].get('owner_hold') is not False:
+            raise ValueError('owner hold in force or unknown; a parked task is not resumed under it')
         parked = data.get('parked_tasks') or []
         match = [task for task in parked if task.get('id') == task_id]
         if not match:
@@ -324,6 +326,24 @@ def file_hash(root: Path, relative: str) -> dict:
     return {'path': relative, 'sha256': digest}
 
 
+BOUNDARY_FILES = ('operator/OPERATOR.md', 'operator/SKILLS.md', 'operator/LESSONS.md')
+
+
+def with_task_boundary(root, result):
+    """Model-free task-boundary loader (Prompt 2): when a task is opened or changed on a desk
+    that has the Operator files installed, the command's own output names them, so the reads
+    happen at the boundary instead of depending on the Worker recalling a note at the end of
+    its instructions. It grants nothing and changes no state."""
+    files = [name for name in BOUNDARY_FILES if (root / name).is_file() and not (root / name).is_symlink()]
+    if not files or not isinstance(result, dict) or not result.get('current_task'):
+        return result
+    return {**result, 'task_boundary': {
+        'read_now': files,
+        'note': ('Operator task boundary: read these with your file tools before working the task, '
+                 'then load each procedure the menu says applies. This is a reminder, not a work order '
+                 'or new authority.')}}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, required=True, help='operator-selected existing desk root')
@@ -375,6 +395,8 @@ def main():
                 if args.id:
                     result = set_task(root, args.id, args.order, args.state,
                                       args.evidence, args.dependency, args.close, args.no_order)
+                    if not args.close:
+                        result = with_task_boundary(root, result)
                 else:
                     data = load(root)
                     result = {'revision': data['revision'], 'current_task': data['current_task'],
@@ -384,7 +406,7 @@ def main():
             case 'pause': result = pause(root, args.reason, args.session)
             case 'checkpoint': result = checkpoint(root, args.id, args.next_step, args.session)
             case 'park': result = park(root, args.id, args.session)
-            case 'resume-parked': result = resume_parked(root, args.id, args.session)
+            case 'resume-parked': result = with_task_boundary(root, resume_parked(root, args.id, args.session))
             case 'hash': result = file_hash(root, args.path)
             case 'run': result = resume(root, args.reason, args.session, args.owner_input)
         print(json.dumps(result))
