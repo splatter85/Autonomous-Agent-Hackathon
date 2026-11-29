@@ -256,8 +256,9 @@ Next steps, in order (run them from any folder; all paths are absolute):
   1. Model key for the working profile (choose OpenRouter, the default route, and enter your own key;
      for another provider, add --provider NAME --model MODEL to both enroll commands below):
        hermes model
-  2. Enroll the four roles (Intake profile, sessions, guard plugins, then role notes). See the commands first.
-     --qualified-notes lets the roles act when Run is on; enroll runs no guard dispatch probe (see README):
+  2. Enroll the four roles (Intake profile, sessions, the Intake guard plugin, then role notes). See the commands
+     first. --qualified-notes lets the roles act when Run is on; enroll runs no guard dispatch probe. Worker,
+     Director and Continuity get full tool and file access; --role-guard adds the optional role guard (see README):
        {py} {script('setup/enroll.py')} --desk "{d}" --qualified-notes --dry-run
        {py} {script('setup/enroll.py')} --desk "{d}" --qualified-notes
   3. Model key for the Intake profile that step 2 created:

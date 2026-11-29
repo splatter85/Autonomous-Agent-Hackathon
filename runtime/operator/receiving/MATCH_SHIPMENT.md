@@ -14,7 +14,7 @@ For every approved work order that carries a packing slip, after you record the 
   - The order must name the recorded sender address somewhere; prose such as "send it to the From address ..." is fine.
   - Labelled `From:` or `Message-ID:` lines are optional. When present, they must match the record: the address regardless of case, the Message-ID exactly.
 
-  You cannot read the captured original, and no other address in the order, such as "please reply to ...", is ever used.
+  You do not read the captured original, and no other address in the order, such as "please reply to ...", is ever used.
 - **Out:** one ledger entry and a JSON result with `status` (`new`, `revision`, `duplicate`, `stale` or `already-registered`), `work` (whether the report must be written or rewritten), `reply` (`send` or `none`), `current` (the order whose slip now stands for this shipment) and any data notes.
 
 ## Needs
@@ -51,7 +51,7 @@ File reads in the desk, a terminal with Python 3.12 or later, and writes to `out
 The script prints `{"error": ...}` and exits 2 without changing the ledger. Each error names its cause:
 
 - **The order is incomplete.** Wait for Intake's `END OF ORDER`.
-- **No sender record.** The capture route has not confirmed the sender. Do not reply. Record a dependency for the Director; the Worker cannot write that file.
+- **No sender record.** The capture route has not confirmed the sender. Do not reply. Record a dependency for the Director; the Worker does not write that file (only the capture route does).
 - **The order disagrees with the record.** This covers an order that does not name the recorded sender, a labelled `From:` or `Message-ID:` line that differs, two different labelled lines, or a mismatch with `--sender`. Do not reply. Ask Intake once through the existing route, then record a dependency.
 - **A column is unrecognised.** Name it with `--columns slip:qty=HEADER`.
 - **A path is refused.** Work from the order folder.

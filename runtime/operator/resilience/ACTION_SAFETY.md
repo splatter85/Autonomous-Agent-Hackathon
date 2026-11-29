@@ -39,7 +39,7 @@ The send rule from Prompt 1 applies to every external effect.
 
 ## What enforces the limits
 
-Owner STOP, the native approvals and the host's permissions are the real limits. This skill describes a protection; it does not enforce one. On this desk a per-session tool guard also limits which files you write and which commands you run; its refusal is a limit, not a fault to work around. When STOP or an owner hold is in Current Objectives, take no action.
+Owner STOP, the native approvals and the host's permissions are the real limits. This skill describes a protection; it does not enforce one. You have full tool and file access on this machine so that you can fix what blocks the work; that access is not permission for an action the order, the owner's list or your rules do not allow, and a reviewed script's refusal is still a limit, not a fault to work around. If the desk has the optional per-session tool guard, its refusal is a limit too. When STOP or an owner hold is in Current Objectives, take no action.
 
 ## Verify
 
