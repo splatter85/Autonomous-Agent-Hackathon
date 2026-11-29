@@ -1,0 +1,4 @@
+{
+  "internal_domains": ["ourshop.test.invalid"],
+  "known_external_domains": ["supplier.example"]
+}

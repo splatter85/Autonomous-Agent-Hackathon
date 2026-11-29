@@ -13,7 +13,7 @@ from pathlib import Path, PureWindowsPath
 READ_ROOTS = frozenset({'inbox', 'work-orders', 'review-pile'})
 WRITE_ROOTS = frozenset({'work-orders', 'review-pile'})
 # Spool-written facts the reply helper trusts; never Intake's to write, even if WRITE_ROOTS widens.
-NEVER_WRITE = frozenset({'sender-records', 'originals', 'inbox'})
+NEVER_WRITE = frozenset({'sender-records', 'originals', 'inbox', 'no-work'})
 LOCAL_FILES = frozenset({('current-objectives.json',), ('roles', 'intake', 'AGENTS.md')})
 ARGUMENTS = {
     'read_file': {'path', 'offset', 'limit'},

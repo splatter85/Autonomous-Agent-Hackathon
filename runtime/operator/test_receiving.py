@@ -460,7 +460,7 @@ class LedgerTest(DeskCase):
 class PathGuardTest(DeskCase):
     def test_outside_material_and_outside_paths_are_refused(self):
         (self.root / 'inbox' / 'slip.csv').write_text('sku,qty\nA,1\n')
-        for path in ('inbox/slip.csv', 'originals/000001/x.csv', 'desk-drop/A.ready/ticket.md',
+        for path in ('inbox/slip.csv', 'originals/000001/x.csv', 'no-work/000001/x.csv', 'desk-drop/A.ready/ticket.md',
                      'Inbox/slip.csv', 'output/../inbox/slip.csv', str(self.root.parent / 'x.csv'), '.',
                      'output/inbox/copy.csv', 'work-orders/000001/originals/a.csv', 'records/Desk-Drop/t.md'):
             with self.subTest(path=path), self.assertRaises(desk.DeskError):
