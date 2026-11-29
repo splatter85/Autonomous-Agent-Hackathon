@@ -88,3 +88,52 @@ The capture validates action filters, derives the case count from the selected c
 | `visual-audit-performance.mjs` | `f5035be35e09d8100c808e889cc1621f7e63f3d64c41f67c8e301ac670432877` |
 
 The identified guards are in place for the frozen qualification. I did not launch a browser in this readback.
+
+## Frozen qualification readback
+
+I reviewed the owner’s rain change from `0c137335e33e05548dd858afa8629903f2afbd98` as carried by frozen runtime `302248f8cb209a9e28ab67ad805517b4fbc9a6f1`. The rain buffer overlaps its tail into the first half-second of its 12-second loop. The weather graph reuses one looping rain voice at a .18 gain scale, down from .40. Work start cancels optional window events and preserves the weather voice across the sound epoch reset. The presentation step continues to update precipitation through busy work. Pause, hidden, mute, hard Stop and disposal keep their cleanup paths. Existing test source covers seam energy, storm-to-rain continuity, reuse through reset, and cleanup. I read those tests without rerunning them. The B Director remains presentation-only. Admission is capped at four evaluations per second and yields to work and held objects. Journal credit requires a visible qualifying occurrence and excludes manual previews. This source review found no production blocker.
+
+The frozen controlled ceiling receipt at `/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling/verification.json` completed with zero browser errors. I matched 63 served files to the frozen Git blobs and all 113 JPEGs to their recorded hashes. Receipt SHA-256 is `853a84fbe5d8c4e8649c8d773b197d88e97c02fc585d0ae22383637c1a2438f5`.
+
+The initial A work regression stopped at its pinch assertion after an otherwise completed Atlas split. The legacy check projected the already-bent held coordinate through the rendered paper face transform, applying the bend twice. The observed 11.029 px residual matches that calculation. In frozen Atlas and C-3PO split and review frames `0048.jpg`–`0049.jpg`, `0053.jpg`, split `0066.jpg` and `0086.jpg`, and review `0060.jpg`, the fingers visibly retain the sheet’s near corner. The independent check should project the unbent expected pinch through the actual face transform, using (50, −15) for Atlas/C-3PO and (−58, −18) for Pixel/Nexus, and retain the .05 px tolerance.
+
+## Atlas review-tray arm continuity follow-up
+
+The frozen `302248f8cb209a9e28ab67ad805517b4fbc9a6f1` originals at `20261128-qualified-repairs/full-cast/atlas/work-review/0142.jpg` through `0144.jpg` and `work-split/0284.jpg` through `0285.jpg` sustain a forearm and elbow emerging at the lower optic with the upper span concealed by the shell. The two review paths needed a second pass after the fixture-clearance repair.
+
+`app.js` SHA-256 `58913abe9a5bb7b435805f2277ae7348da5ae2742e49aac33b3b8325c081c030` brings the Atlas body partway toward the tray and eases the elbow into the space alongside the shell. Its split-note pickup sets up that same approach while holding the existing note anchor. At the tray, the projected forearm shortens during descent and the visible links connect through placement. The production change uses existing cast pose and swivel controls, with the review anchor, pinch point, release, and work facts preserved. Served `cast-rig.js` SHA-256 `d579e8a07281ec7c80dfe37e5483cfd40533d25570cca0aea342acd06744a571`.
+
+Focused Chromium 151.0.7922.34 captures at 32 ms are under `/Users/rickkaplan/agent-visualizer-visual-audits/20261128-repair-work/atlas-tray-visibility-v1`. Both checks exited successfully with zero reported page errors and 61 served-source hashes per audit.
+
+- `atlas/split/` has 57 originals. I inspected the note pickup and approach across `0805.jpg`, `0814.jpg`, `0818.jpg`, `0830.jpg`, and `0842.jpg`, descent `0850.jpg`, last held `0853.jpg`, immediate release `0854.jpg`, and withdrawal `0858.jpg` through sampled frames at `0877.jpg`. The elbow remains beside the shell through seating, with a clear optic and outlet. The next capsule-retrieval action brings the open wrist in front of the optic after the tray withdrawal. Facts settle at `[1,1,1,1,1]` and no prop remains held. Receipt SHA-256 `c5323bd6a79c401d7f67641d456163a3beff2354e2182f982bf7a8a25713a959`.
+- `atlas/review/` has 60 originals. I inspected the carry and swivel at `0385.jpg`, `0393.jpg`, `0405.jpg`, and `0417.jpg`, descent `0425.jpg`, last held `0429.jpg`, immediate release `0430.jpg`, withdrawal `0449.jpg`, and settled-arm sample `0469.jpg`. The upper link remains readable at the outer shell through release. Facts settle at `[1,0,0,0,1]` and no prop remains held. Receipt SHA-256 `539fad6a725ca1a0713c96e351bf146847628571d04e99abf94b0271fcec48d2`.
+- In each last-held frame I projected the independent sheet material point `(-40,-31)` through the rendered sheet face CTM and compared it with the active pinch. Split error was `0.000037` scene px and direct review error was `0.000143` scene px. The layout, three-dimensional overlap, and visible elbow were checked in the captured pixels.
+
+Capture harness SHA-256 `036a06d9ffdebec51d7536a3674c72ab4f67523aab4a79e5a76ef4dbe4735a1e` at `/tmp/av-atlas-review-seam-audit.mjs`. I authored this follow-up change and provided the original images and receipts to the independent reviewers. This focused run covers the two Atlas review routes in the controlled camera.
+
+## Final runtime evidence and native ceiling setup correction
+
+I independently compared the served source hashes for the completed A-work and Package B receipts against frozen commit `84c62e1db61b2fe5ac478c86b396002331c5f73c`. The evidence directory is `/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs`. All 283 recorded source hashes across the five receipts matched their pinned Git blobs. All five list zero page errors. The paper and personality reviewers separately accepted the Atlas tray repair in the source-pin-matched originals.
+
+- `a-work-corrected/receipt.json` marks completion across five routes and eight gates. The 4,439 sampled frames contain 531 pinch samples, with maximum pinch and ownership errors both under `0.000135` scene px. Every route finishes idle with no owner holding a prop. All 19 published image digests match.
+- `b-colleague/receipt.json` covers four cast cases and 28 stage images. `b-vehicles/receipt.json` covers each vehicle with each cast member, eight cases and 56 stage images. The recorded object count stays at or below one, work state stays equal across the seven stages of each preview, and the final stages clear the object and background channel.
+- `vehicle-disposal/receipt.json` marks completion for the cleaner and delivery cart. Each shows one retiring node after a work interruption and zero nodes after public disposal, after settling, and after renderer disposal. Direct disposal while active also clears the object, and its recorded cancel-call count matches one cancellation per owned cue.
+- `b-native/native-audio.json` records the eight expected cues across three native cases, each with a matching visual cue ID and a played disposition. Visual cue emission to Web Audio scheduling spans 2.2–17.0 ms. The three WebMs are present. This timing measures the engine on a muted host.
+
+The original `ceiling-native/native-ceiling.json` remains preserved, SHA-256 `99f31e94514db1883eb24de26eae3d6389c3d8a4aabdf96ddf987a8eac1cd131`. It is explicitly incomplete after Pixel and matches 62 pinned sources and its two artifact hashes. Nexus timed out in the appearance-ready wait: the harness dispatched the rotation change after selecting the next cast, invalidating the pending `appearanceRequest` at `app.js:996` before the async cast switch applied. The QA-only fix in `8d626e5b4b24ef30c3f0ecf34d8cc70a1771f929` places cast selection after the rotation and other setup controls. I confirmed the exact QA diff and the retained cast, room, loading, applied material, and cue assertions. The runtime bytes are unchanged from `84c62e1`.
+
+`ceiling-native-corrected/native-ceiling.json` marks completion, has zero page errors, and matches all 67 served source hashes against `8d626e5`. I verified all four JPEG and all four WebM hashes, one played cue per case, the correct cast, room, desk and tube combinations, settled cleanup, and preserved work facts and discovery counts. Recomputed cue scheduling spans 6.9–10.8 ms. The observed impact precedes the scheduled 128 ms target by 1.6–5.5 ms, and the rendered shot-to-impact interval spans 122.4–126.3 ms across the four cases. Corrected receipt SHA-256 `18d545548cf02224f13cfc1f3fc104f80a9158c5b1dd0b19676f7481b53d891e`.
+
+## Isolated final performance evidence
+
+`20261128-qualified-repairs/performance/performance.json` marks completion with 40 samples, two runs for each version, scenario, and clock, and zero browser errors. I verified all 58 published Package A served hashes against `131a18320923a142a9b9e89d87d1c3b8784120ee` and all 61 final served hashes against `8d626e5b4b24ef30c3f0ecf34d8cc70a1771f929`. Receipt SHA-256 `3adf16fabf2827ae1bb64dc03b92d68fbd1597fde7de7588481ca758546a6bf1`.
+
+| Scenario | Controlled mean task ms/frame, A → final | Native mean task ms/frame, A → final | Native task range, A → final |
+| --- | ---: | ---: | ---: |
+| Idle | 0.016 → 0.015 | 1.214 → 1.159 | 1.026–1.403 → 0.895–1.424 |
+| Desk pop | 0.069 → 0.068 | 2.202 → 1.788 | 2.017–2.386 → 1.657–1.918 |
+| Passing colleague | 0.024 → 0.030 | 1.379 → 1.945 | 1.371–1.388 → 1.891–1.999 |
+| Cleaner | 0.025 → 0.023 | 1.111 → 1.573 | 0.946–1.275 → 1.570–1.576 |
+| Delivery cart | 0.025 → 0.026 | 1.090 → 1.709 | 0.859–1.321 → 1.417–2.000 |
+
+All native sample medians were 16.7 ms. Sample p95 intervals ranged 18.5–18.6 ms for A and 18.2–18.6 ms for the final build, with zero intervals over 25 ms across 4,560 measured intervals per version. Both native passer repeats use more task time per frame, with no frame-pacing loss in their sampled windows. A has no cleaner or cart, so those two comparisons measure the final active scenario against A idle. The benchmark supplies bounded, sound-off Chromium measurements on this Mac with two runs per condition, and the heap readings are short-window snapshots. I found no performance blocker in the measured windows.

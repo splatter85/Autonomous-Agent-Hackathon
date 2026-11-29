@@ -1,0 +1,506 @@
+[
+  {
+    "character": "atlas",
+    "action": "decor-birthday",
+    "frames": 5,
+    "location": "atlas/decor-birthday",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "decor-blower",
+    "frames": 5,
+    "location": "atlas/decor-blower",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "decor-cleaner",
+    "frames": 5,
+    "location": "atlas/decor-cleaner",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "decor-coffee",
+    "frames": 5,
+    "location": "atlas/decor-coffee",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "decor-delivery-cart",
+    "frames": 5,
+    "location": "atlas/decor-delivery-cart",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "decor-desk-keepsake",
+    "frames": 5,
+    "location": "atlas/decor-desk-keepsake",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "decor-desk-pop",
+    "frames": 5,
+    "location": "atlas/decor-desk-pop",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "decor-desk-top",
+    "frames": 5,
+    "location": "atlas/decor-desk-top",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "decor-fireworks",
+    "frames": 5,
+    "location": "atlas/decor-fireworks",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "decor-hat",
+    "frames": 5,
+    "location": "atlas/decor-hat",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "decor-passer",
+    "frames": 5,
+    "location": "atlas/decor-passer",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "decor-popper",
+    "frames": 5,
+    "location": "atlas/decor-popper",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "decor-thumbs",
+    "frames": 5,
+    "location": "atlas/decor-thumbs",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "decor-wrist-check",
+    "frames": 5,
+    "location": "atlas/decor-wrist-check",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "idle",
+    "frames": 26,
+    "location": "atlas/idle",
+    "sheetPairs": 3
+  },
+  {
+    "character": "atlas",
+    "action": "work-local",
+    "frames": 80,
+    "location": "atlas/work-local",
+    "sheetPairs": 7
+  },
+  {
+    "character": "atlas",
+    "action": "work-review",
+    "frames": 58,
+    "location": "atlas/work-review",
+    "sheetPairs": 5
+  },
+  {
+    "character": "atlas",
+    "action": "work-split",
+    "frames": 160,
+    "location": "atlas/work-split",
+    "sheetPairs": 14
+  },
+  {
+    "character": "aureus",
+    "action": "decor-birthday",
+    "frames": 5,
+    "location": "aureus/decor-birthday",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "decor-blower",
+    "frames": 5,
+    "location": "aureus/decor-blower",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "decor-cleaner",
+    "frames": 5,
+    "location": "aureus/decor-cleaner",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "decor-coffee",
+    "frames": 5,
+    "location": "aureus/decor-coffee",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "decor-delivery-cart",
+    "frames": 5,
+    "location": "aureus/decor-delivery-cart",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "decor-desk-keepsake",
+    "frames": 5,
+    "location": "aureus/decor-desk-keepsake",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "decor-desk-pop",
+    "frames": 5,
+    "location": "aureus/decor-desk-pop",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "decor-desk-top",
+    "frames": 5,
+    "location": "aureus/decor-desk-top",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "decor-fireworks",
+    "frames": 5,
+    "location": "aureus/decor-fireworks",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "decor-hat",
+    "frames": 5,
+    "location": "aureus/decor-hat",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "decor-passer",
+    "frames": 5,
+    "location": "aureus/decor-passer",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "decor-popper",
+    "frames": 5,
+    "location": "aureus/decor-popper",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "decor-thumbs",
+    "frames": 5,
+    "location": "aureus/decor-thumbs",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "decor-wrist-check",
+    "frames": 5,
+    "location": "aureus/decor-wrist-check",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "idle",
+    "frames": 26,
+    "location": "aureus/idle",
+    "sheetPairs": 3
+  },
+  {
+    "character": "aureus",
+    "action": "work-local",
+    "frames": 80,
+    "location": "aureus/work-local",
+    "sheetPairs": 7
+  },
+  {
+    "character": "aureus",
+    "action": "work-review",
+    "frames": 58,
+    "location": "aureus/work-review",
+    "sheetPairs": 5
+  },
+  {
+    "character": "aureus",
+    "action": "work-split",
+    "frames": 160,
+    "location": "aureus/work-split",
+    "sheetPairs": 14
+  },
+  {
+    "character": "nexus",
+    "action": "decor-birthday",
+    "frames": 5,
+    "location": "nexus/decor-birthday",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "decor-blower",
+    "frames": 5,
+    "location": "nexus/decor-blower",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "decor-cleaner",
+    "frames": 5,
+    "location": "nexus/decor-cleaner",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "decor-coffee",
+    "frames": 5,
+    "location": "nexus/decor-coffee",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "decor-delivery-cart",
+    "frames": 5,
+    "location": "nexus/decor-delivery-cart",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "decor-desk-keepsake",
+    "frames": 5,
+    "location": "nexus/decor-desk-keepsake",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "decor-desk-pop",
+    "frames": 5,
+    "location": "nexus/decor-desk-pop",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "decor-desk-top",
+    "frames": 5,
+    "location": "nexus/decor-desk-top",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "decor-fireworks",
+    "frames": 5,
+    "location": "nexus/decor-fireworks",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "decor-hat",
+    "frames": 5,
+    "location": "nexus/decor-hat",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "decor-passer",
+    "frames": 5,
+    "location": "nexus/decor-passer",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "decor-popper",
+    "frames": 5,
+    "location": "nexus/decor-popper",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "decor-thumbs",
+    "frames": 5,
+    "location": "nexus/decor-thumbs",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "decor-wrist-check",
+    "frames": 5,
+    "location": "nexus/decor-wrist-check",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "idle",
+    "frames": 26,
+    "location": "nexus/idle",
+    "sheetPairs": 3
+  },
+  {
+    "character": "nexus",
+    "action": "work-local",
+    "frames": 81,
+    "location": "nexus/work-local",
+    "sheetPairs": 7
+  },
+  {
+    "character": "nexus",
+    "action": "work-review",
+    "frames": 58,
+    "location": "nexus/work-review",
+    "sheetPairs": 5
+  },
+  {
+    "character": "nexus",
+    "action": "work-split",
+    "frames": 161,
+    "location": "nexus/work-split",
+    "sheetPairs": 14
+  },
+  {
+    "character": "pixel",
+    "action": "decor-birthday",
+    "frames": 5,
+    "location": "pixel/decor-birthday",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "decor-blower",
+    "frames": 5,
+    "location": "pixel/decor-blower",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "decor-cleaner",
+    "frames": 5,
+    "location": "pixel/decor-cleaner",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "decor-coffee",
+    "frames": 5,
+    "location": "pixel/decor-coffee",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "decor-delivery-cart",
+    "frames": 5,
+    "location": "pixel/decor-delivery-cart",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "decor-desk-keepsake",
+    "frames": 5,
+    "location": "pixel/decor-desk-keepsake",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "decor-desk-pop",
+    "frames": 5,
+    "location": "pixel/decor-desk-pop",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "decor-desk-top",
+    "frames": 5,
+    "location": "pixel/decor-desk-top",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "decor-fireworks",
+    "frames": 5,
+    "location": "pixel/decor-fireworks",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "decor-hat",
+    "frames": 5,
+    "location": "pixel/decor-hat",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "decor-passer",
+    "frames": 5,
+    "location": "pixel/decor-passer",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "decor-popper",
+    "frames": 5,
+    "location": "pixel/decor-popper",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "decor-thumbs",
+    "frames": 5,
+    "location": "pixel/decor-thumbs",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "decor-wrist-check",
+    "frames": 5,
+    "location": "pixel/decor-wrist-check",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "idle",
+    "frames": 26,
+    "location": "pixel/idle",
+    "sheetPairs": 3
+  },
+  {
+    "character": "pixel",
+    "action": "work-local",
+    "frames": 81,
+    "location": "pixel/work-local",
+    "sheetPairs": 7
+  },
+  {
+    "character": "pixel",
+    "action": "work-review",
+    "frames": 58,
+    "location": "pixel/work-review",
+    "sheetPairs": 5
+  },
+  {
+    "character": "pixel",
+    "action": "work-split",
+    "frames": 161,
+    "location": "pixel/work-split",
+    "sheetPairs": 14
+  }
+]

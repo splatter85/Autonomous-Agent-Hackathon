@@ -1,0 +1,16 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"facts":[1,1,1,1,1],"phase":"idle","busy":false,"held":[],"frames":1375,"pinchFrames":127,"maxPinchError":11.02940510406103,"layers":["left"],"interruptStages":[],"interference":[],"variant":"flatten","rustles":1,"completedSteps":["At rest","Assignment capsule travelling into INTAKE","The intake prints a new assignment","Reaching for the edge of the sheet","Lifting and reading the assignment","Lowering the sheet onto the work mat","Picking up the pen","Considering the assignment with the pen clear of the paper","Writing with the nib on the paper","Returning the pen to its resting place","Picking up the rubber stamp","Lifting the stamp clear of the desk","Positioning the stamp above the document","Pressing the rubber stamp against the paper","Lifting the stamped pad","Returning the rubber stamp to its resting place","Picking up the rubber stamp","Lifting the stamp clear of the desk","Positioning the stamp above the document","Pressing the rubber stamp against the paper","Lifting the stamped pad","Returning the rubber stamp to its resting place","Taking the sheet by its rear edge","Carrying the sheet to review","Retrieving the empty carrier from beneath the desk","Lifting the empty carrier above the desk","Holding the carrier and unscrewing its cap","Setting the cap on the desk","Folding and rolling the finished sheet","Aligning the rolled result with the open carrier","Sliding the result into the carrier","Picking up the cap","Closing the carrier","Carrying the closed capsule to the outbound tube","Capsule travelling inside the outbound tube"],"discoveries":0}
+    at auditWork (file:///Users/rickkaplan/agent-visualizer-entertainment-20261128/visualizer/prototype/qa/polish-a-work-browser.mjs:191:41)
+    at async file:///Users/rickkaplan/agent-visualizer-entertainment-20261128/visualizer/prototype/qa/polish-a-work-browser.mjs:278:20 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v26.8.1

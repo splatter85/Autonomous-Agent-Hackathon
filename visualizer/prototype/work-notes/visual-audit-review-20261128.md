@@ -1,5 +1,7 @@
 # Full-cast independent visual review and repair checkpoint
 
+**Current disposition: all eight reconciled defects are closed in the scoped engineering qualification.** Final production `84c62e1db61b2fe5ac478c86b396002331c5f73c`; final QA `8d626e5b4b24ef30c3f0ecf34d8cc70a1771f929`. [Complete closeout and limits](polish-b-closeout.md). Earlier failed attempts and provisional verdicts below are preserved as history.
+
 ## Source and review ownership
 
 Owner retry on 2026-11-28 successfully launched three native `gpt-6.2-sol` agents at `xhigh`: `/root/visual_review_paper`, `/root/visual_review_capsule`, `/root/visual_review_personality`. Root remains sole Git integration owner. The earlier 0/3/unavailable status is superseded; it was not independent review. Each reviewer wrote and read back its own report in this repo. The source under review was checkout `e1162a22852d42e673f78b2171e22d7e5d5b5418`, with runtime unchanged from `0c137335e33e05548dd858afa8629903f2afbd98`. Captures are pinned to `25a9e4c3bb5a224aba3801ac6a59ae1224c96bd7`; the corrected capture harness is `689a6d31914887a058e0579f321bd818e3b6ebd5`. Published A remains `131a18320923a142a9b9e89d87d1c3b8784120ee`.
@@ -53,3 +55,21 @@ Frozen runtime file SHA256 values before consolidated qualification:
 | ceiling-impact.mjs | `aa869271b3c5657459c8aee886d3930c13065adead02476f5a47bb7200a7a3c2` |
 
 Independent review also hardened the new QA: verify actual event admission and material application, fail on unknown filters or strict depth-census divergence, assert actual incoming work, capture the frame before the impact, record incomplete receipts and close browsers on write failure. The two meaningful ceiling ray tests are included in `npm test`; native A/V timing is checked through the rendered browser instead of a literal constant assertion. Consolidated qualification and publication remain pending.
+
+## First consolidated run — retained findings, not a final PASS
+
+Implementation freeze `302248f8cb209a9e28ab67ad805517b4fbc9a6f1` passed 185/185 unit tests, 72 strict-depth full-cast cases (1,580 originals in 192.719 seconds; 344 contact sheets and 29 cross-cast comparisons), eight focused ceiling/approval cases with ten lifecycle checks (113 images), and the Package A desk checks. All twelve work census/replays had zero phase, ownership and depth differences. The source-pinned outputs remain at `/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/`.
+
+The A work regression then stopped with an 11.0294 scene-pixel pinch discrepancy in Atlas's split route. Independent source and pixel review identified a QA coordinate-space error: the updated near-edge grip stores a bend-adjusted point in the paper root, but the legacy check sent that point through the flat-face transform again. QA-only correction `229cbf878865d1c5875abb0658fb5fd70678a56f` projects the fixed unbent artwork mark through the actual face CTM and separately checks the held point through the paper-root CTM. Both retain the original strict <0.05 scene-pixel criterion. Paper reviewer approved the independent transform logic; the original failed receipt/log are preserved. No production weakening or tolerance increase.
+
+Final-image scrutiny also reopened V03 for Atlas: direct-review `0142`–`0144` and split `0284`–`0285` at the frozen source hide the upper arm behind the shell, making the foreground elbow appear attached to the lower optic rim. Paper reviewer, personality reviewer and root agree this is a sustained severed-looking silhouette, distinct from ordinary foreground overlap. Sheet support and release pass. A bounded Atlas approach/seat repair is assigned to the app author with subsequent non-author pixel verification. Qualification resumes only after that defect closes; completed unaffected checks will be retained rather than repeating the entire matrix.
+
+## Final repaired-source qualification
+
+V03's Atlas tray follow-up is closed at production `84c62e1db61b2fe5ac478c86b396002331c5f73c` (app SHA256 `58913abe9a5bb7b435805f2277ae7348da5ae2742e49aac33b3b8325c081c030`). Both non-authors inspected and passed the direct and split approach/held/release/withdrawal originals; the personality reviewer additionally verified both true final-rest frames. Root's new 32 ms audit added 236 source-pinned images with strict census/replay agreement; the original full-cast routes remain available for comparison.
+
+The final unit suite passes 185/185; corrected work qualification passes five routes and eight authored source gates, with <0.000135 scene-pixel paper-contact/ownership error. The 26 desk checks, 12 B sequences, cart/cleaner disposal regression, eight native B cues, controlled ceiling/lifecycle checks and four native ceiling/material cases pass. Native setup initially canceled its own asynchronous cast request by dispatching a rotation change afterward; QA-only `8d626e5` orders setup first and preserves all assertions. The failed native attempt is retained.
+
+The isolated 40-sample performance comparison completed with 4,560 native intervals per version, median 16.7 ms, final p95 18.2–18.6ms and zero intervals over 25 ms. The colleague response adds approximately 0.566 ms active task time per frame in the two-run means; no sampled pacing drop. Source and media integrity checks, raw results, selected actual pictures and seven native clips are [archived in the repo](../evidence/visual-audit-repair/README.md). The three agent reports contain their own evidence counts and limitations; counts overlap and are not additive unique reviews.
+
+Original artwork, historical qualification and the original 1,576-image audit are preserved. Remaining fixed-camera/vehicle-floor/Atlas carrier-overlap limits, human audition, actual ETHOS source and the proposed opposite-arm redesign are explicit in the closeout. No general Package C/D, replay, sandbox control or main integration.

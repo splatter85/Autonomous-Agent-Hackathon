@@ -1,4 +1,6 @@
-# Polish-B — implementation candidate / HOLD
+# Polish-B — original implementation candidate / historical HOLD
+
+**Superseded by the [independently qualified B/visual-repair closeout](polish-b-closeout.md).** This file retains the original same-author candidate evidence and its historical HOLD; it is not the current qualification status.
 
 - Prior verified published Package A branch tip: `131a18320923a142a9b9e89d87d1c3b8784120ee` (documentation/evidence-only successor to `8dfd2785229444be2e355b664512d55e2bf42ba2`).
 - Tested local runtime: `1c40ee098e548599a9fbc7e38c20f458a4f75cce`.

@@ -237,7 +237,7 @@ C19 publication boundary: the supplied local main is clean at aa9a1d44764879978a
 Frozen qualified implementation `20df416e619ea2af52b154a5d484f70e668c67f5`; planning `daa1a153fd36828477725964db0529e25a45be12`; prior implementation `295c7c361db8c4289a7c2f2e4d71ba5dcb106b79`. 173/173 tests, 26 browser desk checks, five work cases and independent rendered review. [Closeout](prototype/work-notes/polish-a-closeout.md), [evidence index](prototype/evidence/polish-a/README.md). Isolated polish branch only; B not started; human audition, live source and final integration remain separate.
 
 
-## Polish-B — implemented local candidate / HOLD
+## Polish-B — original local candidate / historical HOLD
 
 - **Baseline:** published A `131a18320923a142a9b9e89d87d1c3b8784120ee`. **Runtime:** `1c40ee098e548599a9fbc7e38c20f458a4f75cce`.
 - **Scope:** P20 cleaner, P21 colleague greeting, P22 delivery cart; same director and work priority, 23 discoveries.
@@ -257,3 +257,12 @@ Reusable capture and gallery tooling at `3d6a66a8427b20a03f6b3b1d188bce4611cac5b
 ### Independent full-cast visual review — reports saved / repairs IN PROGRESS
 
 The owner's retry successfully launched three native GPT-6.2 Sol XHigh reviewers. Each wrote and read back its own report; [reconciled findings and exclusive repair scopes](prototype/work-notes/visual-audit-review-20261128.md). Independent pixel review confirmed shared capsule layer cuts, Atlas/C-3PO fixture seams, Atlas's bare-tabletop elbow seam and raised desk-pop arm detachment, and weak approval gestures. Source e1162a22852d42e673f78b2171e22d7e5d5b5418; original 1,576-image evidence unchanged. The owner additionally authorized a localized ceiling hit with falling drywall/dust during the existing fictional desk-pop event. Repairs are assigned by exclusive file ownership, with later non-author review and consolidated qualification. No runtime PASS or remote promotion at this checkpoint; B remains HOLD, C/D and main integration remain unstarted.
+
+
+## Polish-B and full-cast repair qualification — PASS (2026-11-28)
+
+Final production `84c62e1db61b2fe5ac478c86b396002331c5f73c`; final QA-only successor `8d626e5b4b24ef30c3f0ecf34d8cc70a1771f929`. The [qualified closeout](prototype/work-notes/polish-b-closeout.md), [reconciled register](prototype/work-notes/visual-audit-review-20261128.md), three native Sol XHigh reviewer reports and [evidence archive](prototype/evidence/visual-audit-repair/README.md) supersede earlier B/review HOLDs.
+
+185 unit tests, 72 full-cast cases/1,580 originals, two final Atlas routes/236 originals, 26 desk checks, five work cases/eight source gates, 12 B sequences, disposal regression, eight native B cues and four native ceiling cases pass. Forty interleaved A/final performance samples show approximately 60 FPS and no intervals over 25 ms across 4,560 native intervals per version. Active background motion has measured task cost; this is not CPU percentage or a long-run leak guarantee. Earlier failed attempts are retained with exact repairs and follow-up evidence.
+
+P20/P21/P22, owner elbow/gaze/rain feedback, eight confirmed visual/cleanup repairs and the bounded ceiling debris addition are complete in scope. Fixed-camera floor/dock and Atlas carrier-overlap limits, opposite-arm redesign, owner audition and actual ETHOS source remain separate. Isolated polish branch only; general C/D, replay, sandbox, C21 and main integration not started.

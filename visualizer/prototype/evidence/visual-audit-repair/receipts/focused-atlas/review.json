@@ -1,0 +1,8512 @@
+{
+  "c": "atlas",
+  "variant": "review",
+  "mode": "tray",
+  "step": 32,
+  "frames": [
+    {
+      "file": "0003.jpg",
+      "index": 3,
+      "reasons": [
+        "phase-0.15"
+      ],
+      "sha256": "93d840aec10d383d881dcd682caaf3d255acb75e59c2d469aae98787a0edfdbc",
+      "phase": "At rest",
+      "trayPinchError": null,
+      "activity": "Ready for work",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 0,
+        "lean": 0,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 768.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 769.5600037574768,
+          "y": 473.2800016403198
+        },
+        "leftShoulder": {
+          "x": 652.0400080680847,
+          "y": 342.23999881744385
+        },
+        "leftElbow": {
+          "x": 544.1541961576365,
+          "y": 513.6792533317569
+        },
+        "leftWrist": {
+          "x": 639.7599930763245,
+          "y": 558.8399662971497
+        },
+        "leftGrip": {
+          "x": 678.240012049675,
+          "y": 593.1599906980991
+        },
+        "leftFingertip": {
+          "x": 678.2399916648865,
+          "y": 614.9999642372131
+        },
+        "rightShoulder": {
+          "x": 893.3199992179871,
+          "y": 347.9599986076355
+        },
+        "rightElbow": {
+          "x": 999.8362130243803,
+          "y": 509.50353390493774
+        },
+        "rightWrist": {
+          "x": 920.6800003051758,
+          "y": 556.2399649620056
+        },
+        "rightGrip": {
+          "x": 864.0000078976154,
+          "y": 593.1599906980991
+        },
+        "rightFingertip": {
+          "x": 864.0000023841858,
+          "y": 614.9999628067017
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": false
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0007.jpg",
+      "index": 7,
+      "reasons": [
+        "phase-0.35"
+      ],
+      "sha256": "8e1736da8a2b7007a272e64fc2e5c25430b8593a6f6cd13a56bb55e5b75a78a9",
+      "phase": "At rest",
+      "trayPinchError": null,
+      "activity": "Ready for work",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 0,
+        "lean": 0,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 768.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 769.5600037574768,
+          "y": 473.2800016403198
+        },
+        "leftShoulder": {
+          "x": 652.0400080680847,
+          "y": 342.23999881744385
+        },
+        "leftElbow": {
+          "x": 544.1541961576365,
+          "y": 513.6792533317569
+        },
+        "leftWrist": {
+          "x": 639.7599930763245,
+          "y": 558.8399662971497
+        },
+        "leftGrip": {
+          "x": 678.240012049675,
+          "y": 593.1599906980991
+        },
+        "leftFingertip": {
+          "x": 678.2399916648865,
+          "y": 614.9999642372131
+        },
+        "rightShoulder": {
+          "x": 893.3199992179871,
+          "y": 347.9599986076355
+        },
+        "rightElbow": {
+          "x": 999.8362130243803,
+          "y": 509.50353390493774
+        },
+        "rightWrist": {
+          "x": 920.6800003051758,
+          "y": 556.2399649620056
+        },
+        "rightGrip": {
+          "x": 864.0000078976154,
+          "y": 593.1599906980991
+        },
+        "rightFingertip": {
+          "x": 864.0000023841858,
+          "y": 614.9999628067017
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": false
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0010.jpg",
+      "index": 10,
+      "reasons": [
+        "phase-0.5"
+      ],
+      "sha256": "396f890f7bccb07ea56fa9a673e7638ea505b89d38a2d47a5ba142abe132c355",
+      "phase": "At rest",
+      "trayPinchError": null,
+      "activity": "Ready for work",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 0,
+        "lean": 0,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 768.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 769.5600037574768,
+          "y": 473.2800016403198
+        },
+        "leftShoulder": {
+          "x": 652.0400080680847,
+          "y": 342.23999881744385
+        },
+        "leftElbow": {
+          "x": 544.1541961576365,
+          "y": 513.6792533317569
+        },
+        "leftWrist": {
+          "x": 639.7599930763245,
+          "y": 558.8399662971497
+        },
+        "leftGrip": {
+          "x": 678.240012049675,
+          "y": 593.1599906980991
+        },
+        "leftFingertip": {
+          "x": 678.2399916648865,
+          "y": 614.9999642372131
+        },
+        "rightShoulder": {
+          "x": 893.3199992179871,
+          "y": 347.9599986076355
+        },
+        "rightElbow": {
+          "x": 999.8362130243803,
+          "y": 509.50353390493774
+        },
+        "rightWrist": {
+          "x": 920.6800003051758,
+          "y": 556.2399649620056
+        },
+        "rightGrip": {
+          "x": 864.0000078976154,
+          "y": 593.1599906980991
+        },
+        "rightFingertip": {
+          "x": 864.0000023841858,
+          "y": 614.9999628067017
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": false
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0013.jpg",
+      "index": 13,
+      "reasons": [
+        "phase-0.65"
+      ],
+      "sha256": "396f890f7bccb07ea56fa9a673e7638ea505b89d38a2d47a5ba142abe132c355",
+      "phase": "At rest",
+      "trayPinchError": null,
+      "activity": "Ready for work",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 0,
+        "lean": 0,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 768.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 769.5600037574768,
+          "y": 473.2800016403198
+        },
+        "leftShoulder": {
+          "x": 652.0400080680847,
+          "y": 342.23999881744385
+        },
+        "leftElbow": {
+          "x": 544.1541961576365,
+          "y": 513.6792533317569
+        },
+        "leftWrist": {
+          "x": 639.7599930763245,
+          "y": 558.8399662971497
+        },
+        "leftGrip": {
+          "x": 678.240012049675,
+          "y": 593.1599906980991
+        },
+        "leftFingertip": {
+          "x": 678.2399916648865,
+          "y": 614.9999642372131
+        },
+        "rightShoulder": {
+          "x": 893.3199992179871,
+          "y": 347.9599986076355
+        },
+        "rightElbow": {
+          "x": 999.8362130243803,
+          "y": 509.50353390493774
+        },
+        "rightWrist": {
+          "x": 920.6800003051758,
+          "y": 556.2399649620056
+        },
+        "rightGrip": {
+          "x": 864.0000078976154,
+          "y": 593.1599906980991
+        },
+        "rightFingertip": {
+          "x": 864.0000023841858,
+          "y": 614.9999628067017
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": false
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0017.jpg",
+      "index": 17,
+      "reasons": [
+        "phase-0.83"
+      ],
+      "sha256": "396f890f7bccb07ea56fa9a673e7638ea505b89d38a2d47a5ba142abe132c355",
+      "phase": "At rest",
+      "trayPinchError": null,
+      "activity": "Ready for work",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 0,
+        "lean": 0,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 768.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 769.5600037574768,
+          "y": 473.2800016403198
+        },
+        "leftShoulder": {
+          "x": 652.0400080680847,
+          "y": 342.23999881744385
+        },
+        "leftElbow": {
+          "x": 544.1541961576365,
+          "y": 513.6792533317569
+        },
+        "leftWrist": {
+          "x": 639.7599930763245,
+          "y": 558.8399662971497
+        },
+        "leftGrip": {
+          "x": 678.240012049675,
+          "y": 593.1599906980991
+        },
+        "leftFingertip": {
+          "x": 678.2399916648865,
+          "y": 614.9999642372131
+        },
+        "rightShoulder": {
+          "x": 893.3199992179871,
+          "y": 347.9599986076355
+        },
+        "rightElbow": {
+          "x": 999.8362130243803,
+          "y": 509.50353390493774
+        },
+        "rightWrist": {
+          "x": 920.6800003051758,
+          "y": 556.2399649620056
+        },
+        "rightGrip": {
+          "x": 864.0000078976154,
+          "y": 593.1599906980991
+        },
+        "rightFingertip": {
+          "x": 864.0000023841858,
+          "y": 614.9999628067017
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": false
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0019.jpg",
+      "index": 19,
+      "reasons": [
+        "phase-2"
+      ],
+      "sha256": "396f890f7bccb07ea56fa9a673e7638ea505b89d38a2d47a5ba142abe132c355",
+      "phase": "At rest",
+      "trayPinchError": null,
+      "activity": "Ready for work",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 0,
+        "lean": 0,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 768.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 769.5600037574768,
+          "y": 473.2800016403198
+        },
+        "leftShoulder": {
+          "x": 652.0400080680847,
+          "y": 342.23999881744385
+        },
+        "leftElbow": {
+          "x": 544.1541961576365,
+          "y": 513.6792533317569
+        },
+        "leftWrist": {
+          "x": 639.7599930763245,
+          "y": 558.8399662971497
+        },
+        "leftGrip": {
+          "x": 678.240012049675,
+          "y": 593.1599906980991
+        },
+        "leftFingertip": {
+          "x": 678.2399916648865,
+          "y": 614.9999642372131
+        },
+        "rightShoulder": {
+          "x": 893.3199992179871,
+          "y": 347.9599986076355
+        },
+        "rightElbow": {
+          "x": 999.8362130243803,
+          "y": 509.50353390493774
+        },
+        "rightWrist": {
+          "x": 920.6800003051758,
+          "y": 556.2399649620056
+        },
+        "rightGrip": {
+          "x": 864.0000078976154,
+          "y": 593.1599906980991
+        },
+        "rightFingertip": {
+          "x": 864.0000023841858,
+          "y": 614.9999628067017
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": false
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0020.jpg",
+      "index": 20,
+      "reasons": [
+        "phase-1"
+      ],
+      "sha256": "396f890f7bccb07ea56fa9a673e7638ea505b89d38a2d47a5ba142abe132c355",
+      "phase": "At rest",
+      "trayPinchError": null,
+      "activity": "Ready for work",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 0,
+        "lean": 0,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 768.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 769.5600037574768,
+          "y": 473.2800016403198
+        },
+        "leftShoulder": {
+          "x": 652.0400080680847,
+          "y": 342.23999881744385
+        },
+        "leftElbow": {
+          "x": 544.1541961576365,
+          "y": 513.6792533317569
+        },
+        "leftWrist": {
+          "x": 639.7599930763245,
+          "y": 558.8399662971497
+        },
+        "leftGrip": {
+          "x": 678.240012049675,
+          "y": 593.1599906980991
+        },
+        "leftFingertip": {
+          "x": 678.2399916648865,
+          "y": 614.9999642372131
+        },
+        "rightShoulder": {
+          "x": 893.3199992179871,
+          "y": 347.9599986076355
+        },
+        "rightElbow": {
+          "x": 999.8362130243803,
+          "y": 509.50353390493774
+        },
+        "rightWrist": {
+          "x": 920.6800003051758,
+          "y": 556.2399649620056
+        },
+        "rightGrip": {
+          "x": 864.0000078976154,
+          "y": 593.1599906980991
+        },
+        "rightFingertip": {
+          "x": 864.0000023841858,
+          "y": 614.9999628067017
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": false
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0021.jpg",
+      "index": 21,
+      "reasons": [
+        "phase+0"
+      ],
+      "sha256": "396f890f7bccb07ea56fa9a673e7638ea505b89d38a2d47a5ba142abe132c355",
+      "phase": "Assignment capsule travelling into INTAKE",
+      "trayPinchError": null,
+      "activity": "Ready for work",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 0,
+        "lean": 0,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 768.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 769.5600037574768,
+          "y": 473.2800016403198
+        },
+        "leftShoulder": {
+          "x": 652.0400080680847,
+          "y": 342.23999881744385
+        },
+        "leftElbow": {
+          "x": 544.1541961576365,
+          "y": 513.6792533317569
+        },
+        "leftWrist": {
+          "x": 639.7599930763245,
+          "y": 558.8399662971497
+        },
+        "leftGrip": {
+          "x": 678.240012049675,
+          "y": 593.1599906980991
+        },
+        "leftFingertip": {
+          "x": 678.2399916648865,
+          "y": 614.9999642372131
+        },
+        "rightShoulder": {
+          "x": 893.3199992179871,
+          "y": 347.9599986076355
+        },
+        "rightElbow": {
+          "x": 999.8362130243803,
+          "y": 509.50353390493774
+        },
+        "rightWrist": {
+          "x": 920.6800003051758,
+          "y": 556.2399649620056
+        },
+        "rightGrip": {
+          "x": 864.0000078976154,
+          "y": 593.1599906980991
+        },
+        "rightFingertip": {
+          "x": 864.0000023841858,
+          "y": 614.9999628067017
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": false
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0333.jpg",
+      "index": 333,
+      "reasons": [
+        "phase+0"
+      ],
+      "sha256": "aaf45c9eed218027d0a2d441682fc9b1e2f2bcec17d6f5a4f10f1b2142f2cafb",
+      "phase": "Taking the sheet by its rear edge",
+      "trayPinchError": null,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 30,
+        "lean": 2,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 798.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 802.2455874411955,
+          "y": 473.3450227457614
+        },
+        "leftShoulder": {
+          "x": 689.3704116380441,
+          "y": 338.2834648747298
+        },
+        "leftElbow": {
+          "x": 593.9185140809024,
+          "y": 516.944321395516
+        },
+        "leftWrist": {
+          "x": 686.9176497409095,
+          "y": 567.2545506385991
+        },
+        "leftGrip": {
+          "x": 722.0498191928855,
+          "y": 604.994511813425
+        },
+        "leftFingertip": {
+          "x": 720.0248402500124,
+          "y": 626.7404279255454
+        },
+        "rightShoulder": {
+          "x": 930.303796422689,
+          "y": 352.42053045111396
+        },
+        "rightElbow": {
+          "x": 1027.096371774235,
+          "y": 519.9711644601063
+        },
+        "rightWrist": {
+          "x": 935.4060109639305,
+          "y": 526.5192736892028
+        },
+        "rightGrip": {
+          "x": 870.0606286332561,
+          "y": 544.0031927336042
+        },
+        "rightFingertip": {
+          "x": 863.2754349358997,
+          "y": 564.7624366454306
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 716,
+          "y": 630,
+          "rotation": 0,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0334.jpg",
+      "index": 334,
+      "reasons": [
+        "phase+1"
+      ],
+      "sha256": "aaf45c9eed218027d0a2d441682fc9b1e2f2bcec17d6f5a4f10f1b2142f2cafb",
+      "phase": "Taking the sheet by its rear edge",
+      "trayPinchError": null,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 30,
+        "lean": 2,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 798.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 802.2455874411955,
+          "y": 473.3450227457614
+        },
+        "leftShoulder": {
+          "x": 689.3704116380441,
+          "y": 338.2834648747298
+        },
+        "leftElbow": {
+          "x": 593.9185140809024,
+          "y": 516.944321395516
+        },
+        "leftWrist": {
+          "x": 686.9176497409095,
+          "y": 567.2545506385991
+        },
+        "leftGrip": {
+          "x": 722.0498191928855,
+          "y": 604.994511813425
+        },
+        "leftFingertip": {
+          "x": 720.0248402500124,
+          "y": 626.7404279255454
+        },
+        "rightShoulder": {
+          "x": 930.303796422689,
+          "y": 352.42053045111396
+        },
+        "rightElbow": {
+          "x": 1027.096371774235,
+          "y": 519.9711644601063
+        },
+        "rightWrist": {
+          "x": 935.4060109639305,
+          "y": 526.5192736892028
+        },
+        "rightGrip": {
+          "x": 870.0606286332561,
+          "y": 544.0031927336042
+        },
+        "rightFingertip": {
+          "x": 863.2754349358997,
+          "y": 564.7624366454306
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 716,
+          "y": 630,
+          "rotation": 0,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0335.jpg",
+      "index": 335,
+      "reasons": [
+        "phase+2"
+      ],
+      "sha256": "b2ad832ac0034934c8e69a98b4f90858011532febe02eb4d27e6abff2fe12fb3",
+      "phase": "Taking the sheet by its rear edge",
+      "trayPinchError": null,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 29.974005897700394,
+        "lean": 2.000399909266148,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 797.9740166962147,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 802.220123170928,
+          "y": 473.3450451215076
+        },
+        "leftShoulder": {
+          "x": 689.345890064193,
+          "y": 338.2826994151309
+        },
+        "leftElbow": {
+          "x": 593.8927528723343,
+          "y": 516.9428936393404
+        },
+        "leftWrist": {
+          "x": 686.8915459690982,
+          "y": 567.2537561100366
+        },
+        "leftGrip": {
+          "x": 722.0234182693854,
+          "y": 604.9939816999183
+        },
+        "leftFingertip": {
+          "x": 719.9983212818299,
+          "y": 626.7398644748976
+        },
+        "rightShoulder": {
+          "x": 930.2791761700203,
+          "y": 352.4214466419645
+        },
+        "rightElbow": {
+          "x": 1027.0599927223857,
+          "y": 519.9788730588721
+        },
+        "rightWrist": {
+          "x": 935.3703018600874,
+          "y": 526.5363565377827
+        },
+        "rightGrip": {
+          "x": 870.0253962400722,
+          "y": 544.0220789624814
+        },
+        "rightFingertip": {
+          "x": 863.2408015767317,
+          "y": 564.7815483912104
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 716,
+          "y": 630,
+          "rotation": 0,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0338.jpg",
+      "index": 338,
+      "reasons": [
+        "phase-0.15"
+      ],
+      "sha256": "fa9c408250767378bb352dea1897837a37bf6f841c555d82fe24b144fa91751a",
+      "phase": "Taking the sheet by its rear edge",
+      "trayPinchError": null,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 28.572416038110482,
+        "lean": 2.0219628301829156,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 796.5724263489246,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 800.8474505637091,
+          "y": 473.34625715775564
+        },
+        "leftShoulder": {
+          "x": 688.0240553481196,
+          "y": 338.241441480559
+        },
+        "leftElbow": {
+          "x": 592.5027974617484,
+          "y": 516.8652240286995
+        },
+        "leftWrist": {
+          "x": 685.4821677694258,
+          "y": 567.2119726544825
+        },
+        "leftGrip": {
+          "x": 720.5998570754446,
+          "y": 604.965394015825
+        },
+        "leftFingertip": {
+          "x": 718.5665535001862,
+          "y": 626.7105363415324
+        },
+        "rightShoulder": {
+          "x": 928.9520033595957,
+          "y": 352.47086149250055
+        },
+        "rightElbow": {
+          "x": 1025.0931351843014,
+          "y": 520.3961436017307
+        },
+        "rightWrist": {
+          "x": 933.4404474094299,
+          "y": 527.451979742254
+        },
+        "rightGrip": {
+          "x": 868.1221411745779,
+          "y": 545.0368083741396
+        },
+        "rightFingertip": {
+          "x": 861.3690352519096,
+          "y": 565.8065239404708
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 716,
+          "y": 630,
+          "rotation": 0,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0345.jpg",
+      "index": 345,
+      "reasons": [
+        "phase-0.35"
+      ],
+      "sha256": "62a85a84248907af34269d5b07d8b8d8a3209c47821ab9a6af24cc289f37e801",
+      "phase": "Taking the sheet by its rear edge",
+      "trayPinchError": null,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": -20.188842651926755,
+        "lean": 2.7721360407988733,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 747.8111672699451,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 753.0926831197195,
+          "y": 473.3952028057636
+        },
+        "leftShoulder": {
+          "x": 642.0478340198907,
+          "y": 336.82481357171827
+        },
+        "leftElbow": {
+          "x": 544.165257873891,
+          "y": 514.1656370924818
+        },
+        "leftWrist": {
+          "x": 636.4605480051713,
+          "y": 565.7557312926555
+        },
+        "leftGrip": {
+          "x": 671.0809538172156,
+          "y": 603.9657115414077
+        },
+        "leftFingertip": {
+          "x": 668.763106016838,
+          "y": 625.6823564763463
+        },
+        "rightShoulder": {
+          "x": 882.7688312483057,
+          "y": 354.20739163868546
+        },
+        "rightElbow": {
+          "x": 952.3524020630495,
+          "y": 534.7624920171282
+        },
+        "rightWrist": {
+          "x": 862.5268492688972,
+          "y": 554.2911905202282
+        },
+        "rightGrip": {
+          "x": 798.2268718451178,
+          "y": 575.2964551647416
+        },
+        "rightFingertip": {
+          "x": 792.5785709321995,
+          "y": 596.393421681581
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 716,
+          "y": 630,
+          "rotation": 0,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0351.jpg",
+      "index": 351,
+      "reasons": [
+        "phase-0.5"
+      ],
+      "sha256": "4fe978cae34aa1257995f72256c9ad439e0d6039278c031578706cdec70a2df3",
+      "phase": "Taking the sheet by its rear edge",
+      "trayPinchError": null,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": -67.31299030473518,
+        "lean": 3.4971229277651563,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 700.6870217621326,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 706.9405205844241,
+          "y": 473.45502231685555
+        },
+        "leftShoulder": {
+          "x": 597.6325957628428,
+          "y": 335.49050768232394
+        },
+        "leftElbow": {
+          "x": 497.484808890826,
+          "y": 511.56204764445727
+        },
+        "leftWrist": {
+          "x": 589.1029818540319,
+          "y": 564.3452720901473
+        },
+        "leftGrip": {
+          "x": 623.2370983159034,
+          "y": 602.9902464212
+        },
+        "leftFingertip": {
+          "x": 620.6446981223783,
+          "y": 624.6758264954469
+        },
+        "rightShoulder": {
+          "x": 838.1143794938673,
+          "y": 355.91755397985435
+        },
+        "rightElbow": {
+          "x": 878.2412790259717,
+          "y": 545.2105795617294
+        },
+        "rightWrist": {
+          "x": 789.4944927757882,
+          "y": 569.1690421639969
+        },
+        "rightGrip": {
+          "x": 726.3487338793356,
+          "y": 593.4244142069268
+        },
+        "rightFingertip": {
+          "x": 721.7831369843414,
+          "y": 614.7818891253105
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 716,
+          "y": 630,
+          "rotation": 0,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0356.jpg",
+      "index": 356,
+      "reasons": [
+        "phase-0.65"
+      ],
+      "sha256": "8ccada5ca502f1d4802672ec583e3cc4e9a1ae7d8397bdb5d4bbe87fa0558c8c",
+      "phase": "Taking the sheet by its rear edge",
+      "trayPinchError": null,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": -97.89654361950092,
+        "lean": 3.9676391326077063,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 670.1034646332264,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 676.987282071494,
+          "y": 473.50042423978203
+        },
+        "leftShoulder": {
+          "x": 568.8160026947924,
+          "y": 334.64292878076856
+        },
+        "leftElbow": {
+          "x": 467.2070893609947,
+          "y": 509.8753319804189
+        },
+        "leftWrist": {
+          "x": 558.3774164962521,
+          "y": 563.4283883829264
+        },
+        "leftGrip": {
+          "x": 592.193077923105,
+          "y": 602.3523289781665
+        },
+        "leftFingertip": {
+          "x": 589.42263683676,
+          "y": 624.0159279765837
+        },
+        "rightShoulder": {
+          "x": 809.121931498345,
+          "y": 357.0441142127627
+        },
+        "rightElbow": {
+          "x": 830.653120910031,
+          "y": 549.3418663642585
+        },
+        "rightWrist": {
+          "x": 741.6297519352224,
+          "y": 572.2512482060952
+        },
+        "rightGrip": {
+          "x": 679.3211621578205,
+          "y": 598.5827807907056
+        },
+        "rightFingertip": {
+          "x": 675.4647361626289,
+          "y": 620.0795891646164
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 716,
+          "y": 630,
+          "rotation": 0,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0362.jpg",
+      "index": 362,
+      "reasons": [
+        "phase-0.83"
+      ],
+      "sha256": "a1942366050d4ffdf621f7d74e21e661cdda5dc7a058bb62ae1f430dc3543388",
+      "phase": "Taking the sheet by its rear edge",
+      "trayPinchError": null,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": -100,
+        "lean": 4,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 668.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 674.9272303720422,
+          "y": 473.50373710739495
+        },
+        "leftShoulder": {
+          "x": 566.8343954697594,
+          "y": 334.5851682624409
+        },
+        "leftElbow": {
+          "x": 465.12521421589366,
+          "y": 509.75939253264653
+        },
+        "leftWrist": {
+          "x": 556.2645185937317,
+          "y": 563.365228012786
+        },
+        "leftGrip": {
+          "x": 590.0581466362576,
+          "y": 602.3083160144214
+        },
+        "leftFingertip": {
+          "x": 587.2755139186816,
+          "y": 623.9702923965452
+        },
+        "rightShoulder": {
+          "x": 807.1276336727296,
+          "y": 357.12207578826076
+        },
+        "rightElbow": {
+          "x": 827.4340071559309,
+          "y": 549.5530213140798
+        },
+        "rightWrist": {
+          "x": 738.3609766686257,
+          "y": 572.2685499191462
+        },
+        "rightGrip": {
+          "x": 676.112478776064,
+          "y": 598.7418486279458
+        },
+        "rightFingertip": {
+          "x": 672.3049971006315,
+          "y": 620.2473689369674
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 716,
+          "y": 630,
+          "rotation": 0,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0367.jpg",
+      "index": 367,
+      "reasons": [
+        "ownership-2"
+      ],
+      "sha256": "326a8a89fd310771072413ca536daff523919cc41d1e63af1c9a0496a178d0b8",
+      "phase": "Taking the sheet by its rear edge",
+      "trayPinchError": null,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": -100,
+        "lean": 4,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 668.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 674.9272303720422,
+          "y": 473.50373710739495
+        },
+        "leftShoulder": {
+          "x": 566.8343954697594,
+          "y": 334.5851682624409
+        },
+        "leftElbow": {
+          "x": 465.12521421589366,
+          "y": 509.75939253264653
+        },
+        "leftWrist": {
+          "x": 556.2645185937317,
+          "y": 563.365228012786
+        },
+        "leftGrip": {
+          "x": 590.0581466362576,
+          "y": 602.3083160144214
+        },
+        "leftFingertip": {
+          "x": 587.2755139186816,
+          "y": 623.9702923965452
+        },
+        "rightShoulder": {
+          "x": 807.1276336727296,
+          "y": 357.12207578826076
+        },
+        "rightElbow": {
+          "x": 827.4340071559309,
+          "y": 549.5530213140798
+        },
+        "rightWrist": {
+          "x": 738.3609766686257,
+          "y": 572.2685499191462
+        },
+        "rightGrip": {
+          "x": 676.112478776064,
+          "y": 598.7418486279458
+        },
+        "rightFingertip": {
+          "x": 672.0071129411459,
+          "y": 614.7365426266706
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 716,
+          "y": 630,
+          "rotation": 0,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0368.jpg",
+      "index": 368,
+      "reasons": [
+        "ownership-1"
+      ],
+      "sha256": "1320a407b619b275a1220c6d9f17d656dcd338d92576cd15c43369143c25e181",
+      "phase": "Taking the sheet by its rear edge",
+      "trayPinchError": null,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": -100,
+        "lean": 4,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 668.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 674.9272303720422,
+          "y": 473.50373710739495
+        },
+        "leftShoulder": {
+          "x": 566.8343954697594,
+          "y": 334.5851682624409
+        },
+        "leftElbow": {
+          "x": 465.12521421589366,
+          "y": 509.75939253264653
+        },
+        "leftWrist": {
+          "x": 556.2645185937317,
+          "y": 563.365228012786
+        },
+        "leftGrip": {
+          "x": 590.0581466362576,
+          "y": 602.3083160144214
+        },
+        "leftFingertip": {
+          "x": 587.2755139186816,
+          "y": 623.9702923965452
+        },
+        "rightShoulder": {
+          "x": 807.1276336727296,
+          "y": 357.12207578826076
+        },
+        "rightElbow": {
+          "x": 827.4340071559309,
+          "y": 549.5530213140798
+        },
+        "rightWrist": {
+          "x": 738.3609766686257,
+          "y": 572.2685499191462
+        },
+        "rightGrip": {
+          "x": 676.112478776064,
+          "y": 598.7418486279458
+        },
+        "rightFingertip": {
+          "x": 672.027742554622,
+          "y": 614.0336919721535
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 716,
+          "y": 630,
+          "rotation": 0,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0369.jpg",
+      "index": 369,
+      "reasons": [
+        "ownership+0",
+        "tray-step"
+      ],
+      "sha256": "9e941a17de8ab25b02992f84a294c4473979ebadebeb8685a79874d251f89ac0",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": 0.000028787481928900636,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {
+        "paper": {
+          "side": "right",
+          "point": {
+            "x": -40,
+            "y": -31
+          },
+          "rotation": 0
+        }
+      },
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": -100,
+        "lean": 4,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 668.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 674.9272303720422,
+          "y": 473.50373710739495
+        },
+        "leftShoulder": {
+          "x": 566.8343954697594,
+          "y": 334.5851682624409
+        },
+        "leftElbow": {
+          "x": 465.12521421589366,
+          "y": 509.75939253264653
+        },
+        "leftWrist": {
+          "x": 556.2645185937317,
+          "y": 563.365228012786
+        },
+        "leftGrip": {
+          "x": 590.0581466362576,
+          "y": 602.3083160144214
+        },
+        "leftFingertip": {
+          "x": 587.2755139186816,
+          "y": 623.9702923965452
+        },
+        "rightShoulder": {
+          "x": 807.1276336727296,
+          "y": 357.12207578826076
+        },
+        "rightElbow": {
+          "x": 827.4340071559309,
+          "y": 549.5530213140798
+        },
+        "rightWrist": {
+          "x": 738.3609766686257,
+          "y": 572.2685499191462
+        },
+        "rightGrip": {
+          "x": 676.112478776064,
+          "y": 598.7418486279458
+        },
+        "rightFingertip": {
+          "x": 672.0320071370094,
+          "y": 613.9279667568226
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 716.112478776064,
+          "y": 629.7418486279458,
+          "rotation": 0,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0370.jpg",
+      "index": 370,
+      "reasons": [
+        "ownership+1"
+      ],
+      "sha256": "0e160c81923132f2b6e32ad229fb1bbb6b29fcd4d82fe83ca3b647950881d357",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": 0.000028787481928900636,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {
+        "paper": {
+          "side": "right",
+          "point": {
+            "x": -40,
+            "y": -31
+          },
+          "rotation": 0
+        }
+      },
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": -100,
+        "lean": 4,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 668.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 674.9272303720422,
+          "y": 473.50373710739495
+        },
+        "leftShoulder": {
+          "x": 566.8343954697594,
+          "y": 334.5851682624409
+        },
+        "leftElbow": {
+          "x": 465.12521421589366,
+          "y": 509.75939253264653
+        },
+        "leftWrist": {
+          "x": 556.2645185937317,
+          "y": 563.365228012786
+        },
+        "leftGrip": {
+          "x": 590.0581466362576,
+          "y": 602.3083160144214
+        },
+        "leftFingertip": {
+          "x": 587.2755139186816,
+          "y": 623.9702923965452
+        },
+        "rightShoulder": {
+          "x": 807.1276336727296,
+          "y": 357.12207578826076
+        },
+        "rightElbow": {
+          "x": 827.4340071559309,
+          "y": 549.5530213140798
+        },
+        "rightWrist": {
+          "x": 738.3609766686257,
+          "y": 572.2685499191462
+        },
+        "rightGrip": {
+          "x": 676.112478776064,
+          "y": 598.7418486279458
+        },
+        "rightFingertip": {
+          "x": 672.0320071370094,
+          "y": 613.9279667568226
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 716.112478776064,
+          "y": 629.7418486279458,
+          "rotation": 0,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0371.jpg",
+      "index": 371,
+      "reasons": [
+        "ownership+2"
+      ],
+      "sha256": "20f3245f02c6bce34d11eb7812b7f8c09df4f0d409afdb4f3d1af02ca21805ec",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": 0.000012519446386831195,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {
+        "paper": {
+          "side": "right",
+          "point": {
+            "x": -40,
+            "y": -31
+          },
+          "rotation": 0
+        }
+      },
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": -99.89441039535988,
+        "lean": 3.9969831541531393,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 668.1056008636951,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 675.0287807217301,
+          "y": 473.50342723022663
+        },
+        "leftShoulder": {
+          "x": 566.9286313658238,
+          "y": 334.59055008640985
+        },
+        "leftElbow": {
+          "x": 465.2288103796467,
+          "y": 509.77020875538756
+        },
+        "leftWrist": {
+          "x": 556.3709886446444,
+          "y": 563.3711578245166
+        },
+        "leftGrip": {
+          "x": 590.1666708247616,
+          "y": 602.3124198797358
+        },
+        "leftFingertip": {
+          "x": 587.3851750191834,
+          "y": 623.9745892746336
+        },
+        "rightShoulder": {
+          "x": 807.2230558916137,
+          "y": 357.11480520652884
+        },
+        "rightElbow": {
+          "x": 827.6552547726111,
+          "y": 549.5324313453194
+        },
+        "rightWrist": {
+          "x": 738.5851848319934,
+          "y": 572.2595658055515
+        },
+        "rightGrip": {
+          "x": 676.3498024882444,
+          "y": 598.7636033178119
+        },
+        "rightFingertip": {
+          "x": 672.2768206578316,
+          "y": 613.9517719228595
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 716.3498024882444,
+          "y": 629.7636033178119,
+          "rotation": 0,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0373.jpg",
+      "index": 373,
+      "reasons": [
+        "tray-step"
+      ],
+      "sha256": "9a7579cdd11121c858d5a3602c6efa3025180007b7966902762db6de60d82189",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": 0.00003207752247385038,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {
+        "paper": {
+          "side": "right",
+          "point": {
+            "x": -40,
+            "y": -31
+          },
+          "rotation": 0
+        }
+      },
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": -97.48629752602496,
+        "lean": 3.928179929314999,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 670.5137124359608,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 677.3447090068412,
+          "y": 473.496417820498
+        },
+        "leftShoulder": {
+          "x": 569.0778251028389,
+          "y": 334.71345209033484
+        },
+        "leftElbow": {
+          "x": 467.5911331166428,
+          "y": 510.01666868860207
+        },
+        "leftWrist": {
+          "x": 558.7992872866221,
+          "y": 563.5052750726283
+        },
+        "leftGrip": {
+          "x": 592.641740444552,
+          "y": 602.4059720916439
+        },
+        "leftFingertip": {
+          "x": 589.8862264769639,
+          "y": 624.0714196732189
+        },
+        "rightShoulder": {
+          "x": 809.3991244568494,
+          "y": 356.94913520772
+        },
+        "rightElbow": {
+          "x": 832.7123166741626,
+          "y": 549.0389909227958
+        },
+        "rightWrist": {
+          "x": 743.7029096036497,
+          "y": 572.002558871957
+        },
+        "rightGrip": {
+          "x": 681.7703549251662,
+          "y": 599.2066758015791
+        },
+        "rightFingertip": {
+          "x": 677.868868581899,
+          "y": 614.4397860802444
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 721.7703549251662,
+          "y": 630.2066758015791,
+          "rotation": 0,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0377.jpg",
+      "index": 377,
+      "reasons": [
+        "tray-step"
+      ],
+      "sha256": "17e39717dd1787c55f507f1269fccb716f2673c56fea6c8ed4dfe5718ad6afd6",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": 0.000023005138697524786,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {
+        "paper": {
+          "side": "right",
+          "point": {
+            "x": -40,
+            "y": -31
+          },
+          "rotation": 0
+        }
+      },
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": -45.73698472242069,
+        "lean": 2.4496281349263054,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 722.263025790453,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 727.1118545907732,
+          "y": 473.3725457046701
+        },
+        "leftShoulder": {
+          "x": 615.3000379030161,
+          "y": 337.4293686926339
+        },
+        "leftElbow": {
+          "x": 518.4305606299508,
+          "y": 515.3256046641775
+        },
+        "leftWrist": {
+          "x": 611.0220213560417,
+          "y": 566.3822379316459
+        },
+        "leftGrip": {
+          "x": 645.8569277642466,
+          "y": 604.3967014148923
+        },
+        "leftFingertip": {
+          "x": 643.6613823313334,
+          "y": 626.126089289993
+        },
+        "rightShoulder": {
+          "x": 856.1150646495239,
+          "y": 353.45670221931607
+        },
+        "rightElbow": {
+          "x": 940.0991108217395,
+          "y": 527.7802450600442
+        },
+        "rightWrist": {
+          "x": 849.4744510719245,
+          "y": 543.1806036672408
+        },
+        "rightGrip": {
+          "x": 795.8788456633829,
+          "y": 584.4506605929844
+        },
+        "rightFingertip": {
+          "x": 795.74655985241,
+          "y": 600.1749272046368
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 835.8788456633829,
+          "y": 615.4506605929844,
+          "rotation": 0,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0381.jpg",
+      "index": 381,
+      "reasons": [
+        "tray-step"
+      ],
+      "sha256": "7d583dc6c40fd9e9043feacd0932bcaccdda9f8fd154f119b9e465f4b0318f75",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": 0.000022640759583680697,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {
+        "paper": {
+          "side": "right",
+          "point": {
+            "x": -40,
+            "y": -31
+          },
+          "rotation": 0
+        }
+      },
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 8.96016190098642,
+        "lean": 0.8868525171146735,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 776.9601722061634,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 779.7112372343735,
+          "y": 473.29726055587696
+        },
+        "leftShoulder": {
+          "x": 664.2335403143259,
+          "y": 340.45400238601735
+        },
+        "leftElbow": {
+          "x": 572.3178834932642,
+          "y": 520.9596212214232
+        },
+        "leftWrist": {
+          "x": 666.3000585236504,
+          "y": 569.4086581216327
+        },
+        "leftGrip": {
+          "x": 702.1587371724459,
+          "y": 606.4589658518705
+        },
+        "leftFingertip": {
+          "x": 700.5566252592006,
+          "y": 628.2401403016395
+        },
+        "rightShoulder": {
+          "x": 905.3960951856936,
+          "y": 349.90781933004695
+        },
+        "rightElbow": {
+          "x": 1016.0049080875292,
+          "y": 508.6771743972221
+        },
+        "rightWrist": {
+          "x": 930.3959582990865,
+          "y": 475.19422775090845
+        },
+        "rightGrip": {
+          "x": 889.003395392807,
+          "y": 528.6953142119537
+        },
+        "rightFingertip": {
+          "x": 892.8588200408963,
+          "y": 543.9401546249195
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 929.003395392807,
+          "y": 559.6953142119537,
+          "rotation": 0,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0385.jpg",
+      "index": 385,
+      "reasons": [
+        "tray-step"
+      ],
+      "sha256": "63d1a288d8fcd90804e4f544da0639ba76f76c8779eea4052fbed279148749e8",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": 0.00001518651856156547,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {
+        "paper": {
+          "side": "right",
+          "point": {
+            "x": -40,
+            "y": -31
+          },
+          "rotation": 0
+        }
+      },
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 39.35590162686563,
+        "lean": 0.01840281066098237,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 807.3559098541737,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 808.940592730724,
+          "y": 473.28016404555717
+        },
+        "leftShoulder": {
+          "x": 691.4626917910277,
+          "y": 342.2024294071173
+        },
+        "leftElbow": {
+          "x": 602.3312535059856,
+          "y": 524.0989744794185
+        },
+        "leftWrist": {
+          "x": 697.054200418761,
+          "y": 571.0832455513373
+        },
+        "leftGrip": {
+          "x": 733.4703333370232,
+          "y": 607.585834749297
+        },
+        "leftFingertip": {
+          "x": 732.1985247886621,
+          "y": 629.3887523631886
+        },
+        "rightShoulder": {
+          "x": 932.740833290744,
+          "y": 347.99992553386187
+        },
+        "rightElbow": {
+          "x": 1004.5345276102765,
+          "y": 508.3966108590927
+        },
+        "rightWrist": {
+          "x": 953.6742762240976,
+          "y": 431.82484825083947
+        },
+        "rightGrip": {
+          "x": 920.2892344887523,
+          "y": 490.65638241675924
+        },
+        "rightFingertip": {
+          "x": 926.2681003912278,
+          "y": 505.20018972601883
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 960.2892344887523,
+          "y": 521.6563824167592,
+          "rotation": 0,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0388.jpg",
+      "index": 388,
+      "reasons": [
+        "phase-0.15"
+      ],
+      "sha256": "e72c50d8cd94dda81922b18185e8316eb939893dabf396e92560d410279dc9c8",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": 0.000035708149547434716,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {
+        "paper": {
+          "side": "right",
+          "point": {
+            "x": -40,
+            "y": -31
+          },
+          "rotation": 0
+        }
+      },
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 40,
+        "lean": 0,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 808.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 809.5600037574768,
+          "y": 473.2800016403198
+        },
+        "leftShoulder": {
+          "x": 692.0400080680847,
+          "y": 342.23999881744385
+        },
+        "leftElbow": {
+          "x": 602.9677902248409,
+          "y": 524.1655506469923
+        },
+        "leftWrist": {
+          "x": 697.7061743392273,
+          "y": 571.1186865954566
+        },
+        "leftGrip": {
+          "x": 734.1340253578348,
+          "y": 607.6095628847038
+        },
+        "leftFingertip": {
+          "x": 732.8692240206195,
+          "y": 629.4129024072129
+        },
+        "rightShoulder": {
+          "x": 933.3199992179871,
+          "y": 347.9599986076355
+        },
+        "rightElbow": {
+          "x": 1004.7409876335753,
+          "y": 507.57460054741546
+        },
+        "rightWrist": {
+          "x": 953.9899766376419,
+          "y": 430.93039083206486
+        },
+        "rightGrip": {
+          "x": 920.7825621184941,
+          "y": 489.86234695793877
+        },
+        "rightFingertip": {
+          "x": 926.805222993375,
+          "y": 504.3880546914735
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 960.7825621184941,
+          "y": 520.8623469579388,
+          "rotation": 0,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0389.jpg",
+      "index": 389,
+      "reasons": [
+        "tray-step"
+      ],
+      "sha256": "dadf9fb48ad8515240d4501e658a5b753fc3bb15efcc1d4fbb6ee0b601019704",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": 0.000035708149547434716,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {
+        "paper": {
+          "side": "right",
+          "point": {
+            "x": -40,
+            "y": -31
+          },
+          "rotation": 0
+        }
+      },
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 40,
+        "lean": 0,
+        "inward": 0.009933139813638135
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 808.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 809.5600037574768,
+          "y": 473.2800016403198
+        },
+        "leftShoulder": {
+          "x": 692.0400080680847,
+          "y": 342.23999881744385
+        },
+        "leftElbow": {
+          "x": 602.9677902248409,
+          "y": 524.1655506469923
+        },
+        "leftWrist": {
+          "x": 697.7061743392273,
+          "y": 571.1186865954566
+        },
+        "leftGrip": {
+          "x": 734.1340253578348,
+          "y": 607.6095628847038
+        },
+        "leftFingertip": {
+          "x": 732.8692240206195,
+          "y": 629.4129024072129
+        },
+        "rightShoulder": {
+          "x": 933.3199992179871,
+          "y": 347.9599986076355
+        },
+        "rightElbow": {
+          "x": 1004.7264756224527,
+          "y": 507.5782158484184
+        },
+        "rightWrist": {
+          "x": 953.9899766376419,
+          "y": 430.93039083206486
+        },
+        "rightGrip": {
+          "x": 920.7825621184941,
+          "y": 489.86234695793877
+        },
+        "rightFingertip": {
+          "x": 926.805222993375,
+          "y": 504.3880546914735
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 960.7825621184941,
+          "y": 520.8623469579388,
+          "rotation": 0,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0393.jpg",
+      "index": 393,
+      "reasons": [
+        "tray-step"
+      ],
+      "sha256": "4ebb46c75a8a214e494124cf3c8123577de6f92260eae0ee8c089040a8759729",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": 0.000035708149547434716,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {
+        "paper": {
+          "side": "right",
+          "point": {
+            "x": -40,
+            "y": -31
+          },
+          "rotation": 0
+        }
+      },
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 40,
+        "lean": 0,
+        "inward": 0.9190198236412758
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 808.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 809.5600037574768,
+          "y": 473.2800016403198
+        },
+        "leftShoulder": {
+          "x": 692.0400080680847,
+          "y": 342.23999881744385
+        },
+        "leftElbow": {
+          "x": 602.9677902248409,
+          "y": 524.1655506469923
+        },
+        "leftWrist": {
+          "x": 697.7061743392273,
+          "y": 571.1186865954566
+        },
+        "leftGrip": {
+          "x": 734.1340253578348,
+          "y": 607.6095628847038
+        },
+        "leftFingertip": {
+          "x": 732.8692240206195,
+          "y": 629.4129024072129
+        },
+        "rightShoulder": {
+          "x": 933.3199992179871,
+          "y": 347.9599986076355
+        },
+        "rightElbow": {
+          "x": 946.086158310435,
+          "y": 522.1869696728207
+        },
+        "rightWrist": {
+          "x": 953.9899766376419,
+          "y": 430.93039083206486
+        },
+        "rightGrip": {
+          "x": 920.7825621184941,
+          "y": 489.86234695793877
+        },
+        "rightFingertip": {
+          "x": 926.805222993375,
+          "y": 504.3880546914735
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 960.7825621184941,
+          "y": 520.8623469579388,
+          "rotation": 0,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0397.jpg",
+      "index": 397,
+      "reasons": [
+        "tray-step"
+      ],
+      "sha256": "14a09240f8e9b90f7465c51c63c8aaf732014f00cfcf6b5d24a157ef795359f0",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": 0.0005110527630166202,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {
+        "paper": {
+          "side": "right",
+          "point": {
+            "x": -40,
+            "y": -31
+          },
+          "rotation": -0.009673755752513372
+        }
+      },
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 40.01732079724172,
+        "lean": 0.003079252842972568,
+        "inward": 0.9999230186789256
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 808.0173325836658,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 809.5815090959198,
+          "y": 473.28002111480487
+        },
+        "leftShoulder": {
+          "x": 692.0685560718879,
+          "y": 342.23371022161706
+        },
+        "leftElbow": {
+          "x": 602.9863851968621,
+          "y": 524.1543886289733
+        },
+        "leftWrist": {
+          "x": 697.7221736103505,
+          "y": 571.112761616916
+        },
+        "leftGrip": {
+          "x": 734.1480691612735,
+          "y": 607.6055930095514
+        },
+        "leftFingertip": {
+          "x": 732.8820903290577,
+          "y": 629.408867115802
+        },
+        "rightShoulder": {
+          "x": 933.3482394628192,
+          "y": 347.9666771383817
+        },
+        "rightElbow": {
+          "x": 945.1759116767149,
+          "y": 522.4847771910925
+        },
+        "rightWrist": {
+          "x": 954.0374532906965,
+          "y": 430.98902305453635
+        },
+        "rightGrip": {
+          "x": 920.8216515020995,
+          "y": 489.9162601510924
+        },
+        "rightFingertip": {
+          "x": 926.8422874846581,
+          "y": 504.4428328070839
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 960.8268849374996,
+          "y": 520.909506153716,
+          "rotation": -0.009673755752513372,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0401.jpg",
+      "index": 401,
+      "reasons": [
+        "tray-step"
+      ],
+      "sha256": "feffded0c95b6567eb4fbb9bfaa7bbba99abea95bf9de7b6f1c007355004930f",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": 0.05931555436004611,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {
+        "paper": {
+          "side": "right",
+          "point": {
+            "x": -40,
+            "y": -31
+          },
+          "rotation": -1.1408262336857928
+        }
+      },
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 42.04962873135208,
+        "lean": 0.36437844112925855,
+        "inward": 0.9908905389717685
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 810.0496392548084,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 812.0990208446182,
+          "y": 473.2848563299177
+        },
+        "leftShoulder": {
+          "x": 695.414758466634,
+          "y": 341.50013551430834
+        },
+        "leftElbow": {
+          "x": 605.1715160044719,
+          "y": 522.8476571128001
+        },
+        "leftWrist": {
+          "x": 699.6021238743381,
+          "y": 570.4167510428673
+        },
+        "leftGrip": {
+          "x": 735.7971542346515,
+          "y": 607.1385739265592
+        },
+        "leftFingertip": {
+          "x": 734.3937368799984,
+          "y": 628.9334095639075
+        },
+        "rightShoulder": {
+          "x": 936.6534937162123,
+          "y": 348.75445437141826
+        },
+        "rightElbow": {
+          "x": 950.8177622431791,
+          "y": 529.3613353762029
+        },
+        "rightWrist": {
+          "x": 959.5555993785966,
+          "y": 437.8580545335752
+        },
+        "rightGrip": {
+          "x": 925.364354275698,
+          "y": 496.2247437601786
+        },
+        "rightFingertip": {
+          "x": 931.14258885238,
+          "y": 510.8494241824485
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 965.9736310495307,
+          "y": 526.4222045790331,
+          "rotation": -1.1408262336857928,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0405.jpg",
+      "index": 405,
+      "reasons": [
+        "tray-step"
+      ],
+      "sha256": "0f3a2dd25a916f27879116236f336c8c020ac2fa40684da3483f88eb0c242539",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": 0.5232941054620281,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {
+        "paper": {
+          "side": "right",
+          "point": {
+            "x": -40,
+            "y": -31
+          },
+          "rotation": -7.652607723769097
+        }
+      },
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 58.263307382081265,
+        "lean": 3.2468102012588917,
+        "inward": 0.9188297449685278
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 826.2633157074451,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 832.1813091169886,
+          "y": 473.432978647614
+        },
+        "leftShoulder": {
+          "x": 722.2716925673078,
+          "y": 335.947321515517
+        },
+        "leftElbow": {
+          "x": 622.904115327029,
+          "y": 512.4603550099229
+        },
+        "leftWrist": {
+          "x": 714.7578410085976,
+          "y": 564.8325945879203
+        },
+        "leftGrip": {
+          "x": 749.0604872772675,
+          "y": 603.328068978852
+        },
+        "leftFingertip": {
+          "x": 746.5628264265745,
+          "y": 625.0247748322506
+        },
+        "rightShoulder": {
+          "x": 962.8404223670362,
+          "y": 355.32356391289727
+        },
+        "rightElbow": {
+          "x": 928.3058645769337,
+          "y": 544.4868343491434
+        },
+        "rightWrist": {
+          "x": 999.5315482282956,
+          "y": 490.5399813149726
+        },
+        "rightGrip": {
+          "x": 957.9190638393287,
+          "y": 543.870163873861
+        },
+        "rightFingertip": {
+          "x": 961.7116659407071,
+          "y": 559.1307657844209
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 1001.6909711877931,
+          "y": 569.2674103206207,
+          "rotation": -7.652607723769097,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0409.jpg",
+      "index": 409,
+      "reasons": [
+        "tray-step"
+      ],
+      "sha256": "8d2552746be75c2d08904d746017a95491fbfbcf046929fd06ad01b0029a9cda",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": 0.8651976373280024,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {
+        "paper": {
+          "side": "right",
+          "point": {
+            "x": -40,
+            "y": -31
+          },
+          "rotation": -6.810668669420897
+        }
+      },
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 70.41074627667251,
+        "lean": 5.4063548936306685,
+        "inward": 0.8648411276592334
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 838.4107537567616,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 847.2195659628723,
+          "y": 473.6713417618916
+        },
+        "leftShoulder": {
+          "x": 742.5687780493452,
+          "y": 332.1416900410584
+        },
+        "leftElbow": {
+          "x": 636.5370380211184,
+          "y": 504.7338002506116
+        },
+        "leftWrist": {
+          "x": 726.2974355151669,
+          "y": 560.6178716995533
+        },
+        "leftGrip": {
+          "x": 759.1251158102546,
+          "y": 600.3786034760711
+        },
+        "leftFingertip": {
+          "x": 755.8116558614438,
+          "y": 621.965784926941
+        },
+        "rightShoulder": {
+          "x": 982.2365089805373,
+          "y": 360.56933991209814
+        },
+        "rightElbow": {
+          "x": 942.713952473828,
+          "y": 546.1655994058478
+        },
+        "rightWrist": {
+          "x": 1023.7267402348423,
+          "y": 524.8838083607741
+        },
+        "rightGrip": {
+          "x": 977.0268524134187,
+          "y": 573.8207932334716
+        },
+        "rightFingertip": {
+          "x": 979.2861650225541,
+          "y": 589.3824477664414
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 1020.420844814485,
+          "y": 599.858485594666,
+          "rotation": -6.810668669420897,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0413.jpg",
+      "index": 413,
+      "reasons": [
+        "tray-step"
+      ],
+      "sha256": "c66cccba17de20b222bbe2bb42483cdd8152d55417cb2a6874d83eeff41db5a9",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": 1.2373807420649747,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {
+        "paper": {
+          "side": "right",
+          "point": {
+            "x": -40,
+            "y": -31
+          },
+          "rotation": -0.6524103223395096
+        }
+      },
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 83.83056511902403,
+        "lean": 7.792100465604272,
+        "inward": 0.8051974883598932
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 851.8305764496326,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 863.8199614992293,
+          "y": 474.06110098019315
+        },
+        "leftShoulder": {
+          "x": 765.1513497751456,
+          "y": 328.29781758007084
+        },
+        "leftElbow": {
+          "x": 651.9413763475152,
+          "y": 496.26885173928304
+        },
+        "leftWrist": {
+          "x": 739.2308911362263,
+          "y": 555.938768849594
+        },
+        "leftGrip": {
+          "x": 770.3750151375568,
+          "y": 597.0315591971631
+        },
+        "leftFingertip": {
+          "x": 766.1657943316304,
+          "y": 618.462097694577
+        },
+        "rightShoulder": {
+          "x": 1003.4279806916256,
+          "y": 366.6774956140032
+        },
+        "rightElbow": {
+          "x": 967.6783199739815,
+          "y": 549.7528188558902
+        },
+        "rightWrist": {
+          "x": 1043.6959778356843,
+          "y": 554.6426363135439
+        },
+        "rightGrip": {
+          "x": 991.9138243072175,
+          "y": 598.166381766375
+        },
+        "rightFingertip": {
+          "x": 992.4539207389157,
+          "y": 613.8819036526397
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 1032.264211519076,
+          "y": 628.7089136171087,
+          "rotation": -0.6524103223395096,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0414.jpg",
+      "index": 414,
+      "reasons": [
+        "phase-0.35"
+      ],
+      "sha256": "a396150778307e0a9bd8b2dbacd124ed2ddb372db5220a213657128edc94cd7b",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": 1.255309631700999,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {
+        "paper": {
+          "side": "right",
+          "point": {
+            "x": -40,
+            "y": -31
+          },
+          "rotation": -0.28864417933191033
+        }
+      },
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 84.48307238791708,
+        "lean": 7.9081017578519255,
+        "inward": 0.802297456053702
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 852.4830804169178,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 864.6266368942943,
+          "y": 474.08342520985843
+        },
+        "leftShoulder": {
+          "x": 766.2533401885078,
+          "y": 328.1206757757044
+        },
+        "leftElbow": {
+          "x": 652.6995127269272,
+          "y": 495.85944490444706
+        },
+        "leftWrist": {
+          "x": 739.8647496936628,
+          "y": 555.7107595477598
+        },
+        "leftGrip": {
+          "x": 770.9255821409355,
+          "y": 596.8665406549123
+        },
+        "leftFingertip": {
+          "x": 766.6730127600894,
+          "y": 618.2884927390871
+        },
+        "rightShoulder": {
+          "x": 1004.4517791391755,
+          "y": 366.9826907564251
+        },
+        "rightElbow": {
+          "x": 968.9166605583501,
+          "y": 549.9396422669788
+        },
+        "rightWrist": {
+          "x": 1044.4763567192024,
+          "y": 555.8307775283804
+        },
+        "rightGrip": {
+          "x": 992.462535574974,
+          "y": 599.0773654359177
+        },
+        "rightFingertip": {
+          "x": 992.9187002661902,
+          "y": 614.7955744113895
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 1032.618198858815,
+          "y": 629.8754612574908,
+          "rotation": -0.28864417933191033,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0417.jpg",
+      "index": 417,
+      "reasons": [
+        "tray-step"
+      ],
+      "sha256": "4ad518c877b1739afb55ba50151204bf362c68a02c4300358c622f385c9ecdda",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": 1.269470505661965,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {
+        "paper": {
+          "side": "right",
+          "point": {
+            "x": -40,
+            "y": -31
+          },
+          "rotation": -0.0001595418286310458
+        }
+      },
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 84.9997143414551,
+        "lean": 7.999949216258684,
+        "inward": 0.800001269593533
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 852.999727755785,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 865.2654282707427,
+          "y": 474.1013225194755
+        },
+        "leftShoulder": {
+          "x": 767.126242068981,
+          "y": 327.9810643113874
+        },
+        "leftElbow": {
+          "x": 653.3004135572211,
+          "y": 495.53537539770787
+        },
+        "leftWrist": {
+          "x": 740.3669211481001,
+          "y": 555.5302223091502
+        },
+        "leftGrip": {
+          "x": 771.3617549883722,
+          "y": 596.7357361473548
+        },
+        "leftFingertip": {
+          "x": 767.074835167995,
+          "y": 618.1508498108733
+        },
+        "rightShoulder": {
+          "x": 1005.2620776062723,
+          "y": 367.224870954639
+        },
+        "rightElbow": {
+          "x": 969.8941744899927,
+          "y": 550.0874160243585
+        },
+        "rightWrist": {
+          "x": 1045.0815903647338,
+          "y": 556.7532883826075
+        },
+        "rightGrip": {
+          "x": 992.8853604950025,
+          "y": 599.7796244894164
+        },
+        "rightFingertip": {
+          "x": 993.275091170477,
+          "y": 615.4995721086173
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 1032.8854468152838,
+          "y": 630.779513108088,
+          "rotation": -0.0001595418286310458,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0421.jpg",
+      "index": 421,
+      "reasons": [
+        "tray-step"
+      ],
+      "sha256": "c54a96fbe8a3ff198ada845fc8462f45a321b1706dfbe94e94be879a4dc7b17c",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": 1.2403892416276463,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {
+        "paper": {
+          "side": "right",
+          "point": {
+            "x": -40,
+            "y": -31
+          },
+          "rotation": -9.797174393178826e-16
+        }
+      },
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 85.47076354784147,
+        "lean": 8.047076354784148,
+        "inward": 0.7952923645215854
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 853.4707742035389,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 865.7989975932762,
+          "y": 474.1105816239236
+        },
+        "leftShoulder": {
+          "x": 767.7800319562031,
+          "y": 327.90965104350414
+        },
+        "leftElbow": {
+          "x": 653.8148507320941,
+          "y": 495.36920994820207
+        },
+        "leftWrist": {
+          "x": 740.8306336972984,
+          "y": 555.4376035920516
+        },
+        "leftGrip": {
+          "x": 771.791591216954,
+          "y": 596.6685700251539
+        },
+        "leftFingertip": {
+          "x": 767.4870317360671,
+          "y": 618.0801778016288
+        },
+        "rightShoulder": {
+          "x": 1005.8835079799103,
+          "y": 367.3493167662839
+        },
+        "rightElbow": {
+          "x": 970.5314431738968,
+          "y": 549.9107182414195
+        },
+        "rightWrist": {
+          "x": 1044.9228490307855,
+          "y": 557.1450066825805
+        },
+        "rightGrip": {
+          "x": 992.9623785789623,
+          "y": 600.4557561817862
+        },
+        "rightFingertip": {
+          "x": 993.437966715439,
+          "y": 616.1733566794784
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 1032.9623785789622,
+          "y": 631.4557561817862,
+          "rotation": -9.797174393178826e-16,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0425.jpg",
+      "index": 425,
+      "reasons": [
+        "tray-step"
+      ],
+      "sha256": "62bf4a4397b6d7d56f2dbd385d9205711fe308a0e71d16676274285e8b7257a0",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": 0.5091922137905308,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {
+        "paper": {
+          "side": "right",
+          "point": {
+            "x": -40,
+            "y": -31
+          },
+          "rotation": -9.797174393178826e-16
+        }
+      },
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 97.10345297594074,
+        "lean": 9.210345297594074,
+        "inward": 0.6789654702405926
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 865.1034646332264,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 878.9749010955833,
+          "y": 474.3554398820731
+        },
+        "leftShoulder": {
+          "x": 783.9442318247118,
+          "y": 326.19471085756874
+        },
+        "leftElbow": {
+          "x": 666.5635784925748,
+          "y": 491.27817042672336
+        },
+        "leftWrist": {
+          "x": 752.3071210258458,
+          "y": 553.1490304000997
+        },
+        "leftGrip": {
+          "x": 782.4246492624422,
+          "y": 595.000042914977
+        },
+        "leftFingertip": {
+          "x": 777.686288417669,
+          "y": 616.3198584974225
+        },
+        "rightShoulder": {
+          "x": 1021.1979520958049,
+          "y": 370.46010077364895
+        },
+        "rightElbow": {
+          "x": 989.9813392519027,
+          "y": 546.0400779249675
+        },
+        "rightWrist": {
+          "x": 1039.3047990821692,
+          "y": 565.4818886501987
+        },
+        "rightGrip": {
+          "x": 993.6470369295929,
+          "y": 615.3925772192083
+        },
+        "rightFingertip": {
+          "x": 996.2339274952594,
+          "y": 630.9031331440576
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 1033.647036929593,
+          "y": 646.3925772192083,
+          "rotation": -9.797174393178826e-16,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0428.jpg",
+      "index": 428,
+      "reasons": [
+        "ownership-2"
+      ],
+      "sha256": "6b93739c4f668d9c26763ae5e305dbbe3b5a24b08c0b865ebd21757a620d4376",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": 0.008863006515150392,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {
+        "paper": {
+          "side": "right",
+          "point": {
+            "x": -40,
+            "y": -31
+          },
+          "rotation": -9.797174393178826e-16
+        }
+      },
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 104.8645065284006,
+        "lean": 9.986450652840059,
+        "inward": 0.601354934715994
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 872.8645196259022,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 887.7627021937908,
+          "y": 474.53620608692916
+        },
+        "leftShoulder": {
+          "x": 794.7476147300007,
+          "y": 325.10186187099646
+        },
+        "leftElbow": {
+          "x": 675.1162568607324,
+          "y": 488.56165697167273
+        },
+        "leftWrist": {
+          "x": 759.9898618793682,
+          "y": 551.6205942537154
+        },
+        "leftGrip": {
+          "x": 789.5377018381922,
+          "y": 593.8757032865552
+        },
+        "leftFingertip": {
+          "x": 784.5110407727161,
+          "y": 615.1293924291185
+        },
+        "rightShoulder": {
+          "x": 1031.3799866536547,
+          "y": 372.57683511672064
+        },
+        "rightElbow": {
+          "x": 1005.9430274043792,
+          "y": 545.0028961819553
+        },
+        "rightWrist": {
+          "x": 1033.9732851640135,
+          "y": 569.4992730620115
+        },
+        "rightGrip": {
+          "x": 992.9903945144362,
+          "y": 623.3148372792251
+        },
+        "rightFingertip": {
+          "x": 996.9620974194511,
+          "y": 638.5297822019427
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 1032.990394514436,
+          "y": 654.3148372792251,
+          "rotation": -9.797174393178826e-16,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0429.jpg",
+      "index": 429,
+      "reasons": [
+        "ownership-1",
+        "tray-step"
+      ],
+      "sha256": "6d329894b0c0b7af200c5489153fc8d752884b2dba2f6b4b6ce36b5bb4e598d4",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": 0.0001431931173974287,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {
+        "paper": {
+          "side": "right",
+          "point": {
+            "x": -40,
+            "y": -31
+          },
+          "rotation": -9.797174393178826e-16
+        }
+      },
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 104.9978907705021,
+        "lean": 9.99978907705021,
+        "inward": 0.6000210922949789
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 872.997904330492,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 887.9137484666717,
+          "y": 474.5394343101824
+        },
+        "leftShoulder": {
+          "x": 794.9334517516563,
+          "y": 325.08344028541916
+        },
+        "leftElbow": {
+          "x": 675.2635785767864,
+          "y": 488.5150402112308
+        },
+        "leftWrist": {
+          "x": 760.1220751398783,
+          "y": 551.5943074949565
+        },
+        "leftGrip": {
+          "x": 789.660083042649,
+          "y": 593.8563035708542
+        },
+        "leftFingertip": {
+          "x": 784.6284685575422,
+          "y": 615.1088124655721
+        },
+        "rightShoulder": {
+          "x": 1031.554765116985,
+          "y": 372.61350012299664
+        },
+        "rightElbow": {
+          "x": 1006.2298370821206,
+          "y": 545.0017643107427
+        },
+        "rightWrist": {
+          "x": 1033.87216214001,
+          "y": 569.5568019818434
+        },
+        "rightGrip": {
+          "x": 992.9726650756176,
+          "y": 623.4357311208457
+        },
+        "rightFingertip": {
+          "x": 996.9678859497612,
+          "y": 638.6445259945449
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 1032.9726650756174,
+          "y": 654.4357311208457,
+          "rotation": -9.797174393178826e-16,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0430.jpg",
+      "index": 430,
+      "reasons": [
+        "ownership+0"
+      ],
+      "sha256": "cdeb506b8aa836fd95ba0880599d8d6dd6e2235bb49fab6b31fa316c3a1280c3",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": null,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 105,
+        "lean": 10,
+        "inward": 0.6
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 873.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 887.9161023383424,
+          "y": 474.53948539162036
+        },
+        "leftShoulder": {
+          "x": 794.936355816299,
+          "y": 325.0831490795089
+        },
+        "leftElbow": {
+          "x": 675.2658690260203,
+          "y": 488.5142996946157
+        },
+        "leftWrist": {
+          "x": 760.1241228090784,
+          "y": 551.59389358115
+        },
+        "leftGrip": {
+          "x": 789.6620147914464,
+          "y": 593.8559967790172
+        },
+        "leftFingertip": {
+          "x": 784.6302824106326,
+          "y": 615.1084887667198
+        },
+        "rightShoulder": {
+          "x": 1031.5574942076178,
+          "y": 372.61407999079154
+        },
+        "rightElbow": {
+          "x": 1006.2343495328045,
+          "y": 545.0017510466353
+        },
+        "rightWrist": {
+          "x": 1033.8705379610847,
+          "y": 569.5576928415636
+        },
+        "rightGrip": {
+          "x": 992.9723795995175,
+          "y": 623.4376386047668
+        },
+        "rightFingertip": {
+          "x": 996.9679530939129,
+          "y": 638.6463202740329
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 1033,
+          "y": 655,
+          "rotation": 0,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0431.jpg",
+      "index": 431,
+      "reasons": [
+        "ownership+1"
+      ],
+      "sha256": "cdeb506b8aa836fd95ba0880599d8d6dd6e2235bb49fab6b31fa316c3a1280c3",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": null,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 105,
+        "lean": 10,
+        "inward": 0.6
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 873.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 887.9161023383424,
+          "y": 474.53948539162036
+        },
+        "leftShoulder": {
+          "x": 794.936355816299,
+          "y": 325.0831490795089
+        },
+        "leftElbow": {
+          "x": 675.2658690260203,
+          "y": 488.5142996946157
+        },
+        "leftWrist": {
+          "x": 760.1241228090784,
+          "y": 551.59389358115
+        },
+        "leftGrip": {
+          "x": 789.6620147914464,
+          "y": 593.8559967790172
+        },
+        "leftFingertip": {
+          "x": 784.6302824106326,
+          "y": 615.1084887667198
+        },
+        "rightShoulder": {
+          "x": 1031.5574942076178,
+          "y": 372.61407999079154
+        },
+        "rightElbow": {
+          "x": 1006.2343495328045,
+          "y": 545.0017510466353
+        },
+        "rightWrist": {
+          "x": 1033.8705379610847,
+          "y": 569.5576928415636
+        },
+        "rightGrip": {
+          "x": 992.9723795995175,
+          "y": 623.4376386047668
+        },
+        "rightFingertip": {
+          "x": 996.9679530939129,
+          "y": 638.6463202740329
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 1033,
+          "y": 655,
+          "rotation": 0,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0432.jpg",
+      "index": 432,
+      "reasons": [
+        "ownership+2"
+      ],
+      "sha256": "d2f961e708c25441aade495f239b04b5f4abafc2b29e02acda9e190e1fe93a14",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": null,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 105,
+        "lean": 10,
+        "inward": 0.6
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 873.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 887.9161023383424,
+          "y": 474.53948539162036
+        },
+        "leftShoulder": {
+          "x": 794.936355816299,
+          "y": 325.0831490795089
+        },
+        "leftElbow": {
+          "x": 675.2658690260203,
+          "y": 488.5142996946157
+        },
+        "leftWrist": {
+          "x": 760.1241228090784,
+          "y": 551.59389358115
+        },
+        "leftGrip": {
+          "x": 789.6620147914464,
+          "y": 593.8559967790172
+        },
+        "leftFingertip": {
+          "x": 784.6302824106326,
+          "y": 615.1084887667198
+        },
+        "rightShoulder": {
+          "x": 1031.5574942076178,
+          "y": 372.61407999079154
+        },
+        "rightElbow": {
+          "x": 1006.2343495328045,
+          "y": 545.0017510466353
+        },
+        "rightWrist": {
+          "x": 1033.8705379610847,
+          "y": 569.5576928415636
+        },
+        "rightGrip": {
+          "x": 992.9723795995175,
+          "y": 623.4376386047668
+        },
+        "rightFingertip": {
+          "x": 997.0386945562905,
+          "y": 638.782288512876
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 1033,
+          "y": 655,
+          "rotation": 0,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0433.jpg",
+      "index": 433,
+      "reasons": [
+        "phase-0.5",
+        "tray-step"
+      ],
+      "sha256": "38deb9d1db3c4d07e09ea7f480555e68371b8a109eb77010b6e93aa4310a9407",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": null,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 105,
+        "lean": 10,
+        "inward": 0.6
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 873.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 887.9161023383424,
+          "y": 474.53948539162036
+        },
+        "leftShoulder": {
+          "x": 794.936355816299,
+          "y": 325.0831490795089
+        },
+        "leftElbow": {
+          "x": 675.2658690260203,
+          "y": 488.5142996946157
+        },
+        "leftWrist": {
+          "x": 760.1241228090784,
+          "y": 551.59389358115
+        },
+        "leftGrip": {
+          "x": 789.6620147914464,
+          "y": 593.8559967790172
+        },
+        "leftFingertip": {
+          "x": 784.6302824106326,
+          "y": 615.1084887667198
+        },
+        "rightShoulder": {
+          "x": 1031.5574942076178,
+          "y": 372.61407999079154
+        },
+        "rightElbow": {
+          "x": 1006.2343495328045,
+          "y": 545.0017510466353
+        },
+        "rightWrist": {
+          "x": 1033.8705379610847,
+          "y": 569.5576928415636
+        },
+        "rightGrip": {
+          "x": 992.9723795995175,
+          "y": 623.4376386047668
+        },
+        "rightFingertip": {
+          "x": 997.4151842117338,
+          "y": 639.4837163028246
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 1033,
+          "y": 655,
+          "rotation": 0,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0437.jpg",
+      "index": 437,
+      "reasons": [
+        "tray-step"
+      ],
+      "sha256": "25a61b5c0780aad88427b71c633ef3404f7e075fc54f96007b34834b9f11160d",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": null,
+      "activity": "Flagged paper received · review route",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 105,
+        "lean": 10,
+        "inward": 0.6
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 873.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 887.9161023383424,
+          "y": 474.53948539162036
+        },
+        "leftShoulder": {
+          "x": 794.936355816299,
+          "y": 325.0831490795089
+        },
+        "leftElbow": {
+          "x": 675.2658690260203,
+          "y": 488.5142996946157
+        },
+        "leftWrist": {
+          "x": 760.1241228090784,
+          "y": 551.59389358115
+        },
+        "leftGrip": {
+          "x": 789.6620147914464,
+          "y": 593.8559967790172
+        },
+        "leftFingertip": {
+          "x": 784.6302824106326,
+          "y": 615.1084887667198
+        },
+        "rightShoulder": {
+          "x": 1031.5574942076178,
+          "y": 372.61407999079154
+        },
+        "rightElbow": {
+          "x": 1006.2343495328045,
+          "y": 545.0017510466353
+        },
+        "rightWrist": {
+          "x": 1033.8705379610847,
+          "y": 569.5576928415636
+        },
+        "rightGrip": {
+          "x": 992.9723795995175,
+          "y": 623.4376386047668
+        },
+        "rightFingertip": {
+          "x": 1000.2767055933937,
+          "y": 643.9103746219824
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": true,
+          "x": 1033,
+          "y": 655,
+          "rotation": 0,
+          "scale": 1
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "0441.jpg",
+      "index": 441,
+      "reasons": [
+        "tray-step"
+      ],
+      "sha256": "06e2f43f295826cf73d247a9897d597e08032028107340012de621e73e2a006d",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": null,
+      "activity": "Paper routed to the review tray",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 104.86564450637349,
+        "lean": 9.987204238702237,
+        "inward": 0.5992322543221341
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 872.8656564056873,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 887.7647965235508,
+          "y": 474.53638836369714
+        },
+        "leftShoulder": {
+          "x": 794.7516745111611,
+          "y": 325.10082077468337
+        },
+        "leftElbow": {
+          "x": 675.0958586107964,
+          "y": 488.54271296031015
+        },
+        "leftWrist": {
+          "x": 759.968424828917,
+          "y": 551.6030483824338
+        },
+        "leftGrip": {
+          "x": 789.5188550639258,
+          "y": 593.8563639459168
+        },
+        "leftFingertip": {
+          "x": 784.4934772304373,
+          "y": 615.1103508342492
+        },
+        "rightShoulder": {
+          "x": 1031.383421997175,
+          "y": 372.5789063364673
+        },
+        "rightElbow": {
+          "x": 1006.2956893454465,
+          "y": 544.9715559478395
+        },
+        "rightWrist": {
+          "x": 1033.7316652279492,
+          "y": 569.5453142482849
+        },
+        "rightGrip": {
+          "x": 992.8097782374109,
+          "y": 623.4072055828035
+        },
+        "rightFingertip": {
+          "x": 1000.1700355097496,
+          "y": 643.9696148609919
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": false
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "file": "0445.jpg",
+      "index": 445,
+      "reasons": [
+        "tray-step"
+      ],
+      "sha256": "38f93b37ff763745991f97500abb2d993a76e9b7fa5e8d557149605edb589709",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": null,
+      "activity": "Paper routed to the review tray",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 101.61863337397985,
+        "lean": 9.677965083236176,
+        "inward": 0.5806779049941705
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 869.6186471283436,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 884.109057788366,
+          "y": 474.4626901394921
+        },
+        "leftShoulder": {
+          "x": 790.2907545967425,
+          "y": 325.5313109295116
+        },
+        "leftElbow": {
+          "x": 670.9883863449697,
+          "y": 489.23137607769166
+        },
+        "leftWrist": {
+          "x": 756.2061369881667,
+          "y": 551.8244537725445
+        },
+        "leftGrip": {
+          "x": 786.0595542076939,
+          "y": 593.8642486240417
+        },
+        "leftFingertip": {
+          "x": 781.18711366267,
+          "y": 615.1538029275106
+        },
+        "rightShoulder": {
+          "x": 1027.1753049709978,
+          "y": 371.73155249688546
+        },
+        "rightElbow": {
+          "x": 1007.8089303577763,
+          "y": 544.2195098352614
+        },
+        "rightWrist": {
+          "x": 1030.3704794096589,
+          "y": 569.2417159091573
+        },
+        "rightGrip": {
+          "x": 988.8776479216004,
+          "y": 622.6650258785835
+        },
+        "rightFingertip": {
+          "x": 996.0186409453759,
+          "y": 643.304599360694
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": false
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "file": "0449.jpg",
+      "index": 449,
+      "reasons": [
+        "tray-step"
+      ],
+      "sha256": "771936b9f21098179b7540d4c0fac289a03eabdb6579afd55e88aede03d3ed07",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": null,
+      "activity": "Paper routed to the review tray",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 79.78352763433105,
+        "lean": 7.598431203269624,
+        "inward": 0.4559058721961774
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 847.7835412323475,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 859.5154050549634,
+          "y": 474.0245255979995
+        },
+        "leftShoulder": {
+          "x": 760.3546538023523,
+          "y": 328.59559058793974
+        },
+        "leftElbow": {
+          "x": 643.4387136125483,
+          "y": 494.0084961592228
+        },
+        "leftWrist": {
+          "x": 730.9721690612403,
+          "y": 553.3199838931506
+        },
+        "leftGrip": {
+          "x": 762.8223273633594,
+          "y": 593.8679946758044
+        },
+        "leftFingertip": {
+          "x": 758.9843956176069,
+          "y": 615.3681170105817
+        },
+        "rightShoulder": {
+          "x": 998.759652949213,
+          "y": 366.169636266867
+        },
+        "rightElbow": {
+          "x": 1018.3475640695962,
+          "y": 538.1047218153351
+        },
+        "rightWrist": {
+          "x": 1007.5270425097988,
+          "y": 567.022858300818
+        },
+        "rightGrip": {
+          "x": 962.3200018130133,
+          "y": 617.3421492705738
+        },
+        "rightFingertip": {
+          "x": 967.9667629312911,
+          "y": 638.4395495620521
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": false
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "file": "0452.jpg",
+      "index": 452,
+      "reasons": [
+        "phase-0.65"
+      ],
+      "sha256": "07e32c792f409dccb76421c7747e5d5625bded3292f2212a28ec2553b956db8d",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": null,
+      "activity": "Paper routed to the review tray",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 56.0031760846685,
+        "lean": 5.333635817587476,
+        "inward": 0.32001814905524856
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 824.0031876862049,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 832.7147870017488,
+          "y": 473.66154342235984
+        },
+        "leftShoulder": {
+          "x": 727.8844557867044,
+          "y": 332.26482710798973
+        },
+        "leftElbow": {
+          "x": 613.5961091866398,
+          "y": 499.503997852835
+        },
+        "leftWrist": {
+          "x": 703.6221264072788,
+          "y": 554.9591565253086
+        },
+        "leftGrip": {
+          "x": 737.5620895587396,
+          "y": 593.7747952333656
+        },
+        "leftFingertip": {
+          "x": 734.8609511777943,
+          "y": 615.4471014975152
+        },
+        "rightShoulder": {
+          "x": 967.5880736878361,
+          "y": 360.38827092280405
+        },
+        "rightElbow": {
+          "x": 1026.1459927610513,
+          "y": 529.7565574561953
+        },
+        "rightWrist": {
+          "x": 982.1826139549789,
+          "y": 564.2507612214065
+        },
+        "rightGrip": {
+          "x": 933.1944832090285,
+          "y": 610.8969944647176
+        },
+        "rightFingertip": {
+          "x": 937.1812015909743,
+          "y": 632.3700125111626
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": false
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "file": "0453.jpg",
+      "index": 453,
+      "reasons": [
+        "tray-step"
+      ],
+      "sha256": "72697eba61dc173ecc04f5c54027f2de36b93c0e06f3936f8fd4aafdacbf8d71",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": null,
+      "activity": "Paper routed to the review tray",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 52.67372448961423,
+        "lean": 5.016545189487069,
+        "inward": 0.3009927113692242
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 820.6737351715565,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 828.9613976876711,
+          "y": 473.62025976173067
+        },
+        "leftShoulder": {
+          "x": 723.3501474644214,
+          "y": 332.8058657765116
+        },
+        "leftElbow": {
+          "x": 609.4329729534046,
+          "y": 500.29808574934066
+        },
+        "leftWrist": {
+          "x": 699.8039567956439,
+          "y": 555.1892843096356
+        },
+        "leftGrip": {
+          "x": 734.0290899090176,
+          "y": 593.7536915549854
+        },
+        "leftFingertip": {
+          "x": 731.487825011397,
+          "y": 615.4453060409983
+        },
+        "rightShoulder": {
+          "x": 963.2057366203487,
+          "y": 359.6022998221033
+        },
+        "rightElbow": {
+          "x": 1026.5917845261743,
+          "y": 528.4994085311534
+        },
+        "rightWrist": {
+          "x": 978.5964179690781,
+          "y": 563.832842958708
+        },
+        "rightGrip": {
+          "x": 929.1020821310744,
+          "y": 609.941624926878
+        },
+        "rightFingertip": {
+          "x": 932.8542746503531,
+          "y": 631.4569202954181
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": false
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "file": "0457.jpg",
+      "index": 457,
+      "reasons": [
+        "tray-step"
+      ],
+      "sha256": "e3b5ad0ef9d28f97037a82b1f565a32f75bb0318f0bbf4403cb1152c3b65ac11",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": null,
+      "activity": "Paper routed to the review tray",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 26.401046292329283,
+        "lean": 2.5143853611742175,
+        "inward": 0.15086312167045302
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 794.4010567963123,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 799.3367913097758,
+          "y": 473.37689969333684
+        },
+        "leftShoulder": {
+          "x": 687.6786926278473,
+          "y": 337.30743682279007
+        },
+        "leftElbow": {
+          "x": 576.727374102753,
+          "y": 506.77888373212363
+        },
+        "leftWrist": {
+          "x": 669.7698564572161,
+          "y": 557.0089034147737
+        },
+        "leftGrip": {
+          "x": 706.1791159324167,
+          "y": 593.518301413728
+        },
+        "leftFingertip": {
+          "x": 704.9032321196137,
+          "y": 615.321008286477
+        },
+        "rightShoulder": {
+          "x": 928.4754510460632,
+          "y": 353.60693565484553
+        },
+        "rightElbow": {
+          "x": 1021.9864443667961,
+          "y": 518.4709713488171
+        },
+        "rightWrist": {
+          "x": 949.9811082009164,
+          "y": 560.2761157783239
+        },
+        "rightGrip": {
+          "x": 896.7042679570316,
+          "y": 601.9569373789125
+        },
+        "rightFingertip": {
+          "x": 898.5919565989575,
+          "y": 623.7151779455958
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": false
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "file": "0461.jpg",
+      "index": 461,
+      "reasons": [
+        "tray-step"
+      ],
+      "sha256": "41b4a07d1e5935d3a4bf5cc3c90645af6fe0bfac0ea799d0280f0e6ac6b8eba8",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": null,
+      "activity": "Paper routed to the review tray",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 3.629120435543811,
+        "lean": 0.34563051767083763,
+        "inward": 0.02073783106025029
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 771.6291303932667,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 773.6534299151442,
+          "y": 473.28453015391005
+        },
+        "leftShoulder": {
+          "x": 656.9260521116923,
+          "y": 341.53799699924764
+        },
+        "leftElbow": {
+          "x": 548.6127001456659,
+          "y": 512.70745743505
+        },
+        "leftWrist": {
+          "x": 643.8750097078379,
+          "y": 558.5882897823485
+        },
+        "leftGrip": {
+          "x": 682.078008711634,
+          "y": 593.2163988660691
+        },
+        "leftFingertip": {
+          "x": 681.9025172754834,
+          "y": 615.0556637977597
+        },
+        "rightShoulder": {
+          "x": 898.1671481540927,
+          "y": 348.71337902100186
+        },
+        "rightElbow": {
+          "x": 1004.008792222249,
+          "y": 510.6058809777381
+        },
+        "rightWrist": {
+          "x": 924.739182596504,
+          "y": 556.8221897728387
+        },
+        "rightGrip": {
+          "x": 868.5023566313096,
+          "y": 594.4138018439938
+        },
+        "rightFingertip": {
+          "x": 868.7621801248456,
+          "y": 616.2522722674817
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": false
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "file": "0465.jpg",
+      "index": 465,
+      "reasons": [
+        "tray-step"
+      ],
+      "sha256": "0a8ee7b4d73cc859c3bca2a3205df8dd9739a574d6b655104bf40455b8dc8250",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": null,
+      "activity": "Paper routed to the review tray",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 0.16005399946776322,
+        "lean": 0.015243238044549301,
+        "inward": 0.0009145942826729314
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 768.1600640416145,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 769.7405480032567,
+          "y": 473.2801341240902
+        },
+        "leftShoulder": {
+          "x": 652.255418967705,
+          "y": 342.20887799734766
+        },
+        "leftElbow": {
+          "x": 544.350709211971,
+          "y": 513.6362387439065
+        },
+        "leftWrist": {
+          "x": 639.9414065804625,
+          "y": 558.8289038191758
+        },
+        "leftGrip": {
+          "x": 678.4092618073194,
+          "y": 593.162526181393
+        },
+        "leftFingertip": {
+          "x": 678.4015012488767,
+          "y": 615.0025344486827
+        },
+        "rightShoulder": {
+          "x": 893.5338798031677,
+          "y": 347.9930688454141
+        },
+        "rightElbow": {
+          "x": 1000.0278570600684,
+          "y": 509.5510812060181
+        },
+        "rightWrist": {
+          "x": 920.8592288067833,
+          "y": 556.265846006834
+        },
+        "rightGrip": {
+          "x": 864.1986119633473,
+          "y": 593.2155811886038
+        },
+        "rightFingertip": {
+          "x": 864.2100665380115,
+          "y": 615.0555723650886
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": false
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "file": "0469.jpg",
+      "index": 469,
+      "reasons": [
+        "tray-step"
+      ],
+      "sha256": "8c1cfdac3bc3836afcb1926f39104958097dfed845fda9d386c13bff21b11843",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": null,
+      "activity": "Paper routed to the review tray",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 0,
+        "lean": 0,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 768.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 769.5600037574768,
+          "y": 473.2800016403198
+        },
+        "leftShoulder": {
+          "x": 652.0400080680847,
+          "y": 342.23999881744385
+        },
+        "leftElbow": {
+          "x": 544.1541961576365,
+          "y": 513.6792533317569
+        },
+        "leftWrist": {
+          "x": 639.7599930763245,
+          "y": 558.8399662971497
+        },
+        "leftGrip": {
+          "x": 678.240012049675,
+          "y": 593.1599906980991
+        },
+        "leftFingertip": {
+          "x": 678.2399916648865,
+          "y": 614.9999642372131
+        },
+        "rightShoulder": {
+          "x": 893.3199992179871,
+          "y": 347.9599986076355
+        },
+        "rightElbow": {
+          "x": 999.8362130243803,
+          "y": 509.50353390493774
+        },
+        "rightWrist": {
+          "x": 920.6800003051758,
+          "y": 556.2399649620056
+        },
+        "rightGrip": {
+          "x": 864.0000078976154,
+          "y": 593.1599906980991
+        },
+        "rightFingertip": {
+          "x": 864.0000023841858,
+          "y": 614.9999628067017
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": false
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "file": "0473.jpg",
+      "index": 473,
+      "reasons": [
+        "tray-step"
+      ],
+      "sha256": "8c1cfdac3bc3836afcb1926f39104958097dfed845fda9d386c13bff21b11843",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": null,
+      "activity": "Paper routed to the review tray",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 0,
+        "lean": 0,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 768.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 769.5600037574768,
+          "y": 473.2800016403198
+        },
+        "leftShoulder": {
+          "x": 652.0400080680847,
+          "y": 342.23999881744385
+        },
+        "leftElbow": {
+          "x": 544.1541961576365,
+          "y": 513.6792533317569
+        },
+        "leftWrist": {
+          "x": 639.7599930763245,
+          "y": 558.8399662971497
+        },
+        "leftGrip": {
+          "x": 678.240012049675,
+          "y": 593.1599906980991
+        },
+        "leftFingertip": {
+          "x": 678.2399916648865,
+          "y": 614.9999642372131
+        },
+        "rightShoulder": {
+          "x": 893.3199992179871,
+          "y": 347.9599986076355
+        },
+        "rightElbow": {
+          "x": 999.8362130243803,
+          "y": 509.50353390493774
+        },
+        "rightWrist": {
+          "x": 920.6800003051758,
+          "y": 556.2399649620056
+        },
+        "rightGrip": {
+          "x": 864.0000078976154,
+          "y": 593.1599906980991
+        },
+        "rightFingertip": {
+          "x": 864.0000023841858,
+          "y": 614.9999628067017
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": false
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "file": "0475.jpg",
+      "index": 475,
+      "reasons": [
+        "phase-0.83"
+      ],
+      "sha256": "8c1cfdac3bc3836afcb1926f39104958097dfed845fda9d386c13bff21b11843",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": null,
+      "activity": "Paper routed to the review tray",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 0,
+        "lean": 0,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 768.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 769.5600037574768,
+          "y": 473.2800016403198
+        },
+        "leftShoulder": {
+          "x": 652.0400080680847,
+          "y": 342.23999881744385
+        },
+        "leftElbow": {
+          "x": 544.1541961576365,
+          "y": 513.6792533317569
+        },
+        "leftWrist": {
+          "x": 639.7599930763245,
+          "y": 558.8399662971497
+        },
+        "leftGrip": {
+          "x": 678.240012049675,
+          "y": 593.1599906980991
+        },
+        "leftFingertip": {
+          "x": 678.2399916648865,
+          "y": 614.9999642372131
+        },
+        "rightShoulder": {
+          "x": 893.3199992179871,
+          "y": 347.9599986076355
+        },
+        "rightElbow": {
+          "x": 999.8362130243803,
+          "y": 509.50353390493774
+        },
+        "rightWrist": {
+          "x": 920.6800003051758,
+          "y": 556.2399649620056
+        },
+        "rightGrip": {
+          "x": 864.0000078976154,
+          "y": 593.1599906980991
+        },
+        "rightFingertip": {
+          "x": 864.0000023841858,
+          "y": 614.9999628067017
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": false
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "file": "0477.jpg",
+      "index": 477,
+      "reasons": [
+        "tray-step"
+      ],
+      "sha256": "8c1cfdac3bc3836afcb1926f39104958097dfed845fda9d386c13bff21b11843",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": null,
+      "activity": "Paper routed to the review tray",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 0,
+        "lean": 0,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 768.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 769.5600037574768,
+          "y": 473.2800016403198
+        },
+        "leftShoulder": {
+          "x": 652.0400080680847,
+          "y": 342.23999881744385
+        },
+        "leftElbow": {
+          "x": 544.1541961576365,
+          "y": 513.6792533317569
+        },
+        "leftWrist": {
+          "x": 639.7599930763245,
+          "y": 558.8399662971497
+        },
+        "leftGrip": {
+          "x": 678.240012049675,
+          "y": 593.1599906980991
+        },
+        "leftFingertip": {
+          "x": 678.2399916648865,
+          "y": 614.9999642372131
+        },
+        "rightShoulder": {
+          "x": 893.3199992179871,
+          "y": 347.9599986076355
+        },
+        "rightElbow": {
+          "x": 999.8362130243803,
+          "y": 509.50353390493774
+        },
+        "rightWrist": {
+          "x": 920.6800003051758,
+          "y": 556.2399649620056
+        },
+        "rightGrip": {
+          "x": 864.0000078976154,
+          "y": 593.1599906980991
+        },
+        "rightFingertip": {
+          "x": 864.0000023841858,
+          "y": 614.9999628067017
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": false
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "file": "0481.jpg",
+      "index": 481,
+      "reasons": [
+        "tray-step"
+      ],
+      "sha256": "8c1cfdac3bc3836afcb1926f39104958097dfed845fda9d386c13bff21b11843",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": null,
+      "activity": "Paper routed to the review tray",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 0,
+        "lean": 0,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 768.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 769.5600037574768,
+          "y": 473.2800016403198
+        },
+        "leftShoulder": {
+          "x": 652.0400080680847,
+          "y": 342.23999881744385
+        },
+        "leftElbow": {
+          "x": 544.1541961576365,
+          "y": 513.6792533317569
+        },
+        "leftWrist": {
+          "x": 639.7599930763245,
+          "y": 558.8399662971497
+        },
+        "leftGrip": {
+          "x": 678.240012049675,
+          "y": 593.1599906980991
+        },
+        "leftFingertip": {
+          "x": 678.2399916648865,
+          "y": 614.9999642372131
+        },
+        "rightShoulder": {
+          "x": 893.3199992179871,
+          "y": 347.9599986076355
+        },
+        "rightElbow": {
+          "x": 999.8362130243803,
+          "y": 509.50353390493774
+        },
+        "rightWrist": {
+          "x": 920.6800003051758,
+          "y": 556.2399649620056
+        },
+        "rightGrip": {
+          "x": 864.0000078976154,
+          "y": 593.1599906980991
+        },
+        "rightFingertip": {
+          "x": 864.0000023841858,
+          "y": 614.9999628067017
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": false
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "file": "0496.jpg",
+      "index": 496,
+      "reasons": [
+        "phase-2"
+      ],
+      "sha256": "8c1cfdac3bc3836afcb1926f39104958097dfed845fda9d386c13bff21b11843",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": null,
+      "activity": "Paper routed to the review tray",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 0,
+        "lean": 0,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 768.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 769.5600037574768,
+          "y": 473.2800016403198
+        },
+        "leftShoulder": {
+          "x": 652.0400080680847,
+          "y": 342.23999881744385
+        },
+        "leftElbow": {
+          "x": 544.1541961576365,
+          "y": 513.6792533317569
+        },
+        "leftWrist": {
+          "x": 639.7599930763245,
+          "y": 558.8399662971497
+        },
+        "leftGrip": {
+          "x": 678.240012049675,
+          "y": 593.1599906980991
+        },
+        "leftFingertip": {
+          "x": 678.2399916648865,
+          "y": 614.9999642372131
+        },
+        "rightShoulder": {
+          "x": 893.3199992179871,
+          "y": 347.9599986076355
+        },
+        "rightElbow": {
+          "x": 999.8362130243803,
+          "y": 509.50353390493774
+        },
+        "rightWrist": {
+          "x": 920.6800003051758,
+          "y": 556.2399649620056
+        },
+        "rightGrip": {
+          "x": 864.0000078976154,
+          "y": 593.1599906980991
+        },
+        "rightFingertip": {
+          "x": 864.0000023841858,
+          "y": 614.9999628067017
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": false
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "file": "0497.jpg",
+      "index": 497,
+      "reasons": [
+        "phase-1"
+      ],
+      "sha256": "8c1cfdac3bc3836afcb1926f39104958097dfed845fda9d386c13bff21b11843",
+      "phase": "Carrying the sheet to review",
+      "trayPinchError": null,
+      "activity": "Paper routed to the review tray",
+      "busy": true,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 0,
+        "lean": 0,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 768.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 769.5600037574768,
+          "y": 473.2800016403198
+        },
+        "leftShoulder": {
+          "x": 652.0400080680847,
+          "y": 342.23999881744385
+        },
+        "leftElbow": {
+          "x": 544.1541961576365,
+          "y": 513.6792533317569
+        },
+        "leftWrist": {
+          "x": 639.7599930763245,
+          "y": 558.8399662971497
+        },
+        "leftGrip": {
+          "x": 678.240012049675,
+          "y": 593.1599906980991
+        },
+        "leftFingertip": {
+          "x": 678.2399916648865,
+          "y": 614.9999642372131
+        },
+        "rightShoulder": {
+          "x": 893.3199992179871,
+          "y": 347.9599986076355
+        },
+        "rightElbow": {
+          "x": 999.8362130243803,
+          "y": 509.50353390493774
+        },
+        "rightWrist": {
+          "x": 920.6800003051758,
+          "y": 556.2399649620056
+        },
+        "rightGrip": {
+          "x": 864.0000078976154,
+          "y": 593.1599906980991
+        },
+        "rightFingertip": {
+          "x": 864.0000023841858,
+          "y": 614.9999628067017
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": false
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "file": "0498.jpg",
+      "index": 498,
+      "reasons": [
+        "phase-0.15",
+        "phase-0.35",
+        "phase-0.5",
+        "phase-0.65",
+        "phase-0.83",
+        "phase+0",
+        "settled"
+      ],
+      "sha256": "d5166851526c249d9d540288708130fd3d080b874b129866f8d3a49119044a1f",
+      "phase": "At rest",
+      "trayPinchError": null,
+      "activity": "At rest · review slips remain",
+      "busy": false,
+      "depth": "front",
+      "held": {},
+      "poses": {
+        "leftArmDepth": "front",
+        "rightArmDepth": "front",
+        "shiftX": 0,
+        "lean": 0,
+        "inward": 0
+      },
+      "anchors": {
+        "neck": {
+          "x": 571,
+          "y": 362
+        },
+        "seat": {
+          "x": 768.0000100433826,
+          "y": 608.9999903440475
+        },
+        "sceneNeck": {
+          "x": 769.5600037574768,
+          "y": 473.2800016403198
+        },
+        "leftShoulder": {
+          "x": 652.0400080680847,
+          "y": 342.23999881744385
+        },
+        "leftElbow": {
+          "x": 544.1541961576365,
+          "y": 513.6792533317569
+        },
+        "leftWrist": {
+          "x": 639.7599930763245,
+          "y": 558.8399662971497
+        },
+        "leftGrip": {
+          "x": 678.240012049675,
+          "y": 593.1599906980991
+        },
+        "leftFingertip": {
+          "x": 678.2399916648865,
+          "y": 614.9999642372131
+        },
+        "rightShoulder": {
+          "x": 893.3199992179871,
+          "y": 347.9599986076355
+        },
+        "rightElbow": {
+          "x": 999.8362130243803,
+          "y": 509.50353390493774
+        },
+        "rightWrist": {
+          "x": 920.6800003051758,
+          "y": 556.2399649620056
+        },
+        "rightGrip": {
+          "x": 864.0000078976154,
+          "y": 593.1599906980991
+        },
+        "rightFingertip": {
+          "x": 864.0000023841858,
+          "y": 614.9999628067017
+        }
+      },
+      "links": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "props": {
+        "paper": {
+          "visible": false
+        },
+        "note": {
+          "visible": false
+        },
+        "cap": {
+          "visible": false
+        },
+        "incoming": {
+          "visible": false
+        },
+        "queued": {
+          "visible": false,
+          "x": 364,
+          "y": 577,
+          "rotation": 0,
+          "scale": 1
+        },
+        "stamp": {
+          "visible": true,
+          "x": 870,
+          "y": 578,
+          "rotation": 0,
+          "scale": 1
+        },
+        "pen": {
+          "visible": true,
+          "x": 816,
+          "y": 634,
+          "rotation": 131,
+          "scale": 1
+        },
+        "capsule": {
+          "visible": true,
+          "x": 894,
+          "y": 606,
+          "rotation": 0,
+          "scale": 1
+        }
+      },
+      "capsuleLayer": "behind-desk-storage",
+      "facts": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "traceLength": 499,
+  "changes": [],
+  "events": [
+    {
+      "kind": "contact",
+      "epoch": 2,
+      "visualMs": 1405.5999999940395,
+      "animationMs": 5088,
+      "name": "paper",
+      "side": "left"
+    },
+    {
+      "kind": "contact",
+      "epoch": 2,
+      "visualMs": 1901.9000000059605,
+      "animationMs": 7968,
+      "name": "stamp",
+      "side": "right"
+    },
+    {
+      "kind": "stamp.contact",
+      "epoch": 2,
+      "visualMs": 2119.2000000178814,
+      "animationMs": 9248,
+      "name": "paper",
+      "disposition": "review",
+      "mark": {
+        "x": 32.265818353276245,
+        "y": 18.5011050457216
+      },
+      "stamp": {
+        "visible": true,
+        "x": 748.2658183532762,
+        "y": 648.5011050457216,
+        "rotation": 0,
+        "scale": 1
+      },
+      "paper": {
+        "visible": true,
+        "x": 716,
+        "y": 630,
+        "rotation": 0,
+        "scale": 1
+      }
+    },
+    {
+      "kind": "contact",
+      "epoch": 2,
+      "visualMs": 2607.800000011921,
+      "animationMs": 12192,
+      "name": "paper",
+      "side": "right"
+    }
+  ],
+  "finalFacts": [
+    1,
+    0,
+    0,
+    0,
+    1
+  ],
+  "finalHeld": {}
+}

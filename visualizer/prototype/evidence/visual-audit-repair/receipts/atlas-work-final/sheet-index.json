@@ -1,0 +1,16 @@
+[
+  {
+    "character": "atlas",
+    "action": "work-review",
+    "frames": 63,
+    "location": "atlas/work-review",
+    "sheetPairs": 6
+  },
+  {
+    "character": "atlas",
+    "action": "work-split",
+    "frames": 173,
+    "location": "atlas/work-split",
+    "sheetPairs": 15
+  }
+]

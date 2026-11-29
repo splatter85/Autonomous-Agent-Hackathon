@@ -212,7 +212,7 @@ The owner approved the following sequence. Implement, independently review, repa
 | Polish-D — Presentation (deferred) | P34 automatic cinematic close-ups; P40 clickable physical status indicators | Separate owner authorization after A–C; preserve status readability and source truth |
 | Separate unresolved scope | P38 activity replay; P35 replacement sandbox Start/Stop | Separately scoped; do not silently enable sandbox writes or substitute a fictional auto-demo |
 
-**Polish-A is now engineering-qualified.** Package B is the next planned package, but remains unstarted pending a separate owner assignment. Do not implement C/D, replay, sandbox submission or C21 integration as part of this closeout.
+**Polish-A and the subsequently owner-assigned Polish-B are engineering-qualified on the isolated branch.** The [latest B/visual-repair closeout](../../../visualizer/prototype/work-notes/polish-b-closeout.md) pins final production 84c62e1 and QA 8d626e5, preserving all earlier evidence. General C/D, replay, sandbox submission and C21/main integration remain separate.
 
 ### Polish-A — desk personality: owner constraints and acceptance
 
@@ -253,3 +253,12 @@ Local runtime `1c40ee098e548599a9fbc7e38c20f458a4f75cce` implements P20/P21/P22.
 ### Independent screenshot review and owner-requested desk-pop effect (2026-11-28)
 
 The owner retried native spawning and three GPT-6.2 Sol XHigh agents completed independent non-author visual reviews, now [saved individually and reconciled](../../../visualizer/prototype/work-notes/visual-audit-review-20261128.md). This supersedes the earlier no-helpers review blocker, but confirmed visual defects still require repair and qualification. The owner explicitly added a localized ceiling impact with falling drywall/dust to the existing fictional desk pop. Preserve original work semantics, the fixed scene, quiet Director/cancellation rules and clean rest. Implement this bounded addition with the confirmed arm/ownership repairs, obtain non-author rendered verification, and qualify the frozen combined candidate before promotion. Package C/D, replay, sandbox control and main integration remain outside this work.
+
+
+### Polish-B and full-cast repairs — scoped engineering PASS (2026-11-28)
+
+[Final closeout](../../../visualizer/prototype/work-notes/polish-b-closeout.md) and [evidence](../../../visualizer/prototype/evidence/visual-audit-repair/README.md) supersede the earlier B HOLD. Three native GPT-6.2 Sol XHigh reviewers wrote durable reports, repaired exclusive source files and rotated into non-author verification. Final production `84c62e1db61b2fe5ac478c86b396002331c5f73c`, final QA `8d626e5b4b24ef30c3f0ecf34d8cc70a1771f929`; published A baseline `131a18320923a142a9b9e89d87d1c3b8784120ee`.
+
+P20/P21/P22 are qualified with earlier elbow/gaze/rain owner feedback, eight reconciled visual/cleanup repairs, and the explicitly added ceiling drywall/dust effect. 185/185 unit tests; 72-case/1,580-image full audit plus a 236-image Atlas follow-up; 26 desk checks; five work routes/eight authored source gates; 12 B sequences; disposal regression; eight B and four ceiling native audio cases. The 40-sample A comparison retained approximately 60 FPS and zero intervals over 25 ms in 4,560 native intervals per version, with measured additional active colleague/vehicle task cost. Raw results, failed QA attempts, repair comparisons and seven native clips are preserved.
+
+The fixed camera still hides vehicle floor/dock contact; brief Atlas carrier overlap, human audition, actual ETHOS source, and the tentative opposite-arm redesign remain explicit limits. This is isolated-branch engineering delivery, not general C/D, replay, sandbox control, native C21 administration or main integration. A successor requires its own assignment; no completed campaign was restarted.

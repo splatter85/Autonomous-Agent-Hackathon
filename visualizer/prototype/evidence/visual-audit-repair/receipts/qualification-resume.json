@@ -1,0 +1,119 @@
+{
+  "sourceCommit": "84c62e1db61b2fe5ac478c86b396002331c5f73c",
+  "startedUtc": "2026-11-29T00:33:54Z",
+  "completed": false,
+  "steps": [
+    {
+      "name": "unit-final",
+      "command": [
+        "npm",
+        "test"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.042,
+      "log": "unit-final.log"
+    },
+    {
+      "name": "atlas-work-final",
+      "command": [
+        "node",
+        "qa/visual-audit.mjs",
+        "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/atlas-work-final",
+        "--cast=atlas",
+        "--action=work-split,work-review",
+        "--step=32",
+        "--strict-depth"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 25.735,
+      "log": "atlas-work-final.log"
+    },
+    {
+      "name": "atlas-sheets",
+      "command": [
+        "python3",
+        "qa/visual-audit-sheets.py",
+        "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/atlas-work-final"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 3.214,
+      "log": "atlas-sheets.log"
+    },
+    {
+      "name": "a-work-corrected",
+      "command": [
+        "node",
+        "qa/polish-a-work-browser.mjs",
+        "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/a-work-corrected"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 19.326,
+      "log": "a-work-corrected.log"
+    },
+    {
+      "name": "b-colleague",
+      "command": [
+        "node",
+        "qa/polish-b-colleague.mjs",
+        "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/b-colleague"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 5.188,
+      "log": "b-colleague.log"
+    },
+    {
+      "name": "b-vehicles",
+      "command": [
+        "node",
+        "qa/polish-b-vehicles.mjs",
+        "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/b-vehicles"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 7.889,
+      "log": "b-vehicles.log"
+    },
+    {
+      "name": "vehicle-disposal",
+      "command": [
+        "node",
+        "qa/vehicle-disposal.mjs",
+        "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/vehicle-disposal"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.55,
+      "log": "vehicle-disposal.log"
+    },
+    {
+      "name": "b-native",
+      "command": [
+        "node",
+        "qa/polish-b-native.mjs",
+        "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/b-native"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 38.731,
+      "log": "b-native.log"
+    },
+    {
+      "name": "ceiling-native",
+      "command": [
+        "node",
+        "qa/desk-pop-native.mjs",
+        "/Users/rickkaplan/agent-visualizer-visual-audits/20261128-qualified-repairs/ceiling-native"
+      ],
+      "exitCode": 1,
+      "elapsedSeconds": 20.852,
+      "log": "ceiling-native.log"
+    }
+  ],
+  "continues": "qualification-run.json",
+  "retainedChecks": [
+    "full-cast (unaffected routes; Atlas tray seats superseded)",
+    "ceiling controlled",
+    "a-desk"
+  ],
+  "repairScope": "Atlas review-tray arm poses; corrected artwork-space QA",
+  "performance": "separate isolated native window",
+  "activeStep": null,
+  "failure": "ceiling-native"
+}

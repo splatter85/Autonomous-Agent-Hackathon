@@ -88,12 +88,12 @@ The [native campaign scope and acceptance](../docs/campaigns/AGENT-VISUALIZER/RE
 | Order | Package | IDs | Status |
 |---|---|---|---|
 | 1 | Polish-A — Desk personality | P04, P10, P11, P15, P37 | Engineering-qualified; [closeout](prototype/work-notes/polish-a-closeout.md) |
-| 2 | Polish-B — Background characters | P20, P21, P22 | Implemented candidate; HOLD for independent qualification |
+| 2 | Polish-B — Background characters | P20, P21, P22 | Engineering-qualified; [closeout](prototype/work-notes/polish-b-closeout.md) |
 | 3 | Polish-C — Animated storytelling | P16, P24 | Planned after B |
 | Deferred | Polish-D — Presentation | P34, P40 | Separate approval |
 | Separate | Activity replay / sandbox control | P38 / P35 | Outstanding; separate scope |
 
-**Owner constraint:** the desk remains work-focused. One optional toy and one personal keepsake at most, normally hidden under the desk/in side storage; only one recreational item out at a time. Retrieve, handle or briefly play, then physically put it away. No permanent toy display, work obstruction, or stranded props. New entertainment uses the existing lightweight director, quiet audio and discovery journal. See the campaign for complete physical, source-truth, performance and acceptance requirements. Package A is engineering-qualified; Package B remains unstarted pending separate assignment.
+**Owner constraint:** the desk remains work-focused. One optional toy and one personal keepsake at most, normally hidden under the desk/in side storage; only one recreational item out at a time. Retrieve, handle or briefly play, then physically put it away. No permanent toy display, work obstruction, or stranded props. New entertainment uses the existing lightweight director, quiet audio and discovery journal. See the campaign for complete physical, source-truth, performance and acceptance requirements. Packages A and B are engineering-qualified; later packages remain separate assignments.
 
 
 ### Polish-A closeout (2026-11-28)
@@ -111,3 +111,10 @@ All five authorized IDs implemented and scoped-qualified at `20df416e619ea2af52b
 ### Independent visual audit and desk-pop ceiling impact (2026-11-28)
 
 Three native GPT-6.2 Sol XHigh reviewers have now saved [independent reports and a reconciled defect register](prototype/work-notes/visual-audit-review-20261128.md). Confirmed arm layering/clearance and capsule depth-transfer defects are in repair; approval-pose readability is also assigned. Owner explicitly requests drywall chips/dust falling from the ceiling where the fictional desk-pop shot hits. This is a bounded extension of the existing event with synchronized original sound, no lasting clutter, and normal work interruption/cleanup. B remains HOLD pending repairs, non-author verification and consolidated qualification. No general Package C/D authorization is inferred.
+
+
+### Polish-B and visual audit closeout (2026-11-28)
+
+P20/P21/P22, the retained C-3PO rest/Atlas gaze/continuous quieter rain feedback and the explicitly requested falling-drywall desk pop are engineering-qualified at production `84c62e1db61b2fe5ac478c86b396002331c5f73c` with final QA `8d626e5b4b24ef30c3f0ecf34d8cc70a1771f929`. [Closeout and three independent reports](prototype/work-notes/polish-b-closeout.md); [source-pinned evidence](prototype/evidence/visual-audit-repair/README.md). Eight reconciled visual/cleanup findings are closed, including a final Atlas review-tray silhouette follow-up verified by two non-authors.
+
+185/185 tests, full-cast intermediate-frame review, A/B regressions, native cue timing, discovery/interruption/disposal checks and the isolated 40-sample performance comparison pass. Existing assets and qualification history remain unchanged. The opposite-arm proposal above remains unimplemented. Fixed-camera floor/dock coverage, Atlas carrier overlap, owner audition and actual ETHOS qualification are explicit limitations. General C/D, replay, sandbox control and main integration were not started.
