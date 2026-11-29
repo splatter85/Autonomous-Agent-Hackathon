@@ -11,5 +11,20 @@
   "delivery": "Normal atomic fast-forward publication of branch and main; final native RAM/attribution record follows as a descendant.",
   "working_tree_status": "",
   "native_filing": "native-filing.json",
-  "final_records_note": "The commit containing this receipt adds the verified native RAM/attribution/readback to the already-published qualified payload. Final exact ref is independently read after that commit is pushed; the payload pin above remains its immutable qualification source."
+  "final_records_note": "The commit containing this receipt adds the verified native RAM/attribution/readback to the already-published qualified payload. Final exact ref is independently read after that commit is pushed; the payload pin above remains its immutable qualification source.",
+  "concurrent_upstream_after_payload": {
+    "commit": "98a512f5e1ef871925d87cf08d5da73ba18edacc",
+    "paths": [
+      "AGENT.md",
+      "SAFETY.md",
+      "runtime/ethos/README.md",
+      "runtime/ethos/monitor.py",
+      "runtime/ethos/plugins/ethos-intake-scope/__init__.py",
+      "runtime/ethos/tests/test_intake_scope.py",
+      "runtime/ethos/tests/test_monitor.py",
+      "runtime/operator/resilience/WORK_ORDER.md"
+    ],
+    "scope": "Preserved upstream Intake/Worker-rest and Run-switch fixes plus their tests/disclosures. These are outside C21 viewer qualification; no visualizer runtime, desk-view adapter, release tooling or C21 source-document path changed.",
+    "qualified_payload_retained": "87456d05411ae08ce5564bd2744d9ff1b51f6dcc"
+  }
 }

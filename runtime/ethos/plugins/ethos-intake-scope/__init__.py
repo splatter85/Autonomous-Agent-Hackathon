@@ -123,14 +123,21 @@ class IntakeScope:
                     return
                 raise
 
-    def _run(self):
+    def _run(self, *, resting_ok=False):
+        """Owner hold or unknown state: always refused. Run off by an enrolled role with no owner hold
+        is the Worker resting between orders (objectives.idle_pause), not a STOP: with resting_ok,
+        Intake may still read and write its own folders. The order notice wakes the Worker, so it
+        keeps requiring Run on; the monitor offers a complete order to a resting Worker itself."""
         file = self.root / 'current-objectives.json'
         _regular(file)
         data = json.loads(file.read_bytes())
         run = data['run']
-        if (data['schema'] != 'ethos.current-objectives.v1' or run['enabled'] is not True
-                or run['owner_hold'] is not False):
-            raise ValueError('run is off, unknown, or owner-held')
+        if data['schema'] != 'ethos.current-objectives.v1' or run['owner_hold'] is not False:
+            raise ValueError('run unknown or owner-held')
+        resting = (run['enabled'] is False and isinstance(run.get('set_by'), str)
+                   and run['set_by'].startswith('role:'))
+        if run['enabled'] is not True and not (resting_ok and resting):
+            raise ValueError('run is off')
 
     def _search(self, p, parts, args):
         if parts[0] not in READ_ROOTS or args.get('target') != 'files' or args.get('pattern') != '*':
@@ -186,7 +193,7 @@ class IntakeScope:
                 self._chain(parts[:-1])
                 _regular(path)
                 return None
-            self._run()
+            self._run(resting_ok=True)
             if tool_name == 'search_files':
                 self._search(path, parts, args)
             elif tool_name == 'read_file':

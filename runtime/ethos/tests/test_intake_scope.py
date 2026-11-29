@@ -133,6 +133,38 @@ class IntakeScopeTest(unittest.TestCase):
         self.assertEqual(self.decision('peer_send', **{**payload, 'to': 'director'})['action'], 'block')
         self.assertEqual(self.decision('peer_send', **{**payload, 'text': str(self.order) + ' extra'})['action'], 'block')
 
+    def test_worker_rest_keeps_intake_files_open_but_not_the_notice_and_a_hold_closes_both(self):
+        record = self.root / 'current-objectives.json'
+        def run(**fields):
+            record.write_text(json.dumps({'schema': 'ethos.current-objectives.v1', 'run': fields}))
+        self.order.write_text('# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n')
+        payload = {'to': 'worker', 'text': str(self.order), 'operation_id': 'intake:order:000001'}
+        describe = plugin.IntakeScope(self.root, SID, notice_enabled=True)
+        run(enabled=False, owner_hold=False, set_by='role:worker:local-aaaaaaaaaa', reason='next order')
+        self.assertIsNone(self.decision('read_file', self.item))
+        self.assertIsNone(self.decision('search_files', self.root / 'inbox', target='files', pattern='*'))
+        self.assertIsNone(self.decision('write_file', self.order, content='draft'))
+        self.assertIsNone(self.decision('write_file', self.root / 'review-pile/000001.md', content='note'))
+        self.assertEqual(self.decision('write_file', self.root / 'output/x.md', content='no')['action'], 'block')
+        self.assertEqual(self.decision('peer_send', **payload)['action'], 'block')
+        self.assertEqual(describe(tool_name='tool_describe', args={'names': ['peer_send']},
+                                  session_id=SID)['action'], 'block')
+        for fields in ({'enabled': False, 'owner_hold': True, 'set_by': 'role:worker:local-aaaaaaaaaa'},
+                       {'enabled': False, 'owner_hold': True, 'set_by': 'owner:visualizer'},
+                       {'enabled': True, 'owner_hold': True, 'set_by': 'role:worker:local-aaaaaaaaaa'},
+                       {'enabled': False, 'owner_hold': None, 'set_by': 'role:worker:local-aaaaaaaaaa'},
+                       {'enabled': False, 'set_by': 'role:worker:local-aaaaaaaaaa'},
+                       {'enabled': False, 'owner_hold': False, 'set_by': 'setup'},
+                       {'enabled': False, 'owner_hold': False, 'set_by': 'monitor:new-work'},
+                       {'enabled': False, 'owner_hold': False},
+                       {'enabled': None, 'owner_hold': False, 'set_by': 'role:worker:local-aaaaaaaaaa'}):
+            run(**fields)
+            with self.subTest(run=fields):
+                self.assertEqual(self.decision('read_file', self.item)['action'], 'block')
+                self.assertEqual(self.decision('write_file', self.order, content='x')['action'], 'block')
+                self.assertEqual(self.decision('peer_send', **payload)['action'], 'block')
+                self.assertIsNone(self.decision('read_file', record))  # status stays readable
+
     def test_tool_describe_only_for_the_configured_pointer_schema(self):
         describe = {'names': ['peer_send']}
         self.assertEqual(self.decision('tool_describe', **describe)['action'], 'block')
