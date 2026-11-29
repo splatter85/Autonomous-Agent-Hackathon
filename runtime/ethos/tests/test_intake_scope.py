@@ -91,6 +91,42 @@ class IntakeScopeTest(unittest.TestCase):
         self.assertEqual(self.decision('peer_send', **{**payload, 'to': 'director'})['action'], 'block')
         self.assertEqual(self.decision('peer_send', **{**payload, 'text': str(self.order) + ' extra'})['action'], 'block')
 
+    def test_tool_describe_only_for_the_configured_pointer_schema(self):
+        describe = {'names': ['peer_send']}
+        self.assertEqual(self.decision('tool_describe', **describe)['action'], 'block')
+        gate = plugin.IntakeScope(self.root, SID, notice_enabled=True)
+        call = lambda args, sid=SID: gate(tool_name='tool_describe', args=args, session_id=sid)
+        self.assertIsNone(call(describe))
+        for bad in ({'names': ['write_file']}, {'names': ['peer_send', 'terminal']}, {'names': 'peer_send'},
+                    {'names': ['peer_send'], 'extra': 1}, {}):
+            self.assertEqual(call(bad)['action'], 'block')
+        self.assertEqual(call(describe, sid='different')['action'], 'block')
+        self.state(False)
+        self.assertEqual(call(describe)['action'], 'block')
+        self.assertFalse(plugin.IntakeScope(self.root, SID, notice_enabled='true').notice_enabled)
+
+    def test_registration_fails_closed_and_enables_notice_only_on_explicit_true(self):
+        class Ctx:
+            def __init__(self, config):
+                self.config, self.hooks, self.tools = config, [], []
+            def get_config(self, key, default=None):
+                return self.config.get(key, default)
+            def register_hook(self, name, fn):
+                self.hooks.append(fn)
+            def register_tool(self, *a, **k):
+                self.tools.append(a)
+        good = {'desk_root': str(self.root), 'session_id': SID}
+        for config in ({}, {**good, 'session_id': 'nope'}, {**good, 'desk_root': 'relative'}):
+            ctx = Ctx(config)
+            plugin.register(ctx)
+            self.assertEqual(ctx.hooks[0](tool_name='read_file', args={}, session_id=SID)['action'], 'block')
+            self.assertFalse(ctx.tools)
+        ctx = Ctx({**good, 'order_notice': 'yes'})
+        plugin.register(ctx)
+        self.assertFalse(ctx.hooks[0].notice_enabled)
+        self.assertEqual(ctx.hooks[0](tool_name='tool_describe', args={'names': ['peer_send']},
+                                      session_id=SID)['action'], 'block')
+
     def notice_fixture(self):
         sid = 'local-' + 'b' * 64
         profile = 'agentware-v15-work-intake'
