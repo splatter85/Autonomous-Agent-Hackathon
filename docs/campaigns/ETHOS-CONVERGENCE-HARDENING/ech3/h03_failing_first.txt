@@ -1,0 +1,52 @@
+source: 292ac18 + new tests only (git diff --stat:  1 file changed, 232 insertions(+))
+test_a_registration_written_during_a_send_is_kept (test_receiving.ReplyTest.test_a_registration_written_during_a_send_is_kept) ... FAIL
+test_two_concurrent_sends_submit_once (test_receiving.ReplyTest.test_two_concurrent_sends_submit_once) ... FAIL
+test_concurrent_registrations_are_not_lost (test_receiving.ReplyTest.test_concurrent_registrations_are_not_lost) ... FAIL
+test_concurrent_writes_to_one_file_do_not_collide (test_receiving.ReplyTest.test_concurrent_writes_to_one_file_do_not_collide) ... FAIL
+
+======================================================================
+FAIL: test_a_registration_written_during_a_send_is_kept (test_receiving.ReplyTest.test_a_registration_written_during_a_send_is_kept)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\source\workspaces\agentware-v15-ech3\runtime\operator\test_receiving.py", line 851, in test_a_registration_written_during_a_send_is_kept
+    self.assertIn('000002', book['orders'])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '000002' not found in {'000001': '["PO-OP2-731", "SH-OP2-731"]'}
+
+======================================================================
+FAIL: test_two_concurrent_sends_submit_once (test_receiving.ReplyTest.test_two_concurrent_sends_submit_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\source\workspaces\agentware-v15-ech3\runtime\operator\test_receiving.py", line 882, in test_two_concurrent_sends_submit_once
+    self.assertEqual(len(self.smtp.messages), 1, outcomes)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : ['PermissionError', 'sent']
+
+======================================================================
+FAIL: test_concurrent_registrations_are_not_lost (test_receiving.ReplyTest.test_concurrent_registrations_are_not_lost)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\source\workspaces\agentware-v15-ech3\runtime\operator\test_receiving.py", line 910, in test_concurrent_registrations_are_not_lost
+    self.assertTrue({'000001', '000002', '000003'} <= set(ledger.load(self.root)['orders']))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_concurrent_writes_to_one_file_do_not_collide (test_receiving.ReplyTest.test_concurrent_writes_to_one_file_do_not_collide)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\source\workspaces\agentware-v15-ech3\runtime\operator\test_receiving.py", line 927, in test_concurrent_writes_to_one_file_do_not_collide
+    self.assertEqual(errors, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: Lists differ: ['PermissionError', 'PermissionError', 'Pe[5216 chars]ror'] != []
+
+First list contains 277 additional elements.
+First extra element 0:
+'PermissionError'
+
+Diff is 6099 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.007s
+
+FAILED (failures=4)

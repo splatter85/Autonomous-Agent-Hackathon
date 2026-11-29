@@ -1,0 +1,72 @@
+=== h01
+=== H-01a: unit-only revision (6 PK -> 6 EA) ===
+order 1 (6 PK): {'status': 'new', 'work': True, 'reply': 'none'}
+report problems: []
+table row after order1: ['| WIDGET | 6 | 6 | 6 | units differ; not compared | units differ; not compared | matches |']
+order 2 (same qty, unit changed PK->EA): {'status': 'revision', 'duplicate_of': None, 'work': True, 'reply': 'none'}
+fingerprints equal: False
+current: 000002
+
+=== H-01b: compare/verify across differing units ===
+units: {'slip': ['PK'], 'po': ['EA'], 'dock': ['EA']} slip_vs_po: {'flag': 'units', 'text': 'units differ; not compared'} dock_vs_slip: {'flag': 'units', 'text': 'units differ; not compared'} flagged: True
+table: ['| WIDGET | 6 | 6 | 6 | units differ; not compared | units differ; not compared | matches |']
+verify problems: []
+10 PK vs 1000 EA -> slip_vs_po: {'flag': 'units', 'text': 'units differ; not compared'} | dock_vs_slip: {'flag': 'units', 'text': 'units differ; not compared'}
+verify problems (verifier accepts numeric shortfall): []
+draft body for same desk:
+(drop route: draft needs email) skip
+
+=== H-01c: add_line summing mixed units ===
+slip lines stored: {'WIDGET': None} issues: ['packing-slip.csv: WIDGET appears on more than one line in different units; lines not added']
+shipped total: None units: {'slip': ['PK', 'EA'], 'po': ['EA'], 'dock': ['EA']} slip_vs_po: {'flag': 'units', 'text': 'units differ; not compared'}
+=== h01d
+=== H-01d: report says matches while reply says units differ (6 PK slip vs 6 EA PO/dock) ===
+table: ['| WIDGET | 6 | 6 | 6 | units differ; not compared | units differ; not compared | matches |']
+reply body line: ['- WIDGET: slip 6 PK, counted 6 EA, ordered 6 EA (units differ)']
+=== h03a
+state during send: pending
+concurrent register result: new | in ledger now: True
+send result: sent | SMTP submissions: 1
+after send: orders in ledger = ['000001', '000002'] | shipments = ['SH-U1', 'SH-U2']
+REGISTRATION LOST: False
+re-register 000002 -> already-registered
+=== h03c
+tmp name used by write_text: path.name + ".tmp" (fixed, per target)
+{"tag": "A", "ok": 200, "errors": {}}
+{"tag": "B", "ok": 200, "errors": {}}
+{"tag": "C", "ok": 200, "errors": {}}
+{"tag": "D", "ok": 200, "errors": {}}
+final ledger parses; last writer = B
+leftover tmp: []
+=== h03d
+
+--- die-before-smtp ---
+child exit code: 9
+state after restart: pending | message actually accepted by fake SMTP: False
+send again -> Uncertain an earlier reply for order 000001 has an unknown outcome; run check be
+check -> {'found': 0, 'state': 'pending'} | delivery is still uncertain: not finding the reply, or not b
+settle w/o owner flag -> DeskError only the owner may declare an uncertain reply undelivered; p
+settle owner -> not-sent
+resend after owner release -> sent | submissions: 1
+
+--- die-after-accept ---
+child exit code: 9
+state after restart: pending | message actually accepted by fake SMTP: True
+send again -> Uncertain an earlier reply for order 000001 has an unknown outcome; run check be
+check -> {'found': 1, 'state': 'pending'} | delivery is still uncertain: not finding the reply, or not b
+settle w/o owner flag -> DeskError only the owner may declare an uncertain reply undelivered; p
+settle owner -> not-sent
+resend after owner release -> sent | submissions: 1
+=== h05
+=== H-05a: body differs from what was sent (body_sha256 recorded but unused) ===
+send -> Uncertain: reply outcome unknown (timed out after accept); ru
+recorded body_sha256: 0c8484deb56aa272
+check -> {'found': 1, 'partial': 0, 'state': 'pending'} => state pending
+=== H-05b: two exact matches (duplicate delivery) ===
+send -> Uncertain: reply outcome unknown (timed out after accept); ru
+check -> {'order': '000001', 'message_id': '<receiving-000001-115e79ec8aedeb39@agentware.local>', 'found': 2, 'partial': 0, 'body_verified': 0, 'state': 'pending', 'flags': ['the reply was delivered 2 times'], 'note': 'delivery is still uncertain: not finding the reply, or not being able to read its body, does not prove it was not sent. Do not resend; record a dependency for the Director or the owner Flagged for the owner: the reply was delivered 2 times.'}
+=== H-05c: Message-ID only (wrong recipient / wrong subject) ===
+send -> Uncertain: reply outcome unknown (timed out after accept); ru
+wrong recipient -> {'found': 0, 'partial': 1, 'state': 'pending'}
+send -> Uncertain: reply outcome unknown (timed out after accept); ru
+wrong subject -> {'found': 0, 'partial': 1, 'state': 'pending'}

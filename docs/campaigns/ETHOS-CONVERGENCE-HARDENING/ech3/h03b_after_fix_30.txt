@@ -1,0 +1,2 @@
+trials=30  trials with >1 SMTP submission=0
+  submissions=1 final_state=sent child_results=('Uncertain', 'sent') x30

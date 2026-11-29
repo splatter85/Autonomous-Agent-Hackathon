@@ -2791,16 +2791,16 @@
         },
         "checkpoint": {
           "checks": [
-            "Lifecycle filing only; no code or runtime change."
+            "Lifecycle filing only; no code or runtime change beyond the ECH-3 receiving repairs already merged."
           ],
           "date": "2026-11-29",
-          "result": "Campaign active; ECH-1 and ECH-2 completed; ECH-3 active; ECH-4..ECH-12 planned.",
-          "what": "ECH-2 completed on Hermes after joint verification; ECH-3 activated.",
-          "why": "Advance the campaign under Rick's approval to run all ECH stages without asking between them."
+          "result": "ECH-1 and ECH-2 completed; ECH-3 active awaiting joint verification; ECH-4..ECH-12 planned.",
+          "what": "ECH-3 Hermes local closeout filed; ECH-3 stays active for the joint gate.",
+          "why": "Advance the campaign under Rick's approval to run all ECH stages."
         },
-        "last_work_request": "24cd788397bea63bc164ab0292b5c0f52e233ed8dd92bfcab57ff428ce2e2ee8",
+        "last_work_request": "90cf42338ea82012a668bc0e70902d0c122096c066d8f4ac3c481c1686d695eb",
         "progress": {
-          "basis": "Two of twelve unequal stages complete; remaining effort unknown.",
+          "basis": "Stage efforts unequal; remaining effort unknown.",
           "percent": null,
           "updated_on": "2026-11-29"
         },
@@ -2920,7 +2920,7 @@
         }
       },
       "id": "ethos-convergence-hardening",
-      "next_action": "Run ECH-3 on Hermes: repair H-01, H-03, H-05 failing-first with non-author review; file H-04 and setup-time Run authority as design points; file the ECH-3 local closeout when done.",
+      "next_action": "Await joint ECH-3 verification with Codex; then advance to ECH-4.",
       "status": "active",
       "summary": "Hermes mirror of the Codex master campaign (plan f5c4584, board 3f5f791). Repair serious defects and adapt the strongest native mechanisms from both receiving desks. Synchronized ECH-1..ECH-12 stages; Hermes status, evidence, Git, closeout and RAM are owned here by Claude Code; local integration target campaign/ech.",
       "title": "ETHOS Convergence & Hardening (ECH)",
@@ -3132,22 +3132,27 @@
         },
         "checkpoint": {
           "checks": [
-            "Activation only; no repair work run."
+            "Operator suite 136 OK (baseline 117); ethos 320 OK; each suite in its own process.",
+            "H-03b concurrent sends: 0 of 30 trials with a second submission after the fix (7 of 30 before).",
+            "Failing-first and after-fix outputs filed under docs/campaigns/ETHOS-CONVERGENCE-HARDENING/ech3/.",
+            "Non-author Claude Sonnet/high review accepted (537996f with nits; 046c4e3 accepted; 6 OS processes sending at once gave 1 SMTP message).",
+            "Codex independently reran its fixtures (evidence 6b082fe, baef1d6; RAM closeout-86199fa063a9dfe44b2b, closeout-b2e5c3ddd2a37d775ff8).",
+            "Owner username grep over the new docs: no match. No native or live run; native_monitor_recovery fix verified by Codex's variant only."
           ],
           "date": "2026-11-29",
-          "result": "ECH-3 active; repair work not started.",
-          "what": "Activated ECH-3 after joint ECH-2 completion.",
-          "why": "Rick approved running the whole ECH campaign without asking between stages; ECH-3 follows ECH-2."
+          "result": "H-01, H-03, H-05 repaired and merged into campaign/ech; operator 136 OK, ethos 320 OK; H-03b 0 of 30 second submissions (7 of 30 before). H-02, Intake, guard, STOP, timer, setup unchanged; H-04 and setup-time Run authority held. No native or live run.",
+          "what": "Filed ECH3_REPAIRS.md and the ech3/ evidence at campaign/ech d29bbb7 (source pin e2e6111 plus the receiving repairs).",
+          "why": "ECH-3 requires repaired serious defects with failing-first tests, independent review and evidence; the joint gate with Codex remains."
         },
-        "last_work_request": "31456262ec5f58a3bf711dc4752f7e92608af3f9110eef198ca9ece05bfc5f19",
+        "last_work_request": "d8012ea06c39270f8135142f0d1fa704a1870de2b0b51510ae9e1f80d0e24a23",
         "progress": {
-          "basis": "Stage just activated.",
-          "percent": 0,
+          "basis": "Hermes ECH-3 repairs and evidence filed; joint verification remains.",
+          "percent": 85,
           "updated_on": "2026-11-29"
         }
       },
       "id": "ethos-convergence-hardening-3",
-      "next_action": "Repair H-01 units, H-03 send reservation/ledger concurrency/temp file, H-05 body-hash and duplicate readback failing-first with non-author review; file H-04 and setup-time Run authority as separate design points; H-02 and Intake/STOP unchanged.",
+      "next_action": "Await joint ECH-3 verification with Codex; then advance to ECH-4.",
       "parent_id": "ethos-convergence-hardening",
       "status": "active",
       "summary": "Repair confirmed correctness, access, queue availability, transactional and uncertain-effect defects first. Use failing reproductions, non-author verification and scoped local integration. Keep contest stabilization separate from invasive convergence.",
@@ -3440,5 +3445,5 @@
 
 
 ```tokenslang-ram-links
-{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json","RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json","RAM/record-13315a2346aa384bfcf2582431ba45003478e174833fa3e31596ed01fa511926.json"],"work_id":"agent-visualizer"},{"memories":["RAM/record-12eca2ff7fc9914ed6d125ba0e57ba87333240e147c774be1ebee97b63d8928d.json"],"work_id":"agentware-contest-stage-1"},{"memories":["RAM/record-10675fcd1df1ffd2c48d74fbc64e6e3aa8e618f92f50568b62167a2808f69d65.json","RAM/record-6d2e281711447b4dcd40c337866815c79d078be708980afb3c868495fda43070.json"],"work_id":"agentware-contest-stage-2"},{"memories":["RAM/record-c68d3d922a469af5e69b6e799cc2678f7d7531da4604378ef38e4a39a251b998.json","RAM/record-33c01ddbc0a7918d0bbccf62214c2ce065fe6159a7cdbae7da682c4f7caffdcc.json"],"work_id":"ethos-convergence-hardening-1"},{"memories":["RAM/record-eed5ad342c5c3952a9e599c38807f3b7e7edd5d90612d12f9dd7da0097ea61f0.json","RAM/record-c6bb67679bdd26992e04778a3f88ed7cf75ad1249b822a59297fd9d2d21ff032.json"],"work_id":"ethos-convergence-hardening-2"}],"profile":"eutonos.tokenslang.ram-links.v2"}
+{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json","RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json","RAM/record-13315a2346aa384bfcf2582431ba45003478e174833fa3e31596ed01fa511926.json"],"work_id":"agent-visualizer"},{"memories":["RAM/record-12eca2ff7fc9914ed6d125ba0e57ba87333240e147c774be1ebee97b63d8928d.json"],"work_id":"agentware-contest-stage-1"},{"memories":["RAM/record-10675fcd1df1ffd2c48d74fbc64e6e3aa8e618f92f50568b62167a2808f69d65.json","RAM/record-6d2e281711447b4dcd40c337866815c79d078be708980afb3c868495fda43070.json"],"work_id":"agentware-contest-stage-2"},{"memories":["RAM/record-c68d3d922a469af5e69b6e799cc2678f7d7531da4604378ef38e4a39a251b998.json","RAM/record-33c01ddbc0a7918d0bbccf62214c2ce065fe6159a7cdbae7da682c4f7caffdcc.json"],"work_id":"ethos-convergence-hardening-1"},{"memories":["RAM/record-eed5ad342c5c3952a9e599c38807f3b7e7edd5d90612d12f9dd7da0097ea61f0.json","RAM/record-c6bb67679bdd26992e04778a3f88ed7cf75ad1249b822a59297fd9d2d21ff032.json"],"work_id":"ethos-convergence-hardening-2"},{"memories":["RAM/record-40107fe731f88145d01db01c337f35f82821f6d41f03c8ef8f9ca79047d4036d.json"],"work_id":"ethos-convergence-hardening-3"}],"profile":"eutonos.tokenslang.ram-links.v2"}
 ```
