@@ -23,6 +23,7 @@ import hashlib
 import importlib.metadata
 import importlib.util
 import json
+import math
 import os
 import platform
 import re
@@ -200,12 +201,27 @@ def prepare_desk(desk, dry_run):
 
 
 def start_mailpit(smtp_port: int | None = None):
+    """Start the one Mailpit sandbox (Compose project PROJECT), or reuse it as it runs.
+
+    A running Mailpit is never recreated: `up -d` with another port setting would replace the container
+    under a desk whose mail.json names its current ports. --smtp-port that differs from the running one
+    is refused. One Mailpit and its desk mailbox serve one desk: a second desk's watcher would read the
+    same mailbox, so a second desk needs another machine, or this one stopped first (README)."""
     cmd = ['docker', 'compose', '-p', PROJECT, '-f', str(COMPOSE)]
-    env = dict(os.environ, AGENTWARE_SMTP_PORT=str(smtp_port) if smtp_port else '')
-    up = subprocess.run(cmd + ['up', '-d'], capture_output=True, text=True, timeout=300, cwd=REPO, env=env)
-    if up.returncode:
-        raise SetupError('Mailpit', 'docker compose could not start Mailpit: ' + up.stderr.strip()[-300:],
-                         'check Docker, then run Setup.cmd again')
+    running = run(cmd + ['port', 'mailpit', '1025']).stdout.strip()
+    if running:
+        if smtp_port and _published(running.splitlines()[0], 'SMTP')[1] != smtp_port:
+            raise SetupError('Mailpit', f'the Mailpit sandbox (Compose project {PROJECT}) already runs with SMTP on '
+                             f'{running.splitlines()[0]}, not the asked port {smtp_port}; --smtp-port would recreate it '
+                             'under any desk that uses it',
+                             f'run again without --smtp-port to reuse it, or, if no other desk uses it, stop it '
+                             f'(docker compose -p {PROJECT} -f "{COMPOSE.as_posix()}" down) and run Setup.cmd again')
+    else:
+        env = dict(os.environ, AGENTWARE_SMTP_PORT=str(smtp_port) if smtp_port else '')
+        up = subprocess.run(cmd + ['up', '-d'], capture_output=True, text=True, timeout=300, cwd=REPO, env=env)
+        if up.returncode:
+            raise SetupError('Mailpit', 'docker compose could not start Mailpit: ' + up.stderr.strip()[-300:],
+                             'check Docker, then run Setup.cmd again')
     ports = {}
     for name, port in (('http', 8025), ('smtp', 1025)):
         out = run(cmd + ['port', 'mailpit', str(port)]).stdout.strip()
@@ -409,6 +425,8 @@ def main(argv=None):
     args = ap.parse_args(argv)
     if args.smtp_port is not None and not 1024 <= args.smtp_port <= 65535:
         ap.error('--smtp-port must be between 1024 and 65535')
+    if not (math.isfinite(args.timeout) and args.timeout > 0):
+        ap.error('--timeout must be a positive number of seconds')
     if (args.provider or args.model or args.reasoning or args.permissions != 'full') and not args.start:
         ap.error('--permissions, --provider, --model and --reasoning belong to --start')
     if args.start and args.verify:

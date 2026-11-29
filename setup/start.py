@@ -15,15 +15,20 @@ It composes the existing pieces and adds no transport of its own. Fresh desk, in
   6. one inbox watcher and one monitor supervisor, hidden, through their own OS locks (an existing
      one is reused, never doubled);
   7. one enrollment message to each of the four sessions through the Hermes gateway the monitor uses
-     (receipt written before the submit; an uncertain one is never resent);
+     (receipt written before the submit; an uncertain one is resent only once the Hermes store proves
+     it never arrived: still absent after UNKNOWN_GRACE seconds while the session exists); none is sent
+     once Run is on or the desk has a task;
   8. waits until all four are consumed and completed, every role is idle and no approval is open,
-     then prints READY with the next commands and writes DESK/.start/start-report.json.
+     then prints READY (READY WITH WARNINGS when a role reports an access problem) with the next
+     commands and writes DESK/.start/start-report.json.
 
 Existing desk (role-bindings.json present): the enrollment is reused (enroll.py --resume only when it
 stopped part way and the desk is off and idle), read back again, the watcher and monitor are started
 only if they are not running, and Run, an owner STOP or hold, and the current task are left exactly
-as found. Enrollment messages already consumed are not sent again. Every step prints
-`START FAILED at step "..."` with the command to run next; running the same command again is safe.
+as found; held notes are switched to qualified only while Run is still in setup's own state.
+Enrollment messages already consumed are not sent again; a failed turn is tried SEND_TRIES times per
+run, so a rerun after fixing a key tries again. Every step prints `START FAILED at step "..."` with
+the command to run next; running the same command again is safe.
 No model call is made by this script; the roles' own turns use the route the owner chose.
 """
 from __future__ import annotations
@@ -31,6 +36,7 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -91,17 +97,39 @@ def enrollment_text(role: str, desk: Path, held: bool = True) -> str:
                 f'your role notes ({d}/AGENTS.md) and the skill menu ({d}/operator/SKILLS.md). Check that you can '
                 f'read the desk and run your desk scripts, for example: python -B '
                 f'"{(ETHOS / "objectives.py").as_posix()}" --root "{d}" status. Reply in a few lines: what '
-                'Current Objectives says, your role, the skills the menu lists, and either "No access problem" or '
-                '"ACCESS PROBLEM:" followed by exactly what you could not read or run.' + tail)
+                'Current Objectives says, your role, the skills the menu lists, and a last line that is either '
+                '"No access problem" or starts with "ACCESS PROBLEM:" followed by exactly what you could not read '
+                'or run.' + tail)
     if role == 'intake':
         return (head + 'Your notes are in your instructions. Do not use tools for this check: with Run off your '
-                'guard refuses file tools by design, and that is not an access problem. Reply in one line '
-                'with your role and whether your notes name the work-orders and review-pile folders, or '
-                '"ACCESS PROBLEM:" and what is missing.' + tail)
+                'guard refuses file tools by design, and that is not an access problem. Reply in two lines: '
+                'your role and whether your notes name the work-orders and review-pile folders, then a line that '
+                'is either "No access problem" or starts with "ACCESS PROBLEM:" and what is missing.' + tail)
     return (head + f'Read {d}/roles/{role}/AGENTS.md first (your notes), and confirm you can read Current '
-            f'Objectives at {d}/current-objectives.json. Reply in one or two lines: your role, and either '
-            '"No access problem" or "ACCESS PROBLEM:" and exactly what you could not read. No advice or nudge '
-            'is asked for.' + tail)
+            f'Objectives at {d}/current-objectives.json. Reply in two lines: your role, then a line that is '
+            'either "No access problem" or starts with "ACCESS PROBLEM:" and exactly what you could not read. '
+            'No advice or nudge is asked for.' + tail)
+
+
+def access_problem(reply) -> str | None:
+    """The first reply line that starts with the field ACCESS PROBLEM: (after list or emphasis marks).
+
+    A quoted echo of the instruction ('"ACCESS PROBLEM:"') or the phrase in the middle of a line is not a
+    report; a missing reply is not one either."""
+    for line in (reply or '').splitlines():
+        field = re.sub(r'^[\s>#*_\-]*(?:\d+[.)]\s*)?', '', line)
+        if re.match(r'(?:\*\*|__)?ACCESS PROBLEM(?:\*\*|__)?:', field):
+            return ' '.join(field.split())
+    return None
+
+
+def setup_run_state(record) -> bool:
+    """Run is still as setup left it: the initial off state, or this script's own setup hold; no task."""
+    run = record.get('run') or {}
+    if run.get('enabled') is not False or record.get('current_task') is not None:
+        return False
+    return ((run.get('owner_hold') is False and run.get('set_by') == 'setup')
+            or (run.get('owner_hold') is True and run.get('reason') == SETUP_HOLD))
 
 
 def same_path(a, b) -> bool:
@@ -124,6 +152,7 @@ class Start:
                        'started_at': time.time(), 'steps': []}
         self.fresh = False
         self.gateways: dict = {}
+        self.run_id = uuid.uuid4().hex  # failed turns are counted per run, so a rerun after a fix tries again
 
     # --- small helpers ----------------------------------------------------------------------------
 
@@ -241,8 +270,12 @@ class Start:
         self.fresh = not bindings
         if self.fresh:
             began = self.progress().get('enroll_started')
-            self.save_progress(enroll_started=self.progress().get('enroll_started') or time.time())
-            if self.run_enroll(['--resume'] if began else []):
+            # enroll.py writes the owner sender policy only after its preflight (which refuses an existing
+            # Intake profile or another desk's guard settings) has passed. Before that, a rerun repeats the
+            # plain enroll, so --resume never turns that refusal into a takeover.
+            past_preflight = (self.desk / 'owner' / 'sender-policy.json').is_file()
+            self.save_progress(enroll_started=began or time.time())
+            if self.run_enroll(['--resume'] if began and past_preflight else []):
                 self.fail('setup/enroll.py did not finish (its own message above names the step)',
                           f'fix what enroll names, then run again: {self.rerun}   (it finishes the enrollment)')
             self.save_progress(enrolled=time.time())
@@ -250,7 +283,8 @@ class Start:
         notes = [(self.desk if r == 'worker' else self.desk / 'roles' / r) / 'AGENTS.md' for r in ROLES]
         receipt = self.desk / 'operator' / 'TASK_BOUNDARY_RECEIPT.json'
         held = any(p.is_file() and 'Remain in standby' in p.read_text(encoding='utf-8', errors='replace') for p in notes)
-        if all(p.is_file() for p in notes) and receipt.is_file() and not held:
+        complete = all(p.is_file() for p in notes) and receipt.is_file()
+        if complete and not held:
             self.note('existing enrollment reused (role-bindings.json, qualified notes and task boundary present)')
             return
         record = self.desk_record()
@@ -258,9 +292,20 @@ class Start:
             self.fail('the enrollment stopped part way (or its notes are held), and the desk is not off and idle, '
                       'so its notes cannot be republished now',
                       f'turn the desk off (objectives.py stop) or let the task finish, then run again: {self.rerun}')
+        if not setup_run_state(record):
+            # An owner STOP, another hold or a role's pause is left exactly as found, and so are the notes.
+            if complete:
+                self.note('existing enrollment reused; its notes are held (standby) and were left as found, because '
+                          'Run was not set by this setup (' + describe_run(record) + ')')
+                return
+            self.fail('the enrollment stopped part way, and the desk is under a STOP or hold this setup did not '
+                      'place (' + describe_run(record) + '), which it leaves as found',
+                      f'to finish it under that STOP, run: {py()} {script("setup/enroll.py")} --desk '
+                      f'"{self.desk.as_posix()}" --resume --qualified-notes   then run again: {self.rerun}')
         self.note('enrollment incomplete or notes held: finishing it with enroll.py --resume --qualified-notes')
         if self.run_enroll(['--resume']):
             self.fail('setup/enroll.py --resume did not finish (its own message above names the step)')
+        self.save_progress(enrolled=time.time())  # this setup finished it: hold() may hold the desk
 
     def owner_key(self):
         self.step('Owner key for signed STOP and start (outside the repository, the desk and the Hermes home)')
@@ -436,6 +481,10 @@ class Start:
                                        'where target_session_id=? and request_id=?', (rows[role]['session_id'], input_id))
         return found[0] if len(found) == 1 else None
 
+    def tries(self, entry) -> int:
+        """Tries made in this run; an earlier run's tries do not count (the owner may have fixed the key)."""
+        return entry.get('tries', 1) if entry and entry.get('run') == self.run_id else 0
+
     def reconcile(self, role, rows, entry) -> str:
         """done | pending | failed | resend | uncertain, from the store; never guesses a delivery."""
         if entry.get('session_id') != rows[role]['session_id']:
@@ -443,7 +492,7 @@ class Start:
         if entry.get('state') == 'prepared':
             return 'resend'  # recorded, never handed to the gateway
         if entry.get('state') == 'refused':
-            return 'resend' if entry.get('tries', 1) < SEND_TRIES else 'failed'
+            return 'resend' if self.tries(entry) < SEND_TRIES else 'failed'
         row = self.admission(role, rows, entry.get('input_id'))
         if row is None:
             sent_at = entry.get('at') or 0
@@ -458,7 +507,7 @@ class Start:
             return 'pending'
         if outcome == 'completed':
             return 'done'
-        return 'resend' if entry.get('tries', 1) < SEND_TRIES else 'failed'
+        return 'resend' if self.tries(entry) < SEND_TRIES else 'failed'
 
     async def idle(self, role, rows) -> tuple[bool, str]:
         gw = await self.gateway(rows[role].get('profile') or 'default')
@@ -480,7 +529,7 @@ class Start:
         """Record the receipt, resume, recheck idle, mark submitting, submit. Returns the new state."""
         sid = rows[role]['session_id']
         entry = {'state': 'prepared', 'input_id': str(uuid.uuid4()), 'session_id': sid, 'at': time.time(),
-                 'tries': (entry_before or {}).get('tries', 0) + 1}
+                 'run': self.run_id, 'tries': self.tries(entry_before) + 1}
         if entry_before:
             entry['previous'] = {k: entry_before.get(k) for k in ('input_id', 'admission_id', 'state', 'native_outcome')}
         state['roles'][role] = entry
@@ -514,14 +563,25 @@ class Start:
         return record['run'].get('enabled') is True or record.get('current_task') is not None or bool(
             record.get('closed_tasks'))
 
+    def working(self) -> bool:
+        """Run is on or a task is open: no setup message may reach a role now."""
+        record = self.desk_record()
+        return record['run'].get('enabled') is True or record.get('current_task') is not None
+
+    async def skip_messages(self, rows, why):
+        self.note(why)
+        self.report['enrollment'] = 'skipped: ' + why
+        return await self.wait_idle(rows, {})
+
     async def messages(self, rows):
         self.step('Send one enrollment message to each role through the Hermes gateway, then wait')
         state = self.load_state()
+        if self.working():
+            return await self.skip_messages(rows, 'Run is on or the desk has a task: no enrollment message is sent '
+                                                  'to a working desk')
         if not state['roles'] and not self.fresh and self.desk_in_use():
-            self.note('this desk has already run work and has no setup enrollment record: no enrollment message is '
-                      'sent to a working desk')
-            self.report['enrollment'] = 'skipped: existing desk in use'
-            return await self.wait_idle(rows, {})
+            return await self.skip_messages(rows, 'this desk has already run work and has no setup enrollment record: '
+                                                  'no enrollment message is sent to a working desk')
         deadline = time.monotonic() + self.args.timeout
         verdict = {}
         last_shown, shown_at = None, 0.0
@@ -531,6 +591,10 @@ class Start:
                 verdict[role] = self.reconcile(role, rows, entry) if entry else 'resend'
                 if verdict[role] == 'resend' and (not entry or entry.get('state') != 'refused'
                                                   or time.time() >= entry.get('at', 0) + 10):
+                    if self.working():  # the owner signed start while setup was waiting
+                        self.save_state(state)
+                        return await self.skip_messages(rows, 'Run went on during setup: no further enrollment '
+                                                              'message is sent to a working desk')
                     sent = await self.send(role, rows, state, entry)
                     verdict[role] = 'pending' if sent == 'sent' else 'uncertain' if sent == 'unknown' else 'waiting'
             self.save_state(state)
@@ -562,8 +626,9 @@ class Start:
         self.report['enrollment'] = {r: {k: state['roles'][r].get(k) for k in
                                          ('input_id', 'admission_id', 'native_status', 'native_outcome', 'tries')}
                                      for r in ROLES}
-        self.report['replies'] = {r: self.last_reply(r, rows) for r in ROLES}
-        problems = {r: text for r, text in self.report['replies'].items() if 'ACCESS PROBLEM' in (text or '')}
+        replies = {r: self.last_reply(r, rows) for r in ROLES}
+        self.report['replies'] = {r: ' '.join(text.split()) if text else None for r, text in replies.items()}
+        problems = {r: found for r in ROLES if (found := access_problem(replies[r]))}
         for role in ROLES:
             self.note(f'{role} replied: {(self.report["replies"][role] or "(no reply text stored)")[:300]}')
         self.report['access_problems'] = problems
@@ -588,7 +653,7 @@ class Start:
         except RuntimeError:
             return None
         text = found[0][0] if found else None
-        return ' '.join(text.split()) if isinstance(text, str) else None
+        return text if isinstance(text, str) else None
 
     async def wait_idle(self, rows, problems):
         deadline = time.monotonic() + self.args.timeout
@@ -616,13 +681,20 @@ class Start:
             self.fail('the watcher or monitor stopped during setup', f'read monitor.py --status and the logs in '
                       f'{(self.desk / REPORT_DIR).as_posix()}, then run again: {self.rerun}')
         d = self.desk.as_posix()
-        self.report.update(finished_at=time.time(), run_final=record['run'], ready=True)
+        self.report.update(finished_at=time.time(), run_final=record['run'], ready=not problems,
+                           ready_with_warnings=bool(problems))
         (self.desk / REPORT_DIR).mkdir(exist_ok=True)
         write_json(self.desk / REPORT_DIR / 'start-report.json', self.report, replace=True)
         held = record['run'].get('owner_hold') is True
         owner_stop = held and record['run'].get('reason') != SETUP_HOLD
         problem_line = ('Access problems reported by the roles: none.' if not problems else
-                        'WARNING: access problems reported: ' + '; '.join(f'{r}: {t[:200]}' for r, t in problems.items()))
+                        'WARNING: access problems reported (fix them before you sign start, then run again: '
+                        f'{self.rerun}): ' + '; '.join(f'{r}: {t[:200]}' for r, t in problems.items()))
+        skipped = isinstance(self.report.get('enrollment'), str)
+        messages_line = ('no enrollment message sent (working desk)' if skipped
+                         else 'every enrollment message consumed and completed')
+        headline = ('READY: four roles enrolled' if not problems else
+                    'READY WITH WARNINGS (not ready: a role reports an access problem): four roles enrolled')
         if owner_stop:
             run_line = ('Owner STOP is in force and was left as found (' + describe_run(record) + '). Only the '
                         'owner\'s start releases it.')
@@ -636,7 +708,7 @@ class Start:
         if record['run'].get('enabled') is True and not held:
             sign += '\n       (Run is already ON: skip this step.)'
         self.out(f"""
-READY: four roles enrolled, read back and idle; every enrollment message consumed and completed; approvals clear.
+{headline}, read back and idle; {messages_line}; approvals clear.
 One inbox watcher and one monitor supervisor are running. {run_line}
 {problem_line}
 Next (copy these lines):

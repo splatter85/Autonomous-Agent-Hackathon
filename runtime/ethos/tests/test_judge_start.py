@@ -304,9 +304,111 @@ class StartTest(unittest.TestCase):
         self.assertEqual(code, 1, out)
         self.assertIn('START FAILED at step "Enroll the four roles', out)
         self.assertIn('Next: fix what enroll names, then run again: Setup.cmd --start --desk "D"', out)
+        # enroll got past its preflight (it writes the owner sender policy only after it): finish with --resume
+        (self.desk / 'owner').mkdir(exist_ok=True)
+        (self.desk / 'owner' / 'sender-policy.json').write_text('{}', encoding='utf-8')
         code, out = self.run_start()
         self.assertEqual(code, 0, out)
         self.assertEqual(self.enroll_calls, [[], ['--resume']])
+
+    def test_a_preflight_refusal_is_not_turned_into_resume_by_a_rerun(self):
+        # e.g. enroll refused an existing Intake profile: nothing written, so the rerun repeats that check
+        self.enroll_fail = 2
+        self.assertEqual(self.run_start()[0], 1)
+        self.assertEqual(self.run_start()[0], 1)
+        self.assertEqual(self.enroll_calls, [[], []])
+
+    def test_a_rerun_after_three_failed_turns_tries_again_once_the_key_is_fixed(self):
+        self.hermes.outcome = {'intake': 'failed'}
+        self.assertEqual(self.run_start()[0], 1)
+        self.hermes.outcome = {}
+        code, out = self.run_start()
+        self.assertEqual(code, 0, out)
+        self.assertEqual([r for r, _, _ in self.hermes.submits].count('intake'), start.SEND_TRIES + 1)
+        self.assertIn('READY: four roles enrolled', out)
+
+    def test_a_partial_enrollment_finished_by_a_rerun_is_held(self):
+        calls = []
+        whole = self.fake_enroll
+
+        def partial(instance, extra):
+            calls.append(extra)
+            code = whole(instance, extra)
+            if len(calls) == 1:  # bindings written, then enroll stopped before the notes
+                for role in ROLES:
+                    ((self.desk if role == 'worker' else self.desk / 'roles' / role) / 'AGENTS.md').unlink()
+                return 1
+            return code
+        self.fake_enroll = partial
+        self.assertEqual(self.run_start()[0], 1)
+        code, out = self.run_start()
+        self.assertEqual(code, 0, out)
+        self.assertEqual(calls[1], ['--resume'])
+        self.assertIn('placed the setup hold', out)
+        run = objectives.load(self.desk)['run']
+        self.assertEqual((run['enabled'], run['owner_hold'], run['reason']), (False, True, start.SETUP_HOLD))
+
+    def held_notes(self):
+        for role in ROLES:
+            folder = self.desk if role == 'worker' else self.desk / 'roles' / role
+            (folder / 'AGENTS.md').write_text('Remain in standby.\n', encoding='utf-8')
+
+    def test_held_notes_under_an_owner_stop_are_left_as_found(self):
+        self.assertEqual(self.run_start()[0], 0)
+        owner_controls.sign_control(self.desk, 'start', self.home)
+        owner_controls.apply_owner_inputs(self.desk, self.home)
+        objectives.stop(self.desk, 'owner stop')
+        self.held_notes()
+        code, out = self.run_start()
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.enroll_calls, [[]])
+        self.assertIn('its notes are held (standby) and were left as found', out)
+        self.assertEqual((self.desk / 'AGENTS.md').read_text(encoding='utf-8'), 'Remain in standby.\n')
+
+    def test_held_notes_under_the_setup_hold_are_switched_to_qualified(self):
+        self.assertEqual(self.run_start()[0], 0)
+        self.held_notes()
+        code, out = self.run_start()
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.enroll_calls, [[], ['--resume']])
+        self.assertEqual((self.desk / 'AGENTS.md').read_text(encoding='utf-8'), 'worker qualified notes\n')
+
+    def test_no_enrollment_message_reaches_a_desk_with_run_on(self):
+        self.hermes.raise_on_submit = {'director'}  # director's delivery stays uncertain
+        self.assertEqual(self.run_start(timeout=0)[0], 1)
+        state_file = self.desk / '.monitor' / start.STATE_FILE
+        state = json.loads(state_file.read_bytes())
+        state['roles']['director']['at'] = time.time() - start.UNKNOWN_GRACE - 1  # now provably unsent
+        state_file.write_text(json.dumps(state), encoding='utf-8')
+        self.hermes.raise_on_submit = set()
+        owner_controls.sign_control(self.desk, 'start', self.home)
+        owner_controls.apply_owner_inputs(self.desk, self.home)
+        self.assertTrue(objectives.load(self.desk)['run']['enabled'])
+        sent = len(self.hermes.submits)
+        code, out = self.run_start()
+        self.assertEqual(code, 0, out)
+        self.assertEqual(len(self.hermes.submits), sent)
+        self.assertIn('no enrollment message is sent to a working desk', out)
+        self.assertIn('no enrollment message sent (working desk)', out)
+
+    def test_an_access_problem_line_is_not_reported_as_ready(self):
+        self.assertEqual(start.access_problem('worker\n- ACCESS PROBLEM: cannot run objectives.py'),
+                         'ACCESS PROBLEM: cannot run objectives.py')
+        self.assertEqual(start.access_problem('**ACCESS PROBLEM:** no read'), 'ACCESS PROBLEM:** no read')
+        for fine in ('worker. No access problem', 'I was asked for "No access problem" or "ACCESS PROBLEM:" ...',
+                     'There is no ACCESS PROBLEM: all good', None, ''):
+            self.assertIsNone(start.access_problem(fine))
+        with mock.patch.object(start.Start, 'last_reply',
+                               new=lambda s, role, rows: f'{role}\nACCESS PROBLEM: cannot read X' if role == 'worker'
+                               else f'{role}\nNo access problem'):
+            code, out = self.run_start()
+        self.assertEqual(code, 0, out)
+        self.assertIn('READY WITH WARNINGS', out)
+        self.assertNotIn('READY: four roles', out)
+        self.assertIn('worker: ACCESS PROBLEM: cannot read X', out)
+        report = self.report()
+        self.assertFalse(report['ready'])
+        self.assertTrue(report['ready_with_warnings'])
 
     def test_an_uncertain_delivery_is_never_resent(self):
         self.hermes.raise_on_submit = {'director'}
@@ -401,6 +503,27 @@ class BootstrapStartFlagsTest(unittest.TestCase):
         self.assertEqual(line, 'Setup.cmd --start --desk "C:\\x\\desk" --smtp-port 21125 --provider custom --model m '
                                '--permissions standard --no-mailpit' if os.name == 'nt' else line)
         self.assertIn('--smtp-port 21125', line)
+
+    def test_the_timeout_must_be_finite_and_positive(self):
+        for bad in ('0', '-5', 'nan', 'inf'):
+            with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+                bootstrap.main(['--start', '--timeout', bad])
+
+    def test_a_running_mailpit_is_reused_never_recreated_and_another_smtp_port_is_refused(self):
+        calls = []
+
+        def fake_run(cmd, **kwargs):
+            calls.append(cmd)
+            port = cmd[-1] if 'port' in cmd else None
+            out = {'1025': '127.0.0.1:21125\n', '8025': '127.0.0.1:49200\n'}.get(port, '')
+            return mock.Mock(returncode=0, stdout=out, stderr='')
+        with mock.patch.object(bootstrap.subprocess, 'run', side_effect=fake_run):
+            with self.assertRaises(bootstrap.SetupError) as refused:
+                bootstrap.start_mailpit(21126)
+            self.assertIn('already runs with SMTP on 127.0.0.1:21125', refused.exception.problem)
+            self.assertEqual(bootstrap.start_mailpit(21125), {'http': '127.0.0.1:49200', 'smtp': '127.0.0.1:21125'})
+            self.assertEqual(bootstrap.start_mailpit(None)['smtp'], '127.0.0.1:21125')
+        self.assertFalse([c for c in calls if 'up' in c])  # never `docker compose up` over a running one
 
     def test_compose_pins_the_smtp_port_only_when_asked(self):
         compose = (ETHOS / 'compose.yaml').read_text(encoding='utf-8')
