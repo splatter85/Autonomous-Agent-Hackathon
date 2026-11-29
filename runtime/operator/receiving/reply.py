@@ -24,8 +24,9 @@ original Message-ID, keeps a copy in output/replies/ORDER.eml, and records the r
 recipient, subject, body digest) in the ledger before sending, so a second send is refused.
 
 The reply is reserved as "pending" in the ledger, under the ledger lock, before SMTP is called, so a
-second sender finds it and refuses. A send whose outcome is unknown stays "pending" and is never retried
-automatically. check (read-only, numeric-loopback Mailpit over plain HTTP, no redirect) marks it sent
+second sender finds it and refuses. Each reservation gets its own attempt token: a late SMTP outcome or
+check evidence for an earlier attempt never settles a newer one. A send whose outcome is unknown stays
+"pending" and is never retried automatically. check (read-only, numeric-loopback Mailpit over plain HTTP, no redirect) marks it sent
 only when a message matches the reply's Message-ID AND recipient AND subject and its body, read from
 Mailpit's raw message, hashes to the recorded body digest; finding nothing, or a body it cannot read,
 leaves it uncertain. A different body or more than one delivery is flagged for the owner. Only the
@@ -39,6 +40,7 @@ import json
 import re
 import smtplib
 import sys
+import uuid
 from email import message_from_bytes, policy
 from email.message import EmailMessage
 from email.utils import formatdate
@@ -272,8 +274,10 @@ def send(root: Path, *, order: str, to: str, from_address: str | None = None, sm
         if entry['status'] not in ('new', 'revision') or record['current'] != order or \
                 (target['to'], target['message_id']) != (reply['to'], reply['message_id']):
             raise DeskError(f'the ledger for order {order} changed while the reply was drafted; run send again')
-        # What check() must later find in Mailpit before it may call this reply sent.
-        reply.update(state='pending', reply_message_id=message['Message-ID'], copy=result['copy'],
+        # What check() must later find in Mailpit before it may call this reply sent. ATTEMPT names this
+        # reservation: an outcome or evidence for another attempt never settles it.
+        attempt = uuid.uuid4().hex
+        reply.update(state='pending', attempt=attempt, reply_message_id=message['Message-ID'], copy=result['copy'],
                      subject_sent=message['Subject'], body_sha256=hashlib.sha256(body.encode('utf-8')).hexdigest())
         ledger_module.save(root, ledger)
     write_text(draft, body)   # only the reserving sender writes the copies, so they are what was sent
@@ -282,20 +286,35 @@ def send(root: Path, *, order: str, to: str, from_address: str | None = None, sm
         transport(host, port, from_address, [reply['to']], data)
     except (ConnectionRefusedError, smtplib.SMTPConnectError, smtplib.SMTPRecipientsRefused,
             smtplib.SMTPSenderRefused) as error:
-        _record_state(root, order, 'not-sent')
+        _record_state(root, order, 'not-sent', attempt)
         raise DeskError(f'reply not sent: {error}') from None
     except Exception as error:  # timeout or a broken connection mid-send: outcome unknown
         raise Uncertain(f'reply outcome unknown ({error}); run check, and never resend on your own') from None
-    _record_state(root, order, 'sent')
+    _record_state(root, order, 'sent', attempt)
     return dict(result, status='sent')
 
 
-def _record_state(root: Path, order: str, state: str) -> None:
-    """Record a send's outcome on the ledger as it is now, under its lock, so nothing written meanwhile is lost."""
+def _record_state(root: Path, order: str, state: str, attempt: str) -> None:
+    """Record a send's outcome on the ledger as it is now, under its lock, so nothing written meanwhile is lost.
+    The outcome belongs to ATTEMPT only: if the reply has been reserved again since (after an owner release),
+    the late outcome is noted for the owner and the newer reservation is left as it is."""
     with ledger_module.locked(root):
         ledger = ledger_module.load(root)
-        ledger_module.find(ledger, order)[1]['reply']['state'] = state
+        reply = ledger_module.find(ledger, order)[1]['reply']
+        if reply.get('attempt') == attempt:
+            reply['state'] = state
+        else:
+            reply.setdefault('late_outcomes', []).append({'attempt': attempt, 'state': state})
         ledger_module.save(root, ledger)
+
+
+# What identifies one send attempt: its reservation, body, destination and thread. The Message-ID alone is
+# stable across an owner-released retry by design, so it cannot tell two attempts apart.
+ATTEMPT = ('attempt', 'reply_message_id', 'body_sha256', 'to', 'subject_sent', 'message_id')
+
+
+def _attempt(reply: dict) -> tuple:
+    return tuple(reply.get(field) for field in ATTEMPT)
 
 
 def mailpit_getter(endpoint: str):
@@ -373,6 +392,7 @@ def check(root: Path, *, order: str, mailpit: str | None = None, get=None) -> di
     reply = entry.get('reply') or {}
     if not reply.get('reply_message_id'):
         return {'order': order, 'state': reply.get('state', 'none'), 'found': 0, 'note': 'no reply was attempted'}
+    observed = _attempt(reply)   # the attempt this evidence is about
     exact, partial = mailpit_rows(get, reply)
     expected, digests = reply.get('body_sha256'), [mailpit_body_sha256(get, row) for row in exact]
     flags = []
@@ -385,8 +405,9 @@ def check(root: Path, *, order: str, mailpit: str | None = None, get=None) -> di
     with ledger_module.locked(root):
         ledger = ledger_module.load(root)
         reply = ledger_module.find(ledger, order)[1]['reply']
-        changed = reply.get('check_flags', []) != flags
-        if proven and reply['state'] == 'pending':
+        current = _attempt(reply) == observed   # reserved again while Mailpit was read: apply nothing
+        changed = current and reply.get('check_flags', []) != flags
+        if current and proven and reply['state'] == 'pending':
             reply['state'], changed = 'sent', True
         if changed:
             reply['check_flags'] = flags
@@ -400,6 +421,10 @@ def check(root: Path, *, order: str, mailpit: str | None = None, get=None) -> di
                           'the owner')
     if flags:
         result['note'] = ' '.join(filter(None, [result.get('note'), 'Flagged for the owner: ' + '; '.join(flags) + '.']))
+    if not current:
+        result.update(found=0, partial=0, body_verified=0, flags=[], note=(
+            'the reply was reserved again while Mailpit was read, so this evidence was about an earlier attempt and '
+            'was not applied. Run check again; do not resend'))
     return result
 
 

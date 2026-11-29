@@ -988,6 +988,39 @@ class ReplyTest(DeskCase):
         stored = ledger.find(ledger.load(self.root), '000001')[1]['reply']
         self.assertEqual(stored['check_flags'], result['flags'])
 
+    # Each reservation is its own attempt: evidence or an outcome for one never settles another.
+
+    def owner_release_and_retry(self, extra: str = '') -> None:
+        """The owner settles the pending reply, and a retry (with EXTRA added to the drafted body) reserves
+        again; the retry's outcome stays unknown. The Message-ID stays the same by design."""
+        reply.settle_not_sent(self.root, order='000001', owner_confirmed=True, reference='owner chat: never arrived')
+        draft = reply.draft_body
+        with mock.patch.object(reply, 'draft_body', lambda *a: draft(*a) + extra), \
+                self.assertRaises(reply.Uncertain):
+            self.send(transport=lambda *a: (_ for _ in ()).throw(TimeoutError('lost again')))
+
+    def test_a_late_send_outcome_never_settles_a_newer_reservation(self):
+        def released_then_accepted(*args):
+            self.owner_release_and_retry()        # while this send is still in flight
+            reply.smtp_transport(*args)           # ... and then it is accepted after all
+        self.send(transport=released_then_accepted)
+        stored = ledger.find(ledger.load(self.root), '000001')[1]['reply']
+        self.assertEqual(stored['state'], 'pending')   # the retry's own outcome is still unknown
+
+    def test_check_evidence_for_an_earlier_attempt_never_settles_a_retry(self):
+        first = self.pending_reply()
+        sent = (self.root / first['copy']).read_bytes()
+        listed = self.mailpit(first, {'m1': sent})
+
+        def get(path):
+            if path.endswith('/raw'):            # while check reads the first attempt's message ...
+                self.owner_release_and_retry('\nChanged after the owner released the reply.\n')
+            return listed(path)
+        self.check(get)
+        stored = ledger.find(ledger.load(self.root), '000001')[1]['reply']
+        self.assertNotEqual(stored['body_sha256'], first['body_sha256'])
+        self.assertEqual(stored['state'], 'pending')   # the retry's body was never seen at the destination
+
 
 class DraftedReplyTest(DeskCase):
     """The reply body is drafted by reply.py from the verified report. Data: live run S3-MAIL-761, whose
