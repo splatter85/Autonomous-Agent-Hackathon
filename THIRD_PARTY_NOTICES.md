@@ -4,7 +4,7 @@ This entry is not a redistribution of these; it runs against them or uses their 
 
 ## Hermes Agent
 
-The agent runtime. Not bundled; the judge supplies their own installation (tested v0.23.4). MIT License, Copyright (c) 2025 Nous Research. The full license text ships in the Hermes install.
+The agent runtime. Not bundled; the judge supplies their own installation (tested v0.23.4). MIT License, Copyright (c) 2025 Nous Research, as read from the LICENSE file and pyproject.toml of the v0.23.4 install on the build machine (not rechecked against the upstream repository: UNVERIFIED). The full license text ships in the Hermes install.
 
 ## Mailpit
 

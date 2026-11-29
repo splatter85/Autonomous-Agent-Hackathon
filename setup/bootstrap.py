@@ -126,12 +126,21 @@ def owner_steps(desk, ports):
     http = f'http://{ports["http"]}' if ports else '<MAILPIT_HTTP>'
     return f"""
 Owner steps (this setup does not do these):
-  1. Hermes profiles and role chats: create the four role sessions (Worker, Director, Continuity,
-     Intake; Intake in its own profile) as described in runtime/ethos/README.md "Enrolled role layout",
-     then write {desk}\\role-bindings.json from setup/role-bindings.example.json.
-  2. Model keys: run `hermes model` and enter your own key. Keys never go in this repository
-     (see .env.example for the names Hermes reads).
+  1. Role sessions: create the four Hermes role sessions (Worker, Director, Continuity in the working
+     profile; Intake in its own profile) as in runtime/ethos/README.md "Enrolled role layout", then write
+     {desk}\role-bindings.json from setup/role-bindings.example.json.
+  2. Model keys: `hermes model` for the working profile and `hermes -p agentware-v15-work-intake model`
+     for Intake (choose OpenAI, then OpenAI API, and enter your own key). Keys never go in this repository
+     (see .env.example).
   3. Objective: {py} runtime/ethos/objectives.py --root "{desk}" init --mode rolling --objective "Process authorized synthetic receiving work."
+  4. Owner key for the signed STOP/start control (optional): {py} runtime/ethos/owner_controls.py --root "{desk}" init-owner-key
+  5. Role notes (desk must be off and idle): {py} runtime/ethos/role_notes.py --root "{desk}" --bindings "{desk}\role-bindings.json"
+  6. Operator install: this setup copied the Operator files to {desk}/operator. Then apply the paragraph in
+     runtime/operator/TASK_BOUNDARY.md to the Worker's project instructions only, and refresh the Worker only:
+     hermes sessions refresh-prompts --session <full Worker session id> --json   (always include --session;
+     details in runtime/operator/README.md).
+  7. Intake scope hook: install and enable runtime/ethos/plugins/ethos-intake-scope in the Intake profile only
+     (runtime/ethos/install.json, component "intake-scope"). Never enable it in the working profile.
 
 Inbox watcher (separate from the monitor):
   start : {py} runtime/ethos/inbox.py --root "{desk}" --mailpit {http} watch
@@ -165,24 +174,36 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--desk', default=str(REPO.parent / 'agentware-desk'),
                     help='desk folder (default: agentware-desk next to this checkout)')
+    ap.add_argument('--cwd', default=None, help='folder a relative --desk is resolved against (Setup.cmd passes the caller folder)')
     ap.add_argument('--dry-run', action='store_true', help='check and report; create and start nothing')
     ap.add_argument('--no-mailpit', action='store_true', help='skip Docker and the email sandbox')
     ap.add_argument('--verify', action='store_true', help='run both unit suites and exit')
     args = ap.parse_args(argv)
+    step = 'Python'
     try:
         print(f'[1/5] Python {check_python()} ok')
         if args.verify:
+            step = 'tests'
             verify()
             return 0
+        step = 'Hermes'
         print(f'[2/5] Hermes {check_hermes()} ok')
+        step = 'Docker'
         if args.no_mailpit:
             print('[3/5] Docker skipped (--no-mailpit)')
         else:
             print(f'[3/5] Docker {check_docker()} ok')
-        desk = Path(args.desk).resolve()
+        step = 'Desk'
+        desk = Path(args.desk)
+        if not desk.is_absolute():
+            desk = Path(args.cwd or os.getcwd()) / desk
+        desk = desk.resolve()
+        if desk == REPO or REPO in desk.parents:
+            raise SetupError('Desk', f'{desk} is inside the repository checkout', 'choose a desk outside it with --desk')
         made = prepare_desk(desk, args.dry_run)
         verb = 'would create' if args.dry_run else 'created'
-        print(f'[4/5] Desk {desk}: {verb} {len(made)} item(s); existing files left untouched')
+        print(f'[4/5] Desk {desk}: {verb} {len(made)} item(s); existing files, including operator/ files, are never overwritten or refreshed')
+        step = 'Mailpit'
         ports = None
         if args.no_mailpit or args.dry_run:
             print('[5/5] Mailpit not started (%s)' % ('--no-mailpit' if args.no_mailpit else 'dry run'))
@@ -190,10 +211,17 @@ def main(argv=None):
             ports = start_mailpit()
             print(f'[5/5] Mailpit up on loopback: http {ports["http"]}, smtp {ports["smtp"]}')
         print(owner_steps(desk, ports))
-        print('SETUP OK: prerequisites passed and the desk is prepared. Enrollment still needs the owner steps above.')
+        if args.dry_run:
+            print('DRY RUN complete: nothing was created or started. Run again without --dry-run to set up.')
+        else:
+            print('SETUP OK: prerequisites passed and the desk is prepared. Enrollment still needs the owner steps above.')
         return 0
     except SetupError as err:
         print(f'\nSETUP FAILED at step "{err.step}": {err.problem}\nNext: {err.action}', file=sys.stderr)
+        return 1
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        print(f'\nSETUP FAILED at step "{step}": {exc}\nNext: fix the problem named above and run Setup.cmd again',
+              file=sys.stderr)
         return 1
 
 
