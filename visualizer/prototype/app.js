@@ -42,7 +42,7 @@ if(STUDIO_MODE){
 }
 function silentStudioDj(){
  const state={volume:0,status:'disabled',message:'Automatic soundtrack disabled in the test studio.'};
- return {start(){},dispose(){},observe(){},duckFor(){},clearDuck(){},unlock(){},setVolume(){return 0;},getBeatPhase(){return null;},sampleMusicPulse(){return 0;},getState(){return {...state};},getVolume(){return 0;}};
+ return {start(){},dispose(){},observe(){},duckFor(){},clearDuck(){},unlock(){},setVolume(){return 0;},getBeatPhase(){return null;},getAudibleTrack(){return null;},sampleMusicPulse(){return 0;},getState(){return {...state};},getVolume(){return 0;}};
 }
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const uiLifetime=new AbortController();
@@ -186,8 +186,8 @@ function cue(name,options={}){
 }
 function punctuate(kind,id,allowed=true){
  const eligible=allowed&&$('#office-life').checked&&!paused&&!document.hidden&&!$('#reduced-motion').checked&&sound.enabled;
- const music=dj.getState();
- const name=punctuation.consider({id,kind,now:animationTime,eligible,music:music.volume>0});
+ const music=Boolean(dj.getAudibleTrack?.());
+ const name=punctuation.consider({id,kind,now:animationTime,eligible,music});
  if(name)cue(name,{id:'punctuation-'+id,x:768,intensity:.72,decorative:true});
 }
 
@@ -1477,6 +1477,7 @@ window.pixelPreview=Object.freeze({sound,dj,dispose,getReceiving:()=>receiving.s
 if(STUDIO_MODE)void import('./test-studio-runtime.mjs').then(({createStudioRuntime})=>{
  const validChoice=(choices,id)=>choices.some(value=>value.id===id);
  const preparedMaterial=async(kind,value,isCurrent)=>{
+  if(!isCurrent())return;
   const choices=kind==='desk'?DESK_CHOICES:TUBE_CHOICES;
   if(!validChoice(choices,value))throw new Error('Unknown '+kind+' finish');
   const url=(kind==='desk'?environment.deskURL:environment.tubeURL)(value);
@@ -1516,7 +1517,12 @@ if(STUDIO_MODE)void import('./test-studio-runtime.mjs').then(({createStudioRunti
   receiving.setStyles(styles);
   if(context.reducedMotion!==undefined)$('#reduced-motion').checked=!!context.reducedMotion;
   if(context.speed!==undefined){if(![.5,1,2].includes(Number(context.speed)))throw new Error('Unsupported playback speed');studioTransport.speed=Number(context.speed);}
-  if(context.sound!==undefined){const enabled=await sound.setEnabled(!!context.sound);if(context.sound&&!enabled)throw new Error('Audio could not start; enable Preview sound again.');}
+  if(context.sound!==undefined){
+   const enabled=await sound.setEnabled(!!context.sound);
+   if(!isCurrent())return;
+   if(context.sound&&!enabled)throw new Error('Audio could not start; enable Preview sound again.');
+  }
+  if(!isCurrent())return;
   manualOverride=false;demoTransport='idle';$('#office-life').checked=true;
  };
  const environmentCase=async({setting,value},isCurrent)=>{

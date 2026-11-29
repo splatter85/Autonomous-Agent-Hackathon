@@ -1,0 +1,371 @@
+{
+  "baselineCommit": "f388f7965dcf217788f050db7e75ed5bad653961",
+  "method": "Isolated Chrome 1536x865, released Animation Lab office.hat and office.coffee, every native frame driven continuously in increments <=16ms. The eye/prop diagnostic temporarily hides physical foreground elements only between same-time screenshots. The experimental arm route is isolated to a response override.",
+  "served": {
+    "app.js": "7256706256ab994845e424b8c7f6ab97787cbe57e8188f7ac092a3b9c6000496",
+    "living-workshop.mjs": "d1cc17616c3d3da53926207f08a9224a000204586b84222c1cb306a6fb498686",
+    "cast-rig.js": "38d47abaaed3f0078d1c9a9b60b655a1f8fd4498788d97e6fa52d23b13b68597",
+    "pixel-rig.js": "016e56647a1dc9f93b327c5368d2119051d9511e795546268e5a5ee81aeaa19f",
+    "pixel-head.js": "aafdaff56afac89684c1081bea25673cc11dddaea5af20871241c04aaf9fc513",
+    "background-colleagues.mjs": "f80d49bb43c427ff11dfeff766b7881b939f78abdb597ef3171091395efa7414"
+  },
+  "browser": "158.0.8127.37",
+  "baseline": {
+    "pixel": {
+      "wornSamples": 0,
+      "maxWornDerivedMountDelta": null,
+      "eyeBoxDiff": []
+    },
+    "nexus": {
+      "wornSamples": 26,
+      "maxWornDerivedMountDelta": 0.0,
+      "eyeBoxDiff": [
+        [
+          1600,
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          2400,
+          [
+            0,
+            136
+          ]
+        ],
+        [
+          2640,
+          [
+            0,
+            135
+          ]
+        ],
+        [
+          2800,
+          [
+            0,
+            136
+          ]
+        ],
+        [
+          2960,
+          [
+            0,
+            136
+          ]
+        ],
+        [
+          3120,
+          [
+            0,
+            136
+          ]
+        ],
+        [
+          3200,
+          [
+            0,
+            136
+          ]
+        ],
+        [
+          3360,
+          [
+            0,
+            136
+          ]
+        ],
+        [
+          3840,
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          4480,
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          5360,
+          [
+            0,
+            136
+          ]
+        ],
+        [
+          5600,
+          [
+            0,
+            136
+          ]
+        ],
+        [
+          5840,
+          [
+            0,
+            139
+          ]
+        ],
+        [
+          6080,
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          6560,
+          [
+            0,
+            0
+          ]
+        ]
+      ]
+    },
+    "aureus": {
+      "wornSamples": 26,
+      "maxWornDerivedMountDelta": 0.0,
+      "eyeBoxDiff": []
+    },
+    "atlas": {
+      "wornSamples": 26,
+      "maxWornDerivedMountDelta": 0.0,
+      "eyeBoxDiff": []
+    },
+    "coffee": [
+      [
+        0,
+        null,
+        0
+      ],
+      [
+        16,
+        [
+          540,
+          548
+        ],
+        4976
+      ],
+      [
+        32,
+        [
+          540,
+          548
+        ],
+        4976
+      ],
+      [
+        48,
+        [
+          540,
+          548
+        ],
+        4976
+      ],
+      [
+        80,
+        [
+          540,
+          548
+        ],
+        4976
+      ],
+      [
+        576,
+        [
+          540,
+          548
+        ],
+        4976
+      ],
+      [
+        10000,
+        [
+          540,
+          548
+        ],
+        4134
+      ],
+      [
+        22720,
+        [
+          540,
+          548
+        ],
+        4976
+      ],
+      [
+        22960,
+        [
+          540,
+          548
+        ],
+        4976
+      ],
+      [
+        22992,
+        [
+          540,
+          548
+        ],
+        4976
+      ],
+      [
+        23008,
+        [
+          540,
+          548
+        ],
+        4976
+      ],
+      [
+        23024,
+        null,
+        0
+      ],
+      [
+        23040,
+        null,
+        0
+      ],
+      [
+        23120,
+        null,
+        0
+      ],
+      [
+        23520,
+        null,
+        0
+      ]
+    ]
+  },
+  "baselineErrors": [],
+  "experimentalNexus": {
+    "scope": "In-memory only. Existing F Nexus via point +220,+0;80 degrees; final -35 degrees",
+    "rendered": {
+      "wornSamples": 26,
+      "maxWornDerivedMountDelta": 0.0,
+      "eyeBoxDiff": [
+        [
+          1600,
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          2400,
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          2640,
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          2800,
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          2960,
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          3120,
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          3200,
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          3360,
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          3840,
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          4480,
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          5360,
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          5600,
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          5840,
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          6080,
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          6560,
+          [
+            0,
+            0
+          ]
+        ]
+      ]
+    },
+    "moduleSha256": "4a28e91a14a202a0ae649ead68054c165bcbae644adbee46811e3c977740ab4d",
+    "maxForearmRegisteredReachMiss": 0.93
+  },
+  "images": {
+    "f-pixel-party.jpg": "486e8f9fcd9b6a2c73c5c3bf4eb56515a4b81e77771e89e3d8d93aae000a186b",
+    "f-nexus-eye.jpg": "c14c688bf49289c2e1c16efbb3cf3fb5e378c7549652b38ce2e5c479f7e3ac23",
+    "f-copier-pop.jpg": "ff8f0f3a3dcb1b7aad19f3239b13f6101ee428544b5676af2bcff014169d700f",
+    "nexus-path-experiment.jpg": "4b7e4b9b4b15b89df4428426123ed119d169e7724b2b3301bdb8c9c6ee6e1688"
+  }
+}

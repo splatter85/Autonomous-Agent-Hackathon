@@ -45,3 +45,10 @@ retains the original F1/F2 checkpoint; [final delivery](visualizer/prototype/evi
 records the completed native campaign, immutable preview on Splatter port 58022, NAV/RAM and isolated publication.
 Package E E1-E6 is already qualified/integrated; A-D/C21 and AV16/owner acceptance stay separate.
 This does not replace the contest Builder selection above.
+
+### Package G follow-up (November 29, 2026)
+
+The owner added [Package G](docs/campaigns/AGENT-VISUALIZER-POLISH-G/README.md) after completed F: fix confirmed defects first, strengthen animation/music ownership, create cowboy hats for the cast and a finite cigarette/lighter/Bell office gag.
+The copier remains permanently in the room; local music setup matches Idle, Work ramping up, Working hard and Country folders.
+Native campaign agent-visualizer-polish-g is admitted on the same isolated F worktree and branch. Read the [G specification](visualizer/prototype/work-notes/polish-g-specification.md) for ownership, ordered gates and preservation.
+This follow-up does not replace the contest Builder selection or close AV16 and owner acceptance.

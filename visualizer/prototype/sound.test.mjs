@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createWorkshopSound, SOUND_CUES, SOUND_GAINS, synthesizeCue} from './sound.js';
+import {createIdlePerformance} from './c18-idle.mjs';
 
 function rms(samples) { return Math.sqrt(samples.reduce((sum,x)=>sum+x*x,0)/samples.length); }
 function mockAudio({initialState = 'running', resume} = {}) {
@@ -48,6 +49,39 @@ test('silent on load and consumed muted/hidden/paused/old cues cannot replay',as
   sound.reset(1);assert.equal(event('intake','b'),false);assert.equal(event('intake','b',{epoch:1}),true);
   await sound.setEnabled(false);assert.equal(sound.snapshot().active,0);await sound.setEnabled(true);assert.equal(contexts(),1);
 });
+test('a visible idle gesture stays consumed after the recent-cue window advances',async()=>{
+  const {sound,event}=mockAudio();
+  const sent=[];
+  const idle=createIdlePerformance({scene:{},onCue:cue=>{
+    sent.push(cue);
+    sound.cue(cue.cue,{...cue,epoch:0});
+  }});
+  const sample=time=>idle.sample({time,character:'pixel',scope:'one',eligible:true,quiet:true});
+  sample(0);
+  sample(22000);
+  assert.equal(sent.length,1);
+  assert.equal(sent[0].cue,'hum');
+  assert.equal(sound.trace().at(-1).disposition,'muted');
+  for(let i=0;i<2049;i++)event('paper','during-recline-'+i);
+  assert.equal(sound.snapshot().rememberedCues,2048);
+  await sound.setEnabled(true);
+  sample(22010);
+  sample(22100);
+  sample(22240);
+  assert.equal(sent.length,1,'per-episode producer flag survives audio-cache eviction');
+  assert.equal(sound.snapshot().active,0);
+  assert.equal(event('paper','during-recline-2048'),false,'recent suppressed cue remains consumed');
+  assert.equal(event('hum',sent[0].id),true,'the old entry really left the consumer window');
+  sound.reset(1);
+  assert.equal(sound.snapshot().rememberedCues,0);
+  assert.equal(event('hum',sent[0].id),false,'old epochs always lose even after eviction');
+  sound.dispose();
+  const trace=sound.trace();
+  assert.equal(sound.cue('pen',{id:'late',epoch:1}),false);
+  assert.deepEqual(sound.trace(),trace);
+  assert.equal(sound.snapshot().rememberedCues,0);
+});
+
 test('role bursts coalesce separately, reduced playback drops decorative bursts and rate-limits both roles',async()=>{
   const {sound,event,advance}=mockAudio();await sound.setEnabled(true);
   assert.equal(event('director','a'),true);assert.equal(event('director','b'),false);assert.equal(event('continuity','a'),true);

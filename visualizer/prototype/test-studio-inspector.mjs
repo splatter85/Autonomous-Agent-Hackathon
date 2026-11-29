@@ -103,8 +103,12 @@ export function createInspector(svg) {
     return inlineAssets.get(url.href);
   }
   async function capture(){
-    // Clone before any await; a download always describes the same observed instant.
-    const copy=svg.cloneNode(true);
+    // Freeze synchronously in an inert document. Live-document SVG clones can
+    // start duplicate image requests before we replace their external hrefs.
+    const serializer=new XMLSerializer();
+    const frozen=new DOMParser().parseFromString(serializer.serializeToString(svg),'image/svg+xml');
+    if(frozen.querySelector('parsererror'))throw new Error('Could not copy the observed frame.');
+    const copy=frozen.documentElement;
     const background=current.solo?soloBackground:getComputedStyle(svg.parentElement).backgroundColor;
     copy.setAttribute('width','1536');copy.setAttribute('height','865');
     const attrNS='http://www.w3.org/1999/xlink';
@@ -114,7 +118,7 @@ export function createInspector(svg) {
       const data=await inline(href);
       element.setAttribute('href',data);element.removeAttributeNS(attrNS,'href');
     }));
-    const source=new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml;charset=utf-8'});
+    const source=new Blob([serializer.serializeToString(copy)],{type:'image/svg+xml;charset=utf-8'});
     const url=URL.createObjectURL(source);
     try{
       const image=new Image();image.src=url;await image.decode();

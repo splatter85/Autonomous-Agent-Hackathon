@@ -29,6 +29,9 @@ const definitions = {
   director: ['roles', .35, .35], continuity: ['roles', .35, .12]
 };
 export const SOUND_CUES = Object.freeze(Object.keys(definitions));
+// Producers own their episode flags and sequence cursors. This window also
+// suppresses recent duplicate calls, including muted and interrupted occurrences.
+const recentCueLimit = 2048;
 // Minimum real-time spacing within each family. Essential desk and role
 // cues bypass this decorative budget, including the independently gated nib.
 const quietFamily = {
@@ -361,7 +364,7 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
   }
   function snapshot() {
     return {epoch,enabled:wanted,paused,hidden,context:ctx?.state??'unopened',failure,
-      gains:{...gains},active:active.size,cached:buffers.size};
+      gains:{...gains},active:active.size,cached:buffers.size,rememberedCues:seen.size};
   }
   function notify() {
     const state = snapshot();
@@ -499,9 +502,10 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
   function reset(nextEpoch,{preserveWeather=false}={}) { if(preserveWeather){cancelVoices(false);stopAmbient();}else cancel(); epoch = nextEpoch; seen.clear(); last.clear(); paused = false; notify(); }
   function cue(name, {id, epoch: token, position, x = position?.x ?? 768, endX = x, travelRoute, easedTravel=false,
     robotId, character = robotId ?? 'pixel', at, intensity=1, decorative=false, reduced=false, visualMs=clock(),room='bright',desk='original',tube='original'} = {}) {
-    if (!Object.hasOwn(definitions,name) || token !== epoch || typeof id !== 'string' || !id.length) return false;
+    if (disposed || !Object.hasOwn(definitions,name) || token !== epoch || typeof id !== 'string' || !id.length) return false;
     const key = name+'|'+id;
     if (seen.has(key)) return false;
+    if (seen.size === recentCueLimit) seen.delete(seen.values().next().value);
     seen.add(key);
     const [category] = definitions[name], variant = cueVariant(name,id,token);
     const routeStops = routePanStops(travelRoute);

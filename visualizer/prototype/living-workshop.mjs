@@ -2,6 +2,7 @@
 import {solveContact,pixelContact,propAtGrip,smoothstep} from './motion.js';
 import {colleagueFrame} from './colleague-exchange.mjs';
 import {mountColleague} from './background-colleagues.mjs';
+import {planHatDressing,mountDressingClip} from './hat-dressing.mjs';
 import {VEHICLE_DURATION,VEHICLE_KINDS,mountOfficeVehicle} from './office-vehicles.mjs';
 import {CART_STORY,CART_STORY_DURATION,storyVariant} from './office-comedy.mjs';
 import {CEILING_IMPACT_DELAY_MS,ceilingAim,ceilingHit,mountCeilingImpact} from './ceiling-impact.mjs';
@@ -91,9 +92,11 @@ function node(parent,tag,attrs={},text){
 const show=(el,on)=>el.setAttribute('display',on?'inline':'none');
 const move=(el,x,y,scale=1,angle=0)=>el.setAttribute('transform',`translate(${x} ${y}) rotate(${angle}) scale(${scale})`);
 // Convert a physical stage contact into the rotated upper rig's local frame.
-function handTo(actor,side,world,origin){
+function handTo(actor,side,world,origin,weight=1){
  const a=-origin.angle*Math.PI/180,dx=(world.x-origin.x)/origin.scale,dy=(world.y-origin.y)/origin.scale;
- actor.arm(side,{x:dx*Math.cos(a)-dy*Math.sin(a),y:dx*Math.sin(a)+dy*Math.cos(a)},'grip');
+ const point={x:dx*Math.cos(a)-dy*Math.sin(a),y:dx*Math.sin(a)+dy*Math.cos(a)};
+ const rest=actor.restHand(side),w=clamp(weight);
+ actor.arm(side,{x:rest.x+(point.x-rest.x)*w,y:rest.y+(point.y-rest.y)*w},w>.97?'grip':'relax');
 }
 // The rubber pads are the actual stage-space resting targets for the two near hands.
 const coffeeSet={x:540,y:548,scale:.82,people:[478,600],pads:[[-39,-84],[40,-86]]};
@@ -136,7 +139,7 @@ function sceneBackground(parent,task,onCue){
  const actors=[];let machine=null,banner=null,cake=null,table=null;
  if(OFFICE_VEHICLES.has(kind))return {vehicle:mountOfficeVehicle(parent,kind,{onCue})};
  if(kind==='passer')actors.push(mountColleague(parent,task.walking?'lark':'spool'));
- if(kind==='coffee'){machine=copier(parent);move(machine,coffeeSet.x,coffeeSet.y,coffeeSet.scale);actors.push(mountColleague(parent,'pip'),mountColleague(parent,'spool'));}
+ if(kind==='coffee')actors.push(mountColleague(parent,'pip'),mountColleague(parent,'spool'));
  if(kind==='birthday'){
   // The grips and cake pass in front of the support poles.
   banner=node(parent,'g',{'data-office-prop':'birthday-banner'});
@@ -179,9 +182,9 @@ function hatReachPath(resolve,base,crown,character){
  const sonny=character==='nexus';
  const points=[rest,
   {x:crown.x+170,y:crown.y+(sonny?330:290),angle:sonny?90:100},
-  {x:crown.x+(sonny?220:190),y:crown.y+(sonny?100:80),angle:sonny?150:145},
-  // Sonny turns the wrist over the brim so the forearm clears the center of the face.
-  {x:crown.x+34,y:crown.y,angle:sonny?60:160}
+  {x:crown.x+(sonny?220:190),y:crown.y+(sonny?0:80),angle:sonny?80:145},
+  // Approach the brim from above and outside so Nexus keeps both eyes exposed.
+  {x:crown.x+34,y:crown.y,angle:sonny?-35:160}
  ];
  function at(progress){
   const index=Math.min(2,Math.floor(progress*3)),w=smoothstep(clamp(progress*3-index));
@@ -195,15 +198,18 @@ function hatReachPath(resolve,base,crown,character){
  return reachable?at:null;
 }
 
-/** Owns only temporary office/celebration nodes; base art is never changed. */
+/** Owns the permanent copier fixture and temporary office/celebration nodes. */
 export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},seed=14741}={}){
  const policy=createLifePolicy({seed});
+ // The copier belongs to the room, independently of transient colleague visits.
+ const fixtures=node(scene.officeLayer,'g',{'data-life-layer':'fixtures','aria-hidden':'true'});
+ const machine=copier(fixtures);move(machine,coffeeSet.x,coffeeSet.y,coffeeSet.scale);
  const rear=node(scene.officeLayer,'g',{'data-life-layer':'rear','aria-hidden':'true'});
  const front=node(scene.propsLayer,'g',{'data-life-layer':'celebration','aria-hidden':'true'});
  let backgroundId=null,background=null,foregroundId=null,prop=null,lastCue=null,disposed=false,latest={deskPops:0,pace:1},hatOnHead=null,hatLow=false,gesturePlan=null,exchange=null,retirement=null,lastTime=0,deskPopShot=null;
  function clearRetirement(){retirement?.remove();retirement=null;}
  function clearRear({retire=false}={}){if((exchange&&(exchange.greet||exchange.respond)&&!exchange.finished)||background?.vehicle?.needsCancel())onCancelCue();exchange=null;if(retire&&background?.vehicle){clearRetirement();retirement=background.vehicle.retire(scene.officeLayer,lastTime);}else clearRetirement();rear.replaceChildren();backgroundId=null;background=null;}
- function clearFront(){prop?.remove();front.replaceChildren();foregroundId=null;prop=null;hatOnHead=null;hatLow=false;gesturePlan=null;deskPopShot=null;if(!disposed&&front.parentNode!==scene.propsLayer)scene.propsLayer.append(front);}
+ function clearFront(){gesturePlan?.clip?.remove();prop?.remove();front.replaceChildren();foregroundId=null;prop=null;hatOnHead=null;hatLow=false;gesturePlan=null;deskPopShot=null;if(!disposed&&front.parentNode!==scene.propsLayer)scene.propsLayer.append(front);}
  function updateRear(task,context){
   if(!task){if(backgroundId)clearRear({retire:context.busy&&!context.hidden&&!context.paused&&!context.reduced&&context.enabled!==false&&context.fresh!==false});return;}
   if(backgroundId!==task.id){clearRear();backgroundId=task.id;background=sceneBackground(rear,task,onCue);}
@@ -234,16 +240,17 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
   if(task.kind==='coffee'){
    const enter=smoothstep(clamp(t/.16)),leave=smoothstep(clamp((t-.83)/.17));
    actors.forEach((actor,i)=>{
-    const mark=coffeeSet.people[i],x=mark+(i?1:-1)*145*(1-enter+leave);
+    const mark=coffeeSet.people[i],entry=i?1616:-80;
+    const x=mark+(entry-mark)*(1-enter+leave);
     const settled=enter===1&&leave===0,angle=(i?-3:4)*enter*(1-leave);
-    const entry=mark+(i?1:-1)*145;
     move(actor.g,x,548,.69);
     actor.drive(x,enter<1?entry:mark,leave>0?entry:mark,.69,angle);
     // The near hand stays on the copier's top; the other hand owns the cup.
     const contactSide=i?'left':'right';
     if(settled){
      const [padX,padY]=coffeeSet.pads[i];
-     handTo(actor,contactSide,{x:coffeeSet.x+padX*coffeeSet.scale,y:coffeeSet.y+padY*coffeeSet.scale},{x,y:548,scale:.69,angle});
+     const reach=smoothstep(clamp((t-.16)/.03))*(1-smoothstep(clamp((t-.80)/.03)));
+     handTo(actor,contactSide,{x:coffeeSet.x+padX*coffeeSet.scale,y:coffeeSet.y+padY*coffeeSet.scale},{x,y:548,scale:.69,angle},reach);
     }
     else actor.arm(contactSide);
     const sip=clamp((t-(i?.50:.28))/.035)-clamp((t-(i?.59:.37))/.035);
@@ -335,8 +342,10 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
     // Seat the brim on the visible shell and head crests.
     const rise={atlas:32,aureus:44}[context.character]??0;
     const crown=hasCrown?{x:candidate.x,y:candidate.y-rise}:{x:768,y:280};
+    const dressing=hasCrown&&context.character==='pixel'?planHatDressing({basePose:base,crown}):null;
     const nativeReach=hasCrown&&context.resolveContact?hatReachPath(context.resolveContact,base,crown,context.character):null;
-    if(nativeReach)gesturePlan={nativeReach,canWear:true,crown};
+    if(dressing)gesturePlan={dressing,clip:mountDressingClip(front),canWear:true,crown};
+    else if(nativeReach)gesturePlan={nativeReach,canWear:true,crown};
     else{
      const low=solveContact('right',{x:915,y:610,angle:10},{...base,shiftX:65,lean:0,recline:0});
      const high=context.resolveContact?null:solveContact('right',{x:crown.x+34,y:crown.y,angle:35},{...base,shiftX:0,lean:0,recline:0});
@@ -357,10 +366,15 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
   let visible=weight>0,solved=gesturePlan.solved;
   const pose={};
   if(kind==='hat'){
-   const {low,high,canWear,crown,nativeReach}=gesturePlan;
+   const {low,high,canWear,crown,nativeReach,dressing}=gesturePlan;
    visible=t>.11&&t<.90;
    hatOnHead=canWear&&t>=.39&&t<=.65?{x:crown.x,y:crown.y,angle:0}:null;
-   if(nativeReach){
+   if(dressing){
+    const frame=gesturePlan.dressingFrame=dressing.sample(t);
+    Object.assign(pose,frame.pose);visible=frame.visible;
+    hatLow=pose.rightArmDepth==='behind';
+    hatOnHead=frame.headOwned?{...crown,angle:0}:null;
+   }else if(nativeReach){
     const lift=smoothstep(clamp(t/.39))*(1-smoothstep(clamp((t-.65)/.28)));
     const release=smoothstep(clamp((t-.39)/.08))*smoothstep(clamp((.65-t)/.08));
     pose.rightContact=nativeReach(lift*(1-.24*release));
@@ -419,7 +433,7 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
     }
    }
   }
-  const cueAt={thumbs:.2,hat:gesturePlan.canWear ? .39 : .14,fireworks:.15,popper:.4,blower:.24}[kind];
+  const cueAt={thumbs:.2,hat:gesturePlan.dressing ? .31 : gesturePlan.canWear ? .39 : .14,fireworks:.15,popper:.4,blower:.24}[kind];
   if(t>=cueAt&&lastCue!==task.id){
    lastCue=task.id;
    const x=kind==='fireworks'?1050:kind==='hat'&&hatOnHead?hatOnHead.x:pixelContact({...base,...pose},'right').x;
@@ -484,7 +498,13 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
    const handOwned=prop.getAttribute('data-hand-owned')==='right';
    const parent=handOwned&&gripLayer?gripLayer:front;
    if(prop.parentNode!==parent)parent.append(prop);
-   if(handOwned&&grip){
+   if(gesturePlan?.dressingFrame&&grip){
+    const {dressingFrame,clip,crown}=gesturePlan;
+    const placement=dressingFrame.placement(grip,crown);
+    if(gripLayer&&clip.node.parentNode!==gripLayer)gripLayer.append(clip.node);
+    if(prop.parentNode===clip.node.parentNode&&prop.nextSibling!==clip.node)prop.parentNode.insertBefore(prop,clip.node);
+    clip.set(placement);move(prop,placement.hat.x,placement.hat.y,1,placement.hat.angle);
+   }else if(handOwned&&grip){
     const kind=prop.getAttribute('data-celebration');
     if(kind==='desk-pop')updateDeskPop(grip,latest.foreground);
     else {
@@ -506,6 +526,6 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
     reaction:latest.reaction?.kind??null,retiring:!!retirement,
     ...(task?.kind===CART_STORY?{backgroundTask:{...task}}:{})};
   },
-  dispose(){if(disposed)return;disposed=true;clearRear();policy.dispose();clearFront();rear.remove();front.remove();latest={...latest,foreground:null,background:null,reaction:null};}
+  dispose(){if(disposed)return;disposed=true;clearRear();policy.dispose();clearFront();rear.remove();front.remove();fixtures.remove();latest={...latest,foreground:null,background:null,reaction:null};}
  };
 }

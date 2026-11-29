@@ -247,12 +247,21 @@ test('audio owner resumes only when allowed, schedules EQ/tempo on audio time an
     dj.start();
     await until(() => dj.getState().status === 'permission');
     assert.equal(dj.getState().ownsPlayback, false);
+    assert.equal(dj.getAudibleTrack(), null, 'permission-blocked volume has no playing deck');
     assert.equal(context.resumeAttempts, 1);
     context.allowed = true;
     dj.unlock();
     await until(() => context.sources.length === 1);
+    assert.equal(dj.getState().trackId, 'calm-a');
+    assert.equal(dj.getAudibleTrack(), null, 'the selected deck waits for its scheduled start');
+    context.currentTime = context.sources[0].startedAt;
+    assert.equal(dj.getAudibleTrack(), null, 'the start sample has zero gain');
     context.currentTime = 1;
     await until(() => dj.getState().status === 'playing');
+    const outgoing = dj.getAudibleTrack();
+    assert.deepEqual(outgoing, {trackId:'calm-a'});
+    assert.ok(Object.isFrozen(outgoing));
+    assert.equal(dj.getAudibleTrack(), outgoing);
     const master = context.gains[1].gain;
     assert.equal(master.events.at(-1).value, .34);
     dj.observe(observation(1, 1));
@@ -271,7 +280,14 @@ test('audio owner resumes only when allowed, schedules EQ/tempo on audio time an
     dj.observe(observation(2, 10, 'active', { scope: 'new/run/worker/queue' }));
     assert.deepEqual(dj.getState().planned, plan);
     context.currentTime = plan.startsAt + 1;
+    assert.equal(dj.getState().trackId, 'ramp-a', 'existing handoff presentation contract');
+    assert.equal(dj.getAudibleTrack(), outgoing, 'outgoing gain is still dominant');
+    context.currentTime = (plan.startsAt + plan.endsAt) / 2;
+    assert.deepEqual(dj.getAudibleTrack(), {trackId:'ramp-a'});
+    context.currentTime = plan.endsAt + .01;
+    assert.deepEqual(dj.getAudibleTrack(), {trackId:'ramp-a'});
     dj.setVolume(0);
+    assert.equal(dj.getAudibleTrack(), null, 'mute takes effect before the release heartbeat');
     assert.deepEqual(master.events.at(-1), { method: 'ramp', at: context.currentTime + .035, value: 0 });
     assert.equal(storage.getItem('operator-workshop.music-volume.v1'), '0');
     context.currentTime += .04;
@@ -307,6 +323,7 @@ test('two instances serialize ownership and missing assets leave another selecte
     }
     await until(() => djs[1].getState().status === 'other' && djs[0].getState().trackId === 'ramp-a');
     assert.equal(contexts[1].sources.length, 0);
+    assert.equal(djs[1].getAudibleTrack(), null, 'queued owner cannot report another tab’s deck');
     contexts[0].currentTime = 1;
     djs[0].dispose();
     await until(() => djs[1].getState().trackId === 'ramp-a');
@@ -317,7 +334,11 @@ test('two instances serialize ownership and missing assets leave another selecte
     assert.equal(contexts[1].sources.length, 2);
     assert.equal(contexts[1].sources[1].startedAt, end);
     assert.equal(contexts[1].sources[0].stops[0], end);
+    assert.deepEqual(djs[1].getAudibleTrack(), {trackId:'ramp-a'});
+    contexts[1].currentTime = end;
+    assert.equal(djs[1].getAudibleTrack(), null, 'sequential handoff boundary has zero gain');
     contexts[1].currentTime = end + .05;
+    assert.deepEqual(djs[1].getAudibleTrack(), {trackId:'ramp-a'});
     await until(() => djs[1].getState().planned === null);
     assert.equal(contexts[1].sources.length, 2);
   } finally {
@@ -354,6 +375,7 @@ test('duration preflight rejects excessive media before decoding', async () => {
     await until(() => inspected === 1 && dj.getState().status === 'missing');
     assert.equal(context.sources.length, 0);
     assert.equal(dj.getState().volume, .5);
+    assert.equal(dj.getAudibleTrack(), null, 'failed decoding leaves no audible deck');
   } finally {
     dj.dispose();
   }
@@ -413,9 +435,19 @@ test('only an eligible running music owner reads the bass analyser, releasing it
     assert.equal(dj.sampleMusicPulse(false),0);assert.equal(creates,0);
     assert.equal(dj.sampleMusicPulse(true),0);assert.deepEqual([creates,reads],[1,1]);
     doc.hidden=true;assert.equal(dj.sampleMusicPulse(true),0);assert.equal(reads,1);
+    assert.equal(dj.getAudibleTrack(),null);
     doc.hidden=false;context.setState('suspended');assert.equal(dj.sampleMusicPulse(true),0);assert.equal(reads,1);
+    assert.equal(dj.getAudibleTrack(),null);
     context.setState('running');context.currentTime=.6;dj.sampleMusicPulse(true);assert.equal(reads,2);
+    assert.equal(dj.getAudibleTrack().trackId,'calm-a');
+    context.currentTime=100;
+    assert.equal(dj.getAudibleTrack(),null,'expired before delayed heartbeat or onended delivery');
+    const hide = new Event('pagehide');
+    Object.defineProperty(hide,'persisted',{value:true});
+    doc.defaultView.dispatchEvent(hide);
+    assert.equal(dj.getAudibleTrack(),null);
     dj.setVolume(0);assert.equal(dj.sampleMusicPulse(true),0);assert.equal(reads,2);
   }finally{dj.dispose();}
   assert.equal(dj.sampleMusicPulse(true),0);assert.ok(closed);assert.equal(reads,2);
+  assert.equal(dj.getAudibleTrack(),null,'disposed instance');
 });

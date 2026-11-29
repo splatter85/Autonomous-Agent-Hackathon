@@ -173,6 +173,10 @@ function cup(p,m){
   path(g,'M-18 4 Q-11 7 -6 3','none','#af9470',1);
   return g;
 }
+function relaxedHand(spec,sign){
+  return {x:sign*(spec.shoulder[0]+7),y:spec.shoulder[1]+39};
+}
+
 function arm(p,sign,s,m){
   const side=sign<0?'left':'right',root=node(p,'g',{'data-colleague-arm':side});
   const start={x:sign*s.shoulder[0],y:s.shoulder[1]};
@@ -184,7 +188,7 @@ function arm(p,sign,s,m){
   const mug=cup(wrist,m);
   const fingers=path(wrist,'',m.plate,m.ink,1.2);
   const thumb=path(wrist,'',m.trim,m.ink,1);
-  const rest={x:sign*(s.shoulder[0]+7),y:s.shoulder[1]+39};
+  const rest=relaxedHand(s,sign);
   let last='';
   return (point=rest,mode='relax',sip=0)=>{
     const key=[point.x,point.y,mode,sip].join(',');
@@ -238,5 +242,6 @@ export function mountColleague(parent,design,{service=false}={}){
   drive(0,0,0,1);arms.left();arms.right();
   return {g,head,walking:s.walk,mouthY:s.mouth,
     drive,arm:(side,...args)=>arms[side](...args),
+    restHand:side=>Object.hasOwn(arms,side)?relaxedHand(s,side==='left'?-1:1):undefined,
     tiltHead:angle=>head.setAttribute('transform','rotate('+round(angle)+' 0 '+s.neck+')')};
 }

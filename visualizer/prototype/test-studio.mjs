@@ -187,15 +187,15 @@ function renderStatus() {
   const active = eventsById.get(state.activeId);
   syncSceneFields(state);
   const locked = !bridge || pending;
-  $('transport').disabled = !bridge || (pending&&!captureJob);
+  $('transport').disabled = !bridge;
   $('context').disabled = locked;
   $('play').disabled = locked || !entry || !supported.has(entry.id);
   setText($('play'), entry && entry.id === state.activeId ? 'Replay' : 'Play');
   const pauseAction = state.paused ? 'resume' : 'pause';
   $('pause').disabled = locked || !capabilities[pauseAction] || (!state.paused && !state.running);
   setText($('pause'), state.paused ? 'Resume' : 'Pause');
-  $('stop').disabled = !bridge || (pending&&!captureJob) || !capabilities.stop;
-  $('reset').disabled = !bridge || (pending&&!captureJob) || !capabilities.reset;
+  $('stop').disabled = !bridge || !capabilities.stop;
+  $('reset').disabled = !bridge || !capabilities.reset;
   const speeds = active?.action === 'audio' ? [] : speedOptions(capabilities.speed);
   const nextSpeedKey = speeds.join(',');
   if (speedKey !== nextSpeedKey) {
@@ -321,7 +321,8 @@ function loadFrame() {
 }
 
 async function perform(action, value) {
-  if (!bridge || pending) return;
+  const interrupts = action === 'stop' || action === 'reset';
+  if (!bridge || (pending && !interrupts)) return;
   const token = ++operation;
   const previousFocus = document.activeElement;
   commandError = false;

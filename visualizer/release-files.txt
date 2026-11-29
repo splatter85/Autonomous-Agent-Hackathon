@@ -48,6 +48,7 @@ prototype/entertainment-director.mjs
 prototype/environment.js
 prototype/fixtures/observations-example.json
 prototype/grips.js
+prototype/hat-dressing.mjs
 prototype/index.html
 prototype/living-workshop.mjs
 prototype/mechanical-polish.mjs

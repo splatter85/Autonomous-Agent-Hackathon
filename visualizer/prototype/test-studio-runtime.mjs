@@ -140,12 +140,14 @@ export function createStudioRuntime(env) {
     }
   }
   async function startRun(id,context={},loop=false) {
-    await initialized;
     const item=registry.get(id);
     if(!item||!actions.has(item.action))throw new Error('This entry has no independent playback action.');
     const point=context.captureAtMs===undefined?null:bookmark(id,context.captureAtMs);
     if(point&&(context.sound??env.snapshot().sound))throw new Error('Turn Preview sound off for a timed capture.');
+    // Claim the request before yielding, so Stop, Reset or a newer play wins.
     const token=++generation;
+    if(!ready)await initialized;
+    if(!guard(token))return status();
     repeat=loop;iteration=loop?iteration+1:1;runContext={...context};
     clean('Loading - '+item.label);activeId=id;error=null;
     try {
@@ -244,7 +246,7 @@ export function createStudioRuntime(env) {
   }
   const api=Object.freeze({version:1,run:(id,context)=>startRun(id,context),command,status,capture});
   const initialized=Promise.resolve().then(()=>env.initialize()).then(()=>{
-    ready=true;phase='Ready';
+    ready=true;if(phase==='Preparing the workshop')phase='Ready';
   }).catch(reason=>{error=reason.message;phase='Workshop could not load';throw reason;});
   // Keep a rejected boot visible in status without an unhandled rejection.
   initialized.catch(()=>{});

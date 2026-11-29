@@ -3584,6 +3584,155 @@
       "summary": "Independently review actual rendered stills/motion, all new colleagues and interactions; qualify regression, Windows performance and canonical export/refresh; preserve AV16 and owner listening acceptance.",
       "title": "F6 - Consolidated qualification and release",
       "type": "stage"
+    },
+    {
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "gpt-6.2-astra",
+              "session": null
+            },
+            "event_id": "09b9d2fb-45e4-5bab-862f-ceef9b9804c6",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T22:06:41.103589+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-polish-g",
+      "status": "active",
+      "summary": "Owner-authorized follow-up on November 29, 2026: fix confirmed defects, strengthen animation and actual-music ownership, add country hats for all cast and a finite cigarette/lighter/Bell interruption story. Preserve qualified E/F, live desks, isolated branch and separate AV16/owner gates.",
+      "title": "Agent Visualizer Package G - defects, architecture and musical office stories",
+      "type": "campaign"
+    },
+    {
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "gpt-6.2-astra",
+              "session": null
+            },
+            "event_id": "5b4dac6b-35a3-5877-8cb0-080219548606",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T22:06:41.103589+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-polish-g-g1",
+      "parent_id": "agent-visualizer-polish-g",
+      "status": "active",
+      "summary": "Repair studio cancellation/preparation races and redundant capture image requests; Pixel party-hat placement, Nexus eye occlusion, copier entrance/exit and actual-playing music cue gating. Qualify actual native UI/render/motion before broader changes.",
+      "title": "G1 - Confirmed defect closure",
+      "type": "stage"
+    },
+    {
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "gpt-6.2-astra",
+              "session": null
+            },
+            "event_id": "499e9ddd-60b3-53bd-b799-bd96a45257da",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T22:06:41.103589+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-polish-g-g2",
+      "parent_id": "agent-visualizer-polish-g",
+      "status": "planned",
+      "summary": "Unify post-composition head/shell/mouth and both-grip attachments, exclusive headwear, cancellable multi-prop story ownership, audible-deck metadata and bounded audio deduplication without new perpetual loops or invented source facts.",
+      "title": "G2 - Animation and music ownership foundations",
+      "type": "stage"
+    },
+    {
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "gpt-6.2-astra",
+              "session": null
+            },
+            "event_id": "92bc2c0b-70fc-56d0-bc06-0e71653ae2e2",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T22:06:41.103589+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-polish-g-g3",
+      "parent_id": "agent-visualizer-polish-g",
+      "status": "planned",
+      "summary": "Create original cowboy hats for four Workers and Lark/Spool/Pip; explicit local Country tags drive physical don/remove choreography from the actually audible deck, with safe hand availability and continuous head attachment.",
+      "title": "G3 - Country cowboy wardrobe",
+      "type": "stage"
+    },
+    {
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "gpt-6.2-astra",
+              "session": null
+            },
+            "event_id": "b5d8a1cf-cc0d-5169-b921-f7ee515d961d",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T22:06:41.103589+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-polish-g-g4",
+      "parent_id": "agent-visualizer-polish-g",
+      "status": "planned",
+      "summary": "Create a rare finite main-Worker sequence: retrieve/light/drag, fictional boss Bell enters and reprimands, visible extinguish/stow. All four casts, honest contacts, original local cues, immediate work/source/lifecycle cleanup.",
+      "title": "G4 - Cigarette, lighter and Bell office gag",
+      "type": "stage"
+    },
+    {
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "gpt-6.2-astra",
+              "session": null
+            },
+            "event_id": "d0bd4e7f-8bfc-550f-a340-8c8f8ec4eb2a",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T22:06:41.103589+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-polish-g-g5",
+      "parent_id": "agent-visualizer-polish-g",
+      "status": "planned",
+      "summary": "Rotate all three Astra Ultra helpers into non-author actual-render/motion review; qualify regression, lifecycle, local metadata, performance and standalone export; publish isolated target and native closeout while preserving E/F and open AV16/owner acceptance.",
+      "title": "G5 - Independent qualification and isolated delivery",
+      "type": "stage"
     }
   ],
   "profile": "eutonos.tokenslang.board.v1"

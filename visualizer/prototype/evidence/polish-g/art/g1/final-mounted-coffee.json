@@ -1,0 +1,53 @@
+{
+  "served": {
+    "app.js": "f2b26849ced6518387589df8b4ee4385aa4ae207374d8f022da3aa75d74692b4",
+    "living-workshop.mjs": "fd6d2ac9a474261b2bdff3ef83007fb217b5ec73b323b3092e62e2cc07c77029",
+    "hat-dressing.mjs": "23525be3b25fb27cbe62df6cf2e73ba5110bf7499528f3ec57d9328c1c8354a6",
+    "background-colleagues.mjs": "2395227e8fa549428188f6aef138ec46a6385f95e63a80fc095b4ab12ca68e7e"
+  },
+  "chrome": "158.0.8127.37",
+  "browserErrors": [],
+  "results": {
+    "bright": {
+      "rendered16msFrames": 1450,
+      "visitingFrames": 1438,
+      "sampledOnPads": 853,
+      "maxPadError": 0.0033,
+      "maxArrivingGripDisplacementPer16ms": [
+        1.7632,
+        1.8916
+      ],
+      "maxDepartingGripDisplacementPer16ms": [
+        1.7701,
+        1.8985
+      ],
+      "maxGripDisplacementOverActorTranslation": [
+        1.7701,
+        1.8985
+      ],
+      "stepsAbove4px": [],
+      "fixtureStayedMountedIncludingStop": true
+    },
+    "study": {
+      "rendered16msFrames": 1450,
+      "visitingFrames": 1438,
+      "sampledOnPads": 853,
+      "maxPadError": 0.0033,
+      "maxArrivingGripDisplacementPer16ms": [
+        1.7632,
+        1.8916
+      ],
+      "maxDepartingGripDisplacementPer16ms": [
+        1.7701,
+        1.8985
+      ],
+      "maxGripDisplacementOverActorTranslation": [
+        1.7701,
+        1.8985
+      ],
+      "stepsAbove4px": [],
+      "fixtureStayedMountedIncludingStop": true
+    }
+  },
+  "method": "Continuous 16ms native public office.coffee over 23.2s per room, comparing rendered near-hand world transforms, actor root and permanent fixture at every step."
+}

@@ -28,6 +28,14 @@ test('three original chassis preserve the two travel modes and four birthday sta
       a.arm('right',{x:43,y:-105},'wave');
       assert.equal(cup.attrs.display,'none');
       assert.equal(grip.attrs['data-grip-mode'],'wave');
+      for(const side of ['left','right']){
+        const rest=a.restHand(side),expected={...rest};
+        rest.x+=100;
+        assert.deepEqual(a.restHand(side),expected);
+        a.arm(side);
+        const hand=nodes.find(n=>n.attrs['data-colleague-grip']===side);
+        assert.equal(hand.attrs.transform,'translate('+expected.x+' '+expected.y+')');
+      }
       assert.equal(nodes.filter(n=>n.attrs['data-colleague-support']).length,2);
     }
   }finally{if(originalDocument===undefined)delete globalThis.document;else globalThis.document=originalDocument;}

@@ -174,6 +174,7 @@ function makeDeck(context, bus, incoming, { at, offset, rate, initialGain, rateR
   let disposed = false;
   const deck = { source, bass: bass.gain, filter: filter.frequency, gain: gain.gain, nodes, buffer,
     track, group, startAt: at, endAt, positionAt, rateSettledAt, ended: false,
+    audibleTrack: Object.freeze({trackId: track.id}),
     close() {
       if (disposed) return;
       disposed = true;
@@ -680,14 +681,23 @@ export function createAutomaticDj({
     duckUntil=Math.max(duckUntil,now()+Math.min(ms,4000));setDuck(.58);
   }
   function clearDuck(){duckUntil=-Infinity;setDuck(1);}
+  // A standby selection has no voice. During a crossfade both decks play,
+  // and their complementary gain ramps cross at the midpoint on the audio clock.
+  function audibleDeck() {
+    if (disposed || pageCached || browserDocument?.hidden || !volume || !releaseLock ||
+        context?.state !== 'running' || !current) return null;
+    const at = context.currentTime;
+    const outgoing = !current.ended && at > current.startAt && at < current.endAt &&
+      (!handoff || at < handoff.end);
+    const incoming = handoff?.to;
+    if (incoming && !incoming.ended && at > incoming.startAt && at < incoming.endAt &&
+        (!outgoing || at >= handoff.at + (handoff.end - handoff.at) / 2)) return incoming;
+    return outgoing ? current : null;
+  }
+  function getAudibleTrack() { return audibleDeck()?.audibleTrack ?? null; }
   function sampleMusicPulse(eligible) {
     if (!bus) return 0;
-    if (!eligible || disposed || pageCached || browserDocument?.hidden || !volume || !releaseLock ||
-        context?.state !== 'running' || !current) return bus.meter.reset();
-    const at = context.currentTime;
-    const deck = handoff && at >= handoff.at ? handoff.to : current;
-    if (at < deck.startAt || at >= deck.endAt || deck.ended) return bus.meter.reset();
-    return bus.meter.sample();
+    return eligible && audibleDeck() ? bus.meter.sample() : bus.meter.reset();
   }
   function getBeatPhase(){
     if(!volume||!releaseLock||context?.state!=='running'||handoff||!current||!current.track.timing)return null;
@@ -773,7 +783,7 @@ export function createAutomaticDj({
       if (accepted) tick();
       return accepted;
     },
-    unlock, setVolume, getState, getVolume: () => getState().volume,duckFor,clearDuck,getBeatPhase,sampleMusicPulse,
+    unlock, setVolume, getState, getVolume: () => getState().volume,duckFor,clearDuck,getBeatPhase,getAudibleTrack,sampleMusicPulse,
     dispose() {
       if (disposed) return;
       disposed = true;
