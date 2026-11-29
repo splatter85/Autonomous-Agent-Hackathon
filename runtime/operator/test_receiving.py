@@ -506,6 +506,13 @@ class ReplyTest(DeskCase):
             self.send(from_address='desk@ourshop.com')
         self.assertEqual((self.smtp.connections, self.smtp.messages), (0, []))
 
+    def test_sandbox_addresses_are_reserved_or_special_use_domains_only(self):
+        for ok in ('receiving-desk@agentware.local', 'a@x.test', 'b@example.com', 'c@sub.example.org'):
+            self.assertEqual(reply.sandbox_address(ok, 'x'), ok)
+        for bad in ('a@agentware.locals', 'a@local.com', 'a@localx', 'a@gmail.com', 'a@example.co'):
+            with self.subTest(bad=bad), self.assertRaisesRegex(desk.DeskError, 'sandbox'):
+                reply.sandbox_address(bad, 'x')
+
     def test_refuses_non_loopback_smtp(self):
         for host in ('smtp.example.com', '10.0.0.5', '192.168.1.20', '0.0.0.0', 'mailpit'):
             with self.subTest(host=host), self.assertRaisesRegex(desk.DeskError, 'loopback'):
