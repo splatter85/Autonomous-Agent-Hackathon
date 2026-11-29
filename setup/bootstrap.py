@@ -8,12 +8,17 @@ read it), and prints the next steps with this interpreter and absolute paths.
 What it never does without --start: create Hermes profiles or sessions (setup/enroll.py does that), store
 keys, or start the inbox watcher or monitor. Existing files are never overwritten.
 
-  python -B setup/bootstrap.py [--desk PATH] [--dry-run] [--no-mailpit] [--smtp-port N]
+  python -B setup/bootstrap.py [--desk PATH] [--dry-run] [--no-mailpit] [--smtp-port N] [--http-port N]
+                               [--compose-project NAME]
   python -B setup/bootstrap.py --verify [--desk PATH]
   python -B setup/bootstrap.py --start [--desk PATH] [--smtp-port N] [--permissions full|standard] [...]
 
 Without --start it only prepares (the default, unchanged). --start then runs setup/start.py: enroll, the
 owner key, one watcher and one monitor, the enrollment messages, and READY once every role is idle.
+
+--compose-project (or AGENTWARE_COMPOSE_PROJECT) names the Mailpit Compose project; the default is
+agentware-v15-ethos. A second, disposable desk on the same machine gives its own name and ports so it starts
+its own Mailpit; a running default project is never reused for another desk (see start_mailpit).
 
 --verify changes nothing: it checks Python, the packages, the repository pieces, the Hermes version
 (read-only `hermes --version`), reports what the desk holds, and runs both unit suites.
@@ -38,7 +43,9 @@ TESTED_HERMES = '0.23.4'
 MIN_PYTHON = (3, 12)
 REQUIREMENTS = REPO / 'requirements.txt'
 COMPOSE = REPO / 'runtime' / 'ethos' / 'compose.yaml'
-PROJECT = 'agentware-v15-ethos'
+PROJECT = 'agentware-v15-ethos'  # the default Mailpit Compose project
+PROJECT_NAME = re.compile(r'[a-z0-9][a-z0-9_-]{0,62}')  # what docker compose -p accepts
+DEFAULT_DESK = REPO.parent / 'agentware-desk'
 DESK_DIRS = ('inbox', 'originals', 'work-orders', 'review-pile', 'desk-drop', 'output', 'records',
              'roles/director', 'roles/continuity', 'roles/intake')
 OPERATOR_SRC = REPO / 'runtime' / 'operator'
@@ -201,24 +208,49 @@ def prepare_desk(desk, dry_run):
     return made
 
 
-def start_mailpit(smtp_port: int | None = None):
-    """Start the one Mailpit sandbox (Compose project PROJECT), or reuse it as it runs.
+def mail_config_names(desk: Path, ports) -> bool:
+    """True when DESK/mail.json already names these published SMTP and HTTP ports (the desk uses them)."""
+    try:
+        mail = json.loads((desk / MAIL_CONFIG).read_text(encoding='utf-8-sig'))
+        return (mail.get('smtp_port') == _published(ports['smtp'], 'SMTP')[1]
+                and str(mail.get('mailpit_http', '')).endswith(f':{_published(ports["http"], "HTTP")[1]}'))
+    except (OSError, ValueError, AttributeError, SetupError):
+        return False
+
+
+def start_mailpit(smtp_port: int | None = None, http_port: int | None = None, project: str = PROJECT,
+                  desk: Path | None = None):
+    """Start the Mailpit sandbox of Compose project PROJECT, or reuse it as it runs.
 
     A running Mailpit is never recreated: `up -d` with another port setting would replace the container
-    under a desk whose mail.json names its current ports. --smtp-port that differs from the running one
-    is refused. One Mailpit and its desk mailbox serve one desk: a second desk's watcher would read the
-    same mailbox, so a second desk needs another machine, or this one stopped first (README)."""
-    cmd = ['docker', 'compose', '-p', PROJECT, '-f', str(COMPOSE)]
-    running = run(cmd + ['port', 'mailpit', '1025']).stdout.strip()
-    if running:
-        if smtp_port and _published(running.splitlines()[0], 'SMTP')[1] != smtp_port:
-            raise SetupError('Mailpit', f'the Mailpit sandbox (Compose project {PROJECT}) already runs with SMTP on '
-                             f'{running.splitlines()[0]}, not the asked port {smtp_port}; --smtp-port would recreate it '
-                             'under any desk that uses it',
-                             f'run again without --smtp-port to reuse it, or, if no other desk uses it, stop it '
-                             f'(docker compose -p {PROJECT} -f "{COMPOSE.as_posix()}" down) and run Setup.cmd again')
+    under a desk whose mail.json names its current ports. --smtp-port or --http-port that differs from the
+    running one is refused. One Mailpit and its desk mailbox serve one desk: a second desk's watcher would
+    read the same mailbox. So a running default project is reused only for the default desk or for the desk
+    whose mail.json already names it; any other desk gives its own --compose-project and ports."""
+    cmd = ['docker', 'compose', '-p', project, '-f', str(COMPOSE)]
+    down = f'docker compose -p {project} -f "{COMPOSE.as_posix()}" down'
+    running = {}
+    for name, inner in (('smtp', '1025'), ('http', '8025')):
+        out = run(cmd + ['port', 'mailpit', inner]).stdout.strip()
+        if out:
+            running[name] = out.splitlines()[0]
+    if running.get('smtp'):
+        for name, asked in (('smtp', smtp_port), ('http', http_port)):
+            if asked and running.get(name) and _published(running[name], name.upper())[1] != asked:
+                raise SetupError('Mailpit', f'the Mailpit sandbox (Compose project {project}) already runs with '
+                                 f'{name.upper()} on {running[name]}, not the asked port {asked}; the port flag would '
+                                 'recreate it under any desk that uses it',
+                                 f'run again without the port flags to reuse it, or, if no other desk uses it, stop '
+                                 f'it ({down}) and run Setup.cmd again')
+        if (project == PROJECT and desk is not None and desk.resolve() != DEFAULT_DESK.resolve()
+                and not (running.get('http') and mail_config_names(desk, running))):
+            raise SetupError('Mailpit', f'the Mailpit sandbox of Compose project {project} already runs, and '
+                             f'{desk.as_posix()}/mail.json does not name it: this desk would share another desk\'s mailbox',
+                             'give this desk its own Mailpit (--compose-project NAME --smtp-port N --http-port N, free '
+                             'loopback ports), or use --no-mailpit')
     else:
-        env = dict(os.environ, AGENTWARE_SMTP_PORT=str(smtp_port) if smtp_port else '')
+        env = dict(os.environ, AGENTWARE_SMTP_PORT=str(smtp_port) if smtp_port else '',
+                   AGENTWARE_HTTP_PORT=str(http_port) if http_port else '')
         up = subprocess.run(cmd + ['up', '-d'], capture_output=True, text=True, timeout=300, cwd=REPO, env=env)
         if up.returncode:
             raise SetupError('Mailpit', 'docker compose could not start Mailpit: ' + up.stderr.strip()[-300:],
@@ -229,9 +261,10 @@ def start_mailpit(smtp_port: int | None = None):
         if not out:
             raise SetupError('Mailpit', f'no published port for {port}', 'run docker compose ps and retry')
         ports[name] = out.splitlines()[0]
-    if smtp_port and _published(ports['smtp'], 'SMTP')[1] != smtp_port:
-        raise SetupError('Mailpit', f'Mailpit publishes SMTP on {ports["smtp"]}, not the asked port {smtp_port}',
-                         f'stop it (docker compose -p {PROJECT} -f "{COMPOSE.as_posix()}" down) and run Setup.cmd again')
+    for name, asked in (('smtp', smtp_port), ('http', http_port)):
+        if asked and _published(ports[name], name.upper())[1] != asked:
+            raise SetupError('Mailpit', f'Mailpit publishes {name.upper()} on {ports[name]}, not the asked port {asked}',
+                             f'stop it ({down}) and run Setup.cmd again')
     return ports
 
 
@@ -271,7 +304,7 @@ def write_mail_config(desk, ports):
                 'correct that file yourself')
 
 
-def next_steps(desk: Path, ports) -> str:
+def next_steps(desk: Path, ports, project: str = PROJECT) -> str:
     py = py_command()
     d = desk.as_posix()
     http = f'http://{ports["http"]}' if ports else 'MAILPIT_HTTP'
@@ -301,7 +334,7 @@ Status : {py} {script('runtime/ethos/monitor.py')} --root "{d}" --status
 STOP   : {py} {script('runtime/ethos/objectives.py')} --root "{d}" stop --reason "owner stop"
 Stop the processes: {py} {script('runtime/ethos/monitor.py')} --root "{d}" --stop   and
                     {py} {script('runtime/ethos/inbox.py')} --root "{d}" stop
-Stop the email sandbox: docker compose -p {PROJECT} -f "{COMPOSE.as_posix()}" down
+Stop the email sandbox: docker compose -p {project} -f "{COMPOSE.as_posix()}" down
 Check this checkout (changes nothing): Setup.cmd --verify
 """
 
@@ -318,8 +351,10 @@ def start_args(args):
 def rerun_command(desk: Path, args) -> str:
     """The same Setup.cmd --start command, with an absolute desk, for every 'Next:' line."""
     parts = ['Setup.cmd', '--start', '--desk', f'"{desk}"']
-    for flag, value in (('--smtp-port', args.smtp_port), ('--provider', args.provider), ('--model', args.model),
-                        ('--reasoning', args.reasoning)):
+    project = getattr(args, 'compose_project', PROJECT)
+    for flag, value in (('--compose-project', None if project == PROJECT else project),
+                        ('--smtp-port', args.smtp_port), ('--http-port', getattr(args, 'http_port', None)),
+                        ('--provider', args.provider), ('--model', args.model), ('--reasoning', args.reasoning)):
         if value is not None:
             parts += [flag, str(value)]
     if args.permissions != 'full':
@@ -411,6 +446,11 @@ def main(argv=None):
     ap.add_argument('--verify', action='store_true', help='check everything and run both unit suites; change nothing')
     ap.add_argument('--smtp-port', type=int, default=None,
                     help='publish Mailpit SMTP on this loopback port (default: Docker picks a free one)')
+    ap.add_argument('--http-port', type=int, default=None,
+                    help='publish the Mailpit web/API on this loopback port (default: Docker picks a free one)')
+    ap.add_argument('--compose-project', default=os.environ.get('AGENTWARE_COMPOSE_PROJECT') or PROJECT,
+                    help=f'Mailpit Compose project (default {PROJECT}, or AGENTWARE_COMPOSE_PROJECT); a second desk '
+                         'on this machine needs its own name and ports')
     start = ap.add_argument_group('one-command start (--start)')
     start.add_argument('--start', action='store_true',
                        help='after the checks: enroll, owner key, one watcher and one monitor, enrollment messages, '
@@ -424,8 +464,13 @@ def main(argv=None):
     start.add_argument('--timeout', type=float, default=900,
                        help='seconds to wait for the enrollment messages and idle roles (default 900)')
     args = ap.parse_args(argv)
-    if args.smtp_port is not None and not 1024 <= args.smtp_port <= 65535:
-        ap.error('--smtp-port must be between 1024 and 65535')
+    for flag, port in (('--smtp-port', args.smtp_port), ('--http-port', args.http_port)):
+        if port is not None and not 1024 <= port <= 65535:
+            ap.error(f'{flag} must be between 1024 and 65535')
+    if args.smtp_port is not None and args.smtp_port == args.http_port:
+        ap.error('--smtp-port and --http-port must differ')
+    if not PROJECT_NAME.fullmatch(args.compose_project):
+        ap.error('--compose-project must be lower-case letters, digits, - or _ (as docker compose -p accepts)')
     if not (math.isfinite(args.timeout) and args.timeout > 0):
         ap.error('--timeout must be a positive number of seconds')
     if (args.provider or args.model or args.reasoning or args.permissions != 'full') and not args.start:
@@ -466,13 +511,14 @@ def main(argv=None):
         if args.no_mailpit or args.dry_run:
             print('[6/6] Mailpit not started (%s)' % ('--no-mailpit' if args.no_mailpit else 'dry run'))
         else:
-            ports = start_mailpit(args.smtp_port)
-            print(f'[6/6] Mailpit up on loopback: http {ports["http"]}, smtp {ports["smtp"]}')
+            ports = start_mailpit(args.smtp_port, args.http_port, args.compose_project, desk)
+            print(f'[6/6] Mailpit (Compose project {args.compose_project}) up on loopback: '
+                  f'http {ports["http"]}, smtp {ports["smtp"]}')
             print(f'      Mail endpoints: {write_mail_config(desk, ports)}')
         if args.start and not args.dry_run:
             print('SETUP OK: prerequisites passed and the desk is prepared. Starting the desk (--start).', flush=True)
             return start_desk(desk, args)
-        print(next_steps(desk, ports))
+        print(next_steps(desk, ports, args.compose_project))
         if args.start:
             print(start_plan(desk, args))
         if args.dry_run:

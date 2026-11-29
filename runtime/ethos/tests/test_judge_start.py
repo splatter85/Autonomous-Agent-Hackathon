@@ -541,10 +541,84 @@ class BootstrapStartFlagsTest(unittest.TestCase):
             self.assertEqual(bootstrap.start_mailpit(None)['smtp'], '127.0.0.1:21125')
         self.assertFalse([c for c in calls if 'up' in c])  # never `docker compose up` over a running one
 
-    def test_compose_pins_the_smtp_port_only_when_asked(self):
+    def test_compose_pins_the_ports_only_when_asked(self):
         compose = (ETHOS / 'compose.yaml').read_text(encoding='utf-8')
         self.assertIn("'127.0.0.1:${AGENTWARE_SMTP_PORT:-}:1025'", compose)
-        self.assertIn("'127.0.0.1::8025'", compose)
+        self.assertIn("'127.0.0.1:${AGENTWARE_HTTP_PORT:-}:8025'", compose)
+
+
+class BootstrapComposeProjectTest(unittest.TestCase):
+    """A disposable desk starts its own Mailpit; the default project is never shared with another desk."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.desk = Path(self.tmp.name) / 'ech8-desk'
+        self.desk.mkdir()
+        self.calls, self.envs, self.running = [], [], {}
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def fake_run(self, cmd, **kwargs):
+        self.calls.append(cmd)
+        project = cmd[cmd.index('-p') + 1]
+        if 'up' in cmd:
+            env = kwargs['env']
+            self.envs.append({k: env[k] for k in ('AGENTWARE_SMTP_PORT', 'AGENTWARE_HTTP_PORT')})
+            self.running[project] = {'1025': f'127.0.0.1:{env["AGENTWARE_SMTP_PORT"] or 49101}',
+                                     '8025': f'127.0.0.1:{env["AGENTWARE_HTTP_PORT"] or 49100}'}
+            return mock.Mock(returncode=0, stdout='', stderr='')
+        out = self.running.get(project, {}).get(cmd[-1], '')
+        return mock.Mock(returncode=0, stdout=out + '\n' if out else '', stderr='')
+
+    def test_the_default_project_and_random_ports_are_unchanged(self):
+        self.assertEqual(bootstrap.PROJECT, 'agentware-v15-ethos')
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop('AGENTWARE_COMPOSE_PROJECT', None)
+            with mock.patch.object(bootstrap.subprocess, 'run', side_effect=self.fake_run):
+                ports = bootstrap.start_mailpit()
+        self.assertEqual(ports, {'http': '127.0.0.1:49100', 'smtp': '127.0.0.1:49101'})
+        self.assertEqual(self.calls[0][:4], ['docker', 'compose', '-p', 'agentware-v15-ethos'])
+        self.assertEqual(self.envs, [{'AGENTWARE_SMTP_PORT': '', 'AGENTWARE_HTTP_PORT': ''}])
+
+    def test_a_named_project_starts_its_own_mailpit_on_the_asked_ports(self):
+        self.running['agentware-v15-ethos'] = {'1025': '127.0.0.1:57394', '8025': '127.0.0.1:57395'}
+        with mock.patch.object(bootstrap.subprocess, 'run', side_effect=self.fake_run):
+            ports = bootstrap.start_mailpit(21025, 28025, 'ech8-mail-a', self.desk)
+        self.assertEqual(ports, {'http': '127.0.0.1:28025', 'smtp': '127.0.0.1:21025'})
+        self.assertEqual(self.envs, [{'AGENTWARE_SMTP_PORT': '21025', 'AGENTWARE_HTTP_PORT': '28025'}])
+        self.assertTrue(all(c[3] == 'ech8-mail-a' for c in self.calls))
+
+    def test_the_running_default_project_is_refused_for_another_desk(self):
+        self.running['agentware-v15-ethos'] = {'1025': '127.0.0.1:57394', '8025': '127.0.0.1:57395'}
+        with mock.patch.object(bootstrap.subprocess, 'run', side_effect=self.fake_run):
+            with self.assertRaises(bootstrap.SetupError) as refused:
+                bootstrap.start_mailpit(None, None, bootstrap.PROJECT, self.desk)
+            self.assertIn('--compose-project', refused.exception.action)
+            # the desk whose mail.json names the running Mailpit may still reuse it
+            (self.desk / 'mail.json').write_text(json.dumps({'smtp_host': '127.0.0.1', 'smtp_port': 57394,
+                                                             'mailpit_http': 'http://127.0.0.1:57395'}))
+            self.assertEqual(bootstrap.start_mailpit(None, None, bootstrap.PROJECT, self.desk)['smtp'],
+                             '127.0.0.1:57394')
+        self.assertFalse([c for c in self.calls if 'up' in c])
+
+    def test_another_http_port_than_the_running_one_is_refused(self):
+        self.running['ech8-mail-a'] = {'1025': '127.0.0.1:21025', '8025': '127.0.0.1:28025'}
+        with mock.patch.object(bootstrap.subprocess, 'run', side_effect=self.fake_run):
+            with self.assertRaises(bootstrap.SetupError) as refused:
+                bootstrap.start_mailpit(21025, 28026, 'ech8-mail-a', self.desk)
+        self.assertIn('HTTP on 127.0.0.1:28025', refused.exception.problem)
+
+    def test_flag_checks_and_printed_commands_name_the_project(self):
+        for argv in (['--compose-project', 'Bad Name'], ['--http-port', '80'],
+                     ['--smtp-port', '21025', '--http-port', '21025']):
+            with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+                bootstrap.main(argv)
+        args = argparse.Namespace(smtp_port=21025, http_port=28025, compose_project='ech8-mail-a', provider=None,
+                                  model=None, reasoning=None, permissions='full', no_mailpit=False, timeout=900)
+        line = bootstrap.rerun_command(Path('C:/x/desk'), args)
+        self.assertIn('--compose-project ech8-mail-a --smtp-port 21025 --http-port 28025', line)
+        self.assertIn('docker compose -p ech8-mail-a ', bootstrap.next_steps(self.desk, None, 'ech8-mail-a'))
 
 
 if __name__ == '__main__':
