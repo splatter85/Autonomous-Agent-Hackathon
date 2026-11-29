@@ -2791,14 +2791,14 @@
         },
         "checkpoint": {
           "checks": [
-            "Lifecycle filing only; no code or runtime change."
+            "Records filing only; no code or runtime change in this step."
           ],
           "date": "2026-11-29",
-          "result": "Campaign active; ECH-1 to ECH-6 completed; ECH-7 active; ECH-8..ECH-12 planned.",
-          "what": "ECH-6 completed on Hermes after joint verification; ECH-7 activated.",
-          "why": "Advance the campaign under Rick's approval to run all ECH stages without asking between them."
+          "result": "ECH-1 to ECH-6 completed; ECH-7 active awaiting Codex master joint completion; ECH-8..ECH-12 planned.",
+          "what": "ECH-7 Hermes local closeout filed; ECH-7 stays active for the joint gate.",
+          "why": "Advance the campaign under Rick's approval to run all ECH stages."
         },
-        "last_work_request": "206a3e0ba4914a3b75a1ca9d51281f6e8583ecbb41814fa4c620686f18c1024c",
+        "last_work_request": "1def37928e28ed7118e11319968158a0b92f093e69d6fcf8e524494ed9073da1",
         "progress": {
           "basis": "Six of twelve unequal stages complete; remaining effort unknown.",
           "percent": null,
@@ -2920,7 +2920,7 @@
         }
       },
       "id": "ethos-convergence-hardening",
-      "next_action": "Hermes cross-reviews Codex runtime 69de37830b476d7ab8927bd01d6a0764c501b3ec; Codex cross-reviews Hermes runtime 4822b61; non-author verification of significant repairs and local integrated readback.",
+      "next_action": "Codex master marks ECH-7 jointly complete; then activate ECH-8.",
       "status": "active",
       "summary": "Hermes mirror of the Codex master campaign (plan f5c4584, board 3f5f791). Repair serious defects and adapt the strongest native mechanisms from both receiving desks. Synchronized ECH-1..ECH-12 stages; Hermes status, evidence, Git, closeout and RAM are owned here by Claude Code; local integration target campaign/ech.",
       "title": "ETHOS Convergence & Hardening (ECH)",
@@ -3488,22 +3488,24 @@
         },
         "checkpoint": {
           "checks": [
-            "Activation only; no review work run."
+            "ethos 403 OK",
+            "operator 193 OK",
+            "No native or live run"
           ],
           "date": "2026-11-29",
-          "result": "ECH-7 active; cross-review not started.",
-          "what": "Activated ECH-7 after joint ECH-6 completion (Hermes board filing).",
-          "why": "Rick approved running the whole ECH campaign without asking between stages; ECH-7 follows ECH-6."
+          "result": "Hermes ECH-7 is locally complete at campaign/ech 0f4704a (repairs 3acab64, fa1dd11, 0f4704a, fd5a5e2; ECH-9 pilot mirror 6eff6e7), doc and SAFETY.md in 406d2ec. Hermes cross-reviewed Codex 69de378 and read back ae38182: every repair holds, M1 closed on real Mailpit. Codex verified cac574d and the integrated 0f4704a (export SHA-256 314a11313c3ba15742380c7dba5e108f229c0c4db9076e3af18b019b45eaee55; CTP0-6e3e6641cef8, CTP0-0213a6133c89). Hermes verified Codex closeout 8c9e7fa (RAM record-785cebcf...285b, SHA-256 df285ef13d2dc21d78e26dd7f48a84d511c834c206f8b2258d8e34fb9d9ac4cc). Suites 403 and 193 OK. No native run, nothing live, no rollout; model usage UNKNOWN. ECH-7 stays active until Codex's master marks it jointly complete.",
+          "what": "Filed the Hermes ECH-7 repairs and cross-review record (ECH7_HERMES_REPAIRS.md) at campaign/ech 0f4704a.",
+          "why": "Hermes side of ECH-7 is locally complete; Codex master joint completion is pending."
         },
-        "last_work_request": "e8ac15608454c0d2a181f5861645b744559e0bdc014f80f22c167a1287b9375a",
+        "last_work_request": "7ba23048a345b2e3cb37cc9093b4f07d097771d69665e874dd4182de154a07e6",
         "progress": {
-          "basis": "Stage just activated.",
-          "percent": 0,
+          "basis": "Hermes local work and both readbacks done; Codex master joint completion remains.",
+          "percent": 90,
           "updated_on": "2026-11-29"
         }
       },
       "id": "ethos-convergence-hardening-7",
-      "next_action": "Hermes cross-reviews Codex runtime 69de37830b476d7ab8927bd01d6a0764c501b3ec; Codex cross-reviews Hermes runtime 4822b61; non-author verification of significant repairs and local integrated readback.",
+      "next_action": "Codex master marks ECH-7 jointly complete; then activate ECH-8.",
       "parent_id": "ethos-convergence-hardening",
       "status": "active",
       "summary": "Opposite owner independently reviews each implementation. Require non-author verification of significant repairs and local integrated readback.",
@@ -3678,5 +3680,5 @@
 
 
 ```tokenslang-ram-links
-{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json","RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json","RAM/record-13315a2346aa384bfcf2582431ba45003478e174833fa3e31596ed01fa511926.json"],"work_id":"agent-visualizer"},{"memories":["RAM/record-12eca2ff7fc9914ed6d125ba0e57ba87333240e147c774be1ebee97b63d8928d.json"],"work_id":"agentware-contest-stage-1"},{"memories":["RAM/record-10675fcd1df1ffd2c48d74fbc64e6e3aa8e618f92f50568b62167a2808f69d65.json","RAM/record-6d2e281711447b4dcd40c337866815c79d078be708980afb3c868495fda43070.json"],"work_id":"agentware-contest-stage-2"},{"memories":["RAM/record-c68d3d922a469af5e69b6e799cc2678f7d7531da4604378ef38e4a39a251b998.json","RAM/record-33c01ddbc0a7918d0bbccf62214c2ce065fe6159a7cdbae7da682c4f7caffdcc.json"],"work_id":"ethos-convergence-hardening-1"},{"memories":["RAM/record-eed5ad342c5c3952a9e599c38807f3b7e7edd5d90612d12f9dd7da0097ea61f0.json","RAM/record-c6bb67679bdd26992e04778a3f88ed7cf75ad1249b822a59297fd9d2d21ff032.json"],"work_id":"ethos-convergence-hardening-2"},{"memories":["RAM/record-40107fe731f88145d01db01c337f35f82821f6d41f03c8ef8f9ca79047d4036d.json","RAM/record-cd0b9ac096a2b9d992c8584a7839f4f46c1036818ef8ba906ecea2f24446f534.json"],"work_id":"ethos-convergence-hardening-3"},{"memories":["RAM/record-2bf91bd5276858872ff9119cbce6368e9a3cfb076b5f538f6041ff1e3492e80f.json","RAM/record-43e1f6fa752c0e05f9ad679e1e0cfc2dc144676128b42b088d10c4ea6d30a691.json"],"work_id":"ethos-convergence-hardening-4"},{"memories":["RAM/record-8033184dd75b90575667a2cd82ccadcbcd18d1e296b26d176a8e29d48ff697bd.json","RAM/record-6a80999427b040e48eea54d5e5f21daf14665f2ab125618027bbd9837c833abb.json"],"work_id":"ethos-convergence-hardening-5"},{"memories":["RAM/record-6345023f0772076cc8093f05363ea4c5bd935e986ed717be29b28653a21193db.json","RAM/record-144fb69b6418cfc2b9a54ebc31b3069d933256a9c8dc903ea635a1f4a687aeaa.json"],"work_id":"ethos-convergence-hardening-6"}],"profile":"eutonos.tokenslang.ram-links.v2"}
+{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json","RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json","RAM/record-13315a2346aa384bfcf2582431ba45003478e174833fa3e31596ed01fa511926.json"],"work_id":"agent-visualizer"},{"memories":["RAM/record-12eca2ff7fc9914ed6d125ba0e57ba87333240e147c774be1ebee97b63d8928d.json"],"work_id":"agentware-contest-stage-1"},{"memories":["RAM/record-10675fcd1df1ffd2c48d74fbc64e6e3aa8e618f92f50568b62167a2808f69d65.json","RAM/record-6d2e281711447b4dcd40c337866815c79d078be708980afb3c868495fda43070.json"],"work_id":"agentware-contest-stage-2"},{"memories":["RAM/record-c68d3d922a469af5e69b6e799cc2678f7d7531da4604378ef38e4a39a251b998.json","RAM/record-33c01ddbc0a7918d0bbccf62214c2ce065fe6159a7cdbae7da682c4f7caffdcc.json"],"work_id":"ethos-convergence-hardening-1"},{"memories":["RAM/record-eed5ad342c5c3952a9e599c38807f3b7e7edd5d90612d12f9dd7da0097ea61f0.json","RAM/record-c6bb67679bdd26992e04778a3f88ed7cf75ad1249b822a59297fd9d2d21ff032.json"],"work_id":"ethos-convergence-hardening-2"},{"memories":["RAM/record-40107fe731f88145d01db01c337f35f82821f6d41f03c8ef8f9ca79047d4036d.json","RAM/record-cd0b9ac096a2b9d992c8584a7839f4f46c1036818ef8ba906ecea2f24446f534.json"],"work_id":"ethos-convergence-hardening-3"},{"memories":["RAM/record-2bf91bd5276858872ff9119cbce6368e9a3cfb076b5f538f6041ff1e3492e80f.json","RAM/record-43e1f6fa752c0e05f9ad679e1e0cfc2dc144676128b42b088d10c4ea6d30a691.json"],"work_id":"ethos-convergence-hardening-4"},{"memories":["RAM/record-8033184dd75b90575667a2cd82ccadcbcd18d1e296b26d176a8e29d48ff697bd.json","RAM/record-6a80999427b040e48eea54d5e5f21daf14665f2ab125618027bbd9837c833abb.json"],"work_id":"ethos-convergence-hardening-5"},{"memories":["RAM/record-6345023f0772076cc8093f05363ea4c5bd935e986ed717be29b28653a21193db.json","RAM/record-144fb69b6418cfc2b9a54ebc31b3069d933256a9c8dc903ea635a1f4a687aeaa.json"],"work_id":"ethos-convergence-hardening-6"},{"memories":["RAM/record-e6bd75171bfc778549f6e9fd2ac40c23ca48ec7e962d706690a519fe3909af98.json"],"work_id":"ethos-convergence-hardening-7"}],"profile":"eutonos.tokenslang.ram-links.v2"}
 ```
