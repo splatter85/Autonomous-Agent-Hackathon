@@ -42,6 +42,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'runtime' / 'ethos'))
 from local_files import is_redirected, order_header, regular_file  # noqa: E402  (stdlib-only module)
+from objectives import timer_state as run_timer_state  # noqa: E402  (stdlib-only; read only)
 
 PROFILE = 'agent-visualizer.observation-publication.v1'
 SUMMARY_PROFILE = 'hermes-desk-view.summary.v1'
@@ -61,6 +62,7 @@ SERVED_TOPS = ('prototype', 'assets')
 NOT_SERVED_PARTS = {'evidence', 'qa', 'work-notes', 'logs', 'node_modules', 'concepts', 'references', 'provenance'}
 SERVED_SUFFIXES = {'.html', '.js', '.mjs', '.css', '.json', '.png', '.jpg', '.jpeg', '.webp', '.svg', '.gif',
                    '.ico', '.wav', '.mp3', '.ogg', '.woff', '.woff2'}
+TIMER_WORDS = ('none', 'running', 'draining', 'expired')
 CUMULATIVE = ('received', 'completed', 'dispatched', 'delivered')
 IDENT = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}')
 NUMBER = re.compile(r'[0-9]{6,9}')  # the desk's item-number width
@@ -242,7 +244,7 @@ def _objectives(desk, facts, counts, state):
     held = {n for n in (order_number(t.get('order')) for t in parked) if n}
     run = _dict(objectives.get('run'))
     who = run.get('set_by') if isinstance(run.get('set_by'), str) else ''
-    set_by = next((p for p in ('owner', 'role', 'monitor', 'setup', 'local-operator')
+    set_by = next((p for p in ('owner', 'role', 'monitor', 'timer', 'setup', 'local-operator')
                    if who == p or who.startswith(p + ':')), 'other' if who else 'unknown')
     task = objectives.get('current_task') if isinstance(objectives.get('current_task'), dict) else None
     item = order_number(task.get('order')) if task else None
@@ -259,6 +261,11 @@ def _objectives(desk, facts, counts, state):
                  if task else {'phase': 'idle', 'item': None})
     else:
         run_state, phase = 'unknown', None
+    timer = run_timer_state(run)
+    left = timer.get('remaining_seconds')
+    state['timer'] = {'state': timer['state'] if timer['state'] in TIMER_WORDS else 'unknown',
+                      'minutesRemaining': (math.ceil(left / 60) if type(left) is int
+                                           and timer['state'] in ('running', 'draining') else None)}
     facts['completed'] = sorted(closed_orders)
     if phase:
         facts['activity'] = phase
@@ -368,6 +375,7 @@ def read_desk(desk: Path, mailpit: str | None = None) -> tuple[dict, dict]:
     facts, counts, unreadable = {}, {}, []
     state = {'known': set(), 'orders': None, 'objectives': False, 'closed': set(), 'held': set(),
              'run': ('unknown', 'unknown'), 'current': 'unknown', 'replies': None,
+             'timer': {'state': 'unknown', 'minutesRemaining': None},
              'mail': {'checked': bool(mailpit), 'reachable': None, 'total': None, 'unread': None,
                       'repliesFound': None},
              'roles': {'director': 'unknown', 'continuity': 'unknown', 'worker': 'unknown', 'intake': 'unknown'},
@@ -394,6 +402,7 @@ def read_desk(desk: Path, mailpit: str | None = None) -> tuple[dict, dict]:
     summary = {
         'profile': SUMMARY_PROFILE, 'controls': CONTROLS_NOTE,
         'run': {'state': run_state, 'setBy': set_by},
+        'runTimer': state['timer'],
         'currentTask': state['current'] if state['objectives'] else 'unknown',
         'counts': counts, 'roles': state['roles'], 'monitor': state['monitor'], 'mailpit': state['mail'],
         'unreadable': unreadable,

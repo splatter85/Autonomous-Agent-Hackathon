@@ -236,6 +236,29 @@ class DeskFacts(DeskViewBase):
         edit_objectives(self.desk, lambda d: d.update(current_task=None))
         self.assertEqual(desk_view.read_desk(self.desk)[0]['activity'], {'phase': 'idle', 'item': None})
 
+    def test_run_timer_summary_is_fixed_vocabulary(self):
+        init_desk(self.desk)
+        self.assertEqual(desk_view.read_desk(self.desk)[1]['runTimer'], {'state': 'none', 'minutesRemaining': None})
+        now = time.time()
+        timer = {'minutes': 30, 'started_at': now, 'deadline': now + 1500, 'deadline_utc': '2026-11-29T12:00:00Z'}
+        edit_objectives(self.desk, lambda d: d.update(run={
+            'enabled': True, 'owner_hold': False, 'set_by': 'owner:visualizer', 'run_id': 'a' * 32,
+            'timer': timer, 'reason': f'x {MARK}'}))
+        summary = desk_view.read_desk(self.desk)[1]
+        self.assertEqual(summary['runTimer'], {'state': 'running', 'minutesRemaining': 25})
+        desk_view.assert_clean(summary)
+        edit_objectives(self.desk, lambda d: d['run']['timer'].update(deadline=now - 5))
+        self.assertEqual(desk_view.read_desk(self.desk)[1]['runTimer'], {'state': 'draining', 'minutesRemaining': 0})
+        edit_objectives(self.desk, lambda d: d['run'].update(enabled=False, set_by='timer:' + 'a' * 32))
+        facts, summary = desk_view.read_desk(self.desk)
+        self.assertEqual(summary['runTimer'], {'state': 'expired', 'minutesRemaining': None})
+        self.assertEqual(summary['run'], {'state': 'off', 'setBy': 'timer'})
+        self.assertEqual(facts['activity'], {'phase': 'stopped', 'item': None})
+        self.assertNotIn(MARK, json.dumps(summary))
+        edit_objectives(self.desk, lambda d: d.update(run={'enabled': False, 'owner_hold': True, 'set_by': 'owner:x',
+                                                           'run_id': 'a' * 32, 'timer': timer}))
+        self.assertEqual(desk_view.read_desk(self.desk)[1]['runTimer']['state'], 'none', 'a STOP has no timer')
+
     def test_missing_files_are_unknown_not_invented(self):
         self.desk.mkdir()
         facts, summary = desk_view.read_desk(self.desk, 'http://127.0.0.1:9')  # nothing listens on 9

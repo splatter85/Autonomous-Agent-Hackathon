@@ -66,6 +66,9 @@ WATCHED = ('worker', 'intake')
 def wake_text(o: Observation) -> str:
     """The fixed wake, plus item numbers only (never content) when the monitor parked older ones."""
     extra = ''
+    if o.timer_draining:
+        extra += (" The owner's run timer has reached its deadline: finish or checkpoint the current task; "
+                  'do not admit a new order. Run turns off when the task is closed, waiting or paused.')
     if o.task_waiting:
         extra += (' The current task is waiting on a dependency and a complete order is waiting: you may set the '
                   'waiting task aside with objectives.py park and admit the order, then bring it back with '
@@ -885,10 +888,12 @@ async def observe(root: Path, role: str, gw: Gateway, home: Path, state: dict) -
 
     task_waiting = role == 'worker' and task.get('state') == 'waiting'
     paused = objectives.idle_pause(run)
+    # Past the owner's run-timer deadline no new item or order is offered; work already taken continues.
+    no_new_work = objectives.timer_blocks_new_work(run)
     backlog = 0
     passed_over: tuple[str, ...] = ()
     if role == 'intake':
-        waiting = inbox_waiting(root)
+        waiting = [] if no_new_work else inbox_waiting(root)
         backlog = ingest_backlog(root)
         ready = [number for number in waiting if not is_parked(state, f'intake:{number}')]
         passed_over = tuple(number for number in waiting if ready and int(number) < int(ready[0]))
@@ -898,7 +903,7 @@ async def observe(root: Path, role: str, gw: Gateway, home: Path, state: dict) -
         trigger = None
         # A task waiting on a dependency does not hold the line: a new complete order is still offered,
         # and the Worker may park the waiting task (objectives.py park) to admit it.
-        if not running and (not task or task_waiting):
+        if not running and (not task or task_waiting) and not no_new_work:
             trigger, flags = worker_order_scan(root, desk, parked_orders(state))
             passed_over = tuple(f['number'] for f in flags if f.get('parked')) if trigger else ()
         current_work = (bool(task) and not task_waiting) or trigger is not None
@@ -957,7 +962,36 @@ async def observe(root: Path, role: str, gw: Gateway, home: Path, state: dict) -
         worker_continuation=scope, native_input_seq=input_seq, quiet_recovery_origin=quiet_origin,
         idle_pause=paused, work_id=work, retry_in=retry_in, passed_over=passed_over,
         task_waiting=task_waiting and trigger is not None,
+        timer_draining=no_new_work and run.get('enabled') is True,
     )
+
+
+def new_work_identity(identity: str | None) -> bool:
+    """A wake that would take new work: an Intake item or a Worker order (not the current task)."""
+    return isinstance(identity, str) and (identity.startswith('intake:') or identity.startswith('worker:order:'))
+
+
+def settle_run_timer(root: Path, role: str, o: Observation, dry_run: bool, now: float | None = None) -> dict:
+    """The owner's run timer as this cycle sees it, re-read from the desk (never held in memory).
+
+    Past the deadline the run drains: nothing new is offered, and Run is turned off (set_by
+    timer:<run_id>, no owner hold) once the Worker is not mid-turn and has no open active task.
+    Only the Worker's cycle can see both, so only it expires the run; a dry run only reports.
+    """
+    now = time.time() if now is None else now
+    desk = read_json(root / 'current-objectives.json', {})
+    desk = desk if isinstance(desk, dict) and desk.get('schema') == 'ethos.current-objectives.v1' else {}
+    run = desk.get('run') if isinstance(desk.get('run'), dict) else {}
+    timer = objectives.timer_state(run, now)
+    if timer['state'] != 'draining' or role != 'worker':
+        return timer
+    if o.execution in ('active', 'unknown') or not o.route_verified or objectives.draining_work(desk):
+        return dict(timer, waiting_for='active work to finish, checkpoint or pause')
+    if dry_run:
+        return dict(timer, would_expire=True)
+    # Checked again under the objectives lock: only this exact run, past its deadline, never a hold.
+    objectives.expire_timer(root, timer['run_id'], now)
+    return objectives.timer_state(objectives.load(root).get('run'), now)
 
 
 async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool, gateway_for=None) -> dict:
@@ -984,6 +1018,9 @@ async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool
     record = {'role': role, 'identity': identity, 'execution': observation.execution,
               'turn_end': observation.turn_end, 'action': decision.action, 'reason': decision.reason,
               'reference': decision.reference, 'submitted': False}
+    timer = settle_run_timer(root, role, observation, dry_run)
+    if timer['state'] != 'none':
+        record['run_timer'] = timer
     attention = [*notice_attention(root, state, role, write_notes=not dry_run),
                  *retired_attention(state, role, binding)]
     if attention:
@@ -1071,7 +1108,8 @@ async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool
             or not isinstance(owner, dict) or type(expected_revision) is not int
             or owner.get('revision') != expected_revision or role_binding(root, role) != binding
             or not isinstance(owner.get('run'), dict) or owner['run'].get('enabled') is not True
-            or owner['run'].get('owner_hold') is not False):
+            or owner['run'].get('owner_hold') is not False
+            or (new_work_identity(identity) and objectives.timer_blocks_new_work(owner['run']))):
         if previous is None:
             del state['receipts'][identity]
         else:
@@ -1311,7 +1349,10 @@ def status(root: Path) -> int:
         old_state = supervisor.get('state') or child.get('state')
         state = 'not-running' if old_state in ('running', 'restarting') else old_state or 'never-started'
     records = child.get('records') or {}
-    print(json.dumps({'state': state, 'running': running, 'supervisor': supervisor, 'child': child,
+    desk = read_json(root / 'current-objectives.json', {})
+    run_timer = objectives.timer_state(desk.get('run') if isinstance(desk, dict) else None)
+    print(json.dumps({'state': state, 'running': running, 'run_timer': run_timer,
+                      'supervisor': supervisor, 'child': child,
                       'supervisor_lock_live': supervising, 'monitor_lock_live': watching,
                       'stop_flag': stop_requested, 'records': records,
                       'attention': status_attention(root, supervisor, child, records)}, indent=1))
