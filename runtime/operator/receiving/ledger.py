@@ -8,11 +8,11 @@ Model-free. The ledger is one JSON file, output/receiving-ledger.json, in the de
   python -B ledger.py --root DESK current --po PO-1
   python -B ledger.py --root DESK show --order 000003
 
-For email, the reply target must agree in two places: the order's own labelled lines (`From:`,
-`Message-ID:`) and the model-free capture record DESK/sender-records/ORDER.json
-({"schema": "ethos.sender-record.v1", "number", "from", "message_id", "subject"}). From and
-Message-ID must match exactly. Without that record there is no confirmed sender and no reply.
-An address merely mentioned in the order's text is never used.
+For email, the reply target is the model-free capture record DESK/sender-records/ORDER.json
+({"schema": "ethos.sender-record.v1", "number", "from", "message_id", "subject"}). Without it
+there is no confirmed sender and no reply. The order must agree: it must name the recorded sender
+somewhere (prose is fine), and any labelled `From:` / `Message-ID:` line must match the record
+(address case-insensitively, Message-ID exactly). No other address in the order is ever used.
 
 register prints one JSON result. "status" is new, revision, duplicate, stale or already-registered.
 A submission is a duplicate only when its lines, including the raw text of every quantity, equal
@@ -89,21 +89,28 @@ def sender_record(root: Path, order: str) -> dict:
 
 
 def reply_target(root: Path, text: str, order: str) -> dict:
-    """The original sender, Message-ID and subject: the order's labelled lines, confirmed by the capture record."""
-    raw_from, raw_id = order_field(text, 'From'), order_field(text, 'Message-ID')
-    if not raw_from or not raw_id:
-        raise DeskError(f'order {order} has no labelled From: and Message-ID: lines, so the original sender '
-                        'and thread are unknown; ask Intake once, then record a dependency')
-    address = parseaddr(raw_from)[1]
-    if not re.fullmatch(r'[^@\s<>]+@[^@\s<>]+', address or ''):
-        raise DeskError(f'order {order} From: line holds no single address: {raw_from!r}')
-    message_id = raw_id if raw_id.startswith('<') else f'<{raw_id}>'
-    if not re.fullmatch(r'<[^<>\s@]+@[^<>\s@]+>', message_id):
-        raise DeskError(f'order {order} Message-ID: line must look like <local@domain>: {raw_id!r}')
+    """The original sender, Message-ID and subject. The capture record decides; the order must agree.
+
+    The order must name the recorded sender somewhere (Intake may write it in prose). Labelled
+    `From:` / `Message-ID:` lines are optional, but when present they must match the record:
+    the address compared case-insensitively, the Message-ID exactly.
+    """
     captured = sender_record(root, order)
-    if (captured['from'], captured['message_id']) != (address, message_id):
-        raise DeskError(f'order {order} From:/Message-ID: ({address}, {message_id}) do not match the sender record '
-                        f'({captured["from"]}, {captured["message_id"]}); no reply until they agree')
+    address, message_id = captured['from'], captured['message_id']
+    if not re.fullmatch(r'[^@\s<>]+@[^@\s<>]+', address):
+        raise DeskError(f'sender record for order {order} holds no single address: {address!r}')
+    if not re.fullmatch(r'<[^<>\s@]+@[^<>\s@]+>', message_id):
+        raise DeskError(f'sender record for order {order} Message-ID must look like <local@domain>: {message_id!r}')
+    if address.casefold() not in text.casefold():
+        raise DeskError(f'order {order} does not name the recorded sender {address}, so the order and the sender '
+                        'record do not match; no reply until they agree')
+    raw_from, raw_id = order_field(text, 'From'), order_field(text, 'Message-ID')
+    if raw_from is not None and parseaddr(raw_from)[1].casefold() != address.casefold():
+        raise DeskError(f'order {order} From: ({raw_from}) does not match the sender record ({address}); '
+                        'no reply until they agree')
+    if raw_id is not None and (raw_id if raw_id.startswith('<') else f'<{raw_id}>') != message_id:
+        raise DeskError(f'order {order} Message-ID: ({raw_id}) does not match the sender record ({message_id}); '
+                        'no reply until they agree')
     subject = captured['subject'] or order_field(text, 'Subject')
     return {'to': address, 'message_id': message_id, 'subject': _single_line('subject', subject) if subject else None}
 
@@ -137,7 +144,7 @@ def register(root: Path, *, order: str, slip, po: str, shipment: str, route: str
     reply = None
     if route == 'email':
         reply = dict(reply_target(root, text, order), state='none')
-        if sender is not None and sender.strip() != reply['to']:
+        if sender is not None and sender.strip().casefold() != reply['to'].casefold():
             raise DeskError(f'order {order} From: is {reply["to"]}, not {sender}; only the original sender is answered')
         if message_id is not None and f'<{message_id.strip().strip("<>")}>' != reply['message_id']:
             raise DeskError(f'order {order} Message-ID: is {reply["message_id"]}, not {message_id}')

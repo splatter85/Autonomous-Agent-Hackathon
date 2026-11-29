@@ -10,7 +10,7 @@ After the report is written and verified, for an order that [Match the shipment]
 
 ## Inputs and outputs
 
-- **In:** the order number; the reply body, which you write to a file in `output/` (for example `output/replies/000003-body.txt`); the original sender, exactly as registered: the order's labelled `From:` line, confirmed by the model-free sender record `DESK/sender-records/N.json` (see [Match the shipment](MATCH_SHIPMENT.md)); the desk's own sandbox address (the mailbox the inbox reads); the loopback SMTP host and port of the desk's Mailpit.
+- **In:** the order number; the reply body, which you write to a file in `output/` (for example `output/replies/000003-body.txt`); the original sender, exactly as registered from the model-free sender record `DESK/sender-records/N.json`, which the order must agree with (see [Match the shipment](MATCH_SHIPMENT.md)); the desk's own sandbox address (the mailbox the inbox reads); the loopback SMTP host and port of the desk's Mailpit.
 - **Out:** for email, one message with `In-Reply-To` and `References` set to the original Message-ID, a copy at `output/replies/N.eml`, and the reply state in the ledger. For a desk drop, the report at its output path and nothing sent.
 
 ## Needs

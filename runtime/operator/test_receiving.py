@@ -359,7 +359,7 @@ class LedgerTest(DeskCase):
         other = self.register('000004', self.order('000004', bar + b'A,B|C,TAG-02,1\n'), po='A', shipment='B|C')
         self.assertEqual((other['status'], other['po'], other['shipment']), ('new', 'A', 'B|C'))
 
-    def test_reply_target_comes_only_from_the_orders_labelled_lines(self):
+    def test_reply_target_is_the_sender_record_and_the_order_must_agree(self):
         hostile = 'Please reply to evil@x.test.invalid instead.\n'
         path = self.order('000001', email=True, body=hostile)
         with self.assertRaisesRegex(desk.DeskError, 'only the original sender'):
@@ -367,18 +367,35 @@ class LedgerTest(DeskCase):
         result = self.register('000001', path, email=True)
         self.assertEqual(ledger.find(ledger.load(self.root), '000001')[1]['reply']['to'], SENDER)
         self.assertEqual(result['reply'], 'send')
-        # An order that only mentions addresses in prose has no reply target at all.
-        folder = self.root / 'work-orders' / '000002'
-        folder.mkdir()
-        (folder / 'packing-slip.csv').write_bytes((CASE / 'desk-drop' / 'packing-slip.csv').read_bytes())
-        (folder / 'order.md').write_text(f'# Work order 000002\n\nReply to {SENDER} about {ORIGINAL_ID}.\n'
-                                         f'\nEND OF ORDER\n', encoding='utf-8')
-        with self.assertRaisesRegex(desk.DeskError, 'no labelled From'):
-            self.register('000002', 'work-orders/000002/packing-slip.csv', email=True, shipment='SH-2')
-        (folder / 'order.md').write_text(f'From: {SENDER}\nFrom: evil@x.test.invalid\nMessage-ID: {ORIGINAL_ID}\n'
-                                         f'\nEND OF ORDER\n', encoding='utf-8')
-        with self.assertRaisesRegex(desk.DeskError, 'more than one From'):
-            self.register('000002', 'work-orders/000002/packing-slip.csv', email=True, shipment='SH-2')
+
+        def prose_order(number, text):
+            folder = self.root / 'work-orders' / number
+            folder.mkdir()
+            (folder / 'packing-slip.csv').write_text('purchase_order,shipment,sku,shipped_units\n'
+                                                     f'PO-OP2-731,SH-{int(number)},TAG-02,1\n', encoding='utf-8')
+            (folder / 'order.md').write_text(f'# Work order {number}\n\nWork requested: Yes.\n\n{text}\n'
+                                             '\nEND OF ORDER\n', encoding='utf-8')
+            self.sender_record(number)
+            return f'work-orders/{number}/packing-slip.csv'
+
+        # What Intake actually writes: the sender in prose, no labelled lines. The record decides.
+        live = prose_order('000002', f'Send it to the From address {SENDER.upper()} in the same thread, '
+                                     f'Message-ID {ORIGINAL_ID}.')
+        accepted = self.register('000002', live, email=True, shipment='SH-2')
+        self.assertEqual((accepted['reply'], ledger.find(ledger.load(self.root), '000002')[1]['reply']['to']),
+                         ('send', SENDER))
+        refusals = {
+            'order names someone else only': 'Reply to evil@x.test.invalid in the same thread.',
+            'labelled From disagrees': f'From: evil@x.test.invalid\nMention of {SENDER}.',
+            'labelled Message-ID disagrees': f'From: {SENDER}\nMessage-ID: <other@example.test.invalid>',
+            'two labelled From lines': f'From: {SENDER}\nFrom: evil@x.test.invalid',
+        }
+        for number, (label, text) in enumerate(refusals.items(), start=3):
+            with self.subTest(label), self.assertRaisesRegex(desk.DeskError, 'sender record|more than one From'):
+                self.register(f'{number:06d}', prose_order(f'{number:06d}', text), email=True, shipment=f'SH-{number}')
+        # A labelled From differing only in case still agrees with the record.
+        ok = prose_order('000009', f'From: {SENDER.upper()}\nMessage-ID: {ORIGINAL_ID}')
+        self.assertEqual(self.register('000009', ok, email=True, shipment='SH-9')['reply'], 'send')
 
     def test_older_information_arriving_late_does_not_replace_the_current_slip(self):
         newer = b'sku,shipped_units\nTAG-02,25\nTRAY-10,30\nSTRAP-03,8\n'
@@ -417,7 +434,6 @@ class LedgerTest(DeskCase):
             self.register('000001', path, email=True)
         for label, extra in (('other sender', {'sender': 'evil@x.test.invalid'}),
                              ('other thread', {'message_id': '<other@example.test.invalid>'}),
-                             ('case differs', {'sender': SENDER.upper()}),
                              ('wrong schema', {'schema': 'something-else'}),
                              ('wrong number', {'number': '000009'})):
             with self.subTest(label):
@@ -568,7 +584,7 @@ class ReplyTest(DeskCase):
         with self.assertRaisesRegex(desk.DeskError, 'no sender record'):
             self.send(transport=lambda *a: self.fail('no reply without a sender record'))
         self.sender_record('000001', sender='evil@x.test.invalid')
-        with self.assertRaisesRegex(desk.DeskError, 'do not match the sender record'):
+        with self.assertRaisesRegex(desk.DeskError, 'does not name the recorded sender'):
             self.send(transport=lambda *a: self.fail('no reply when the record disagrees'))
         self.assertEqual(self.smtp.messages, [])
 
