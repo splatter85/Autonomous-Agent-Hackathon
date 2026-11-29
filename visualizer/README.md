@@ -14,7 +14,7 @@ The canonical viewer stays in this repository's `visualizer/`. Each entry owns i
 
 Package D adds P34 safe camera closeups and P40 source-specific physical access to Intake/Pending, Completed, Dispatch, Review, Director and Continuity. The 75 selected runtime blobs still match qualified D production `900276b04b60e148d2acfbd8a57165160c999730`. Its [closeout](prototype/work-notes/polish-d-closeout.md) and [full qualification](prototype/evidence/polish-d3/README.md) remain authoritative for animation and same-machine performance.
 
-C21 verifies six actual historical Hermes order/task joins, four recomputed reports and three independent destination receipts. A maintained producer with trustworthy scope, watermark and freshness is still unavailable, so the viewer's live reader remains disabled. Owner visual acceptance, music selection, listening and fatigue remain open. The separate Codex backup was inspected read-only and has not received a release copy in C21.
+C21 verifies six actual historical Hermes order/task joins, four recomputed reports and three independent destination receipts. A later upstream commit adds the Hermes read-only desk-view adapter. Its [actual source-to-screen check](prototype/work-notes/c21-adapter-qualification.md) passed for the observed stable desk, including interrupted-poll recovery. AV16 remains open for incomplete-source handling, consistent cuts and restart history; the canonical static viewer still starts disabled. Owner visual acceptance, music selection, listening and fatigue remain open. The separate Codex backup was inspected read-only and has not received a release copy in C21.
 
 ## Historical C19 release candidate
 

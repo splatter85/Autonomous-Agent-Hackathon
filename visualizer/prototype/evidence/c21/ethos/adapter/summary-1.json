@@ -1,0 +1,60 @@
+{
+ "profile": "hermes-desk-view.summary.v1",
+ "controls": "STOP and start are signed owner commands (owner_controls.py sign-control or the Worker chat). This page cannot send them.",
+ "run": {
+  "state": "off",
+  "setBy": "role"
+ },
+ "currentTask": null,
+ "counts": {
+  "received": 29,
+  "inboxWaiting": 0,
+  "noWork": 1,
+  "senderRecords": 16,
+  "completed": 27,
+  "closedTasks": 28,
+  "parkedTasks": 0,
+  "ordersWritten": 29,
+  "ordersReady": 25,
+  "ordersUnreadable": 0,
+  "pending": 0,
+  "reviews": 25,
+  "ledgerOrders": 11,
+  "ledgerUnmatched": 0,
+  "shipments": 7,
+  "repliesSent": 6,
+  "repliesUncertain": 0,
+  "repliesPending": 0,
+  "repliesNotSent": 0,
+  "repliesNone": 5
+ },
+ "roles": {
+  "director": "unknown",
+  "continuity": "unknown",
+  "worker": {
+   "execution": "idle",
+   "lastAction": "wait"
+  },
+  "intake": {
+   "execution": "idle",
+   "lastAction": "wait"
+  }
+ },
+ "monitor": {
+  "state": "running",
+  "ageSeconds": 20,
+  "supervisor": "running",
+  "attention": 0,
+  "parked": 0
+ },
+ "mailpit": {
+  "checked": true,
+  "reachable": true,
+  "total": 30,
+  "unread": 3,
+  "repliesFound": 6
+ },
+ "unreadable": [],
+ "generatedAt": "2026-11-29T16:18:54.199Z",
+ "viewerRun": "c21-stage4-desk"
+}

@@ -1,0 +1,258 @@
+{
+  "browser": "147.0.7727.15",
+  "realClock": true,
+  "actualLoopbackGet": true,
+  "setup": {
+    "enabled": true,
+    "endpoint": "/observations.json",
+    "provenance": "producer",
+    "producer": "hermes-desk-view",
+    "version": 2,
+    "scope": {
+      "source": "hermes-desk",
+      "run": "view-1795969136",
+      "worker": "worker",
+      "queue": "receiving"
+    }
+  },
+  "current": {
+    "badge": "ETHOS observations · Current",
+    "counts": "Pending 0 · Received 29 · Completed 27 · Needs review 25",
+    "sourceStatus": "ETHOS observations hermes-desk / view-1795969136. Current. Worker worker, queue receiving. Facets have separate availability.",
+    "workSource": "ETHOS observations · Current · Source hermes-desk · Run view-1795969136 · Worker worker · Queue receiving · Position 1 · Director: unavailable · Continuity: unavailable",
+    "activity": "Stopped · ETHOS observations",
+    "scope": {
+      "source": "hermes-desk",
+      "run": "view-1795969136",
+      "worker": "worker",
+      "queue": "receiving"
+    },
+    "cursor": 1,
+    "quality": {
+      "received": "current",
+      "completed": "current",
+      "reviews": "current",
+      "dispatched": "current",
+      "delivered": "current",
+      "director": "unavailable",
+      "continuity": "unavailable",
+      "activity": "current",
+      "workerQueue": "current",
+      "assignmentOrigins": "unavailable"
+    },
+    "received": 29,
+    "completed": 27,
+    "pending": 0,
+    "reviewCount": 25,
+    "dispatched": 6,
+    "delivered": 6,
+    "director": null,
+    "continuity": null,
+    "assignmentOriginsQuality": "unavailable"
+  },
+  "clientOnlyInterruptedRequests": 1,
+  "stale": {
+    "badge": "ETHOS observations · Last known",
+    "counts": "Pending 0 (last known) · Received 29 (last known) · Completed 27 (last known) · Needs review 25 (last known)",
+    "sourceStatus": "ETHOS observations hermes-desk / view-1795969136. Last known. Worker worker, queue receiving. Facets have separate availability.",
+    "workSource": "ETHOS observations · Last known · Source hermes-desk · Run view-1795969136 · Worker worker · Queue receiving · Position 1 · Director: unavailable · Continuity: unavailable",
+    "activity": "Stopped (last known) · ETHOS observations",
+    "scope": {
+      "source": "hermes-desk",
+      "run": "view-1795969136",
+      "worker": "worker",
+      "queue": "receiving"
+    },
+    "cursor": 1,
+    "quality": {
+      "received": "stale",
+      "completed": "stale",
+      "reviews": "stale",
+      "dispatched": "stale",
+      "delivered": "stale",
+      "director": "unavailable",
+      "continuity": "unavailable",
+      "activity": "stale",
+      "workerQueue": "stale",
+      "assignmentOrigins": "unavailable"
+    },
+    "received": 29,
+    "completed": 27,
+    "pending": 0,
+    "reviewCount": 25,
+    "dispatched": 6,
+    "delivered": 6,
+    "director": null,
+    "continuity": null,
+    "assignmentOriginsQuality": "unavailable"
+  },
+  "recovered": {
+    "badge": "ETHOS observations · Current",
+    "counts": "Pending 0 · Received 29 · Completed 27 · Needs review 25",
+    "sourceStatus": "ETHOS observations hermes-desk / view-1795969136. Current. Worker worker, queue receiving. Facets have separate availability.",
+    "workSource": "ETHOS observations · Current · Source hermes-desk · Run view-1795969136 · Worker worker · Queue receiving · Position 1 · Director: unavailable · Continuity: unavailable",
+    "activity": "Stopped · ETHOS observations",
+    "scope": {
+      "source": "hermes-desk",
+      "run": "view-1795969136",
+      "worker": "worker",
+      "queue": "receiving"
+    },
+    "cursor": 1,
+    "quality": {
+      "received": "current",
+      "completed": "current",
+      "reviews": "current",
+      "dispatched": "current",
+      "delivered": "current",
+      "director": "unavailable",
+      "continuity": "unavailable",
+      "activity": "current",
+      "workerQueue": "current",
+      "assignmentOrigins": "unavailable"
+    },
+    "received": 29,
+    "completed": 27,
+    "pending": 0,
+    "reviewCount": 25,
+    "dispatched": 6,
+    "delivered": 6,
+    "director": null,
+    "continuity": null,
+    "assignmentOriginsQuality": "unavailable"
+  },
+  "first": {
+    "generatedAt": "2026-11-29T16:18:56.770Z",
+    "expiresAt": "2026-11-29T16:19:56.770Z",
+    "seq": 1
+  },
+  "afterRecovery": {
+    "generatedAt": "2026-11-29T16:19:00.835Z",
+    "expiresAt": "2026-11-29T16:20:00.835Z",
+    "seq": 1
+  },
+  "entries": {
+    "all": {
+      "total": 54,
+      "stage4": [
+        {
+          "id": "work:000024",
+          "label": "000024, Completed"
+        },
+        {
+          "id": "work:000025",
+          "label": "000025, Completed"
+        },
+        {
+          "id": "work:000026",
+          "label": "000026, Completed"
+        },
+        {
+          "id": "work:000027",
+          "label": "000027, Completed"
+        },
+        {
+          "id": "work:000028",
+          "label": "000028, Completed"
+        },
+        {
+          "id": "work:000029",
+          "label": "000029, Completed"
+        },
+        {
+          "id": "review:r-000024-1",
+          "label": "r-000024-1, Needs review"
+        },
+        {
+          "id": "review:r-000024-2",
+          "label": "r-000024-2, Needs review"
+        },
+        {
+          "id": "review:r-000024-3",
+          "label": "r-000024-3, Needs review"
+        },
+        {
+          "id": "review:r-000024-4",
+          "label": "r-000024-4, Needs review"
+        },
+        {
+          "id": "review:r-000025-1",
+          "label": "r-000025-1, Needs review"
+        }
+      ]
+    },
+    "completed": {
+      "total": 27,
+      "stage4": [
+        {
+          "id": "work:000024",
+          "label": "000024, Completed"
+        },
+        {
+          "id": "work:000025",
+          "label": "000025, Completed"
+        },
+        {
+          "id": "work:000026",
+          "label": "000026, Completed"
+        },
+        {
+          "id": "work:000027",
+          "label": "000027, Completed"
+        },
+        {
+          "id": "work:000028",
+          "label": "000028, Completed"
+        },
+        {
+          "id": "work:000029",
+          "label": "000029, Completed"
+        }
+      ]
+    },
+    "dispatch": {
+      "total": 6,
+      "stage4": [
+        {
+          "id": "transfer:t-000024",
+          "label": "t-000024, Dispatched"
+        },
+        {
+          "id": "transfer:t-000026",
+          "label": "t-000026, Dispatched"
+        },
+        {
+          "id": "transfer:t-000028",
+          "label": "t-000028, Dispatched"
+        }
+      ]
+    },
+    "review": {
+      "total": 25,
+      "stage4": [
+        {
+          "id": "review:r-000024-1",
+          "label": "r-000024-1, Needs review"
+        },
+        {
+          "id": "review:r-000024-2",
+          "label": "r-000024-2, Needs review"
+        },
+        {
+          "id": "review:r-000024-3",
+          "label": "r-000024-3, Needs review"
+        },
+        {
+          "id": "review:r-000024-4",
+          "label": "r-000024-4, Needs review"
+        },
+        {
+          "id": "review:r-000025-1",
+          "label": "r-000025-1, Needs review"
+        }
+      ]
+    }
+  },
+  "errors": [],
+  "failures": []
+}

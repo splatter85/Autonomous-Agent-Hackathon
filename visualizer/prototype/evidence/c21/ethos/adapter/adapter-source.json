@@ -1,0 +1,42 @@
+{
+  "upstream": "2766a13ae79be767aee4ee53823f7bfcdc59641e",
+  "gitBlobAndRawSha256": {
+    "tools/desk_view.py": {
+      "gitBlob": "36f8b9b4f4643c21b9985a6e943dd6d0e51d66e9",
+      "sha256": "d58a69a9611d4adba50b987ce67798f2ba3d1a9717ec5e283c7ddb627458483d"
+    },
+    "runtime/ethos/local_files.py": {
+      "gitBlob": "f3b893c46c60d23bdd799531d03ed8090c5e4971",
+      "sha256": "30a37e3bf0c8582ddc34c0b96520e1371ae9992191f8e210d2f607d3f991bae7"
+    },
+    "docs/DESK_VIEW.md": {
+      "gitBlob": "26177e86c4a622deba8327ecc087dd5045552748",
+      "sha256": "2aa7286e4b0df4ab5622fed6aaf8d078ffe2def489e2a47bcde53f62f26c7962"
+    },
+    "runtime/operator/desk_view_reader_check.mjs": {
+      "gitBlob": "a1f34c1f1c93619f16c634c673d009b8ec0d83a1",
+      "sha256": "df3b85b9ddb51bfebfda64a1211cdf846b633e9247e7320f86e013baf6f9bedb"
+    },
+    "runtime/operator/test_desk_view.py": {
+      "gitBlob": "cf3dee143187ee40a86b12eedc9be381cc3d023c",
+      "sha256": "4bc0d65819d2fc46fd08240374eb6705e9cddf7d76e3c9a3e186acb02c8bd5dd"
+    }
+  },
+  "symbolsAtUpstream": {
+    "SOURCE, WORKER": 50,
+    "def _items": 218,
+    "def _objectives": 235,
+    "def _queue": 269,
+    "def _ledger": 297,
+    "def _mailpit": 330,
+    "def read_desk": 364,
+    "class Publisher": 429,
+    "def resume": 441,
+    "def _regressed": 461,
+    "def publish": 469,
+    "class DeskView": 551,
+    "def current": 560,
+    "def make_server": 637,
+    "def main": 655
+  }
+}

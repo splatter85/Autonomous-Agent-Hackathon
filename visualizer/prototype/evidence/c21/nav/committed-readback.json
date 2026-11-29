@@ -1,0 +1,131 @@
+{
+  "schema": "c21-committed-nav-independent-readback.v1",
+  "observed_utc": "2026-11-29T16:10:58.018250+00:00",
+  "host": "Windows Splatter",
+  "nav_commit": "2d60f1ae950157703d8d18e2534f0ff80bddc7d3",
+  "frozen_source": "22ddd4b7f257e2e5a4b9d08b360d6a77866e1172",
+  "source_fingerprint": "90eaf546eb48099622650bbe54073c39abd6a88e601f8498c43cc8678fdbc24a",
+  "run": "c21-visualizer-delivery-20261129",
+  "mode": "correction",
+  "queue_state": "queue-complete",
+  "source_correction_records_verified_against_submitted_text": [
+    "GAP-bootstrap",
+    "JRN-visualizer-av-qualification",
+    "JRN-visualizer-observations",
+    "SRC-visualizer-awareness",
+    "SRC-visualizer-campaign",
+    "SRC-visualizer-rig",
+    "SRC-visualizer-sound",
+    "SURF-operators-workshop"
+  ],
+  "unselected_records_content_and_map_match": [
+    "SRC-bench-evidence",
+    "SRC-ethos-rule-books",
+    "SRC-prompt-sequence",
+    "SRC-shared-inbox"
+  ],
+  "native_unresolved_paths": [],
+  "native_unresolved_records": [],
+  "queries": [
+    {
+      "query": "C21 integration",
+      "expected_first": "SRC-visualizer-campaign",
+      "actual_first": "SRC-visualizer-campaign",
+      "binding_counts": {
+        "unchanged-from-run-baseline": 7
+      },
+      "route_count": 7,
+      "review": "candidate",
+      "record_revision": "90eaf546eb48099622650bbe54073c39abd6a88e601f8498c43cc8678fdbc24a"
+    },
+    {
+      "query": "pinned viewer export",
+      "expected_first": "SRC-visualizer-campaign",
+      "actual_first": "SRC-visualizer-campaign",
+      "binding_counts": {
+        "unchanged-from-run-baseline": 7
+      },
+      "route_count": 7,
+      "review": "candidate",
+      "record_revision": "90eaf546eb48099622650bbe54073c39abd6a88e601f8498c43cc8678fdbc24a"
+    },
+    {
+      "query": "physical status",
+      "expected_first": "SURF-operators-workshop",
+      "actual_first": "SURF-operators-workshop",
+      "binding_counts": {
+        "unchanged-from-run-baseline": 9
+      },
+      "route_count": 9,
+      "review": "candidate",
+      "record_revision": "90eaf546eb48099622650bbe54073c39abd6a88e601f8498c43cc8678fdbc24a"
+    },
+    {
+      "query": "Stage 4 destination readback",
+      "expected_first": "JRN-visualizer-observations",
+      "actual_first": "JRN-visualizer-observations",
+      "binding_counts": {
+        "unchanged-from-run-baseline": 10
+      },
+      "route_count": 10,
+      "review": "candidate",
+      "record_revision": "90eaf546eb48099622650bbe54073c39abd6a88e601f8498c43cc8678fdbc24a"
+    },
+    {
+      "query": "C20 frozen qualification",
+      "expected_first": "JRN-visualizer-av-qualification",
+      "actual_first": "JRN-visualizer-av-qualification",
+      "binding_counts": {
+        "unchanged-from-run-baseline": 11
+      },
+      "route_count": 11,
+      "review": "candidate",
+      "record_revision": "90eaf546eb48099622650bbe54073c39abd6a88e601f8498c43cc8678fdbc24a"
+    },
+    {
+      "query": "P34 camera closeups",
+      "expected_first": "SRC-visualizer-rig",
+      "actual_first": "SRC-visualizer-rig",
+      "binding_counts": {
+        "unchanged-from-run-baseline": 15
+      },
+      "route_count": 15,
+      "review": "candidate",
+      "record_revision": "90eaf546eb48099622650bbe54073c39abd6a88e601f8498c43cc8678fdbc24a"
+    },
+    {
+      "query": "room and surface acoustics",
+      "expected_first": "SRC-visualizer-sound",
+      "actual_first": "SRC-visualizer-sound",
+      "binding_counts": {
+        "unchanged-from-run-baseline": 10
+      },
+      "route_count": 10,
+      "review": "candidate",
+      "record_revision": "90eaf546eb48099622650bbe54073c39abd6a88e601f8498c43cc8678fdbc24a"
+    },
+    {
+      "query": "Entertainment Director",
+      "expected_first": "SRC-visualizer-awareness",
+      "actual_first": "SRC-visualizer-awareness",
+      "binding_counts": {
+        "unchanged-from-run-baseline": 8
+      },
+      "route_count": 8,
+      "review": "candidate",
+      "record_revision": "90eaf546eb48099622650bbe54073c39abd6a88e601f8498c43cc8678fdbc24a"
+    },
+    {
+      "query": "maintained publisher gap",
+      "expected_first": "GAP-bootstrap",
+      "actual_first": "GAP-bootstrap",
+      "binding_counts": {
+        "unchanged-from-run-baseline": 7
+      },
+      "route_count": 7,
+      "review": "gap",
+      "record_revision": "90eaf546eb48099622650bbe54073c39abd6a88e601f8498c43cc8678fdbc24a"
+    }
+  ],
+  "semantic_scope": "Eight specified records independently compared with the approved report. Four unselected records kept their prior text and owner. Durable map/source readback is distinct from universal semantic coverage."
+}

@@ -1,12 +1,12 @@
 # The Operator’s Workshop — animated agent prototype
 
-Four selectable robots work at one calibrated desk in Bright studio, Teal study, Orbit observatory or Glasshouse atelier, with independent desk and tube finishes. The application runs entirely in the browser and needs no installed packages. Its work cycles are explicitly authored demonstrations. A separate observation inspector accepts sanitized exports and displays their settled facts. **No live ETHOS or Hermes runtime is connected.**
+Four selectable robots work at one calibrated desk in Bright studio, Teal study, Orbit observatory or Glasshouse atelier, with independent desk and tube finishes. The application runs entirely in the browser and needs no installed packages. Its work cycles are explicitly authored demonstrations. A separate observation inspector accepts sanitized exports and displays their settled facts. **The canonical static preview starts without an ETHOS or Hermes connection.** The entry-owned adapter can attach an explicitly configured read-only feed.
 
 ## Current delivery and entry packaging
 
 C21 preserves the qualified Package D runtime and adds independently verified packaging. The [current closeout](work-notes/c21-closeout.md) and [evidence index](evidence/c21/README.md) distinguish engineering qualification, native filing, publication, actual destination checks and remaining acceptance. Use the [distribution guide](../RUNTIME_DISTRIBUTION.md) to export a commit-pinned viewer for either entry. Runtime and animation changes remain canonical; each desk's read-only adapter stays with that entry. A release copy can be served independently and does not depend on the canonical checkout at run time.
 
-The actual Hermes Stage4 destination has been independently checked. A maintained producer and live source-to-screen trace are still missing; the default observation configuration remains disabled.
+The actual Hermes Stage4 destination has been independently checked. The later Hermes adapter passed a bounded real source-to-screen check and poll recovery; [coverage, consistent-cut and restart qualification](work-notes/c21-adapter-qualification.md) remain open. The default static observation configuration remains disabled.
 
 ## Open it
 
@@ -43,7 +43,7 @@ The source badge identifies **Demonstration · No live connection** on initial l
 
 Eyes lead registered head turns toward the intake, held page, work surface and outgoing capsule. Atlas’s optic moves independently inside its fixed aperture in front, sideways and downward views. A queued demonstration arrival can attract the robot’s gaze while the current nib remains on the page. The active sheet and work owner stay unchanged. Pixel is the most playful, Sonny more measured, Atlas led by its optic, and C-3PO the most restrained. Stable internal rig IDs remain pixel/nexus/atlas/aureus.
 
-Primary choreography owns hands and objects. Environmental reactions affect head and gaze; optional acting is composed over that pose. Pen play is permitted only during a lifted-nib interval and returns to the original grip before writing resumes. Confirmed idle retains the existing relaxation, doze and wake behavior. Neither a cosmetic glance nor a hum emits a receipt, completion, consultation or other factual event. Imported observations remain settled and silent. No live producer has been added.
+Primary choreography owns hands and objects. Environmental reactions affect head and gaze; optional acting is composed over that pose. Pen play is permitted only during a lifted-nib interval and returns to the original grip before writing resumes. Confirmed idle retains the existing relaxation, doze and wake behavior. Neither a cosmetic glance nor a hum emits a receipt, completion, consultation or other factual event. Imported observations remain settled and silent. The separately supplied Hermes adapter and its current qualification are described above.
 
 The sound families are original, seeded synthesis in `sound.js`, with four variants and cast-specific robot voices. They require no downloads, paid service, model API or ongoing connection. [Sound provenance and reproducible recordings](work-notes/sound-av11.md) preserve source hashes, authoring details, recipes and measured levels. Pause, stop, reset, appearance changes and browser visibility changes cancel or fade active sound without a replay backlog. Reduced motion suppresses decorative cue bursts while preserving explicit role indicators.
 

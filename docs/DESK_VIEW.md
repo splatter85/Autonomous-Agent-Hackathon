@@ -1,19 +1,23 @@
 # Desk view
 
-`tools/desk_view.py` shows a receiving desk's live state in the Operator's Workshop viewer. It only reads. It never writes to the desk, Hermes, Mailpit or any running process.
+`tools/desk_view.py` is the Hermes receiving desk's read-only adapter. It serves the Operator's Workshop viewer and its observation feed on numeric loopback. The canonical viewer lives in `visualizer/`. Each entry packages a copy of that viewer and owns the adapter for its desk.
 
-## How to run it
+## Serve a pinned release
+
+Run these commands from the canonical checkout. Set `DESK` to the existing Hermes desk and `RELEASE_DIR` to an existing release directory outside both the desk and the source checkout. Its `viewer` child must be new for a fresh export. Select the full 40-character viewer commit intended for the release. The example uses the Windows-qualified C21 exporter commit. [Distribution and refresh guide](../visualizer/RUNTIME_DISTRIBUTION.md)
 
 ```sh
-# Serve the viewer and the live feed (loopback only), then open http://127.0.0.1:8765/
-python -B tools/desk_view.py --root "$DESK" --mailpit http://127.0.0.1:PORT --serve
+VIEWER_REV=b9de16bd7693204edc5e21b0987bf9bd790027d5
+python -B visualizer/export_viewer.py --revision "$VIEWER_REV" --destination "$RELEASE_DIR/viewer"
+python -B tools/desk_view.py --root "$DESK" --serve --viewer "$RELEASE_DIR/viewer"
+```
 
-# Serve a release bundle instead of the repository's visualizer/
-python -B tools/make_viewer_bundle.py --out release/viewer
-python -B tools/desk_view.py --root "$DESK" --serve --viewer release/viewer
+Open `http://127.0.0.1:8765/`. To include delivery observations, add `--mailpit "$MAILPIT_URL"` to the server command, using the desk's numeric-loopback Mailpit URL. The export records its Git pin and canonical files in `viewer-release.json`. Fresh exports have a disabled observation template. The server supplies the Hermes settings through its HTTP response. The exported files keep their original bytes.
 
-# Write one publication (and optionally the summary) to files outside the desk
-python -B tools/desk_view.py --root "$DESK" --mailpit http://127.0.0.1:PORT \
+For a development preview, omit `--viewer` to serve the checkout's `visualizer/`. To write one publication and an optional summary outside the desk, use file mode.
+
+```sh
+python -B tools/desk_view.py --root "$DESK" --mailpit "$MAILPIT_URL" \
   --out C:/elsewhere/observations.json --summary-out C:/elsewhere/desk-summary.json
 ```
 
@@ -21,7 +25,7 @@ python -B tools/desk_view.py --root "$DESK" --mailpit http://127.0.0.1:PORT \
 - What is served, and nothing else:
   - `/` redirects to `/prototype/`.
   - `/observations.json` and `/desk-summary.json` are built from the desk at most once a second.
-  - `/prototype/observation-source.json` is replaced so the page attaches to this feed. The checked-in file stays `{"enabled": false}`.
+  - A GET of `/prototype/observation-source.json` returns settings for the server's current Hermes run. A static server serving the same fresh export returns its disabled template.
   - Files under the viewer's `prototype/` and `assets/` folders with a web extension (`.html .js .mjs .css .json`, images, audio, fonts).
   - Never served: dotfiles, `*.test.mjs`, anything under `evidence/`, `qa/`, `work-notes/`, `logs/`, `concepts/`, `references/` or `provenance/`, Markdown, scripts, and the files at the top of the visualizer folder (prompts, notes). This applies to the default `visualizer/` folder and to a bundle alike.
 - `--out` and `--summary-out` must be outside the desk. Each file is written atomically. A repeated `--out` to the same file continues that file's run and sequence, including a restart run (`desk-view-rN`).
@@ -29,6 +33,12 @@ python -B tools/desk_view.py --root "$DESK" --mailpit http://127.0.0.1:PORT \
 - A viewer folder that contains the desk, or lies inside it, is refused.
 
 **STOP and start are not available from the page.** They are signed owner commands. Use `runtime/ethos/owner_controls.py sign-control` or the Worker chat. The page only shows the resulting state, "Stopped by owner".
+
+## Hermes compatibility bundle and credits
+
+`tools/make_viewer_bundle.py --out DIR` remains available for a one-time Hermes bundle in a new or empty directory. It scans the selected working tree, copies files it finds, writes enabled Hermes settings on disk, and produces `BUNDLE_MANIFEST.json`, `CREDITS.md` and scrubbed `provenance/` records. Its manifest records the checkout's HEAD and whether Git reports changes under the selected viewer directory. Choose a fresh directory for each such bundle. Use the canonical exporter and its `--refresh` option for managed, commit-pinned viewer copies.
+
+For entry distribution, keep the applicable credits and provenance alongside the managed `viewer/` directory. Match the attribution to the artwork at the selected pin. The Hermes credits carry the owner's pending rights statement (`TODO-RICK`) and the open character-name and likeness questions. Public distribution still needs the owner's rights decision. [Asset register](../visualizer/ASSET_REGISTER.md) · [Production asset records](../visualizer/assets/ASSET_MANIFEST_20261127.json)
 
 ## What the page shows
 
@@ -52,7 +62,13 @@ Facts the viewer has no word for go in `/desk-summary.json` (`--summary-out`). T
 - Mailpit total, unread and replies found
 - counts of orders, ledger orders, reply states, sender records and parked tasks
 
-Each source is read separately: the item folders, the objectives record, the orders, the review pile, the ledger, Mailpit and the monitor files. A source that is missing, malformed, the wrong JSON type, larger than its size limit or reached through a symlink or junction leaves only its own facts out, and the viewer shows them as unavailable. If a step fails unexpectedly, the summary names it under `unreadable`, and the feed and `--out` still answer. Nothing is guessed. The robots do not act out live work. Live data updates the counters, the work list, the pending stack and the activity label. The work-cycle animation is demonstration only.
+Adapter publications update the counters, work list, pending stack and activity label. The work-cycle animation is a demonstration. A failed collection step can appear under `unreadable` in the summary while the remaining steps still return data.
+
+## Qualification boundary
+
+Hermes has an implemented adapter and maintained HTTP transport. Each poll reads folders, objectives, orders, review notes, ledger, Mailpit and monitor files separately. Received combines the item folders the adapter can list. Delivered matches a recorded outgoing Message-ID against IDs found in the mailbox listing. A partial listing or an unreadable input can limit those counts. The adapter's sequence and generation time identify its own observation. Establishing a consistent cutoff across the desk and destination, completeness of each displayed fact, original source freshness, and behavior across restart requires entry-specific evidence.
+
+The historical C21 check verified six Stage 4 orders, four effective receiving reports and three receipts at one Mailpit destination. That evidence remains available for comparison. End-to-end qualification of the maintained feed's meaning on the live desk remains open for AV16. [Historical qualification](../visualizer/prototype/work-notes/c21-ethos-qualification.md) · [Observation contract](../visualizer/prototype/RUNTIME_INTERFACE.md)
 
 ## What it never shows
 
@@ -125,11 +141,11 @@ desk_view.py starts a new run itself if a cumulative fact goes backwards or a su
 
 - The output contains none of the fixture strings.
 - Owner stop, run off, waiting and idle are mapped correctly.
-- Missing and corrupt files give unknown values.
+- Missing or unreadable source files can leave individual facts unavailable. Malformed fields inside readable JSON can produce empty lists or a derived activity such as `idle`.
 - `--out` inside the desk is refused.
 - Non-loopback binds and Mailpit addresses are refused.
 - The server answers only on loopback, returns only the viewer folder's files and refuses writes.
-- Wrong-typed JSON, `Infinity`, over-long numbers, a failing step, and junctions or symlinks pointing out of the desk leave only their own facts out.
+- The fixtures check that collection continues with wrong-typed JSON or `Infinity`, that over-long numbers do not become IDs, that a failed step drops its own facts, and that collection skips junctions or symlinks pointing outside the desk.
 - A Mailpit that redirects, sits behind an environment proxy or answers slowly is not trusted.
 - The bundle is slim. A referenced asset, module or JSON file that is missing or in an excluded folder makes it fail, and copied provenance does not name the source repository.
 

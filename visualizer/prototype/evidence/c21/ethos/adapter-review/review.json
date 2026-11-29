@@ -1,0 +1,43 @@
+{
+  "kind": "Independent C21 review of Hermes adapter source truth and bounded actual transport",
+  "sourceRevision": "2766a13ae79be767aee4ee53823f7bfcdc59641e",
+  "adapterBlob": "36f8b9b4f4643c21b9985a6e943dd6d0e51d66e9",
+  "viewerRevision": "b9de16bd7693204edc5e21b0987bf9bd790027d5",
+  "result": "The actual enrolled desk reached the pinned viewer over the implemented loopback service. One intentionally interrupted browser poll produced Last known and the next successful poll returned Current in the same scope. Full AV16 remains open.",
+  "actualDeskProjection": {
+    "received": 29,
+    "completed": 27,
+    "reviewCount": 25,
+    "dispatched": 6,
+    "delivered": 6,
+    "pending": 0
+  },
+  "historicalCorroboration": {
+    "closedRegisteredOrders": 6,
+    "effectiveReports": 4,
+    "stage4DestinationReceipts": 3,
+    "matchesPerReceipt": 1
+  },
+  "coverage": "The packet projected distinct closed order numbers under Completed. Historical effective reports have separate success evidence. Three Stage 4 destination receipts were independently verified within the six projected transfers.",
+  "sourceBounds": "The adapter reads independent sources sequentially, timestamps polling, and assigns a sequence on changes in projected facts. Missing or malformed nested inputs can reach the viewer as current Idle, Working or a complete pending list. Cross-process file resumption loses some identity history.",
+  "verification": {
+    "archivedArtifactHashesChecked": 9,
+    "archivalAssertionsPassed": 19,
+    "independentDisposableSourceCases": 4,
+    "deskFilesGuarded": 39,
+    "viewerBlobsRecomputed": 75,
+    "productionAdapterCodeChanges": 0,
+    "packageDEngineering": "Closed",
+    "remaining": [
+      "Authoritative per-facet coverage and meaning",
+      "Consistent source revision and original freshness",
+      "Stable run binding, identity and cross-process restart history",
+      "Owner acceptance"
+    ]
+  },
+  "records": {
+    "actual-adapter-independent-readback.json": "b23d7bb512bd00858019d2ff76efb5298b5f665cd6ee2d323c2a363d99510964",
+    "upstream-adapter-review.json": "d40c28c8403f4987ed9c8d60c86d055c6359a45183534685ce753cc7e77a1594",
+    "upstream-adapter-review.md": "02c9a10dc58aeb490955f9435f626f0b723b00a7176d721099f565be6baeab49"
+  }
+}
