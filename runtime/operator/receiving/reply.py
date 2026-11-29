@@ -12,7 +12,8 @@ send drafts the body itself; no one else writes it. It takes the order's verifie
 the ledger (reconcile.py --verify-report records it), re-verifies it and states only the outcome: per
 item, the quantity on the slip, counted at the dock and ordered, each in the unit its source gives, with
 "differs" where they differ and "units differ" where the sources use different units (never converted).
-No acceptance, disposition, price, cause or commitment. The draft is written to
+No acceptance, disposition, price, cause or commitment. Item, PO and shipment IDs and units appear only
+when they look like codes (no spaces, short); any other cell shows as "(... not shown)". The draft is written to
 output/replies/ORDER-body.txt and sent exactly as written. A send with no verified report is refused.
 
 send refuses unless the order is registered in the ledger as new or revised information that came
@@ -116,6 +117,14 @@ FIGURES = (('shipped', 'on_slip', 'slip', 'slip'), ('counted', 'counted_at_dock'
            ('ordered', 'on_po', 'po', 'ordered'))
 # reconcile's three checks and the two sources each one compares.
 CHECKS = (('slip_vs_po', 'slip', 'po'), ('dock_vs_slip', 'dock', 'slip'), ('dock_vs_po', 'dock', 'po'))
+# Cells from the supplier's slip (and the owner's records) reach the mail only if they look like a code:
+# no spaces, no line breaks, short. Anything else is replaced by a placeholder, never printed.
+SHOWN_ID = re.compile(r'[A-Z0-9][A-Z0-9._/-]{0,23}')     # item, PO and shipment IDs (already upper case)
+SHOWN_UNIT = re.compile(r'[A-Za-z0-9./%-]{1,8}')
+
+
+def _shown(value: str, pattern: re.Pattern, placeholder: str) -> str:
+    return value if pattern.fullmatch(value) else placeholder
 
 
 def _same_units(line: dict, a: str, b: str) -> bool:
@@ -129,7 +138,7 @@ def _figure(line: dict, field: str, present: str, source: str) -> str:
         return 'not listed'
     if line[field] is None:
         return 'unreadable'
-    units = line['units'][source]
+    units = [_shown(unit, SHOWN_UNIT, '(unit not shown)') for unit in line['units'][source]]
     return f'{line[field]} {" / ".join(units)}' if units else str(line[field])
 
 
@@ -143,8 +152,8 @@ def draft_body(root: Path, record: dict, entry: dict) -> str:
     if problems:
         raise DeskError(f'the recorded report {report} no longer verifies ({"; ".join(problems)}); bring it up to '
                         'date and verify it again before replying')
-    shipments = [s['shipment'] for s in result['slips']]
-    out = ['Hello,', '', f'Receiving result for purchase order {result["po"]}, '
+    shipments = [_shown(s['shipment'], SHOWN_ID, '(shipment ID not shown)') for s in result['slips']]
+    out = ['Hello,', '', f'Receiving result for purchase order {_shown(result["po"], SHOWN_ID, "(ID not shown)")}, '
            f'shipment{"s" if len(shipments) > 1 else ""} {", ".join(shipments)}.', '',
            'Per item: the quantity on the packing slip, the quantity counted at our dock and the quantity on the '
            'purchase order, each in the unit its source gives.', '']
@@ -156,7 +165,7 @@ def draft_body(root: Path, record: dict, entry: dict) -> str:
         differs = any(line[check] is not None and _same_units(line, a, b) for check, a, b in CHECKS)
         marks = ['differs'] * differs + ['units differ'] * units
         any_units |= units
-        out.append(f'- {line["sku"]}: {figures}' + (f' ({"; ".join(marks)})' if marks else ''))
+        out.append(f'- {_shown(line["sku"], SHOWN_ID, "(item code not shown)")}: {figures}' + (f' ({"; ".join(marks)})' if marks else ''))
     if any_units:
         out += ['', 'Where units differ, the figures are shown as each source gives them and are not compared.']
     return '\n'.join(out + ['', 'Regards,', 'Receiving desk']) + '\n'

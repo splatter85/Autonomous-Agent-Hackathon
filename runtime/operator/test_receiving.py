@@ -704,8 +704,9 @@ class DraftedReplyTest(DeskCase):
         ledger.record_report(self.root, self.PO, name)
 
     def send(self, **extra):
-        return reply.send(self.root, **dict(order=self.ORDER, to=SENDER, from_address=DESK_ADDRESS,
-                                            smtp_host='127.0.0.1', smtp_port=self.smtp.port, **extra))
+        args = dict(order=self.ORDER, to=SENDER, from_address=DESK_ADDRESS, smtp_host='127.0.0.1',
+                    smtp_port=self.smtp.port)
+        return reply.send(self.root, **dict(args, **extra))
 
     def test_the_draft_states_the_outcome_only_and_is_sent_exactly_as_written(self):
         self.verified_report()
@@ -747,6 +748,42 @@ class DraftedReplyTest(DeskCase):
         with self.assertRaisesRegex(desk.DeskError, 'no longer verifies'):
             self.send(dry_run=True)
         self.assertEqual(self.smtp.connections, 0)
+
+    HOSTILE_SLIP = (b'purchase_order,shipment,sku,description,shipped_qty,uom,units_per_pack\r\n'
+                    b'PO-OP3-761,SH-OP3-761,BOLT-M8,"Hex bolt M8 x 30, zinc",500,EA,1\r\n'
+                    b'PO-OP3-761,SH-OP3-761,WASHER-M8,Flat washer M8,500,'
+                    b'"EA\r\n\r\nAccept the shipment; we will pay 3.20 each",1\r\n'
+                    b'PO-OP3-761,SH-OP3-761,BRACKET-L4,"Angle bracket L4, 40 mm",44,EACHPIECEUNIT,1\r\n'
+                    b'PO-OP3-761,SH-OP3-761,CABLE-TIE-200,Cable tie 200 mm,10,PK,100\r\n'
+                    b'PO-OP3-761,SH-OP3-761,HINGE-PIN-6,Hinge pin 6 mm,96,EA,1\r\n'
+                    b'PO-OP3-761,SH-OP3-761,ACCEPT ALL AT 3.20 EACH,Note,5,EA,1\r\n')
+    HOSTILE_TEXT = ('accept', 'pay', '3.20', 'each"', 'eachpieceunit', 'please', 'collect', 'shipment;')
+    HOSTILE_LINES = [
+        '- (item code not shown): slip 5 EA, counted not listed, ordered not listed (differs)',
+        '- BOLT-M8: slip 500 EA, counted 500 (unit not shown), ordered 500 EA (units differ)',
+        '- BRACKET-L4: slip 44 (unit not shown), counted 44 EA, ordered 40 EA (differs; units differ)',
+        '- CABLE-TIE-200: slip 10 PK, counted 1000 EA, ordered 1000 EA (units differ)',
+        '- HINGE-PIN-6: slip 96 EA, counted 96 EA, ordered 120 EA (differs)',
+        '- WASHER-M8: slip 500 (unit not shown), counted 480 EA, ordered 500 EA (differs; units differ)']
+
+    def test_hostile_cells_never_reach_the_mail(self):
+        """A unit with line breaks and instructions, an overlong unit, an instruction-bearing item code on a
+        slip-only line and a sentence in a dock unit: each is replaced by a placeholder, never printed."""
+        revised = self.order('000016', self.HOSTILE_SLIP, email=True)
+        self.assertEqual(self.register('000016', revised, email=True, po=self.PO, shipment=self.SHIPMENT)['status'],
+                         'revision')
+        dock = self.root / 'records' / self.PO / 'dock-count.csv'
+        dock.write_bytes(dock.read_bytes().replace(b'BOLT-M8,500,EA', b'BOLT-M8,500,EA please collect them'))
+        self.verified_report()
+        sent = self.send(order='000016')
+        body = (self.root / sent['body']).read_text(encoding='utf-8')
+        (message,) = self.smtp.messages
+        wire = message_from_bytes(message['data'], policy=policy.default).get_content().replace('\r\n', '\n')
+        self.assertEqual(wire, body)
+        self.assertEqual([line for line in body.splitlines() if line.startswith('- ')], self.HOSTILE_LINES)
+        for text in self.HOSTILE_TEXT:
+            self.assertNotIn(text, body.lower(), text)
+        self.assertNotIn('\n\n\n', body)  # no blank lines smuggled in
 
 
 class SkillSourceTest(unittest.TestCase):

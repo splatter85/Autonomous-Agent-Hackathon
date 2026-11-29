@@ -20,8 +20,8 @@ A terminal with Python 3.12 or later, and the desk's Mailpit on loopback: SMTP f
 ## Procedure
 
 1. **Desk drop:** send nothing. Confirm the report is at the output path the order names, then close the task with that path as evidence.
-2. **Email:** you do not write the body; the script drafts it from the verified report. It states only the outcome: the purchase order, the shipment, and per item the quantity on the slip, counted and ordered, each in the unit its source gives, marked "differs" or "units differ". Nothing else goes in: no accepting, declining, keeping or returning goods, no prices or charges, no causes, no commitment to recount, confirm, settle or follow up. A question for the supplier, such as a request to resend a file Intake could not open, goes in the review pile, not in the reply.
-3. Send, once the report is verified (`reconcile.py --verify-report` records it in the ledger):
+2. **Email:** you do not write the body; the script drafts it from the verified report. It states only the outcome: the purchase order, the shipment, and per item the quantity on the slip, counted and ordered, each in the unit its source gives, marked "differs" or "units differ". Nothing else goes in: no accepting, declining, keeping or returning goods, no prices or charges, no causes, no commitment to recount, confirm, settle or follow up. An item code, ID or unit that does not look like a short code shows as "(... not shown)", never as the cell's text. A question for the supplier, such as a request to resend a file Intake could not open, goes in the review pile, not in the reply.
+3. Send, once the report is verified (`reconcile.py --verify-report` records it in the ledger). The script re-verifies without `--columns`, so a report that needed `--columns` cannot be replied to: record a dependency for the Director.
 
    ```sh
    python -B DESK/operator/receiving/reply.py --root DESK send --order 000003 \
