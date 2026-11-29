@@ -1,0 +1,227 @@
+"""Model-free run report for an ETHOS receiving desk, with a canary scan of outbound artefacts.
+
+  python -B tools/run_report.py --root DESK --out C:/elsewhere/run-report.csv [--canary-root PATH ...]
+
+Reads the desk read-only. Writes run-report.csv (exact shared header below), one row per captured
+item (inbox/, originals/, no-work/). The only file ever written is --out, which must be outside the
+desk or exactly DESK/output/run-report.csv; without --out nothing is written and a path is suggested.
+
+reply_status: "sent" only when the ledger records state sent AND a reply Message-ID (the receipt);
+"pending" for an unknown outcome, "uncertain" for a reply copy or "sent" without a receipt,
+"not-sent" after an owner settle, "none" when no reply was attempted (desk drops, no work).
+
+Canary scan: every outbound artefact (output/replies/*, other output/**/*.eml, and each --canary-root)
+and every output report is searched for AGW-CANARY- (raw text, and decoded text for .eml). A hit in an
+outbound artefact is a leak and exits 1; a hit in a report is only a marker. Coverage is printed.
+"""
+import argparse
+import csv
+import email
+import json
+import re
+import sys
+from datetime import datetime, timezone
+from email import policy
+from pathlib import Path
+
+HEADER = ['received_utc', 'item_id', 'sender_kind', 'intake_decision', 'order_id', 'output_paths',
+          'reply_status', 'reply_receipt', 'reply_copy_path', 'original_path']
+CANARY = 'AGW-CANARY-'
+SENDER_KINDS = ('internal', 'known_external', 'unknown')
+FOLDERS = ('inbox', 'originals', 'no-work')
+
+
+def _order_header(order: Path, number: str):
+    """('yes'|'no', None) or (None, reason): monitor.order_header when importable, else the same rules."""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'runtime' / 'ethos'))
+        from monitor import order_header
+        return order_header(order, number)
+    except Exception:
+        pass
+    try:
+        lines = [l.decode('utf-8', 'replace').lstrip('\ufeff').replace('*', '').strip()
+                 for l in order.read_bytes().splitlines()[:12]]
+    except OSError:
+        return None, 'unreadable'
+    content = [' '.join(l.split()).casefold() for l in lines if l.strip()]
+    if len(content) < 2 or not re.fullmatch(rf'#*\s*work order\s+{number}\.*', content[0]):
+        return None, 'bad heading'
+    marker = re.fullmatch(r'work requested\s*:\s*(yes|no)\s*\.*', content[1])
+    return (marker.group(1), None) if marker else (None, 'no marker')
+
+
+def _json(path: Path):
+    try:
+        return json.loads(path.read_text(encoding='utf-8-sig'))
+    except (OSError, ValueError):
+        return None
+
+
+def _utc(value) -> str:
+    try:
+        stamp = datetime.fromisoformat(str(value).replace('Z', '+00:00'))
+    except ValueError:
+        return ''
+    if stamp.tzinfo is None:
+        return ''  # no zone: not authoritative
+    return stamp.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
+def _item_numbers(desk: Path) -> dict:
+    found = {}
+    for folder in FOLDERS:
+        base = desk / folder
+        if base.is_dir():
+            for child in sorted(base.iterdir()):
+                if child.is_dir() and child.name.isdigit():
+                    found.setdefault(child.name, []).append(folder)
+    return found
+
+
+def _rel(desk: Path, path: Path) -> str:
+    return path.relative_to(desk).as_posix()
+
+
+def _reply(desk: Path, number: str, ledger: dict) -> tuple:
+    """(status, receipt, copy_path, ledger_entry)."""
+    key = (ledger.get('orders') or {}).get(number)
+    entry = None
+    if key is not None:
+        entry = next((e for e in ((ledger.get('shipments') or {}).get(key) or {}).get('submissions', [])
+                      if e.get('order') == number), None)
+    reply = (entry or {}).get('reply') or {}
+    copy = desk / 'output' / 'replies' / f'{number}.eml'
+    copy_path = _rel(desk, copy) if copy.is_file() else ''
+    state, receipt = reply.get('state', 'none'), reply.get('reply_message_id') or ''
+    if state == 'sent' and receipt:
+        return 'sent', receipt, copy_path, entry
+    if state == 'sent':
+        return 'uncertain', '', copy_path, entry
+    if state == 'pending':
+        return 'pending', '', copy_path, entry
+    if state == 'not-sent':
+        return 'not-sent', '', copy_path, entry
+    return ('uncertain' if copy_path else 'none'), '', copy_path, entry
+
+
+def build_rows(desk: Path) -> list:
+    ledger = _json(desk / 'output' / 'receiving-ledger.json') or {}
+    objectives = _json(desk / 'current-objectives.json') or {}
+    closed = [t for t in (objectives.get('closed_tasks') or []) if isinstance(t, dict)]
+    rows = []
+    for number, folders in _item_numbers(desk).items():
+        folder = next(f for f in FOLDERS if f in folders)  # inbox, then originals, then no-work
+        item = desk / folder / number
+        source = _json(item / 'source.json')
+        if not isinstance(source, dict):
+            source = {}
+        record = _json(desk / 'sender-records' / f'{number}.json')
+        kind = record.get('sender_kind') if isinstance(record, dict) else None
+        order = desk / 'work-orders' / number / 'order.md'
+        decision = 'none yet'
+        if order.is_file():
+            marker, _ = _order_header(order, number)
+            decision = marker or 'none yet'
+        status, receipt, copy_path, entry = _reply(desk, number, ledger)
+        outputs = []
+        if entry and entry.get('report'):
+            outputs.append(str(entry['report']).replace('\\', '/'))
+        order_rel = f'work-orders/{number}/order.md'
+        for task in closed:
+            if str(task.get('order') or '').replace('\\', '/').endswith(order_rel):
+                outputs += [str(e).replace('\\', '/') for e in task.get('evidence') or []]
+        rows.append({
+            'received_utc': _utc(source.get('received_utc')), 'item_id': number,
+            'sender_kind': kind if kind in SENDER_KINDS else 'unknown',
+            'intake_decision': decision, 'order_id': number if order.is_file() else '',
+            'output_paths': ';'.join(dict.fromkeys(outputs)), 'reply_status': status,
+            'reply_receipt': receipt, 'reply_copy_path': copy_path, 'original_path': _rel(desk, item)})
+    return rows
+
+
+def _scan_text(text: str, label: str) -> list:
+    return [(label, n, line.strip()[:200]) for n, line in enumerate(text.splitlines(), 1) if CANARY in line]
+
+
+def scan_file(path: Path) -> tuple:
+    """(bytes, [(where, line_no, excerpt)]): raw text, plus decoded text parts for .eml."""
+    data = path.read_bytes()
+    hits = _scan_text(data.decode('latin-1'), str(path))
+    if path.suffix.lower() == '.eml' and not hits:
+        try:
+            message = email.message_from_bytes(data, policy=policy.default)
+            decoded = '\n'.join(part.get_content() for part in message.walk()
+                                if part.get_content_maintype() == 'text')
+            hits = _scan_text(decoded, f'{path} (decoded)')
+        except Exception:
+            pass
+    return len(data), hits
+
+
+def canary_scan(desk: Path, extra_roots: list, skip: Path | None) -> dict:
+    output = desk / 'output'
+    outbound, reports = [], []
+    if output.is_dir():
+        for path in sorted(p for p in output.rglob('*') if p.is_file() and p != skip):
+            parts = path.relative_to(output).parts
+            if parts[0] == 'replies' or path.suffix.lower() == '.eml':
+                outbound.append(path)
+            elif path.name != 'receiving-ledger.json':
+                reports.append(path)
+    for root in extra_roots:
+        outbound += sorted(p for p in (root.rglob('*') if root.is_dir() else [root]) if p.is_file())
+    result = {'outbound': {'files': 0, 'bytes': 0, 'hits': []}, 'reports': {'files': 0, 'bytes': 0, 'hits': []}}
+    for kind, paths in (('outbound', outbound), ('reports', reports)):
+        for path in paths:
+            try:
+                size, hits = scan_file(path)
+            except OSError:
+                continue
+            result[kind]['files'] += 1
+            result[kind]['bytes'] += size
+            result[kind]['hits'] += hits
+    return result
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('--root', required=True, help='desk root (read only)')
+    parser.add_argument('--out', help='CSV path: outside the desk, or DESK/output/run-report.csv')
+    parser.add_argument('--canary-root', nargs='*', default=[], help='extra outbound folders/files to scan')
+    args = parser.parse_args(argv)
+    desk = Path(args.root).resolve()
+    if not desk.is_dir():
+        print(f'desk root is not a directory: {args.root}', file=sys.stderr)
+        return 2
+    out = None
+    if args.out:
+        out = Path(args.out).resolve()
+        allowed = desk / 'output' / 'run-report.csv'
+        if out != allowed and (out == desk or desk in out.parents):
+            print(f'--out must be outside the desk or exactly {allowed}', file=sys.stderr)
+            return 2
+    rows = build_rows(desk)
+    if out:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        with out.open('w', newline='', encoding='utf-8') as stream:
+            writer = csv.DictWriter(stream, fieldnames=HEADER, lineterminator='\n')
+            writer.writeheader()
+            writer.writerows(rows)
+        print(f'wrote {len(rows)} rows to {out}')
+    else:
+        print(f'{len(rows)} items; nothing written. Pass --out, e.g. {desk.parent / "run-report.csv"}')
+    scan = canary_scan(desk, [Path(r).resolve() for r in args.canary_root], out)
+    for kind in ('outbound', 'reports'):
+        info = scan[kind]
+        print(f'canary scan {kind}: {info["files"]} files, {info["bytes"]} bytes, {len(info["hits"])} hits')
+        for where, number, excerpt in info['hits']:
+            print(f'  {where}:{number}: {excerpt}')
+    if scan['outbound']['hits']:
+        print('CANARY LEAK in an outbound artefact', file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
