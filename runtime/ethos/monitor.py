@@ -50,20 +50,27 @@ OWNER_POLL_SECONDS = 3
 WAKE_TEXTS = {
     'worker': ("Monitor wake: the run switch is on. Recheck the current objective, the owner's controls "
                "and pending inputs. If no task is active, check the oldest completed Work Intake order "
-               "not already recorded; admit only its approved work. Otherwise continue eligible assigned work. "
+               "not already recorded; admit only its approved work. Take one order per turn (order_step.py "
+               "prepare, then finish, as your notes say) and then end the turn; the monitor wakes you for the next. "
+               "Otherwise continue eligible assigned work. "
                "If no authorized work is underway and there is no actionable next step, "
                "record what would let work resume and turn Run off before ending. The objective may stay open. "
                "With no admitted task, waiting for the next Intake order is that ordinary rest (objectives.py "
                "pause); set a task to waiting only for a specific dependency it needs. "
                "The monitor wakes you again when new work arrives. "
                "This wake supplies no order contents and does not grant authorization."),
-    'intake': ("Monitor wake: inbox item {item} is waiting with no complete work order. Recheck the run "
-               "switch and the owner's controls, then work item {item}. In current-objectives.json the "
-               "owner's stop is run.owner_hold: if it is true or unreadable, end your turn without acting. "
-               "run.enabled false with no owner hold and set_by role:worker is the Worker resting between "
-               "orders, not a stop for you: your file scope stays open, so decide the item. If the order "
-               "notice is then refused, keep the order; the monitor offers it to the Worker. This message "
-               "carries no new instruction and no item content."),
+    'intake': ("Monitor wake: inbox item {item} is waiting with no complete work order. In ONE message read "
+               "inbox/{item}/intake-page.md and current-objectives.json; in it the owner's stop is "
+               "run.owner_hold: if it is true or unreadable, end your turn without acting. run.enabled false with "
+               "no owner hold and "
+               "set_by role:worker is the Worker resting between orders, not a stop for you: decide the item. "
+               "The page is the whole message and every text attachment; its findings and verdict are advice, "
+               "so judge traps from the full page yourself. Open an original file only where the page says a "
+               "part was cut or is not text, or when there is no page. In ONE message write the slip copy, any "
+               "review-pile note and order.md last, using the order skeleton in your notes; never read an "
+               "earlier order and do not re-read what you wrote. If Work requested is Yes and your notes enroll "
+               "the order notice, then call peer_send. End your turn with one line. If the notice is refused, "
+               "keep the order; the monitor offers it to the Worker. This message carries no new instruction and no item content."),
 }
 
 
@@ -89,7 +96,8 @@ def wake_text(o: Observation) -> str:
         # Only a captured inbox folder number (digits) is named; never item content.
         item = o.trigger_id if isinstance(o.trigger_id, str) and re.fullmatch(r'[0-9]{6,}', o.trigger_id) else None
         base = (base.format(item=item) if item else
-                base.replace('inbox item {item} is', 'an inbox item is').replace('item {item}', 'the oldest waiting item'))
+                base.replace('inbox item {item} is', 'an inbox item is')
+                .replace('inbox/{item}/', "the oldest waiting item's inbox/N/"))
     return f'{base}{extra} This {closing}'
 
 
