@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {pixelContact, propAtGrip, routePoint, smoothstep, solveContact, penGripAtNib, PEN_PINCH, WRITING_PEN_ROTATION} from './motion.js';
+import {pixelContact, propAtGrip, routePoint, smoothstep, solveContact, penGripAtNib, PEN_PINCH, WRITING_PEN_ROTATION, writingPenAngles} from './motion.js';
 import {SCENE_ANCHORS} from './scene.js';
 
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -47,6 +47,17 @@ test('the diagonal writing barrel lands at the authored nib without changing its
   assert.equal(180-WRITING_PEN_ROTATION,40);
   assert.ok(Math.abs(distance(grip,nib)-26)<1e-8);
   assert.ok(distance(propAtGrip(grip,{point:PEN_PINCH,rotation:WRITING_PEN_ROTATION}),nib)<1e-8);
+});
+
+test("Pixel's writing pen follows the steep right-descending guide while retaining its nib and pinch", () => {
+  const {barrel,hand}=writingPenAngles('pixel');
+  assert.equal(barrel,75);
+  const nib=SCENE_ANCHORS.writing;
+  const grip=penGripAtNib(nib,barrel,hand);
+  assert.ok(grip.x<nib.x&&grip.y<nib.y);
+  assert.ok(Math.abs(distance(grip,nib)-26)<1e-8);
+  assert.ok(distance(propAtGrip(grip,{point:PEN_PINCH,rotation:barrel}),nib)<1e-8);
+  for (const cast of ['nexus','atlas','aureus']) assert.equal(writingPenAngles(cast).barrel,140);
 });
 
 test('paper and pen rotate about their selected pinch, including non-unit scales', () => {

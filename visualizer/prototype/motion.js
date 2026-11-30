@@ -5,6 +5,13 @@ export const WRITING_PEN_ROTATION=140;
 export const WRITING_HAND_ROTATION=WRITING_PEN_ROTATION-99;
 export const PEN_PINCH=Object.freeze({x:-26,y:0});
 
+export function writingPenAngles(character) {
+  // Pixel's palm keeps its own reach calibration around the steeper shaft.
+  return character==='pixel'
+    ? {barrel:75,hand:52}
+    : {barrel:WRITING_PEN_ROTATION,hand:WRITING_HAND_ROTATION};
+}
+
 export function penGripAtNib(nib,rotation=WRITING_PEN_ROTATION,angle=WRITING_HAND_ROTATION){
   return {x:nib.x+PEN_PINCH.x*Math.cos(rotation*rad),y:nib.y+PEN_PINCH.x*Math.sin(rotation*rad),angle};
 }
