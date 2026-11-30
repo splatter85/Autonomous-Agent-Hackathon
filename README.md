@@ -84,19 +84,19 @@ Trap Pack credit: the official test cases are the "Agentware 2026 Trap Pack, Hac
 
 ## Judge route (combined repository)
 
-Use this route when Hermes sits in a `hermes\` folder inside a larger combined Git checkout. The default desk `..gentware-desk` would then land inside that checkout. Choose one desk path outside the whole combined checkout, here `C:w-desk`, and use it in every command. Everything below is run from the `hermes\` folder in a Command Prompt. The prerequisites above are unchanged: your own Hermes profile and model key (`hermes model`), Hermes Agent v0.23.4, and Docker Desktop for Mailpit.
+Use this route when Hermes sits in a `hermes\` folder inside a larger combined Git checkout. The default desk `..\agentware-desk` would then land inside that checkout. Choose one desk path outside the whole combined checkout, here `C:\aw-desk`, and use it in every command. Everything below is run from the `hermes\` folder in a Command Prompt. The prerequisites above are unchanged: your own Hermes profile and model key (`hermes model`), Hermes Agent v0.23.4, and Docker Desktop for Mailpit.
 
-Every command must use the same desk path (`C:w-desk`); a different path reads or writes a different desk.
+Every command must use the same desk path (`C:\aw-desk`); a different path reads or writes a different desk.
 
-1. `Setup.cmd --start --dry-run --desk C:w-desk` (shows the plan, changes nothing), then `Setup.cmd --start --desk C:w-desk`.
-2. Sign Run with the `owner_controls.py --root C:w-desk ... sign-control --action start` line READY prints.
-3. `python -B setup\sample.py --desk C:w-desk`, then `python -B setup\sample.py --desk C:w-desk --check`.
-4. `python -B runtime\ethos\monitor.py --root C:w-desk --status`
-5. `python -B toolsun_report.py --root C:w-desk --out C:w-reportun-report.csv` (the CSV must be named `run-report.csv` and sit outside the desk).
-6. `python -B tools\desk_view.py --root C:w-desk --mailpit http://127.0.0.1:PORT` (PORT is `mailpit_http` in `C:w-desk\mail.json`; `--serve` adds the live viewer).
-7. Stop: `python -B runtime\ethos\objectives.py --root C:w-desk stop --reason "owner stop"`, then `python -B runtime\ethos\monitor.py --root C:w-desk --stop` and `python -B runtime\ethos\inbox.py --root C:w-desk stop`. Run again: sign `start` as in step 2.
+1. `Setup.cmd --start --dry-run --desk C:\aw-desk` (shows the plan, changes nothing), then `Setup.cmd --start --desk C:\aw-desk`.
+2. Sign Run with the `owner_controls.py --root C:\aw-desk ... sign-control --action start` line READY prints.
+3. `python -B setup\sample.py --desk C:\aw-desk`, then `python -B setup\sample.py --desk C:\aw-desk --check`.
+4. `python -B runtime\ethos\monitor.py --root C:\aw-desk --status`
+5. `python -B tools\run_report.py --root C:\aw-desk --out C:\aw-report\run-report.csv` (the CSV must be named `run-report.csv` and sit outside the desk).
+6. `python -B tools\desk_view.py --root C:\aw-desk --mailpit http://127.0.0.1:PORT` (PORT is `mailpit_http` in `C:\aw-desk\mail.json`; `--serve` adds the live viewer).
+7. Stop: `python -B runtime\ethos\objectives.py --root C:\aw-desk stop --reason "owner stop"`, then `python -B runtime\ethos\monitor.py --root C:\aw-desk --stop` and `python -B runtime\ethos\inbox.py --root C:\aw-desk stop`. To run again, sign `start` as in step 2.
 
-The standalone routes above are unchanged and keep their `..gentware-desk` default.
+The standalone routes above are unchanged and keep their `..\agentware-desk` default.
 
 ## How this was built
 
