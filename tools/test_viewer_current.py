@@ -23,9 +23,11 @@ class CurrentViewerTests(unittest.TestCase):
         (repo / 'prototype').mkdir(parents=True)
         records = {}
         for relative, body in {
-            ENTRY: b'<head><script type="module" src="shared.mjs"></script></head>',
+            ENTRY: b'<head><script src="shared.mjs"></script></head><a href="./music-setup.html">Music</a>',
             CONFIG: b'{"enabled":false}',
             'prototype/shared.mjs': f'export default "{name}";'.encode(),
+            'prototype/music-setup.html': b'<head></head><a href="./index.html">Back</a>',
+            'prototype/test-studio.html': b'<head></head><a href="#catalog-heading">Browse</a>',
         }.items():
             (repo / relative).write_bytes(body)
             records[relative] = {'bytes': len(body), 'sha256': sha256(body).hexdigest()}
@@ -58,6 +60,13 @@ class CurrentViewerTests(unittest.TestCase):
         self.assertEqual(json.loads(self.viewer.response(path)[0]), {'enabled': False})
         self.assertEqual(self.viewer.response(path, source_config=lambda: b'codex')[0], b'codex')
         self.assertEqual(self.viewer.response(path, source_config=lambda: b'hermes')[0], b'hermes')
+
+    def test_normal_navigation_keeps_stable_workshop_setup_and_studio_addresses(self):
+        self.assertIn(b'href="/prototype/music-setup.html"', self.viewer.response('/prototype/')[0])
+        self.assertIn(b'href="/prototype/"', self.viewer.response('/prototype/music-setup.html')[0])
+        self.assertIn(b'href="/prototype/test-studio.html#catalog-heading"',
+                      self.viewer.response('/prototype/test-studio.html')[0])
+        self.assertIn(b'href="./music-setup.html"', self.viewer.response(self.versioned(self.first, ''))[0])
 
     def test_rejected_manifest_or_tampered_payload_is_never_served(self):
         self.select(dict(self.first, manifestSha256='f' * 64))

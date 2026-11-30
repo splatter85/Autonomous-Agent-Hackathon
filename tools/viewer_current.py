@@ -21,8 +21,12 @@ MANIFEST = 'viewer-release.json'
 PROFILE = 'agent-visualizer.static-release.v1'
 CONFIG = 'prototype/observation-source.json'
 ENTRY = 'prototype/index.html'
-ENTRY_PAGES = {ENTRY, 'prototype/test-studio.html', 'prototype/music-setup.html'}
 RUNTIME_PATH = '/viewer-runtime/'
+PAGE_LINKS = {
+    ENTRY: (b'href="./music-setup.html"', b'href="/prototype/music-setup.html"'),
+    'prototype/music-setup.html': (b'href="./index.html"', b'href="/prototype/"'),
+    'prototype/test-studio.html': (b'href="#catalog-heading"', b'href="/prototype/test-studio.html#catalog-heading"'),
+}
 SHA256 = re.compile(r'[0-9a-f]{64}')
 COMMIT = re.compile(r'[0-9a-f]{40}')
 RELEASE_NAME = re.compile(r'[A-Za-z0-9][A-Za-z0-9_-]{0,99}')
@@ -127,6 +131,8 @@ class CurrentViewer:
                     raise FileNotFoundError('Invalid versioned Viewer path.')
                 release, digest, name = match.groups()
                 selected = self.release(release, digest)
+                if name == 'prototype/':
+                    name = ENTRY
             else:
                 name = ENTRY if path == '/prototype/' else path.removeprefix('/')
                 selected = self.current()
@@ -143,13 +149,16 @@ class CurrentViewer:
             body, kind, additional = shared
             return body, kind, headers + additional
         body, kind = self.asset(name, selected)
-        if not versioned and name in ENTRY_PAGES:
+        if not versioned and name in PAGE_LINKS:
             # Keep the address stable so reload follows current. Relative CSS, JS,
             # assets, and configuration all load from this exact verified release.
             if b'<head>' not in body or b'<base ' in body.lower():
                 raise ValueError('Viewer entry page cannot pin its runtime assets.')
             base = f'<head>\n  <base href="{RUNTIME_PATH}{release.name}/{digest}/prototype/">'
             body = body.replace(b'<head>', base.encode('ascii'), 1)
+            # Navigation opens the stable entry addresses without changing where
+            # the current document loads its modules, styles or embedded Studio.
+            body = body.replace(*PAGE_LINKS[name])
         return body, kind, headers
 
 
