@@ -776,3 +776,22 @@ test('a repeating tagged recording receives a new occurrence while forged timing
     }finally{dj.dispose();}
   }
 });
+
+test('the seated Worker can follow an audible regular track without admitting an ensemble',async()=>{
+  const context=new AudioContext(true);
+  const dj=createAutomaticDj({contextFactory:()=>context,locks:singleLock(),storage:{getItem:()=>'.4'},
+    fetchFile:fetchFixture(configured()),inspectDuration:async()=>40,tickInterval:5});
+  const worker=()=>dj.getPerformancePlayback({includeUntagged:true});
+  try{
+    dj.start();await until(()=>context.sources.length===1);
+    assert.equal(worker(),null,'scheduled deck is silent');
+    context.currentTime=2.09;await until(worker);
+    const before=worker();
+    assert.deepEqual([before.playing,before.trackId,before.genre],[true,'calm-a',null]);
+    assert.ok(before.confidence>=.72);
+    assert.equal(dj.getPerformancePlayback(),null);
+    context.currentTime+=.25;
+    assert.ok(worker().beat>before.beat);
+    dj.setVolume(0);assert.equal(worker(),null);
+  }finally{dj.dispose();}
+});

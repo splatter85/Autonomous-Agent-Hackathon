@@ -612,10 +612,8 @@ export function createAutomaticDj({
           Math.abs(buffer.duration - duration) > 1 || out > buffer.duration + .005 ||
           out - selection.track.in < DJ_AUDIO.minSeconds) throw new Error('Unsupported decoded track bounds');
       const performanceGrid = {grid:null};
-      if (selection.track.genres.length) {
-        void preparePerformanceGrid(buffer, analysisLifetime.signal)
-          .then(grid => { performanceGrid.grid=grid; }).catch(() => {});
-      }
+      void preparePerformanceGrid(buffer, analysisLifetime.signal)
+        .then(grid => { performanceGrid.grid=grid; }).catch(() => {});
       standby = { ...selection, in: selection.track.in, out: Math.min(out, buffer.duration), buffer, performanceGrid };
     } catch {
       if (!controller.signal.aborted) failed.set(selection.track.id, now() + retryDelay);
@@ -767,10 +765,10 @@ export function createAutomaticDj({
     return outgoing ? current : null;
   }
   function getAudibleTrack() { return audibleDeck()?.audibleTrack ?? null; }
-  function getPerformancePlayback() {
+  function getPerformancePlayback({includeUntagged=false}={}) {
     const deck=audibleDeck();
-    const grid=deck?.performanceGrid?.grid, genre=deck?.track.performanceGenre[deck.group];
-    if (!grid || !genre) return null;
+    const grid=deck?.performanceGrid?.grid, genre=deck?.track.performanceGenre[deck.group]??null;
+    if (!grid || (!genre&&!includeUntagged)) return null;
     const time=context.currentTime, position=deck.positionAt(time);
     const evidence=grid.ranges.find(range=>position>=range.start && position<range.end);
     if (!evidence) return null;

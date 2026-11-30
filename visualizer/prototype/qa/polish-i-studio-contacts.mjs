@@ -33,8 +33,10 @@ function installContactWitness(){
   const grip=hand&&physical[hand.side].grip;
   const facts=api.getState();
   const torso=svg.querySelector(motion.character==='pixel'?'[data-pixel-part="torso"]':'[data-cast-part="seated-body"]');
+ const chest={pixel:[543,580],nexus:[504,360],atlas:[571,362],aureus:[283,275]}[motion.character];
+ const chair=svg.querySelector('[data-pixel-part="chair-seat-back"]');
   return {at:api.getSensory().animationTime,phase:motion.phase,studio:visualizerStudio.status().phase,
-   running:visualizerStudio.status().running,physical,torso:point(torso),worker:s.worker,
+   running:visualizerStudio.status().running,physical,torso:point(torso,...chest),seat:point(chair,836,720),worker:s.worker,
    svgRect:svg.getBoundingClientRect().toJSON(),penDown:api.getSensory().penDown,nib,nibLocal:paperLocal?{x:paperLocal.x,y:paperLocal.y}:null,
    held:Object.keys(motion.held),penError:penContact&&grip?Math.hypot(penContact.x-grip.x,penContact.y-grip.y):null,
    nibOnSheet:!!(bb&&paperLocal&&paperLocal.x>=bb.x&&paperLocal.y>=bb.y&&paperLocal.x<=bb.x+bb.width&&paperLocal.y<=bb.y+bb.height),
@@ -53,17 +55,18 @@ try{
     await page.evaluate(({cast,mode})=>visualizerStudio.run('dance.worker-'+mode,{character:cast,room:'bright',speed:1,sound:false}),{cast,mode});
     const sequence=[],photos=[];
     for(const side of ['left','right']){
-     const chunk=await page.evaluate(async({side,mode})=>{
+     const chunk=await page.evaluate(async({side,mode,cast})=>{
       const rows=[];
       for(let i=0;i<5500;i++){
        await window.__advance(32,16,true);
        const f=window.__readCastContact();rows.push(f);
        const value=f.worker?.[side+'ShoulderLift']??0;
-       if(value>(mode==='idle'?3:.88)&&((mode==='idle')||f.held.includes('pen')&&f.phase.startsWith('Writing')))return rows;
+       const threshold=cast==='aureus'?(mode==='idle'?1.2:.34):(mode==='idle'?3:.88);
+       if(value>threshold&&((mode==='idle')||f.held.includes('pen')&&f.phase.startsWith('Writing')))return rows;
        if(!f.running&&i>4)throw Error('Timed occurrence ended before '+side+' '+mode+' accent: '+f.studio);
       }
       throw Error('No '+side+' '+mode+' accent before 176 s');
-     },{side,mode});
+     },{side,mode,cast});
      sequence.push(...chunk);
      const file=mode+'-'+side+'.png',bytes=await page.locator('#workstation').screenshot({path:path.join(folder,file),animations:'allow'});
      photos.push({side,file,sha256:createHash('sha256').update(bytes).digest('hex'),frame:chunk.at(-1)});
@@ -81,29 +84,36 @@ try{
     const measured=differential(right)-differential(left);
     const peak=Math.max(...sequence.flatMap(f=>[f.worker?.leftShoulderLift??0,f.worker?.rightShoulderLift??0]));
     const writing=sequence.filter(f=>f.held.includes('pen')&&f.phase.startsWith('Writing')&&(f.worker?.leftShoulderLift>.3||f.worker?.rightShoulderLift>.3));
+    const x=sequence.map(f=>f.torso.x);
+    const torsoTravel=Math.max(...x)-Math.min(...x);
     if(mode==='idle'){
      assert.ok(measured>4, 'No opposing motion of independently projected shoulder bearings: '+measured);
-     const torsoTravel=Math.hypot(right.torso.x-left.torso.x,right.torso.y-left.torso.y);
-     assert.ok(torsoTravel<.1, 'Idle shoulders require stable torso: '+torsoTravel);
-     for(const side of ['left','right'])assert.ok(Math.hypot(right.physical[side].grip.x-left.physical[side].grip.x,right.physical[side].grip.y-left.physical[side].grip.y)<.1);
+     assert.ok(torsoTravel>(cast==='aureus'?1.4:4), 'No visible lateral chest travel: '+torsoTravel);
+     for(const sample of sequence){
+      assert.ok(Math.hypot(sample.seat.x-left.seat.x,sample.seat.y-left.seat.y)<.05);
+      for(const side of ['left','right'])assert.ok(Math.hypot(sample.physical[side].grip.x-left.physical[side].grip.x,sample.physical[side].grip.y-left.physical[side].grip.y)<.1);
+     }
     }else{
      assert.ok(writing.length>=4,'Insufficient protected writing samples.');
      assert.ok(writing.every(f=>f.penError!==null&&f.penError<.65),'Pen lost the actual painted hand origin.');
      assert.ok(writing.every(f=>f.penDown===true&&f.nibOnSheet),'A raised working shoulder coincided with a nib outside the sheet or before touchdown.');
-     assert.ok(sequence.every(f=>f.penDown||!(f.worker?.leftShoulderLift||f.worker?.rightShoulderLift)),'Working groove began before physical touchdown.');
+     assert.ok(sequence.every(f=>f.penDown||!(f.worker?.leftShoulderLift||f.worker?.rightShoulderLift||f.worker?.torsoSway)),'Working groove began before physical touchdown.');
      assert.ok(sequence.at(-1).completed>=1,'Writing rehearsal failed to complete local work.');
     }
-    evaluations[mode]={photos,frames:sequence.length,measuredShoulderDifferential:measured,peak,
+    evaluations[mode]={photos,frames:sequence.length,measuredShoulderDifferential:measured,peak,torsoTravel,
      writingFrames:writing.length,peakPenError:writing.length?Math.max(...writing.map(f=>f.penError)):null,
      nibContacts:writing.filter(f=>f.nibOnSheet).length,completed:sequence.at(-1).completed};
     await page.evaluate(()=>visualizerStudio.command('stop'));
    }
    assert.ok(evaluations.working.peak<evaluations.idle.peak*.5);
-   results.push({cast,evaluations});console.log(cast,'idle, writing, pen contact and natural completion');
+   results.push({cast,evaluations});console.log(cast,'idle, writing, pen contact and natural completion',evaluations.idle.torsoTravel);
   }catch(error){errors.push({cast,message:error.message});console.error(cast,error.message);}
   finally{await context.close();}
   await writeFile(path.join(out,'receipt.json'),JSON.stringify({results,errors,sources:host.sources.current,
    method:'Exact-stepped public Studio and raster screenshots; raw composed shoulder bearings, hand layers and pen/paper geometry.'},null,2)+'\n');
  }
 }finally{await host.close();}
+const aureus=results.find(row=>row.cast==='aureus');
+if(aureus)for(const row of results.filter(row=>row.cast!=='aureus'))
+ assert.ok(aureus.evaluations.idle.torsoTravel<.55*row.evaluations.idle.torsoTravel,'Aureus should sway less than '+row.cast);
 if(errors.length)throw Error(errors.length+' Studio rig cases failed.');

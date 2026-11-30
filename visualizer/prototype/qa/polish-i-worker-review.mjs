@@ -1,4 +1,4 @@
-// Independent shoulder-isolation review. The control page suppresses only the
+// Independent seated-music review. The control page suppresses only the
 // decorative request. Both pages render the same production work/pose/prop timeline.
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
@@ -34,13 +34,13 @@ function measure() {
   const nib=pen?new DOMPoint(0,0).matrixTransform(pen.getScreenCTM()):null;
   const touchesFace=!!(face&&nib&&face.isPointInFill(nib.matrixTransform(face.getScreenCTM().inverse())));
   const tip=pen&&paper ? new DOMPoint(0,0).matrixTransform(pen.getScreenCTM()).matrixTransform(paper.getScreenCTM().inverse()) : null;
-  return {joints,hands,physical,tips,penDown:a.getSensory().penDown,tipOnSheet:tip?{x:tip.x,y:tip.y}:null,held:motion.held,phase:motion.phase,time:pixelPreview.getSensory().animationTime,touchesFace,
+  return {joints,hands,physical,tips,neck:project(anchors.sceneNeck.x,anchors.sceneNeck.y),penDown:a.getSensory().penDown,tipOnSheet:tip?{x:tip.x,y:tip.y}:null,held:motion.held,phase:motion.phase,time:pixelPreview.getSensory().animationTime,touchesFace,
     performance:pixelPreview.getMusicPerformance(),source:pixelPreview.getObservation(),running:visualizerStudio.status().running};
 }
 const advance=(page,ms)=>page.evaluate(ms=>__advance(ms,16,true),ms);
 async function openCase(page,control,character,kind) {
   if(control) await page.route('**/worker-groove.mjs',r=>r.fulfill({contentType:'text/javascript',
-    body:"export {liftShoulderKeepingWrist,linkRotation} from './worker-groove.mjs?original';export const sampleSeatedGroove=()=>({leftShoulderLift:0,rightShoulderLift:0,headBob:0});"}));
+    body:"export {liftShoulderKeepingWrist,linkRotation} from './worker-groove.mjs?original';export const sampleSeatedGroove=()=>({leftShoulderLift:0,rightShoulderLift:0,headBob:0,torsoSway:0});"}));
   await page.reload({waitUntil:'networkidle'});
   await page.waitForFunction(()=>window.visualizerStudio?.status().ready);
   await page.evaluate(({character,kind})=>{
@@ -59,7 +59,7 @@ async function run(character,kind){
     const move=ms=>Promise.all(pages.map(p=>advance(p,ms)));
     const gap=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
     let maxWrist=0,maxHandMatrix=0,maxProp=0,maxPaintedProp=0,maxNonlift=0,minOther=Infinity,maxShoulder=0,maxElbow=0,writingFrames=0;
-    let maxLinkError=0,maxStillSocket=0,maxElbowStep=0,allNibSamplesOnFace=true,previous=null;
+    let maxLinkError=0,maxElbowStep=0,allNibSamplesOnFace=true,previous=null;
     const peakBySide={left:0,right:0},timeline=[];
     const phases=[];
     const start=(await pair())[0].time;
@@ -75,6 +75,7 @@ async function run(character,kind){
       const writing=active.phase.startsWith('Writing') && !!active.held.pen;
       if(kind==='working'&&!writing){
         assert.equal(active.performance.worker.leftShoulderLift+active.performance.worker.rightShoulderLift,0);
+        assert.equal(active.performance.worker.torsoSway,0);
         if(!active.running&&step>15)break;
         continue;
       }
@@ -90,8 +91,6 @@ async function run(character,kind){
       // removes the shared rest, while preserving movement of each real socket.
       const riseAboveRest=delta-oppositeDelta;
       const restDistance=(w.shoulderRestDrop??0);
-      const projectedScale=await on.page.evaluate(()=>document.querySelector('#workstation').getScreenCTM().d);
-      if(lift>.01)maxStillSocket=Math.max(maxStillSocket,Math.abs(oppositeDelta+restDistance*projectedScale));
       for(const limb of ['left','right']){
         const c=control.joints,a=active.joints;
         for(const [from,to] of [['Shoulder','Elbow'],['Elbow','Wrist']]){
@@ -103,7 +102,8 @@ async function run(character,kind){
          elbowX:active.joints[limb+'Elbow'].x-control.joints[limb+'Elbow'].x,elbowY:active.joints[limb+'Elbow'].y-control.joints[limb+'Elbow'].y}]));
       if(previous)for(const limb of ['left','right'])maxElbowStep=Math.max(maxElbowStep,Math.hypot(displacements[limb].elbowX-previous[limb].elbowX,displacements[limb].elbowY-previous[limb].elbowY));
       previous=displacements;
-      timeline.push({elapsed,side,lift,restDistance,riseAboveRest,displacements,touchesFace:active.touchesFace,controlOnFace:control.touchesFace,nib:active.tipOnSheet});
+      timeline.push({elapsed,side,lift,restDistance,riseAboveRest,displacements,neckShift:active.neck.x-control.neck.x,
+        touchesFace:active.touchesFace,controlOnFace:control.touchesFace,nib:active.tipOnSheet});
       if(writing&&(lift>1e-8||restDistance>1e-8))allNibSamplesOnFace&&=active.touchesFace&&control.touchesFace&&active.penDown&&control.penDown;
       peakBySide[side]=Math.max(peakBySide[side],riseAboveRest);
       maxShoulder=Math.max(maxShoulder,riseAboveRest);maxElbow=Math.max(maxElbow,elbow);maxNonlift=Math.max(maxNonlift,still);
@@ -117,7 +117,8 @@ async function run(character,kind){
       for(const [id,values] of Object.entries(active.physical)) {
         for(const [i,v] of values.entries())if(Number.isFinite(v))maxProp=Math.max(maxProp,Math.abs(v-control.physical[id][i]));
       }
-      if(!sides.has(side)&&lift>(kind==='working'?.65:2.6)){
+      const liftThreshold=character==='aureus'?(kind==='working'?.32:1.2):(kind==='working'?.65:2.6);
+      if(!sides.has(side)&&lift>liftThreshold){
         sides.add(side);minOther=Math.min(minOther,still);
         const js=active.joints, x=Math.min(js.leftShoulder.x,js.rightShoulder.x,js.leftElbow.x,js.rightElbow.x)-48,
           y=Math.min(js.leftShoulder.y,js.rightShoulder.y)-70;
@@ -141,17 +142,18 @@ async function run(character,kind){
         '-i','pipe:0','-vf','pad=ceil(iw/2)*2:ceil(ih/2)*2','-an','-c:v','libx264','-pix_fmt','yuv420p',
         '-crf','18',path.join(out,clipFile)],{input:Buffer.concat(images),windowsHide:true});
     }
-    const row={character,kind,clipFile,phases,writingFrames,timeline,peakBySide,maxLinkError,maxStillSocket,maxElbowStep,allNibSamplesOnFace,maxWrist,maxHandMatrix,maxProp,maxPaintedProp,maxNonlift,minOther,maxShoulder,maxElbow,captures};
+    const row={character,kind,clipFile,phases,writingFrames,timeline,peakBySide,maxLinkError,maxElbowStep,allNibSamplesOnFace,maxWrist,maxHandMatrix,maxProp,maxPaintedProp,maxNonlift,minOther,maxShoulder,maxElbow,captures};
     rows.push(row);console.log(JSON.stringify({character,kind,writingFrames,maxWrist,maxHandMatrix,maxProp,maxNonlift,maxShoulder,maxElbow,sides:[...sides]}));
     await writeFile(path.join(out,'worker-geometry.json'),JSON.stringify({complete:false,rows},null,2)+'\n');
     if(sides.size!==2 || Math.min(...Object.values(peakBySide))<(kind==='working'?.22:.75))issues.push(character+' '+kind+' shoulder peak '+maxShoulder);
     if(maxWrist>=.05||maxHandMatrix>=.05||maxProp>=.05||maxPaintedProp>=.05)issues.push(character+' '+kind+' contact drift');
-    if(maxStillSocket>=.05)issues.push(character+' '+kind+' unexpected inactive socket drift '+maxStillSocket);
+    if(!timeline.some(f=>f.neckShift<-.15)||!timeline.some(f=>f.neckShift>.15))issues.push(character+' '+kind+' missing lateral torso travel');
     if(maxLinkError>=.08)issues.push(character+' '+kind+' rigid link length changed '+maxLinkError);
     if(!allNibSamplesOnFace)issues.push(character+' '+kind+' nib outside the flat painted sheet');
     await on.page.evaluate(()=>visualizerStudio.command('stop'));await advance(on.page,320);
     const end=await on.page.evaluate(measure);
     assert.equal(end.performance.worker.leftShoulderLift+end.performance.worker.rightShoulderLift,0);
+    assert.equal(end.performance.worker.torsoSway,0);
   }finally{await Promise.all([on.context.close(),off.context.close()]);}
 }
 

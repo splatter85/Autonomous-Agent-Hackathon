@@ -9,7 +9,7 @@ import {installDanceWitness} from './polish-i-render-observation.mjs';
 const [destination, ...selected] = process.argv.slice(2);
 if (!destination) throw Error('Pass an empty evidence directory and optional interruption names.');
 const modes = selected.length ? selected : ['source-intake','mute','audio-suspend','natural-end','room-change','stop'];
-assert.ok(modes.every(x => ['source-intake','mute','audio-suspend','natural-end','room-change','stop'].includes(x)));
+assert.ok(modes.every(x => ['source-intake','mute','audio-suspend','natural-end','room-change','stop','worker-sway'].includes(x)));
 const out = path.resolve(destination);
 await mkdir(out, {recursive: true});
 assert.deepEqual(await readdir(out), []);
@@ -32,7 +32,7 @@ const host = await setup();
 const results = [], errors = [];
 try {
  for (const mode of modes) {
-  const genre = mode === 'mute' ? 'k-pop' : 'boy-band';
+  const genre = mode === 'worker-sway' ? null : mode === 'mute' ? 'k-pop' : 'boy-band';
   const dir = path.join(out, mode);
   await mkdir(dir);
   const {context, page} = await host.pageFor('current', {controlled:false, seed:.17,
@@ -42,13 +42,15 @@ try {
   const scope = {source:'phase-i-qa',run:'ordinary-'+mode,worker:'fixture-worker',queue:'private-queue'};
   const track = 'beat-fixture';
   const config = {version:1, tracks:[{id:track,label:'Authored pulse fixture',src:'music/phase-i-proof.wav',...(mode==='natural-end'?{trim:{in:0,out:20}}:{})}],
-    groups:{calm:[track],ramp:[track],high:[track]},[genre]:{tracks:[track],during:['calm','ramp','high']}};
+    groups:{calm:[track],ramp:[track],high:[track]},...(genre&&{[genre]:{tracks:[track],during:['calm','ramp','high']}})};
   const state = () => page.evaluate(() => {
     const api = window.pixelPreview, source = api.getObservation(), phase = api.getMusicPerformance();
+    const {sceneNeck,leftWrist,rightWrist}=api.getAnchors();
     return {wall:performance.now(), source:source?.phase, facts:source?{received:source.received,completed:source.completed,pending:source.workload?.pending}:null, work:api.getMotion().phase,
       score: {active:phase.active, phase:phase.phase, scoreBeat:phase.scoreBeat, reason:phase.reason,
         count:phase.count, genre:phase.genre, routineId:phase.routineId, worker:phase.worker},
-      deck:api.dj.getPerformancePlayback(), audible:api.dj.getAudibleTrack(), audio:api.dj.getState(),
+      deck:api.dj.getPerformancePlayback(), workerDeck:api.dj.getPerformancePlayback({includeUntagged:true}),
+      pose:{sceneNeck,leftWrist,rightWrist},audible:api.dj.getAudibleTrack(), audio:api.dj.getState(),
       stage:document.querySelectorAll('[data-music-performance]').length,
       actors:document.querySelectorAll('[data-music-performance] [data-dance-slot]').length,
       room:api.getMotion().room, sourceLabel:document.querySelector('#source-mode').textContent};
@@ -94,16 +96,39 @@ try {
     await page.waitForFunction(demo=>demo?!!pixelPreview.getMotion()?.character:pixelPreview.getObservation()?.phase==='idle',mode==='stop');
     if(mode==='stop')await page.locator('#animation-lab > summary').click();
     await page.evaluate(installDanceWitness);
-    await page.evaluate(()=>{
-      for(const [id,value] of [['auto-rotate',false],['idle-motion',false],['atmosphere-enabled',false],['office-life',true]]){
+    await page.evaluate(workerSway=>{
+      for(const [id,value] of [['auto-rotate',false],['idle-motion',workerSway],['atmosphere-enabled',false],['office-life',!workerSway]]){
         const input=document.getElementById(id); input.checked=value; input.dispatchEvent(new Event('change',{bubbles:true}));
       }
-    });
+    },mode==='worker-sway');
     const before=await state();log.push(before);
     assert.equal(before.deck,null,'A locked, silent page cannot own a performance clock.');
+    assert.equal(before.workerDeck,null);
     assert.equal(before.stage,0);assert.equal(before.actors,0);
     const slider=page.locator('#music-volume');
+    if(mode==='worker-sway')await page.locator('#show-audio').click();
     await slider.focus(); await slider.press('End');
+    if(mode==='worker-sway'){
+      const rock=(label,side)=>witness(label,s=>s.workerDeck?.playing&&side*s.score.worker.torsoSway>2.5,15000);
+      const left=await rock('worker-left',1),right=await rock('worker-right',-1);
+      assert.ok(Math.abs(left.workerDeck.bpm-bpm)<.5);
+      assert.ok(left.pose.sceneNeck.x-right.pose.sceneNeck.x>8);
+      for(const side of ['left','right']){
+        const a=left.pose[side+'Wrist'],b=right.pose[side+'Wrist'];
+        assert.ok(Math.hypot(a.x-b.x,a.y-b.y)<.05);
+      }
+      assert.ok([left,right].every(s=>s.workerDeck.genre===null&&!s.deck&&!s.score.active&&s.stage===0));
+      await page.emulateMedia({reducedMotion:'reduce'});
+      await witness('reduced-motion',s=>s.workerDeck?.playing&&s.score.worker.torsoSway===0,3500);
+      await page.emulateMedia({reducedMotion:'no-preference'});
+      await rock('resumed',1);
+      await slider.focus();await slider.press('Home');
+      await witness('muted',s=>!s.workerDeck&&s.score.worker.torsoSway===0,3500);
+      assert.deepEqual(host.errors,[]);
+      results.push({mode,genre,deckId:left.workerDeck.deckId,shots});
+      passed=true;
+      continue;
+    }
     const playing = await witness('measured-deck', s=>s.deck?.genre===genre && s.audio.ownsPlayback,15000);
     assert.ok(Math.abs(playing.deck.bpm-bpm)<.5 && playing.deck.confidence>=.72);
     const ensemble = await witness('formed-ensemble', s=>s.score.active && s.score.phase==='phrase' && s.stage===1 && s.actors>=2,35000);

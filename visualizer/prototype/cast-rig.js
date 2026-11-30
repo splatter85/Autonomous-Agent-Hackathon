@@ -100,8 +100,9 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
   }
 
   const rearUpper=element(body,'g',{'data-cast-part':'rear-upper-arms'});
+  const steadyLap=character==='aureus'?element(body,'g'):null;
   const trunk=element(body,'g',{'data-cast-part':'seated-body'});
-  installSeatedSupport({character,trunk,defs,sprite,uid});
+  installSeatedSupport({character,trunk,lapParent:steadyLap??trunk,defs,sprite,uid});
   const face=element(trunk,'g',{'data-cast-part':character==='atlas'?'optic':'head'});
   let updateFace,headMatrix=new DOMMatrix();
   if (character==='nexus') {
@@ -308,10 +309,11 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
   let gazeFrame;
   const eyeCenter={nexus:[504,124],atlas:[571.5,361.5],aureus:[282,118]}[character];
   function setPose(next={}) {
+    const {torsoSway=0,...driverPose}=next;
     Object.assign(pose,next);
     pose.headBob=Number.isFinite(next.headBob)?Math.max(0,Math.min(1,next.headBob)):0;
     pose.viewWeights=next.viewWeights||null;
-    driver.setPose(next);
+    driver.setPose(driverPose);
     const canonical=driver.getAnchors();
     const seat=canonical.seat;
     const pitch=Math.max(0,Math.min(1,pose.recline/18));
@@ -319,8 +321,12 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
     const bodyFrame=new DOMMatrix().translate(seat.x,seat.y).scale(spec.scale).translate(-sx,-sy)
       .translate(hx,hy).rotate(pose.lean).translate(-hx,-hy)
       .translate(sx,sy).scale(1-.026*pitch,1-.095*pitch).translate(-sx,-sy);
+    const hinge=project(bodyFrame,spec.hinge);
+    const swayedBody=torsoSway?new DOMMatrix().translate(hinge.x,hinge.y)
+      .rotate(torsoSway).translate(-hinge.x,-hinge.y).multiply(bodyFrame):bodyFrame;
     // Atlas rides low at the desk, with arm arches retained above the shell.
-    const visibleBody=character==='atlas'?bodyFrame.translate(0,100):bodyFrame;
+    const visibleBody=character==='atlas'?swayedBody.translate(0,100):swayedBody;
+    if(steadyLap)transform(steadyLap,bodyFrame);
     transform(trunk,visibleBody);
     updateFace(pose);
     attachment.update(visibleBody.multiply(headMatrix),attachmentPoints);
@@ -337,6 +343,7 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
       const shoulderSource=character==='aureus'?[srcShoulder[0]+inward*15,srcShoulder[1]]:srcShoulder;
       // Keep Atlas arches 40 px higher relative to its lowered shell.
       let shoulder=project(character==='atlas'?bodyFrame.translate(0,20):bodyFrame,shoulderSource);
+      const socket=torsoSway?project(character==='atlas'?swayedBody.translate(0,20):swayedBody,shoulderSource):shoulder;
       // An omitted decorative contact always restores the ordinary work driver.
       const decorative=supportsDecorativeReach&&next[side+'Contact'];
       const grip=decorative||driver.getGripPose(side);
@@ -365,7 +372,8 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
         ?Math.max(0,Math.min(1,requestedInward)):0;
       let elbow=elbowBetween(shoulder,wrist,upper*relaxedLength,lower*relaxedLength,side,inwardAmount);
       const restDrop=character==='nexus'?Math.max(0,Math.min(8,next.shoulderRestDrop??0)):0;
-      const lifted=liftShoulderKeepingWrist(shoulder,elbow,wrist,(next[side+'ShoulderLift']??0)-restDrop);
+      const lift=(next[side+'ShoulderLift']??0)-restDrop+shoulder.y-socket.y;
+      const lifted=liftShoulderKeepingWrist(shoulder,elbow,wrist,lift,socket.x-shoulder.x);
       shoulder=lifted.shoulder;elbow={...elbow,...lifted.elbow};
       arm.group.setAttribute('data-shoulder-lift',lifted.lift.toFixed(4));
       visibleGrips[side]={...visibleGrip};

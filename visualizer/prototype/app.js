@@ -63,7 +63,9 @@ const preferences=createPreferences(STUDIO_MODE?null:undefined),savedAppearance=
 const polish=createScenePolish(svg,scene,A,routePoint),countTracker=createCountTracker(),microActing=createMicroActing();
 let microOverlay={},musicHeadBob=0;
 const musicPerformance=createMusicPerformance({parent:scene.officeLayer});
+const musicGrooveFields=['leftShoulderLift','rightShoulderLift','shoulderRestDrop','torsoSway','headBob'];
 let musicGroove=sampleSeatedGroove(null),musicGrooveSince=null,studioDance=null;
+const hasMusicGroove=()=>musicGrooveFields.some(key=>musicGroove[key]);
 const mechanical=createMechanicalEffects({tubeLayer:scene.tubeFxLayer,fixtureLayer:scene.fixtureFxLayer,anchors:A});
 const atmosphere=createAtmosphereRenderer(svg),atmosphereDirector=createAtmosphereDirector();
 const entertainmentDirector=createEntertainmentDirector();
@@ -371,7 +373,7 @@ function renderRig(){
 function cancelWardrobe(){countryWardrobe.cancel();wardrobeOverlay={};wardrobeBasePose=null;studioWardrobe=null;}
 function wardrobeSnapshot(){return studioWardrobe?{...countryWardrobe.snapshot(),elapsedMs:Math.max(0,animationTime-studioWardrobe.start),error:studioWardrobe.error??null}:null;}
 function cancelLife({preserveDesk=false,workInterrupt=false}={}){
- const hadGroove=musicGroove.leftShoulderLift||musicGroove.rightShoulderLift||musicGroove.shoulderRestDrop;
+ const hadGroove=hasMusicGroove();
  clearDance(workInterrupt?'work-priority':'interruption');
  if(hadGroove)renderRig();
  interruptEntertainment();
@@ -478,14 +480,14 @@ function clearDance(reason='interruption'){
  musicPerformance.cancel(reason);musicGroove=sampleSeatedGroove(null);musicGrooveSince=null;
 }
 function clearMusicMotion({render=true}={}){
- dj.sampleMusicPulse?.(false);const changed=musicHeadBob||musicGroove.leftShoulderLift||musicGroove.rightShoulderLift||musicGroove.shoulderRestDrop;
+ dj.sampleMusicPulse?.(false);const changed=musicHeadBob||hasMusicGroove();
  musicHeadBob=0;musicGroove=sampleSeatedGroove(null);musicGrooveSince=null;if(changed&&render)renderRig();
 }
 function performanceSnapshot(){
  const state=musicPerformance.snapshot();
  if(!studioDance)return {...state,worker:{...musicGroove}};
  return {...state,active:state.active||studioDance.kind!=='ensemble'&&!studioDance.done,
-  phase:studioDance.kind==='worker-working'?motion:studioDance.kind==='worker-idle'?'Alternating seated shoulders':state.phase,
+  phase:studioDance.kind==='worker-working'?motion:studioDance.kind==='worker-idle'?'Seated sway':state.phase,
   rehearsal:studioDance.kind,elapsedMs:animationTime-studioDance.start,worker:{...musicGroove},synthetic:true};
 }
 function studioPlayback(task,time){
@@ -798,7 +800,7 @@ function pauseMotion({preserveDesk=false,workInterrupt=false}={}){
  if(wasBusy){
   demoTransport='stopped';
   pose={...renderedPose};
-  delete pose.headBob;delete pose.leftShoulderLift;delete pose.rightShoulderLift;delete pose.shoulderRestDrop;
+  for(const key of musicGrooveFields)delete pose[key];
   delete pose.rightContact;
   delete pose.leftContact;
  }
@@ -1385,11 +1387,11 @@ async function connectObservationSource(){
   const activityChanged=previousFeedStatus==='current'&&previousObservation?.quality.activity==='current'&&
    observation.quality.activity==='current'&&(previousObservation.activeItem!==observation.activeItem||previousObservation.phase!==observation.phase);
   if(status==='current'&&(['receipt','intake','outbound'].includes(occurrence?.type)||activityChanged)){
-   const hadGroove=musicGroove.leftShoulderLift||musicGroove.rightShoulderLift||musicGroove.shoulderRestDrop;
+   const hadGroove=hasMusicGroove();
    clearDance('source-work-priority');if(hadGroove)renderRig();
   }
   if(!choreographyRolesQuiet()){
-   const hadGroove=musicGroove.leftShoulderLift||musicGroove.rightShoulderLift||musicGroove.shoulderRestDrop;
+   const hadGroove=hasMusicGroove();
    clearDance('role-priority');if(hadGroove)renderRig();
   }
   if(status!=='current')clearReceiving('source-'+status);
@@ -1764,8 +1766,8 @@ function idleFrame(now){
   clearIdlePose();
   if(motion.startsWith('Idle ·'))phase(observation?'Settled source observations':'At rest');
  }
- // Music owns only a small head/optic displacement. It never changes the base
- // pose, hand contacts, source state, work clock or the independent effects bus.
+ // The beat adds a seated sway to eligible poses. The rigs retain the authored
+ // hand contacts and give foreground reaches and wardrobe changes priority.
  const musicIdle=eligible&&quiet&&(!sample||sample.label==='Patient sitting')&&!idlePerformance.ownsPen;
  const observedWorkOwnsForeground=observedPaperStage==='handoff'||
   (observedPaperStage==='writing'&&observedPaperPose.rightGripAmount<1);
@@ -1773,10 +1775,10 @@ function idleFrame(now){
   busy&&!observation&&state.phase==='working'&&!!held.pen&&penDown&&!penClear&&motion.startsWith('Writing')||
   !busy&&!observedWorkOwnsForeground&&!!attachedSource&&feedStatus==='current'&&observation?.quality.activity==='current'&&observation.phase==='working'&&observation.activeItem!==null);
  const musicEligible=!STUDIO_MODE&&!disposed&&!paused&&!document.hidden&&!manualOverride&&!presentationReduced()&&demoTransport!=='stopped'&&!appearanceLoading&&!workInspectOpen&&!receivingSample&&!deskActive&&officeQuiet&&!idlePerformance.ownsPen&&(musicIdle||musicWorking);
- const playback=dj.getPerformancePlayback?.()??null;
+ const playback=dj.getPerformancePlayback?.({includeUntagged:true})??null;
  const stableWork=busy&&!observation&&state.phase==='working'||!observedWorkOwnsForeground&&!!attachedSource&&feedStatus==='current'&&observation?.quality.activity==='current'&&observation.phase==='working'&&observation.activeItem!==null;
  const danceEligible=!STUDIO_MODE&&choreographyRolesQuiet()&&decorativeAllowed&&!reduced&&!presentationReduced()&&!appearanceLoading&&!workInspectOpen&&!receivingSample&&!deskActive&&officeQuiet&&!lastOffice.pending&&!lastWindow?.event&&!idlePerformance.ownsPen&&!wardrobe.handling&&(ambientIdle||stableWork);
- const dance=musicPerformance.step(playback,{eligible:danceEligible,scope:scope+'|'+room+'|'+character,character,room,now:animationTime,elapsedNow:now});
+ const dance=musicPerformance.step(playback?.genre?playback:null,{eligible:danceEligible,scope:scope+'|'+room+'|'+character,character,room,now:animationTime,elapsedNow:now});
  const rehearsingWork=STUDIO_MODE&&studioDance?.kind==='worker-working'&&!studioDance.done;
  const rehearsalWriting=rehearsingWork&&busy&&state.phase==='working'&&!!held.pen&&penDown&&!penClear&&motion.startsWith('Writing');
  const groovePlayback=rehearsingWork?studioPlayback(studioDance,animationTime):playback;
@@ -1785,7 +1787,7 @@ function idleFrame(now){
  const fade=grooveEligible?Math.min(1,Math.max(0,(animationTime-musicGrooveSince)/350)):0;
  const nextGroove=sampleSeatedGroove(groovePlayback,
   {enabled:grooveEligible,working:rehearsingWork||musicWorking,character,cue:dance.active?dance.workerCue:null,strength:fade*fade*(3-2*fade)});
- const grooveChanged=['leftShoulderLift','rightShoulderLift','shoulderRestDrop'].some(key=>Math.abs((nextGroove[key]??0)-(musicGroove[key]??0))>.00001);
+ const grooveChanged=musicGrooveFields.some(key=>Math.abs((nextGroove[key]??0)-(musicGroove[key]??0))>.00001);
  musicGroove=nextGroove;
  const pulse=dj.sampleMusicPulse?.(musicEligible)??0;
  const nextHeadBob=musicEligible&&Number.isFinite(pulse)?Math.max(0,Math.min(1,pulse))*(musicWorking?.65:1):0;
