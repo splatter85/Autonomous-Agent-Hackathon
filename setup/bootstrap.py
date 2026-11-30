@@ -467,6 +467,7 @@ def make_shortcuts(desk: Path, args) -> str:
     import launch
     named = args.compose_project != PROJECT or args.explicit_project
     try:
+        launch.record_env(desk)  # what this Setup ran with (HERMES_HOME and the like), for a double click
         made = launch.make_shortcuts(desk, desktop=args.desktop_shortcut,
                                      compose_project=args.compose_project if named else None,
                                      permissions=args.permissions, no_mailpit=args.no_mailpit,

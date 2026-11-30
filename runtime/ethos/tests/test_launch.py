@@ -1,7 +1,7 @@
 """Start Desk (setup/launch.py), its shortcuts and its icon.
 
-No process is started: Mailpit, the Hermes gateways, the Viewer server, Edge, PowerShell and setup/start.py
-are all replaced by fakes. Only a disposable desk folder is written.
+Mailpit, the Hermes gateways, the Viewer server, Edge and PowerShell are replaced by fakes. ChildProcessTest
+starts short python children in the real call shapes (spawn, enroll capture). Only disposable folders are written.
 """
 import argparse
 import importlib.util
@@ -12,8 +12,10 @@ import struct
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
 REPO = Path(__file__).resolve().parents[3]
@@ -248,10 +250,113 @@ class LauncherTest(unittest.TestCase):
         self.assertEqual(flags & 0xF, launch.MB_YESNO)
         self.assertTrue(flags & launch.MB_DEFBUTTON2, 'Enter must mean No')
         ask.return_value = launch.IDYES
-        self.assertEqual(launch.stop(self.desk, self.log, ask=ask, run=run), 0)
+        self.assertEqual(launch.stop(self.desk, self.log, ask=ask, run=run, applied=lambda d: True), 0)
         argv = run.call_args.args[0]
         self.assertEqual(argv[-3:], ['sign-control', '--action', 'stop'])
         self.assertIn(str(REPO / 'runtime' / 'ethos' / 'owner_controls.py'), argv)
+        self.assertIn('STOP applied', ask.call_args.args[0])
+
+    def test_a_signed_stop_the_desk_never_applies_is_said_plainly(self):
+        run = mock.Mock(return_value=subprocess.CompletedProcess([], 0, '', ''))
+        ask = mock.Mock(return_value=launch.IDYES)
+        checks = []
+        code = launch.stop(self.desk, self.log, ask=ask, run=run, applied=lambda d: checks.append(d) or False,
+                           wait=0, sleep=lambda s: None)
+        self.assertEqual(code, 1)
+        self.assertTrue(checks)
+        self.assertIn('has not applied it', ask.call_args.args[0])
+
+    def test_the_real_stop_check_reads_the_ledger_and_the_desk(self):
+        self.assertFalse(launch.stop_applied(self.desk))  # nothing recorded: not applied
+
+    # --- environment, Mailpit ports, the ready box, the log fallback ------------------------------------------
+
+    def test_main_applies_the_recorded_environment_first(self):
+        launch.record_env(self.desk, {'HERMES_HOME': 'D:/hermes-test', 'AGENTWARE_COMPOSE_PROJECT': 'desk-two',
+                                      'UNRELATED': 'x'})
+        self.assertEqual(json.loads(launch.env_path(self.desk).read_text(encoding='utf-8')),
+                         {'HERMES_HOME': 'D:/hermes-test', 'AGENTWARE_COMPOSE_PROJECT': 'desk-two'})
+        seen = {}
+
+        def fake_launch(desk, args, log):
+            seen.update(home=os.environ.get('HERMES_HOME'), project=args.compose_project)
+            return 0
+        clean = {k: v for k, v in os.environ.items() if k not in launch.ENV_KEYS}
+        cwd = os.getcwd()
+        try:
+            with mock.patch.dict(os.environ, clean, clear=True), mock.patch.object(launch, 'launch', fake_launch), \
+                    mock.patch.object(launch, 'hide_consoles'):
+                self.assertEqual(launch.main(['--desk', str(self.desk)]), 0)
+        finally:
+            os.chdir(cwd)
+        self.assertEqual(seen, {'home': 'D:/hermes-test', 'project': 'desk-two'})
+
+    def test_a_wrapper_environment_wins_and_is_recorded(self):
+        launch.record_env(self.desk, {'HERMES_HOME': 'D:/old'})
+        environ = {'HERMES_HOME': 'D:/new', 'HERMES_BIN': 'D:/bin/hermes.exe'}
+        self.assertEqual(launch.apply_env(self.desk, environ), [])
+        self.assertEqual(environ['HERMES_HOME'], 'D:/new')
+        self.assertEqual(launch.read_env(self.desk), {'HERMES_HOME': 'D:/new', 'HERMES_BIN': 'D:/bin/hermes.exe'})
+
+    def test_setup_records_the_environment_beside_the_shortcuts(self):
+        bootstrap = load('setup/bootstrap.py', 'bootstrap_env_under_test')
+        sys.path.insert(0, str(REPO / 'setup'))
+        import launch as imported
+        args = argparse.Namespace(desktop_shortcut=False, compose_project=bootstrap.PROJECT, explicit_project=False,
+                                  permissions='full', no_mailpit=False, provider=None, model=None, reasoning=None,
+                                  timeout=900)
+        with mock.patch.dict(os.environ, {'ETHOS_OWNER_HOME': 'D:/owner-test'}), \
+                mock.patch.object(imported, 'make_shortcuts', return_value=[]):
+            bootstrap.make_shortcuts(self.desk, args)
+        self.assertEqual(imported.read_env(self.desk).get('ETHOS_OWNER_HOME'), 'D:/owner-test')
+
+    def test_mailpit_keeps_the_ports_mail_json_names(self):
+        import bootstrap as imported
+        (self.desk / 'mail.json').write_text(json.dumps({'smtp_port': 41025, 'mailpit_http': 'http://127.0.0.1:41026'}),
+                                             encoding='utf-8')
+        with mock.patch.object(imported, 'start_mailpit', return_value={'http': '127.0.0.1:41026',
+                                                                        'smtp': '127.0.0.1:41025'}) as up:
+            self.assertEqual(launch.ensure_mailpit(self.desk, launch_args(), self.log), 'http://127.0.0.1:41026')
+        self.assertEqual(up.call_args.args[:2], (41025, 41026))
+        moved = imported.SetupError('Mailpit', 'Mailpit publishes SMTP on 127.0.0.1:50000, not the asked port 41025',
+                                    'stop it (docker compose ... down) and run Setup.cmd again')
+        with mock.patch.object(imported, 'start_mailpit', side_effect=moved):
+            with self.assertRaises(launch.LaunchError) as refused:
+                launch.ensure_mailpit(self.desk, launch_args(), self.log)
+        self.assertIn('mail.json names SMTP 41025 and HTTP 41026', refused.exception.problem)
+        self.assertIn(f'double-click {launch.DISPLAY_NAME} again', refused.exception.action)
+        self.assertNotIn('Setup.cmd again', refused.exception.action)
+
+    def test_desk_ready_gives_the_run_state_and_a_runnable_sign_start(self):
+        import objectives
+        notify = mock.Mock()
+        with mock.patch.object(objectives, 'load', return_value={'run': {'enabled': False, 'owner_hold': True}}):
+            launch.ready(self.desk, self.log, notify)
+        command = notify.call_args.kwargs['command']
+        self.assertIn('sign-control --action start', command)  # a hold in force: the signed start releases it
+        self.assertNotIn('~', command)
+        self.assertIn('Run is OFF', notify.call_args.args[0])
+        off = {'run': {'enabled': False, 'owner_hold': False, 'set_by': 'setup'}}
+        with mock.patch.object(objectives, 'load', return_value=off):
+            launch.ready(self.desk, self.log, notify)
+        command = notify.call_args.kwargs['command']  # off by setup, not held: a signed start would be refused
+        self.assertIn('objectives.py', command)
+        self.assertIn(' run --owner-input ', command)
+        self.assertNotIn('sign-control', command)
+        self.assertNotIn('~', command)
+        with mock.patch.object(objectives, 'load', return_value={'run': {'enabled': True, 'owner_hold': False}}):
+            launch.ready(self.desk, self.log, notify)
+        self.assertIn('Run is ON', notify.call_args.args[0])
+
+    def test_a_log_that_cannot_be_written_still_gives_a_box(self):
+        cwd = os.getcwd()
+        try:
+            with mock.patch.object(launch, 'Log', side_effect=PermissionError('read-only desk')), \
+                    mock.patch.object(launch, 'message') as box:
+                self.assertEqual(launch.main(['--desk', str(self.desk)]), 1)
+        finally:
+            os.chdir(cwd)
+        self.assertIn('could not write its log', box.call_args.args[0])
 
 
     def test_without_a_message_box_a_question_is_answered_no(self):
@@ -338,6 +443,77 @@ class ShortcutTest(unittest.TestCase):
         self.assertEqual(made.call_args.kwargs['provider'], 'openai-api')
         with mock.patch.object(imported, 'make_shortcuts', side_effect=OSError('no PowerShell')):
             self.assertIn('WARNING', bootstrap.make_shortcuts(self.desk, args))
+
+
+class ChildProcessTest(unittest.TestCase):
+    """Real processes in the real call shapes (short python children, no Hermes, Mailpit or Edge)."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.desk = Path(self.tmp.name) / 'desk'
+        self.desk.mkdir()
+        self.start = load('setup/start.py', 'start_children_under_test')
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_under_pythonw_children_use_the_sibling_python(self):
+        folder = Path(self.tmp.name) / 'py'
+        folder.mkdir()
+        (folder / 'pythonw.exe').write_bytes(b'')
+        (folder / 'python.exe').write_bytes(b'')
+        with mock.patch.object(sys, 'executable', str(folder / 'pythonw.exe')):
+            self.assertEqual(self.start.console_python(), str(folder / 'python.exe'))
+        self.assertEqual(self.start.console_python(), sys.executable)  # python.exe stays itself
+
+    def test_spawn_runs_hidden_with_its_output_in_the_desk_log(self):
+        pid = self.start.Start.spawn(SimpleNamespace(desk=self.desk), 'probe',
+                                     [sys.executable, '-c', 'print("probe says hello")'])
+        self.assertIsInstance(pid, int)
+        log = self.desk / '.start' / 'probe.log'
+        deadline = time.monotonic() + 20
+        while 'probe says hello' not in (log.read_text(encoding='utf-8', errors='replace') if log.exists() else ''):
+            self.assertLess(time.monotonic(), deadline, 'the spawned child wrote nothing to its log')
+            time.sleep(0.2)
+
+    def test_enroll_output_is_kept_in_enroll_log_and_shown(self):
+        fake_repo = Path(self.tmp.name) / 'repo'
+        (fake_repo / 'setup').mkdir(parents=True)
+        (fake_repo / 'setup' / 'enroll.py').write_text(
+            'import sys\nprint("enroll step 4 failed: no key")\nsys.exit(3)\n', encoding='utf-8')
+        args = argparse.Namespace(provider='p', model='m', reasoning='high', permissions='full')
+        shown = []
+        runner = SimpleNamespace(desk=self.desk, args=args, note=shown.append)
+        with mock.patch.object(self.start, 'REPO', fake_repo):
+            code = self.start.Start.run_enroll(runner, ['--resume'])
+        self.assertEqual(code, 3)
+        log = (self.desk / '.start' / 'enroll.log').read_text(encoding='utf-8')
+        self.assertIn('enroll step 4 failed: no key', log)
+        self.assertTrue(any('enroll step 4 failed' in line for line in shown))
+
+    def test_pasteable_commands_never_use_tilde(self):
+        for text in (self.start.py(), self.start.script('setup/sample.py'),
+                     self.start.sign_command(Path.home() / 'some-desk', Path.home() / 'hermes-x', 'start')):
+            self.assertNotIn('~', text)
+
+    def test_the_finish_names_the_command_that_works_for_the_run_state(self):
+        home = Path(self.tmp.name) / 'hermes'
+        held = self.start.run_on_step(self.desk, home, {'enabled': False, 'owner_hold': True, 'reason': 'x'})
+        self.assertIn('sign-control --action start', held[1])
+        off = self.start.run_on_step(self.desk, home, {'enabled': False, 'owner_hold': False, 'set_by': 'setup'})
+        self.assertIn('objectives.py', off[1])
+        self.assertIn(f'--root "{self.start.desk_arg(self.desk)}" run --owner-input', off[1])
+        self.assertNotIn('sign-control', off[1])
+        self.assertIsNone(self.start.run_on_step(self.desk, home, {'enabled': True, 'owner_hold': False})[1])
+
+    def test_the_monitor_child_gets_the_supervisor_log(self):
+        sys.path.insert(0, str(REPO / 'runtime' / 'ethos'))
+        import monitor
+        with open(Path(self.tmp.name) / 'monitor.log', 'w', encoding='utf-8') as handle, \
+                mock.patch.object(sys, 'stdout', handle):
+            self.assertIs(monitor.child_output()['stdout'], handle)
+        with mock.patch.object(sys, 'stdout', io.StringIO()):
+            self.assertEqual(monitor.child_output(), {})
 
 
 class IconTest(unittest.TestCase):

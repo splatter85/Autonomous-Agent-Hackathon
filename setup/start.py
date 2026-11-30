@@ -46,7 +46,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / 'tools'))
-from shown_path import shown_path  # noqa: E402
+from shown_path import command_path, shown_path  # noqa: E402
 ETHOS = REPO / 'runtime' / 'ethos'
 sys.path.insert(0, str(ETHOS))
 import inbox  # noqa: E402
@@ -79,11 +79,30 @@ class StartError(Exception):
 
 
 def py() -> str:
-    return f'"{Path(sys.executable).as_posix()}" -B'
+    """Python for a pasteable command (command_path: relative under the current folder, never "~")."""
+    return f'"{command_path(console_python())}" -B'
 
 
 def script(rel) -> str:
-    return f'"{(REPO / rel).as_posix()}"'
+    return f'"{command_path(REPO / rel)}"'
+
+
+def desk_arg(desk: Path) -> str:
+    """The desk as a pasteable command argument."""
+    return command_path(desk)
+
+
+NO_WINDOW = getattr(subprocess, 'CREATE_NO_WINDOW', 0)
+
+
+def console_python() -> str:
+    """The interpreter for child processes: python.exe beside pythonw.exe when this runs under pythonw.
+
+    A console-less pythonw child would give every console program it starts (hermes, docker, a monitor child)
+    a console window of its own; python.exe started with CREATE_NO_WINDOW owns one hidden console they share."""
+    exe = Path(sys.executable)
+    sibling = exe.with_name('python.exe')
+    return str(sibling) if exe.name.lower() == 'pythonw.exe' and sibling.is_file() else sys.executable
 
 
 def enrollment_text(role: str, desk: Path, held: bool = True) -> str:
@@ -185,18 +204,33 @@ class Start:
             return None
 
     def run_enroll(self, extra: list[str]) -> int:
-        argv = [sys.executable, '-B', str(REPO / 'setup' / 'enroll.py'), '--desk', str(self.desk),
+        """enroll.py, hidden, its output shown line by line and kept in DESK/.start/enroll.log."""
+        argv = [console_python(), '-B', str(REPO / 'setup' / 'enroll.py'), '--desk', str(self.desk),
                 '--provider', self.args.provider, '--model', self.args.model, '--reasoning', self.args.reasoning,
                 '--qualified-notes', *(['--role-guard'] if self.args.permissions == 'standard' else []), *extra]
         self.note('run: ' + subprocess.list2cmdline(argv))
-        return subprocess.run(argv, cwd=self.desk).returncode
+        logs = self.desk / REPORT_DIR
+        logs.mkdir(exist_ok=True)
+        with open(logs / 'enroll.log', 'a', encoding='utf-8', errors='replace') as log:
+            log.write(f'--- {time.strftime("%Y-%m-%d %H:%M:%S")} ' + subprocess.list2cmdline(argv[1:]) + '\n')
+            child = subprocess.Popen(argv, cwd=self.desk, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                                     stderr=subprocess.STDOUT, encoding='utf-8', errors='replace',
+                                     env=dict(os.environ, PYTHONIOENCODING='utf-8'), creationflags=NO_WINDOW)
+            with child:
+                for line in child.stdout:
+                    log.write(line)
+                    log.flush()
+                    self.note('  ' + line.rstrip())
+            return child.returncode
 
     def spawn(self, name: str, argv: list[str]) -> int:
         """Start one hidden background process with its output in DESK/.start/NAME.log."""
         logs = self.desk / REPORT_DIR
         logs.mkdir(exist_ok=True)
         log = open(logs / f'{name}.log', 'ab')
-        flags = getattr(subprocess, 'CREATE_NO_WINDOW', 0) | getattr(subprocess, 'CREATE_NEW_PROCESS_GROUP', 0)
+        flags = NO_WINDOW | getattr(subprocess, 'CREATE_NEW_PROCESS_GROUP', 0)
+        if argv and os.path.normcase(argv[0]) == os.path.normcase(sys.executable):
+            argv = [console_python(), *argv[1:]]
         try:
             child = subprocess.Popen(argv, cwd=str(REPO), stdin=subprocess.DEVNULL, stdout=log,
                                      stderr=subprocess.STDOUT, creationflags=flags)
@@ -278,7 +312,8 @@ class Start:
             past_preflight = (self.desk / 'owner' / 'sender-policy.json').is_file()
             self.save_progress(enroll_started=began or time.time())
             if self.run_enroll(['--resume'] if began and past_preflight else []):
-                self.fail('setup/enroll.py did not finish (its own message above names the step)',
+                self.fail('setup/enroll.py did not finish (its own message, also in '
+                          f'{shown_path(self.desk / REPORT_DIR / "enroll.log", self.desk)}, names the step)',
                           f'fix what enroll names, then run again: {self.rerun}   (it finishes the enrollment)')
             self.save_progress(enrolled=time.time())
             return
@@ -308,10 +343,11 @@ class Start:
             self.fail('the enrollment stopped part way, and the desk is under a STOP or hold this setup did not '
                       'place (' + describe_run(record) + '), which it leaves as found',
                       f'to finish it under that STOP, run: {py()} {script("setup/enroll.py")} --desk '
-                      f'"{self.desk.as_posix()}" --resume --qualified-notes   then run again: {self.rerun}')
+                      f'"{desk_arg(self.desk)}" --resume --qualified-notes   then run again: {self.rerun}')
         self.note('enrollment incomplete or notes held: finishing it with enroll.py --resume --qualified-notes')
         if self.run_enroll(['--resume']):
-            self.fail('setup/enroll.py --resume did not finish (its own message above names the step)')
+            self.fail('setup/enroll.py --resume did not finish (its own message, also in '
+                      f'{shown_path(self.desk / REPORT_DIR / "enroll.log", self.desk)}, names the step)')
         self.save_progress(enrolled=time.time())  # this setup finished it: hold() may hold the desk
 
     def owner_key(self):
@@ -392,7 +428,7 @@ class Start:
         if not (isinstance(intake, dict) and same_path(intake.get('desk_root') or '', self.desk)
                 and intake.get('session_id') == sid['intake'] and self.enabled(INTAKE_PROFILE, 'ethos-intake-scope')):
             self.fail('the Intake guard ethos-intake-scope is not enabled for this desk\'s Intake session',
-                      f'run: {py()} {script("setup/enroll.py")} --desk "{self.desk.as_posix()}" --resume '
+                      f'run: {py()} {script("setup/enroll.py")} --desk "{desk_arg(self.desk)}" --resume '
                       f'--qualified-notes   then run again: {self.rerun}')
         role_guard = self.hermes_json('default', 'plugins.entries.ethos-role-scope.settings')
         bound = (isinstance(role_guard, dict) and same_path(role_guard.get('desk_root') or '', self.desk)
@@ -408,7 +444,7 @@ class Start:
                 and role_guard.get('continuity_session_id') == sid['continuity']):
             self.fail('--permissions standard asks for the role guard, but it is not enabled for this desk\'s sessions',
                       f'with the desk off and idle, run: {py()} {script("setup/enroll.py")} --desk '
-                      f'"{self.desk.as_posix()}" --resume --qualified-notes --role-guard   then run again: {self.rerun}')
+                      f'"{desk_arg(self.desk)}" --resume --qualified-notes --role-guard   then run again: {self.rerun}')
         approvals = {p: self.hermes_json(p, 'approvals.mode') for p in ('default', INTAKE_PROFILE)}
         perms = {'intake_guard': 'enabled for this desk (file tools in work-orders/ and review-pile/ only)',
                  'role_guard': 'enabled for this desk (allow-list)' if bound else
@@ -431,7 +467,7 @@ class Start:
         if watcher['live']:
             self.note(f'inbox watcher already running (pid {(watcher["watcher"] or {}).get("pid")}); not started again')
         else:
-            argv = [sys.executable, '-B', str(ETHOS / 'inbox.py'), '--root', str(self.desk)]
+            argv = [console_python(), '-B', str(ETHOS / 'inbox.py'), '--root', str(self.desk)]
             if mail.get('mailpit_http'):
                 argv += ['--mailpit', mail['mailpit_http'], '--mailbox', DESK_MAILBOX]
             started['watcher'] = self.spawn('watcher', argv + ['watch'])
@@ -441,7 +477,7 @@ class Start:
             self.note(f'monitor already running (supervisor pid '
                       f'{monitor.read_json(directory / monitor.SUPERVISOR, {}).get("supervisor_pid")}); not started again')
         else:
-            started['monitor'] = self.spawn('monitor', [sys.executable, '-B', str(ETHOS / 'monitor.py'), '--root',
+            started['monitor'] = self.spawn('monitor', [console_python(), '-B', str(ETHOS / 'monitor.py'), '--root',
                                                         str(self.desk), '--hermes-home', str(self.home), '--supervise'])
             self.note(f'started the monitor supervisor (pid {started["monitor"]})')
         since = time.time() - 5
@@ -686,8 +722,8 @@ class Start:
         supervising, watching = monitor.process_owners(directory)
         if not (supervising and watching and inbox.watcher_state(self.desk)['live']):
             self.fail('the watcher or monitor stopped during setup', f'read monitor.py --status and the logs in '
-                      f'{(self.desk / REPORT_DIR).as_posix()}, then run again: {self.rerun}')
-        d = self.desk.as_posix()
+                      f'{shown_path(self.desk / REPORT_DIR, self.desk)}, then run again: {self.rerun}')
+        d = desk_arg(self.desk)
         self.report.update(finished_at=time.time(), run_final=record['run'], ready=not problems,
                            ready_with_warnings=bool(problems))
         (self.desk / REPORT_DIR).mkdir(exist_ok=True)
@@ -709,18 +745,15 @@ class Start:
             run_line = 'Run is OFF: the desk is held until you sign start (step 1 below).'
         else:
             run_line = 'Run was left as found: ' + describe_run(record) + '.'
-        home = ('' if same_path(self.home, Path.home() / 'AppData/Local/hermes')
-                else f' --hermes-home "{self.home.as_posix()}"')
-        sign = f'{py()} {script("runtime/ethos/owner_controls.py")} --root "{d}"{home} sign-control --action start'
-        if record['run'].get('enabled') is True and not held:
-            sign += '\n       (Run is already ON: skip this step.)'
+        label, command = run_on_step(self.desk, self.home, record['run'])
+        home = sign_home(self.home)
         self.out(f"""
 {headline}, read back and idle; {messages_line}; approvals clear.
 One inbox watcher and one monitor supervisor are running. {run_line}
 {problem_line}
 Next (copy these lines):
-  1. Sign Run (the owner's signed start; the monitor applies it within a few seconds):
-       {sign}
+  1. {label}:
+       {command or '(nothing to run)'}
   2. Send the sample shipment email:
        {py()} {script('setup/sample.py')} --desk "{d}"
   3. Watch it finish:
@@ -749,6 +782,32 @@ STOP: {py()} {script("runtime/ethos/owner_controls.py")} --root "{d}"{home} sign
         self.hold()
         _found, problems = asyncio.run(self.run_async())
         self.finish(problems)
+
+
+def sign_home(home: Path) -> str:
+    return '' if same_path(home, Path.home() / 'AppData/Local/hermes') else f' --hermes-home "{command_path(home)}"'
+
+
+def sign_command(desk: Path, home: Path, action: str) -> str:
+    """The owner's signed start or stop, as a pasteable command."""
+    return (f'{py()} {script("runtime/ethos/owner_controls.py")} --root "{desk_arg(desk)}"{sign_home(home)} '
+            f'sign-control --action {action}')
+
+
+def run_on_step(desk: Path, home: Path, run: dict) -> tuple[str, str | None]:
+    """(what to do, pasteable command) that turns Run on from the desk's current state.
+
+    A signed start releases only a hold (an owner STOP or setup's own hold); the monitor refuses it with
+    "no owner hold in force" on a desk that is merely off, as a fresh desk is when setup placed no hold. That
+    desk is turned on with objectives.py run, as the hand route does."""
+    if run.get('enabled') is True and run.get('owner_hold') is not True:
+        return 'Run is already ON: skip this step', None
+    if run.get('owner_hold') is True:
+        return ("Sign start (the owner's signed start releases the hold; the monitor applies it within a few "
+                'seconds)', sign_command(desk, home, 'start'))
+    return ('Turn Run on (the desk is off but not held, so a signed start would be refused)',
+            f'{py()} {script("runtime/ethos/objectives.py")} --root "{desk_arg(desk)}" run '
+            '--owner-input "owner start" --reason "Process the sandbox sample."')
 
 
 def describe_run(record) -> str:

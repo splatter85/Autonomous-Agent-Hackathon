@@ -1274,13 +1274,26 @@ def supervise(root: Path, role: str, home: Path) -> int:
         return 3
 
 
+def child_output() -> dict:
+    """The watch child writes where the supervisor writes. When the supervisor's output is a file (a hidden
+    start sends it to DESK/.start/monitor.log), it is passed on explicitly: Windows does not hand a file
+    handle to a child by default, so the child's output would otherwise be lost."""
+    try:
+        sys.stdout.flush()
+        sys.stdout.fileno()
+    except (AttributeError, OSError, ValueError):
+        return {}
+    return {'stdout': sys.stdout, 'stderr': subprocess.STDOUT}
+
+
 def supervise_locked(root: Path, directory: Path, role: str, home: Path) -> int:
     restarts = 0
     stop_flag = directory / STOP
     record = {'guarded': True, 'supervisor_pid': os.getpid(), 'role': role}
     while not stop_flag.exists():
         child = subprocess.Popen([sys.executable, '-B', str(Path(__file__).resolve()), '--root', str(root),
-                                  '--role', role, '--hermes-home', str(home.absolute()), '--watch'])
+                                  '--role', role, '--hermes-home', str(home.absolute()), '--watch'],
+                                 **child_output())
         started = time.monotonic()
         write_json(directory / SUPERVISOR, dict(record, state='running', child_pid=child.pid,
                                                restarts=restarts, at=time.time()), replace=True)
