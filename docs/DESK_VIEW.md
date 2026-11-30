@@ -32,7 +32,7 @@ python -B tools/desk_view.py --root "$DESK" --mailpit "$MAILPIT_URL" \
 - `--mailpit` must be `http://127.0.0.1:PORT` or `http://[::1]:PORT`. Only the message list is read (`GET /api/v1/messages`), so nothing is marked as read. The request ignores proxy settings, refuses redirects and has a 1.5-second budget overall. A slow or unreachable Mailpit leaves Delivered unknown and does not hold the feed past the viewer's 4-second deadline.
 - A viewer folder that contains the desk, or lies inside it, is refused.
 
-**STOP and start are not available from the page.** They are signed owner commands. Use `runtime/ethos/owner_controls.py sign-control` or the Worker chat. The page only shows the resulting state, "Stopped by owner".
+**Owner controls are available when the adapter is explicitly launched with `--control`, as the normal launcher does.** The page signs the local owner start/STOP commands through the existing owner-control path; STOP remains authoritative. A read-only server without `--control` only displays the resulting state. The normal judge launcher also accepts `--viewer PATH` for a fixed exported Viewer and `--compose-project NAME` for a separate loopback Mailpit sandbox. Generated Launch Desk and Stop Desk shortcuts preserve the selected Viewer and port. A packaged contest release places its immutable, manifest-pinned export in `visualizer/`, so the ordinary double-click judge entry uses that exact export.
 
 ## Hermes compatibility bundle and credits
 

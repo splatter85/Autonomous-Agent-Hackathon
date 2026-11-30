@@ -73,6 +73,14 @@ class LauncherTest(unittest.TestCase):
         self.assertEqual(line[:4], ['-B', str(REPO / 'setup' / 'launch.py'), '--desk', str(self.desk)])
         self.assertEqual(line[4:], ['--compose-project', 'other-mail', '--permissions', 'standard', '--no-mailpit'])
 
+    def test_shortcuts_keep_the_fixed_export_and_isolated_port(self):
+        export = str(self.desk / 'verified-viewer')
+        args = launch.launcher_arguments(self.desk, viewer=export, port=8788)
+        self.assertEqual(args[args.index('--viewer') + 1], export)
+        self.assertEqual(args[args.index('--port') + 1], '8788')
+        with self.assertRaises(ValueError):
+            launch.launcher_arguments(self.desk, viewer=export, viewer_current=export)
+
     def test_user_folder_is_never_shown(self):
         home = os.path.expanduser('~')
         text = launch.scrub(f'{home}\\x and {home.replace(chr(92), "/")}/y and C:\\Users\\someone\\z')
@@ -92,19 +100,51 @@ class LauncherTest(unittest.TestCase):
         self.assertEqual(state, 'reused')
         spawn.assert_not_called()
 
-    def test_a_running_legacy_viewer_reopens_when_a_shared_release_is_configured(self):
+    def test_a_legacy_viewer_cannot_claim_a_new_fixed_or_shared_export(self):
         record = launch.record_path(self.desk)
         record.parent.mkdir(parents=True)
         record.write_text(json.dumps({'pid': 4242, 'port': 8770, 'started': 111, 'viewer_current': None}),
                           encoding='utf-8')
         original = record.read_bytes()
         spawn = mock.Mock()
-        state = launch.ensure_viewer(self.desk, 8770, None, self.log, spawn=spawn, answers=lambda p: True,
-                                     started=lambda pid: 111 if pid == 4242 else None,
-                                     viewer_current=str(self.desk / 'releases'))
-        self.assertEqual(state, 'reused')
-        self.assertIn('shared release will load on the next Viewer start', ' '.join(self.lines))
+        for choice in ({'viewer_current': str(self.desk / 'releases')},
+                       {'viewer': str(self.desk / 'fixed-export')}):
+            with self.assertRaises(launch.LaunchError):
+                launch.ensure_viewer(self.desk, 8770, None, self.log, spawn=spawn, answers=lambda p: True,
+                                     started=lambda pid: 111 if pid == 4242 else None, **choice)
         self.assertEqual(record.read_bytes(), original)
+        spawn.assert_not_called()
+
+    def test_a_fixed_viewer_reuses_only_the_same_export(self):
+        record = launch.record_path(self.desk)
+        record.parent.mkdir(parents=True)
+        fixed = str((self.desk / 'fixed-export').resolve())
+        record.write_text(json.dumps({'pid': 4242, 'port': 8770, 'started': 111,
+                                      'viewer_current': None, 'viewer': fixed}), encoding='utf-8')
+        spawn = mock.Mock()
+        self.assertEqual(launch.ensure_viewer(self.desk, 8770, None, self.log, spawn=spawn,
+                         answers=lambda p: True, started=lambda pid: 111, viewer=fixed), 'reused')
+        with self.assertRaises(launch.LaunchError):
+            launch.ensure_viewer(self.desk, 8770, None, self.log, spawn=spawn,
+                                 answers=lambda p: True, started=lambda pid: 111,
+                                 viewer=str(self.desk / 'another-export'))
+        spawn.assert_not_called()
+
+    def test_a_manifest_change_at_the_same_fixed_path_is_refused(self):
+        fixed = self.desk / 'fixed-export'
+        fixed.mkdir()
+        manifest = fixed / 'viewer-release.json'
+        manifest.write_text(json.dumps({'sourceCommit': 'a' * 40}), encoding='utf-8')
+        record = launch.record_path(self.desk)
+        record.parent.mkdir(parents=True)
+        record.write_text(json.dumps({'pid': 4242, 'port': 8770, 'started': 111,
+                          'viewer_current': None, 'viewer': str(fixed.resolve()),
+                          'viewer_manifest': launch.fixed_viewer_manifest(str(fixed))}), encoding='utf-8')
+        manifest.write_text(json.dumps({'sourceCommit': 'b' * 40}), encoding='utf-8')
+        spawn = mock.Mock()
+        with self.assertRaises(launch.LaunchError):
+            launch.ensure_viewer(self.desk, 8770, None, self.log, spawn=spawn, answers=lambda p: True,
+                                 started=lambda pid: 111, viewer=str(fixed))
         spawn.assert_not_called()
 
     def test_a_viewer_with_a_different_shared_root_is_still_refused(self):
@@ -117,7 +157,7 @@ class LauncherTest(unittest.TestCase):
             launch.ensure_viewer(self.desk, 8770, None, self.log, spawn=spawn, answers=lambda p: True,
                                  started=lambda pid: 111 if pid == 4242 else None,
                                  viewer_current=str(self.desk / 'new-releases'))
-        self.assertIn('different release selection', refused.exception.problem)
+        self.assertIn('release selection', refused.exception.problem)
         spawn.assert_not_called()
 
     def test_a_stale_record_whose_pid_was_reused_is_not_trusted(self):

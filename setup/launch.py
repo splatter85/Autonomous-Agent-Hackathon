@@ -40,6 +40,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import datetime
+import hashlib
 import json
 import os
 import re
@@ -316,6 +317,26 @@ def spawn_hidden(desk: Path, name: str, argv: list[str]) -> int:
     return start.Start.spawn(SimpleNamespace(desk=desk), name, argv)
 
 
+def fixed_viewer_manifest(root: str | None) -> dict | None:
+    if root is None:
+        return None
+    manifest = Path(root) / 'viewer-release.json'
+    if not manifest.exists():
+        return None
+    try:
+        if manifest.stat().st_size > 1024 * 1024:
+            raise ValueError('manifest too large')
+        raw = manifest.read_bytes()
+        data = json.loads(raw)
+        commit = data.get('sourceCommit')
+        if not isinstance(commit, str) or not re.fullmatch(r'[0-9a-f]{40}', commit):
+            raise ValueError('invalid source commit')
+        return {'commit': commit, 'sha256': hashlib.sha256(raw).hexdigest()}
+    except (OSError, ValueError, AttributeError) as error:
+        raise LaunchError('Viewer export', 'the fixed export manifest cannot be verified',
+                          'select the original verified export; do not replace files in a running export') from error
+
+
 def ensure_viewer(desk: Path, port: int, mailpit: str | None, log, spawn=None, answers=viewer_answers,
                   free=port_free, started=process_started, wait=VIEWER_WAIT, sleep=time.sleep,
                   viewer: str | None = None, viewer_current: str | None = None) -> str:
@@ -327,16 +348,21 @@ def ensure_viewer(desk: Path, port: int, mailpit: str | None, log, spawn=None, a
         spawn = lambda name, argv: spawn_hidden(desk, name, argv)
     record = read_record(desk)
     current_root = str(Path(viewer_current).resolve()) if viewer_current else None
+    fixed_root = str(Path(viewer or REPO / 'visualizer').resolve()) if not current_root else None
+    manifest_pin = fixed_viewer_manifest(fixed_root)
+    fixed_pin_required = bool(viewer) or manifest_pin is not None
     ours = (record.get('port') == port and record.get('started') is not None
             and started(record.get('pid')) == record.get('started'))
     if answers(port):
         if ours:
             recorded_root = record.get('viewer_current')
-            if recorded_root != current_root:
-                if recorded_root is not None or current_root is None:
-                    raise LaunchError('Viewer', 'the active Viewer uses a different release selection',
-                                      'restart only the local Viewer with the intended release selection')
-                log('Reopening this desk’s existing Viewer. The shared release will load on the next Viewer start.')
+            fixed_mismatch = (record.get('viewer') != fixed_root if 'viewer' in record
+                              else fixed_pin_required)
+            manifest_mismatch = record.get('viewer_manifest') != manifest_pin
+            if recorded_root != current_root or fixed_mismatch or manifest_mismatch:
+                raise LaunchError('Viewer', 'the active Viewer uses a different or unrecorded release selection',
+                                  'restart only this isolated desk Viewer with the intended export; '
+                                  'no other Viewer or desk was changed')
             log(f'Viewer already running on {viewer_base(port)} (pid {record.get("pid")}); reused')
             return 'reused'
         raise LaunchError('Viewer', f'port {port} already serves a Viewer that this launcher did not start '
@@ -350,7 +376,8 @@ def ensure_viewer(desk: Path, port: int, mailpit: str | None, log, spawn=None, a
     pid = spawn('viewer', viewer_argv(desk, port, mailpit, viewer, current_root))
     record_path(desk).parent.mkdir(parents=True, exist_ok=True)
     record_path(desk).write_text(json.dumps({'pid': pid, 'port': port, 'started': started(pid), 'at': time.time(),
-                                             'viewer_current': current_root}),
+                                             'viewer_current': current_root, 'viewer': fixed_root,
+                                             'viewer_manifest': manifest_pin}),
                                  encoding='utf-8')
     log(f'started the Viewer (pid {pid}) on {viewer_base(port)}' + ('' if mailpit else ' without Mailpit'))
     deadline = time.monotonic() + wait
@@ -803,7 +830,8 @@ def desktop_folder() -> Path | None:
 
 
 def launcher_arguments(desk: Path, compose_project=None, permissions='full', no_mailpit=False, provider=None,
-                       model=None, reasoning=None, timeout=None, viewer=None) -> list[str]:
+                       model=None, reasoning=None, timeout=None, viewer=None, viewer_current=None,
+                       port=None) -> list[str]:
     """The Launch Desk arguments: Setup's own choices, so a start from the shortcut matches Setup's."""
     extra = ['--compose-project', compose_project] if compose_project else []
     extra += ['--permissions', permissions] if permissions != 'full' else []
@@ -811,7 +839,11 @@ def launcher_arguments(desk: Path, compose_project=None, permissions='full', no_
     for flag, value in (('--provider', provider), ('--model', model), ('--reasoning', reasoning)):
         extra += [flag, value] if value else []
     extra += ['--timeout', f'{timeout:g}'] if timeout and timeout != 900 else []
+    if viewer and viewer_current:
+        raise ValueError('Choose one Viewer release selection.')
     extra += ['--viewer', str(viewer)] if viewer else []
+    extra += ['--viewer-current', str(viewer_current)] if viewer_current else []
+    extra += ['--port', str(port)] if port is not None and port != VIEWER_PORT else []
     return ['-B', str(REPO / 'setup' / 'launch.py'), '--desk', str(desk), *extra]
 
 

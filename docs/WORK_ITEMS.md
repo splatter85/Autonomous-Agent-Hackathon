@@ -4,6 +4,31 @@
 {
   "items": [
     {
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "GPT-6 Astra Pro",
+              "session": null
+            },
+            "event_id": "93dbd453-9aed-515e-8fcd-172cccd0a834",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-30T14:41:49.862180+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        },
+        "stage_id": "ethos-convergence-hardening-10"
+      },
+      "id": "agent-desk-contest-release-20261130",
+      "status": "active",
+      "summary": "Owner-authorized Windows Splatter local release: reconcile 94 worktrees/110 refs from b628302 and effde0f; one integration owner; A Visuals, B live integration, C independent QA, exact GPT-6.2 Astra Ultra. Repair email/front print, physical route, paper continuity and completion dispatch. Preserve live desk, STOP, Mailpit, demo controls, timestamps/links and reply behavior. Qualify one exact immutable export and judge launcher; integrate locally to contest main and hand Dot the SHA/evidence. No public push or submission. Shared checklist and private evidence under C:/e8/agentdesk-release-20261130; source on release/agent-desk-20261130.",
+      "title": "Reconcile, repair and qualify one Agent Desk contest release",
+      "type": "slice"
+    },
+    {
       "evidence_refs": [
         {
           "path": "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/TEST_DESK_RESPONSIVENESS_20261130.md"

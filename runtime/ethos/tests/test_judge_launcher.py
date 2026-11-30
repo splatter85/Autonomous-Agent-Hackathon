@@ -111,7 +111,8 @@ class JudgeFlowTest(unittest.TestCase):
         self.mailpit_calls.append((smtp, http, project, explicit_project))
         return {'smtp': f'127.0.0.1:{smtp or 41025}', 'http': f'127.0.0.1:{http or 41026}'}
 
-    def fake_viewer(self, desk, port, mailpit, log):
+    def fake_viewer(self, desk, port, mailpit, log, **selection):
+        self.viewer_selection = selection
         self.viewers.append(mailpit)
         return 'started' if len(self.viewers) == 1 else 'reused'
 
@@ -185,6 +186,15 @@ class JudgeFlowTest(unittest.TestCase):
         run = objectives.load(self.desk)['run']
         self.assertEqual((run['enabled'], run['owner_hold']), (False, True))
 
+    def test_an_isolated_judge_preserves_mail_project_and_fixed_export(self):
+        export = str(self.desk.parent / 'verified-viewer')
+        code, _, error = self.run_judge(compose_project='agentdesk-isolated-qa', viewer=export)
+        self.assertEqual(code, 0, error)
+        self.assertEqual(self.mailpit_calls[0][2], 'agentdesk-isolated-qa')
+        self.assertEqual(self.viewer_selection, {'viewer': export, 'viewer_current': None})
+        self.assertEqual(judge.setup_args(judge_args(self.desk, compose_project='agentdesk-isolated-qa')).compose_project,
+                         'agentdesk-isolated-qa')
+
     def test_a_second_launch_reuses_everything_and_sends_and_creates_nothing_twice(self):
         self.assertEqual(self.run_judge()[0], 0)
         bindings = (self.desk / 'role-bindings.json').read_bytes()
@@ -245,7 +255,7 @@ class JudgeFlowTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertEqual(error.step, 'Hermes provider')
         self.assertIn('hermes model', error.action)
-        self.assertIn('double-click "Start Agent Desk (Hermes).cmd" again', error.action)
+        self.assertIn('run "Start Agent Desk (Hermes).cmd" --compose-project agentware-judge', error.action)
         self.assertFalse(self.desk.exists())
         self.assertEqual((self.enroll_calls, self.mailpit_calls), ([], []))
 
@@ -416,6 +426,15 @@ class PiecesTest(unittest.TestCase):
         self.assertIn('sys.maxsize > 2**32', cmd)
         readme = (REPO / 'README.md').read_text(encoding='utf-8')
         self.assertIn(judge.CMD_NAME, readme)
+
+    def test_retry_command_preserves_the_isolated_release_selection(self):
+        args = judge.parse(['--desk', str(Path.home() / 'qa-desk'), '--compose-project', 'qa-20261130',
+                            '--port', '8788', '--viewer', 'C:/qa/verified-viewer'])
+        command = judge.rerun_text(args)
+        for value in ('--compose-project qa-20261130', '--port 8788', '--viewer C:/qa/verified-viewer', '--desk'):
+            self.assertIn(value, command)
+        with self.assertRaises(SystemExit):
+            judge.parse(['--compose-project', 'a' * 64])
 
     def test_the_default_desk_is_under_the_user_profile_not_the_repository(self):
         self.assertTrue(judge.DEFAULT_DESK.is_relative_to(Path.home()))

@@ -460,24 +460,43 @@ Agent prompt (one, bounded, read only; after step 3, optional):
 
 Stop: the "Stop Desk" shortcut in the desk folder ({shown_path(desk)}), or:
        {start.sign_command(desk, home, 'stop')}
-Again: "{CMD_NAME}" (or "Launch Desk" in the desk folder) reuses everything and sends nothing twice.
+Again: {rerun_command(args)}
+(or "Launch Desk" in this desk folder) preserves this mailbox, port and Viewer and sends nothing twice.
 Times: checks {totals.get('prerequisites', 0):.0f} s, setup {totals.get('setup', 0):.0f} s, your steps in Hermes \
 {totals.get('judge', 0):.0f} s, total {totals['wall']:.0f} s ({launch.LAUNCH_DIR}/{TIMING_FILE} in the desk folder)."""
 
 
 # --- the flow ------------------------------------------------------------------------------------------
 
-def rerun_text(args) -> str:
+def rerun_command(args) -> str:
+    # Preserve isolated mailbox, port and export on every printed retry path.
+    command = [CMD_NAME]
     if args.desk_given:
-        return f'run "{CMD_NAME}" --desk "{command_path(args.desk)}" again'
-    return f'double-click "{CMD_NAME}" again'
+        command += ['--desk', command_path(args.desk)]
+    for flag, value in (('--compose-project', getattr(args, 'compose_project', COMPOSE_PROJECT)),
+                        ('--port', args.port), ('--viewer', getattr(args, 'viewer', None)),
+                        ('--viewer-current', getattr(args, 'viewer_current', None)),
+                        ('--provider', args.provider), ('--model', args.model),
+                        ('--reasoning', args.reasoning)):
+        if value is not None:
+            command += [flag, str(value)]
+    if args.allow_other_hermes:
+        command += ['--allow-other-hermes']
+    return subprocess.list2cmdline(command)
+
+
+def rerun_text(args) -> str:
+    return 'run ' + rerun_command(args) + ' again'
+
 
 
 def setup_args(args):
     """Setup's own argument shape for bootstrap.make_shortcuts and start_args."""
-    return argparse.Namespace(compose_project=COMPOSE_PROJECT, explicit_project=True, desktop_shortcut=False,
+    return argparse.Namespace(compose_project=getattr(args, 'compose_project', COMPOSE_PROJECT),
+                              explicit_project=True, desktop_shortcut=False,
                               permissions='full', no_mailpit=False, provider=args.provider, model=args.model,
-                              reasoning=args.reasoning, timeout=args.timeout)
+                              reasoning=args.reasoning, timeout=args.timeout, port=args.port,
+                              viewer=getattr(args, 'viewer', None), viewer_current=getattr(args, 'viewer_current', None))
 
 
 def prepare(desk: Path, args, page: Page, clock: Clock, pull_image: bool, run=run_cmd):
@@ -501,10 +520,12 @@ def prepare(desk: Path, args, page: Page, clock: Clock, pull_image: bool, run=ru
     with clock.step('Mailpit', 'setup'):
         smtp, http = launch.mail_ports(start.read_mail(desk))  # the ports mail.json names stay pinned
         try:
-            ports = bootstrap.start_mailpit(smtp, http, COMPOSE_PROJECT, desk, explicit_project=True)
+            ports = bootstrap.start_mailpit(smtp, http, getattr(args, 'compose_project', COMPOSE_PROJECT),
+                                            desk, explicit_project=True)
         except bootstrap.SetupError as err:
             raise NotReady('Mailpit', err.problem, launch.launcher_words(err.action)) from None
-        page(f'      Mailpit (Compose project {COMPOSE_PROJECT}) on loopback: http {ports["http"]}, smtp {ports["smtp"]}')
+        page(f'      Mailpit (Compose project {getattr(args, "compose_project", COMPOSE_PROJECT)}) on loopback: '
+             f'http {ports["http"]}, smtp {ports["smtp"]}')
         page(f'      {bootstrap.write_mail_config(desk, ports)}'.replace(str(desk), shown_path(desk)))
     if not loopback_only(start.read_mail(desk)):
         raise NotReady('Mailpit', 'mail.json in the desk folder names a Mailpit that is not on loopback only',
@@ -562,7 +583,8 @@ def judge(args, page: Page, clock: Clock, checks=None, run=run_cmd, opener=launc
                 raise NotReady(err.step, err.problem, err.action) from None
         with clock.step('Viewer', 'setup'):
             mailpit = start.read_mail(desk).get('mailpit_http')
-            state = viewer(desk, args.port, mailpit, page.log)
+            state = viewer(desk, args.port, mailpit, page.log, viewer=getattr(args, 'viewer', None),
+                           viewer_current=getattr(args, 'viewer_current', None))
             page(f'      Viewer {state} on {launch.viewer_url(args.port)}')
             if not args.no_window:
                 how = opener(launch.viewer_url(args.port), desk)
@@ -588,6 +610,11 @@ def parse(argv=None):
     ap.add_argument('--reasoning', default=enroll.DEFAULT_REASONING, choices=enroll.REASONING_LEVELS)
     ap.add_argument('--timeout', type=float, default=900, help='seconds to wait for the enrollment turns')
     ap.add_argument('--port', type=int, default=launch.VIEWER_PORT, help='Viewer loopback port')
+    ap.add_argument('--compose-project', default=COMPOSE_PROJECT,
+                    help='Mailpit project; use a unique name for an isolated qualification desk')
+    viewers = ap.add_mutually_exclusive_group()
+    viewers.add_argument('--viewer', help='fixed, commit-pinned Viewer export (default: this package visualizer/)')
+    viewers.add_argument('--viewer-current', help='shared Viewer release root for normal development viewing')
     ap.add_argument('--allow-other-hermes', action='store_true', help='accept an untested Hermes version')
     ap.add_argument('--no-prompt', action='store_true', help='do not wait for Enter (scripted runs)')
     ap.add_argument('--no-window', action='store_true', help='do not open the Viewer window')
@@ -598,6 +625,8 @@ def parse(argv=None):
         ap.error('--port must be between 1024 and 65535')
     if not (args.timeout > 0 and args.timeout != float('inf')):
         ap.error('--timeout must be a positive number of seconds')
+    if not bootstrap.PROJECT_NAME.fullmatch(args.compose_project):
+        ap.error('--compose-project must contain lowercase letters, digits, underscores or hyphens')
     args.desk_given = args.desk is not None
     args.desk = Path(args.desk or DEFAULT_DESK).resolve()
     return args
