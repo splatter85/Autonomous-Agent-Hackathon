@@ -141,7 +141,17 @@ def sender_record(root: Path, order: str) -> dict:
     return {'from': None if data.get('from') in (None, '') else _single_line('recorded sender', data['from']),
             'message_id': (None if data.get('message_id') in (None, '')
                            else _single_line('recorded Message-ID', data['message_id'])),
-            'subject': _single_line('recorded subject', data['subject']) if data.get('subject') else None}
+            'subject': _folded_subject(data.get('subject'))}
+
+
+def _folded_subject(value) -> str | None:
+    """The Subject only titles the reply ("Re: ..."). A decoded Subject may span lines (an RFC 2047 word can
+    carry encoded line breaks): fold every line break and control character to one space and cap the length,
+    so the order is still answered and nothing can start a new header. From and Message-ID stay strict."""
+    if not isinstance(value, str):
+        return None
+    folded = ' '.join(re.sub(r'[\x00-\x1f\x7f\x85  ]+', ' ', value).split())
+    return folded[:200] or None
 
 
 class NoReplyTarget(DeskError):
