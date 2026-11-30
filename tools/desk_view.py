@@ -47,6 +47,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from shown_path import shown_path  # noqa: E402
 from local_files import is_redirected, order_header, regular_file  # noqa: E402  (stdlib-only module)
 from objectives import timer_state as run_timer_state  # noqa: E402  (stdlib-only; read only)
+from viewer_current import CurrentViewer, music_overlay  # noqa: E402
 
 PROFILE = 'agent-visualizer.observation-publication.v1'
 SUMMARY_PROFILE = 'hermes-desk-view.summary.v1'
@@ -599,7 +600,7 @@ class DeskView:
             return self.texts
 
 
-def make_handler(view: DeskView, viewer: Path, port_ref: list, control=None):
+def make_handler(view: DeskView, viewer: Path, port_ref: list, control=None, *, latest=None):
     control_error = getattr(control, 'Error', Exception)
 
     class Handler(http.server.BaseHTTPRequestHandler):
@@ -643,6 +644,15 @@ def make_handler(view: DeskView, viewer: Path, port_ref: list, control=None):
                 except Exception:  # an unreadable desk is never served as invented state
                     return self._send(503, b'desk view unavailable')
                 return self._send(200, body, 'application/json')
+            if latest is not None:
+                try:
+                    body, kind, headers = latest.response(path, source_config=lambda: view.current()[SETUP_PATH],
+                                                          shared_music=music_overlay)
+                except FileNotFoundError:
+                    return self._send(404, b'not found')
+                except (OSError, ValueError):
+                    return self._send(503, b'viewer release unavailable')
+                return self._send(200, body, kind, headers)
             relative = urllib.parse.unquote(path).lstrip('/')
             if path.endswith('/'):
                 relative += 'index.html'
@@ -713,17 +723,17 @@ class _Server6(http.server.ThreadingHTTPServer):
     address_family = socket.AF_INET6
 
 
-def make_server(desk: Path, viewer: Path, host: str, port: int, mailpit: str | None, control=None):
+def make_server(desk: Path, viewer: Path, host: str, port: int, mailpit: str | None, control=None, *, latest=None):
     host = check_bind(host)
     viewer = viewer.resolve()
-    if not (viewer / 'prototype' / 'index.html').is_file():
+    if latest is None and not (viewer / 'prototype' / 'index.html').is_file():
         raise ValueError(f'viewer folder has no prototype/index.html: {viewer}')
     if inside(viewer, desk) or inside(desk, viewer):
         raise ValueError('refusing to serve a viewer folder that contains, or lies inside, the desk')
     view = DeskView(desk, mailpit, f'view-{int(time.time())}')
     port_ref = [port]
     cls = _Server6 if ':' in host else http.server.ThreadingHTTPServer
-    server = cls((host, port), make_handler(view, viewer, port_ref, control))
+    server = cls((host, port), make_handler(view, viewer, port_ref, control, latest=latest))
     server.daemon_threads = True
     port_ref[0] = server.server_address[1]
     return server, view
@@ -739,7 +749,9 @@ def main(argv=None) -> int:
     parser.add_argument('--summary-out', help='write the fixed-vocabulary desk summary here (outside the desk)')
     parser.add_argument('--run', default=DEFAULT_RUN, help='scope run ID for --out (default desk-view)')
     parser.add_argument('--serve', action='store_true', help='serve the viewer plus live JSON on loopback')
-    parser.add_argument('--viewer', help='viewer folder holding prototype/ (default: the repo visualizer/)')
+    viewers = parser.add_mutually_exclusive_group()
+    viewers.add_argument('--viewer', help='viewer folder holding prototype/ (default: the repo visualizer/)')
+    viewers.add_argument('--viewer-current', type=Path, help='shared release root and current.json for normal viewing')
     parser.add_argument('--host', default='127.0.0.1', help='127.0.0.1 (default) or ::1; nothing else')
     parser.add_argument('--port', type=int, default=8765, help='0 picks a free port')
     parser.add_argument('--control', action='store_true',
@@ -765,13 +777,15 @@ def main(argv=None) -> int:
         return 2
 
     if args.serve:
-        viewer = Path(args.viewer) if args.viewer else Path(__file__).resolve().parents[1] / 'visualizer'
         try:
+            latest = CurrentViewer(args.viewer_current) if args.viewer_current else None
+            viewer = (latest.root if latest is not None else Path(args.viewer) if args.viewer else
+                      Path(__file__).resolve().parents[1] / 'visualizer')
             control = None
             if args.control:
                 import desk_control
                 control = desk_control.Control(desk)
-            server, _ = make_server(desk, viewer, args.host, args.port, mailpit, control)
+            server, _ = make_server(desk, viewer, args.host, args.port, mailpit, control, latest=latest)
         except (ValueError, OSError) as error:
             print(error, file=sys.stderr)
             return 2

@@ -188,11 +188,13 @@ def viewer_url(port: int) -> str:
     return viewer_base(port) + '/prototype/'
 
 
-def viewer_argv(desk: Path, port: int, mailpit: str | None, viewer: str | None = None) -> list[str]:
+def viewer_argv(desk: Path, port: int, mailpit: str | None, viewer: str | None = None,
+                viewer_current: str | None = None) -> list[str]:
     import start
+    selection = ['--viewer-current', str(viewer_current)] if viewer_current else (['--viewer', str(viewer)] if viewer else [])
     return ([start.console_python(), '-B', str(REPO / 'tools' / 'desk_view.py'), '--root', str(desk), '--serve',
              '--control', '--port', str(port)] + (['--mailpit', mailpit] if mailpit else [])
-            + (['--viewer', str(viewer)] if viewer else []))
+            + selection)
 
 
 def window_argv(edge: str, url: str, desk: Path) -> list[str]:
@@ -316,7 +318,7 @@ def spawn_hidden(desk: Path, name: str, argv: list[str]) -> int:
 
 def ensure_viewer(desk: Path, port: int, mailpit: str | None, log, spawn=None, answers=viewer_answers,
                   free=port_free, started=process_started, wait=VIEWER_WAIT, sleep=time.sleep,
-                  viewer: str | None = None) -> str:
+                  viewer: str | None = None, viewer_current: str | None = None) -> str:
     """'reused' or 'started'. Never a second server for this desk; never another program's port.
 
     The Viewer is this desk's only when DESK/.launch/viewer.json names its port, its pid and that pid's
@@ -324,10 +326,14 @@ def ensure_viewer(desk: Path, port: int, mailpit: str | None, log, spawn=None, a
     if spawn is None:  # spawn(name, argv); the real one also needs this desk
         spawn = lambda name, argv: spawn_hidden(desk, name, argv)
     record = read_record(desk)
+    current_root = str(Path(viewer_current).resolve()) if viewer_current else None
     ours = (record.get('port') == port and record.get('started') is not None
             and started(record.get('pid')) == record.get('started'))
     if answers(port):
         if ours:
+            if record.get('viewer_current') != current_root:
+                raise LaunchError('Viewer', 'the active Viewer uses a different release selection',
+                                  'restart only the local Viewer with the intended release selection')
             log(f'Viewer already running on {viewer_base(port)} (pid {record.get("pid")}); reused')
             return 'reused'
         raise LaunchError('Viewer', f'port {port} already serves a Viewer that this launcher did not start '
@@ -338,9 +344,10 @@ def ensure_viewer(desk: Path, port: int, mailpit: str | None, log, spawn=None, a
         raise LaunchError('Viewer', f'loopback port {port} is in use by another program',
                           f'close that program, or give this shortcut another port (--port N), then double-click '
                           f'{DISPLAY_NAME} again')
-    pid = spawn('viewer', viewer_argv(desk, port, mailpit, viewer))
+    pid = spawn('viewer', viewer_argv(desk, port, mailpit, viewer, current_root))
     record_path(desk).parent.mkdir(parents=True, exist_ok=True)
-    record_path(desk).write_text(json.dumps({'pid': pid, 'port': port, 'started': started(pid), 'at': time.time()}),
+    record_path(desk).write_text(json.dumps({'pid': pid, 'port': port, 'started': started(pid), 'at': time.time(),
+                                             'viewer_current': current_root}),
                                  encoding='utf-8')
     log(f'started the Viewer (pid {pid}) on {viewer_base(port)}' + ('' if mailpit else ' without Mailpit'))
     deadline = time.monotonic() + wait
@@ -539,7 +546,8 @@ def launch(desk: Path, args, log, opener=open_window, notify=message) -> int:
         refuse_live_desk(desk)
         mailpit = ensure_mailpit(desk, args, log)
         ensure_gateways(desk, log)
-        ensure_viewer(desk, args.port, mailpit, log, viewer=getattr(args, 'viewer', None))
+        ensure_viewer(desk, args.port, mailpit, log, viewer=getattr(args, 'viewer', None),
+                      viewer_current=getattr(args, 'viewer_current', None))
         how = opener(viewer_url(args.port), desk)
         log(f'Viewer opened ({"its own Edge window" if how == "edge" else "default browser"})')
         if how != 'edge':
@@ -622,8 +630,9 @@ def parse(argv=None):
     ap.add_argument('--permissions', choices=('full', 'standard'), default='full')
     ap.add_argument('--no-mailpit', action='store_true', help='no email sandbox for this desk')
     ap.add_argument('--port', type=int, default=VIEWER_PORT, help=f'Viewer loopback port (default {VIEWER_PORT})')
-    ap.add_argument('--viewer', default=None,
-                    help='viewer folder holding prototype/ (a built bundle); default: the repo visualizer/')
+    viewers = ap.add_mutually_exclusive_group()
+    viewers.add_argument('--viewer', help='viewer folder holding prototype/ (default: the repo visualizer/)')
+    viewers.add_argument('--viewer-current', help='shared release root and current.json for normal viewing')
     ap.add_argument('--provider', default=None, help='model provider for a fresh enrollment (the Setup choice)')
     ap.add_argument('--model', default=None, help='model for a fresh enrollment (the Setup choice)')
     ap.add_argument('--reasoning', default=None, help='reasoning effort for a fresh enrollment (the Setup choice)')
