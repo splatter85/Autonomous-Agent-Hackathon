@@ -1,0 +1,171 @@
+{
+  "complete": true,
+  "continuation": null,
+  "direct_map_sources": [],
+  "items": [
+    {
+      "direct_sources": [
+        "visualizer/prototype/test-studio.html",
+        "visualizer/prototype/test-studio.css",
+        "visualizer/prototype/test-studio.mjs",
+        "visualizer/prototype/test-studio-runtime.mjs",
+        "visualizer/prototype/test-studio-inspector.mjs",
+        "visualizer/prototype/test-studio-inspector.test.mjs",
+        "visualizer/prototype/test-studio-catalog.mjs",
+        "visualizer/prototype/test-studio-performers.mjs",
+        "visualizer/prototype/app.js",
+        "visualizer/prototype/index.html",
+        "visualizer/prototype/physical-status.mjs",
+        "visualizer/prototype/README.md",
+        "visualizer/prototype/qa/polish-f-export-check.mjs",
+        "visualizer/prototype/music-setup.html",
+        "visualizer/prototype/c18-dj-setup.mjs",
+        "visualizer/prototype/desk-pop-board.mjs",
+        "visualizer/prototype/qa/polish-g-export-recipes.mjs",
+        "visualizer/prototype/qa/polish-g-studio-full-check.mjs",
+        "visualizer/prototype/qa/polish-h-studio-check.mjs",
+        "visualizer/prototype/qa/visual-audit.mjs",
+        "visualizer/prototype/qa/animation-audit/README.md",
+        "visualizer/prototype/qa/animation-audit/catalog.mjs"
+      ],
+      "kind": "surface",
+      "map_path": "NAV/SURFACES.md",
+      "reference": {
+        "namespace": "autonomous-agent-hackathon.native",
+        "resource_id": "SURF-operators-workshop",
+        "scope_id": "autonomous-agent-hackathon.local"
+      },
+      "related": [
+        "SRC-visualizer-sound",
+        "SRC-visualizer-awareness",
+        "JRN-visualizer-av-qualification"
+      ],
+      "review": "candidate",
+      "revision": "b5e64ce65ce545f3c7cff0c0d5891a29e5d4fc13f8c297eaa50e7c74471d5d1b",
+      "source_bindings": [
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/test-studio.html",
+          "sha256": "552cea385b09b00e7caea356e22e36e79d9e8b1f6d8a7b3fda0982ee5cae39eb"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/test-studio.css",
+          "sha256": "b5c3cddfe6f73f0eba33a79bcbb86878ffa69cac825b6bf7fbf52d1fb0b56f23"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/test-studio.mjs",
+          "sha256": "373582ecbd7532a7ffea417afd49cfca5d4b070b9cf68a20e7936caff07aaf0d"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/test-studio-runtime.mjs",
+          "sha256": "cd0dd9225183e70a134000fa21e3ef3cf7e1d90515eba9deb4ca2cd6ce571aaa"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/test-studio-inspector.mjs",
+          "sha256": "e1778e68ced3aa5e20c1cc17bd2949e4d67a26afbfa66a0adfa2b762069e3c1d"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/test-studio-inspector.test.mjs",
+          "sha256": "786adbd0fc9d41c27647ee264beff92d099a6b8f4a3adbacbee3b6a7986f9cb5"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/test-studio-catalog.mjs",
+          "sha256": "33e8a0ea7eb3e506d8ee93fad2c399ec5807f813a2b7caf3f0ed63b60ff64814"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/test-studio-performers.mjs",
+          "sha256": "d6f09b89abd95ee6bb5eeb3d2f9a12fa6f23b05113a738008d274662a9540e29"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/app.js",
+          "sha256": "86b16109e3be9e900d6e68ae8c16304bd45e9bc2f842bec891232fdc82fb18d8"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/index.html",
+          "sha256": "ad38a6bf5205eccd9a8d078cd386a48f1c5144abbf25bfd52d1f88cdf68ae5e2"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/physical-status.mjs",
+          "sha256": "d24f0d33db336cf2e808b5e72f92e7bc7b27bb08f98bc919985b1ef61c5ea412"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/README.md",
+          "sha256": "d92b11ad06f0358948d0f0562c372a4fc1dde865a6c5cfba867f64439daadbb6"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/qa/polish-f-export-check.mjs",
+          "sha256": "31a64fac1e4fa2f5acb8b0a665cb8a499b78f53282b9b5e70391bbe9b66ccc2c"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/music-setup.html",
+          "sha256": "0fe679156186cd505bf72859a0da5896ab0f87efbd711ff21928f15be4b40111"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/c18-dj-setup.mjs",
+          "sha256": "685c6509e42fdb30bb864bcf585864de7cc862ed5777af5db3f13c0907f0336c"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/desk-pop-board.mjs",
+          "sha256": "f12e0fbedc62eaec5c1038aaa798b7609b6b8204573db400155c084b012aa150"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/qa/polish-g-export-recipes.mjs",
+          "sha256": "e9e76e610879718c50941f018ed8862c43da824365d4e607c45babc752944339"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/qa/polish-g-studio-full-check.mjs",
+          "sha256": "795414373ae94d8d02ae1178484c127d39cea5e66f42efd501f161641dacbbae"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/qa/polish-h-studio-check.mjs",
+          "sha256": "11750eb5d3ae3e837bd5f505582824c54cfacc4837aa7ea9079fb7fec3f18a9f"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/qa/visual-audit.mjs",
+          "sha256": "d4e649005ffd104156bb41cfb15336c6aeb19f2fadfd0d9267676fb2954f4fa8"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/qa/animation-audit/README.md",
+          "sha256": "2b299be5e6fa4f43d3dacdeb5f2ad3e477a745bd2484a60e1b99bff6fc43aee3"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/qa/animation-audit/catalog.mjs",
+          "sha256": "f3f80d71b11e3872f852d0e05a3d3e793cb149c06c33fb00d1e5221f1e3df687"
+        }
+      ],
+      "summary": "H expands the same Studio with focused headwear, face, hands, effect and story views and exact forward marks for foreground celebrations. Use the capture gallery and its PNG/contact sheet/JSON controls to inspect real public playback. Studio keeps the authored 207-action and 27-reference controls and source isolation. The audit CLI can select event/cast/room/take and retain native filmstrips or ordinary companion evidence. Ordinary viewer work and camera affordances retain accepted source, ownership and interruption semantics. The isolated nine-module Studio now exposes 207 callable controls and 27 coupled/source references. Cast/room, Play/Replay, Pause/Resume, Stop/Reset, visual speed, canonical Inspect/solo and bounded PNG/contact-sheet/JSON capture remain. Stop/Reset cancels during artwork loading. Country dressing and smoking/Bell have continuous forward recipes; desk-pop has eight marks through flash, recoil/casing, impact, fallout, lowered board, hold, retraction and full stow. Rehearsals isolate source, sandbox, DJ and normal preferences/discoveries. The ordinary viewer retains its permanent copier, source-backed Work controls and tab-lifetime decorative shot count. Use music-setup.html for the four folders; normal control remains Music volume. Country clothing and bass motion follow actual audible playback with work-safe hand ownership.",
+      "title": "Use the Workshop, H Studio inspection and source-safe animation captures"
+    }
+  ],
+  "namespace": "autonomous-agent-hackathon.native",
+  "outcome": "ok",
+  "profile": "eutonos.tokenslang.nav-read.v1",
+  "qualification": "Source routes, not semantic acceptance; live freshness unobserved.",
+  "scope_id": "autonomous-agent-hackathon.local",
+  "source_view": {
+    "commit": "838f30dce3b1dab244a09249dd8e82326de258e1",
+    "fingerprint": "614ead38afb52f558580bde0e589c1e5a030ffc9cbdb110af04cadd2eac717bc"
+  },
+  "total": 12
+}

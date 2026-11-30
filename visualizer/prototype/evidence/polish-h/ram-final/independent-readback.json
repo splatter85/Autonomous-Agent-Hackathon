@@ -1,0 +1,212 @@
+{
+  "passed": true,
+  "checkedAtUtc": "2026-11-30T02:08:16.371206+00:00",
+  "checkedWorkingTreeHead": "838f30dce3b1dab244a09249dd8e82326de258e1",
+  "sourceCommit": "838f30dce3b1dab244a09249dd8e82326de258e1",
+  "runtimeCommit": "4695b2e6895744a0e9a5e158784699aaacc813b8",
+  "closeout": {
+    "kind": "remember",
+    "path": "closeout.json",
+    "sha256": "f680c364283a89bdb4d217e1c575b940e306f4d613a6aa670130d67a0acf4329",
+    "operation": "closeout-cli-6c734ab16ea32e98bbac79f2",
+    "outcome": "completed",
+    "state": "landed",
+    "verifiedCurrentAtWrite": true,
+    "unfinishedCloseoutEffects": []
+  },
+  "nativeRead": {
+    "operation": "eutonos-ram show --path <record> --revision 1",
+    "profile": "eutonos.tokenslang.ram-read.v1",
+    "outcome": "ok",
+    "view": "observed-local-files; publication-unverified",
+    "retrievalSha256": "7415cd6f1e189b2da8147d87b4caa1d65149c8e089dedbb0913ba796f1375b24",
+    "sourceFreshness": "changed",
+    "sourcePathsChangedSinceCapture": [
+      "visualizer/prototype/evidence/polish-h/delivery-final.md"
+    ],
+    "currentTaskChanged": false,
+    "historical": false
+  },
+  "record": {
+    "path": "RAM/record-bbbd0cf8bdd393d27d4f4b7fdd6fc98edc40e8ecfbb51311b0e314f881d7c2bb.json",
+    "sha256": "6842630446abd67f4697dfbc920220e13b714f4699eac3fa53453556884762fe",
+    "revision": 1,
+    "bytes": 13607,
+    "identity": {
+      "issuer_id": "chatgpt-visualizer-h-lead",
+      "memory_id": "closeout-a208a6ced1a60f5db80c",
+      "session_id": "minted-f451898f57ff438ba9139897ad541c1e",
+      "work_id": "agent-visualizer-polish-h"
+    },
+    "experienceKind": "summary",
+    "experienceUnfinished": true,
+    "work": {
+      "commit": "838f30dce3b1dab244a09249dd8e82326de258e1",
+      "path": "docs/WORK_ITEMS.md",
+      "sha256": "096e837ccfc38938c02927d2b4986d35e590e4e9d9ce11e221d2da0691f92cc4",
+      "source_state": "committed",
+      "work_id": "agent-visualizer-polish-h"
+    }
+  },
+  "preservation": {
+    "preHCommit": "fb7ffdce9b70f725c30095f1104c3e2c07daec63",
+    "priorNativeRowsExactAndOrdered": 45,
+    "selectedBuilderId": "agentware-contest-build",
+    "selectedBuilderBlockExact": true,
+    "selectedBuilderBlockSha256": "31949b4c3ee43264f94381b3be5a2521065abd3502efdb58e507fb4b837db56a",
+    "priorWorkOrderExact": true,
+    "priorRamPayloadsExact": 17,
+    "currentRamPayloads": 18,
+    "recordLinkedFromNativeWork": true,
+    "packageHStatus": {
+      "agent-visualizer-polish-h": "completed",
+      "agent-visualizer-polish-h-h1": "completed",
+      "agent-visualizer-polish-h-h2": "completed",
+      "agent-visualizer-polish-h-h3": "completed",
+      "agent-visualizer-polish-h-h4": "completed",
+      "agent-visualizer-polish-h-h5": "completed",
+      "agent-visualizer-polish-h-h6": "completed"
+    }
+  },
+  "sourcePathsChecked": 23,
+  "sources": [
+    {
+      "path": "visualizer/prototype/work-notes/polish-h-closeout.md",
+      "gitBlob": "5a4e5d276ddc950091e93afaf9088cdb565a4589",
+      "sha256": "0669a01b48b31d4970974cc68dba375db6760186042a56f3387f1ff55e775cb6",
+      "bytes": 20319
+    },
+    {
+      "path": "visualizer/prototype/work-notes/polish-h-defect-register.md",
+      "gitBlob": "52b2d4f3ff7b76ac3aed6ea1cf82e30c11f276a7",
+      "sha256": "6bead05ee33d33c0b9c7956788811aadc77976c748a7f5a29ef95c2447ee4aa7",
+      "bytes": 19933
+    },
+    {
+      "path": "visualizer/prototype/work-notes/polish-h-animation-inventory.md",
+      "gitBlob": "a99bc5c7f0f561b93e4bd94258ed758ce7abe9e3",
+      "sha256": "5279b610dfe5cdc94419e28a3f9b8b9c1dd44e2729ee88ec961c11c2c42ba29d",
+      "bytes": 28985
+    },
+    {
+      "path": "visualizer/prototype/app.js",
+      "gitBlob": "74bd2a48aa845a743164a021f42c2f9ff4665bb9",
+      "sha256": "86b16109e3be9e900d6e68ae8c16304bd45e9bc2f842bec891232fdc82fb18d8",
+      "bytes": 130299
+    },
+    {
+      "path": "visualizer/prototype/atmosphere.mjs",
+      "gitBlob": "2a984304366de06b27fff6f0b0a714eb23dbad39",
+      "sha256": "6203764c217f7720ce3d3fb29cb0e312712d24600ed9441c3cf146ba7fa34402",
+      "bytes": 27601
+    },
+    {
+      "path": "visualizer/prototype/awareness.js",
+      "gitBlob": "ffc30f8a579d34fd8fca84f0905399d7512fb3e1",
+      "sha256": "43e40ea375c6f378613ba46eccd9f087f51cf2883ecde85cbeb7f53a90bbb541",
+      "bytes": 13747
+    },
+    {
+      "path": "visualizer/prototype/cast-rig.js",
+      "gitBlob": "5bd302a94e56c05e258e407dbffdbde54abae068",
+      "sha256": "a63ef945d07e41a16d9b9f55a44ec945e15ac4be88a5680d3dca19a1780a287c",
+      "bytes": 22171
+    },
+    {
+      "path": "visualizer/prototype/pixel-head.js",
+      "gitBlob": "91695fb310f08ff48b4546a47ff251b7a2be4ab0",
+      "sha256": "964e3ef820a4cdbe2bff31f45deeda55cede2ae1fc34cf78deb6619338077305",
+      "bytes": 11324
+    },
+    {
+      "path": "visualizer/prototype/living-workshop.mjs",
+      "gitBlob": "96176f2f14523b1f020b91789585b5e5628dbbf4",
+      "sha256": "dd29caa51f292c5c0e7b79c89f3607c2a4a0b01c78eacb26e38b7bf13e936bd2",
+      "bytes": 38051
+    },
+    {
+      "path": "visualizer/prototype/test-studio-catalog.mjs",
+      "gitBlob": "2ea31cf812337dea051b7ed62f1af639a9853f14",
+      "sha256": "33e8a0ea7eb3e506d8ee93fad2c399ec5807f813a2b7caf3f0ed63b60ff64814",
+      "bytes": 27416
+    },
+    {
+      "path": "visualizer/prototype/test-studio-inspector.mjs",
+      "gitBlob": "31f93a1a5333a8f6c13211030e7defcc5eb62149",
+      "sha256": "e1778e68ced3aa5e20c1cc17bd2949e4d67a26afbfa66a0adfa2b762069e3c1d",
+      "bytes": 8976
+    },
+    {
+      "path": "visualizer/prototype/qa/visual-audit.mjs",
+      "gitBlob": "04f3d79c17e6b2994b39df8a4998b00a58738446",
+      "sha256": "d4e649005ffd104156bb41cfb15336c6aeb19f2fadfd0d9267676fb2954f4fa8",
+      "bytes": 19958
+    },
+    {
+      "path": "visualizer/prototype/qa/visual-audit-sheets.py",
+      "gitBlob": "2bb815c63a135a2a8ef2eb08d7aba7aecc151a5b",
+      "sha256": "ca98a49ed0c927eba6dfb0d0beab9c01bc04abfbdf93e3ac78726eabf43ce20a",
+      "bytes": 5143
+    },
+    {
+      "path": "visualizer/prototype/qa/animation-audit/catalog.mjs",
+      "gitBlob": "c851dfcfd4b1d054cd48b860f21338f2f0974896",
+      "sha256": "f3f80d71b11e3872f852d0e05a3d3e793cb149c06c33fb00d1e5221f1e3df687",
+      "bytes": 7335
+    },
+    {
+      "path": "visualizer/prototype/qa/animation-audit/capture.mjs",
+      "gitBlob": "d6a30873f11fe3395494cac4da6bc3b8f32a83fc",
+      "sha256": "d7e7e536e30a42c2b0b798eae50aa31f098df6cd5b2d5118e47fbf29fb249e22",
+      "bytes": 9653
+    },
+    {
+      "path": "visualizer/prototype/qa/animation-audit/run.mjs",
+      "gitBlob": "2b842bbaacafbee51169183090aa4c67843e0bb5",
+      "sha256": "6512995791175fc0af9058052998648be36d0616e6c680d0b032a8e2fae88992",
+      "bytes": 7909
+    },
+    {
+      "path": "visualizer/prototype/qa/polish-h-reset-review.mjs",
+      "gitBlob": "ec0b318971787c4e9cad0830c8e293a05d8e0481",
+      "sha256": "fa335177ecd2e7af14fcc0aaec5e0f43f65fffe62c37db51caad7a5f2b319afc",
+      "bytes": 8516
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-h/studio-final-d05/README.md",
+      "gitBlob": "0ce6bf63e921bcff8a05d070c82f454828384ff7",
+      "sha256": "b7faddfe050349a663c8d150cd3a4cf150ac676eb6a71b609320f37036b77736",
+      "bytes": 1589
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-h/delivery-final.md",
+      "gitBlob": "ba97ea482beb35d207780c1396141fc1d94305b5",
+      "sha256": "51abb4b00a81a76561e3b20f60021a283c0df15242da03efd092fd3fd5fa894b",
+      "bytes": 5904
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-h/delivery-checks/pose-handoff-native-settled/receipt.json",
+      "gitBlob": "fc26c38283ea87babd9ae79da4a7cb7a134798e5",
+      "sha256": "021d6ae823407d8df11458b5e1909a08a8016b6a51815092b2c5c12eba7da0a7",
+      "bytes": 22447
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-h/preview-readback.json",
+      "gitBlob": "2d049a7a84ac2273effcd7414855848862b55054",
+      "sha256": "6469908d0a8794f4a01abfb74a394d9c56c19aa8c6cca8b7085c6e0977aa86a6",
+      "bytes": 18284
+    },
+    {
+      "path": "NAV/SOURCE_FAMILIES.md",
+      "gitBlob": "db043451cae0edf4aa1246110b3f9b898467e74c",
+      "sha256": "7db450b5b85b815433032b62fcf78877f66ac884dfee4ddc0feb51f5febf8066",
+      "bytes": 18251
+    },
+    {
+      "path": "docs/campaigns/AGENT-VISUALIZER-POLISH-H/README.md",
+      "gitBlob": "3392502b92bb11bf3c291e77ba35d803fa446f4a",
+      "sha256": "c5ff36a76c1f0c8cebdc5bae5ba76d511c4ea2219fde145fb73f9f1c158edd99",
+      "bytes": 3247
+    }
+  ]
+}
