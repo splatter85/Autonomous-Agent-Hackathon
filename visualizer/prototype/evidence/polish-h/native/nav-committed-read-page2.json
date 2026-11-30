@@ -1,0 +1,653 @@
+{
+  "complete": false,
+  "continuation": {
+    "key": "be53d18e7e419afc639d89d8d6ef5425637563feb78365e80a828538f00e99b0",
+    "offset": 11
+  },
+  "direct_map_sources": [],
+  "items": [
+    {
+      "direct_sources": [
+        "visualizer/prototype/app.js",
+        "visualizer/prototype/music-motion.mjs",
+        "visualizer/prototype/music-motion.test.mjs",
+        "visualizer/prototype/automatic-dj.mjs",
+        "visualizer/prototype/pixel-head.js",
+        "visualizer/prototype/cast-rig.js",
+        "visualizer/prototype/polish.mjs",
+        "visualizer/prototype/polish.test.mjs",
+        "visualizer/prototype/awareness.js",
+        "visualizer/prototype/test-studio-catalog.mjs",
+        "visualizer/prototype/qa/polish-f-music-check.mjs",
+        "visualizer/POLISH_BACKLOG.md",
+        "visualizer/prototype/worker-attachments.mjs",
+        "visualizer/prototype/country-wardrobe.mjs",
+        "visualizer/prototype/office-stories.mjs",
+        "visualizer/prototype/desk-pop-shot.mjs",
+        "visualizer/prototype/desk-pop-board.mjs",
+        "visualizer/prototype/living-workshop.mjs",
+        "visualizer/prototype/awareness.test.mjs",
+        "visualizer/prototype/atmosphere.mjs",
+        "visualizer/prototype/qa/polish-h-pixel-eye.mjs",
+        "visualizer/prototype/qa/polish-h-worker-optic.mjs",
+        "visualizer/prototype/qa/polish-h-session-review.mjs",
+        "visualizer/prototype/qa/polish-h-reset-review.mjs"
+      ],
+      "kind": "source-family",
+      "map_path": "NAV/SOURCE_FAMILIES.md",
+      "reference": {
+        "namespace": "autonomous-agent-hackathon.native",
+        "resource_id": "SRC-visualizer-awareness",
+        "scope_id": "autonomous-agent-hackathon.local"
+      },
+      "related": [
+        "SRC-visualizer-rig",
+        "SRC-visualizer-sound",
+        "JRN-visualizer-av-qualification"
+      ],
+      "review": "candidate",
+      "revision": "b5e64ce65ce545f3c7cff0c0d5891a29e5d4fc13f8c297eaa50e7c74471d5d1b",
+      "source_bindings": [
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/app.js",
+          "sha256": "86b16109e3be9e900d6e68ae8c16304bd45e9bc2f842bec891232fdc82fb18d8"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/music-motion.mjs",
+          "sha256": "03467f90a8a2b4ab30def3c794f9330ca8dbcf95096652b74a07e49dbdae5991"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/music-motion.test.mjs",
+          "sha256": "e78fc9c90212ca858a659bd993f8f8c2c176ddc2c0bbe4c012eb062f58ad1cdd"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/automatic-dj.mjs",
+          "sha256": "53b5daeb22948936585e6a7ed6bf345fbfa7fd3db906211eb8dbbf742f5877b6"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/pixel-head.js",
+          "sha256": "964e3ef820a4cdbe2bff31f45deeda55cede2ae1fc34cf78deb6619338077305"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/cast-rig.js",
+          "sha256": "a63ef945d07e41a16d9b9f55a44ec945e15ac4be88a5680d3dca19a1780a287c"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/polish.mjs",
+          "sha256": "3338dcff45771c54d1e72d6b83729d2f4a5a48a75a3b914081c4d27cbb14746b"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/polish.test.mjs",
+          "sha256": "d26635f57d55df49040289e1b315d2c6afd47a9a58e79e2bbb0da19653563124"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/awareness.js",
+          "sha256": "43e40ea375c6f378613ba46eccd9f087f51cf2883ecde85cbeb7f53a90bbb541"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/test-studio-catalog.mjs",
+          "sha256": "33e8a0ea7eb3e506d8ee93fad2c399ec5807f813a2b7caf3f0ed63b60ff64814"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/qa/polish-f-music-check.mjs",
+          "sha256": "097e056564dfd28aa9cc93d4f423c49eac88531dbf39e4db7f8aa54b88c1d0b8"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/POLISH_BACKLOG.md",
+          "sha256": "1d6fa9d81e1ebdb2900e1e0211886ace030d5154025fab759a883d5d2c074ad7"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/worker-attachments.mjs",
+          "sha256": "f6b7913b51e76cc3f8787d386eb362af09282f13b56b1029bd8adb7a11140583"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/country-wardrobe.mjs",
+          "sha256": "36f2d2ecfbcef0ad94f8fee626b5be9497e83f65d33aea72c602bf58744db02e"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/office-stories.mjs",
+          "sha256": "05c993708ce82fc524b5d1d9f3325d18e9f5ab557033aced53613d11ab4d28f9"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/desk-pop-shot.mjs",
+          "sha256": "ab4d494666a85bd5f66ef14296c3c65cfc8839d908a46d91bc4be85add7a4edb"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/desk-pop-board.mjs",
+          "sha256": "f12e0fbedc62eaec5c1038aaa798b7609b6b8204573db400155c084b012aa150"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/living-workshop.mjs",
+          "sha256": "dd29caa51f292c5c0e7b79c89f3607c2a4a0b01c78eacb26e38b7bf13e936bd2"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/awareness.test.mjs",
+          "sha256": "13e31b221bed85aa537075ba1c630adf7b17eb82147249c168f38119ca6edd78"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/atmosphere.mjs",
+          "sha256": "6203764c217f7720ce3d3fb29cb0e312712d24600ed9441c3cf146ba7fa34402"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/qa/polish-h-pixel-eye.mjs",
+          "sha256": "ad5548b83b772a0b0882333ab2e9115326f04274de9bc63bec1afc0b1172b65e"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/qa/polish-h-worker-optic.mjs",
+          "sha256": "dc88286e15dd5d55d201c0e49252744effa1d473d4fee994fbc99d647bcf5d89"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/qa/polish-h-session-review.mjs",
+          "sha256": "97fcad7bf3448ad74d070163639d68c651bf969acc30d6cb1d4e59d4d6dcaf5d"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/qa/polish-h-reset-review.mjs",
+          "sha256": "fa335177ecd2e7af14fcc0aaec5e0f43f65fffe62c37db51caad7a5f2b319afc"
+        }
+      ],
+      "summary": "H’s shared explicit-pose handoff releases inherited blend weights when Reset, a named head view or restarted work takes ownership; Stop and arm/gaze-only changes preserve their frozen composite. H’s Pixel correction composes one authored visor pair over blending head views while retaining the registered shell, ordinary gaze and attachment paths. Candidate normal and forced SVG-fallback comparisons, settled pixels and native front/thinking transitions have their own served-byte receipts. Atlas named optic states use bounded changes and partial sleepy lidding while blink and actual sleep may close fully. Real work, source freshness, hand ownership and camera interruptions keep priority over optional overlays. Primary choreography owns hands and objects while awareness blends tracked gaze/head turns. F's small head/optic movement follows measured soundtrack attacks during current quiet idle or head-down work, with working amplitude 65 percent of idle. G mounts headwear to that actual composed head or fixed Atlas shell. Audible Country admits finite dressing; busy work defers removal until a hand is free. Finite story, shot and board owners coordinate with work, camera and headwear within the existing loop. Stop, pause, hidden/reduced-motion and context/source changes cancel optional owners/cues. The copier is permanent scenery independent of temporary scenes. Decorations never mutate source facts.",
+      "title": "Trace gaze, Pixel visor blends, Atlas optic expressions and optional owners"
+    },
+    {
+      "direct_sources": [
+        "docs/campaigns/AGENT-VISUALIZER/README.md",
+        "visualizer/CHECKPOINTS.md",
+        "visualizer/POLISH_BACKLOG.md",
+        "visualizer/RUNTIME_DISTRIBUTION.md",
+        "visualizer/release-files.txt",
+        "visualizer/export_viewer.py",
+        "visualizer/prototype/README.md",
+        "visualizer/prototype/test-studio.html",
+        "visualizer/prototype/test-studio-catalog.mjs",
+        "visualizer/prototype/qa/animation-audit/README.md",
+        "visualizer/prototype/qa/visual-audit.mjs",
+        "visualizer/prototype/qa/polish-h-preservation.py"
+      ],
+      "kind": "source-family",
+      "map_path": "NAV/SOURCE_FAMILIES.md",
+      "reference": {
+        "namespace": "autonomous-agent-hackathon.native",
+        "resource_id": "SRC-visualizer-campaign",
+        "scope_id": "autonomous-agent-hackathon.local"
+      },
+      "related": [
+        "SRC-visualizer-sound",
+        "SRC-visualizer-awareness",
+        "JRN-visualizer-av-qualification",
+        "JRN-visualizer-observations"
+      ],
+      "review": "candidate",
+      "revision": "b5e64ce65ce545f3c7cff0c0d5891a29e5d4fc13f8c297eaa50e7c74471d5d1b",
+      "source_bindings": [
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "docs/campaigns/AGENT-VISUALIZER/README.md",
+          "sha256": "d4bc2c658c69ee5262d3e9ff6255208204cdbcb14609f15f975165bd91f49cdc"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/CHECKPOINTS.md",
+          "sha256": "c37bd50303abec088ec29f178c06ff2e18a804f67944b61d6962b837819ed7e3"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/POLISH_BACKLOG.md",
+          "sha256": "1d6fa9d81e1ebdb2900e1e0211886ace030d5154025fab759a883d5d2c074ad7"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/RUNTIME_DISTRIBUTION.md",
+          "sha256": "9c3de2d777f3c96a8f62680139b368d0da214edc7e3841429b3ba8c8e572326f"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/release-files.txt",
+          "sha256": "fa8f3e06cfb42d5d33c435279eb42efa8d797c387f431912b434fbb0b4e4b571"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/export_viewer.py",
+          "sha256": "a9c2019234c12f5c09a02010a1293dcd9a3df7c435c671c1acae18da3cb273a1"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/README.md",
+          "sha256": "d92b11ad06f0358948d0f0562c372a4fc1dde865a6c5cfba867f64439daadbb6"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/test-studio.html",
+          "sha256": "552cea385b09b00e7caea356e22e36e79d9e8b1f6d8a7b3fda0982ee5cae39eb"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/test-studio-catalog.mjs",
+          "sha256": "33e8a0ea7eb3e506d8ee93fad2c399ec5807f813a2b7caf3f0ed63b60ff64814"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/qa/animation-audit/README.md",
+          "sha256": "2b299be5e6fa4f43d3dacdeb5f2ad3e477a745bd2484a60e1b99bff6fc43aee3"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/qa/visual-audit.mjs",
+          "sha256": "d4e649005ffd104156bb41cfb15336c6aeb19f2fadfd0d9267676fb2954f4fa8"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/qa/polish-h-preservation.py",
+          "sha256": "155616d971bef6f644a2213f6c886c2210ed5da9a7d33524382ca8550bf4cbea"
+        }
+      ],
+      "summary": "H1-H6 complete the isolated Windows Splatter follow-up on the same F/G branch at runtime 4695b2e6895744a0e9a5e158784699aaacc813b8 with a new immutable 98-payload preview on port 58024. The canonical campaign, checkpoints and prototype guide route to the H inventory, five confirmed runtime defects, Atlas refinement, independent before/after and ordinary companion evidence, and final exact qualification and delivery receipts. Keep the initial H export and timing evidence tied to its recorded candidate. Source-backed production acceptance, live entry adoption and owner visual, listening and fatigue decisions retain their independent gates. All seven G engineering stages and its scoped native campaign are complete on work/agent-visualizer-polish-f-20261129. Frozen runtime b12ea00f2a3fdb1818b907c01d720296ae5fb097 has a 98-file standalone release on Splatter 58023. Canonical campaign/checkpoints/prototype guide link exact G closeout, native/NAV/RAM and publication. G 1 repairs confirmed defects; G 2 formalizes composed contacts/ownership; G 3 adds four folders and seven Country hats; G 4 adds cigarette/lighter/Bell; G 5 qualifies the checkpoint; G 6 adds witnessed shots/chained digital board; G 7 qualifies the final build. Completed F f388f7965dcf217788f050db7e75ed5bad653961, qualified E a85f798ef000934022b64dcfaba782e4e99552e2, old previews and A-D/C 21 remain intact. AV 16, owner acceptance, main and live-desk adoption remain separate.",
+      "title": "Find Package H animation audit, exact preserved releases and separate owner gates"
+    },
+    {
+      "direct_sources": [
+        "visualizer/prototype/background-colleagues.mjs",
+        "visualizer/prototype/background-colleagues.test.mjs",
+        "visualizer/prototype/living-workshop.mjs",
+        "visualizer/prototype/living-workshop.test.mjs",
+        "visualizer/prototype/colleague-exchange.mjs",
+        "visualizer/prototype/cast-rig.js",
+        "visualizer/prototype/pixel-head.js",
+        "visualizer/prototype/grips.js",
+        "visualizer/prototype/receiving-couriers.mjs",
+        "visualizer/prototype/receiving-equipment.mjs",
+        "visualizer/prototype/test-studio-inspector.mjs",
+        "visualizer/prototype/qa/polish-f-cast-check.mjs",
+        "visualizer/prototype/qa/polish-f-colleague-review.mjs",
+        "visualizer/prototype/worker-attachments.mjs",
+        "visualizer/prototype/pixel-rig.js",
+        "visualizer/prototype/cowboy-hats.mjs",
+        "visualizer/prototype/country-wardrobe.mjs",
+        "visualizer/prototype/hat-dressing.mjs",
+        "visualizer/prototype/office-stories.mjs",
+        "visualizer/prototype/desk-pop-shot.mjs",
+        "visualizer/prototype/desk-pop-board.mjs",
+        "visualizer/prototype/ceiling-impact.mjs",
+        "visualizer/prototype/qa/polish-g-desk-pop-review.mjs",
+        "visualizer/prototype/atmosphere.mjs",
+        "visualizer/prototype/atmosphere.test.mjs",
+        "visualizer/prototype/qa/polish-h-office-review.mjs",
+        "visualizer/prototype/qa/polish-h-entertainment-review.mjs",
+        "visualizer/prototype/qa/polish-h-pixel-eye.mjs",
+        "visualizer/prototype/qa/polish-h-worker-optic.mjs"
+      ],
+      "kind": "source-family",
+      "map_path": "NAV/SOURCE_FAMILIES.md",
+      "reference": {
+        "namespace": "autonomous-agent-hackathon.native",
+        "resource_id": "SRC-visualizer-rig",
+        "scope_id": "autonomous-agent-hackathon.local"
+      },
+      "related": [
+        "SRC-visualizer-awareness",
+        "JRN-visualizer-av-qualification"
+      ],
+      "review": "candidate",
+      "revision": "b5e64ce65ce545f3c7cff0c0d5891a29e5d4fc13f8c297eaa50e7c74471d5d1b",
+      "source_bindings": [
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/background-colleagues.mjs",
+          "sha256": "69093b7abb9dde1e45a8535c5beb2606ea0ee10125b005ce8ac7718a37e590b6"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/background-colleagues.test.mjs",
+          "sha256": "2964e9c6777a69349ef4d8fe9054d3dc68f2f063e20b65bea620b0aafb7f7a0d"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/living-workshop.mjs",
+          "sha256": "dd29caa51f292c5c0e7b79c89f3607c2a4a0b01c78eacb26e38b7bf13e936bd2"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/living-workshop.test.mjs",
+          "sha256": "55830230ca76a6a5b4e3c69e697be28c3497c050c00f369286d098bb4a75398c"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/colleague-exchange.mjs",
+          "sha256": "18c69722d546e14481a2345825dd4c9bbcd4301449cba84903f4b66fd07f9697"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/cast-rig.js",
+          "sha256": "a63ef945d07e41a16d9b9f55a44ec945e15ac4be88a5680d3dca19a1780a287c"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/pixel-head.js",
+          "sha256": "964e3ef820a4cdbe2bff31f45deeda55cede2ae1fc34cf78deb6619338077305"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/grips.js",
+          "sha256": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/receiving-couriers.mjs",
+          "sha256": "33daa318efcccee27bee1d910f17dde79d0d0d812ae3b07ef896244b6a86f2ef"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/receiving-equipment.mjs",
+          "sha256": "ef204cd773910675f543e16c93074ab86bd0da467b9a8877e63ead90f893774d"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/test-studio-inspector.mjs",
+          "sha256": "e1778e68ced3aa5e20c1cc17bd2949e4d67a26afbfa66a0adfa2b762069e3c1d"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/qa/polish-f-cast-check.mjs",
+          "sha256": "7233dcc5a24ff6bd24718350f09835d7b2ae60220f9a5d923dfa1f2c719f9a04"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/qa/polish-f-colleague-review.mjs",
+          "sha256": "5e94e095ec51641dfc522ea32321c17ee6f048215eb157a168a66f6da6119061"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/worker-attachments.mjs",
+          "sha256": "f6b7913b51e76cc3f8787d386eb362af09282f13b56b1029bd8adb7a11140583"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/pixel-rig.js",
+          "sha256": "77ccee63fe42e2d2f7338c45025a5ebc76051ff11fd4b475342a3b178322e3a0"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/cowboy-hats.mjs",
+          "sha256": "a25477d0302168945dc6b28590b9c6f1fda2e272aa2ab406f3ea6552b4d03ef2"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/country-wardrobe.mjs",
+          "sha256": "36f2d2ecfbcef0ad94f8fee626b5be9497e83f65d33aea72c602bf58744db02e"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/hat-dressing.mjs",
+          "sha256": "23525be3b25fb27cbe62df6cf2e73ba5110bf7499528f3ec57d9328c1c8354a6"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/office-stories.mjs",
+          "sha256": "05c993708ce82fc524b5d1d9f3325d18e9f5ab557033aced53613d11ab4d28f9"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/desk-pop-shot.mjs",
+          "sha256": "ab4d494666a85bd5f66ef14296c3c65cfc8839d908a46d91bc4be85add7a4edb"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/desk-pop-board.mjs",
+          "sha256": "f12e0fbedc62eaec5c1038aaa798b7609b6b8204573db400155c084b012aa150"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/ceiling-impact.mjs",
+          "sha256": "aa869271b3c5657459c8aee886d3930c13065adead02476f5a47bb7200a7a3c2"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/qa/polish-g-desk-pop-review.mjs",
+          "sha256": "f224e4b38ce88d80c0ef07db29adbde1e3030f3b5f7f24e57b5a849f380a40bf"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/atmosphere.mjs",
+          "sha256": "6203764c217f7720ce3d3fb29cb0e312712d24600ed9441c3cf146ba7fa34402"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/atmosphere.test.mjs",
+          "sha256": "ca59ee61f81d40dd2cca35c407c061cc75830abdc643bb0f00bba39a410251c8"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/qa/polish-h-office-review.mjs",
+          "sha256": "c60d08a48a0e531f6401d4b9f26ce6ce5101cecc6b4e0528b1f3028d1d2b4f43"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/qa/polish-h-entertainment-review.mjs",
+          "sha256": "8b17fbcf4e47c580377b37e49dc84f76632897e9f4d9bad5536af2cb66c14f2b"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/qa/polish-h-pixel-eye.mjs",
+          "sha256": "ad5548b83b772a0b0882333ab2e9115326f04274de9bc63bec1afc0b1172b65e"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/qa/polish-h-worker-optic.mjs",
+          "sha256": "dc88286e15dd5d55d201c0e49252744effa1d473d4fee994fbc99d647bcf5d89"
+        }
+      ],
+      "summary": "H applies existing atmosphere filters to actual receiving equipment, rear actors and foreground handoff art without double filtering. Rain/storm paint and wet lighting share the continuous wet envelope. The popper's composed rim starts finite detached paper in room space. The tube keeps its hand owner during return, and completion or interruption clears both owners. Pixel visor blend and Atlas optic work stay bounded to their registered layers and existing attachment geometry. Dedicated QA traces actual contact and teardown on the pinned payloads. Original Lark, Spool and Pip retain distinct plated silhouettes and simpler grippers; a service Spool fills birthday station 4. G exposes actual composed head/shell, mouth and both material grip frames/layers. Seven original hats use physical don/doff, exclusive headwear and reserved hands; Pixel uses a real dressing clip. The smoking story binds lighter/mouth/tray contacts; Bell's reprimand prompts extinguishing. Desk-pop records only a visibly painted shot, moves the gun with gripper recoil, ejects a side casing and derives ceiling impact/fallout from the muzzle ray. Three variants are selected once per occurrence. The digital board has calibrated window lanes, two linked chains, a 10-second hold and complete cleanup. E couriers/equipment and source semantics remain intact.",
+      "title": "Find registered rigs, H lighting/weather, head optics and finite effects"
+    },
+    {
+      "direct_sources": [
+        "visualizer/prototype/sound.js",
+        "visualizer/prototype/automatic-dj.mjs",
+        "visualizer/prototype/automatic-dj.test.mjs",
+        "visualizer/prototype/music-motion.mjs",
+        "visualizer/prototype/music-motion.test.mjs",
+        "visualizer/prototype/automatic-dj.config.json",
+        "visualizer/prototype/app.js",
+        "visualizer/prototype/test-studio-runtime.mjs",
+        "visualizer/prototype/test-studio-catalog.mjs",
+        "visualizer/prototype/qa/polish-f-music-check.mjs",
+        "visualizer/prototype/README.md",
+        "visualizer/RUNTIME_DISTRIBUTION.md",
+        "visualizer/prototype/automatic-dj-core.mjs",
+        "visualizer/prototype/music-tags.mjs",
+        "visualizer/prototype/c18-dj-library.mjs",
+        "visualizer/prototype/c18-dj-prepare.mjs",
+        "visualizer/prototype/c18-dj-setup.mjs",
+        "visualizer/prototype/music-setup.html",
+        "visualizer/prototype/office-story-audio.mjs",
+        "visualizer/prototype/country-wardrobe.mjs",
+        "visualizer/prototype/desk-pop-shot.mjs",
+        "visualizer/prototype/atmosphere.mjs",
+        "visualizer/prototype/atmosphere.test.mjs",
+        "visualizer/prototype/qa/polish-h-entertainment-workload.mjs",
+        "visualizer/prototype/qa/polish-h-entertainment-review.mjs",
+        "visualizer/prototype/qa/polish-h-session-review.mjs"
+      ],
+      "kind": "source-family",
+      "map_path": "NAV/SOURCE_FAMILIES.md",
+      "reference": {
+        "namespace": "autonomous-agent-hackathon.native",
+        "resource_id": "SRC-visualizer-sound",
+        "scope_id": "autonomous-agent-hackathon.local"
+      },
+      "related": [
+        "SURF-operators-workshop",
+        "JRN-visualizer-av-qualification"
+      ],
+      "review": "candidate",
+      "revision": "b5e64ce65ce545f3c7cff0c0d5891a29e5d4fc13f8c297eaa50e7c74471d5d1b",
+      "source_bindings": [
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/sound.js",
+          "sha256": "1b2d3a7c91224f528b93b78493326652611ff91a37a6a3513998d9ed7246ecc7"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/automatic-dj.mjs",
+          "sha256": "53b5daeb22948936585e6a7ed6bf345fbfa7fd3db906211eb8dbbf742f5877b6"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/automatic-dj.test.mjs",
+          "sha256": "18dbf5f324181b2c352516cba16eb48fbc33d3c70c80c72dc3438a95b67482ac"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/music-motion.mjs",
+          "sha256": "03467f90a8a2b4ab30def3c794f9330ca8dbcf95096652b74a07e49dbdae5991"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/music-motion.test.mjs",
+          "sha256": "e78fc9c90212ca858a659bd993f8f8c2c176ddc2c0bbe4c012eb062f58ad1cdd"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/automatic-dj.config.json",
+          "sha256": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/app.js",
+          "sha256": "86b16109e3be9e900d6e68ae8c16304bd45e9bc2f842bec891232fdc82fb18d8"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/test-studio-runtime.mjs",
+          "sha256": "cd0dd9225183e70a134000fa21e3ef3cf7e1d90515eba9deb4ca2cd6ce571aaa"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/test-studio-catalog.mjs",
+          "sha256": "33e8a0ea7eb3e506d8ee93fad2c399ec5807f813a2b7caf3f0ed63b60ff64814"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/qa/polish-f-music-check.mjs",
+          "sha256": "097e056564dfd28aa9cc93d4f423c49eac88531dbf39e4db7f8aa54b88c1d0b8"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/README.md",
+          "sha256": "d92b11ad06f0358948d0f0562c372a4fc1dde865a6c5cfba867f64439daadbb6"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/RUNTIME_DISTRIBUTION.md",
+          "sha256": "9c3de2d777f3c96a8f62680139b368d0da214edc7e3841429b3ba8c8e572326f"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/automatic-dj-core.mjs",
+          "sha256": "bd744ce75be9d4d3aeb2f8872234875ee7e6c638551de0f1262146f65f748d72"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/music-tags.mjs",
+          "sha256": "9a7aca22c16f3476eb893f862393c0188a4d4550ac385eb78e0cf50063687f39"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/c18-dj-library.mjs",
+          "sha256": "de3863427aa2df36e54566c4c715304d693f957c81596b71ce817571c8fcb4bf"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/c18-dj-prepare.mjs",
+          "sha256": "a1c227141ac02b8c77c49b3d975d2206bdfb82aab75f41792c2bcbdf40e33609"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/c18-dj-setup.mjs",
+          "sha256": "685c6509e42fdb30bb864bcf585864de7cc862ed5777af5db3f13c0907f0336c"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/music-setup.html",
+          "sha256": "0fe679156186cd505bf72859a0da5896ab0f87efbd711ff21928f15be4b40111"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/office-story-audio.mjs",
+          "sha256": "db579ad33a5bbff54cc48bc35ab3d7a560c527b680fa167f8d584c5696a6095e"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/country-wardrobe.mjs",
+          "sha256": "36f2d2ecfbcef0ad94f8fee626b5be9497e83f65d33aea72c602bf58744db02e"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/desk-pop-shot.mjs",
+          "sha256": "ab4d494666a85bd5f66ef14296c3c65cfc8839d908a46d91bc4be85add7a4edb"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/atmosphere.mjs",
+          "sha256": "6203764c217f7720ce3d3fb29cb0e312712d24600ed9441c3cf146ba7fa34402"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/atmosphere.test.mjs",
+          "sha256": "ca59ee61f81d40dd2cca35c407c061cc75830abdc643bb0f00bba39a410251c8"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/qa/polish-h-entertainment-workload.mjs",
+          "sha256": "e8898cf886cf21ea8062ab6c973a05c1859606ac3853b7f5c2e7b108caa9f9ca"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/qa/polish-h-entertainment-review.mjs",
+          "sha256": "8b17fbcf4e47c580377b37e49dc84f76632897e9f4d9bad5536af2cb66c14f2b"
+        },
+        {
+          "binding": "unchanged-from-run-baseline",
+          "path": "visualizer/prototype/qa/polish-h-session-review.mjs",
+          "sha256": "97fcad7bf3448ad74d070163639d68c651bf969acc30d6cb1d4e59d4d6dcaf5d"
+        }
+      ],
+      "summary": "H’s ordinary fixture checks actual dominant Calm, Ramp, High, Ramp and Calm playback under authored work, stale pressure and idle recovery. Four-cast audible bass, hidden and mute checks observe the real graph. Country-to-untagged handoff and night colleague contacts preserve busy-hand ownership. The storm-to-rain paint fix follows the existing wet envelope. Workload, reactive pose and Country evidence have separate scope from room/weather bed audition, beat-aligned EQ/echo qualification, physical playback and owner taste. Effects remain original local synthesis with independent effects/music controls. Owner-local setup has Idle, Work ramping up, Working hard and Country directory pickers. Content identity separates workload membership from Country tagging; Country-only tracks use explicit eligibility and bounded interludes. Verified byte-backed Blobs and atomic updates preserve songs after source folders move. getAudibleTrack exposes only an owned running dominant deck with positive output; blocked, suspended, hidden or silent playback cannot start dressing. F's 36-155Hz repeated-bass detector still drives eligible head motion without BPM tags, microphone or another soundtrack. G adds finite lighter, drag, boss, extinguish cues and a witnessed shot/impact; narrow same-occurrence continuation permits fast-rehearsal impact without relaxing unrelated cue exclusion. Disposal/prefix cancellation prevent late sound. Studio auditions are explicit; automatic music stays disabled. Physical listening/fatigue is separate.",
+      "title": "Find local music folders, audible Country identity, bass motion and finite sound cues"
+    }
+  ],
+  "namespace": "autonomous-agent-hackathon.native",
+  "outcome": "ok",
+  "profile": "eutonos.tokenslang.nav-read.v1",
+  "qualification": "Source routes, not semantic acceptance; live freshness unobserved.",
+  "scope_id": "autonomous-agent-hackathon.local",
+  "source_view": {
+    "commit": "838f30dce3b1dab244a09249dd8e82326de258e1",
+    "fingerprint": "614ead38afb52f558580bde0e589c1e5a030ffc9cbdb110af04cadd2eac717bc"
+  },
+  "total": 12
+}

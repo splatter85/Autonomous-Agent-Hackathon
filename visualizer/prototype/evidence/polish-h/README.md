@@ -19,3 +19,5 @@ Start with the [final quality report](../../work-notes/polish-h-closeout.md), [s
 | [Native records](native/) | Original admission/activation and bounded H completion; original 45-record snapshot |
 
 Raw bulk PNGs and native films live in the durable Windows audit directory, indexed by exact SHA-256 manifests. Compact reviewed sheets, original significant images, clips, source maps and receipts are retained here. Automated execution, actual visual approval, subjective owner taste and live-source acceptance remain distinct. Earlier failed runs are retained with their corrective reruns.
+
+Final native completion and NAV are indexed in [delivery](delivery-final.md). The [independent RAM readback](ram-final/independent-readback.md) binds the remembered engineering result to published source 838f30d and distinguishes the later delivery-link append from source-payload integrity.
