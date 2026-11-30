@@ -1,4 +1,4 @@
-import { createWorkloadEnergy, validateDjConfig, chooseTrack, planHandoff, DJ_AUDIO } from './automatic-dj-core.mjs';
+import { createWorkloadEnergy, validateDjConfig, chooseTrack, planHandoff, DJ_AUDIO, isSupportedTrackDuration } from './automatic-dj-core.mjs';
 
 import {createMusicMeter} from './music-motion.mjs';
 import {preparePerformanceGrid} from './performance-beat-grid.mjs';
@@ -562,7 +562,7 @@ export function createAutomaticDj({
       if (controller.signal.aborted || owner !== context || !releaseLock) return;
       const duration = await inspectDuration(bytes, selection.track, deadline.signal);
       if (controller.signal.aborted || owner !== context || !releaseLock) return;
-      if (!Number.isFinite(duration) || duration < 4 || duration > DJ_AUDIO.maxSeconds) {
+      if (!isSupportedTrackDuration(duration)) {
         throw new Error('Unsupported track duration');
       }
       decoding = true;
@@ -570,8 +570,9 @@ export function createAutomaticDj({
       if (controller.signal.aborted || owner !== context || !releaseLock) return;
       if (deadline.signal.aborted) throw new Error('Track preparation exceeded its time limit');
       const out = selection.track.out ?? buffer.duration;
-      if (buffer.duration > DJ_AUDIO.maxSeconds || buffer.numberOfChannels > DJ_AUDIO.maxChannels ||
-          Math.abs(buffer.duration - duration) > 1 || out > buffer.duration + .005 || out - selection.track.in < 4) throw new Error('Unsupported decoded track bounds');
+      if (!isSupportedTrackDuration(buffer.duration) || buffer.numberOfChannels > DJ_AUDIO.maxChannels ||
+          Math.abs(buffer.duration - duration) > 1 || out > buffer.duration + .005 ||
+          out - selection.track.in < DJ_AUDIO.minSeconds) throw new Error('Unsupported decoded track bounds');
       const performanceGrid = {grid:null};
       if (selection.track.genres.length) {
         void preparePerformanceGrid(buffer, analysisLifetime.signal)

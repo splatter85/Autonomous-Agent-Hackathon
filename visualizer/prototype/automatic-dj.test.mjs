@@ -95,6 +95,39 @@ test('manifest bounds local sources and accepts low analysis confidence as plain
   assert.equal(validateDjConfig(invalidTiming).groups.calm[0].timing, null);
 });
 
+test('v1 music manifests allow 50 distinct tracks while keeping the 20-file folder cap', () => {
+  const library = (...counts) => {
+    const groups = {calm: [], ramp: [], high: []};
+    const tracks = Object.keys(groups).flatMap((group, index) =>
+      Array.from({length: counts[index]}, (_, offset) => {
+        const track = item(group + '-' + offset, 120);
+        groups[group].push(track.id);
+        return track;
+      }));
+    return {version:1, groups, tracks};
+  };
+  for (const counts of [[20,11,0], [20,20,10]]) {
+    const {groups} = validateDjConfig(library(...counts));
+    assert.deepEqual(Object.values(groups).map(group => group.length), counts);
+  }
+  assert.throws(() => validateDjConfig(library(20,20,11)), /Invalid music configuration/);
+  assert.throws(() => validateDjConfig(library(21,10,0)), /Invalid music group/);
+});
+
+test('track trims can reach the padded six-minute boundary', () => {
+  const withTrim = trim => {
+    const config = configured();
+    config.tracks[0].trim = trim;
+    return validateDjConfig(config).groups.calm[0];
+  };
+  const track = withTrim({in:350.25,out:360.25});
+  assert.equal(track.in, 350.25);
+  assert.equal(track.out, 360.25);
+  assert.throws(() => withTrim({in:350.251,out:360.25}), /Invalid music trim/);
+  assert.throws(() => withTrim({in:350,out:360.251}), /Invalid music trim/);
+  assert.throws(() => withTrim({in:350,out:353.999}), /Invalid music trim/);
+});
+
 test('selection avoids immediate repeat and unqualified musical metadata cannot force an effect', () => {
   const parsed = validateDjConfig(configured());
   const track = parsed.groups.calm[0];
@@ -434,22 +467,38 @@ test('empty selections keep the slider at zero and avoid constructing a context'
   }
 });
 
-test('duration preflight rejects excessive media before decoding', async () => {
-  const context = new AudioContext(true);
-  context.decodeAudioData = () => assert.fail('Oversized duration reached the decoder');
-  let inspected = 0;
-  const dj = createAutomaticDj({ storage: null, locks: singleLock(), fetchFile: fetchFixture(configured()),
-    contextFactory: () => context, tickInterval: 5, inspectDuration: async () => { inspected++; return 7200; } });
-  try {
-    dj.start();
-    dj.setVolume(.5);
-    dj.unlock();
-    await until(() => inspected === 1 && dj.getState().status === 'missing');
-    assert.equal(context.sources.length, 0);
-    assert.equal(dj.getState().volume, .5);
-    assert.equal(dj.getAudibleTrack(), null, 'failed decoding leaves no audible deck');
-  } finally {
-    dj.dispose();
+test('playback checks six-minute metadata and decoded duration independently', async t => {
+  for (const [metadata, decoded, expectedDecodes, plays] of [
+    [360, 360, 1, true],
+    [360.045708, 360, 1, true], // CBR MP3 without a Xing tag.
+    [360.25, 360.25, 1, true],
+    [360.251, 360, 0, false],
+    [360, 360.251, 1, false],
+    [7200, 360, 0, false]
+  ]) {
+    await t.test(`metadata ${metadata}, decoded ${decoded}`, async () => {
+      const context = new AudioContext(true);
+      let inspected = 0;
+      let decodes = 0;
+      context.decodeAudioData = async () => {
+        decodes++;
+        return {duration:decoded,numberOfChannels:2};
+      };
+      const dj = createAutomaticDj({ storage: null, locks: singleLock(), fetchFile: fetchFixture(configured()),
+        contextFactory: () => context, tickInterval: 5, inspectDuration: async () => { inspected++; return metadata; } });
+      try {
+        dj.start();
+        dj.setVolume(.5);
+        dj.unlock();
+        await until(() => inspected === 1 && (plays ? context.sources.length > 0 : dj.getState().status === 'missing'));
+        assert.equal(decodes, expectedDecodes);
+        assert.equal(context.sources.length, plays ? 1 : 0);
+        assert.equal(dj.getState().volume, .5);
+        if (!plays) assert.equal(dj.getAudibleTrack(), null);
+      } finally {
+        dj.dispose();
+      }
+    });
   }
 });
 

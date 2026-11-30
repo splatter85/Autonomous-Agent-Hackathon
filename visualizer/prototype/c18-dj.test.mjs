@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {measurePulseGrid} from './c18-dj-prepare.mjs';
+import {measurePulseGrid, prepareLocalTrack} from './c18-dj-prepare.mjs';
 import {validateDjConfig, planHandoff} from './automatic-dj-core.mjs';
 
 function signal(period, {duration=36, silent=false, drift=false} = {}) {
@@ -35,6 +35,39 @@ test('owner setup estimates a pulse without fabricating phrase boundaries or ech
 test('silence, insufficient sample duration and changing tempo leave the ordinary fade available', () => {
   for (const choices of [{silent:true},{duration:8},{drift:true}]) {
     assert.equal(measurePulseGrid(signal(.5,choices)),null);
+  }
+});
+
+test('owner setup accepts bounded encoder padding and rejects longer metadata or decoded audio', async () => {
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'document');
+  let metadata = 360.25;
+  Object.defineProperty(globalThis, 'document', {configurable:true, value:{
+    createElement: () => ({
+      get duration() { return metadata; },
+      set src(_) { queueMicrotask(() => this.onloadedmetadata()); },
+      removeAttribute() {},
+      load() {}
+    })
+  }});
+  try {
+    const file = new File(['placeholder bytes'], 'six-minutes.mp3', {type:'audio/mpeg'});
+    let decoded = 360.25;
+    let decodes = 0;
+    const context = {async decodeAudioData() {
+      decodes++;
+      return {duration:decoded, numberOfChannels:2, sampleRate:44100, getChannelData:() => new Float32Array()};
+    }};
+    assert.equal((await prepareLocalTrack(file,context)).blob.size, file.size);
+    metadata = 360.251;
+    await assert.rejects(prepareLocalTrack(file,context), /6 minutes/);
+    assert.equal(decodes, 1);
+    metadata = 360;
+    decoded = 360.251;
+    await assert.rejects(prepareLocalTrack(file,context), /readable duration/);
+    assert.equal(decodes, 2);
+  } finally {
+    if (previous) Object.defineProperty(globalThis, 'document', previous);
+    else delete globalThis.document;
   }
 });
 

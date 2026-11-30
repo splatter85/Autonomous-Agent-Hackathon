@@ -1,4 +1,4 @@
-import {DJ_GROUPS, MUSIC_FOLDER_LIMIT, MUSIC_TAGS, PERFORMANCE_GENRES, readTagSelection} from './music-tags.mjs';
+import {DJ_GROUPS, MUSIC_FOLDER_LIMIT, MUSIC_LIBRARY_LIMIT, MUSIC_TAGS, PERFORMANCE_GENRES, readTagSelection} from './music-tags.mjs';
 export {DJ_GROUPS} from './music-tags.mjs';
 export const DJ_POLICY = Object.freeze({
   maxPending: 10000, maxTtl: 60000, staleGrace: 8000,
@@ -122,15 +122,15 @@ function readTiming(value) {
 
 function readTrim(value) {
   if (value === undefined) return { in: 0, out: null };
-  if (!value || !finiteBetween(value.in, 0, 230) ||
-      (value.out !== undefined && !finiteBetween(value.out, value.in + 4, 240))) {
+  if (!value || !finiteBetween(value.in, 0, maxTrackSeconds - 10) ||
+      (value.out !== undefined && !finiteBetween(value.out, value.in + DJ_AUDIO.minSeconds, maxTrackSeconds))) {
     throw new Error('Invalid music trim');
   }
   return { in: value.in, out: value.out ?? null };
 }
 
 export function validateDjConfig(value) {
-  if (!value || value.version !== 1 || !Array.isArray(value.tracks) || value.tracks.length > 30 ||
+  if (!value || value.version !== 1 || !Array.isArray(value.tracks) || value.tracks.length > MUSIC_LIBRARY_LIMIT ||
       !value.groups || !DJ_GROUPS.every(group => Array.isArray(value.groups[group])) ||
       Object.keys(value.groups).length !== DJ_GROUPS.length) throw new Error('Invalid music configuration');
 
@@ -226,7 +226,13 @@ function nextBoundary(start, period, after) {
 }
 
 export const DJ_AUDIO = Object.freeze({ headroom: .56, lead: .09, fade: 4, endFade: .22, maxBoundaryWait: 9, minPlay: 12,
-  maxTempoDifference: .04, maxSeconds: 240, maxChannels: 2, sampleRate: 44100, maxBytes: 20 * 1024 * 1024 });
+  maxTempoDifference: .04, minSeconds: 4, maxSeconds: 360, encoderPaddingSeconds: .25,
+  maxChannels: 2, sampleRate: 44100, maxBytes: 20 * 1024 * 1024 });
+const maxTrackSeconds = DJ_AUDIO.maxSeconds + DJ_AUDIO.encoderPaddingSeconds;
+
+export function isSupportedTrackDuration(seconds) {
+  return finiteBetween(seconds, DJ_AUDIO.minSeconds, maxTrackSeconds);
+}
 
 export function planHandoff(current, incoming, now, changing) {
   const earliest = now + DJ_AUDIO.lead;

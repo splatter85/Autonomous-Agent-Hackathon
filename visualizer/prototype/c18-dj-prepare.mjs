@@ -1,4 +1,4 @@
-import {DJ_AUDIO, verifyBeatGrid} from './automatic-dj-core.mjs';
+import {DJ_AUDIO, isSupportedTrackDuration, verifyBeatGrid} from './automatic-dj-core.mjs';
 
 const extensions = new Set(['wav','mp3','m4a','aac','ogg','opus','flac']);
 export function isSupportedMusicFile(file) {
@@ -75,8 +75,8 @@ export async function prepareLocalTrack(file, context) {
     throw new Error('Choose a supported audio file of up to 20 MiB.');
   }
   const duration = await durationOf(file);
-  if (!Number.isFinite(duration) || duration < 4 || duration > DJ_AUDIO.maxSeconds) {
-    throw new Error('Each selected track must run between 4 seconds and 4 minutes.');
+  if (!isSupportedTrackDuration(duration)) {
+    throw new Error('Each selected track must run from 4 seconds to 6 minutes, with up to 0.25 seconds of encoder padding.');
   }
   const bytes = await file.arrayBuffer();
   // A sliced File can still read its original disk path after an IndexedDB
@@ -86,7 +86,8 @@ export async function prepareLocalTrack(file, context) {
   const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
   const hash = btoa(String.fromCharCode(...digest)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
   const buffer = await context.decodeAudioData(bytes);
-  if (buffer.numberOfChannels > DJ_AUDIO.maxChannels || Math.abs(buffer.duration-duration)>1) {
+  if (!isSupportedTrackDuration(buffer.duration) || buffer.numberOfChannels > DJ_AUDIO.maxChannels ||
+      Math.abs(buffer.duration-duration)>1) {
     throw new Error('Choose a mono or stereo track with a readable duration.');
   }
   const id = 'local-' + hash;

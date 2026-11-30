@@ -7,6 +7,7 @@ export const MUSIC_FOLDERS = Object.freeze({
   'boy-band':'Boy Band', 'k-pop':'K-Pop'
 });
 export const MUSIC_FOLDER_LIMIT = 20;
+export const MUSIC_LIBRARY_LIMIT = 50;
 export const ORDINARY_TRACKS_PER_INTERLUDE = 2;
 
 export function readTagSelection(value, knownIds, tag) {
