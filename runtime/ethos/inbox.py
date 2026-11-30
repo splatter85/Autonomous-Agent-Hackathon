@@ -701,15 +701,16 @@ def scan(root: Path, mail: Mailpit | None) -> dict:
                 counter = int(number)  # spent even if publishing fails below
                 published = publish_sender_record(root, record) if record else None  # just before the item
                 page_problem = write_intake_page(root, number, scratch)
-                if page_problem:
-                    no_page.append(number)
-                    no_page_reasons.append({'number': number, 'reason': page_problem})
                 try:
                     scratch.rename(inbox / number)
                 except OSError:
                     if published is not None:
                         published.unlink(missing_ok=True)
                     raise
+                if page_problem:  # only for an item that is now visible; kept at once, so no later fault loses it
+                    no_page.append(number)
+                    no_page_reasons.append({'number': number, 'reason': page_problem})
+                    note_no_page(root, number, page_problem)
             except (OSError, ValueError, KeyError, TypeError) as exc:  # this entry only; retried next scan
                 failed.append({'source': entry.kind, 'source_id': entry.source_id,
                                'reason': f'could not publish ({type(exc).__name__})', 'retry': True})
@@ -888,6 +889,30 @@ HELD_RECORD = '.inbox-held.json'  # the watcher's current held list; the monitor
 SET_ASIDE_KEPT = 50  # the newest set-aside rows the held record keeps (the archive manifests keep them all)
 
 
+def note_no_page(root: Path, number: str, reason: str, now: float | None = None) -> None:
+    """Add one item captured without its Intake page to the held record's `no_intake_page` list at once (the
+    scan holds its lock), so the monitor shows it even if a later item in the same scan fails. The record's
+    `updated` time is the watcher's and is left as it was. Best effort: the scan result names the item too."""
+    now = time.time() if now is None else now
+    try:
+        try:
+            record = json.loads((root / HELD_RECORD).read_bytes())
+        except FileNotFoundError:
+            record = {}
+        if not isinstance(record, dict):
+            record = {}
+    except (OSError, ValueError):
+        record = {}
+    record.setdefault('schema', 'ethos.inbox-held.v1')
+    record.setdefault('held', [])
+    rows = [row for row in record.get('no_intake_page') or [] if isinstance(row, dict)]
+    record['no_intake_page'] = (rows + [{'number': number, 'reason': reason, 'at': now}])[-SET_ASIDE_KEPT:]
+    try:
+        write_json(root / HELD_RECORD, record, replace=True)
+    except OSError:
+        pass
+
+
 def write_held(root: Path, held: list, now: float | None = None, set_aside: list | None = None,
                no_page: list | None = None) -> None:
     """Record what the archive is holding now, each with the time it was first seen held.
@@ -941,8 +966,7 @@ def run_loop(root: Path, mail, action: str) -> None:
             reported = standing
             if action == 'watch':
                 write_held(root, result.get('held') or [], set_aside=[
-                    row for row in result.get('quarantined') or [] if row.get('kind') == 'stale-temp'],
-                    no_page=result.get('no_intake_page_reasons'))
+                    row for row in result.get('quarantined') or [] if row.get('kind') == 'stale-temp'])
             last_error = None
         except SCAN_ERRORS as exc:  # e.g. the scan lock is busy: report it, try again next pass
             if action == 'scan':
