@@ -127,6 +127,9 @@ test('Pixel raises the forearm before leaning his cheek against the hand and lea
   const approach=s.frame(9000).pose,rest=s.frame(11000).pose,release=s.frame(16600).pose;
   assert.ok(approach.rightElbow>50 && approach.tilt<2);
   assert.equal(rest.tilt,12);
+  assert.equal(rest.restHeadTilt,6);
+  assert.equal(rest.restHeadDrop,12);
+  assert.equal(rest.restDeskWeight,1);
   for(const t of [10300,11200,11300]){
     const planted=s.frame(t).pose;
     assert.equal(planted.idleHeadY,undefined);
@@ -135,8 +138,12 @@ test('Pixel raises the forearm before leaning his cheek against the hand and lea
     assert.equal(planted.tilt,12);
   }
   const grip=pixelContact(rest,'right');
-  assert.ok(grip.x>875 && grip.x<900 && grip.y>445 && grip.y<465);
+  assert.ok(grip.x>915 && grip.x<945 && grip.y>445 && grip.y<465);
+  assert.equal(approach.restDeskWeight,0);
   assert.equal(release.tilt,0);
+  assert.equal(release.restHeadTilt,0);
+  assert.equal(release.restHeadDrop,0);
+  assert.equal(release.restDeskWeight,0);
   assert.ok(release.rightElbow>0 && release.rightElbow<40);
   assert.equal(s.frame(17500).pose.rightElbow,undefined);
 });

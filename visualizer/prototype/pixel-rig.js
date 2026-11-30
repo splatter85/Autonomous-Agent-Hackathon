@@ -183,6 +183,8 @@ export function createPixelRig({ chairLayer, bodyLayer, armLayer, assetBase, idP
   const headMount = node("g", { "data-pixel-part": "head-mount" }, upperBody);
   robotRoot.append(behind);
   const front = root(armLayer, "arms-front-of-desk");
+  const restShadow = node("ellipse", {"data-pixel-part": "rest-elbow-contact", rx: 17, ry: 3,
+    fill: "#352112", display: "none"}, front);
   // Repaint the portion of a forward upper arm crossing the desk, without
   // bringing the shoulder itself back in front of the face.
   const deskUpperClip = node("clipPath", {id: `${idPrefix}-desk-upper`, clipPathUnits: "userSpaceOnUse"}, defs);
@@ -388,6 +390,16 @@ export function createPixelRig({ chairLayer, bodyLayer, armLayer, assetBase, idP
       scene[side + "Fingertip"] = project(handScene, chain.hand.contactTip || spec.fingertip);
       gripPoses[side] = {...scene[side + "Grip"], angle: Math.atan2(handScene.b, handScene.a) * 180 / Math.PI};
       setMatrix(chain.hand.propLayer, handScene.inverse());
+    }
+    // Only the fully planted idle elbow receives a small contact shadow on
+    // the exposed wood beside the keyboard, never during work or gestures.
+    const restWeight = Number.isFinite(next.restDeskWeight) ? Math.max(0, Math.min(1, next.restDeskWeight)) : 0;
+    restShadow.setAttribute("display", restWeight ? "inline" : "none");
+    if (restWeight) {
+      const { x, y } = scene.rightElbow;
+      restShadow.setAttribute("cx", x-3);
+      restShadow.setAttribute("cy", y+14);
+      restShadow.setAttribute("opacity", .27*restWeight);
     }
   }
 

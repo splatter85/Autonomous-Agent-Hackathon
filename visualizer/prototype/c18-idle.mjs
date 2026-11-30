@@ -18,7 +18,7 @@ const taps = Array.from({length:15},(_,index)=>2.62+index*.13);
 const scenePoint = (x,y) => ({x,y});
 // The viewer-right elbow stays low while the forearm folds upward. The
 // tabletop and the lower corner of the visor define the two contact points.
-const pixelCheekRest = {rightShoulder:-15,rightElbow:154,rightWrist:-21,lean:8,recline:4,shiftX:0};
+const pixelCheekRest = {rightShoulder:-12,rightElbow:155,rightWrist:-9,lean:8,recline:4,shiftX:32};
 const sonnyHandRest = {x:910,y:588,angle:-17};
 const atlasForearmRest = {x:820,y:590,angle:-20};
 
@@ -264,7 +264,7 @@ export function createIdlePerformance({scene,restingPen,putPen,onCue=()=>{}}) {
       const head=windowWeight(t,8.7,1.4,16.3);
       const openHand={rightArmDepth:'front',rightGrip:'open'};
       if(character==='pixel') {
-        Object.assign(pose,mixPose(basePose,pixelCheekRest,arm),openHand,{tilt:12*head});
+        Object.assign(pose,mixPose(basePose,pixelCheekRest,arm),openHand,{tilt:12*head,restHeadTilt:6*head,restHeadDrop:12*head,restDeskWeight:ease((arm-.93)/.07)});
         result.label='Chin in hand';
       } else if(character==='nexus' && resolveContact) {
         if(deskRestPlan===undefined) deskRestPlan=sonnyHandPath(resolveContact,basePose);
