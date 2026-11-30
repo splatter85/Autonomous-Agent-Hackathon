@@ -968,7 +968,7 @@ function intakeBendPoint(pinch,amount){
  return {x:intakePinch.x+dx,y:pinch.y+Math.tan(-8*amount*Math.PI/180)*dx};
 }
 function gripIntakePaper(side,pinch){
- hold('paper',side,projectIntakePoint(pinch),0,1,{tray:1});
+ hold('paper',side,projectIntakePoint(pinch,1),0,1,{tray:1});
 }
 function bendIntakePaper(pinch,amount,tray=0){
  scene.setPaperBend(amount);
