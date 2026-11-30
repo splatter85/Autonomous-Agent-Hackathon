@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createObservedPaper} from './observed-paper.mjs';
 import {WRITING_PEN_ROTATION} from './motion.js';
+import {SONNY_PEN_ROTATION, SONNY_WRITING_DURATION, sonnyWriting} from './mechanical-polish.mjs';
 
 const anchors={intake:{x:364,y:577,rotation:9},writing:{x:716,y:630},
  restingPen:{x:816,y:634,rotation:131}};
@@ -95,4 +96,35 @@ test('an unrelated queue removal or an item still pending cannot animate the han
  accept(paper,cut(4,'working','d',['d']));
  assert.equal(paper.sample(0).stage,'writing');
  assert.deepEqual(paper.sample(0).paper,mat);
+});
+
+test('Sonny shows each written mark at the nib and lifts without connecting the marks',()=>{
+ const paper=createObservedPaper(anchors),opts={character:'nexus'};
+ accept(paper,cut(2,'working','a',[]));
+ const pickup=paper.sample(0,opts);
+ assert.deepEqual(pickup.pen,anchors.restingPen);
+ assert.deepEqual(pickup.ink,[]);
+ let previousDown=true,priorInk;
+ for(let time=0;time<SONNY_WRITING_DURATION;time+=7){
+  const expected=sonnyWriting(time),sample=paper.sample(620+time,opts);
+  assert.equal(sample.pen.rotation,SONNY_PEN_ROTATION);
+  assert.ok(Math.abs(sample.pen.x-mat.x-expected.nib.x)<1e-9);
+  assert.ok(Math.abs(sample.pen.y-mat.y-expected.nib.y)<1e-9);
+  if(expected.down){
+   const endpoint=sample.ink[expected.mark].at(-1);
+   assert.ok(Math.abs(sample.pen.x-mat.x-endpoint.x)<1e-9);
+   assert.ok(Math.abs(sample.pen.y-mat.y-endpoint.y)<1e-9);
+  }else if(!previousDown){
+   assert.deepEqual(sample.ink,priorInk);
+  }
+  previousDown=expected.down;priorInk=sample.ink;
+ }
+ const end=paper.sample(620+SONNY_WRITING_DURATION,opts);
+ assert.equal(end.ink.length,7);
+ assert.ok(end.pen.y<mat.y+end.ink.at(-1).at(-1).y-8);
+ assert.deepEqual(paper.sample(20000,opts),end);
+ accept(paper,cut(3,'working','b',[]),{time:20000});
+ assert.deepEqual(paper.sample(20000,opts).ink,[]);
+ accept(paper,cut(4,'idle',null,[]),{time:21000});
+ assert.deepEqual(paper.sample(21000,opts),{stage:'empty'});
 });

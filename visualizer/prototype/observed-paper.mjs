@@ -1,4 +1,5 @@
 import {smoothstep,WRITING_PEN_ROTATION} from './motion.js';
+import {SONNY_PEN_ROTATION,sonnyWriting} from './mechanical-polish.mjs';
 
 const HANDOFF_MS=1800;
 const PEN_PICKUP_MS=620;
@@ -31,7 +32,7 @@ export function createObservedPaper(anchors){
   previous=current&&currentQueue(view)?view:null;
  }
 
- function sample(time,{animate=true,penRotation=WRITING_PEN_ROTATION}={}){
+ function sample(time,{animate=true,character,penRotation=WRITING_PEN_ROTATION}={}){
   if(!animate){handoff=null;writingAt=null;}
   if(item===null)return {stage:'empty'};
   const mat={...anchors.writing,rotation:0};
@@ -49,6 +50,16 @@ export function createObservedPaper(anchors){
   writingAt??=time;
   const workTime=time-writingAt;
   const pickup=smoothstep(Math.min(1,workTime/PEN_PICKUP_MS));
+  if(character==='nexus'){
+   // This cosmetic ink represents only the pose, never the worker's actual document.
+   const writing=sonnyWriting(workTime-PEN_PICKUP_MS);
+   const tip={x:mat.x+writing.nib.x,y:mat.y+writing.nib.y};
+   const pen={x:mix(anchors.restingPen.x,tip.x,pickup),
+    y:mix(anchors.restingPen.y,tip.y,pickup)-15*Math.sin(Math.PI*pickup),
+    rotation:mix(anchors.restingPen.rotation,SONNY_PEN_ROTATION,pickup)};
+   return {stage:'writing',paper:mat,pen,pickup,ink:pickup===1?writing.ink:[],
+    inkMark:pickup===1?writing.mark:null};
+  }
   const cycle=Math.max(0,workTime-PEN_PICKUP_MS)/1550;
   const row=Math.floor(cycle)%3,beat=cycle%1;
   const stroke=Math.min(1,beat/.79),lift=smoothstep(Math.max(0,(beat-.79)/.21));

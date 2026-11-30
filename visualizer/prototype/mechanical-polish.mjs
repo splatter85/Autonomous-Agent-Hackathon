@@ -38,6 +38,63 @@ export function documentStroke(row,index){
  if(!point)throw RangeError('Unknown generic document stroke');
  return {x:point[0],y:point[1]};
 }
+// Sonny fills the existing two boxes, then writes a short note below the rules.
+// Coordinates are relative to the flat paper. The same path drives both the
+// pen and the presentation ink in Studio and during observed activity.
+const marks=[
+ [[-4,-17],[0,-13],[7,-22]],
+ [[15,-17],[19,-13],[26,-22]],
+ [[-7,12],[-6,6],[-6,10],[-3,6],[0,6],[1,9],[0,12]],
+ [[4,10],[5,7],[8,6],[11,7],[11,10],[9,12],[6,12],[4,10]],
+ [[17,3],[15,10],[16,12],[19,11]],
+ [[13,7],[20,7]],
+ [[22,9],[27,8],[28,6],[25,6],[22,8],[22,11],[25,12],[29,11]]
+];
+export const SONNY_PEN_ROTATION=132;
+export const SONNY_WRIST_ROTATION=29;
+
+const legs=[];
+let duration=0;
+for(const [mark,points] of marks.entries()){
+ if(mark){
+  const from=marks[mark-1].at(-1),to=points[0];
+  const ms=145+5*Math.hypot(to[0]-from[0],to[1]-from[1]);
+  legs.push({from,to,mark:null,start:duration,ms});duration+=ms;
+ }
+ for(let i=1;i<points.length;i++){
+  const from=points[i-1],to=points[i];
+  const ms=46+17*Math.hypot(to[0]-from[0],to[1]-from[1]);
+  legs.push({from,to,mark,start:duration,ms});duration+=ms;
+ }
+}
+const last=marks.at(-1).at(-1),clear=[last[0]+2,last[1]-11];
+legs.push({from:last,to:clear,mark:null,start:duration,ms:185,lift:0});
+export const SONNY_WRITING_DURATION=duration+185;
+const point=([x,y])=>({x,y});
+
+// When the nib is lifted, ink retains the complete previous mark. Derive
+// completed segments from elapsed time so missed frames cannot erase a stroke.
+export function sonnyWriting(elapsed){
+ const time=Math.max(0,elapsed);
+ const current=legs.find(leg=>time<leg.start+leg.ms);
+ const ink=[];
+ for(const leg of legs){
+  if(leg.start>time)break;
+  if(leg.mark===null)continue;
+  const stroke=ink[leg.mark]??=[point(leg.from)];
+  const progress=Math.min(1,(time-leg.start)/leg.ms);
+  stroke.push({x:leg.from[0]+(leg.to[0]-leg.from[0])*progress,
+   y:leg.from[1]+(leg.to[1]-leg.from[1])*progress});
+ }
+ if(!current)return {nib:point(clear),down:false,ink,mark:null};
+ const {from,to,mark,start,ms,lift=11}=current;
+ const progress=(time-start)/ms;
+ const nib={x:from[0]+(to[0]-from[0])*progress,
+  y:from[1]+(to[1]-from[1])*progress-(mark===null?lift*Math.sin(Math.PI*progress):0)};
+ return {nib,down:mark!==null,ink,mark};
+}
+
+
 export function stampContact(paper){
  if(!paper?.visible||paper.rotation!==0||paper.scale!==1)return null;
  return {x:paper.x+STAMP_MARK.x,y:paper.y+STAMP_MARK.y};

@@ -12,7 +12,8 @@ import {samplePaperInspection,sampleMaintenance,PAPER_RUSTLE_PROGRESS,MAINTENANC
 import {deskSourceEligible} from './desk-policy.mjs';
 import {characterProgress,MOTION_STYLES,createPunctuationPolicy} from './character-audio-polish.mjs';
 import {createAtmosphereDirector,createAtmosphereRenderer,ROOM_EVENTS,weatherChoices} from './atmosphere.mjs';
-import {STAMP_REST,STAMP_GRIP,stampContact,stampImpression,documentStroke,capsulePose,createMechanicalEffects} from './mechanical-polish.mjs';
+import {STAMP_REST,STAMP_GRIP,stampContact,stampImpression,documentStroke,capsulePose,createMechanicalEffects,
+ SONNY_PEN_ROTATION,SONNY_WRIST_ROTATION,SONNY_WRITING_DURATION,sonnyWriting} from './mechanical-polish.mjs';
 import {createCountTracker,createScenePolish,createMicroActing,createPreferences,createCinema,duckDuration} from './polish.mjs';
 import {mountSandboxControl} from './sandbox-control.mjs';
 import {createScene,SCENE_ANCHORS as A} from './scene.js';
@@ -802,6 +803,9 @@ function pauseMotion({preserveDesk=false,workInterrupt=false}={}){
  if(wasBusy){
   demoTransport='stopped';
   pose={...renderedPose};
+  if(character==='nexus'&&held.pen&&pose.rightContact&&motion.startsWith('Writing')){
+   pose=solveContact('right',pose.rightContact,pose).pose;
+  }
   for(const key of musicGrooveFields)delete pose[key];
   delete pose.rightContact;
   delete pose.leftContact;
@@ -889,7 +893,7 @@ function writingStance(character) {
   view:'working',leftElbowInward:0,rightElbowInward:0,writingElbowRoom:1};
 }
 // Rest the fingertips on the paper margin with the palm supported by the mat.
-const writingSupport=paper=>({x:paper.x-76,y:paper.y-20,angle:-7});
+const writingSupport=paper=>character==='nexus'?{x:paper.x-63,y:paper.y-11,angle:-12}:{x:paper.x-76,y:paper.y-20,angle:-7};
 const writingSupportAmount=.25;
 function reachWriting(targets,body,duration,token,draw){
  // Maintain one stance through the stroke so the left hand and seat stay put.
@@ -906,12 +910,13 @@ function canAnimateObservedPaper(){
 }
 function drawObservedPaper(){
  const penAngles=writingPenAngles(character);
- const sample=observedPaper.sample(animationTime,{animate:canAnimateObservedPaper(),penRotation:penAngles.barrel});
+ const sample=observedPaper.sample(animationTime,{animate:canAnimateObservedPaper(),character,penRotation:penAngles.barrel});
  const {stage,paper,pen}=sample,changed=stage!==observedPaperStage;
  if(!changed&&(stage==='empty'||stage==='settled'))return;
  observedPaperStage=stage;
  observedPaperPose={};
  observedPen=pen??null;
+ scene.setInkStrokes(sample.ink??[],sample.inkMark==null?undefined:`observed-sonny-${sample.inkMark}`);
  if(stage==='empty')hide('paper');
  else put('paper',{visible:true,...paper,scale:1});
  if(changed&&!pen){
@@ -932,7 +937,8 @@ function drawObservedPaper(){
   const body={...presets.working,...writingBody,shiftX:writingBody.shiftX*sample.pickup,writingElbowRoom:sample.pickup};
   const from=pixelContact(presets.working,'left'),support=writingSupport(paper);
   const left={x:lerp(from.x,support.x,sample.pickup),y:lerp(from.y,support.y,sample.pickup),angle:lerp(from.angle,support.angle,sample.pickup)};
-  const target=penGripAtNib(pen,pen.rotation,lerp(18,penAngles.hand,sample.pickup));
+  const handAngle=character==='nexus'?SONNY_WRIST_ROTATION:penAngles.hand;
+  const target=penGripAtNib(pen,pen.rotation,lerp(18,handAngle,sample.pickup));
   const supported=solveWorkerContact('left',left,body,{preferElbowOut:true}).pose;
   observedPaperPose={...body,...supported,...solveWorkerContact('right',target,{...body,...supported},{preferElbowOut:true}).pose,
    leftGrip:'sheet',leftGripAmount:writingSupportAmount*sample.pickup,rightGrip:'pen',rightGripAmount:sample.pickup};
@@ -1098,6 +1104,28 @@ function vent(kind,id){
  mechanical.vent(kind,animationTime,reduced);
  cue('valve-hiss',{id,x:kind==='intake'?A.intake.x:A.outlet.x,intensity:.6});
 }
+async function writeSonnyMarks(token,pass,writingBody){
+ const initial=sonnyWriting(0);
+ const grip=({nib})=>penGripAtNib({x:A.writing.x+nib.x,y:A.writing.y+nib.y},SONNY_PEN_ROTATION,SONNY_WRIST_ROTATION);
+ const rotation=held.pen.rotation;
+ presentationWork={kind:'pen-work',id:demoGeneration+'/'+runNumber};
+ await reachWriting({left:writingSupport(A.writing),right:grip(initial)},writingBody,530,token,t=>{
+  held.pen.rotation=lerp(rotation,SONNY_PEN_ROTATION,t);syncHeld();
+ });
+ const pace=Math.min(workPace({observation,feedCurrent:!!attachedSource&&feedStatus==='current',demoState:state}),1+workshopPressure*.55);
+ let sounded=null;
+ await tween(SONNY_WRITING_DURATION/pace,t=>{
+  const sample=sonnyWriting(t*SONNY_WRITING_DURATION);
+  penDown=sample.down;
+  showPose({rightContact:grip(sample)},false);
+  const strokeId=sample.down?`sonny-nib-${pass}-${sample.mark}`:undefined;
+  if(pass===0)scene.setInkStrokes(sample.ink,strokeId);
+  if(strokeId&&strokeId!==sounded){sounded=strokeId;cue('nib',{id:strokeId,x:propPoses.pen.x});}
+ },token,{linear:true});
+ const contact=grip(sonnyWriting(SONNY_WRITING_DURATION));
+ const settled=solveTargets({right:contact},{});
+ showPose({...settled.pose,rightContact:undefined});
+}
 async function writePaper(token){
  const penAngles=writingPenAngles(character),writingBody=writingStance(character);
  const penContact=nib=>penGripAtNib(nib,penAngles.barrel,penAngles.hand);
@@ -1112,6 +1140,7 @@ async function writePaper(token){
   penPerformer=awareness;penProgress=0;penClear=true;if($('#working-personality').checked&&pass%3===0)cue('thought',{x:768});await tween((passes>1?3800:700)/Math.min(workPace({observation,feedCurrent:!!attachedSource&&feedStatus==='current',demoState:state}),1+workshopPressure*.55),t=>{penProgress=t;},token);
   penClear=false;penProgress=null;penPerformer=null;cosmeticPenAngle=0;syncHeld();
   phase('Writing with the nib on the paper');
+  if(character==='nexus'){await writeSonnyMarks(token,pass,writingBody);continue;}
   for(let row=0;row<3;row++){
    // Land one stroke before the first endpoint so all four strokes move the nib.
    const first=documentStroke(row,0),contact=penContact({x:A.writing.x+first.x,y:A.writing.y+first.y});
@@ -1137,7 +1166,8 @@ async function writePaper(token){
  presentationWork=null;
  penClear=false;penDown=false;cosmeticPenAngle=0;
  phase('Returning the pen to its resting place');
- await reach({right:penGripAtNib(A.restingPen,A.restingPen.rotation,10)},{shiftX:-20,lean:4,writingElbowRoom:0},700,token,t=>{held.pen.rotation=lerp(penAngles.barrel,A.restingPen.rotation,t);syncHeld();});
+ const returnRotation=held.pen.rotation;
+ await reach({right:penGripAtNib(A.restingPen,A.restingPen.rotation,10)},{shiftX:-20,lean:4,writingElbowRoom:0},700,token,t=>{held.pen.rotation=lerp(returnRotation,A.restingPen.rotation,t);syncHeld();});
  detach('pen');put('pen',{visible:true,...A.restingPen,scale:1});await openGrip('right',token);await openGrip('left',token);
 }
 // The right hand supports the far half. In the native carrier pose the open

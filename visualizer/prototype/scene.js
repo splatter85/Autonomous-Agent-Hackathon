@@ -359,6 +359,12 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
       }
     },
     setPaperShape,getPaperRollContact,setPaperBend,
+    setInkStrokes(strokes,strokeId){
+      const path=strokes.map(stroke=>stroke.map(({x,y},i)=>`${i?'L':'M'}${x.toFixed(2)} ${y.toFixed(2)}`).join(' ')).join(' ');
+      if(path!==ink.getAttribute('d'))ink.setAttribute('d',path);
+      if(strokeId)ink.setAttribute('data-stroke-id',strokeId);
+      else ink.removeAttribute('data-stroke-id');
+    },
     setInk(){inkPoints=[];ink.setAttribute('d','');ink.removeAttribute('data-stroke-id');},
     addInkPoint(x,y,row=0,strokeId){
       if(!Number.isFinite(x)||!Number.isFinite(y))return;
