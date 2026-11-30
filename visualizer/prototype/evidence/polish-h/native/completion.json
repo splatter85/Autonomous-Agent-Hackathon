@@ -1,0 +1,158 @@
+{
+  "kind": "batch",
+  "outcome": "complete",
+  "profile": "eutonos.write-retry.v1",
+  "request_id": "write-batch-ca0ea3cd052b0bf8b903a663",
+  "result": {
+    "actor": "chatgpt-visualizer-h-lead",
+    "attempt": "write-batch-ca0ea3cd052b0bf8b903a663",
+    "complete": true,
+    "generation": 2,
+    "git_delivery": {
+      "automatic": false,
+      "state": "manual",
+      "status_basis": "Snapshot at native save/recovery; inspect delivery for current transport state."
+    },
+    "observed_by": {
+      "actor": "chatgpt-visualizer-h-lead",
+      "attempt": "write-batch-ca0ea3cd052b0bf8b903a663"
+    },
+    "operation_id": "package-h-complete-20261130",
+    "operations": [
+      {
+        "index": 0,
+        "kind": "work",
+        "outcome": "complete",
+        "paths": [
+          "docs/CHANGELOG.md",
+          "docs/WORK_ITEMS.md"
+        ]
+      },
+      {
+        "index": 1,
+        "kind": "work",
+        "outcome": "complete",
+        "paths": [
+          "docs/CHANGELOG.md",
+          "docs/WORK_ITEMS.md"
+        ]
+      },
+      {
+        "index": 2,
+        "kind": "work",
+        "outcome": "complete",
+        "paths": [
+          "docs/CHANGELOG.md",
+          "docs/WORK_ITEMS.md"
+        ]
+      },
+      {
+        "index": 3,
+        "kind": "work",
+        "outcome": "complete",
+        "paths": [
+          "docs/CHANGELOG.md",
+          "docs/WORK_ITEMS.md"
+        ]
+      },
+      {
+        "index": 4,
+        "kind": "work",
+        "outcome": "complete",
+        "paths": [
+          "docs/CHANGELOG.md",
+          "docs/WORK_ITEMS.md"
+        ]
+      },
+      {
+        "index": 5,
+        "kind": "work",
+        "outcome": "complete",
+        "paths": [
+          "docs/CHANGELOG.md",
+          "docs/WORK_ITEMS.md"
+        ]
+      },
+      {
+        "index": 6,
+        "kind": "work",
+        "outcome": "complete",
+        "paths": [
+          "docs/CHANGELOG.md",
+          "docs/CURRENT_TASKS.md",
+          "docs/WORK_ITEMS.md",
+          "docs/WORK_ORDER.md",
+          "docs/campaigns/done/README.md",
+          "eutonos.work.json"
+        ]
+      }
+    ],
+    "outcome": "complete",
+    "paths": [
+      "docs/CHANGELOG.md",
+      "docs/CURRENT_TASKS.md",
+      "docs/WORK_ITEMS.md",
+      "docs/WORK_ORDER.md",
+      "docs/campaigns/done/README.md",
+      "eutonos.work.json"
+    ],
+    "profile": "eutonos.tokenslang.write-batch.v1",
+    "readback": "verified",
+    "records": [
+      {
+        "created": false,
+        "id": "agent-visualizer-polish-h",
+        "order": 45,
+        "owner_path": "docs/WORK_ITEMS.md",
+        "revision": "ecfe602f059b53edac232e67827dee99e04e6c5a4b6a7495343fd8d329e18bec"
+      },
+      {
+        "created": false,
+        "id": "agent-visualizer-polish-h-h1",
+        "order": 46,
+        "owner_path": "docs/WORK_ITEMS.md",
+        "revision": "acae097385c439fdf6af1f0e487f9c3e05704a2661a01db1bde33cce5160dbfb"
+      },
+      {
+        "created": false,
+        "id": "agent-visualizer-polish-h-h2",
+        "order": 47,
+        "owner_path": "docs/WORK_ITEMS.md",
+        "revision": "e9bccc26d5ab37762e571101a8661afd6a14d5312381dad578a4c5db05f88ce9"
+      },
+      {
+        "created": false,
+        "id": "agent-visualizer-polish-h-h3",
+        "order": 48,
+        "owner_path": "docs/WORK_ITEMS.md",
+        "revision": "5f06e07656a30a7af53bd668efcac4885c7cc72580c2a74820335bfbe55ad051"
+      },
+      {
+        "created": false,
+        "id": "agent-visualizer-polish-h-h4",
+        "order": 49,
+        "owner_path": "docs/WORK_ITEMS.md",
+        "revision": "f22a9c9e06cf7a86c237719415b07ab6eb36e3b19094093dc3060e93abc650c9"
+      },
+      {
+        "created": false,
+        "id": "agent-visualizer-polish-h-h5",
+        "order": 50,
+        "owner_path": "docs/WORK_ITEMS.md",
+        "revision": "f1517691eee328e9e085101f279c933cf62c638d5f855a56535a8c392ba3fd7a"
+      },
+      {
+        "created": false,
+        "id": "agent-visualizer-polish-h-h6",
+        "order": 51,
+        "owner_path": "docs/WORK_ITEMS.md",
+        "revision": "1585370c5c7e8f3428ccf164aac17c1449a0116e7046facb34ddd11e1da77c2f"
+      }
+    ],
+    "requested_by": null,
+    "retired_grants": [],
+    "work_order_revision": "32753785feed1816ac55990a2d52af858d07c2cc1df3a3e4d52e8b15cc2050ac",
+    "writes": 6
+  },
+  "state": "complete"
+}

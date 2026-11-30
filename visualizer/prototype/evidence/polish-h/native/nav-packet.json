@@ -1,0 +1,863 @@
+{
+  "outcome": "packet",
+  "packet": {
+    "leads": [
+      {
+        "id": "RNAVL-lead-6f703321cd76d323c6",
+        "key": "GAP-bootstrap",
+        "paths": [
+          "docs/ARCHITECTURE.md",
+          "docs/campaigns/AGENT-VISUALIZER/README.md",
+          "visualizer/RUNTIME_DISTRIBUTION.md",
+          "visualizer/prototype/RUNTIME_INTERFACE.md",
+          "visualizer/prototype/app.js",
+          "visualizer/prototype/observation-source.json",
+          "visualizer/prototype/receiving-arrivals.mjs"
+        ],
+        "recordIDs": [
+          "GAP-bootstrap"
+        ]
+      },
+      {
+        "id": "RNAVL-lead-16a2c0f3e85cb47718",
+        "key": "JRN-visualizer-av-qualification",
+        "paths": [
+          "docs/campaigns/AGENT-VISUALIZER/README.md",
+          "visualizer/CHECKPOINTS.md",
+          "visualizer/RUNTIME_DISTRIBUTION.md",
+          "visualizer/prototype/README.md",
+          "visualizer/prototype/package.json",
+          "visualizer/prototype/qa/c21-export-viewer-test.py",
+          "visualizer/prototype/qa/polish-f-cast-check.mjs",
+          "visualizer/prototype/qa/polish-f-colleague-review.mjs",
+          "visualizer/prototype/qa/polish-f-export-check.mjs",
+          "visualizer/prototype/qa/polish-f-inspection-check.mjs",
+          "visualizer/prototype/qa/polish-f-music-check.mjs",
+          "visualizer/prototype/qa/polish-f-performance.mjs",
+          "visualizer/prototype/qa/polish-f-preservation.py",
+          "visualizer/prototype/qa/polish-f-studio-check.mjs",
+          "visualizer/prototype/qa/polish-g-desk-pop-performance.mjs",
+          "visualizer/prototype/qa/polish-g-desk-pop-review.mjs",
+          "visualizer/prototype/qa/polish-g-export-closure.py",
+          "visualizer/prototype/qa/polish-g-export-recipes.mjs",
+          "visualizer/prototype/qa/polish-g-preservation.py",
+          "visualizer/prototype/qa/polish-g-studio-full-check.mjs"
+        ],
+        "recordIDs": [
+          "JRN-visualizer-av-qualification"
+        ]
+      },
+      {
+        "id": "RNAVL-lead-dbebbb0329079f061e",
+        "key": "JRN-visualizer-observations",
+        "paths": [
+          "docs/ARCHITECTURE.md",
+          "docs/campaigns/AGENT-VISUALIZER/README.md",
+          "visualizer/prototype/RUNTIME_INTERFACE.md",
+          "visualizer/prototype/app.js",
+          "visualizer/prototype/desk-pop-board.mjs",
+          "visualizer/prototype/desk-pop-shot.mjs",
+          "visualizer/prototype/observation-feed.mjs",
+          "visualizer/prototype/observation-source.json",
+          "visualizer/prototype/observations.js",
+          "visualizer/prototype/office-stories.mjs",
+          "visualizer/prototype/qa/polish-f-studio-check.mjs",
+          "visualizer/prototype/qa/polish-g-studio-full-check.mjs",
+          "visualizer/prototype/receiving-arrivals.mjs",
+          "visualizer/prototype/test-studio-inspector.mjs",
+          "visualizer/prototype/test-studio-runtime.mjs"
+        ],
+        "recordIDs": [
+          "JRN-visualizer-observations"
+        ]
+      },
+      {
+        "id": "RNAVL-lead-5d3280f3ff09b4527a",
+        "key": "SRC-visualizer-awareness",
+        "paths": [
+          "visualizer/POLISH_BACKLOG.md",
+          "visualizer/prototype/app.js",
+          "visualizer/prototype/automatic-dj.mjs",
+          "visualizer/prototype/awareness.js",
+          "visualizer/prototype/cast-rig.js",
+          "visualizer/prototype/country-wardrobe.mjs",
+          "visualizer/prototype/desk-pop-board.mjs",
+          "visualizer/prototype/desk-pop-shot.mjs",
+          "visualizer/prototype/living-workshop.mjs",
+          "visualizer/prototype/music-motion.mjs",
+          "visualizer/prototype/music-motion.test.mjs",
+          "visualizer/prototype/office-stories.mjs",
+          "visualizer/prototype/pixel-head.js",
+          "visualizer/prototype/polish.mjs",
+          "visualizer/prototype/polish.test.mjs",
+          "visualizer/prototype/qa/polish-f-music-check.mjs",
+          "visualizer/prototype/test-studio-catalog.mjs",
+          "visualizer/prototype/worker-attachments.mjs"
+        ],
+        "recordIDs": [
+          "SRC-visualizer-awareness"
+        ]
+      },
+      {
+        "id": "RNAVL-lead-64070c9e2c40250bc0",
+        "key": "SRC-visualizer-campaign",
+        "paths": [
+          "docs/campaigns/AGENT-VISUALIZER/README.md",
+          "visualizer/CHECKPOINTS.md",
+          "visualizer/POLISH_BACKLOG.md",
+          "visualizer/RUNTIME_DISTRIBUTION.md",
+          "visualizer/export_viewer.py",
+          "visualizer/prototype/README.md",
+          "visualizer/prototype/test-studio-catalog.mjs",
+          "visualizer/prototype/test-studio.html",
+          "visualizer/release-files.txt"
+        ],
+        "recordIDs": [
+          "SRC-visualizer-campaign"
+        ]
+      },
+      {
+        "id": "RNAVL-lead-44efd8a2a17c062ee6",
+        "key": "SRC-visualizer-rig",
+        "paths": [
+          "visualizer/prototype/background-colleagues.mjs",
+          "visualizer/prototype/background-colleagues.test.mjs",
+          "visualizer/prototype/cast-rig.js",
+          "visualizer/prototype/ceiling-impact.mjs",
+          "visualizer/prototype/colleague-exchange.mjs",
+          "visualizer/prototype/country-wardrobe.mjs",
+          "visualizer/prototype/cowboy-hats.mjs",
+          "visualizer/prototype/desk-pop-board.mjs",
+          "visualizer/prototype/desk-pop-shot.mjs",
+          "visualizer/prototype/grips.js",
+          "visualizer/prototype/hat-dressing.mjs",
+          "visualizer/prototype/living-workshop.mjs",
+          "visualizer/prototype/living-workshop.test.mjs",
+          "visualizer/prototype/office-stories.mjs",
+          "visualizer/prototype/pixel-head.js",
+          "visualizer/prototype/pixel-rig.js",
+          "visualizer/prototype/qa/polish-f-cast-check.mjs",
+          "visualizer/prototype/qa/polish-f-colleague-review.mjs",
+          "visualizer/prototype/qa/polish-g-desk-pop-review.mjs",
+          "visualizer/prototype/receiving-couriers.mjs",
+          "visualizer/prototype/receiving-equipment.mjs",
+          "visualizer/prototype/test-studio-inspector.mjs",
+          "visualizer/prototype/worker-attachments.mjs"
+        ],
+        "recordIDs": [
+          "SRC-visualizer-rig"
+        ]
+      },
+      {
+        "id": "RNAVL-lead-7ed1cc47f3f78e8032",
+        "key": "SRC-visualizer-sound",
+        "paths": [
+          "visualizer/RUNTIME_DISTRIBUTION.md",
+          "visualizer/prototype/README.md",
+          "visualizer/prototype/app.js",
+          "visualizer/prototype/automatic-dj-core.mjs",
+          "visualizer/prototype/automatic-dj.config.json",
+          "visualizer/prototype/automatic-dj.mjs",
+          "visualizer/prototype/automatic-dj.test.mjs",
+          "visualizer/prototype/c18-dj-library.mjs",
+          "visualizer/prototype/c18-dj-prepare.mjs",
+          "visualizer/prototype/c18-dj-setup.mjs",
+          "visualizer/prototype/country-wardrobe.mjs",
+          "visualizer/prototype/desk-pop-shot.mjs",
+          "visualizer/prototype/music-motion.mjs",
+          "visualizer/prototype/music-motion.test.mjs",
+          "visualizer/prototype/music-setup.html",
+          "visualizer/prototype/music-tags.mjs",
+          "visualizer/prototype/office-story-audio.mjs",
+          "visualizer/prototype/qa/polish-f-music-check.mjs",
+          "visualizer/prototype/sound.js",
+          "visualizer/prototype/test-studio-catalog.mjs",
+          "visualizer/prototype/test-studio-runtime.mjs"
+        ],
+        "recordIDs": [
+          "SRC-visualizer-sound"
+        ]
+      },
+      {
+        "id": "RNAVL-lead-dd8b0dc98969f22d87",
+        "key": "SURF-operators-workshop",
+        "paths": [
+          "visualizer/prototype/README.md",
+          "visualizer/prototype/app.js",
+          "visualizer/prototype/c18-dj-setup.mjs",
+          "visualizer/prototype/desk-pop-board.mjs",
+          "visualizer/prototype/index.html",
+          "visualizer/prototype/music-setup.html",
+          "visualizer/prototype/physical-status.mjs",
+          "visualizer/prototype/qa/polish-f-export-check.mjs",
+          "visualizer/prototype/qa/polish-g-export-recipes.mjs",
+          "visualizer/prototype/qa/polish-g-studio-full-check.mjs",
+          "visualizer/prototype/test-studio-catalog.mjs",
+          "visualizer/prototype/test-studio-inspector.mjs",
+          "visualizer/prototype/test-studio-inspector.test.mjs",
+          "visualizer/prototype/test-studio-performers.mjs",
+          "visualizer/prototype/test-studio-runtime.mjs",
+          "visualizer/prototype/test-studio.css",
+          "visualizer/prototype/test-studio.html",
+          "visualizer/prototype/test-studio.mjs"
+        ],
+        "recordIDs": [
+          "SURF-operators-workshop"
+        ]
+      }
+    ],
+    "packetID": "RNAVL-packet-93e89072f02af5cae1c8805d",
+    "profile": "eutonos.tokenslang.nav-packet.v1",
+    "qualification": "Read current source. Source-reference entries require direct reading of the exact file/record (in ranges when needed); their text is not included. Report governing source reads in inspectedPaths and referenced record reads in inspectedRecordIDs. Propose record text only; no model/provider or source-write grant.",
+    "recordContext": [
+      {
+        "contentStatus": "inline",
+        "id": "GAP-bootstrap",
+        "path": "NAV/NAVIGATION.md",
+        "sha256": "eb25973bbecdd70c7106d5692bbba24073de9d5d6085e5933cf4495091da9818",
+        "text": "### `GAP-bootstrap` Qualify Hermes source coverage, receipt captures and restart history\n- Kind: gap\n- Aliases: AV16 adapter source coverage; snapshot-only Hermes publisher; incremental capture adoption; Stage 4 historical receiving; actual destination evidence; consistent source cut; cross-process resume; historical maintained publisher gap; runtime source; implementation routes; observed bench evidence; runtime verification gap; C14 Builder handoff; synthetic studio source boundary; Package F separate source gate; synthetic music eligibility; Package G separate producer gate; decorative witnessed-shot count\n- Summary: The Hermes loopback publisher reached the viewer on the stable C 21 desk and recovered from one interrupted poll. C 21 independently corroborated historical Stage 4 reports and destinations within their recorded scope. AV 20 defines optional original capture evidence; the snapshot-only publisher supplies no incremental arrivals. AV 16 still needs complete per-facet coverage, source-consistent scope/time, stable identities and durable restart history. F/G Studio and audio fixtures are explicitly synthetic. Completed G 1-G 7, Country hats, the decorative shot tally and original boss Bell supply no actual receiving, completion, Director or Continuity facts and do not qualify a producer.\n- Evidence: visualizer/prototype/RUNTIME_INTERFACE.md; docs/campaigns/AGENT-VISUALIZER/README.md; visualizer/RUNTIME_DISTRIBUTION.md; visualizer/prototype/receiving-arrivals.mjs; visualizer/prototype/app.js; visualizer/prototype/observation-source.json; docs/ARCHITECTURE.md\n- Related: SRC-shared-inbox; SRC-bench-evidence\n- Review: gap\n- Revision: 02b5f4807675b1ef656d08d379b2e80fa3fd23e47db25f3fa9ebc4f1ec51f036\n- History: C14 and the first C21 readback predated the implemented Hermes transport. The late upstream adapter passed the bounded stable-desk screen and polling check. The original Stage 4 evidence remains scoped to its recorded orders, reports and destination receipts.\n- Trigger: Revisit when entry-owned evidence establishes per-facet coverage and meaning, a source-consistent watermark and original freshness, stable identities and restart history under change.\n"
+      },
+      {
+        "contentStatus": "inline",
+        "id": "JRN-visualizer-av-qualification",
+        "path": "NAV/JOURNEYS.md",
+        "sha256": "2cd3cf6c9dd5c73ffd1e12ef14402480f6f757e002eb995a8492fefd8ecbc041",
+        "text": "### `JRN-visualizer-av-qualification` Trace standalone visual, motion and audio qualification\n- Kind: journey\n- Aliases: Package E qualification; 27 equipment combinations; twelve delivery matrix; 21 email positions; same-PC performance; AV20 native films; C20 frozen qualification; Package D D3 regression; Cinema ResizeObserver; actual Hermes browser qualification; four-cast visual qualification; 64-case matrix; browser recording; audio sync; queued intake nib contact; sound fatigue; 80 ms; C14 qualification defects; archive preservation; C16 headed Chrome; qualified source run; mute-audio; contact displacement control; Package F studio qualification; F1 F2 camera and transport checks; F3 continuous capture; F4 Lark Spool Pip review; F5 bass motion; F6 standalone export; 4340 native frame intervals; Package G G7 qualification; 322 Node tests; 207 Studio actions; 5100 native intervals; 98 exact payloads; chained board motion\n- Summary: Preserve C 20/C 21, E and completed F evidence at their original pins. Final G is qualified on Splatter at b12ea00f2a3fdb1818b907c01d720296ae5fb097: 322 Node tests, 207 callable Studio rows and 27 references, 12 delayed cases, 48 shot combinations, 32 board/headwear combinations, 96 optic-preservation poses and nine interruptions. Continuous board hold measures 9999.6ms. G 7 compares frozen G 5 against G 6/G 7 in ABBA order:5100 intervals, max 16.8ms, none above 25ms; zero event nodes or additional documents/listeners remain. All 98 export files and 127 static edges match; cold viewer/Studio and 20 forward marks across three further sessions pass. Previous F-to-G 5 evidence is retained. Physical listening, fatigue, owner visual acceptance and AV 16 retain separate gates.\n- Evidence: visualizer/CHECKPOINTS.md; visualizer/prototype/README.md; visualizer/prototype/package.json; visualizer/prototype/qa/polish-f-studio-check.mjs; visualizer/prototype/qa/polish-f-inspection-check.mjs; visualizer/prototype/qa/polish-f-cast-check.mjs; visualizer/prototype/qa/polish-f-colleague-review.mjs; visualizer/prototype/qa/polish-f-music-check.mjs; visualizer/prototype/qa/polish-f-performance.mjs; visualizer/prototype/qa/polish-f-export-check.mjs; visualizer/prototype/qa/polish-f-preservation.py; visualizer/prototype/qa/c21-export-viewer-test.py; visualizer/RUNTIME_DISTRIBUTION.md; docs/campaigns/AGENT-VISUALIZER/README.md; visualizer/prototype/qa/polish-g-studio-full-check.mjs; visualizer/prototype/qa/polish-g-desk-pop-review.mjs; visualizer/prototype/qa/polish-g-desk-pop-performance.mjs; visualizer/prototype/qa/polish-g-export-closure.py; visualizer/prototype/qa/polish-g-export-recipes.mjs; visualizer/prototype/qa/polish-g-preservation.py\n- Related: SRC-visualizer-campaign; SRC-visualizer-sound; SRC-visualizer-awareness; SRC-visualizer-rig\n- Review: candidate\n- Revision: 02b5f4807675b1ef656d08d379b2e80fa3fd23e47db25f3fa9ebc4f1ec51f036\n"
+      },
+      {
+        "contentStatus": "inline",
+        "id": "JRN-visualizer-observations",
+        "path": "NAV/JOURNEYS.md",
+        "sha256": "2cd3cf6c9dd5c73ffd1e12ef14402480f6f757e002eb995a8492fefd8ecbc041",
+        "text": "### `JRN-visualizer-observations` Follow source observations from original receipt to Work and destination evidence\n- Kind: journey\n- Aliases: original capture evidence; received occurrence; source identity and replay; neutral unknown receipt; source-bound arrival; Hermes maintained feed; Stage 4 destination readback; source-to-screen recovery; scoped producer watermark; AV16 source-to-screen qualification; six historical receiving orders; sanitized export; transfer history; stale counters; dispatch and delivery; AV16 actual producer; saved not live; ETHOS Builder handoff; producer-owned snapshot; C14 observation architecture; maintained observation reader; C16 observer; authored fixture; fixed loopback GET; heartbeat expiry; producer-owned cut; synthetic rehearsal isolation; F3 capture provenance; F5 current activity gate; G Studio async cancellation; Bell is not a source role; witnessed decorative shot; source work interrupts office story\n- Summary: Start at the maintained observation contract. Only a new contiguous version 2 received event with authoritative original capture evidence can nominate an arrival. Missing routes remain neutral; snapshots, imports, duplicates, catch-up and reconnect baselines stay quiet. C 21 transport and historical destinations retain their scope. F/G Studio suppresses source, sandbox, automatic music and normal preference startup, including asynchronous preparation/captures. Normal music motion needs current explicit idle/working evidence; stale, unknown or imported facts cannot imply activity or empty queues. Source work preempts optional stories and shot/board effects. Bell is a decorative colleague, and the witnessed desk-pop tally is entertainment, never an operational receipt or role fact.\n- Evidence: visualizer/prototype/RUNTIME_INTERFACE.md; visualizer/prototype/receiving-arrivals.mjs; visualizer/prototype/observation-feed.mjs; visualizer/prototype/observations.js; visualizer/prototype/observation-source.json; visualizer/prototype/app.js; visualizer/prototype/test-studio-runtime.mjs; visualizer/prototype/test-studio-inspector.mjs; visualizer/prototype/qa/polish-f-studio-check.mjs; docs/campaigns/AGENT-VISUALIZER/README.md; docs/ARCHITECTURE.md; visualizer/prototype/office-stories.mjs; visualizer/prototype/desk-pop-shot.mjs; visualizer/prototype/desk-pop-board.mjs; visualizer/prototype/qa/polish-g-studio-full-check.mjs\n- Related: SRC-visualizer-campaign; SURF-operators-workshop\n- Review: candidate\n- Revision: 02b5f4807675b1ef656d08d379b2e80fa3fd23e47db25f3fa9ebc4f1ec51f036\n\n"
+      },
+      {
+        "contentStatus": "inline",
+        "id": "SRC-visualizer-awareness",
+        "path": "NAV/SOURCE_FAMILIES.md",
+        "sha256": "b862e61df65c35c8f27f146ae0accefa1152b17d0a9a92678f39e92e6c8b2ffa",
+        "text": "### `SRC-visualizer-awareness` Trace environmental gaze, courier acknowledgement and optional idle events\n- Kind: source-family\n- Aliases: courier acknowledgement; busy Worker suppression; unknown-route gaze; idle hands-free glance; Entertainment Director; discovery journal; hands-free idle presentation; Atlas sideways eye; gaze while writing; working glances; pen adjustment; eye-first turn; C16 workshop gaze; held paper cues; reduced motion; F2 worker rehearsal; idle pen sleep wake; natural awareness sample; actual bass head motion; musicHeadBob; Atlas fixed shell lens dip; writing phase exit; audible Country wardrobe; exclusive headwear; finite optional performance; work preemption; permanent copier\n- Summary: Primary choreography owns hands and objects while awareness blends tracked gaze/head turns. F's small head/optic movement follows measured soundtrack attacks during current quiet idle or head-down work, with working amplitude 65 percent of idle. G mounts headwear to that actual composed head or fixed Atlas shell. Audible Country admits finite dressing; busy work defers removal until a hand is free. Finite story, shot and board owners coordinate with work, camera and headwear within the existing loop. Stop, pause, hidden/reduced-motion and context/source changes cancel optional owners/cues. The copier is permanent scenery independent of temporary scenes. Decorations never mutate source facts.\n- Evidence: visualizer/prototype/app.js; visualizer/prototype/music-motion.mjs; visualizer/prototype/music-motion.test.mjs; visualizer/prototype/automatic-dj.mjs; visualizer/prototype/pixel-head.js; visualizer/prototype/cast-rig.js; visualizer/prototype/polish.mjs; visualizer/prototype/polish.test.mjs; visualizer/prototype/awareness.js; visualizer/prototype/test-studio-catalog.mjs; visualizer/prototype/qa/polish-f-music-check.mjs; visualizer/POLISH_BACKLOG.md; visualizer/prototype/worker-attachments.mjs; visualizer/prototype/country-wardrobe.mjs; visualizer/prototype/office-stories.mjs; visualizer/prototype/desk-pop-shot.mjs; visualizer/prototype/desk-pop-board.mjs; visualizer/prototype/living-workshop.mjs\n- Related: SRC-visualizer-rig; SRC-visualizer-sound; JRN-visualizer-av-qualification\n- Review: candidate\n- Revision: 02b5f4807675b1ef656d08d379b2e80fa3fd23e47db25f3fa9ebc4f1ec51f036\n\n"
+      },
+      {
+        "contentStatus": "inline",
+        "id": "SRC-visualizer-campaign",
+        "path": "NAV/SOURCE_FAMILIES.md",
+        "sha256": "b862e61df65c35c8f27f146ae0accefa1152b17d0a9a92678f39e92e6c8b2ffa",
+        "text": "### `SRC-visualizer-campaign` Find completed Package G, preserved F/E releases and separate source/owner gates\n- Kind: source-family\n- Aliases: AV20 Package E handoff; receiving expansion; Package E source pin; canonical viewer release; C21 integration; pinned viewer export; Hermes entry adapter; cumulative Packages A through D; C20 evidence reconciliation; visualizer work items; AV0-AV17; Operator's Workshop campaign; C14 independent review; C12/C13 findings; Builder coordination; AV0-AV19; C15 living workshop; AV18 living workshop; AV19 automatic DJ; automatic DJ implementation prompt; C16 recovery; C16 native closeout; AV16 maintained observer; completed implementation evidence; Package F F1 F2 campaign; F3 successor handoff; F4 background colleagues; Package F event inventory; modular test studio; Package F completed F1 F2 F3 F4 F5 F6; f388f796 standalone88; Splatter58022; final Package F closeout; Package G completed G1 G2 G3 G4 G5 G6 G7; b12ea00; Splatter58023; permanent copier; seven cowboy hats; smoking Bell; ten-second desk-pop board\n- Summary: All seven G engineering stages and its scoped native campaign are complete on work/agent-visualizer-polish-f-20261129. Frozen runtime b12ea00f2a3fdb1818b907c01d720296ae5fb097 has a 98-file standalone release on Splatter 58023. Canonical campaign/checkpoints/prototype guide link exact G closeout, native/NAV/RAM and publication. G 1 repairs confirmed defects; G 2 formalizes composed contacts/ownership; G 3 adds four folders and seven Country hats; G 4 adds cigarette/lighter/Bell; G 5 qualifies the checkpoint; G 6 adds witnessed shots/chained digital board; G 7 qualifies the final build. Completed F f388f7965dcf217788f050db7e75ed5bad653961, qualified E a85f798ef000934022b64dcfaba782e4e99552e2, old previews and A-D/C 21 remain intact. AV 16, owner acceptance, main and live-desk adoption remain separate.\n- Evidence: docs/campaigns/AGENT-VISUALIZER/README.md; visualizer/CHECKPOINTS.md; visualizer/POLISH_BACKLOG.md; visualizer/RUNTIME_DISTRIBUTION.md; visualizer/release-files.txt; visualizer/export_viewer.py; visualizer/prototype/README.md; visualizer/prototype/test-studio.html; visualizer/prototype/test-studio-catalog.mjs\n- Related: SRC-visualizer-sound; SRC-visualizer-awareness; JRN-visualizer-av-qualification; JRN-visualizer-observations\n- Review: candidate\n- Revision: 02b5f4807675b1ef656d08d379b2e80fa3fd23e47db25f3fa9ebc4f1ec51f036\n\n"
+      },
+      {
+        "contentStatus": "inline",
+        "id": "SRC-visualizer-rig",
+        "path": "NAV/SOURCE_FAMILIES.md",
+        "sha256": "b862e61df65c35c8f27f146ae0accefa1152b17d0a9a92678f39e92e6c8b2ffa",
+        "text": "### `SRC-visualizer-rig` Find composed attachments, original colleagues, Country hats and finite office performances\n- Kind: source-family\n- Aliases: courier choreography; Bolt Reginald Tank Zip; twelve courier routines; email feeder and gripper; shared equipment geometry; receiving camera priority; P34 camera closeups; cast-specific writing shot; desk and window shots; qualified runtime art; Pixel rig; paper curl; capsule; work choreography; room registration; Aureus seated; finger articulation; contact shadows; C14 contact review; reduced motion; Stop pen; C16 rendered contact; tracked paper and pen; quiet office life; F2 canonical rig rehearsal; walking rolling colleague variants; Lark; Spool; Pip; background-colleagues; copier mouth and banner contacts; simpler grippers; worker-attachments; actual crown mouth and dual grips; cowboy-hats; country-wardrobe; Pixel dressing clip; office-stories; Bell; desk-pop-shot; desk-pop-board; casing depth; muzzle-ray ceiling hit\n- Summary: Original Lark, Spool and Pip retain distinct plated silhouettes and simpler grippers; a service Spool fills birthday station 4. G exposes actual composed head/shell, mouth and both material grip frames/layers. Seven original hats use physical don/doff, exclusive headwear and reserved hands; Pixel uses a real dressing clip. The smoking story binds lighter/mouth/tray contacts; Bell's reprimand prompts extinguishing. Desk-pop records only a visibly painted shot, moves the gun with gripper recoil, ejects a side casing and derives ceiling impact/fallout from the muzzle ray. Three variants are selected once per occurrence. The digital board has calibrated window lanes, two linked chains, a 10-second hold and complete cleanup. E couriers/equipment and source semantics remain intact.\n- Evidence: visualizer/prototype/background-colleagues.mjs; visualizer/prototype/background-colleagues.test.mjs; visualizer/prototype/living-workshop.mjs; visualizer/prototype/living-workshop.test.mjs; visualizer/prototype/colleague-exchange.mjs; visualizer/prototype/cast-rig.js; visualizer/prototype/pixel-head.js; visualizer/prototype/grips.js; visualizer/prototype/receiving-couriers.mjs; visualizer/prototype/receiving-equipment.mjs; visualizer/prototype/test-studio-inspector.mjs; visualizer/prototype/qa/polish-f-cast-check.mjs; visualizer/prototype/qa/polish-f-colleague-review.mjs; visualizer/prototype/worker-attachments.mjs; visualizer/prototype/pixel-rig.js; visualizer/prototype/cowboy-hats.mjs; visualizer/prototype/country-wardrobe.mjs; visualizer/prototype/hat-dressing.mjs; visualizer/prototype/office-stories.mjs; visualizer/prototype/desk-pop-shot.mjs; visualizer/prototype/desk-pop-board.mjs; visualizer/prototype/ceiling-impact.mjs; visualizer/prototype/qa/polish-g-desk-pop-review.mjs\n- Related: SRC-visualizer-awareness; JRN-visualizer-av-qualification\n- Review: candidate\n- Revision: 02b5f4807675b1ef656d08d379b2e80fa3fd23e47db25f3fa9ebc4f1ec51f036\n\n"
+      },
+      {
+        "contentStatus": "inline",
+        "id": "SRC-visualizer-sound",
+        "path": "NAV/SOURCE_FAMILIES.md",
+        "sha256": "b862e61df65c35c8f27f146ae0accefa1152b17d0a9a92678f39e92e6c8b2ffa",
+        "text": "### `SRC-visualizer-sound` Find local music folders, audible Country identity, bass motion and finite sound cues\n- Kind: source-family\n- Aliases: courier footsteps; original receiving foley; feeder motors; scoped receiving cancellation; email latch timing; cast audio; room and surface acoustics; owner listening and fatigue; Workshop sounds; cue timing; Director and Continuity volumes; original foley; printer sound; automatic DJ; independent music; owner track groups; volume slider; ducking; F2 Preview sound; 49 sound auditions; studio cue catalogue; createMusicMeter; real bass attacks; music-only analyser; independent SFX and soundtrack; Idle folder; Work ramping up; Working hard; Country folder; content SHA tags; audible dominant deck; durable byte-backed Blob; cigarette lighter drag Bell extinguish; desk-pop impact continuation\n- Summary: Effects remain original local synthesis with independent effects/music controls. Owner-local setup has Idle, Work ramping up, Working hard and Country directory pickers. Content identity separates workload membership from Country tagging; Country-only tracks use explicit eligibility and bounded interludes. Verified byte-backed Blobs and atomic updates preserve songs after source folders move. getAudibleTrack exposes only an owned running dominant deck with positive output; blocked, suspended, hidden or silent playback cannot start dressing. F's 36-155Hz repeated-bass detector still drives eligible head motion without BPM tags, microphone or another soundtrack. G adds finite lighter, drag, boss, extinguish cues and a witnessed shot/impact; narrow same-occurrence continuation permits fast-rehearsal impact without relaxing unrelated cue exclusion. Disposal/prefix cancellation prevent late sound. Studio auditions are explicit; automatic music stays disabled. Physical listening/fatigue is separate.\n- Evidence: visualizer/prototype/sound.js; visualizer/prototype/automatic-dj.mjs; visualizer/prototype/automatic-dj.test.mjs; visualizer/prototype/music-motion.mjs; visualizer/prototype/music-motion.test.mjs; visualizer/prototype/automatic-dj.config.json; visualizer/prototype/app.js; visualizer/prototype/test-studio-runtime.mjs; visualizer/prototype/test-studio-catalog.mjs; visualizer/prototype/qa/polish-f-music-check.mjs; visualizer/prototype/README.md; visualizer/RUNTIME_DISTRIBUTION.md; visualizer/prototype/automatic-dj-core.mjs; visualizer/prototype/music-tags.mjs; visualizer/prototype/c18-dj-library.mjs; visualizer/prototype/c18-dj-prepare.mjs; visualizer/prototype/c18-dj-setup.mjs; visualizer/prototype/music-setup.html; visualizer/prototype/office-story-audio.mjs; visualizer/prototype/country-wardrobe.mjs; visualizer/prototype/desk-pop-shot.mjs\n- Related: SURF-operators-workshop; JRN-visualizer-av-qualification\n- Review: candidate\n- Revision: 02b5f4807675b1ef656d08d379b2e80fa3fd23e47db25f3fa9ebc4f1ec51f036\n"
+      },
+      {
+        "contentStatus": "inline",
+        "id": "SURF-operators-workshop",
+        "path": "NAV/SURFACES.md",
+        "sha256": "a99b7e2832162c1216c71ce9a701dcd6519092209c15feebca475e3a4ef44ca5",
+        "text": "### `SURF-operators-workshop` Use the G Studio, four music folders and finite office previews\n- Kind: surface\n- Aliases: Intake Incoming pipe Outgoing pipe; receiving equipment selectors; Animation Lab delivery preview; unknown route preview; original intake; physical status; Dispatch and Needs review controls; Hermes source badge; Current and Last known; P40 physical indicators; Cinema inspection; workstation preview; robot and room pickers; completion check; review triangle; Animation lab; Sound on; extra intake while writing; pending assignments; fixture badge; maintained observations; music volume; Package F test studio; searchable event inventory; 227 studio events; 200 direct 27 references; replay pause speed; canonical synthetic child; Inspect Scene Worker Receiving Office Gathering; solo inspection; timed bookmark; capture batch; contact sheet; silent Repeat; 234 catalog rows;207 direct27 references; office.country-hat; office.smoke-break; office.desk-pop; eight board bookmarks; four music folder setup; permanent copier\n- Summary: The isolated nine-module Studio now exposes 207 callable controls and 27 coupled/source references. Cast/room, Play/Replay, Pause/Resume, Stop/Reset, visual speed, canonical Inspect/solo and bounded PNG/contact-sheet/JSON capture remain. Stop/Reset cancels during artwork loading. Country dressing and smoking/Bell have continuous forward recipes; desk-pop has eight marks through flash, recoil/casing, impact, fallout, lowered board, hold, retraction and full stow. Rehearsals isolate source, sandbox, DJ and normal preferences/discoveries. The ordinary viewer retains its permanent copier, source-backed Work controls and tab-lifetime decorative shot count. Use music-setup.html for the four folders; normal control remains Music volume. Country clothing and bass motion follow actual audible playback with work-safe hand ownership.\n- Evidence: visualizer/prototype/test-studio.html; visualizer/prototype/test-studio.css; visualizer/prototype/test-studio.mjs; visualizer/prototype/test-studio-runtime.mjs; visualizer/prototype/test-studio-inspector.mjs; visualizer/prototype/test-studio-inspector.test.mjs; visualizer/prototype/test-studio-catalog.mjs; visualizer/prototype/test-studio-performers.mjs; visualizer/prototype/app.js; visualizer/prototype/index.html; visualizer/prototype/physical-status.mjs; visualizer/prototype/README.md; visualizer/prototype/qa/polish-f-export-check.mjs; visualizer/prototype/music-setup.html; visualizer/prototype/c18-dj-setup.mjs; visualizer/prototype/desk-pop-board.mjs; visualizer/prototype/qa/polish-g-export-recipes.mjs; visualizer/prototype/qa/polish-g-studio-full-check.mjs\n- Related: SRC-visualizer-sound; SRC-visualizer-awareness; JRN-visualizer-av-qualification\n- Review: candidate\n- Revision: 02b5f4807675b1ef656d08d379b2e80fa3fd23e47db25f3fa9ebc4f1ec51f036\n"
+      }
+    ],
+    "reportProfile": "eutonos.tokenslang.nav-report.v1",
+    "requiredContext": [
+      {
+        "content": "# Receiving desk architecture\n\nThe receiving desk processes a shipment by comparing its packing slip with the purchase order and dock count. It records the resulting discrepancies and, for email, sends a reply in the same sandbox thread. The [v15 packet](../setup/BUILD_ORDER_MINIMAL_V15.md) gives the Builder the two-input workflow and stage order.\n\n## Roles and controls\n\nThe Builder sets up, tests, repairs and packages the system in its own session. Four persistent Hermes sessions perform the operational work. Intake reviews each outside message and its attachments against the owner's list and writes a work order. The Worker uses the approved order and its [Operator procedures](../runtime/operator/README.md) to do the job and verify the result. The Director advises, and Continuity helps when work stalls or drifts. The Worker owns the Current Objectives record and task transitions. One run switch and a model-free monitor govern automatic continuation. Native permissions and owner STOP remain in effect across the workflow.\n\n## Input and output\n\nMailpit messages and synthetic desk-drop tickets feed one oldest-first inbox. A model-free input program preserves each submission and its files. Intake reviews submissions in order and writes a separate order for each. The Worker matches approved orders by purchase order and shipment IDs, applies the effective revision, and writes a receiving report. Any required email response stays in the original Mailpit thread.\n\nThe integrated check observes the report and sandbox reply at their actual destinations, including an exact duplicate and a cross-route revision. [Current work](../WORK.md) records which checks are still pending.\n\n## Agent Visualizer\n\nThe independent `visualizer/` component is a static browser application. Its four robots share fixed workstation geometry in two rooms. A demonstration reducer owns authored sample outcomes. An observation reducer accepts scoped, sequenced, sanitized facts with per-facet freshness. The work list preserves distinct work receipt, completion, review and transfer identities. [Visualizer campaign](campaigns/AGENT-VISUALIZER/README.md)\n\n### Maintained observations\n\nC16 bounds retained evidence and validates contradictory historical cuts against their original watermark. The version 2 contract adds explicitly observed Worker queue submissions, revisions and claims. The read-only consumer uses a fixed same-origin loopback GET and pins producer, source/run/worker/queue and provenance. It validates each entire batch before updating the display. Original producer generation and expiry govern freshness. Rejected batches preserve last-known facts. A newer covering snapshot can establish a retained replay floor. [Reader contract](../visualizer/prototype/RUNTIME_INTERFACE.md#c16-maintained-publication-reader)\n\nThe checked-in setup starts disabled. An authored fixture exercises the reader. AV16 needs an authorized Builder-owned sanitized cut, passive publication and actual receiving/destination trace. The receiving monitor owns its operational wake decisions. Native board and process evidence give no authority to populate work or queue facts. [C14 architecture](../visualizer/prototype/work-notes/ethos-architecture-c14.md) · [Builder handoff](../visualizer/prototype/work-notes/c16-builder-handoff.md)\n\n### Workshop presentation and music\n\nC16 projects accepted queue evidence into pending-work presentation. Bounded character and office behaviors use the demonstration's attributed events. The automatic DJ runs independently using setup-time track groups and one runtime volume slider. Demonstration pressure can select music groups and bounded pace. Owner music, physical listening and actual-source workload remain subject to the campaign's recorded gates. [C15 design](../visualizer/prototype/work-notes/living-workshop-plan-c15.md) · [C16 recovery and decisions](../visualizer/prototype/work-notes/c16-recovery-closeout.md)\n",
+        "contentStatus": "inline",
+        "path": "docs/ARCHITECTURE.md",
+        "requiredRead": {
+          "path": "docs/ARCHITECTURE.md",
+          "sha256": "ab663be44caf0bac3718ef0d60999cf9e094c2b88419794c09a7ce9697d93bfe",
+          "view": "live-tracked-and-nonignored"
+        },
+        "sha256": "ab663be44caf0bac3718ef0d60999cf9e094c2b88419794c09a7ce9697d93bfe"
+      },
+      {
+        "content": "# ETHOS receiving desk on Hermes Agent\n\nA receiving desk run by four Hermes Agent chats. Supplier email (through a local Mailpit sandbox) and desk drops land in one inbox. **Intake**, which can only read and write files, turns each item into a work order. The **Worker** reconciles the packing slip, purchase order and dock count, writes a receiving report and replies in the same email thread. The **Director** advises and **Continuity** watches for stalls. A model-free monitor wakes the roles. An owner STOP halts the desk.\n\n## Quick start (Windows)\n\nStatus: tested in parts, not yet as a whole. `Setup.cmd` was run without Mailpit. `setup/enroll.py` was run end to end against a throwaway Hermes home with no model key. The sample email send was tested with a stand-in SMTP server. `Setup.cmd --start` was run end to end (without Mailpit) against a throwaway Hermes home with its own gateway and a stand-in model server: READY, a second run that reused everything, and a run under an owner STOP that left it in place; no real model has answered its enrollment messages yet. The watcher, monitor and roles are the ones from the live runs. Nobody has yet followed this path with a real key on a clean machine, and the setup time is an estimate.\n\n**You need:**\n- Windows 10 or 11.\n- 64-bit Python 3.12 or newer, on PATH as `python`. Tested on 3.12.11 and 3.14.\n- Hermes Agent v0.23.4 (Nous Research, <https://github.com/NousResearch/hermes-agent>, tag `v0.23.4`, revision `8fc037444731`), installed by its own instructions. Other versions are UNVERIFIED.\n- Docker Desktop, for the Mailpit email sandbox.\n- Internet access, for `pip` and the Mailpit image.\n- Your own model key. By default all four roles use OpenRouter `deepseek/deepseek-v4.1-flash`, the route the live runs used. Choose another with `enroll.py --provider ... --model ...`.\n\nKeys go into Hermes (`hermes model`), never into this repository; see [.env.example](.env.example).\n\n**Time:** about 20 to 30 minutes if Python, Hermes and Docker are already installed (estimate). A clean machine needs about 30 to 60 minutes more for Docker Desktop with WSL2. One sample takes a few minutes of model time; the live run of the same case took about 4 minutes from capture to closed task.\n\nUse a Command Prompt (`cmd`) in the repository root. In PowerShell, type `.\\Setup.cmd`. `Setup.cmd` prints every later command with its exact Python and absolute paths; you can copy those lines instead of the ones below.\n\n**One command (primary path):**\n\n1. Clone this repository (`git clone --depth 1 <repository URL>`) and `cd` into it.\n2. `hermes model`: choose **OpenRouter** and enter your OpenRouter key (or another provider; then add `--provider NAME --model MODEL` below).\n3. `Setup.cmd --start` (options: `--desk PATH`, default `..\\agentware-desk`; `--smtp-port N` to pin Mailpit's SMTP port when Setup starts Mailpit; `--permissions full|standard`; `--timeout SECONDS`, default 900). One Mailpit sandbox (Compose project `agentware-v15-ethos`) and its desk mailbox serve one desk: Setup reuses a running one as it is and refuses `--smtp-port` that differs from it rather than recreate it; run a second desk on another machine, or stop the first desk and its Mailpit first. `Setup.cmd --start --dry-run` shows the plan and changes nothing. After Setup's own checks and Mailpit it:\n   - enrolls the four roles (`setup\\enroll.py --qualified-notes`), creates the per-desk owner key in `%USERPROFILE%\\.ethos-owner` (outside the repository and the desk; it is never printed), and holds the fresh desk so Run stays **off**;\n   - reads every session back through the Hermes gateway (provider, model, reasoning effort, working folder, tools) and checks the permissions: by owner decision Worker, Director and Continuity are unrestricted with no role guard (`--permissions full`, the default); Intake keeps its guard `ethos-intake-scope`. `--permissions standard` adds the optional role guard;\n   - starts one inbox watcher and one monitor supervisor, hidden (logs in `<desk>\\.start\\`); a running one is reused, never doubled;\n   - sends each role one enrollment message through the Hermes gateway: the Worker checks Current Objectives, its role and skill menu and reports any access problem; then all four wait for Run;\n   - waits, with progress lines, until all four messages are consumed and completed, every role is idle and no approval is open, then prints `READY` with the next commands (`READY WITH WARNINGS` if a role reports an access problem: fix it before you sign start). The setup record is `<desk>\\.start\\start-report.json`.\n\n   If a step fails it prints `START FAILED at step \"...\"` and the command to run next. Running `Setup.cmd --start` again is safe: it reuses the enrollment, the processes and the messages already delivered, never turns Run on, sends no enrollment message once Run is on, and leaves an owner STOP (and the role notes under it) exactly as it is. A message whose delivery is uncertain is not resent while it could still arrive; it is sent again only once the Hermes store shows it never arrived (still absent after 10 minutes while the session exists). A failed turn is tried 3 times in each run, so a rerun tries again.\n\n   The Intake profile `agentware-v15-work-intake` is made during step 3, so its key cannot be entered before it. If the Intake enrollment turn fails for want of a key (`START FAILED ... the intake enrollment message was tried 3 times`), run `hermes -p agentware-v15-work-intake model`, enter the key, and run the same `Setup.cmd --start` again: it reuses the enrollment and tries the Intake message again.\n4. Sign Run: the `owner_controls.py ... sign-control --action start` line READY prints. The monitor applies it within a few seconds.\n5. Send the sample and watch it finish: `python -B setup\\sample.py --desk ..\\agentware-desk`, then the same with `--check` (what to look at: step 10 below).\n\n**The same by hand** (what `--start` does, step by step):\n\n1. Clone this repository (`git clone --depth 1 <repository URL>`) and `cd` into it.\n2. `Setup.cmd`. Run `Setup.cmd --dry-run` first to see what it would do. It checks Python, installs [requirements.txt](requirements.txt) into that Python, and checks Hermes and Docker. It then prepares a desk at `..\\agentware-desk` (`--desk PATH` to choose another), starts Mailpit on loopback only, and writes `<desk>\\mail.json`. On failure it names the step and the next action.\n3. `hermes model`: choose **OpenRouter** and enter your OpenRouter key; enroll uses OpenRouter by default. If you choose another provider here, pass that same provider and one of its models to enroll in step 4 (`--provider NAME --model MODEL`). Enroll warns when the provider `hermes model` names differs from the one it will use.\n4. `python -B setup\\enroll.py --desk ..\\agentware-desk --qualified-notes`. Run it with `--dry-run` first to see every command; the dry run also makes enroll's read-only checks. Enroll creates the Intake profile `agentware-v15-work-intake` and the four role sessions, writes `<desk>\\role-routes.json` and `<desk>\\role-bindings.json` from what Hermes reports back, installs and enables the Intake guard plugin (`ethos-intake-scope`), and only then publishes the role notes. It makes no model call and leaves the desk off.\n   - By owner decision (2026-11-29) the Worker, Director and Continuity have unrestricted tool and file access on the machine (terminal, files, web), so they can fix whatever blocks the work; their rule books and the owner's list still govern what they may do. Enroll therefore does not install the role guard `ethos-role-scope`. `--role-guard` installs and enables it as an optional hardening step that confines those three roles to an allow-list; see [SAFETY.md](SAFETY.md).\n   - `--qualified-notes` lets the roles act once Run is on. Enroll checks every session against Hermes's readback but does not run a guard dispatch probe; without the flag the notes are held and the roles stay on standby. To switch held notes to qualified later, run enroll again with `--resume --qualified-notes`.\n   - `<desk>\\role-routes.json` is the route authority for this desk; `runtime\\ethos\\role-routes.json` in the repository is only the live desk's plan.\n   - Enroll refuses if the Intake profile already exists, or if the Intake guard (or, with `--role-guard`, the role guard) already has settings for another desk: this machine may host a desk, and enrolling would take over its guards. Without `--role-guard` enroll does not read or change any role-guard settings. Use a machine or Hermes home without one; `--reuse-existing` overrides this only on purpose.\n   - If a step fails, enroll names it and prints the command to finish: the same command with `--resume`. Every step after the sessions are made is safe to repeat.\n5. `hermes -p agentware-v15-work-intake model`: enter your key for the Intake profile too.\n6. Turn the desk on: `python -B runtime\\ethos\\objectives.py --root ..\\agentware-desk run --owner-input \"judge setup\" --reason \"Process the sandbox sample.\"`\n7. Terminal A, the inbox watcher. Use the Mailpit address from `<desk>\\mail.json`. It must be `watch`, not `scan`: the reply's From address comes from the watcher.\n   `python -B runtime\\ethos\\inbox.py --root ..\\agentware-desk --mailpit http://127.0.0.1:PORT --mailbox receiving-desk@agentware.local watch`\n8. Terminal B, the monitor: `python -B runtime\\ethos\\monitor.py --root ..\\agentware-desk --supervise`\n9. Send the sample: `python -B setup\\sample.py --desk ..\\agentware-desk`. It sends one synthetic shipment email with a packing slip from a known supplier, and puts the purchase order and dock count in `<desk>\\records\\PO-OP3-761\\`. No web research is needed. Once the desk has captured the sample, a second run refuses; `--again` sends another copy, which becomes a second work item.\n10. Watch it finish: `python -B setup\\sample.py --desk ..\\agentware-desk --check`. Then look at:\n    - the report, `<desk>\\output\\receiving-report-PO-OP3-761.md`;\n    - the reply, `<desk>\\output\\replies\\NNNNNN.eml`, also in the Mailpit web UI (the `mailpit_http` address), threaded under the original;\n    - Intake's order, `<desk>\\work-orders\\NNNNNN\\order.md`;\n    - the monitor's decisions, `python -B runtime\\ethos\\monitor.py --root ..\\agentware-desk --status`;\n    - the four role chats in Hermes Desktop.\n\n**Stop:**\n- Owner STOP: `python -B runtime\\ethos\\objectives.py --root ..\\agentware-desk stop --reason \"owner stop\"`, or type `stop` in the Worker chat. Only an owner `start` releases a STOP; see [Owner controls](runtime/ethos/README.md#owner-controls).\n- Stop the processes: `monitor.py --root ..\\agentware-desk --stop` and `inbox.py --root ..\\agentware-desk stop`.\n- Stop Mailpit: `docker compose -p agentware-v15-ethos -f runtime\\ethos\\compose.yaml down`.\n- Remove the guards: `hermes -p agentware-v15-work-intake plugins disable ethos-intake-scope`, and, only if you enrolled with `--role-guard`, `hermes plugins disable ethos-role-scope`. The role guard acts only on the three enrolled role sessions; your other chats pass through it. Do not run these on a machine that also hosts a live desk: the plugins are per Hermes profile, so this disables that desk's guards too.\n\nAfter a reboot, run `hermes gateway ensure` and `hermes -p agentware-v15-work-intake gateway ensure` (or open Hermes Desktop) before starting the monitor. If Docker gives Mailpit new ports, `Setup.cmd` warns, and you must correct `<desk>\\mail.json` yourself.\n\n`Setup.cmd --verify` changes nothing. It checks Python, the packages, the repository files and the Hermes version, reports what the desk holds, and runs both unit suites.\n\n**More:**\n- [AGENT.md](AGENT.md): roles, tools and permission scope.\n- [SAFETY.md](SAFETY.md): controls, STOP scope and limits.\n- [runtime/ethos/README.md](runtime/ethos/README.md): desk programs, monitor and owner controls.\n- Run evidence: [docs/evidence/](docs/evidence/) for the live Stage 1 to 3 runs, and [tests/trap-pack/](tests/trap-pack/) for the Trap Pack results.\n- [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [LICENSE](LICENSE) (MIT).\n\nTrack: to be confirmed by the owner. Observed run cost: unknown.\n\nTrap Pack credit: the official test cases are the \"Agentware 2026 Trap Pack, Hackathon Raptors\", licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We added our own cases.\n\n## How this was built\n\nThis repository also holds the prompts and rule books the desk was built from with a fresh Hermes Builder. A judge does not need this section to run the sample.\n\n### Start the build\n\n1. Open a fresh, ordinary Hermes Builder session in this checkout.\n2. Use [build order v15](setup/BUILD_ORDER_MINIMAL_V15.md) for the sequence and the [rule books and owner list](setup/contracts).\n3. Give the same Builder every build prompt unchanged, one at a time. Wait for the current stage's handoff before giving it the next prompt. The Builder equips and tests the persistent Worker, which does the receiving jobs.\n\n| Stage | What it builds or checks |\n| --- | --- |\n| [1. Set up ETHOS](setup/PROMPT_01_SETUP_ETHOS_V0_25.md) | Set up Worker, Director, Continuity, and Intake in separate sessions, along with the inbox and monitor. |\n| [2. Build the Operator](setup/PROMPT_02_BUILD_OPERATOR_V0_14.md) | Equip the same Worker and exercise the Operator on a synthetic task. |\n| [3. Build the receiving skills](setup/PROMPT_03_BUILD_SKILLS_V0_10.md) | Install skills for reconciling shipments, writing reports, and replying to email. |\n| [3B. Build the resilience skills](setup/PROMPT_03B_RESILIENCE_SKILLS_V0_4.md) | Install skills for working from approved orders and handling incomplete or untrusted data. |\n| [4. Test the full workflow](setup/PROMPT_04_TEST_AND_REPAIR_V0_11.md) | Check both intake routes, overlap cases, recovery, and owner controls. |\n| [5. Package for judges](setup/PROMPT_05_PACKAGE_FOR_JUDGES_V0_4.md) | Package the tested build, setup instructions, and run evidence. |\n\n## Email sandbox\n\n[Mailpit](https://mailpit.axllent.org/) is the local email sandbox for the receiving desk. It captures both the supplier's test email and the Worker's reply.\n\n1. `setup/sample.py` sends a sample shipment notice with a packing slip to the desk mailbox (`receiving-desk@agentware.local`) through Mailpit's SMTP server.\n2. The inbox watcher picks up the message through the Mailpit API. Intake reviews it and gives the Worker a work order.\n3. Check the receiving report against the purchase order and dock count. Open Mailpit to verify the Worker's reply in the same thread.\n\nPrompt 1 connects the sandbox inbox. Prompt 3 builds the receiving and reply workflow. Prompt 4 tests the full path from email to report and reply.\n\n## Record the results\n\nSave the run trace and model usage for each build stage. Track the total build cost separately from the cost of one receiving test run.\n\n## Visualizer\n\nThe Operator's Workshop shows four selectable robots at the same desk in two rooms. Expand an assignment in the Work list to read its history. A green check marks completion, and an amber triangle marks an unresolved review. The preview plays demonstration work cycles and has no live runtime connection.\n\nFrom the repository root, start a local static server.\n\n```sh\ncd visualizer\npython -m http.server 8000 --bind 127.0.0.1\n```\n\nOpen [the local workstation](http://127.0.0.1:8000/prototype/). See the [visualizer overview](visualizer/README.md) and [prototype guide](visualizer/prototype/README.md).\n\nVisualizer development and qualification are tracked in the [Agent Visualizer campaign](docs/campaigns/AGENT-VISUALIZER/README.md) and [checkpoint ledger](visualizer/CHECKPOINTS.md). The native [work board](docs/WORK_ITEMS.md) keeps the receiving-desk build and visualizer work separate.\n",
+        "contentStatus": "inline",
+        "path": "README.md",
+        "requiredRead": {
+          "path": "README.md",
+          "sha256": "dca21d7e7784549529d0c3c1c18973250fc75fc779585d824a2a8a5637cd9434",
+          "view": "live-tracked-and-nonignored"
+        },
+        "sha256": "dca21d7e7784549529d0c3c1c18973250fc75fc779585d824a2a8a5637cd9434"
+      }
+    ],
+    "retry": 0,
+    "rules": [
+      "Mechanical evidence supplies leads, not meaning.",
+      "Inspect current source before making a semantic claim.",
+      "Disposition every issued lead exactly once.",
+      "Return one semantic item per proposed record; bundled records are invalid.",
+      "Discovery and semantic acceptance are separate acts.",
+      "Model agreement is evidence, not truth.",
+      "Earlier sweep artifacts are provisional and may be revised, split, rejected, or strengthened by later source-backed sweeps.",
+      "A retry narrows repair work when useful; exhausted or incomplete packets close unresolved and do not block later sweeps."
+    ],
+    "runID": "package-h-final-20261130",
+    "sourceCommit": "f5c7209cf3b0119add02408265e9de5a6468d65d",
+    "sourceFingerprint": "b5e64ce65ce545f3c7cff0c0d5891a29e5d4fc13f8c297eaa50e7c74471d5d1b",
+    "sourceRoutes": [
+      {
+        "bytes": 3956,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "docs/ARCHITECTURE.md",
+        "sha256": "ab663be44caf0bac3718ef0d60999cf9e094c2b88419794c09a7ce9697d93bfe"
+      },
+      {
+        "bytes": 67493,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "docs/campaigns/AGENT-VISUALIZER/README.md",
+        "sha256": "d4bc2c658c69ee5262d3e9ff6255208204cdbcb14609f15f975165bd91f49cdc"
+      },
+      {
+        "bytes": 89469,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/CHECKPOINTS.md",
+        "sha256": "c37bd50303abec088ec29f178c06ff2e18a804f67944b61d6962b837819ed7e3"
+      },
+      {
+        "bytes": 24882,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/POLISH_BACKLOG.md",
+        "sha256": "1d6fa9d81e1ebdb2900e1e0211886ace030d5154025fab759a883d5d2c074ad7"
+      },
+      {
+        "bytes": 10125,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/RUNTIME_DISTRIBUTION.md",
+        "sha256": "9c3de2d777f3c96a8f62680139b368d0da214edc7e3841429b3ba8c8e572326f"
+      },
+      {
+        "bytes": 13424,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/export_viewer.py",
+        "sha256": "a9c2019234c12f5c09a02010a1293dcd9a3df7c435c671c1acae18da3cb273a1"
+      },
+      {
+        "bytes": 32665,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/README.md",
+        "sha256": "d92b11ad06f0358948d0f0562c372a4fc1dde865a6c5cfba867f64439daadbb6"
+      },
+      {
+        "bytes": 25413,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/RUNTIME_INTERFACE.md",
+        "sha256": "f7f2c17b0a08f49de4246e668154ee9031565d9a68d9ac15bad4c77a130927bb"
+      },
+      {
+        "bytes": 130299,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/app.js",
+        "sha256": "86b16109e3be9e900d6e68ae8c16304bd45e9bc2f842bec891232fdc82fb18d8"
+      },
+      {
+        "bytes": 11899,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/automatic-dj-core.mjs",
+        "sha256": "bd744ce75be9d4d3aeb2f8872234875ee7e6c638551de0f1262146f65f748d72"
+      },
+      {
+        "bytes": 101,
+        "clues": [],
+        "cluesStatus": "inline",
+        "path": "visualizer/prototype/automatic-dj.config.json",
+        "sha256": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f"
+      },
+      {
+        "bytes": 29570,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/automatic-dj.mjs",
+        "sha256": "53b5daeb22948936585e6a7ed6bf345fbfa7fd3db906211eb8dbbf742f5877b6"
+      },
+      {
+        "bytes": 24689,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/automatic-dj.test.mjs",
+        "sha256": "18dbf5f324181b2c352516cba16eb48fbc33d3c70c80c72dc3438a95b67482ac"
+      },
+      {
+        "bytes": 13747,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/awareness.js",
+        "sha256": "43e40ea375c6f378613ba46eccd9f087f51cf2883ecde85cbeb7f53a90bbb541"
+      },
+      {
+        "bytes": 14998,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/background-colleagues.mjs",
+        "sha256": "69093b7abb9dde1e45a8535c5beb2606ea0ee10125b005ce8ac7718a37e590b6"
+      },
+      {
+        "bytes": 3228,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/background-colleagues.test.mjs",
+        "sha256": "2964e9c6777a69349ef4d8fe9054d3dc68f2f063e20b65bea620b0aafb7f7a0d"
+      },
+      {
+        "bytes": 4868,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/c18-dj-library.mjs",
+        "sha256": "de3863427aa2df36e54566c4c715304d693f957c81596b71ce817571c8fcb4bf"
+      },
+      {
+        "bytes": 4790,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/c18-dj-prepare.mjs",
+        "sha256": "a1c227141ac02b8c77c49b3d975d2206bdfb82aab75f41792c2bcbdf40e33609"
+      },
+      {
+        "bytes": 4999,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/c18-dj-setup.mjs",
+        "sha256": "685c6509e42fdb30bb864bcf585864de7cc862ed5777af5db3f13c0907f0336c"
+      },
+      {
+        "bytes": 22171,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/cast-rig.js",
+        "sha256": "a63ef945d07e41a16d9b9f55a44ec945e15ac4be88a5680d3dca19a1780a287c"
+      },
+      {
+        "bytes": 3601,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/ceiling-impact.mjs",
+        "sha256": "aa869271b3c5657459c8aee886d3930c13065adead02476f5a47bb7200a7a3c2"
+      },
+      {
+        "bytes": 1376,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/colleague-exchange.mjs",
+        "sha256": "18c69722d546e14481a2345825dd4c9bbcd4301449cba84903f4b66fd07f9697"
+      },
+      {
+        "bytes": 7579,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/country-wardrobe.mjs",
+        "sha256": "36f2d2ecfbcef0ad94f8fee626b5be9497e83f65d33aea72c602bf58744db02e"
+      },
+      {
+        "bytes": 11989,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/cowboy-hats.mjs",
+        "sha256": "a25477d0302168945dc6b28590b9c6f1fda2e272aa2ab406f3ea6552b4d03ef2"
+      },
+      {
+        "bytes": 9432,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/desk-pop-board.mjs",
+        "sha256": "f12e0fbedc62eaec5c1038aaa798b7609b6b8204573db400155c084b012aa150"
+      },
+      {
+        "bytes": 9982,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/desk-pop-shot.mjs",
+        "sha256": "ab4d494666a85bd5f66ef14296c3c65cfc8839d908a46d91bc4be85add7a4edb"
+      },
+      {
+        "bytes": 10060,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/grips.js",
+        "sha256": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43"
+      },
+      {
+        "bytes": 6086,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/hat-dressing.mjs",
+        "sha256": "23525be3b25fb27cbe62df6cf2e73ba5110bf7499528f3ec57d9328c1c8354a6"
+      },
+      {
+        "bytes": 24256,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/index.html",
+        "sha256": "ad38a6bf5205eccd9a8d078cd386a48f1c5144abbf25bfd52d1f88cdf68ae5e2"
+      },
+      {
+        "bytes": 38051,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/living-workshop.mjs",
+        "sha256": "dd29caa51f292c5c0e7b79c89f3607c2a4a0b01c78eacb26e38b7bf13e936bd2"
+      },
+      {
+        "bytes": 6428,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/living-workshop.test.mjs",
+        "sha256": "55830230ca76a6a5b4e3c69e697be28c3497c050c00f369286d098bb4a75398c"
+      },
+      {
+        "bytes": 2912,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/music-motion.mjs",
+        "sha256": "03467f90a8a2b4ab30def3c794f9330ca8dbcf95096652b74a07e49dbdae5991"
+      },
+      {
+        "bytes": 2782,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/music-motion.test.mjs",
+        "sha256": "e78fc9c90212ca858a659bd993f8f8c2c176ddc2c0bbe4c012eb062f58ad1cdd"
+      },
+      {
+        "bytes": 2077,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/music-setup.html",
+        "sha256": "0fe679156186cd505bf72859a0da5896ab0f87efbd711ff21928f15be4b40111"
+      },
+      {
+        "bytes": 1036,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/music-tags.mjs",
+        "sha256": "9a7aca22c16f3476eb893f862393c0188a4d4550ac385eb78e0cf50063687f39"
+      },
+      {
+        "bytes": 10282,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/observation-feed.mjs",
+        "sha256": "6da8772c84637e7874b97c2ccccea7deb67aec53ead41aacf54518b6dbc0a351"
+      },
+      {
+        "bytes": 19,
+        "clues": [],
+        "cluesStatus": "inline",
+        "path": "visualizer/prototype/observation-source.json",
+        "sha256": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e"
+      },
+      {
+        "bytes": 34010,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/observations.js",
+        "sha256": "12359961cd6e3a15856dcc6bb28bc70b1e6e7304a169123a122a3024cc7832e0"
+      },
+      {
+        "bytes": 15722,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/office-stories.mjs",
+        "sha256": "05c993708ce82fc524b5d1d9f3325d18e9f5ab557033aced53613d11ab4d28f9"
+      },
+      {
+        "bytes": 1767,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/office-story-audio.mjs",
+        "sha256": "db579ad33a5bbff54cc48bc35ab3d7a560c527b680fa167f8d584c5696a6095e"
+      },
+      {
+        "bytes": 1426,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/package.json",
+        "sha256": "bfd83939580bc4ae1efa10488c53273d7e5773ab448f31539e3bbf4730abe40a"
+      },
+      {
+        "bytes": 3932,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/physical-status.mjs",
+        "sha256": "d24f0d33db336cf2e808b5e72f92e7bc7b27bb08f98bc919985b1ef61c5ea412"
+      },
+      {
+        "bytes": 11324,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/pixel-head.js",
+        "sha256": "964e3ef820a4cdbe2bff31f45deeda55cede2ae1fc34cf78deb6619338077305"
+      },
+      {
+        "bytes": 14266,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/pixel-rig.js",
+        "sha256": "77ccee63fe42e2d2f7338c45025a5ebc76051ff11fd4b475342a3b178322e3a0"
+      },
+      {
+        "bytes": 9004,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/polish.mjs",
+        "sha256": "3338dcff45771c54d1e72d6b83729d2f4a5a48a75a3b914081c4d27cbb14746b"
+      },
+      {
+        "bytes": 3040,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/polish.test.mjs",
+        "sha256": "d26635f57d55df49040289e1b315d2c6afd47a9a58e79e2bbb0da19653563124"
+      },
+      {
+        "bytes": 12650,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/qa/c21-export-viewer-test.py",
+        "sha256": "0516d5382d1ffac91ff04b227871e9ee43c68e1e188f93fce31e6f9f408662eb"
+      },
+      {
+        "bytes": 14513,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/qa/polish-f-cast-check.mjs",
+        "sha256": "7233dcc5a24ff6bd24718350f09835d7b2ae60220f9a5d923dfa1f2c719f9a04"
+      },
+      {
+        "bytes": 7272,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/qa/polish-f-colleague-review.mjs",
+        "sha256": "5e94e095ec51641dfc522ea32321c17ee6f048215eb157a168a66f6da6119061"
+      },
+      {
+        "bytes": 14307,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/qa/polish-f-export-check.mjs",
+        "sha256": "31a64fac1e4fa2f5acb8b0a665cb8a499b78f53282b9b5e70391bbe9b66ccc2c"
+      },
+      {
+        "bytes": 8798,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/qa/polish-f-inspection-check.mjs",
+        "sha256": "657da8c6378aeef94cf50cbba9c8708bc2785db17be99757bd417695aa2051b9"
+      },
+      {
+        "bytes": 12582,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/qa/polish-f-music-check.mjs",
+        "sha256": "097e056564dfd28aa9cc93d4f423c49eac88531dbf39e4db7f8aa54b88c1d0b8"
+      },
+      {
+        "bytes": 6697,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/qa/polish-f-performance.mjs",
+        "sha256": "6b6624b8950ef4c64d698979f69bccf5e0e6907e8db1fece4f4bfdd9e5e549b8"
+      },
+      {
+        "bytes": 4318,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/qa/polish-f-preservation.py",
+        "sha256": "fcd50217dbab03a68249cf2bcad473d2eb1575f3f10841b4b544ce8a4c5ed2a6"
+      },
+      {
+        "bytes": 30295,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/qa/polish-f-studio-check.mjs",
+        "sha256": "5c313ccad12871d9f6d8271c032fb2cc8d40c103b133a912640b20dc2131b9e9"
+      },
+      {
+        "bytes": 7881,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/qa/polish-g-desk-pop-performance.mjs",
+        "sha256": "1209170f908e9e2ae60a937ffb0b16f6d776a63060279fea03b7a3f420f6242c"
+      },
+      {
+        "bytes": 21928,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/qa/polish-g-desk-pop-review.mjs",
+        "sha256": "f224e4b38ce88d80c0ef07db29adbde1e3030f3b5f7f24e57b5a849f380a40bf"
+      },
+      {
+        "bytes": 6636,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/qa/polish-g-export-closure.py",
+        "sha256": "3b59487e44dac3e37b8b90d647936e747a45e24bdc46e696a40ab4efc0b50ef7"
+      },
+      {
+        "bytes": 9684,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/qa/polish-g-export-recipes.mjs",
+        "sha256": "e9e76e610879718c50941f018ed8862c43da824365d4e607c45babc752944339"
+      },
+      {
+        "bytes": 4335,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/qa/polish-g-preservation.py",
+        "sha256": "f35cb6efd305498be0e5c8e8809cf2846383bbde580a301f16f30594ec793186"
+      },
+      {
+        "bytes": 30398,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/qa/polish-g-studio-full-check.mjs",
+        "sha256": "795414373ae94d8d02ae1178484c127d39cea5e66f42efd501f161641dacbbae"
+      },
+      {
+        "bytes": 4238,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/receiving-arrivals.mjs",
+        "sha256": "08562a2f260b66d3db0ea073c3a53b6f401216e440663bcd4628f107ae057c58"
+      },
+      {
+        "bytes": 25273,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/receiving-couriers.mjs",
+        "sha256": "33daa318efcccee27bee1d910f17dde79d0d0d812ae3b07ef896244b6a86f2ef"
+      },
+      {
+        "bytes": 27731,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/receiving-equipment.mjs",
+        "sha256": "ef204cd773910675f543e16c93074ab86bd0da467b9a8877e63ead90f893774d"
+      },
+      {
+        "bytes": 32527,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/sound.js",
+        "sha256": "1b2d3a7c91224f528b93b78493326652611ff91a37a6a3513998d9ed7246ecc7"
+      },
+      {
+        "bytes": 27416,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/test-studio-catalog.mjs",
+        "sha256": "33e8a0ea7eb3e506d8ee93fad2c399ec5807f813a2b7caf3f0ed63b60ff64814"
+      },
+      {
+        "bytes": 8976,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/test-studio-inspector.mjs",
+        "sha256": "e1778e68ced3aa5e20c1cc17bd2949e4d67a26afbfa66a0adfa2b762069e3c1d"
+      },
+      {
+        "bytes": 2495,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/test-studio-inspector.test.mjs",
+        "sha256": "786adbd0fc9d41c27647ee264beff92d099a6b8f4a3adbacbee3b6a7986f9cb5"
+      },
+      {
+        "bytes": 6181,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/test-studio-performers.mjs",
+        "sha256": "d6f09b89abd95ee6bb5eeb3d2f9a12fa6f23b05113a738008d274662a9540e29"
+      },
+      {
+        "bytes": 18273,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/test-studio-runtime.mjs",
+        "sha256": "cd0dd9225183e70a134000fa21e3ef3cf7e1d90515eba9deb4ca2cd6ce571aaa"
+      },
+      {
+        "bytes": 9661,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/test-studio.css",
+        "sha256": "b5c3cddfe6f73f0eba33a79bcbb86878ffa69cac825b6bf7fbf52d1fb0b56f23"
+      },
+      {
+        "bytes": 7223,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/test-studio.html",
+        "sha256": "552cea385b09b00e7caea356e22e36e79d9e8b1f6d8a7b3fda0982ee5cae39eb"
+      },
+      {
+        "bytes": 25085,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/test-studio.mjs",
+        "sha256": "373582ecbd7532a7ffea417afd49cfca5d4b070b9cf68a20e7936caff07aaf0d"
+      },
+      {
+        "bytes": 2553,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/prototype/worker-attachments.mjs",
+        "sha256": "f6b7913b51e76cc3f8787d386eb362af09282f13b56b1029bd8adb7a11140583"
+      },
+      {
+        "bytes": 3394,
+        "clues": [],
+        "cluesStatus": "source-reference",
+        "path": "visualizer/release-files.txt",
+        "sha256": "fa8f3e06cfb42d5d33c435279eb42efa8d797c387f431912b434fbb0b4e4b571"
+      }
+    ],
+    "sweep": {
+      "batchSize": 8,
+      "candidateKinds": [
+        "area",
+        "system",
+        "gap",
+        "surface",
+        "interaction",
+        "journey",
+        "source-family"
+      ],
+      "id": "C1-record-correction",
+      "instructions": [
+        "Inspect source, preserve IDs and unrelated records; retain unresolved findings."
+      ],
+      "mapFiles": [
+        "NAVIGATION.md",
+        "SURFACES.md",
+        "JOURNEYS.md",
+        "SOURCE_FAMILIES.md"
+      ],
+      "objective": "Correct only the explicitly selected existing records; no discovery or acceptance claim.",
+      "selector": "correction"
+    },
+    "sweepID": "C1-record-correction"
+  },
+  "replayed": false
+}

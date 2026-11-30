@@ -38,3 +38,9 @@ The separate AV16 producer coverage/freshness/restart gate, AV17 owner visual ac
 ## Evidence retained
 
 The [inventory](../../work-notes/polish-h-animation-inventory.md), [audit instructions](../../qa/animation-audit/README.md) and [evidence index](README.md) are the entry points for future work. Full-resolution original images and native recordings are kept under `C:\Users\splat\agent-visualizer-visual-audits\package-h`, with exact manifest digests and compact reviewed examples in Git. The broad archive is 7,458 files / 6,988,024,844 bytes; its digest is `dddb41cf94f406c4b0210378b65983f743a43daa65f75bdfe661e67d9e52cc0f`. No automatic completion receipt is treated as blanket visual signoff for every image.
+
+## Native closeout and navigation readback
+
+Qualification/evidence publication: `f5c7209cf3b0119add02408265e9de5a6468d65d` (verified at the remote branch). Native completion request `write-batch-ca0ea3cd052b0bf8b903a663` completed H1-H6 and the scoped parent campaign. [Completion receipt](native/completion.json) and [independent record readback](native/post-closeout-readback.json) show all seven terminal records.
+
+NAV run `package-h-final-20261130` revised eight existing Visualizer routes while retaining all twelve stable IDs and four unrelated records byte for byte. Source fingerprint: `b5e64ce65ce545f3c7cff0c0d5891a29e5d4fc13f8c297eaa50e7c74471d5d1b`. [Final NAV status](native/nav-status-final.json) has current source/maps and no unresolved paths or records; [host closeout](native/nav-host-closeout.json) released all eight reserved paths. This is scoped navigation maintenance, separate from owner semantic acceptance. [Post-native preservation](delivery-checks/post-native-preservation.json) repeats original-record, release and listener checks after the changes.

@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "baseline": "f5c7209cf3b0119add02408265e9de5a6468d65d",
+  "records": 12,
+  "revised": [
+    "GAP-bootstrap",
+    "JRN-visualizer-av-qualification",
+    "JRN-visualizer-observations",
+    "SRC-visualizer-awareness",
+    "SRC-visualizer-campaign",
+    "SRC-visualizer-rig",
+    "SRC-visualizer-sound",
+    "SURF-operators-workshop"
+  ],
+  "unchanged": [
+    "SRC-prompt-sequence",
+    "SRC-shared-inbox",
+    "SRC-ethos-rule-books",
+    "SRC-bench-evidence"
+  ],
+  "work": {
+    "agent-visualizer-polish-h": {
+      "status": "completed",
+      "order": null
+    },
+    "agent-visualizer-polish-h-h1": {
+      "status": "completed",
+      "order": null
+    },
+    "agent-visualizer-polish-h-h2": {
+      "status": "completed",
+      "order": null
+    },
+    "agent-visualizer-polish-h-h3": {
+      "status": "completed",
+      "order": null
+    },
+    "agent-visualizer-polish-h-h4": {
+      "status": "completed",
+      "order": null
+    },
+    "agent-visualizer-polish-h-h5": {
+      "status": "completed",
+      "order": null
+    },
+    "agent-visualizer-polish-h-h6": {
+      "status": "completed",
+      "order": null
+    }
+  },
+  "scope": "Native completion and eight existing NAV routes; independent AV16/owner gates unchanged"
+}
