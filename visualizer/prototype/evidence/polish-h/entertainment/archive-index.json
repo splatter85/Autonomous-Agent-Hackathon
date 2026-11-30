@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "root": "C:\\Users\\splat\\agent-visualizer-visual-audits",
+  "manifest": "polish-h-entertainment-files.sha256.json",
+  "manifestSha256": "453f6e68d3bfe448d764485318c94223614caf5991bf603160e2af332175e446",
+  "coverage": [
+    {
+      "archive": "polish-h-before-entertainment-motion",
+      "files": 138,
+      "bytes": 37724848,
+      "report": "report.json",
+      "reportSha256": "400e49ec9916fbc684126ca38b0cbe6d9a2747a14cb871e3dd901fc9da591d98"
+    },
+    {
+      "archive": "polish-h-after-entertainment",
+      "files": 138,
+      "bytes": 37738947,
+      "report": "report.json",
+      "reportSha256": "153d63866f2094f7a38f3103c73021023f9c7b1640f1e9e4b10cb2ef2b6d17ed"
+    },
+    {
+      "archive": "polish-h-before-entertainment-camera",
+      "files": 46,
+      "bytes": 8373345,
+      "report": "browser.json",
+      "reportSha256": "18e420bf8209c39cbcc84a7aaf954ac44c4c601a0030c8ffd8abc4cd4db016a1"
+    },
+    {
+      "archive": "polish-h-before-entertainment-wardrobe",
+      "files": 5,
+      "bytes": 763222,
+      "report": "receipt.json",
+      "reportSha256": "8274e4f6b104ee2fec841e924233f48af42b4da778ac6e12a9ed3019ee48ce93"
+    },
+    {
+      "archive": "polish-h-before-entertainment-music",
+      "files": 3,
+      "bytes": 331411,
+      "report": "receipt.json",
+      "reportSha256": "522c7b049ceedec7c9a2b17f36e9e0f8ad1d889efac5e9476e7c6fea4a083298"
+    },
+    {
+      "archive": "polish-h-entertainment-workload-qualified",
+      "files": 6,
+      "bytes": 1382457,
+      "report": "report.json",
+      "reportSha256": "c9dada36c7b63f1d296edbbb0a9e581077dc96c3c81ea44eec10428257077a04"
+    },
+    {
+      "archive": "polish-h-entertainment-music-casts",
+      "files": 9,
+      "bytes": 1697100,
+      "report": "report.json",
+      "reportSha256": "7913b6851db1e1d257670d6216a9b588b8144c3f29dacfb4835eec23028928a2"
+    },
+    {
+      "archive": "polish-h-entertainment-music-lock",
+      "files": 1,
+      "bytes": 21872,
+      "report": "g1-motif.json",
+      "reportSha256": "6daf85cd1f342d0a9e16df7b0618f9dec997c3945d079f85a8042f82a6f89715"
+    },
+    {
+      "archive": "polish-h-popper-native-motion",
+      "files": 19,
+      "bytes": 6669664,
+      "report": "report.json",
+      "reportSha256": "d083f65cc91f94fbfb248bf5115611987c353f0d93f3d40f4afb579adf7a7a74"
+    },
+    {
+      "archive": "polish-h-country-colleagues-qualified",
+      "files": 10,
+      "bytes": 1542850,
+      "report": "report.json",
+      "reportSha256": "dd007b6fa4c1a562261dd89cc5aa23ae45f49da0915b9268908b66d41cf992db"
+    }
+  ],
+  "totals": {
+    "files": 375,
+    "bytes": 96245716
+  }
+}

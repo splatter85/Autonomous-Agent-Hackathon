@@ -1,0 +1,23 @@
+{
+  "beforeRef": "c0a8b4c15de4ae045a6a22e9582397a16da33ec5",
+  "frozenRef": "1ab0b9ca95767dbed7aa8f52d3c8acdf6108b1c9",
+  "servedBytesVerified": {
+    "before": 77,
+    "frozen": 77
+  },
+  "pixelHeadSha256": "964e3ef820a4cdbe2bff31f45deeda55cede2ae1fc34cf78deb6619338077305",
+  "receiptSha256": "413fe0cfc342a14136547df1944ebc7ac5031851878b1d691cba3809186084d5",
+  "matchedTimelineMs": [
+    29056,
+    29104,
+    29120,
+    29376,
+    29408,
+    29424,
+    29440,
+    29456,
+    29504
+  ],
+  "steadyIdentical": 13,
+  "mixedPairsRendered": 10
+}

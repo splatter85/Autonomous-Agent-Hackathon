@@ -1,0 +1,29 @@
+{
+  "runtime": "4695b2e6895744a0e9a5e158784699aaacc813b8",
+  "appSha256": "86b16109e3be9e900d6e68ae8c16304bd45e9bc2f842bec891232fdc82fb18d8",
+  "browser": "156.0.8078.4",
+  "full": {
+    "actions": 207,
+    "referenceRows": 27,
+    "delayedOutcomes": 12,
+    "screenshots": 4,
+    "driverSha256": "795414373ae94d8d02ae1178484c127d39cea5e66f42efd501f161641dacbbae"
+  },
+  "servedFiles": {
+    "full": 92,
+    "handoff": 79,
+    "distinctFrozenPaths": 92
+  },
+  "archive": {
+    "directory": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\studio-final-d05",
+    "manifest": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\studio-final-d05\\sha256-manifest.json",
+    "bytes": 1844,
+    "sha256": "3f7b2bbb4c8287d8065633035ea826de02a233b896baffb20094128880005bbd",
+    "originals": 10,
+    "originalBytes": 7568435
+  },
+  "comparison": {
+    "bytes": 213850,
+    "sha256": "6593e84dc210bd32311e0872c858077925a54f6f81ff582a7614769fa462a62b"
+  }
+}

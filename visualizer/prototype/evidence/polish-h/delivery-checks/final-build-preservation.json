@@ -1,0 +1,528 @@
+{
+  "baseline": "fb7ffdce9b70f725c30095f1104c3e2c07daec63",
+  "branch": "work/agent-visualizer-polish-f-20261129",
+  "candidate": "1ab0b9ca95767dbed7aa8f52d3c8acdf6108b1c9",
+  "driverSha256": "85637e3baa00e07064c87b48658d6ee7e459c9b594cbf44878e6036293c0226b",
+  "hPortInUse": false,
+  "host": "splatter",
+  "listeners": [
+    {
+      "address": "127.0.0.1",
+      "pid": 7316,
+      "port": 58021,
+      "servingRoot": "C:\\Users\\splat\\agent-visualizer-releases\\package-f-ed7107d"
+    },
+    {
+      "address": "127.0.0.1",
+      "pid": 15964,
+      "port": 58022,
+      "servingRoot": "C:\\Users\\splat\\agent-visualizer-releases\\package-f-f388f79"
+    },
+    {
+      "address": "127.0.0.1",
+      "pid": 72564,
+      "port": 58023,
+      "servingRoot": "C:\\Users\\splat\\agent-visualizer-releases\\package-g-b12ea00"
+    }
+  ],
+  "native": {
+    "baselineAdmissionSha256": "1101321da40e93425ad3acae948aea5f58851b7060b7839821a65700b55d2f06",
+    "builderDigest": "bdbca05753e9d42b63e0e51a89694c55b9ef9f7d5b77a35a3e4c6eb43ad2fbb2",
+    "builderIds": [
+      "agentware-contest-build",
+      "agentware-contest-stage-1",
+      "agentware-contest-stage-2",
+      "agentware-contest-stage-3",
+      "agentware-contest-stage-3b",
+      "agentware-contest-stage-4",
+      "agentware-contest-stage-5",
+      "agentware-contest-eutonos-adoption"
+    ],
+    "currentOrder": {
+      "current": [
+        "agentware-contest-build",
+        "agent-visualizer",
+        "agent-visualizer-polish-h"
+      ],
+      "next": [],
+      "profile": "eutonos.work-order.v1"
+    },
+    "oldRecordsExact": true,
+    "otherSubsequentItemIds": [],
+    "packageHItemIds": [
+      "agent-visualizer-polish-h",
+      "agent-visualizer-polish-h-h1",
+      "agent-visualizer-polish-h-h2",
+      "agent-visualizer-polish-h-h3",
+      "agent-visualizer-polish-h-h4",
+      "agent-visualizer-polish-h-h5",
+      "agent-visualizer-polish-h-h6"
+    ],
+    "previousOrder": {
+      "current": [
+        "agentware-contest-build",
+        "agent-visualizer"
+      ],
+      "next": [],
+      "profile": "eutonos.work-order.v1"
+    },
+    "priorRecordsDigest": "03ab7637c7e73fce965076e4b0bab95a7c0d202021b92e5aca83b3b5973f149a",
+    "priorWorkOrderExact": true,
+    "records": 45,
+    "selectedBuilderExact": true,
+    "selectedTaskBlockDigest": "dfaa4aaf5189cff5f6c7a6d5c6cc2494a000c9b0e986353e4c976994d1e6a46e"
+  },
+  "observedUtc": "2026-11-30T01:12:39.320431+00:00",
+  "passed": true,
+  "pixelEyeReview": {
+    "matchingFrozenFiles": {
+      "visualizer/prototype/pixel-head.js": "964e3ef820a4cdbe2bff31f45deeda55cede2ae1fc34cf78deb6619338077305",
+      "visualizer/prototype/pixel-rig.js": "77ccee63fe42e2d2f7338c45025a5ebc76051ff11fd4b475342a3b178322e3a0"
+    },
+    "reviewSha256": "f86d19c3263c35dcd768ae2a87096301bd541efdcc1fe3537c9a5f11bb78e9c3"
+  },
+  "protected": {
+    "changedHistory": [],
+    "files": {
+      "RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json": {
+        "checkoutSha256": "e8ae65328b347a87b7551a2a9c35bfb172e102f46716f40657349826e152f206",
+        "gitSha256": "e8ae65328b347a87b7551a2a9c35bfb172e102f46716f40657349826e152f206"
+      },
+      "RAM/record-10675fcd1df1ffd2c48d74fbc64e6e3aa8e618f92f50568b62167a2808f69d65.json": {
+        "checkoutSha256": "43c3dd810d5430a091662e9f4cfd177eae74b027e849efb84a230c3f848bd485",
+        "gitSha256": "43c3dd810d5430a091662e9f4cfd177eae74b027e849efb84a230c3f848bd485"
+      },
+      "RAM/record-12eca2ff7fc9914ed6d125ba0e57ba87333240e147c774be1ebee97b63d8928d.json": {
+        "checkoutSha256": "6dc68ce0450166299800aa227cf769c70a0b8a0219374402867eb2a1c679aa40",
+        "gitSha256": "6dc68ce0450166299800aa227cf769c70a0b8a0219374402867eb2a1c679aa40"
+      },
+      "RAM/record-13315a2346aa384bfcf2582431ba45003478e174833fa3e31596ed01fa511926.json": {
+        "checkoutSha256": "e972a29c55cffac52364aec9bed4334841664e942bd7683f3ca40ba9e84d636f",
+        "gitSha256": "e972a29c55cffac52364aec9bed4334841664e942bd7683f3ca40ba9e84d636f"
+      },
+      "RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json": {
+        "checkoutSha256": "1ba3f5ff36b8cdb571f06fe3e35258267f5427b156f61ae98504c827b188d555",
+        "gitSha256": "1ba3f5ff36b8cdb571f06fe3e35258267f5427b156f61ae98504c827b188d555"
+      },
+      "RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json": {
+        "checkoutSha256": "e418274701230a6683c845e3d799bf05428eb8517a81f5fb9d07ce785823d485",
+        "gitSha256": "e418274701230a6683c845e3d799bf05428eb8517a81f5fb9d07ce785823d485"
+      },
+      "RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json": {
+        "checkoutSha256": "58d6b288f49c93f3f1aa9f8637455fb75f28f92b1207eefd740331e1c36010d1",
+        "gitSha256": "58d6b288f49c93f3f1aa9f8637455fb75f28f92b1207eefd740331e1c36010d1"
+      },
+      "RAM/record-6d2e281711447b4dcd40c337866815c79d078be708980afb3c868495fda43070.json": {
+        "checkoutSha256": "9608ba74a8703faf851b00415c12f5a3176a5bd41d2c8bac2bf4bbb112e0f424",
+        "gitSha256": "9608ba74a8703faf851b00415c12f5a3176a5bd41d2c8bac2bf4bbb112e0f424"
+      },
+      "RAM/record-700db23d9738649c8bdf42e88990589f0ffe88d0d7d2540c66567c28a07b5212.json": {
+        "checkoutSha256": "6c48f0ac0fa1edd299216ca16feee9f4bfb80d51534618630dbc5f77a4c56d48",
+        "gitSha256": "6c48f0ac0fa1edd299216ca16feee9f4bfb80d51534618630dbc5f77a4c56d48"
+      },
+      "RAM/record-7d04557850f1ceafe626d3b7385017b0552a3b70c3d4c8ff616c8f4a142e1323.json": {
+        "checkoutSha256": "4e7ae0b2331f017eea5975a47d4afd00e6543d40c37803c9643e89552fb3fda1",
+        "gitSha256": "4e7ae0b2331f017eea5975a47d4afd00e6543d40c37803c9643e89552fb3fda1"
+      },
+      "RAM/record-81b7413b3798b5b784d9ba0c178afa46c589c24c59a85236cebce0fc4c7b9ca3.json": {
+        "checkoutSha256": "370be47df286caf9561956f45efea507e6e20af1da50e4601d74341b328345b3",
+        "gitSha256": "370be47df286caf9561956f45efea507e6e20af1da50e4601d74341b328345b3"
+      },
+      "RAM/record-a5d8ab48935573813e1f1ddb95b06cdf2b3a858e44a8252b5b95982df66def7a.json": {
+        "checkoutSha256": "0041a39f0fe3673448828f9e879fca4829740fac068b6153395097460e3761c1",
+        "gitSha256": "0041a39f0fe3673448828f9e879fca4829740fac068b6153395097460e3761c1"
+      },
+      "RAM/record-a678d9e8534a2ee56ccfc52b39df306e38171c21429162ab1cb0336da2b508b4.json": {
+        "checkoutSha256": "46d0232cf3ef6ce883af442f856c9656f2b028834bc92a5d22b411722f7b8bd9",
+        "gitSha256": "46d0232cf3ef6ce883af442f856c9656f2b028834bc92a5d22b411722f7b8bd9"
+      },
+      "RAM/record-b9fc1a10961bd93e89f694446f0dda094d96a98f39348e98fa36999f9ecc202d.json": {
+        "checkoutSha256": "7fad800063d3d8fff19db52d4c858769ed88fb8c5990acee8219a86cd29b19c3",
+        "gitSha256": "7fad800063d3d8fff19db52d4c858769ed88fb8c5990acee8219a86cd29b19c3"
+      },
+      "RAM/record-caec7e0018dd26d5bd3cf93367977d500253b05dfac319740af9ccc12e94ab8e.json": {
+        "checkoutSha256": "d4776c470c4d15d69de7de3f9fb7ef90d4b520b8a675cebdd98e67f90060b253",
+        "gitSha256": "d4776c470c4d15d69de7de3f9fb7ef90d4b520b8a675cebdd98e67f90060b253"
+      },
+      "RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json": {
+        "checkoutSha256": "22102a7b376e1c0ea8d6a33896e5cf97deca7378318036bc317a4ae60e714012",
+        "gitSha256": "22102a7b376e1c0ea8d6a33896e5cf97deca7378318036bc317a4ae60e714012"
+      },
+      "RAM/record-f729d9f27b944f22c11feb60f0fef7cb7f0818fe31267ca6424f002b8612a1ec.json": {
+        "checkoutSha256": "639d83339cc0ca28191e73045e727def4ac63e52c99c870e23d76774c50704aa",
+        "gitSha256": "639d83339cc0ca28191e73045e727def4ac63e52c99c870e23d76774c50704aa"
+      },
+      "tools/desk_view.py": {
+        "checkoutSha256": "fca09e737f35a2d66bfb97485ab614d9c77bc7db607e584e87ad38b56108851b",
+        "gitSha256": "b94693b87646398e7e219d36ebeebece7e265afdb68ed415f682a8a5bf26c811"
+      },
+      "tools/make_viewer_bundle.py": {
+        "checkoutSha256": "a27e37e074a6970d96705dc114cb31cab6dabafb6d606d1b45b1885522893271",
+        "gitSha256": "ecbd7b8d4bdf5d64c6270e385caf3bfe8fe1cdf1f6455496d0a23637c976c37f"
+      },
+      "visualizer/assets/ASSET_MANIFEST_20261127.json": {
+        "checkoutSha256": "6cd9507846337516fbce0871cfc725448a556745c4f30d027dda4acce1b7ff62",
+        "gitSha256": "6cd9507846337516fbce0871cfc725448a556745c4f30d027dda4acce1b7ff62"
+      },
+      "visualizer/assets/README.md": {
+        "checkoutSha256": "c19c5b3f76c78ef44377e50a6077f869dec4d4632863762454a6ba69b6fc0f5e",
+        "gitSha256": "c19c5b3f76c78ef44377e50a6077f869dec4d4632863762454a6ba69b6fc0f5e"
+      },
+      "visualizer/assets/c18-environments/build-plates.py": {
+        "checkoutSha256": "255d4f6c670d5b0335492e47a331bcd4471feaff8258039d7b51b3e793819f34",
+        "gitSha256": "255d4f6c670d5b0335492e47a331bcd4471feaff8258039d7b51b3e793819f34"
+      },
+      "visualizer/assets/c18-environments/conservatory-wall.webp": {
+        "checkoutSha256": "0ca8431e76d6818c1c10691f058fba21d96fd921c41964d9c9428469c18d902f",
+        "gitSha256": "0ca8431e76d6818c1c10691f058fba21d96fd921c41964d9c9428469c18d902f"
+      },
+      "visualizer/assets/c18-environments/conservatory.webp": {
+        "checkoutSha256": "8eda962797984c8649e928561df8705a82fb9afdc586a7580b2b13fc73a8a40d",
+        "gitSha256": "8eda962797984c8649e928561df8705a82fb9afdc586a7580b2b13fc73a8a40d"
+      },
+      "visualizer/assets/c18-environments/copper.webp": {
+        "checkoutSha256": "cf9f04be019321f80ed8aaa0497c59178b5d37bda0189fe353ca5c80bf4f5d59",
+        "gitSha256": "cf9f04be019321f80ed8aaa0497c59178b5d37bda0189fe353ca5c80bf4f5d59"
+      },
+      "visualizer/assets/c18-environments/maple.webp": {
+        "checkoutSha256": "bad47437fa17cd52288edbb2848fa8fc21e961a6f195075260544ec58e22439a",
+        "gitSha256": "bad47437fa17cd52288edbb2848fa8fc21e961a6f195075260544ec58e22439a"
+      },
+      "visualizer/assets/c18-environments/nickel.webp": {
+        "checkoutSha256": "78d0ecb548b576deaf9c27a30b1e46d46cd55fc3ea78ac233d61d3d3c439ae10",
+        "gitSha256": "78d0ecb548b576deaf9c27a30b1e46d46cd55fc3ea78ac233d61d3d3c439ae10"
+      },
+      "visualizer/assets/c18-environments/observatory-wall.webp": {
+        "checkoutSha256": "3a2353df828430eb74601cae34369d080758f621d6ca0014fb105aded0000a67",
+        "gitSha256": "3a2353df828430eb74601cae34369d080758f621d6ca0014fb105aded0000a67"
+      },
+      "visualizer/assets/c18-environments/observatory.webp": {
+        "checkoutSha256": "44b64d0e09eac0a5bda3d28358e710aa9a2ab380125555cab0cc7db6c6d0ce95",
+        "gitSha256": "44b64d0e09eac0a5bda3d28358e710aa9a2ab380125555cab0cc7db6c6d0ce95"
+      },
+      "visualizer/assets/c18-environments/provenance.json": {
+        "checkoutSha256": "2b0e7be795b9196334f822ea743ee86176e58964c1edb989b4b4f61d3a8c2d21",
+        "gitSha256": "2b0e7be795b9196334f822ea743ee86176e58964c1edb989b4b4f61d3a8c2d21"
+      },
+      "visualizer/assets/c18-environments/slate.webp": {
+        "checkoutSha256": "5c80c9207bf5b500784fcf1a620d0c92f9b8c7bfa07842eb471732648d628a95",
+        "gitSha256": "5c80c9207bf5b500784fcf1a620d0c92f9b8c7bfa07842eb471732648d628a95"
+      },
+      "visualizer/assets/continuation-20261127/cast-and-room/atlas-parts.png": {
+        "checkoutSha256": "fd70a72ecd14afa82a22473d6a5e529f398f156e451e6267285cd0f0ed1faf85",
+        "gitSha256": "fd70a72ecd14afa82a22473d6a5e529f398f156e451e6267285cd0f0ed1faf85"
+      },
+      "visualizer/assets/continuation-20261127/cast-and-room/atlas-portrait.png": {
+        "checkoutSha256": "dee9899ddaff9d29508afbff26ab0188030f75279517062899a769e845ccccf8",
+        "gitSha256": "dee9899ddaff9d29508afbff26ab0188030f75279517062899a769e845ccccf8"
+      },
+      "visualizer/assets/continuation-20261127/cast-and-room/aureus-parts.png": {
+        "checkoutSha256": "9b0a8e1b1e9bdb809fe8ded714673969947f8ac2e4b7a237d1d0d505a53b7ad8",
+        "gitSha256": "9b0a8e1b1e9bdb809fe8ded714673969947f8ac2e4b7a237d1d0d505a53b7ad8"
+      },
+      "visualizer/assets/continuation-20261127/cast-and-room/aureus-portrait.png": {
+        "checkoutSha256": "667e356ae5de76f8930555f7642e8fb45392ee745389c59b691718368d610602",
+        "gitSha256": "667e356ae5de76f8930555f7642e8fb45392ee745389c59b691718368d610602"
+      },
+      "visualizer/assets/continuation-20261127/cast-and-room/aureus-prompt.txt": {
+        "checkoutSha256": "aaf62eda80eaf5fe5a192ed69badb8326fffe7c955acf4c5908b37fe7b4e5a20",
+        "gitSha256": "aaf62eda80eaf5fe5a192ed69badb8326fffe7c955acf4c5908b37fe7b4e5a20"
+      },
+      "visualizer/assets/continuation-20261127/cast-and-room/build-art.py": {
+        "checkoutSha256": "f3851b293fc4df48a04d404f091f3ea79b792b57519f80a62671673ef54751f3",
+        "gitSha256": "f3851b293fc4df48a04d404f091f3ea79b792b57519f80a62671673ef54751f3"
+      },
+      "visualizer/assets/continuation-20261127/cast-and-room/cast-room-render.jpg": {
+        "checkoutSha256": "65c0547f34dc25c70d06659afd77735cb75aac6ac07c62716eb1db8e2b1d4469",
+        "gitSha256": "65c0547f34dc25c70d06659afd77735cb75aac6ac07c62716eb1db8e2b1d4469"
+      },
+      "visualizer/assets/continuation-20261127/cast-and-room/nexus-parts.png": {
+        "checkoutSha256": "af5fb03ea5f86182701ffea25c8f873f18828e7422c54f85f466557183866049",
+        "gitSha256": "af5fb03ea5f86182701ffea25c8f873f18828e7422c54f85f466557183866049"
+      },
+      "visualizer/assets/continuation-20261127/cast-and-room/nexus-portrait.png": {
+        "checkoutSha256": "af2d55e7e593f955115bc4948e2ea132df88b6284a0e93d926bc3c19f509a85c",
+        "gitSha256": "af2d55e7e593f955115bc4948e2ea132df88b6284a0e93d926bc3c19f509a85c"
+      },
+      "visualizer/assets/continuation-20261127/cast-and-room/render-measurements.json": {
+        "checkoutSha256": "de615e25d5b2d8b084c56a9637252f1ee3079d7cf08fac0602d5eb3e93305e3f",
+        "gitSha256": "de615e25d5b2d8b084c56a9637252f1ee3079d7cf08fac0602d5eb3e93305e3f"
+      },
+      "visualizer/assets/continuation-20261127/cast-and-room/study-generated.png": {
+        "checkoutSha256": "b8136bca10554e3ae8436f4edf7f5a4e23b727361339bb700f07dd5fc1ab427f",
+        "gitSha256": "b8136bca10554e3ae8436f4edf7f5a4e23b727361339bb700f07dd5fc1ab427f"
+      },
+      "visualizer/assets/continuation-20261127/cast-and-room/study-prompt.txt": {
+        "checkoutSha256": "f70122b7a4c7fc3eae91be0d86b84d43d4ca02edf0dd58dd08e252c4951748d3",
+        "gitSha256": "f70122b7a4c7fc3eae91be0d86b84d43d4ca02edf0dd58dd08e252c4951748d3"
+      },
+      "visualizer/assets/continuation-20261127/cast-and-room/study-registered.png": {
+        "checkoutSha256": "d96df1b2865fddd1baae6c87cdcfc156165e4a883a3a069ee7e8344a3534e775",
+        "gitSha256": "d96df1b2865fddd1baae6c87cdcfc156165e4a883a3a069ee7e8344a3534e775"
+      },
+      "visualizer/assets/continuation-20261127/pixel-grips/pixel-grip-contact-proof-v1.jpg": {
+        "checkoutSha256": "5a791dd829df0118bce80000fdc690260dbe25824986a459cad0150d724ad7e1",
+        "gitSha256": "5a791dd829df0118bce80000fdc690260dbe25824986a459cad0150d724ad7e1"
+      },
+      "visualizer/assets/generated-20261127/GENERATION_RECORDS_20261127.json": {
+        "checkoutSha256": "91a8dbdf69ffdae85aa82064dc841d5cf26d9a5fd0a780049c39b806d8038ae4",
+        "gitSha256": "91a8dbdf69ffdae85aa82064dc841d5cf26d9a5fd0a780049c39b806d8038ae4"
+      },
+      "visualizer/assets/generated-20261127/README.md": {
+        "checkoutSha256": "b5640bfd260898c357c455e8be8d690efda8f7efa70290676d586bbbeb36a099",
+        "gitSha256": "b5640bfd260898c357c455e8be8d690efda8f7efa70290676d586bbbeb36a099"
+      },
+      "visualizer/assets/generated-20261127/nexus-front-expression-study-v1.png": {
+        "checkoutSha256": "4b7b5cef28bba36fadbfab0910505393aae038ae709de1c719f8f94c4444ed02",
+        "gitSha256": "4b7b5cef28bba36fadbfab0910505393aae038ae709de1c719f8f94c4444ed02"
+      },
+      "visualizer/assets/generated-20261127/nexus-head-down-thinking-hard-v1.png": {
+        "checkoutSha256": "6932b3a46b76bc51e211b20dd9c522c3f13b20043f541037a652430413bbdd9f",
+        "gitSha256": "6932b3a46b76bc51e211b20dd9c522c3f13b20043f541037a652430413bbdd9f"
+      },
+      "visualizer/assets/generated-20261127/nexus-head-down-working-v1.png": {
+        "checkoutSha256": "7696d79efd4dfd854f6b4f0bc6863e2f40dbf2735d02c5d8270e2c4be2c82a68",
+        "gitSha256": "7696d79efd4dfd854f6b4f0bc6863e2f40dbf2735d02c5d8270e2c4be2c82a68"
+      },
+      "visualizer/assets/generated-20261127/nexus-head-viewer-left-neutral-v1.png": {
+        "checkoutSha256": "37f384f34bbe7af8aba9d1efd8a91b02cb0abb07540f8d95a23f775430f1b40e",
+        "gitSha256": "37f384f34bbe7af8aba9d1efd8a91b02cb0abb07540f8d95a23f775430f1b40e"
+      },
+      "visualizer/assets/generated-20261127/nexus-head-viewer-right-neutral-v2.png": {
+        "checkoutSha256": "3558a68ee4a9989f6408ffac7dec80f32f4cf830235fff9a2cfed69a8bc3d7e4",
+        "gitSha256": "3558a68ee4a9989f6408ffac7dec80f32f4cf830235fff9a2cfed69a8bc3d7e4"
+      },
+      "visualizer/assets/generated-20261127/nexus-work-heads-record.json": {
+        "checkoutSha256": "84ab2d281077ae8b49e5b330b3a8853ff8e4c02682cb36fc9a81ed902b9c58a0",
+        "gitSha256": "84ab2d281077ae8b49e5b330b3a8853ff8e4c02682cb36fc9a81ed902b9c58a0"
+      },
+      "visualizer/assets/generated-20261127/nexus-work-heads-record.md": {
+        "checkoutSha256": "4f2e78cc798b3b970ebc388105f220b368c03df1e6ba787b03d7e0a4c9173f0f",
+        "gitSha256": "4f2e78cc798b3b970ebc388105f220b368c03df1e6ba787b03d7e0a4c9173f0f"
+      },
+      "visualizer/assets/generated-20261127/pixel-front-expression-study-v1.png": {
+        "checkoutSha256": "7c909f869336b3947e0ee03195f4c9ca2d1489e65a0bebbe76413025c4c5c991",
+        "gitSha256": "7c909f869336b3947e0ee03195f4c9ca2d1489e65a0bebbe76413025c4c5c991"
+      },
+      "visualizer/assets/generated-20261127/pixel-head-down-thinking-hard-v1.png": {
+        "checkoutSha256": "e41b7e989dd7b411fb2d3fa14d988d5c2a86382b77faeca9f0102b344ebe7db6",
+        "gitSha256": "e41b7e989dd7b411fb2d3fa14d988d5c2a86382b77faeca9f0102b344ebe7db6"
+      },
+      "visualizer/assets/generated-20261127/pixel-head-down-working-v1.png": {
+        "checkoutSha256": "cfbdaf40fd1a31207af854e5565d2ddecab4f325a3c63c81c4d8f740eac210ef",
+        "gitSha256": "cfbdaf40fd1a31207af854e5565d2ddecab4f325a3c63c81c4d8f740eac210ef"
+      },
+      "visualizer/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png": {
+        "checkoutSha256": "602f74cbaa99d31900fde944689c68670679f3929cf732fabec39d3576cb77c8",
+        "gitSha256": "602f74cbaa99d31900fde944689c68670679f3929cf732fabec39d3576cb77c8"
+      },
+      "visualizer/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png": {
+        "checkoutSha256": "c949e0868ca369909d9d06911ce68cee62169ad057f657013c9a1514a98e9ef6",
+        "gitSha256": "c949e0868ca369909d9d06911ce68cee62169ad057f657013c9a1514a98e9ef6"
+      },
+      "visualizer/assets/generated-20261127/pixel-work-heads-record.json": {
+        "checkoutSha256": "5453f756e8d934c61507318c2ca6f4991e4505191954c5f26e80e2cad32c6b00",
+        "gitSha256": "5453f756e8d934c61507318c2ca6f4991e4505191954c5f26e80e2cad32c6b00"
+      },
+      "visualizer/assets/generated-20261127/pixel-work-heads-record.md": {
+        "checkoutSha256": "d84f4ec92656918890009821042704fc45854324b27d05d0aa9af5e7491fe754",
+        "gitSha256": "d84f4ec92656918890009821042704fc45854324b27d05d0aa9af5e7491fe754"
+      },
+      "visualizer/assets/generated-20261127/studies/nexus-yaw-right-request-unaccepted-v1.png": {
+        "checkoutSha256": "9af8d3e0c66041b159f3e81f2f02eec9cc0c389dae8afc8bd48fdeb7289aa8f4",
+        "gitSha256": "9af8d3e0c66041b159f3e81f2f02eec9cc0c389dae8afc8bd48fdeb7289aa8f4"
+      },
+      "visualizer/assets/generated-20261127/studies/pixel-yaw-viewer-left-happy-attempt-v1.png": {
+        "checkoutSha256": "d9af2425f2c9ff5dc5eaa66f9e44df065837061e35fd4ef68dceb9fccd3c13bb",
+        "gitSha256": "d9af2425f2c9ff5dc5eaa66f9e44df065837061e35fd4ef68dceb9fccd3c13bb"
+      },
+      "visualizer/assets/generated-20261127/studies/pixel-yaw-viewer-right-happy-attempt-v1.png": {
+        "checkoutSha256": "919a2078878ba366eb238c56d435aad79d75ecf62d098ade3abb39557e1b34cd",
+        "gitSha256": "919a2078878ba366eb238c56d435aad79d75ecf62d098ade3abb39557e1b34cd"
+      },
+      "visualizer/assets/recovered-20261127/atlas-seated-candidate.jpeg": {
+        "checkoutSha256": "ee2510cda93602c628fe383d138ac8ce0afa3fec5c81a521511f50dc433fc413",
+        "gitSha256": "ee2510cda93602c628fe383d138ac8ce0afa3fec5c81a521511f50dc433fc413"
+      },
+      "visualizer/assets/recovered-20261127/bright-room-chair-free-pre-intake.jpeg": {
+        "checkoutSha256": "8be388d823780c29cff43cd18eb8a2d5de8328f3e7c6d86130ba55ced62a5d37",
+        "gitSha256": "8be388d823780c29cff43cd18eb8a2d5de8328f3e7c6d86130ba55ced62a5d37"
+      },
+      "visualizer/assets/recovered-20261127/bright-room-intake-role-panels.jpeg": {
+        "checkoutSha256": "b907612aa28c3250a91790ffc324681e897fb3bce7ea6a79fe16d2dd60af7495",
+        "gitSha256": "b907612aa28c3250a91790ffc324681e897fb3bce7ea6a79fe16d2dd60af7495"
+      },
+      "visualizer/assets/recovered-20261127/nexus-seated-candidate.jpeg": {
+        "checkoutSha256": "294273c39cf4ecae775526d478eef3f4db6e4a0972e363686fffd0162e86e1b5",
+        "gitSha256": "294273c39cf4ecae775526d478eef3f4db6e4a0972e363686fffd0162e86e1b5"
+      },
+      "visualizer/assets/recovered-20261127/pixel-arm-viewer-left.png": {
+        "checkoutSha256": "3d4e5c65d9d708cd02d3375abcb791d6091858de30369924947010a850e242ad",
+        "gitSha256": "3d4e5c65d9d708cd02d3375abcb791d6091858de30369924947010a850e242ad"
+      },
+      "visualizer/assets/recovered-20261127/pixel-arm-viewer-right.png": {
+        "checkoutSha256": "ca3bcd08ff47c57b3fb74ac4013757015d201f7ae9b37cb54dd2289236261793",
+        "gitSha256": "ca3bcd08ff47c57b3fb74ac4013757015d201f7ae9b37cb54dd2289236261793"
+      },
+      "visualizer/assets/recovered-20261127/pixel-armless-body-with-head.jpeg": {
+        "checkoutSha256": "3604581b82be629799e0c212685472a920ffa1a3b24e224378cca194d649e9df",
+        "gitSha256": "3604581b82be629799e0c212685472a920ffa1a3b24e224378cca194d649e9df"
+      },
+      "visualizer/assets/recovered-20261127/pixel-eyes-happy-crisp.png": {
+        "checkoutSha256": "eaf8127521e5d21cb5910beff1b305f632fe977cd9e584a5a4e9be0d801cb75d",
+        "gitSha256": "eaf8127521e5d21cb5910beff1b305f632fe977cd9e584a5a4e9be0d801cb75d"
+      },
+      "visualizer/assets/recovered-20261127/pixel-eyes-happy-glow.png": {
+        "checkoutSha256": "a11092fef394b5dbc7affc76d4db1e45114292b5dc2ccc4cfeb34287871baedb",
+        "gitSha256": "a11092fef394b5dbc7affc76d4db1e45114292b5dc2ccc4cfeb34287871baedb"
+      },
+      "visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg": {
+        "checkoutSha256": "37007858b0f0e36d354ac445a2b4fc9e5947586a6bab405c5f12906eb2bdb260",
+        "gitSha256": "37007858b0f0e36d354ac445a2b4fc9e5947586a6bab405c5f12906eb2bdb260"
+      },
+      "visualizer/assets/recovered-20261127/pixel-seated-candidate.jpeg": {
+        "checkoutSha256": "248163b32c572de262c809dffdd7df4f2b55ca45502475859670e97c48019ce1",
+        "gitSha256": "248163b32c572de262c809dffdd7df4f2b55ca45502475859670e97c48019ce1"
+      },
+      "visualizer/assets/recovered-20261127/recovered-assets-manifest-20261127.json": {
+        "checkoutSha256": "cf7e436da01f170dc55ac7436b3cd72525466050b10344df52be75d9454693ef",
+        "gitSha256": "cf7e436da01f170dc55ac7436b3cd72525466050b10344df52be75d9454693ef"
+      },
+      "visualizer/assets/recovered-20261127/recovered-assets-manifest-20261127.md": {
+        "checkoutSha256": "e71846a23e7542de35de0805cf4146aec3562960cf533db3ada0cd0cde8db8c8",
+        "gitSha256": "e71846a23e7542de35de0805cf4146aec3562960cf533db3ada0cd0cde8db8c8"
+      },
+      "visualizer/assets/recovered-20261127/shared-chair-brown-brass.png": {
+        "checkoutSha256": "4de5eed93e13c081d090036dc3629d4e2ae0e2a61b3a5bdc528162d758eacd31",
+        "gitSha256": "4de5eed93e13c081d090036dc3629d4e2ae0e2a61b3a5bdc528162d758eacd31"
+      },
+      "visualizer/prototype/observation-feed.mjs": {
+        "checkoutSha256": "6da8772c84637e7874b97c2ccccea7deb67aec53ead41aacf54518b6dbc0a351",
+        "gitSha256": "6da8772c84637e7874b97c2ccccea7deb67aec53ead41aacf54518b6dbc0a351"
+      },
+      "visualizer/prototype/observation-source.json": {
+        "checkoutSha256": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+        "gitSha256": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e"
+      },
+      "visualizer/prototype/observations.js": {
+        "checkoutSha256": "12359961cd6e3a15856dcc6bb28bc70b1e6e7304a169123a122a3024cc7832e0",
+        "gitSha256": "12359961cd6e3a15856dcc6bb28bc70b1e6e7304a169123a122a3024cc7832e0"
+      },
+      "visualizer/prototype/receiving-arrivals.mjs": {
+        "checkoutSha256": "08562a2f260b66d3db0ea073c3a53b6f401216e440663bcd4628f107ae057c58",
+        "gitSha256": "08562a2f260b66d3db0ea073c3a53b6f401216e440663bcd4628f107ae057c58"
+      },
+      "visualizer/prototype/receiving-couriers.mjs": {
+        "checkoutSha256": "33daa318efcccee27bee1d910f17dde79d0d0d812ae3b07ef896244b6a86f2ef",
+        "gitSha256": "33daa318efcccee27bee1d910f17dde79d0d0d812ae3b07ef896244b6a86f2ef"
+      },
+      "visualizer/prototype/receiving-delivery.mjs": {
+        "checkoutSha256": "3f9505f626874e2e216d06bb8d623d92ef1c2f51a44412c54682788624475e6a",
+        "gitSha256": "3f9505f626874e2e216d06bb8d623d92ef1c2f51a44412c54682788624475e6a"
+      },
+      "visualizer/prototype/receiving-equipment.mjs": {
+        "checkoutSha256": "ef204cd773910675f543e16c93074ab86bd0da467b9a8877e63ead90f893774d",
+        "gitSha256": "ef204cd773910675f543e16c93074ab86bd0da467b9a8877e63ead90f893774d"
+      },
+      "visualizer/prototype/sandbox-control.mjs": {
+        "checkoutSha256": "ac29502f5a003a8d69041bc001c7c03edb59875c6106ea9c99552c44f540e416",
+        "gitSha256": "ac29502f5a003a8d69041bc001c7c03edb59875c6106ea9c99552c44f540e416"
+      },
+      "visualizer/release-files.txt": {
+        "checkoutSha256": "fa8f3e06cfb42d5d33c435279eb42efa8d797c387f431912b434fbb0b4e4b571",
+        "gitSha256": "fa8f3e06cfb42d5d33c435279eb42efa8d797c387f431912b434fbb0b4e4b571"
+      }
+    },
+    "historicalPackagePaths": 1332,
+    "priorArt": 59,
+    "priorRam": 17,
+    "protectedRuntimeAndAdapters": [
+      "visualizer/prototype/observations.js",
+      "visualizer/prototype/observation-feed.mjs",
+      "visualizer/prototype/observation-source.json",
+      "visualizer/prototype/receiving-arrivals.mjs",
+      "visualizer/prototype/receiving-couriers.mjs",
+      "visualizer/prototype/receiving-delivery.mjs",
+      "visualizer/prototype/receiving-equipment.mjs",
+      "visualizer/prototype/sandbox-control.mjs",
+      "tools/desk_view.py",
+      "tools/make_viewer_bundle.py",
+      "visualizer/release-files.txt"
+    ]
+  },
+  "standalones": [
+    {
+      "bytes": 13361575,
+      "disabledSource": true,
+      "manifestSha256": "db5599394352062ab07d655da50ea8441196189f1a50059a048c6a53b4e6957c",
+      "path": "C:\\Users\\splat\\agent-visualizer-releases\\av20-a85f798\\codex",
+      "payloadInventoryDigest": "4963f75e325a8af38a092be0eb1fba9ae2c6891b0d312ece65bf1bb0e5131462",
+      "payloads": 79,
+      "pin": "a85f798ef000934022b64dcfaba782e4e99552e2"
+    },
+    {
+      "bytes": 13361575,
+      "disabledSource": true,
+      "manifestSha256": "db5599394352062ab07d655da50ea8441196189f1a50059a048c6a53b4e6957c",
+      "path": "C:\\Users\\splat\\agent-visualizer-releases\\av20-a85f798\\hermes",
+      "payloadInventoryDigest": "4963f75e325a8af38a092be0eb1fba9ae2c6891b0d312ece65bf1bb0e5131462",
+      "payloads": 79,
+      "pin": "a85f798ef000934022b64dcfaba782e4e99552e2"
+    },
+    {
+      "bytes": 13443533,
+      "disabledSource": true,
+      "manifestSha256": "ef83a920a80980f56bacad0c10bf066659be36af99c1936100656af9fb091ce7",
+      "path": "C:\\Users\\splat\\agent-visualizer-releases\\package-f-ed7107d",
+      "payloadInventoryDigest": "38277354fc490bd07f6cccd80336f5ef47f1720d1a301ff1f9de0c0aec503a2d",
+      "payloads": 85,
+      "pin": "ed7107de5d7f3f5db958f51934bb4f55f0b716b4"
+    },
+    {
+      "bytes": 13485726,
+      "disabledSource": true,
+      "manifestSha256": "a420cfdc12cebe52f5a05f104a642e75cefb5719a11c35550f387fcd626a809d",
+      "path": "C:\\Users\\splat\\agent-visualizer-releases\\package-f-f388f79",
+      "payloadInventoryDigest": "afca97df395e3b565e74d7934586e165c57fde4ebf4bd4a6643b80fc3769caa8",
+      "payloads": 88,
+      "pin": "f388f7965dcf217788f050db7e75ed5bad653961"
+    },
+    {
+      "bytes": 13559391,
+      "disabledSource": true,
+      "manifestSha256": "e5c9fc40b0256d9b5403779610722cbb4d7e126c942bfcbfd0000114dbb8e251",
+      "path": "C:\\Users\\splat\\agent-visualizer-releases\\package-g-checkpoint-68e0aab",
+      "payloadInventoryDigest": "87b66592a505d450c614e32f53bf2fcf7a30ad707a3ce894656bd1c1871e2ba8",
+      "payloads": 96,
+      "pin": "68e0aabf0a3d9e3c74cce26ccaa69d6778a697c2"
+    },
+    {
+      "bytes": 13559391,
+      "disabledSource": true,
+      "manifestSha256": "a2f6b0039d6253d0bbac856d7deec3a77ad8b49ba1dde8dd0d61d7ac5dec8910",
+      "path": "C:\\Users\\splat\\agent-visualizer-releases\\package-g-checkpoint-fba1743",
+      "payloadInventoryDigest": "777d094668242ea3ebd4a203fd1fb428a8180493b34b0affd68470438af39fcf",
+      "payloads": 96,
+      "pin": "fba1743572ec0474b24715e1e47d4daaf624acba"
+    },
+    {
+      "bytes": 13582442,
+      "disabledSource": true,
+      "manifestSha256": "34a64b200d87d9fc2e8c5011b6ba952ed4a136821990b96a768d00f6939947a3",
+      "path": "C:\\Users\\splat\\agent-visualizer-releases\\package-g-b12ea00",
+      "payloadInventoryDigest": "bd52710548df858862269d14b2dd8ef140c24b6c491290ad92e5dbc91a3c1b0a",
+      "payloads": 98,
+      "pin": "b12ea00f2a3fdb1818b907c01d720296ae5fb097"
+    },
+    {
+      "bytes": 13588299,
+      "disabledSource": true,
+      "manifestSha256": "082a14a571021531e9a4431372e01e65e5730ff60b78fc27d387bc783487aeae",
+      "path": "C:\\Users\\splat\\agent-visualizer-releases\\package-h-c0a8b4c",
+      "payloadInventoryDigest": "b4ba85938d8ec8d366b0a08a8b5775ba87281b4bb84d029c3252774f330be1d2",
+      "payloads": 98,
+      "pin": "c0a8b4c15de4ae045a6a22e9582397a16da33ec5"
+    }
+  ],
+  "worktreeHead": "1ab0b9ca95767dbed7aa8f52d3c8acdf6108b1c9"
+}

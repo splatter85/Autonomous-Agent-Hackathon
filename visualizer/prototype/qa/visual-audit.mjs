@@ -6,6 +6,8 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+const comprehensive=process.argv.some(a=>a==='--full'||a==='--inventory-only'||a==='--motion'||a.startsWith('--event=')||a.startsWith('--category=')||a.startsWith('--modules='));
+if(comprehensive){await (await import('./animation-audit/run.mjs')).runAudit(process.argv.slice(2));}else{
 const out=process.argv[2];if(!out)throw Error('Usage: node qa/visual-audit.mjs OUTPUT [--quick] [--step=32|64|96] [--strict-depth] [--recurring] [--cast=pixel,nexus,atlas,aureus] [--action=work-split,...]');
 const quick=process.argv.includes('--quick');
 const recurring=process.argv.includes('--recurring');
@@ -261,3 +263,5 @@ try{
  await writeFile(path.join(out,'audit.json'),JSON.stringify({completed,failure,strictDepth,recurring,expectedCases,commit,method:step+'ms phase census then same-cadence controlled-clock replay with actual phase/grip/depth change captures; real Chromium screenshots; original scene; no live source',browser:h.browser.version(),quick,cast,selectedActions:selected?[...selected]:null,elapsedMs:Date.now()-started,cases,sources:h.sources,errors:h.errors,reviewStatus:'UNREVIEWED'},null,2));
  } finally {await h.close();}
 }
+
+} // Preserve the original legacy command line and historical capture path.

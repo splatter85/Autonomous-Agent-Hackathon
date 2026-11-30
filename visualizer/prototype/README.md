@@ -4,7 +4,7 @@ Four selectable robots work at one calibrated desk in Bright studio, Teal study,
 
 ## Current delivery and entry packaging
 
-**Current isolated engineering release: Package G, runtime `b12ea00f2a3fdb1818b907c01d720296ae5fb097`.** [Final closeout](work-notes/polish-g-closeout.md) and [delivery receipt](evidence/polish-g/delivery-final.md) cover defects, animation ownership, four music folders, Country hats, the smoking/Bell story and the chained digital desk-pop board. On Windows Splatter, use http://127.0.0.1:58023/prototype/ or its [Studio](http://127.0.0.1:58023/prototype/test-studio.html). Qualified E/F copies and existing live desks retain their own releases; AV16 and owner acceptance remain separate.
+**Current isolated engineering release: Package H, runtime `4695b2e6895744a0e9a5e158784699aaacc813b8`.** [Final visual quality report](work-notes/polish-h-closeout.md) and [delivery receipt](evidence/polish-h/delivery-final.md) cover the comprehensive animation audit, five confirmed runtime corrections, Atlas expression refinement, independent actual-render review and expanded reusable capture utility. On Windows Splatter, use [the Workshop](http://127.0.0.1:58024/prototype/) or its [Studio](http://127.0.0.1:58024/prototype/test-studio.html). Qualified A-G copies, earlier previews and both live desks retain their own releases; AV16 and owner acceptance remain separate.
 
 C21 preserves the qualified Package D runtime and adds independently verified packaging. The [current closeout](work-notes/c21-closeout.md) and [evidence index](evidence/c21/README.md) distinguish engineering qualification, native filing, publication, actual destination checks and remaining acceptance. Use the [distribution guide](../RUNTIME_DISTRIBUTION.md) to export a commit-pinned viewer for either entry. Runtime and animation changes remain canonical; each desk's read-only adapter stays with that entry. A release copy can be served independently and does not depend on the canonical checkout at run time.
 
@@ -197,3 +197,12 @@ Package G adds `office.country-hat` and `office.smoke-break`, and extends `offic
 [Package F closeout](work-notes/polish-f-closeout.md),
 [final delivery](evidence/polish-f/delivery-final.md), and
 [historical F1/F2 handoff](work-notes/polish-f-handoff.md).
+
+
+## Comprehensive visual inspection (Package H)
+
+Package H extends the existing capture utility and this Studio with Face and expression, Hands and prop contacts, and Effects and hanging board views. Fourteen continuous capture recipes include approval, party hat, popper, blower and fireworks, with celebration and story batches. Choose the headwear view for a raised hat; a face-only crop intentionally has a tighter frame. The gallery remains bounded at 24 frames.
+
+The [animation inventory](work-notes/polish-h-animation-inventory.md) covers 234 Studio entries and ten ordinary-viewer companion routes. The [reusable audit guide](qa/animation-audit/README.md) documents per-event, per-character, category and full capture; exact forward landmarks; projected contact crops; occurrence variations; native WebM recording; and decoded motion review. It preserves the previous visual-audit entry point.
+
+[Quality report](work-notes/polish-h-closeout.md), [source-backed defect register](work-notes/polish-h-defect-register.md), [campaign](../../docs/campaigns/AGENT-VISUALIZER-POLISH-H/README.md) and [delivery receipt](evidence/polish-h/delivery-final.md) distinguish executed coverage, independent visual acceptance, final source and owner gates. Package H retains the existing art, finite runtime ownership and source-backed work semantics.

@@ -1,0 +1,40 @@
+# Package H final delivery
+
+## Qualified source and preview
+
+The final runtime is `4695b2e6895744a0e9a5e158784699aaacc813b8`, on isolated branch `work/agent-visualizer-polish-f-20261129` in `splatter85/Autonomous-Agent-Hackathon`. The supplied G checkpoint `327ab5bd100454d3134db104f2b3f60189351dbd` remains an ancestor. The pickup was the later records-only G checkpoint `fb7ffdce9b70f725c30095f1104c3e2c07daec63`.
+
+The immutable copy is `C:\Users\splat\agent-visualizer-releases\package-h-4695b2e`.
+
+- [Workshop on Windows Splatter](http://127.0.0.1:58024/prototype/)
+- [Animation Test Studio on Windows Splatter](http://127.0.0.1:58024/prototype/test-studio.html)
+- [Live HTTP, payload and listener readback](preview-readback.json)
+
+The server binds only numeric loopback and serves that standalone directory, independent of the worktree. PID 68804 owns port58024. Existing 58021, 58022 and 58023 listeners retain PIDs 7316, 15964 and 72564. All 98 payloads match the release manifest over HTTP; the observation template remains disabled.
+
+The export has 98 canonical payloads / 13,590,645 bytes and 127 local dependency edges. Manifest SHA-256: `42c3ee96e7003d86c7d7d38978db119fd8591d200bdfaebdd0ad109f9857f70f`. [Exact frozen export closure](delivery-checks/pose-handoff-export-closure/receipt.json) verifies Git blobs; [cold and focused release checks](delivery-checks/README.md) verify actual rendering and public exports. Earlier H candidate exports remain immutable.
+
+## Qualification and review
+
+[The final quality report](../../work-notes/polish-h-closeout.md) explains the five confirmed corrections, the Atlas expression refinement, architectural causes, before/after evidence, cross-review and remaining limits. [The defect register](../../work-notes/polish-h-defect-register.md) has reproduction instructions and specific images/films.
+
+- Final source: 326/326 Node checks; 207/207 Studio actions, 27 references and 12 deferred outcomes.
+- Final independent Studio review: 171 served digest comparisons / 92 distinct paths, actual stage and public PNG review.
+- Shared-pose fix: 77 served files and all 11 painted images match the independently approved candidate; Stop preserves its frame, explicit views and restarted work take ownership.
+- Broad capture at c0a8b4c: 233 actual cases plus one cast exclusion, 3,175 stage PNGs and 754 sheets. A separate 1ab0b9c Pixel rerun has 215 PNGs / 46 sheets. These remain at their measured source pins.
+- Final native export: 662 frame intervals, maximum/P99 16.8 ms, none above 25 ms. Idle task 0.358 ms/frame; active queued-intake/Stop/Replay task 1.842 ms/frame. Post-warm repeated cleanup remains 2 documents / 3,067 nodes / 156 listeners; no temporary owners remain.
+- Prior matched A/B/B/A: 6,428 intervals at G versus c0a8b4c; 2,264 at c0a8b4c versus1ab0b9c. These are separate from the final native smoke measurement.
+
+The requested three GPT-6.2 Sol Medium helpers used exclusive file ownership and actual rendered inspection, followed by rotated non-author review. Root alone owns Git/native integration. No Astra Ultra review is claimed.
+
+## Records and publication
+
+The native campaign `agent-visualizer-polish-h` and its H1-H6 stages record bounded engineering completion. Admission and activation history, final completion, scoped NAV maintenance and exact RAM readback remain in this evidence tree. Final Git readback records the published branch tips separately from the immutable runtime. The source and evidence are published only to the established isolated branch.
+
+All 45 original native records, prior ordering and Builder selection were preserved. Preservation checks cover 17 pre-H RAM files, 59 art assets, protected source/adapters, 1,332 prior Package paths and 817 payloads across nine earlier release copies. Final native/NAV/RAM changes are additive/scoped to H and preserve prior gates and historical identities.
+
+The separate AV16 producer coverage/freshness/restart gate, AV17 owner visual acceptance, physical listening and long-session fatigue decisions stay open. Authored fixtures never count as live-source qualification. Both live contest desks and main remain at their established revisions.
+
+## Evidence retained
+
+The [inventory](../../work-notes/polish-h-animation-inventory.md), [audit instructions](../../qa/animation-audit/README.md) and [evidence index](README.md) are the entry points for future work. Full-resolution original images and native recordings are kept under `C:\Users\splat\agent-visualizer-visual-audits\package-h`, with exact manifest digests and compact reviewed examples in Git. The broad archive is 7,458 files / 6,988,024,844 bytes; its digest is `dddb41cf94f406c4b0210378b65983f743a43daa65f75bdfe661e67d9e52cc0f`. No automatic completion receipt is treated as blanket visual signoff for every image.

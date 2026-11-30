@@ -4177,6 +4177,210 @@
       "summary": "After G6, independently qualify actual shot/contact/recoil/casing/trajectory and counter10s lifecycle; regress prior G1-G5, compare performance, refresh canonical standalone export and final isolated/native delivery while preserving E/F/live desks and separate AV16/owner gates.",
       "title": "G7 - Extended qualification and final delivery",
       "type": "stage"
+    },
+    {
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": null,
+              "model": null,
+              "session": null
+            },
+            "event_id": "366f5bb4-bc86-59df-a959-df57189b900b",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-30T00:11:54.564864+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-polish-h",
+      "status": "active",
+      "summary": "Rick authorized H1-H6: expand existing capture infrastructure, inspect rendered motion with three GPT-6.2 Sol Medium reviewers, repair confirmed defects, qualify combined Workshop and publish a new immutable isolated preview. Preserve all A-G, both live desks, AV16 and owner acceptance gates.",
+      "title": "Agent Visualizer Package H - comprehensive animation and visual quality audit",
+      "type": "campaign"
+    },
+    {
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": null,
+              "model": null,
+              "session": null
+            },
+            "event_id": "96794319-c7d9-5100-9f16-0164b5453d12",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-30T00:11:54.564864+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-polish-h-h1",
+      "parent_id": "agent-visualizer-polish-h",
+      "status": "active",
+      "summary": "Extend existing utility using source inventory, logical modules, per-event/character/category/full filters, deterministic phase captures, full scene/contact close-ups, sheets and motion evidence.",
+      "title": "H1 - Expand the animation inspection utility",
+      "type": "stage"
+    },
+    {
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": null,
+              "model": null,
+              "session": null
+            },
+            "event_id": "540dfe54-b740-565c-bf5b-a86a605774f8",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-30T00:11:54.564864+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        },
+        "last_work_request": "04e25ea6c8ff41b6c2dc703a10c98ad82c3031341bf03d31bebecf2dfde5d3b5",
+        "progress": {
+          "basis": "Implementation and independent rendered reviews are underway under owner-authorized H1-H6; frozen runtime c0a8b4c, broad final captures and final delivery records remain in progress.",
+          "percent": null,
+          "updated_on": "2026-11-29"
+        }
+      },
+      "id": "agent-visualizer-polish-h-h2",
+      "parent_id": "agent-visualizer-polish-h",
+      "status": "active",
+      "summary": "Three native GPT-6.2 Sol Medium agents inspect actual rendered frames and motion for worker, background/environment and entertainment scopes, then rotate cross-review.",
+      "title": "H2 - Independent visual scrutiny",
+      "type": "stage"
+    },
+    {
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": null,
+              "model": null,
+              "session": null
+            },
+            "event_id": "01eba20b-13b7-51a4-80fe-35977232a9fd",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-30T00:11:54.564864+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        },
+        "last_work_request": "c1f0396c4cf4d427b9fae1071b18c4c19421849a07271bc9db75268186930cf1",
+        "progress": {
+          "basis": "Implementation and independent rendered reviews are underway under owner-authorized H1-H6; frozen runtime c0a8b4c, broad final captures and final delivery records remain in progress.",
+          "percent": null,
+          "updated_on": "2026-11-29"
+        }
+      },
+      "id": "agent-visualizer-polish-h-h3",
+      "parent_id": "agent-visualizer-polish-h",
+      "status": "active",
+      "summary": "Separate confirmed defects from artistic preferences, preserve before evidence and reproduction, prioritize shared architectural causes.",
+      "title": "H3 - Consolidated source-backed defect register",
+      "type": "stage"
+    },
+    {
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": null,
+              "model": null,
+              "session": null
+            },
+            "event_id": "541e963d-e218-5ae2-99e9-8c461703e066",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-30T00:11:54.564864+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        },
+        "last_work_request": "36a6913545945634c3d34db8715b09a9a4e8c19ebe05f8ad8ec45c0a7fc00263",
+        "progress": {
+          "basis": "Implementation and independent rendered reviews are underway under owner-authorized H1-H6; frozen runtime c0a8b4c, broad final captures and final delivery records remain in progress.",
+          "percent": null,
+          "updated_on": "2026-11-29"
+        }
+      },
+      "id": "agent-visualizer-polish-h-h4",
+      "parent_id": "agent-visualizer-polish-h",
+      "status": "active",
+      "summary": "Repair confirmed defects and reasonable improvements with exclusive file ownership, before/after captures and independent non-author visual verification.",
+      "title": "H4 - Repairs and visual refinement",
+      "type": "stage"
+    },
+    {
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": null,
+              "model": null,
+              "session": null
+            },
+            "event_id": "bc941482-b3b9-5aa7-bec1-3d6fd5f6ad4a",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-30T00:11:54.564864+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        },
+        "last_work_request": "c737365e16f3bf78d1e7e5719f6524209cac741dce486dd1191da1341ed3cd33",
+        "progress": {
+          "basis": "Implementation and independent rendered reviews are underway under owner-authorized H1-H6; frozen runtime c0a8b4c, broad final captures and final delivery records remain in progress.",
+          "percent": null,
+          "updated_on": "2026-11-29"
+        }
+      },
+      "id": "agent-visualizer-polish-h-h5",
+      "parent_id": "agent-visualizer-polish-h",
+      "status": "active",
+      "summary": "Representative ordinary idle/work/load/delivery/music/celebration/interrupt scenarios, pacing, cleanup and native performance; repair further confirmed defects.",
+      "title": "H5 - Combined and extended-session audit",
+      "type": "stage"
+    },
+    {
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": null,
+              "model": null,
+              "session": null
+            },
+            "event_id": "48522057-7506-5cd1-9d65-13f14da87a67",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-30T00:11:54.564864+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        },
+        "last_work_request": "e9df53ad60d3ba598546f97274da5f3a2ef8c9cc314161b4051cce5f1dee1d5d",
+        "progress": {
+          "basis": "Implementation and independent rendered reviews are underway under owner-authorized H1-H6; frozen runtime c0a8b4c, broad final captures and final delivery records remain in progress.",
+          "percent": null,
+          "updated_on": "2026-11-29"
+        }
+      },
+      "id": "agent-visualizer-polish-h-h6",
+      "parent_id": "agent-visualizer-polish-h",
+      "status": "active",
+      "summary": "Final regressions and affected visual audits, report, Studio/docs/NAV/RAM/native closeout, publish established isolated branch and new immutable preview without modifying earlier releases or live desks.",
+      "title": "H6 - Frozen qualification and isolated delivery",
+      "type": "stage"
     }
   ],
   "profile": "eutonos.tokenslang.board.v1"

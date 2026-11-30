@@ -1,0 +1,58 @@
+[
+  {
+    "character": "pixel",
+    "action": "office.country-hat",
+    "frames": 14,
+    "location": "pixel\\office.country-hat-bright",
+    "sheetPairs": 2
+  },
+  {
+    "character": "pixel",
+    "action": "office.desk-pop",
+    "frames": 19,
+    "location": "pixel\\office.desk-pop-bright",
+    "sheetPairs": 2
+  },
+  {
+    "character": "pixel",
+    "action": "office.smoke-break",
+    "frames": 27,
+    "location": "pixel\\office.smoke-break-bright",
+    "sheetPairs": 3
+  },
+  {
+    "character": "pixel",
+    "action": "pose.view-front",
+    "frames": 5,
+    "location": "pixel\\pose.view-front-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "pose.view-thinking",
+    "frames": 5,
+    "location": "pixel\\pose.view-thinking-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "work.dispatch",
+    "frames": 51,
+    "location": "pixel\\work.dispatch-bright",
+    "sheetPairs": 5
+  },
+  {
+    "character": "pixel",
+    "action": "work.overlap",
+    "frames": 87,
+    "location": "pixel\\work.overlap-bright",
+    "sheetPairs": 8
+  },
+  {
+    "character": "pixel",
+    "action": "worker.attention-intake",
+    "frames": 7,
+    "location": "pixel\\worker.attention-intake-bright",
+    "sheetPairs": 1
+  }
+]

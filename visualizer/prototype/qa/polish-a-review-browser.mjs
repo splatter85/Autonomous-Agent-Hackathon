@@ -32,25 +32,26 @@ export async function setup({baseline=checkpoint}={}){
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const url='http://127.0.0.1:'+server.address().port;
  const browser=await chromium.launch({headless:true,args:['--mute-audio','--disable-background-timer-throttling']});
- async function pageFor(version,{controlled=true,seed=.5,viewport={width:1440,height:1050},idle=false,recordVideo}={}){
+ async function pageFor(version,{controlled=true,seed=.5,viewport={width:1440,height:1050},idle=false,recordVideo,entry='',randomSequence=false}={}){
   const context=await browser.newContext({viewport,deviceScaleFactor:1,reducedMotion:'no-preference',recordVideo});
   const page=await context.newPage();
   page.on('pageerror',err=>errors.push(err.message));
   page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))errors.push(r.status()+' '+r.url())});
-  await page.addInitScript(({controlled,seed})=>{
-   Math.random=()=>seed;
+  await page.addInitScript(({controlled,seed,randomSequence})=>{
+   let randomState=(Math.floor(seed*4294967295)>>>0)||1;
+   Math.random=randomSequence?()=>{randomState^=randomState<<13;randomState^=randomState>>>17;randomState^=randomState<<5;return (randomState>>>0)/4294967296;}:()=>seed;
    if(!controlled)return;
    let queue=[],now=0;
    window.requestAnimationFrame=cb=>queue.push(cb);
-   window.__advance=async (ms,step=32)=>{
+   window.__advance=async (ms,step=32,exact=false)=>{
     for(let frame=0;frame<Math.ceil(ms/step);frame++){
-      now+=step;const old=queue;queue=[];for(const cb of old)cb(now);
+      now+=exact?Math.min(step,ms-frame*step):step;const old=queue;queue=[];for(const cb of old)cb(now);
       await Promise.resolve();await Promise.resolve();
       if(frame%32===0)await new Promise(r=>setTimeout(r,0));
     }
    };
-  },{controlled,seed});
-  await page.goto(url+'/'+version+'/prototype/',{waitUntil:'networkidle'});
+  },{controlled,seed,randomSequence});
+  await page.goto(url+'/'+version+'/prototype/'+entry,{waitUntil:'networkidle'});
   await page.waitForFunction(()=>!!window.pixelPreview,null,{polling:45});
   await page.evaluate(async({controlled,idle})=>{
     document.getElementById('idle-motion').checked=idle;

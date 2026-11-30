@@ -1,0 +1,3260 @@
+{
+  "marks": [
+    {
+      "n": 1,
+      "wallMs": 18840,
+      "phase": "Writing with the nib on the paper"
+    },
+    {
+      "n": 2,
+      "wallMs": 24337,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    }
+  ],
+  "samples": [
+    {
+      "now": 829.7999999523163,
+      "animationMs": 716.6999999999999,
+      "behavior": "",
+      "view": "left",
+      "weights": {
+        "front": 0.8389867143898531,
+        "left": 0.16101328561014697
+      },
+      "queued": 0,
+      "phase": "At rest"
+    },
+    {
+      "now": 845.7999999523163,
+      "animationMs": 733.4,
+      "behavior": "",
+      "view": "left",
+      "weights": {
+        "front": 0.7289692374981775,
+        "left": 0.27103076250182245
+      },
+      "queued": 0,
+      "phase": "At rest"
+    },
+    {
+      "now": 862.7999999523163,
+      "animationMs": 750,
+      "behavior": "",
+      "view": "left",
+      "weights": {
+        "front": 0.6050878833649218,
+        "left": 0.39491211663507825
+      },
+      "queued": 0,
+      "phase": "At rest"
+    },
+    {
+      "now": 879.7999999523163,
+      "animationMs": 766.5999999999999,
+      "behavior": "",
+      "view": "left",
+      "weights": {
+        "front": 0.4747463968508535,
+        "left": 0.5252536031491465
+      },
+      "queued": 0,
+      "phase": "At rest"
+    },
+    {
+      "now": 896.8999999761581,
+      "animationMs": 783.3,
+      "behavior": "",
+      "view": "left",
+      "weights": {
+        "front": 0.34519262253972904,
+        "left": 0.654807377460271
+      },
+      "queued": 0,
+      "phase": "At rest"
+    },
+    {
+      "now": 912.8999999761581,
+      "animationMs": 800,
+      "behavior": "",
+      "view": "left",
+      "weights": {
+        "front": 0.2253485627642512,
+        "left": 0.7746514372357488
+      },
+      "queued": 0,
+      "phase": "At rest"
+    },
+    {
+      "now": 6180.799999952316,
+      "animationMs": 6066.4,
+      "behavior": "intake",
+      "view": "left",
+      "weights": {
+        "left": 1
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6196.5,
+      "animationMs": 6083.099999999999,
+      "behavior": "intake",
+      "view": "left",
+      "weights": {
+        "left": 1
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6214.699999988079,
+      "animationMs": 6099.799999999999,
+      "behavior": "intake",
+      "view": "left",
+      "weights": {
+        "left": 0.7901234567901234,
+        "front": 0.2098765432098766
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6230.199999988079,
+      "animationMs": 6116.499999999999,
+      "behavior": "intake",
+      "view": "left",
+      "weights": {
+        "left": 0.6029060204765597,
+        "front": 0.39709397952344033
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6246.199999988079,
+      "animationMs": 6133.199999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0.39587477560934825,
+        "front": 0.6041252243906517
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6262.599999964237,
+      "animationMs": 6149.799999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0.20987654320987648,
+        "front": 0.7901234567901235
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6280.899999976158,
+      "animationMs": 6166.499999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0.07621210181779292,
+        "front": 0.9237878981822071
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6296.299999952316,
+      "animationMs": 6183.099999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0.011597939383195421,
+        "front": 0.9884020606168046
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6314.099999964237,
+      "animationMs": 6199.799999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6330,
+      "animationMs": 6216.4,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6345.899999976158,
+      "animationMs": 6233.099999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6363.799999952316,
+      "animationMs": 6249.799999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6380.599999964237,
+      "animationMs": 6266.499999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6396.099999964237,
+      "animationMs": 6283.099999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6413.799999952316,
+      "animationMs": 6299.799999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6429.5,
+      "animationMs": 6316.4,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6446.699999988079,
+      "animationMs": 6333.099999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6463.699999988079,
+      "animationMs": 6349.799999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6480.699999988079,
+      "animationMs": 6366.499999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6495.899999976158,
+      "animationMs": 6383.099999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6513.5,
+      "animationMs": 6399.799999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6529.399999976158,
+      "animationMs": 6416.4,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6547.899999976158,
+      "animationMs": 6433.099999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6563.599999964237,
+      "animationMs": 6449.799999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6579.599999964237,
+      "animationMs": 6466.4,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6596.099999964237,
+      "animationMs": 6483.099999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6613.5,
+      "animationMs": 6499.799999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6630.299999952316,
+      "animationMs": 6516.499999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6645.799999952316,
+      "animationMs": 6533.099999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6662.5,
+      "animationMs": 6549.799999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6681.599999964237,
+      "animationMs": 6566.499999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6697.199999988079,
+      "animationMs": 6583.199999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6712.699999988079,
+      "animationMs": 6599.799999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6730.299999952316,
+      "animationMs": 6616.499999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6747,
+      "animationMs": 6633.099999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6763.099999964237,
+      "animationMs": 6649.799999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6780.399999976158,
+      "animationMs": 6666.499999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6797.299999952316,
+      "animationMs": 6683.099999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6813.899999976158,
+      "animationMs": 6699.699999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "The intake prints a new assignment"
+    },
+    {
+      "now": 6835.299999952316,
+      "animationMs": 6716.4,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "Reaching for the edge of the sheet"
+    },
+    {
+      "now": 6846.599999964237,
+      "animationMs": 6733.099999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "Reaching for the edge of the sheet"
+    },
+    {
+      "now": 6862.699999988079,
+      "animationMs": 6749.799999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "Reaching for the edge of the sheet"
+    },
+    {
+      "now": 6881.5,
+      "animationMs": 6766.4,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "Reaching for the edge of the sheet"
+    },
+    {
+      "now": 6896.799999952316,
+      "animationMs": 6783.099999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "Reaching for the edge of the sheet"
+    },
+    {
+      "now": 6913.699999988079,
+      "animationMs": 6799.799999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "Reaching for the edge of the sheet"
+    },
+    {
+      "now": 6930.099999964237,
+      "animationMs": 6816.499999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "Reaching for the edge of the sheet"
+    },
+    {
+      "now": 6946.5,
+      "animationMs": 6833.099999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "Reaching for the edge of the sheet"
+    },
+    {
+      "now": 6963.899999976158,
+      "animationMs": 6849.699999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0,
+        "front": 1
+      },
+      "queued": 0,
+      "phase": "Reaching for the edge of the sheet"
+    },
+    {
+      "now": 6981.099999964237,
+      "animationMs": 6866.499999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0.000008720447239651818,
+        "front": 0.9999912795527603
+      },
+      "queued": 0,
+      "phase": "Reaching for the edge of the sheet"
+    },
+    {
+      "now": 6997.799999952316,
+      "animationMs": 6883.099999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0.0009994437382547794,
+        "front": 0.9990005562617452
+      },
+      "queued": 0,
+      "phase": "Reaching for the edge of the sheet"
+    },
+    {
+      "now": 7012.899999976158,
+      "animationMs": 6899.699999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0.0054734622851018155,
+        "front": 0.9945265377148982
+      },
+      "queued": 0,
+      "phase": "Reaching for the edge of the sheet"
+    },
+    {
+      "now": 7030.399999976158,
+      "animationMs": 6916.4,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0.015574741862604546,
+        "front": 0.9844252581373955
+      },
+      "queued": 0,
+      "phase": "Reaching for the edge of the sheet"
+    },
+    {
+      "now": 7046.699999988079,
+      "animationMs": 6933.099999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0.03275882919324302,
+        "front": 0.967241170806757
+      },
+      "queued": 0,
+      "phase": "Reaching for the edge of the sheet"
+    },
+    {
+      "now": 7062.699999988079,
+      "animationMs": 6949.699999999999,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "left": 0.0577446076033612,
+        "front": 0.9422553923966388
+      },
+      "queued": 0,
+      "phase": "Reaching for the edge of the sheet"
+    },
+    {
+      "now": 7114.099999964237,
+      "animationMs": 6999.799999999999,
+      "behavior": "",
+      "view": "front",
+      "weights": {
+        "left": 0.182486459213423,
+        "front": 0.817513540786577
+      },
+      "queued": 0,
+      "phase": "Reaching for the edge of the sheet"
+    },
+    {
+      "now": 7129.5,
+      "animationMs": 7016.4,
+      "behavior": "",
+      "view": "front",
+      "weights": {
+        "left": 0.2386397784615817,
+        "front": 0.7613602215384183
+      },
+      "queued": 0,
+      "phase": "Reaching for the edge of the sheet"
+    },
+    {
+      "now": 7146.699999988079,
+      "animationMs": 7033.099999999999,
+      "behavior": "",
+      "view": "front",
+      "weights": {
+        "left": 0.3009877772687801,
+        "front": 0.6990122227312199
+      },
+      "queued": 0,
+      "phase": "Reaching for the edge of the sheet"
+    },
+    {
+      "now": 7163.899999976158,
+      "animationMs": 7049.799999999999,
+      "behavior": "",
+      "view": "front",
+      "weights": {
+        "left": 0.36788242993990616,
+        "front": 0.6321175700600938
+      },
+      "queued": 0,
+      "phase": "Reaching for the edge of the sheet"
+    },
+    {
+      "now": 7181.5,
+      "animationMs": 7066.499999999999,
+      "behavior": "",
+      "view": "front",
+      "weights": {
+        "left": 0.4378265312824734,
+        "front": 0.5621734687175266
+      },
+      "queued": 0,
+      "phase": "Reaching for the edge of the sheet"
+    },
+    {
+      "now": 7196.099999964237,
+      "animationMs": 7083.099999999999,
+      "behavior": "",
+      "view": "left",
+      "weights": {
+        "left": 0.5087851999034662,
+        "front": 0.49121480009653384
+      },
+      "queued": 0,
+      "phase": "Reaching for the edge of the sheet"
+    },
+    {
+      "now": 7213.5,
+      "animationMs": 7099.799999999999,
+      "behavior": "",
+      "view": "left",
+      "weights": {
+        "left": 0.5799644243469979,
+        "front": 0.4200355756530021
+      },
+      "queued": 0,
+      "phase": "Reaching for the edge of the sheet"
+    },
+    {
+      "now": 7229.699999988079,
+      "animationMs": 7116.4,
+      "behavior": "",
+      "view": "left",
+      "weights": {
+        "left": 0.6488830931383942,
+        "front": 0.3511169068616058
+      },
+      "queued": 0,
+      "phase": "Reaching for the edge of the sheet"
+    },
+    {
+      "now": 7246.299999952316,
+      "animationMs": 7133.099999999999,
+      "behavior": "",
+      "view": "left",
+      "weights": {
+        "left": 0.7147947105302977,
+        "front": 0.28520528946970225
+      },
+      "queued": 0,
+      "phase": "Reaching for the edge of the sheet"
+    },
+    {
+      "now": 7263.099999964237,
+      "animationMs": 7149.699999999999,
+      "behavior": "",
+      "view": "left",
+      "weights": {
+        "left": 0.7754672683160557,
+        "front": 0.22453273168394428
+      },
+      "queued": 0,
+      "phase": "Reaching for the edge of the sheet"
+    },
+    {
+      "now": 7285.199999988079,
+      "animationMs": 7166.4,
+      "behavior": "",
+      "view": "left",
+      "weights": {
+        "left": 0.8303578535385199,
+        "front": 0.16964214646148013
+      },
+      "queued": 0,
+      "phase": "Reaching for the edge of the sheet"
+    },
+    {
+      "now": 10129.799999952316,
+      "animationMs": 10016.3,
+      "behavior": "",
+      "view": "working",
+      "weights": {
+        "front": 0.25832407989503353,
+        "left": 0.7416759201049665
+      },
+      "queued": 0,
+      "phase": "Lifting and reading the assignment"
+    },
+    {
+      "now": 10146.399999976158,
+      "animationMs": 10032.9,
+      "behavior": "",
+      "view": "working",
+      "weights": {
+        "front": 0.5110518314623238,
+        "left": 0.4889481685376762
+      },
+      "queued": 0,
+      "phase": "Lifting and reading the assignment"
+    },
+    {
+      "now": 10163.599999964237,
+      "animationMs": 10049.599999999999,
+      "behavior": "",
+      "view": "working",
+      "weights": {
+        "front": 0.7624481143023715,
+        "left": 0.23755188569762853
+      },
+      "queued": 0,
+      "phase": "Lifting and reading the assignment"
+    },
+    {
+      "now": 10230.5,
+      "animationMs": 10116.3,
+      "behavior": "",
+      "view": "working",
+      "weights": {
+        "front": 0.6690843469893515,
+        "working": 0.3309156530106485
+      },
+      "queued": 0,
+      "phase": "Lifting and reading the assignment"
+    },
+    {
+      "now": 10245.699999988079,
+      "animationMs": 10133,
+      "behavior": "",
+      "view": "working",
+      "weights": {
+        "front": 0.4088761906983357,
+        "working": 0.5911238093016643
+      },
+      "queued": 0,
+      "phase": "Lifting and reading the assignment"
+    },
+    {
+      "now": 10263.399999976158,
+      "animationMs": 10149.699999999999,
+      "behavior": "",
+      "view": "working",
+      "weights": {
+        "front": 0.1713077708120716,
+        "working": 0.8286922291879284
+      },
+      "queued": 0,
+      "phase": "Lifting and reading the assignment"
+    },
+    {
+      "now": 13579.5,
+      "animationMs": 13466.099999999999,
+      "behavior": "thinking",
+      "view": "working",
+      "weights": {
+        "front": 0.16101328561014294,
+        "working": 0.8389867143898571
+      },
+      "queued": 0,
+      "phase": "Lowering the sheet onto the work mat"
+    },
+    {
+      "now": 13595.399999976158,
+      "animationMs": 13482.8,
+      "behavior": "thinking",
+      "view": "working",
+      "weights": {
+        "front": 0.27103076250182245,
+        "working": 0.7289692374981775
+      },
+      "queued": 0,
+      "phase": "Lowering the sheet onto the work mat"
+    },
+    {
+      "now": 13612.899999976158,
+      "animationMs": 13499.5,
+      "behavior": "thinking",
+      "view": "working",
+      "weights": {
+        "front": 0.39568600000000564,
+        "working": 0.6043139999999944
+      },
+      "queued": 0,
+      "phase": "Lowering the sheet onto the work mat"
+    },
+    {
+      "now": 13630.699999988079,
+      "animationMs": 13516.099999999999,
+      "behavior": "thinking",
+      "view": "working",
+      "weights": {
+        "front": 0.5260421527919464,
+        "working": 0.47395784720805356
+      },
+      "queued": 0,
+      "phase": "Lowering the sheet onto the work mat"
+    },
+    {
+      "now": 13646.199999988079,
+      "animationMs": 13532.8,
+      "behavior": "thinking",
+      "view": "working",
+      "weights": {
+        "front": 0.6555620352821111,
+        "working": 0.3444379647178889
+      },
+      "queued": 0,
+      "phase": "Lowering the sheet onto the work mat"
+    },
+    {
+      "now": 13662.199999988079,
+      "animationMs": 13549.5,
+      "behavior": "thinking",
+      "view": "working",
+      "weights": {
+        "front": 0.7753234107012734,
+        "working": 0.22467658929872658
+      },
+      "queued": 0,
+      "phase": "Lowering the sheet onto the work mat"
+    },
+    {
+      "now": 14545.199999988079,
+      "animationMs": 14432.8,
+      "behavior": "",
+      "view": "working",
+      "weights": {
+        "front": 0.8383876086893155,
+        "working": 0.16161239131068453
+      },
+      "queued": 0,
+      "phase": "Picking up the pen"
+    },
+    {
+      "now": 14563.399999976158,
+      "animationMs": 14449.5,
+      "behavior": "",
+      "view": "working",
+      "weights": {
+        "front": 0.7282582303542765,
+        "working": 0.2717417696457235
+      },
+      "queued": 0,
+      "phase": "Picking up the pen"
+    },
+    {
+      "now": 14579.5,
+      "animationMs": 14466.199999999999,
+      "behavior": "",
+      "view": "working",
+      "weights": {
+        "front": 0.603539883948103,
+        "working": 0.396460116051897
+      },
+      "queued": 0,
+      "phase": "Picking up the pen"
+    },
+    {
+      "now": 14596.399999976158,
+      "animationMs": 14482.8,
+      "behavior": "",
+      "view": "working",
+      "weights": {
+        "front": 0.47316935529960935,
+        "working": 0.5268306447003906
+      },
+      "queued": 0,
+      "phase": "Picking up the pen"
+    },
+    {
+      "now": 14613.699999988079,
+      "animationMs": 14499.5,
+      "behavior": "",
+      "view": "working",
+      "weights": {
+        "front": 0.3436836568012803,
+        "working": 0.6563163431987197
+      },
+      "queued": 0,
+      "phase": "Picking up the pen"
+    },
+    {
+      "now": 14629.199999988079,
+      "animationMs": 14516.099999999999,
+      "behavior": "",
+      "view": "working",
+      "weights": {
+        "front": 0.22467658929873902,
+        "working": 0.775323410701261
+      },
+      "queued": 0,
+      "phase": "Picking up the pen"
+    },
+    {
+      "now": 15362,
+      "animationMs": 15249.4,
+      "behavior": "",
+      "view": "thinking",
+      "weights": {
+        "front": 0.25832407989503353,
+        "working": 0.7416759201049665
+      },
+      "queued": 0,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 15379,
+      "animationMs": 15266.099999999999,
+      "behavior": "",
+      "view": "thinking",
+      "weights": {
+        "front": 0.5126303846041583,
+        "working": 0.48736961539584167
+      },
+      "queued": 0,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 15396.199999988079,
+      "animationMs": 15282.8,
+      "behavior": "",
+      "view": "thinking",
+      "weights": {
+        "front": 0.7638139670505905,
+        "working": 0.23618603294940954
+      },
+      "queued": 0,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 15463.5,
+      "animationMs": 15349.4,
+      "behavior": "",
+      "view": "thinking",
+      "weights": {
+        "front": 0.6690843469893515,
+        "thinking": 0.3309156530106485
+      },
+      "queued": 0,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 15480,
+      "animationMs": 15366.099999999999,
+      "behavior": "",
+      "view": "thinking",
+      "weights": {
+        "front": 0.4088761906983639,
+        "thinking": 0.5911238093016361
+      },
+      "queued": 0,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 15495.599999964237,
+      "animationMs": 15382.8,
+      "behavior": "",
+      "view": "thinking",
+      "weights": {
+        "front": 0.1713077708120716,
+        "thinking": 0.8286922291879284
+      },
+      "queued": 0,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 19629.799999952316,
+      "animationMs": 19515.899999999998,
+      "behavior": "",
+      "view": "working",
+      "weights": {
+        "front": 0.2583240798950081,
+        "thinking": 0.7416759201049918
+      },
+      "queued": 0,
+      "phase": "Writing with the nib on the paper"
+    },
+    {
+      "now": 19646.5,
+      "animationMs": 19532.6,
+      "behavior": "",
+      "view": "working",
+      "weights": {
+        "front": 0.5126303846041583,
+        "thinking": 0.48736961539584167
+      },
+      "queued": 0,
+      "phase": "Writing with the nib on the paper"
+    },
+    {
+      "now": 19661.899999976158,
+      "animationMs": 19549.3,
+      "behavior": "",
+      "view": "working",
+      "weights": {
+        "front": 0.7638139670505905,
+        "thinking": 0.23618603294940954
+      },
+      "queued": 0,
+      "phase": "Writing with the nib on the paper"
+    },
+    {
+      "now": 19729.899999976158,
+      "animationMs": 19616,
+      "behavior": "",
+      "view": "working",
+      "weights": {
+        "front": 0.6675877836419193,
+        "left": 0.3324122163580807
+      },
+      "queued": 0,
+      "phase": "Writing with the nib on the paper"
+    },
+    {
+      "now": 19746,
+      "animationMs": 19632.6,
+      "behavior": "",
+      "view": "working",
+      "weights": {
+        "front": 0.4088761906983639,
+        "left": 0.5911238093016361
+      },
+      "queued": 0,
+      "phase": "Writing with the nib on the paper"
+    },
+    {
+      "now": 19762.099999964237,
+      "animationMs": 19649.2,
+      "behavior": "",
+      "view": "working",
+      "weights": {
+        "front": 0.17253401137190216,
+        "left": 0.8274659886280978
+      },
+      "queued": 0,
+      "phase": "Writing with the nib on the paper"
+    },
+    {
+      "now": 21264.299999952316,
+      "animationMs": 21149.2,
+      "behavior": "",
+      "view": "working",
+      "weights": {
+        "front": 0.25832407989505896,
+        "left": 0.741675920104941
+      },
+      "queued": 0,
+      "phase": "Writing with the nib on the paper"
+    },
+    {
+      "now": 21280,
+      "animationMs": 21165.899999999998,
+      "behavior": "",
+      "view": "working",
+      "weights": {
+        "front": 0.5126303846041583,
+        "left": 0.48736961539584167
+      },
+      "queued": 0,
+      "phase": "Writing with the nib on the paper"
+    },
+    {
+      "now": 21297.599999964237,
+      "animationMs": 21182.5,
+      "behavior": "",
+      "view": "working",
+      "weights": {
+        "front": 0.7624481143023963,
+        "left": 0.23755188569760366
+      },
+      "queued": 0,
+      "phase": "Writing with the nib on the paper"
+    },
+    {
+      "now": 21363.399999976158,
+      "animationMs": 21249.2,
+      "behavior": "",
+      "view": "working",
+      "weights": {
+        "front": 0.6690843469893244,
+        "working": 0.3309156530106756
+      },
+      "queued": 0,
+      "phase": "Writing with the nib on the paper"
+    },
+    {
+      "now": 21380.299999952316,
+      "animationMs": 21265.8,
+      "behavior": "",
+      "view": "working",
+      "weights": {
+        "front": 0.4104319999999887,
+        "working": 0.5895680000000113
+      },
+      "queued": 0,
+      "phase": "Writing with the nib on the paper"
+    },
+    {
+      "now": 21395.399999976158,
+      "animationMs": 21282.5,
+      "behavior": "",
+      "view": "working",
+      "weights": {
+        "front": 0.17253401137190216,
+        "working": 0.8274659886280978
+      },
+      "queued": 0,
+      "phase": "Writing with the nib on the paper"
+    },
+    {
+      "now": 22579.5,
+      "animationMs": 22465.8,
+      "behavior": "",
+      "view": "thinking",
+      "weights": {
+        "front": 0.2583240798950081,
+        "working": 0.7416759201049918
+      },
+      "queued": 0,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 22595.899999976158,
+      "animationMs": 22482.5,
+      "behavior": "",
+      "view": "thinking",
+      "weights": {
+        "front": 0.5126303846041583,
+        "working": 0.48736961539584167
+      },
+      "queued": 0,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 22611.799999952316,
+      "animationMs": 22499.1,
+      "behavior": "",
+      "view": "thinking",
+      "weights": {
+        "front": 0.7624481143023465,
+        "working": 0.2375518856976535
+      },
+      "queued": 0,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 22679.899999976158,
+      "animationMs": 22565.8,
+      "behavior": "",
+      "view": "thinking",
+      "weights": {
+        "front": 0.669084346989379,
+        "thinking": 0.33091565301062104
+      },
+      "queued": 0,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 22696.299999952316,
+      "animationMs": 22582.5,
+      "behavior": "",
+      "view": "thinking",
+      "weights": {
+        "front": 0.4088761906983639,
+        "thinking": 0.5911238093016361
+      },
+      "queued": 0,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 22712.599999964237,
+      "animationMs": 22599.1,
+      "behavior": "",
+      "view": "thinking",
+      "weights": {
+        "front": 0.1725340113719469,
+        "thinking": 0.8274659886280531
+      },
+      "queued": 0,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 23911.799999952316,
+      "animationMs": 23799.1,
+      "behavior": "thinking",
+      "view": "thinking",
+      "weights": {
+        "front": 0.1616123913106736,
+        "thinking": 0.8383876086893264
+      },
+      "queued": 0,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 23931.399999976158,
+      "animationMs": 23815.8,
+      "behavior": "thinking",
+      "view": "thinking",
+      "weights": {
+        "front": 0.27174176964571056,
+        "thinking": 0.7282582303542895
+      },
+      "queued": 0,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 23945.899999976158,
+      "animationMs": 23832.5,
+      "behavior": "thinking",
+      "view": "thinking",
+      "weights": {
+        "front": 0.396460116051897,
+        "thinking": 0.603539883948103
+      },
+      "queued": 0,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 23962.5,
+      "animationMs": 23849,
+      "behavior": "thinking",
+      "view": "thinking",
+      "weights": {
+        "front": 0.5260421527919464,
+        "thinking": 0.47395784720805356
+      },
+      "queued": 0,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 23979.19999998808,
+      "animationMs": 23865.8,
+      "behavior": "thinking",
+      "view": "thinking",
+      "weights": {
+        "front": 0.6563163431987061,
+        "thinking": 0.34368365680129387
+      },
+      "queued": 0,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 23995.299999952316,
+      "animationMs": 23882.399999999998,
+      "behavior": "thinking",
+      "view": "thinking",
+      "weights": {
+        "front": 0.7753234107012489,
+        "thinking": 0.22467658929875112
+      },
+      "queued": 0,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24345.399999976158,
+      "animationMs": 24232.399999999998,
+      "behavior": "intake",
+      "view": "thinking",
+      "weights": {
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24363.399999976158,
+      "animationMs": 24249.1,
+      "behavior": "intake",
+      "view": "thinking",
+      "weights": {
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24379.899999976158,
+      "animationMs": 24265.7,
+      "behavior": "intake",
+      "view": "thinking",
+      "weights": {
+        "thinking": 0.7911101224701098,
+        "front": 0.20888987752989013
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24396,
+      "animationMs": 24282.399999999998,
+      "behavior": "intake",
+      "view": "thinking",
+      "weights": {
+        "thinking": 0.6041252243906738,
+        "front": 0.3958747756093262
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24412.899999976158,
+      "animationMs": 24299.1,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0.39709397952345127,
+        "front": 0.6029060204765487
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24430.5,
+      "animationMs": 24315.7,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0.21086518419652922,
+        "front": 0.7891348158034708
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24446.599999964237,
+      "animationMs": 24332.399999999998,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0.0768099984430104,
+        "front": 0.9231900015569896
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24462.19999998808,
+      "animationMs": 24349,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0.01179474146098991,
+        "front": 0.9882052585390101
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24479.299999952316,
+      "animationMs": 24365.8,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24496,
+      "animationMs": 24382.399999999998,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24513.5,
+      "animationMs": 24399.1,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24529.899999976158,
+      "animationMs": 24415.7,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24545.599999964237,
+      "animationMs": 24432.399999999998,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24562.299999952316,
+      "animationMs": 24449.1,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24580.69999998808,
+      "animationMs": 24465.7,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24596,
+      "animationMs": 24482.399999999998,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24612,
+      "animationMs": 24499,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24629.399999976158,
+      "animationMs": 24515.7,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24645.5,
+      "animationMs": 24532.399999999998,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24662.599999964237,
+      "animationMs": 24549,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24680.19999998808,
+      "animationMs": 24565.7,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24696.299999952316,
+      "animationMs": 24582.399999999998,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24712.69999998808,
+      "animationMs": 24599,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24729,
+      "animationMs": 24615.7,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24745.399999976158,
+      "animationMs": 24632.399999999998,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24763.19999998808,
+      "animationMs": 24649.1,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24779.69999998808,
+      "animationMs": 24665.7,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24795.799999952316,
+      "animationMs": 24682.399999999998,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24811.799999952316,
+      "animationMs": 24699,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24829.099999964237,
+      "animationMs": 24715.7,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24845.69999998808,
+      "animationMs": 24732.399999999998,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24862.399999976158,
+      "animationMs": 24749.1,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24878.69999998808,
+      "animationMs": 24765.7,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24895.599999964237,
+      "animationMs": 24782.399999999998,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24913.099999964237,
+      "animationMs": 24799,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24929.5,
+      "animationMs": 24815.7,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24945.5,
+      "animationMs": 24832.399999999998,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24963.299999952316,
+      "animationMs": 24849,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24979.899999976158,
+      "animationMs": 24865.7,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 24996.399999976158,
+      "animationMs": 24882.399999999998,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 25013.899999976158,
+      "animationMs": 24899.1,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 25029.099999964237,
+      "animationMs": 24915.7,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 25045.5,
+      "animationMs": 24932.399999999998,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 25062.5,
+      "animationMs": 24949,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 25079.69999998808,
+      "animationMs": 24965.7,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 25096,
+      "animationMs": 24982.399999999998,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 25113.799999952316,
+      "animationMs": 24999.1,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 25128.899999976158,
+      "animationMs": 25015.7,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 25146.599999964237,
+      "animationMs": 25032.399999999998,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0.000008115071554515296,
+        "front": 0.9999918849284455
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 25163.599999964237,
+      "animationMs": 25049,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0.0009854472507021539,
+        "front": 0.9990145527492978
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 25179.899999976158,
+      "animationMs": 25065.7,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0.005473462285102593,
+        "front": 0.9945265377148974
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 25195.899999976158,
+      "animationMs": 25082.399999999998,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0.015574741862602992,
+        "front": 0.984425258137397
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 25212,
+      "animationMs": 25099,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0.0326328136486731,
+        "front": 0.9673671863513269
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 25229.599999964237,
+      "animationMs": 25115.7,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0.05774460760336442,
+        "front": 0.9422553923966356
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 25280,
+      "animationMs": 25165.7,
+      "behavior": "pen-adjust",
+      "view": "front",
+      "weights": {
+        "thinking": 0.18216810712255638,
+        "front": 0.8178318928774436
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 25296.099999964237,
+      "animationMs": 25182.3,
+      "behavior": "pen-adjust",
+      "view": "front",
+      "weights": {
+        "thinking": 0.23828291072819197,
+        "front": 0.761717089271808
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 25312.5,
+      "animationMs": 25199,
+      "behavior": "pen-adjust",
+      "view": "front",
+      "weights": {
+        "thinking": 0.30059948277278625,
+        "front": 0.6994005172272137
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 25329.899999976158,
+      "animationMs": 25215.7,
+      "behavior": "pen-adjust",
+      "view": "front",
+      "weights": {
+        "thinking": 0.36747122761599815,
+        "front": 0.6325287723840018
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 25346.599999964237,
+      "animationMs": 25232.399999999998,
+      "behavior": "pen-adjust",
+      "view": "front",
+      "weights": {
+        "thinking": 0.43740176960051724,
+        "front": 0.5625982303994828
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 25363.69999998808,
+      "animationMs": 25249,
+      "behavior": "pen-adjust",
+      "view": "thinking",
+      "weights": {
+        "thinking": 0.5083567001369717,
+        "front": 0.49164329986302835
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 25380.599999964237,
+      "animationMs": 25265.7,
+      "behavior": "pen-adjust",
+      "view": "thinking",
+      "weights": {
+        "thinking": 0.5795420938804522,
+        "front": 0.4204579061195478
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 25396.099999964237,
+      "animationMs": 25282.399999999998,
+      "behavior": "pen-adjust",
+      "view": "thinking",
+      "weights": {
+        "thinking": 0.6488830931383868,
+        "front": 0.35111690686161323
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 25412,
+      "animationMs": 25299,
+      "behavior": "pen-adjust",
+      "view": "thinking",
+      "weights": {
+        "thinking": 0.7144132061141143,
+        "front": 0.2855867938858857
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 25429.19999998808,
+      "animationMs": 25315.7,
+      "behavior": "pen-adjust",
+      "view": "thinking",
+      "weights": {
+        "thinking": 0.7754672683160617,
+        "front": 0.22453273168393828
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 25446,
+      "animationMs": 25332.399999999998,
+      "behavior": "pen-adjust",
+      "view": "thinking",
+      "weights": {
+        "thinking": 0.8303578535385144,
+        "front": 0.16964214646148557
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 26846.69999998808,
+      "animationMs": 26732.3,
+      "behavior": "",
+      "view": "working",
+      "weights": {
+        "front": 0.2583240798950081,
+        "left": 0.7416759201049918
+      },
+      "queued": 1,
+      "phase": "Writing with the nib on the paper"
+    },
+    {
+      "now": 26863.399999976158,
+      "animationMs": 26749,
+      "behavior": "",
+      "view": "working",
+      "weights": {
+        "front": 0.5126303846041583,
+        "left": 0.48736961539584167
+      },
+      "queued": 1,
+      "phase": "Writing with the nib on the paper"
+    },
+    {
+      "now": 26878.899999976158,
+      "animationMs": 26765.6,
+      "behavior": "",
+      "view": "working",
+      "weights": {
+        "front": 0.7624481143023465,
+        "left": 0.2375518856976535
+      },
+      "queued": 1,
+      "phase": "Writing with the nib on the paper"
+    },
+    {
+      "now": 26945.099999964237,
+      "animationMs": 26832.3,
+      "behavior": "",
+      "view": "working",
+      "weights": {
+        "front": 0.669084346989379,
+        "working": 0.33091565301062104
+      },
+      "queued": 1,
+      "phase": "Writing with the nib on the paper"
+    },
+    {
+      "now": 26963.5,
+      "animationMs": 26849,
+      "behavior": "",
+      "view": "working",
+      "weights": {
+        "front": 0.4088761906983639,
+        "working": 0.5911238093016361
+      },
+      "queued": 1,
+      "phase": "Writing with the nib on the paper"
+    },
+    {
+      "now": 26978.69999998808,
+      "animationMs": 26865.6,
+      "behavior": "",
+      "view": "working",
+      "weights": {
+        "front": 0.1725340113719469,
+        "working": 0.8274659886280531
+      },
+      "queued": 1,
+      "phase": "Writing with the nib on the paper"
+    },
+    {
+      "now": 29779.599999964237,
+      "animationMs": 29665.5,
+      "behavior": "",
+      "view": "thinking",
+      "weights": {
+        "front": 0.25972721854498765,
+        "working": 0.7402727814550123
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 29795.5,
+      "animationMs": 29682.2,
+      "behavior": "",
+      "view": "thinking",
+      "weights": {
+        "front": 0.5142088257763752,
+        "working": 0.48579117422362483
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 29812.19999998808,
+      "animationMs": 29698.899999999998,
+      "behavior": "",
+      "view": "thinking",
+      "weights": {
+        "front": 0.7651773704621466,
+        "working": 0.23482262953785338
+      },
+      "queued": 1,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 29846.399999976158,
+      "animationMs": 29732.1,
+      "behavior": "intake",
+      "view": "thinking",
+      "weights": {
+        "front": 0.9466880000000055,
+        "working": 0.053311999999994475
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 29861.799999952316,
+      "animationMs": 29748.899999999998,
+      "behavior": "intake",
+      "view": "thinking",
+      "weights": {
+        "front": 0.9466880000000055,
+        "working": 0.053311999999994475
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 29879,
+      "animationMs": 29765.5,
+      "behavior": "intake",
+      "view": "thinking",
+      "weights": {
+        "thinking": 0.7901234567901234,
+        "front": 0.2098765432098766
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 29895.599999964237,
+      "animationMs": 29782.2,
+      "behavior": "intake",
+      "view": "thinking",
+      "weights": {
+        "thinking": 0.6029060204765484,
+        "front": 0.39709397952345155
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 29913.899999976158,
+      "animationMs": 29798.8,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0.39709397952345127,
+        "front": 0.6029060204765487
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 29930.19999998808,
+      "animationMs": 29815.5,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0.20987654320987648,
+        "front": 0.7901234567901235
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 29946.599999964237,
+      "animationMs": 29832.2,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0.07621210181778748,
+        "front": 0.9237878981822125
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 29962.399999976158,
+      "animationMs": 29848.899999999998,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0.011403188180211798,
+        "front": 0.9885968118197882
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 29979.599999964237,
+      "animationMs": 29865.5,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 29996.19999998808,
+      "animationMs": 29882.2,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30012.399999976158,
+      "animationMs": 29898.8,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30030.899999976158,
+      "animationMs": 29915.5,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30045.5,
+      "animationMs": 29932.2,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30063.799999952316,
+      "animationMs": 29948.899999999998,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30080.099999964237,
+      "animationMs": 29965.5,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30095.399999976158,
+      "animationMs": 29982.2,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30112.299999952316,
+      "animationMs": 29998.8,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30129.799999952316,
+      "animationMs": 30015.5,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30145.69999998808,
+      "animationMs": 30032.2,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30161.599999964237,
+      "animationMs": 30048.899999999998,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30179.399999976158,
+      "animationMs": 30065.5,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30195.299999952316,
+      "animationMs": 30082.2,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30212.099999964237,
+      "animationMs": 30098.8,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30229.5,
+      "animationMs": 30115.5,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30245.399999976158,
+      "animationMs": 30132.2,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30262,
+      "animationMs": 30148.8,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30278.799999952316,
+      "animationMs": 30165.5,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30295.19999998808,
+      "animationMs": 30182.2,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30311.69999998808,
+      "animationMs": 30198.8,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30328.599999964237,
+      "animationMs": 30215.5,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30345.5,
+      "animationMs": 30232.2,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30363,
+      "animationMs": 30248.8,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30379.19999998808,
+      "animationMs": 30265.5,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30395.5,
+      "animationMs": 30282.2,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30412,
+      "animationMs": 30298.8,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30428.69999998808,
+      "animationMs": 30315.5,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30445.5,
+      "animationMs": 30332.2,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30462.19999998808,
+      "animationMs": 30348.899999999998,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30478.399999976158,
+      "animationMs": 30365.5,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30495.899999976158,
+      "animationMs": 30382.1,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30512,
+      "animationMs": 30398.8,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30529.299999952316,
+      "animationMs": 30415.5,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30546.099999964237,
+      "animationMs": 30432.2,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30563.299999952316,
+      "animationMs": 30448.8,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30578.599999964237,
+      "animationMs": 30465.5,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30595.299999952316,
+      "animationMs": 30482.1,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30613.5,
+      "animationMs": 30498.899999999998,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30629.899999976158,
+      "animationMs": 30515.5,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0,
+        "front": 1
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30645.69999998808,
+      "animationMs": 30532.2,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0.000008720447239651818,
+        "front": 0.9999912795527603
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30663.099999964237,
+      "animationMs": 30548.8,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0.0009994437382546684,
+        "front": 0.9990005562617453
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30679.899999976158,
+      "animationMs": 30565.5,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0.005515473314690378,
+        "front": 0.9944845266853096
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30695.299999952316,
+      "animationMs": 30582.2,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0.015655394557107294,
+        "front": 0.9843446054428927
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30711.899999976158,
+      "animationMs": 30598.899999999998,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0.032885132312071685,
+        "front": 0.9671148676879283
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30728.799999952316,
+      "animationMs": 30615.399999999998,
+      "behavior": "intake",
+      "view": "front",
+      "weights": {
+        "thinking": 0.05774460760335809,
+        "front": 0.9422553923966419
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30778.899999976158,
+      "animationMs": 30665.5,
+      "behavior": "pen-adjust",
+      "view": "front",
+      "weights": {
+        "thinking": 0.182486459213423,
+        "front": 0.817513540786577
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30795.799999952316,
+      "animationMs": 30682.1,
+      "behavior": "pen-adjust",
+      "view": "front",
+      "weights": {
+        "thinking": 0.23863977846157525,
+        "front": 0.7613602215384248
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30812.19999998808,
+      "animationMs": 30698.8,
+      "behavior": "pen-adjust",
+      "view": "front",
+      "weights": {
+        "thinking": 0.3009877772687769,
+        "front": 0.6990122227312231
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30829.099999964237,
+      "animationMs": 30715.5,
+      "behavior": "pen-adjust",
+      "view": "front",
+      "weights": {
+        "thinking": 0.36788242993990616,
+        "front": 0.6321175700600938
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30845.19999998808,
+      "animationMs": 30732.2,
+      "behavior": "pen-adjust",
+      "view": "front",
+      "weights": {
+        "thinking": 0.43782653128247695,
+        "front": 0.562173468717523
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30862.299999952316,
+      "animationMs": 30748.8,
+      "behavior": "pen-adjust",
+      "view": "thinking",
+      "weights": {
+        "thinking": 0.5087851999034619,
+        "front": 0.49121480009653806
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30879,
+      "animationMs": 30765.5,
+      "behavior": "pen-adjust",
+      "view": "thinking",
+      "weights": {
+        "thinking": 0.5799644243469979,
+        "front": 0.4200355756530021
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30895.5,
+      "animationMs": 30782.2,
+      "behavior": "pen-adjust",
+      "view": "thinking",
+      "weights": {
+        "thinking": 0.6492895112091125,
+        "front": 0.3507104887908875
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30913,
+      "animationMs": 30798.8,
+      "behavior": "pen-adjust",
+      "view": "thinking",
+      "weights": {
+        "thinking": 0.7147947105302941,
+        "front": 0.2852052894697059
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30929,
+      "animationMs": 30815.5,
+      "behavior": "pen-adjust",
+      "view": "thinking",
+      "weights": {
+        "thinking": 0.7758154673647886,
+        "front": 0.22418453263521143
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30945.5,
+      "animationMs": 30832.2,
+      "behavior": "pen-adjust",
+      "view": "thinking",
+      "weights": {
+        "thinking": 0.8306657414503549,
+        "front": 0.16933425854964512
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30979.599999964237,
+      "animationMs": 30865.5,
+      "behavior": "pen-adjust",
+      "view": "thinking",
+      "weights": {
+        "front": 0.4088761906983639,
+        "thinking": 0.5911238093016361
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 30995.399999976158,
+      "animationMs": 30882.1,
+      "behavior": "pen-adjust",
+      "view": "thinking",
+      "weights": {
+        "front": 0.1725340113719469,
+        "thinking": 0.8274659886280531
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 31612,
+      "animationMs": 31498.8,
+      "behavior": "look-up",
+      "view": "thinking",
+      "weights": {
+        "front": 0.16101328561014294,
+        "thinking": 0.8389867143898571
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 31628.5,
+      "animationMs": 31515.399999999998,
+      "behavior": "look-up",
+      "view": "thinking",
+      "weights": {
+        "front": 0.2703202802157593,
+        "thinking": 0.7296797197842406
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 31645.299999952316,
+      "animationMs": 31532.1,
+      "behavior": "look-up",
+      "view": "thinking",
+      "weights": {
+        "front": 0.39491211663506676,
+        "thinking": 0.6050878833649332
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    },
+    {
+      "now": 31663.099999964237,
+      "animationMs": 31548.8,
+      "behavior": "look-up",
+      "view": "thinking",
+      "weights": {
+        "front": 0.5260421527919464,
+        "thinking": 0.47395784720805356
+      },
+      "queued": 2,
+      "phase": "Considering the assignment with the pen clear of the paper"
+    }
+  ],
+  "source": {
+    "visualizer/prototype/index.html": "ad38a6bf5205eccd9a8d078cd386a48f1c5144abbf25bfd52d1f88cdf68ae5e2",
+    "visualizer/prototype/styles.css": "d1d4f4d25ecaf2b14101a286d72cead5e48869ccd5efc996a44ad597deb7b1d0",
+    "visualizer/prototype/c18-ledger.css": "e6369775253251d2bf03e6f14bec2e7d592261defd2248cd9ffe270b40219d97",
+    "visualizer/prototype/c18-controls.css": "b985f6cbb88d378f1806a68ae670cc022a1adbb4596f93c50a498e1c8b298eb0",
+    "visualizer/prototype/polish.css": "89211fe1d733344b410d6361c95e1d7d4b0e470df3ebacc7901568638f4751b6",
+    "visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg": "37007858b0f0e36d354ac445a2b4fc9e5947586a6bab405c5f12906eb2bdb260",
+    "visualizer/prototype/app.js": "c5da24b69d1a4323b05bca0e3e3b286be83a56546fbffc34c6de385a890c7713",
+    "visualizer/assets/continuation-20261127/cast-and-room/nexus-portrait.png": "af2d55e7e593f955115bc4948e2ea132df88b6284a0e93d926bc3c19f509a85c",
+    "visualizer/assets/continuation-20261127/cast-and-room/atlas-portrait.png": "dee9899ddaff9d29508afbff26ab0188030f75279517062899a769e845ccccf8",
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-portrait.png": "667e356ae5de76f8930555f7642e8fb45392ee745389c59b691718368d610602",
+    "visualizer/assets/recovered-20261127/bright-room-intake-role-panels.jpeg": "b907612aa28c3250a91790ffc324681e897fb3bce7ea6a79fe16d2dd60af7495",
+    "visualizer/assets/continuation-20261127/cast-and-room/study-registered.png": "d96df1b2865fddd1baae6c87cdcfc156165e4a883a3a069ee7e8344a3534e775",
+    "visualizer/prototype/receiving-equipment.mjs": "ef204cd773910675f543e16c93074ab86bd0da467b9a8877e63ead90f893774d",
+    "visualizer/prototype/receiving-delivery.mjs": "3f9505f626874e2e216d06bb8d623d92ef1c2f51a44412c54682788624475e6a",
+    "visualizer/prototype/receiving-arrivals.mjs": "08562a2f260b66d3db0ea073c3a53b6f401216e440663bcd4628f107ae057c58",
+    "visualizer/prototype/receiving-couriers.mjs": "33daa318efcccee27bee1d910f17dde79d0d0d812ae3b07ef896244b6a86f2ef",
+    "visualizer/prototype/entertainment-director.mjs": "82e1a31b9a5e43175843063bab5f7dc1fab0f946e36761cb7c6d15d3094c55c1",
+    "visualizer/prototype/presentation-camera.mjs": "fdad4ed7e36b722dd6b3734ccd994bbb154c64a8a549f7d1e8b760b8cfc099f3",
+    "visualizer/prototype/desk-props.mjs": "59db17ab824ed8e778b5238761dedfa2b3134e826db3eff734c2511472182a74",
+    "visualizer/prototype/physical-status.mjs": "d24f0d33db336cf2e808b5e72f92e7bc7b27bb08f98bc919985b1ef61c5ea412",
+    "visualizer/prototype/presentation-shots.mjs": "818b669d1cdcad361610b8c7bd4d8f2566fac661ea86a602882c14effdbb1b14",
+    "visualizer/prototype/desk-gestures.mjs": "4f2f94e17526b2bdd62a9756bdedf79945e88e1ae9d8014a9f6713959e784e9d",
+    "visualizer/prototype/desk-policy.mjs": "25eeedb5ee3a2055d2998aff71fe1adfbf953fbb493458d9dd9dd35264aaa260",
+    "visualizer/prototype/character-audio-polish.mjs": "db6a7e2a55889fcfe384d9905c1ef7e1e22cf41d06ca6e765ebb86d57a6ebcfc",
+    "visualizer/prototype/atmosphere.mjs": "6203764c217f7720ce3d3fb29cb0e312712d24600ed9441c3cf146ba7fa34402",
+    "visualizer/prototype/mechanical-polish.mjs": "5e40f9ce3e13ad2aeb329ccbd787b596c1144530ecacafc8c40975ec5a6221eb",
+    "visualizer/prototype/polish.mjs": "3338dcff45771c54d1e72d6b83729d2f4a5a48a75a3b914081c4d27cbb14746b",
+    "visualizer/prototype/sandbox-control.mjs": "ac29502f5a003a8d69041bc001c7c03edb59875c6106ea9c99552c44f540e416",
+    "visualizer/prototype/scene.js": "622edc6ff767573e8752720ea5de5178b3bfb3ec702e87703024ab777d631c37",
+    "visualizer/prototype/pixel-rig.js": "77ccee63fe42e2d2f7338c45025a5ebc76051ff11fd4b475342a3b178322e3a0",
+    "visualizer/prototype/preview-state.js": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+    "visualizer/prototype/pixel-head.js": "964e3ef820a4cdbe2bff31f45deeda55cede2ae1fc34cf78deb6619338077305",
+    "visualizer/prototype/motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+    "visualizer/prototype/observations.js": "12359961cd6e3a15856dcc6bb28bc70b1e6e7304a169123a122a3024cc7832e0",
+    "visualizer/prototype/c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+    "visualizer/prototype/work-list.js": "4d5a463aaaec82de5c545cc5629232ebcd460eda492b0efe4fd07307c88f9867",
+    "visualizer/prototype/awareness.js": "43e40ea375c6f378613ba46eccd9f087f51cf2883ecde85cbeb7f53a90bbb541",
+    "visualizer/prototype/sound.js": "1b2d3a7c91224f528b93b78493326652611ff91a37a6a3513998d9ed7246ecc7",
+    "visualizer/prototype/appearance.js": "a1d63b7119f29aa0fffda2edc46ce518629a2c22b29edcb0f0162bead9594782",
+    "visualizer/prototype/environment.js": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+    "visualizer/prototype/living-workshop.mjs": "dd29caa51f292c5c0e7b79c89f3607c2a4a0b01c78eacb26e38b7bf13e936bd2",
+    "visualizer/prototype/worker-attachments.mjs": "f6b7913b51e76cc3f8787d386eb362af09282f13b56b1029bd8adb7a11140583",
+    "visualizer/prototype/country-wardrobe.mjs": "36f2d2ecfbcef0ad94f8fee626b5be9497e83f65d33aea72c602bf58744db02e",
+    "visualizer/prototype/automatic-dj.mjs": "53b5daeb22948936585e6a7ed6bf345fbfa7fd3db906211eb8dbbf742f5877b6",
+    "visualizer/prototype/observation-feed.mjs": "6da8772c84637e7874b97c2ccccea7deb67aec53ead41aacf54518b6dbc0a351",
+    "visualizer/prototype/grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+    "visualizer/prototype/office-comedy.mjs": "235aa21d90e2e9dba623b289cf00a455247bb7004c8e146372c31df55c761ec4",
+    "visualizer/prototype/scene-finishing.js": "d8f306b10af3f3e4d8e4b9c595a387db855d9e35e046b0f3c4c33e5412204ce5",
+    "visualizer/prototype/personality.js": "f720e6b83cac30c24237280c8ca4164566eea296ff503652e5f48b1709ef8e68",
+    "visualizer/prototype/cowboy-hats.mjs": "a25477d0302168945dc6b28590b9c6f1fda2e272aa2ab406f3ea6552b4d03ef2",
+    "visualizer/prototype/hat-dressing.mjs": "23525be3b25fb27cbe62df6cf2e73ba5110bf7499528f3ec57d9328c1c8354a6",
+    "visualizer/prototype/office-story-audio.mjs": "db579ad33a5bbff54cc48bc35ab3d7a560c527b680fa167f8d584c5696a6095e",
+    "visualizer/prototype/colleague-exchange.mjs": "18c69722d546e14481a2345825dd4c9bbcd4301449cba84903f4b66fd07f9697",
+    "visualizer/prototype/background-colleagues.mjs": "69093b7abb9dde1e45a8535c5beb2606ea0ee10125b005ce8ac7718a37e590b6",
+    "visualizer/prototype/office-stories.mjs": "05c993708ce82fc524b5d1d9f3325d18e9f5ab557033aced53613d11ab4d28f9",
+    "visualizer/prototype/office-boss.mjs": "f9416e51c388a43358985a458c45a78248c6406556b7ced8bbbe9a30064eaa93",
+    "visualizer/prototype/office-vehicles.mjs": "734349a2e6ef132eed973135299e311779f111c86e8dd98c2ba05bac1eee6d31",
+    "visualizer/prototype/desk-pop-shot.mjs": "ab4d494666a85bd5f66ef14296c3c65cfc8839d908a46d91bc4be85add7a4edb",
+    "visualizer/prototype/desk-pop-board.mjs": "f12e0fbedc62eaec5c1038aaa798b7609b6b8204573db400155c084b012aa150",
+    "visualizer/prototype/automatic-dj-core.mjs": "bd744ce75be9d4d3aeb2f8872234875ee7e6c638551de0f1262146f65f748d72",
+    "visualizer/prototype/music-tags.mjs": "9a7aca22c16f3476eb893f862393c0188a4d4550ac385eb78e0cf50063687f39",
+    "visualizer/prototype/c18-dj-library.mjs": "de3863427aa2df36e54566c4c715304d693f957c81596b71ce817571c8fcb4bf",
+    "visualizer/prototype/music-motion.mjs": "03467f90a8a2b4ab30def3c794f9330ca8dbcf95096652b74a07e49dbdae5991",
+    "visualizer/prototype/ceiling-impact.mjs": "aa869271b3c5657459c8aee886d3930c13065adead02476f5a47bb7200a7a3c2",
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-left.png": "3d4e5c65d9d708cd02d3375abcb791d6091858de30369924947010a850e242ad",
+    "visualizer/assets/recovered-20261127/pixel-armless-body-with-head.jpeg": "3604581b82be629799e0c212685472a920ffa1a3b24e224378cca194d649e9df",
+    "visualizer/prototype/observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-right.png": "ca3bcd08ff47c57b3fb74ac4013757015d201f7ae9b37cb54dd2289236261793",
+    "visualizer/assets/recovered-20261127/shared-chair-brown-brass.png": "4de5eed93e13c081d090036dc3629d4e2ae0e2a61b3a5bdc528162d758eacd31",
+    "visualizer/assets/generated-20261127/pixel-front-expression-study-v1.png": "7c909f869336b3947e0ee03195f4c9ca2d1489e65a0bebbe76413025c4c5c991",
+    "visualizer/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png": "602f74cbaa99d31900fde944689c68670679f3929cf732fabec39d3576cb77c8",
+    "visualizer/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png": "c949e0868ca369909d9d06911ce68cee62169ad057f657013c9a1514a98e9ef6",
+    "visualizer/assets/generated-20261127/pixel-head-down-working-v1.png": "cfbdaf40fd1a31207af854e5565d2ddecab4f325a3c63c81c4d8f740eac210ef",
+    "visualizer/assets/generated-20261127/pixel-head-down-thinking-hard-v1.png": "e41b7e989dd7b411fb2d3fa14d988d5c2a86382b77faeca9f0102b344ebe7db6",
+    "visualizer/assets/c18-environments/observatory.webp": "44b64d0e09eac0a5bda3d28358e710aa9a2ab380125555cab0cc7db6c6d0ce95",
+    "visualizer/assets/c18-environments/conservatory.webp": "8eda962797984c8649e928561df8705a82fb9afdc586a7580b2b13fc73a8a40d",
+    "visualizer/prototype/automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f"
+  },
+  "browser": "156.0.8078.4"
+}

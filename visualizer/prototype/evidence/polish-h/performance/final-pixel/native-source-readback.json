@@ -1,0 +1,19 @@
+{
+  "passedNativeSourceAndTimingReadback": true,
+  "nativeReceiptSha256": "fbb507bbdb9c7f13e0c6bb5a78987d91e3fc726f60e5e016295e618da276d34f",
+  "scope": "8 completed native runs. Initial controlled-baseline settling assertion is preserved in original receipt.",
+  "nativeRuns": 8,
+  "nativeIntervals": 2264,
+  "exactGitReadback": {
+    "base": {
+      "pin": "c0a8b4c15de4ae045a6a22e9582397a16da33ec5",
+      "payloads": 77,
+      "bytes": 9838760
+    },
+    "current": {
+      "pin": "1ab0b9ca95767dbed7aa8f52d3c8acdf6108b1c9",
+      "payloads": 77,
+      "bytes": 9840838
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "root": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h",
+  "directories": [
+    "studio-final-review",
+    "studio-wardrobe-proof",
+    "motion-final-review"
+  ],
+  "manifest": "studio-final-review-files.sha256.json",
+  "manifestSha256": "627416be4c8c375e585c5c158da8f22fa565c4096ed1f578ef0f8c545264d175",
+  "totals": {
+    "files": 79,
+    "bytes": 102507890
+  },
+  "receipts": {
+    "studio-final-review/receipt.json": "3cda3630f739b2fa4d1d8f6fe24f4d9378ccbd793a592be2579fc4ecc63ef40c",
+    "studio-wardrobe-proof/receipt.json": "bcd436b0c65c39839bb542f9a703485bd2afed06bd4cf2d5c151dde40713b370",
+    "motion-final-review/audit.json": "7531ba5aeadd024254caa938b8f1ed42a9c3882c4becf3090f162e2e2d535a7e",
+    "motion-final-review/motion-index.json": "2111a9c4e8aa28c8be202d39eed546f697d1996beb2acd0cf0f3ef85b4f14d12",
+    "motion-final-review/pixel/office.popper-bright/receipt.json": "9aecbb45205baf881579aef248ce6f10da1be0a833a1101e211d05dc3c6d1c71"
+  }
+}

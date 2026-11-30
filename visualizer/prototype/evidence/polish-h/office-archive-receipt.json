@@ -1,0 +1,1097 @@
+﻿{
+    "version":  1,
+    "host":  "SPLATTER",
+    "archive":  "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\office",
+    "manifestSha256":  "39eeeec4cb0a7174437151e2be489cd03f405785cda7902a1ce2291736095110",
+    "baseline":  "327ab5bd100454d3134db104f2b3f60189351dbd",
+    "archiveFiles":  155,
+    "archiveBytes":  69727691,
+    "worktreeKeep":  31,
+    "files":  [
+                  {
+                      "relativePath":  "before-office/courier/bright-receiving-bolt-normal.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/courier/bright-receiving-bolt-normal.jpg",
+                      "sha256":  "e4c9821ba34281263c2313371ba2ecbddde133dfb69452e65601b3666edf6416",
+                      "bytes":  243490,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/courier/bright-receiving-email.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/courier/bright-receiving-email.jpg",
+                      "sha256":  "cd36fd413773f1b894d9595f617ac271d8ad356eba5eb2fc9a44dc0d1b610b5b",
+                      "bytes":  243606,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/courier/bright-receiving-tank-funny-b.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/courier/bright-receiving-tank-funny-b.jpg",
+                      "sha256":  "a375d109311ff61ca5d5510392f3f6247f5a92e1f60628b4a9363e1b22359051",
+                      "bytes":  289825,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/courier/bright-receiving-zip-funny-a.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/courier/bright-receiving-zip-funny-a.jpg",
+                      "sha256":  "128ad2435df282203575517f5b62240e029b61fc981feffea8cb6dbc0036722f",
+                      "bytes":  313172,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/courier/conservatory-receiving-email.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/courier/conservatory-receiving-email.jpg",
+                      "sha256":  "d3967e1aac81ec9617ad913b50be23285ca1c2b7830d9c58db8749ba40ecc9f1",
+                      "bytes":  310884,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/courier/conservatory-receiving-reginald-funny-b.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/courier/conservatory-receiving-reginald-funny-b.jpg",
+                      "sha256":  "711723f26ea976f688093a7b2fbd95b1140f3b62bc9f01991d08ea0334bd7efc",
+                      "bytes":  346792,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/courier/conservatory-receiving-tank-funny-a.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/courier/conservatory-receiving-tank-funny-a.jpg",
+                      "sha256":  "c7ba726a69afd41ea85c2630132f5493d025360898738d0602c4ae3c55d814bb",
+                      "bytes":  348023,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/courier/conservatory-receiving-zip-normal.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/courier/conservatory-receiving-zip-normal.jpg",
+                      "sha256":  "bff009de5d33ce6e30713a89fa0fbb7c90713456133a29ada6fc48b728521066",
+                      "bytes":  264226,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/courier/observatory-receiving-bolt-funny-b.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/courier/observatory-receiving-bolt-funny-b.jpg",
+                      "sha256":  "4d46807d243a2d1b761e65a7b07762c313aa67954f022a79e1c323fb0bc3eb95",
+                      "bytes":  325708,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/courier/observatory-receiving-email.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/courier/observatory-receiving-email.jpg",
+                      "sha256":  "0a297daffb30a52cc71c3370b96e38f05de2724201da5489351060dbdbad853d",
+                      "bytes":  266261,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/courier/observatory-receiving-reginald-funny-a.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/courier/observatory-receiving-reginald-funny-a.jpg",
+                      "sha256":  "fccd53c965babdb1b351a91bf555565357234bf0a7c4958324739f8ad6cf0cfe",
+                      "bytes":  286812,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/courier/observatory-receiving-tank-normal.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/courier/observatory-receiving-tank-normal.jpg",
+                      "sha256":  "d692195a053073d3655a88046711162fa9c1426a470511a73b061cf30b314ba7",
+                      "bytes":  252271,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/courier/receipt.json",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/courier/receipt.json",
+                      "sha256":  "d62e8ee564dd1cff0f60a943ca11a95ac5a687c164ec307ed3b008a010df000f",
+                      "bytes":  228686,
+                      "retainedInWorktree":  true
+                  },
+                  {
+                      "relativePath":  "before-office/courier/representative-couriers.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/courier/representative-couriers.jpg",
+                      "sha256":  "aee209d1f0e5a1b53d4508eeba57643cfde910c9316b01f89eed9c107530ed8b",
+                      "bytes":  253803,
+                      "retainedInWorktree":  true
+                  },
+                  {
+                      "relativePath":  "before-office/courier/study-receiving-bolt-funny-a.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/courier/study-receiving-bolt-funny-a.jpg",
+                      "sha256":  "bbbf2c576670061ee66a5aa733d7173a6b18a92e5a1dc9d66afbf6eee2661e21",
+                      "bytes":  296816,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/courier/study-receiving-email.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/courier/study-receiving-email.jpg",
+                      "sha256":  "c4549cec8bb6d8f409b129eb0885e7b02f616ddf408511293b694f0ed99f7771",
+                      "bytes":  273667,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/courier/study-receiving-reginald-funny-b-reduced.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/courier/study-receiving-reginald-funny-b-reduced.jpg",
+                      "sha256":  "4b0c27f4676f0144c578b34d7fdc78385e8ab928db3b17914a1e9fb51e77bbd2",
+                      "bytes":  153777,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/courier/study-receiving-reginald-normal.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/courier/study-receiving-reginald-normal.jpg",
+                      "sha256":  "17caa14dd1b4181c75e691a4ec5bc35dc3f000c11cef19f6e6f1db0ff4ece9c9",
+                      "bytes":  295744,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/courier/study-receiving-zip-funny-b.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/courier/study-receiving-zip-funny-b.jpg",
+                      "sha256":  "96e0ea3b9253b0b467e3a84a494c90aeb4276b69f4acbf6e4b40eb44a81d8a68",
+                      "bytes":  332408,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/bright-environment-desk-maple.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/bright-environment-desk-maple.jpg",
+                      "sha256":  "fabf86a640081c56c40ce4c5d411d4a65a981f482092320dd78cb173a455aa54",
+                      "bytes":  49682,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/bright-environment-desk-slate.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/bright-environment-desk-slate.jpg",
+                      "sha256":  "c32ce5a2ea3495b5ae4409315a79a366102c5d502634eea4f68eede1f37e1ac4",
+                      "bytes":  47444,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/bright-environment-inbound-classic.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/bright-environment-inbound-classic.jpg",
+                      "sha256":  "f75fa828d2b687ff3771fe8ee847d32b3adaf354c2c6b33dd7bc1078c0442b90",
+                      "bytes":  50163,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/bright-environment-inbound-industrial.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/bright-environment-inbound-industrial.jpg",
+                      "sha256":  "b73fef4e71e74deca218575d998033a6136fc4e3734b4d8a93ba678596c2b26f",
+                      "bytes":  49771,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/bright-environment-inbound-transit.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/bright-environment-inbound-transit.jpg",
+                      "sha256":  "563cd81ed306b50f4bf279897763d135b729f88405fa5a45507d6f31784bdd15",
+                      "bytes":  50265,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/bright-environment-machine-industrial.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/bright-environment-machine-industrial.jpg",
+                      "sha256":  "22c7fd5dd5e8e377d48bd1e1e270f94ffbb46e131d3e0b9afeab944b497117ce",
+                      "bytes":  50586,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/bright-environment-machine-retro.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/bright-environment-machine-retro.jpg",
+                      "sha256":  "5907ff6085247c21bf481655e22111bb6ee73c2a62805b2fe3a3d32a760af6d3",
+                      "bytes":  50524,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/bright-environment-machine-smart.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/bright-environment-machine-smart.jpg",
+                      "sha256":  "366106f44a7df425e85732aa8de40dee4ea9d50365c2570984455cdc0ca32d4a",
+                      "bytes":  50995,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/bright-environment-outlet-classic.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/bright-environment-outlet-classic.jpg",
+                      "sha256":  "dac48ed47dfab3b43dc57350b6d8cecdca5592f6265de7b3d2493f71d089b08c",
+                      "bytes":  50504,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/bright-environment-outlet-industrial.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/bright-environment-outlet-industrial.jpg",
+                      "sha256":  "e4af0edf61b05d9fc0cbda9d0ed8b2f5b1b095300c7271fe9e863983e3844a55",
+                      "bytes":  49849,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/bright-environment-outlet-transit.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/bright-environment-outlet-transit.jpg",
+                      "sha256":  "e72ba1c0188a6d4f760b60ae1104b2a81eed000f41b548a4ae90e07c9ed13342",
+                      "bytes":  50463,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/bright-environment-time-dawn.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/bright-environment-time-dawn.jpg",
+                      "sha256":  "b9a7c6d22d607a86112a745356e097736cd057e4b934589dc372a65d1bac39de",
+                      "bytes":  64595,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/bright-environment-time-day.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/bright-environment-time-day.jpg",
+                      "sha256":  "7e6c563bb6073fa9f1d7e10da9c04ac388a2587adfbeb55428285cd93759f9d0",
+                      "bytes":  69869,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/bright-environment-time-dusk.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/bright-environment-time-dusk.jpg",
+                      "sha256":  "57f2bec92727ae3879480570d84c3c1a5744126caaa6957b4375429e0c2aeac1",
+                      "bytes":  65551,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/bright-environment-time-night.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/bright-environment-time-night.jpg",
+                      "sha256":  "1fc1fe861c42bec8a4b7ac4f72b94ec1f8aa5c0ea4577b4a997eb60407e058f2",
+                      "bytes":  61704,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/bright-environment-tube-copper.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/bright-environment-tube-copper.jpg",
+                      "sha256":  "20b790903657c7385629e6b93cd9483216362bfee84e54739f19c3e3b0e4b7b2",
+                      "bytes":  49917,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/bright-environment-tube-nickel.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/bright-environment-tube-nickel.jpg",
+                      "sha256":  "f1cae95bf4b16c09e3c643e828bcbd5f6b4595483bc9c31e2a4093c8da2859e8",
+                      "bytes":  49715,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/bright-environment-weather-cloudy.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/bright-environment-weather-cloudy.jpg",
+                      "sha256":  "f72fd2f1c87c27156c5e6195eed82b1382e55c63467f6244793258d90a0dd1f3",
+                      "bytes":  126406,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/bright-environment-weather-rain.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/bright-environment-weather-rain.jpg",
+                      "sha256":  "08751cc2171f86e279b3b1fcfd52d5f49b84b38eeb7fec9f6a8ae3e267cf087d",
+                      "bytes":  123172,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/bright-environment-weather-rainbow.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/bright-environment-weather-rainbow.jpg",
+                      "sha256":  "f66f7e4195e268079014ad95ddb4ef1df94e2bc1925a01ae58c1e44fa4dfb3b3",
+                      "bytes":  145210,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/bright-environment-weather-snow.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/bright-environment-weather-snow.jpg",
+                      "sha256":  "75de12b4f2b18d6af86208df9694d65f2e10200bb0f9bd8a70fe87daa65f5ff0",
+                      "bytes":  122641,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/bright-environment-weather-storm.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/bright-environment-weather-storm.jpg",
+                      "sha256":  "ad967a2b0bc1db13a0600c42ca9807b6a3574fa58085eba3f4e21fcf581c97d5",
+                      "bytes":  273226,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/bright-outdoors-balloon.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/bright-outdoors-balloon.jpg",
+                      "sha256":  "cf2761110fc8fc84dbc33bd265bcae8eea9a0f14e389c1cf4460b820fa2c9183",
+                      "bytes":  248940,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/bright-outdoors-birds.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/bright-outdoors-birds.jpg",
+                      "sha256":  "49d2cbefe00da258b1d815af5bf544567b9a6455b9435e7dcacc178467569e0a",
+                      "bytes":  248415,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/conservatory-environment-time-dawn.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/conservatory-environment-time-dawn.jpg",
+                      "sha256":  "3eb16704a74046075d8b550a999c3fd139af46071f89bb07ecd626c3c6c775d2",
+                      "bytes":  80399,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/conservatory-environment-time-day.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/conservatory-environment-time-day.jpg",
+                      "sha256":  "dea8016c56b74bff38db44ca77cc8b05e5c6b83aa5ecfe0f302c6da8166c25e7",
+                      "bytes":  86498,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/conservatory-environment-time-dusk.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/conservatory-environment-time-dusk.jpg",
+                      "sha256":  "69233d0baae5e0a6443f7b6e3f181c2ac49220708c84e6c467582b2961af5118",
+                      "bytes":  81497,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/conservatory-environment-time-night.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/conservatory-environment-time-night.jpg",
+                      "sha256":  "5f0b25cf9752f8711ed4db8bcdd834f67cd94a6c188323c80b0a78da947447c6",
+                      "bytes":  73892,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/conservatory-environment-weather-cloudy.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/conservatory-environment-weather-cloudy.jpg",
+                      "sha256":  "6421100926f1f5164a357c7015555ac56868c709cd6ebc917aaade7be3251ac3",
+                      "bytes":  148963,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/conservatory-environment-weather-rain.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/conservatory-environment-weather-rain.jpg",
+                      "sha256":  "04c2f26447fd04401c51b6cdfe1050eba424251743abaddb72b58724fbc11661",
+                      "bytes":  143739,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/conservatory-environment-weather-rainbow.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/conservatory-environment-weather-rainbow.jpg",
+                      "sha256":  "447af15a714efa444d3c4c64dd3eb2775575450848f443aadc8d1273b90396e6",
+                      "bytes":  177366,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/conservatory-environment-weather-snow.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/conservatory-environment-weather-snow.jpg",
+                      "sha256":  "ac7536f74bafcd8a27a940372d1d12428c53073c5e8546b63dfbf5bbda861b6c",
+                      "bytes":  144098,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/conservatory-environment-weather-storm.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/conservatory-environment-weather-storm.jpg",
+                      "sha256":  "ddec1df11440f70fb4e87f8895398656bb27050bd9ce1338c118cd8092a957db",
+                      "bytes":  319574,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/conservatory-outdoors-butterfly.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/conservatory-outdoors-butterfly.jpg",
+                      "sha256":  "a695ff75077a8774b6fb8286d7ed38933ccfb00d2d3aa4c899b4b52bb2d6862f",
+                      "bytes":  304339,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/conservatory-outdoors-dragonfly.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/conservatory-outdoors-dragonfly.jpg",
+                      "sha256":  "deb44719f7a637d6e752f4179352efaecf5cf471f138d59188cdac15858064ae",
+                      "bytes":  305770,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/observatory-environment-time-dawn.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/observatory-environment-time-dawn.jpg",
+                      "sha256":  "9189273599e1175a515742b621fae6ac88ede05ebc3e8a5fd0e2a7d13843b7a8",
+                      "bytes":  70991,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/observatory-environment-time-day.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/observatory-environment-time-day.jpg",
+                      "sha256":  "9854ac8c372cbbf53c7859fc0918e7aad5fa0f10c92d97e492550e429103c449",
+                      "bytes":  74513,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/observatory-environment-time-dusk.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/observatory-environment-time-dusk.jpg",
+                      "sha256":  "821e5baa7accfec3156db8cb0c9feb8b2a34ea2a875b9c1d1acbbd1d826a76aa",
+                      "bytes":  71673,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/observatory-environment-time-night.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/observatory-environment-time-night.jpg",
+                      "sha256":  "a70829b9f4da72cf7ac1821f54c2200396419a654259ecfbe66827f38e2ab758",
+                      "bytes":  67901,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/observatory-environment-weather-cloudy.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/observatory-environment-weather-cloudy.jpg",
+                      "sha256":  "4869d9dd21885156cccfad89bf7a608d1ae9410ad6060b8e2fdf568387adad71",
+                      "bytes":  138055,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/observatory-outdoors-meteor.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/observatory-outdoors-meteor.jpg",
+                      "sha256":  "8b6824fd0c570bb0227671cf032df5c1f5968429a440cd57c4b98da3d74cf60c",
+                      "bytes":  239858,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/observatory-outdoors-satellite.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/observatory-outdoors-satellite.jpg",
+                      "sha256":  "095d829789400294606636a43549e305bc191430ba6c09760fe43bf2922483a5",
+                      "bytes":  260206,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/receipt.json",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/receipt.json",
+                      "sha256":  "ae5964a73c4397a7dfefc161afea299015643f59c3110183ff5f805d8aa78507",
+                      "bytes":  152781,
+                      "retainedInWorktree":  true
+                  },
+                  {
+                      "relativePath":  "before-office/environment/representative-outside.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/representative-outside.jpg",
+                      "sha256":  "ac3ee23836e8348653168d81126e896a23e6aa60f150542860a3b89912178b42",
+                      "bytes":  143460,
+                      "retainedInWorktree":  true
+                  },
+                  {
+                      "relativePath":  "before-office/environment/study-environment-time-dawn.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/study-environment-time-dawn.jpg",
+                      "sha256":  "09798fb060d136e1b39063ea9519ae9a97c7c2898c59839110ef19f2037585e4",
+                      "bytes":  75473,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/study-environment-time-day.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/study-environment-time-day.jpg",
+                      "sha256":  "5b35786cf3b8809561e3434746a2ec330228c3de9075529507ca5dcad51e3df2",
+                      "bytes":  80210,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/study-environment-time-dusk.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/study-environment-time-dusk.jpg",
+                      "sha256":  "9487956222852164b6b3f592acfb4eaf35219d9576c98220d69ce2d0a913d572",
+                      "bytes":  76524,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/study-environment-time-night.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/study-environment-time-night.jpg",
+                      "sha256":  "5286083e5e02c27fd8d294aeff6da59849157a418952276059e9898f4d274ed0",
+                      "bytes":  69303,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/study-environment-weather-cloudy.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/study-environment-weather-cloudy.jpg",
+                      "sha256":  "68e57ddd03dd2b6a0e7ad7508a688e4cd6b48e1d2fa2e141769cd9cab530de32",
+                      "bytes":  140430,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/study-environment-weather-rain.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/study-environment-weather-rain.jpg",
+                      "sha256":  "cf8ac750ee631d2bd1c6fedb2309f16840cb403e3e73ee13f221a517929e5688",
+                      "bytes":  134827,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/study-environment-weather-snow.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/study-environment-weather-snow.jpg",
+                      "sha256":  "6352e193213a552dc31688787b52cc0480e891f87ab7755917a42c41b2339b6d",
+                      "bytes":  135390,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/study-environment-weather-storm.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/study-environment-weather-storm.jpg",
+                      "sha256":  "e8cd7411ee63600cbe6adc4c637fb2db02a64ac0f33cb8eaa9709ceb6b94dddc",
+                      "bytes":  298601,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/study-outdoors-fireflies.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/study-outdoors-fireflies.jpg",
+                      "sha256":  "89c49712245726b67dd791a08408bb5b9114e7a6a91365c4279844f72c49b2da",
+                      "bytes":  254277,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/environment/study-outdoors-leaf.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/environment/study-outdoors-leaf.jpg",
+                      "sha256":  "64d7e523494a8fb4fc34ced705c71aeb3106dc6ce00f1182c11597458ac08a44",
+                      "bytes":  283352,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/lighting/bright-environment-time-night.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/lighting/bright-environment-time-night.jpg",
+                      "sha256":  "1cd2cd65a8a4066e0126512491b32a4b77f3fd82ac36cb0c0f651146e23c2258",
+                      "bytes":  79709,
+                      "retainedInWorktree":  true
+                  },
+                  {
+                      "relativePath":  "before-office/lighting/conservatory-environment-time-night.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/lighting/conservatory-environment-time-night.jpg",
+                      "sha256":  "c6a9273ae816fa5f13b884da13a65f3e8e25e08de99cfad03076422e394b6a67",
+                      "bytes":  96069,
+                      "retainedInWorktree":  true
+                  },
+                  {
+                      "relativePath":  "before-office/lighting/night-courier-contact.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/lighting/night-courier-contact.jpg",
+                      "sha256":  "3077daf7837d39d78bab0f3ff82ff65cccaf40f44c9ddf86ef1609ac56a30f8f",
+                      "bytes":  24644,
+                      "retainedInWorktree":  true
+                  },
+                  {
+                      "relativePath":  "before-office/lighting/observatory-environment-time-night.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/lighting/observatory-environment-time-night.jpg",
+                      "sha256":  "6eaead461a02765603b99bba6c5e1bc0541297c3c2553591ab39e08a91a016bd",
+                      "bytes":  87411,
+                      "retainedInWorktree":  true
+                  },
+                  {
+                      "relativePath":  "before-office/lighting/receipt.json",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/lighting/receipt.json",
+                      "sha256":  "8380309c849339f4d05e0c25a10ebc387497a9d2ddbfec1f080bf77a0b22b721",
+                      "bytes":  21361,
+                      "retainedInWorktree":  true
+                  },
+                  {
+                      "relativePath":  "before-office/lighting/study-environment-time-night.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/lighting/study-environment-time-night.jpg",
+                      "sha256":  "67201ce7facba0a27aadfdecb0d76c9e94695cefd2e2738b9af78d6f7a551db9",
+                      "bytes":  89937,
+                      "retainedInWorktree":  true
+                  },
+                  {
+                      "relativePath":  "before-office/native/bright-office-cleaner.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/native/bright-office-cleaner.jpg",
+                      "sha256":  "7d3137204ce7cca4c64d7d886251e961891afcfbb10478b040af73ec25dff9f1",
+                      "bytes":  102098,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/native/bright-office-delivery-cart.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/native/bright-office-delivery-cart.jpg",
+                      "sha256":  "21fa94812fdbdf99e41e5114abcf08b2a2b288c7f0bfac3eba9182a340c4896f",
+                      "bytes":  103296,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/native/bright-office-passer-rolling.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/native/bright-office-passer-rolling.jpg",
+                      "sha256":  "8c4aa59b8283441dbe513612d458991cd59fa4f0cf2ee5c9a501945bc6cc7a57",
+                      "bytes":  103441,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/native/bright-office-passer-walking.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/native/bright-office-passer-walking.jpg",
+                      "sha256":  "91d054da322c50ab7f2bf482e31341613e20e5b968b30f52ea576cfee6d16adc",
+                      "bytes":  104091,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/native/bright-receiving-zip-funny-a.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/native/bright-receiving-zip-funny-a.jpg",
+                      "sha256":  "7636ba5fe55188e5220ff0d1d15ca771c95f5b33426aa6e6bf414eb838c69bcb",
+                      "bytes":  118325,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/native/conservatory-office-birthday.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/native/conservatory-office-birthday.jpg",
+                      "sha256":  "a7b79fbf92c8b40b58904c4de555e762ca46b11ef37149d950821cb4754ddfce",
+                      "bytes":  119896,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/native/conservatory-outdoors-dragonfly.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/native/conservatory-outdoors-dragonfly.jpg",
+                      "sha256":  "5b0f69a09f11722aea8bbe908bd69b1387b587dce6826c4c864d97c2355b2472",
+                      "bytes":  171468,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/native/filmstrip-cart.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/native/filmstrip-cart.jpg",
+                      "sha256":  "7bb48ce5fae29338dbef52e338f845743289e34a5fe601a0e4de57fd1ab0cf4a",
+                      "bytes":  183592,
+                      "retainedInWorktree":  true
+                  },
+                  {
+                      "relativePath":  "before-office/native/filmstrip-cleaner.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/native/filmstrip-cleaner.jpg",
+                      "sha256":  "2aadc0e02efd1cee2e0ac5b60cb0e1d93c851b2b83c7e4c0e423f431e775149d",
+                      "bytes":  98376,
+                      "retainedInWorktree":  true
+                  },
+                  {
+                      "relativePath":  "before-office/native/filmstrip-zip.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/native/filmstrip-zip.jpg",
+                      "sha256":  "fdc54840c75b78d0e7520b973050632d566f67f136d573bb4040fc54d5731552",
+                      "bytes":  149187,
+                      "retainedInWorktree":  true
+                  },
+                  {
+                      "relativePath":  "before-office/native/observatory-office-cart-double-take-1.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/native/observatory-office-cart-double-take-1.jpg",
+                      "sha256":  "21a9d0bc1076a269ac5e614aafaccef6ad7968c341809ee1671ba966bb270714",
+                      "bytes":  110890,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/native/office-native.webm",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/native/office-native.webm",
+                      "sha256":  "1db25b05e1754d9649911c7ba1478a53bf7c04c4e76f5ea87f3e59078d8815bf",
+                      "bytes":  41122087,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/native/page@0b529d765b47f6bf5169a23d1232cf95.webm",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/native/page@0b529d765b47f6bf5169a23d1232cf95.webm",
+                      "sha256":  "8ea766a36e226cd114c2cadfe510e1240bea7d79021231938d42254f552d8b05",
+                      "bytes":  84684,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/native/receipt.json",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/native/receipt.json",
+                      "sha256":  "80f59a3c6e1094c7090bf624e307fa8905304541fbfd0d5b513a40a195c2e1e2",
+                      "bytes":  22277,
+                      "retainedInWorktree":  true
+                  },
+                  {
+                      "relativePath":  "before-office/native/study-office-cart-double-take-0.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/native/study-office-cart-double-take-0.jpg",
+                      "sha256":  "801b91142cab02f94eabf06a473691c58e260fec5f4fa9e94ded058c13235570",
+                      "bytes":  116635,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/native/study-office-coffee.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/native/study-office-coffee.jpg",
+                      "sha256":  "c4000a2ccedea0a1e88e81940e480cb6e373112ddf20ff8c824a09444c9d50c8",
+                      "bytes":  113198,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/native/study-receiving-reginald-funny-b.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/native/study-receiving-reginald-funny-b.jpg",
+                      "sha256":  "931e446bce50479a8f87c5aa8bc755a0332340aee74cc47b8a016cfb0140ae6e",
+                      "bytes":  126050,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/bright-office-birthday.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/bright-office-birthday.jpg",
+                      "sha256":  "0fa209e6f2cdbbef27430ff7e74b3371dbde16ca2fe167a897b2272e176f1aa0",
+                      "bytes":  302438,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/bright-office-cart-double-take-0.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/bright-office-cart-double-take-0.jpg",
+                      "sha256":  "719b63d53147eb6f835e7a4cb88882ee2c1187225d3bcbfcfc43c784b8e75d50",
+                      "bytes":  250208,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/bright-office-cart-double-take-1.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/bright-office-cart-double-take-1.jpg",
+                      "sha256":  "c0f7ed8d6df42bcf27f2313fb4ddff2896d9e682c81bf7a2482d0ee37be4ecac",
+                      "bytes":  250075,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/bright-office-cleaner.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/bright-office-cleaner.jpg",
+                      "sha256":  "e188cc71095f4ec94c8affe4027ac0f0aa401dce540c40df684db1af3eda6593",
+                      "bytes":  294845,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/bright-office-coffee.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/bright-office-coffee.jpg",
+                      "sha256":  "c1db504b04be368cb0aea7890e9e7380d8676fa30ffcec71ea7e13d3b97812fd",
+                      "bytes":  274098,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/bright-office-delivery-cart.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/bright-office-delivery-cart.jpg",
+                      "sha256":  "ce07e8a0cd9e5ed0e665766328296f7f1ec008d9cbcbde145d6c2e5ab42707f9",
+                      "bytes":  270545,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/bright-office-passer-rolling.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/bright-office-passer-rolling.jpg",
+                      "sha256":  "2f28bab242f628dc1eaf251d96f7a7e993fd94edf576956a25e6b7f8f983d95f",
+                      "bytes":  251964,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/bright-office-passer-walking.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/bright-office-passer-walking.jpg",
+                      "sha256":  "784cb66c607b1cdffbba0c20af7a587b10f806ba0b7c6848ffba15726acc1e31",
+                      "bytes":  252272,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/conservatory-office-birthday.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/conservatory-office-birthday.jpg",
+                      "sha256":  "f58a2f8465a6738b460974a6de87b1b1d52f0d6836956deb71cc16abed7ad4c6",
+                      "bytes":  346805,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/conservatory-office-cart-double-take-0.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/conservatory-office-cart-double-take-0.jpg",
+                      "sha256":  "2636e5c09bc15d53477722b12647785329a8610f5c47c88454853569f7ee8b2c",
+                      "bytes":  290224,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/conservatory-office-cart-double-take-1.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/conservatory-office-cart-double-take-1.jpg",
+                      "sha256":  "ca0ca02138e1eb9501c0409ef9e758333f04959d086a0e57610630a089629782",
+                      "bytes":  290128,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/conservatory-office-cleaner.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/conservatory-office-cleaner.jpg",
+                      "sha256":  "8dc9e7b32e9df6b267bb0f3368a2999b216b8a19979bb4b4b6e8b218d35584ce",
+                      "bytes":  342605,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/conservatory-office-coffee.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/conservatory-office-coffee.jpg",
+                      "sha256":  "341283e20bd903bc52e8be245536957875fbabe0b52a83f70461bbf56c5f5fa8",
+                      "bytes":  317127,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/conservatory-office-delivery-cart.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/conservatory-office-delivery-cart.jpg",
+                      "sha256":  "0b26e112b1cd8d3cb7b91992676bcd52f274e9aa2e2ceba50abe06252482d7d2",
+                      "bytes":  314398,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/conservatory-office-passer-rolling.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/conservatory-office-passer-rolling.jpg",
+                      "sha256":  "d25aee55e089b6375e1ead869f03604ea49fe077f6873f009cba636aaee83e3e",
+                      "bytes":  292001,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/conservatory-office-passer-walking.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/conservatory-office-passer-walking.jpg",
+                      "sha256":  "95da3a37a55d406c1bf7034a6205a1b1d25454d0c3962ee6bd0fd8c01541bfde",
+                      "bytes":  292206,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/full-0.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/full-0.jpg",
+                      "sha256":  "4bd191704fc3dbf897c2156785ea25929dbd6b4461fcf4f9359613cf6c6410cf",
+                      "bytes":  189899,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/full-1.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/full-1.jpg",
+                      "sha256":  "d57cadedaa75a217f170f6a984fd137b8955f8751631ea608b93b5e9111c3521",
+                      "bytes":  210112,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/full-2.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/full-2.jpg",
+                      "sha256":  "dd927ecfbd668bd0d5f8633698898141f6a4356ea42b5ce2b5c2bcec5e744dd0",
+                      "bytes":  198842,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/full-3.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/full-3.jpg",
+                      "sha256":  "e8058348276d6d8209bf91fa59b8f74e873c1c6d834a0f2986ab7fd811d4e233",
+                      "bytes":  223748,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/observatory-office-birthday.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/observatory-office-birthday.jpg",
+                      "sha256":  "f793f7f3563c7c1d0ecc04098d4f7df61a4d1840dd7fecf2f612b295616211dd",
+                      "bytes":  315576,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/observatory-office-cart-double-take-0.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/observatory-office-cart-double-take-0.jpg",
+                      "sha256":  "7bfe90120b1144d2448895991a522292c7d1f71fc320ad1d5f1bbda2afd328ac",
+                      "bytes":  263399,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/observatory-office-cart-double-take-1.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/observatory-office-cart-double-take-1.jpg",
+                      "sha256":  "a8ce53b258142f84372c01ae62ca746234c8a659172d47e410cb16fc377d13b3",
+                      "bytes":  263300,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/observatory-office-cleaner.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/observatory-office-cleaner.jpg",
+                      "sha256":  "bafc4efd6e182c52421e9d4614c9dcb9539b1e01c723e37c256bea595b5bda0f",
+                      "bytes":  310936,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/observatory-office-coffee.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/observatory-office-coffee.jpg",
+                      "sha256":  "714aaccdebe7bfb40972e795005af70d9ed3f69c4c2dfd281d51108851c758e0",
+                      "bytes":  288131,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/observatory-office-delivery-cart.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/observatory-office-delivery-cart.jpg",
+                      "sha256":  "c40a152683a4d1860121540e1a3cba61b12bc160a28440cac374a4602f4642f5",
+                      "bytes":  285282,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/observatory-office-passer-rolling.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/observatory-office-passer-rolling.jpg",
+                      "sha256":  "91825cd94271e3cfda3f64111d643e75ac2d425025665feca1d80234221dea54",
+                      "bytes":  264913,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/observatory-office-passer-walking.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/observatory-office-passer-walking.jpg",
+                      "sha256":  "4b684f361128df5360f9da21c6d5392179e8303254e5eebe94b8275c41f4ebe9",
+                      "bytes":  264997,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/receipt.json",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/receipt.json",
+                      "sha256":  "1c93efb4abe1c502e51cfc42cfa012b0148e14c60db7ce8975924f8e32139fae",
+                      "bytes":  369437,
+                      "retainedInWorktree":  true
+                  },
+                  {
+                      "relativePath":  "before-office/office/representative-room-motion.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/representative-room-motion.jpg",
+                      "sha256":  "b059730348d9e8d6307be0275e8d206392ef306b040c69dd1943559f5a564836",
+                      "bytes":  432573,
+                      "retainedInWorktree":  true
+                  },
+                  {
+                      "relativePath":  "before-office/office/study-office-birthday.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/study-office-birthday.jpg",
+                      "sha256":  "9590eafc1b54bdbb2adb2d1d2fce1dd94d338de1f4944298d9d173328d4f62ae",
+                      "bytes":  331996,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/study-office-cart-double-take-0.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/study-office-cart-double-take-0.jpg",
+                      "sha256":  "bb17c30f68741cd64d4c9c987950bba0bbd436f3bdf4c062c1a3ff2463cc1898",
+                      "bytes":  277798,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/study-office-cart-double-take-1.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/study-office-cart-double-take-1.jpg",
+                      "sha256":  "01445f5cac7ed561b6bcc3d3f00b43b2dcc3ed213d416bdf94a0b47981b31b4d",
+                      "bytes":  277616,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/study-office-cleaner.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/study-office-cleaner.jpg",
+                      "sha256":  "3c6b20ca979c0173a661b93f3d99975719e5caf0bc2db250af5929b8d5e5a082",
+                      "bytes":  327407,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/study-office-coffee.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/study-office-coffee.jpg",
+                      "sha256":  "0932e33f24e649da5dafb323b4ccee29f7bba1b53f34c9610f8cd225c892fdac",
+                      "bytes":  303435,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/study-office-delivery-cart.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/study-office-delivery-cart.jpg",
+                      "sha256":  "bd0484482ffcd6972e124ac6d230ece3e1417ea9552df1220474f606f79dfec5",
+                      "bytes":  300791,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/study-office-passer-rolling.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/study-office-passer-rolling.jpg",
+                      "sha256":  "9591363f8353a2ee84ad87e9bb869fa6cfd91c763e582a6953644eb6e1de6792",
+                      "bytes":  279483,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/office/study-office-passer-walking.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/office/study-office-passer-walking.jpg",
+                      "sha256":  "cbe5cdd545085e178c588e943bdda4148a1f6ee9fcf065fe5cae9fc84f34e8a8",
+                      "bytes":  279645,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "before-office/weather-seam/automatic-storm-to-rain.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/weather-seam/automatic-storm-to-rain.jpg",
+                      "sha256":  "f30d076991a63530161134d209d4f00e5b8c318a0fb998962b90707b3311fb80",
+                      "bytes":  308359,
+                      "retainedInWorktree":  true
+                  },
+                  {
+                      "relativePath":  "before-office/weather-seam/receipt.json",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/before-office/weather-seam/receipt.json",
+                      "sha256":  "36dacb2e8521f206a919bb74f3e63a9546ce992203e1d9c36bdbd2303e8c4e52",
+                      "bytes":  11482,
+                      "retainedInWorktree":  true
+                  },
+                  {
+                      "relativePath":  "after-office/lighting/bright-environment-time-night.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/after-office/lighting/bright-environment-time-night.jpg",
+                      "sha256":  "f9f1c70add892894b37af5e5f376e8da70e315c6f9e8d714194e114a464c4b8d",
+                      "bytes":  79408,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "after-office/lighting/conservatory-environment-time-night.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/after-office/lighting/conservatory-environment-time-night.jpg",
+                      "sha256":  "560b90493a9e800d3b4bbba534734e4ab8b406aeebc30590efe479215d6d35d3",
+                      "bytes":  92395,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "after-office/lighting/night-courier-contact.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/after-office/lighting/night-courier-contact.jpg",
+                      "sha256":  "7ee07807fa2edaf7491d0500ea5709e7461a2d353f3e278ac1ceceef09d18039",
+                      "bytes":  21926,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "after-office/lighting/observatory-environment-time-night.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/after-office/lighting/observatory-environment-time-night.jpg",
+                      "sha256":  "ed0d621728ef9aa940248c2df41bedd3e58414be9194c4fa596b174321088b86",
+                      "bytes":  85268,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "after-office/lighting/receipt.json",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/after-office/lighting/receipt.json",
+                      "sha256":  "59d405df16b68fb5ebcf70709c731495350859ca10d0b585b1c5ee4377f13f75",
+                      "bytes":  22428,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "after-office/lighting/study-environment-time-night.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/after-office/lighting/study-environment-time-night.jpg",
+                      "sha256":  "d18121dc46cfd68846015eff050807194427c70921cfddc1356c01958161d81f",
+                      "bytes":  86726,
+                      "retainedInWorktree":  false
+                  },
+                  {
+                      "relativePath":  "after-office/lighting-matched/bright-environment-time-night.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/after-office/lighting-matched/bright-environment-time-night.jpg",
+                      "sha256":  "013f1be7eebff3f6cc9be219cdd24ae0daa8e147e362735cac6fb4fb056a65ae",
+                      "bytes":  79421,
+                      "retainedInWorktree":  true
+                  },
+                  {
+                      "relativePath":  "after-office/lighting-matched/conservatory-environment-time-night.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/after-office/lighting-matched/conservatory-environment-time-night.jpg",
+                      "sha256":  "560b90493a9e800d3b4bbba534734e4ab8b406aeebc30590efe479215d6d35d3",
+                      "bytes":  92395,
+                      "retainedInWorktree":  true
+                  },
+                  {
+                      "relativePath":  "after-office/lighting-matched/night-courier-contact.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/after-office/lighting-matched/night-courier-contact.jpg",
+                      "sha256":  "f806fafef9221c69a3a0fe00d50da1e0298e99c3a6fae10e84d1d7948082337f",
+                      "bytes":  23978,
+                      "retainedInWorktree":  true
+                  },
+                  {
+                      "relativePath":  "after-office/lighting-matched/observatory-environment-time-night.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/after-office/lighting-matched/observatory-environment-time-night.jpg",
+                      "sha256":  "ed0d621728ef9aa940248c2df41bedd3e58414be9194c4fa596b174321088b86",
+                      "bytes":  85268,
+                      "retainedInWorktree":  true
+                  },
+                  {
+                      "relativePath":  "after-office/lighting-matched/receipt.json",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/after-office/lighting-matched/receipt.json",
+                      "sha256":  "c90e9b6e224787841281815e82466f3c0b90101f388a60887d27652f02624d86",
+                      "bytes":  22428,
+                      "retainedInWorktree":  true
+                  },
+                  {
+                      "relativePath":  "after-office/lighting-matched/study-environment-time-night.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/after-office/lighting-matched/study-environment-time-night.jpg",
+                      "sha256":  "d18121dc46cfd68846015eff050807194427c70921cfddc1356c01958161d81f",
+                      "bytes":  86726,
+                      "retainedInWorktree":  true
+                  },
+                  {
+                      "relativePath":  "after-office/weather-seam/automatic-storm-to-rain.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/after-office/weather-seam/automatic-storm-to-rain.jpg",
+                      "sha256":  "3a0179d29e105f625c5ec976f365a97b52d20cc182f77cce75725624d538e1dd",
+                      "bytes":  307147,
+                      "retainedInWorktree":  true
+                  },
+                  {
+                      "relativePath":  "after-office/weather-seam/receipt.json",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/after-office/weather-seam/receipt.json",
+                      "sha256":  "0bc81fe7f4ac2a803f0858ee2cac317e235a34ffcd56d30754d81d2471b9b5af",
+                      "bytes":  11635,
+                      "retainedInWorktree":  true
+                  },
+                  {
+                      "relativePath":  "review-office/popper/bright-popper-review.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/review-office/popper/bright-popper-review.jpg",
+                      "sha256":  "599245d23577be57e6b6d7f129d317631053792f633debeadbd0c4764d3ce821",
+                      "bytes":  414775,
+                      "retainedInWorktree":  true
+                  },
+                  {
+                      "relativePath":  "review-office/popper/conservatory-popper-review.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/review-office/popper/conservatory-popper-review.jpg",
+                      "sha256":  "6ac88b7bacd8b672525ccd231f47130243cad85d111dbac74028e6f2f8104b95",
+                      "bytes":  524780,
+                      "retainedInWorktree":  true
+                  },
+                  {
+                      "relativePath":  "review-office/popper/observatory-popper-review.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/review-office/popper/observatory-popper-review.jpg",
+                      "sha256":  "7d0b4844bfa66bdea2d3938cd00a1b4b9759dad5260969b4ee7e879a8488449d",
+                      "bytes":  475990,
+                      "retainedInWorktree":  true
+                  },
+                  {
+                      "relativePath":  "review-office/popper/receipt.json",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/review-office/popper/receipt.json",
+                      "sha256":  "1192fa550eb821ea03f728223cb5b814e4cd79637fe553ca5a431ce6c664e28b",
+                      "bytes":  25853,
+                      "retainedInWorktree":  true
+                  },
+                  {
+                      "relativePath":  "review-office/popper/study-popper-review.jpg",
+                      "sourcePath":  "visualizer/prototype/evidence/polish-h/review-office/popper/study-popper-review.jpg",
+                      "sha256":  "beb72ce85ac00cd418831c18800c17f038c097fb74522e82bf10d67b73b7457a",
+                      "bytes":  469788,
+                      "retainedInWorktree":  true
+                  }
+              ]
+}

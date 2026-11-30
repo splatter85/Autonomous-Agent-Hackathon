@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "baselineSource": "1ab0b9ca95767dbed7aa8f52d3c8acdf6108b1c9",
+  "candidateSource": "4695b2e6895744a0e9a5e158784699aaacc813b8",
+  "baselineManifestSha256": "bf504b04caab421879c314b14579e882991083e0157061292d24f08f99458fe9",
+  "candidateManifestSha256": "42c3ee96e7003d86c7d7d38978db119fd8591d200bdfaebdd0ad109f9857f70f",
+  "unchangedPayloads": 97,
+  "changed": {
+    "prototype/app.js": {
+      "baseline": {
+        "bytes": 130031,
+        "gitBlob": "54a0ca96663b62337db76f978073e739899acce0",
+        "sha256": "c5da24b69d1a4323b05bca0e3e3b286be83a56546fbffc34c6de385a890c7713"
+      },
+      "candidate": {
+        "bytes": 130299,
+        "gitBlob": "74bd2a48aa845a743164a021f42c2f9ff4665bb9",
+        "sha256": "86b16109e3be9e900d6e68ae8c16304bd45e9bc2f842bec891232fdc82fb18d8"
+      }
+    }
+  },
+  "candidateAppBytesSha256": "86b16109e3be9e900d6e68ae8c16304bd45e9bc2f842bec891232fdc82fb18d8"
+}

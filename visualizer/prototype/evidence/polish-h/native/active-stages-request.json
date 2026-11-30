@@ -1,0 +1,81 @@
+{
+    "profile":  "eutonos.tokenslang.write-batch.v1",
+    "operation_id":  "package-h-active-stages-20261130",
+    "operations":  [
+                       {
+                           "kind":  "work",
+                           "request":  {
+                                           "changes":  {
+                                                           "status":  "active"
+                                                       },
+                                           "operation":  "update",
+                                           "expected_revision":  "602094fc9affea82116554dcc6b314657d122471c7baf8e60228e11d7257e793",
+                                           "item_id":  "agent-visualizer-polish-h-h2",
+                                           "progress":  {
+                                                            "percent":  null,
+                                                            "basis":  "Implementation and independent rendered reviews are underway under owner-authorized H1-H6; frozen runtime c0a8b4c, broad final captures and final delivery records remain in progress."
+                                                        }
+                                       }
+                       },
+                       {
+                           "kind":  "work",
+                           "request":  {
+                                           "changes":  {
+                                                           "status":  "active"
+                                                       },
+                                           "operation":  "update",
+                                           "expected_revision":  "461045ac799dc35f27c1446870289ae4ad045ac3aa1e1680d0b9bf01779b82c6",
+                                           "item_id":  "agent-visualizer-polish-h-h3",
+                                           "progress":  {
+                                                            "percent":  null,
+                                                            "basis":  "Implementation and independent rendered reviews are underway under owner-authorized H1-H6; frozen runtime c0a8b4c, broad final captures and final delivery records remain in progress."
+                                                        }
+                                       }
+                       },
+                       {
+                           "kind":  "work",
+                           "request":  {
+                                           "changes":  {
+                                                           "status":  "active"
+                                                       },
+                                           "operation":  "update",
+                                           "expected_revision":  "858bd5f132c66423e0ebd911be8788b5574b7257063bfb0a491ddf926535f679",
+                                           "item_id":  "agent-visualizer-polish-h-h4",
+                                           "progress":  {
+                                                            "percent":  null,
+                                                            "basis":  "Implementation and independent rendered reviews are underway under owner-authorized H1-H6; frozen runtime c0a8b4c, broad final captures and final delivery records remain in progress."
+                                                        }
+                                       }
+                       },
+                       {
+                           "kind":  "work",
+                           "request":  {
+                                           "changes":  {
+                                                           "status":  "active"
+                                                       },
+                                           "operation":  "update",
+                                           "expected_revision":  "e5164557b5130dd312a69908ab64c65ba9b1b52aebee0afcb4987e226b3cc6e3",
+                                           "item_id":  "agent-visualizer-polish-h-h5",
+                                           "progress":  {
+                                                            "percent":  null,
+                                                            "basis":  "Implementation and independent rendered reviews are underway under owner-authorized H1-H6; frozen runtime c0a8b4c, broad final captures and final delivery records remain in progress."
+                                                        }
+                                       }
+                       },
+                       {
+                           "kind":  "work",
+                           "request":  {
+                                           "changes":  {
+                                                           "status":  "active"
+                                                       },
+                                           "operation":  "update",
+                                           "expected_revision":  "cfafb60c4b37d5cde5fb215f96a3643ed7cc95ff94dad7ae7f28b5629588a704",
+                                           "item_id":  "agent-visualizer-polish-h-h6",
+                                           "progress":  {
+                                                            "percent":  null,
+                                                            "basis":  "Implementation and independent rendered reviews are underway under owner-authorized H1-H6; frozen runtime c0a8b4c, broad final captures and final delivery records remain in progress."
+                                                        }
+                                       }
+                       }
+                   ]
+}

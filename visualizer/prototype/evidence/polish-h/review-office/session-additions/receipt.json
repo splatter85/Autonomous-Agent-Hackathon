@@ -1,0 +1,115 @@
+{
+  "passed": true,
+  "runtime": "c0a8b4c15de4ae045a6a22e9582397a16da33ec5",
+  "browser": "156.0.8078.4",
+  "sourceReceipt": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\before-worker\\h5-targeted-expanded-v2\\receipt.json",
+  "sourceReceiptSha256": "a5722493d66e467e440900e0fc932fb2691984e9c6a2cae50dd40e01b425fa2f",
+  "inspectedCaptures": {
+    "keepsake": [
+      {
+        "file": "combined-keepsake-before.jpg",
+        "sha256": "e1568076810c04cb1ec38eb647396ce3dc93f67cf889ecfb785aedf8d9531174",
+        "sceneMs": 3680
+      },
+      {
+        "file": "combined-keepsake-tap.jpg",
+        "sha256": "07d116e514c2b5cc7fd305c3341f583efeaa88f1c7e57625117f7df99d79ef4e",
+        "sceneMs": 4000
+      },
+      {
+        "file": "combined-keepsake-stowed.jpg",
+        "sha256": "6d89f9d81bcc50ad308964c3fc601478f20ceb14289a959f6895130a33c0e6fa",
+        "sceneMs": 11296
+      }
+    ],
+    "vehicle": [
+      {
+        "file": "combined-vehicle-before.jpg",
+        "sha256": "41654ee2c1dbf24c303eccf5174c5319014802d6c005966d6e32fe9cda904b30",
+        "sceneMs": 7264
+      },
+      {
+        "file": "combined-vehicle-egress.jpg",
+        "sha256": "c253ab87753e9d7960b0eaca1572c3d84d39d45e19ca30388c4cf4ccf05dee22",
+        "sceneMs": 7584
+      },
+      {
+        "file": "combined-vehicle-cleared.jpg",
+        "sha256": "a76b439235e6cce0e6c3d7dbfc3a8434f4f403672cdc7ec52a654cbdcab7d699",
+        "sceneMs": 9792
+      }
+    ],
+    "workload": [
+      {
+        "file": "combined-workload-baseline.jpg",
+        "sha256": "1b4d18c6f236b96758a146dcab9bb9f25c64dc899ab039de7cf729096d9dccbc",
+        "sceneMs": 18976
+      },
+      {
+        "file": "combined-workload-pending-1.jpg",
+        "sha256": "9ad83e3d977c890df176a35941729ba7debe3a0c238a51f3b81e9c0dcd38c31a",
+        "sceneMs": 23872
+      },
+      {
+        "file": "combined-workload-pending-2.jpg",
+        "sha256": "97e76eb688178c51654c4deb8c985326d55e085feb4a688a3c37cdee6bd97c83",
+        "sceneMs": 29440
+      },
+      {
+        "file": "combined-workload-accelerated.jpg",
+        "sha256": "ca381aa859f17dfc631f14b8526562a50899cbc4c29d047fa71415e87772a292",
+        "sceneMs": 33184
+      },
+      {
+        "file": "combined-workload-settled.jpg",
+        "sha256": "be8bc06e39cad9d44a9841fcd15903d8d9d66c8bd39b11f14cb346ffacf05fea",
+        "sceneMs": 75808
+      }
+    ]
+  },
+  "boards": {
+    "keepsake": {
+      "file": "sonny-keepsake-contact.jpg",
+      "sha256": "aaf89015d7cd4ff9db16fce64a1cd6e4da4172500454dd6024780fd0649d6610"
+    },
+    "vehicle": {
+      "file": "atlas-cart-retirement.jpg",
+      "sha256": "9645c9874305ffda63892c0315cf93a775c21ba80dd9012cef73fe48e77d397f"
+    },
+    "workload": {
+      "file": "pixel-workload-pacing.jpg",
+      "sha256": "6f9997675ab51dc8510b1489b2a17b82649757e87591d3f415bb5057d7199fb0"
+    }
+  },
+  "workload": {
+    "firstWritingPhaseMs": 2832,
+    "laterLoadedWritingPhaseMs": [
+      2640,
+      2640,
+      2640,
+      2640,
+      2640
+    ],
+    "pending": [
+      0,
+      1,
+      2,
+      2,
+      2
+    ],
+    "settledFacts": [
+      3,
+      1,
+      0,
+      0,
+      0
+    ],
+    "acceleratedPressure": 0.27472006036320334,
+    "settledPressure": 0.11010678468340032
+  },
+  "servedSourceChecks": {
+    "pinsMatched": 83,
+    "source": "c0a8b4c15de4ae045a6a22e9582397a16da33ec5",
+    "mode": "SHA-256 of raw Git blobs against recorded responses"
+  }
+}

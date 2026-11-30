@@ -1,0 +1,132 @@
+{
+  "location": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\studio-v1",
+  "role": "Superseded Studio pilot. Archive hashes describe the actual preserved files.",
+  "verified": 25,
+  "files": [
+    {
+      "file": "office.blower-0.png",
+      "bytes": 1657390,
+      "sha256": "e2fa20ca068118d1af80bf32d93f8023226ec8d3c03614a1fc07fa02f48f2369"
+    },
+    {
+      "file": "office.blower-1.png",
+      "bytes": 1473988,
+      "sha256": "6b26cd9c8330e25a600109e230cdaf043394fdc98aa5e4c65c663c33d2a67be9"
+    },
+    {
+      "file": "office.blower-2.png",
+      "bytes": 1473538,
+      "sha256": "ed91a00e2280002fe17a50bd5fe9036d67a92f402188e284218d605ec975c7b1"
+    },
+    {
+      "file": "office.blower-3.png",
+      "bytes": 1526764,
+      "sha256": "29194ff53d6cf4ed1f4d9e8e4a2bcbbcfa0011ea3c65dac79f314dfcc28c1fd7"
+    },
+    {
+      "file": "office.fireworks-0.png",
+      "bytes": 1610575,
+      "sha256": "0d8ec9096b3051de1d4743df8d104fd68ab27b9be20b16f78cf09e52c61acc03"
+    },
+    {
+      "file": "office.fireworks-1.png",
+      "bytes": 1375743,
+      "sha256": "532f74a4f8dd9d8d04871c0525a0bb2e52affb3ae81dd8573fd9f315e1fc62ea"
+    },
+    {
+      "file": "office.fireworks-2.png",
+      "bytes": 1381531,
+      "sha256": "b229e6ac9fc5e6f86e537802ac4ab7ae860374a17c53e3698996e95867a80a3e"
+    },
+    {
+      "file": "office.fireworks-3.png",
+      "bytes": 1376798,
+      "sha256": "270b1f6f4b2836294847df7424a873fbdf6f4d25ec3f60a931bc37126ca035ed"
+    },
+    {
+      "file": "office.hat-0.png",
+      "bytes": 1617855,
+      "sha256": "8ec2e605a161689dc28a090497fdc472b2aa530cd3a78dc785299faeda8fd64c"
+    },
+    {
+      "file": "office.hat-1.png",
+      "bytes": 1346867,
+      "sha256": "20f4259cf1ca93ed36ca38b47a7accce8cb259eefb3204b825b1e6931606cea4"
+    },
+    {
+      "file": "office.hat-2.png",
+      "bytes": 1351162,
+      "sha256": "432d38d3453b1dfa5a90c92ff3d112738dcd692f6465fea9403324cf3e4f3d65"
+    },
+    {
+      "file": "office.hat-3.png",
+      "bytes": 1347649,
+      "sha256": "7f86a59c0701cad79fa254f8784bbbf1fe64de2c18a920526ecb9c2cdca548ae"
+    },
+    {
+      "file": "office.hat-4.png",
+      "bytes": 1305933,
+      "sha256": "489e78378f62e4781019f812342ad34c07d0dc375332ef5fd20ad36a7a6397e8"
+    },
+    {
+      "file": "office.popper-0.png",
+      "bytes": 1650764,
+      "sha256": "390292d8236b0f08eff35b0b715466cf7d6179866210fe606082fc1463e63ef4"
+    },
+    {
+      "file": "office.popper-1.png",
+      "bytes": 1423427,
+      "sha256": "0b69a69e33936e68ab6c62a5a7ef94f31a73ada69b405a22a68f16220ef590fc"
+    },
+    {
+      "file": "office.popper-2.png",
+      "bytes": 1426068,
+      "sha256": "04509c63bd0a3a0a87dbe0fb7ab04e3bd543207c5edfd9b5de30aed65972ddbb"
+    },
+    {
+      "file": "office.popper-3.png",
+      "bytes": 1426116,
+      "sha256": "6dea0be03f98bd4b8196ea5595e9ec3c6aa21209498427254e61520e05dec78a"
+    },
+    {
+      "file": "office.popper-4.png",
+      "bytes": 1437702,
+      "sha256": "63ed77b1ba4b06c4c32f47858af9ba2586dae792122def94b7e62c99296c5572"
+    },
+    {
+      "file": "office.popper-5.png",
+      "bytes": 1433529,
+      "sha256": "19759b7dc0549381f16bb14d1c4f03839a6867f2b5ee83e5823619d7bca06783"
+    },
+    {
+      "file": "office.thumbs-0.png",
+      "bytes": 1613877,
+      "sha256": "55da0fa10bd7b6d31765f46378bfe92341c15e38643c1dd4750c7d991aaa3095"
+    },
+    {
+      "file": "office.thumbs-1.png",
+      "bytes": 1388823,
+      "sha256": "09716b0189ea62123473ab2e20ad65adb8ae7c8131bae2dab3047d1b3dfc3839"
+    },
+    {
+      "file": "office.thumbs-2.png",
+      "bytes": 1388492,
+      "sha256": "bff0f47259f2dcce62ffd5a5df8c50e0afa14aef620c185245f4332e56f8e6da"
+    },
+    {
+      "file": "office.thumbs-3.png",
+      "bytes": 1375887,
+      "sha256": "0c490f455b55a2b4705d490d37a60ac3a89c1ce8aa705868b74a5a0989b79a17"
+    },
+    {
+      "file": "studio-new-controls.png",
+      "bytes": 1294356,
+      "sha256": "8bc57f81d321a88bf8424385d4ff12132974edfa0e864e8dc5be9a6cb3ce7fb4"
+    },
+    {
+      "file": "receipt.json",
+      "bytes": 17605,
+      "sha256": "b7f93a92d6fbb9e1caf08d209e87402734dc4c325b5c340472993c9d7b8890bf"
+    }
+  ]
+}
