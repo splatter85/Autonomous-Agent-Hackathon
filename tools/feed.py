@@ -26,8 +26,10 @@ with other bytes is refused). The SMTP and drop code is ech8_run.py's (smtp_deli
 mail.json and watcher mailbox checks are setup/sample.py's (smtp_endpoint, desk_mailbox).
 
 Once only: FEED.jsonl is append-only. Each send writes a "pending" row first and its result after. On a
-restart every label with a sent, dropped, uncertain or unresolved pending row is skipped, never resent; only
-"not-sent" (no SMTP connection was made) is tried again. Planned times count from the first start in the log,
+restart every label with any sent, refused, dropped, uncertain or pending row is skipped, never resent. Only
+an attempt logged "not-sent" (no SMTP connection, or a drop that failed before its rename; the pending row of
+that same attempt is then resolved) is tried again. One feeder per log: FEED.jsonl.lock is held for the whole
+run, and the log is re-read before every pending row. Planned times count from the first start in the log,
 so a restart keeps the original timeline and sends overdue items at once, in order.
 
 Refused: the live desk (agentware-v15-receiving, by path or folder name), the live Hermes home and owner
@@ -38,11 +40,15 @@ it (exit 130). --dry-run checks everything, builds every message and prints the 
 and logs nothing.
 """
 import argparse
+import contextlib
 import datetime
 import hashlib
 import importlib.util
 import json
+import math
+import os
 import re
+import shutil
 import sys
 import time
 import urllib.parse
@@ -146,8 +152,8 @@ def load_schedule(path: Path) -> dict:
         if not isinstance(label, str) or not LABEL.fullmatch(label) or label.casefold() in labels:
             raise FeedError(f'label {label!r} must be unique: letters, digits, ".", "_" or "-"')
         labels.add(label.casefold())
-        if type(at) not in (int, float) or at < last:
-            raise FeedError(f'{label}: at_seconds must be a number, in non-decreasing order')
+        if type(at) not in (int, float) or not math.isfinite(at) or at < last:
+            raise FeedError(f'{label}: at_seconds must be a finite number, in non-decreasing order')
         last = at
         if item.get('kind') not in KINDS:
             raise FeedError(f'{label}: kind {item.get("kind")!r} is not sent by this feeder (only {", ".join(KINDS)})')
@@ -336,20 +342,70 @@ def read_log(log: Path) -> list[dict]:
 
 
 def append(log: Path, **row) -> dict:
+    """One JSON line. A torn last line left by a crash is ended first, so this row stays readable."""
     row = {'actual_utc': utc(), **row}
-    with open(log, 'a', encoding='utf-8', newline='\n') as handle:
-        handle.write(json.dumps(row) + '\n')
+    with open(log, 'a+b') as handle:
+        handle.seek(0, os.SEEK_END)
+        prefix = b''
+        if handle.tell():
+            handle.seek(-1, os.SEEK_END)
+            if handle.read(1) != b'\n':
+                prefix = b'\n'
+            handle.seek(0, os.SEEK_END)
+        handle.write(prefix + (json.dumps(row) + '\n').encode('utf-8'))
         handle.flush()
     return row
 
 
 def finished_labels(rows: list) -> dict:
-    """{label: last result} for labels that must never be sent again."""
-    last = {}
+    """{label: first blocking result} for labels that must never be sent again: ANY row with a DONE result
+    blocks the label, whatever comes after it. The one exception is a pending row whose own attempt ended
+    not-sent (same attempt id: no connection, or a drop that never reached the rename); that attempt is
+    retryable, unless another row blocks the label."""
+    resolved = {(r.get('label'), r.get('attempt')) for r in rows
+                if r.get('result') == 'not-sent' and r.get('attempt')}
+    done = {}
     for row in rows:
-        if row.get('label') and row.get('result'):
-            last[row['label']] = row['result']
-    return {label: result for label, result in last.items() if result in DONE}
+        if not row.get('label') or row.get('result') not in DONE:
+            continue
+        if row['result'] == 'pending' and (row['label'], row.get('attempt')) in resolved:
+            continue
+        done.setdefault(row['label'], row['result'])
+    return done
+
+
+class LockHeld(FeedError):
+    pass
+
+
+@contextlib.contextmanager
+def feed_lock(log: Path):
+    """An exclusive lock on LOG.lock for the whole run, released by the OS if the feeder dies."""
+    path = log.with_name(log.name + '.lock')
+    path.parent.mkdir(parents=True, exist_ok=True)
+    handle = open(path, 'a+b')
+    try:
+        try:
+            if os.name == 'nt':
+                import msvcrt
+                handle.seek(0)
+                msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            raise LockHeld(f'another feeder is running on this log ({shown_path(path)} is locked); '
+                           'one feeder per log, nothing was sent') from None
+        try:
+            yield
+        finally:
+            if os.name == 'nt':
+                import msvcrt
+                handle.seek(0)
+                with contextlib.suppress(OSError):
+                    msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
+    finally:
+        handle.close()
 
 
 # --- run -------------------------------------------------------------------------------------------------
@@ -413,11 +469,20 @@ def run(desk: Path, schedule_path: Path, log: Path, dry: bool, clock=time.time, 
         print('DRY RUN: nothing was sent, copied or logged.')
         return 0
     log.parent.mkdir(parents=True, exist_ok=True)
+    with feed_lock(log):
+        return feed_locked(desk, schedule_path, log, items, built, plan, unsupported, host, port, clock, sleep,
+                           poll)
+
+
+def feed_locked(desk, schedule_path, log, items, built, plan, unsupported, host, port, clock, sleep, poll) -> int:
+    rows = read_log(log)  # again, under the lock
+    done = finished_labels(rows)
+    starts = [r['started_at'] for r in rows if r.get('event') == 'start' and 'started_at' in r]
     started = starts[0] if starts else clock()
     append(log, event='start' if not starts else 'restart', started_at=started, schedule=shown_path(schedule_path),
            already_done=sorted(done), unsupported=unsupported)
-    for target, data, there in plan:
-        if not there:
+    for target, data, _ in plan:
+        if not target.exists():
             target.parent.mkdir(parents=True, exist_ok=True)
             with open(target, 'xb') as handle:
                 handle.write(data)
@@ -437,6 +502,10 @@ def run(desk: Path, schedule_path: Path, log: Path, dry: bool, clock=time.time, 
             reason = stop_state(desk)
             if reason:
                 raise Stopped(reason)
+            blocked = finished_labels(read_log(log)).get(label)  # re-read under the lock before the pending row
+            if blocked:
+                print(f'skip {label}: already {blocked} (never resent)')
+                continue
             send(desk, log, item, built[label], host, port, due)
     except Stopped as exc:
         append(log, event='stopped', reason=str(exc))
@@ -455,7 +524,7 @@ def send(desk: Path, log: Path, item: dict, what, host: str, port: int, due: flo
     label, planned = item['label'], datetime.datetime.fromtimestamp(due, datetime.timezone.utc).isoformat(
         timespec='seconds')
     base = dict(label=label, kind=item['kind'], source=item['source'], planned_at_seconds=item['at_seconds'],
-                planned_utc=planned)
+                planned_utc=planned, attempt=uuid.uuid4().hex[:12])
     if item['route'] == 'smtp':
         sender, recipients, raw, mid = what
         append(log, result='pending', message_id=mid, **base)
@@ -474,7 +543,15 @@ def send(desk: Path, log: Path, item: dict, what, host: str, port: int, due: flo
     else:
         name = f'{label}.ready'
         append(log, result='pending', drop=name, **base)
-        ech8.drop_ready(desk / 'desk-drop', name, what)
+        drop = desk / 'desk-drop'
+        try:
+            ech8.drop_ready(drop, name, what)
+        except (OSError, ech8.RunnerError) as exc:
+            if (drop / name).exists():  # the rename may have happened: keep pending, never redrop
+                raise FeedError(f'{label}: drop state unclear ({exc}); logged pending, never redropped') from None
+            shutil.rmtree(drop / (name[:-len('.ready')] + '.staging'), ignore_errors=True)
+            append(log, result='not-sent', drop=name, error=f'{type(exc).__name__}: {exc}', **base)
+            raise FeedError(f'{label}: drop failed before it was published ({exc}); rerun to try it again') from None
         append(log, result='dropped', drop=name, **base)
         print(f'{utc()} {label}: dropped desk-drop/{name}')
 
@@ -495,8 +572,9 @@ def main(argv=None) -> int:
     except KeyboardInterrupt:
         print('Interrupted before sending started.')
         return 130
-    except (FeedError, ech8.RunnerError, OSError) as exc:
-        print(f'FEED FAILED: {exc}', file=sys.stderr)
+    except (FeedError, ech8.RunnerError, OSError, ValueError, UnicodeError) as exc:
+        what = '' if isinstance(exc, (FeedError, ech8.RunnerError)) else f'{type(exc).__name__}: '
+        print(f'FEED FAILED: {what}{exc}', file=sys.stderr)
         return 1
 
 

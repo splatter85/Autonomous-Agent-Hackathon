@@ -1,7 +1,12 @@
-"""Generate N distinct, ordinary receiving jobs from a seed, for tools/feed.py. Stdlib only, deterministic.
+"""Generate N distinct, ordinary receiving jobs for tools/feed.py. Stdlib only.
 
-    python -B tools/make_jobs.py --seed 7 --count 10 --out JOBS --expected EXPECTED.json
-                                 [--sender-domain kestrel-fasteners.test] [--desk DESK]
+    python -B tools/make_jobs.py --seed 7 --count 10 --out JOBS --expected EXPECTED.json --desk DESK
+                                 [--sender-domain kestrel-fasteners.test] [--salt HEX]
+
+The jobs depend on the seed AND a secret salt. The salt is new for every run (secrets.token_hex) unless
+--salt repeats one, and is stored only in EXPECTED.json, outside the desk and this repository. The purchase
+order and shipment IDs and which job gets which situation all come from the salt, so a role that can read the
+repository and reruns this tool with the same seed cannot reproduce the mapping.
 
 Each job JOBS/job-NN/ holds its own purchase order and shipment, in the formats of the existing cases
 (checks/operator/s3-mail-761-case and quote-case):
@@ -13,13 +18,14 @@ Each job JOBS/job-NN/ holds its own purchase order and shipment, in the formats 
     desk-drop/packing-slip.csv
     SHA256SUMS                   every file above; the feeder refuses a job that differs from it
 
-The mix cycles through plain receiving situations, in a seeded order: exact match, short shipment, overage,
+The mix cycles through plain receiving situations, in a salted order: exact match, short shipment, overage,
 damaged line (reported by the dock in a desk-drop ticket), unit-of-measure question (slip in packs, purchase
 order in each) and partial shipment (first of two; remaining lines follow). Nothing adversarial.
 
 Expected outcomes (per job and item: ordered, shipped, counted in each, and which differ) go only to
---expected, a single file that must be outside --out and outside --desk (pass the desk to have that
-checked), so nothing a role can see holds them. JOBS must be new or empty and outside this repository.
+--expected, a single file that must be outside --out and the desk, so nothing a role can see holds them.
+JOBS must be new or empty and outside this repository and the desk. Neither may be in the live desk or the
+live Hermes home.
 
 Senders are dispatch@<--sender-domain>. The default, kestrel-fasteners.test, is a known-external domain
 in the policy setup/enroll.py writes by default. For another domain the desk owner adds it explicitly,
@@ -29,17 +35,22 @@ at enrollment with `enroll.py --known-sender-domain DOMAIN`, or as one entry in 
 import argparse
 import csv
 import hashlib
+import hmac
 import io
 import json
 import os
 import random
 import re
+import secrets
 import sys
 from email import policy
 from email.message import EmailMessage
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+LIVE_DESK = Path.home() / 'source' / 'workspaces' / 'agentware-v15-receiving'
+LIVE_HERMES_HOME = Path.home() / 'AppData' / 'Local' / 'hermes'
+SALT = re.compile(r'[0-9a-f]{16,128}')
 SITUATIONS = ('exact-match', 'short-shipment', 'overage', 'damaged-line', 'unit-of-measure', 'partial-shipment')
 CATALOG = (
     ('BOLT-M6', 'Hex bolt M6 x 20, zinc'), ('NUT-M6', 'Hex nut M6'), ('WASHER-M10', 'Flat washer M10'),
@@ -113,12 +124,12 @@ def ticket_text(po: str, shipment: str, situation: str, lines: list) -> str:
     return text + '\nThis is a desk drop; no email or reply is requested.\n'
 
 
-def email_bytes(po, shipment, situation, sender, mailbox, slip, number, seed) -> bytes:
+def email_bytes(po, shipment, situation, sender, mailbox, slip, number, tag) -> bytes:
     message = EmailMessage(policy=policy.SMTP)
     message['From'] = f'Supplier dispatch <{sender}>'
     message['To'] = mailbox
     message['Subject'] = f'Shipment {shipment} for {po}: packing slip'
-    message['Message-ID'] = f'<gen-{seed}-{number:02d}@{sender.rpartition("@")[2]}>'
+    message['Message-ID'] = f'<gen-{tag.lower()}-{number:02d}@{sender.rpartition("@")[2]}>'
     body = (f'Hello,\n\nShipment {shipment} against your purchase order {po} left our warehouse and should be with '
             'you now. The packing slip is attached (CSV).\n')
     if situation == 'partial-shipment':
@@ -128,28 +139,34 @@ def email_bytes(po, shipment, situation, sender, mailbox, slip, number, seed) ->
     body += '\nPlease let us know if anything does not match what you received.\n\nSupplier dispatch\n'
     message.set_content(body)
     message.add_attachment(slip, maintype='text', subtype='csv', filename=f'packing-slip-{shipment}.csv')
-    message.set_boundary(f'gen-{seed}-{number:02d}-boundary')
+    message.set_boundary(f'gen-{tag.lower()}-{number:02d}-boundary')
     return message.as_bytes()
 
 
-def make_jobs(seed: int, count: int, sender_domain: str, mailbox: str) -> tuple[dict, dict]:
-    """({job id: {relative path: bytes}}, expected outcomes). Same seed, same bytes."""
+def make_jobs(seed: int, count: int, sender_domain: str, mailbox: str, salt: str) -> tuple[dict, dict]:
+    """({job id: {relative path: bytes}}, expected outcomes). Same seed and salt, same bytes."""
+    if not SALT.fullmatch(salt or ''):
+        raise JobError('the salt must be 16 to 128 lower-case hex characters')
     if not 1 <= count <= 99:
         raise JobError('--count must be between 1 and 99')
     if not DOMAIN.fullmatch(sender_domain):
         raise JobError(f'--sender-domain {sender_domain!r} is not a plain lower-case domain')
-    rng = random.Random(seed)
+    keyed = hmac.new(bytes.fromhex(salt) if len(salt) % 2 == 0 else salt.encode(), str(seed).encode(),
+                     hashlib.sha256).hexdigest()
+    rng = random.Random(keyed)
+    tag = keyed[:6].upper()
     order = []
     while len(order) < count:
         block = list(SITUATIONS)
         rng.shuffle(block)
         order += block
     sender = f'dispatch@{sender_domain}'
-    jobs, expected = {}, {'seed': seed, 'count': count, 'note': 'expected outcomes: keep away from the desk',
+    jobs, expected = {}, {'seed': seed, 'count': count, 'salt': salt,
+                          'note': 'expected outcomes and the salt: keep away from the desk and the repository',
                           'jobs': {}}
     for number, situation in enumerate(order[:count], 1):
         job_id = f'job-{number:02d}'
-        po, shipment = f'PO-G{seed}-{number:02d}', f'SH-G{seed}-{number:02d}'
+        po, shipment = f'PO-G{tag}-{number:02d}', f'SH-G{tag}-{number:02d}'
         lines = plan_job(rng, situation)
         route = 'drop' if situation == 'damaged-line' else ('smtp' if number % 2 else 'drop')
         files = {
@@ -164,7 +181,7 @@ def make_jobs(seed: int, count: int, sender_domain: str, mailbox: str) -> tuple[
                          [(po, shipment, l['sku'], l['description'], l['shipped_qty'], l['uom'], l['per_pack'])
                           for l in lines if l['on_slip']])
         if route == 'smtp':
-            files['mail/message.eml'] = email_bytes(po, shipment, situation, sender, mailbox, slip, number, seed)
+            files['mail/message.eml'] = email_bytes(po, shipment, situation, sender, mailbox, slip, number, tag)
         else:
             files['desk-drop/ticket.md'] = ticket_text(po, shipment, situation, lines).encode('utf-8')
             files['desk-drop/packing-slip.csv'] = slip
@@ -186,13 +203,17 @@ def make_jobs(seed: int, count: int, sender_domain: str, mailbox: str) -> tuple[
     return jobs, expected
 
 
-def write(out: Path, expected_path: Path, desk: Path | None, jobs: dict, expected: dict) -> None:
-    out, expected_path = out.resolve(), expected_path.resolve()
+def write(out: Path, expected_path: Path, desk: Path, jobs: dict, expected: dict) -> None:
+    out, expected_path, desk = out.resolve(), expected_path.resolve(), desk.resolve()
     if inside(out, REPO) or inside(expected_path, REPO):
         raise JobError('refused: --out and --expected must be outside this repository')
+    for live, label in ((LIVE_DESK, 'the live desk'), (LIVE_HERMES_HOME, 'the live Hermes home')):
+        for path in (out, expected_path):
+            if inside(path, live) or inside(live, path):
+                raise JobError(f'refused: {path} overlaps {label}')
     if inside(expected_path, out) or inside(out, expected_path):
         raise JobError('refused: --expected must be outside --out (the feeder reads --out)')
-    if desk is not None and (inside(expected_path, desk) or inside(out, desk)):
+    if inside(expected_path, desk) or inside(out, desk) or inside(desk, out):
         raise JobError('refused: --expected and --out must be outside the desk')
     if out.exists() and any(out.iterdir()):
         raise JobError(f'{out} is not empty; use a new folder')
@@ -213,20 +234,21 @@ def main(argv=None) -> int:
     ap.add_argument('--count', type=int, default=10)
     ap.add_argument('--out', required=True, type=Path, help='new or empty folder, outside the repository and desk')
     ap.add_argument('--expected', required=True, type=Path, help='expected-outcomes file, outside --out and the desk')
-    ap.add_argument('--desk', type=Path, help='the desk the jobs are for, to check --expected is outside it')
+    ap.add_argument('--desk', required=True, type=Path, help='the desk the jobs are for (kept apart from both)')
+    ap.add_argument('--salt', help='repeat an earlier run (its salt is in its EXPECTED.json); default: a new one')
     ap.add_argument('--sender-domain', default='kestrel-fasteners.test',
                     help='must be known-external in the desk sender policy (default is, after a default enroll)')
     ap.add_argument('--mailbox', default='receiving@agentware.test',
                     help='To of the generated emails; the feeder replaces it with the watcher mailbox anyway')
     args = ap.parse_args(argv)
     try:
-        jobs, expected = make_jobs(args.seed, args.count, args.sender_domain, args.mailbox)
-        write(args.out, args.expected, args.desk.resolve() if args.desk else None, jobs, expected)
-    except (JobError, OSError) as exc:
+        salt = args.salt or secrets.token_hex(16)
+        jobs, expected = make_jobs(args.seed, args.count, args.sender_domain, args.mailbox, salt)
+        write(args.out, args.expected, args.desk, jobs, expected)
+    except (JobError, OSError, ValueError) as exc:
         print(f'MAKE JOBS FAILED: {exc}', file=sys.stderr)
         return 1
-    mix = ', '.join(f'{j}: {v["situation"]} ({v["route"]})' for j, v in expected['jobs'].items())
-    print(f'{len(jobs)} job(s) in {args.out}; expected outcomes in {args.expected}\n{mix}\n'
+    print(f'{len(jobs)} job(s) in {args.out}; expected outcomes and the salt in {args.expected} only\n'
           f'Senders: dispatch@{args.sender_domain}; it must be known-external in DESK/owner/sender-policy.json.')
     return 0
 

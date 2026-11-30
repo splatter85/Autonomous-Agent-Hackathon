@@ -46,12 +46,15 @@ def same_place(a: Path, b: Path) -> bool:
 def skill_roots(home: Path) -> dict:
     """{profile: skills folder}."""
     roots = {}
-    if (home / 'skills').is_dir():
+
+    def plain_dir(path: Path) -> bool:  # a linked skills root is not followed
+        return path.is_dir() and not path.is_symlink() and not _is_junction(str(path))
+    if plain_dir(home / 'skills'):
         roots['default'] = home / 'skills'
     profiles = home / 'profiles'
     if profiles.is_dir():
         for folder in sorted(profiles.iterdir()):
-            if folder.is_dir() and not folder.is_symlink() and (folder / 'skills').is_dir():
+            if plain_dir(folder) and plain_dir(folder / 'skills'):
                 roots[folder.name] = folder / 'skills'
     return roots
 

@@ -231,20 +231,91 @@ class FeedTest(FeedBase):
         self.assertIn('UNSUPPORTED slots', out)
 
 
+class FeedSafetyTest(FeedBase):
+    def test_a_second_feeder_on_the_same_log_is_refused_while_the_first_holds_the_lock(self):
+        with feed.feed_lock(self.log):
+            with self.assertRaises(feed.LockHeld) as caught:
+                self.run_feed()
+            self.assertIn('another feeder is running', str(caught.exception))
+        self.assertEqual(self.sent, [])
+        self.assertEqual(self.run_feed()[0], 0)  # released: a later run proceeds
+        self.assertEqual(len(self.sent), 2)
+
+    def test_a_row_written_by_another_feeder_is_seen_before_the_pending_row(self):
+        def other_feeder_sends_three(clock):
+            if len(self.sent) == 1 and not any(r.get('label') == 'three' for r in self.rows()):
+                feed.append(self.log, label='three', result='sent')
+        self.assertEqual(self.run_feed(FakeClock(other_feeder_sends_three))[0], 0)
+        self.assertEqual(len(self.sent), 1)  # "three" was not sent again
+        self.assertEqual([r['result'] for r in self.rows() if r.get('label') == 'three'], ['sent'])
+
+    def test_any_done_row_blocks_a_label_even_if_not_sent_follows(self):
+        rows = [{'label': 'one', 'result': 'pending'}, {'label': 'one', 'result': 'not-sent'},
+                {'label': 'two', 'result': 'not-sent'}]
+        self.assertEqual(feed.finished_labels(rows), {'one': 'pending'})
+        self.log.write_text(''.join(json.dumps(r) + '\n' for r in rows))
+        self.assertEqual(self.run_feed()[0], 0)
+        self.assertEqual(len(self.sent), 1)  # "three" only; "one" stays blocked
+        self.assertTrue((self.desk / 'desk-drop' / 'two.ready').is_dir())  # "two" was only not-sent: retried
+
+    def test_a_torn_last_line_is_ended_before_the_next_row(self):
+        self.log.write_text(json.dumps({'label': 'one', 'result': 'pending'}) + '\n{"label": "two", "res')
+        feed.append(self.log, label='x', result='not-sent')
+        lines = self.log.read_text().split('\n')
+        self.assertEqual((json.loads(lines[2])['label'], json.loads(lines[2])['result']), ('x', 'not-sent'))
+        self.assertEqual([r['label'] for r in feed.read_log(self.log)], ['one', 'x'])
+
+    def test_a_drop_that_fails_before_publishing_is_not_sent_and_cleaned(self):
+        real = feed.ech8.drop_ready
+
+        def fail_before_rename(drop, name, files):
+            (drop / (name[:-6] + '.staging')).mkdir(parents=True)
+            raise OSError('disk full')
+        with mock.patch.object(feed.ech8, 'drop_ready', fail_before_rename), self.assertRaises(feed.FeedError):
+            self.run_feed()
+        self.assertEqual([r['result'] for r in self.rows() if r.get('label') == 'two'], ['pending', 'not-sent'])
+        self.assertEqual(list((self.desk / 'desk-drop').iterdir()), [])
+        with mock.patch.object(feed.ech8, 'drop_ready', real):
+            self.assertEqual(self.run_feed()[0], 0)
+        self.assertTrue((self.desk / 'desk-drop' / 'two.ready').is_dir())
+
+    def test_an_unclear_drop_stays_pending(self):
+        def renamed_then_failed(drop, name, files):
+            (drop / name).mkdir(parents=True)
+            raise OSError('lost')
+        with mock.patch.object(feed.ech8, 'drop_ready', renamed_then_failed), self.assertRaises(feed.FeedError):
+            self.run_feed()
+        self.assertEqual([r['result'] for r in self.rows() if r.get('label') == 'two'], ['pending'])
+        self.assertEqual(feed.finished_labels(self.rows()).get('two'), 'pending')
+
+    def test_non_finite_times_and_bad_input_fail_cleanly(self):
+        for at in (float('nan'), float('inf')):
+            self.schedule.write_text(json.dumps({'items': [dict(SCHEDULE['items'][0], at_seconds=at)]}))
+            with self.assertRaises(feed.FeedError):
+                self.run_feed()
+        self.schedule.write_bytes(b'\xff\xfe not utf-8')
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(feed.main(['--desk', str(self.desk), '--schedule', str(self.schedule),
+                                        '--log', str(self.log)]), 1)
+        self.assertIn('FEED FAILED', err.getvalue())
+
+
 make_jobs = load('make_jobs_under_test', REPO / 'tools' / 'make_jobs.py')
+SALT ='00112233445566778899aabbccddeeff'  # an explicit test salt; real runs draw a secret one
 
 
 class MakeJobsTest(FeedBase):
     def generate(self, seed=11, count=10):
-        jobs, expected = make_jobs.make_jobs(seed, count, 'kestrel-fasteners.test', 'receiving@agentware.test')
+        jobs, expected = make_jobs.make_jobs(seed, count, 'kestrel-fasteners.test', 'receiving@agentware.test', SALT)
         out, exp = self.root / 'jobs', self.root / 'private' / 'expected.json'
         make_jobs.write(out, exp, self.desk, jobs, expected)
         return out, exp, expected
 
     def test_jobs_are_distinct_cover_the_mix_and_repeat_from_the_seed(self):
-        jobs, expected = make_jobs.make_jobs(11, 10, 'kestrel-fasteners.test', 'r@agentware.test')
-        self.assertEqual((jobs, expected), make_jobs.make_jobs(11, 10, 'kestrel-fasteners.test', 'r@agentware.test'))
-        other, _ = make_jobs.make_jobs(12, 10, 'kestrel-fasteners.test', 'r@agentware.test')
+        jobs, expected = make_jobs.make_jobs(11, 10, 'kestrel-fasteners.test', 'r@agentware.test', SALT)
+        self.assertEqual((jobs, expected), make_jobs.make_jobs(11, 10, 'kestrel-fasteners.test', 'r@agentware.test', SALT))
+        other, _ = make_jobs.make_jobs(12, 10, 'kestrel-fasteners.test', 'r@agentware.test', SALT)
         self.assertNotEqual(jobs, other)
         rows = expected['jobs'].values()
         self.assertEqual(len({r['po'] for r in rows}), 10)
@@ -258,6 +329,46 @@ class MakeJobsTest(FeedBase):
         uom = [i for r in rows if r['situation'] == 'unit-of-measure' for i in r['items'] if i['slip_uom'] == 'PK']
         self.assertTrue(uom and all(i['units_per_pack'] > 1 and not i['differs'] for i in uom))
 
+    def test_the_seed_alone_does_not_reproduce_ids_or_the_situation_mapping(self):
+        _, a = make_jobs.make_jobs(2611, 10, 'kestrel-fasteners.test', 'r@agentware.test', SALT)
+        _, b = make_jobs.make_jobs(2611, 10, 'kestrel-fasteners.test', 'r@agentware.test', 'ff' * 16)
+        self.assertTrue({r['po'] for r in a['jobs'].values()}.isdisjoint(r['po'] for r in b['jobs'].values()))
+        mapping = [[r['situation'] for r in x['jobs'].values()] for x in
+                   (make_jobs.make_jobs(2611, 10, 'kestrel-fasteners.test', 'r@agentware.test', f'{n:032x}')[1]
+                    for n in range(1, 6))]
+        self.assertGreater(len({tuple(m) for m in mapping}), 1)
+        self.assertEqual(a['salt'], SALT)
+        with self.assertRaises(make_jobs.JobError):
+            make_jobs.make_jobs(2611, 10, 'kestrel-fasteners.test', 'r@agentware.test', '')
+
+    def test_the_cli_draws_a_new_salt_needs_a_desk_and_keeps_the_salt_out_of_the_jobs(self):
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            make_jobs.main(['--seed', '1', '--out', str(self.root / 'j0'), '--expected', str(self.root / 'e0.json')])
+        pos = []
+        for n in (1, 2):
+            out, exp = self.root / f'j{n}', self.root / 'private' / f'e{n}.json'
+            with contextlib.redirect_stdout(io.StringIO()) as printed:
+                self.assertEqual(make_jobs.main(['--seed', '2611', '--count', '3', '--out', str(out),
+                                                 '--expected', str(exp), '--desk', str(self.desk)]), 0)
+            data = json.loads(exp.read_text())
+            self.assertNotIn(data['salt'], printed.getvalue())
+            for path in out.rglob('*'):
+                if path.is_file():
+                    self.assertNotIn(data['salt'].encode(), path.read_bytes())
+            pos.append({r['po'] for r in data['jobs'].values()})
+        self.assertTrue(pos[0].isdisjoint(pos[1]))
+
+    def test_live_desk_and_live_hermes_home_are_refused(self):
+        jobs, expected = make_jobs.make_jobs(1, 1, 'kestrel-fasteners.test', 'r@agentware.test', SALT)
+        live = self.root / 'live'
+        with mock.patch.object(make_jobs, 'LIVE_DESK', live / 'agentware-v15-receiving'), \
+                mock.patch.object(make_jobs, 'LIVE_HERMES_HOME', live / 'hermes'):
+            for out, exp in ((live / 'agentware-v15-receiving' / 'jobs', self.root / 'e.json'),
+                             (self.root / 'j', live / 'hermes' / 'e.json'),
+                             (self.root / 'j', live / 'agentware-v15-receiving' / 'e.json')):
+                with self.assertRaises(make_jobs.JobError):
+                    make_jobs.write(out, exp, self.desk, jobs, expected)
+
     def test_expected_outcomes_stay_out_of_the_inputs_and_the_desk(self):
         out, exp, expected = self.generate()
         self.assertFalse(make_jobs.inside(exp, out) or make_jobs.inside(exp, self.desk))
@@ -267,7 +378,7 @@ class MakeJobsTest(FeedBase):
                 data = path.read_bytes()
                 for word in words:
                     self.assertNotIn(word, data, f'{path.name} holds {word!r}')
-        jobs, expected = make_jobs.make_jobs(11, 2, 'kestrel-fasteners.test', 'r@agentware.test')
+        jobs, expected = make_jobs.make_jobs(11, 2, 'kestrel-fasteners.test', 'r@agentware.test', SALT)
         for bad_out, bad_exp in ((self.root / 'o1', self.root / 'o1' / 'expected.json'),
                                  (self.root / 'o2', self.desk / 'expected.json'),
                                  (self.desk / 'jobs', self.root / 'e3.json'),
@@ -278,7 +389,7 @@ class MakeJobsTest(FeedBase):
             self.assertFalse(bad_exp.exists())
         self.assertFalse((REPO / 'tmp-jobs').exists())
         with self.assertRaises(make_jobs.JobError):
-            make_jobs.make_jobs(1, 2, 'Not A Domain', 'r@agentware.test')
+            make_jobs.make_jobs(1, 2, 'Not A Domain', 'r@agentware.test', SALT)
 
     def test_the_feeder_sends_generated_jobs_and_refuses_a_changed_one(self):
         out, _, expected = self.generate(count=2)
