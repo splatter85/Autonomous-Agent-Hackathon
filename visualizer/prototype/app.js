@@ -20,7 +20,7 @@ import {createPixelHead} from './pixel-head.js';
 import {createPreviewState,applyPreviewEvent,counters} from './preview-state.js';
 import {solveContact,propAtGrip,routePoint,smoothstep} from './motion.js';
 import {createObservationState,importObservationText,MAX_OBSERVATION_BYTES,observationView} from './observations.js';
-import {createIdlePerformance,idleEvidence,workPace,createCastRotation} from './c18-idle.mjs';
+import {createIdlePerformance,ambientEvidence as idleEvidence,workPace,createCastRotation} from './c18-idle.mjs';
 import {projectDemoWork,projectObservedWorkPage,projectStatusWorkPage,OBSERVATION_PAGE_SIZE,compactWorkTitle,expandedWorkDetails} from './work-list.js';
 import {createWorkshopSound} from './sound.js';
 import {createAwareness} from './awareness.js';
@@ -602,7 +602,7 @@ function record(type,extra={}){
  return event.id;
 }
 function updateDemoEventControls(){const enabled=busy&&!observation&&state.phase==='working'&&!paused;$('#demo-intake').disabled=!enabled||extraIntakeBusy;$('#demo-director').disabled=!enabled;$('#demo-continuity').disabled=!enabled;}
-function setBusy(value){busy=value;if(value)demoTransport='active';$('#preview-demo').disabled=value||!!attachedSource;$('#preview-demo').textContent=value?'Working…':attachedSource?'Preview a work cycle':observation?'Back to demonstration':'Preview a work cycle';$('#play-cycle').disabled=value||!!observation;$('#stop-cycle').disabled=!value;$('#pause-cycle').disabled=!value;$('#outcome').disabled=value||!!observation;$('#long-work').disabled=value||!!attachedSource;$('#clear-review').disabled=value||!!observation||!state.reviews.length;updateDemoEventControls();}
+function setBusy(value){busy=value;if(value)demoTransport='active';$('#preview-demo').disabled=value||!!attachedSource;$('#preview-demo').title=attachedSource?'Off while a live desk is connected: a demonstration would replace the real work shown here.':'';$('#preview-demo').textContent=value?'Working…':attachedSource?'Preview a work cycle':observation?'Back to demonstration':'Preview a work cycle';$('#play-cycle').disabled=value||!!observation;$('#stop-cycle').disabled=!value;$('#pause-cycle').disabled=!value;$('#outcome').disabled=value||!!observation;$('#long-work').disabled=value||!!attachedSource;$('#clear-review').disabled=value||!!observation||!state.reviews.length;updateDemoEventControls();}
 function clearIdlePose(){if(!idleApplied)return;idleOverlay={};idleApplied=false;idleLabel='';renderRig();}
 function pauseMotion({preserveDesk=false,workInterrupt=false}={}){
  clearMusicMotion({render:false});

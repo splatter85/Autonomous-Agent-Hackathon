@@ -28,6 +28,18 @@ export function idleEvidence({observation,feedCurrent=false,demoState}={}) {
     demoState.queued?.length === 0 && demoState.history?.some(event=>event.type==='idle') === true;
 }
 
+// A desk whose Run is simply off ("Stopped", not an owner stop) has nothing in
+// flight. Quiet colleague life may continue there; it never invents work, jobs
+// or state, and an owner STOP ("stopped.owner") still keeps the room still.
+export function restingEvidence({observation,feedCurrent=false}={}) {
+  if (!observation) return false;
+  const {quality,workload} = observation;
+  return feedCurrent === true && quality?.activity === 'current' &&
+    observation.phase === 'stopped' && observation.activeItem === null &&
+    workload?.pendingQuality === 'current' && workload.pending === 0;
+}
+export const ambientEvidence = args => idleEvidence(args) || restingEvidence(args);
+
 // This multiplier only changes presentation intervals during actual work.
 export function workPace({observation,feedCurrent=false,demoState}={}) {
   let pending;
