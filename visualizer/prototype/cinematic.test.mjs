@@ -7,6 +7,7 @@ import {installSceneFinishing} from './scene-finishing.js';
 class Node {
   constructor(){this.attrs={};this.children=[];}
   setAttribute(key,value){this.attrs[key]=String(value);}
+  removeAttribute(key){delete this.attrs[key];}
   append(child){
     child.remove();
     this.children.push(child);
@@ -36,13 +37,26 @@ test('six cast hands retain the exact original at rest, and articulate each regi
     assert.equal(original.sprite,side+'Fingers');
     assert.equal(group.children.length,character==='atlas'?3:4);
     const brass=character==='aureus';
-    // Each brass digit adds two partial plate clips for the sheet-only hinge.
-    assert.equal(defs.children.length,group.children.length*(brass?3:1));
+    const sonnyPen=character==='nexus'&&side==='right';
+    // Hinged fingers add two partial plate clips per digit.
+    assert.equal(defs.children.length,group.children.length*(brass||sonnyPen?3:1));
     assert.equal(new Set(defs.children.map(n=>n.attrs.id)).size,defs.children.length);
     for(const mode of ['sheet','pen','capsule']){
       update(mode,.7);
       assert.equal(group.attrs.display,'inline');
       assert.equal(original.attrs.display,'none');
+      if(sonnyPen && mode==='pen'){
+        for(const digit of group.children){
+          assert.equal(digit.children[0].children[0].attrs.display,'none');
+          assert.equal(digit.children[1].attrs.display,'inline');
+          assert.equal(digit.attrs.transform,undefined);
+          assert.match(digit.children[1].children[0].attrs.transform,/rotate\([-.\d]+\) scale\(1 [\d.]+\)/);
+        }
+        update(mode,0);
+        assert.equal(original.attrs.display,'inline');
+        assert.equal(group.attrs.display,'none');
+        continue;
+      }
       const folds=group.children.map(n=>n.attrs.transform.match(/scale\(1 ([^)]*)\)/)[1]);
       assert.equal(new Set(folds).size,folds.length);
       if(brass && mode==='sheet'){
