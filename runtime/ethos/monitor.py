@@ -21,6 +21,7 @@ import json
 import os
 import re
 import sqlite3
+import stat
 import subprocess
 import sys
 import time
@@ -1195,11 +1196,25 @@ async def watch(root: Path, role: str, home: Path) -> int:
         return 3
 
 
+def archive_stamp(originals: Path) -> tuple[int, int, int] | None:
+    """A cheap hint that the spool moved an item into originals/; the normal scan decides eligibility."""
+    try:
+        info = originals.lstat()
+    except OSError:
+        return None
+    if (not stat.S_ISDIR(info.st_mode)
+            or getattr(info, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
+        return None
+    return info.st_dev, info.st_ino, info.st_mtime_ns
+
+
 async def watch_locked(root: Path, directory: Path, role: str, home: Path) -> int:
     gateways: dict[str | None, Gateway] = {}
     stop_flag = directory / STOP
+    originals = root / 'originals'
     try:
         while not stop_flag.exists():
+            archive_before_scan = archive_stamp(originals)  # capture moves made during observation too
             records = {}
             # Owner STOP/start (Worker chat, signed visualizer control) lands before any role is observed.
             owner = owner_controls.apply_safely(root, home)
@@ -1248,6 +1263,8 @@ async def watch_locked(root: Path, directory: Path, role: str, home: Path) -> in
                     next_owner_check = time.monotonic() + OWNER_POLL_SECONDS
                     if owner_controls.apply_safely(root, home).get('applied'):
                         break  # an owner STOP or start landed: run the next cycle now
+                if archive_stamp(originals) != archive_before_scan:
+                    break  # a new archive can be offered via the ordinary, fully checked cycle
         write_json(directory / CHILD, {'state': 'stopped', 'guarded': True, 'pid': os.getpid(), 'role': role,
                                        'reason': 'stop-requested', 'at': time.time()}, replace=True)
         return 0

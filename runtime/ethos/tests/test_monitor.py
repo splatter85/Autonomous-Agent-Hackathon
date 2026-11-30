@@ -8,6 +8,7 @@ import time
 import unittest
 from contextlib import closing
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import sys
@@ -705,6 +706,61 @@ class MonitorTest(unittest.TestCase):
                                                self.root / 'originals', self.root / 'no-work')
         self.assertEqual((moved, held), ([number], []))
         return order
+
+    def watch_until_archive_rescan(self, *, during_scan=False, owner_stop=False):
+        self.role_pause()
+        (self.root / 'originals').mkdir()  # installed desks already have an empty archive root
+        directory = monitor.dir_state(self.root)
+        elapsed = 0.0
+        worker_scans = []
+        case = self
+
+        class WatchGateway(FakeGateway):
+            transport_failed = False
+
+            async def rpc(self, method, **params):
+                if (method == 'session.resume' and params['session_id'] == WORKER
+                        and (not worker_scans or worker_scans[-1] != elapsed)):
+                    worker_scans.append(elapsed)
+                if method == 'session.resume' and params['session_id'] == INTAKE and during_scan and not elapsed:
+                    case.archive_through_the_spool('000001')
+                return await super().rpc(method, **params)
+
+        gateway = WatchGateway()
+
+        async def advance(delay):
+            nonlocal elapsed
+            elapsed += delay
+            if len(worker_scans) >= 2 or elapsed > monitor.POLL_SECONDS:
+                (directory / monitor.STOP).touch()
+            elif elapsed == 12.0 and not during_scan:
+                self.archive_through_the_spool('000001')
+                if owner_stop:
+                    self.desk(run=False, hold=True)
+
+        with (patch.object(monitor, 'time', SimpleNamespace(monotonic=lambda: elapsed, time=time.time)),
+              patch.object(monitor.asyncio, 'sleep', advance),
+              patch.object(monitor.owner_controls, 'chat_events', return_value=[]),
+              patch.object(monitor.Gateway, 'open', return_value=gateway)):
+            self.assertEqual(asyncio.run(monitor.watch_locked(self.root, directory, 'worker', self.home)), 0)
+        return worker_scans, gateway.submits
+
+    def test_spool_archive_prompts_a_worker_wake_before_the_regular_poll(self):
+        scans, submits = self.watch_until_archive_rescan()
+        self.assertEqual(scans, [0.0, 12.0])
+        self.assertEqual([params['session_id'] for _, params in submits], [WORKER])
+        self.assertIn('worker:order:000001', self.receipts())
+
+    def test_archive_during_role_observation_is_not_missed(self):
+        scans, submits = self.watch_until_archive_rescan(during_scan=True)
+        self.assertEqual(scans, [0.0, 0.5])
+        self.assertEqual([params['session_id'] for _, params in submits], [WORKER])
+
+    def test_archive_rescan_cannot_bypass_owner_stop(self):
+        scans, submits = self.watch_until_archive_rescan(owner_stop=True)
+        self.assertEqual(scans, [0.0, 12.0])
+        self.assertEqual(submits, [])
+        self.assertTrue(objectives.load(self.root)['run']['owner_hold'])
 
     def test_a_package_changed_after_archive_is_held_visibly_and_never_offered(self):
         self.desk()
