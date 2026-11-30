@@ -45,7 +45,9 @@ function materials(defs,id,s) {
     steel:metal(defs,id+'metal',['#e1e8da','#879fa1','#394e57','#23323a'],[0,33,73,100]),
     rubber:metal(defs,id+'rubber',['#566465','#2f3f43','#1f2a30'],[0,40,100]),
     glass:metal(defs,id+'glass',['#789393','#243f45','#101e25'],[0,36,100]),
-    ink:'#536664',edge:s.enamel[0],shine:'url(#'+id+'shine)',eye:s.eye
+    ink:'#536664',edge:s.enamel[0],shine:'url(#'+id+'shine)',eye:s.eye,
+    rim:metal(defs,id+'rim',[s.enamel[0],s.enamel[2],s.enamel[3],'#233639'],[0,29,72,100]),
+    gasket:'#263731'
   };
 }
 function bolt(p,x,y,r,m) {
@@ -63,6 +65,9 @@ function optic(p,x,y,r,m) {
 function lark(parent,head,m){
   path(parent,'M-21 -99 Q-14 -109 0 -110 L16 -103 Q23 -99 21 -88 L14 -55 L5 -46 L-9 -48 L-18 -59Z',m.plate,m.ink,2.1);
   path(parent,'M-18 -98 Q-6 -106 2 -106 L0 -99 Q-10 -98 -16 -90Z',m.shine);
+  path(parent,'M-19 -89 L-15 -65 L-8 -53 L-3 -50 L-10 -50 L-17 -60Z',m.rim);
+  path(parent,'M-8 -54 L1 -50 L12 -57 L8 -50 L4 -47 L-4 -48Z',m.gasket);
+  path(parent,'M-13 -91 L1 -97 L13 -96','none',m.edge,1.7).setAttribute('opacity','.64');
   path(parent,'M-19 -75 L-3 -70 L16 -77 L13 -62 L-2 -55 L-15 -61Z',m.glass,m.ink,1.2);
   path(parent,'M-11 -66 L2 -62 L10 -65','none',m.trim,2.3);
   path(parent,'M-6 -93 L8 -97 L10 -87 L-4 -83Z',m.trim,m.ink,1);
@@ -72,8 +77,13 @@ function lark(parent,head,m){
   path(parent,'M-5 -108 L-6 -120 L1 -125 L8 -119 L8 -109Z',m.steel,m.ink,1.6);
   path(head,'M-19 -153 L5 -161 L26 -153 L31 -140 L19 -127 L1 -123 L-22 -130 L-27 -141Z',m.plate,m.ink,2.2);
   path(head,'M-23 -147 L3 -155 L21 -149 L4 -146 L-21 -140Z',m.shine);
+  path(head,'M-23 -148 L4 -158 L24 -151 L27 -147 L5 -153 L-22 -143Z',m.rim);
+  path(head,'M-19 -151 L4 -157 L21 -151','none',m.edge,1.2).setAttribute('opacity','.8');
+  path(head,'M-24 -134 L-20 -130 L2 -125 L22 -130 L19 -127 L1 -123 L-22 -130Z',m.rim);
   path(head,'M-21 -139 L0 -146 L26 -143 L25 -134 L2 -128 L-22 -132Z',m.glass,m.ink,1.3);
   optic(head,-9,-137,7.3,m);optic(head,13,-139.5,5,m);
+  path(head,'M-17 -141 L1 -144 L11 -143','none','#d6e6d1',.95).setAttribute('opacity','.36');
+  bolt(head,-21.5,-139,1.35,m);bolt(head,23,-137,1.25,m);
   path(head,'M-13 -126 L3 -121 L16 -126 L11 -121 L1 -119Z',m.trim,m.ink,1);
   path(head,'M-23 -141 L-29 -146 L-29 -153','none',m.steel,3.3);
   circle(head,-29,-154,2.5,m.trim);bolt(head,24,-147,2.1,m);
@@ -82,6 +92,9 @@ function spool(parent,head,m,service){
   path(parent,'M-31 -78 Q-34 -91 -20 -95 Q0 -102 21 -94 Q35 -91 33 -76 L28 -44 Q25 -35 1 -32 Q-23 -35 -29 -43Z',m.plate,m.ink,2.3);
   path(parent,'M-29 -79 Q-1 -69 31 -83 L29 -72 Q1 -60 -29 -69Z',m.trim,m.ink,1.2);
   path(parent,'M-27 -80 Q-28 -90 -14 -93 Q-8 -95 0 -94 Q-15 -92 -20 -82Z',m.shine);
+  path(parent,'M-30 -73 Q-11 -61 12 -67 L31 -76 L29 -70 Q0 -55 -28 -66Z',m.rim);
+  path(parent,'M-26 -64 Q-8 -55 16 -62','none',m.edge,1.2).setAttribute('opacity','.66');
+  path(parent,'M-26 -40 Q-3 -26 24 -42 L22 -37 Q4 -29 -14 -34Z',m.gasket);
   path(parent,'M24 -89 Q33 -78 25 -70 L21 -69 L23 -79Z',m.steel);
   bolt(parent,-23,-78,2,m);bolt(parent,23,-81,2,m);
   path(parent,'M-22 -56 Q-4 -51 13 -55 L12 -43 Q-4 -40 -21 -48Z',m.glass,m.ink,1.2);
@@ -90,11 +103,17 @@ function spool(parent,head,m,service){
   path(parent,'M-9 -97 L-9 -107 L10 -109 L11 -96Z',m.rubber,m.ink,1.5);
   path(head,'M-34 -122 Q-29 -134 -5 -136 Q18 -138 30 -126 L35 -114 Q32 -100 7 -98 L-16 -100 Q-30 -102 -34 -112Z',m.plate,m.ink,2.3);
   path(head,'M-30 -122 Q-21 -134 5 -132 Q19 -132 26 -126 L12 -125 Q-13 -128 -30 -120Z',m.shine);
+  path(head,'M-31 -121 Q-6 -130 31 -123 L32 -116 Q-3 -119 -31 -112Z',m.rim);
+  path(head,'M-30 -122 Q-8 -130 23 -126','none',m.edge,1.2).setAttribute('opacity','.66');
   path(head,'M-22 -125 Q-10 -131 7 -130 Q14 -130 19 -128','none','#f5f5df',.8);
   path(head,'M-28 -118 Q-2 -126 29 -119 L27 -109 Q1 -103 -26 -111Z',m.glass,m.ink,1.5);
+  path(head,'M-26 -115 Q-6 -121 24 -118','none','#cbeee6',.85).setAttribute('opacity','.37');
+  bolt(head,-28,-112.5,1.7,m);bolt(head,29,-115,1.7,m);
   path(head,'M-18 -115 Q-2 -119 16 -115','none',m.eye,3.2);
   path(head,'M4 -118 L4 -113','none','#e6fff0',3);
   path(head,'M-13 -104 Q-3 -101 9 -104','none',m.trim,2.4);
+  path(head,'M12 -105 L22 -108 L22 -104 L15 -102Z',m.rim);
+  path(head,'M14 -106 l2 -.6 m1.8 -.6 l2 -.6','none',m.edge,.65);
   if(service){
     path(head,'M17 -132 L18 -143 L25 -148','none',m.steel,3.4);
     circle(head,26,-149,4.4,m.trim,m.ink,1.4);
@@ -104,8 +123,12 @@ function spool(parent,head,m,service){
 function pip(parent,head,m){
   path(parent,'M-24 -84 Q-14 -96 -1 -96 Q17 -96 26 -83 L26 -65 Q19 -42 1 -37 Q-15 -40 -23 -58Z',m.plate,m.ink,2.2);
   path(parent,'M-18 -84 Q-12 -90 0 -92 L7 -87 L0 -78 L-17 -75Z',m.shine);
+  path(parent,'M-22 -72 Q1 -83 24 -78 L24 -69 Q1 -73 -21 -63Z',m.rim);
+  path(parent,'M-19 -76 Q-5 -83 14 -83','none',m.edge,1.25).setAttribute('opacity','.7');
   path(parent,'M-19 -65 Q-6 -61 3 -63 L17 -72 L15 -55 Q5 -46 -3 -46 L-16 -53Z',m.steel,m.ink,1.2);
   circle(parent,-3,-66,7,m.trim,m.ink,1.4);circle(parent,-3,-66,3.1,m.glass);
+  path(parent,'M-13 -55 Q-2 -50 10 -54 L7 -49 Q-2 -46 -10 -49Z',m.rim);
+  for(const x of [-7,-3,1,5])path(parent,'M'+x+' -52 l2 2','none',m.edge,.7);
   path(parent,'M16 -88 L22 -82 L21 -71 L17 -75Z',m.steel);
   bolt(parent,-17,-69,2,m);bolt(parent,15,-73,1.8,m);
   path(parent,'M-8 -97 L-8 -105 L9 -105 L10 -96Z',m.rubber,m.ink,1.4);
@@ -113,7 +136,13 @@ function pip(parent,head,m){
   path(head,'M-28 -125 Q-21 -143 -5 -147 L17 -143 L28 -132 L7 -136 L-12 -128 L-26 -119Z',m.trim,m.ink,1.4);
   path(head,'M-21 -134 Q-10 -145 2 -145 Q12 -145 19 -140','none','#fff0d4',1.1);
   path(head,'M-20 -123 Q-10 -133 3 -132 Q17 -132 22 -121 L17 -107 L-3 -103 L-18 -111Z',m.glass);
+  path(head,'M-24 -122 Q-14 -137 3 -136 Q18 -136 26 -122 L21 -111 L16 -126 Q3 -134 -11 -125L-20 -116Z',m.rim);
+  path(head,'M-22 -127 Q-10 -139 6 -138 L17 -135','none',m.edge,1.2).setAttribute('opacity','.75');
+  circle(head,1,-118,14.8,m.gasket);
+  circle(head,1,-118,13.3,m.trim);
   optic(head,1,-118,12,m);bolt(head,-23,-115,2.9,m);bolt(head,25,-119,2.9,m);
+  path(head,'M-20 -111 L-9 -104 L1 -103 L12 -106','none',m.rim,2.2);
+  bolt(head,-15.5,-115,1.45,m);
   path(head,'M-11 -105 L-3 -102 L11 -104','none',m.edge,1.6);
 }
 
@@ -250,7 +279,9 @@ export function mountColleague(parent,design,{service=false}={}){
   if(!s)throw new Error('Unknown office colleague '+design);
   const g=node(parent,'g',{'data-office-extra':s.walk?'walking':'rolling','data-colleague':design,
     'data-colleague-build':service?'service':'standard'});
-  ellipse(g,0,0,s.walk?26:34,4.8,'#253532').setAttribute('opacity','.23');
+  const footing=node(g,'g',{'data-colleague-shadow':'floor','pointer-events':'none'});
+  ellipse(footing,0,0,s.walk?26:34,4.8,'#26332f').setAttribute('opacity','.17');
+  ellipse(footing,0,0,s.walk?19:29,2.7,'#161f1b').setAttribute('opacity','.24');
   // The two immediate support groups follow the shadow in paint order.
   const supports=[-1,1].map(sign=>node(g,'g',{'data-colleague-support':sign<0?'far':'near'}));
   const m=materials(node(g,'defs'),'office-cast-'+(++serial)+'-',s);
@@ -264,7 +295,11 @@ export function mountColleague(parent,design,{service=false}={}){
     const y=-s.hip;
     path(torso,'M-7 '+(y-8)+' L7 '+(y-8)+' L9 '+(y+1)+' L-8 '+(y+1)+'Z',m.rubber,m.ink,1.2);
     path(torso,'M'+(-s.span-3)+' '+(y-2)+' Q0 '+(y-7)+' '+(s.span+3)+' '+(y-2)+' L'+s.span+' '+(y+4)+' H'+(-s.span)+'Z',m.steel,m.ink,1.4);
-    for(const sign of [-1,1])bolt(torso,sign*s.span,y,4,m);
+    path(torso,'M'+(-s.span+4)+' '+(y+1)+' H'+(s.span-4)+' L'+(s.span-6)+' '+(y+4)+' H'+(-s.span+6)+'Z',m.gasket);
+    for(const sign of [-1,1]){
+      circle(torso,sign*s.span,y,4.7,m.rim);
+      bolt(torso,sign*s.span,y,3.7,m);
+    }
   }
   if(design==='lark')lark(torso,head,m);else if(design==='spool')spool(torso,head,m,service);else pip(torso,head,m);
   const arms={left:arm(body,-1,s,m),right:arm(body,1,s,m)};
