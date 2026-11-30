@@ -34,3 +34,14 @@ def shown_path(path, root=None) -> str:
         if rel is not None:
             return '~' if rel == '.' else '~/' + rel
     return full.as_posix()
+
+
+def command_path(path) -> str:
+    """For a command line a judge copies and pastes: relative to the current directory when under it,
+    otherwise the full path exactly as before (never "~", which cmd.exe does not expand)."""
+    try:
+        full = Path(os.path.abspath(path))
+    except (OSError, ValueError, TypeError):
+        return str(path)
+    rel = _under(full, os.getcwd())
+    return rel if rel is not None else full.as_posix()

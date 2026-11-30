@@ -26,7 +26,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / 'tools'))
-from shown_path import shown_path  # noqa: E402
+from shown_path import command_path, shown_path  # noqa: E402
 CASE = REPO / 'checks' / 'operator' / 's3-mail-761-case'
 PO, SHIPMENT = 'PO-OP3-761', 'SH-OP3-761'
 SLIP = 'mail/packing-slip-SH-OP3-761.csv'
@@ -210,20 +210,18 @@ def main(argv=None) -> int:
         if not args.dry_run:
             with smtplib.SMTP(host, port, timeout=30) as smtp:
                 smtp.send_message(message)
-        py = f'"{shown_path(sys.executable)}" -B'
-        d = shown_path(desk)
-        tilde = ('\n(~ stands for your user profile folder.)' if any(
-            x.startswith('~') for x in (py[1:], d, shown_path(__file__))) else '')
+        py = f'"{command_path(sys.executable)}" -B'
+        d = command_path(desk)
         print(f"""
 {'DRY RUN: nothing was copied or sent.' if args.dry_run else 'SENT.'} What happens next (a few minutes with the default model):
   the watcher captures the email as inbox/NNNNNN; the monitor wakes Intake, which writes
   work-orders/NNNNNN/order.md; the monitor wakes the Worker, which writes {REPORT},
   replies in the same thread (copy in output/replies/NNNNNN.eml) and closes its task.
-Check progress : {py} "{shown_path(__file__)}" --desk "{d}" --check
-Monitor status : {py} "{shown_path(REPO / 'runtime/ethos/monitor.py')}" --root "{d}" --status
+Check progress : {py} "{command_path(__file__)}" --desk "{d}" --check
+Monitor status : {py} "{command_path(REPO / 'runtime/ethos/monitor.py')}" --root "{d}" --status
 Mailpit web UI : {http or '(see DESK/mail.json)'}  (the email and the Worker's reply, threaded)
 Expected data  : the purchase order, dock count and slip disagree on several items; the report should
-                 list each difference without deciding what to do about it.{tilde}""")
+                 list each difference without deciding what to do about it.""")
         return 0
     except (SampleError, OSError, smtplib.SMTPException) as exc:
         print(f'SAMPLE FAILED: {exc}', file=sys.stderr)

@@ -10,7 +10,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
 import run_report  # noqa: E402
-from shown_path import shown_path  # noqa: E402
+from shown_path import command_path, shown_path  # noqa: E402
 
 
 class ShownPath(unittest.TestCase):
@@ -44,6 +44,12 @@ class ShownPath(unittest.TestCase):
     def test_outside_everything_unchanged(self):
         other = Path(self.tmp.name).resolve() / 'other' / 'f.txt'
         self.assertEqual(shown_path(other, self.home / 'desk'), other.as_posix())
+
+    def test_command_path_never_uses_tilde(self):
+        self.assertEqual(command_path(self.elsewhere_cwd / 'x' / 'y.py'), 'x/y.py')
+        full = command_path(self.home / 'elsewhere' / 'z.py')
+        self.assertEqual(full, (self.home / 'elsewhere' / 'z.py').as_posix())
+        self.assertNotIn('~', full)
 
     def test_run_report_prints_no_profile_prefix(self):
         desk = self.home / 'desk'
