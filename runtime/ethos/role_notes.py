@@ -2,10 +2,12 @@
 import argparse
 import hashlib
 import json
+import os
 import re
+import tempfile
 from pathlib import Path
 
-from local_files import is_redirected, local_directory, regular_file, serialized
+from local_files import is_redirected, local_directory, regular_file, replace_file, serialized
 from objectives import load
 
 ROLE_CONTRACTS = {
@@ -37,7 +39,7 @@ def validate_bindings(root: Path, routes: dict, bindings: dict) -> dict[str, Pat
             or (schema == 'ethos.role-routes.v1' and not (
                 isinstance(provider, str) and re.fullmatch(r'[a-z0-9][a-z0-9_-]*', provider)))
             or (schema == 'ethos.role-routes.v2' and provider is not None)):
-        raise ValueError('expected native role routes v1 (one provider) or v2 (per-role providers)')
+        raise ValueError('expected native role routes v1 (one named provider) or v2 (per-role providers)')
     bindings = role_map(bindings)
     if set(routes['roles']) != set(ROLE_CONTRACTS) or set(bindings) != set(ROLE_CONTRACTS):
         raise ValueError('require exact bindings for the four ETHOS roles')
@@ -254,29 +256,76 @@ def _render(root: Path, role: str, bindings: dict, recipe: Path, *, qualified: b
     return '\n'.join(lines) + '\n'
 
 
-def publish(root: Path, routes: dict, bindings: dict, recipe: Path, *, qualified: bool = False) -> dict[str, dict]:
+def worker_boundary(recipe: Path) -> bytes:
+    source = recipe / 'runtime' / 'operator' / 'TASK_BOUNDARY.md'
+    quoted = [line[2:] for line in source.read_text(encoding='utf-8').splitlines() if line.startswith('> ')]
+    if len(quoted) != 1:
+        raise ValueError('the Worker task-boundary paragraph was not found')
+    return ('\n## Operator task boundary\n\n' + quoted[0] + '\n').encode('utf-8')
+
+
+def publish_note(path: Path, before: bytes | None, body: bytes):
+    """Atomically publish only the recognized transition; never append or truncate a live note."""
+    if before == body:
+        return
+    with tempfile.NamedTemporaryFile(dir=path.parent, prefix='.agent-desk-note-', delete=False) as handle:
+        scratch = Path(handle.name)
+        try:
+            handle.write(body)
+            handle.flush()
+            os.fsync(handle.fileno())
+            handle.close()
+            if before is None:
+                if os.name == 'nt':
+                    scratch.rename(path)
+                else:
+                    os.link(scratch, path)
+            else:
+                if not regular_file(path) or path.read_bytes() != before:
+                    raise ValueError(f'role instructions changed while staging: {path}')
+                replace_file(scratch, path)
+        finally:
+            scratch.unlink(missing_ok=True)
+
+
+def publish(root: Path, routes: dict, bindings: dict, recipe: Path, *, qualified: bool = False,
+            include_boundary: bool = False) -> dict[str, dict]:
     root = local_directory(root.absolute())
     bindings = role_map(bindings)
     destinations = validate_bindings(root, routes, bindings)
+    boundary = worker_boundary(recipe) if include_boundary else b''
     with serialized(root, '.role-notes-lock.sqlite'):
         data = load(root)
         if data['run']['enabled'] is not False or data['current_task'] is not None:
             raise ValueError('desk must be off and idle to publish role instructions')
-        planned = {role: (cwd / 'AGENTS.md', _render(root, role, bindings, recipe, qualified=qualified).encode('utf-8'))
-                   for role, cwd in destinations.items()}
-        for path, body in planned.values():
+        planned = {}
+        for role, cwd in destinations.items():
+            path = cwd / 'AGENTS.md'
             override = path.with_name('AGENTS.override.md')
-            if (override.exists() or is_redirected(override) or is_redirected(path)
-                    or (path.exists() and (not regular_file(path) or path.read_bytes() != body))):
+            if override.exists() or is_redirected(override) or is_redirected(path):
                 raise ValueError(f'existing instructions are not this exact staged binding: {path}')
+            original = _render(root, role, bindings, recipe, qualified=qualified).encode('utf-8')
+            append = boundary if role == 'worker' else b''
+            body = original + append
+            allowed = {body}
+            if include_boundary:
+                allowed.add(original)  # a legacy attempt already published exactly the base, before the append
+                if qualified:
+                    held = _render(root, role, bindings, recipe, qualified=False).encode('utf-8')
+                    allowed.update((held, held + append))
+            before = None
+            if path.exists():
+                if not regular_file(path) or (before := path.read_bytes()) not in allowed:
+                    raise ValueError(f'existing instructions are not this exact staged binding: {path}')
+            planned[role] = (path, before, original, body)
         result = {}
-        for role, (path, body) in planned.items():
-            if not path.exists():
-                with path.open('xb') as stream:
-                    stream.write(body)
+        for role, (path, before, original, body) in planned.items():
+            publish_note(path, before, body)
             if not regular_file(path) or path.read_bytes() != body:
                 raise ValueError(f'role instructions readback failed: {path}')
             result[role] = {'path': path.as_posix(), 'sha256': hashlib.sha256(body).hexdigest()}
+            if role == 'worker' and include_boundary:
+                result[role]['base_sha256'] = hashlib.sha256(original).hexdigest()
         return result
 
 
@@ -290,6 +339,8 @@ def main():
                              'own plan, when it exists; otherwise role-routes.json beside this file)')
     parser.add_argument('--qualified', action='store_true',
                         help='Render qualified notes only after enrollment was actually qualified; does not enable run.')
+    parser.add_argument('--worker-task-boundary', action='store_true',
+                        help='atomically publish the approved Worker boundary and attest its base hash')
     args = parser.parse_args()
     source = Path(__file__).resolve().parent
     try:
@@ -297,7 +348,8 @@ def main():
         routes_path = args.routes or (desk_routes if desk_routes.is_file() else source / 'role-routes.json')
         routes = json.loads(routes_path.read_bytes())
         bindings = json.loads(args.bindings.read_bytes())
-        print(json.dumps(publish(args.root, routes, bindings, source.parents[1], qualified=args.qualified), indent=2))
+        print(json.dumps(publish(args.root, routes, bindings, source.parents[1], qualified=args.qualified,
+                                 include_boundary=args.worker_task_boundary), indent=2))
     except (OSError, KeyError, ValueError) as exc:
         parser.exit(1, f'{exc}\n')
 

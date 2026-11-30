@@ -101,6 +101,24 @@ class RoleNotesTest(unittest.TestCase):
         self.assertIn('book-demo --order N', worker)
         self.assertIn('output/calendar/calendar.json', worker)
 
+    def test_worker_boundary_is_atomic_idempotent_and_upgrades_only_known_notes(self):
+        held = publish(self.root, self.routes, self.bindings, ETHOS.parents[1], include_boundary=True)
+        before = (self.root / 'AGENTS.md').read_bytes()
+        self.assertEqual(before.count(b'## Operator task boundary'), 1)
+        self.assertIn('base_sha256', held['worker'])
+        qualified = publish(self.root, self.routes, self.bindings, ETHOS.parents[1], qualified=True,
+                            include_boundary=True)
+        after = (self.root / 'AGENTS.md').read_bytes()
+        self.assertNotEqual(before, after)
+        self.assertEqual(after.count(b'## Operator task boundary'), 1)
+        self.assertEqual(qualified, publish(self.root, self.routes, self.bindings, ETHOS.parents[1],
+                                           qualified=True, include_boundary=True))
+        note = self.root / 'AGENTS.md'
+        note.write_bytes(after + b'Owner-specific note')
+        with self.assertRaises(ValueError):
+            publish(self.root, self.routes, self.bindings, ETHOS.parents[1], qualified=True, include_boundary=True)
+        self.assertTrue(note.read_bytes().endswith(b'Owner-specific note'))
+
     def test_qualified_notes_are_run_governed_and_use_exact_peer_bindings(self):
         publish(self.root, self.routes, self.bindings, ETHOS.parents[1], qualified=True)
         count = 0
