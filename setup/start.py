@@ -799,12 +799,20 @@ def run_on_step(desk: Path, home: Path, run: dict) -> tuple[str, str | None]:
 
     A signed start releases only a hold (an owner STOP or setup's own hold); the monitor refuses it with
     "no owner hold in force" on a desk that is merely off, as a fresh desk is when setup placed no hold. That
-    desk is turned on with objectives.py run, as the hand route does."""
+    desk is turned on with objectives.py run, as the hand route does. A run an owner timer ended (or any run
+    that still records a timer) needs a new signed start: objectives.py run refuses it. An unknown hold state
+    names no start command, only the status check."""
     if run.get('enabled') is True and run.get('owner_hold') is not True:
         return 'Run is already ON: skip this step', None
     if run.get('owner_hold') is True:
         return ("Sign start (the owner's signed start releases the hold; the monitor applies it within a few "
                 'seconds)', sign_command(desk, home, 'start'))
+    if run.get('owner_hold') is not False:
+        return ('The Run state is unknown (no owner hold is recorded either way), so no start command is named; '
+                'check it first', f'{py()} {script("runtime/ethos/monitor.py")} --root "{desk_arg(desk)}" --status')
+    if objectives.timer_expired_by_timer(run) or isinstance(run.get('timer'), dict):
+        return ("Sign start (the owner's run timer ended this run, so only a new signed start turns it on; the "
+                'monitor applies it within a few seconds)', sign_command(desk, home, 'start'))
     return ('Turn Run on (the desk is off but not held, so a signed start would be refused)',
             f'{py()} {script("runtime/ethos/objectives.py")} --root "{desk_arg(desk)}" run '
             '--owner-input "owner start" --reason "Process the sandbox sample."')

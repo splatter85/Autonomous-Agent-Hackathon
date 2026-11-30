@@ -560,7 +560,8 @@ def ready(desk: Path, log, notify=message):
         notify('Desk ready. Run is ON: the roles work, and the Viewer shows them.')
         return
     home = Path(owner_controls.default_hermes_home()).absolute()
-    held = 'held by an owner STOP or setup hold' if run.get('owner_hold') is True else 'off, not held'
+    held = {True: 'held by an owner STOP or setup hold', False: 'off, not held'}.get(run.get('owner_hold'),
+                                                                                    'hold state unknown')
     label, command = start.run_on_step(desk, home, run)
     log(f'Desk ready: Run is OFF ({held}); next: {label}')
     notify(f'Desk ready. Run is OFF ({held}), so the roles wait.\n\n{label}. In a Command Prompt in the '

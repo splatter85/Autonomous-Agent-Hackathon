@@ -506,6 +506,26 @@ class ChildProcessTest(unittest.TestCase):
         self.assertNotIn('sign-control', off[1])
         self.assertIsNone(self.start.run_on_step(self.desk, home, {'enabled': True, 'owner_hold': False})[1])
 
+    def test_a_run_the_owner_timer_ended_needs_the_signed_start(self):
+        home = Path(self.tmp.name) / 'hermes'
+        expired = {'enabled': False, 'owner_hold': False, 'run_id': 'r1', 'set_by': 'timer:r1',
+                   'timer': {'run_id': 'r1', 'deadline': 1.0}}
+        self.assertTrue(self.start.objectives.timer_expired_by_timer(expired))
+        self.assertIn('sign-control --action start', self.start.run_on_step(self.desk, home, expired)[1])
+        paused_with_timer = {'enabled': False, 'owner_hold': False, 'set_by': 'role', 'timer': {'run_id': 'r2'}}
+        self.assertIn('sign-control --action start', self.start.run_on_step(self.desk, home, paused_with_timer)[1])
+
+    def test_an_unknown_hold_state_names_only_the_status_check(self):
+        home = Path(self.tmp.name) / 'hermes'
+        for run in ({'enabled': False}, {'enabled': False, 'owner_hold': None}):
+            label, command = self.start.run_on_step(self.desk, home, run)
+            self.assertIn('unknown', label)
+            self.assertIn('monitor.py', command)
+            self.assertIn('--status', command)
+            self.assertNotIn('sign-control', command)
+            self.assertNotIn(' run --owner-input', command)
+            self.assertNotIn('~', command)
+
     def test_the_monitor_child_gets_the_supervisor_log(self):
         sys.path.insert(0, str(REPO / 'runtime' / 'ethos'))
         import monitor
