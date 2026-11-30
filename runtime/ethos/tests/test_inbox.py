@@ -629,20 +629,62 @@ class InboxTest(unittest.TestCase):
 
     def test_an_item_too_slow_for_its_page_is_captured_without_one(self):
         from unittest import mock
+        import sys as system
         import time as clock
         inbox = load_inbox()
         import intake_step
         self.ticket('wanted.ready', 100)
-
-        def stuck(*_args, **_kwargs):
-            clock.sleep(3)
+        stuck = [system.executable, '-I', '-B', '-c', 'import time; time.sleep(60)']
         start = clock.monotonic()
-        with mock.patch.object(intake_step, 'build', stuck), mock.patch.object(intake_step, 'BUDGET_SECONDS', 0.2):
+        with mock.patch.object(intake_step, '_capture_command', lambda *_args: stuck), \
+                mock.patch.object(intake_step, 'HARD_SECONDS', 1):
             result = inbox.scan(self.root, None)
-        self.assertLess(clock.monotonic() - start, 2.5)  # the scan lock is not held for the stalled build
+        self.assertLess(clock.monotonic() - start, 4)  # the child is killed; the scan lock is not held for it
         self.assertEqual((result['saved'], result['no_intake_page']), (['000001'], ['000001']))
         self.assertIn('not built within', result['no_intake_page_reasons'][0]['reason'])
         self.assertFalse((self.root / 'inbox' / '000001' / 'intake-page.md').exists())
+        record = json.loads((self.root / inbox.HELD_RECORD).read_text())
+        self.assertEqual(record['no_intake_page'][0]['number'], '000001')
+        self.assertNotIn('updated', record)  # the watcher's freshness stamp is not faked by a capture
+
+    def test_no_page_is_kept_even_when_a_later_item_fails_the_scan(self):
+        from unittest import mock
+        inbox = load_inbox()
+        import intake_step
+        self.ticket('first.ready', 100)
+        self.ticket('second.ready', 200)
+        real, calls = inbox.save_desk_drop, []
+
+        def second_breaks(*args, **kwargs):
+            calls.append(1)
+            if len(calls) == 2:
+                raise RuntimeError('unexpected fault')
+            return real(*args, **kwargs)
+        with mock.patch.object(intake_step, 'build_in_time', side_effect=intake_step.Refused('too large')), \
+                mock.patch.object(inbox, 'save_desk_drop', second_breaks):
+            with self.assertRaises(RuntimeError):
+                inbox.scan(self.root, None)
+        record = json.loads((self.root / inbox.HELD_RECORD).read_text())
+        self.assertEqual([(row['number'], row['reason']) for row in record['no_intake_page']],
+                         [('000001', 'Refused: too large')])
+
+    def test_an_item_that_is_not_published_is_not_listed_without_a_page(self):
+        from unittest import mock
+        inbox = load_inbox()
+        import intake_step
+        self.ticket('wanted.ready', 100)
+        real = Path.rename
+
+        def refuse(path, target):
+            if path.name.startswith('capture-'):
+                raise PermissionError('held')
+            return real(path, target)
+        with mock.patch.object(intake_step, 'build_in_time', side_effect=intake_step.Refused('too large')), \
+                mock.patch.object(Path, 'rename', refuse):
+            result = inbox.scan(self.root, None)
+        self.assertEqual(result['saved'], [])
+        self.assertNotIn('no_intake_page', result)
+        self.assertFalse((self.root / inbox.HELD_RECORD).exists())
 
     def test_capture_writes_the_intake_page_into_the_item_before_it_is_visible(self):
         self.ticket('wanted.ready', 100)
@@ -660,7 +702,7 @@ class InboxTest(unittest.TestCase):
         inbox = load_inbox()
         import intake_step
         self.ticket('wanted.ready', 100)
-        with mock.patch.object(intake_step, 'build', side_effect=RuntimeError('broken page')):
+        with mock.patch.object(intake_step, 'build_in_time', side_effect=RuntimeError('broken page')):
             result = inbox.scan(self.root, None)
         self.assertEqual((result['saved'], result['no_intake_page']), (['000001'], ['000001']))
         self.assertIn('broken page', result['no_intake_page_reasons'][0]['reason'])

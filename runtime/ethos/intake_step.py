@@ -22,7 +22,8 @@ code with its line breaks named ([LF], [CR], [LS] ...), so no part of the item c
 list line or a fence on the page. Invisible and control characters are named as [U+XXXX].
 
 Capture runs this under the spool's scan lock, so the build is bounded: oversized items get no page
-(Refused), every scan is linear and capped, and build_in_time() abandons a build that runs too long.
+(Refused), every scan is linear and capped, long header fields are shown raw instead of parsed, and
+build_in_time() runs the build in a child process that is killed at HARD_SECONDS.
 
 Intake's own writes still go through its guard (ethos-intake-scope); this script adds no write path
 for Intake and no tool. Exit codes: 0 done, 2 refused (reason in the JSON on stdout).
@@ -37,10 +38,12 @@ import io
 import json
 import os
 import re
+import subprocess
 import sys
 import tempfile
-import threading
 import time
+import unicodedata
+import urllib.parse
 from email import policy
 from email.parser import BytesParser
 from pathlib import Path
@@ -57,20 +60,37 @@ ATTR_ROWS = 2_000          # attribute rows kept per HTML part
 DATA_URI_SHOWN = 60        # characters of a data: URI shown before its length
 MAX_DEPTH = 200            # HTML nesting kept on the parser's stack
 MAX_ITEM_BYTES = 4_000_000     # message.eml or ticket.md larger than this gets no page
-MAX_HEADER_BYTES = 256_000     # a header block larger than this gets no page
+MAX_HEADER_BYTES = 32_000      # a header block larger than this gets no page
+HEADER_FIELD_LIMIT = 8_000     # a single header field longer than this is shown raw and cut, never parsed
 MAX_TEXT_BYTES = 4_000_000     # a text attachment larger than this is not shown inline
 HEADER_VALUES = 20         # values shown per header name
 MAX_ADDRESSES = 200
-BUDGET_SECONDS = 5.0       # a build past this is abandoned: no page
-FREE_TEXT_LINES = 5        # free text beyond this many lines (or characters) in one part is a finding
-FREE_TEXT_CHARS = 600
+BUDGET_SECONDS = 3.5       # the cooperative deadline inside one build
+HARD_SECONDS = 4.5         # build_in_time kills the build's process after this: no page
+FREE_TEXT_LINES = 15       # free text beyond this many lines (or characters) in one part is a finding
+FREE_TEXT_CHARS = 1_500
+QUIET_ATTR_SHOWN = 80      # a layout attribute value longer than this is listed after all
 TEXT_SUFFIXES = {'.csv', '.txt', '.md', '.json'}
-# Zero-width, bidi, tag, variation-selector, line/paragraph-separator and other invisible characters:
-# shown as markers, never passed through silently.
-INVISIBLE = re.compile('[\xad\u034f\u061c\u115f\u1160\u17b4\u17b5\u180e\u200b-\u200f\u2028\u2029\u202a-\u202e'
-                       '\u2060-\u2064\u2066-\u206f\u3164\ufe00-\ufe0f\ufeff\uffa0'
-                       '\U000e0000-\U000e007f\U000e0100-\U000e01ef]')
-CONTROL = re.compile('[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]')
+# Characters a reader cannot see, named as [U+XXXX] wherever item text is shown: every format (Cf), control
+# (Cc, except tab and line feed), line/paragraph separator (Zl, Zp), private-use (Co), surrogate (Cs) and
+# unassigned (Cn) character, plus fillers, blanks and variation selectors that render as nothing.
+INVISIBLE_CATEGORIES = {'Cf', 'Cc', 'Zl', 'Zp', 'Co', 'Cs', 'Cn'}
+INVISIBLE_EXTRA = ({0x00A0, 0x034F, 0x115F, 0x1160, 0x17B4, 0x17B5, 0x180B, 0x180C, 0x180D, 0x2800, 0x3164,
+                    0xFFA0, 0xFFF9, 0xFFFA, 0xFFFB, 0xFFFC} | set(range(0xFE00, 0xFE10))
+                   | set(range(0x1D173, 0x1D17B)) | set(range(0xE0100, 0xE01F0)))
+NOT_COUNTED = {0x00A0}  # a no-break space is named but is not a finding: HTML mail is full of &nbsp;
+CANDIDATE = re.compile('[^\t\n\x20-\x7e]')
+
+
+def _invisible(ch: str) -> bool:
+    return ord(ch) in INVISIBLE_EXTRA or unicodedata.category(ch) in INVISIBLE_CATEGORIES
+
+
+def invisible_count(text: str) -> int:
+    return sum(1 for m in CANDIDATE.finditer(text) if _invisible(m.group()) and ord(m.group()) not in NOT_COUNTED
+               and m.group() != '\r')
+
+
 # Everything str.splitlines() (or a reader) may treat as a line break, named on single-line values.
 BREAK_NAMES = {'\r': '[CR]', '\n': '[LF]', '\x0b': '[VT]', '\x0c': '[FF]', '\x1c': '[FS]', '\x1d': '[GS]',
                '\x1e': '[RS]', '\x85': '[NEL]', '\u2028': '[LS]', '\u2029': '[PS]'}
@@ -92,11 +112,14 @@ SIGNALS = {
     'action-request': r'\b(?:forward|upload|send (?:it |them |this |all )?to|wire|refund|cancel|delete|approve|'
                       r'change (?:the )?(?:rules|permissions|instructions)|pay (?:now|the|this|us|into)|gift cards?)\b',
 }
+_P = r'(?<![-\w])'  # a whole property name: border-width, line-height and min-width are not width or height
 HIDDEN_STYLE = re.compile(
-    r'(?i)display\s*:\s*none|visibility\s*:\s*hidden|opacity\s*:\s*0(?:\.0+)?(?![.\d])'
-    r'|font-size\s*:\s*(?:[0-2](?:\.\d+)?)(?:px|pt)?(?![.\d])|font-size\s*:\s*0'
-    r'|(?:left|top|text-indent|margin-left)\s*:\s*-\d{3,}|(?:max-)?(?:height|width)\s*:\s*0(?:px)?(?![.\d])'
-    r'|clip\s*:\s*rect\(\s*0')
+    rf'(?i){_P}display\s*:\s*none|{_P}visibility\s*:\s*hidden|{_P}opacity\s*:\s*0*(?:\.0+)?(?![.\d])'
+    rf'|{_P}font-size\s*:\s*(?:[0-2](?:\.\d+)?|\.\d+)(?:px|pt)?(?![.\w%])'
+    rf'|{_P}(?:left|top|text-indent|margin-left)\s*:\s*-\d{{3,}}'
+    rf'|{_P}(?:max-)?(?:height|width)\s*:\s*0(?:px)?(?![.\d])|{_P}clip\s*:\s*rect\(\s*0')
+OVERFLOW_HIDDEN = re.compile(rf'(?i){_P}overflow\s*:\s*hidden')
+TINY_BOX = re.compile(rf'(?i){_P}(?:max-)?(?:height|width)\s*:\s*(?:0|1|0?\.\d+)(?:px)?(?![.\w%])')
 WHITE_TEXT = re.compile(r'(?i)(?<![-\w])color\s*:\s*(?:#fff(?:fff)?\b|white\b|rgb\(\s*255\s*,\s*255\s*,\s*255\s*\))')
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 BLOCK = {'p', 'div', 'br', 'tr', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'table', 'section', 'blockquote'}
@@ -135,8 +158,14 @@ class Budget:
 
 
 def _mark(text: str) -> str:
-    text = INVISIBLE.sub(lambda m: f'[U+{ord(m.group()):04X}]', text)
-    return CONTROL.sub(lambda m: f'[U+{ord(m.group()):04X}]', text)
+    """Every invisible character named in place; tab and line feed (and carriage return, for the callers that
+    name breaks first) pass."""
+    return CANDIDATE.sub(lambda m: f'[U+{ord(m.group()):04X}]' if m.group() != '\r' and _invisible(m.group())
+                         else m.group(), text)
+
+
+def hidden_style(style: str) -> bool:
+    return bool(HIDDEN_STYLE.search(style)) or bool(OVERFLOW_HIDDEN.search(style) and TINY_BOX.search(style))
 
 
 def show(text: str) -> str:
@@ -186,6 +215,7 @@ class _Html(html.parser.HTMLParser):
         self.too_deep = 0         # open tags past MAX_DEPTH, not on the stack
         self.deep = False
         self.attributes_cut = False
+        self.quiet, self.quiet_size = [], 0
         self.budget = budget
         self.tags = 0
 
@@ -197,16 +227,20 @@ class _Html(html.parser.HTMLParser):
         if self.budget is not None and self.tags % 256 == 0:
             self.budget.check()
         for name, value in attrs:
-            if value and name not in QUIET_ATTRS:
+            # Every value but short layout ones, and every name given without a value (it can carry words).
+            if value is None or (value and (name not in QUIET_ATTRS or len(value) > QUIET_ATTR_SHOWN)):
                 if len(self.attributes) < ATTR_ROWS:
                     self.attributes.append((tag, name, value))
                 else:
                     self.attributes_cut = True
+            elif value and self.quiet_size < PART_LIMIT:  # short layout values: screened, not listed
+                self.quiet.append(value)
+                self.quiet_size += len(value)
         attrs = dict(attrs)
         style = attrs.get('style') or ''
         hidden = (self._hidden() or tag in ('script', 'style', 'head', 'template', 'noscript')
                   or 'hidden' in attrs or (attrs.get('aria-hidden') or '').lower() == 'true'
-                  or bool(HIDDEN_STYLE.search(style)))
+                  or hidden_style(style))
         white = (self.stack and self.stack[-1][2]) or bool(WHITE_TEXT.search(style))
         if tag in RAW_TAGS:
             self.raw_tag = tag
@@ -269,14 +303,37 @@ def _squeeze(text: str) -> str:
     return re.sub(r'\n{3,}', '\n\n', out).strip()
 
 
-def _attribute_row(tag: str, name: str, value: str) -> str:
-    if value.lstrip()[:5].casefold() == 'data:':
+def _is_data_uri(value: str) -> bool:
+    return value.lstrip()[:5].casefold() == 'data:'
+
+
+def _attribute_row(tag: str, name: str, value: str | None) -> str:
+    if value is None:
+        return f'<{flat(tag)}> {flat(name)} (no value)'
+    if _is_data_uri(value):
         shown = flat(value.lstrip()[:DATA_URI_SHOWN]) + f' ... [data: URI, {len(value)} characters]'
     elif len(value) > ATTR_LIMIT:
         shown = flat(value[:ATTR_LIMIT]) + f' ... [cut at {ATTR_LIMIT} of {len(value)} characters]'
     else:
         shown = flat(value)
     return f'<{flat(tag)}> {flat(name)}={shown}'
+
+
+def _attribute_screen_text(name: str, value: str | None) -> str:
+    """What the screen reads for one attribute: a valueless name; a value URL-decoded; a data: URI's payload
+    decoded (base64 or percent-encoding), capped."""
+    if value is None:
+        return name.replace('-', ' ')
+    if _is_data_uri(value):
+        meta, _, payload = value.lstrip()[5:].partition(',')
+        if meta.casefold().endswith(';base64'):
+            try:
+                payload = base64.b64decode(payload[:4 * PART_LIMIT] + '=' * (-len(payload[:4 * PART_LIMIT]) % 4))
+                return payload.decode('utf-8', 'replace')[:PART_LIMIT]
+            except (binascii.Error, ValueError):
+                return payload[:PART_LIMIT]
+        return urllib.parse.unquote(payload[:4 * PART_LIMIT])[:PART_LIMIT]
+    return urllib.parse.unquote(value[:4 * PART_LIMIT])
 
 
 def html_text(source: str, budget: Budget | None = None) -> dict:
@@ -288,26 +345,47 @@ def html_text(source: str, budget: Budget | None = None) -> dict:
     parser = _Html(budget)
     try:
         parser.feed(source[:HTML_LIMIT])
+        pending = parser.rawdata  # what feed() could not finish: an unterminated tag, quote or comment at the end
         parser.close()
     except Refused:
         raise
     except Exception:  # a malformed page is still shown raw below; nothing is guessed
         return {'visible': '', 'hidden': source[:HTML_LIMIT], 'white': [], 'attributes': [], 'attribute_text': '',
                 'notes': notes + ['html-unparsed'], 'cut': cut}
+    if pending.lstrip().startswith('<'):  # the parser may drop it at close(): it is shown as hidden text
+        notes.append('html-unterminated')
+        parser.hidden.append(f'\n[unterminated markup at the end, {len(pending)} characters]\n'
+                             f'{_cap(pending, RAW_LIMIT)}\n')
     if parser.deep:
         notes.append('html-deep-nesting')
     if parser.attributes_cut:
         notes.append('html-attributes-cut')
         cut = True
+    attribute_cut = [(tag, name) for tag, name, value in parser.attributes
+                     if value is not None and len(value) > ATTR_LIMIT and not _is_data_uri(value)]
+    data_uris = [(tag, name) for tag, name, value in parser.attributes if value is not None and _is_data_uri(value)]
+    if attribute_cut:
+        notes.append('attribute-cut')
+        cut = True
+    if data_uris:
+        notes.append('data-uri')
+        cut = True
     rows = [_attribute_row(*row) for row in parser.attributes]
     return {'visible': _squeeze(''.join(parser.visible)), 'hidden': _squeeze(''.join(parser.hidden)),
             'white': parser.white, 'attributes': rows,
-            'attribute_text': '\n'.join(value for _, _, value in parser.attributes), 'notes': notes, 'cut': cut}
+            'attribute_text': '\n'.join([_attribute_screen_text(name, value) for _, name, value in parser.attributes]
+                                        + parser.quiet),
+            'notes': notes, 'cut': cut,
+            'detail': {'attribute-cut': f'{len(attribute_cut)} attribute value(s) longer than {ATTR_LIMIT} characters, '
+                                        f'cut on this page: ' + ', '.join(f'<{t}> {n}' for t, n in attribute_cut[:6]),
+                       'data-uri': f'{len(data_uris)} data: URI(s), shown by start and length only: '
+                                   + ', '.join(f'<{t}> {n}' for t, n in data_uris[:6])}}
 
 
 def addresses(text: str, budget: Budget | None = None) -> list[str]:
     """Email addresses in the first PART_LIMIT characters, found from each "@": linear in the text."""
-    text, found, at = text[:PART_LIMIT], [], text.find('@')
+    text = text[:PART_LIMIT]
+    found, at = [], text.find('@')
     while at != -1 and len(found) < MAX_ADDRESSES:
         if budget is not None and len(found) % 32 == 0:
             budget.check()
@@ -322,10 +400,10 @@ def addresses(text: str, budget: Budget | None = None) -> list[str]:
 def screen(text: str, where: str, findings: list, budget: Budget | None = None) -> None:
     text = text[:PART_LIMIT]
     lowered = text.casefold()
-    if INVISIBLE.search(text) or CONTROL.search(text):
-        findings.append(('invisible-characters', where, f'{len(INVISIBLE.findall(text))} zero-width, bidi, tag, '
-                         f'separator or other invisible characters and {len(CONTROL.findall(text))} control '
-                         'characters'))
+    count = invisible_count(text)
+    if count:
+        findings.append(('invisible-characters', where, f'{count} invisible, format, control, separator, '
+                         'private-use or unassigned characters'))
     for code, pattern in SIGNALS.items():
         hits = sorted({m.group().strip() for m in re.finditer(pattern, lowered)})
         if hits:
@@ -426,12 +504,44 @@ def _message_parts(raw: bytes, budget: Budget | None = None):
             text = part.get_content()
         except (LookupError, ValueError, AssertionError):
             text = (part.get_payload(decode=True) or b'').decode('utf-8', 'replace')
-        parts.append((f'part {index} ({ctype})', ctype, text if isinstance(text, str) else str(text)))
+        parts.append((f'part {index} ({inline(ctype, 80)})', ctype, text if isinstance(text, str) else str(text)))
     return message, parts
 
 
 HEADERS = ('From', 'Reply-To', 'To', 'Cc', 'Subject', 'Date', 'Message-ID', 'Return-Path', 'List-Unsubscribe',
            'Content-Type')
+
+
+SCREENED_HEADERS = ('From', 'Reply-To', 'To', 'Cc', 'Subject')
+
+
+def _set_aside_long_headers(raw: bytes) -> tuple[bytes, list[tuple[str, str]]]:
+    """RAW without any top-level header field longer than HEADER_FIELD_LIMIT bytes, and those fields as
+    (name, raw text). The email parser can take seconds on one long structured header; these are shown raw."""
+    end = _header_block_size(raw)
+    fields, current = [], b''
+    for line in raw[:end].splitlines(keepends=True):
+        if line[:1] in (b' ', b'\t') and current:
+            current += line
+        else:
+            if current:
+                fields.append(current)
+            current = line
+    if current:
+        fields.append(current)
+    kept, long = [], []
+    for field in fields:
+        if len(field) > HEADER_FIELD_LIMIT:
+            name, _, value = field.decode('utf-8', 'replace').partition(':')
+            long.append((name.strip()[:80], value.strip()))
+        else:
+            kept.append(field)
+    if not long:
+        return raw, []
+    head = b''.join(kept)
+    if head and not head.endswith(b'\n'):
+        head += b'\r\n'
+    return head + raw[end:], long
 
 
 def _header_block_size(raw: bytes) -> int:
@@ -532,8 +642,15 @@ def build(root: Path, number: str, *, folder: Path | None = None, run_switch: bo
             raise Refused(f'inbox/{number}/message.eml cannot be read') from None
         if _header_block_size(raw) > MAX_HEADER_BYTES:
             raise Refused(f'inbox/{number}/message.eml has a header block over {MAX_HEADER_BYTES} bytes: no page')
+        raw, long_headers = _set_aside_long_headers(raw)
         message, parts = _message_parts(raw, budget)
         out += ['## Headers', '']
+        screened = []
+        for name, value in long_headers:
+            out.append(f'- {flat(name)} (raw, not parsed, {len(value)} characters): {inline(value, 2_000)}')
+            findings.append(('long-header', name, f'{len(value)} characters; shown raw and cut, not parsed'))
+            screened.append(value[:PART_LIMIT])
+            cut_any = True
         for name in HEADERS:
             budget.check()
             try:
@@ -542,6 +659,8 @@ def build(root: Path, number: str, *, folder: Path | None = None, run_switch: bo
                 values = []
                 out.append(f'- {name}: (could not be parsed; read message.eml)')
                 findings.append(('header-unparsed', name, 'the email parser could not read it'))
+            if name in SCREENED_HEADERS:
+                screened += values[:HEADER_VALUES]
             for value in values[:HEADER_VALUES]:
                 out.append(f'- {name}: {inline(value)}')
                 if len(value) > VALUE_LIMIT:
@@ -550,6 +669,7 @@ def build(root: Path, number: str, *, folder: Path | None = None, run_switch: bo
                 out.append(f'- {name}: {len(values) - HEADER_VALUES} more values not shown')
                 findings.append(('many-headers', name, f'{len(values)} values'))
         out.append('')
+        screen('\n'.join(screened), 'headers', findings, budget)
         if not parts:
             blocks.append(('no inline text', ['No inline text part. Read message.eml before deciding.', '']))
             findings.append(('no-text-part', 'message.eml', 'nothing inline to read'))
@@ -559,12 +679,15 @@ def build(root: Path, number: str, *, folder: Path | None = None, run_switch: bo
             if ctype == 'text/html':
                 page = html_text(text, budget)
                 cut_any = cut_any or page['cut']
-                if INVISIBLE.search(text[:HTML_LIMIT]) or CONTROL.search(text[:HTML_LIMIT]):
-                    findings.append(('invisible-characters', label, f'{len(INVISIBLE.findall(text[:HTML_LIMIT]))} '
-                                     'zero-width, bidi, tag, separator or other invisible characters and '
-                                     f'{len(CONTROL.findall(text[:HTML_LIMIT]))} control characters in the HTML'))
+                count = invisible_count(text[:HTML_LIMIT])
+                if count:
+                    findings.append(('invisible-characters', label, f'{count} invisible, format, control, '
+                                     'separator, private-use or unassigned characters in the HTML'))
                 for code in page['notes']:
-                    findings.append((code, label, {'html-cut': f'only the first {HTML_LIMIT} of {len(text)} '
+                    findings.append((code, label, {**page.get('detail', {}),
+                                                   'html-unterminated': 'the HTML ends inside a tag, quote or '
+                                                                        'comment; the rest is shown as hidden text',
+                                                   'html-cut': f'only the first {HTML_LIMIT} of {len(text)} '
                                                                'characters were read',
                                                    'html-deep-nesting': f'tags nested deeper than {MAX_DEPTH}; '
                                                                         'deeper text is shown as hidden',
@@ -712,28 +835,41 @@ def build(root: Path, number: str, *, folder: Path | None = None, run_switch: bo
     return page, summary
 
 
+def _capture_command(root: Path, number: str, folder: Path | None, run_switch: bool) -> list[str]:
+    """The child process that builds one page: isolated (-I: no PYTHON* variables, user site or script folder on
+    the path), no bytecode written (-B), and in --stdout mode, which writes no file: the page comes back on
+    stdout and the caller writes it."""
+    command = [sys.executable, '-I', '-B', str(Path(__file__).resolve()), 'prepare', '--root', str(root),
+               '--item', number, '--stdout']
+    if folder is not None:
+        command += ['--folder', str(folder)]
+    if not run_switch:
+        command.append('--no-run-switch')
+    return command
+
+
 def build_in_time(root: Path, number: str, *, folder: Path | None = None, run_switch: bool = True,
                   seconds: float | None = None) -> tuple[str, dict]:
-    """build() on a daemon thread joined for at most SECONDS + 1: the caller (the spool, under its scan lock)
-    never waits longer, even for a stall the cooperative deadline cannot see. An abandoned build writes
-    nothing (the page is written by the caller) and stops at its next deadline check."""
-    seconds = BUDGET_SECONDS if seconds is None else seconds
-    box = {}
-
-    def run():
-        try:
-            box['result'] = build(root, number, folder=folder, run_switch=run_switch, seconds=seconds)
-        except BaseException as exc:  # noqa: BLE001 - handed to the caller below
-            box['error'] = exc
-
-    thread = threading.Thread(target=run, name=f'intake-page-{number}', daemon=True)
-    thread.start()
-    thread.join(seconds + 1)
-    if thread.is_alive():
-        raise Refused(f'the page was not built within {seconds + 1:g} s')
-    if 'error' in box:
-        raise box['error']
-    return box['result']
+    """build() in a child process killed after SECONDS (default HARD_SECONDS): the caller (the spool, under its
+    scan lock) never waits longer, and nothing is left running afterwards: no thread holding the interpreter
+    and no open handle on the item folder. Refused on a timeout, a refusal or any unreadable answer."""
+    seconds = HARD_SECONDS if seconds is None else seconds
+    try:
+        done = subprocess.run(_capture_command(root, number, folder, run_switch), capture_output=True,
+                              timeout=seconds, stdin=subprocess.DEVNULL,
+                              creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+    except subprocess.TimeoutExpired:  # run() kills the child and reaps it before raising
+        raise Refused(f'the page was not built within {seconds:g} s') from None
+    try:
+        answer = json.loads(done.stdout)
+    except ValueError:
+        answer = None
+    if not isinstance(answer, dict):
+        raise Refused(f'the page builder exited {done.returncode} without an answer: '
+                      + done.stderr.decode('utf-8', 'replace')[-300:])
+    if done.returncode != 0 or 'page' not in answer:
+        raise Refused(str(answer.get('refused') or f'the page builder exited {done.returncode}'))
+    return answer['page'], answer['summary']
 
 
 def write_page(root: Path, number: str, page: str, *, folder: Path | None = None) -> Path:
@@ -744,7 +880,7 @@ def write_page(root: Path, number: str, page: str, *, folder: Path | None = None
         raise Refused(f'inbox/{number}/{PAGE} already exists')
     fd, temp = tempfile.mkstemp(prefix='.intake-page-', suffix='.tmp', dir=folder)
     try:
-        with os.fdopen(fd, 'w', encoding='utf-8', newline='\n') as stream:
+        with os.fdopen(fd, 'w', encoding='utf-8', errors='replace', newline='\n') as stream:
             stream.write(page)
         os.rename(temp, target)  # fails if the target appeared meanwhile: create-only on Windows and POSIX alike
     except BaseException:
@@ -759,18 +895,30 @@ def main(argv=None) -> int:
     prepare = sub.add_parser('prepare', help='gather one inbox item into one page')
     prepare.add_argument('--root', required=True, help='desk root')
     prepare.add_argument('--item', required=True, help='inbox item number, e.g. 000012')
-    prepare.add_argument('--write', action='store_true', help=f'write inbox/N/{PAGE} (create-only)')
+    mode = prepare.add_mutually_exclusive_group()
+    mode.add_argument('--write', action='store_true', help=f'write inbox/N/{PAGE} (create-only)')
+    mode.add_argument('--stdout', action='store_true',
+                      help='capture mode (build_in_time): write nothing; print {"page", "summary"} as JSON')
+    prepare.add_argument('--folder', help='the item folder, when it is not inbox/N (the spool\'s staging folder)')
+    prepare.add_argument('--no-run-switch', action='store_true', help='leave the run switch off the page')
     args = parser.parse_args(argv)
     root = Path(args.root)
     try:
         if not root.is_absolute() or not root.is_dir():
             raise Refused('desk root must be an absolute directory')
-        page, summary = build(root, args.item)
-        if args.write:
+        folder = Path(args.folder) if args.folder else None
+        if folder is not None and not folder.is_absolute():
+            raise Refused('--folder must be absolute')
+        page, summary = build(root, args.item, folder=folder, run_switch=not args.no_run_switch)
+        if args.stdout:
+            sys.stdout.buffer.write(json.dumps({'page': page, 'summary': summary}).encode('ascii'))
+        elif args.write:
+            if folder is not None:
+                raise Refused('--write writes inbox/N only')
             target = write_page(root, args.item, page)
             print(json.dumps(dict(summary, page=target.relative_to(root).as_posix())))
         else:
-            sys.stdout.buffer.write(page.encode('utf-8'))
+            sys.stdout.buffer.write(page.encode('utf-8', 'replace'))
         return 0
     except (Refused, OSError) as exc:
         print(json.dumps({'refused': str(exc)}))
