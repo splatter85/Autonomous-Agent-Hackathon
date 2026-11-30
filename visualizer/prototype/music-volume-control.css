@@ -53,3 +53,5 @@
 .studio-layout[data-ui-metal="copper"],.studio-layout[data-ui-metal="auto"][data-auto-metal="copper"] {
  --metal-top:#4d342b;--metal-bottom:#30231f;--metal-rim:#9c6750;--metal-ink:#fff1ea;--metal-accent:#f4b294;
 }
+
+.scene-music-volume :is(input[type="range"],input[type="checkbox"]) { accent-color:var(--metal-accent,#e5bc77); }
