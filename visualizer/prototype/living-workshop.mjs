@@ -125,8 +125,9 @@ function handTo(actor,side,world,origin,weight=1){
  actor.arm(side,{x:rest.x+(point.x-rest.x)*w,y:rest.y+(point.y-rest.y)*w},w>.97?'grip':'relax');
 }
 // The rubber pads are the actual stage-space resting targets for the two near hands.
-const coffeeSet={x:540,y:548,scale:.82,people:[478,600],pads:[[-39,-84],[40,-86]]};
-const bannerSet={left:498,right:1035};
+const OFFICE_SCALE=1.8;
+const coffeeSet={x:540,y:548,scale:.82*OFFICE_SCALE,people:[540-62*OFFICE_SCALE,540+60*OFFICE_SCALE],pads:[[-39,-84],[40,-86]]};
+const bannerSet={left:498,right:1080};
 let copierSerial=0;
 function copier(parent){
  const g=node(parent,'g',{'data-office-prop':'copier'});
@@ -256,10 +257,10 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
   const {actors,banner,cake,table}=background,t=task.progress;
   if(task.kind==='passer'){
    const actor=actors[0],f=colleagueFrame(t,context.character,actor.walking,context.pose);
-   move(actor.g,f.x,550,.69);
+   move(actor.g,f.x,550,.69*OFFICE_SCALE);
    actor.g.setAttribute('opacity',f.opacity);
    const from=t<.34?180:515,to=t>.66?1356:515;
-   actor.drive(f.x,from,to,.69);
+   actor.drive(f.x,from,to,.69*OFFICE_SCALE);
    actor.tiltHead(f.headTilt);
    actor.arm('right',{x:f.waveX,y:f.waveY},f.waveY<-78?'wave':'relax');
    actor.countryHat({time:lastTime,wanted:!!context.country,freeHands:['left']});
@@ -279,14 +280,14 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
     const mark=coffeeSet.people[i],entry=i?1616:-80;
     const x=mark+(entry-mark)*(1-enter+leave);
     const settled=enter===1&&leave===0,angle=(i?-3:4)*enter*(1-leave);
-    move(actor.g,x,548,.69);
-    actor.drive(x,enter<1?entry:mark,leave>0?entry:mark,.69,angle);
+    move(actor.g,x,548,.69*OFFICE_SCALE);
+    actor.drive(x,enter<1?entry:mark,leave>0?entry:mark,.69*OFFICE_SCALE,angle);
     // The near hand stays on the copier's top; the other hand owns the cup.
     const contactSide=i?'left':'right';
     if(settled){
      const [padX,padY]=coffeeSet.pads[i];
      const reach=smoothstep(clamp((t-.16)/.03))*(1-smoothstep(clamp((t-.80)/.03)));
-     handTo(actor,contactSide,{x:coffeeSet.x+padX*coffeeSet.scale,y:coffeeSet.y+padY*coffeeSet.scale},{x,y:548,scale:.69,angle},reach);
+     handTo(actor,contactSide,{x:coffeeSet.x+padX*coffeeSet.scale,y:coffeeSet.y+padY*coffeeSet.scale},{x,y:548,scale:.69*OFFICE_SCALE,angle},reach);
     }
     else actor.arm(contactSide);
     const sip=clamp((t-(i?.50:.28))/.035)-clamp((t-(i?.59:.37))/.035);
@@ -299,9 +300,9 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
   const entering=smoothstep(clamp((t-.036)/.15)),leaving=smoothstep(clamp((t-.844)/.12));
   const erected=clamp((t-.20)/.10)*(1-clamp((t-.71)/.10));
   actors.forEach((actor,i)=>{
-   const target=[470,590,965,1009][i],direction=i<2?-1:1;
+   const target=[470,590,965,1050][i],direction=i<2?-1:1;
    // The last holder stands one pace behind the cake, keeping the eye above the candle line.
-   const floor=i===3?533:548,scale=i===3?.63:.65;
+   const floor=i===3?533:548,scale=(i===3?.63:.65)*OFFICE_SCALE;
    const stagger=clamp((t-i*.018)/.15),leave=clamp((t-.83-(3-i)*.014)/.12);
    const x=target+direction*160*(1-smoothstep(stagger)+smoothstep(leave));
    move(actor.g,x,floor,scale);
@@ -312,7 +313,7 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
     else actor.arm('right');
    }
    if(i===2){
-    if(t<.20||t>.82)handTo(actor,'left',{x:946+(1-entering+leaving)*160,y:484.5},{x,y:548,scale:.65,angle:0});
+    if(t<.20||t>.82)handTo(actor,'left',{x:946+(1-entering+leaving)*160,y:484.5},{x,y:548,scale:.65*OFFICE_SCALE,angle:0});
     else actor.arm('left');
    }
    actor.countryHat({time:lastTime,wanted:!!context.country,freeHands:i===2?['right']:['left']});
