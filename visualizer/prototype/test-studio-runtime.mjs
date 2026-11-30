@@ -282,8 +282,9 @@ export function createStudioRuntime(env) {
         }
         return false;
       }
+      if(activeId==='office.fireworks'&&task.rocketError){fail(new Error(task.rocketError),generation);return false;}
       if(activeId==='office.smoke-break'&&task.storyError){fail(new Error(task.storyError),generation);return false;}
-      if(task.foreground||task.background||task.reaction||task.pending){seenActive=true;phase=task.story?.stage??task.foreground??task.background??task.reaction??task.pending;}
+      if(task.foreground||task.background||task.reaction||task.pending){seenActive=true;phase=task.story?.stage??task.rocket?.stage??task.foreground??task.background??task.reaction??task.pending;}
       else if(seenActive)finish('Finished - '+registry.get(activeId).label);
     }else if(mode==='outdoor'){
       if(s.atmosphere?.event){seenActive=true;phase=s.atmosphere.event.label??s.atmosphere.event.id;}
@@ -307,7 +308,7 @@ export function createStudioRuntime(env) {
     if(!captureClock.observe(time,Number.isFinite(elapsed)?time-elapsed:null))return;
     if(wardrobe)phase=wardrobePhase(wardrobe);
     if(mode==='receiving')phase=state.receiving.stage;
-    if(mode==='life')phase=deskPop?.view?.stage??story?.stage??state.life.foreground??state.life.background;
+    if(mode==='life')phase=deskPop?.view?.stage??story?.stage??state.life.rocket?.stage??state.life.foreground??state.life.background;
     env.transport.paused=true;env.setPaused(true);
   }
   async function capture(){

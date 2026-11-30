@@ -69,7 +69,7 @@ export function installCastFingers({character,side,curl,defs,sprite,uid,spec}) {
     const stamp=mode+'/'+value;
     if(stamp===previous)return;
     previous=stamp;
-    const active=value>0&&['sheet','pen','capsule','thumbs-up'].includes(mode);
+    const active=value>0&&['sheet','pen','capsule','pistol','thumbs-up'].includes(mode);
     open.setAttribute('display',active?'none':'inline');
     articulated.setAttribute('display',active?'inline':'none');
     if(!active)return;
@@ -101,6 +101,13 @@ export function installCastFingers({character,side,curl,defs,sprite,uid,spec}) {
       }
       // Oppose the innermost digit while the remaining digits fold into
       // their registered knuckles. Atlas uses its three-finger gripper.
+      if(mode==='pistol'){
+        const sign=side==='right'?-1:1;
+        const turn=sign*(8+outside*15)*value;
+        const length=1-(.42+.19*outside)*value;
+        pivot.setAttribute('transform',`translate(${x} ${y}) rotate(${turn}) scale(1 ${length}) translate(${-x} ${-y})`);
+        continue;
+      }
       if(mode==='thumbs-up'){
         const opposed=character!=='aureus'&&outside===0,sign=side==='right'?-1:1;
         const turn=sign*(opposed?176:-(22+16*outside))*value;

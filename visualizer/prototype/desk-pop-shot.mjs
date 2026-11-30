@@ -16,15 +16,40 @@ function add(parent,tag,attrs){
   for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));
   parent.append(n);return n;
 }
-function artFor(scene,id){
+function artFor(scene,id,character){
   const group=add(scene.propsLayer,'g',{'data-desk-pop-effects':id,'pointer-events':'none','aria-hidden':'true'});
   const prop=add(scene.storageLayer,'g',{'data-celebration':'desk-pop','data-hand-owned':'right',display:'none','pointer-events':'none'});
-  const body=add(prop,'path',{d:'M-6 16 L-10 1 L-10 -39 Q-10 -45 -5 -45 H1 Q6 -45 6 -39 V-5 L11 1 L12 12 L4 12 V26 H-4Z',fill:'#53675e',stroke:'#c5bc9c','stroke-width':2});
-  add(prop,'path',{d:'M-8 -37 H4 M-8 -31 H4',stroke:'#d6b46d','stroke-width':2.5});
-  const tip=add(prop,'g',{'data-desk-pop-muzzle':'',transform:'translate(-2 -45)'});
+  // A stylized underside hand view uses the actual wrist-to-grip vector.
+  const finish={pixel:['#edf0ed','#aab1af','#34393c'],nexus:['#ccd2d4','#889399','#3b4347'],atlas:['#9caeaf','#637b80','#263b3e'],aureus:['#c8a35e','#876734','#473623']}[character]??['#edf0ed','#aab1af','#34393c'];
+  const rearHand=add(prop,'g',{'data-pistol-palm':'',opacity:0});
+  const palm=add(rearHand,'path',{fill:finish[0],stroke:finish[2],'stroke-width':2,'stroke-linejoin':'round'});
+  const palmInset=add(rearHand,'path',{fill:'none',stroke:finish[1],'stroke-width':2.2,'stroke-linecap':'round'});
+  const wristRing=add(rearHand,'circle',{r:10,fill:finish[1],stroke:finish[2],'stroke-width':3});
+  // Original silhouette artwork; long straight slide and a distinct wooden handle.
+  const body=add(prop,'path',{d:'M-14 -61 H5 Q8 -61 8 -58 V-12 L11 -8 V0 L16 5 L43 14 L38 36 L9 27 L-2 14 L-10 14 L-10 8 L-15 8Z',fill:'#30363a',stroke:'#15191b','stroke-width':1.8,'stroke-linejoin':'round'});
+  add(prop,'path',{d:'M-12 -59 H1 V7 H-12Z',fill:'#596269',stroke:'#171a1d','stroke-width':1});
+  add(prop,'path',{d:'M-12 -57 H-9 V5 H-12Z',fill:'#9aa3a5',opacity:.7});
+  add(prop,'path',{d:'M5 -28 L17 -25 Q27 -24 27 -15 V-6 Q27 0 17 3 L9 4 L7 -1 L17 -3 Q22 -4 22 -10 V-16 Q22 -20 17 -20 L8 -22Z',fill:'#444a4d',stroke:'#171a1d','stroke-width':1.3});
+  add(prop,'path',{d:'M8 7 L40 16 L36 33 L12 25 L3 14Z',fill:'#895739',stroke:'#39261e','stroke-width':1.3});
+  for(let i=0;i<6;i++)add(prop,'path',{d:'M-11 '+(-9+i*2.8)+' H0',stroke:'#242b2d','stroke-width':1.5});
+  for(let i=0;i<5;i++)add(prop,'path',{d:'M'+(12+i*4)+' '+(13+i*.9)+' l7 10',stroke:'#b18659','stroke-width':.8,opacity:.9});
+  add(prop,'path',{d:'M-14 -59 H6 M-15 -55 H-18 V-48 H-15 M-15 3 H-20 V8 H-15',fill:'none',stroke:'#282c2e','stroke-width':2});
+  add(prop,'circle',{cx:32,cy:25,r:1.7,fill:'#c6a67c',stroke:'#58412c','stroke-width':.7});
+  const fingers=add(prop,'g',{'data-pistol-underside-digits':'',opacity:0});
+  // Short projected knuckle plates, separated by dark hinge gaps.
+  for(const [i,x,y] of [[0,9,11],[1,15,16],[2,21,21],[3,27,26]]){
+    if(character==='atlas'&&i===3)continue;
+    add(fingers,'path',{d:'M'+(x-5)+' '+(y-2)+' q-5 1 -3 5 l10 4 q5 0 5 -4 l-1 -3Z',fill:finish[0],stroke:finish[2],'stroke-width':1.4});
+    add(fingers,'path',{d:'M'+(x-4)+' '+(y+1)+' l8 3',fill:'none',stroke:finish[1],'stroke-width':1.4});
+  }
+  const tip=add(prop,'g',{'data-desk-pop-muzzle':'',transform:'translate(-2 -61)'});
   const flash=add(tip,'g',{'data-pop-puff':'',opacity:0});
-  add(flash,'path',{d:'M0 0 L-13 -12 L-7 -14 L-12 -31 L-3 -24 L1 -42 L6 -24 L16 -31 L11 -14 L19 -14 L9 -5Z',fill:'#ffad50',stroke:'#9d6337','stroke-width':1.35,'stroke-linejoin':'round'});
-  add(flash,'path',{d:'M0 -1 L-6 -13 L-2 -12 L1 -29 L5 -16 L10 -20 L6 -7Z',fill:'#fff3bd'});
+  const defs=add(group,'defs',{}),grad=add(defs,'radialGradient',{id:'desk-pop-light-'+id});
+  for(const [offset,color,opacity] of [[0,'#fffdf3',.9],[.24,'#ffe7ad',.65],[.6,'#ffae4e',.21],[1,'#ff9d47',0]])add(grad,'stop',{offset,'stop-color':color,'stop-opacity':opacity});
+  add(flash,'ellipse',{cy:-19,rx:41,ry:55,fill:'url(#desk-pop-light-'+id+')'});
+  add(flash,'path',{d:'M0 1 L-12 -5 L-24 -13 L-8 -14 L-17 -27 L-4 -21 L0 -45 L7 -23 L17 -34 L11 -16 L29 -13 L12 -6Z',fill:'#ffbd62','stroke-linejoin':'round'});
+  add(flash,'path',{d:'M0 1 L-10 -8 L-17 -13 L-5 -13 L0 -35 L5 -17 L15 -11 L7 -6Z',fill:'#fff3c4'});
+  add(flash,'path',{d:'M0 0 L-5 -9 L0 -21 L6 -10Z',fill:'#fffef5'});
   // Independent of the recoiling prop: the smoke begins at the witnessed muzzle.
   const smoke=add(group,'g',{'data-desk-pop-smoke':'',display:'none',style:'filter: blur(1.5px)'});
   const smokePuffs=[0,1,2].map((_,i)=>add(smoke,'ellipse',{cx:0,cy:0,rx:4+i,ry:3+i*.6,fill:'#d8d8cb',opacity:0}));
@@ -32,7 +57,7 @@ function artFor(scene,id){
   const casing=add(scene.armLayer,'g',{'data-desk-pop-casing':'',display:'none','pointer-events':'none','aria-hidden':'true'});
   add(casing,'rect',{x:-6,y:-2.7,width:12,height:5.4,rx:1.7,fill:'#ddbd70',stroke:'#705730','stroke-width':1.1});
   add(casing,'path',{d:'M-3.8 -2.4 V2.4 M-1 -1.4 H3.7',fill:'none',stroke:'#f6dea0','stroke-width':1.0});
-  return {group,prop,body,tip,flash,smoke,smokePuffs,casing,remove(){prop.remove();casing.remove();group.remove();}};
+  return {group,prop,body,tip,flash,smoke,smokePuffs,casing,rearHand,palm,palmInset,wristRing,fingers,remove(){prop.remove();casing.remove();group.remove();}};
 }
 function solvePose(side,target,base,resolve){
   let best=null;
@@ -98,13 +123,14 @@ export function createDeskPopPerformance({scene,svg,onCue=()=>{},onShot=()=>{},c
     if(disposed||active||typeof id!=='string'||!id||!Number.isFinite(start)||!point(attachments?.right?.grip)||
       !point(attachments?.left?.grip)||!attachments.right.layer||!attachments.left.layer||typeof resolveContact!=='function')return false;
     const v=Number.isSafeInteger(variant)?((variant%cuts.length)+cuts.length)%cuts.length:0,cut=cuts[v];
-    const low=character==='atlas',x=(low?938:934)+cut.handX,y=(low?467:395)+cut.handY;
-    const right=armPlan('right',attachments.right.grip,[{x,y,angle:low?-42:-70},{x:x+7,y:y+16,angle:low?-34:-61}],basePose,resolveContact);
+    const mark={pixel:[934,375,110],nexus:[966,282,110],atlas:[970,415,150],aureus:[995,334,110]}[character]??[934,375,110];
+    const x=mark[0]+cut.handX,y=mark[1]+cut.handY,angle=mark[2];
+    const right=armPlan('right',attachments.right.grip,[{x,y,angle},{x:x+7,y:y+16,angle:angle+9}],basePose,resolveContact);
     const left=armPlan('left',attachments.left.grip,[{x:661,y:521,angle:15},{x:649,y:526,angle:27}],basePose,resolveContact);
     if(!right||!left)return false;
     const edge=ceilingAim(room);
     active={id,character,room,start,preview:!!preview,variant:v,cut,right,left,edge,target:{x:edge.x+cut.trimX,y:edge.y},
-      elapsedMs:0,shot:null,impact:false,fallout:null,flashOpacity:0,casing:null,art:artFor(scene,id),prefix:'desk-pop-'+id+'-'};
+      elapsedMs:0,shot:null,impact:false,fallout:null,flashOpacity:0,casing:null,art:artFor(scene,id,character),prefix:'desk-pop-'+id+'-'};
     return true;
   }
   function snapshot(){
@@ -121,9 +147,10 @@ export function createDeskPopPerformance({scene,svg,onCue=()=>{},onShot=()=>{},c
     const t=s.elapsedMs;if(t>=DESK_POP_DURATION_MS){cancel();return {pose:{},stage:null};}
     const age=s.shot?t-s.shot.elapsedMs:null;
     const lift=ramp(t,0,850)*(1-ramp(t,2780,3840));
-    const kick=age===null?0:ramp(age,0,87)*(1-ramp(age,98,360));
+    const kick=age===null?0:ramp(age,0,44)*(1-ramp(age,68,290));
     return {stage:stage(t,age),pose:{...sampleArm(s.right,lift,kick),...sampleArm(s.left,lift,kick),
-      rightGrip:'capsule',rightGripAmount:lift,leftGrip:'open',leftGripAmount:0,
+      rightGrip:'pistol',rightGripAmount:lift,leftGrip:'open',leftGripAmount:0,
+      ...(['nexus','aureus'].includes(s.character)?{rightElbowInward:lift}:{}),
       rightArmDepth:'front',leftArmDepth:'front',gazeX:.27*lift,gazeY:-.50*lift,
       ...(s.character==='aureus'?{}:{expression:age===null?'focused':'surprised'})}};
   }
@@ -135,9 +162,23 @@ export function createDeskPopPerformance({scene,svg,onCue=()=>{},onShot=()=>{},c
     if(art.prop.parentNode!==right.layer)right.layer.append(art.prop);
     const visible=t>=180&&t<3700;
     art.prop.setAttribute('display',visible?'inline':'none');
-    const angle=Math.atan2(target.x-right.grip.x,right.grip.y-target.y)*180/Math.PI;
-    const at=propAtGrip(right.grip,{point:{x:-2,y:8},rotation:angle});
-    art.prop.setAttribute('transform','translate('+at.x+' '+at.y+') rotate('+at.rotation+')');
+    const dx=target.x-right.grip.x,dy=right.grip.y-target.y;
+    const size=1.25;
+    const angle=(Math.atan2(dx,dy)+Math.asin(16*size/Math.hypot(dx,dy)))*180/Math.PI;
+    const at=propAtGrip(right.grip,{point:{x:14*size,y:18*size},rotation:angle});
+    art.prop.setAttribute('transform','translate('+at.x+' '+at.y+') rotate('+at.rotation+') scale('+size+')');
+    const lift=ramp(t,0,850)*(1-ramp(t,2780,3840));
+    const handBlend=clamp((lift-.25)/.5);
+    if(point(right.wrist)){
+      const a=-at.rotation*Math.PI/180,dx=right.wrist.x-at.x,dy=right.wrist.y-at.y;
+      const wx=(dx*Math.cos(a)-dy*Math.sin(a))/size,wy=(dx*Math.sin(a)+dy*Math.cos(a))/size;
+      const gx=14,gy=18,len=Math.hypot(gx-wx,gy-wy)||1,nx=(gy-wy)/len,ny=-(gx-wx)/len;
+      const p=(x,y)=>x+' '+y, w=10,g=13;
+      art.palm.setAttribute('d','M'+p(wx+nx*w,wy+ny*w)+' Q'+p(gx+nx*g,gy+ny*g)+' '+p(gx+nx*8,gy+ny*8)+' L'+p(gx-nx*8,gy-ny*8)+' Q'+p(gx-nx*g,gy-ny*g)+' '+p(wx-nx*w,wy-ny*w)+'Z');
+      art.palmInset.setAttribute('d','M'+p(wx+nx*5,wy+ny*5)+' L'+p(gx+nx*5,gy+ny*5));
+      art.wristRing.setAttribute('cx',wx);art.wristRing.setAttribute('cy',wy);
+      art.rearHand.setAttribute('opacity',handBlend);art.fingers.setAttribute('opacity',handBlend);
+    }
     if(!s.shot&&visible&&t>=DESK_POP_SHOT_MS&&t<2780){
       const m=witness(svg,art),hit=m&&ceilingHit(m.origin,m.forward,s.edge);
       if(m&&hit){
@@ -153,7 +194,7 @@ export function createDeskPopPerformance({scene,svg,onCue=()=>{},onShot=()=>{},c
     if(!s.shot)return;
     const p=s.shot,age=t-p.elapsedMs;
     s.flashOpacity=1-clamp(age/140);art.flash.setAttribute('opacity',s.flashOpacity);
-    art.flash.setAttribute('transform','scale('+(1+.22*ramp(age,0,140))+')');
+    art.flash.setAttribute('transform','scale('+(1.35+.22*ramp(age,0,140))+')');
     art.smoke.setAttribute('display',age<1050?'inline':'none');
     if(age<1050){
       art.smoke.setAttribute('transform','translate('+p.origin.x+' '+p.origin.y+')');

@@ -369,7 +369,7 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
       // the original calibrated links and exact grip coordinates.
       const relaxedLength=character==='aureus'&&!decorative?1+.15*restWeight:1;
       const requestedInward=next[side+'ElbowInward'];
-      const inwardAmount=character==='atlas'&&Number.isFinite(requestedInward)
+      const inwardAmount=(character==='atlas'||mode==='pistol')&&Number.isFinite(requestedInward)
         ?Math.max(0,Math.min(1,requestedInward)):0;
       // These projected writing reaches otherwise lock nearly straight.
       // A little bend room opens the elbow while the hand stays registered.
@@ -391,9 +391,12 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
       placeLink(arm.fore,srcElbow,srcWrist,elbow,wrist,spec.scale);
       transform(arm.palm,handFrame);
       transform(arm.fingers,handFrame);
+      const alternateHand=mode==='pistol'?Math.max(0,Math.min(1,(amount-.25)/.5)):0;
+      arm.palm.setAttribute('opacity',1-alternateHand);
+      arm.fingers.setAttribute('opacity',1-alternateHand);
       const [gx,gy]=srcGrip;
       const sonnyPen=character==='nexus'&&side==='right'&&mode==='pen';
-      const bend=sonnyPen?.20:(character==='aureus'?{sheet:.16,pen:.25,capsule:.22}:{sheet:.28,pen:.48,capsule:.38})[mode]??0;
+      const bend=sonnyPen?.20:(character==='aureus'?{sheet:.16,pen:.25,capsule:.22,pistol:.32}:{sheet:.28,pen:.48,capsule:.38,pistol:.42})[mode]??0;
       // The opposed-digit salute is articulated at each knuckle; avoid
       // rotating its whole hand a second time around the contact origin.
       const knuckleTurn=mode==='thumbs-up'?0:amount*(side==='left'?-5:5);

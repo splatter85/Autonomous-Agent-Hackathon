@@ -29,7 +29,7 @@ const definitions = {
   'wake-alarm':['machinery',.42,.25], 'wake-bird':['foley',.24,.26],
   'office-lighter':['foley',.25,.43], 'office-drag':['foley',.64,.33],
   'office-boss':['robot',.71,.39], 'office-extinguish':['foley',.31,.42],
-  hat:['foley',.18,.26], fireworks:['foley',.54,.25],
+  hat:['foley',.18,.26], fireworks:['foley',.82,.60],
   'desk-pop':['foley',.26,.26], 'desk-pop-impact':['foley',.78,.22],popper:['foley',.40,.23],blower:['foley',.52,.23],
   'motif-success':['foley',.94,.32], 'motif-wonder':['foley',.94,.26], 'motif-rhythm':['foley',.82,.40],
   director: ['roles', .35, .35], continuity: ['roles', .35, .12]
@@ -285,8 +285,10 @@ export function synthesizeCue(name, {variant = 0, character = 'pixel', sampleRat
         y=(.42+.5*pulse(t,.095,.07))*sin(Math.PI*u)*(.55*hiss+.65*mid);
         break;
       case 'fireworks': {
-        const grain=pulse(t,.088/tune,.031)+.6*pulse(t,.063,.019);
-        y=sin(Math.PI*u)**.8*(.82*grain*mid+.28*grain*hiss+.18*sin(tau*(640*t-102*t*t)*tune));
+        const flight=.50, q=t-flight;
+        const whistle=t<flight?(.32*sin(tau*(1100*t+1950*t*t))+.07*hiss)*Math.min(1,t/.035,(flight-t)/.035):0;
+        const report=q>=0?Math.min(1,q/.001)*Math.exp(-q*29)*(1.25*hiss+.95*mid+.52*low+.18*sin(tau*147*q)):0;
+        y=whistle+report;
         break;
       }
       case 'servo': {

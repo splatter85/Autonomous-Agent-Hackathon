@@ -61,7 +61,7 @@ function angleAt(t){
   return mix(lower,72,ease(t,15300,16100));
 }
 function armKeys(side) {return ['Shoulder','Elbow','Wrist'].map(j=>side+j);}
-function makePlan(side,targets,base,attachments,resolve) {
+export function makePlan(side,targets,base,attachments,resolve) {
   const keys=armKeys(side),prefix=side+'Contact';
   const rest=attachments[side].grip;
   const poses={};
@@ -81,7 +81,7 @@ function makePlan(side,targets,base,attachments,resolve) {
   poses.rest=poses.clear[prefix]?{[prefix]:{...rest}}:Object.fromEntries(keys.map(k=>[k,base[k]??0]));
   return poses;
 }
-function sampleArm(side,poses,path,time){
+export function sampleArm(side,poses,path,time){
   let last=path[0];
   for(const next of path.slice(1)){
     if(time<=next[0]){

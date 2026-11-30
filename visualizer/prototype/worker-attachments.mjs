@@ -35,9 +35,10 @@ export function mountHeadAttachment(parent,unitScale){
 export function readWorkerAttachments(rig,head,character){
  const mounted=head?head.getAttachments(rig.getHeadFrame()):rig.getAttachments?.();
  if(!mounted)return null;
+ const anchors=rig.getAnchors();
  return {...mounted,character,
-  left:{grip:rig.getGripPose('left'),layer:rig.getGripLayer('left')},
-  right:{grip:rig.getGripPose('right'),layer:rig.getGripLayer('right')}};
+  left:{grip:rig.getGripPose('left'),wrist:anchors.leftWrist,layer:rig.getGripLayer('left')},
+  right:{grip:rig.getGripPose('right'),wrist:anchors.rightWrist,layer:rig.getGripLayer('right')}};
 }
 
 /** Plain diagnostics may cross the Studio bridge; DOM ownership stays local. */
