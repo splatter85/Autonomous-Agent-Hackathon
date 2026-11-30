@@ -216,8 +216,6 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   const plate=node(defs,'g',{id:id('plate')});
   const imageDef=node(plate,'image',{'data-environment-plate':'room',...roomImage});
   // All rooms inherit the same walnut foreground. Slate and maple cover this patch.
-  node(plate,'image',{x:512,y:716,width:512,height:95,preserveAspectRatio:'none',
-    href:assetBase.replace(/\/?$/,'/')+'c18-environments/walnut-front-surface.png'});
   for(const [kind,y,height] of [['desk',521,344],['tube',0,641]]){
     if(kind==='tube'){
       // Photographs are registered to this clockwork plate, not a screen-size
@@ -228,6 +226,8 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
     }
     node(plate,'image',{'data-environment-plate':kind,x:0,y,width:1536,height,preserveAspectRatio:'none',display:'none'});
   }
+  node(plate,'image',{x:512,y:716,width:512,height:95,preserveAspectRatio:'none',
+    href:assetBase.replace(/\/?$/,'/')+'c18-environments/walnut-front-surface.png'});
   imageDef.addEventListener('error',()=>svg.setAttribute('data-room-image','unavailable'));
   const layer=name=>node(tree,'g',{'data-layer':name});
   const background=layer('room');

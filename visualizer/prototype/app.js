@@ -210,6 +210,8 @@ let pose={...basePose},state=createPreviewState(),observation=null,epoch=0,runNu
 let held={},propPoses={},motion='At rest',idleStarted=0,paused=false,importRequest=0;
 let attachedSource=null,observationFeed=null,feedStatus=null;
 const observedPaper=createObservedPaper(A);
+const celebratedDispatches=new Set();
+let observedCompletionCount=0;
 let focusProp=null,contactOverlay=null;
 let observedPaperStage='empty',observedPaperItem=null,observedDispatchPhase=null,observedPaperPose={},observedPen=null;
 function paperOwnsForeground(){return ['handoff','writing','return-pen','dispatch'].includes(observedPaperStage);}
@@ -1062,6 +1064,18 @@ function observedFoley(item,key,name,x,intensity){
 function drawObservedPaper(){
  const penAngles=writingPenAngles(character);
  const sample=observedPaper.sample(animationTime,{animate:canAnimateObservedPaper(),character,penRotation:penAngles.barrel});
+ const finishedItems=observedPaper.takeFinished();
+ if(attachedSource?.provenance==='producer'&&feedStatus==='current'&&observation?.quality.completed==='current'
+    &&!['stopped','stopped.owner'].includes(observation.phase)){
+  for(const item of finishedItems){
+   if(!observation.completedItems?.includes(item))continue;
+   const occurrence=JSON.stringify([observation.scope.source,observation.scope.run,item]);
+   if(celebratedDispatches.has(occurrence))continue;
+   celebratedDispatches.add(occurrence);
+   if(celebratedDispatches.size>512)celebratedDispatches.delete(celebratedDispatches.values().next().value);
+   life.observe('completion','confirmed-output-'+occurrence,{major:++observedCompletionCount%5===0});
+  }
+ }
  const {stage,paper,pen}=sample;
  const changed=stage!==observedPaperStage||(sample.item??null)!==observedPaperItem;
  if(!changed&&['empty','settled','tray'].includes(stage))return;
