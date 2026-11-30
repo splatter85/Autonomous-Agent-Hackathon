@@ -159,17 +159,21 @@ def record_env(desk: Path, environ=None) -> dict:
 
 
 def apply_env(desk: Path, environ=None) -> list[str]:
-    """Apply DESK/.launch/env.json for the keys this process lacks (a double click has none). Keys this
-    process already has win, and are recorded when they differ, so a wrapper's choice is kept for the next
-    double click. Returns the keys applied from the file."""
+    """Apply DESK/.launch/env.json: the desk's own record wins over whatever this process inherited.
+
+    A double click inherits the Windows user environment, which may name another Hermes home (a machine-wide
+    HERMES_HOME set for the owner's live Hermes); the desk's sessions live where the desk was made, so the
+    record wins (seen on a real run: an inherited HERMES_HOME pointed a disposable desk's launch at the live
+    home). The file is written by Setup, or once here when it is missing (a first launch from a wrapper); it is
+    never rewritten from an inherited environment. Returns the keys applied from the file."""
     environ = os.environ if environ is None else environ
-    own = {k: environ[k] for k in ENV_KEYS if environ.get(k)}
     saved = read_env(desk)
-    applied = [k for k in saved if k not in own]
+    if not saved and not env_path(desk).exists():
+        record_env(desk, environ)
+        return []
+    applied = [k for k in saved if environ.get(k) != saved[k]]
     for key in applied:
         environ[key] = saved[key]
-    if any(saved.get(k) != v for k, v in own.items()):
-        record_env(desk, {**saved, **own})
     return applied
 
 

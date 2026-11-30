@@ -291,12 +291,20 @@ class LauncherTest(unittest.TestCase):
             os.chdir(cwd)
         self.assertEqual(seen, {'home': 'D:/hermes-test', 'project': 'desk-two'})
 
-    def test_a_wrapper_environment_wins_and_is_recorded(self):
-        launch.record_env(self.desk, {'HERMES_HOME': 'D:/old'})
-        environ = {'HERMES_HOME': 'D:/new', 'HERMES_BIN': 'D:/bin/hermes.exe'}
+    def test_the_desk_record_wins_over_an_inherited_environment(self):
+        # Real run: a user-level HERMES_HOME (the owner's live home) was inherited by a double click and won,
+        # pointing a disposable desk's launch at the live home. The desk's own record must win, unchanged.
+        launch.record_env(self.desk, {'HERMES_HOME': 'D:/desk-home'})
+        environ = {'HERMES_HOME': 'D:/live-home', 'HERMES_BIN': 'D:/bin/hermes.exe'}
+        self.assertEqual(launch.apply_env(self.desk, environ), ['HERMES_HOME'])
+        self.assertEqual(environ['HERMES_HOME'], 'D:/desk-home')
+        self.assertEqual(environ['HERMES_BIN'], 'D:/bin/hermes.exe')
+        self.assertEqual(launch.read_env(self.desk), {'HERMES_HOME': 'D:/desk-home'})
+
+    def test_a_missing_record_is_written_once_from_this_environment(self):
+        environ = {'HERMES_HOME': 'D:/wrapper-home'}
         self.assertEqual(launch.apply_env(self.desk, environ), [])
-        self.assertEqual(environ['HERMES_HOME'], 'D:/new')
-        self.assertEqual(launch.read_env(self.desk), {'HERMES_HOME': 'D:/new', 'HERMES_BIN': 'D:/bin/hermes.exe'})
+        self.assertEqual(launch.read_env(self.desk), {'HERMES_HOME': 'D:/wrapper-home'})
 
     def test_setup_records_the_environment_beside_the_shortcuts(self):
         bootstrap = load('setup/bootstrap.py', 'bootstrap_env_under_test')
