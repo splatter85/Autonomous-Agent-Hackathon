@@ -162,6 +162,37 @@ class CurrentViewer:
         return body, kind, headers
 
 
+class FixedViewer(CurrentViewer):
+    """Serve one exported Viewer, rejecting bytes outside its startup manifest."""
+
+    def __init__(self, folder: Path):
+        require_plain(folder, directory=True)
+        folder = folder.resolve(strict=True)
+        super().__init__(folder.parent)
+        self.name = basename(folder.name)
+        self.digest = sha256(read_bounded(folder / MANIFEST, 128_000)).hexdigest()
+        self.commit = self.current()[1]['sourceCommit']
+
+    def current(self):
+        return self.release(self.name, self.digest)
+
+    def release(self, name, digest):
+        if (name, digest) != (self.name, self.digest):
+            raise FileNotFoundError('Only the fixed Viewer may be served.')
+        return super().release(name, digest)
+
+    def response(self, path, source_config=None, shared_music=None):
+        return super().response(path, source_config=source_config)
+
+    def audit(self):
+        selected = self.current()
+        files = selected[1]['files']
+        if len(files) > 1024:
+            raise ValueError('Too many Viewer assets.')
+        for name in files:
+            self.asset(name, selected)
+
+
 def promote(releases: Path, name: str, commit: str) -> dict:
     # The canonical exporter verifies the candidate against Git before the one-file switch.
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))

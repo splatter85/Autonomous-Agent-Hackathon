@@ -290,23 +290,13 @@ function trayTrim(front,style,c) {
   line(front,'M344 626 L494 594',style==='smart'?'#759b9d':'#899d9e',1.4);
   if(style==='industrial')for(const [x,y] of [[337,621],[491,589]])screw(front,x,y);
 }
-function drawPipe(front,defs,prefix,side,style,c) {
+function drawPipe(front,side,style,c) {
   const g = group(front,{'data-pipe-shell':side,'data-pipe-style':style});
   if(style==='legacy') return [];
   const p = PIPE[side];
   if(style==='classic') {
-    const maskID = prefix+'-window-'+side;
-    const mask = add(defs,'mask',{id:maskID,maskUnits:'userSpaceOnUse',x:0,y:-80,width:1536,height:600});
-    rect(mask,0,-80,1536,600,0,'white');
-    const windows = side==='inbound'
-      ? ['M100 -55 V127','M102 204 Q113 265 159 300 Q191 324 223 341','M251 371 Q267 394 272 415']
-      : ['M1434 -55 V127','M1428 204 Q1409 265 1348 303','M1326 315 Q1260 349 1211 374'];
-    windows.forEach(d=>line(mask,d,'black',70,{'stroke-linecap':'round'}));
-    const metal = group(g,{mask:'url(#'+maskID+')'});
-    path(metal,p.shell,c.brass,{stroke:'#75573e','stroke-width':2.6});
-    line(metal,p.ledge,'#ead29f',4);
-    line(metal,p.rail,'#765b43',4.6);
-    for(const d of windows)line(g,d,'#b1eadc',70,{opacity:.075,'stroke-linecap':'round'});
+    // The plate already contains polished transparent tubes. Preserve their
+    // silhouette and glass; the classic identity comes from its fittings.
     const [x,y] = side==='inbound'?[171,164]:[1501,164];
     const valve=group(g,{transform:'translate('+x+' '+y+')'});
     rect(valve,-7,-2,15,5,1,c.brass);
@@ -387,10 +377,9 @@ export function installReceivingEquipment(svg,{idPrefix='receiving-equipment'}={
   if(pendingLabel)pendingLabelLayer.append(pendingLabel);
   const paperLayer=makeLayer('paper',arms);
   const feederFront=makeLayer('roller-lip',arms);
-  const mounts={}, styleDefs={}, shutters={};
+  const mounts={}, shutters={};
   for(const side of ['inbound','outlet']){
     mounts[side]=group(pipeFront);
-    styleDefs[side]=add(defs,'defs');
   }
   let styles={}, activity={}, received=null, parts, disposed=false;
   function paintCount(){
@@ -434,9 +423,9 @@ export function installReceivingEquipment(svg,{idPrefix='receiving-equipment'}={
       parts=drawMachine(body,feederFront,next.machine,colors,keepTray);
     }
     for(const side of ['inbound','outlet'])if(styles[side]!==next[side]){
-      mounts[side].replaceChildren();styleDefs[side].replaceChildren();
+      mounts[side].replaceChildren();
       if(side==='outlet'){support.replaceChildren();outletSupport(support,next[side],colors);}
-      shutters[side]=drawPipe(mounts[side],styleDefs[side],idPrefix,side,next[side],colors);
+      shutters[side]=drawPipe(mounts[side],side,next[side],colors);
     }
     styles=next;
     if(machineChanged)paintCount();

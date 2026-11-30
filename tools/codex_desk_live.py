@@ -209,17 +209,54 @@ def make_bridge(base):
     return LiveBridge
 
 
+def sealed_viewer(base, package, digest):
+    package = base.ordinary(package.resolve(strict=True))
+    data, raw = base.read_object(package / "contest-release.json")
+    commit = data.get("sourceCommit")
+    viewer_digest = data.get("viewerManifestSha256")
+    if (not base.HASH.fullmatch(digest) or hashlib.sha256(raw).hexdigest() != digest
+            or data.get("profile") != "agentdesk.contest-release.v1"
+            or not isinstance(commit, str) or not base.COMMIT.fullmatch(commit)
+            or not isinstance(viewer_digest, str) or not base.HASH.fullmatch(viewer_digest)):
+        raise base.Hold("Contest package manifest does not match its pin")
+
+    class SealedViewer(base.CurrentViewer):
+        def current(self):
+            return self.release("visualizer", viewer_digest)
+
+        def release(self, name, requested_digest):
+            if (name, requested_digest) != ("visualizer", viewer_digest):
+                raise base.Hold("Only the sealed contest Viewer can be served")
+            selected = super().release(name, requested_digest)
+            if selected[1]["sourceCommit"] != commit:
+                raise base.Hold("Contest and Viewer pins differ")
+            return selected
+
+        def response(self, path, source_config=None, shared_music=None):
+            # Do not substitute this computer's local music for the shipped configuration.
+            return super().response(path, source_config=source_config)
+
+    viewer = SealedViewer(package)
+    viewer.current()
+    return viewer
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--codex-source", type=Path, required=True)
     parser.add_argument("--binding", type=Path, required=True)
     parser.add_argument("--binding-sha256", required=True)
     parser.add_argument("--candidate-commit", required=True)
-    parser.add_argument("--viewer-current", type=Path, required=True)
+    viewer = parser.add_mutually_exclusive_group(required=True)
+    viewer.add_argument("--viewer-current", type=Path)
+    viewer.add_argument("--package", type=Path, help="Serve the Viewer directly from this sealed contest package")
+    parser.add_argument("--package-sha256", help="Digest of contest-release.json inside --package")
     parser.add_argument("--port", type=int, required=True)
     args = parser.parse_args()
     if not (1 <= args.port <= 65535):
         parser.error("Expected an explicit local port")
+    if bool(args.package) != bool(args.package_sha256):
+        parser.error("--package and --package-sha256 must be used together")
     # Load only the pinned, clean bridge from the trusted Codex checkout.
     import subprocess
     def git(*argv):
@@ -229,7 +266,8 @@ def main():
         parser.error("The Codex bridge checkout does not match the clean expected pin")
     sys.path.insert(0, str(args.codex_source / "tools"))
     import codex_av20_bridge as base
-    latest = base.CurrentViewer(args.viewer_current)
+    latest = (sealed_viewer(base, args.package, args.package_sha256)
+              if args.package else base.CurrentViewer(args.viewer_current))
     bridge = make_bridge(base)(args.binding, args.binding_sha256, args.candidate_commit,
                                latest.root, latest=latest)
     if bridge.repo != base.ordinary(args.codex_source):

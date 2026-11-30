@@ -132,20 +132,31 @@ class LauncherTest(unittest.TestCase):
 
     def test_a_manifest_change_at_the_same_fixed_path_is_refused(self):
         fixed = self.desk / 'fixed-export'
-        fixed.mkdir()
+        (fixed / 'prototype').mkdir(parents=True)
         manifest = fixed / 'viewer-release.json'
-        manifest.write_text(json.dumps({'sourceCommit': 'a' * 40}), encoding='utf-8')
+        from hashlib import sha256
+        files = {}
+        for name, payload in {'prototype/index.html': b'<head></head>',
+                              'prototype/observation-source.json': b'{"enabled":false}'}.items():
+            (fixed / name).write_bytes(payload)
+            files[name] = {'bytes': len(payload), 'sha256': sha256(payload).hexdigest()}
+        data = {'profile': 'agent-visualizer.static-release.v1', 'sourceCommit': 'a' * 40, 'files': files}
+        manifest.write_text(json.dumps(data), encoding='utf-8')
         record = launch.record_path(self.desk)
         record.parent.mkdir(parents=True)
         record.write_text(json.dumps({'pid': 4242, 'port': 8770, 'started': 111,
                           'viewer_current': None, 'viewer': str(fixed.resolve()),
                           'viewer_manifest': launch.fixed_viewer_manifest(str(fixed))}), encoding='utf-8')
-        manifest.write_text(json.dumps({'sourceCommit': 'b' * 40}), encoding='utf-8')
+        data['sourceCommit'] = 'b' * 40
+        manifest.write_text(json.dumps(data), encoding='utf-8')
         spawn = mock.Mock()
         with self.assertRaises(launch.LaunchError):
             launch.ensure_viewer(self.desk, 8770, None, self.log, spawn=spawn, answers=lambda p: True,
                                  started=lambda pid: 111, viewer=str(fixed))
         spawn.assert_not_called()
+        (fixed / 'prototype' / 'index.html').write_bytes(b'<head></headx>')
+        with self.assertRaisesRegex(launch.LaunchError, 'manifest cannot be verified'):
+            launch.fixed_viewer_manifest(str(fixed))
 
     def test_a_viewer_with_a_different_shared_root_is_still_refused(self):
         record = launch.record_path(self.desk)
@@ -294,11 +305,22 @@ class LauncherTest(unittest.TestCase):
         with mock.patch.object(launch, 'ensure_mailpit', return_value=None), \
                 mock.patch.object(launch, 'ensure_gateways'), \
                 mock.patch.object(launch, 'ensure_viewer', return_value='started'), \
-                mock.patch.object(launch, 'start_desk', return_value='reused') as started:
+                mock.patch.object(launch, 'start_desk', return_value='reused') as started, \
+                mock.patch.object(launch, 'readiness', return_value=('Run is OFF', [])):
             code = launch.launch(self.desk, launch_args(), self.log, opener=lambda url, desk: 'browser', notify=notify)
         self.assertEqual(code, 0)
         self.assertIn('Edge was not found', notify.call_args.args[0])
         started.assert_called_once()
+
+    def test_launch_returns_failure_if_readiness_cannot_be_confirmed(self):
+        with (mock.patch.object(launch, 'ensure_mailpit', return_value=None),
+              mock.patch.object(launch, 'ensure_gateways'),
+              mock.patch.object(launch, 'ensure_viewer', return_value='started'),
+              mock.patch.object(launch, 'start_desk', return_value='reused'),
+              mock.patch.object(launch, 'readiness', return_value=('Run is OFF', ['monitor unverified']))):
+            code = launch.launch(self.desk, launch_args(), self.log, opener=lambda url, desk: 'edge')
+        self.assertEqual(code, 1)
+        self.assertTrue(any('Desk not ready: monitor unverified' in line for line in self.lines))
 
     def test_find_edge_falls_back_to_its_install_folders_or_none(self):
         env = {'ProgramFiles(x86)': 'C:/PF86', 'LOCALAPPDATA': 'C:/LA'}
@@ -309,8 +331,13 @@ class LauncherTest(unittest.TestCase):
 
     # --- stop -----------------------------------------------------------------------------------------------
 
+    def signed_control_result(self):
+        import owner_controls
+        signed = self.desk / '.monitor' / owner_controls.CONTROLS_DIR / '123.json'
+        return subprocess.CompletedProcess([], 0, json.dumps({'written': str(signed)}), '')
+
     def test_stop_asks_first_then_signs_the_owner_stop(self):
-        run = mock.Mock(return_value=subprocess.CompletedProcess([], 0, '', ''))
+        run = mock.Mock(return_value=self.signed_control_result())
         ask = mock.Mock(return_value=launch.IDNO)
         self.assertEqual(launch.stop(self.desk, self.log, ask=ask, run=run), 0)
         run.assert_not_called()
@@ -318,24 +345,34 @@ class LauncherTest(unittest.TestCase):
         self.assertEqual(flags & 0xF, launch.MB_YESNO)
         self.assertTrue(flags & launch.MB_DEFBUTTON2, 'Enter must mean No')
         ask.return_value = launch.IDYES
-        self.assertEqual(launch.stop(self.desk, self.log, ask=ask, run=run, applied=lambda d: True), 0)
+        self.assertEqual(launch.stop(self.desk, self.log, ask=ask, run=run, applied=lambda d, name: d == self.desk and name == '123.json'), 0)
         argv = run.call_args.args[0]
         self.assertEqual(argv[-3:], ['sign-control', '--action', 'stop'])
         self.assertIn(str(REPO / 'runtime' / 'ethos' / 'owner_controls.py'), argv)
         self.assertIn('STOP applied', ask.call_args.args[0])
 
     def test_a_signed_stop_the_desk_never_applies_is_said_plainly(self):
-        run = mock.Mock(return_value=subprocess.CompletedProcess([], 0, '', ''))
+        run = mock.Mock(return_value=self.signed_control_result())
         ask = mock.Mock(return_value=launch.IDYES)
         checks = []
-        code = launch.stop(self.desk, self.log, ask=ask, run=run, applied=lambda d: checks.append(d) or False,
+        code = launch.stop(self.desk, self.log, ask=ask, run=run, applied=lambda d, name: checks.append((d, name)) or False,
                            wait=0, sleep=lambda s: None)
         self.assertEqual(code, 1)
         self.assertTrue(checks)
         self.assertIn('has not applied it', ask.call_args.args[0])
 
     def test_the_real_stop_check_reads_the_ledger_and_the_desk(self):
-        self.assertFalse(launch.stop_applied(self.desk))  # nothing recorded: not applied
+        self.assertFalse(launch.stop_applied(self.desk, '123.json'))  # nothing recorded: not applied
+        import owner_controls
+        import objectives
+        existing = {'action': 'stop', 'file': '122.json', 'channel': owner_controls.VISUALIZER_CHANNEL,
+                    'desk_id': owner_controls.desk_id(self.desk)}
+        with (mock.patch.object(owner_controls, 'read_ledger',
+                                return_value={'stopped': True, 'applied': [existing]}),
+              mock.patch.object(owner_controls, 'desk_held', return_value=True),
+              mock.patch.object(objectives, 'load', return_value={'run': {}})):
+            self.assertFalse(launch.stop_applied(self.desk, '123.json'))
+            self.assertTrue(launch.stop_applied(self.desk, '122.json'))
 
     # --- environment, Mailpit ports, the ready box, the log fallback ------------------------------------------
 
@@ -364,10 +401,23 @@ class LauncherTest(unittest.TestCase):
         # pointing a disposable desk's launch at the live home. The desk's own record must win, unchanged.
         launch.record_env(self.desk, {'HERMES_HOME': 'D:/desk-home'})
         environ = {'HERMES_HOME': 'D:/live-home', 'HERMES_BIN': 'D:/bin/hermes.exe'}
-        self.assertEqual(launch.apply_env(self.desk, environ), ['HERMES_HOME'])
+        self.assertEqual(launch.apply_env(self.desk, environ), ['HERMES_HOME', 'HERMES_BIN'])
         self.assertEqual(environ['HERMES_HOME'], 'D:/desk-home')
-        self.assertEqual(environ['HERMES_BIN'], 'D:/bin/hermes.exe')
+        self.assertNotIn('HERMES_BIN', environ)
         self.assertEqual(launch.read_env(self.desk), {'HERMES_HOME': 'D:/desk-home'})
+
+    def test_enrolled_desk_without_saved_environment_does_not_seed_foreign_settings(self):
+        (self.desk / 'role-bindings.json').write_text('{}', encoding='utf-8')
+        with self.assertRaises(launch.LaunchError):
+            launch.apply_env(self.desk, {'HERMES_HOME': 'D:/unrelated-home'})
+        self.assertFalse(launch.env_path(self.desk).exists())
+
+    def test_invalid_saved_environment_stops_before_inherited_profile_is_used(self):
+        launch.record_env(self.desk, {})
+        launch.env_path(self.desk).write_text('[]', encoding='utf-8')
+        environ = {'HERMES_HOME': 'D:/unrelated-home'}
+        with self.assertRaises(launch.LaunchError):
+            launch.apply_env(self.desk, environ)
 
     def test_a_missing_record_is_written_once_from_this_environment(self):
         environ = {'HERMES_HOME': 'D:/wrapper-home'}
@@ -576,8 +626,9 @@ class ShortcutTest(unittest.TestCase):
                          [f'{launch.DISPLAY_NAME}.lnk', f'{launch.STOP_NAME}.lnk'])
         self.assertTrue(all(Path(item['path']).parent == self.desk for item in plan))
         for item in plan:
-            self.assertEqual(item['icon'], f'{launch.STOP_ICON if launch.STOP_NAME in item["path"] else launch.ICON},0')
-            self.assertIn('launch.py', item['arguments'])
+            self.assertEqual(item['icon'], f'{self.desk / launch.LAUNCH_DIR / (launch.STOP_ICON if launch.STOP_NAME in item["path"] else launch.ICON).name},0')
+            self.assertIn('desk_shortcut.py', item['arguments'])
+            self.assertEqual(item['cwd'], str(self.desk / launch.LAUNCH_DIR))
         self.assertIn('--stop', next(i for i in plan if launch.STOP_NAME in i['path'])['arguments'])
 
     def test_a_success_code_without_the_files_is_a_failure(self):
@@ -714,7 +765,7 @@ class IconTest(unittest.TestCase):
 
     def test_the_shortcuts_use_the_start_and_stop_icons(self):
         plan = launch.shortcut_plan(Path('C:/d'))
-        self.assertEqual([p['icon'] for p in plan], [f'{icon.LAUNCH},0', f'{icon.STOP},0'])
+        self.assertEqual([p['icon'] for p in plan], [f"{Path('C:/d') / launch.LAUNCH_DIR / name},0" for name in (icon.LAUNCH.name, icon.STOP.name)])
 
 
 if __name__ == '__main__':

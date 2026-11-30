@@ -5,7 +5,8 @@
   pythonw -B setup/launch.py --desk DESK --stop
 
 Setup.cmd makes two shortcuts in the desk folder (and, with --desktop-shortcut only, on the Desktop):
-"Launch Desk" runs the first line and "Stop Desk" the second. Run with pythonw, so no console shows.
+"Launch Desk" and "Stop Desk" use a helper installed under DESK/.launch so the shortcuts survive a
+checkout move, then run these commands with pythonw.
 
 Start, in order; everything already running is reused, never doubled:
   0. refuses the machine's live receiving desk (by folder name or its Mailpit ports);
@@ -59,6 +60,7 @@ sys.path.insert(0, str(REPO / 'tools'))
 sys.path.insert(0, str(REPO / 'runtime' / 'ethos'))
 sys.path.insert(0, str(REPO / 'setup'))
 from shown_path import command_path, shown_path  # noqa: E402
+import desk_shortcut  # noqa: E402
 
 DISPLAY_NAME = 'Launch Desk'  # the product name is not chosen yet: rename here only
 STOP_NAME = 'Stop Desk'
@@ -155,8 +157,7 @@ def record_env(desk: Path, environ=None) -> dict:
     """Write the set ENV_KEYS of `environ` (default: this process) to DESK/.launch/env.json."""
     environ = os.environ if environ is None else environ
     values = {k: environ[k] for k in ENV_KEYS if environ.get(k)}
-    env_path(desk).parent.mkdir(parents=True, exist_ok=True)
-    env_path(desk).write_text(json.dumps(values, indent=2) + '\n', encoding='utf-8')
+    desk_shortcut.atomic(env_path(desk), (json.dumps(values, indent=2) + '\n').encode('utf-8'))
     return values
 
 
@@ -167,15 +168,29 @@ def apply_env(desk: Path, environ=None) -> list[str]:
     HERMES_HOME set for the owner's live Hermes); the desk's sessions live where the desk was made, so the
     record wins (seen on a real run: an inherited HERMES_HOME pointed a disposable desk's launch at the live
     home). The file is written by Setup, or once here when it is missing (a first launch from a wrapper); it is
-    never rewritten from an inherited environment. Returns the keys applied from the file."""
+    never rewritten from an inherited environment. Unrecorded managed keys are cleared. Returns changed keys."""
     environ = os.environ if environ is None else environ
-    saved = read_env(desk)
-    if not saved and not env_path(desk).exists():
+    try:
+        saved = json.loads(env_path(desk).read_text(encoding='utf-8'))
+    except FileNotFoundError:
+        if (desk / 'role-bindings.json').exists():
+            raise LaunchError('Desk environment', 'this enrolled desk has lost its saved launch environment',
+                              'verify the original Hermes and owner paths before repairing this desk') from None
         record_env(desk, environ)
         return []
-    applied = [k for k in saved if environ.get(k) != saved[k]]
+    except (OSError, ValueError) as exc:
+        raise LaunchError('Desk environment', 'the saved launch environment could not be read',
+                          'repair the saved settings for this desk before proceeding') from exc
+    if not isinstance(saved, dict) or any(key in ENV_KEYS and (not isinstance(value, str) or not value)
+                                         for key, value in saved.items()):
+        raise LaunchError('Desk environment', 'the saved launch environment is invalid',
+                          'repair the saved settings for this desk before proceeding')
+    applied = [key for key in ENV_KEYS if environ.get(key) != saved.get(key)]
     for key in applied:
-        environ[key] = saved[key]
+        if key in saved:
+            environ[key] = saved[key]
+        else:
+            environ.pop(key, None)
     return applied
 
 
@@ -324,14 +339,10 @@ def fixed_viewer_manifest(root: str | None) -> dict | None:
     if not manifest.exists():
         return None
     try:
-        if manifest.stat().st_size > 1024 * 1024:
-            raise ValueError('manifest too large')
-        raw = manifest.read_bytes()
-        data = json.loads(raw)
-        commit = data.get('sourceCommit')
-        if not isinstance(commit, str) or not re.fullmatch(r'[0-9a-f]{40}', commit):
-            raise ValueError('invalid source commit')
-        return {'commit': commit, 'sha256': hashlib.sha256(raw).hexdigest()}
+        from viewer_current import FixedViewer
+        fixed = FixedViewer(Path(root))
+        fixed.audit()
+        return {'commit': fixed.commit, 'sha256': fixed.digest}
     except (OSError, ValueError, AttributeError) as error:
         raise LaunchError('Viewer export', 'the fixed export manifest cannot be verified',
                           'select the original verified export; do not replace files in a running export') from error
@@ -590,6 +601,8 @@ def launch(desk: Path, args, log, opener=open_window, notify=message) -> int:
     try:
         log(f'{DISPLAY_NAME}: desk {shown_path(desk)}')
         refuse_live_desk(desk)
+        if not getattr(args, 'viewer_current', None):
+            fixed_viewer_manifest(getattr(args, 'viewer', None) or str(REPO / 'visualizer'))
         with timed(log, 'Mailpit'):
             mailpit = ensure_mailpit(desk, args, log)
         with timed(log, 'Hermes gateways'):
@@ -607,9 +620,9 @@ def launch(desk: Path, args, log, opener=open_window, notify=message) -> int:
         log(f'desk {state}; done')
     finally:
         lock.close()  # before the closing box: an unanswered box must not block the next double click
-    ready(desk, log, notify, port=args.port)
+    observed = ready(desk, log, notify, port=args.port)
     log(f'time launch total: {time.monotonic() - began:.1f} s')
-    return 0
+    return 0 if observed else 1
 
 
 def readiness(desk: Path, port: int | None = None) -> tuple[str | None, list[str]]:
@@ -669,27 +682,33 @@ def readiness(desk: Path, port: int | None = None) -> tuple[str | None, list[str
     return run_line, problems
 
 
-def ready(desk: Path, log, notify=message, port: int | None = None):
+def ready(desk: Path, log, notify=message, port: int | None = None) -> bool:
     """Log observed readiness and Run state without a box or changing any process or control."""
     run_line, problems = readiness(desk, port)
     if run_line is None:
         log('Desk not ready: the Run state could not be read; check the Viewer and .launch/launch.log')
-        return
+        return False
     if problems:
         log('Desk not ready: ' + '; '.join(problems) + '. ' + run_line
             + f'. Check .start/*.log and double-click {DISPLAY_NAME} again.')
-    else:
-        log('Desk ready: ' + run_line)
+        return False
+    log('Desk ready: ' + run_line)
+    return True
 
 
-def stop_applied(desk: Path) -> bool:
-    """The monitor has applied a STOP: the owner ledger says stopped and the desk is held."""
+def stop_applied(desk: Path, filename: str) -> bool:
+    """The monitor applied this signed STOP and the desk is currently held."""
     import objectives
     import owner_controls
     try:
         ledger = owner_controls.read_ledger(desk, owner_controls.default_ledger_dir(desk))
-        return bool(ledger and ledger.get('stopped')) and owner_controls.desk_held(objectives.load(desk)['run'])
-    except (OSError, ValueError, KeyError):
+        return bool(ledger and ledger.get('stopped')
+                    and any(row.get('action') == 'stop' and row.get('file') == filename
+                            and row.get('channel') == owner_controls.VISUALIZER_CHANNEL
+                            and row.get('desk_id') == owner_controls.desk_id(desk)
+                            for row in ledger['applied'])
+                    and owner_controls.desk_held(objectives.load(desk)['run']))
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return False
 
 
@@ -698,7 +717,7 @@ def stop(desk: Path, log, ask=message, run=subprocess.run, applied=stop_applied,
     """Ask, then sign the owner STOP with the existing owner control. Nothing else is stopped."""
     import owner_controls
     answer = ask('Sign the owner STOP for this desk?\n\nThe roles stop working. The monitor and the Viewer keep '
-                 'running so they can apply and show it. Only a signed start releases it.',
+                 'running so they can apply and show it. Work already admitted may still finish. Only a signed start releases it.',
                  STOP_NAME, MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2)  # Enter means No
     if answer != IDYES:
         log('Stop Desk: not confirmed; nothing changed')
@@ -715,8 +734,18 @@ def stop(desk: Path, log, ask=message, run=subprocess.run, applied=stop_applied,
         ask(f'STOP was not signed: {detail or "owner_controls.py failed"}\n\nNext: type stop in the Worker chat, '
             'or read .launch/launch.log in the desk folder.', STOP_NAME, MB_OK | MB_ICONERROR)
         return 1
+    try:
+        written = Path(json.loads(done.stdout)['written'])
+        if (written.parent != desk / '.monitor' / owner_controls.CONTROLS_DIR
+                or not re.fullmatch(r'[0-9]{1,20}\.json', written.name)):
+            raise ValueError('unexpected control receipt')
+    except (KeyError, TypeError, ValueError):
+        log('Stop Desk: signing returned success but the exact receipt is unavailable')
+        ask('STOP was requested, but its receipt could not be verified. Check the current owner hold before '
+            'relying on it. See .launch/launch.log in the desk folder.', STOP_NAME, MB_OK | MB_ICONERROR)
+        return 1
     deadline = time.monotonic() + wait
-    while not applied(desk):
+    while not applied(desk, written.name):
         if time.monotonic() > deadline:
             log(f'Stop Desk: STOP signed, but not applied after {wait} s')
             ask(f'STOP was signed, but the desk has not applied it after {wait} seconds. The monitor applies it, '
@@ -855,14 +884,15 @@ def shortcut_plan(desk: Path, desktop: bool = False, desktop_dir=desktop_folder,
         if found is None:
             raise OSError('Windows did not report a Desktop folder')
         folders.append(Path(found))
-    args = launcher_arguments(desk, **launch_args)
+    stable = desk / LAUNCH_DIR
+    args = ['-I', '-B', str(stable / desk_shortcut.DISPATCH)]
     plan = []
     for folder in folders:
         for name, extra, about, icon in ((DISPLAY_NAME, [], 'Launch the desk and open the Viewer', ICON),
                                          (STOP_NAME, ['--stop'], 'Sign the owner STOP for this desk', STOP_ICON)):
             plan.append({'path': str(folder / f'{name}.lnk'), 'target': pythonw(),
-                         'arguments': subprocess.list2cmdline(args + extra), 'cwd': str(REPO),
-                         'icon': f'{icon},0', 'description': about})
+                         'arguments': subprocess.list2cmdline(args + extra), 'cwd': str(stable),
+                         'icon': f'{stable / icon.name},0', 'description': about})
     return plan
 
 
@@ -876,6 +906,8 @@ def make_shortcuts(desk: Path, desktop: bool = False, run=subprocess.run, deskto
                    **launch_args) -> list[str]:
     """Write the .lnk files with WScript.Shell through PowerShell. Returns their paths."""
     plan = shortcut_plan(desk, desktop, desktop_dir, **launch_args)
+    options = launcher_arguments(desk, **launch_args)[4:]
+    desk_shortcut.install(desk, REPO, options, [ICON, STOP_ICON])
     env = dict(os.environ, DESK_SHORTCUTS=json.dumps(plan))
     done = run(['powershell', '-NoProfile', '-NonInteractive', '-Command', PS_SHORTCUTS], env=env,
                capture_output=True, text=True, timeout=60)

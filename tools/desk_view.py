@@ -62,7 +62,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from shown_path import shown_path  # noqa: E402
 from local_files import is_redirected, order_header, regular_file  # noqa: E402  (stdlib-only module)
 from objectives import idle_pause, timer_blocks_new_work, timer_state as run_timer_state  # noqa: E402  (stdlib-only; read only)
-from viewer_current import CurrentViewer, music_overlay  # noqa: E402
+from viewer_current import CurrentViewer, FixedViewer, music_overlay  # noqa: E402
 
 PROFILE = 'agent-visualizer.observation-publication.v1'
 SUMMARY_PROFILE = 'hermes-desk-view.summary.v1'
@@ -1146,6 +1146,9 @@ def make_server(desk: Path, viewer: Path, host: str, port: int, mailpit: str | N
         raise ValueError(f'viewer folder has no prototype/index.html: {viewer}')
     if inside(viewer, desk) or inside(desk, viewer):
         raise ValueError('refusing to serve a viewer folder that contains, or lies inside, the desk')
+    if latest is None and (viewer / 'viewer-release.json').exists():
+        latest = FixedViewer(viewer)
+        latest.audit()
     view = DeskView(desk, mailpit, f'view-{int(time.time())}')
     port_ref = [port]
     cls = _Server6 if ':' in host else http.server.ThreadingHTTPServer
