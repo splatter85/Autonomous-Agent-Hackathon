@@ -1,0 +1,47 @@
+{
+  "observedUtc": "2026-11-30T03:06:01.135553+00:00",
+  "host": "Splatter",
+  "phase1RecoveredTarget": "6c206ff02d6530c7fa62c86ede93cabedc57e62f",
+  "remoteMatches": true,
+  "nativeStatuses": {
+    "agent-visualizer-polish-i": "active",
+    "agent-visualizer-polish-i-i1": "completed",
+    "agent-visualizer-polish-i-i2": "completed",
+    "agent-visualizer-polish-i-i3": "completed",
+    "agent-visualizer-polish-i-phase2": "planned"
+  },
+  "ramPath": "RAM\\record-2198f529425fa003510221f2f97c17050f3946aec1838335e3b18abba887e002.json",
+  "ramSha256": "cf551692b2fb2249031989176092c09f4086c9233f2b0e1203e7da948814e9f6",
+  "nav": {
+    "activePacket": null,
+    "closedSweeps": [
+      "M1-affected-review"
+    ],
+    "mapsCurrent": true,
+    "mode": "maintenance",
+    "outcome": "queue-complete",
+    "providerInvocations": "host-owned; not collected",
+    "records": 12,
+    "runID": "package-i-phase1-final-20261130",
+    "semanticAcceptance": "unproven",
+    "sourceCurrent": true,
+    "unresolvedPaths": [],
+    "unresolvedRecords": []
+  },
+  "preservedUntrackedEvidence": {
+    "source": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-i-phase1-20261129\\visualizer\\prototype\\evidence\\polish-i\\native\\nav-maintenance-final.json",
+    "target": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i\\native\\nav-maintenance-final.json",
+    "sha256": "4ba87118395cd00fed6d34328c2e178e1a4d999e25d4aa2ec910bd6f1e76cfda",
+    "originalRetained": true
+  },
+  "preview": "http://127.0.0.1:58025/prototype/test-studio.html",
+  "previewManifestSha256": "a1288f317112ace4a573731ad294443512d19ed0aea478ae98fa9035b44d0c33",
+  "httpPayloadsVerified": 101,
+  "implementationOrQualificationRepeated": false,
+  "precheck": {
+    "verdict": "clear",
+    "coverage": "local-only",
+    "overlaps": [],
+    "activeClaims": []
+  }
+}
