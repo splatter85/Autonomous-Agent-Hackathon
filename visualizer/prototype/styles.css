@@ -126,6 +126,7 @@ button.primary:hover:not(:disabled) { background: #204e39; border-color: #204e39
 .room-picker img { width: 44px; height: 28px; border-radius: 4px; object-fit: cover; }
 .stage-wrap { position: relative; overflow: hidden; border: 1px solid #c7bead; border-bottom: 0; border-radius: 12px 12px 0 0; background: #b9ae9c; }
 #workstation { display: block; width: 100%; height: auto; aspect-ratio: 1536 / 865; }
+#workstation { user-select:none; -webkit-user-select:none; }
 .status-strip {
   display: flex;
   flex-wrap: wrap;
@@ -300,6 +301,9 @@ button.desk-object-action:hover:not(:disabled) { background:rgba(111,194,206,.08
 .physical-status-action { position:absolute; display:block; min-width:44px; min-height:44px; margin:0; padding:0; border:1px solid transparent; border-radius:6px; background:transparent; box-shadow:none; cursor:pointer; touch-action:manipulation; }
 .physical-status-action[hidden] { display:none; }
 button.physical-status-action:hover:not(:disabled) { border-color:rgba(238,213,164,.7); background:rgba(241,223,186,.06); box-shadow:inset 0 0 0 1px rgba(38,61,48,.45); }
+button.physical-status-action[data-status-target="dispatch"]:hover:not(:disabled) { border-color:transparent; background:transparent; box-shadow:none; }
+button.physical-status-action[data-status-target="dispatch"]::after { content:""; position:absolute; pointer-events:none; left:var(--plate-x); top:var(--plate-y); width:var(--plate-width); height:var(--plate-height); transform:translate(-50%,-50%); border:1px solid transparent; border-radius:3px; box-sizing:border-box; }
+button.physical-status-action[data-status-target="dispatch"]:hover:not(:disabled)::after { border-color:rgba(238,213,164,.7); background:rgba(241,223,186,.06); box-shadow:inset 0 0 0 1px rgba(38,61,48,.45); }
 .physical-status-action:focus-visible { outline:3px solid #30a3b9; outline-offset:-3px; background:rgba(240,252,246,.12); box-shadow:inset 0 0 0 5px #193b3999; }
 @media (pointer:coarse) { .physical-status-action { border-color:rgba(226,210,176,.36); box-shadow:inset 0 0 0 1px rgba(36,52,40,.2); } }
 .work-view-label { display:flex; align-items:center; gap:9px; margin:0 0 10px; font-size:12px; color:var(--muted); }

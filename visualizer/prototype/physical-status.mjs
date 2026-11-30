@@ -1,11 +1,11 @@
-import {PENDING_PLATE} from './scene.js';
+import {PENDING_PLATE,DISPATCH_PLATE} from './scene.js';
 
 // Physical inspection targets are presentation only; no work facts are written.
 const {x,y,width,height,slope}=PENDING_PLATE;
 export const STATUS_TARGETS=Object.freeze([
  {facet:'intake',label:'Intake',x,y:y+width*slope,width,height:height-width*slope},
  {facet:'completed',label:'Completed work',x:1207,y:35,width:153,height:38},
- {facet:'dispatch',label:'Dispatch',x:1050,y:430,width:270,height:140},
+ {facet:'dispatch',label:'Dispatch',...DISPATCH_PLATE},
  {facet:'review',label:'Needs review',x:957,y:668,width:158,height:38},
  {facet:'director',label:'Director',x:358,y:29,width:198,height:70},
  {facet:'continuity',label:'Continuity',x:979,y:29,width:198,height:70},
@@ -63,6 +63,12 @@ export function createPhysicalStatus({svg,container,buttons}){
    button.style.left=(box.left-parent.left-container.clientLeft)+'px';
    button.style.top=(box.top-parent.top-container.clientTop)+'px';
    button.style.width=box.width+'px';button.style.height=box.height+'px';
+   if(box.entry.facet==='dispatch'){
+    button.style.setProperty('--plate-width',(box.entry.width*Math.abs(matrix.a))+'px');
+    button.style.setProperty('--plate-height',(box.entry.height*Math.abs(matrix.d))+'px');
+    button.style.setProperty('--plate-x',(box.cx-box.left)+'px');
+    button.style.setProperty('--plate-y',(box.cy-box.top)+'px');
+   }
   }
  }
  function labels(values,selected){

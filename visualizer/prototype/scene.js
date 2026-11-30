@@ -5,6 +5,7 @@ const SVG = 'http://www.w3.org/2000/svg';
 
 // The front lip rises 34 scene units over the tray's 157-unit width.
 export const PENDING_PLATE = Object.freeze({ x: 351, y: 618, width: 141, height: 14, slope: -34 / 157 });
+export const DISPATCH_PLATE = Object.freeze({ x: 1190, y: 522, width: 112, height: 23 });
 
 export const SCENE_ANCHORS = Object.freeze({
   viewBox: [0, 0, 1536, 865],
@@ -329,7 +330,7 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   }
   // The plate lives on the tube's stand, so it is drawn under hands that reach into the tube.
   const dispatchPlate=node(rims,'g',{'data-status-engraving':'dispatch','pointer-events':'none'});
-  node(dispatchPlate,'rect',{x:1190,y:522,width:112,height:23,rx:3,fill:'#283731',stroke:'#ab8956','stroke-width':1.1,opacity:.94});
+  node(dispatchPlate,'rect',{...DISPATCH_PLATE,rx:3,fill:'#283731',stroke:'#ab8956','stroke-width':1.1,opacity:.94});
   node(dispatchPlate,'text',{x:1246,y:538,'text-anchor':'middle','font-size':11,'font-weight':650,'letter-spacing':1.1,fill:'#eadbbe'},'DISPATCH');
   const director=sign(labels,457,64,'DIRECTOR');
   const continuity=sign(labels,1078,64,'CONTINUITY');

@@ -85,7 +85,7 @@ function feederClipPath(defs,prefix) {
   return 'url(#'+prefix+'-feed-plane)';
 }
 function label(parent,x,y,text,fill,size=13) {
-  return add(parent,'text',{x,y,fill,'font-family':'Arial, sans-serif','font-size':size,'font-weight':700,'letter-spacing':1.4},text);
+  return add(parent,'text',{x,y,fill,transform:'translate('+x+' '+y+') skewY(-6) translate('+(-x)+' '+(-y)+')','font-family':'Arial, sans-serif','font-size':size,'font-weight':700,'letter-spacing':1.4},text);
 }
 function retroMachine(body,c) {
   // Moulded sides, a cream crown and a deep green removable front fascia.
