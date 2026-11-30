@@ -181,7 +181,7 @@ class RoleNotesTest(unittest.TestCase):
             row.update(provider='openrouter', model='deepseek/deepseek-v4.1-flash', reasoning='high')
         self.assertEqual(set(validate_bindings(self.root, routes, self.bindings)), set(self.bindings))
         routes['provider'] = ''
-        with self.assertRaisesRegex(ValueError, 'one provider'):
+        with self.assertRaisesRegex(ValueError, 'one named provider'):
             validate_bindings(self.root, routes, self.bindings)
 
     def test_example_bindings_carry_every_checked_field(self):
