@@ -1,0 +1,13 @@
+{
+  "outcome": "reserved",
+  "paths": [
+    "NAV/JOURNEYS.md",
+    "NAV/NAVIGATION.md",
+    "NAV/NAV_HISTORY.json",
+    "NAV/NAV_HISTORY_a0277280cb3cc4454bd8370e7f3318b384b9f6853ade7c5925a7bc6e2a0d36cf.json",
+    "NAV/NAV_HISTORY_f6083d8c65c3b3fef0488ee746f07bf077438b9040294fc870eb229a0f84ec14.json",
+    "NAV/NAV_RUN.json",
+    "NAV/SOURCE_FAMILIES.md",
+    "NAV/SURFACES.md"
+  ]
+}

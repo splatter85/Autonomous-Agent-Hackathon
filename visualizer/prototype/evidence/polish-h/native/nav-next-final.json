@@ -1,0 +1,16 @@
+{
+  "activePacket": null,
+  "closedSweeps": [
+    "C1-record-correction"
+  ],
+  "mapsCurrent": true,
+  "mode": "correction",
+  "outcome": "queue-complete",
+  "providerInvocations": "host-owned; not collected",
+  "records": 12,
+  "runID": "package-h-final-20261130",
+  "semanticAcceptance": "unproven",
+  "sourceCurrent": true,
+  "unresolvedPaths": [],
+  "unresolvedRecords": []
+}

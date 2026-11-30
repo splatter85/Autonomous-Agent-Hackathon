@@ -9,6 +9,29 @@ Derived from closeout results; agents write each result once.
 ```tokenslang-change
 {
   "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-e9cdfdfd850fefd9131c",
+  "title": "H2 - Independent visual scrutiny",
+  "summary": "Worker, Office and Entertainment assignments completed and cross-reviewed; root alone integrated Git/native records. Significant fixes have distinct authors and rendered reviewers.",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "agent-visualizer-polish-h-h2",
+    "why": "Complete Rick's authorized H1-H6 comprehensive animation and visual quality package with actual rendered evidence and independent review.",
+    "checks": [
+      "Worker and Entertainment images/native motion, office-review, review-office and capture-review retain source pins, approved subjects and explicit limits."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
   "id": "work-db53bed3675985cd2a82",
   "title": "Agent Visualizer Package G - defects, architecture and musical office stories",
   "summary": "G1-G7 complete: reproduced defects repaired; composed attachments and finite ownership; permanent copier; durable four-folder music and seven Country hats; cigarette/lighter/Bell story; visible witnessed desk-pop with flash,recoil,casing,variants,aligned debris and chained ten-second digital board. All three requested native GPT-6.2 Astra Ultra helpers were available with exclusive files and rotated non-author actual-render/motion reviews. Root alone integrated Git/native records. QualifiedE/F,concurrentBuilder,live desks and separateAV16/owner gates preserved. No main merge/deployment/submission.",
@@ -29,6 +52,29 @@ Derived from closeout results; agents write each result once.
       "98 exact raw Git export files,13582442 bytes,127 dependency edges;cold ordinary/Studio plus20 exact forward marks in three fresh sessions.",
       "Independent prior37records,16RAM,59assets,protected source/Builder and331 E/F release payloads pass; earlier58021/58022 listeners preserved.",
       "Runtime b12ea00f2a3fdb1818b907c01d720296ae5fb097 published to isolated branch;main eefcaa2af4fb58d4824e2657c6e69523f64cc261 unchanged;final native NAV/RAM and records-only publication follow this terminal lifecycle filing."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-da6865faa8a230346ba5",
+  "title": "H5 - Combined and extended-session audit",
+  "summary": "Four 1,201,200 ms seeded sessions, 91.48 s ordinary native film, 120.1 s actual soundtrack workload, queued receipts/pressure, taps, vehicle retirement, camera and source loss/reconnect. Final exact runtime has focused cleanup and native timing readback.",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "agent-visualizer-polish-h-h5",
+    "why": "Complete Rick's authorized H1-H6 comprehensive animation and visual quality package with actual rendered evidence and independent review.",
+    "checks": [
+      "Broad c0 native ABBA 6,428 intervals and Pixel1ab native ABBA 2,264 intervals max 16.8 ms/none>25ms remain separately source-pinned; final 4695 measurements and original diagnostic failures retained."
     ]
   }
 }
@@ -164,6 +210,75 @@ Derived from closeout results; agents write each result once.
 ```tokenslang-change
 {
   "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-b2311471fe236836a9ee",
+  "title": "H1 - Expand the animation inspection utility",
+  "summary": "234 Studio entries, ten companion selectors, event/cast/category/full/take options; 233 broad rendered cases and 3175 full-size PNGs, 754 sheets; frozen Pixel rerun 215 PNGs/46 sheets; corrected eligibility, native labels and completion evidence.",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "agent-visualizer-polish-h-h1",
+    "why": "Complete Rick's authorized H1-H6 comprehensive animation and visual quality package with actual rendered evidence and independent review.",
+    "checks": [
+      "Capture receipts and archive SHA indexes in capture-full, capture-final-frozen, capture-review and qa/animation-audit; original UTF-8 formatting failure retained and recovered."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-9c0baeb5a47c7f6401f4",
+  "title": "H3 - Consolidated source-backed defect register",
+  "summary": "Five confirmed P2 runtime defects, bounded Atlas P3 refinement and QA evidence defects classified and dispositioned. Artistic preferences and source/owner gates are separate.",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "agent-visualizer-polish-h-h3",
+    "why": "Complete Rick's authorized H1-H6 comprehensive animation and visual quality package with actual rendered evidence and independent review.",
+    "checks": [
+      "work-notes/polish-h-defect-register.md; final pose-handoff exact77/11 file-image readback; matched Pixel normal/native plus unchanged 13 settled crops."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-94b208791711011dfa9b",
+  "title": "H4 - Repairs and visual refinement",
+  "summary": "Frozen runtime 4695b2e6895744a0e9a5e158784699aaacc813b8 preserves original art/attachment/source semantics and existing loop. Every significant correction passed independent non-author visual review.",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "agent-visualizer-polish-h-h4",
+    "why": "Complete Rick's authorized H1-H6 comprehensive animation and visual quality package with actual rendered evidence and independent review.",
+    "checks": [
+      "326/326 final Node checks; D01-D03/R01 c0 captures; D04 1ab pin/native; D05 final 77 served files / 11 identical approved PNGs and independent public Studio PNG review."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
   "id": "work-946ac179d3968f038920",
   "title": "F4 - Original background colleagues",
   "summary": "F4 engineering scope independently qualified and published to origin/work/agent-visualizer-polish-f-20261129 at 4c66cf0bd7127c5af2f3b00fa195a68e3e4ff8fd; exact remote readback verified, main remains eefcaa2af4fb58d4824e2657c6e69523f64cc261.",
@@ -265,6 +380,29 @@ Derived from closeout results; agents write each result once.
       "Cold standalone browser verifies74 payloads, normal disabled-source mode, zero studio source/DJ/storage activity, actual colleagues and decoded1536x865 timed capture. Three canceled duplicate image requests reconciled to complete loads and decodes; no missing/page errors.",
       "Preservation check retains32 unrelated/F1-F2 native records, all15 earlier RAM files,59 prior art files, protected E/source/sandbox modules and concurrent work order. No main/live desk deployment.",
       "Physical audio output muted during automated checks. Owner listening/fatigue/visual preference and AV16 producer qualification remain open."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-5e8c9be21142c274d1fe",
+  "title": "H6 - Frozen qualification and isolated delivery",
+  "summary": "4695b2e frozen runtime passes 326 Node and 207 Studio/27 refs/12 delayed, independent actual paint/export checks and exact 98-file / 127-edge immutable copy. Publish only established isolated branch; preserve A-G, live desks and separate AV16/owner gates.",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "agent-visualizer-polish-h-h6",
+    "why": "Complete Rick's authorized H1-H6 comprehensive animation and visual quality package with actual rendered evidence and independent review.",
+    "checks": [
+      "Final quality report, delivery-final and delivery-checks; native closeout, NAV scoped maintenance and exact RAM readback published as separate records; preview on port 58024 points only to package-h-4695b2e."
     ]
   }
 }
@@ -395,6 +533,29 @@ Derived from closeout results; agents write each result once.
       "32 public forward marks, visible flash739-746pixels/casing>=86pixels; both physical chain contacts0 error; 807 continuous frames observed816.5ms descent,9999.6ms hold and750.1ms retract.",
       "Nine ordinary lifecycle/source takeover checks retain witnessed tab count and clear every transient owner; pre-shot cancel leaves countunchanged. Sound 0.5x/2x contacts and atomic readout pass.",
       "evidence/polish-g/art/desk-pop, g6-studio and music/g6-desk-pop-*.json; final extended regression/performance/export/native closeout remainG7."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-3b244019ee9ceefdcab9",
+  "title": "Agent Visualizer Package H - comprehensive animation and visual quality audit",
+  "summary": "Bounded Package H engineering acceptance is complete at runtime 4695b2e6895744a0e9a5e158784699aaacc813b8. Native/NAV/RAM and isolated branch publication retain exact receipts. Three requested GPT-6.2 Sol Medium roles reviewed actual images and films; root alone integrated. Original A-G, AV16, AV17/owner listening and fatigue, main and both live contest desks remain separate.",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "agent-visualizer-polish-h",
+    "why": "Rick authorized full implementation, verification and isolated publication rather than an audit-only handoff.",
+    "checks": [
+      "Final 326 Node;207 Studio actions/27 refs/12 deferred;98 exact immutable payloads/127static edges; native timing/cleanup at recorded source pins; original 45 records, prior 9 release roots / 817 payloads preserved; per-fix independent non-author approval."
     ]
   }
 }
