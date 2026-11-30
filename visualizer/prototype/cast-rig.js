@@ -3,6 +3,7 @@ import {atlasOpticPose, eyeFrameAt, installEyePatches, createViewBlend} from './
 import {installCastFingers,installSeatedSupport} from './cinematic-rig.js';
 import registration from './cast-registration.json' with {type:'json'};
 import {mountHeadAttachment} from './worker-attachments.mjs';
+import {liftShoulderKeepingWrist} from './worker-groove.mjs';
 
 const SVG = 'http://www.w3.org/2000/svg';
 const SIDES = ['left', 'right'];
@@ -335,7 +336,7 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
       const inward=side==='left'?1:-1;
       const shoulderSource=character==='aureus'?[srcShoulder[0]+inward*15,srcShoulder[1]]:srcShoulder;
       // Keep Atlas arches 40 px higher relative to its lowered shell.
-      const shoulder=project(character==='atlas'?bodyFrame.translate(0,20):bodyFrame,shoulderSource);
+      let shoulder=project(character==='atlas'?bodyFrame.translate(0,20):bodyFrame,shoulderSource);
       // An omitted decorative contact always restores the ordinary work driver.
       const decorative=supportsDecorativeReach&&next[side+'Contact'];
       const grip=decorative||driver.getGripPose(side);
@@ -362,7 +363,11 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
       const requestedInward=next[side+'ElbowInward'];
       const inwardAmount=character==='atlas'&&Number.isFinite(requestedInward)
         ?Math.max(0,Math.min(1,requestedInward)):0;
-      const elbow=elbowBetween(shoulder,wrist,upper*relaxedLength,lower*relaxedLength,side,inwardAmount);
+      let elbow=elbowBetween(shoulder,wrist,upper*relaxedLength,lower*relaxedLength,side,inwardAmount);
+      const restDrop=character==='nexus'?Math.max(0,Math.min(8,next.shoulderRestDrop??0)):0;
+      const lifted=liftShoulderKeepingWrist(shoulder,elbow,wrist,(next[side+'ShoulderLift']??0)-restDrop);
+      shoulder=lifted.shoulder;elbow={...elbow,...lifted.elbow};
+      arm.group.setAttribute('data-shoulder-lift',lifted.lift.toFixed(4));
       visibleGrips[side]={...visibleGrip};
       placeLink(arm.upper,srcShoulder,srcElbow,shoulder,elbow,spec.scale);
       if(arm.tabletopUpper){

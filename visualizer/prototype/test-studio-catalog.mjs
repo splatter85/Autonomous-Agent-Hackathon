@@ -19,6 +19,7 @@ export const STUDIO_MODULES = freeze([
   {id:'receiving', label:'Receiving'},
   {id:'worker', label:'Worker behavior'},
   {id:'office', label:'Office life'},
+  {id:'dance', label:'Music performance'},
   {id:'outdoors', label:'Outside the window'},
   {id:'environment', label:'Room and equipment'},
   {id:'audio', label:'Sound'},
@@ -319,4 +320,21 @@ for (const [kind,label] of [['armDepth','Both arms'],['leftArmDepth','Left arm']
   }
 }
 
+const dancePhases=['Rhythmic entrance','Plant in formation','Original phrase','Formation transition','Finale pose','Rhythmic exit','Clear the floor'];
+const danceRequires=['Explicit synthetic 120 BPM rehearsal; owner music and source feeds stay disabled.','Ordinary performances need an actually audible, measured Boy Band or K-Pop track.'];
+for(const [id,label,genre,count,formation,entrance] of [
+ ['side-pocket','Boy Band · Side Pocket','boy-band',2,'line','split'],
+ ['walk-up','Boy Band · Walk-Up','boy-band',3,'chevron','left'],
+ ['corner-answer','Boy Band · Corner Answer','boy-band',4,'stagger','right'],
+ ['switchframe','K-Pop · Switchframe','k-pop',2,'stagger','right'],
+ ['prism-relay','K-Pop · Prism Relay','k-pop',3,'line','split'],
+ ['compass-turn','K-Pop · Compass Turn','k-pop',4,'chevron','left']
+])add('dance',id,label,'dance',{routineId:id,genre,count,formation,entrance},dancePhases,danceRequires,'music-performance.mjs#createMusicPerformance');
+for(const [word,count] of [['two',2],['three',3],['four',4]])
+ add('dance','formation-'+word,count+' performers · formation change','dance',{routineId:'switchframe',genre:'k-pop',count,formation:'chevron',entrance:'split'},dancePhases,danceRequires,'music-performance.mjs#createMusicPerformance');
+for(const entrance of ['left','right','split'])
+ add('dance','entrance-'+entrance,'Shuffle entrance · '+entrance,'dance',{routineId:'side-pocket',genre:'boy-band',count:4,formation:'line',entrance},dancePhases,danceRequires,'music-performance.mjs#createMusicPerformance');
+add('dance','worker-idle','Worker · seated shoulder groove','dance',{kind:'worker-idle',genre:'boy-band'},['Left shoulder lift','Right shoulder lift','Quiet hand contacts','Settle'],danceRequires,'worker-groove.mjs#sampleSeatedGroove');
+add('dance','worker-working','Worker · subtle groove during writing','dance',{kind:'worker-working',genre:'k-pop'},['Actual authored intake and reading','Alternating shoulder articulation during writing','Pen and paper contacts preserved','Local completion'],danceRequires,'worker-groove.mjs#sampleSeatedGroove');
+add('dance','interrupt-work','Work arrives · dancers clear immediately','dance',{kind:'interrupt-work',routineId:'prism-relay',genre:'k-pop',count:4,formation:'stagger',entrance:'split'},['Dance','New authored work at ten seconds','Release temporary performers','Work intake'],danceRequires,'app.js#frameStudioDance');
 export const STUDIO_EVENTS = freeze(rows);

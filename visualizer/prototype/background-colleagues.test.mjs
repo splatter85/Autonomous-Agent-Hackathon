@@ -60,3 +60,33 @@ for(const design of ['lark','pip'])test(design+' alternates planted stances in b
     assert.ok(moving>1000 && stance>1000);
   }
 });
+
+test('dance cuts keep the same mechanical elbow branch through every authored shoulder turn',async()=>{
+  const {PERFORMANCE_ROUTINES,makePerformanceScore,samplePerformanceScore}=await import('./music-performance.mjs');
+  class Element{
+    constructor(){this.attrs={};this.children=[];}
+    append(n){this.children.push(n);}
+    setAttribute(k,v){this.attrs[k]=String(v);}
+  }
+  const original=globalThis.document;
+  globalThis.document={createElementNS:()=>new Element()};
+  try{
+    const rig=mountColleague(new Element(),'lark');
+    const flatten=e=>[e,...e.children.flatMap(flatten)];
+    const arms=flatten(rig.g).filter(n=>Object.hasOwn(n.attrs,'data-colleague-arm'));
+    assert.equal(arms.length,2);
+    for(const [genre,ids] of Object.entries(PERFORMANCE_ROUTINES))for(const routineId of ids){
+      const plan=makePerformanceScore(genre,{routineId,count:4,entrance:'split',formation:'line'},()=>.31);
+      const dancer=plan.actors.find(a=>a.design==='lark').slot;
+      let last=null;
+      for(let b=8;b<=plan.totalBeats-6;b+=1/80){
+        rig.dance(samplePerformanceScore(plan,b).actors[dancer]);
+        const elbows=arms.map(a=>a.children[0].attrs.d.split('L')[1].split(' ').map(Number));
+        if(last)elbows.forEach(([x,y],i)=>{
+          assert.ok(Math.hypot(x-last[i][0],y-last[i][1])<10,routineId+' elbow snapped at '+b);
+        });
+        last=elbows;
+      }
+    }
+  }finally{if(original===undefined)delete globalThis.document;else globalThis.document=original;}
+});

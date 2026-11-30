@@ -6,7 +6,7 @@ import {STUDIO_EVENTS} from './test-studio-catalog.mjs';
 test('phase bookmarks belong to continuous finite scene owners and increase within a case',()=>{
   const cases=new Map(STUDIO_EVENTS.map(item=>[item.id,item]));
   for(const [id,marks] of Object.entries(CAPTURE_RECIPES)){
-    assert.ok(['life','receiving','idle','wardrobe'].includes(cases.get(id)?.action));
+    assert.ok(['life','receiving','idle','wardrobe','dance'].includes(cases.get(id)?.action));
     let previous=0;
     for(const mark of marks){assert.ok(mark.ms>previous);previous=mark.ms;assert.equal(bookmark(id,mark.ms),mark);}
     assert.throws(()=>bookmark(id,previous+1),RangeError);

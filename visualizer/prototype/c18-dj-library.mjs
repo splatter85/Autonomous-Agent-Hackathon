@@ -1,5 +1,5 @@
 import {DJ_AUDIO, DJ_GROUPS, validateDjConfig} from './automatic-dj-core.mjs';
-import {MUSIC_FOLDERS, MUSIC_FOLDER_LIMIT} from './music-tags.mjs';
+import {MUSIC_FOLDERS, MUSIC_FOLDER_LIMIT, MUSIC_TAGS} from './music-tags.mjs';
 
 const dbName = 'workshop-music-v1:' + new URL('.', import.meta.url).pathname;
 const storeName = 'library';
@@ -70,7 +70,7 @@ export async function readLocalDjBytes(track, signal) {
 
 // Merge only the selected groups against the manifest inside the write transaction.
 // Failed validation, storage quota or an interrupted write rolls back the old groups and blobs together.
-export async function saveLocalDjGroups(changes,{countryDuring}={}) {
+export async function saveLocalDjGroups(changes,{countryDuring, tagDuring={}}={}) {
   for (const [group, entries] of Object.entries(changes)) {
     if (!Object.hasOwn(MUSIC_FOLDERS,group) || !Array.isArray(entries) || entries.length > MUSIC_FOLDER_LIMIT ||
         entries.some(({blob}) => !(blob instanceof Blob) || !blob.size || blob.size > DJ_AUDIO.maxBytes)) {
@@ -91,21 +91,26 @@ export async function saveLocalDjGroups(changes,{countryDuring}={}) {
         try {
           const previous = read.result ?? emptyMusicManifest();
           const groups = {...previous.groups};
-          const country = {tracks:previous.country?.tracks ?? [],during:countryDuring ?? previous.country?.during ?? [...DJ_GROUPS]};
+          const tags = Object.fromEntries(MUSIC_TAGS.map(tag => [tag, {
+            tracks:previous[tag]?.tracks ?? [],
+            during:tagDuring[tag] ?? (tag==='country' ? countryDuring : undefined) ?? previous[tag]?.during ?? [...DJ_GROUPS]
+          }]));
           const tracks = new Map(previous.tracks.map(track => [track.id,track]));
           for (const [group, entries] of Object.entries(changes)) {
             const ids=entries.map(({track})=>track.id);
-            if (group==='country') country.tracks=ids;
+            if (MUSIC_TAGS.includes(group)) tags[group].tracks=ids;
             else groups[group]=ids;
             for (const {track} of entries) tracks.set(track.id, track);
           }
-          const retained = new Set([...Object.values(groups).flat(),...country.tracks]);
-          result = {version:1,groups,country,tracks:[...tracks.values()].filter(track=>retained.has(track.id))};
+          const retained = new Set([...Object.values(groups).flat(), ...MUSIC_TAGS.flatMap(tag => tags[tag].tracks)]);
+          result = {version:1,groups,...tags,tracks:[...tracks.values()].filter(track=>retained.has(track.id))};
           validateDjConfig(result);
           for (const track of previous.tracks) if (!retained.has(track.id)) store.delete(track.id);
+          const replacements = new Map();
           for (const entries of Object.values(changes)) {
-            for (const {track,blob} of entries) store.put(blob, track.id);
+            for (const {track,blob} of entries) replacements.set(track.id, blob);
           }
+          for (const [id,blob] of replacements) store.put(blob, id);
           // An explicitly empty local setup takes precedence over any static music manifest.
           store.put(result, manifestKey);
         } catch (error) {

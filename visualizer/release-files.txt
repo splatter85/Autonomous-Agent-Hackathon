@@ -96,3 +96,6 @@ prototype/office-story-audio.mjs
 prototype/country-wardrobe.mjs
 prototype/desk-pop-shot.mjs
 prototype/desk-pop-board.mjs
+prototype/worker-groove.mjs
+prototype/music-performance.mjs
+prototype/performance-beat-grid.mjs

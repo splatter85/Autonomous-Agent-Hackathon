@@ -1,0 +1,59 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {sampleSeatedGroove,liftShoulderKeepingWrist} from './worker-groove.mjs';
+const d=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+test('seated groove alternates actual shoulder owners on the supplied audio beat',()=>{
+ const p={playing:true,confidence:.9,beat:0};
+ const left=sampleSeatedGroove(p,{enabled:true}),right=sampleSeatedGroove({...p,beat:1},{enabled:true});
+ assert(left.leftShoulderLift>5&&left.rightShoulderLift===0);
+ assert(right.rightShoulderLift>5&&right.leftShoulderLift===0);
+ const work=sampleSeatedGroove(p,{enabled:true,working:true});
+ assert(work.leftShoulderLift<left.leftShoulderLift*.35);
+ for(const character of ['pixel','nexus','atlas','aureus']){
+  for(let beat=0;beat<8;beat+=.03){
+   const s=sampleSeatedGroove({...p,beat},{enabled:true,character});
+   assert(s.leftShoulderLift===0||s.rightShoulderLift===0);
+   assert(s.leftShoulderLift<=8&&s.rightShoulderLift<=8);
+  }
+ }
+});
+test('unreliable, silent and ineligible playback owns no Worker articulation',()=>{
+ for(const p of [null,{playing:false,beat:0,confidence:1},{playing:true,beat:0,confidence:.4},{playing:true,beat:NaN,confidence:1},{playing:true,beat:0},{playing:true,beat:0,confidence:NaN}]){
+  assert.deepEqual(sampleSeatedGroove(p,{enabled:true}),{leftShoulderLift:0,rightShoulderLift:0,headBob:0});
+ }
+ assert.equal(sampleSeatedGroove({playing:true,beat:0,confidence:1}).leftShoulderLift,0);
+});
+test('raising a shoulder preserves both measured link lengths and the original wrist target',()=>{
+ for(const mirror of [-1,1])for(let angle=-1;angle<1;angle+=.1){
+  const s={x:mirror*71,y:460},e={x:mirror*(113+angle*12),y:510+angle*5},w={x:mirror*42,y:550};
+  for(let lift=0;lift<8;lift+=.25){
+   const pose=liftShoulderKeepingWrist(s,e,w,lift);
+   assert(Math.abs(d(s,e)-d(pose.shoulder,pose.elbow))<1e-7);
+   assert(Math.abs(d(e,w)-d(pose.elbow,w))<1e-7);
+   assert.equal(pose.shoulder.x,s.x);
+   assert(pose.shoulder.y<=s.y);
+   assert.deepEqual(w,{x:mirror*42,y:550});
+  }
+ }
+});
+test('reach-limited limbs reduce decorative lift instead of moving or stretching a work contact',()=>{
+ const s={x:0,y:0},e={x:0,y:30},w={x:0,y:60};
+ const limited=liftShoulderKeepingWrist(s,e,w,6);
+ assert.equal(limited.lift,0);
+ assert.deepEqual(limited.shoulder,s);
+ assert.deepEqual(limited.elbow,e);
+});
+
+test('Nexus alternates a visible socket lift from its active rest with exact original link lengths',()=>{
+ const s={x:664.86,y:320.64},e={x:648.697,y:477.944},w={x:648,y:561.3};
+ const positions=[];
+ for(const beat of [0,1]){
+  const groove=sampleSeatedGroove({playing:true,confidence:1,beat},{enabled:true,character:'nexus'});
+  const posed=liftShoulderKeepingWrist(s,e,w,groove.leftShoulderLift-groove.shoulderRestDrop);
+  assert(Math.abs(d(s,e)-d(posed.shoulder,posed.elbow))<1e-7);
+  assert(Math.abs(d(e,w)-d(posed.elbow,w))<1e-7);
+  positions.push(posed.shoulder.y);
+ }
+ assert(Math.abs(positions[1]-positions[0]-4.5)<1e-7);
+ assert.deepEqual(liftShoulderKeepingWrist(s,e,w,0).shoulder,s);
+});

@@ -4,7 +4,7 @@ import {createStudioPerformers} from './test-studio-performers.mjs';
 import {bookmark, CAPTURE_RECIPES, createCaptureClock, createInspector} from './test-studio-inspector.mjs';
 
 const registry = new Map(STUDIO_EVENTS.map(item => [item.id,item]));
-const actions = new Set(['work','receiving','life','wardrobe','desk','idle','awareness','outdoor','environment','audio','camera','pose']);
+const actions = new Set(['work','receiving','life','wardrobe','desk','idle','awareness','outdoor','environment','audio','camera','pose','dance']);
 const speeds = Object.freeze([.5,1,2]);
 function wardrobePhase(w) {
   if(w.state==='don')return w.owner==='head'?'Seat the brim and lower the hand':'Lift the hat to the crown';
@@ -52,7 +52,7 @@ export function createStudioRuntime(env) {
     return {version:1,ready,activeId,phase:observedPhase,running,paused:env.transport.paused,
       character:context.character,room:context.room,styles:context.styles,
       sound:context.sound,reducedMotion:context.reducedMotion,speed:env.transport.speed,
-      generation,story,wardrobe,deskPop:deskPop?.view?structuredClone(deskPop.view):null,inspection:inspector.state,capture:captureClock.state?{...captureClock.state,generation}:null,
+      generation,story,wardrobe,performance:context.performance??null,deskPop:deskPop?.view?structuredClone(deskPop.view):null,inspection:inspector.state,capture:captureClock.state?{...captureClock.state,generation}:null,
       repeat,iteration,
       capabilities:{repeat:running&&canRepeat(),capture:admitted&&registry.get(activeId)?.action!=='audio'&&(env.transport.paused||!running)&&!error,pause:running,resume:running&&env.transport.paused,stop:true,reset:true,speed:registry.get(activeId)?.action==='audio'?false:speeds},
       supportedIds,error,source:'synthetic-only'};
@@ -88,7 +88,7 @@ export function createStudioRuntime(env) {
   async function launch(item,token) {
     const a=item.args??{};
     const s=env.snapshot();
-    if((['life','wardrobe','desk','idle','outdoor','camera'].includes(item.action)||
+    if((['life','wardrobe','desk','idle','outdoor','camera','dance'].includes(item.action)||
       item.action==='awareness'&&a.kind!=='pen-adjust')&&s.reducedMotion)
       throw new Error('This decorative case needs reduced motion off. Work and receiving cases can test reduced motion.');
     if(item.action==='idle'&&a.kind==='chin'&&s.character==='aureus')
@@ -101,6 +101,13 @@ export function createStudioRuntime(env) {
       throw new Error('Atlas keeps its shell planted. Use its gaze controls.');
     switch(item.action) {
       case 'work': await work(a,token);break;
+      case 'dance': {
+        const options={...a};
+        for(const key of ['count','formation','entrance'])if(runContext[key]!==undefined)options[key]=runContext[key];
+        mode='dance';running=true;
+        if(env.dance(options)===false)throw new Error('The dance rehearsal could not start.');
+        break;
+      }
       case 'receiving': {
         mode='receiving';running=true;
         const result=env.receiving(a);
@@ -192,7 +199,7 @@ export function createStudioRuntime(env) {
       await launch(item,token);
       if(guard(token)){
         admitted=true;
-        if(point)captureClock.arm(point.ms,item.action==='idle'?started:null);
+        if(point)captureClock.arm(point.ms,['idle','dance'].includes(item.action)?started:null);
       }
       return status();
     }catch(reason){
@@ -227,6 +234,19 @@ export function createStudioRuntime(env) {
   }
   function frame(time,dt) {
     if(!ready||!running)return false;
+    if(mode==='dance'){
+      const owns=env.danceFrame(time,dt),snapshot=env.snapshot(),p=snapshot.performance;
+      // Work rehearsals retain Studio transport while the ordinary frame owns
+      // receiving, paper transfer and the actual work cycle.
+      const needsWorkFrame=p?.rehearsal==='worker-working'||p?.rehearsal==='interrupt-work'&&snapshot.busy;
+      phase=p?.phase??'Music performance';
+      if(!owns){
+        const clock=captureClock.state;
+        if(clock&&!clock.reached)return !needsWorkFrame;
+        finish('Finished - '+(registry.get(activeId)?.label??'music performance'));
+      }
+      return !needsWorkFrame;
+    }
     if(mode==='performer'){
       const owns=performers.frame(time,dt);
       if(!owns&&running)finish('Finished - '+(registry.get(activeId)?.label??'worker behavior'));
@@ -283,7 +303,7 @@ export function createStudioRuntime(env) {
     if(mode==='life'&&!(hasBoard?deskPop:activeId==='office.smoke-break'?story:state.life.occurrence))return;
     const wardrobe=mode==='wardrobe'?state.wardrobe:null;
     if(mode==='wardrobe'&&!Number.isFinite(wardrobe?.elapsedMs))return;
-    const elapsed=deskPop?.view?.elapsedMs??story?.elapsedMs??wardrobe?.elapsedMs??(mode==='life'?state.life.occurrence?.elapsedMs:null);
+    const elapsed=(mode==='dance'?state.performance?.elapsedMs:null)??deskPop?.view?.elapsedMs??story?.elapsedMs??wardrobe?.elapsedMs??(mode==='life'?state.life.occurrence?.elapsedMs:null);
     if(!captureClock.observe(time,Number.isFinite(elapsed)?time-elapsed:null))return;
     if(wardrobe)phase=wardrobePhase(wardrobe);
     if(mode==='receiving')phase=state.receiving.stage;
@@ -310,5 +330,5 @@ export function createStudioRuntime(env) {
   }).catch(reason=>{error=reason.message;phase='Workshop could not load';throw reason;});
   // Keep a rejected boot visible in status without an unhandled rejection.
   initialized.catch(()=>{});
-  return {api,frame,afterFrame,viewBox:inspector.viewBox,limitDelta:captureClock.limit,allowsAmbience:()=>running&&mode!=='performer'&&mode!=='audio'};
+  return {api,frame,afterFrame,viewBox:inspector.viewBox,limitDelta:captureClock.limit,allowsAmbience:()=>running&&mode!=='performer'&&mode!=='audio'&&mode!=='dance'};
 }
