@@ -16,7 +16,7 @@ What it does, in order, using the installed `hermes` command and its documented 
      sets approvals.mode=smart and agent.max_turns=unlimited in it;
   4. makes sure a gateway serves each profile (`hermes [-p NAME] gateway ensure`);
   5. creates the four role sessions over the gateway (session.create: title, cwd, provider, model,
-     reasoning; Intake gets only the `file` toolset), then reads each one back (session.info and the
+     reasoning, the Worker at --worker-reasoning; Intake gets only the `file` toolset), then reads each one back (session.info and the
      profile's state.db, read-only) and refuses any mismatch;
   6. writes DESK/role-routes.json (this desk's route plan, the authority for its route) and
      DESK/role-bindings.json from that readback;
@@ -57,6 +57,9 @@ TESTED_HERMES = '0.23.4'
 DEFAULT_PROVIDER = 'openrouter'
 DEFAULT_MODEL = 'deepseek/deepseek-v4.1-flash'  # all four roles in the live Stage 1 to 3 runs
 DEFAULT_REASONING = 'high'
+# The Worker runs scripts that do the mechanical steps (order_step.py), so it needs less reasoning than the judging
+# roles. Owner, 2026-11-30: medium "as long as it still works" (a trial run checks). Intake stays at --reasoning.
+DEFAULT_WORKER_REASONING = 'medium'
 REASONING_LEVELS = ('none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max', 'ultra')  # `hermes chat --help`
 # Fixed: runtime/ethos/peer_inspection.py and the monitor read the Intake profile from the repo's role-routes.json.
 INTAKE_PROFILE = 'agentware-v15-work-intake'
@@ -72,11 +75,41 @@ INTAKE_GUARD = (INTAKE_PROFILE, 'ethos-intake-scope')
 ROLE_GUARD = ('default', 'ethos-role-scope')  # optional hardening: installed only with --role-guard
 HELD_MARK = 'Remain in standby until the Builder qualifies'  # runtime/ethos/role_notes.py held notes
 STEPS = 9
-# Hermes compression settings for both role profiles (see Enroll.gateways). 2026-11-30 gauntlet: one session per role
-# reached ~240k tokens re-sent per call and re-sent context was 93% of the model bill.
+# Hermes settings for both role profiles (see Enroll.gateways), each value as `hermes config set` takes it and as
+# JSON reads it back (start.py compares them). 2026-11-30 gauntlet: one session per role reached ~240k tokens re-sent
+# per call and re-sent context was 93% of the model bill.
+# - proactive prune (no model call) at 40k, for tool results over 1500 characters: the everyday limit.
+# - in_place: compaction keeps the session id (Hermes' default today; pinned, since the bindings, guards and monitor
+#   all name the session id).
+# - threshold_tokens 200000: model-written compaction is the last resort. Hermes judges a compaction effective only
+#   when the next real prompt is under the threshold; two misses block it, then it retries once per 300 s. The
+#   100-item run measured 108-131k tokens right after a compaction, so a 120k threshold could compact again and
+#   again; 200k leaves ~70k of room above the worst measured floor. Hermes bounds the lean summary (<= 10k tokens,
+#   ~4k session log, 7k-character anchor index, 24k characters of user messages) and the lean tail (<= 25k).
+# - background_review off: the post-turn self-review fork re-sends the whole history to save memory or patch
+#   skills, which the desk roles must not do anyway.
 CONTEXT_LIMITS = (('compression.proactive_prune_tokens', '40000'),
                   ('compression.proactive_prune_min_result_chars', '1500'),
-                  ('compression.threshold_tokens', '120000'))
+                  ('compression.threshold_tokens', '200000'),
+                  ('compression.in_place', 'true'),
+                  ('auxiliary.background_review.enabled', 'false'))
+RUNTIME_POINTER = Path('operator') / 'runtime.json'  # read by the desk's operator/receiving/order_step.py
+
+
+def write_runtime_pointer(desk: Path, dry: bool = False) -> bool:
+    """DESK/operator/runtime.json names this checkout's runtime/ethos, so the desk's order_step.py finds objectives.py
+    with no path typed. A pointer, rewritten if the checkout moved; it grants nothing. True when (re)written."""
+    path = desk / RUNTIME_POINTER
+    body = json.dumps({'schema': 'ethos.desk-runtime.v1', 'ethos_runtime': ETHOS.as_posix()}, indent=2) + '\n'
+    try:
+        if path.read_text(encoding='utf-8') == body:
+            return False
+    except OSError:
+        pass
+    if not dry:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(body, encoding='utf-8', newline='\n')
+    return True
 
 
 class EnrollError(Exception):
@@ -293,6 +326,8 @@ class Enrollment:
         else:
             self.run([sys.executable, '-B', ETHOS / 'objectives.py', '--root', self.desk, 'init', '--mode', 'rolling',
                       '--objective', OBJECTIVE], step='Objective', quiet=True)
+        if write_runtime_pointer(self.desk, self.dry):
+            print(f'      {"would write" if self.dry else "write"}: {shown_path(self.desk / RUNTIME_POINTER, self.desk)}')
         if not self.dry:
             record = json.loads((self.desk / 'current-objectives.json').read_bytes())
             if record.get('run', {}).get('enabled') is not False or record.get('current_task') is not None:
@@ -320,6 +355,9 @@ class Enrollment:
                 self.run(self.hermes_cmd(profile, 'config', 'set', key, value), step='Context limits', quiet=True)
         for profile in ('default', self.intake):
             self.run(self.hermes_cmd(profile, 'gateway', 'ensure', '--json'), step='Gateway', quiet=True, timeout=240)
+
+    def reasoning_for(self, role) -> str:
+        return getattr(self.args, 'worker_reasoning', DEFAULT_WORKER_REASONING) if role == 'worker' else self.args.reasoning
 
     def profile_home(self, profile) -> Path | None:
         if self.dry:
@@ -350,7 +388,7 @@ class Enrollment:
         for role in ROLES:
             profile, cwd = self.profiles[role], self.cwd(role)
             params = {'title': TITLES[role], 'source': 'cli', 'cwd': cwd.as_posix(),
-                      'provider': self.args.provider, 'model': self.args.model, 'reasoning': self.args.reasoning,
+                      'provider': self.args.provider, 'model': self.args.model, 'reasoning': self.reasoning_for(role),
                       'request_id': uuid.uuid4().hex}
             if role == 'intake':
                 params['toolsets'] = INTAKE_TOOLSETS
@@ -365,7 +403,7 @@ class Enrollment:
                 rows[role] = {'session_id': sid or f'<{role} session id from Hermes>', 'profile': profile,
                               'route': f'<route of that session in the {profile} state.db>', 'cwd': cwd.as_posix(),
                               'title': TITLES[role], 'provider': self.args.provider, 'model': self.args.model,
-                              'reasoning': self.args.reasoning, 'source': 'cli', 'tools': ['<as Hermes reports>']}
+                              'reasoning': self.reasoning_for(role), 'source': 'cli', 'tools': ['<as Hermes reports>']}
                 continue
             import monitor
             gw = await monitor.Gateway.open(None if profile == 'default' else profile)
@@ -389,7 +427,7 @@ class Enrollment:
         problems = []
         if not (isinstance(sid, str) and SESSION_ID.fullmatch(sid)):
             problems.append(f'session id {sid!r} is not local-<64 hex>')
-        wanted = {'model': self.args.model, 'provider': self.args.provider, 'reasoning_effort': self.args.reasoning,
+        wanted = {'model': self.args.model, 'provider': self.args.provider, 'reasoning_effort': self.reasoning_for(role),
                   'source': 'cli', 'title': TITLES[role]}
         problems += [f'{key} is {info.get(key)!r}, wanted {value!r}' for key, value in wanted.items() if info.get(key) != value]
         if not same_path(info.get('cwd') or '', cwd):
@@ -426,7 +464,7 @@ class Enrollment:
                   'note': 'Written by setup/enroll.py. This file, not runtime/ethos/role-routes.json, is the route '
                           'authority for this desk. The owner chooses the route.',
                   'roles': {role: {'profile': self.profiles[role], 'title': TITLES[role], 'model': self.args.model,
-                                   'reasoning': self.args.reasoning} for role in ROLES}}
+                                   'reasoning': self.reasoning_for(role)} for role in ROLES}}
         bindings = {'schema': 'ethos.role-bindings.v1',
                     'note': 'Written by setup/enroll.py from Hermes readback. Local only; never commit it.',
                     'roles': rows}
@@ -549,7 +587,10 @@ def main(argv=None):
     ap.add_argument('--provider', default=DEFAULT_PROVIDER, help=f'Hermes provider for all four roles (default {DEFAULT_PROVIDER})')
     ap.add_argument('--model', default=DEFAULT_MODEL, help=f'model for all four roles (default {DEFAULT_MODEL})')
     ap.add_argument('--reasoning', default=DEFAULT_REASONING, choices=REASONING_LEVELS,
-                    help=f'reasoning effort for all four roles (default {DEFAULT_REASONING})')
+                    help=f'reasoning effort for the Director, Continuity and Intake (default {DEFAULT_REASONING})')
+    ap.add_argument('--worker-reasoning', default=DEFAULT_WORKER_REASONING, choices=REASONING_LEVELS,
+                    help=f'reasoning effort for the Worker (default {DEFAULT_WORKER_REASONING}: it runs the order '
+                         'scripts)')
     ap.add_argument('--mailbox', default=DESK_MAILBOX, help=f'the desk mailbox; its domain is internal (default {DESK_MAILBOX})')
     ap.add_argument('--known-sender-domain', action='append', default=[SAMPLE_SENDER_DOMAIN],
                     help=f'a known outside sender domain for owner/sender-policy.json (default {SAMPLE_SENDER_DOMAIN}; repeatable)')

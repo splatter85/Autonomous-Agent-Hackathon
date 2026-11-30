@@ -210,7 +210,7 @@ class Start:
         changed = []
         for profile in ('default', INTAKE_PROFILE):
             for key, value in enroll.CONTEXT_LIMITS:
-                if self.hermes_json(profile, key) != int(value):
+                if self.hermes_json(profile, key) != json.loads(value):
                     if not self.config_set(profile, key, value):
                         self.fail(f'`hermes config set {key}` failed for the {profile} profile',
                                   f'check `hermes -p {profile} config path`, then run again: {self.rerun}')
@@ -343,6 +343,8 @@ class Start:
         if complete and not held:
             self.note('existing enrollment reused (role-bindings.json, qualified notes and task boundary present)')
             self.context_limits()
+            if enroll.write_runtime_pointer(self.desk):
+                self.note('wrote operator/runtime.json (where the desk scripts find objectives.py)')
             progress = self.progress()
             if progress.get('enroll_started') and not progress.get('enrolled'):
                 # This setup began the enrollment and enroll.py failed after publishing the notes (its last

@@ -199,7 +199,11 @@ class EnrollDryRunTest(Scratch):
                        'hermes config set compression.proactive_prune_tokens 40000',
                        '-p agentware-v15-work-intake config set compression.proactive_prune_tokens 40000',
                        'config set compression.proactive_prune_min_result_chars 1500',
-                       'config set compression.threshold_tokens 120000',
+                       'config set compression.threshold_tokens 200000',
+                       '-p agentware-v15-work-intake config set compression.in_place true',
+                       'config set auxiliary.background_review.enabled false',
+                       '"title": "ETHOS Worker (v15)", "source": "cli"', '"reasoning": "medium"}',
+                       'would write: operator/runtime.json',
                        'hermes gateway ensure --json', 'hermes -p agentware-v15-work-intake gateway ensure --json',
                        'session.create {"title": "ETHOS Worker (v15)", "source": "cli"',
                        '"provider": "openrouter", "model": "deepseek/deepseek-v4.1-flash", "reasoning": "high"',
@@ -354,7 +358,8 @@ class EnrollHomes(Scratch):
         tools = {'file': ['patch', 'read_file', 'search_files', 'write_file']}
         if role != 'intake':
             tools['terminal'] = ['terminal']
-        info = {'model': 'deepseek/deepseek-v4.1-flash', 'provider': 'openrouter', 'reasoning_effort': 'high',
+        info = {'model': 'deepseek/deepseek-v4.1-flash', 'provider': 'openrouter',
+                'reasoning_effort': enroll.DEFAULT_WORKER_REASONING if role == 'worker' else 'high',
                 'source': 'cli', 'title': enroll.TITLES[role], 'cwd': enrollment.cwd(role).as_posix(), 'tools': tools}
         info.update(change)
         return info

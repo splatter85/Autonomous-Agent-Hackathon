@@ -196,7 +196,7 @@ class StartTest(unittest.TestCase):
         with mock.patch.object(start.Start, 'run_enroll', new=lambda s, extra: self.fake_enroll(s, extra)), \
                 mock.patch.object(start.Start, 'hermes_json', new=lambda s, p, k: self.settings.get((p, k))), \
                 mock.patch.object(start.Start, 'config_set',
-                                  new=lambda s, p, k, v: self.settings.__setitem__((p, k), int(v)) is None), \
+                                  new=lambda s, p, k, v: self.settings.__setitem__((p, k), json.loads(v)) is None), \
                 mock.patch.object(start.Start, 'gateway', new=gateway), \
                 mock.patch.object(start.Start, 'spawn', new=lambda s, n, a: self.procs.spawn(n, a)), \
                 mock.patch.object(start.Start, 'sleep', new=lambda s, x: None), \
@@ -268,7 +268,7 @@ class StartTest(unittest.TestCase):
         # A desk enrolled before the context limits existed gets them; a third start finds them in place.
         for profile in ('default', start.INTAKE_PROFILE):
             for key, value in start.enroll.CONTEXT_LIMITS:
-                self.assertEqual(self.settings[(profile, key)], int(value))
+                self.assertEqual(self.settings[(profile, key)], json.loads(value))
         self.assertIn('context limits set: default compression.proactive_prune_tokens', out)
         code, out = self.run_start()
         self.assertEqual(code, 0, out)
