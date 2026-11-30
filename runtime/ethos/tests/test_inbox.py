@@ -462,6 +462,28 @@ class InboxTest(unittest.TestCase):
         self.assertIn('package', result['held'][0]['reason'])
         self.assertTrue((self.root / 'inbox' / '000001').is_dir())
 
+    def test_an_order_beside_a_write_in_progress_waits_and_then_archives_whole(self):
+        # 2026-11-30 gauntlet: the order landed while the slip was still a Hermes temp file; sealing the temp
+        # file held 3 of 80 shipments for good. The archive waits for the rename, then seals the real slip.
+        import hashlib
+        self.ticket('wanted.ready', 100)
+        self.run_inbox('scan')
+        folder = self.root / 'work-orders' / '000001'
+        folder.mkdir(parents=True)
+        (folder / 'order.md').write_text('# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n')
+        (folder / '.hermes-tmp.iLKumU').write_bytes(b'sku,qty\nA,1\n')
+        result = self.run_inbox('scan')
+        self.assertEqual(result['archived'], [])
+        self.assertIn('still in progress', result['held'][0]['reason'])
+        self.assertTrue((self.root / 'inbox' / '000001').is_dir())
+        (folder / '.hermes-tmp.iLKumU').rename(folder / 'packing-slip.csv')
+        result = self.run_inbox('scan')
+        self.assertEqual(result['archived'], ['000001'])
+        manifest = json.loads((self.root / 'originals' / '000001' / 'package.json').read_text())
+        self.assertEqual([row['path'] for row in manifest['files']],
+                         ['work-orders/000001/order.md', 'work-orders/000001/packing-slip.csv'])
+        self.assertEqual(manifest['files'][1]['sha256'], hashlib.sha256(b'sku,qty\nA,1\n').hexdigest())
+
     def test_the_owner_binds_a_legacy_archive_once(self):
         self.ticket('wanted.ready', 100)
         self.run_inbox('scan')

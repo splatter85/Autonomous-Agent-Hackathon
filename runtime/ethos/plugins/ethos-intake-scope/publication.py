@@ -190,6 +190,24 @@ def package_files(root: Path, number: str) -> list:
     return sorted(files, key=lambda row: row['path'])
 
 
+PENDING_WRITE = '.hermes-tmp.'  # Hermes writes a file as .hermes-tmp.XXXX, then renames it into place
+
+
+def package_unsettled(files: list) -> str | None:
+    """Why work-orders/N is not ready to be sealed yet, or None.
+
+    Intake can issue the slip write and the order write in one turn; the order can land while the
+    slip is still a Hermes temp file. Sealing then records the temp file, the rename changes the
+    package, and the shipment is held for good (2026-11-30 gauntlet: 3 of 80, every one with a
+    .hermes-tmp entry in its manifest). The archive waits for the temp file to go instead. A temp
+    file that never goes keeps the item visibly unarchived, never silently sealed.
+    """
+    for row in files:
+        if Path(row['path']).name.startswith(PENDING_WRITE):
+            return 'a write into the work-order folder is still in progress'
+    return None
+
+
 def package_record(root: Path, number: str) -> dict:
     return {'schema': SCHEMA, 'number': number, 'files': package_files(root, number)}
 

@@ -455,6 +455,10 @@ def complete_orders(inbox: Path, orders: Path, originals: Path, no_work: Path):
                 held.append({'number': item.name, 'reason': 'work-order package has a linked, redirected or '
                                                             'non-regular entry; not archived'})
                 continue
+            unsettled = publication.package_unsettled(record['files'])
+            if unsettled:  # not a hold: retried next scan, once the folder has settled
+                held.append({'number': item.name, 'reason': f'{unsettled}; archived on a later scan'})
+                continue
             write_json(item / publication.MANIFEST, record, replace=True)
             item.rename((no_work if answer == 'no' else originals) / item.name)
         except OSError as exc:
