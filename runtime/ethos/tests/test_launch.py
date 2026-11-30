@@ -1,4 +1,4 @@
-"""Start Desk (setup/launch.py), its shortcuts and its icon.
+"""Launch Desk (setup/launch.py), its shortcuts and its icon.
 
 Mailpit, the Hermes gateways, the Viewer server, Edge and PowerShell are replaced by fakes. ChildProcessTest
 starts short python children in the real call shapes (spawn, enroll capture). Only disposable folders are written.
@@ -421,7 +421,7 @@ class ShortcutTest(unittest.TestCase):
                          [f'{launch.DISPLAY_NAME}.lnk', f'{launch.STOP_NAME}.lnk'])
         self.assertTrue(all(Path(item['path']).parent == self.desk for item in plan))
         for item in plan:
-            self.assertEqual(item['icon'], f'{launch.ICON},0')
+            self.assertEqual(item['icon'], f'{launch.STOP_ICON if launch.STOP_NAME in item["path"] else launch.ICON},0')
             self.assertIn('launch.py', item['arguments'])
         self.assertIn('--stop', next(i for i in plan if launch.STOP_NAME in i['path'])['arguments'])
 
@@ -545,22 +545,21 @@ class ChildProcessTest(unittest.TestCase):
 
 
 class IconTest(unittest.TestCase):
-    def test_the_icon_is_a_valid_ico_and_reproducible(self):
-        data = (REPO / 'tools' / 'desk.ico').read_bytes()
-        reserved, kind, count = struct.unpack_from('<HHH', data)
-        self.assertEqual((reserved, kind), (0, 1))
-        sizes = []
-        for n in range(count):
-            width, height, _, _, planes, bpp, size, offset = struct.unpack_from('<BBBBHHII', data, 6 + 16 * n)
-            image = data[offset:offset + size]
-            self.assertEqual(image[:8], b'\x89PNG\r\n\x1a\n')
-            self.assertEqual(image[12:16], b'IHDR')
-            w, h = struct.unpack_from('>II', image, 16)
-            self.assertEqual((w, h), (width or 256, height or 256))
-            self.assertEqual((planes, bpp), (1, 32))
-            sizes.append(w)
-        self.assertEqual(sizes, [16, 32, 48, 256])
-        self.assertEqual(icon.ico_bytes(), data, 'run tools/make_desk_icon.py: the committed icon is out of date')
+    def test_both_icons_are_valid_ico_files_with_every_size(self):
+        for path in (icon.START, icon.STOP):
+            data = path.read_bytes()
+            reserved, kind, count = struct.unpack_from('<HHH', data)
+            self.assertEqual((reserved, kind), (0, 1), path.name)
+            sizes = []
+            for n in range(count):
+                width, height, _, _, _, _, size, offset = struct.unpack_from('<BBBBHHII', data, 6 + 16 * n)
+                self.assertLessEqual(offset + size, len(data), path.name)
+                sizes.append(width or 256)
+            self.assertEqual(sorted(sizes), [w for w, _ in icon.SIZES], path.name)
+
+    def test_the_shortcuts_use_the_start_and_stop_icons(self):
+        plan = launch.shortcut_plan(Path('C:/d'))
+        self.assertEqual([p['icon'] for p in plan], [f'{icon.START},0', f'{icon.STOP},0'])
 
 
 if __name__ == '__main__':

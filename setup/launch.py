@@ -1,11 +1,11 @@
-"""Start Desk: one double click starts the desk and opens the Viewer in its own window.
+"""Launch Desk: one double click starts the desk and opens the Viewer in its own window.
 
   pythonw -B setup/launch.py --desk DESK [--compose-project NAME] [--permissions full|standard]
                              [--no-mailpit] [--port N]
   pythonw -B setup/launch.py --desk DESK --stop
 
 Setup.cmd makes two shortcuts in the desk folder (and, with --desktop-shortcut only, on the Desktop):
-"Start Desk" runs the first line and "Stop Desk" the second. Run with pythonw, so no console shows.
+"Launch Desk" runs the first line and "Stop Desk" the second. Run with pythonw, so no console shows.
 
 Start, in order; everything already running is reused, never doubled:
   0. refuses the machine's live receiving desk (by folder name or its Mailpit ports);
@@ -59,9 +59,10 @@ sys.path.insert(0, str(REPO / 'runtime' / 'ethos'))
 sys.path.insert(0, str(REPO / 'setup'))
 from shown_path import command_path, shown_path  # noqa: E402
 
-DISPLAY_NAME = 'Start Desk'  # the product name is not chosen yet: rename here only
+DISPLAY_NAME = 'Launch Desk'  # the product name is not chosen yet: rename here only
 STOP_NAME = 'Stop Desk'
 ICON = REPO / 'tools' / 'desk.ico'
+STOP_ICON = REPO / 'tools' / 'desk-stop.ico'
 VIEWER_PORT = 8770  # fixed, so the window keeps one address; not desk_view's manual default 8765
 LAUNCH_DIR = '.launch'  # DESK/.launch: launch.log, launch.lock, viewer.json
 WINDOW_DIR = '.viewer-window'  # DESK/.viewer-window: the Viewer window's own Edge profile
@@ -720,7 +721,7 @@ def desktop_folder() -> Path | None:
 
 def launcher_arguments(desk: Path, compose_project=None, permissions='full', no_mailpit=False, provider=None,
                        model=None, reasoning=None, timeout=None, viewer=None) -> list[str]:
-    """The Start Desk arguments: Setup's own choices, so a start from the shortcut matches Setup's."""
+    """The Launch Desk arguments: Setup's own choices, so a start from the shortcut matches Setup's."""
     extra = ['--compose-project', compose_project] if compose_project else []
     extra += ['--permissions', permissions] if permissions != 'full' else []
     extra += ['--no-mailpit'] if no_mailpit else []
@@ -732,7 +733,7 @@ def launcher_arguments(desk: Path, compose_project=None, permissions='full', no_
 
 
 def shortcut_plan(desk: Path, desktop: bool = False, desktop_dir=desktop_folder, **launch_args) -> list[dict]:
-    """Start Desk and Stop Desk in the desk folder; on the Desktop only when asked (desktop=True)."""
+    """Launch Desk and Stop Desk in the desk folder; on the Desktop only when asked (desktop=True)."""
     folders = [desk]
     if desktop:
         found = desktop_dir()
@@ -742,11 +743,11 @@ def shortcut_plan(desk: Path, desktop: bool = False, desktop_dir=desktop_folder,
     args = launcher_arguments(desk, **launch_args)
     plan = []
     for folder in folders:
-        for name, extra, about in ((DISPLAY_NAME, [], 'Start the desk and open the Viewer'),
-                                   (STOP_NAME, ['--stop'], 'Sign the owner STOP for this desk')):
+        for name, extra, about, icon in ((DISPLAY_NAME, [], 'Launch the desk and open the Viewer', ICON),
+                                         (STOP_NAME, ['--stop'], 'Sign the owner STOP for this desk', STOP_ICON)):
             plan.append({'path': str(folder / f'{name}.lnk'), 'target': pythonw(),
                          'arguments': subprocess.list2cmdline(args + extra), 'cwd': str(REPO),
-                         'icon': f'{ICON},0', 'description': about})
+                         'icon': f'{icon},0', 'description': about})
     return plan
 
 

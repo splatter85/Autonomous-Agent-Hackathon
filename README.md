@@ -37,7 +37,7 @@ Use a Command Prompt (`cmd`) in the repository root. In PowerShell, type `.\Setu
 4. Sign Run: the `owner_controls.py ... sign-control --action start` line READY prints. The monitor applies it within a few seconds.
 5. Send the sample and watch it finish: `python -B setup\sample.py --desk ..\agentware-desk`, then the same with `--check` (what to look at: step 10 below).
 
-**One double click:** Setup also makes a **Start Desk** shortcut in the desk folder (`--desktop-shortcut` also puts one on the Desktop; never by default). It starts Mailpit, the Hermes gateways, the watcher and monitor (reusing whatever already runs) and opens the Viewer in its own Edge window; problems go to `<desk>\.launch\launch.log` and a message box. Closing that window stops nothing: the **Stop Desk** shortcut beside it asks, then signs the owner STOP.
+**One double click:** Setup also makes a **Launch Desk** shortcut in the desk folder (`--desktop-shortcut` also puts one on the Desktop; never by default). It starts Mailpit, the Hermes gateways, the watcher and monitor (reusing whatever already runs) and opens the Viewer in its own Edge window; problems go to `<desk>\.launch\launch.log` and a message box. Closing that window stops nothing: the **Stop Desk** shortcut beside it asks, then signs the owner STOP.
 
 **The same by hand** (what `--start` does, step by step):
 
