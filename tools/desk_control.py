@@ -72,7 +72,7 @@ class Control:
         try:
             run = self.run_record()
             state, reason = run_state(run), run.get('reason') or ''
-        except (OSError, ValueError, KeyError):
+        except (OSError, ValueError, KeyError, AttributeError, TypeError):
             state, reason = 'unknown', 'the desk Run record could not be read'
         return {'connected': True, 'run': state, 'reason': reason, 'work': self.work_state()}
 
@@ -87,8 +87,15 @@ class Control:
                 sent += row.get('result') in ('sent', 'dropped')
         except (OSError, ValueError):
             pass
-        return {'running': batch['proc'].poll() is None, 'sent': sent, 'total': batch['count'],
-                'exit': batch['proc'].poll()}
+        code = batch['proc'].poll()
+        state = {'running': code is None, 'sent': sent, 'total': batch['count'], 'exit': code}
+        if code:  # a failed feeder is shown, not hidden
+            try:
+                tail = (batch['dir'] / 'feed.out').read_text(encoding='utf-8', errors='replace').strip().splitlines()
+            except OSError:
+                tail = []
+            state['error'] = ' '.join(tail[-2:])[-300:] or f'the feeder stopped (exit {code})'
+        return state
 
     # ------------------------------------------------------------ Run
 
@@ -121,9 +128,9 @@ class Control:
             return 'Run is on'
 
     def stop(self) -> str:
-        with self.lock:
-            self._sign('stop')
-            return 'STOP signed; the monitor holds the desk within a few seconds'
+        # no lock: STOP never waits behind a start or a batch being generated
+        self._sign('stop')
+        return 'STOP signed; the monitor holds the desk within a few seconds'
 
     # ------------------------------------------------------------ work
 
@@ -135,14 +142,25 @@ class Control:
             domains = []
         return domains[0] if domains else DEFAULT_DOMAIN
 
+    def batch_folder(self, stamp: str) -> Path:
+        """<desk parent>/<desk name>-work/batch-<stamp>, refused when it would land in the desk or the repository."""
+        desk = self.desk.resolve()
+        if not desk.name or desk.parent == desk:
+            raise ControlError('the desk has no parent folder to hold work batches beside it')
+        folder = (desk.parent / f'{desk.name}-work' / f'batch-{stamp}').resolve()
+        for root, what in ((desk, 'the desk'), (REPO.resolve(), 'the repository')):
+            if folder == root or root in folder.parents:
+                raise ControlError(f'a work batch would land inside {what}; nothing was sent')
+        return folder
+
     def send_work(self, count: int) -> str:
         if count not in COUNTS:
             raise ControlError(f'count must be one of {COUNTS}')
         with self.lock:
             if self.batch and self.batch['proc'].poll() is None:
                 raise ControlError('a batch is still being sent; wait for it to finish')
-            stamp = time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())
-            folder = self.desk.parent / f'{self.desk.name}-work' / f'batch-{stamp}'
+            stamp = time.strftime('%Y%m%dT%H%M%SZ', time.gmtime()) + '-' + secrets.token_hex(2)
+            folder = self.batch_folder(stamp)
             folder.mkdir(parents=True, exist_ok=False)
             jobs = folder / 'jobs'
             self._tool([str(REPO / 'tools' / 'make_jobs.py'), '--seed', str(secrets.randbelow(10 ** 6)),

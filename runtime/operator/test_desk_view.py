@@ -697,6 +697,33 @@ class ServeControl(DeskViewBase):
         self.assertEqual(self.control.calls, [])
 
 
+class ControlBatches(DeskViewBase):
+    """tools/desk_control.py: work batches never land in the desk or the repository; a failed feeder is shown."""
+
+    def test_batch_folder_is_beside_the_desk_and_refused_inside_it(self):
+        import desk_control
+        init_desk(self.desk)
+        control = desk_control.Control(self.desk, hermes_home=self.tmp / 'hh')
+        folder = control.batch_folder('s1')
+        self.assertEqual(folder.parent, (self.desk.parent / f'{self.desk.name}-work').resolve())
+        in_repo = desk_control.Control(REPO / 'tools', hermes_home=self.tmp / 'hh')
+        with self.assertRaises(desk_control.ControlError):
+            in_repo.batch_folder('s3')
+
+    def test_a_failed_feeder_reports_its_last_lines(self):
+        import desk_control
+        control = desk_control.Control(self.desk, hermes_home=self.tmp / 'hh')
+        put(self.tmp / 'b' / 'feed.out', 'line one\nstart the inbox watcher first\n')
+
+        class Done:
+            def poll(self):
+                return 2
+        control.batch = {'dir': self.tmp / 'b', 'count': 3, 'proc': Done(), 'log': self.tmp / 'b' / 'feed.jsonl'}
+        work = control.work_state()
+        self.assertEqual((work['running'], work['exit']), (False, 2))
+        self.assertIn('start the inbox watcher first', work['error'])
+
+
 @unittest.skipUnless(NODE, 'node is not installed')
 class ReaderAcceptance(DeskViewBase):
     """The viewer's own maintained reader accepts the publications and shows the desk state."""
