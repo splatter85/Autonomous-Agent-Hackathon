@@ -132,7 +132,8 @@ INTAKE_STEPS = (
     'For an approved email reply, write exactly one line under '
     'WHERE THE RESULT GOES: "Email: a reply to the From address in the same thread." For an email with no '
     'approved reply or a desk drop, write "Desk output folder, no reply." Put local filing details in '
-    'APPROVED DELIVERABLES. Put the original address and Message-ID in PLAIN FACTS.',
+    'APPROVED DELIVERABLES. For email, put the original address and Message-ID in PLAIN FACTS. For a '
+    'physical desk drop, omit the From, Message-ID and Subject lines.',
     '- If the order says `Work requested: Yes.` and an order notice is enrolled below, send it. End your turn with '
     'one line.',
 )

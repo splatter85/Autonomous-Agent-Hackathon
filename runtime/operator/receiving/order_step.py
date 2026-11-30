@@ -256,8 +256,17 @@ def derive(root: Path, number: str, text: str, po_arg=None, shipment_arg=None) -
     stated = (_field(text, ROUTE_LABELS, judgment) or '').lower()
     if info['route'] == 'email' and re.search(r'desk[ -]?drop', stated):
         judgment.append(f'the order says it came by {stated!r}, but a sender record exists for {number}')
+    from_line = order_field_safe(text, 'From')
+    if (from_line and from_line.casefold() in ('desk drop', 'desk-drop', 'desk drop (no email address)')
+            and stated in ('', 'desk drop', 'desk-drop')):
+        # A non-email placeholder is harmless only when the item's own source line agrees.
+        item_sources = re.findall(r'^[ \t]*(?:[-*][ \t]+)?Item[ \t]+(\d+);[ \t]*source[ \t]+([^;\r\n]+);',
+                                  text, re.IGNORECASE | re.MULTILINE)
+        if item_sources and all(n == number and kind.strip().casefold() in ('desk-drop', 'desk drop')
+                                for n, kind in item_sources):
+            from_line = None
     if info['route'] == 'desk-drop' and (re.search(r'e-?mail|mailpit', stated)
-                                         or order_field_safe(text, 'From') or order_field_safe(text, 'Message-ID')):
+                                         or from_line or order_field_safe(text, 'Message-ID')):
         judgment.append(f'the order looks like email (From/Message-ID/source), but there is no '
                         f'sender-records/{number}.json: no confirmed sender, so no reply; record a dependency')
     if po:

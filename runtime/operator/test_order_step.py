@@ -134,6 +134,25 @@ class PrepareTest(OrderStepCase):
         self.assertIsNone(self.status()['current_task'])
         self.assertEqual(self.status()['closed_tasks'][0]['evidence'], [REPORT, 'output/receiving-ledger.json'])
 
+    def test_physical_source_with_a_non_email_from_placeholder_closes_without_smtp(self):
+        self.arrive('000001', body='- Item 000001; source desk-drop; received 2026-11-30T15:41:06Z.\n'
+                                   '- From: desk drop (no email address)')
+        code, prepared = self.prepare()
+        self.assertEqual((code, prepared['route']), (0, 'desk-drop'), prepared)
+        self.add_prose()
+        code, done = self.finish()
+        self.assertEqual((code, done['class']), (0, 'done'), done)
+        self.assertEqual(done['evidence'], [REPORT, 'output/receiving-ledger.json'])
+        self.assertEqual(self.smtp.connections, 0)
+
+    def test_a_physical_placeholder_cannot_override_a_mailpit_source(self):
+        self.arrive('000001', body='- Item 000001; source mailpit; received 2026-11-30T15:41:06Z.\n'
+                                   '- From: desk drop (no email address)')
+        code, out = self.prepare()
+        self.assertEqual((code, out['class']), (3, 'needs-judgment'), out)
+        self.assertFalse((self.root / 'output/receiving-ledger.json').exists())
+        self.assertEqual(self.smtp.connections, 0)
+
     def test_no_work_does_nothing(self):
         self.arrive('000001', text='# Work order 000001\n\nWork requested: No.\n\nNothing to do.\n\nEND OF ORDER\n')
         code, out = self.prepare()

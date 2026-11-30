@@ -8,11 +8,11 @@ import {fileURLToPath} from 'node:url';
 import {setup} from './polish-a-review-browser.mjs';
 
 const [mode,directory]=process.argv.slice(2);
-if(!['coffee','hat'].includes(mode)||!directory)throw new Error('Usage: node qa/polish-g-cast-review.mjs coffee|hat EMPTY_OUTPUT');
+if(!['coffee','hat','rig'].includes(mode)||!directory)throw new Error('Usage: node qa/polish-g-cast-review.mjs coffee|hat|rig EMPTY_OUTPUT');
 const out=path.resolve(directory);await mkdir(out,{recursive:true});assert.deepEqual(await readdir(out),[]);
 const hash=buffer=>createHash('sha256').update(buffer).digest('hex');
 const host=await setup(),report={mode,host:os.hostname(),browser:host.browser.version(),rows:[]};
-const {context,page}=await host.pageFor('current',{controlled:true,viewport:{width:1536,height:865}});
+const {context,page}=await host.pageFor('current',{controlled:true,viewport:{width:1536,height:865},entry:'index.html?studio=1'});
 const scratch=await context.newPage();const stage=page.locator('#workstation');
 const advance=ms=>page.evaluate(n=>window.__advance(n,16),ms);
 async function nativeClip(rect) {
@@ -122,6 +122,50 @@ async function coffee(room) {
   assert.equal(restored,true);
   await sheet(frames,'coffee-'+room);return {room,...metrics,initialChanged,finalChanged,contacts,restored};
 }
+async function checkRig(character) {
+  const result=await page.evaluate(async character=>{
+    const {stageCharacter}=await import('./appearance.js');
+    const {instantiateCastRig}=await import('./cast-rig.js');
+    const staged=stageCharacter(character,instantiateCastRig,document,'../assets/');
+    const rig=staged.rig;
+    try {
+      const work={leftGrip:'sheet',rightGrip:'pen',writingElbowRoom:1};
+      rig.setPose(work);
+      const ordinary=rig.getAnchors();
+      rig.setPose({...work,leftShoulderLift:7,rightShoulderLift:-5});
+      const lifted=rig.getAnchors();
+      const branch=[];
+      if(rig.solveDecorativeContact){
+        const target={x:ordinary.rightShoulder.x+40,y:ordinary.rightShoulder.y+95,angle:0};
+        for(const side of [-1,1]){
+          rig.setPose({rightGrip:'pistol',rightContact:target,rightPistolBranch:side});
+          const current=rig.getAnchors();
+          branch.push({elbow:current.rightElbow,grip:current.rightGrip,target});
+        }
+      }
+      rig.setPose(work);
+      return {ordinary,lifted,branch,restored:rig.getAnchors()};
+    }finally{staged.destroy();}
+  },character);
+  const gap=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  for(const arm of ['left','right']){
+    for(const joint of ['Wrist','Elbow','Grip']){
+      const p=result.ordinary[arm+joint];
+      assert.ok(Number.isFinite(p.x)&&Number.isFinite(p.y),character+' '+arm+joint);
+    }
+    for(const joint of ['Wrist','Grip']){
+      const key=arm+joint;
+      assert.ok(gap(result.ordinary[key],result.lifted[key])<1e-6,character+' lifted '+key);
+      assert.ok(gap(result.ordinary[key],result.restored[key])<1e-6,character+' restored '+key);
+    }
+  }
+  if(result.branch.length){
+    for(const value of result.branch)assert.ok(gap(value.grip,value.target)<1e-6,character+' decorative contact');
+    assert.ok(gap(result.branch[0].elbow,result.branch[1].elbow)>1,character+' elbow branch');
+  }
+  return {character,decorativeBranches:result.branch.length};
+}
+
 async function hat(character,room) {
   await page.evaluate(({character,room})=>visualizerStudio.run('office.hat',{character,room,sound:false,speed:1}),{character,room});
   const frames=[],rows=[];let ms=0;
@@ -168,10 +212,10 @@ async function hat(character,room) {
   await sheet(frames,'party-hat-'+character);return {character,room,rows};
 }
 try{
-  await page.goto(new URL('index.html?studio=1',page.url()).href,{waitUntil:'networkidle'});
   await page.waitForFunction(()=>window.visualizerStudio?.status().ready,null,{polling:40});
   assert.equal(await stage.getAttribute('viewBox'),'0 0 1536 865');
-  if(mode==='coffee'){for(const room of ['bright','study'])report.rows.push(await coffee(room));}
+  if(mode==='rig'){for(const character of ['nexus','atlas','aureus'])report.rows.push(await checkRig(character));}
+  else if(mode==='coffee'){for(const room of ['bright','study'])report.rows.push(await coffee(room));}
   else {for(const [actor,room] of [['pixel','bright'],['nexus','study'],['atlas','bright'],['aureus','study']])report.rows.push(await hat(actor,room));}
   assert.deepEqual(host.errors,[]);report.passed=true;
 }finally{

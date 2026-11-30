@@ -373,9 +373,11 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
       const requestedInward=next[side+'ElbowInward'];
       const inwardAmount=(character==='atlas'||mode==='pistol')&&Number.isFinite(requestedInward)
         ?Math.max(0,Math.min(1,requestedInward)):0;
-  const swivel=Math.cos(Math.PI*inwardAmount);
-  const branch=side==='right'?1-2*Math.max(0,Math.min(1,outwardAmount)):1;
-  const across=Math.sqrt(Math.max(0,a*a-along*along))*(side==='left'?1:-1)*branch*swivel;
+      // Bent writing poses keep their calibrated grip while the elbow has room to turn.
+      const reserve=character==='nexus'?.04:character==='aureus'?.06:0;
+      const branch=mode==='pistol'&&decorative&&[1,-1].includes(next[side+'PistolBranch'])?next[side+'PistolBranch']:null;
+      let elbow=elbowBetween(shoulder,wrist,upper*relaxedLength,lower*relaxedLength,side,inwardAmount,
+        reserve*Math.max(0,Math.min(1,writingElbowRoom)),side==='right'?hatElbowOutward:0,branch);
       const restDrop=character==='nexus'?Math.max(0,Math.min(8,next.shoulderRestDrop??0)):0;
       const lift=(next[side+'ShoulderLift']??0)-restDrop+shoulder.y-socket.y;
       const lifted=liftShoulderKeepingWrist(shoulder,elbow,wrist,lift,socket.x-shoulder.x);
