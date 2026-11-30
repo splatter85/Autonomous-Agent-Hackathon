@@ -1,4 +1,4 @@
-import {DJ_GROUPS, MUSIC_FOLDERS, MUSIC_FOLDER_LIMIT} from './music-tags.mjs';
+import {DJ_GROUPS, MUSIC_FOLDERS, MUSIC_FOLDER_LIMIT, MUSIC_TAGS} from './music-tags.mjs';
 import {emptyMusicManifest, readLocalDjManifest, saveLocalDjGroups} from './c18-dj-library.mjs';
 import {isSupportedMusicFile, prepareLocalTrack} from './c18-dj-prepare.mjs';
 
@@ -6,7 +6,7 @@ const form = document.querySelector('#setup');
 const save = document.querySelector('#save');
 const message = document.querySelector('#message');
 const groupControls = new Map(), paceInputs = new Map();
-let paceChanged = false;
+const changedPaces = new Set();
 
 for (const [group, title] of Object.entries(MUSIC_FOLDERS)) {
   const fieldset = document.createElement('fieldset');
@@ -26,18 +26,20 @@ for (const [group, title] of Object.entries(MUSIC_FOLDERS)) {
   fieldset.append(legend,count,input,label);
   document.querySelector('#groups').append(fieldset);
   groupControls.set(group,{fieldset,count,input,clear});
-  if (group==='country') {
+  if (MUSIC_TAGS.includes(group)) {
+    const inputs = new Map();
+    paceInputs.set(group, inputs);
     const paces=document.createElement('fieldset');
     const prompt=document.createElement('legend');
-    prompt.textContent='Play Country-only tracks during';
+    prompt.textContent=group==='country'?'Play Country-only tracks during':'Play '+title+' interludes during';
     paces.append(prompt);
     for (const pace of DJ_GROUPS) {
       const box=document.createElement('input');
       box.type='checkbox';
-      box.addEventListener('change',()=>{paceChanged=true;});
+      box.addEventListener('change',()=>changedPaces.add(group));
       const option=document.createElement('label');
       option.append(box,' '+MUSIC_FOLDERS[pace]);paces.append(option);
-      paceInputs.set(pace,box);
+      inputs.set(pace,box);
     }
     fieldset.append(paces);
   }
@@ -45,12 +47,14 @@ for (const [group, title] of Object.entries(MUSIC_FOLDERS)) {
 
 function showConfig(config) {
   for (const [group,{count}] of groupControls) {
-    const size=group==='country'?(config.country?.tracks.length??0):config.groups[group].length;
+    const size=MUSIC_TAGS.includes(group)?(config[group]?.tracks.length??0):config.groups[group].length;
     count.textContent=size+(size===1?' saved track':' saved tracks');
   }
-  const during=config.country?.during??DJ_GROUPS;
-  for (const [pace,input] of paceInputs) input.checked=during.includes(pace);
-  paceChanged=false;
+  for (const [tag,inputs] of paceInputs) {
+    const during=config[tag]?.during??DJ_GROUPS;
+    for (const [pace,input] of inputs) input.checked=during.includes(pace);
+  }
+  changedPaces.clear();
 }
 
 try {
@@ -88,13 +92,15 @@ form.addEventListener('submit',async event=>{
       }
       changes[name]=entries;
     }
-    if (!Object.keys(changes).length && !paceChanged) {
-      message.textContent='Choose or clear a folder, or change the Country playback settings.';
+    if (!Object.keys(changes).length && !changedPaces.size) {
+      message.textContent='Choose or clear a folder, or change the interlude workloads.';
       return;
     }
     group=null;
-    const countryDuring=paceChanged?[...paceInputs].filter(([,input])=>input.checked).map(([pace])=>pace):undefined;
-    const config=await saveLocalDjGroups(changes,{countryDuring});
+    const tagDuring=Object.fromEntries([...changedPaces].map(tag=>[
+      tag, [...paceInputs.get(tag)].filter(([,input])=>input.checked).map(([pace])=>pace)
+    ]));
+    const config=await saveLocalDjGroups(changes,{tagDuring});
     form.reset();showConfig(config);
     for (const {input} of groupControls.values()) input.disabled=false;
     message.textContent='Saved. Open or reload Workshop to use this selection.';

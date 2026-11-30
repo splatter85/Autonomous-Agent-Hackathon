@@ -1,6 +1,7 @@
 import { createWorkloadEnergy, validateDjConfig, chooseTrack, planHandoff, DJ_AUDIO } from './automatic-dj-core.mjs';
 
 import {createMusicMeter} from './music-motion.mjs';
+import {preparePerformanceGrid} from './performance-beat-grid.mjs';
 import {ORDINARY_TRACKS_PER_INTERLUDE} from './music-tags.mjs';
 import {readLocalDjManifest, readLocalDjBytes} from './c18-dj-library.mjs';
 
@@ -8,6 +9,7 @@ const configUrl = new URL('./automatic-dj.config.json', import.meta.url);
 const volumeKey = 'operator-workshop.music-volume.v1';
 const lockName = 'operator-workshop.automatic-dj.v1';
 const silenceRamp = .035;
+let deckSequence = 0;
 const mediaTypes = {
   wav: 'audio/wav', mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac',
   ogg: 'audio/ogg', opus: 'audio/ogg', flac: 'audio/flac'
@@ -170,11 +172,18 @@ function makeDeck(context, bus, incoming, { at, offset, rate, initialGain, rateR
     return offset + held * rate + rampElapsed * (rate + (1 - rate) * rampProgress / 2) + tail;
   }
 
+  function rateAt(time) {
+    if (time < rateReturnAt) return rate;
+    if (!rateReturnSpan || time >= rateSettledAt) return 1;
+    return rate + (1-rate) * (time-rateReturnAt) / rateReturnSpan;
+  }
+
   const remaining = out - positionAt(rateSettledAt);
   const endAt = rateSettledAt + Math.max(0, remaining);
   let disposed = false;
   const deck = { source, bass: bass.gain, filter: filter.frequency, gain: gain.gain, nodes, buffer,
-    track, group, startAt: at, endAt, positionAt, rateSettledAt, ended: false,
+    track, group, startAt: at, endAt, positionAt, rateAt, rateSettledAt, ended: false,
+    occurrence:'deck-'+(++deckSequence), performanceGrid:incoming.performanceGrid ?? null,
     audibleTrack: Object.freeze({trackId:track.id,country:track.country===true}),
     close() {
       if (disposed) return;
@@ -320,6 +329,7 @@ export function createAutomaticDj({
   let decoding = false;
   let interruptedAt = null;
   let standby;
+  let analysisLifetime = new AbortController();
   let current;
   let handoff;
   let masterFadeEnd = 0;
@@ -480,6 +490,8 @@ export function createAutomaticDj({
   }
 
   function discardDecks() {
+    analysisLifetime.abort();
+    analysisLifetime = new AbortController();
     bus?.meter.reset();
     ordinaryTracks = 0;
     loading?.controller.abort();
@@ -532,12 +544,10 @@ export function createAutomaticDj({
     if (retainedGroup) groups.add(retainedGroup);
     const options = {current:current?.track,recent,failed,random};
     for (const group of groups) {
-      const allowCountry = group===pressure.target && config.countryDuring.includes(group) && config.countryOnly.length>0;
-      // Always prefer the explicit energy folder on a pressure transition. A
-      // Country-only track can take its turn at the next natural song boundary.
-      const interlude = allowCountry && current?.group===group && ordinaryTracks>=ORDINARY_TRACKS_PER_INTERLUDE;
-      const track = (interlude && chooseTrack(config.countryOnly,options)) ||
-        chooseTrack(config.groups[group],options) || (allowCountry && chooseTrack(config.countryOnly,options));
+      const interludes = group===pressure.target ? config.interludes[group] : [];
+      const due = current?.group===group && ordinaryTracks>=ORDINARY_TRACKS_PER_INTERLUDE;
+      const track = (due && chooseTrack(interludes,options)) ||
+        chooseTrack(config.groups[group],options) || chooseTrack(interludes,options);
       if (track) return {track,group};
     }
     return null;
@@ -562,7 +572,12 @@ export function createAutomaticDj({
       const out = selection.track.out ?? buffer.duration;
       if (buffer.duration > DJ_AUDIO.maxSeconds || buffer.numberOfChannels > DJ_AUDIO.maxChannels ||
           Math.abs(buffer.duration - duration) > 1 || out > buffer.duration + .005 || out - selection.track.in < 4) throw new Error('Unsupported decoded track bounds');
-      standby = { ...selection, ...{ in: selection.track.in, out: Math.min(out, buffer.duration), buffer } };
+      const performanceGrid = {grid:null};
+      if (selection.track.genres.length) {
+        void preparePerformanceGrid(buffer, analysisLifetime.signal)
+          .then(grid => { performanceGrid.grid=grid; }).catch(() => {});
+      }
+      standby = { ...selection, in: selection.track.in, out: Math.min(out, buffer.duration), buffer, performanceGrid };
     } catch {
       if (!controller.signal.aborted) failed.set(selection.track.id, now() + retryDelay);
     } finally {
@@ -575,7 +590,8 @@ export function createAutomaticDj({
 
   function remember(deck) {
     cachedGroup = deck.group;
-    ordinaryTracks = deck.track.country ? 0 : Math.min(ORDINARY_TRACKS_PER_INTERLUDE,ordinaryTracks+1);
+    ordinaryTracks = deck.track.country || deck.track.genres.length ? 0 :
+      Math.min(ORDINARY_TRACKS_PER_INTERLUDE,ordinaryTracks+1);
     const id = deck.track.id;
     const previous = recent.indexOf(id);
     if (previous >= 0) recent.splice(previous, 1);
@@ -668,7 +684,7 @@ export function createAutomaticDj({
     if (!current || changing || current.endAt - at <= decodeAhead) {
       if (current?.track.id === selection.track.id) {
         standby = { ...selection, in: selection.track.in, out: selection.track.out ?? current.buffer.duration,
-          buffer: current.buffer, target: pressure.target };
+          buffer: current.buffer, performanceGrid: current.performanceGrid, target: pressure.target };
       } else {
         const controller = new AbortController();
         loading = { controller };
@@ -705,6 +721,17 @@ export function createAutomaticDj({
     return outgoing ? current : null;
   }
   function getAudibleTrack() { return audibleDeck()?.audibleTrack ?? null; }
+  function getPerformancePlayback() {
+    const deck=audibleDeck();
+    const grid=deck?.performanceGrid?.grid, genre=deck?.track.performanceGenre[deck.group];
+    if (!grid || !genre) return null;
+    const time=context.currentTime, position=deck.positionAt(time);
+    const evidence=grid.ranges.find(range=>position>=range.start && position<range.end);
+    if (!evidence) return null;
+    return {trackId:deck.track.id,deckId:deck.occurrence,genre,position,
+      beat:(position-grid.origin)*grid.bpm/60,bpm:grid.bpm*deck.rateAt(time),
+      confidence:evidence.confidence,playing:true};
+  }
   function sampleMusicPulse(eligible) {
     if (!bus) return 0;
     return eligible && audibleDeck() ? bus.meter.sample() : bus.meter.reset();
@@ -793,7 +820,7 @@ export function createAutomaticDj({
       if (accepted) tick();
       return accepted;
     },
-    unlock, setVolume, getState, getVolume: () => getState().volume,duckFor,clearDuck,getBeatPhase,getAudibleTrack,sampleMusicPulse,
+    unlock, setVolume, getState, getVolume: () => getState().volume,duckFor,clearDuck,getBeatPhase,getAudibleTrack,getPerformancePlayback,sampleMusicPulse,
     dispose() {
       if (disposed) return;
       disposed = true;

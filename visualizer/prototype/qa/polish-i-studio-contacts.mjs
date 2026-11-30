@@ -1,0 +1,109 @@
+// Public Studio runs. Raw joint and contact points come from the actual SVG link matrices.
+import assert from 'node:assert/strict';
+import {mkdir, readdir, writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import path from 'node:path';
+import {setup} from './polish-a-review-browser.mjs';
+const [destination, ...casts] = process.argv.slice(2);
+if(!destination)throw Error('Pass an empty destination and optional cast IDs.');
+const out=path.resolve(destination);await mkdir(out,{recursive:true});assert.deepEqual(await readdir(out),[]);
+const host=await setup(), results=[], errors=[];
+function installContactWitness(){
+ const point=(n,x=0,y=0)=>{if(!n)return null;const m=n.getScreenCTM();return {x:m.a*x+m.c*y+m.e,y:m.b*x+m.d*y+m.f};};
+ const pixel={left:{shoulder:[395,582],elbow:[281,724],grip:[356,867]},right:{shoulder:[689,582],elbow:[803,724],grip:[743,867]}};
+ window.__readCastContact=()=>{
+  const api=pixelPreview,motion=api.getMotion(),s=api.getMusicPerformance(),svg=document.querySelector('#workstation');
+  const physical={};
+  for(const side of ['left','right']){
+   if(motion.character==='pixel'){
+    const nodes=['upper-arm','forearm','hand'].map(id=>svg.querySelector('[data-pixel-part="'+side+'-'+id+'"]'));
+    physical[side]={shoulder:point(nodes[0],...pixel[side].shoulder),elbow:point(nodes[1],...pixel[side].elbow),
+     grip:point(nodes[2],...pixel[side].grip)};
+   }else{
+    const joint=part=>{const c=svg.querySelector('[data-cast-link="'+side+'-'+part+'"] > circle');
+     return c?point(c,c.cx.baseVal.value,c.cy.baseVal.value):null;};
+    const hand=svg.querySelector('[data-grip-origin="'+side+'"]');
+    physical[side]={shoulder:joint('upper'),elbow:joint('fore'),
+      grip:point(hand,Number(hand?.dataset.gripX),Number(hand?.dataset.gripY))};
+   }
+  }
+  const hand=motion.held.pen,pen=svg.querySelector('[data-prop="pen"]'),paper=svg.querySelector('[data-prop="active-paper"]');
+  const nib=point(pen),paperLocal=paper&&nib?new DOMPoint(nib.x,nib.y).matrixTransform(paper.getScreenCTM().inverse()):null,bb=paper?.getBBox();
+  const penContact=hand&&point(pen,hand.point.x,hand.point.y);
+  const grip=hand&&physical[hand.side].grip;
+  const facts=api.getState();
+  const torso=svg.querySelector(motion.character==='pixel'?'[data-pixel-part="torso"]':'[data-cast-part="seated-body"]');
+  return {at:api.getSensory().animationTime,phase:motion.phase,studio:visualizerStudio.status().phase,
+   running:visualizerStudio.status().running,physical,torso:point(torso),worker:s.worker,
+   svgRect:svg.getBoundingClientRect().toJSON(),penDown:api.getSensory().penDown,nib,nibLocal:paperLocal?{x:paperLocal.x,y:paperLocal.y}:null,
+   held:Object.keys(motion.held),penError:penContact&&grip?Math.hypot(penContact.x-grip.x,penContact.y-grip.y):null,
+   nibOnSheet:!!(bb&&paperLocal&&paperLocal.x>=bb.x&&paperLocal.y>=bb.y&&paperLocal.x<=bb.x+bb.width&&paperLocal.y<=bb.y+bb.height),
+   activeStage:svg.querySelectorAll('[data-music-performance]').length,received:facts.received.length,completed:facts.completed.length};
+ };
+}
+try{
+ for(const cast of casts.length?casts:['pixel','nexus','atlas','aureus']){
+  const folder=path.join(out,cast);await mkdir(folder);
+  const {page,context}=await host.pageFor('current',{controlled:true,entry:'index.html?studio=1',viewport:{width:1536,height:1000}});
+  try{
+   await page.waitForFunction(()=>visualizerStudio?.status().ready,null,{polling:25});
+   await page.evaluate(installContactWitness);
+   const evaluations={};
+   for(const mode of ['idle','working']){
+    await page.evaluate(({cast,mode})=>visualizerStudio.run('dance.worker-'+mode,{character:cast,room:'bright',speed:1,sound:false}),{cast,mode});
+    const sequence=[],photos=[];
+    for(const side of ['left','right']){
+     const chunk=await page.evaluate(async({side,mode})=>{
+      const rows=[];
+      for(let i=0;i<5500;i++){
+       await window.__advance(32,16,true);
+       const f=window.__readCastContact();rows.push(f);
+       const value=f.worker?.[side+'ShoulderLift']??0;
+       if(value>(mode==='idle'?3:.88)&&((mode==='idle')||f.held.includes('pen')&&f.phase.startsWith('Writing')))return rows;
+       if(!f.running&&i>4)throw Error('Timed occurrence ended before '+side+' '+mode+' accent: '+f.studio);
+      }
+      throw Error('No '+side+' '+mode+' accent before 176 s');
+     },{side,mode});
+     sequence.push(...chunk);
+     const file=mode+'-'+side+'.png',bytes=await page.locator('#workstation').screenshot({path:path.join(folder,file),animations:'allow'});
+     photos.push({side,file,sha256:createHash('sha256').update(bytes).digest('hex'),frame:chunk.at(-1)});
+    }
+    const rest=await page.evaluate(async()=>{
+     const rows=[];
+     for(let i=0;i<5500&&visualizerStudio.status().running;i++){
+      await window.__advance(32,16,true);rows.push(window.__readCastContact());
+     }
+     return rows;
+    });sequence.push(...rest);
+    await writeFile(path.join(folder,mode+'-samples.json'),JSON.stringify(sequence)+'\n');
+    const left=photos[0].frame,right=photos[1].frame;
+    const differential=f=>f.physical.left.shoulder.y-f.physical.right.shoulder.y;
+    const measured=differential(right)-differential(left);
+    const peak=Math.max(...sequence.flatMap(f=>[f.worker?.leftShoulderLift??0,f.worker?.rightShoulderLift??0]));
+    const writing=sequence.filter(f=>f.held.includes('pen')&&f.phase.startsWith('Writing')&&(f.worker?.leftShoulderLift>.3||f.worker?.rightShoulderLift>.3));
+    if(mode==='idle'){
+     assert.ok(measured>4, 'No opposing motion of independently projected shoulder bearings: '+measured);
+     const torsoTravel=Math.hypot(right.torso.x-left.torso.x,right.torso.y-left.torso.y);
+     assert.ok(torsoTravel<.1, 'Idle shoulders require stable torso: '+torsoTravel);
+     for(const side of ['left','right'])assert.ok(Math.hypot(right.physical[side].grip.x-left.physical[side].grip.x,right.physical[side].grip.y-left.physical[side].grip.y)<.1);
+    }else{
+     assert.ok(writing.length>=4,'Insufficient protected writing samples.');
+     assert.ok(writing.every(f=>f.penError!==null&&f.penError<.65),'Pen lost the actual painted hand origin.');
+     assert.ok(writing.every(f=>f.penDown===true&&f.nibOnSheet),'A raised working shoulder coincided with a nib outside the sheet or before touchdown.');
+     assert.ok(sequence.every(f=>f.penDown||!(f.worker?.leftShoulderLift||f.worker?.rightShoulderLift)),'Working groove began before physical touchdown.');
+     assert.ok(sequence.at(-1).completed>=1,'Writing rehearsal failed to complete local work.');
+    }
+    evaluations[mode]={photos,frames:sequence.length,measuredShoulderDifferential:measured,peak,
+     writingFrames:writing.length,peakPenError:writing.length?Math.max(...writing.map(f=>f.penError)):null,
+     nibContacts:writing.filter(f=>f.nibOnSheet).length,completed:sequence.at(-1).completed};
+    await page.evaluate(()=>visualizerStudio.command('stop'));
+   }
+   assert.ok(evaluations.working.peak<evaluations.idle.peak*.5);
+   results.push({cast,evaluations});console.log(cast,'idle, writing, pen contact and natural completion');
+  }catch(error){errors.push({cast,message:error.message});console.error(cast,error.message);}
+  finally{await context.close();}
+  await writeFile(path.join(out,'receipt.json'),JSON.stringify({results,errors,sources:host.sources.current,
+   method:'Exact-stepped public Studio and raster screenshots; raw composed shoulder bearings, hand layers and pen/paper geometry.'},null,2)+'\n');
+ }
+}finally{await host.close();}
+if(errors.length)throw Error(errors.length+' Studio rig cases failed.');

@@ -59,6 +59,7 @@ prototype/music-setup.html
 prototype/observation-feed.mjs
 prototype/observation-source.json
 prototype/observations.js
+prototype/observed-paper.mjs
 prototype/office-comedy.mjs
 prototype/office-vehicles.mjs
 prototype/personality.js
@@ -98,3 +99,8 @@ prototype/office-story-audio.mjs
 prototype/country-wardrobe.mjs
 prototype/desk-pop-shot.mjs
 prototype/desk-pop-board.mjs
+prototype/worker-groove.mjs
+prototype/music-performance.mjs
+prototype/performance-beat-grid.mjs
+prototype/performance-effects.mjs
+prototype/performance-variations.mjs

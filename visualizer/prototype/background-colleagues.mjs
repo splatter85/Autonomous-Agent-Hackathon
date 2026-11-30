@@ -142,9 +142,9 @@ function leg(p,sign,s,m){
   path(shoe,'M-7 -8 Q-3 -12 3 -10 L7 -7 L13 -4 L13 -1 Q3 1 -7 -1Z',m.plate,m.ink,1.5);
   path(shoe,'M-7 -2 Q2 0 13 -2 L12 0 H-7Z',m.rubber);
   path(shoe,'M-2 -8 L5 -6 L8 -4','none',m.edge,1.6);
-  return foot=>{
+  return (foot,carrier)=>{
     p.setAttribute('transform',at(foot.x,foot.y));
-    const hip={x:sign*s.span-foot.x,y:-s.hip-foot.y},ankle={x:0,y:-8};
+    const hip={x:(carrier?.x??sign*s.span)-foot.x,y:(carrier?.y??-s.hip)-foot.y},ankle={x:0,y:-8};
     const joint={x:hip.x*.5+5.5,y:(hip.y+ankle.y)*.47};
     upper(hip,joint);lower(joint,ankle);knee(joint);
     shoe.setAttribute('transform','rotate('+round(foot.angle)+' 0 -2)');
@@ -194,24 +194,33 @@ function arm(p,sign,s,m){
   const thumb=path(wrist,'',m.trim,m.ink,1);
   const rest=relaxedHand(s,sign);
   let last='';
-  function set(point=rest,mode='relax',sip=0){
-    const key=[point.x,point.y,mode,sip].join(',');
+  function set(point=rest,mode='relax',sip=0,bendSide=null){
+    const key=[point.x,point.y,mode,sip,bendSide].join(',');
     if(key===last)return;last=key;
     const end={x:point.x-sign*3,y:point.y-1};
     const dx=end.x-start.x,dy=end.y-start.y,len=Math.max(.001,Math.hypot(dx,dy));
     const bend=Math.sqrt(Math.max(0,30*30-(len/2)**2)),mx=(start.x+end.x)/2,my=(start.y+end.y)/2;
     const px=dy/len*bend,py=-dx/len*bend;
-    const outside=sign*.70*px+py>=0?1:-1;
+    const outside=bendSide??(sign*.70*px+py>=0?1:-1);
     const joint={x:mx+px*outside,y:my+py*outside};
     upper(start,joint);lower(joint,end);elbow(joint);
     grip.setAttribute('transform',at(point.x,point.y));grip.setAttribute('data-grip-mode',mode);
     mug.setAttribute('display',mode==='cup'?'inline':'none');
     if(mode==='cup')mug.setAttribute('transform','rotate('+round(sip*14)+')');
+    if(mode==='point'){
+      fingers.setAttribute('d','M-4 1 L-4 -3 Q-1 -6 2 -4 L12 -8 Q16 -9 15 -6 L5 -1 L6 1 L3 4 L0 1Z');
+      thumb.setAttribute('d','M-4 1 L-1 3 L4 2 L4 5 L0 7 L-5 4Z');
+      return;
+    }
     const waving=mode==='wave';
     fingers.setAttribute('d',waving?'M-3 2 L-5 -5 L-4 -12 Q-2 -14 0 -11 L1 -5 L4 -10 Q7 -12 7 -8 L5 1 L2 4Z':mode==='hat'?'M-4 -3 Q0 -6 4 -3 L6 -.8 L3 .3 L1 -1 L-3 -1Z':'M-4 -3 Q0 -6 4 -3 L6 1 L4 4 L1 1 L-3 1Z');
     thumb.setAttribute('d',waving?'M-3 3 L-8 -1 L-9 -5 L-7 -6 L-2 -2Z':mode==='hat'?'M-4 1 L0 3.8 L5 1 L5 3.2 L1 6 L-4 4Z':'M-4 1 L0 4 L5 3 L4 6 L0 7 L-5 4Z');
   }
-  return {set,hatLayer};
+  let lift=0;
+  return {set,hatLayer,setLift(value){
+    value=round(value);
+    if(lift!==value){lift=value;root.setAttribute('transform',at(0,-lift));}
+  }};
 }
 
 export function mountColleague(parent,design,{service=false}={}){
@@ -259,7 +268,28 @@ export function mountColleague(parent,design,{service=false}={}){
     driveHand:(side,point,mode)=>arms[side].set(point,mode),
     restoreHand:side=>arms[side].set(...requested[side]),tiltHead:paintTilt});
   drive(0,0,0,1);arms.left.set();arms.right.set();paintTilt(0);
-  return {g,head,walking:s.walk,mouthY:s.mouth,drive,restHand,
+  // Dance owns a new stage actor. Hip carriers follow the shell; shoe targets
+  // remain in floor space. The roller keeps both tires down as its shell sways.
+  function dance(frame){
+    const {lean,bob,leftLift,rightLift,headTilt}=frame;
+    body.setAttribute('transform',at(0,bob)+' rotate('+round(lean)+' 0 '+(-s.hip)+')');
+    if(s.walk){
+      const radians=lean*Math.PI/180;
+      for(const [i,foot] of frame.feet.entries()){
+        const side=i===0?-s.span:s.span;
+        support[i](foot,{x:side*Math.cos(radians),y:-s.hip+bob+side*Math.sin(radians)});
+      }
+    }else{
+      support[0](frame.wheels[0]);support[1](frame.wheels[1]);
+    }
+    for(const [side,sign] of [['left',-1],['right',1]]){
+      const target=frame[side];
+      arms[side].setLift(sign<0?leftLift:rightLift);
+      arms[side].set({x:sign*s.shoulder[0]+target.x,y:s.shoulder[1]+target.y},target.mode,0,sign);
+    }
+    paintTilt(headTilt);
+  }
+  return {g,head,walking:s.walk,mouthY:s.mouth,drive,restHand,dance,
     arm(side,...args){requested[side]=args;arms[side].set(...args);},
     tiltHead(angle){baseTilt=angle;paintTilt(angle);},
     countryHat(options){

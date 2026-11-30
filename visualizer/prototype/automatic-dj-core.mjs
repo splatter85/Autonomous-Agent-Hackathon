@@ -1,4 +1,4 @@
-import {DJ_GROUPS, MUSIC_FOLDER_LIMIT, readCountrySelection} from './music-tags.mjs';
+import {DJ_GROUPS, MUSIC_FOLDER_LIMIT, MUSIC_TAGS, PERFORMANCE_GENRES, readTagSelection} from './music-tags.mjs';
 export {DJ_GROUPS} from './music-tags.mjs';
 export const DJ_POLICY = Object.freeze({
   maxPending: 10000, maxTtl: 60000, staleGrace: 8000,
@@ -147,9 +147,15 @@ export function validateDjConfig(value) {
     sources.add(track.src.toLowerCase());
   }
 
-  const country = readCountrySelection(value.country,tracks);
-  const countryIds = new Set(country.tracks);
-  for (const track of tracks.values()) track.country = countryIds.has(track.id);
+  const tags = Object.fromEntries(MUSIC_TAGS.map(tag => [tag, readTagSelection(value[tag], tracks, tag)]));
+  const energyIds = new Set(Object.values(value.groups).flat());
+  for (const track of tracks.values()) {
+    track.country = tags.country.tracks.includes(track.id);
+    track.genres = PERFORMANCE_GENRES.filter(tag => tags[tag].tracks.includes(track.id));
+    track.performanceGenre = Object.fromEntries(DJ_GROUPS.map(pace => [pace,
+      track.genres.find(tag => energyIds.has(track.id) || tags[tag].during.includes(pace)) ?? null
+    ]));
+  }
   const groups = {};
   const fallback = {};
   for (const group of DJ_GROUPS) {
@@ -163,11 +169,16 @@ export function validateDjConfig(value) {
     groups[group] = ids.map(id => tracks.get(id));
     fallback[group] = [...alternatives];
   }
-  const energyIds = new Set(Object.values(value.groups).flat());
-  const countryOnly = country.tracks.filter(id=>!energyIds.has(id)).map(id=>tracks.get(id));
-  return {groups,fallback,countryOnly,countryDuring:country.during,
-    selected:DJ_GROUPS.some(group=>groups[group].length>0) || (countryOnly.length>0 && country.during.length>0)};
-
+  const tagOnly = Object.fromEntries(MUSIC_TAGS.map(tag => [
+    tag, tags[tag].tracks.filter(id => !energyIds.has(id)).map(id => tracks.get(id))
+  ]));
+  const interludes = {};
+  for (const pace of DJ_GROUPS) {
+    interludes[pace] = [...new Set(MUSIC_TAGS.filter(tag => tags[tag].during.includes(pace))
+      .flatMap(tag => tagOnly[tag]))];
+  }
+  return {groups, fallback, interludes, countryOnly:tagOnly.country, countryDuring:tags.country.during,
+    selected:DJ_GROUPS.some(pace => groups[pace].length > 0 || interludes[pace].length > 0)};
 }
 
 export function chooseTrack(tracks, { current, recent, failed, random }) {
