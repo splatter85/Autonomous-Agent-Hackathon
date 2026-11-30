@@ -18,7 +18,7 @@ import {createScene,SCENE_ANCHORS as A} from './scene.js';
 import {createPixelRig} from './pixel-rig.js';
 import {createPixelHead} from './pixel-head.js';
 import {createPreviewState,applyPreviewEvent,counters} from './preview-state.js';
-import {solveContact,propAtGrip,routePoint,smoothstep} from './motion.js';
+import {solveContact,elbowOutward,pixelContact,propAtGrip,routePoint,smoothstep} from './motion.js';
 import {createObservationState,importObservationText,MAX_OBSERVATION_BYTES,observationView} from './observations.js';
 import {createIdlePerformance,idleEvidence,workPace,createCastRotation} from './c18-idle.mjs';
 import {projectDemoWork,projectObservedWorkPage,projectStatusWorkPage,OBSERVATION_PAGE_SIZE,compactWorkTitle,expandedWorkDetails} from './work-list.js';
@@ -666,10 +666,36 @@ function movePose(target,duration,token,draw){
  if(style&&!precision&&!$('#reduced-motion').checked)trace('motion.style',{style:MOTION_STYLES[style],character:style,phase:motion});
  return tween(duration,t=>{const q=characterProgress(style,t,{precision,reduced:$('#reduced-motion').checked});const step={...to};for(const k of Object.keys(to))if(typeof to[k]==='number')step[k]=lerp(from[k]??0,to[k],q);showPose(step,t===1);draw?.(q);},token);
 }
+function solveTargets(targets,body,shiftX){
+ // A slid body keeps the idle hand where it already rests.
+ if(shiftX!==undefined)for(const side of ['left','right'])if(!targets[side]){const here=pixelContact({...pose,recline:0},side);targets={...targets,[side]:{x:here.x,y:here.y,angle:here.angle}};}
+ let next={...pose,...body,...(shiftX===undefined?{}:{shiftX}),recline:0,leftArmDepth:body.leftArmDepth??'front',rightArmDepth:body.rightArmDepth??'front',blink:false};
+ let worst=0;
+ for(const [side,target]of Object.entries(targets)){const result=solveContact(side,target,next,{preferElbowOut:character==='pixel'});worst=Math.max(worst,result.error);next=result.pose;}
+ return {pose:next,error:worst};
+}
+// Pixel keeps both elbows out at a natural shoulder width. The desk props are
+// fixed, so the body slides a little sideways (at most 48 px) to put the
+// hands on their own side of the chest. Hand contact stays as exact as before.
+let slideMemory=null;
 function contactPose(targets,body={}){
- let next={...pose,...body,recline:0,leftArmDepth:body.leftArmDepth??'front',rightArmDepth:body.rightArmDepth??'front',blink:false};
- for(const [side,target]of Object.entries(targets)){const result=solveContact(side,target,next,{preferElbowOut:character==='pixel'&&next.view==='working'});if(result.error>4)throw new Error(`${side} hand cannot reach this contact (${result.error.toFixed(1)} px)`);next=result.pose;}
- return next;
+ const first=solveTargets(targets,body);
+ if(first.error>4)throw new Error(`hand cannot reach this contact (${first.error.toFixed(1)} px)`);
+ const view=body.view??pose.view;
+ if(character!=='pixel'||view!=='working'||body.rightArmDepth==='behind'||body.leftArmDepth==='behind'||(!body.leftArmDepth&&pose.leftArmDepth==='behind')||(!body.rightArmDepth&&pose.rightArmDepth==='behind'))return first.pose;
+ // The requested shift: explicit, else what the choreography last intended.
+ const intended=body.shiftX!==undefined?body.shiftX:(slideMemory&&slideMemory.applied===pose.shiftX?slideMemory.intended:pose.shiftX??0);
+ const sides=['left','right'],width=p=>Math.min(100,...sides.map(side=>elbowOutward(p,side)));
+ let best={...first,shift:intended,score:width(first.pose)};
+ if(best.score<80)for(const slide of [-12,12,-24,24,-36,36,-48,48]){
+  const shift=intended+slide,trial=solveTargets(targets,body,shift);
+  if(trial.error>Math.max(2,first.error+.5))continue;
+  const score=width(trial.pose)-.25*Math.abs(slide);
+  if(score>best.score+3)best={...trial,shift,score};
+ }
+ const finalShift=best.pose.shiftX;
+ slideMemory={intended,applied:finalShift};
+ return best.pose;
 }
 async function reach(targets,body,duration,token,draw){if(!motion.startsWith('Writing'))cue('servo',{x:Object.values(targets)[0]?.x});return movePose(contactPose(targets,body),duration,token,draw);}
 async function closeGrip(side,mode,token){await movePose({[side+'Grip']:mode,[side+'GripAmount']:1},220,token);}
