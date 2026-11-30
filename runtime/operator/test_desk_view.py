@@ -662,6 +662,238 @@ class Serve(DeskViewBase):
         self.assertEqual(self.get('/sandbox/run', method='POST')[0], 405)
 
 
+def proof_desk(d: Path, outside: Path) -> None:
+    """Real desk shapes (ECH-10 contest desk): an answered email order, a desk-drop order, a no-work item,
+    an order still waiting for its Worker wake, and owner-only files that must never be served."""
+    init_desk(d)
+    stamps = {'000001': '2026-11-30T02:15:29.903000+00:00', '000002': '2026-11-30T06:03:58.982644+00:00',
+              '000003': '2026-11-30T07:27:08.255000+00:00', '000004': '2026-11-30T08:57:47.960000+00:00'}
+    for n, folder, source in (('000001', 'originals', 'mailpit'), ('000002', 'originals', 'desk-drop'),
+                              ('000003', 'no-work', 'mailpit'), ('000004', 'originals', 'mailpit')):
+        put(d / folder / n / 'source.json', json.dumps({'number': n, 'source': source, 'received_utc': stamps[n],
+                                                         'sender_kind': f'{MARK}'}))
+        if source == 'mailpit':
+            put(d / folder / n / 'message.eml', f'From: buyer-{MARK}@supplier.test\n\nslip attached {MARK}\n')
+    put(d / 'originals' / '000002' / 'ticket.md', f'# Desk drop {MARK}\n')
+    for n in ('000001', '000002', '000004'):
+        put(d / 'originals' / n / 'attachments' / '001.csv', f'sku,qty\nNUT-{MARK},100\n')
+        put(d / 'work-orders' / n / 'order.md', order_text(n))
+    put(d / 'work-orders' / '000001' / 'packing-slip-SH-G1-01.csv', 'sku,qty\n')
+    put(d / 'work-orders' / '000002' / 'packing-slip.csv', 'sku,qty\n')
+    put(d / 'work-orders' / '000004' / 'packing-slip-SH-G1-04.csv', 'sku,qty\n')
+    put(d / 'output' / 'receiving-report-PO-G1-01.md', f'# Receiving report PO-G1-01 {MARK}\n')
+    put(d / 'output' / 'receiving-report-PO-G1-02.md', '# Receiving report PO-G1-02\n')
+    put(d / 'output' / 'replies' / '000001.eml', f'To: buyer-{MARK}@supplier.test\n\nReceived in full.\n')
+    copy = d / 'output' / 'replies' / '000001-destination.eml'
+    put(copy, 'To: buyer@supplier.test\n\nReceived in full.\n')
+    reply = {'state': 'sent', 'reply_message_id': '<r1@desk.test>', 'copy': 'output/replies/000001.eml',
+             'destination': {'unique': True, 'copy': 'output/replies/000001-destination.eml',
+                             'sha256': hashlib.sha256(copy.read_bytes()).hexdigest()},
+             'proven_delivery': {'at': '2026-11-30T02:20:18+00:00', 'evidence': 'unique', 'matched': 1, 'proven': 1}}
+    key1, key2 = json.dumps(['PO-G1-01', 'SH-G1-01']), json.dumps(['PO-G1-02', 'SH-G1-02'])
+    put(d / 'output' / 'receiving-ledger.json', json.dumps({'version': 1, 'orders': {'000001': key1, '000002': key2},
+        'shipments': {
+            key1: {'po': 'PO-G1-01', 'submissions': [{'order': '000001', 'route': 'email',
+                   'registered_at': '2026-11-30T02:19:00.000000+00:00', 'report': 'output/receiving-report-PO-G1-01.md',
+                   'slip': 'work-orders/000001/packing-slip-SH-G1-01.csv', 'reply': reply}]},
+            key2: {'po': 'PO-G1-02', 'submissions': [{'order': '000002', 'route': 'desk-drop',
+                   'registered_at': '2026-11-30T06:06:36.416583+00:00', 'report': 'output/receiving-report-PO-G1-02.md',
+                   'slip': 'work-orders/000002/packing-slip.csv', 'reply': {}}]}}}))
+    receipts = {'intake:000001': {'at': 1796004960.6545599, 'started': True, 'settled': True,
+                                  'settled_at': 1796005006.8061411, 'session_id': f'local-{MARK}'},
+                'worker:order:000001': {'at': 1796005006.7887933, 'started': True, 'settled': True,
+                                        'settled_at': 1796005103.7077007, 'attempts': 1, 'input_id': f'{MARK}'},
+                'intake:000004': {'at': 1796028000.0, 'started': True, 'settled': True, 'settled_at': 1796028030.0}}
+    put(d / '.monitor' / 'state.json', json.dumps({'receipts': receipts}))
+    edit_objectives(d, lambda data: data.update(closed_tasks=[
+        {'id': 'order-000001', 'order': 'work-orders/000001/order.md', 'state': 'closed'},
+        {'id': 'order-000002', 'order': 'work-orders/000002/order.md', 'state': 'closed'}]))
+    for name in ('owner/signing-key.txt', 'mail.json', 'sender-records/000001.json', 'role-bindings.json',
+                 'roles/worker/AGENTS.md', 'AGENTS.md', 'operator/notes.md'):
+        put(d / name, f'secret {MARK} {CANARY}')
+    put(outside / 'order.md', f'outside {CANARY}')
+
+
+class WorkList(DeskViewBase):
+    def test_rows_carry_only_source_backed_stamps_words_and_file_kinds(self):
+        proof_desk(self.desk, self.outside)
+        rows, files = desk_view.read_work_list(self.desk)
+        by = {row['number']: row for row in rows}
+        self.assertEqual([row['number'] for row in rows], ['000004', '000003', '000002', '000001'])
+        self.assertEqual(by['000001'], {
+            'number': '000001', 'inAt': '2026-11-30T02:15:29.903Z', 'source': 'email',
+            'intake': {'wokenAt': desk_view.utc_stamp(1796004960655), 'settledAt': desk_view.utc_stamp(1796005006806),
+                       'state': 'settled'},
+            'worker': {'wokenAt': desk_view.utc_stamp(1796005006789), 'settledAt': desk_view.utc_stamp(1796005103708),
+                       'state': 'settled', 'attempts': 1},
+            'outAt': '2026-11-30T02:20:18.000Z', 'outBasis': 'reply-delivered', 'state': 'done',
+            'files': ['attachment-1', 'message', 'order', 'reply', 'report', 'slip']})
+        self.assertEqual((by['000002']['outAt'], by['000002']['outBasis'], by['000002']['source']),
+                         ('2026-11-30T06:06:36.417Z', 'report-registered', 'desk-drop'))
+        self.assertEqual(by['000002']['files'], ['attachment-1', 'order', 'report', 'slip', 'ticket'])
+        self.assertEqual((by['000003']['state'], by['000003']['files']), ('no-work', ['message']))
+        self.assertNotIn('outAt', by['000003'])
+        self.assertEqual(by['000004']['state'], 'ordered')
+        self.assertNotIn('worker', by['000004'])   # no wake receipt: nothing is guessed
+        self.assertNotIn('outAt', by['000004'])
+        self.assertEqual(by['000004']['files'], ['attachment-1', 'message', 'order', 'slip'])  # the lone slip
+        self.assertEqual(files['000001']['report'], 'output/receiving-report-PO-G1-01.md')
+        desk_view.assert_clean({'rows': rows})
+        text = json.dumps(rows)
+        for needle in (MARK, '@', 'PO-', 'SH-', 'output/', 'local-', CANARY):
+            self.assertNotIn(needle, text)
+
+    def test_unproven_reply_has_no_out_time(self):
+        proof_desk(self.desk, self.outside)
+        put(self.desk / 'output' / 'replies' / '000001-destination.eml', 'changed\n')
+        rows, _ = desk_view.read_work_list(self.desk)
+        self.assertNotIn('outAt', {row['number']: row for row in rows}['000001'])
+
+    def test_path_shapes(self):
+        ok = [('message', '000001', 'originals/000001/message.eml'), ('message', '000003', 'no-work/000003/message.eml'),
+              ('ticket', '000002', 'originals/000002/ticket.md'), ('order', '000001', 'work-orders/000001/order.md'),
+              ('attachment-1', '000001', 'originals/000001/attachments/001.csv'),
+              ('slip', '000002', 'work-orders/000002/packing-slip.csv'),
+              ('report', '000001', 'output/receiving-report-PO-G1-01.md'), ('reply', '000001', 'output/replies/000001.eml')]
+        for kind, number, path in ok:
+            self.assertTrue(desk_view.desk_file_pattern(kind, number).fullmatch(path), path)
+        bad = [('reply', '000001', 'output/replies/000002.eml'), ('order', '000001', 'work-orders/000002/order.md'),
+               ('report', '000001', 'output/receiving-report-PO-../../owner.md'), ('report', '000001', 'mail.json'),
+               ('report', '000001', 'output\\receiving-report-PO-G1-01.md'), ('reply', '000001', 'owner/000001.eml'),
+               ('reply', '000001', 'output/replies/000001-destination.eml'), ('slip', '000001', '.monitor/state.json'),
+               ('attachment-1', '000001', 'originals/000001/attachments/../message.eml'),
+               ('attachment-1', '000001', 'originals/000001/attachments/x.csv:stream'),
+               ('message', '000001', 'sender-records/000001/message.eml')]
+        for kind, number, path in bad:
+            self.assertFalse(desk_view.desk_file_pattern(kind, number).fullmatch(path), path)
+        self.assertIsNone(desk_view.desk_file_pattern('mail', '000001'))
+
+
+class ServeDeskFiles(DeskViewBase):
+    def setUp(self):
+        super().setUp()
+        proof_desk(self.desk, self.outside)
+        self.viewer = self.tmp / 'viewer'
+        put(self.viewer / 'prototype' / 'index.html', '<html>viewer</html>')
+        self.server, self.view = desk_view.make_server(self.desk, self.viewer, '127.0.0.1', 0, None)
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        self.addCleanup(self.server.server_close)
+        self.addCleanup(self.server.shutdown)
+        self.port = self.server.server_address[1]
+
+    def get(self, path, method='GET', host=None):
+        conn = http.client.HTTPConnection('127.0.0.1', self.port, timeout=5)
+        conn.request(method, path, headers={'Host': host or f'127.0.0.1:{self.port}'})
+        response = conn.getresponse()
+        body = response.read()
+        conn.close()
+        return response.status, dict(response.getheaders()), body
+
+    def fresh(self):
+        self.view.texts = None
+        self.view.work_text = None
+
+    def test_work_list_route(self):
+        status, headers, body = self.get('/work-list.json')
+        self.assertEqual((status, headers['Content-Type']), (200, 'application/json'))
+        work = json.loads(body)
+        self.assertEqual(work['profile'], desk_view.WORK_LIST_PROFILE)
+        self.assertEqual(len(work['rows']), 4)
+        self.assertFalse(work['unreadable'])
+        self.assertTrue(desk_view.STAMP.fullmatch(work['generatedAt']))
+        for needle in (MARK, '@', 'PO-', CANARY):
+            self.assertNotIn(needle, body.decode())
+        self.assertEqual(self.get('/work-list.json', host='evil.test')[0], 421)
+
+    def test_allowlisted_files_are_served_as_inert_text(self):
+        expected = {'/desk-file/000001/message': 'originals/000001/message.eml',
+                    '/desk-file/000001/attachment-1': 'originals/000001/attachments/001.csv',
+                    '/desk-file/000001/order': 'work-orders/000001/order.md',
+                    '/desk-file/000001/slip': 'work-orders/000001/packing-slip-SH-G1-01.csv',
+                    '/desk-file/000001/report': 'output/receiving-report-PO-G1-01.md',
+                    '/desk-file/000001/reply': 'output/replies/000001.eml',
+                    '/desk-file/000002/ticket': 'originals/000002/ticket.md',
+                    '/desk-file/000003/message': 'no-work/000003/message.eml',
+                    '/desk-file/000004/slip': 'work-orders/000004/packing-slip-SH-G1-04.csv'}
+        for route, relative in expected.items():
+            status, headers, body = self.get(route)
+            self.assertEqual(status, 200, route)
+            self.assertEqual(body, (self.desk / relative).read_bytes())
+            self.assertEqual(headers['Content-Type'], 'text/plain; charset=utf-8')
+            self.assertEqual(headers['X-Content-Type-Options'], 'nosniff')
+            self.assertEqual(headers['Content-Disposition'], 'inline')
+            self.assertEqual(headers['Cross-Origin-Resource-Policy'], 'same-origin')
+            self.assertIn('sandbox', headers['Content-Security-Policy'])
+        self.assertEqual(self.get('/desk-file/000001/message', host='evil.test')[0], 421)
+        self.assertEqual(self.get('/desk-file/000001/message', host=f'localhost:{self.port}')[0], 421)
+        self.assertEqual(self.get('/desk-file/000001/message', method='POST')[0], 405)
+
+    def test_everything_else_is_not_found(self):
+        for route in ('/desk-file/000001/mail', '/desk-file/000001/owner', '/desk-file/000001/destination',
+                      '/desk-file/000001/attachment-2', '/desk-file/000001/attachment-0', '/desk-file/000001/ticket',
+                      '/desk-file/1/message', '/desk-file/0000000001/message', '/desk-file/00000a/message',
+                      '/desk-file/000009/message', '/desk-file/000003/order', '/desk-file/000004/reply',
+                      '/desk-file/../owner/signing-key.txt', '/desk-file/000001/../../mail.json',
+                      '/desk-file/000001%2Fmessage', '/desk-file/000001/%2e%2e', '/desk-file/000001/message/',
+                      '/desk-file/000001\\message', '/desk-file/000001/MESSAGE', '/desk-file/', '/desk-file/000001',
+                      '/mail.json', '/owner/signing-key.txt', '/.monitor/state.json', '/sender-records/000001.json',
+                      '/role-bindings.json', '/AGENTS.md', '/output/receiving-ledger.json'):
+            self.assertEqual(self.get(route)[0], 404, route)
+
+    def test_ledger_paths_outside_the_allowlist_are_never_followed(self):
+        path = self.desk / 'output' / 'receiving-ledger.json'
+        ledger = json.loads(path.read_text(encoding='utf-8'))
+        submission = json.loads(json.dumps(ledger['shipments'][json.dumps(['PO-G1-01', 'SH-G1-01'])]['submissions'][0]))
+        for report, copy, slip in (('mail.json', 'owner/signing-key.txt', '.monitor/state.json'),
+                                   ('sender-records/000001.json', 'role-bindings.json', 'roles/worker/AGENTS.md'),
+                                   ('output/../mail.json', 'output/replies/../../mail.json', 'work-orders/000001/../../AGENTS.md'),
+                                   ('C:/Windows/win.ini', '../elsewhere/order.md', 'operator/notes.md')):
+            with self.subTest(report):
+                entry = dict(submission, report=report, slip=slip, reply=dict(submission['reply'], copy=copy))
+                ledger['shipments'][json.dumps(['PO-G1-01', 'SH-G1-01'])]['submissions'][0] = entry
+                path.write_text(json.dumps(ledger), encoding='utf-8')
+                (self.desk / 'work-orders' / '000001' / 'packing-slip-SH-G1-01.csv').unlink(missing_ok=True)
+                self.fresh()
+                for kind in ('report', 'reply', 'slip'):
+                    self.assertEqual(self.get(f'/desk-file/000001/{kind}')[0], 404, kind)
+                row = {r['number']: r for r in json.loads(self.get('/work-list.json')[2])['rows']}['000001']
+                self.assertFalse({'report', 'reply', 'slip'} & set(row['files']))
+
+    def test_junctions_symlinks_hard_links_and_oversized_files_are_refused(self):
+        refused = []
+        if junction(self.desk / 'work-orders' / '000005', self.outside):  # outside/order.md behind a junction
+            refused.append('/desk-file/000005/order')
+        moved = self.tmp / 'moved-originals'
+        shutil.move(str(self.desk / 'originals' / '000004'), str(moved))
+        if junction(self.desk / 'originals' / '000004', moved):
+            refused += ['/desk-file/000004/message', '/desk-file/000004/attachment-1']
+        try:
+            os.link(self.desk / 'output' / 'receiving-report-PO-G1-02.md', self.tmp / 'second-link.md')
+            refused.append('/desk-file/000002/report')
+        except OSError:
+            pass
+        put(self.desk / 'originals' / '000002' / 'ticket.md', 'x' * (desk_view.MAX_DESK_FILE_BYTES + 1))
+        refused.append('/desk-file/000002/ticket')
+        try:
+            os.symlink(self.desk / 'mail.json', self.desk / 'originals' / '000001' / 'attachments' / '002.csv')
+            refused.append('/desk-file/000001/attachment-2')  # a symlinked attachment is never listed
+        except OSError:
+            pass
+        self.fresh()
+        for route in refused:
+            self.assertEqual(self.get(route)[0], 404, route)
+        if len(refused) < 3:
+            self.skipTest('junctions, symlinks or hard links cannot be created here')
+
+    def test_a_file_swapped_after_listing_is_checked_again_when_served(self):
+        self.assertEqual(self.get('/desk-file/000001/order')[0], 200)
+        target = self.desk / 'work-orders' / '000001'
+        shutil.rmtree(target)
+        if not junction(target, self.outside):
+            self.skipTest('directory junctions or symlinks cannot be created here')
+        self.assertEqual(self.get('/desk-file/000001/order')[0], 404)  # within the same cached listing
+
+
 class FakeControl:
     Error = type('ControlError', (Exception,), {})
 

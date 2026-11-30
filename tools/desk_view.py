@@ -19,6 +19,14 @@ never opened. sender-records/ is only counted.
 Mailpit (loopback only) is read with list GETs; only Message-IDs are compared, then discarded.
 A missing or unreadable source leaves its fact out, which the viewer shows as unavailable.
 
+--serve also answers /work-list.json: per item number, source-backed UTC stamps only (capture receipt,
+monitor wake and settle receipts, proven reply delivery or ledger report registration) and fixed words;
+an unprovable stamp is left out, never estimated. GET /desk-file/<number>/<kind> shows one desk file to
+the owner's own loopback browser: <kind> is a fixed word (message, ticket, attachment-K, order, slip,
+report, reply) and the server alone maps it to a path from the item folders and the ledger, then checks
+it against a strict pattern, desk containment, no symlink or junction, one hard link and a size cap.
+owner/, .monitor/, mail.json, sender-records/, roles/ and everything else are never served.
+
 STOP and start are not available from the page. They are signed owner commands
 (runtime/ethos/owner_controls.py sign-control, or the Worker chat), never a browser button.
 """
@@ -34,6 +42,7 @@ import os
 import re
 import secrets
 import socket
+import stat
 import sys
 import tempfile
 import threading
@@ -58,9 +67,16 @@ VERSION = 2
 SOURCE, WORKER, QUEUE = 'hermes-desk', 'worker', 'receiving'
 DEFAULT_RUN = 'desk-view'
 ENDPOINT, SUMMARY_ENDPOINT = '/observations.json', '/desk-summary.json'
+WORK_LIST_ENDPOINT, WORK_LIST_PROFILE = '/work-list.json', 'hermes-desk-view.work-list.v1'
+DESK_FILE_ROUTE = re.compile(r'/desk-file/([0-9]{6,9})/(message|ticket|order|slip|report|reply|attachment-[1-9])')
+MAX_DESK_FILE_BYTES = 2_000_000
+MAX_WORK_ROWS = 400
+ATTACHMENT_NAME = r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}\.(?:csv|txt|pdf)'
+DESK_FILE_TYPES = {'.pdf': 'application/pdf'}  # everything else is shown as plain text
 SETUP_PATH = '/prototype/observation-source.json'
 LIFETIME_S = 60
 CACHE_S = 1.0
+WORK_LIST_S = 2.5
 CONTROLS_NOTE = ('STOP and start are signed owner commands (owner_controls.py sign-control or the '
                  'Worker chat). This page cannot send them.')
 LOOPBACK = ('127.0.0.1', '::1')
@@ -460,6 +476,177 @@ def read_desk(desk: Path, mailpit: str | None = None, *, captures: dict | None =
     return facts, summary
 
 
+# ---------------------------------------------------------------- work list and desk files (read only)
+
+def _iso(value) -> str | None:
+    """A source stamp (epoch seconds, or ISO text in UTC) as YYYY-MM-DDTHH:MM:SS.mmmZ; None otherwise."""
+    if type(value) in (int, float) and math.isfinite(value) and 0 < value < 10**11:
+        return utc_stamp(int(round(value * 1000)))
+    if isinstance(value, str) and CAPTURE_STAMP.fullmatch(value):
+        try:
+            moment = datetime.fromisoformat(value.replace('Z', '+00:00'))
+        except ValueError:
+            return None
+        return utc_stamp(int(round(moment.timestamp() * 1000)))
+    return None
+
+
+def desk_file_pattern(kind: str, number: str) -> re.Pattern | None:
+    """The only shape a desk file of this kind and item may have (desk-relative, forward slashes)."""
+    n = re.escape(number)
+    if re.fullmatch(r'attachment-[1-9]', kind):
+        return re.compile(rf'originals/{n}/attachments/{ATTACHMENT_NAME}')
+    shape = {'message': rf'(?:originals|no-work|inbox)/{n}/message\.eml',
+             'ticket': rf'(?:originals|no-work)/{n}/ticket\.md',
+             'order': rf'work-orders/{n}/order\.md',
+             'slip': rf'work-orders/{n}/packing-slip(?:-[A-Za-z0-9_-]{{1,64}})?\.csv',
+             'report': r'output/receiving-report-PO-[A-Za-z0-9_-]{1,64}\.md',
+             'reply': rf'output/replies/{n}\.eml'}.get(kind)
+    return re.compile(shape) if shape else None
+
+
+def desk_file(desk: Path, kind: str, number: str, relative) -> Path | None:
+    """The desk file, only when it has its kind's exact shape, lies in the desk with no symlink or
+    junction on the way, and is a single-link regular file within the size cap."""
+    pattern = desk_file_pattern(kind, number) if NUMBER.fullmatch(number or '') else None
+    if pattern is None or not isinstance(relative, str) or not pattern.fullmatch(relative):
+        return None
+    path = desk / relative
+    try:
+        if not _contained(desk, path) or not regular_file(path) or not inside(path.resolve(), desk.resolve()):
+            return None
+        info = path.lstat()
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > MAX_DESK_FILE_BYTES:
+            return None
+    except (OSError, ValueError, RuntimeError):
+        return None
+    return path
+
+
+def _receipt(receipt) -> dict:
+    """A monitor wake receipt's own times: dispatched (woken) and settled, plus fixed words."""
+    receipt = _dict(receipt)
+    out = {}
+    woken, settled = _iso(receipt.get('at')), _iso(receipt.get('settled_at'))
+    if woken:
+        out['wokenAt'] = woken
+    if receipt.get('settled') is True and settled:
+        out['settledAt'] = settled
+    if receipt.get('parked'):
+        out['state'] = 'parked'
+    elif receipt.get('settled') is True:
+        out['state'] = 'settled'
+    elif receipt.get('started') is True:
+        out['state'] = 'working'
+    elif woken:
+        out['state'] = 'woken'
+    if type(receipt.get('attempts')) is int and receipt['attempts'] >= 0:
+        out['attempts'] = min(receipt['attempts'], 10**6)
+    return out
+
+
+def _ledger_entries(desk: Path) -> dict:
+    ledger = _json(desk, 'output/receiving-ledger.json')
+    entries = {}
+    if not isinstance(ledger, dict):
+        return entries
+    for shipment in _dict(ledger.get('shipments')).values():
+        for entry in _list(_dict(shipment).get('submissions')):
+            if isinstance(entry, dict) and isinstance(entry.get('order'), str) and NUMBER.fullmatch(entry['order']):
+                entries.setdefault(entry['order'], entry)
+    return entries
+
+
+def _files(desk: Path, number: str, folder: str | None, entry: dict) -> dict:
+    """{kind: desk-relative path} for the files of this item that exist and pass desk_file."""
+    files = {}
+
+    def offer(kind, relative):
+        # A cheap listing check; desk_file checks the whole path again when the file is served.
+        pattern = desk_file_pattern(kind, number)
+        if kind in files or not isinstance(relative, str) or not pattern.fullmatch(relative):
+            return
+        try:
+            info = os.lstat(desk / relative)
+        except OSError:
+            return
+        if stat.S_ISREG(info.st_mode) and not getattr(info, 'st_file_attributes', 0) & 0x400                 and info.st_size <= MAX_DESK_FILE_BYTES:
+            files[kind] = relative
+
+    if folder:
+        offer('message', f'{folder}/{number}/message.eml')
+        offer('ticket', f'{folder}/{number}/ticket.md')
+    attachments = [n for n in (_names(desk, f'originals/{number}/attachments', dirs=False) or [])
+                   if re.fullmatch(ATTACHMENT_NAME, n)]
+    for index, name in enumerate(attachments[:9], 1):
+        offer(f'attachment-{index}', f'originals/{number}/attachments/{name}')
+    offer('order', f'work-orders/{number}/order.md')
+    offer('slip', entry.get('slip'))
+    if 'slip' not in files:  # no ledger entry yet: the one slip Intake wrote beside the order
+        slips = [n for n in (_names(desk, f'work-orders/{number}', dirs=False) or []) if n.startswith('packing-slip')]
+        if len(slips) == 1:
+            offer('slip', f'work-orders/{number}/{slips[0]}')
+    offer('report', entry.get('report'))
+    offer('reply', _dict(entry.get('reply')).get('copy'))
+    return files
+
+
+def read_work_list(desk: Path, captures: dict | None = None) -> tuple[list, dict]:
+    """(rows, files). One row per item number (newest first): only source-backed stamps and fixed words.
+    files maps number -> {kind: desk-relative path} for the /desk-file route; it is never published."""
+    captures = {} if captures is None else captures
+    folders = {name: _names(desk, name, dirs=True) or [] for name in ITEM_FOLDERS}
+    orders = set(n for n in (_names(desk, 'work-orders', dirs=True) or []) if NUMBER.fullmatch(n))
+    numbers = {n for names in folders.values() for n in names if NUMBER.fullmatch(n)} | orders
+    entries = _ledger_entries(desk)
+    receipts = _dict(_dict(_json(desk, '.monitor/state.json')).get('receipts'))
+    objectives = _json(desk, 'current-objectives.json')
+    objectives = objectives if isinstance(objectives, dict) else {}
+    closed = {order_number(_dict(t).get('order')) for t in _list(objectives.get('closed_tasks'))}
+    parked = {order_number(_dict(t).get('order')) for t in _list(objectives.get('parked_tasks'))}
+    current = order_number(_dict(objectives.get('current_task')).get('order'))
+    rows, files = [], {}
+    for number in sorted(numbers, reverse=True)[:MAX_WORK_ROWS]:
+        folder = next((name for name in ('originals', 'no-work', 'inbox') if number in folders[name]), None)
+        row = {'number': number}
+        if number not in captures:
+            capture = _capture(desk, number)
+            if capture is not None:
+                captures[number] = capture
+        capture = captures.get(number)
+        if capture and _iso(capture['receivedAt']):
+            row['inAt'] = _iso(capture['receivedAt'])
+            row['source'] = 'email' if capture['source'] == 'mailpit' else 'desk-drop'
+        for role, key in (('intake', f'intake:{number}'), ('worker', f'worker:order:{number}')):
+            if key in receipts:
+                row[role] = _receipt(receipts[key])
+        entry = entries.get(number, {})
+        reply = _dict(entry.get('reply'))
+        delivered = _dict(reply.get('proven_delivery'))
+        item_files = _files(desk, number, folder, entry)
+        if (reply.get('state') == 'sent' and _unique_proof(desk, number, reply.get('destination'))
+                and type(delivered.get('proven')) is int and delivered['proven'] >= 1 and _iso(delivered.get('at'))):
+            row['outAt'], row['outBasis'] = _iso(delivered['at']), 'reply-delivered'
+        elif reply.get('state') in (None, 'not-possible') and 'report' in item_files and _iso(entry.get('registered_at')):
+            row['outAt'], row['outBasis'] = _iso(entry['registered_at']), 'report-registered'
+        if folder == 'no-work':
+            row['state'] = 'no-work'
+        elif number in closed:
+            row['state'] = 'done'
+        elif number == current:
+            row['state'] = 'working'
+        elif number in parked:
+            row['state'] = 'held'
+        elif number in orders:
+            row['state'] = 'ordered'
+        else:
+            row['state'] = 'received'
+        row['files'] = sorted(item_files)
+        files[number] = item_files
+        rows.append(row)
+    return rows, files
+
+
 # ---------------------------------------------------------------- publication
 
 def utc_stamp(ms: int) -> str:
@@ -657,6 +844,25 @@ class DeskView:
         self.publisher = Publisher(run)
         self.lock = threading.Lock()
         self.built_at, self.texts = 0.0, None
+        self.files, self.work_captures, self.work_at, self.work_text = {}, {}, 0.0, None
+
+    def _work_list(self, generated_at: str) -> bytes:
+        """The work list, or an empty one marked unreadable; it never takes the other routes down."""
+        try:
+            rows, self.files = read_work_list(self.desk, self.work_captures)
+            work = {'profile': WORK_LIST_PROFILE, 'generatedAt': generated_at, 'rows': rows, 'unreadable': False}
+            assert_clean(work)
+        except Exception:  # noqa: BLE001  an unreadable desk is never served as invented rows
+            self.files = {}
+            work = {'profile': WORK_LIST_PROFILE, 'generatedAt': generated_at, 'rows': [], 'unreadable': True}
+        return json.dumps(work).encode()
+
+    def desk_file(self, number: str, kind: str) -> Path | None:
+        """Only a file the current work list published, checked again at the moment it is served."""
+        self.current()
+        with self.lock:
+            relative = self.files.get(number, {}).get(kind)
+        return desk_file(self.desk, kind, number, relative) if relative else None
 
     def current(self) -> dict:
         with self.lock:
@@ -673,6 +879,9 @@ class DeskView:
                               SUMMARY_ENDPOINT: json.dumps(summary).encode(),
                               SETUP_PATH: json.dumps(source_settings(self.publisher.run)).encode()}
                 self.built_at = time.monotonic()
+                if self.work_text is None or self.built_at - self.work_at > WORK_LIST_S:  # the slower listing
+                    self.work_text, self.work_at = self._work_list(publication['generatedAt']), self.built_at
+                self.texts[WORK_LIST_ENDPOINT] = self.work_text
             return self.texts
 
 
@@ -714,12 +923,26 @@ def make_handler(view: DeskView, viewer: Path, port_ref: list, control=None, *, 
                     return self._send(404, b'not found')
                 state = dict(control.state(), token=control.token)
                 return self._send(200, json.dumps(state).encode(), 'application/json')
-            if path in (ENDPOINT, SUMMARY_ENDPOINT, SETUP_PATH):
+            if path in (ENDPOINT, SUMMARY_ENDPOINT, SETUP_PATH, WORK_LIST_ENDPOINT):
                 try:
                     body = view.current()[path]
                 except Exception:  # an unreadable desk is never served as invented state
                     return self._send(503, b'desk view unavailable')
                 return self._send(200, body, 'application/json')
+            if path.startswith('/desk-file/'):  # matched on the raw path: no decoding, no client path segments
+                match = DESK_FILE_ROUTE.fullmatch(path)
+                try:
+                    target = view.desk_file(*match.groups()) if match else None
+                    body = target.read_bytes() if target is not None else None
+                except Exception:  # noqa: BLE001  unreadable is simply not found
+                    body = None
+                if body is None or len(body) > MAX_DESK_FILE_BYTES:
+                    return self._send(404, b'not found')
+                ctype = DESK_FILE_TYPES.get(target.suffix.lower(), 'text/plain; charset=utf-8')
+                headers = [('Content-Disposition', 'inline'), ('Cross-Origin-Resource-Policy', 'same-origin')]
+                if ctype.startswith('text/'):
+                    headers.append(('Content-Security-Policy', "default-src 'none'; sandbox"))
+                return self._send(200, body, ctype, extra=headers)
             if latest is not None:
                 try:
                     body, kind, headers = latest.response(path, source_config=lambda: view.current()[SETUP_PATH],
