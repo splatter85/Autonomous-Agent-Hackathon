@@ -132,7 +132,8 @@ const bannerSet={left:498,right:1080};
 let copierSerial=0;
 function copier(parent){
  const g=node(parent,'g',{'data-office-prop':'copier'});
- const defs=node(g,'defs'),prefix='office-copier-'+(++copierSerial)+'-';
+ const outline=node(g,'g',{'data-copier-fallback':''});
+ const defs=node(outline,'defs'),prefix='office-copier-'+(++copierSerial)+'-';
  function finish(id,colors,x2='82%'){
   const key=prefix+id,grad=node(defs,'linearGradient',{id:key,x1:'8%',y1:'0%',x2,y2:'100%'});
   colors.forEach((c,i)=>node(grad,'stop',{offset:100*i/(colors.length-1)+'%','stop-color':c}));
@@ -146,7 +147,7 @@ function copier(parent){
  const recess=finish('recess',['#1c2b27','#30463d','#647568'],'45%');
  const paper=finish('paper',['#efe6c9','#e1dec7','#faf0d7']);
  const edge='#59675b';
- const skin=(d,fill,stroke='none',width=1)=>node(g,'path',{d,fill,stroke,'stroke-width':width,'stroke-linejoin':'round','stroke-linecap':'round'});
+ const skin=(d,fill,stroke='none',width=1)=>node(outline,'path',{d,fill,stroke,'stroke-width':width,'stroke-linejoin':'round','stroke-linecap':'round'});
  // Small material edges and enclosed, shaded openings instead of flat graphics.
  skin('M-49 -79 L-28 -65 L-27 -2 -48 -13 Q-50 -15 -50 -19Z',side,edge,1.05);
  skin('M-28 -65 L51 -79 L52 -18 Q52 -14 48 -12 L-25 1 Q-28 1 -28 -3Z',shell,edge,1.2);
@@ -184,8 +185,16 @@ function copier(parent){
  skin('M5 -68 L45 -75 L48 -71 L8 -63Z',fascia,'#455b51',.68);
  skin('M10 -67 L22 -69 L24 -67 L12 -65Z','#94bfb1','#74928a',.48);
  skin('M12 -66.45 l8 -1.4','none','#c5ddc3',.42);
- for(const x of [28,32,36,42])node(g,'ellipse',{cx:x,cy:-67.6-(x-28)*.17,rx:x===42?1.9:1.02,ry:x===42?1.16:.74,fill:x===42?'#aacaa0':'#b3b49d'});
- coffeeSet.pads.forEach(([cx,cy],i)=>node(g,'ellipse',{'data-copier-pad':i?'right':'left',cx,cy,rx:4.7,ry:2.0,fill:'#68786d',stroke:'#a9ad99','stroke-width':.72}));
+ for(const x of [28,32,36,42])node(outline,'ellipse',{cx:x,cy:-67.6-(x-28)*.17,rx:x===42?1.9:1.02,ry:x===42?1.16:.74,fill:x===42?'#aacaa0':'#b3b49d'});
+ // Keep the photographed appliance within precisely the existing fixed mount.
+ // The same invisible pads remain measurable and drive contact choreography.
+ const photo=node(g,'image',{'data-copier-photo':'',x:-50,y:-101,width:104,height:102,
+   preserveAspectRatio:'none',href:'../assets/equipment-photographic/copier.webp'});
+ const pads=coffeeSet.pads.map(([cx,cy],i)=>node(g,'ellipse',{'data-copier-pad':i?'right':'left',cx,cy,rx:4.7,ry:2.0,fill:'#68786d',stroke:'#a9ad99','stroke-width':.72}));
+ photo.addEventListener?.('load',()=>{
+  show(outline,false);
+  for(const pad of pads)pad.setAttribute('opacity','0');
+ },{once:true});
  return g;
 }
 function sceneBackground(parent,task,onCue){

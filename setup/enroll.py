@@ -535,39 +535,26 @@ class Enrollment:
     def role_notes(self):
         kind = 'qualified, run-governed' if self.args.qualified_notes else 'held (standby)'
         self.step(f'Publish the {kind} role notes and the Worker task-boundary paragraph')
-        boundary = (REPO / 'runtime' / 'operator' / 'TASK_BOUNDARY.md').read_text(encoding='utf-8')
-        quoted = [line[2:] for line in boundary.splitlines() if line.startswith('> ')]
-        if len(quoted) != 1:
-            raise EnrollError('Role notes', 'the task-boundary paragraph was not found', 'restore runtime/operator/TASK_BOUNDARY.md')
-        added = ('\n## Operator task boundary\n\n' + quoted[0] + '\n').encode('utf-8')
-        note, receipt_path = self.desk / 'AGENTS.md', self.desk / 'operator' / 'TASK_BOUNDARY_RECEIPT.json'
-        if not self.dry and receipt_path.exists() and note.exists():
-            receipt = json.loads(receipt_path.read_bytes())
-            notes = [self.cwd(role) / 'AGENTS.md' for role in ROLES]
-            if hashlib.sha256(note.read_bytes()).hexdigest() == receipt.get('combined_sha256') and all(
-                    p.is_file() for p in notes):
-                held = all(HELD_MARK in p.read_text(encoding='utf-8', errors='replace') for p in notes)
-                if not (self.args.qualified_notes and held):
-                    self.note('role notes and task boundary already published; kept')
-                    return
-                self.note('replacing the held notes this script published with qualified notes')
-                for path in (*notes, receipt_path):
-                    path.unlink()
         argv = [sys.executable, '-B', ETHOS / 'role_notes.py', '--root', self.desk,
-                '--bindings', self.desk / 'role-bindings.json', '--routes', self.desk / 'role-routes.json']
+                '--bindings', self.desk / 'role-bindings.json', '--routes', self.desk / 'role-routes.json',
+                '--worker-task-boundary']
         if self.args.qualified_notes:
             argv.append('--qualified')
-        self.run(argv, step='Role notes', quiet=True)  # repeatable: an identical note is kept
-        print(f'      {"would append" if self.dry else "append"}: the TASK_BOUNDARY.md paragraph to {shown_path(note, self.desk)}')
+        self.note('Worker boundary source: runtime/operator/TASK_BOUNDARY.md')
+        publication = self.run(argv, step='Role notes', quiet=True)
         if self.dry:
             return
-        original = note.read_bytes()
-        with open(note, 'ab') as handle:
-            handle.write(added)
+        # If setup stopped after the final note rename but before this receipt, re-running publishes
+        # the same exact bytes and reconstructs the same receipt rather than appending twice.
+        sys.path.insert(0, str(ETHOS))
+        from local_files import write_json
+        from role_notes import worker_boundary
+        rendered = json.loads(publication.stdout)['worker']
         receipt = {'schema': 'ethos.task-boundary-receipt.v1', 'source': 'runtime/operator/TASK_BOUNDARY.md',
-                   'original_sha256': hashlib.sha256(original).hexdigest(),
-                   'combined_sha256': hashlib.sha256(original + added).hexdigest(), 'added': added.decode('utf-8')}
-        receipt_path.write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8', newline='\n')
+                   'original_sha256': rendered['base_sha256'], 'combined_sha256': rendered['sha256'],
+                   'added': worker_boundary(REPO).decode('utf-8')}
+        receipt_path = self.desk / 'operator' / 'TASK_BOUNDARY_RECEIPT.json'
+        write_json(receipt_path, receipt, replace=True)
 
     def refresh(self, rows):
         self.step('Ask Hermes to rebuild each role prompt on its next turn')

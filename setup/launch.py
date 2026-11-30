@@ -336,11 +336,23 @@ def fixed_viewer_manifest(root: str | None) -> dict | None:
     if root is None:
         return None
     manifest = Path(root) / 'viewer-release.json'
-    if not manifest.exists():
-        return None
     try:
+        package = REPO / 'contest-release.json'
+        sealed = package.exists() and Path(root).resolve() == (REPO / 'visualizer').resolve()
+        if not manifest.exists():
+            if sealed:
+                raise ValueError('sealed Viewer manifest is missing')
+            return None
         from viewer_current import FixedViewer
         fixed = FixedViewer(Path(root))
+        if sealed:
+            if package.stat().st_size > 4_000_000:
+                raise ValueError('contest manifest too large')
+            expected = json.loads(package.read_bytes())
+            if (expected.get('profile') != 'agentdesk.contest-release.v1'
+                    or expected.get('sourceCommit') != fixed.commit
+                    or expected.get('viewerManifestSha256') != fixed.digest):
+                raise ValueError('package and Viewer release pins differ')
         fixed.audit()
         return {'commit': fixed.commit, 'sha256': fixed.digest}
     except (OSError, ValueError, AttributeError) as error:

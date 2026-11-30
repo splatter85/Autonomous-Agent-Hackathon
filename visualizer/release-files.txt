@@ -115,3 +115,4 @@ prototype/music-performance.mjs
 prototype/performance-beat-grid.mjs
 prototype/performance-effects.mjs
 prototype/performance-variations.mjs
+assets/equipment-photographic/copier.webp
