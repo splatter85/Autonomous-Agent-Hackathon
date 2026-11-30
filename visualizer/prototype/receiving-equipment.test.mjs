@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {RECEIVING_GEOMETRY as G,MACHINE_CHOICES,PIPE_CHOICES,installReceivingEquipment} from './receiving-equipment.mjs';
+import {RECEIVING_GEOMETRY as G,MACHINE_CHOICES,PIPE_CHOICES,DEFAULT_RECEIVING_STYLE_PRESET,RECEIVING_STYLE_PRESETS,installReceivingEquipment} from './receiving-equipment.mjs';
 
 // A minimal SVG tree exercises the production installer, mounts, and removals.
 class Element {
@@ -43,6 +43,22 @@ test('receiving geometry registers the existing routes/pickup and oblique new fe
   assert.ok(G.paperLength>G.pinchBehindLeadingEdge);
   assert.deepEqual(G.feedDirection,{x:1,y:0});
   assert.ok(Object.isFrozen(G.feeder)&&Object.isFrozen(G.intakeRoute[0]));
+});
+test('combined intake and pipe presets expose the four supported style families',()=>{
+  assert.deepEqual(RECEIVING_STYLE_PRESETS,[
+    {id:'legacy',label:'Original',machine:'legacy',inbound:'legacy',outlet:'legacy'},
+    {id:'retro',label:'Retro Mechanical',machine:'retro',inbound:'classic',outlet:'classic'},
+    {id:'industrial',label:'Industrial',machine:'industrial',inbound:'industrial',outlet:'industrial'},
+    {id:'smart',label:'Futuristic',machine:'smart',inbound:'transit',outlet:'transit'}
+  ]);
+  assert.equal(DEFAULT_RECEIVING_STYLE_PRESET,'retro');
+  assert.ok(Object.isFrozen(RECEIVING_STYLE_PRESETS));
+  for(const preset of RECEIVING_STYLE_PRESETS){
+    assert.ok(Object.isFrozen(preset));
+    assert.ok(MACHINE_CHOICES.some(choice=>choice.id===preset.machine));
+    assert.ok(PIPE_CHOICES.some(choice=>choice.id===preset.inbound));
+    assert.ok(PIPE_CHOICES.some(choice=>choice.id===preset.outlet));
+  }
 });
 test('27 registered style combinations preserve each active paper mount and paint the intended family',()=>{
   const {svg,tree}=workstation(),ui=installReceivingEquipment(svg);

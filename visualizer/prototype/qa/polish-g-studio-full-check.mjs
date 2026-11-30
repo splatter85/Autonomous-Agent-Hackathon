@@ -229,10 +229,11 @@ async function witness(frame, row) {
     } else if (Object.hasOwn(visible,kind) && kind !== 'blink') assert.equal(visible[kind], value);
   } else if (row.action === 'environment') {
     const {setting,value} = row.args;
-    const ids = {time:'atmosphere-time',weather:'atmosphere-weather',machine:'intake-style',
-      inbound:'inbound-style',outlet:'outlet-style',desk:'desk-style',tube:'tube-style'};
+    const ids = {time:'atmosphere-time',weather:'atmosphere-weather',desk:'desk-style',tube:'tube-style'};
     if (setting === 'room') assert.equal(s.room, value);
-    else assert.equal(await frame.locator('#'+ids[setting]).inputValue(), value);
+    else if (['machine','inbound','outlet'].includes(setting)) {
+      assert.equal(await frame.evaluate(key => pixelPreview.getReceiving().styles[key], setting), value);
+    } else assert.equal(await frame.locator('#'+ids[setting]).inputValue(), value);
   }
   return s;
 }

@@ -123,10 +123,11 @@ function inspectBrowserDuration(bytes, track, signal) {
 
 function readVolume(storage) {
   try {
-    const value = Number(storage?.getItem(volumeKey));
-    return Number.isFinite(value) && value >= 0 && value <= 1 ? value : 0;
+    const saved = storage?.getItem(volumeKey);
+    const value = typeof saved === 'string' && saved.trim() ? Number(saved) : 1;
+    return Number.isFinite(value) && value >= 0 && value <= 1 ? value : 1;
   } catch {
-    return 0;
+    return 1;
   }
 }
 

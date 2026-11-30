@@ -486,6 +486,17 @@ test('empty workload folder admits only an authorized Country pace',async()=>{
   }finally{dj.dispose();}
 });
 
+test('fresh Workshop music starts at full volume and preserves an explicit mute', () => {
+  for (const [saved, expected] of [[null, 1], ['unknown', 1], ['0', 0], ['.35', .35]]) {
+    const dj = createAutomaticDj({ storage: { getItem: () => saved } });
+    try {
+      assert.equal(dj.getVolume(), expected);
+    } finally {
+      dj.dispose();
+    }
+  }
+});
+
 test('empty selections keep the slider at zero and avoid constructing a context', async () => {
   let contexts = 0;
   const dj = createAutomaticDj({ storage: null, locks: singleLock(), fetchFile: fetchFixture({
