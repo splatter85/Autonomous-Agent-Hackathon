@@ -1,0 +1,310 @@
+"""tools/feed.py (paced feeder) and tools/skills_diff.py. Temp folders and a fake SMTP only; no desk, Mailpit,
+Hermes or live path is touched (the live paths are pointed at throwaway folders)."""
+import contextlib
+import importlib.util
+import io
+import json
+import re
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+REPO = Path(__file__).resolve().parents[3]
+
+
+def load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+feed = load('feed_under_test', REPO / 'tools' / 'feed.py')
+skills_diff = load('skills_diff_under_test', REPO / 'tools' / 'skills_diff.py')
+ECH5 = 'docs/campaigns/ETHOS-CONVERGENCE-HARDENING/ech5/fixtures'
+SCHEDULE = {
+    'records': [{'source': 'checks/operator/quote-case/owner-records', 'po': 'PO-OP2-731'}],
+    'items': [
+        {'at_seconds': 0, 'kind': 'smtp', 'label': 'one', 'source': f'{ECH5}/common/judge/hermes-source.eml'},
+        {'at_seconds': 60, 'kind': 'drop', 'label': 'two', 'source': 'checks/operator/quote-case/desk-drop'},
+        {'at_seconds': 120, 'kind': 'smtp', 'label': 'three', 'compose': 'ech5',
+         'source': f'{ECH5}/C05-04a/packing-slip.csv'},
+    ]}
+
+
+class FakeClock:
+    def __init__(self, on_sleep=None):
+        self.now, self.on_sleep = 1000.0, on_sleep
+
+    def time(self):
+        return self.now
+
+    def sleep(self, seconds):
+        self.now += max(seconds, 1)
+        if self.on_sleep:
+            self.on_sleep(self)
+
+
+class FeedBase(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        live = self.root / 'live'
+        for name, value in (('LIVE_DESK', live / 'agentware-v15-receiving'), ('LIVE_HERMES_HOME', live / 'hermes'),
+                            ('LIVE_OWNER_HOME', live / '.ethos-owner')):
+            patch = mock.patch.object(feed.ech8, name, value)
+            patch.start()
+            self.addCleanup(patch.stop)
+        self.desk = self.root / 'desk'
+        self.desk.mkdir()
+        self.mail({'smtp_host': '127.0.0.1', 'smtp_port': 21025, 'mailpit_http': 'http://127.0.0.1:28025'})
+        (self.desk / '.inbox-watch.json').write_text(json.dumps({'mailbox': 'receiving@agentware.test'}))
+        self.hold(False)
+        self.schedule = self.root / 'schedule.json'
+        self.schedule.write_text(json.dumps(SCHEDULE))
+        self.log = self.root / 'feed.jsonl'
+        self.sent = []
+
+    def mail(self, data):
+        (self.desk / 'mail.json').write_text(json.dumps(data))
+
+    def hold(self, value):
+        (self.desk / 'current-objectives.json').write_text(json.dumps({'run': {'owner_hold': value}}))
+
+    def deliver(self, host, port, sender, recipients, data):
+        self.sent.append((host, port, sender, recipients, data))
+        return {}
+
+    def run_feed(self, clock=None, dry=False, deliver=None, desk=None):
+        clock = clock or FakeClock()
+        with mock.patch.object(feed.ech8, 'smtp_deliver', deliver or self.deliver), \
+                contextlib.redirect_stdout(io.StringIO()) as out:
+            code = feed.run(desk or self.desk, self.schedule, self.log, dry, clock=clock.time, sleep=clock.sleep)
+        return code, out.getvalue()
+
+    def rows(self):
+        return feed.read_log(self.log)
+
+
+class FeedTest(FeedBase):
+    def test_sends_each_item_once_at_its_time_with_fresh_headers_and_unchanged_body(self):
+        code, _ = self.run_feed()
+        self.assertEqual(code, 0)
+        self.assertEqual(len(self.sent), 2)
+        host, port, sender, recipients, data = self.sent[0]
+        self.assertEqual((host, port, sender, recipients), ('127.0.0.1', 21025, 'p3-supplier@agentware.test',
+                                                            ['receiving@agentware.test']))
+        original = (REPO / ECH5 / 'common/judge/hermes-source.eml').read_bytes()
+        self.assertNotIn(b'<p3-judge-sample@agentware.test>', data)
+        self.assertIn(b'Message-ID: <feed-one-', data)
+        self.assertEqual(re.split(rb'\r?\n\r?\n', data, maxsplit=1)[1],
+                         re.split(rb'\r?\n\r?\n', original, maxsplit=1)[1])
+        drop = self.desk / 'desk-drop' / 'two.ready'
+        self.assertEqual((drop / 'ticket.md').read_bytes(),
+                         (REPO / 'checks/operator/quote-case/desk-drop/ticket.md').read_bytes())
+        self.assertFalse((self.desk / 'desk-drop' / 'two.staging').exists())
+        self.assertTrue((self.desk / 'records' / 'PO-OP2-731' / 'purchase-order.csv').is_file())
+        results = [(r['label'], r['result']) for r in self.rows() if r.get('result')]
+        self.assertEqual(results, [('one', 'pending'), ('one', 'sent'), ('two', 'pending'), ('two', 'dropped'),
+                                   ('three', 'pending'), ('three', 'sent')])
+        planned = [r['planned_at_seconds'] for r in self.rows() if r.get('result') == 'sent']
+        self.assertEqual(planned, [0, 120])
+
+    def test_a_restart_never_resends_a_logged_item(self):
+        def stop_after_first(clock):
+            if self.sent:
+                self.hold(True)
+        self.assertEqual(self.run_feed(FakeClock(stop_after_first))[0], 2)
+        self.assertEqual(len(self.sent), 1)
+        self.hold(False)
+        code, out = self.run_feed()
+        self.assertEqual(code, 0)
+        self.assertIn('skip one', out)
+        self.assertEqual(len(self.sent), 2)  # "three" only; "one" is never resent and "two" was a drop
+        self.assertEqual(sum(1 for r in self.rows() if r.get('result') == 'sent' and r['label'] == 'one'), 1)
+        self.assertEqual(self.rows()[-1]['event'], 'finished')
+        self.assertTrue(any(r.get('event') == 'restart' for r in self.rows()))
+        self.sent.clear()
+        self.assertEqual(self.run_feed()[0], 0)
+        self.assertEqual(self.sent, [])
+
+    def test_a_crash_mid_send_counts_as_sent_and_a_refused_connection_is_retried(self):
+        self.log.write_text(json.dumps({'event': 'start', 'started_at': 0}) + '\n'
+                            + json.dumps({'label': 'one', 'result': 'pending'}) + '\n{"torn')
+
+        def not_sent(*args):
+            raise feed.ech8.SmtpNotSent('could not connect')
+        with self.assertRaises(feed.FeedError):
+            self.run_feed(deliver=not_sent)  # "one" pending -> skipped; "two" dropped; "three" not sent
+        self.assertEqual([r['result'] for r in self.rows() if r.get('label') == 'three'], ['pending', 'not-sent'])
+        self.assertEqual(self.run_feed()[0], 0)
+        self.assertEqual([s[2] for s in self.sent], ['p3-supplier@agentware.test'])  # only "three", once
+        self.assertEqual(len(self.sent), 1)
+
+    def test_an_uncertain_send_is_never_resent(self):
+        def uncertain(*args):
+            raise feed.ech8.SmtpUncertain('SMTPServerDisconnected')
+        self.assertEqual(self.run_feed(deliver=uncertain)[0], 0)
+        self.assertEqual(self.run_feed()[0], 0)
+        self.assertEqual(self.sent, [])
+
+    def test_stop_halts_sending_and_the_flag_is_only_read(self):
+        self.hold(True)
+        before = (self.desk / 'current-objectives.json').read_bytes()
+        code, out = self.run_feed()
+        self.assertEqual((code, self.sent), (2, []))
+        self.assertIn('STOP', out)
+        self.assertEqual((self.desk / 'current-objectives.json').read_bytes(), before)
+        (self.desk / 'current-objectives.json').write_text('{not json')
+        self.assertEqual(self.run_feed()[0], 2)
+        self.assertEqual(self.sent, [])
+
+    def test_stop_while_waiting_stops_before_the_next_item(self):
+        def stop_later(clock):
+            if clock.now > 1030:
+                self.hold(True)
+        self.assertEqual(self.run_feed(FakeClock(stop_later))[0], 2)
+        self.assertEqual(len(self.sent), 1)
+        self.assertFalse((self.desk / 'desk-drop' / 'two.ready').exists())
+        self.assertEqual(self.rows()[-1]['event'], 'stopped')
+
+    def test_dry_run_sends_copies_and_logs_nothing(self):
+        code, out = self.run_feed(dry=True)
+        self.assertEqual(code, 0)
+        self.assertEqual(self.sent, [])
+        self.assertFalse(self.log.exists())
+        self.assertFalse((self.desk / 'records').exists())
+        self.assertFalse((self.desk / 'desk-drop').exists())
+        self.assertIn('would send', out)
+
+    def test_ctrl_c_stops_and_logs(self):
+        def interrupt(clock):
+            raise KeyboardInterrupt
+        self.assertEqual(self.run_feed(FakeClock(interrupt))[0], 130)
+        self.assertEqual(self.rows()[-1]['event'], 'interrupted')
+
+    def test_live_desk_ports_and_remote_smtp_are_refused(self):
+        live = feed.ech8.LIVE_DESK
+        live.mkdir(parents=True)
+        for desk in (live, live / 'inner', self.root / 'other' / 'agentware-v15-receiving'):
+            desk.mkdir(parents=True, exist_ok=True)
+            with self.assertRaises(feed.FeedError):
+                self.run_feed(desk=desk)
+        for mail in ({'smtp_host': '127.0.0.1', 'smtp_port': 57394, 'mailpit_http': 'http://127.0.0.1:28025'},
+                     {'smtp_host': '127.0.0.1', 'smtp_port': 21025, 'mailpit_http': 'http://127.0.0.1:57395'},
+                     {'smtp_host': 'mail.example.test', 'smtp_port': 25}):
+            self.mail(mail)
+            with self.assertRaises(feed.FeedError):
+                self.run_feed()
+        self.assertEqual(self.sent, [])
+        self.mail({'smtp_host': '127.0.0.1', 'smtp_port': 21025})
+        self.log = self.desk / 'feed.jsonl'
+        with self.assertRaises(feed.FeedError):
+            self.run_feed()
+
+    def test_a_changed_or_unpinned_fixture_and_bad_schedules_are_refused(self):
+        bad = dict(SCHEDULE, items=[dict(SCHEDULE['items'][0], kind='trap')])
+        self.schedule.write_text(json.dumps(bad))
+        with self.assertRaises(feed.FeedError):
+            self.run_feed()
+        dup = dict(SCHEDULE, items=[SCHEDULE['items'][0], dict(SCHEDULE['items'][1], label='ONE')])
+        self.schedule.write_text(json.dumps(dup))
+        with self.assertRaises(feed.FeedError):
+            self.run_feed()
+        with mock.patch.object(feed.hashlib, 'sha256') as digest:
+            digest.return_value.hexdigest.return_value = '0' * 64
+            with self.assertRaises(feed.FeedError):
+                feed.pinned(REPO / 'checks/operator/quote-case/desk-drop/ticket.md')
+
+    def test_the_shipped_schedule_dry_runs_and_names_no_trap_or_answer_files(self):
+        self.schedule = REPO / 'tools' / 'feed-schedules' / 'gauntlet-20m-hermes.json'
+        code, out = self.run_feed(dry=True)
+        self.assertEqual(code, 0)
+        data = json.loads(self.schedule.read_text())
+        self.assertEqual(data['official_slots'], [])
+        self.assertEqual(len(data['slots']), 10)
+        sources = ' '.join(i['source'] for i in data['items']) + ' '.join(r['source'] for r in data['records'])
+        for word in ('trap', 'key', 'expected', 'selftest'):
+            self.assertNotIn(word, sources.lower())
+        self.assertIn('UNSUPPORTED slots', out)
+
+
+class SkillsDiffTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.home = self.root / 'hermes'
+
+    def put(self, rel, text):
+        path = self.home / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+
+    def snap(self, name):
+        out = self.root / f'{name}.json'
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(skills_diff.main(['snapshot', '--hermes-home', str(self.home), '--out', str(out)]), 0)
+        return out
+
+    def test_diff_reports_created_patched_removed_and_reuse_unknown_without_contents(self):
+        self.put('skills/ops/alpha/SKILL.md', 'SECRET-ALPHA-BODY')
+        self.put('skills/ops/beta/SKILL.md', 'beta')
+        self.put('skills/.usage.json', json.dumps({'alpha': {'created_at': 't0', 'created_by': 'agent',
+                                                             'patch_count': 0, 'patch_generation': 1}}))
+        self.put('profiles/intake/skills/gamma/SKILL.md', 'gamma')
+        before = self.snap('before')
+        self.put('skills/ops/alpha/SKILL.md', 'SECRET-ALPHA-BODY-2')
+        (self.home / 'skills/ops/beta/SKILL.md').unlink()
+        self.put('skills/new/delta/SKILL.md', 'SECRET-DELTA')
+        self.put('skills/.usage.json', json.dumps({
+            'alpha': {'created_at': 't0', 'created_by': 'agent', 'patch_count': 1, 'patch_generation': 2,
+                      'last_patched_at': 't1'},
+            'delta': {'created_at': 't2', 'created_by': 'worker', 'patch_count': 0}}))
+        after = self.snap('after')
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(skills_diff.main(['diff', str(before), str(after)]), 0)
+        text = out.getvalue()
+        self.assertIn('## Profile `default`', text)
+        self.assertNotIn('intake', text)  # unchanged profile is not listed
+        self.assertIn('### Added\n- `new/delta`', text)
+        self.assertIn('### Removed\n- `ops/beta`', text)
+        self.assertIn('- `ops/alpha`\n  - changed `skills/ops/alpha/SKILL.md`', text)
+        self.assertIn("### Created (usage record)\n- `delta`: created_at='t2'", text)
+        self.assertIn("patch_count 0 -> 1", text)
+        self.assertIn('UNKNOWN: no usage record shows a skill being reused', text)
+        self.assertNotIn('SECRET', text)
+        self.assertNotIn('SECRET', before.read_text() + after.read_text())
+
+    def test_reuse_is_shown_only_from_a_usage_field(self):
+        self.put('skills/a/SKILL.md', 'a')
+        self.put('skills/.usage.json', json.dumps({'a': {'created_at': 't0', 'use_count': 0}}))
+        before = self.snap('b')
+        self.put('skills/.usage.json', json.dumps({'a': {'created_at': 't0', 'use_count': 2}}))
+        after = self.snap('a')
+        text = skills_diff.diff(skills_diff.read_snapshot(before), skills_diff.read_snapshot(after))
+        self.assertIn('### Reuse evidence (usage record)\n- `a`: use_count 0 -> 2', text)
+        self.assertNotIn('UNKNOWN', text)
+
+    def test_live_hermes_home_is_refused_unless_allowed_and_never_written(self):
+        self.put('skills/a/SKILL.md', 'a')
+        out = self.root / 's.json'
+        with mock.patch.object(skills_diff, 'LIVE_HERMES_HOME', self.home), \
+                contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(skills_diff.main(['snapshot', '--hermes-home', str(self.home), '--out', str(out)]), 1)
+            self.assertFalse(out.exists())
+            self.assertEqual(skills_diff.main(['snapshot', '--hermes-home', str(self.home), '--out', str(out),
+                                               '--allow-live-read']), 0)
+            inside = self.home / 'snap.json'
+            self.assertEqual(skills_diff.main(['snapshot', '--hermes-home', str(self.home), '--out', str(inside),
+                                               '--allow-live-read']), 1)
+        self.assertFalse((self.home / 'snap.json').exists())
+        self.assertEqual(sorted(p.relative_to(self.home).as_posix() for p in self.home.rglob('*') if p.is_file()),
+                         ['skills/a/SKILL.md'])
+
+
+if __name__ == '__main__':
+    unittest.main()

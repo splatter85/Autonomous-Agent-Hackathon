@@ -1,0 +1,433 @@
+"""Paced feeder: send a schedule of receiving jobs to a disposable desk, one at a time, at planned times.
+
+    python -B tools/feed.py --desk DESK --schedule SCHEDULE.json --log FEED.jsonl [--dry-run]
+
+SCHEDULE.json:
+    {"records": [{"source": "<folder of purchase-order.csv / dock-count.csv>", "po": "PO-..."}],
+     "items": [{"at_seconds": 0, "kind": "smtp" | "drop", "source": "<fixture path>", "label": "unique-name",
+                "compose": "ech5" | "sample-761"   (smtp from a packing-slip .csv only)}]}
+Paths are relative to the repository. Sources inside a folder with SHA256SUMS or MANIFEST.sha256 are checked
+against it. Optional header keys ("about", "pins", "slots" mapping a shared plan's offer IDs to labels or
+UNSUPPORTED, "official_slots") are carried for the record; UNSUPPORTED slots are printed and logged, never sent.
+`kind` is a free slot for later kinds; only smtp and drop are sent today.
+
+  smtp  a .eml fixture is sent with its body untouched and fresh headers: To (the desk mailbox recorded by the
+        watcher in DESK/.inbox-watch.json), Message-ID and Date. A packing-slip .csv is first composed into an
+        email: "ech5" like ech5 common/judge/hermes-source.eml (ech8_run.composed_email), "sample-761" as
+        setup/sample.py does (build_message). SMTP goes only to the loopback Mailpit in DESK/mail.json.
+  drop  a folder holding ticket.md and the slip is copied byte for byte to DESK/desk-drop/<label>.ready, built
+        in a .staging folder and renamed (ech8_run.drop_ready), so the watcher never sees half a drop.
+
+Before the first send, each records folder is copied to DESK/records/<po>/ (identical files are kept; a file
+with other bytes is refused). The SMTP and drop code is ech8_run.py's (smtp_deliver, drop_ready); the loopback
+mail.json and watcher mailbox checks are setup/sample.py's (smtp_endpoint, desk_mailbox).
+
+Once only: FEED.jsonl is append-only. Each send writes a "pending" row first and its result after. On a
+restart every label with a sent, dropped, uncertain or unresolved pending row is skipped, never resent; only
+"not-sent" (no SMTP connection was made) is tried again. Planned times count from the first start in the log,
+so a restart keeps the original timeline and sends overdue items at once, in order.
+
+Refused: the live desk (agentware-v15-receiving, by path or folder name), the live Hermes home and owner
+folder, this repository as a desk, a log inside the desk, and the live Mailpit ports 57394/57395 (SMTP or
+HTTP in mail.json). STOP: before each send and while waiting, DESK/current-objectives.json is read (read only);
+if run.owner_hold is not false, or the file cannot be read, the feeder stops sending and exits 2. Ctrl+C stops
+it (exit 130). --dry-run checks everything, builds every message and prints the timeline; it sends, copies
+and logs nothing.
+"""
+import argparse
+import datetime
+import hashlib
+import importlib.util
+import json
+import re
+import sys
+import time
+import urllib.parse
+import uuid
+from email.utils import formatdate
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / 'tools'))
+from shown_path import shown_path  # noqa: E402
+
+ECH8_DIR = REPO / 'docs' / 'campaigns' / 'ETHOS-CONVERGENCE-HARDENING' / 'ech8'
+
+
+def _load(name: str, path: Path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+ech8 = _load('ech8_run_for_feed', ECH8_DIR / 'ech8_run.py')
+sample = _load('sample_for_feed', REPO / 'setup' / 'sample.py')
+
+KINDS = ('smtp', 'drop')
+COMPOSERS = ('ech5', 'sample-761')
+LABEL = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,60}')
+DONE = ('sent', 'refused', 'dropped', 'uncertain', 'pending')  # a label with any of these is never resent
+
+
+class FeedError(Exception):
+    pass
+
+
+class Stopped(Exception):
+    pass
+
+
+def utc() -> str:
+    return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
+
+
+# --- identity checks -------------------------------------------------------------------------------------
+
+def check_targets(desk: Path, log: Path) -> tuple[str, int, str, str]:
+    """Refuse the live desk and ports; return (smtp host, smtp port, mailpit http, desk mailbox or '')."""
+    problems = []
+    if desk.name.casefold() == ech8.LIVE_DESK.name.casefold():
+        problems.append(f'the desk folder name {desk.name} is the live desk\'s')
+    for other, label in ((ech8.LIVE_DESK, 'the live desk'), (ech8.LIVE_HERMES_HOME, 'the live Hermes home'),
+                         (ech8.LIVE_OWNER_HOME, 'the live owner folder'), (REPO, 'this repository')):
+        if ech8.inside(desk, other) or ech8.inside(other, desk):
+            problems.append(f'the desk overlaps {label}')
+    if ech8.inside(log, desk) or ech8.inside(log, ech8.LIVE_DESK):
+        problems.append('the feed log must be outside the desk')
+    if problems:
+        raise FeedError('refused:\n  ' + '\n  '.join(problems))
+    try:
+        host, port, http = sample.smtp_endpoint(desk)
+    except sample.SampleError as exc:
+        raise FeedError(f'refused: {exc}') from None
+    http_port = None
+    try:
+        http_port = urllib.parse.urlsplit(http).port if http else None
+    except ValueError:
+        pass
+    if port in ech8.LIVE_PORTS or http_port in ech8.LIVE_PORTS:
+        raise FeedError(f'refused: mail.json names a live Mailpit port ({ech8.LIVE_PORTS[0]}/{ech8.LIVE_PORTS[1]})')
+    try:
+        mailbox = sample.desk_mailbox(desk)
+    except sample.SampleError:
+        mailbox = ''
+    return host, port, http, mailbox
+
+
+def stop_state(desk: Path) -> str | None:
+    """None when the desk has no owner hold; otherwise why sending must stop. Read only."""
+    try:
+        data = json.loads((desk / 'current-objectives.json').read_bytes())
+        hold = data['run']['owner_hold']
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        return f'the desk STOP flag cannot be read ({type(exc).__name__}); treated as STOP'
+    return None if hold is False else f'the desk STOP flag is set (run.owner_hold = {hold!r})'
+
+
+# --- schedule and sources --------------------------------------------------------------------------------
+
+def load_schedule(path: Path) -> dict:
+    try:
+        data = json.loads(path.read_text(encoding='utf-8-sig'))
+    except (OSError, ValueError) as exc:
+        raise FeedError(f'schedule {shown_path(path)} cannot be read: {exc}') from None
+    items = data.get('items') if isinstance(data, dict) else None
+    if not isinstance(items, list) or not items:
+        raise FeedError('the schedule needs a non-empty "items" list')
+    labels, last = set(), -1
+    for item in items:
+        if not isinstance(item, dict):
+            raise FeedError(f'schedule item {item!r} is not an object')
+        label, at = item.get('label'), item.get('at_seconds')
+        if not isinstance(label, str) or not LABEL.fullmatch(label) or label.casefold() in labels:
+            raise FeedError(f'label {label!r} must be unique: letters, digits, ".", "_" or "-"')
+        labels.add(label.casefold())
+        if type(at) not in (int, float) or at < last:
+            raise FeedError(f'{label}: at_seconds must be a number, in non-decreasing order')
+        last = at
+        if item.get('kind') not in KINDS:
+            raise FeedError(f'{label}: kind {item.get("kind")!r} is not sent by this feeder (only {", ".join(KINDS)})')
+        if not isinstance(item.get('source'), str):
+            raise FeedError(f'{label}: source must be a repository path')
+        if item.get('compose') not in (None, *COMPOSERS):
+            raise FeedError(f'{label}: compose must be one of {", ".join(COMPOSERS)}')
+    for entry in data.get('records') or []:
+        if not (isinstance(entry, dict) and isinstance(entry.get('source'), str)
+                and isinstance(entry.get('po'), str) and LABEL.fullmatch(entry['po'])):
+            raise FeedError(f'records entry {entry!r} needs "source" and a plain "po"')
+    return data
+
+
+def source_path(rel: str) -> Path:
+    path = (REPO / rel).resolve()
+    if not ech8.inside(path, REPO):
+        raise FeedError(f'source {rel} is outside the repository')
+    return path
+
+
+def pinned(path: Path) -> bytes:
+    """The file's bytes, checked against the nearest SHA256SUMS or MANIFEST.sha256 above it (if any)."""
+    data = path.read_bytes()
+    for folder in path.parents:
+        if not ech8.inside(folder, REPO):
+            break
+        for name in ('SHA256SUMS', 'MANIFEST.sha256'):
+            sums = folder / name
+            if sums.is_file():
+                rel = path.relative_to(folder).as_posix()
+                for line in sums.read_text(encoding='utf-8').splitlines():
+                    if line.strip():
+                        digest, listed = line.split(None, 1)
+                        if listed.strip().lstrip('*') == rel:
+                            if hashlib.sha256(data).hexdigest() != digest:
+                                raise FeedError(f'{rel} does not match {shown_path(sums, REPO)}; restore it')
+                            return data
+                raise FeedError(f'{rel} is not listed in {shown_path(sums, REPO)}')
+    return data
+
+
+def with_headers(raw: bytes, values: dict) -> bytes:
+    """RAW with each header in VALUES replaced (folded lines included); the body is kept byte for byte."""
+    end = re.search(rb'\r?\n\r?\n', raw)
+    if end is None:
+        raise FeedError('the email has no header/body separator')
+    head, body = raw[:end.start()], raw[end.start():]
+    eol = b'\r\n' if b'\r\n' in head else b'\n'
+    names = {name.lower().encode('ascii') for name in values}
+    kept, dropping = [], False
+    for line in head.split(eol):
+        if line[:1] in (b' ', b'\t'):
+            if not dropping:
+                kept.append(line)
+            continue
+        dropping = line.split(b':', 1)[0].strip().lower() in names
+        if not dropping:
+            kept.append(line)
+    kept += [f'{name}: {value}'.encode('ascii') for name, value in values.items()]
+    return eol.join(kept) + body
+
+
+def message_id(label: str, sender: str) -> str:
+    domain = sender.rpartition('@')[2] or 'feed.test'
+    return f'<feed-{label.lower()}-{uuid.uuid4().hex[:12]}@{domain}>'
+
+
+def build_email(item: dict, mailbox: str) -> tuple[str, list, bytes, str]:
+    """(sender, recipients, bytes, Message-ID) for an smtp item: fixture body, fresh To/Message-ID/Date."""
+    path = source_path(item['source'])
+    data = pinned(path)
+    compose = item.get('compose')
+    if path.suffix.lower() == '.eml' and compose is None:
+        raw = data
+    elif path.suffix.lower() == '.csv' and compose == 'ech5':
+        raw = ech8.composed_email(data)
+    elif path.suffix.lower() == '.csv' and compose == 'sample-761':
+        raw = sample.build_message(mailbox, data).as_bytes()
+    else:
+        raise FeedError(f'{item["label"]}: smtp needs a .eml, or a .csv slip with "compose"')
+    sender, _ = ech8.mail_endpoints(raw)
+    mid = message_id(item['label'], sender)
+    raw = with_headers(raw, {'To': mailbox, 'Message-ID': mid, 'Date': formatdate(localtime=True)})
+    return sender, [mailbox], raw, mid
+
+
+def drop_files(item: dict) -> dict:
+    folder = source_path(item['source'])
+    if not (folder / 'ticket.md').is_file():
+        raise FeedError(f'{item["label"]}: a drop source must be a folder holding ticket.md')
+    return {p.relative_to(folder).as_posix(): pinned(p) for p in sorted(folder.rglob('*')) if p.is_file()}
+
+
+def records_plan(desk: Path, schedule: dict) -> list[tuple[Path, bytes, bool]]:
+    """[(target, bytes, already there)] for every records file; refuses a target with other bytes."""
+    plan = []
+    for entry in schedule.get('records') or []:
+        folder = source_path(entry['source'])
+        files = [p for p in sorted(folder.iterdir()) if p.is_file() and p.suffix.lower() == '.csv']
+        if not files:
+            raise FeedError(f'records {entry["source"]} holds no .csv files')
+        for path in files:
+            data, target = pinned(path), desk / 'records' / entry['po'] / path.name
+            if target.exists() and target.read_bytes() != data:
+                raise FeedError(f'{shown_path(target, desk)} exists with other bytes; use a fresh desk')
+            plan.append((target, data, target.exists()))
+    return plan
+
+
+def sender_policy_warnings(desk: Path, senders: set) -> list[str]:
+    try:
+        policy = json.loads((desk / 'owner' / 'sender-policy.json').read_bytes())
+        known = {d.casefold() for d in policy.get('known_external_domains') or []}
+    except (OSError, ValueError, AttributeError):
+        return ['DESK/owner/sender-policy.json cannot be read; check how the suppliers will be classified']
+    return [f'{domain} is not a known-external domain in DESK/owner/sender-policy.json'
+            for domain in sorted({s.rpartition('@')[2].casefold() for s in senders}) if domain not in known]
+
+
+# --- the log ---------------------------------------------------------------------------------------------
+
+def read_log(log: Path) -> list[dict]:
+    try:
+        lines = log.read_text(encoding='utf-8').splitlines()
+    except FileNotFoundError:
+        return []
+    rows = []
+    for line in lines:
+        try:
+            rows.append(json.loads(line))
+        except ValueError:
+            continue  # a torn last line from a crash; the pending row before it still blocks a resend
+    return rows
+
+
+def append(log: Path, **row) -> dict:
+    row = {'actual_utc': utc(), **row}
+    with open(log, 'a', encoding='utf-8', newline='\n') as handle:
+        handle.write(json.dumps(row) + '\n')
+        handle.flush()
+    return row
+
+
+def finished_labels(rows: list) -> dict:
+    """{label: last result} for labels that must never be sent again."""
+    last = {}
+    for row in rows:
+        if row.get('label') and row.get('result'):
+            last[row['label']] = row['result']
+    return {label: result for label, result in last.items() if result in DONE}
+
+
+# --- run -------------------------------------------------------------------------------------------------
+
+def run(desk: Path, schedule_path: Path, log: Path, dry: bool, clock=time.time, sleep=time.sleep,
+        poll: float = 5.0) -> int:
+    desk, log = desk.resolve(), log.resolve()
+    host, port, http, mailbox = check_targets(desk, log)
+    schedule = load_schedule(schedule_path)
+    items = schedule['items']
+    if any(i['kind'] == 'smtp' for i in items) and not mailbox:
+        if not dry:
+            raise FeedError('start the desk\'s inbox watcher first (watch, with --mailpit): it records the mailbox')
+        mailbox = 'receiving@agentware.test'
+        print(f'(dry run: no watcher mailbox recorded; showing {mailbox})')
+    rows = read_log(log)
+    done = finished_labels(rows)
+    starts = [r['started_at'] for r in rows if r.get('event') == 'start' and 'started_at' in r]
+    plan = records_plan(desk, schedule)
+    built = {}
+    for item in items:  # build everything first: a bad fixture stops the feed before anything is sent
+        built[item['label']] = build_email(item, mailbox) if item['kind'] == 'smtp' else drop_files(item)
+    print(f'Desk {shown_path(desk)}: SMTP {host}:{port} (loopback), mailbox {mailbox or "-"}, '
+          f'{len(items)} item(s) over {items[-1]["at_seconds"]:.0f}s, log {shown_path(log)}')
+    unsupported = [s.get('id') for s in schedule.get('slots') or []
+                   if isinstance(s, dict) and s.get('hermes') == 'UNSUPPORTED']
+    if unsupported:
+        print(f'UNSUPPORTED slots (nothing is sent for them): {", ".join(map(str, unsupported))}')
+    for warning in sender_policy_warnings(desk, {b[0] for b in built.values() if isinstance(b, tuple)}):
+        print('WARNING: ' + warning)
+    reason = stop_state(desk)
+    if reason:
+        print(f'STOPPED: {reason}; nothing is sent.')
+        return 2
+    if dry:
+        for target, _, there in plan:
+            print(f'  records: {"keep" if there else "would copy"} {shown_path(target, desk)}')
+        for item in items:
+            what = built[item['label']]
+            detail = (f'from {what[0]}, Message-ID {what[3]}' if item['kind'] == 'smtp' else
+                      f'-> desk-drop/{item["label"]}.ready ({len(what)} files)')
+            state = f'skip ({done[item["label"]]})' if item['label'] in done else 'would send'
+            print(f'  +{item["at_seconds"]:>6.0f}s  {item["label"]:<24} {item["kind"]:<5} {state}: '
+                  f'{item["source"]} {detail}')
+        print('DRY RUN: nothing was sent, copied or logged.')
+        return 0
+    log.parent.mkdir(parents=True, exist_ok=True)
+    started = starts[0] if starts else clock()
+    append(log, event='start' if not starts else 'restart', started_at=started, schedule=shown_path(schedule_path),
+           already_done=sorted(done), unsupported=unsupported)
+    for target, data, there in plan:
+        if not there:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with open(target, 'xb') as handle:
+                handle.write(data)
+            print(f'records: copied {shown_path(target, desk)}')
+    try:
+        for item in items:
+            label = item['label']
+            if label in done:
+                print(f'skip {label}: already {done[label]} (never resent)')
+                continue
+            due = started + item['at_seconds']
+            while clock() < due:
+                reason = stop_state(desk)
+                if reason:
+                    raise Stopped(reason)
+                sleep(min(poll, max(0.0, due - clock())))
+            reason = stop_state(desk)
+            if reason:
+                raise Stopped(reason)
+            send(desk, log, item, built[label], host, port, due)
+    except Stopped as exc:
+        append(log, event='stopped', reason=str(exc))
+        print(f'STOPPED: {exc}; no further item is sent.')
+        return 2
+    except KeyboardInterrupt:
+        append(log, event='interrupted')
+        print('Interrupted (Ctrl+C); items already logged are never resent.')
+        return 130
+    append(log, event='finished')
+    print('FINISHED: every item was sent or skipped.')
+    return 0
+
+
+def send(desk: Path, log: Path, item: dict, what, host: str, port: int, due: float) -> None:
+    label, planned = item['label'], datetime.datetime.fromtimestamp(due, datetime.timezone.utc).isoformat(
+        timespec='seconds')
+    base = dict(label=label, kind=item['kind'], source=item['source'], planned_at_seconds=item['at_seconds'],
+                planned_utc=planned)
+    if item['kind'] == 'smtp':
+        sender, recipients, raw, mid = what
+        append(log, result='pending', message_id=mid, **base)
+        try:
+            refused = ech8.smtp_deliver(host, port, sender, recipients, raw)
+        except ech8.SmtpNotSent as exc:
+            append(log, result='not-sent', message_id=mid, error=str(exc), **base)
+            raise FeedError(f'{label}: {exc}; rerun to try it again') from None
+        except ech8.SmtpUncertain as exc:
+            append(log, result='uncertain', message_id=mid, error=str(exc), **base)
+            print(f'{label}: SMTP failed after connecting; logged uncertain, never resent')
+            return
+        result = 'refused' if refused else 'sent'
+        append(log, result=result, message_id=mid, **base)
+        print(f'{utc()} {label}: {result} {mid}')
+    else:
+        name = f'{label}.ready'
+        append(log, result='pending', drop=name, **base)
+        ech8.drop_ready(desk / 'desk-drop', name, what)
+        append(log, result='dropped', drop=name, **base)
+        print(f'{utc()} {label}: dropped desk-drop/{name}')
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--desk', required=True, type=Path)
+    ap.add_argument('--schedule', required=True, type=Path)
+    ap.add_argument('--log', required=True, type=Path, help='append-only feed log (jsonl), outside the desk')
+    ap.add_argument('--dry-run', action='store_true')
+    args = ap.parse_args(argv)
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, 'reconfigure'):
+            stream.reconfigure(errors='replace')
+    try:
+        return run(args.desk, args.schedule, args.log, args.dry_run)
+    except KeyboardInterrupt:
+        print('Interrupted before sending started.')
+        return 130
+    except (FeedError, ech8.RunnerError, OSError) as exc:
+        print(f'FEED FAILED: {exc}', file=sys.stderr)
+        return 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())
