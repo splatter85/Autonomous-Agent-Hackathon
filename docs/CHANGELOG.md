@@ -32,6 +32,29 @@ Derived from closeout results; agents write each result once.
 ```tokenslang-change
 {
   "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-e7a8d2222d4fcb2bd466",
+  "title": "I3 - Core routines and Phase 1 qualification",
+  "summary": "Frozen runtime 948195764233bf4d30d7c94d2b80d145c1bb07e8; 2/3/4-robot formations, left/right/split shuffles, transitions, finale/exit, seated Worker with actual contact. Standalone 58025 and independent native-motion review.",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "agent-visualizer-polish-i-i3",
+    "why": "Complete the authorized Phase 1 scope while retaining Phase 2 and separate owner/source gates.",
+    "checks": [
+      "346 Node checks, 222 Studio actions, 27 reference rows, 162 score combinations, six reviewed native films, all-four Worker contact review, 101 export payloads, final H/I ABBA 2604 intervals max 16.8 ms, none above 25 ms; bounded cleanup."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
   "id": "work-db53bed3675985cd2a82",
   "title": "Agent Visualizer Package G - defects, architecture and musical office stories",
   "summary": "G1-G7 complete: reproduced defects repaired; composed attachments and finite ownership; permanent copier; durable four-folder music and seven Country hats; cigarette/lighter/Bell story; visible witnessed desk-pop with flash,recoil,casing,variants,aligned debris and chained ten-second digital board. All three requested native GPT-6.2 Astra Ultra helpers were available with exclusive files and rotated non-author actual-render/motion reviews. Root alone integrated Git/native records. QualifiedE/F,concurrentBuilder,live desks and separateAV16/owner gates preserved. No main merge/deployment/submission.",
@@ -185,6 +208,29 @@ Derived from closeout results; agents write each result once.
 ```tokenslang-change
 {
   "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-b76dd7d761ecb0352826",
+  "title": "I1 - Dance research and motion design",
+  "summary": "Documented real rehearsal and instruction sources and original adaptation for walkers, rollers and seated Worker.",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "agent-visualizer-polish-i-i1",
+    "why": "Complete the authorized Phase 1 scope while retaining Phase 2 and separate owner/source gates.",
+    "checks": [
+      "Research and original movement scores in RESEARCH.md; independent decoded native motion review and 162 structural combinations."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
   "id": "work-b47a6d4dab6b05115fa1",
   "title": "G2 - Animation and music ownership foundations",
   "summary": "Integrated and published isolated target fba1743572ec0474b24715e1e47d4daaf624acba. GitHub readback matches; main remains eefcaa2af4fb58d4824e2657c6e69523f64cc261. 310 Node checks and206/206 full Studio cases pass. G5 combined performance/export checkpoint and laterG6/G7 remain.",
@@ -297,6 +343,29 @@ Derived from closeout results; agents write each result once.
       "Eight scene/room combinations and 24 phase samples independently reviewed in actual production and solo renders.",
       "280 of 280 walking stance samples grounded with maximum 0.019 scene-pixel slip; 315 of 315 rolling travel frames show wheel rotation.",
       "Independent actual-render reviewer and lead inspected original designs; F5 prop/occlusion refinements are separately tracked. Worker, E courier source and live desks preserved."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-92f4d8df0454381f0969",
+  "title": "I2 - Music integration and choreography architecture",
+  "summary": "Independent Boy Band and K-Pop folders; existing Country and workload categories retained. Actual dominant-deck media timing, phase confidence, priority, cancellation and durable local storage qualified.",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "agent-visualizer-polish-i-i2",
+    "why": "Complete the authorized Phase 1 scope while retaining Phase 2 and separate owner/source gates.",
+    "checks": [
+      "Independent 30-waveform tempo/phase matrix, actual audio transport and handoff, Country compatibility, ordinary source and cleanup tests."
     ]
   }
 }

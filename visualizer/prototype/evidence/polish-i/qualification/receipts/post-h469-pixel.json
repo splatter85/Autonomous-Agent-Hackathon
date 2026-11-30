@@ -1,0 +1,732 @@
+{
+  "pin": "6e092292566f4979b50868fbe3393018cbc964a9",
+  "passed": true,
+  "browser": "156.0.8078.4",
+  "verifiedServedFileCounts": {
+    "resetStopReplay": 80,
+    "studioPenAndShoulder": 82
+  },
+  "resetStopReplay": {
+    "passed": true,
+    "pin": "6e092292566f4979b50868fbe3393018cbc964a9",
+    "expectation": "--expected-fixed",
+    "browser": "156.0.8078.4",
+    "method": "Controlled 16 ms ordinary rendering; exact Git response hashes and captured head pixels",
+    "cases": [
+      {
+        "kind": "reset",
+        "before": {
+          "animationMs": 19872,
+          "behavior": "intake",
+          "view": "working",
+          "baseView": "working",
+          "weights": {
+            "front": 0.4291599358507071,
+            "working": 0.5708400641492929
+          },
+          "baseWeights": null,
+          "visor": 1,
+          "phase": "Writing with the nib on the paper",
+          "busy": true,
+          "held": [
+            "pen"
+          ],
+          "receiving": false,
+          "source": null,
+          "facts": [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "active": "sample-1",
+          "pending": [
+            "overlap-1-1"
+          ],
+          "paint": {
+            "file": "reset-before.png",
+            "sha256": "82cb17c681130e1b9954c59971b7075d7d643a82a2b5f48cd10f7eedf3317217",
+            "width": 242,
+            "height": 187
+          }
+        },
+        "after": [
+          {
+            "afterActionMs": 0,
+            "animationMs": 19872,
+            "behavior": "",
+            "view": "front",
+            "baseView": "front",
+            "weights": {
+              "front": 1
+            },
+            "baseWeights": null,
+            "visor": 0,
+            "phase": "At rest",
+            "busy": false,
+            "held": [],
+            "receiving": false,
+            "source": null,
+            "facts": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "active": null,
+            "pending": [],
+            "paint": {
+              "file": "reset-after-0.png",
+              "sha256": "12d0af6320e52f453f039fd4c4817726560f01716e7e1c0ba4ec509bde8dccfc",
+              "width": 242,
+              "height": 187
+            }
+          },
+          {
+            "afterActionMs": 160,
+            "animationMs": 20032,
+            "behavior": "",
+            "view": "front",
+            "baseView": "front",
+            "weights": {
+              "front": 1
+            },
+            "baseWeights": null,
+            "visor": 0,
+            "phase": "At rest",
+            "busy": false,
+            "held": [],
+            "receiving": false,
+            "source": null,
+            "facts": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "active": null,
+            "pending": []
+          },
+          {
+            "afterActionMs": 400,
+            "animationMs": 20272,
+            "behavior": "",
+            "view": "front",
+            "baseView": "front",
+            "weights": {
+              "front": 1
+            },
+            "baseWeights": null,
+            "visor": 0,
+            "phase": "At rest",
+            "busy": false,
+            "held": [],
+            "receiving": false,
+            "source": null,
+            "facts": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "active": null,
+            "pending": []
+          },
+          {
+            "afterActionMs": 1600,
+            "animationMs": 21472,
+            "behavior": "",
+            "view": "front",
+            "baseView": "front",
+            "weights": {
+              "front": 1
+            },
+            "baseWeights": null,
+            "visor": 0,
+            "phase": "At rest",
+            "busy": false,
+            "held": [],
+            "receiving": false,
+            "source": null,
+            "facts": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "active": null,
+            "pending": []
+          },
+          {
+            "afterActionMs": 3408,
+            "animationMs": 23280,
+            "behavior": "",
+            "view": "front",
+            "baseView": "front",
+            "weights": {
+              "front": 1
+            },
+            "baseWeights": null,
+            "visor": 0,
+            "phase": "At rest",
+            "busy": false,
+            "held": [],
+            "receiving": false,
+            "source": null,
+            "facts": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "active": null,
+            "pending": [],
+            "paint": {
+              "file": "reset-after-3408.png",
+              "sha256": "12d0af6320e52f453f039fd4c4817726560f01716e7e1c0ba4ec509bde8dccfc",
+              "width": 242,
+              "height": 187
+            }
+          }
+        ]
+      },
+      {
+        "kind": "manual",
+        "before": {
+          "animationMs": 19872,
+          "behavior": "intake",
+          "view": "working",
+          "baseView": "working",
+          "weights": {
+            "front": 0.4291599358507071,
+            "working": 0.5708400641492929
+          },
+          "baseWeights": null,
+          "visor": 1,
+          "phase": "Writing with the nib on the paper",
+          "busy": true,
+          "held": [
+            "pen"
+          ],
+          "receiving": false,
+          "source": null,
+          "facts": [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "active": "sample-1",
+          "pending": [
+            "overlap-1-1"
+          ],
+          "paint": {
+            "file": "manual-before.png",
+            "sha256": "82cb17c681130e1b9954c59971b7075d7d643a82a2b5f48cd10f7eedf3317217",
+            "width": 242,
+            "height": 187
+          }
+        },
+        "stopped": {
+          "animationMs": 19872,
+          "behavior": "",
+          "view": "working",
+          "baseView": "working",
+          "weights": {
+            "front": 0.4291599358507071,
+            "working": 0.5708400641492929
+          },
+          "baseWeights": {
+            "front": 0.4291599358507071,
+            "working": 0.5708400641492929
+          },
+          "visor": 1,
+          "phase": "Sample stopped \u2014 held objects stay in place",
+          "busy": false,
+          "held": [
+            "pen"
+          ],
+          "receiving": false,
+          "source": null,
+          "facts": [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "active": "sample-1",
+          "pending": [
+            "overlap-1-1"
+          ],
+          "paint": {
+            "file": "manual-stopped.png",
+            "sha256": "82cb17c681130e1b9954c59971b7075d7d643a82a2b5f48cd10f7eedf3317217",
+            "width": 242,
+            "height": 187
+          }
+        },
+        "after": [
+          {
+            "afterActionMs": 0,
+            "animationMs": 19872,
+            "behavior": "",
+            "view": "left",
+            "baseView": "left",
+            "weights": {
+              "left": 1
+            },
+            "baseWeights": null,
+            "visor": 0,
+            "phase": "Manual pose",
+            "busy": false,
+            "held": [
+              "pen"
+            ],
+            "receiving": false,
+            "source": null,
+            "facts": [
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "active": "sample-1",
+            "pending": [
+              "overlap-1-1"
+            ],
+            "paint": {
+              "file": "manual-after-0.png",
+              "sha256": "21b249eccab635821814965bf7a70d1344685778551cdf7f413da335dfdeec0b",
+              "width": 242,
+              "height": 187
+            }
+          },
+          {
+            "afterActionMs": 160,
+            "animationMs": 20032,
+            "behavior": "",
+            "view": "left",
+            "baseView": "left",
+            "weights": {
+              "left": 1
+            },
+            "baseWeights": null,
+            "visor": 0,
+            "phase": "Manual pose",
+            "busy": false,
+            "held": [
+              "pen"
+            ],
+            "receiving": false,
+            "source": null,
+            "facts": [
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "active": "sample-1",
+            "pending": [
+              "overlap-1-1"
+            ]
+          },
+          {
+            "afterActionMs": 400,
+            "animationMs": 20272,
+            "behavior": "",
+            "view": "left",
+            "baseView": "left",
+            "weights": {
+              "left": 1
+            },
+            "baseWeights": null,
+            "visor": 0,
+            "phase": "Manual pose",
+            "busy": false,
+            "held": [
+              "pen"
+            ],
+            "receiving": false,
+            "source": null,
+            "facts": [
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "active": "sample-1",
+            "pending": [
+              "overlap-1-1"
+            ]
+          },
+          {
+            "afterActionMs": 1600,
+            "animationMs": 21472,
+            "behavior": "",
+            "view": "left",
+            "baseView": "left",
+            "weights": {
+              "left": 1
+            },
+            "baseWeights": null,
+            "visor": 0,
+            "phase": "Manual pose",
+            "busy": false,
+            "held": [
+              "pen"
+            ],
+            "receiving": false,
+            "source": null,
+            "facts": [
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "active": "sample-1",
+            "pending": [
+              "overlap-1-1"
+            ]
+          },
+          {
+            "afterActionMs": 3408,
+            "animationMs": 23280,
+            "behavior": "",
+            "view": "left",
+            "baseView": "left",
+            "weights": {
+              "left": 1
+            },
+            "baseWeights": null,
+            "visor": 0,
+            "phase": "Manual pose",
+            "busy": false,
+            "held": [
+              "pen"
+            ],
+            "receiving": false,
+            "source": null,
+            "facts": [
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "active": "sample-1",
+            "pending": [
+              "overlap-1-1"
+            ],
+            "paint": {
+              "file": "manual-after-3408.png",
+              "sha256": "21b249eccab635821814965bf7a70d1344685778551cdf7f413da335dfdeec0b",
+              "width": 242,
+              "height": 187
+            }
+          }
+        ]
+      },
+      {
+        "kind": "replay",
+        "before": {
+          "animationMs": 19872,
+          "behavior": "intake",
+          "view": "working",
+          "baseView": "working",
+          "weights": {
+            "front": 0.4291599358507071,
+            "working": 0.5708400641492929
+          },
+          "baseWeights": null,
+          "visor": 1,
+          "phase": "Writing with the nib on the paper",
+          "busy": true,
+          "held": [
+            "pen"
+          ],
+          "receiving": false,
+          "source": null,
+          "facts": [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "active": "sample-1",
+          "pending": [
+            "overlap-1-1"
+          ],
+          "paint": {
+            "file": "replay-before.png",
+            "sha256": "82cb17c681130e1b9954c59971b7075d7d643a82a2b5f48cd10f7eedf3317217",
+            "width": 242,
+            "height": 187
+          }
+        },
+        "stopped": {
+          "animationMs": 19872,
+          "behavior": "",
+          "view": "working",
+          "baseView": "working",
+          "weights": {
+            "front": 0.4291599358507071,
+            "working": 0.5708400641492929
+          },
+          "baseWeights": {
+            "front": 0.4291599358507071,
+            "working": 0.5708400641492929
+          },
+          "visor": 1,
+          "phase": "Sample stopped \u2014 held objects stay in place",
+          "busy": false,
+          "held": [
+            "pen"
+          ],
+          "receiving": false,
+          "source": null,
+          "facts": [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "active": "sample-1",
+          "pending": [
+            "overlap-1-1"
+          ],
+          "paint": {
+            "file": "replay-stopped.png",
+            "sha256": "82cb17c681130e1b9954c59971b7075d7d643a82a2b5f48cd10f7eedf3317217",
+            "width": 242,
+            "height": 187
+          }
+        },
+        "after": [
+          {
+            "afterActionMs": 0,
+            "animationMs": 19872,
+            "behavior": "",
+            "view": "working",
+            "baseView": "working",
+            "weights": {
+              "front": 0.4291599358507071,
+              "working": 0.5708400641492929
+            },
+            "baseWeights": {
+              "front": 0.4291599358507071,
+              "working": 0.5708400641492929
+            },
+            "visor": 1,
+            "phase": "Sample stopped \u2014 held objects stay in place",
+            "busy": true,
+            "held": [],
+            "receiving": false,
+            "source": null,
+            "facts": [
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "active": null,
+            "pending": [
+              "overlap-1-1"
+            ],
+            "paint": {
+              "file": "replay-after-0.png",
+              "sha256": "82cb17c681130e1b9954c59971b7075d7d643a82a2b5f48cd10f7eedf3317217",
+              "width": 242,
+              "height": 187
+            }
+          },
+          {
+            "afterActionMs": 160,
+            "animationMs": 20032,
+            "behavior": "",
+            "view": "left",
+            "baseView": "left",
+            "weights": {
+              "front": 0.4291599358507071,
+              "working": 0.5708400641492929
+            },
+            "baseWeights": null,
+            "visor": 1,
+            "phase": "Sample stopped \u2014 held objects stay in place",
+            "busy": true,
+            "held": [],
+            "receiving": false,
+            "source": null,
+            "facts": [
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "active": null,
+            "pending": [
+              "overlap-1-1"
+            ]
+          },
+          {
+            "afterActionMs": 400,
+            "animationMs": 20272,
+            "behavior": "",
+            "view": "left",
+            "baseView": "left",
+            "weights": {
+              "left": 1
+            },
+            "baseWeights": null,
+            "visor": 0,
+            "phase": "Sample stopped \u2014 held objects stay in place",
+            "busy": true,
+            "held": [],
+            "receiving": false,
+            "source": null,
+            "facts": [
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "active": null,
+            "pending": [
+              "overlap-1-1"
+            ]
+          },
+          {
+            "afterActionMs": 800,
+            "animationMs": 20672,
+            "behavior": "",
+            "view": "left",
+            "baseView": "left",
+            "weights": {
+              "left": 1
+            },
+            "baseWeights": null,
+            "visor": 0,
+            "phase": "Assignment capsule travelling into INTAKE",
+            "busy": true,
+            "held": [],
+            "receiving": true,
+            "source": null,
+            "facts": [
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "active": null,
+            "pending": [
+              "overlap-1-1"
+            ]
+          },
+          {
+            "afterActionMs": 1600,
+            "animationMs": 21472,
+            "behavior": "",
+            "view": "left",
+            "baseView": "left",
+            "weights": {
+              "left": 1
+            },
+            "baseWeights": null,
+            "visor": 0,
+            "phase": "Assignment capsule travelling into INTAKE",
+            "busy": true,
+            "held": [],
+            "receiving": true,
+            "source": null,
+            "facts": [
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "active": null,
+            "pending": [
+              "overlap-1-1"
+            ],
+            "paint": {
+              "file": "replay-after-1600.png",
+              "sha256": "6e71c5b243e88c14bd6af8b0140fb419c93db334a991ee0536ac57eddfe62495",
+              "width": 242,
+              "height": 187
+            }
+          }
+        ]
+      }
+    ],
+    "errors": [],
+    "driverSha256": "fa335177ecd2e7af14fcc0aaec5e0f43f65fffe62c37db51caad7a5f2b319afc"
+  },
+  "pixelShoulderAndWork": {
+    "idle": {
+      "frames": 251,
+      "measuredShoulderDifferential": 6.824405508115888,
+      "peak": 6,
+      "writingFrames": 0,
+      "peakPenError": null,
+      "nibContacts": 0,
+      "completed": 0
+    },
+    "working": {
+      "frames": 839,
+      "measuredShoulderDifferential": 1.9791020303964615,
+      "peak": 1.7399999999999998,
+      "writingFrames": 49,
+      "peakPenError": 9.362582462726517e-05,
+      "nibContacts": 49,
+      "completed": 1
+    }
+  },
+  "archive": {
+    "lifecycle": {
+      "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase1\\qualification\\post-h469-pixel-lifecycle\\receipt.json",
+      "sha256": "b4d201e02765838e16cd36fd49a6745bf8b191d5071e1857ac24e764e6fb6d4c"
+    },
+    "studioContact": {
+      "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase1\\qualification\\post-h469-pixel-contacts\\receipt.json",
+      "sha256": "62d967284715f4055e9c49a6e8a7b3e7a69a44c173c00fdf950a611683dd846c"
+    },
+    "lifecycleOriginalPNGs": {
+      "manual-after-0.png": "21b249eccab635821814965bf7a70d1344685778551cdf7f413da335dfdeec0b",
+      "manual-after-3408.png": "21b249eccab635821814965bf7a70d1344685778551cdf7f413da335dfdeec0b",
+      "manual-before.png": "82cb17c681130e1b9954c59971b7075d7d643a82a2b5f48cd10f7eedf3317217",
+      "manual-stopped.png": "82cb17c681130e1b9954c59971b7075d7d643a82a2b5f48cd10f7eedf3317217",
+      "replay-after-0.png": "82cb17c681130e1b9954c59971b7075d7d643a82a2b5f48cd10f7eedf3317217",
+      "replay-after-1600.png": "6e71c5b243e88c14bd6af8b0140fb419c93db334a991ee0536ac57eddfe62495",
+      "replay-before.png": "82cb17c681130e1b9954c59971b7075d7d643a82a2b5f48cd10f7eedf3317217",
+      "replay-stopped.png": "82cb17c681130e1b9954c59971b7075d7d643a82a2b5f48cd10f7eedf3317217",
+      "reset-after-0.png": "12d0af6320e52f453f039fd4c4817726560f01716e7e1c0ba4ec509bde8dccfc",
+      "reset-after-3408.png": "12d0af6320e52f453f039fd4c4817726560f01716e7e1c0ba4ec509bde8dccfc",
+      "reset-before.png": "82cb17c681130e1b9954c59971b7075d7d643a82a2b5f48cd10f7eedf3317217"
+    },
+    "studioOriginalPNGs": {
+      "pixel\\idle-left.png": "1f2c778382d03378198ce6baffe26896dd572a78c945fdfc3bac566a02e60cd8",
+      "pixel\\idle-right.png": "229ff9d214d306172c36b337940a0aa28d9b29ff7c38383e183d2bef2dca4bdd",
+      "pixel\\working-left.png": "228ffbe4cdc5665a3a4be513be3f496e79a038432576808cb59af10047a2f50d",
+      "pixel\\working-right.png": "17ac41c8a44175c783ff88bbedba738940be994ee527c4d2efbb13f6cdcf7e5f"
+    }
+  },
+  "comparisonBoardSha256": "daa7cd8a60b749eed48f9181b7dc69378b58288f3db375edd4fe9b0d8f872877"
+}

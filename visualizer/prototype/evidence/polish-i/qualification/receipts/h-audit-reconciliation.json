@@ -1,0 +1,85 @@
+{
+  "finalHAuditCommit": "f5c7209cf3b0119add02408265e9de5a6468d65d",
+  "mergeBaseUsedForRun": "48a8855f01e971acc871e854ab9506ae57725dc9",
+  "verifiedRuntimePayloadCommit": "948195764233bf4d30d7c94d2b80d145c1bb07e8",
+  "verifiedServedBlobs": 82,
+  "method": "Compared each audit module against its committed H blob, inspected every changed hunk, and reapplied only Package I dance profile, observation and CLI additions. Existing H companion modules and entrypoint came from the committed H audit.",
+  "files": {
+    "catalog.mjs": {
+      "hSha256": "f3f80d71b11e3872f852d0e05a3d3e793cb149c06c33fb00d1e5221f1e3df687",
+      "reconciledSha256": "6457553837c3b0380f5df7ff3f198a8b9273cad5254330e57490a0ce2bc36b65",
+      "danceOnlyHunks": 2
+    },
+    "capture.mjs": {
+      "hSha256": "d7e7e536e30a42c2b0b798eae50aa31f098df6cd5b2d5118e47fbf29fb249e22",
+      "reconciledSha256": "06d329aa02f975e67e66f897d5902ce45c142cf44f473ed032c07775ec488e4c",
+      "danceOnlyHunks": 13
+    },
+    "run.mjs": {
+      "hSha256": "6512995791175fc0af9058052998648be36d0616e6c680d0b032a8e2fae88992",
+      "reconciledSha256": "8ed8f68eb66b1bd93b2adc21f40cf4d7746f59db2eea96e3e396002968c7b4c2",
+      "danceOnlyHunks": 3
+    }
+  },
+  "inventory": {
+    "total": 249,
+    "callable": 222,
+    "references": 27,
+    "directVisual": 168,
+    "dance": 15
+  },
+  "smoke": {
+    "driver": "qa/visual-audit.mjs",
+    "options": [
+      "--event=dance.side-pocket",
+      "--dance-count=2",
+      "--dance-formation=chevron",
+      "--dance-entrance=right",
+      "--cast=pixel",
+      "--room=bright",
+      "--motion"
+    ],
+    "browser": "156.0.8078.4",
+    "controlledRasterFrames": 22,
+    "controlledPhases": [
+      "entrance",
+      "phrase",
+      "transition",
+      "finale",
+      "exit",
+      "idle"
+    ],
+    "nativeCompleted": true,
+    "nativeElapsedMs": 21098,
+    "nativePaintWitnessFrames": 1216,
+    "nativeDecodedSamples": 86,
+    "runtimeErrors": [],
+    "stopTransientNodes": 0
+  },
+  "archivedEvidence": [
+    {
+      "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase1\\qualification\\h-final-48a8855\\dance-capture\\audit.json",
+      "sha256": "dc68e5cb13173d7ee156d40b670c6c88dbac719b18f3da965330e6323c6fb5b1"
+    },
+    {
+      "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase1\\qualification\\h-final-48a8855\\inventory\\audit.json",
+      "sha256": "f513c637c2ce28ccaa3d6ef5a9dc3191466262f40cfb02b4630c9c4aad55794e"
+    },
+    {
+      "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase1\\qualification\\h-final-48a8855\\dance-capture\\motion\\pixel-dance.side-pocket-bright-take0\\motion.json",
+      "sha256": "8ee577579076326049c0da05c1b5c1213dd88616bd0a1c7492e8cb7b36476b0a"
+    },
+    {
+      "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase1\\qualification\\h-final-48a8855\\dance-capture\\motion\\pixel-dance.side-pocket-bright-take0\\painted-frames.json",
+      "sha256": "792c55edefac584ccc2440768eb45e21e5247a6b3bcb2ea8fd273756e2727f95"
+    },
+    {
+      "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase1\\qualification\\h-final-48a8855\\dance-capture\\motion\\pixel-dance.side-pocket-bright-take0\\page@d3ff76c2ee758327b2c31f3281cf9be5.webm",
+      "sha256": "772bd3055267a8df47b506b34204e67511947229cbae58948f17c8b22cdc714a"
+    },
+    {
+      "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase1\\qualification\\h-final-48a8855\\dance-capture\\pixel\\dance.side-pocket-bright\\receipt.json",
+      "sha256": "d77b5803e7d73ccd3b0d719d8cf76be32ff79b91ce9112e53ea138965ac38c4b"
+    }
+  ]
+}

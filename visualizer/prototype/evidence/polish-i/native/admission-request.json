@@ -1,0 +1,55 @@
+{
+  "profile": "eutonos.tokenslang.write-batch.v1",
+  "operation_id": "package-i-phase1-admission-20261129",
+  "operations": [
+    {
+      "kind": "add",
+      "request": {
+        "owner_path": "docs/WORK_ITEMS.md",
+        "expected_sha256": "ea17d71911dafc5055fad5e997bd9bad27aff985aaa05ec7b7e94141d80d91fb",
+        "index": 45,
+        "items": [
+          {
+            "id": "agent-visualizer-polish-i",
+            "type": "campaign",
+            "title": "Package I - Music Performance Choreography",
+            "status": "active",
+            "summary": "Owner explicitly authorized Phase 1 I1-I3 on November 29, 2026. Research, playback-driven choreography, six original routines and independent continuous-motion qualification. Isolated I development while active H finishes; final target work/agent-visualizer-polish-f-20261129. Phase 2 remains planned. Specification docs/campaigns/AGENT-VISUALIZER-POLISH-I/README.md."
+          },
+          {
+            "id": "agent-visualizer-polish-i-i1",
+            "type": "stage",
+            "parent_id": "agent-visualizer-polish-i",
+            "title": "I1 - Dance research and motion design",
+            "status": "active",
+            "summary": "Actual boy-band and K-pop practice/instruction research, original robot movement vocabulary and six scores."
+          },
+          {
+            "id": "agent-visualizer-polish-i-i2",
+            "type": "stage",
+            "parent_id": "agent-visualizer-polish-i",
+            "title": "I2 - Music integration and choreography architecture",
+            "status": "planned",
+            "summary": "Independent Boy Band/K-Pop categories, actual dominant-deck timing, bounded ownership and cancellation; preserve Country and workload."
+          },
+          {
+            "id": "agent-visualizer-polish-i-i3",
+            "type": "stage",
+            "parent_id": "agent-visualizer-polish-i",
+            "title": "I3 - Core routines and Phase 1 qualification",
+            "status": "planned",
+            "summary": "Six routines, 2/3/4 formations, rhythmic entrances/transitions/finales/exits, rolling/walking and seated Worker articulation; non-author continuous rendered review, immutable preview, NAV/RAM and isolated publication."
+          },
+          {
+            "id": "agent-visualizer-polish-i-phase2",
+            "type": "stage",
+            "parent_id": "agent-visualizer-polish-i",
+            "title": "Phase 2 - Theatrical effects and comedic variations",
+            "status": "planned",
+            "summary": "Reserved: spotlights, beams, fog, late/offbeat dancers, solos, Bell participation/interruptions, advanced random combinations and extended-session qualification. Not assigned for implementation in Phase 1."
+          }
+        ]
+      }
+    }
+  ]
+}

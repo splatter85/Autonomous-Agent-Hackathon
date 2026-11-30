@@ -1,0 +1,8 @@
+{
+  "mechanicalOnly": true,
+  "outcome": "valid",
+  "packetID": "RNAVL-packet-40fb8ec8798377a8914e9970",
+  "qualification": "Mechanical validation only: no semantic acceptance, no state written, no retry consumed.",
+  "unresolvedLeadIDs": [],
+  "valid": true
+}

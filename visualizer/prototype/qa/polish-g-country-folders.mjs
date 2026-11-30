@@ -54,7 +54,7 @@ try{
   },{id:ids.calm,encoded:bytes.calm.toString('base64')});
   await page.reload();await page.waitForFunction(()=>!document.getElementById('save').disabled);
   const paces=page.getByRole('group',{name:'Play Country-only tracks during'});
-  assert.equal(await page.locator('input[webkitdirectory]').count(),4);
+  for(const title of Object.values(titles)) assert.equal(await page.getByLabel('Choose '+title+' folder',{exact:true}).count(),1);
   for(const title of Object.values(titles).slice(0,3))assert.equal(await paces.getByLabel(title,{exact:true}).isChecked(),true);
   assert.equal((await music(page)).country,undefined);
   await paces.getByLabel(titles.ramp,{exact:true}).uncheck();await save(page);

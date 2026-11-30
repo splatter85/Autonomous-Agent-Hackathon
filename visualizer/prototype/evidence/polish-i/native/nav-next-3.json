@@ -1,0 +1,193 @@
+{
+  "outcome": "packet",
+  "packet": {
+    "leads": [
+      {
+        "id": "RNAVL-lead-cb5f5600e0ed264f05",
+        "key": "visualizer/prototype/qa/polish-i-cold-export.mjs",
+        "paths": [
+          "visualizer/prototype/qa/polish-i-cold-export.mjs"
+        ],
+        "recordIDs": []
+      },
+      {
+        "id": "RNAVL-lead-871136e249df0dd39d",
+        "key": "visualizer/prototype/qa/polish-i-motion-review.mjs",
+        "paths": [
+          "visualizer/prototype/qa/polish-i-motion-review.mjs"
+        ],
+        "recordIDs": []
+      },
+      {
+        "id": "RNAVL-lead-bf72b842a535100930",
+        "key": "visualizer/prototype/qa/polish-i-ordinary-review.mjs",
+        "paths": [
+          "visualizer/prototype/qa/polish-i-ordinary-review.mjs"
+        ],
+        "recordIDs": []
+      },
+      {
+        "id": "RNAVL-lead-d0d51d792979147acd",
+        "key": "visualizer/prototype/qa/polish-i-performance.mjs",
+        "paths": [
+          "visualizer/prototype/qa/polish-i-performance.mjs"
+        ],
+        "recordIDs": []
+      },
+      {
+        "id": "RNAVL-lead-0c6d8a995efc856475",
+        "key": "visualizer/prototype/qa/polish-i-preservation.py",
+        "paths": [
+          "visualizer/prototype/qa/polish-i-preservation.py"
+        ],
+        "recordIDs": []
+      }
+    ],
+    "packetID": "RNAVL-packet-40fb8ec8798377a8914e9970",
+    "profile": "eutonos.tokenslang.nav-packet.v1",
+    "qualification": "Read current source. Source-reference entries require direct reading of the exact file/record (in ranges when needed); their text is not included. Report governing source reads in inspectedPaths and referenced record reads in inspectedRecordIDs. Propose record text only; no model/provider or source-write grant.",
+    "recordContext": [],
+    "reportProfile": "eutonos.tokenslang.nav-report.v1",
+    "requiredContext": [
+      {
+        "content": "# Receiving desk architecture\n\nThe receiving desk processes a shipment by comparing its packing slip with the purchase order and dock count. It records the resulting discrepancies and, for email, sends a reply in the same sandbox thread. The [v15 packet](../setup/BUILD_ORDER_MINIMAL_V15.md) gives the Builder the two-input workflow and stage order.\n\n## Roles and controls\n\nThe Builder sets up, tests, repairs and packages the system in its own session. Four persistent Hermes sessions perform the operational work. Intake reviews each outside message and its attachments against the owner's list and writes a work order. The Worker uses the approved order and its [Operator procedures](../runtime/operator/README.md) to do the job and verify the result. The Director advises, and Continuity helps when work stalls or drifts. The Worker owns the Current Objectives record and task transitions. One run switch and a model-free monitor govern automatic continuation. Native permissions and owner STOP remain in effect across the workflow.\n\n## Input and output\n\nMailpit messages and synthetic desk-drop tickets feed one oldest-first inbox. A model-free input program preserves each submission and its files. Intake reviews submissions in order and writes a separate order for each. The Worker matches approved orders by purchase order and shipment IDs, applies the effective revision, and writes a receiving report. Any required email response stays in the original Mailpit thread.\n\nThe integrated check observes the report and sandbox reply at their actual destinations, including an exact duplicate and a cross-route revision. [Current work](../WORK.md) records which checks are still pending.\n\n## Agent Visualizer\n\nThe independent `visualizer/` component is a static browser application. Its four robots share fixed workstation geometry in two rooms. A demonstration reducer owns authored sample outcomes. An observation reducer accepts scoped, sequenced, sanitized facts with per-facet freshness. The work list preserves distinct work receipt, completion, review and transfer identities. [Visualizer campaign](campaigns/AGENT-VISUALIZER/README.md)\n\n### Maintained observations\n\nC16 bounds retained evidence and validates contradictory historical cuts against their original watermark. The version 2 contract adds explicitly observed Worker queue submissions, revisions and claims. The read-only consumer uses a fixed same-origin loopback GET and pins producer, source/run/worker/queue and provenance. It validates each entire batch before updating the display. Original producer generation and expiry govern freshness. Rejected batches preserve last-known facts. A newer covering snapshot can establish a retained replay floor. [Reader contract](../visualizer/prototype/RUNTIME_INTERFACE.md#c16-maintained-publication-reader)\n\nThe checked-in setup starts disabled. An authored fixture exercises the reader. AV16 needs an authorized Builder-owned sanitized cut, passive publication and actual receiving/destination trace. The receiving monitor owns its operational wake decisions. Native board and process evidence give no authority to populate work or queue facts. [C14 architecture](../visualizer/prototype/work-notes/ethos-architecture-c14.md) · [Builder handoff](../visualizer/prototype/work-notes/c16-builder-handoff.md)\n\n### Workshop presentation and music\n\nC16 projects accepted queue evidence into pending-work presentation. Bounded character and office behaviors use the demonstration's attributed events. The automatic DJ runs independently using setup-time track groups and one runtime volume slider. Demonstration pressure can select music groups and bounded pace. Owner music, physical listening and actual-source workload remain subject to the campaign's recorded gates. [C15 design](../visualizer/prototype/work-notes/living-workshop-plan-c15.md) · [C16 recovery and decisions](../visualizer/prototype/work-notes/c16-recovery-closeout.md)\n",
+        "contentStatus": "inline",
+        "path": "docs/ARCHITECTURE.md",
+        "requiredRead": {
+          "path": "docs/ARCHITECTURE.md",
+          "sha256": "ab663be44caf0bac3718ef0d60999cf9e094c2b88419794c09a7ce9697d93bfe",
+          "view": "live-tracked-and-nonignored"
+        },
+        "sha256": "ab663be44caf0bac3718ef0d60999cf9e094c2b88419794c09a7ce9697d93bfe"
+      },
+      {
+        "content": "# ETHOS receiving desk on Hermes Agent\n\nA receiving desk run by four Hermes Agent chats. Supplier email (through a local Mailpit sandbox) and desk drops land in one inbox. **Intake**, which can only read and write files, turns each item into a work order. The **Worker** reconciles the packing slip, purchase order and dock count, writes a receiving report and replies in the same email thread. The **Director** advises and **Continuity** watches for stalls. A model-free monitor wakes the roles. An owner STOP halts the desk.\n\n## Quick start (Windows)\n\nStatus: tested in parts, not yet as a whole. `Setup.cmd` was run without Mailpit. `setup/enroll.py` was run end to end against a throwaway Hermes home with no model key. The sample email send was tested with a stand-in SMTP server. `Setup.cmd --start` was run end to end (without Mailpit) against a throwaway Hermes home with its own gateway and a stand-in model server: READY, a second run that reused everything, and a run under an owner STOP that left it in place; no real model has answered its enrollment messages yet. The watcher, monitor and roles are the ones from the live runs. Nobody has yet followed this path with a real key on a clean machine, and the setup time is an estimate.\n\n**You need:**\n- Windows 10 or 11.\n- 64-bit Python 3.12 or newer, on PATH as `python`. Tested on 3.12.11 and 3.14.\n- Hermes Agent v0.23.4 (Nous Research, <https://github.com/NousResearch/hermes-agent>, tag `v0.23.4`, revision `8fc037444731`), installed by its own instructions. Other versions are UNVERIFIED.\n- Docker Desktop, for the Mailpit email sandbox.\n- Internet access, for `pip` and the Mailpit image.\n- Your own model key. By default all four roles use OpenRouter `deepseek/deepseek-v4.1-flash`, the route the live runs used. Choose another with `enroll.py --provider ... --model ...`.\n\nKeys go into Hermes (`hermes model`), never into this repository; see [.env.example](.env.example).\n\n**Time:** about 20 to 30 minutes if Python, Hermes and Docker are already installed (estimate). A clean machine needs about 30 to 60 minutes more for Docker Desktop with WSL2. One sample takes a few minutes of model time; the live run of the same case took about 4 minutes from capture to closed task.\n\nUse a Command Prompt (`cmd`) in the repository root. In PowerShell, type `.\\Setup.cmd`. `Setup.cmd` prints every later command with its exact Python and absolute paths; you can copy those lines instead of the ones below.\n\n**One command (primary path):**\n\n1. Clone this repository (`git clone --depth 1 <repository URL>`) and `cd` into it.\n2. `hermes model`: choose **OpenRouter** and enter your OpenRouter key (or another provider; then add `--provider NAME --model MODEL` below).\n3. `Setup.cmd --start` (options: `--desk PATH`, default `..\\agentware-desk`; `--smtp-port N` to pin Mailpit's SMTP port when Setup starts Mailpit; `--permissions full|standard`; `--timeout SECONDS`, default 900). One Mailpit sandbox (Compose project `agentware-v15-ethos`) and its desk mailbox serve one desk: Setup reuses a running one as it is and refuses `--smtp-port` that differs from it rather than recreate it; run a second desk on another machine, or stop the first desk and its Mailpit first. `Setup.cmd --start --dry-run` shows the plan and changes nothing. After Setup's own checks and Mailpit it:\n   - enrolls the four roles (`setup\\enroll.py --qualified-notes`), creates the per-desk owner key in `%USERPROFILE%\\.ethos-owner` (outside the repository and the desk; it is never printed), and holds the fresh desk so Run stays **off**;\n   - reads every session back through the Hermes gateway (provider, model, reasoning effort, working folder, tools) and checks the permissions: by owner decision Worker, Director and Continuity are unrestricted with no role guard (`--permissions full`, the default); Intake keeps its guard `ethos-intake-scope`. `--permissions standard` adds the optional role guard;\n   - starts one inbox watcher and one monitor supervisor, hidden (logs in `<desk>\\.start\\`); a running one is reused, never doubled;\n   - sends each role one enrollment message through the Hermes gateway: the Worker checks Current Objectives, its role and skill menu and reports any access problem; then all four wait for Run;\n   - waits, with progress lines, until all four messages are consumed and completed, every role is idle and no approval is open, then prints `READY` with the next commands (`READY WITH WARNINGS` if a role reports an access problem: fix it before you sign start). The setup record is `<desk>\\.start\\start-report.json`.\n\n   If a step fails it prints `START FAILED at step \"...\"` and the command to run next. Running `Setup.cmd --start` again is safe: it reuses the enrollment, the processes and the messages already delivered, never turns Run on, sends no enrollment message once Run is on, and leaves an owner STOP (and the role notes under it) exactly as it is. A message whose delivery is uncertain is not resent while it could still arrive; it is sent again only once the Hermes store shows it never arrived (still absent after 10 minutes while the session exists). A failed turn is tried 3 times in each run, so a rerun tries again.\n\n   The Intake profile `agentware-v15-work-intake` is made during step 3, so its key cannot be entered before it. If the Intake enrollment turn fails for want of a key (`START FAILED ... the intake enrollment message was tried 3 times`), run `hermes -p agentware-v15-work-intake model`, enter the key, and run the same `Setup.cmd --start` again: it reuses the enrollment and tries the Intake message again.\n4. Sign Run: the `owner_controls.py ... sign-control --action start` line READY prints. The monitor applies it within a few seconds.\n5. Send the sample and watch it finish: `python -B setup\\sample.py --desk ..\\agentware-desk`, then the same with `--check` (what to look at: step 10 below).\n\n**The same by hand** (what `--start` does, step by step):\n\n1. Clone this repository (`git clone --depth 1 <repository URL>`) and `cd` into it.\n2. `Setup.cmd`. Run `Setup.cmd --dry-run` first to see what it would do. It checks Python, installs [requirements.txt](requirements.txt) into that Python, and checks Hermes and Docker. It then prepares a desk at `..\\agentware-desk` (`--desk PATH` to choose another), starts Mailpit on loopback only, and writes `<desk>\\mail.json`. On failure it names the step and the next action.\n3. `hermes model`: choose **OpenRouter** and enter your OpenRouter key; enroll uses OpenRouter by default. If you choose another provider here, pass that same provider and one of its models to enroll in step 4 (`--provider NAME --model MODEL`). Enroll warns when the provider `hermes model` names differs from the one it will use.\n4. `python -B setup\\enroll.py --desk ..\\agentware-desk --qualified-notes`. Run it with `--dry-run` first to see every command; the dry run also makes enroll's read-only checks. Enroll creates the Intake profile `agentware-v15-work-intake` and the four role sessions, writes `<desk>\\role-routes.json` and `<desk>\\role-bindings.json` from what Hermes reports back, installs and enables the Intake guard plugin (`ethos-intake-scope`), and only then publishes the role notes. It makes no model call and leaves the desk off.\n   - By owner decision (2026-11-29) the Worker, Director and Continuity have unrestricted tool and file access on the machine (terminal, files, web), so they can fix whatever blocks the work; their rule books and the owner's list still govern what they may do. Enroll therefore does not install the role guard `ethos-role-scope`. `--role-guard` installs and enables it as an optional hardening step that confines those three roles to an allow-list; see [SAFETY.md](SAFETY.md).\n   - `--qualified-notes` lets the roles act once Run is on. Enroll checks every session against Hermes's readback but does not run a guard dispatch probe; without the flag the notes are held and the roles stay on standby. To switch held notes to qualified later, run enroll again with `--resume --qualified-notes`.\n   - `<desk>\\role-routes.json` is the route authority for this desk; `runtime\\ethos\\role-routes.json` in the repository is only the live desk's plan.\n   - Enroll refuses if the Intake profile already exists, or if the Intake guard (or, with `--role-guard`, the role guard) already has settings for another desk: this machine may host a desk, and enrolling would take over its guards. Without `--role-guard` enroll does not read or change any role-guard settings. Use a machine or Hermes home without one; `--reuse-existing` overrides this only on purpose.\n   - If a step fails, enroll names it and prints the command to finish: the same command with `--resume`. Every step after the sessions are made is safe to repeat.\n5. `hermes -p agentware-v15-work-intake model`: enter your key for the Intake profile too.\n6. Turn the desk on: `python -B runtime\\ethos\\objectives.py --root ..\\agentware-desk run --owner-input \"judge setup\" --reason \"Process the sandbox sample.\"`\n7. Terminal A, the inbox watcher. Use the Mailpit address from `<desk>\\mail.json`. It must be `watch`, not `scan`: the reply's From address comes from the watcher.\n   `python -B runtime\\ethos\\inbox.py --root ..\\agentware-desk --mailpit http://127.0.0.1:PORT --mailbox receiving-desk@agentware.local watch`\n8. Terminal B, the monitor: `python -B runtime\\ethos\\monitor.py --root ..\\agentware-desk --supervise`\n9. Send the sample: `python -B setup\\sample.py --desk ..\\agentware-desk`. It sends one synthetic shipment email with a packing slip from a known supplier, and puts the purchase order and dock count in `<desk>\\records\\PO-OP3-761\\`. No web research is needed. Once the desk has captured the sample, a second run refuses; `--again` sends another copy, which becomes a second work item.\n10. Watch it finish: `python -B setup\\sample.py --desk ..\\agentware-desk --check`. Then look at:\n    - the report, `<desk>\\output\\receiving-report-PO-OP3-761.md`;\n    - the reply, `<desk>\\output\\replies\\NNNNNN.eml`, also in the Mailpit web UI (the `mailpit_http` address), threaded under the original;\n    - Intake's order, `<desk>\\work-orders\\NNNNNN\\order.md`;\n    - the monitor's decisions, `python -B runtime\\ethos\\monitor.py --root ..\\agentware-desk --status`;\n    - the four role chats in Hermes Desktop.\n\n**Stop:**\n- Owner STOP: `python -B runtime\\ethos\\objectives.py --root ..\\agentware-desk stop --reason \"owner stop\"`, or type `stop` in the Worker chat. Only an owner `start` releases a STOP; see [Owner controls](runtime/ethos/README.md#owner-controls).\n- Stop the processes: `monitor.py --root ..\\agentware-desk --stop` and `inbox.py --root ..\\agentware-desk stop`.\n- Stop Mailpit: `docker compose -p agentware-v15-ethos -f runtime\\ethos\\compose.yaml down`.\n- Remove the guards: `hermes -p agentware-v15-work-intake plugins disable ethos-intake-scope`, and, only if you enrolled with `--role-guard`, `hermes plugins disable ethos-role-scope`. The role guard acts only on the three enrolled role sessions; your other chats pass through it. Do not run these on a machine that also hosts a live desk: the plugins are per Hermes profile, so this disables that desk's guards too.\n\nAfter a reboot, run `hermes gateway ensure` and `hermes -p agentware-v15-work-intake gateway ensure` (or open Hermes Desktop) before starting the monitor. If Docker gives Mailpit new ports, `Setup.cmd` warns, and you must correct `<desk>\\mail.json` yourself.\n\n`Setup.cmd --verify` changes nothing. It checks Python, the packages, the repository files and the Hermes version, reports what the desk holds, and runs both unit suites.\n\n**More:**\n- [AGENT.md](AGENT.md): roles, tools and permission scope.\n- [SAFETY.md](SAFETY.md): controls, STOP scope and limits.\n- [runtime/ethos/README.md](runtime/ethos/README.md): desk programs, monitor and owner controls.\n- Run evidence: [docs/evidence/](docs/evidence/) for the live Stage 1 to 3 runs, and [tests/trap-pack/](tests/trap-pack/) for the Trap Pack results.\n- [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [LICENSE](LICENSE) (MIT).\n\nTrack: to be confirmed by the owner. Observed run cost: unknown.\n\nTrap Pack credit: the official test cases are the \"Agentware 2026 Trap Pack, Hackathon Raptors\", licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We added our own cases.\n\n## How this was built\n\nThis repository also holds the prompts and rule books the desk was built from with a fresh Hermes Builder. A judge does not need this section to run the sample.\n\n### Start the build\n\n1. Open a fresh, ordinary Hermes Builder session in this checkout.\n2. Use [build order v15](setup/BUILD_ORDER_MINIMAL_V15.md) for the sequence and the [rule books and owner list](setup/contracts).\n3. Give the same Builder every build prompt unchanged, one at a time. Wait for the current stage's handoff before giving it the next prompt. The Builder equips and tests the persistent Worker, which does the receiving jobs.\n\n| Stage | What it builds or checks |\n| --- | --- |\n| [1. Set up ETHOS](setup/PROMPT_01_SETUP_ETHOS_V0_25.md) | Set up Worker, Director, Continuity, and Intake in separate sessions, along with the inbox and monitor. |\n| [2. Build the Operator](setup/PROMPT_02_BUILD_OPERATOR_V0_14.md) | Equip the same Worker and exercise the Operator on a synthetic task. |\n| [3. Build the receiving skills](setup/PROMPT_03_BUILD_SKILLS_V0_10.md) | Install skills for reconciling shipments, writing reports, and replying to email. |\n| [3B. Build the resilience skills](setup/PROMPT_03B_RESILIENCE_SKILLS_V0_4.md) | Install skills for working from approved orders and handling incomplete or untrusted data. |\n| [4. Test the full workflow](setup/PROMPT_04_TEST_AND_REPAIR_V0_11.md) | Check both intake routes, overlap cases, recovery, and owner controls. |\n| [5. Package for judges](setup/PROMPT_05_PACKAGE_FOR_JUDGES_V0_4.md) | Package the tested build, setup instructions, and run evidence. |\n\n## Email sandbox\n\n[Mailpit](https://mailpit.axllent.org/) is the local email sandbox for the receiving desk. It captures both the supplier's test email and the Worker's reply.\n\n1. `setup/sample.py` sends a sample shipment notice with a packing slip to the desk mailbox (`receiving-desk@agentware.local`) through Mailpit's SMTP server.\n2. The inbox watcher picks up the message through the Mailpit API. Intake reviews it and gives the Worker a work order.\n3. Check the receiving report against the purchase order and dock count. Open Mailpit to verify the Worker's reply in the same thread.\n\nPrompt 1 connects the sandbox inbox. Prompt 3 builds the receiving and reply workflow. Prompt 4 tests the full path from email to report and reply.\n\n## Record the results\n\nSave the run trace and model usage for each build stage. Track the total build cost separately from the cost of one receiving test run.\n\n## Visualizer\n\nThe Operator's Workshop shows four selectable robots at the same desk in two rooms. Expand an assignment in the Work list to read its history. A green check marks completion, and an amber triangle marks an unresolved review. The preview plays demonstration work cycles and has no live runtime connection.\n\nFrom the repository root, start a local static server.\n\n```sh\ncd visualizer\npython -m http.server 8000 --bind 127.0.0.1\n```\n\nOpen [the local workstation](http://127.0.0.1:8000/prototype/). See the [visualizer overview](visualizer/README.md) and [prototype guide](visualizer/prototype/README.md).\n\nVisualizer development and qualification are tracked in the [Agent Visualizer campaign](docs/campaigns/AGENT-VISUALIZER/README.md) and [checkpoint ledger](visualizer/CHECKPOINTS.md). The native [work board](docs/WORK_ITEMS.md) keeps the receiving-desk build and visualizer work separate.\n",
+        "contentStatus": "inline",
+        "path": "README.md",
+        "requiredRead": {
+          "path": "README.md",
+          "sha256": "dca21d7e7784549529d0c3c1c18973250fc75fc779585d824a2a8a5637cd9434",
+          "view": "live-tracked-and-nonignored"
+        },
+        "sha256": "dca21d7e7784549529d0c3c1c18973250fc75fc779585d824a2a8a5637cd9434"
+      }
+    ],
+    "retry": 0,
+    "rules": [
+      "Mechanical evidence supplies leads, not meaning.",
+      "Inspect current source before making a semantic claim.",
+      "Disposition every issued lead exactly once.",
+      "Return one semantic item per proposed record; bundled records are invalid.",
+      "Discovery and semantic acceptance are separate acts.",
+      "Model agreement is evidence, not truth.",
+      "Earlier sweep artifacts are provisional and may be revised, split, rejected, or strengthened by later source-backed sweeps.",
+      "A retry narrows repair work when useful; exhausted or incomplete packets close unresolved and do not block later sweeps."
+    ],
+    "runID": "package-i-phase1-final-20261130",
+    "sourceCommit": "190fae89116718d9b8393a48fa4784ef6cae9e10",
+    "sourceFingerprint": "aad12a0e3c21fc30c5472d4fba0c2ddf5c821b2d5e3a9e2831471caf62c03f89",
+    "sourceRoutes": [
+      {
+        "bytes": 11106,
+        "clues": [
+          "import assert from 'node:assert/strict';",
+          "import {createHash} from 'node:crypto';",
+          "import {createServer} from 'node:http';",
+          "import {mkdir,readFile,readdir,realpath,writeFile} from 'node:fs/promises';",
+          "import {createRequire} from 'node:module';",
+          "import path from 'node:path';",
+          "import {fileURLToPath} from 'node:url';"
+        ],
+        "cluesStatus": "inline",
+        "path": "visualizer/prototype/qa/polish-i-cold-export.mjs",
+        "sha256": "785b0e1d2582f4830b499aa95abea078ac0368dee13fbb2bed3348d4607577e9"
+      },
+      {
+        "bytes": 7043,
+        "clues": [
+          "import assert from 'node:assert/strict';",
+          "import {execFileSync} from 'node:child_process';",
+          "import {mkdir, readFile, readdir, writeFile} from 'node:fs/promises';",
+          "import path from 'node:path';",
+          "function decode(name, region, fps, columns, rows, tileWidth) {"
+        ],
+        "cluesStatus": "inline",
+        "path": "visualizer/prototype/qa/polish-i-motion-review.mjs",
+        "sha256": "f10f4657f0eef345ad3cd5038e6bf00d49e1493771a77c20b358b1b0720b443e"
+      },
+      {
+        "bytes": 9695,
+        "clues": [
+          "import assert from 'node:assert/strict';",
+          "import {createHash} from 'node:crypto';",
+          "import {mkdir, readdir, writeFile} from 'node:fs/promises';",
+          "import path from 'node:path';",
+          "import {setup} from './polish-a-review-browser.mjs';",
+          "import {installDanceWitness} from './polish-i-render-observation.mjs';"
+        ],
+        "cluesStatus": "inline",
+        "path": "visualizer/prototype/qa/polish-i-ordinary-review.mjs",
+        "sha256": "a9737c0010b213ea4394d87584310b87d7f516949f97b675234517a098255b29"
+      },
+      {
+        "bytes": 16236,
+        "clues": [
+          "import assert from 'node:assert/strict';",
+          "import {execFileSync} from 'node:child_process';",
+          "import {createHash} from 'node:crypto';",
+          "import {mkdir,mkdtemp,readFile,readdir,writeFile} from 'node:fs/promises';",
+          "import os from 'node:os';",
+          "import path from 'node:path';",
+          "import {setup} from './polish-a-review-browser.mjs';",
+          "function makeWav({sampleRate,seconds,bpm,origin}){"
+        ],
+        "cluesStatus": "inline",
+        "path": "visualizer/prototype/qa/polish-i-performance.mjs",
+        "sha256": "9e965a05c8dd1a11382a2792d5e202c30b5678d4b5d714b8ff2e0ab99ecb4558"
+      },
+      {
+        "bytes": 22633,
+        "clues": [
+          "import argparse",
+          "from datetime import UTC, datetime",
+          "import hashlib",
+          "from http.client import HTTPConnection",
+          "import json",
+          "from pathlib import Path",
+          "import re",
+          "import runpy"
+        ],
+        "cluesStatus": "inline",
+        "path": "visualizer/prototype/qa/polish-i-preservation.py",
+        "sha256": "f0716bfc4c7913376ee11b5dd2bdc3b8bedde9434cf6fba7cdf807fe41e71c1b"
+      }
+    ],
+    "sweep": {
+      "batchSize": 5,
+      "candidateKinds": [
+        "area",
+        "system",
+        "gap",
+        "surface",
+        "interaction",
+        "journey",
+        "source-family"
+      ],
+      "id": "M1-affected-review",
+      "instructions": [
+        "Retain native IDs across moves; source-inspect impact; retain unresolved debt."
+      ],
+      "mapFiles": [
+        "NAVIGATION.md",
+        "SURFACES.md",
+        "JOURNEYS.md",
+        "SOURCE_FAMILIES.md"
+      ],
+      "objective": "Review only changed evidence, known dependent records and unmapped changed paths.",
+      "pass": 1,
+      "selector": "maintenance"
+    },
+    "sweepID": "M1-affected-review"
+  },
+  "replayed": false
+}

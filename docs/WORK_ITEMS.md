@@ -4674,6 +4674,268 @@
       "summary": "Final regressions and affected visual audits, report, Studio/docs/NAV/RAM/native closeout, publish established isolated branch and new immutable preview without modifying earlier releases or live desks.",
       "title": "H6 - Frozen qualification and isolated delivery",
       "type": "stage"
+    },
+    {
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "GPT-6 Astra Pro",
+              "session": null
+            },
+            "event_id": "3c2b09e0-203b-5990-8f05-c438a119eb77",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-30T02:19:57.125545+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-polish-i",
+      "status": "active",
+      "summary": "Owner authorized Phase 1 I1-I3 on November 29, 2026. Runtime9481957 has qualified research, audio-driven six-score choreography, contact-preserving Worker participation and independent continuous-motion review. Final H af5a472 reconciled with all 52 prior native records. Closing I1-I3 on requested F target; Phase 2 remains planned. Specification docs/campaigns/AGENT-VISUALIZER-POLISH-I/README.md.",
+      "title": "Package I - Music Performance Choreography",
+      "type": "campaign"
+    },
+    {
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "GPT-6 Astra Pro",
+              "session": null
+            },
+            "event_id": "2e0d7048-9706-57ac-9377-187196e65309",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-30T02:19:57.125545+00:00"
+          },
+          "events": [
+            {
+              "completed_revision": "0c2189c9b9c36184159488635827efd740cf699785e69111305574efcede8e0e",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "GPT-6 Astra Pro",
+                "session": null
+              },
+              "event_id": "901cdd61-5d1a-5081-ab16-f7b028710c73",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-30T02:30:29.422923+00:00",
+              "work_event_id": "work-b76dd7d761ecb0352826"
+            }
+          ],
+          "profile": "eutonos.work-attribution.v1"
+        },
+        "last_work_request": "f0827801e7669533330bc62753994398bfb3133ae6c10b0b50687a71272cf973",
+        "progress": {
+          "basis": "Documented real rehearsal and instruction sources and original adaptation for walkers, rollers and seated Worker.",
+          "percent": 100,
+          "updated_on": "2026-11-29"
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "0c2189c9b9c36184159488635827efd740cf699785e69111305574efcede8e0e",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "GPT-6 Astra Pro",
+                "session": null
+              },
+              "event_id": "901cdd61-5d1a-5081-ab16-f7b028710c73",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-30T02:30:29.422923+00:00",
+              "work_event_id": "work-b76dd7d761ecb0352826"
+            },
+            "checks": [
+              "Research and original movement scores in RESEARCH.md; independent decoded native motion review and 162 structural combinations."
+            ],
+            "date": "2026-11-29",
+            "id": "work-b76dd7d761ecb0352826",
+            "result": "Documented real rehearsal and instruction sources and original adaptation for walkers, rollers and seated Worker.",
+            "status": "completed",
+            "what": "Research, original movement vocabulary and six original scores",
+            "why": "Complete the authorized Phase 1 scope while retaining Phase 2 and separate owner/source gates."
+          }
+        ]
+      },
+      "id": "agent-visualizer-polish-i-i1",
+      "parent_id": "agent-visualizer-polish-i",
+      "status": "completed",
+      "summary": "Actual boy-band and K-pop practice/instruction research, original robot movement vocabulary and six scores.",
+      "title": "I1 - Dance research and motion design",
+      "type": "stage"
+    },
+    {
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "GPT-6 Astra Pro",
+              "session": null
+            },
+            "event_id": "a546caf7-ed88-55b4-9f93-ec487d56992a",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-30T02:19:57.125545+00:00"
+          },
+          "events": [
+            {
+              "completed_revision": "7a884cc108f0ede35214189af5cf2d0b016670489eda94e4984526ffc3599f8d",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "GPT-6 Astra Pro",
+                "session": null
+              },
+              "event_id": "f803381a-769a-5e29-be37-8d7ead1c622f",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-30T02:30:29.422923+00:00",
+              "work_event_id": "work-92f4d8df0454381f0969"
+            }
+          ],
+          "profile": "eutonos.work-attribution.v1"
+        },
+        "last_work_request": "b09e5041f54c4eac805c6e6b84296eebd76d6f33001bff3f15b564e8aef5e4df",
+        "progress": {
+          "basis": "Independent Boy Band and K-Pop folders; existing Country and workload categories retained. Actual dominant-deck media timing, phase confidence, priority, cancellation and durable local storage qualified.",
+          "percent": 100,
+          "updated_on": "2026-11-29"
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "7a884cc108f0ede35214189af5cf2d0b016670489eda94e4984526ffc3599f8d",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "GPT-6 Astra Pro",
+                "session": null
+              },
+              "event_id": "f803381a-769a-5e29-be37-8d7ead1c622f",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-30T02:30:29.422923+00:00",
+              "work_event_id": "work-92f4d8df0454381f0969"
+            },
+            "checks": [
+              "Independent 30-waveform tempo/phase matrix, actual audio transport and handoff, Country compatibility, ordinary source and cleanup tests."
+            ],
+            "date": "2026-11-29",
+            "id": "work-92f4d8df0454381f0969",
+            "result": "Independent Boy Band and K-Pop folders; existing Country and workload categories retained. Actual dominant-deck media timing, phase confidence, priority, cancellation and durable local storage qualified.",
+            "status": "completed",
+            "what": "Music integration, decoded audio clock and finite choreography ownership",
+            "why": "Complete the authorized Phase 1 scope while retaining Phase 2 and separate owner/source gates."
+          }
+        ]
+      },
+      "id": "agent-visualizer-polish-i-i2",
+      "parent_id": "agent-visualizer-polish-i",
+      "status": "completed",
+      "summary": "Independent Boy Band/K-Pop categories, actual dominant-deck timing, bounded ownership and cancellation; preserve Country and workload.",
+      "title": "I2 - Music integration and choreography architecture",
+      "type": "stage"
+    },
+    {
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "GPT-6 Astra Pro",
+              "session": null
+            },
+            "event_id": "19070981-6931-55b5-ba78-9b48348b0925",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-30T02:19:57.125545+00:00"
+          },
+          "events": [
+            {
+              "completed_revision": "fc70804f06e43b69fd757975cdaff13615066fbcb9e39ba3eb423e1f814dd024",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "GPT-6 Astra Pro",
+                "session": null
+              },
+              "event_id": "23970998-ef7a-51e1-99ac-b4dbe594f143",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-30T02:30:29.422923+00:00",
+              "work_event_id": "work-e7a8d2222d4fcb2bd466"
+            }
+          ],
+          "profile": "eutonos.work-attribution.v1"
+        },
+        "last_work_request": "f69858c46252a5e7a7da2ca96a8a90ee055c5a616d663b44ec8f8bed92102407",
+        "progress": {
+          "basis": "Frozen runtime 948195764233bf4d30d7c94d2b80d145c1bb07e8; 2/3/4-robot formations, left/right/split shuffles, transitions, finale/exit, seated Worker with actual contact. Standalone 58025 and independent native-motion review.",
+          "percent": 100,
+          "updated_on": "2026-11-29"
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "fc70804f06e43b69fd757975cdaff13615066fbcb9e39ba3eb423e1f814dd024",
+              "context": {
+                "app": "ChatGPT Desktop Commander",
+                "model": "GPT-6 Astra Pro",
+                "session": null
+              },
+              "event_id": "23970998-ef7a-51e1-99ac-b4dbe594f143",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-30T02:30:29.422923+00:00",
+              "work_event_id": "work-e7a8d2222d4fcb2bd466"
+            },
+            "checks": [
+              "346 Node checks, 222 Studio actions, 27 reference rows, 162 score combinations, six reviewed native films, all-four Worker contact review, 101 export payloads, final H/I ABBA 2604 intervals max 16.8 ms, none above 25 ms; bounded cleanup."
+            ],
+            "date": "2026-11-29",
+            "id": "work-e7a8d2222d4fcb2bd466",
+            "result": "Frozen runtime 948195764233bf4d30d7c94d2b80d145c1bb07e8; 2/3/4-robot formations, left/right/split shuffles, transitions, finale/exit, seated Worker with actual contact. Standalone 58025 and independent native-motion review.",
+            "status": "completed",
+            "what": "Six original routines and Phase 1 engineering qualification",
+            "why": "Complete the authorized Phase 1 scope while retaining Phase 2 and separate owner/source gates."
+          }
+        ]
+      },
+      "id": "agent-visualizer-polish-i-i3",
+      "parent_id": "agent-visualizer-polish-i",
+      "status": "completed",
+      "summary": "Six routines, 2/3/4 formations, rhythmic entrances/transitions/finales/exits, rolling/walking and seated Worker articulation; non-author continuous rendered review, immutable preview, NAV/RAM and isolated publication.",
+      "title": "I3 - Core routines and Phase 1 qualification",
+      "type": "stage"
+    },
+    {
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "GPT-6 Astra Pro",
+              "session": null
+            },
+            "event_id": "770cfe08-0be5-5113-9a29-959c6537a90b",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-30T02:19:57.125545+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-polish-i-phase2",
+      "parent_id": "agent-visualizer-polish-i",
+      "status": "planned",
+      "summary": "Reserved: spotlights, beams, fog, late/offbeat dancers, solos, Bell participation/interruptions, advanced random combinations and extended-session qualification. Not assigned for implementation in Phase 1.",
+      "title": "Phase 2 - Theatrical effects and comedic variations",
+      "type": "stage"
     }
   ],
   "profile": "eutonos.tokenslang.board.v1"

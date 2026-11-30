@@ -1,0 +1,91 @@
+{
+  "driverSha256": "ec00b904cbdb1b9de0864e5ba1587e070bd39490b34e42503fe534885c793afa",
+  "host": "splatter",
+  "isolatedReleaseRoot": "C:\\Users\\splat\\agent-visualizer-releases",
+  "mode": "prior-releases",
+  "observedUtc": "2026-11-30T01:42:48.694400+00:00",
+  "passed": true,
+  "standalones": [
+    {
+      "bytes": 13361575,
+      "disabledSource": true,
+      "manifestSha256": "db5599394352062ab07d655da50ea8441196189f1a50059a048c6a53b4e6957c",
+      "path": "C:\\Users\\splat\\agent-visualizer-releases\\av20-a85f798\\codex",
+      "payloadInventoryDigest": "4963f75e325a8af38a092be0eb1fba9ae2c6891b0d312ece65bf1bb0e5131462",
+      "payloads": 79,
+      "pin": "a85f798ef000934022b64dcfaba782e4e99552e2"
+    },
+    {
+      "bytes": 13361575,
+      "disabledSource": true,
+      "manifestSha256": "db5599394352062ab07d655da50ea8441196189f1a50059a048c6a53b4e6957c",
+      "path": "C:\\Users\\splat\\agent-visualizer-releases\\av20-a85f798\\hermes",
+      "payloadInventoryDigest": "4963f75e325a8af38a092be0eb1fba9ae2c6891b0d312ece65bf1bb0e5131462",
+      "payloads": 79,
+      "pin": "a85f798ef000934022b64dcfaba782e4e99552e2"
+    },
+    {
+      "bytes": 13443533,
+      "disabledSource": true,
+      "manifestSha256": "ef83a920a80980f56bacad0c10bf066659be36af99c1936100656af9fb091ce7",
+      "path": "C:\\Users\\splat\\agent-visualizer-releases\\package-f-ed7107d",
+      "payloadInventoryDigest": "38277354fc490bd07f6cccd80336f5ef47f1720d1a301ff1f9de0c0aec503a2d",
+      "payloads": 85,
+      "pin": "ed7107de5d7f3f5db958f51934bb4f55f0b716b4"
+    },
+    {
+      "bytes": 13485726,
+      "disabledSource": true,
+      "manifestSha256": "a420cfdc12cebe52f5a05f104a642e75cefb5719a11c35550f387fcd626a809d",
+      "path": "C:\\Users\\splat\\agent-visualizer-releases\\package-f-f388f79",
+      "payloadInventoryDigest": "afca97df395e3b565e74d7934586e165c57fde4ebf4bd4a6643b80fc3769caa8",
+      "payloads": 88,
+      "pin": "f388f7965dcf217788f050db7e75ed5bad653961"
+    },
+    {
+      "bytes": 13559391,
+      "disabledSource": true,
+      "manifestSha256": "e5c9fc40b0256d9b5403779610722cbb4d7e126c942bfcbfd0000114dbb8e251",
+      "path": "C:\\Users\\splat\\agent-visualizer-releases\\package-g-checkpoint-68e0aab",
+      "payloadInventoryDigest": "87b66592a505d450c614e32f53bf2fcf7a30ad707a3ce894656bd1c1871e2ba8",
+      "payloads": 96,
+      "pin": "68e0aabf0a3d9e3c74cce26ccaa69d6778a697c2"
+    },
+    {
+      "bytes": 13559391,
+      "disabledSource": true,
+      "manifestSha256": "a2f6b0039d6253d0bbac856d7deec3a77ad8b49ba1dde8dd0d61d7ac5dec8910",
+      "path": "C:\\Users\\splat\\agent-visualizer-releases\\package-g-checkpoint-fba1743",
+      "payloadInventoryDigest": "777d094668242ea3ebd4a203fd1fb428a8180493b34b0affd68470438af39fcf",
+      "payloads": 96,
+      "pin": "fba1743572ec0474b24715e1e47d4daaf624acba"
+    },
+    {
+      "bytes": 13582442,
+      "disabledSource": true,
+      "manifestSha256": "34a64b200d87d9fc2e8c5011b6ba952ed4a136821990b96a768d00f6939947a3",
+      "path": "C:\\Users\\splat\\agent-visualizer-releases\\package-g-b12ea00",
+      "payloadInventoryDigest": "bd52710548df858862269d14b2dd8ef140c24b6c491290ad92e5dbc91a3c1b0a",
+      "payloads": 98,
+      "pin": "b12ea00f2a3fdb1818b907c01d720296ae5fb097"
+    },
+    {
+      "bytes": 13588299,
+      "disabledSource": true,
+      "manifestSha256": "082a14a571021531e9a4431372e01e65e5730ff60b78fc27d387bc783487aeae",
+      "path": "C:\\Users\\splat\\agent-visualizer-releases\\package-h-c0a8b4c",
+      "payloadInventoryDigest": "b4ba85938d8ec8d366b0a08a8b5775ba87281b4bb84d029c3252774f330be1d2",
+      "payloads": 98,
+      "pin": "c0a8b4c15de4ae045a6a22e9582397a16da33ec5"
+    },
+    {
+      "bytes": 13590377,
+      "disabledSource": true,
+      "manifestSha256": "bf504b04caab421879c314b14579e882991083e0157061292d24f08f99458fe9",
+      "path": "C:\\Users\\splat\\agent-visualizer-releases\\package-h-1ab0b9c",
+      "payloadInventoryDigest": "1a6d3ea41692a8f046269bb0bd6e08d8c1cc8b7fe6be6174d179eccc27043179",
+      "payloads": 98,
+      "pin": "1ab0b9ca95767dbed7aa8f52d3c8acdf6108b1c9"
+    }
+  ]
+}

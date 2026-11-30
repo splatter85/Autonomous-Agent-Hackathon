@@ -1,0 +1,863 @@
+{
+  "leads": [
+    {
+      "id": "RNAVL-lead-9cb3dbc0d9b6032365",
+      "key": "SRC-visualizer-rig",
+      "paths": [
+        "visualizer/prototype/atmosphere.mjs",
+        "visualizer/prototype/atmosphere.test.mjs",
+        "visualizer/prototype/background-colleagues.mjs",
+        "visualizer/prototype/background-colleagues.test.mjs",
+        "visualizer/prototype/cast-rig.js",
+        "visualizer/prototype/ceiling-impact.mjs",
+        "visualizer/prototype/colleague-exchange.mjs",
+        "visualizer/prototype/country-wardrobe.mjs",
+        "visualizer/prototype/cowboy-hats.mjs",
+        "visualizer/prototype/desk-pop-board.mjs",
+        "visualizer/prototype/desk-pop-shot.mjs",
+        "visualizer/prototype/grips.js",
+        "visualizer/prototype/hat-dressing.mjs",
+        "visualizer/prototype/living-workshop.mjs",
+        "visualizer/prototype/living-workshop.test.mjs",
+        "visualizer/prototype/office-stories.mjs",
+        "visualizer/prototype/pixel-head.js",
+        "visualizer/prototype/pixel-rig.js",
+        "visualizer/prototype/qa/polish-f-cast-check.mjs",
+        "visualizer/prototype/qa/polish-f-colleague-review.mjs",
+        "visualizer/prototype/qa/polish-g-desk-pop-review.mjs",
+        "visualizer/prototype/qa/polish-h-entertainment-review.mjs",
+        "visualizer/prototype/qa/polish-h-office-review.mjs",
+        "visualizer/prototype/qa/polish-h-pixel-eye.mjs",
+        "visualizer/prototype/qa/polish-h-worker-optic.mjs",
+        "visualizer/prototype/receiving-couriers.mjs",
+        "visualizer/prototype/receiving-equipment.mjs",
+        "visualizer/prototype/test-studio-inspector.mjs",
+        "visualizer/prototype/worker-attachments.mjs"
+      ],
+      "recordIDs": [
+        "SRC-visualizer-rig"
+      ]
+    },
+    {
+      "id": "RNAVL-lead-859fc31adcf3432cdb",
+      "key": "SRC-visualizer-sound",
+      "paths": [
+        "visualizer/RUNTIME_DISTRIBUTION.md",
+        "visualizer/prototype/README.md",
+        "visualizer/prototype/app.js",
+        "visualizer/prototype/atmosphere.mjs",
+        "visualizer/prototype/atmosphere.test.mjs",
+        "visualizer/prototype/automatic-dj-core.mjs",
+        "visualizer/prototype/automatic-dj.config.json",
+        "visualizer/prototype/automatic-dj.mjs",
+        "visualizer/prototype/automatic-dj.test.mjs",
+        "visualizer/prototype/c18-dj-library.mjs",
+        "visualizer/prototype/c18-dj-prepare.mjs",
+        "visualizer/prototype/c18-dj-setup.mjs",
+        "visualizer/prototype/country-wardrobe.mjs",
+        "visualizer/prototype/desk-pop-shot.mjs",
+        "visualizer/prototype/music-motion.mjs",
+        "visualizer/prototype/music-motion.test.mjs",
+        "visualizer/prototype/music-setup.html",
+        "visualizer/prototype/music-tags.mjs",
+        "visualizer/prototype/office-story-audio.mjs",
+        "visualizer/prototype/qa/polish-f-music-check.mjs",
+        "visualizer/prototype/qa/polish-h-entertainment-review.mjs",
+        "visualizer/prototype/qa/polish-h-entertainment-workload.mjs",
+        "visualizer/prototype/qa/polish-h-session-review.mjs",
+        "visualizer/prototype/sound.js",
+        "visualizer/prototype/test-studio-catalog.mjs",
+        "visualizer/prototype/test-studio-runtime.mjs"
+      ],
+      "recordIDs": [
+        "SRC-visualizer-sound"
+      ]
+    },
+    {
+      "id": "RNAVL-lead-ea237aac9eb205b1c3",
+      "key": "SURF-operators-workshop",
+      "paths": [
+        "visualizer/prototype/README.md",
+        "visualizer/prototype/app.js",
+        "visualizer/prototype/c18-dj-setup.mjs",
+        "visualizer/prototype/desk-pop-board.mjs",
+        "visualizer/prototype/index.html",
+        "visualizer/prototype/music-setup.html",
+        "visualizer/prototype/physical-status.mjs",
+        "visualizer/prototype/qa/animation-audit/README.md",
+        "visualizer/prototype/qa/animation-audit/catalog.mjs",
+        "visualizer/prototype/qa/polish-f-export-check.mjs",
+        "visualizer/prototype/qa/polish-g-export-recipes.mjs",
+        "visualizer/prototype/qa/polish-g-studio-full-check.mjs",
+        "visualizer/prototype/qa/polish-h-studio-check.mjs",
+        "visualizer/prototype/qa/visual-audit.mjs",
+        "visualizer/prototype/test-studio-catalog.mjs",
+        "visualizer/prototype/test-studio-inspector.mjs",
+        "visualizer/prototype/test-studio-inspector.test.mjs",
+        "visualizer/prototype/test-studio-performers.mjs",
+        "visualizer/prototype/test-studio-runtime.mjs",
+        "visualizer/prototype/test-studio.css",
+        "visualizer/prototype/test-studio.html",
+        "visualizer/prototype/test-studio.mjs"
+      ],
+      "recordIDs": [
+        "SURF-operators-workshop"
+      ]
+    },
+    {
+      "id": "RNAVL-lead-d3c0fd7d4570113645",
+      "key": "visualizer/prototype/music-performance.mjs",
+      "paths": [
+        "visualizer/prototype/music-performance.mjs"
+      ],
+      "recordIDs": []
+    },
+    {
+      "id": "RNAVL-lead-87dc49405d96639b27",
+      "key": "visualizer/prototype/music-performance.test.mjs",
+      "paths": [
+        "visualizer/prototype/music-performance.test.mjs"
+      ],
+      "recordIDs": []
+    }
+  ],
+  "packetID": "RNAVL-packet-046b54086b7ab3a766b10a47",
+  "profile": "eutonos.tokenslang.nav-packet.v1",
+  "qualification": "Read current source. Source-reference entries require direct reading of the exact file/record (in ranges when needed); their text is not included. Report governing source reads in inspectedPaths and referenced record reads in inspectedRecordIDs. Propose record text only; no model/provider or source-write grant.",
+  "recordContext": [
+    {
+      "contentStatus": "inline",
+      "id": "SRC-visualizer-rig",
+      "path": "NAV/SOURCE_FAMILIES.md",
+      "sha256": "cf75c46bcec8eeffc7baf736db9fe2790f77149eefe2ca12492dc4ecbfe85a0d",
+      "text": "### `SRC-visualizer-rig` Find registered rigs, H lighting/weather, head optics and finite effects\n- Kind: source-family\n- Aliases: courier choreography; Bolt Reginald Tank Zip; twelve courier routines; email feeder and gripper; shared equipment geometry; receiving camera priority; P34 camera closeups; cast-specific writing shot; desk and window shots; qualified runtime art; Pixel rig; paper curl; capsule; work choreography; room registration; Aureus seated; finger articulation; contact shadows; C14 contact review; reduced motion; Stop pen; C16 rendered contact; tracked paper and pen; quiet office life; F2 canonical rig rehearsal; walking rolling colleague variants; Lark; Spool; Pip; background-colleagues; copier mouth and banner contacts; simpler grippers; worker-attachments; actual crown mouth and dual grips; cowboy-hats; country-wardrobe; Pixel dressing clip; office-stories; Bell; desk-pop-shot; desk-pop-board; casing depth; muzzle-ray ceiling hit; Package H equipment and courier night inheritance; continuous storm-to-rain paint; confetti room-space release at rim; Pixel visor compositor; Atlas aperture and partial sleep; ordinary companion contact\n- Summary: H applies existing atmosphere filters to actual receiving equipment, rear actors and foreground handoff art without double filtering. Rain/storm paint and wet lighting share the continuous wet envelope. The popper's composed rim starts finite detached paper in room space. The tube keeps its hand owner during return, and completion or interruption clears both owners. Pixel visor blend and Atlas optic work stay bounded to their registered layers and existing attachment geometry. Dedicated QA traces actual contact and teardown on the pinned payloads. Original Lark, Spool and Pip retain distinct plated silhouettes and simpler grippers; a service Spool fills birthday station 4. G exposes actual composed head/shell, mouth and both material grip frames/layers. Seven original hats use physical don/doff, exclusive headwear and reserved hands; Pixel uses a real dressing clip. The smoking story binds lighter/mouth/tray contacts; Bell's reprimand prompts extinguishing. Desk-pop records only a visibly painted shot, moves the gun with gripper recoil, ejects a side casing and derives ceiling impact/fallout from the muzzle ray. Three variants are selected once per occurrence. The digital board has calibrated window lanes, two linked chains, a 10-second hold and complete cleanup. E couriers/equipment and source semantics remain intact.\n- Evidence: visualizer/prototype/background-colleagues.mjs; visualizer/prototype/background-colleagues.test.mjs; visualizer/prototype/living-workshop.mjs; visualizer/prototype/living-workshop.test.mjs; visualizer/prototype/colleague-exchange.mjs; visualizer/prototype/cast-rig.js; visualizer/prototype/pixel-head.js; visualizer/prototype/grips.js; visualizer/prototype/receiving-couriers.mjs; visualizer/prototype/receiving-equipment.mjs; visualizer/prototype/test-studio-inspector.mjs; visualizer/prototype/qa/polish-f-cast-check.mjs; visualizer/prototype/qa/polish-f-colleague-review.mjs; visualizer/prototype/worker-attachments.mjs; visualizer/prototype/pixel-rig.js; visualizer/prototype/cowboy-hats.mjs; visualizer/prototype/country-wardrobe.mjs; visualizer/prototype/hat-dressing.mjs; visualizer/prototype/office-stories.mjs; visualizer/prototype/desk-pop-shot.mjs; visualizer/prototype/desk-pop-board.mjs; visualizer/prototype/ceiling-impact.mjs; visualizer/prototype/qa/polish-g-desk-pop-review.mjs; visualizer/prototype/atmosphere.mjs; visualizer/prototype/atmosphere.test.mjs; visualizer/prototype/qa/polish-h-office-review.mjs; visualizer/prototype/qa/polish-h-entertainment-review.mjs; visualizer/prototype/qa/polish-h-pixel-eye.mjs; visualizer/prototype/qa/polish-h-worker-optic.mjs\n- Related: SRC-visualizer-awareness; JRN-visualizer-av-qualification\n- Review: candidate\n- Revision: b5e64ce65ce545f3c7cff0c0d5891a29e5d4fc13f8c297eaa50e7c74471d5d1b\n\n"
+    },
+    {
+      "contentStatus": "inline",
+      "id": "SRC-visualizer-sound",
+      "path": "NAV/SOURCE_FAMILIES.md",
+      "sha256": "cf75c46bcec8eeffc7baf736db9fe2790f77149eefe2ca12492dc4ecbfe85a0d",
+      "text": "### `SRC-visualizer-sound` Find local music folders, audible Country identity, bass motion and finite sound cues\n- Kind: source-family\n- Aliases: courier footsteps; original receiving foley; feeder motors; scoped receiving cancellation; email latch timing; cast audio; room and surface acoustics; owner listening and fatigue; Workshop sounds; cue timing; Director and Continuity volumes; original foley; printer sound; automatic DJ; independent music; owner track groups; volume slider; ducking; F2 Preview sound; 49 sound auditions; studio cue catalogue; createMusicMeter; real bass attacks; music-only analyser; independent SFX and soundtrack; Idle folder; Work ramping up; Working hard; Country folder; content SHA tags; audible dominant deck; durable byte-backed Blob; cigarette lighter drag Bell extinguish; desk-pop impact continuation; Package H Calm Ramp High Ramp Calm; native 120-second workload playback; four-cast bass response; music Web Lock gate; night Country colleagues; continuous rain audio envelope\n- Summary: H’s ordinary fixture checks actual dominant Calm, Ramp, High, Ramp and Calm playback under authored work, stale pressure and idle recovery. Four-cast audible bass, hidden and mute checks observe the real graph. Country-to-untagged handoff and night colleague contacts preserve busy-hand ownership. The storm-to-rain paint fix follows the existing wet envelope. Workload, reactive pose and Country evidence have separate scope from room/weather bed audition, beat-aligned EQ/echo qualification, physical playback and owner taste. Effects remain original local synthesis with independent effects/music controls. Owner-local setup has Idle, Work ramping up, Working hard and Country directory pickers. Content identity separates workload membership from Country tagging; Country-only tracks use explicit eligibility and bounded interludes. Verified byte-backed Blobs and atomic updates preserve songs after source folders move. getAudibleTrack exposes only an owned running dominant deck with positive output; blocked, suspended, hidden or silent playback cannot start dressing. F's 36-155Hz repeated-bass detector still drives eligible head motion without BPM tags, microphone or another soundtrack. G adds finite lighter, drag, boss, extinguish cues and a witnessed shot/impact; narrow same-occurrence continuation permits fast-rehearsal impact without relaxing unrelated cue exclusion. Disposal/prefix cancellation prevent late sound. Studio auditions are explicit; automatic music stays disabled. Physical listening/fatigue is separate.\n- Evidence: visualizer/prototype/sound.js; visualizer/prototype/automatic-dj.mjs; visualizer/prototype/automatic-dj.test.mjs; visualizer/prototype/music-motion.mjs; visualizer/prototype/music-motion.test.mjs; visualizer/prototype/automatic-dj.config.json; visualizer/prototype/app.js; visualizer/prototype/test-studio-runtime.mjs; visualizer/prototype/test-studio-catalog.mjs; visualizer/prototype/qa/polish-f-music-check.mjs; visualizer/prototype/README.md; visualizer/RUNTIME_DISTRIBUTION.md; visualizer/prototype/automatic-dj-core.mjs; visualizer/prototype/music-tags.mjs; visualizer/prototype/c18-dj-library.mjs; visualizer/prototype/c18-dj-prepare.mjs; visualizer/prototype/c18-dj-setup.mjs; visualizer/prototype/music-setup.html; visualizer/prototype/office-story-audio.mjs; visualizer/prototype/country-wardrobe.mjs; visualizer/prototype/desk-pop-shot.mjs; visualizer/prototype/atmosphere.mjs; visualizer/prototype/atmosphere.test.mjs; visualizer/prototype/qa/polish-h-entertainment-workload.mjs; visualizer/prototype/qa/polish-h-entertainment-review.mjs; visualizer/prototype/qa/polish-h-session-review.mjs\n- Related: SURF-operators-workshop; JRN-visualizer-av-qualification\n- Review: candidate\n- Revision: b5e64ce65ce545f3c7cff0c0d5891a29e5d4fc13f8c297eaa50e7c74471d5d1b\n"
+    },
+    {
+      "contentStatus": "inline",
+      "id": "SURF-operators-workshop",
+      "path": "NAV/SURFACES.md",
+      "sha256": "483dfff566cdb1ce3b97821f840a7d095840a1747486fc123c0140d5ed655f57",
+      "text": "### `SURF-operators-workshop` Use the Workshop, H Studio inspection and source-safe animation captures\n- Kind: surface\n- Aliases: Intake Incoming pipe Outgoing pipe; receiving equipment selectors; Animation Lab delivery preview; unknown route preview; original intake; physical status; Dispatch and Needs review controls; Hermes source badge; Current and Last known; P40 physical indicators; Cinema inspection; workstation preview; robot and room pickers; completion check; review triangle; Animation lab; Sound on; extra intake while writing; pending assignments; fixture badge; maintained observations; music volume; Package F test studio; searchable event inventory; 227 studio events; 200 direct 27 references; replay pause speed; canonical synthetic child; Inspect Scene Worker Receiving Office Gathering; solo inspection; timed bookmark; capture batch; contact sheet; silent Repeat; 234 catalog rows;207 direct27 references; office.country-hat; office.smoke-break; office.desk-pop; eight board bookmarks; four music folder setup; permanent copier; Package H Studio view; Worker and headwear; Face and expression; Hands and prop contacts; Effects and hanging board; entertainment and stories batch; requested versus observed bookmark; canonical native take zero; ordinary companion capture\n- Summary: H expands the same Studio with focused headwear, face, hands, effect and story views and exact forward marks for foreground celebrations. Use the capture gallery and its PNG/contact sheet/JSON controls to inspect real public playback. Studio keeps the authored 207-action and 27-reference controls and source isolation. The audit CLI can select event/cast/room/take and retain native filmstrips or ordinary companion evidence. Ordinary viewer work and camera affordances retain accepted source, ownership and interruption semantics. The isolated nine-module Studio now exposes 207 callable controls and 27 coupled/source references. Cast/room, Play/Replay, Pause/Resume, Stop/Reset, visual speed, canonical Inspect/solo and bounded PNG/contact-sheet/JSON capture remain. Stop/Reset cancels during artwork loading. Country dressing and smoking/Bell have continuous forward recipes; desk-pop has eight marks through flash, recoil/casing, impact, fallout, lowered board, hold, retraction and full stow. Rehearsals isolate source, sandbox, DJ and normal preferences/discoveries. The ordinary viewer retains its permanent copier, source-backed Work controls and tab-lifetime decorative shot count. Use music-setup.html for the four folders; normal control remains Music volume. Country clothing and bass motion follow actual audible playback with work-safe hand ownership.\n- Evidence: visualizer/prototype/test-studio.html; visualizer/prototype/test-studio.css; visualizer/prototype/test-studio.mjs; visualizer/prototype/test-studio-runtime.mjs; visualizer/prototype/test-studio-inspector.mjs; visualizer/prototype/test-studio-inspector.test.mjs; visualizer/prototype/test-studio-catalog.mjs; visualizer/prototype/test-studio-performers.mjs; visualizer/prototype/app.js; visualizer/prototype/index.html; visualizer/prototype/physical-status.mjs; visualizer/prototype/README.md; visualizer/prototype/qa/polish-f-export-check.mjs; visualizer/prototype/music-setup.html; visualizer/prototype/c18-dj-setup.mjs; visualizer/prototype/desk-pop-board.mjs; visualizer/prototype/qa/polish-g-export-recipes.mjs; visualizer/prototype/qa/polish-g-studio-full-check.mjs; visualizer/prototype/qa/polish-h-studio-check.mjs; visualizer/prototype/qa/visual-audit.mjs; visualizer/prototype/qa/animation-audit/README.md; visualizer/prototype/qa/animation-audit/catalog.mjs\n- Related: SRC-visualizer-sound; SRC-visualizer-awareness; JRN-visualizer-av-qualification\n- Review: candidate\n- Revision: b5e64ce65ce545f3c7cff0c0d5891a29e5d4fc13f8c297eaa50e7c74471d5d1b\n"
+    }
+  ],
+  "reportProfile": "eutonos.tokenslang.nav-report.v1",
+  "requiredContext": [
+    {
+      "content": "# Receiving desk architecture\n\nThe receiving desk processes a shipment by comparing its packing slip with the purchase order and dock count. It records the resulting discrepancies and, for email, sends a reply in the same sandbox thread. The [v15 packet](../setup/BUILD_ORDER_MINIMAL_V15.md) gives the Builder the two-input workflow and stage order.\n\n## Roles and controls\n\nThe Builder sets up, tests, repairs and packages the system in its own session. Four persistent Hermes sessions perform the operational work. Intake reviews each outside message and its attachments against the owner's list and writes a work order. The Worker uses the approved order and its [Operator procedures](../runtime/operator/README.md) to do the job and verify the result. The Director advises, and Continuity helps when work stalls or drifts. The Worker owns the Current Objectives record and task transitions. One run switch and a model-free monitor govern automatic continuation. Native permissions and owner STOP remain in effect across the workflow.\n\n## Input and output\n\nMailpit messages and synthetic desk-drop tickets feed one oldest-first inbox. A model-free input program preserves each submission and its files. Intake reviews submissions in order and writes a separate order for each. The Worker matches approved orders by purchase order and shipment IDs, applies the effective revision, and writes a receiving report. Any required email response stays in the original Mailpit thread.\n\nThe integrated check observes the report and sandbox reply at their actual destinations, including an exact duplicate and a cross-route revision. [Current work](../WORK.md) records which checks are still pending.\n\n## Agent Visualizer\n\nThe independent `visualizer/` component is a static browser application. Its four robots share fixed workstation geometry in two rooms. A demonstration reducer owns authored sample outcomes. An observation reducer accepts scoped, sequenced, sanitized facts with per-facet freshness. The work list preserves distinct work receipt, completion, review and transfer identities. [Visualizer campaign](campaigns/AGENT-VISUALIZER/README.md)\n\n### Maintained observations\n\nC16 bounds retained evidence and validates contradictory historical cuts against their original watermark. The version 2 contract adds explicitly observed Worker queue submissions, revisions and claims. The read-only consumer uses a fixed same-origin loopback GET and pins producer, source/run/worker/queue and provenance. It validates each entire batch before updating the display. Original producer generation and expiry govern freshness. Rejected batches preserve last-known facts. A newer covering snapshot can establish a retained replay floor. [Reader contract](../visualizer/prototype/RUNTIME_INTERFACE.md#c16-maintained-publication-reader)\n\nThe checked-in setup starts disabled. An authored fixture exercises the reader. AV16 needs an authorized Builder-owned sanitized cut, passive publication and actual receiving/destination trace. The receiving monitor owns its operational wake decisions. Native board and process evidence give no authority to populate work or queue facts. [C14 architecture](../visualizer/prototype/work-notes/ethos-architecture-c14.md) · [Builder handoff](../visualizer/prototype/work-notes/c16-builder-handoff.md)\n\n### Workshop presentation and music\n\nC16 projects accepted queue evidence into pending-work presentation. Bounded character and office behaviors use the demonstration's attributed events. The automatic DJ runs independently using setup-time track groups and one runtime volume slider. Demonstration pressure can select music groups and bounded pace. Owner music, physical listening and actual-source workload remain subject to the campaign's recorded gates. [C15 design](../visualizer/prototype/work-notes/living-workshop-plan-c15.md) · [C16 recovery and decisions](../visualizer/prototype/work-notes/c16-recovery-closeout.md)\n",
+      "contentStatus": "inline",
+      "path": "docs/ARCHITECTURE.md",
+      "requiredRead": {
+        "path": "docs/ARCHITECTURE.md",
+        "sha256": "ab663be44caf0bac3718ef0d60999cf9e094c2b88419794c09a7ce9697d93bfe",
+        "view": "live-tracked-and-nonignored"
+      },
+      "sha256": "ab663be44caf0bac3718ef0d60999cf9e094c2b88419794c09a7ce9697d93bfe"
+    },
+    {
+      "content": "# ETHOS receiving desk on Hermes Agent\n\nA receiving desk run by four Hermes Agent chats. Supplier email (through a local Mailpit sandbox) and desk drops land in one inbox. **Intake**, which can only read and write files, turns each item into a work order. The **Worker** reconciles the packing slip, purchase order and dock count, writes a receiving report and replies in the same email thread. The **Director** advises and **Continuity** watches for stalls. A model-free monitor wakes the roles. An owner STOP halts the desk.\n\n## Quick start (Windows)\n\nStatus: tested in parts, not yet as a whole. `Setup.cmd` was run without Mailpit. `setup/enroll.py` was run end to end against a throwaway Hermes home with no model key. The sample email send was tested with a stand-in SMTP server. `Setup.cmd --start` was run end to end (without Mailpit) against a throwaway Hermes home with its own gateway and a stand-in model server: READY, a second run that reused everything, and a run under an owner STOP that left it in place; no real model has answered its enrollment messages yet. The watcher, monitor and roles are the ones from the live runs. Nobody has yet followed this path with a real key on a clean machine, and the setup time is an estimate.\n\n**You need:**\n- Windows 10 or 11.\n- 64-bit Python 3.12 or newer, on PATH as `python`. Tested on 3.12.11 and 3.14.\n- Hermes Agent v0.23.4 (Nous Research, <https://github.com/NousResearch/hermes-agent>, tag `v0.23.4`, revision `8fc037444731`), installed by its own instructions. Other versions are UNVERIFIED.\n- Docker Desktop, for the Mailpit email sandbox.\n- Internet access, for `pip` and the Mailpit image.\n- Your own model key. By default all four roles use OpenRouter `deepseek/deepseek-v4.1-flash`, the route the live runs used. Choose another with `enroll.py --provider ... --model ...`.\n\nKeys go into Hermes (`hermes model`), never into this repository; see [.env.example](.env.example).\n\n**Time:** about 20 to 30 minutes if Python, Hermes and Docker are already installed (estimate). A clean machine needs about 30 to 60 minutes more for Docker Desktop with WSL2. One sample takes a few minutes of model time; the live run of the same case took about 4 minutes from capture to closed task.\n\nUse a Command Prompt (`cmd`) in the repository root. In PowerShell, type `.\\Setup.cmd`. `Setup.cmd` prints every later command with its exact Python and absolute paths; you can copy those lines instead of the ones below.\n\n**One command (primary path):**\n\n1. Clone this repository (`git clone --depth 1 <repository URL>`) and `cd` into it.\n2. `hermes model`: choose **OpenRouter** and enter your OpenRouter key (or another provider; then add `--provider NAME --model MODEL` below).\n3. `Setup.cmd --start` (options: `--desk PATH`, default `..\\agentware-desk`; `--smtp-port N` to pin Mailpit's SMTP port when Setup starts Mailpit; `--permissions full|standard`; `--timeout SECONDS`, default 900). One Mailpit sandbox (Compose project `agentware-v15-ethos`) and its desk mailbox serve one desk: Setup reuses a running one as it is and refuses `--smtp-port` that differs from it rather than recreate it; run a second desk on another machine, or stop the first desk and its Mailpit first. `Setup.cmd --start --dry-run` shows the plan and changes nothing. After Setup's own checks and Mailpit it:\n   - enrolls the four roles (`setup\\enroll.py --qualified-notes`), creates the per-desk owner key in `%USERPROFILE%\\.ethos-owner` (outside the repository and the desk; it is never printed), and holds the fresh desk so Run stays **off**;\n   - reads every session back through the Hermes gateway (provider, model, reasoning effort, working folder, tools) and checks the permissions: by owner decision Worker, Director and Continuity are unrestricted with no role guard (`--permissions full`, the default); Intake keeps its guard `ethos-intake-scope`. `--permissions standard` adds the optional role guard;\n   - starts one inbox watcher and one monitor supervisor, hidden (logs in `<desk>\\.start\\`); a running one is reused, never doubled;\n   - sends each role one enrollment message through the Hermes gateway: the Worker checks Current Objectives, its role and skill menu and reports any access problem; then all four wait for Run;\n   - waits, with progress lines, until all four messages are consumed and completed, every role is idle and no approval is open, then prints `READY` with the next commands (`READY WITH WARNINGS` if a role reports an access problem: fix it before you sign start). The setup record is `<desk>\\.start\\start-report.json`.\n\n   If a step fails it prints `START FAILED at step \"...\"` and the command to run next. Running `Setup.cmd --start` again is safe: it reuses the enrollment, the processes and the messages already delivered, never turns Run on, sends no enrollment message once Run is on, and leaves an owner STOP (and the role notes under it) exactly as it is. A message whose delivery is uncertain is not resent while it could still arrive; it is sent again only once the Hermes store shows it never arrived (still absent after 10 minutes while the session exists). A failed turn is tried 3 times in each run, so a rerun tries again.\n\n   The Intake profile `agentware-v15-work-intake` is made during step 3, so its key cannot be entered before it. If the Intake enrollment turn fails for want of a key (`START FAILED ... the intake enrollment message was tried 3 times`), run `hermes -p agentware-v15-work-intake model`, enter the key, and run the same `Setup.cmd --start` again: it reuses the enrollment and tries the Intake message again.\n4. Sign Run: the `owner_controls.py ... sign-control --action start` line READY prints. The monitor applies it within a few seconds.\n5. Send the sample and watch it finish: `python -B setup\\sample.py --desk ..\\agentware-desk`, then the same with `--check` (what to look at: step 10 below).\n\n**The same by hand** (what `--start` does, step by step):\n\n1. Clone this repository (`git clone --depth 1 <repository URL>`) and `cd` into it.\n2. `Setup.cmd`. Run `Setup.cmd --dry-run` first to see what it would do. It checks Python, installs [requirements.txt](requirements.txt) into that Python, and checks Hermes and Docker. It then prepares a desk at `..\\agentware-desk` (`--desk PATH` to choose another), starts Mailpit on loopback only, and writes `<desk>\\mail.json`. On failure it names the step and the next action.\n3. `hermes model`: choose **OpenRouter** and enter your OpenRouter key; enroll uses OpenRouter by default. If you choose another provider here, pass that same provider and one of its models to enroll in step 4 (`--provider NAME --model MODEL`). Enroll warns when the provider `hermes model` names differs from the one it will use.\n4. `python -B setup\\enroll.py --desk ..\\agentware-desk --qualified-notes`. Run it with `--dry-run` first to see every command; the dry run also makes enroll's read-only checks. Enroll creates the Intake profile `agentware-v15-work-intake` and the four role sessions, writes `<desk>\\role-routes.json` and `<desk>\\role-bindings.json` from what Hermes reports back, installs and enables the Intake guard plugin (`ethos-intake-scope`), and only then publishes the role notes. It makes no model call and leaves the desk off.\n   - By owner decision (2026-11-29) the Worker, Director and Continuity have unrestricted tool and file access on the machine (terminal, files, web), so they can fix whatever blocks the work; their rule books and the owner's list still govern what they may do. Enroll therefore does not install the role guard `ethos-role-scope`. `--role-guard` installs and enables it as an optional hardening step that confines those three roles to an allow-list; see [SAFETY.md](SAFETY.md).\n   - `--qualified-notes` lets the roles act once Run is on. Enroll checks every session against Hermes's readback but does not run a guard dispatch probe; without the flag the notes are held and the roles stay on standby. To switch held notes to qualified later, run enroll again with `--resume --qualified-notes`.\n   - `<desk>\\role-routes.json` is the route authority for this desk; `runtime\\ethos\\role-routes.json` in the repository is only the live desk's plan.\n   - Enroll refuses if the Intake profile already exists, or if the Intake guard (or, with `--role-guard`, the role guard) already has settings for another desk: this machine may host a desk, and enrolling would take over its guards. Without `--role-guard` enroll does not read or change any role-guard settings. Use a machine or Hermes home without one; `--reuse-existing` overrides this only on purpose.\n   - If a step fails, enroll names it and prints the command to finish: the same command with `--resume`. Every step after the sessions are made is safe to repeat.\n5. `hermes -p agentware-v15-work-intake model`: enter your key for the Intake profile too.\n6. Turn the desk on: `python -B runtime\\ethos\\objectives.py --root ..\\agentware-desk run --owner-input \"judge setup\" --reason \"Process the sandbox sample.\"`\n7. Terminal A, the inbox watcher. Use the Mailpit address from `<desk>\\mail.json`. It must be `watch`, not `scan`: the reply's From address comes from the watcher.\n   `python -B runtime\\ethos\\inbox.py --root ..\\agentware-desk --mailpit http://127.0.0.1:PORT --mailbox receiving-desk@agentware.local watch`\n8. Terminal B, the monitor: `python -B runtime\\ethos\\monitor.py --root ..\\agentware-desk --supervise`\n9. Send the sample: `python -B setup\\sample.py --desk ..\\agentware-desk`. It sends one synthetic shipment email with a packing slip from a known supplier, and puts the purchase order and dock count in `<desk>\\records\\PO-OP3-761\\`. No web research is needed. Once the desk has captured the sample, a second run refuses; `--again` sends another copy, which becomes a second work item.\n10. Watch it finish: `python -B setup\\sample.py --desk ..\\agentware-desk --check`. Then look at:\n    - the report, `<desk>\\output\\receiving-report-PO-OP3-761.md`;\n    - the reply, `<desk>\\output\\replies\\NNNNNN.eml`, also in the Mailpit web UI (the `mailpit_http` address), threaded under the original;\n    - Intake's order, `<desk>\\work-orders\\NNNNNN\\order.md`;\n    - the monitor's decisions, `python -B runtime\\ethos\\monitor.py --root ..\\agentware-desk --status`;\n    - the four role chats in Hermes Desktop.\n\n**Stop:**\n- Owner STOP: `python -B runtime\\ethos\\objectives.py --root ..\\agentware-desk stop --reason \"owner stop\"`, or type `stop` in the Worker chat. Only an owner `start` releases a STOP; see [Owner controls](runtime/ethos/README.md#owner-controls).\n- Stop the processes: `monitor.py --root ..\\agentware-desk --stop` and `inbox.py --root ..\\agentware-desk stop`.\n- Stop Mailpit: `docker compose -p agentware-v15-ethos -f runtime\\ethos\\compose.yaml down`.\n- Remove the guards: `hermes -p agentware-v15-work-intake plugins disable ethos-intake-scope`, and, only if you enrolled with `--role-guard`, `hermes plugins disable ethos-role-scope`. The role guard acts only on the three enrolled role sessions; your other chats pass through it. Do not run these on a machine that also hosts a live desk: the plugins are per Hermes profile, so this disables that desk's guards too.\n\nAfter a reboot, run `hermes gateway ensure` and `hermes -p agentware-v15-work-intake gateway ensure` (or open Hermes Desktop) before starting the monitor. If Docker gives Mailpit new ports, `Setup.cmd` warns, and you must correct `<desk>\\mail.json` yourself.\n\n`Setup.cmd --verify` changes nothing. It checks Python, the packages, the repository files and the Hermes version, reports what the desk holds, and runs both unit suites.\n\n**More:**\n- [AGENT.md](AGENT.md): roles, tools and permission scope.\n- [SAFETY.md](SAFETY.md): controls, STOP scope and limits.\n- [runtime/ethos/README.md](runtime/ethos/README.md): desk programs, monitor and owner controls.\n- Run evidence: [docs/evidence/](docs/evidence/) for the live Stage 1 to 3 runs, and [tests/trap-pack/](tests/trap-pack/) for the Trap Pack results.\n- [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [LICENSE](LICENSE) (MIT).\n\nTrack: to be confirmed by the owner. Observed run cost: unknown.\n\nTrap Pack credit: the official test cases are the \"Agentware 2026 Trap Pack, Hackathon Raptors\", licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We added our own cases.\n\n## How this was built\n\nThis repository also holds the prompts and rule books the desk was built from with a fresh Hermes Builder. A judge does not need this section to run the sample.\n\n### Start the build\n\n1. Open a fresh, ordinary Hermes Builder session in this checkout.\n2. Use [build order v15](setup/BUILD_ORDER_MINIMAL_V15.md) for the sequence and the [rule books and owner list](setup/contracts).\n3. Give the same Builder every build prompt unchanged, one at a time. Wait for the current stage's handoff before giving it the next prompt. The Builder equips and tests the persistent Worker, which does the receiving jobs.\n\n| Stage | What it builds or checks |\n| --- | --- |\n| [1. Set up ETHOS](setup/PROMPT_01_SETUP_ETHOS_V0_25.md) | Set up Worker, Director, Continuity, and Intake in separate sessions, along with the inbox and monitor. |\n| [2. Build the Operator](setup/PROMPT_02_BUILD_OPERATOR_V0_14.md) | Equip the same Worker and exercise the Operator on a synthetic task. |\n| [3. Build the receiving skills](setup/PROMPT_03_BUILD_SKILLS_V0_10.md) | Install skills for reconciling shipments, writing reports, and replying to email. |\n| [3B. Build the resilience skills](setup/PROMPT_03B_RESILIENCE_SKILLS_V0_4.md) | Install skills for working from approved orders and handling incomplete or untrusted data. |\n| [4. Test the full workflow](setup/PROMPT_04_TEST_AND_REPAIR_V0_11.md) | Check both intake routes, overlap cases, recovery, and owner controls. |\n| [5. Package for judges](setup/PROMPT_05_PACKAGE_FOR_JUDGES_V0_4.md) | Package the tested build, setup instructions, and run evidence. |\n\n## Email sandbox\n\n[Mailpit](https://mailpit.axllent.org/) is the local email sandbox for the receiving desk. It captures both the supplier's test email and the Worker's reply.\n\n1. `setup/sample.py` sends a sample shipment notice with a packing slip to the desk mailbox (`receiving-desk@agentware.local`) through Mailpit's SMTP server.\n2. The inbox watcher picks up the message through the Mailpit API. Intake reviews it and gives the Worker a work order.\n3. Check the receiving report against the purchase order and dock count. Open Mailpit to verify the Worker's reply in the same thread.\n\nPrompt 1 connects the sandbox inbox. Prompt 3 builds the receiving and reply workflow. Prompt 4 tests the full path from email to report and reply.\n\n## Record the results\n\nSave the run trace and model usage for each build stage. Track the total build cost separately from the cost of one receiving test run.\n\n## Visualizer\n\nThe Operator's Workshop shows four selectable robots at the same desk in two rooms. Expand an assignment in the Work list to read its history. A green check marks completion, and an amber triangle marks an unresolved review. The preview plays demonstration work cycles and has no live runtime connection.\n\nFrom the repository root, start a local static server.\n\n```sh\ncd visualizer\npython -m http.server 8000 --bind 127.0.0.1\n```\n\nOpen [the local workstation](http://127.0.0.1:8000/prototype/). See the [visualizer overview](visualizer/README.md) and [prototype guide](visualizer/prototype/README.md).\n\nVisualizer development and qualification are tracked in the [Agent Visualizer campaign](docs/campaigns/AGENT-VISUALIZER/README.md) and [checkpoint ledger](visualizer/CHECKPOINTS.md). The native [work board](docs/WORK_ITEMS.md) keeps the receiving-desk build and visualizer work separate.\n",
+      "contentStatus": "inline",
+      "path": "README.md",
+      "requiredRead": {
+        "path": "README.md",
+        "sha256": "dca21d7e7784549529d0c3c1c18973250fc75fc779585d824a2a8a5637cd9434",
+        "view": "live-tracked-and-nonignored"
+      },
+      "sha256": "dca21d7e7784549529d0c3c1c18973250fc75fc779585d824a2a8a5637cd9434"
+    }
+  ],
+  "retry": 0,
+  "rules": [
+    "Mechanical evidence supplies leads, not meaning.",
+    "Inspect current source before making a semantic claim.",
+    "Disposition every issued lead exactly once.",
+    "Return one semantic item per proposed record; bundled records are invalid.",
+    "Discovery and semantic acceptance are separate acts.",
+    "Model agreement is evidence, not truth.",
+    "Earlier sweep artifacts are provisional and may be revised, split, rejected, or strengthened by later source-backed sweeps.",
+    "A retry narrows repair work when useful; exhausted or incomplete packets close unresolved and do not block later sweeps."
+  ],
+  "runID": "package-i-phase1-final-20261130",
+  "sourceCommit": "190fae89116718d9b8393a48fa4784ef6cae9e10",
+  "sourceFingerprint": "aad12a0e3c21fc30c5472d4fba0c2ddf5c821b2d5e3a9e2831471caf62c03f89",
+  "sourceRoutes": [
+    {
+      "bytes": 11101,
+      "clues": [],
+      "cluesStatus": "inline",
+      "path": "visualizer/RUNTIME_DISTRIBUTION.md",
+      "sha256": "409e5a28f9a3c436d205787cb1088a44abd07c77feb73dafc25058f739d5b384"
+    },
+    {
+      "bytes": 34964,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/README.md",
+      "sha256": "386ce2cdd52a4a3646ffe139c95f948dac5244a4ef42d90d9c276f580ebfcff4"
+    },
+    {
+      "bytes": 137180,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/app.js",
+      "sha256": "b972c1396692af26e159d0be48f48427e8a367bd1743c2aa0c4320d7cfe8cf92"
+    },
+    {
+      "bytes": 27601,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/atmosphere.mjs",
+      "sha256": "6203764c217f7720ce3d3fb29cb0e312712d24600ed9441c3cf146ba7fa34402"
+    },
+    {
+      "bytes": 7578,
+      "clues": [
+        "import test from 'node:test';",
+        "import assert from 'node:assert/strict';",
+        "import {DAY_LENGTH_MS,START_HOUR,lightAt,sunGeometry,weatherAt,weatherChoices,ROOM_EVENTS,createAtmosphereDirector,synthesizeWe",
+        "import {createWorkshopSound} from './sound.js';"
+      ],
+      "cluesStatus": "inline",
+      "path": "visualizer/prototype/atmosphere.test.mjs",
+      "sha256": "ca59ee61f81d40dd2cca35c407c061cc75830abdc643bb0f00bba39a410251c8"
+    },
+    {
+      "bytes": 12496,
+      "clues": [
+        "import {DJ_GROUPS, MUSIC_FOLDER_LIMIT, MUSIC_TAGS, PERFORMANCE_GENRES, readTagSelection} from './music-tags.mjs';",
+        "export {DJ_GROUPS} from './music-tags.mjs';",
+        "export const DJ_POLICY = Object.freeze({",
+        "\nexport function createWorkloadEnergy(policy = DJ_POLICY) {",
+        "\n  function observe(value, now, { allowScopeReturn = false } = {}) {",
+        "\n  function update(now) {",
+        "\nfunction readTiming(value) {",
+        "\nfunction readTrim(value) {"
+      ],
+      "cluesStatus": "inline",
+      "path": "visualizer/prototype/automatic-dj-core.mjs",
+      "sha256": "5d0e325c0d748008b9d8959e66036e4dc4517d384b7ec8803202a50997a3e48c"
+    },
+    {
+      "bytes": 101,
+      "clues": [],
+      "cluesStatus": "inline",
+      "path": "visualizer/prototype/automatic-dj.config.json",
+      "sha256": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f"
+    },
+    {
+      "bytes": 30760,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/automatic-dj.mjs",
+      "sha256": "22716a58d395f9003d30558ea4f7ef6c21b502ab1c6b77bb3879a46f673ff235"
+    },
+    {
+      "bytes": 30058,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/automatic-dj.test.mjs",
+      "sha256": "14feb1793f4797b164761157f0dce6a11fa7ea41cfbfbb466bf358e3f908f762"
+    },
+    {
+      "bytes": 16353,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/background-colleagues.mjs",
+      "sha256": "2df57b98b5235489ff3fd449f57233839ff4cb2e9e7a251ed1d0e0f567f7ffcd"
+    },
+    {
+      "bytes": 4725,
+      "clues": [
+        "import test from 'node:test';",
+        "import assert from 'node:assert/strict';",
+        "import {COLLEAGUE_DESIGNS,colleagueFeet,mountColleague} from './background-colleagues.mjs';",
+        "  class Element {",
+        "  class Element{"
+      ],
+      "cluesStatus": "inline",
+      "path": "visualizer/prototype/background-colleagues.test.mjs",
+      "sha256": "3df1925749659082d204990fb6384d78306f933cd12c493990728d8c4f8707c5"
+    },
+    {
+      "bytes": 5183,
+      "clues": [
+        "import {DJ_AUDIO, DJ_GROUPS, validateDjConfig} from './automatic-dj-core.mjs';",
+        "import {MUSIC_FOLDERS, MUSIC_FOLDER_LIMIT, MUSIC_TAGS} from './music-tags.mjs';",
+        "export const emptyMusicManifest = () => ({version:1,groups:{calm:[],ramp:[],high:[]},tracks:[]});",
+        "\nfunction openLibrary(signal) {",
+        "\nexport async function readLocalDjManifest(signal) {",
+        "\nexport async function readLocalDjBytes(track, signal) {",
+        "export async function saveLocalDjGroups(changes,{countryDuring, tagDuring={}}={}) {"
+      ],
+      "cluesStatus": "inline",
+      "path": "visualizer/prototype/c18-dj-library.mjs",
+      "sha256": "f3a04339e98298111fad25503f02e3a8a361777e13ea02add66355c2251aec78"
+    },
+    {
+      "bytes": 4790,
+      "clues": [
+        "import {DJ_AUDIO, verifyBeatGrid} from './automatic-dj-core.mjs';",
+        "export function isSupportedMusicFile(file) {",
+        "export function measurePulseGrid(buffer) {",
+        "\nexport async function prepareLocalTrack(file, context) {"
+      ],
+      "cluesStatus": "inline",
+      "path": "visualizer/prototype/c18-dj-prepare.mjs",
+      "sha256": "a1c227141ac02b8c77c49b3d975d2206bdfb82aab75f41792c2bcbdf40e33609"
+    },
+    {
+      "bytes": 5246,
+      "clues": [
+        "import {DJ_GROUPS, MUSIC_FOLDERS, MUSIC_FOLDER_LIMIT, MUSIC_TAGS} from './music-tags.mjs';",
+        "import {emptyMusicManifest, readLocalDjManifest, saveLocalDjGroups} from './c18-dj-library.mjs';",
+        "import {isSupportedMusicFile, prepareLocalTrack} from './c18-dj-prepare.mjs';",
+        "\nfunction showConfig(config) {"
+      ],
+      "cluesStatus": "inline",
+      "path": "visualizer/prototype/c18-dj-setup.mjs",
+      "sha256": "e467ace2e6e1982f03c8a5c3e1949cc128a2bb03a736e6b4e2bf3ade906d2300"
+    },
+    {
+      "bytes": 22569,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/cast-rig.js",
+      "sha256": "31f14b1caeceecec1ce25c34b08d5e7202e6907a94d8ab65a3c7d45b5893a4d4"
+    },
+    {
+      "bytes": 3601,
+      "clues": [
+        "\nexport const CEILING_IMPACT_DELAY_MS = 128;",
+        "\nexport function ceilingAim(room) {",
+        "\nexport function ceilingHit(muzzle, forward, edge) {",
+        "\nfunction append(parent, tag, attributes) {",
+        "export function mountCeilingImpact(parent, hit) {"
+      ],
+      "cluesStatus": "inline",
+      "path": "visualizer/prototype/ceiling-impact.mjs",
+      "sha256": "aa869271b3c5657459c8aee886d3930c13065adead02476f5a47bb7200a7a3c2"
+    },
+    {
+      "bytes": 1376,
+      "clues": [
+        "export function colleagueFrame(progress,character,walking,base={}){"
+      ],
+      "cluesStatus": "inline",
+      "path": "visualizer/prototype/colleague-exchange.mjs",
+      "sha256": "18c69722d546e14481a2345825dd4c9bbcd4301449cba84903f4b66fd07f9697"
+    },
+    {
+      "bytes": 7579,
+      "clues": [
+        "import {cowboyHatSpec,mountCowboyHat} from './cowboy-hats.mjs';",
+        "import {planHatDressing,mountDressingClip} from './hat-dressing.mjs';",
+        "import {pixelContact,smoothstep} from './motion.js';",
+        "function brimPoint(matrix,brim){",
+        "function segment(points,u,keys){",
+        "export function planBrimReach({character,basePose,attachments,brim,resolveContact}){",
+        "\nfunction mount(node,parent,before=null){",
+        "function carry(node,contact,brim,matrix,fold){"
+      ],
+      "cluesStatus": "inline",
+      "path": "visualizer/prototype/country-wardrobe.mjs",
+      "sha256": "36f2d2ecfbcef0ad94f8fee626b5be9497e83f65d33aea72c602bf58744db02e"
+    },
+    {
+      "bytes": 11989,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/cowboy-hats.mjs",
+      "sha256": "a25477d0302168945dc6b28590b9c6f1fda2e272aa2ab406f3ea6552b4d03ef2"
+    },
+    {
+      "bytes": 9432,
+      "clues": [
+        "function rimAt(rim,x){",
+        "function add(p,tag,attrs={},label){",
+        "function gradient(defs,id,stops,horizontal=false){",
+        "function chain(parent,side){",
+        "function build(parent,room){",
+        "\nexport function createDeskPopBoard({parent}){",
+        "  function clear(){art?.root.remove();art=null;current=null;}",
+        "  function snapshot(){"
+      ],
+      "cluesStatus": "inline",
+      "path": "visualizer/prototype/desk-pop-board.mjs",
+      "sha256": "f12e0fbedc62eaec5c1038aaa798b7609b6b8204573db400155c084b012aa150"
+    },
+    {
+      "bytes": 9982,
+      "clues": [
+        "import {propAtGrip,smoothstep} from './motion.js';",
+        "import {ceilingAim,ceilingHit,CEILING_IMPACT_DELAY_MS,mountCeilingImpact} from './ceiling-impact.mjs';",
+        "\nexport const DESK_POP_DURATION_MS=4000;",
+        "export const DESK_POP_SHOT_MS=1850;",
+        "export const DESK_POP_VARIANTS=cuts.length;",
+        "function add(parent,tag,attrs){",
+        "function artFor(scene,id){",
+        "function solvePose(side,target,base,resolve){"
+      ],
+      "cluesStatus": "inline",
+      "path": "visualizer/prototype/desk-pop-shot.mjs",
+      "sha256": "ab4d494666a85bd5f66ef14296c3c65cfc8839d908a46d91bc4be85add7a4edb"
+    },
+    {
+      "bytes": 10060,
+      "clues": [
+        "export const GRIP_MODES = Object.freeze([\"open\", \"sheet\", \"pen\", \"capsule\", \"thumbs-up\"]);",
+        "\nfunction clamp01(value) {",
+        "\nfunction between(a, b, t) {",
+        "function frame(a, b) {",
+        "\nfunction drawUprightThumb({outline, plates, highlights, jointBearing}, points) {",
+        "\nexport function createHandGrip({ side, wrist, spec, handClip, sourceId, jointFill, node, pathClip, setMatrix }) {",
+        "\n  function update(nextMode, nextAmount) {"
+      ],
+      "cluesStatus": "inline",
+      "path": "visualizer/prototype/grips.js",
+      "sha256": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43"
+    },
+    {
+      "bytes": 6086,
+      "clues": [
+        "import {pixelContact, smoothstep, solveContact} from './motion.js';",
+        "\nfunction poseAt(frames, amount) {",
+        "export function planHatDressing({basePose = {}, crown, brim = {x:34, y:0}}) {",
+        "\n  function sample(progress) {",
+        "\n    function placement(grip, crownNow = crown) {",
+        "\nfunction svg(parent,tag,attrs) {",
+        "export function mountDressingClip(parent) {",
+        "  function set({handle,tip,closed,visible}) {"
+      ],
+      "cluesStatus": "inline",
+      "path": "visualizer/prototype/hat-dressing.mjs",
+      "sha256": "23525be3b25fb27cbe62df6cf2e73ba5110bf7499528f3ec57d9328c1c8354a6"
+    },
+    {
+      "bytes": 24256,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/index.html",
+      "sha256": "ad38a6bf5205eccd9a8d078cd386a48f1c5144abbf25bfd52d1f88cdf68ae5e2"
+    },
+    {
+      "bytes": 38051,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/living-workshop.mjs",
+      "sha256": "dd29caa51f292c5c0e7b79c89f3607c2a4a0b01c78eacb26e38b7bf13e936bd2"
+    },
+    {
+      "bytes": 6428,
+      "clues": [
+        "import test from 'node:test';",
+        "import assert from 'node:assert/strict';",
+        "import {createLifePolicy,partyConfettiFrame} from './living-workshop.mjs';"
+      ],
+      "cluesStatus": "inline",
+      "path": "visualizer/prototype/living-workshop.test.mjs",
+      "sha256": "55830230ca76a6a5b4e3c69e697be28c3497c050c00f369286d098bb4a75398c"
+    },
+    {
+      "bytes": 2912,
+      "clues": [
+        "export function createBassPulse() {",
+        "  function reset() {",
+        "  function sample(time, level) {",
+        "\nexport function createMusicMeter(context, source) {",
+        "  function sample() {",
+        "  function disconnect() {"
+      ],
+      "cluesStatus": "inline",
+      "path": "visualizer/prototype/music-motion.mjs",
+      "sha256": "03467f90a8a2b4ab30def3c794f9330ca8dbcf95096652b74a07e49dbdae5991"
+    },
+    {
+      "bytes": 2782,
+      "clues": [
+        "import test from 'node:test';",
+        "import assert from 'node:assert/strict';",
+        "import {createBassPulse,createMusicMeter} from './music-motion.mjs';",
+        "\nfunction observe(onsets,{level=.18,steady=0,offset=0}={}) {"
+      ],
+      "cluesStatus": "inline",
+      "path": "visualizer/prototype/music-motion.test.mjs",
+      "sha256": "e78fc9c90212ca858a659bd993f8f8c2c176ddc2c0bbe4c012eb062f58ad1cdd"
+    },
+    {
+      "bytes": 21039,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/music-performance.mjs",
+      "sha256": "a680c0c1611bfa56b7f002838cfddbc093af79ee46950344d063875015d5a4aa"
+    },
+    {
+      "bytes": 9803,
+      "clues": [
+        "import test from 'node:test';",
+        "import assert from 'node:assert/strict';",
+        "import {PERFORMANCE_ROUTINES,PERFORMANCE_ENTRANCES,PERFORMANCE_FORMATIONS,makePerformanceScore,samplePerformanceScore,createMus",
+        "  class Element{"
+      ],
+      "cluesStatus": "inline",
+      "path": "visualizer/prototype/music-performance.test.mjs",
+      "sha256": "1f18372c30e902e57b5a7b82e322a7ae38c28da8ee4365fc03cec0508509b7a9"
+    },
+    {
+      "bytes": 2133,
+      "clues": [],
+      "cluesStatus": "inline",
+      "path": "visualizer/prototype/music-setup.html",
+      "sha256": "25822057d857553bf5dd3fc1dab96d63729d99c28d83ecfe838d4843bf843f01"
+    },
+    {
+      "bytes": 1278,
+      "clues": [
+        "export const DJ_GROUPS = Object.freeze(['calm','ramp','high']);",
+        "export const PERFORMANCE_GENRES = Object.freeze(['boy-band','k-pop']);",
+        "export const MUSIC_TAGS = Object.freeze(['country', ...PERFORMANCE_GENRES]);",
+        "export const MUSIC_FOLDERS = Object.freeze({",
+        "export const MUSIC_FOLDER_LIMIT = 20;",
+        "export const ORDINARY_TRACKS_PER_INTERLUDE = 2;",
+        "\nexport function readTagSelection(value, knownIds, tag) {",
+        "\nexport function readCountrySelection(value, knownIds) {"
+      ],
+      "cluesStatus": "inline",
+      "path": "visualizer/prototype/music-tags.mjs",
+      "sha256": "be444871036843b9f39807275192790c394ae0572d20d2f486b248a2302c37fd"
+    },
+    {
+      "bytes": 15722,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/office-stories.mjs",
+      "sha256": "05c993708ce82fc524b5d1d9f3325d18e9f5ab557033aced53613d11ab4d28f9"
+    },
+    {
+      "bytes": 1767,
+      "clues": [
+        "function swell(t,length,attack,release) {",
+        "function ring(t,frequency,decay) {",
+        "\nexport const officeStorySamples=Object.freeze({"
+      ],
+      "cluesStatus": "inline",
+      "path": "visualizer/prototype/office-story-audio.mjs",
+      "sha256": "db579ad33a5bbff54cc48bc35ab3d7a560c527b680fa167f8d584c5696a6095e"
+    },
+    {
+      "bytes": 3932,
+      "clues": [
+        "export const STATUS_TARGETS=Object.freeze([",
+        "\nexport function createPhysicalStatus({svg,container,buttons}){",
+        " function project({force=false}={}){",
+        " function labels(values,selected){"
+      ],
+      "cluesStatus": "inline",
+      "path": "visualizer/prototype/physical-status.mjs",
+      "sha256": "d24f0d33db336cf2e808b5e72f92e7bc7b27bb08f98bc919985b1ef61c5ea412"
+    },
+    {
+      "bytes": 11324,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/pixel-head.js",
+      "sha256": "964e3ef820a4cdbe2bff31f45deeda55cede2ae1fc34cf78deb6619338077305"
+    },
+    {
+      "bytes": 15449,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/pixel-rig.js",
+      "sha256": "798ebab1e7fc03c1c7fed650bc1874b6a99f8efa73d178d55f0c2d92f748bd68"
+    },
+    {
+      "bytes": 9699,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/qa/animation-audit/README.md",
+      "sha256": "2b299be5e6fa4f43d3dacdeb5f2ad3e477a745bd2484a60e1b99bff6fc43aee3"
+    },
+    {
+      "bytes": 7488,
+      "clues": [
+        "import {STUDIO_EVENTS,STUDIO_MODULES} from '../../test-studio-catalog.mjs';",
+        "import {CAPTURE_RECIPES} from '../../test-studio-inspector.mjs';",
+        "import {weatherChoices} from '../../atmosphere.mjs';",
+        "export const CAST=['pixel','nexus','atlas','aureus'];",
+        "export const ROOMS=['bright','study','observatory','conservatory'];",
+        "export const CATEGORIES=[...STUDIO_MODULES.map(x=>x.id),'combined'];",
+        "export const COMPANIONS=['combined.source-interruption','combined.source-waiting','combined.rotation',",
+        "export function inventory(){"
+      ],
+      "cluesStatus": "inline",
+      "path": "visualizer/prototype/qa/animation-audit/catalog.mjs",
+      "sha256": "6457553837c3b0380f5df7ff3f198a8b9273cad5254330e57490a0ce2bc36b65"
+    },
+    {
+      "bytes": 14513,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/qa/polish-f-cast-check.mjs",
+      "sha256": "7233dcc5a24ff6bd24718350f09835d7b2ae60220f9a5d923dfa1f2c719f9a04"
+    },
+    {
+      "bytes": 7272,
+      "clues": [
+        "import assert from 'node:assert/strict';",
+        "import {createHash} from 'node:crypto';",
+        "import {createRequire} from 'node:module';",
+        "import {mkdir, readdir, writeFile} from 'node:fs/promises';",
+        "import path from 'node:path';",
+        "import os from 'node:os';"
+      ],
+      "cluesStatus": "inline",
+      "path": "visualizer/prototype/qa/polish-f-colleague-review.mjs",
+      "sha256": "5e94e095ec51641dfc522ea32321c17ee6f048215eb157a168a66f6da6119061"
+    },
+    {
+      "bytes": 14307,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/qa/polish-f-export-check.mjs",
+      "sha256": "31a64fac1e4fa2f5acb8b0a665cb8a499b78f53282b9b5e70391bbe9b66ccc2c"
+    },
+    {
+      "bytes": 12582,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/qa/polish-f-music-check.mjs",
+      "sha256": "097e056564dfd28aa9cc93d4f423c49eac88531dbf39e4db7f8aa54b88c1d0b8"
+    },
+    {
+      "bytes": 21928,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/qa/polish-g-desk-pop-review.mjs",
+      "sha256": "f224e4b38ce88d80c0ef07db29adbde1e3030f3b5f7f24e57b5a849f380a40bf"
+    },
+    {
+      "bytes": 9684,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/qa/polish-g-export-recipes.mjs",
+      "sha256": "e9e76e610879718c50941f018ed8862c43da824365d4e607c45babc752944339"
+    },
+    {
+      "bytes": 30398,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/qa/polish-g-studio-full-check.mjs",
+      "sha256": "795414373ae94d8d02ae1178484c127d39cea5e66f42efd501f161641dacbbae"
+    },
+    {
+      "bytes": 13484,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/qa/polish-h-entertainment-review.mjs",
+      "sha256": "8b17fbcf4e47c580377b37e49dc84f76632897e9f4d9bad5536af2cb66c14f2b"
+    },
+    {
+      "bytes": 9791,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/qa/polish-h-entertainment-workload.mjs",
+      "sha256": "e8898cf886cf21ea8062ab6c973a05c1859606ac3853b7f5c2e7b108caa9f9ca"
+    },
+    {
+      "bytes": 19333,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/qa/polish-h-office-review.mjs",
+      "sha256": "c60d08a48a0e531f6401d4b9f26ce6ce5101cecc6b4e0528b1f3028d1d2b4f43"
+    },
+    {
+      "bytes": 7116,
+      "clues": [
+        "import assert from 'node:assert/strict';",
+        "import {createHash} from 'node:crypto';",
+        "import {mkdir, readdir, writeFile} from 'node:fs/promises';",
+        "import path from 'node:path';",
+        "import {setup} from './polish-a-review-browser.mjs';"
+      ],
+      "cluesStatus": "inline",
+      "path": "visualizer/prototype/qa/polish-h-pixel-eye.mjs",
+      "sha256": "ad5548b83b772a0b0882333ab2e9115326f04274de9bc63bec1afc0b1172b65e"
+    },
+    {
+      "bytes": 24596,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/qa/polish-h-session-review.mjs",
+      "sha256": "97fcad7bf3448ad74d070163639d68c651bf969acc30d6cb1d4e59d4d6dcaf5d"
+    },
+    {
+      "bytes": 3803,
+      "clues": [
+        "import assert from 'node:assert/strict';",
+        "import {mkdir,readdir,writeFile} from 'node:fs/promises';",
+        "import path from 'node:path';",
+        "import {setup} from './polish-a-review-browser.mjs';",
+        "import {CAPTURE_RECIPES} from '../test-studio-inspector.mjs';"
+      ],
+      "cluesStatus": "inline",
+      "path": "visualizer/prototype/qa/polish-h-studio-check.mjs",
+      "sha256": "11750eb5d3ae3e837bd5f505582824c54cfacc4837aa7ea9079fb7fec3f18a9f"
+    },
+    {
+      "bytes": 4506,
+      "clues": [
+        "import assert from 'node:assert/strict';",
+        "import { createHash } from 'node:crypto';",
+        "import {mkdir, readdir, writeFile} from 'node:fs/promises';",
+        "import path from 'node:path';",
+        "import {setup} from './polish-a-review-browser.mjs';"
+      ],
+      "cluesStatus": "inline",
+      "path": "visualizer/prototype/qa/polish-h-worker-optic.mjs",
+      "sha256": "dc88286e15dd5d55d201c0e49252744effa1d473d4fee994fbc99d647bcf5d89"
+    },
+    {
+      "bytes": 19958,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/qa/visual-audit.mjs",
+      "sha256": "d4e649005ffd104156bb41cfb15336c6aeb19f2fadfd0d9267676fb2954f4fa8"
+    },
+    {
+      "bytes": 25273,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/receiving-couriers.mjs",
+      "sha256": "33daa318efcccee27bee1d910f17dde79d0d0d812ae3b07ef896244b6a86f2ef"
+    },
+    {
+      "bytes": 27731,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/receiving-equipment.mjs",
+      "sha256": "ef204cd773910675f543e16c93074ab86bd0da467b9a8877e63ead90f893774d"
+    },
+    {
+      "bytes": 32527,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/sound.js",
+      "sha256": "1b2d3a7c91224f528b93b78493326652611ff91a37a6a3513998d9ed7246ecc7"
+    },
+    {
+      "bytes": 29877,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/test-studio-catalog.mjs",
+      "sha256": "5cfdce6adb349874e7ec13a37d6300233589814984d8d08f218bbd0c71222808"
+    },
+    {
+      "bytes": 10048,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/test-studio-inspector.mjs",
+      "sha256": "547f195d0777cb01e464abfbedea2ac76f34d98cd67876e0ca9ece6adade8af3"
+    },
+    {
+      "bytes": 2503,
+      "clues": [
+        "import assert from 'node:assert/strict';",
+        "import test from 'node:test';",
+        "import {bookmark,CAPTURE_RECIPES,createCaptureClock,INSPECTION_VIEWS} from './test-studio-inspector.mjs';",
+        "import {STUDIO_EVENTS} from './test-studio-catalog.mjs';"
+      ],
+      "cluesStatus": "inline",
+      "path": "visualizer/prototype/test-studio-inspector.test.mjs",
+      "sha256": "66e37073508bcd933866957894fc227de4d130fa0656b4a84dd503d38c0cce8f"
+    },
+    {
+      "bytes": 6181,
+      "clues": [
+        "import {createAwareness} from './awareness.js';",
+        "import {SCENE_ANCHORS} from './scene.js';",
+        "\nfunction idleCut(character,kind,wake) {",
+        "function awarenessRun(kind,context) {",
+        "\nexport function createStudioPerformers({idlePerformance,getContext,onPose,onPhase,onCue=()=>{}}) {",
+        "  function clear() {",
+        "  function phase(task,text) {",
+        "  function sampleIdle(task,context,time) {"
+      ],
+      "cluesStatus": "inline",
+      "path": "visualizer/prototype/test-studio-performers.mjs",
+      "sha256": "d6f09b89abd95ee6bb5eeb3d2f9a12fa6f23b05113a738008d274662a9540e29"
+    },
+    {
+      "bytes": 19384,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/test-studio-runtime.mjs",
+      "sha256": "11967320b40eef7da99e22f32d17b9702c262b7013674682ff0a0a207c75a6cc"
+    },
+    {
+      "bytes": 9661,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/test-studio.css",
+      "sha256": "b5c3cddfe6f73f0eba33a79bcbb86878ffa69cac825b6bf7fbf52d1fb0b56f23"
+    },
+    {
+      "bytes": 7223,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/test-studio.html",
+      "sha256": "552cea385b09b00e7caea356e22e36e79d9e8b1f6d8a7b3fda0982ee5cae39eb"
+    },
+    {
+      "bytes": 25085,
+      "clues": [],
+      "cluesStatus": "source-reference",
+      "path": "visualizer/prototype/test-studio.mjs",
+      "sha256": "373582ecbd7532a7ffea417afd49cfca5d4b070b9cf68a20e7936caff07aaf0d"
+    },
+    {
+      "bytes": 2553,
+      "clues": [
+        "\nexport function projectAttachment(matrix,point){",
+        "export function attachmentFrame(matrix,{crown,mouth},unitScale){",
+        "export function mountHeadAttachment(parent,unitScale){",
+        " function update(matrix,points){",
+        "export function readWorkerAttachments(rig,head,character){",
+        "export function attachmentSnapshot(value){"
+      ],
+      "cluesStatus": "inline",
+      "path": "visualizer/prototype/worker-attachments.mjs",
+      "sha256": "f6b7913b51e76cc3f8787d386eb362af09282f13b56b1029bd8adb7a11140583"
+    }
+  ],
+  "sweep": {
+    "batchSize": 5,
+    "candidateKinds": [
+      "area",
+      "system",
+      "gap",
+      "surface",
+      "interaction",
+      "journey",
+      "source-family"
+    ],
+    "id": "M1-affected-review",
+    "instructions": [
+      "Retain native IDs across moves; source-inspect impact; retain unresolved debt."
+    ],
+    "mapFiles": [
+      "NAVIGATION.md",
+      "SURFACES.md",
+      "JOURNEYS.md",
+      "SOURCE_FAMILIES.md"
+    ],
+    "objective": "Review only changed evidence, known dependent records and unmapped changed paths.",
+    "pass": 1,
+    "selector": "maintenance"
+  },
+  "sweepID": "M1-affected-review"
+}

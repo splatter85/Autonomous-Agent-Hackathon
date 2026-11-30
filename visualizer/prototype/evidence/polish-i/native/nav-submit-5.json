@@ -1,0 +1,44 @@
+{
+  "outcome": "submitted",
+  "receipt": {
+    "diagnostic": null,
+    "dispositions": {
+      "RNAVL-lead-51d2b191635f431c58": "covered",
+      "RNAVL-lead-7b351748d003ba5841": "covered",
+      "RNAVL-lead-8801e463e2d82a9991": "covered",
+      "RNAVL-lead-8fdf7882dd2fc42634": "covered",
+      "RNAVL-lead-9daba9a2aad2ac6df6": "covered"
+    },
+    "inspectedPaths": [
+      "README.md",
+      "docs/ARCHITECTURE.md",
+      "visualizer/prototype/qa/polish-i-render-observation.mjs",
+      "visualizer/prototype/qa/polish-i-studio-contacts.mjs",
+      "visualizer/prototype/qa/polish-i-worker-review.mjs",
+      "visualizer/prototype/worker-groove.mjs",
+      "visualizer/prototype/worker-groove.test.mjs"
+    ],
+    "inspectedRecordIDs": [],
+    "leadIDs": [
+      "RNAVL-lead-9daba9a2aad2ac6df6",
+      "RNAVL-lead-7b351748d003ba5841",
+      "RNAVL-lead-8fdf7882dd2fc42634",
+      "RNAVL-lead-51d2b191635f431c58",
+      "RNAVL-lead-8801e463e2d82a9991"
+    ],
+    "omissionSearch": "Compared the source paths and stable NAV routes against Phase 1 review, qualification, and handoff. Keep prior pins and separate gates.",
+    "packetID": "RNAVL-packet-9b90bb13cb46affacd2dc701",
+    "proposedRecordIDs": [],
+    "reportHash": "83cda5a743d1c6a7b3a056baadee56b65818258a3769f411eedabd05d756db2c",
+    "resolvedPaths": [
+      "visualizer/prototype/qa/polish-i-render-observation.mjs",
+      "visualizer/prototype/qa/polish-i-studio-contacts.mjs",
+      "visualizer/prototype/qa/polish-i-worker-review.mjs",
+      "visualizer/prototype/worker-groove.mjs",
+      "visualizer/prototype/worker-groove.test.mjs"
+    ],
+    "resolvedRecords": [],
+    "summary": "Package I Phase 1 maintenance; retain existing NAV identities and map reviewed changed paths.",
+    "sweepID": "M1-affected-review"
+  }
+}

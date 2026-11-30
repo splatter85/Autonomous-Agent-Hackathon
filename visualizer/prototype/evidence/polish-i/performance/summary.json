@@ -1,0 +1,324 @@
+{
+  "complete": true,
+  "baseline": "1ab0b9ca95767dbed7aa8f52d3c8acdf6108b1c9",
+  "candidateAtStart": "15493c3771249f2875e7580d1c0baf03ba30f345",
+  "candidateChecked": "15493c3771249f2875e7580d1c0baf03ba30f345",
+  "sourceFiles": {
+    "base": 77,
+    "current": 84
+  },
+  "unmatched": [],
+  "runtimeBytesVerifiedAgainstCommit": true,
+  "driverSha256": "4e896f98fc4e7293c1f7a5436a104fa2e1c317cb77a259817ea4d4849eac64c6",
+  "browser": "156.0.8078.4",
+  "viewport": {
+    "width": 1536,
+    "height": 1100
+  },
+  "started": "2026-11-30T01:37:07.946Z",
+  "finished": "2026-11-30T01:47:39.137Z",
+  "seed": 0.17,
+  "runs": 12,
+  "rows": [
+    {
+      "scenario": "idle",
+      "version": "base",
+      "frames": 506,
+      "p95": 16.7,
+      "p99": 16.8,
+      "maxMs": 16.8,
+      "over25": 0,
+      "taskMs": 0.304,
+      "scriptMs": 0.188,
+      "layoutMs": 0,
+      "recalcStyleMs": 0,
+      "counts": [
+        0
+      ],
+      "phases": [
+        "At rest"
+      ],
+      "routines": [],
+      "witnesses": 34,
+      "measuredBpms": [],
+      "penDownSamples": 0
+    },
+    {
+      "scenario": "idle",
+      "version": "current",
+      "frames": 506,
+      "p95": 16.7,
+      "p99": 16.8,
+      "maxMs": 16.8,
+      "over25": 0,
+      "taskMs": 0.324,
+      "scriptMs": 0.202,
+      "layoutMs": 0,
+      "recalcStyleMs": 0,
+      "counts": [
+        0
+      ],
+      "phases": [
+        "At rest"
+      ],
+      "routines": [],
+      "witnesses": 34,
+      "measuredBpms": [],
+      "penDownSamples": 0
+    },
+    {
+      "scenario": "ensemble",
+      "version": "base",
+      "frames": 506,
+      "p95": 16.8,
+      "p99": 16.8,
+      "maxMs": 16.8,
+      "over25": 0,
+      "taskMs": 0.496,
+      "scriptMs": 0.235,
+      "layoutMs": 0.006,
+      "recalcStyleMs": 0.009,
+      "counts": [
+        0
+      ],
+      "phases": [
+        "At rest"
+      ],
+      "routines": [],
+      "witnesses": 34,
+      "measuredBpms": [],
+      "penDownSamples": 0
+    },
+    {
+      "scenario": "ensemble",
+      "version": "current",
+      "frames": 506,
+      "p95": 16.8,
+      "p99": 16.8,
+      "maxMs": 16.8,
+      "over25": 0,
+      "taskMs": 1.948,
+      "scriptMs": 0.46,
+      "layoutMs": 0.138,
+      "recalcStyleMs": 0.201,
+      "counts": [
+        4
+      ],
+      "phases": [
+        "At rest"
+      ],
+      "routines": [
+        "corner-answer"
+      ],
+      "witnesses": 34,
+      "measuredBpms": [
+        116.99957474870112
+      ],
+      "penDownSamples": 0
+    },
+    {
+      "scenario": "writing",
+      "version": "base",
+      "frames": 288,
+      "p95": 16.7,
+      "p99": 16.8,
+      "maxMs": 16.8,
+      "over25": 0,
+      "taskMs": 1.931,
+      "scriptMs": 0.668,
+      "layoutMs": 0.069,
+      "recalcStyleMs": 0.13,
+      "counts": [
+        0
+      ],
+      "phases": [
+        "Writing with the nib on the paper"
+      ],
+      "routines": [],
+      "witnesses": 20,
+      "measuredBpms": [],
+      "penDownSamples": 20
+    },
+    {
+      "scenario": "writing",
+      "version": "current",
+      "frames": 289,
+      "p95": 16.7,
+      "p99": 16.8,
+      "maxMs": 16.8,
+      "over25": 0,
+      "taskMs": 2.138,
+      "scriptMs": 0.814,
+      "layoutMs": 0.078,
+      "recalcStyleMs": 0.108,
+      "counts": [
+        0
+      ],
+      "phases": [
+        "Writing with the nib on the paper"
+      ],
+      "routines": [],
+      "witnesses": 20,
+      "measuredBpms": [
+        116.99957474870112
+      ],
+      "penDownSamples": 20
+    }
+  ],
+  "cleanup": [
+    {
+      "cold": {
+        "documents": 1,
+        "nodes": 3055,
+        "jsEventListeners": 153,
+        "liveNodes": 1807,
+        "stages": 0,
+        "actors": 0,
+        "heapBytes": 2809224,
+        "rawNodeSamples": [
+          3055,
+          3055,
+          3055
+        ],
+        "detachedRootCount": 0,
+        "detachedOwnedNodes": []
+      },
+      "initial": {
+        "documents": 1,
+        "nodes": 3055,
+        "jsEventListeners": 153,
+        "liveNodes": 1807,
+        "stages": 0,
+        "actors": 0,
+        "heapBytes": 3654468,
+        "rawNodeSamples": [
+          3059,
+          3055,
+          3055
+        ],
+        "detachedRootCount": 0,
+        "detachedOwnedNodes": []
+      },
+      "cycles": [
+        {
+          "name": "stop-reset-1",
+          "documents": 1,
+          "nodes": 3055,
+          "jsEventListeners": 153,
+          "liveNodes": 1807,
+          "stages": 0,
+          "actors": 0,
+          "heapBytes": 3913800,
+          "rawNodeSamples": [
+            3055,
+            3055,
+            3055
+          ],
+          "detachedRootCount": 0,
+          "detachedOwnedNodes": []
+        },
+        {
+          "name": "stop-reset-2",
+          "documents": 1,
+          "nodes": 3055,
+          "jsEventListeners": 153,
+          "liveNodes": 1807,
+          "stages": 0,
+          "actors": 0,
+          "heapBytes": 3964416,
+          "rawNodeSamples": [
+            3059,
+            3055,
+            3055
+          ],
+          "detachedRootCount": 0,
+          "detachedOwnedNodes": []
+        },
+        {
+          "name": "stop-reset-3",
+          "documents": 1,
+          "nodes": 3055,
+          "jsEventListeners": 153,
+          "liveNodes": 1807,
+          "stages": 0,
+          "actors": 0,
+          "heapBytes": 3969000,
+          "rawNodeSamples": [
+            3055,
+            3055,
+            3055
+          ],
+          "detachedRootCount": 0,
+          "detachedOwnedNodes": []
+        },
+        {
+          "name": "six-completions-1",
+          "documents": 1,
+          "nodes": 3055,
+          "jsEventListeners": 153,
+          "liveNodes": 1807,
+          "stages": 0,
+          "actors": 0,
+          "heapBytes": 4103356,
+          "rawNodeSamples": [
+            3059,
+            3055,
+            3055
+          ],
+          "detachedRootCount": 0,
+          "detachedOwnedNodes": []
+        },
+        {
+          "name": "six-completions-2",
+          "documents": 1,
+          "nodes": 3055,
+          "jsEventListeners": 153,
+          "liveNodes": 1807,
+          "stages": 0,
+          "actors": 0,
+          "heapBytes": 4145252,
+          "rawNodeSamples": [
+            3055,
+            3055,
+            3055
+          ],
+          "detachedRootCount": 0,
+          "detachedOwnedNodes": []
+        }
+      ]
+    }
+  ],
+  "sessions": [
+    {
+      "file": "idle-ensemble-pass.json",
+      "scope": "Idle and ensemble native ABBA",
+      "started": "2026-11-30T01:37:07.946Z",
+      "finished": "2026-11-30T01:39:58.898Z",
+      "driverSha256": "56a12a63976de173c8f8980a99335417f1f5564c95f35d6a51ffd5a79b78605c",
+      "sha256": "984fd1eba850b8f680983d2f056c0bf4c3571bc77c767f30b6df935c60e3bb83"
+    },
+    {
+      "file": "native-full-pass.json",
+      "scope": "Writing native ABBA and first cleanup",
+      "started": "2026-11-30T01:42:28.987Z",
+      "finished": "2026-11-30T01:44:32.424Z",
+      "driverSha256": "6517017dbdba8221e1f8572175660f9158d195ced58d2bc340e391642613575b",
+      "sha256": "c2249aecccf6eab2bc4a9793d1418c7908830e737621d69e08276fc519b6a0f9"
+    },
+    {
+      "file": "receipt.json",
+      "scope": "Final repeated-GC cleanup and integrated source audit",
+      "started": "2026-11-30T01:47:22.145Z",
+      "finished": "2026-11-30T01:47:39.137Z",
+      "driverSha256": "4e896f98fc4e7293c1f7a5436a104fa2e1c317cb77a259817ea4d4849eac64c6",
+      "sha256": "b57fd60bf979babe294da74b0649487f0518be360ef6c0909443182190574e7d"
+    }
+  ],
+  "measurementSeconds": {
+    "eachIdle": 4.2,
+    "eachEnsemble": 4.2,
+    "eachWriting": 2.4,
+    "totalRequested": 43.2
+  },
+  "cleanupDetails": "One warm completion, three stop/reset pairs, then two six-routine completions. At every final settled checkpoint, three forced collections and a direct detached-DOM scan. Heap bytes are reported separately; no long-session heap claim."
+}

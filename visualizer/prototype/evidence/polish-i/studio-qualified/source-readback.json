@@ -1,0 +1,274 @@
+{
+  "complete": true,
+  "sourceCommit": "948195764233bf4d30d7c94d2b80d145c1bb07e8",
+  "servedMatches": 95,
+  "actions": 222,
+  "checks": {
+    "catalog": {
+      "modules": 10,
+      "rows": 249,
+      "callable": 222,
+      "reference": 27,
+      "search": true,
+      "availabilityAndModuleFilters": true
+    },
+    "transport": {
+      "elapsedStart": 0.4613658536585368,
+      "paused": 0.4695000000000001,
+      "after250ms": 0.4695000000000001,
+      "resumed": 0.47965853658536606,
+      "stopped": "Stopped - scene cleared",
+      "reset": "Ready",
+      "singleRenderer": true
+    },
+    "audioCleanup": [
+      {
+        "action": "stop",
+        "loops": 0,
+        "voices": 0,
+        "running": false
+      },
+      {
+        "action": "reset",
+        "loops": 0,
+        "voices": 0,
+        "running": false
+      }
+    ],
+    "context": {
+      "motion": "nexus",
+      "room": "study",
+      "reduced": true,
+      "styles": {
+        "machine": "smart",
+        "inbound": "industrial",
+        "outlet": "transit"
+      },
+      "courier": "bolt",
+      "variant": "normal"
+    },
+    "isolation": {
+      "networkRequests": 115,
+      "blockedRequests": [],
+      "sharedReadsOrWrites": 0,
+      "source": "synthetic-only",
+      "observation": null,
+      "journal": 0
+    },
+    "mobile": {
+      "dimensions": {
+        "viewport": 390,
+        "content": 390,
+        "stageWidth": 368
+      },
+      "actor": [
+        "passer"
+      ],
+      "isolation": {
+        "networkRequests": 107,
+        "blockedRequests": [],
+        "sharedReadsOrWrites": 0,
+        "source": "synthetic-only",
+        "observation": null,
+        "journal": 0
+      }
+    },
+    "bootRecovery": {
+      "forcedFailure": "aborted first child runtime response",
+      "message": "The workstation could not start. Failed to fetch dynamically imported module: http://127.0.0.1:62572/prototype/test-studio-runtime.mjs",
+      "recovered": true
+    },
+    "workshop": {
+      "studio": "undefined",
+      "source": "Demonstration \u00b7 No live connection",
+      "observation": null,
+      "play": true,
+      "observationConfigRequested": true,
+      "musicConfigRequested": true,
+      "demoStarted": true
+    },
+    "lifecycleNotifications": [
+      {
+        "id": "worker.idle-pen",
+        "notification": "visibilitychange",
+        "before": {
+          "running": true,
+          "pen": true,
+          "wake": 0,
+          "extras": 0
+        },
+        "after": {
+          "running": false,
+          "pen": false,
+          "wake": 0,
+          "extras": 0
+        }
+      },
+      {
+        "id": "worker.wake-bird",
+        "notification": "pagehide",
+        "before": {
+          "running": true,
+          "pen": false,
+          "wake": 1,
+          "extras": 0
+        },
+        "after": {
+          "running": false,
+          "pen": false,
+          "wake": 0,
+          "extras": 0
+        }
+      },
+      {
+        "id": "office.passer-walking",
+        "notification": "visibilitychange",
+        "before": {
+          "running": true,
+          "pen": false,
+          "wake": 0,
+          "extras": 1
+        },
+        "after": {
+          "running": false,
+          "pen": false,
+          "wake": 0,
+          "extras": 0
+        }
+      }
+    ],
+    "controlledSpeed": {
+      "1": 0.09365853658536585,
+      "2": 0.1873170731707317,
+      "0.5": 0.04682926829268293
+    },
+    "delayed": [
+      {
+        "id": "work.overlap",
+        "expected": "additional intake",
+        "observed": [
+          "intake",
+          "work.started",
+          "additional intake"
+        ],
+        "elapsedMs": 16128,
+        "passed": true
+      },
+      {
+        "id": "work.consultation",
+        "expected": "role:director",
+        "observed": [
+          "intake",
+          "work.started",
+          "role:director"
+        ],
+        "elapsedMs": 10752,
+        "passed": true
+      },
+      {
+        "id": "work.continuity",
+        "expected": "role:continuity",
+        "observed": [
+          "role",
+          "intake",
+          "work.started",
+          "role:continuity"
+        ],
+        "elapsedMs": 10752,
+        "passed": true
+      },
+      {
+        "id": "work.resolve-review",
+        "expected": "review closed",
+        "observed": [
+          "role",
+          "intake",
+          "review.open",
+          "role:director",
+          "idle",
+          "review closed"
+        ],
+        "elapsedMs": 20736,
+        "passed": true
+      },
+      {
+        "id": "worker.attention-pen-adjust",
+        "expected": "held pen adjustment",
+        "observed": [
+          "intake",
+          "work.started",
+          "held pen adjustment"
+        ],
+        "elapsedMs": 16128,
+        "passed": true
+      },
+      {
+        "id": "camera.pen-work",
+        "expected": "shot:pen-work",
+        "observed": [
+          "intake",
+          "work.started",
+          "held pen adjustment",
+          "shot:pen-work"
+        ],
+        "elapsedMs": 16896,
+        "passed": true
+      },
+      {
+        "id": "camera.wrist-check",
+        "expected": "shot:wrist-check",
+        "observed": [
+          "shot:wrist-check"
+        ],
+        "elapsedMs": 768,
+        "passed": true
+      },
+      {
+        "id": "camera.desk-keepsake",
+        "expected": "shot:desk-keepsake",
+        "observed": [
+          "shot:desk-keepsake"
+        ],
+        "elapsedMs": 3840,
+        "passed": true
+      },
+      {
+        "id": "camera.duck-squeak",
+        "expected": "shot:duck-squeak",
+        "observed": [
+          "shot:duck-squeak"
+        ],
+        "elapsedMs": 3840,
+        "passed": true
+      },
+      {
+        "id": "camera.receiving-email",
+        "expected": "shot:receiving-email",
+        "observed": [
+          "shot:receiving-email"
+        ],
+        "elapsedMs": 1536,
+        "passed": true
+      },
+      {
+        "id": "camera.receiving-desk-drop",
+        "expected": "shot:receiving-desk-drop",
+        "observed": [
+          "shot:receiving-desk-drop"
+        ],
+        "elapsedMs": 2304,
+        "passed": true
+      },
+      {
+        "id": "camera.window-event",
+        "expected": "shot:window-event",
+        "observed": [
+          "shot:window-event"
+        ],
+        "elapsedMs": 2304,
+        "passed": true
+      }
+    ]
+  },
+  "mismatches": []
+}

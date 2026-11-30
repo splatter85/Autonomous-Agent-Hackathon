@@ -1,0 +1,299 @@
+{
+  "complete": true,
+  "limits": "Private loopback, native headless Chromium with muted hardware output, deterministic seed and an original decoded PCM fixture. The H ensemble comparator is its actually playing music-only scene. Two short windows per case are descriptive and do not measure physical GPU utilization, energy, or long-session behavior.",
+  "methodology": "H ABBA order, fresh contexts and two native windows per version per scenario. RAF gaps and CDP task, script, layout and style deltas. No forced GC or film encoding inside measured windows. Separate controlled 16 ms RAF for lifecycle only.",
+  "command": "node qa/polish-i-performance.mjs NEW_DIRECTORY all 4695b2e6895744a0e9a5e158784699aaacc813b8 948195764233bf4d30d7c94d2b80d145c1bb07e8",
+  "receiptSha256": "d76a3eec47df48ff4cc8e17947045504eee24e8574b2546ef9098c2b2908fd1a",
+  "requestedNativeSeconds": 43.2,
+  "elapsedNativeSeconds": 43.398,
+  "nativeFrameIntervals": 2604,
+  "warmup": "One complete Side Pocket before baseline, then three stop/reset pairs and two passes through all six complete routines; 16 ms controlled RAF, three forced GCs and direct detached DOM inspection at every checkpoint.",
+  "baseline": "4695b2e6895744a0e9a5e158784699aaacc813b8",
+  "candidateAtStart": "948195764233bf4d30d7c94d2b80d145c1bb07e8",
+  "candidateChecked": "948195764233bf4d30d7c94d2b80d145c1bb07e8",
+  "sourceFiles": {
+    "base": 77,
+    "current": 84
+  },
+  "unmatched": [],
+  "runtimeBytesVerifiedAgainstCommit": true,
+  "driverSha256": "9e965a05c8dd1a11382a2792d5e202c30b5678d4b5d714b8ff2e0ab99ecb4558",
+  "browser": "156.0.8078.4",
+  "viewport": {
+    "width": 1536,
+    "height": 1100
+  },
+  "started": "2026-11-30T02:20:58.019Z",
+  "finished": "2026-11-30T02:25:19.987Z",
+  "seed": 0.17,
+  "runs": 12,
+  "rows": [
+    {
+      "scenario": "idle",
+      "version": "base",
+      "frames": 506,
+      "p95": 16.7,
+      "p99": 16.8,
+      "maxMs": 16.8,
+      "over25": 0,
+      "taskMs": 0.331,
+      "scriptMs": 0.204,
+      "layoutMs": 0,
+      "recalcStyleMs": 0,
+      "counts": [
+        0
+      ],
+      "phases": [
+        "At rest"
+      ],
+      "routines": [],
+      "witnesses": 34,
+      "measuredBpms": [],
+      "penDownSamples": 0
+    },
+    {
+      "scenario": "idle",
+      "version": "current",
+      "frames": 506,
+      "p95": 16.7,
+      "p99": 16.8,
+      "maxMs": 16.8,
+      "over25": 0,
+      "taskMs": 0.333,
+      "scriptMs": 0.207,
+      "layoutMs": 0,
+      "recalcStyleMs": 0,
+      "counts": [
+        0
+      ],
+      "phases": [
+        "At rest"
+      ],
+      "routines": [],
+      "witnesses": 34,
+      "measuredBpms": [],
+      "penDownSamples": 0
+    },
+    {
+      "scenario": "ensemble",
+      "version": "base",
+      "frames": 506,
+      "p95": 16.7,
+      "p99": 16.8,
+      "maxMs": 16.8,
+      "over25": 0,
+      "taskMs": 0.425,
+      "scriptMs": 0.201,
+      "layoutMs": 0.005,
+      "recalcStyleMs": 0.008,
+      "counts": [
+        0
+      ],
+      "phases": [
+        "At rest"
+      ],
+      "routines": [],
+      "witnesses": 34,
+      "measuredBpms": [],
+      "penDownSamples": 0
+    },
+    {
+      "scenario": "ensemble",
+      "version": "current",
+      "frames": 506,
+      "p95": 16.7,
+      "p99": 16.8,
+      "maxMs": 16.8,
+      "over25": 0,
+      "taskMs": 1.904,
+      "scriptMs": 0.408,
+      "layoutMs": 0.106,
+      "recalcStyleMs": 0.196,
+      "counts": [
+        4
+      ],
+      "phases": [
+        "At rest"
+      ],
+      "routines": [
+        "corner-answer"
+      ],
+      "witnesses": 34,
+      "measuredBpms": [
+        116.99957474870112
+      ],
+      "penDownSamples": 0
+    },
+    {
+      "scenario": "writing",
+      "version": "base",
+      "frames": 290,
+      "p95": 16.8,
+      "p99": 16.8,
+      "maxMs": 16.8,
+      "over25": 0,
+      "taskMs": 1.979,
+      "scriptMs": 0.691,
+      "layoutMs": 0.068,
+      "recalcStyleMs": 0.114,
+      "counts": [
+        0
+      ],
+      "phases": [
+        "Writing with the nib on the paper"
+      ],
+      "routines": [],
+      "witnesses": 20,
+      "measuredBpms": [],
+      "penDownSamples": 20
+    },
+    {
+      "scenario": "writing",
+      "version": "current",
+      "frames": 290,
+      "p95": 16.8,
+      "p99": 16.8,
+      "maxMs": 16.8,
+      "over25": 0,
+      "taskMs": 2.013,
+      "scriptMs": 0.704,
+      "layoutMs": 0.082,
+      "recalcStyleMs": 0.11,
+      "counts": [
+        0
+      ],
+      "phases": [
+        "Writing with the nib on the paper"
+      ],
+      "routines": [],
+      "witnesses": 20,
+      "measuredBpms": [
+        116.99957474870112
+      ],
+      "penDownSamples": 20
+    }
+  ],
+  "cleanup": [
+    {
+      "cold": {
+        "documents": 1,
+        "nodes": 3055,
+        "jsEventListeners": 153,
+        "liveNodes": 1807,
+        "stages": 0,
+        "actors": 0,
+        "heapBytes": 2809848,
+        "rawNodeSamples": [
+          3055,
+          3055,
+          3055
+        ],
+        "detachedRootCount": 0,
+        "detachedOwnedNodes": []
+      },
+      "initial": {
+        "documents": 1,
+        "nodes": 3055,
+        "jsEventListeners": 153,
+        "liveNodes": 1807,
+        "stages": 0,
+        "actors": 0,
+        "heapBytes": 3656148,
+        "rawNodeSamples": [
+          3059,
+          3055,
+          3055
+        ],
+        "detachedRootCount": 0,
+        "detachedOwnedNodes": []
+      },
+      "cycles": [
+        {
+          "name": "stop-reset-1",
+          "documents": 1,
+          "nodes": 3055,
+          "jsEventListeners": 153,
+          "liveNodes": 1807,
+          "stages": 0,
+          "actors": 0,
+          "heapBytes": 3915988,
+          "rawNodeSamples": [
+            3055,
+            3055,
+            3055
+          ],
+          "detachedRootCount": 0,
+          "detachedOwnedNodes": []
+        },
+        {
+          "name": "stop-reset-2",
+          "documents": 1,
+          "nodes": 3055,
+          "jsEventListeners": 153,
+          "liveNodes": 1807,
+          "stages": 0,
+          "actors": 0,
+          "heapBytes": 3966892,
+          "rawNodeSamples": [
+            3055,
+            3055,
+            3055
+          ],
+          "detachedRootCount": 0,
+          "detachedOwnedNodes": []
+        },
+        {
+          "name": "stop-reset-3",
+          "documents": 1,
+          "nodes": 3055,
+          "jsEventListeners": 153,
+          "liveNodes": 1807,
+          "stages": 0,
+          "actors": 0,
+          "heapBytes": 3971044,
+          "rawNodeSamples": [
+            3055,
+            3055,
+            3055
+          ],
+          "detachedRootCount": 0,
+          "detachedOwnedNodes": []
+        },
+        {
+          "name": "six-completions-1",
+          "documents": 1,
+          "nodes": 3055,
+          "jsEventListeners": 153,
+          "liveNodes": 1807,
+          "stages": 0,
+          "actors": 0,
+          "heapBytes": 4106920,
+          "rawNodeSamples": [
+            3059,
+            3055,
+            3055
+          ],
+          "detachedRootCount": 0,
+          "detachedOwnedNodes": []
+        },
+        {
+          "name": "six-completions-2",
+          "documents": 1,
+          "nodes": 3055,
+          "jsEventListeners": 153,
+          "liveNodes": 1807,
+          "stages": 0,
+          "actors": 0,
+          "heapBytes": 4148840,
+          "rawNodeSamples": [
+            3059,
+            3055,
+            3055
+          ],
+          "detachedRootCount": 0,
+          "detachedOwnedNodes": []
+        }
+      ]
+    }
+  ]
+}

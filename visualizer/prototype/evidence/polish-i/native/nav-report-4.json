@@ -1,0 +1,46 @@
+{
+  "inspectedPaths": [
+    "README.md",
+    "docs/ARCHITECTURE.md",
+    "visualizer/prototype/qa/polish-i-cold-export.mjs",
+    "visualizer/prototype/qa/polish-i-motion-review.mjs",
+    "visualizer/prototype/qa/polish-i-ordinary-review.mjs",
+    "visualizer/prototype/qa/polish-i-performance.mjs",
+    "visualizer/prototype/qa/polish-i-preservation.py"
+  ],
+  "inspectedRecordIDs": [],
+  "leadDispositions": [
+    {
+      "leadID": "RNAVL-lead-cb5f5600e0ed264f05",
+      "disposition": "covered",
+      "reason": "Reviewed this changed source in the Phase 1 scope; the existing revised route(s) cover it: JRN-visualizer-av-qualification, SRC-visualizer-campaign, SURF-operators-workshop."
+    },
+    {
+      "leadID": "RNAVL-lead-871136e249df0dd39d",
+      "disposition": "covered",
+      "reason": "Reviewed this changed source in the Phase 1 scope; the existing revised route(s) cover it: JRN-visualizer-av-qualification."
+    },
+    {
+      "leadID": "RNAVL-lead-bf72b842a535100930",
+      "disposition": "covered",
+      "reason": "Reviewed this changed source in the Phase 1 scope; the existing revised route(s) cover it: GAP-bootstrap, JRN-visualizer-av-qualification, JRN-visualizer-observations, SRC-visualizer-awareness, SRC-visualizer-sound."
+    },
+    {
+      "leadID": "RNAVL-lead-d0d51d792979147acd",
+      "disposition": "covered",
+      "reason": "Reviewed this changed source in the Phase 1 scope; the existing revised route(s) cover it: JRN-visualizer-av-qualification."
+    },
+    {
+      "leadID": "RNAVL-lead-0c6d8a995efc856475",
+      "disposition": "covered",
+      "reason": "Reviewed this changed source in the Phase 1 scope; the existing revised route(s) cover it: JRN-visualizer-av-qualification, SRC-visualizer-campaign."
+    }
+  ],
+  "omissionSearch": "Compared the source paths and stable NAV routes against Phase 1 review, qualification, and handoff. Keep prior pins and separate gates.",
+  "packetID": "RNAVL-packet-40fb8ec8798377a8914e9970",
+  "profile": "eutonos.tokenslang.nav-report.v1",
+  "proposedRecords": [],
+  "sourceFingerprint": "aad12a0e3c21fc30c5472d4fba0c2ddf5c821b2d5e3a9e2831471caf62c03f89",
+  "summary": "Package I Phase 1 maintenance; retain existing NAV identities and map reviewed changed paths.",
+  "sweepID": "M1-affected-review"
+}

@@ -1,0 +1,46 @@
+{
+  "inspectedPaths": [
+    "README.md",
+    "docs/ARCHITECTURE.md",
+    "visualizer/prototype/performance-beat-grid.mjs",
+    "visualizer/prototype/performance-beat-grid.test.mjs",
+    "visualizer/prototype/qa/polish-g-country-folders.mjs",
+    "visualizer/prototype/qa/polish-i-audio.mjs",
+    "visualizer/prototype/qa/polish-i-choreography-matrix.mjs"
+  ],
+  "inspectedRecordIDs": [],
+  "leadDispositions": [
+    {
+      "leadID": "RNAVL-lead-ab90d4f41bcde84aac",
+      "disposition": "covered",
+      "reason": "Reviewed this changed source in the Phase 1 scope; the existing revised route(s) cover it: SRC-visualizer-campaign, SRC-visualizer-sound."
+    },
+    {
+      "leadID": "RNAVL-lead-9c293bd17daf39b97d",
+      "disposition": "covered",
+      "reason": "Reviewed this changed source in the Phase 1 scope; the existing revised route(s) cover it: JRN-visualizer-av-qualification, SRC-visualizer-sound."
+    },
+    {
+      "leadID": "RNAVL-lead-309f3153cd27ebc368",
+      "disposition": "covered",
+      "reason": "Reviewed this changed source in the Phase 1 scope; the existing revised route(s) cover it: SRC-visualizer-sound."
+    },
+    {
+      "leadID": "RNAVL-lead-07aaec52a74513366c",
+      "disposition": "covered",
+      "reason": "Reviewed this changed source in the Phase 1 scope; the existing revised route(s) cover it: JRN-visualizer-av-qualification, SRC-visualizer-sound."
+    },
+    {
+      "leadID": "RNAVL-lead-1f1b02e7549885dca1",
+      "disposition": "covered",
+      "reason": "Reviewed this changed source in the Phase 1 scope; the existing revised route(s) cover it: JRN-visualizer-av-qualification, SURF-operators-workshop."
+    }
+  ],
+  "omissionSearch": "Compared the source paths and stable NAV routes against Phase 1 review, qualification, and handoff. Keep prior pins and separate gates.",
+  "packetID": "RNAVL-packet-600ba7534f27ab1dc3d3e8b3",
+  "profile": "eutonos.tokenslang.nav-report.v1",
+  "proposedRecords": [],
+  "sourceFingerprint": "aad12a0e3c21fc30c5472d4fba0c2ddf5c821b2d5e3a9e2831471caf62c03f89",
+  "summary": "Package I Phase 1 maintenance; retain existing NAV identities and map reviewed changed paths.",
+  "sweepID": "M1-affected-review"
+}

@@ -1,0 +1,288 @@
+{
+  "routine": "prism-relay",
+  "requested": {
+    "count": 2,
+    "formation": "stagger",
+    "entrance": "split"
+  },
+  "cast": "pixel",
+  "room": "bright",
+  "observed": {
+    "routine": "dance.prism-relay",
+    "room": "bright",
+    "cast": "pixel",
+    "video": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase1\\qualification\\frozen-pixel\\prism-relay\\motion\\pixel-dance.prism-relay-bright-take0\\page@b51030e64bbe0b6ffe028aa66583bda0.webm",
+    "nativeFrames": 1206,
+    "activeFrames": 1201,
+    "phases": {
+      "entrance": {
+        "first": 687.5,
+        "last": 4688.1,
+        "count": 241
+      },
+      "phrase": {
+        "first": 4704.6,
+        "last": 16686.4,
+        "count": 570
+      },
+      "transition": {
+        "first": 8203.1,
+        "last": 10686.7,
+        "count": 150
+      },
+      "finale": {
+        "first": 16702.4,
+        "last": 17685.7,
+        "count": 60
+      },
+      "exit": {
+        "first": 17703.3,
+        "last": 20685.8,
+        "count": 180
+      }
+    },
+    "activeSeconds": 19.998,
+    "displayedFormations": [
+      "stagger",
+      "chevron"
+    ],
+    "renderedDepthViolations": 0,
+    "actors": [
+      {
+        "slot": 0,
+        "design": "pip",
+        "kind": "walking",
+        "fast": 330,
+        "roll": 0,
+        "unchangedHubs": 0,
+        "medianSupportShoeTravel": 0.01,
+        "maxSupportShoeTravel": 1.371,
+        "movingFramesWithSupportWithinHalfPixel": 317
+      },
+      {
+        "slot": 1,
+        "design": "spool",
+        "kind": "rolling",
+        "fast": 0,
+        "roll": 342,
+        "unchangedHubs": 0,
+        "medianSupportShoeTravel": null,
+        "maxSupportShoeTravel": null,
+        "movingFramesWithSupportWithinHalfPixel": 0
+      }
+    ],
+    "peakHeadOverlap": null,
+    "maxTireFloorYPixels": 0,
+    "measuredHeldGripSamples": 0,
+    "maxHeldGripError": null,
+    "shoulderDifferenceRangePx": [
+      -6,
+      6
+    ],
+    "naturalCompletion": true,
+    "videoDuration": 21.6
+  },
+  "controlledStills": 22,
+  "phaseSelection": [
+    {
+      "phase": "Entrance",
+      "beat": 3.536,
+      "sourcePng": "0003.png",
+      "sha256": "8070d5aedb8c5353d7e945d445e4cdf0f7b9c1a592a6f5ca4bf7ef20611ab4fb"
+    },
+    {
+      "phase": "Arrival",
+      "beat": 7.568,
+      "sourcePng": "0004.png",
+      "sha256": "92fb91f6d5b3d5ba52ae15a4f81677f50e68fb430e415b43f81bef371d123540"
+    },
+    {
+      "phase": "First gesture",
+      "beat": 8.592,
+      "sourcePng": "0007.png",
+      "sha256": "2a5d7e996745e3e9a2e5ffca72b497fc0706163dd0834a59cc2ad1f7f7687349"
+    },
+    {
+      "phase": "Partner response",
+      "beat": 13.552,
+      "sourcePng": "0010.png",
+      "sha256": "098d9c7414473f4b430eb4a94d136b4266eb8525f03cfa6de941259161f2e052"
+    },
+    {
+      "phase": "Formation change",
+      "beat": 16.6,
+      "sourcePng": "0012.png",
+      "sha256": "d5f9f477df3d10c138e68f021c0fdb66f0f69ef13a128ec64a801d424cc7cb15"
+    },
+    {
+      "phase": "Second formation",
+      "beat": 20.056,
+      "sourcePng": "0013.png",
+      "sha256": "093f4bbfd9f7d3e09a05fbc09a94fd69e7d9753258d7a69cec403b8f97675080"
+    },
+    {
+      "phase": "Finale",
+      "beat": 32,
+      "sourcePng": "0017.png",
+      "sha256": "c5d81b899ecabfca3730659ee0abf451aae84007c9fe4714c32895ba17de543a"
+    },
+    {
+      "phase": "Departure",
+      "beat": 37,
+      "sourcePng": "0019.png",
+      "sha256": "4c1b9c21fd8e108d6089be5a660d94bfef24f39e1f45c576641a4db8bbc99033"
+    },
+    {
+      "phase": "Full-scene transition frame",
+      "beat": 15.088,
+      "sourcePng": "0011.png",
+      "sha256": "a2f95192df34603d107bc7a3ad4528bfbaf4e1ab3fbfbbbb7d87cd0baf83e2a9"
+    }
+  ],
+  "source": {
+    "archive": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase1\\qualification\\frozen-pixel\\prism-relay",
+    "gitHistory": "1ab0b9ca95767dbed7aa8f52d3c8acdf6108b1c9",
+    "browser": "156.0.8078.4",
+    "served": {
+      "visualizer/prototype/index.html": "ad38a6bf5205eccd9a8d078cd386a48f1c5144abbf25bfd52d1f88cdf68ae5e2",
+      "visualizer/prototype/styles.css": "d1d4f4d25ecaf2b14101a286d72cead5e48869ccd5efc996a44ad597deb7b1d0",
+      "visualizer/prototype/c18-ledger.css": "e6369775253251d2bf03e6f14bec2e7d592261defd2248cd9ffe270b40219d97",
+      "visualizer/prototype/polish.css": "89211fe1d733344b410d6361c95e1d7d4b0e470df3ebacc7901568638f4751b6",
+      "visualizer/prototype/c18-controls.css": "b985f6cbb88d378f1806a68ae670cc022a1adbb4596f93c50a498e1c8b298eb0",
+      "visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg": "37007858b0f0e36d354ac445a2b4fc9e5947586a6bab405c5f12906eb2bdb260",
+      "visualizer/prototype/app.js": "d49f0a0d5fbc291e6ebc1783571659fcfe02ad86a772a2f7a0848d301f62e922",
+      "visualizer/assets/continuation-20261127/cast-and-room/nexus-portrait.png": "af2d55e7e593f955115bc4948e2ea132df88b6284a0e93d926bc3c19f509a85c",
+      "visualizer/assets/continuation-20261127/cast-and-room/atlas-portrait.png": "dee9899ddaff9d29508afbff26ab0188030f75279517062899a769e845ccccf8",
+      "visualizer/assets/continuation-20261127/cast-and-room/aureus-portrait.png": "667e356ae5de76f8930555f7642e8fb45392ee745389c59b691718368d610602",
+      "visualizer/assets/recovered-20261127/bright-room-intake-role-panels.jpeg": "b907612aa28c3250a91790ffc324681e897fb3bce7ea6a79fe16d2dd60af7495",
+      "visualizer/assets/continuation-20261127/cast-and-room/study-registered.png": "d96df1b2865fddd1baae6c87cdcfc156165e4a883a3a069ee7e8344a3534e775",
+      "visualizer/prototype/receiving-equipment.mjs": "ef204cd773910675f543e16c93074ab86bd0da467b9a8877e63ead90f893774d",
+      "visualizer/prototype/receiving-delivery.mjs": "3f9505f626874e2e216d06bb8d623d92ef1c2f51a44412c54682788624475e6a",
+      "visualizer/prototype/receiving-arrivals.mjs": "08562a2f260b66d3db0ea073c3a53b6f401216e440663bcd4628f107ae057c58",
+      "visualizer/prototype/receiving-couriers.mjs": "33daa318efcccee27bee1d910f17dde79d0d0d812ae3b07ef896244b6a86f2ef",
+      "visualizer/prototype/entertainment-director.mjs": "82e1a31b9a5e43175843063bab5f7dc1fab0f946e36761cb7c6d15d3094c55c1",
+      "visualizer/prototype/desk-props.mjs": "59db17ab824ed8e778b5238761dedfa2b3134e826db3eff734c2511472182a74",
+      "visualizer/prototype/presentation-camera.mjs": "fdad4ed7e36b722dd6b3734ccd994bbb154c64a8a549f7d1e8b760b8cfc099f3",
+      "visualizer/prototype/physical-status.mjs": "d24f0d33db336cf2e808b5e72f92e7bc7b27bb08f98bc919985b1ef61c5ea412",
+      "visualizer/prototype/presentation-shots.mjs": "818b669d1cdcad361610b8c7bd4d8f2566fac661ea86a602882c14effdbb1b14",
+      "visualizer/prototype/desk-gestures.mjs": "4f2f94e17526b2bdd62a9756bdedf79945e88e1ae9d8014a9f6713959e784e9d",
+      "visualizer/prototype/desk-policy.mjs": "25eeedb5ee3a2055d2998aff71fe1adfbf953fbb493458d9dd9dd35264aaa260",
+      "visualizer/prototype/character-audio-polish.mjs": "db6a7e2a55889fcfe384d9905c1ef7e1e22cf41d06ca6e765ebb86d57a6ebcfc",
+      "visualizer/prototype/atmosphere.mjs": "6203764c217f7720ce3d3fb29cb0e312712d24600ed9441c3cf146ba7fa34402",
+      "visualizer/prototype/mechanical-polish.mjs": "5e40f9ce3e13ad2aeb329ccbd787b596c1144530ecacafc8c40975ec5a6221eb",
+      "visualizer/prototype/polish.mjs": "3338dcff45771c54d1e72d6b83729d2f4a5a48a75a3b914081c4d27cbb14746b",
+      "visualizer/prototype/sandbox-control.mjs": "ac29502f5a003a8d69041bc001c7c03edb59875c6106ea9c99552c44f540e416",
+      "visualizer/prototype/scene.js": "622edc6ff767573e8752720ea5de5178b3bfb3ec702e87703024ab777d631c37",
+      "visualizer/prototype/pixel-rig.js": "798ebab1e7fc03c1c7fed650bc1874b6a99f8efa73d178d55f0c2d92f748bd68",
+      "visualizer/prototype/pixel-head.js": "964e3ef820a4cdbe2bff31f45deeda55cede2ae1fc34cf78deb6619338077305",
+      "visualizer/prototype/preview-state.js": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+      "visualizer/prototype/c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+      "visualizer/prototype/motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+      "visualizer/prototype/observations.js": "12359961cd6e3a15856dcc6bb28bc70b1e6e7304a169123a122a3024cc7832e0",
+      "visualizer/prototype/work-list.js": "4d5a463aaaec82de5c545cc5629232ebcd460eda492b0efe4fd07307c88f9867",
+      "visualizer/prototype/awareness.js": "43e40ea375c6f378613ba46eccd9f087f51cf2883ecde85cbeb7f53a90bbb541",
+      "visualizer/prototype/sound.js": "1b2d3a7c91224f528b93b78493326652611ff91a37a6a3513998d9ed7246ecc7",
+      "visualizer/prototype/appearance.js": "a1d63b7119f29aa0fffda2edc46ce518629a2c22b29edcb0f0162bead9594782",
+      "visualizer/prototype/environment.js": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+      "visualizer/prototype/living-workshop.mjs": "dd29caa51f292c5c0e7b79c89f3607c2a4a0b01c78eacb26e38b7bf13e936bd2",
+      "visualizer/prototype/country-wardrobe.mjs": "36f2d2ecfbcef0ad94f8fee626b5be9497e83f65d33aea72c602bf58744db02e",
+      "visualizer/prototype/worker-attachments.mjs": "f6b7913b51e76cc3f8787d386eb362af09282f13b56b1029bd8adb7a11140583",
+      "visualizer/prototype/automatic-dj.mjs": "22716a58d395f9003d30558ea4f7ef6c21b502ab1c6b77bb3879a46f673ff235",
+      "visualizer/prototype/music-performance.mjs": "a680c0c1611bfa56b7f002838cfddbc093af79ee46950344d063875015d5a4aa",
+      "visualizer/prototype/observation-feed.mjs": "6da8772c84637e7874b97c2ccccea7deb67aec53ead41aacf54518b6dbc0a351",
+      "visualizer/prototype/worker-groove.mjs": "ed85d174666a8c85700f2b5bcc3ffe790ac5deb04d8ae757ac09f2ae157e3819",
+      "visualizer/prototype/office-comedy.mjs": "235aa21d90e2e9dba623b289cf00a455247bb7004c8e146372c31df55c761ec4",
+      "visualizer/prototype/cowboy-hats.mjs": "a25477d0302168945dc6b28590b9c6f1fda2e272aa2ab406f3ea6552b4d03ef2",
+      "visualizer/prototype/hat-dressing.mjs": "23525be3b25fb27cbe62df6cf2e73ba5110bf7499528f3ec57d9328c1c8354a6",
+      "visualizer/prototype/scene-finishing.js": "d8f306b10af3f3e4d8e4b9c595a387db855d9e35e046b0f3c4c33e5412204ce5",
+      "visualizer/prototype/grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+      "visualizer/prototype/office-story-audio.mjs": "db579ad33a5bbff54cc48bc35ab3d7a560c527b680fa167f8d584c5696a6095e",
+      "visualizer/prototype/personality.js": "f720e6b83cac30c24237280c8ca4164566eea296ff503652e5f48b1709ef8e68",
+      "visualizer/prototype/colleague-exchange.mjs": "18c69722d546e14481a2345825dd4c9bbcd4301449cba84903f4b66fd07f9697",
+      "visualizer/prototype/background-colleagues.mjs": "2df57b98b5235489ff3fd449f57233839ff4cb2e9e7a251ed1d0e0f567f7ffcd",
+      "visualizer/prototype/office-stories.mjs": "05c993708ce82fc524b5d1d9f3325d18e9f5ab557033aced53613d11ab4d28f9",
+      "visualizer/prototype/office-boss.mjs": "f9416e51c388a43358985a458c45a78248c6406556b7ced8bbbe9a30064eaa93",
+      "visualizer/prototype/office-vehicles.mjs": "734349a2e6ef132eed973135299e311779f111c86e8dd98c2ba05bac1eee6d31",
+      "visualizer/prototype/desk-pop-shot.mjs": "ab4d494666a85bd5f66ef14296c3c65cfc8839d908a46d91bc4be85add7a4edb",
+      "visualizer/prototype/desk-pop-board.mjs": "f12e0fbedc62eaec5c1038aaa798b7609b6b8204573db400155c084b012aa150",
+      "visualizer/prototype/music-motion.mjs": "03467f90a8a2b4ab30def3c794f9330ca8dbcf95096652b74a07e49dbdae5991",
+      "visualizer/prototype/automatic-dj-core.mjs": "5d0e325c0d748008b9d8959e66036e4dc4517d384b7ec8803202a50997a3e48c",
+      "visualizer/prototype/performance-beat-grid.mjs": "547366d5af5654521018d87420bfac0c55e2fc3b902929ee667a0346663314e1",
+      "visualizer/prototype/music-tags.mjs": "be444871036843b9f39807275192790c394ae0572d20d2f486b248a2302c37fd",
+      "visualizer/prototype/c18-dj-library.mjs": "f3a04339e98298111fad25503f02e3a8a361777e13ea02add66355c2251aec78",
+      "visualizer/prototype/ceiling-impact.mjs": "aa869271b3c5657459c8aee886d3930c13065adead02476f5a47bb7200a7a3c2",
+      "visualizer/prototype/test-studio-runtime.mjs": "f48da0fa6c1c12a7e7fd60ebdd7113adc77fb51449464091ff248f326dfc0f6c",
+      "visualizer/assets/recovered-20261127/pixel-arm-viewer-left.png": "3d4e5c65d9d708cd02d3375abcb791d6091858de30369924947010a850e242ad",
+      "visualizer/assets/recovered-20261127/pixel-armless-body-with-head.jpeg": "3604581b82be629799e0c212685472a920ffa1a3b24e224378cca194d649e9df",
+      "visualizer/assets/recovered-20261127/pixel-arm-viewer-right.png": "ca3bcd08ff47c57b3fb74ac4013757015d201f7ae9b37cb54dd2289236261793",
+      "visualizer/assets/recovered-20261127/shared-chair-brown-brass.png": "4de5eed93e13c081d090036dc3629d4e2ae0e2a61b3a5bdc528162d758eacd31",
+      "visualizer/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png": "602f74cbaa99d31900fde944689c68670679f3929cf732fabec39d3576cb77c8",
+      "visualizer/assets/generated-20261127/pixel-front-expression-study-v1.png": "7c909f869336b3947e0ee03195f4c9ca2d1489e65a0bebbe76413025c4c5c991",
+      "visualizer/assets/generated-20261127/pixel-head-down-working-v1.png": "cfbdaf40fd1a31207af854e5565d2ddecab4f325a3c63c81c4d8f740eac210ef",
+      "visualizer/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png": "c949e0868ca369909d9d06911ce68cee62169ad057f657013c9a1514a98e9ef6",
+      "visualizer/assets/c18-environments/conservatory.webp": "8eda962797984c8649e928561df8705a82fb9afdc586a7580b2b13fc73a8a40d",
+      "visualizer/assets/generated-20261127/pixel-head-down-thinking-hard-v1.png": "e41b7e989dd7b411fb2d3fa14d988d5c2a86382b77faeca9f0102b344ebe7db6",
+      "visualizer/assets/c18-environments/observatory.webp": "44b64d0e09eac0a5bda3d28358e710aa9a2ab380125555cab0cc7db6c6d0ce95",
+      "visualizer/prototype/test-studio-catalog.mjs": "320c213238024069ebe156cc567ab58b3062bb06a6c6c3c477e691c1b27baf38",
+      "visualizer/prototype/test-studio-performers.mjs": "d6f09b89abd95ee6bb5eeb3d2f9a12fa6f23b05113a738008d274662a9540e29",
+      "visualizer/prototype/test-studio-inspector.mjs": "f0d709b6c91201d85833f8dc8828a7a0dfd304010a1aa33e4e11bb793f8db2dc"
+    },
+    "harness": [
+      {
+        "file": "../polish-i-render-observation.mjs",
+        "sha256": "e6111e43d4227d823f5e992abc4f8c6004e756305873063e980d9720ce199284"
+      },
+      {
+        "file": "catalog.mjs",
+        "sha256": "6457553837c3b0380f5df7ff3f198a8b9273cad5254330e57490a0ce2bc36b65"
+      },
+      {
+        "file": "capture.mjs",
+        "sha256": "06d329aa02f975e67e66f897d5902ce45c142cf44f473ed032c07775ec488e4c"
+      },
+      {
+        "file": "run.mjs",
+        "sha256": "8ed8f68eb66b1bd93b2adc21f40cf4d7746f59db2eea96e3e396002968c7b4c2"
+      },
+      {
+        "file": "motion-sheets.py",
+        "sha256": "6ce664642e3a85f3a4fa5bd765bf42e929d965bef7d263ab500cb70a9779e844"
+      },
+      {
+        "file": "../visual-audit-sheets.py",
+        "sha256": "564807877a98fa1f6580efadb6fb863ed1aca9f8e8918b0a7c610760f05779f4"
+      },
+      {
+        "file": "../polish-a-review-browser.mjs",
+        "sha256": "b712c1c5f076b85b3ca49820343a943b97adb0779522680cf1748878f1a2881a"
+      },
+      {
+        "file": "../polish-h-session-review.mjs",
+        "sha256": "97fcad7bf3448ad74d070163639d68c651bf969acc30d6cb1d4e59d4d6dcaf5d"
+      },
+      {
+        "file": "../polish-h-entertainment-workload.mjs",
+        "sha256": "e8898cf886cf21ea8062ab6c973a05c1859606ac3853b7f5c2e7b108caa9f9ca"
+      },
+      {
+        "file": "../polish-g-wardrobe-review.mjs",
+        "sha256": "35767a628663a84bb3d12bb1f4d37beae9ad4313698226af6dcfbbb38aa1026d"
+      }
+    ]
+  },
+  "original": {
+    "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase1\\qualification\\frozen-pixel\\prism-relay\\motion\\pixel-dance.prism-relay-bright-take0\\page@b51030e64bbe0b6ffe028aa66583bda0.webm",
+    "sha256": "88d6f782979e404944ba36969871f7e5d6d30a19f0f1ee50ed4d38cb1cc9c814",
+    "bytes": 12462383,
+    "decodedVideoPackets": 540
+  },
+  "published": {
+    "relativePath": "films/prism-relay.mp4",
+    "sha256": "258830569bb8645fef5138b475b67bbf46edad74c2dde8de4be2b4160844a0e8",
+    "bytes": 641246,
+    "durationSeconds": 21.6,
+    "encodedVideoPackets": 540,
+    "width": 1280,
+    "height": 834
+  }
+}

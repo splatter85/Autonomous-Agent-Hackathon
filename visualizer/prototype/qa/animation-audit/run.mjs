@@ -53,9 +53,17 @@ export async function runAudit(argv){
  const session=combined||required.some(x=>x!=='combined.music');
  const cases=makeCases({events:resolved,categories,cast:list('cast'),rooms:list('room'),
   takes:(list('takes')??['0']).map(Number),full});
+ const count=option('dance-count'),formation=option('dance-formation'),entrance=option('dance-entrance');
+ if(count!==undefined&&!['2','3','4'].includes(count))throw Error('dance-count must be 2, 3 or 4.');
+ if(formation!==undefined&&!['line','chevron','stagger'].includes(formation))throw Error('Unknown dance formation.');
+ if(entrance!==undefined&&!['left','right','split'].includes(entrance))throw Error('Unknown dance entrance.');
+ if(count!==undefined||formation!==undefined||entrance!==undefined){
+  if(!cases.length||cases.some(c=>!c.id.startsWith('dance.')))throw Error('Dance options require explicit dance selections.');
+  for(const c of cases)c.performanceOptions={...(count&&{count:Number(count)}),...(formation&&{formation}),...(entrance&&{entrance})};
+ }
  const report={version:2,host:os.hostname(),startedAt:new Date().toISOString(),
   commit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
-  harness:await Promise.all(['catalog.mjs','capture.mjs','run.mjs','motion-sheets.py','../visual-audit-sheets.py','../polish-a-review-browser.mjs','../polish-h-session-review.mjs','../polish-h-entertainment-workload.mjs','../polish-g-wardrobe-review.mjs'].map(async name=>({file:name,sha256:digest(await readFile(new URL(name,import.meta.url)))}))),
+  harness:await Promise.all(['../polish-i-render-observation.mjs','catalog.mjs','capture.mjs','run.mjs','motion-sheets.py','../visual-audit-sheets.py','../polish-a-review-browser.mjs','../polish-h-session-review.mjs','../polish-h-entertainment-workload.mjs','../polish-g-wardrobe-review.mjs'].map(async name=>({file:name,sha256:digest(await readFile(new URL(name,import.meta.url)))}))),
   requested:argv,requestedCompanions:required,companionSelectors:COMPANIONS,inventory:all,selected:cases.map(({row,profile,...c})=>c),cases:[],motion:[],companions:[],errors:[],
   workingTreeStatus:execFileSync('git',['status','--porcelain'],{encoding:'utf8'}).trim(),
   sourceIdentity:'HEAD identifies history; served SHA-256 values identify exact rendered bytes, including any working changes.',
@@ -80,7 +88,7 @@ export async function runAudit(argv){
      await writeFile(path.join(out,'audit.json'),JSON.stringify({...report,elapsedMs:Date.now()-began,sources:h.sources.current},null,2)+'\n');
     }
     if(argv.includes('--motion')){
-     const chosen=requested?cases:cases.filter(c=>['office.passer-walking','office.desk-pop','office.smoke-break','receiving.zip-funny-a','camera.wrist-check'].includes(c.id));
+     const chosen=requested?cases:cases.filter(c=>c.id==='dance.'+c.row.args?.routineId||['office.passer-walking','office.desk-pop','office.smoke-break','receiving.zip-funny-a','camera.wrist-check'].includes(c.id));
      const unique=new Set();
      for(const c of chosen){
       const filmKey=[c.id,c.character,c.room].join('/');

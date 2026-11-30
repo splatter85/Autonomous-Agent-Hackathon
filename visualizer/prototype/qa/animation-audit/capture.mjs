@@ -1,4 +1,5 @@
 // Actual Chromium rendering through the existing Studio and clock harness.
+import {installDanceWitness} from '../polish-i-render-observation.mjs';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import path from 'node:path';
@@ -13,7 +14,8 @@ export async function observe(page){
   const attaches=a.getAttachments(),receive=a.getReceiving().active;
   const transientNodes=svg.querySelectorAll('[data-desk-pop-board],[data-office-story-part],[data-office-vehicle],[data-receiving-email],[data-courier],[data-colleague],[data-popper-confetti],[data-celebration],[data-hat-dressing],[data-desk-pop-effects],[data-desk-pop-casing],[data-ceiling-impact]').length;
   return {phase:s.phase,running:s.running,error:s.error,runError:window.__auditRunError,time:a.getSensory().animationTime,
-   eventElapsedMs:s.deskPop?.elapsedMs??s.story?.elapsedMs??s.wardrobe?.elapsedMs??l.occurrence?.elapsedMs??null,
+   dance:window.__danceAudit?.read() ?? null,
+   eventElapsedMs:s.performance?.elapsedMs??s.deskPop?.elapsedMs??s.story?.elapsedMs??s.wardrobe?.elapsedMs??l.occurrence?.elapsedMs??null,
    character:s.character,room:s.room,source:s.source,
    body:a.getSensory().renderedPose,held:m.held,props:m.props,grips,attachments:attaches,
    facePoints:[project(attaches.crown),project(attaches.mouth)].filter(Boolean),
@@ -25,11 +27,11 @@ export async function observe(page){
  });
 }
 const key=f=>JSON.stringify([f.phase,f.workPhase,f.desk,Object.entries(f.held).map(([k,v])=>[k,v.side]),
- f.story?.stage,f.wardrobe?.state,f.receiving?.phase,f.shot?.scoreboard?.phase,f.camera?.phase]);
+ f.dance?.phase,f.dance?.formation,f.story?.stage,f.wardrobe?.state,f.receiving?.phase,f.shot?.scoreboard?.phase,f.camera?.phase]);
 async function launch(page,c){
  await page.evaluate(c=>{
   window.__auditRunError=null;
-  window.__auditRun=visualizerStudio.run(c.id,{character:c.character,room:c.room,sound:false,speed:1})
+  window.__auditRun=visualizerStudio.run(c.id,{character:c.character,room:c.room,sound:false,speed:1,...c.performanceOptions})
    .catch(e=>{window.__auditRunError=e.message;});
  },c);
  await page.waitForFunction(()=>!visualizerStudio.status().phase.startsWith('Loading'),null,{polling:30,timeout:20000});
@@ -40,7 +42,10 @@ async function open(h,c,{native=false,recordVideo}={}){
   viewport:{width:1536,height:1000},recordVideo});
  try{
  await p.page.waitForFunction(()=>visualizerStudio?.status().ready,null,{polling:30});
+ const dance=c.id.startsWith('dance.');
+ if(dance)await p.page.evaluate(installDanceWitness);
  const baseline=await observe(p.page);
+ if(native&&dance)await p.page.evaluate(()=>window.__danceAudit.start());
  await launch(p.page,c);
  const applied=await observe(p.page);
  if(applied.room!==c.room)throw Error('Rendered room '+applied.room+' does not match requested '+c.room+'.');
@@ -56,7 +61,7 @@ export async function captureCase(h,c,out){
  const folder=path.join(out,c.character,c.id+(c.take?'-take'+c.take:'' )+'-'+c.room);
  await mkdir(folder,{recursive:true});
  const {page,context,baseline}=await open(h,c);
- const frames=[],trace=[];let lastKey=null,lastSaved=-Infinity,elapsed=0,completed=false;
+ const frames=[],trace=[],seenDanceMarks=new Set();let lastKey=null,lastSaved=-Infinity,elapsed=0,completed=false;
  const profile=c.profile,targets=profile.points.map(x=>({...x})),start=(await observe(page)).time;
  const snapshot=async(f,reasons)=>{
   const file=String(frames.length).padStart(4,'0')+'.png';
@@ -75,6 +80,15 @@ export async function captureCase(h,c,out){
    if(f.error||f.runError)throw Error(f.error||f.runError);
    const stateKey=key(f),reasons=[];
    if(lastKey!==stateKey)reasons.push('Observed phase / ownership boundary');
+   if(f.dance?.active&&Number.isFinite(f.dance.scoreBeat)){
+    const end=f.dance.totalBeats;
+    const marks=[[3.5,'Travelling feet'],[7.5,'Arrival and weight transfer'],[8.5,'First gesture'],
+     [9,'Opposite shoulder'],[13.5,'Partner response'],[16.5,'Formation in transit'],
+     [20,'Second formation'],[end-8,'Finale lands'],[end-6,'Exit begins'],[end-3,'Exit travel']];
+    for(const [beat,label] of marks)if(f.dance.scoreBeat>=beat&&!seenDanceMarks.has(label)){
+     seenDanceMarks.add(label);reasons.push(label+' [target beat '+beat+'; observed '+f.dance.scoreBeat.toFixed(2)+']');
+    }
+   }
    for(const target of targets)if(!target.done&&(f.eventElapsedMs??elapsed)>=target.ms){
     target.done=true;reasons.push(target.label+' [target '+target.ms+'ms; observed '+Math.round(f.eventElapsedMs??elapsed)+'ms]');
    }
@@ -99,10 +113,10 @@ export async function captureCase(h,c,out){
    stopped.life.foreground||stopped.life.background||stopped.life.reaction||stopped.life.pending||
    stopped.life.scoreboard?.phase&&stopped.life.scoreboard.phase!=='absent'||
    stopped.wardrobe?.state&&stopped.wardrobe.state!=='absent';
-  if(retained||stopped.transientNodes!==baseline.transientNodes)throw Error('Retained event ownership/artwork after Stop.');
+  if(retained||stopped.dance?.active||stopped.dance?.stageCount||stopped.transientNodes!==baseline.transientNodes)throw Error('Retained event ownership/artwork after Stop.');
   const receipt={version:2,completed:true,reviewStatus:'UNREVIEWED',character:c.character,room:c.room,
    action:c.id,label:c.label,category:c.category,sourceRef:c.source,sourceMode:'synthetic-only',
-   seed:c.seed,take:c.take,warmupOccurrences:c.take,method:'Single continuous exact-step controlled clock; actual Chromium raster screenshots; target and observed occurrence time retained',
+   seed:c.seed,take:c.take,performanceOptions:c.performanceOptions??null,warmupOccurrences:c.take,method:'Single continuous exact-step controlled clock; actual Chromium raster screenshots; target and observed occurrence time retained',
    closeup:profile.closeup,frames,trace,cleanup:{running:stopped.running,held:stopped.held,life:stopped.life,
     wardrobe:stopped.wardrobe,transientNodes:stopped.transientNodes,baselineTransientNodes:baseline.transientNodes,camera:stopped.camera}};
   await writeFile(path.join(folder,'receipt.json'),JSON.stringify(receipt,null,2)+'\n');
@@ -123,17 +137,24 @@ export async function recordCase(h,c,out){
  const {page,context}=await open(h,nativeCase,{native:true,recordVideo:{dir:folder,size:{width:1536,height:1000}}});
  const samples=[],start=Date.now();
  try{
-  const duration=Math.min(c.profile.duration,46000);let settled=false;
+  const duration=c.id==='dance.worker-working'?c.profile.duration:Math.min(c.profile.duration,46000);let settled=false;
   while(Date.now()-start<duration){
    const f=await observe(page);samples.push({wallMs:Date.now()-start,...f});
    if(f.error||f.runError)throw Error(f.error||f.runError);
    if(!f.running&&Date.now()-start>500){settled=true;break;}
    await page.waitForTimeout(250);
   }
+  const danceFrames=await page.evaluate(()=>window.__danceAudit?.finish()??null);
+  if(danceFrames){
+   if(!settled)throw Error('Native dance capture ended before the Studio occurrence settled.');
+   const file=path.join(folder,'painted-frames.json');
+   await writeFile(file,JSON.stringify({method:'Private requestAnimationFrame witness of composed SVG screen geometry and production transport',frames:danceFrames})+'\n');
+  }
   const video=page.video();await context.close();
   const videoPath=await video.path(),receipt={version:1,id:c.id,character:c.character,
    room:c.room,take:0,seed:nativeCase.seed,requestedTake:c.take,requestedSeed:c.seed,variationScope:'Native recording is representative take zero; controlled stills separately honor requested warmup takes.',source:'synthetic-only',method:'Native requestAnimationFrame and wall time; actual browser recording',
    elapsedMs:Date.now()-start,settled,truncated:!settled,maxDurationMs:duration,
+   performanceOptions:c.performanceOptions??null,paintedFrames:danceFrames?{file:'painted-frames.json',count:danceFrames.length}:null,
    video:path.basename(videoPath),samples,reviewStatus:'UNREVIEWED'};
   await writeFile(path.join(folder,'motion.json'),JSON.stringify(receipt,null,2)+'\n');
   return {id:c.id,character:c.character,room:c.room,folder,video:videoPath,samples:samples.length,settled,truncated:!settled};

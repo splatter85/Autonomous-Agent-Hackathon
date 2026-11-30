@@ -178,9 +178,9 @@ Actual maintained receipts animate only when a new accepted source occurrence in
 
 ## Animation Test Studio (Package F)
 
-Open [test-studio.html](test-studio.html) for the searchable, nine-module rehearsal page.
-It uses this same canonical renderer in explicitly isolated synthetic mode, with 207 direct controls
-and 27 documented coupled/source conditions after Package G. Select a case, choose scene settings, then Play or Replay.
+Open [test-studio.html](test-studio.html) for the searchable, ten-module rehearsal page.
+It uses this same canonical renderer in explicitly isolated synthetic mode, with 222 direct controls
+and 27 documented coupled/source conditions after Package I Phase 1. Select a case, choose scene settings, then Play or Replay.
 Pause/Resume and 0.5x/1x/2x affect visual playback; sound auditions retain natural timing.
 Stop and Reset clear the synthetic run. Source attachment, sandbox jobs and automatic DJ are disabled.
 Normal viewer settings and discovery history are untouched.
@@ -206,3 +206,15 @@ Package H extends the existing capture utility and this Studio with Face and exp
 The [animation inventory](work-notes/polish-h-animation-inventory.md) covers 234 Studio entries and ten ordinary-viewer companion routes. The [reusable audit guide](qa/animation-audit/README.md) documents per-event, per-character, category and full capture; exact forward landmarks; projected contact crops; occurrence variations; native WebM recording; and decoded motion review. It preserves the previous visual-audit entry point.
 
 [Quality report](work-notes/polish-h-closeout.md), [source-backed defect register](work-notes/polish-h-defect-register.md), [campaign](../../docs/campaigns/AGENT-VISUALIZER-POLISH-H/README.md) and [delivery receipt](evidence/polish-h/delivery-final.md) distinguish executed coverage, independent visual acceptance, final source and owner gates. Package H retains the existing art, finite runtime ownership and source-backed work semantics.
+
+## Music performance choreography (Package I Phase 1)
+
+In [music setup](music-setup.html), Boy Band and K-Pop are independent entertainment folders beside Country. Idle, Work ramping up and Working hard remain workload collections. Files stay deduplicated in the existing browser-local library. Configure allowed workloads for each genre without treating membership as agent activity.
+
+In the ordinary Workshop, a supported rhythmic section of the actual audible deck can admit a short routine: Boy Band **Side Pocket, Walk-Up, Corner Answer**, or K-Pop **Switchframe, Prism Relay, Compass Turn**. Two, three or four robots use left/right/split entrances, formation changes, finale holds and rhythmic exits. Walker shoes retain planted supports; wheeled robots roll and steer. Atlas and Aureus use wider rear-floor sightlines.
+
+The Worker alternates individual shoulder lifts and coupled elbow motion, visibly at rest and subtly during writing. Original hand/pen/paper matrices stay registered. Nexus settles into a bent-arm rest; local writing groove starts after nib landing. Intake, active or unproven Director/Continuity state, competing ownership, mute/suspension, lost rhythm, changed deck/source/room/cast, reduced/hidden presentation, Stop/Reset and disposal take priority over the new performance.
+
+Studio's **Music performance** category supplies 15 synthetic 120 BPM rehearsals for scores, formations, entrances, Worker idle/working and interruption. **Dancers and floor** spans the wide quartet; solo/capture preserve its geometry. Working capture labels describe the passage; use the normal-speed 17,000 ms contact bookmark to inspect the nib and sheet. Studio does not open owner music or a live source.
+
+Core owners are `music-performance.mjs`, `performance-beat-grid.mjs` and `worker-groove.mjs`, integrated through the existing DJ, rigs, application loop and Studio. [Research](../../docs/campaigns/AGENT-VISUALIZER-POLISH-I/RESEARCH.md), [delivery](../../docs/campaigns/AGENT-VISUALIZER-POLISH-I/DELIVERY.md), [independent qualification](evidence/polish-i/qualification/README.md) and [Phase 2 handoff](../../docs/campaigns/AGENT-VISUALIZER-POLISH-I/PHASE1-HANDOFF.md). Lighting, fog, comedy, solos, advanced combinations and extended-session qualification remain Phase 2.

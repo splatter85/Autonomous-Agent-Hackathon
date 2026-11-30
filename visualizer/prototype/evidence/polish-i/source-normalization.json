@@ -1,0 +1,33 @@
+{
+  "purpose": "Match canonical Git line endings before the final source commit; prior painted evidence remains identified by original exact bytes. Final broad Studio and cold export validation use the normalized bytes.",
+  "files": [
+    {
+      "path": "visualizer/prototype/test-studio-catalog.mjs",
+      "before": "320c213238024069ebe156cc567ab58b3062bb06a6c6c3c477e691c1b27baf38",
+      "after": "5cfdce6adb349874e7ec13a37d6300233589814984d8d08f218bbd0c71222808",
+      "removedCR": 340,
+      "contentChange": "CRLF to LF only; no other byte differences"
+    },
+    {
+      "path": "visualizer/prototype/test-studio-runtime.mjs",
+      "before": "f48da0fa6c1c12a7e7fd60ebdd7113adc77fb51449464091ff248f326dfc0f6c",
+      "after": "11967320b40eef7da99e22f32d17b9702c262b7013674682ff0a0a207c75a6cc",
+      "removedCR": 334,
+      "contentChange": "CRLF to LF only; no other byte differences"
+    },
+    {
+      "path": "visualizer/prototype/package.json",
+      "before": "918648fe469dc3f1a5b6f50b59a7e414fd5ca4b8e868cd725a5c887b693bdf71",
+      "after": "d9779685d93464c44a752b4b1693a2714d3b034350fea6b88d35e985544c62cb",
+      "removedCR": 1,
+      "contentChange": "CRLF to LF only; no other byte differences"
+    },
+    {
+      "path": "visualizer/prototype/worker-groove.test.mjs",
+      "before": "1e2ba734fa2e2b31115c3a2450f90e2c82c4e31f5a6f399d6431ff0f2d6f18f3",
+      "after": "1e2ba734fa2e2b31115c3a2450f90e2c82c4e31f5a6f399d6431ff0f2d6f18f3",
+      "removedCR": 0,
+      "contentChange": "CRLF to LF only; no other byte differences"
+    }
+  ]
+}

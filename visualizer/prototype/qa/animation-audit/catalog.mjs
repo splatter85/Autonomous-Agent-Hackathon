@@ -51,7 +51,8 @@ export function profile(row){
  const key=row.id.split('.').slice(1).join('.');
  const work=row.action==='work'||row.id==='worker.attention-pen-adjust'||row.id==='camera.pen-work';
  const staticCase=row.action==='pose'||row.action==='environment'&&!['time','weather'].includes(row.args.setting);
- const duration=work?180000:lifeDurations[key]??(row.action==='receiving'?15000:
+ const dance=row.id.startsWith('dance.');
+ const duration=row.id==='dance.worker-working'?180000:dance?45000:work?180000:lifeDurations[key]??(row.action==='receiving'?15000:
   row.action==='desk'?14000:row.action==='idle'?13000:row.action==='awareness'?5500:
   row.action==='outdoor'?24000:row.action==='camera'?26000:staticCase?600:10000);
  const known=CAPTURE_RECIPES[row.id];
@@ -60,7 +61,7 @@ export function profile(row){
    [.04,.18,.4,.62,.84].map((f,i)=>({ms:Math.round(Math.min(duration,work?45000:duration)*f),
      label:['Anticipation','Movement','Contact / central action','Peak / secondary motion','Recovery'][i]})));
  return {duration,staticCase,stepMs:staticCase?32:96,points,
-   closeup:/office\.(hat|country-hat)/.test(row.id)?'wardrobe':/office\.(desk-pop|fireworks|popper)/.test(row.id)?'effects':row.id==='office.smoke-break'?'story':
+   closeup:dance?(row.id.startsWith('dance.worker-')?'hands':'office'):/office\.(hat|country-hat)/.test(row.id)?'wardrobe':/office\.(desk-pop|fireworks|popper)/.test(row.id)?'effects':row.id==='office.smoke-break'?'story':
     row.module==='receiving'?'receiving':row.module==='outdoors'?'window':
      row.module==='office'&&/coffee|birthday|passer|cleaner|cart/.test(key)?'office':
      row.module==='pose'||row.module==='worker'?'face':'hands'};

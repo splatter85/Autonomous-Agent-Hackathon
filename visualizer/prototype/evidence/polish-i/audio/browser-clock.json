@@ -1,0 +1,260 @@
+{
+  "browser": "147.0.7727.15",
+  "platform": "win32",
+  "fixture": {
+    "bpm": 117,
+    "offset": 0.173,
+    "duration": 37,
+    "ids": {
+      "mix": "local-7OA8zVCZaS6EajCFBLJ5qKCXwbt5uOuX-FpCiFIquo0",
+      "tone": "local-l9jX512jDlrwEEcqtLGYnsDr0h0TXxIHm6xG-Zeh3t8"
+    }
+  },
+  "physicalOutput": "Headless browser output muted. Web Audio source, running audio clock and real Web Lock used.",
+  "storage": {
+    "rows": 2,
+    "persisted": [
+      {
+        "id": "local-7OA8zVCZaS6EajCFBLJ5qKCXwbt5uOuX-FpCiFIquo0",
+        "bytes": 888044,
+        "verified": true
+      },
+      {
+        "id": "local-l9jX512jDlrwEEcqtLGYnsDr0h0TXxIHm6xG-Zeh3t8",
+        "bytes": 888044,
+        "verified": true
+      }
+    ],
+    "eligibility": [
+      "high"
+    ]
+  },
+  "clock": {
+    "samples": [
+      {
+        "clock": {
+          "trackId": "local-7OA8zVCZaS6EajCFBLJ5qKCXwbt5uOuX-FpCiFIquo0",
+          "deckId": "deck-1",
+          "genre": "boy-band",
+          "position": 0.19154195011337868,
+          "beat": 0.03878877951915749,
+          "bpm": 116.99783015134354,
+          "confidence": 0.9848786345075674,
+          "playing": true
+        },
+        "country": true,
+        "sourcePosition": 0.19154195011337868
+      },
+      {
+        "clock": {
+          "trackId": "local-7OA8zVCZaS6EajCFBLJ5qKCXwbt5uOuX-FpCiFIquo0",
+          "deckId": "deck-1",
+          "genre": "boy-band",
+          "position": 0.3018367346938775,
+          "beat": 0.2538596207346279,
+          "bpm": 116.99783015134354,
+          "confidence": 0.9848786345075674,
+          "playing": true
+        },
+        "country": true,
+        "sourcePosition": 0.3018367346938775
+      },
+      {
+        "clock": {
+          "trackId": "local-7OA8zVCZaS6EajCFBLJ5qKCXwbt5uOuX-FpCiFIquo0",
+          "deckId": "deck-1",
+          "genre": "boy-band",
+          "position": 0.3918140589569161,
+          "beat": 0.4293121490946171,
+          "bpm": 116.99783015134354,
+          "confidence": 0.9848786345075674,
+          "playing": true
+        },
+        "country": true,
+        "sourcePosition": 0.3918140589569161
+      },
+      {
+        "clock": {
+          "trackId": "local-7OA8zVCZaS6EajCFBLJ5qKCXwbt5uOuX-FpCiFIquo0",
+          "deckId": "deck-1",
+          "genre": "boy-band",
+          "position": 0.4817913832199546,
+          "beat": 0.6047646774546062,
+          "bpm": 116.99783015134354,
+          "confidence": 0.9848786345075674,
+          "playing": true
+        },
+        "country": true,
+        "sourcePosition": 0.4817913832199546
+      },
+      {
+        "clock": {
+          "trackId": "local-7OA8zVCZaS6EajCFBLJ5qKCXwbt5uOuX-FpCiFIquo0",
+          "deckId": "deck-1",
+          "genre": "boy-band",
+          "position": 0.5717687074829932,
+          "beat": 0.7802172058145954,
+          "bpm": 116.99783015134354,
+          "confidence": 0.9848786345075674,
+          "playing": true
+        },
+        "country": true,
+        "sourcePosition": 0.5717687074829932
+      },
+      {
+        "clock": {
+          "trackId": "local-7OA8zVCZaS6EajCFBLJ5qKCXwbt5uOuX-FpCiFIquo0",
+          "deckId": "deck-1",
+          "genre": "boy-band",
+          "position": 0.6704535147392291,
+          "beat": 0.9726490111126479,
+          "bpm": 116.99783015134354,
+          "confidence": 0.9848786345075674,
+          "playing": true
+        },
+        "country": true,
+        "sourcePosition": 0.6704535147392291
+      },
+      {
+        "clock": {
+          "trackId": "local-7OA8zVCZaS6EajCFBLJ5qKCXwbt5uOuX-FpCiFIquo0",
+          "deckId": "deck-1",
+          "genre": "boy-band",
+          "position": 0.7604308390022676,
+          "beat": 1.148101539472637,
+          "bpm": 116.99783015134354,
+          "confidence": 0.9848786345075674,
+          "playing": true
+        },
+        "country": true,
+        "sourcePosition": 0.7604308390022676
+      },
+      {
+        "clock": {
+          "trackId": "local-7OA8zVCZaS6EajCFBLJ5qKCXwbt5uOuX-FpCiFIquo0",
+          "deckId": "deck-1",
+          "genre": "boy-band",
+          "position": 0.8504081632653061,
+          "beat": 1.3235540678326259,
+          "bpm": 116.99783015134354,
+          "confidence": 0.9848786345075674,
+          "playing": true
+        },
+        "country": true,
+        "sourcePosition": 0.8504081632653061
+      },
+      {
+        "clock": {
+          "trackId": "local-7OA8zVCZaS6EajCFBLJ5qKCXwbt5uOuX-FpCiFIquo0",
+          "deckId": "deck-1",
+          "genre": "boy-band",
+          "position": 0.9519954648526078,
+          "beat": 1.5216456321100331,
+          "bpm": 116.99783015134354,
+          "confidence": 0.9848786345075674,
+          "playing": true
+        },
+        "country": true,
+        "sourcePosition": 0.9519954648526078
+      },
+      {
+        "clock": {
+          "trackId": "local-7OA8zVCZaS6EajCFBLJ5qKCXwbt5uOuX-FpCiFIquo0",
+          "deckId": "deck-1",
+          "genre": "boy-band",
+          "position": 1.0419727891156463,
+          "beat": 1.6970981604700224,
+          "bpm": 116.99783015134354,
+          "confidence": 0.9848786345075674,
+          "playing": true
+        },
+        "country": true,
+        "sourcePosition": 1.0419727891156463
+      },
+      {
+        "clock": {
+          "trackId": "local-7OA8zVCZaS6EajCFBLJ5qKCXwbt5uOuX-FpCiFIquo0",
+          "deckId": "deck-1",
+          "genre": "boy-band",
+          "position": 1.1319501133786847,
+          "beat": 1.872550688830011,
+          "bpm": 116.99783015134354,
+          "confidence": 0.9848786345075674,
+          "playing": true
+        },
+        "country": true,
+        "sourcePosition": 1.1319501133786847
+      },
+      {
+        "clock": {
+          "trackId": "local-7OA8zVCZaS6EajCFBLJ5qKCXwbt5uOuX-FpCiFIquo0",
+          "deckId": "deck-1",
+          "genre": "boy-band",
+          "position": 1.2306349206349205,
+          "beat": 2.064982494128064,
+          "bpm": 116.99783015134354,
+          "confidence": 0.9848786345075674,
+          "playing": true
+        },
+        "country": true,
+        "sourcePosition": 1.2306349206349205
+      },
+      {
+        "clock": {
+          "trackId": "local-7OA8zVCZaS6EajCFBLJ5qKCXwbt5uOuX-FpCiFIquo0",
+          "deckId": "deck-1",
+          "genre": "boy-band",
+          "position": 1.3206122448979591,
+          "beat": 2.240435022488053,
+          "bpm": 116.99783015134354,
+          "confidence": 0.9848786345075674,
+          "playing": true
+        },
+        "country": true,
+        "sourcePosition": 1.3206122448979591
+      },
+      {
+        "clock": {
+          "trackId": "local-7OA8zVCZaS6EajCFBLJ5qKCXwbt5uOuX-FpCiFIquo0",
+          "deckId": "deck-1",
+          "genre": "boy-band",
+          "position": 1.4105895691609978,
+          "beat": 2.415887550848042,
+          "bpm": 116.99783015134354,
+          "confidence": 0.9848786345075674,
+          "playing": true
+        },
+        "country": true,
+        "sourcePosition": 1.4105895691609978
+      }
+    ],
+    "maxPositionErrorSec": 0,
+    "maxPulseErrorSec": 0.0013497316913174506
+  },
+  "invalidated": [
+    "suspended AudioContext",
+    "second tab waiting on Web Lock",
+    "volume zero"
+  ],
+  "weak": {
+    "audible": {
+      "trackId": "local-l9jX512jDlrwEEcqtLGYnsDr0h0TXxIHm6xG-Zeh3t8",
+      "country": false
+    },
+    "status": "playing",
+    "performance": null
+  },
+  "sources": {
+    "music-setup.html": "25822057d857553bf5dd3fc1dab96d63729d99c28d83ecfe838d4843bf843f01",
+    "styles.css": "d1d4f4d25ecaf2b14101a286d72cead5e48869ccd5efc996a44ad597deb7b1d0",
+    "c18-dj-setup.mjs": "e467ace2e6e1982f03c8a5c3e1949cc128a2bb03a736e6b4e2bf3ade906d2300",
+    "music-tags.mjs": "be444871036843b9f39807275192790c394ae0572d20d2f486b248a2302c37fd",
+    "c18-dj-library.mjs": "f3a04339e98298111fad25503f02e3a8a361777e13ea02add66355c2251aec78",
+    "c18-dj-prepare.mjs": "a1c227141ac02b8c77c49b3d975d2206bdfb82aab75f41792c2bcbdf40e33609",
+    "automatic-dj-core.mjs": "5d0e325c0d748008b9d8959e66036e4dc4517d384b7ec8803202a50997a3e48c",
+    "automatic-dj.mjs": "22716a58d395f9003d30558ea4f7ef6c21b502ab1c6b77bb3879a46f673ff235",
+    "music-motion.mjs": "03467f90a8a2b4ab30def3c794f9330ca8dbcf95096652b74a07e49dbdae5991",
+    "performance-beat-grid.mjs": "547366d5af5654521018d87420bfac0c55e2fc3b902929ee667a0346663314e1"
+  },
+  "complete": true
+}
