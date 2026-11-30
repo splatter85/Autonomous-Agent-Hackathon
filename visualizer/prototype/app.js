@@ -177,6 +177,9 @@ listen($('#preview-atmosphere-event'),'click',()=>{
 });
 const workshop=$('main'),cinemaButton=$('#cinema-toggle'),exitCinema=$('#exit-cinema');
 mountUIStyle(workshop,$('#ui-style'),{signal:uiLifetime.signal});
+const cowboyHatMode=$('#cowboy-hat-mode');
+cowboyHatMode.value=savedAppearance.cowboyHat??'auto';
+listen(cowboyHatMode,'change',()=>preferences.save({cowboyHat:cowboyHatMode.value}));
 const cinema=createCinema({root:workshop,button:cinemaButton,preferences,signal:uiLifetime.signal});
 const shellButtons=all('button[aria-controls$="-options"]').filter(button=>button.id.startsWith('show-'));
 let openShellButton=null;
@@ -485,9 +488,11 @@ function cancelLife({preserveDesk=false,workInterrupt=false,preserveAmbientDue=w
 }
 function sampleWardrobe({ambientIdle,handsFree,deskActive,lastOffice,lastWindow,reduced}){
  const before=countryWardrobe.snapshot(),elapsed=studioWardrobe?animationTime-studioWardrobe.start:0;
- const wanted=STUDIO_MODE?!!studioWardrobe&&elapsed<6200:dj.getAudibleTrack?.()?.country===true;
+ const manualHat=cowboyHatMode.value;
+ const wanted=STUDIO_MODE?!!studioWardrobe&&elapsed<6200:
+  manualHat==='on'||(manualHat==='auto'&&dj.getAudibleTrack?.()?.country===true);
  const blocked=disposed||paused||document.hidden||manualOverride||reduced||presentationReduced()||
-  demoTransport==='stopped'||appearanceLoading||!$('#office-life').checked||
+  demoTransport==='stopped'||appearanceLoading||(!$('#office-life').checked&&manualHat!=='on')||
   (!!observation&&(!attachedSource||feedStatus!=='current'||observation.quality.activity!=='current'))||
   (STUDIO_MODE&&!studioWardrobe);
  const free=ambientIdle&&!busy&&handsFree&&!deskActive&&!receivingSample&&!idlePerformance.ownsPen&&

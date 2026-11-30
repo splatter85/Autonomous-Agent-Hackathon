@@ -58,3 +58,20 @@ test('meter taps the music mix once, reads only bass bins, and releases the conn
   const missing=createMusicMeter({},source);
   assert.equal(missing.sample(),0);assert.equal(missing.sample(),0);missing.disconnect();
 });
+
+test('stable bass tempo keeps a longer phrase through soft beats but never after interruption or silence',()=>{
+  const pulse=createBassPulse(), hits=[.25,.75,1.25,1.75,2.25], sample=[];
+  for(let i=0;i<420;i++){
+    const t=i/120;
+    const age=t-(hits.findLast(h=>h<=t)??-5);
+    const level=t>4.2?0:.008+.17*Math.exp(-age*25);
+    if(i===414)pulse.reset();
+    sample.push(pulse.sample(t,level));
+  }
+  assert.ok(Math.max(...sample.slice(330,387))>.85,'softer beats retain the established phrase');
+  pulse.reset();
+  assert.equal(pulse.sample(4,.015),0);
+  assert.equal(pulse.sample(4.016,.015),0);
+  const quiet=new Array(95).fill(0).map((_,n)=>pulse.sample(4.03+n/120,0));
+  assert.ok(quiet.every(x=>x===0));
+});

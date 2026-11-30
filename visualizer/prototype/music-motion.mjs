@@ -2,11 +2,13 @@
 // Time is the shared AudioContext clock in seconds. No samples arrive when playback or the visual pose is ineligible.
 export function createBassPulse() {
   let previousTime = null, previousLevel = 0, reference = 0;
-  let lastHit = -Infinity, nodAt = -Infinity;
+  let lastHit = -Infinity, nodAt = -Infinity, lastEnergy=-Infinity;
+  let beatPeriod=0, observedIntervals=[], nextBeat=Infinity, carry=0;
   function reset() {
     previousTime = null;
     previousLevel = reference = 0;
-    lastHit = nodAt = -Infinity;
+    lastHit = nodAt = lastEnergy = -Infinity;
+    beatPeriod=0;observedIntervals=[];nextBeat=Infinity;carry=0;
     return 0;
   }
   function sample(time, level) {
@@ -23,8 +25,26 @@ export function createBassPulse() {
       const floor = Math.max(.006, reference * 1.48);
       if (level > floor && level - previousLevel > Math.max(.002, level * .12) && time - lastHit > .23) {
         // Require a second nearby attack, avoiding an isolated thud or the leading edge of a sustained note.
-        if (time - lastHit <= 1.3) nodAt = time;
+        const separation=time-lastHit;
+        if(separation<=1.3 && time-nodAt>.23)nodAt=time;
+        if(separation>=.32&&separation<=.9){
+          observedIntervals.push(separation);
+          if(observedIntervals.length>3)observedIntervals.shift();
+          if(observedIntervals.length===3 && Math.max(...observedIntervals)-Math.min(...observedIntervals)<=.057){
+            beatPeriod=observedIntervals.reduce((a,b)=>a+b,0)/3;
+            carry=8;
+          }
+        }else observedIntervals=[];
+        if(beatPeriod)nextBeat=time+beatPeriod;
         lastHit = time;
+      }
+      // Carry a well-established tempo through softer parts, but never through
+      // silence or across a cleared pose, pause, seek, or clock discontinuity.
+      if(level>=.006)lastEnergy=time;
+      if(beatPeriod&&carry>0&&time>=nextBeat){
+        if(time-lastEnergy<=Math.min(.6,beatPeriod)&&time-nodAt>.23)nodAt=time;
+        else if(time-lastEnergy>Math.min(.6,beatPeriod))carry=0;
+        nextBeat+=beatPeriod;carry=Math.max(0,carry-1);
       }
       reference = Math.max(level, reference * Math.exp(-dt / .21));
       previousLevel = level;
