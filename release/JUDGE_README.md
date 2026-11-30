@@ -10,7 +10,7 @@ Open the extracted package folder in PowerShell. This check runs the same receiv
 python -B runtime/operator/receiving/reconcile.py --root checks/operator/s3-mail-761-case --po PO-OP3-761 --purchase-order owner-records/purchase-order.csv --dock-count owner-records/dock-count.csv --slip SH-OP3-761=mail/packing-slip-SH-OP3-761.csv
 ```
 
-Look for 20 washers short on the dock and four extra brackets. To inspect the bundled Viewer without running a model, run `python -m http.server 8765 --bind 127.0.0.1 --directory visualizer`, open `http://127.0.0.1:8765/prototype/`, and choose **Source → Load synthetic example**. Stop the server with Ctrl+C when done. This checks the receiving calculation and Viewer independently. The synthetic example is not a live Worker run or a calendar booking. The demo video shows the live path. The local checks cost nothing in model usage; live provider costs vary and are not estimated for this build.
+Look for 20 washers short on the dock and four extra brackets. To inspect the bundled Viewer without running a model, run `python -m http.server 8765 --bind 127.0.0.1 --directory visualizer`, open `http://127.0.0.1:8765/prototype/`, and choose **Preview → Inspect saved observations → Load synthetic example**. Stop the server with Ctrl+C when done. This checks the receiving calculation and Viewer independently. The synthetic example is not a live Worker run or a calendar booking. The demo video shows the live path. The local checks cost nothing in model usage; live provider costs vary and are not estimated for this build.
 
 [Trap Pack results and coverage](tests/trap-pack/RESULTS.md) · [Native RC4 run receipts](traces/README.md)
 
