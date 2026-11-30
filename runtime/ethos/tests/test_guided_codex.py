@@ -1,6 +1,7 @@
 """Model-free qualification of the post-submission Codex handoff. No Desktop, sign-in, or download."""
 from __future__ import annotations
 import copy
+import json
 from contextlib import ExitStack
 import os
 from pathlib import Path
@@ -14,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT/"setup"))
 import guided_codex as c
 from ethos import guided_routes as routes
-from ethos.native import NativeRoles
+from ethos.native import FULL_ACCESS_PROFILE, NativeRoles, SubmissionHeld
 from ethos.roles import ROUTES
 
 
@@ -124,6 +125,156 @@ class CodexWizardTests(unittest.TestCase):
         self.assertFalse(got["ready"])
         self.assertIn("No verified archive",got["message"])
         self.assertIsNone(routes.read(self.root))
+
+    def mock_native_full_routes(self, permission, *, omitted_intake=False, intake_environment=(), allowed=True):
+        from ethos import native
+        runtime = self.home / "desk"
+        obj = NativeRoles(self.root, runtime, "unused", "native-p1", None, permissions=permission)
+        self.st.enter_context(patch.object(native.subprocess, "run", return_value=types.SimpleNamespace(stdout="codex-cli 1.0")))
+        obj._configured_mcp_names = Mock(return_value={"must-not-start-for-intake"})
+        obj.refresh = Mock(return_value={"status":"idle", "active_turn":None, "environment_selection":"none"})
+        obj.server = MagicMock()
+        threads = iter(routes.ROLES)
+        binding = {}
+
+        def rpc(method, params, **_):
+            if method == "permissionProfile/list":
+                return {"data":[{"id":FULL_ACCESS_PROFILE, "allowed":allowed}]}
+            if method == "model/list":
+                return {"data":[model(row["model"], row["effort"]) for row in ROUTES.values()]}
+            if method in {"thread/start", "thread/resume"}:
+                role = next(threads) if method == "thread/start" else params["threadId"].removeprefix("native-")
+                info = {"id":"native-"+role, "projectId":"native-p1", "cwd":str(self.root)}
+                if not omitted_intake or role != "intake":
+                    info["environments"] = []
+                binding[role] = {**info, "environments":list(intake_environment) if role == "intake" else []}
+                sandbox = ("dangerFullAccess" if params.get("permissions") == FULL_ACCESS_PROFILE else
+                           "workspaceWrite" if params.get("permissions") == ":workspace" else "readOnly")
+                response = {"thread":info, "cwd":str(self.root), "model":ROUTES[role]["model"], "modelProvider":"openai",
+                            "reasoningEffort":ROUTES[role]["effort"], "sandbox":{"type":sandbox},
+                            "approvalPolicy":"on-request", "approvalsReviewer":"user"}
+                if "permissions" in params:
+                    response["activePermissionProfile"] = {"id":params["permissions"]}
+                return response
+            if method == "thread/read":
+                return {"thread":binding[params["threadId"].removeprefix("native-")]}
+            if method == "thread/name/set":
+                return {}
+            return self.methods[method]
+        obj.server.request.side_effect = rpc
+        return obj
+
+    def test_full_applies_to_three_native_roles_and_keeps_intake_scoped(self):
+        from ethos.roles import enrollment
+        obj = self.mock_native_full_routes(FULL_ACCESS_PROFILE, omitted_intake=True)
+        sessions = obj.start()
+        start = [call.args[1] for call in obj.server.request.call_args_list if call.args[0] == "thread/start"]
+        worker, director, continuity, intake = start
+        for params in (worker, director, continuity):
+            self.assertEqual(params["permissions"],FULL_ACCESS_PROFILE)
+            self.assertNotIn("environments",params)
+            self.assertNotIn("features",params["config"])
+        self.assertNotIn("take on authorized repair work",continuity["developerInstructions"])
+        self.assertIn("Do not act as the Director",continuity["developerInstructions"])
+        self.assertNotIn("ethos_write",[tool["name"] for tool in continuity["dynamicTools"]])
+        note = enrollment(self.root, self.home/"desk", "continuity",
+                          {r:v["id"] for r,v in sessions.items()}, sessions["continuity"])
+        self.assertIn("normal native tools only to inspect", note)
+        self.assertNotIn("Use only offered scoped functions", note)
+        self.assertNotIn("permissions",intake)
+        self.assertEqual((intake["sandbox"],intake["environments"]),("read-only",[]))
+        self.assertEqual(intake["config"]["mcp_servers"],{"must-not-start-for-intake":{"enabled":False}})
+        self.assertTrue(all(v is False for v in intake["config"]["features"].values()))
+        self.assertIn("ethos_write",[tool["name"] for tool in intake["dynamicTools"]])
+        for role in ("worker","director","continuity"):
+            self.assertEqual(sessions[role]["access"]["sandbox"],"dangerFullAccess")
+        self.assertEqual(sessions["intake"]["access"]["environment_selection"],"none")
+        self.assertEqual(obj.data["permission_selection"]["native_roles"],["worker","director","continuity"])
+        names = [call.args[0] for call in obj.server.request.call_args_list]
+        self.assertLess(names.index("permissionProfile/list"),names.index("thread/start"))
+        self.assertIn("thread/read", names)
+        self.assertNotIn("turn/start", names)
+
+    def test_full_mode_turns_keep_normal_continuity_and_pin_intake_environment(self):
+        obj = self.mock_native_full_routes(FULL_ACCESS_PROFILE)
+        obj.start()
+        obj.server.request.side_effect = None
+        obj.server.request.return_value = {"turn":{"id":"local-turn","status":"inProgress"}}
+        obj.refresh.side_effect = lambda role: dict(obj.views[role])
+        initial = {"status":"idle", "approval_open":False, "queue_supported":True, "queue_id":None,
+                   "active_turn":None, "environment_selection":"none"}
+        obj.views["continuity"].update(initial)
+        obj.views["intake"].update({**initial, "environment_selection":None})
+        obj.submit("continuity","Observe progress","demo-c",sender="monitor")
+        match = [x.args[1] for x in obj.server.request.call_args_list if x.args[0] == "turn/start"]
+        self.assertEqual(len(match),1)
+        self.assertNotIn("environments",match[0])
+        with self.assertRaisesRegex(SubmissionHeld,"isolation is unverified"):
+            obj.submit("intake","Review the local fixture","demo-i",sender="monitor")
+        obj.views["intake"]["environment_selection"] = "none"
+        obj.submit("intake","Review the local fixture","demo-i",sender="monitor")
+        match = [x.args[1] for x in obj.server.request.call_args_list if x.args[0] == "turn/start"]
+        self.assertEqual(len(match),2)
+        self.assertEqual(match[-1]["environments"],[])
+
+    def test_full_refuses_invalid_permission_profile_before_any_native_thread(self):
+        obj = self.mock_native_full_routes(FULL_ACCESS_PROFILE, allowed=False)
+        with self.assertRaisesRegex(RuntimeError,"did not confirm"):
+            obj.start()
+        self.assertNotIn("thread/start",[x.args[0] for x in obj.server.request.call_args_list])
+        self.assertFalse(obj.path.exists())
+
+    def test_full_intake_rejects_selected_or_unknown_environment(self):
+        obj = self.mock_native_full_routes(FULL_ACCESS_PROFILE, omitted_intake=True,
+                                          intake_environment=({"environmentId":"unexpected"},))
+        with self.assertRaisesRegex(RuntimeError,"Intake did not confirm no"):
+            obj.start()
+        self.assertNotIn("intake",obj.sessions)
+        self.assertEqual(obj.data["creating"],"intake")
+        self.assertNotIn("turn/start",[x.args[0] for x in obj.server.request.call_args_list])
+        obj.views["intake"]["environment_selection"] = None
+        self.assertIn("unverified", obj.submission_hold("intake"))
+
+    def test_standard_workspace_does_not_depend_on_optional_permission_list(self):
+        obj = self.mock_native_full_routes(":workspace")
+        sessions = obj.start()
+        self.assertNotIn("permissionProfile/list",[x.args[0] for x in obj.server.request.call_args_list])
+        self.assertEqual(sessions["continuity"]["access"]["sandbox"],"readOnly")
+        self.assertEqual(sessions["intake"]["access"]["sandbox"],"readOnly")
+
+    def test_saved_legacy_or_scoped_desk_is_never_promoted_by_full(self):
+        obj = self.mock_native_full_routes(":workspace")
+        obj.start()
+        before = obj.path.read_bytes()
+        def reopen(permission):
+            return NativeRoles(self.root, self.home/"desk", "unused", "native-p1", None, permissions=permission)
+        with self.assertRaisesRegex(ValueError,"permission selection differs"):
+            reopen(FULL_ACCESS_PROFILE)
+        self.assertEqual(before,obj.path.read_bytes())
+        legacy = json.loads(before)
+        legacy.pop("permission_selection")
+        obj.path.write_text(json.dumps(legacy))
+        before = obj.path.read_bytes()
+        with self.assertRaisesRegex(ValueError,"older desk"):
+            reopen(FULL_ACCESS_PROFILE)
+        self.assertFalse(reopen(":workspace")._uses_native_tools("continuity"))
+        self.assertEqual(before,obj.path.read_bytes())
+
+    def test_full_resume_checks_saved_shape_and_preserves_identity(self):
+        obj = self.mock_native_full_routes(FULL_ACCESS_PROFILE)
+        first = {r:v["id"] for r,v in obj.start().items()}
+        obj2 = self.mock_native_full_routes(FULL_ACCESS_PROFILE)
+        self.assertEqual({r:v["id"] for r,v in obj2.start(existing_only=True).items()},first)
+        calls = [call.args[0] for call in obj2.server.request.call_args_list]
+        self.assertEqual(calls.count("thread/resume"),4)
+        self.assertNotIn("thread/start",calls)
+        saved = json.loads(obj2.path.read_bytes())
+        saved["sessions"]["continuity"]["access"]["sandbox"] = "readOnly"
+        obj2.path.write_text(json.dumps(saved))
+        before = obj2.path.read_bytes()
+        with self.assertRaisesRegex(ValueError,"Saved permission readback differs for continuity"):
+            NativeRoles(self.root, self.home/"desk", "unused", "native-p1", None, permissions=FULL_ACCESS_PROFILE)
+        self.assertEqual(before,obj2.path.read_bytes())
 
     def test_mailpit_receipt_refuses_stale_process_and_foreign_ports_before_connecting(self):
         from tools import guided_native

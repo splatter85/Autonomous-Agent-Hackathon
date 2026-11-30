@@ -37,8 +37,11 @@ tools, sandbox and approvals. Workspace-write grants the profile's writable
 workspace and any approved additional access. Full access uses the host
 permissions of the account running Codex. Either role can use the available
 tools for authorized work and host repairs wherever needed, or develop skills
-in the shared Operator menu. Intake and Continuity use the scoped broker and
-a read-only native configuration with on-request, user-reviewed approvals.
+in the shared Operator menu. In Full mode, Continuity also receives native
+Full access, while its broker tools and observe-and-advise role stay the same.
+With another profile, Continuity uses the scoped broker and read-only native
+configuration. Intake always uses scoped broker reads and writes and a
+read-only native configuration with on-request, user-reviewed approvals.
 Broker scope applies to broker calls. The four roles share a Windows account,
 so host-level role isolation requires separate accounts.
 The operating limits and tests are documented in [Safety](SAFETY.md).

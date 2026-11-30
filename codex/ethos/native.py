@@ -20,11 +20,11 @@ import tomllib
 from uuid import uuid4
 
 from .codex import AppServer, DeliveryUnknown, NativeRefusal, dynamic_result, text_input
-from .roles import HARNESS_MANAGED_ROLES, REPAIR_GUIDANCE, ROUTES, WORKER_RUNTIME_GUIDANCE, tool_specs
+from .roles import (
+    FULL_ACCESS_PROFILE, FULL_CONTINUITY_GUIDANCE, HARNESS_MANAGED_ROLES, REPAIR_GUIDANCE,
+    ROUTES, WORKER_RUNTIME_GUIDANCE, tool_specs,
+)
 from .state import replace_state_file
-
-
-FULL_ACCESS_PROFILE = ":danger-full-access"
 
 
 LEGACY_ROUTES = {
@@ -51,6 +51,11 @@ class NativeRoles:
         self.tools = tools
         self.operator = operator
         self.permissions = permissions
+        self.full_mode = permissions == FULL_ACCESS_PROFILE
+        self.permission_selection = {
+            "profile": permissions,
+            "native_roles": [*HARNESS_MANAGED_ROLES, *(("continuity",) if self.full_mode else ())],
+        }
         self.server = AppServer(codex, self.repo)
         self.path = self.runtime / "native-roles.json"
         self._lock = threading.RLock()
@@ -70,6 +75,8 @@ class NativeRoles:
         else:
             data = {"version": 1, "project_id": project_id, "repo": str(self.repo),
                     "sessions": {}, "receipts": {}, "creating": None}
+        self._check_saved_permissions(data)
+        data["permission_selection"] = self.permission_selection
         self.data = data
         self.sessions = data["sessions"]
         self.receipts = data["receipts"]
@@ -116,9 +123,84 @@ class NativeRoles:
     def alive(self):
         return self.server.alive
 
+    def _uses_native_tools(self, role):
+        # Keep the broker role list separate: Full does not change Continuity tool scopes.
+        return role in self.permission_selection["native_roles"]
+
+    def _check_saved_permissions(self, data):
+        if "permission_selection" in data and data["permission_selection"] != self.permission_selection:
+            raise ValueError("The desk's saved native permission selection differs. Preserve its roles and use the original selection or a fresh desk.")
+        sessions = data["sessions"]
+        if not isinstance(sessions, dict):
+            raise ValueError("Saved native permissions cannot be verified.")
+        if self.full_mode and "permission_selection" not in data and (sessions or data.get("creating")):
+            raise ValueError("This older desk has not enrolled three native Full roles. Use its original build or a fresh dedicated desk; no saved roles were changed.")
+        for role, row in sessions.items():
+            access = row.get("access") if isinstance(row, dict) else None
+            if role not in ROUTES or not isinstance(access, dict):
+                raise ValueError("Saved native permissions cannot be verified; no native role was changed.")
+            try:
+                self._verify_permission_access(role, access.get("sandbox"), access.get("approval_policy"),
+                                               access.get("approvals_reviewer"), access.get("permission_profile"),
+                                               access.get("environment_selection"))
+            except RuntimeError as exc:
+                raise ValueError(f"Saved permission readback differs for {role}; preserve its sessions and use the original build or a fresh desk.") from exc
+
+    def _check_native_permission_profile(self):
+        # This newer optional RPC is mandatory for Full, not for compatible standard resumes.
+        if not self.full_mode:
+            return
+        params = {"cwd": str(self.repo)}
+        seen = set()
+        matches = []
+        for _ in range(20):
+            try:
+                page = self.server.request("permissionProfile/list", params, timeout=10)
+                rows, cursor = page["data"], page.get("nextCursor")
+            except (RuntimeError, OSError, KeyError, AttributeError, TypeError):
+                break
+            if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
+                break
+            matches.extend(row.get("allowed") for row in rows if row.get("id") == self.permissions)
+            if cursor is None:
+                if len(matches) == 1 and matches[0] is True:
+                    return
+                break
+            if not isinstance(cursor, str) or not cursor or cursor in seen:
+                break
+            seen.add(cursor)
+            params["cursor"] = cursor
+        raise RuntimeError("The installed Codex host did not confirm the selected native permission profile. No native roles were started.")
+
+    def _verify_permission_access(self, role, sandbox, policy, reviewer, profile, environment):
+        granular = policy["granular"] if isinstance(policy, dict) and set(policy) == {"granular"} else None
+        if (sandbox not in ("readOnly", "workspaceWrite", "externalSandbox", "dangerFullAccess")
+                or reviewer not in ("user", "auto_review", "guardian_subagent")
+                or (policy not in ("untrusted", "on-request", "never") and not (
+                    isinstance(granular, dict) and {"mcp_elicitations", "rules", "sandbox_approval"} <= granular.keys()
+                    and all(isinstance(value, bool) for value in granular.values())))):
+            raise RuntimeError(f"Native permission readback is missing or unrecognized for {role}")
+        if not self._uses_native_tools(role):
+            if (sandbox, policy, reviewer) != ("readOnly", "on-request", "user") or profile == FULL_ACCESS_PROFILE:
+                raise RuntimeError(f"Native permission readback mismatch for {role}")
+            if self.full_mode and environment != "none":
+                raise RuntimeError("Intake did not confirm no native environment in Full mode")
+            return
+        if self.permissions is not None and profile != self.permissions:
+            raise RuntimeError(f"Selected native permission profile readback mismatch for {role}")
+        if self.full_mode:
+            if sandbox != "dangerFullAccess":
+                raise RuntimeError(f"Full local filesystem access was not confirmed for {role}")
+        elif sandbox == "dangerFullAccess" or profile == FULL_ACCESS_PROFILE:
+            raise RuntimeError(f"Full local filesystem access was not selected for {role}")
+        elif self.permissions in {":workspace", ":read-only"} and sandbox != {
+            ":workspace": "workspaceWrite", ":read-only": "readOnly",
+        }[self.permissions]:
+            raise RuntimeError(f"Scoped native sandbox readback mismatch for {role}")
+
     def _config(self, role):
         effort = ROUTES[role]["effort"]
-        if role in HARNESS_MANAGED_ROLES:
+        if self._uses_native_tools(role):
             return {"model_reasoning_effort": effort}
         return {"model_reasoning_effort": effort, "web_search": "disabled",
                 "features": {"shell_tool": False, "apps": False, "browser_use": False,
@@ -179,8 +261,9 @@ class NativeRoles:
         project = self.server.request("project/read", {"projectId": self.project_id})["project"]
         if project.get("id") != self.project_id or not any(self._same_path(r.get("path"), self.repo) for r in project.get("roots", [])):
             raise RuntimeError("Codex project does not contain the exact repository root")
-        if self.guided:
+        if self.guided or self.full_mode:
             self._check_guided_host(project)
+        self._check_native_permission_profile()
         available = {}
         cursor = None
         while True:
@@ -196,20 +279,21 @@ class NativeRoles:
         for role, route in ROUTES.items():
             params = {"cwd": str(self.repo), "model": route["model"], "modelProvider": "openai",
                       "config": self._config(role)}
-            if role in HARNESS_MANAGED_ROLES:
+            if self._uses_native_tools(role):
                 if self.permissions is not None:
                     params["permissions"] = self.permissions
-                guidance = REPAIR_GUIDANCE
-                if role == "worker":
-                    guidance = f"{WORKER_RUNTIME_GUIDANCE} {guidance}"
+                if role == "continuity":
+                    guidance = FULL_CONTINUITY_GUIDANCE
+                elif role == "worker":
+                    guidance = f"{WORKER_RUNTIME_GUIDANCE} {REPAIR_GUIDANCE}"
                     if self.operator:
                         guidance += (
                             " At each new or materially changed task, use ethos_read to read "
                             "repo/operator/LOAD.md and complete its orientation before acting."
                         )
                 else:
-                    guidance += (" When the Worker is unavailable, take on authorized repair work "
-                                 "and record the result for the Worker.")
+                    guidance = (REPAIR_GUIDANCE + " When the Worker is unavailable, take on authorized repair work "
+                                "and record the result for the Worker.")
                 params["developerInstructions"] = guidance
             else:
                 params.update(approvalPolicy="on-request", approvalsReviewer="user", sandbox="read-only")
@@ -219,13 +303,18 @@ class NativeRoles:
                 params["threadId"] = self.sessions[role]["id"]
                 response = self.server.request("thread/resume", params)
                 access = self._validate(role, response)
-                if role in legacy_roles and role in HARNESS_MANAGED_ROLES:
+                if role in legacy_roles and self._uses_native_tools(role):
                     self.views[role]["thread_id"] = params["threadId"]
                     view = self._restore_legacy_environment(role)
                     access["environment_selection"] = view["environment_selection"]
-                elif role not in HARNESS_MANAGED_ROLES:
+                elif not self._uses_native_tools(role):
                     self.views[role]["thread_id"] = params["threadId"]
-                    view = self._restore_scoped_environment(role)
+                    if self.full_mode:
+                        view = self.refresh(role)
+                        if view["environment_selection"] != "none":
+                            raise RuntimeError("Intake no-environment isolation changed during resume; no turns were submitted")
+                    else:
+                        view = self._restore_scoped_environment(role)
                     if view["environment_selection"] is not None:
                         access["environment_selection"] = view["environment_selection"]
             else:
@@ -234,7 +323,7 @@ class NativeRoles:
                     self._save()
                 params.update(projectId=self.project_id, ephemeral=False,
                               allowProviderModelFallback=False, dynamicTools=tool_specs(role))
-                if role not in HARNESS_MANAGED_ROLES:
+                if not self._uses_native_tools(role):
                     params["environments"] = []
                 response = self.server.request("thread/start", params)
                 thread = response.get("thread") or {}
@@ -337,28 +426,23 @@ class NativeRoles:
         sandbox_kind = sandbox.get("type") if isinstance(sandbox, dict) else None
         policy = response.get("approvalPolicy")
         reviewer = response.get("approvalsReviewer")
-        granular = policy["granular"] if isinstance(policy, dict) and set(policy) == {"granular"} else None
-        if (sandbox_kind not in ("readOnly", "workspaceWrite", "externalSandbox", "dangerFullAccess")
-                or reviewer not in ("user", "auto_review", "guardian_subagent")
-                or (policy not in ("untrusted", "on-request", "never") and not (
-                    isinstance(granular, dict) and {"mcp_elicitations", "rules", "sandbox_approval"} <= granular.keys()
-                    and all(isinstance(value, bool) for value in granular.values())))):
-            raise RuntimeError(f"Native permission readback is missing or unrecognized for {role}")
-        if role not in HARNESS_MANAGED_ROLES and (sandbox_kind, policy, reviewer) != ("readOnly", "on-request", "user"):
-            raise RuntimeError(f"Native permission readback mismatch for {role}")
-        access = {"sandbox": sandbox_kind, "approval_policy": policy, "approvals_reviewer": reviewer}
         profile = response.get("activePermissionProfile")
         profile_id = profile.get("id") if isinstance(profile, dict) else None
+        selection = self._environment_selection(thread)
+        if self.full_mode and role == "intake" and selection is None:
+            # Some builds omit environments in the startup response but expose
+            # them on a native read. The actual observation, not omission, proves isolation.
+            read = self.server.request("thread/read", {"threadId": expected_id, "includeTurns": False}, timeout=10)
+            observed = read.get("thread")
+            if (not isinstance(observed, dict) or observed.get("id") != expected_id
+                    or observed.get("projectId") != self.project_id
+                    or not self._same_path(observed.get("cwd"), self.repo)):
+                raise RuntimeError("Intake environment readback did not match its exact thread, project and desk")
+            selection = self._environment_selection(observed)
+        self._verify_permission_access(role, sandbox_kind, policy, reviewer, profile_id, selection)
+        access = {"sandbox": sandbox_kind, "approval_policy": policy, "approvals_reviewer": reviewer}
         if isinstance(profile_id, str) and profile_id.strip():
             access["permission_profile"] = profile_id
-        if role in HARNESS_MANAGED_ROLES and self.permissions is not None:
-            if "permission_profile" not in access:
-                raise RuntimeError(f"Selected native permission profile is unverified for {role}")
-            if profile_id != self.permissions:
-                raise RuntimeError(f"Selected native permission profile readback mismatch for {role}")
-            if self.permissions == FULL_ACCESS_PROFILE and sandbox_kind != "dangerFullAccess":
-                raise RuntimeError(f"Full local filesystem access was not confirmed for {role}")
-        selection = self._environment_selection(thread)
         if selection is not None:
             access["environment_selection"] = selection
         return access
@@ -542,6 +626,8 @@ class NativeRoles:
 
     def submission_hold(self, role, *, queue_receipt_key=None):
         view = self.views[role]
+        if self.full_mode and role == "intake" and view.get("environment_selection") != "none":
+            return "Intake's no-environment isolation is unverified; no native turn was submitted"
         if self.recovered_requests[role]:
             return "An approval or user-input request from the previous monitor cannot be verified"
         if self.unverified_turns(role):
@@ -624,7 +710,7 @@ class NativeRoles:
                 params = {"threadId": view["thread_id"], "clientUserMessageId": submission_id,
                           "input": [text_input(text)], "model": self.sessions[role]["model"],
                            "effort": self.sessions[role]["effort"]}
-                if role not in HARNESS_MANAGED_ROLES:
+                if not self._uses_native_tools(role):
                     params["environments"] = []
             try:
                 result = self.server.request(method, params)

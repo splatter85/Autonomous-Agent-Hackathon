@@ -216,10 +216,11 @@ completed recovery with nothing new to advance.
 
 ## Permissions and observation
 
-By default, `serve` selects Codex's `:danger-full-access` profile for Worker
-and Director, including on restart. It enables filesystem reads and writes
-under the Windows account running Codex, including outside the checkout.
-Use `--permissions PROFILE` to select another native profile. Startup requires
+Select the native profile explicitly with `serve --permissions PROFILE`.
+Choosing Codex's `:danger-full-access` on a fresh desk gives Worker, Director,
+and Continuity filesystem reads and writes under the Windows account running
+Codex, including outside the checkout. It does not silently promote old
+sessions on restart. Startup requires
 native confirmation of the requested profile and, for full access, the
 effective filesystem mode. The host's approval policy still applies.
 
@@ -232,10 +233,13 @@ in the [shared skill menu](../operator/SKILLS.md). Use the existing monitor
 for that runtime and coordinate repairs between the two roles with receipts
 and readback.
 
-Intake and Continuity use scoped broker tools and a read-only native
-configuration with on-request, user-reviewed approvals. The adapter
-requests disabled shell, apps, browser and other native features for those
-two roles. Readback records the sandbox and approval settings. Effective
+Intake always uses scoped broker reads and writes with a read-only native
+configuration and on-request, user-reviewed approvals. Outside Full mode,
+Continuity also uses a read-only native configuration. The adapter requests
+disabled shell, apps, browser and other native features for each of those
+scoped sessions. In Full mode, Continuity's prescribed responsibility and
+broker scope are unchanged. Readback records the sandbox and approval
+settings. Effective
 native tool restrictions require separate evidence. Status reports safe
 approval summaries when available. Use the native approval surface for the
 full request and its disposition. Display and resolution remain unverified

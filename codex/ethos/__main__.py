@@ -27,7 +27,7 @@ def main(argv=None):
     serve.add_argument("--operator", action="store_true", help="Load the Operator suit on the saved ETHOS Worker")
     serve.add_argument("--standby", action="store_true", help="Restore saved roles and require explicit owner continuation")
     serve.add_argument("--permissions", metavar="PROFILE", required=True,
-                       help="Owner-selected native Codex permission profile for Worker and Director")
+                       help="Owner-selected native profile for Worker and Director. Explicit :danger-full-access also covers Continuity on a compatible desk; Intake stays isolated.")
     run = commands.add_parser("run", help="Start or explicitly continue the objective")
     run.add_argument("--objective", required=True)
     run.add_argument("--mode", choices=("rolling", "finite"), default="finite")

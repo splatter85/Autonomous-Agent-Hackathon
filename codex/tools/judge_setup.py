@@ -19,7 +19,7 @@ import time
 from ethos.codex import AppServer
 from ethos.inbox import _lock, prepare
 from ethos.owner import OwnerAuthority
-from ethos.roles import ROUTES
+from ethos.roles import FULL_ACCESS_PROFILE, ROUTES
 from ethos.runtime import Desk
 from ethos.state import replace_state_file
 
@@ -350,8 +350,13 @@ def preflight(args):
         errors.append(str(error))
         executable = None
     print(f"Codex home: {os.environ.get('CODEX_HOME') or '<default for this Windows account>'}")
-    print(f"Owner-selected Worker/Director permission profile: {args.permissions} (selection only; not verified).")
-    print("Intake and Continuity are expected to use read-only. Sign-in, model and effective permissions are not checked.")
+    targets = "Worker, Director, Continuity" if args.permissions == FULL_ACCESS_PROFILE else "Worker, Director"
+    print(f"Owner-selected native profile for {targets}: {args.permissions} (selection only; not verified).")
+    if args.permissions == FULL_ACCESS_PROFILE:
+        print("Intake stays isolated and read-only at the native sandbox, with scoped broker writes.")
+    else:
+        print("Intake and Continuity stay read-only at the native sandbox.")
+    print("Sign-in, model and effective permissions are checked at native enrollment, not by this preflight.")
     if executable:
         try:
             check_project(executable, args.project)
@@ -382,7 +387,7 @@ def main(argv=None):
     mode.add_argument("--mailpit", action="store_true", help="Start this judge desk's dedicated foreground Mailpit")
     parser.add_argument("--project", default=os.environ.get("AGENTWARE_PROJECT_ID"),
                         help="Exact native Codex project ID (default: AGENTWARE_PROJECT_ID)")
-    parser.add_argument("--permissions", metavar="PROFILE", help="Owner-selected native profile for Worker and Director")
+    parser.add_argument("--permissions", metavar="PROFILE", help="Owner-selected native profile for Worker and Director. Explicit :danger-full-access also gives Continuity normal native tools; Intake always stays isolated.")
     parser.add_argument("--smtp-port", type=int, default=21125, help="Loopback Mailpit SMTP port (default: %(default)s)")
     parser.add_argument("--mailpit-http-port", type=int, default=28025, help="Loopback Mailpit HTTP port for --check (default: %(default)s)")
     args = parser.parse_args(argv)

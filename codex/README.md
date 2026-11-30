@@ -55,9 +55,10 @@ Use the checkout as the working directory of every terminal. If you use
 `--project <local-project-id>`. Use an empty
 local Mailpit and a fresh judge desk. All four roles use `gpt-6-luna` at medium.
 Run this synthetic sample with a dedicated test account or VM. The
-`:danger-full-access` profile lets Worker and Director read and write
-wherever the Windows account running Codex can. Intake and Continuity
-use scoped broker tools and a read-only native configuration. See
+`:danger-full-access` profile gives Worker, Director and Continuity native
+filesystem access wherever the Windows account running Codex can. This
+matches Hermes Full; Continuity still observes and advises. Intake uses
+scoped broker reads and writes without general native filesystem writes. See
 [roles and access](AGENT.md#roles-and-access).
 
 1. Start this desk's dedicated Mailpit in a separate foreground PowerShell
@@ -83,8 +84,8 @@ use scoped broker tools and a read-only native configuration. See
 
    Use the same signed-in Windows account, ChatGPT sign-in, running Codex
    Desktop and `CODEX_HOME` as the later setup. The owner must explicitly
-   choose the Worker/Director permission profile supplied to `--start`; the
-   sample uses `:danger-full-access`. The signed Run in step 5 is a separate
+   choose the native permission profile supplied to `--start`; the sample
+   uses `:danger-full-access` for Hermes Full parity. The signed Run in step 5 is a separate
    owner authorization and is not implied by setup readiness.
    This checks the project root, an empty Mailpit HTTP listing, and an SMTP
    greeting. The launcher also verifies both listening ports are owned by
@@ -105,8 +106,8 @@ use scoped broker tools and a read-only native configuration. See
 
 3. After setup reports `Judge setup ready.`, check status in a separate
    control terminal. Under `sessions`, verify all four report Luna medium,
-   Worker and Director report `dangerFullAccess`, and Intake and Continuity
-   report `readOnly`. Check the Worker's native enrollment reply for any
+   Worker, Director and Continuity report `dangerFullAccess`, and Intake
+   reports `readOnly` for its native tools. Check the Worker's enrollment reply for any
    reported setup problem. Keep the same monitor running through the sample.
 
    ```powershell

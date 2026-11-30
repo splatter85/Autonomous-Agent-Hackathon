@@ -217,14 +217,14 @@ def _note(probe, choices, ready, permission=None):
             "start any real work. Fix this prerequisite first:\n" + "\n".join(probe["issues"]))
     route_text = "\n".join(f'  {r}: {choices[r]["model"]}, {choices[r]["reasoning"]}' for r in guided_routes.ROLES)
     permission_note = f"The owner mentioned {permission!r}; confirm it and its scope before use." if permission else (
-        "Prefer a workspace-scoped profile if supported. Do not elevate or select full access as a workaround.")
+        "If I explicitly choose Full, Worker, Director and Continuity use the native Full profile and Intake stays scoped. Never grant Full as an unapproved fallback.")
     return (f"Run the synthetic Agent Desk sample in the native Codex project for this folder only:\n{PROJECT}\n"
             f"Verified project ID: {probe['project_id']!r}. The existing sign-in belongs to this Windows user. "
             "Never request/copy credentials or change CODEX_HOME/desktop settings.\n"
             f"Use GUIDED.md and README.md in this folder. The saved model plan used by native enrollment is:\n{route_text}\n"
             "Setup alone has NOT started any session, Desk work, or Viewer. "
             "Keep Codex Desktop open. Use this folder's Setup.cmd --mailpit to start only its isolated loopback "
-            "Mailpit (@agentware.test). Show the actual Worker/Director permission profile and scope and get my approval. "
+            "Mailpit (@agentware.test). Show each role's effective native permissions and get my approval. "
             f"{permission_note} Use the exact project ID with --check and --start, then verify all four distinct sessions, "
             "selected route and permission readbacks from this monitor. If reasoning readback is missing, report it as unconfirmed. "
             "Stop on any safety or route mismatch. Never reuse another desk. Wait for my separate signed Run authorization "

@@ -13,6 +13,9 @@
       "evidence_refs": [
         {
           "path": "docs/campaigns/AGENT-DESK-POST-SUBMISSION/README.md"
+        },
+        {
+          "path": "docs/campaigns/AGENT-DESK-POST-SUBMISSION/RECONCILIATION.md"
         }
       ]
     },
@@ -23,7 +26,7 @@
       "status": "blocked",
       "title": "PS-01: Finish the native Codex run",
       "summary": "The exact new ZIP opened the wizard. An earlier guided ZIP reached Codex handoff with the exact native project, existing sign-in, and verified Mailpit. No native job is proven for the guided release.",
-      "next_action": "From the release ZIP, enroll all four roles with approved scopes; confirm the selected model and effort per role; sign Run, send one synthetic shipment, verify the report and exactly one reply, then verify signed Stop and relaunch. Keep handoff a distinct state.",
+      "next_action": "Build a fresh private candidate with explicit Codex Full parity. Verify native Full for Worker, Director and Continuity and scoped Intake writes; verify the selected models and effort. Require separate signed Run for one synthetic shipment before verifying the report, single reply, signed Stop and relaunch.",
       "evidence_refs": [
         {
           "path": "docs/campaigns/AGENT-DESK-POST-SUBMISSION/README.md"
