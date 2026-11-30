@@ -35,7 +35,9 @@ let captureJob=null, bookmarkId=null;
 const captures=[];
 const maxFrames=24;
 const batches={office:['office.passer-walking','office.passer-rolling','office.coffee','office.birthday'],
-  contact:['worker.idle-pen','receiving.bolt-normal']};
+  contact:['worker.idle-pen','receiving.bolt-normal'],
+  entertainment:['office.hat','office.popper','office.blower','office.fireworks'],
+  stories:['office.country-hat','office.smoke-break','office.desk-pop']};
 for(const [key,view] of Object.entries(INSPECTION_VIEWS))$('inspection-view').add(new Option(view.label,key));
 
 function textElement(tag, text, className) {

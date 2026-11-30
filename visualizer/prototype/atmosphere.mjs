@@ -57,12 +57,14 @@ export function weatherAt(elapsed,room,{preview='auto',previewAge=0,light=lightA
  if(kind==='rainbow'&&(room==='study'||light.daylight<.52))kind='clear';
  const startFade=preview==='auto'?ease(age/11000):1;
  const endFade=preview==='auto'?ease((length-age)/11000):1;
- const strength=(wet[kind]||0)*startFade*endFade;
  const coverage=preview==='auto'?cloud[previous]+(cloud[original]-cloud[previous])*startFade:cloud[original];
  const rainbow=kind==='rainbow'?startFade*endFade:0;
  const raining=k=>k==='rain'||k==='storm';
  const nextKind=sequence[(index+1)%sequence.length][0];
  const rainStrength=raining(kind)?(preview==='auto'?((raining(previous)?wet[previous]+(wet[kind]-wet[previous])*startFade:wet[kind]*startFade)*(raining(nextKind)?1:endFade)):wet[kind]):0;
+ // The same rain continues when a storm subsides. Keep streaks, wet light,
+ // and the existing ambience on one envelope through that boundary.
+ const strength=raining(kind)?rainStrength:(wet[kind]||0)*startFade*endFade;
  const thunderTimes=preview==='storm'?[4000]:kind==='storm'?[16000,73000]:[];
  let lightning=0,thunder=null;
  for(let i=0;i<thunderTimes.length;i++){
@@ -72,7 +74,7 @@ export function weatherAt(elapsed,room,{preview='auto',previewAge=0,light=lightA
  }
  return {kind,label:space&&kind==='cloudy'?'High cloud veil':labels[kind],age,strength,coverage:clamp(coverage),rainbow,lightning,thunder,
   key:cycle+':'+index+':'+original,sound:kind==='storm'||kind==='rain'?'rain':kind==='snow'?'snow':kind==='cloudy'?'wind':null,
-  soundStrength:raining(kind)?rainStrength:kind==='cloudy'?coverage*.35:strength};
+  soundStrength:kind==='cloudy'?coverage*.35:strength};
 }
 export function createAtmosphereDirector({random=Math.random}={}){
  let elapsed=0,room=null,roomElapsed=0,previewAge=0,eventClock=0,event=null,nextEventAt=null,manualEvent=null,serial=0;
@@ -201,6 +203,21 @@ export function createAtmosphereRenderer(svg){
   return el(f,'feColorMatrix',{type:'matrix',values:'1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0'});
  }
  const plateColor=colorFilter('plate-light'),castColor=colorFilter('cast-light');
+ // Registration by selector also covers equipment installed after this renderer
+ // and temporary actors mounted while a stable lighting preset is active.
+ // The status panels and board retain their own illuminated paint.
+ const lightingRules=el(defs,'style');
+ lightingRules.textContent=`
+  svg[data-atmosphere="on"] :is([data-receiving-layer="machine"],[data-receiving-layer="outlet-support"],
+    [data-receiving-layer="pipe-faces"],[data-receiving-layer="tray-lip"],[data-receiving-layer="roller-lip"]){
+    filter:${url('plate-light')};
+  }
+  svg[data-atmosphere="on"] :is([data-receiving-layer="paper"],
+    [data-layer="office-life"] > :is([data-life-layer],[data-courier-actor],
+      [data-office-vehicle],[data-office-story-part="bell"])){
+    filter:${url('cast-light')};
+  }
+ `;
  const blur=el(defs,'filter',{id:uid+'-soft',x:'-12%',y:'-12%',width:'124%',height:'124%'});el(blur,'feGaussianBlur',{stdDeviation:6});
  const deskMask=el(defs,'clipPath',{id:uid+'-worktop'});el(deskMask,'path',{d:'M435 544 H1070 V666 H1536 V865 H0 V666 H435Z'});
  const outside=el(tree,'g',{'data-atmosphere-layer':'window',display:'none','pointer-events':'none'});roomLayer.after(outside);

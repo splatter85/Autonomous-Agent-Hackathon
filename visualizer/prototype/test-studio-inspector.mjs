@@ -3,6 +3,11 @@ import {SMOKE_BOOKMARKS} from './office-stories.mjs';
 
 const passage = [[1500,'Approach'],[3400,'Greeting'],[4450,'Worker reply']];
 export const CAPTURE_RECIPES = Object.freeze(Object.fromEntries(Object.entries({
+  'office.thumbs': [[400,'Raise'],[1400,'Approval'],[2200,'Lower'],[2600,'Recovery']],
+  'office.hat': [[800,'Lift'],[2400,'Approach crown'],[3200,'Crown contact'],[4000,'Wearing'],[6500,'Remove'],[8000,'Stow']],
+  'office.popper': [[400,'Raise'],[1360,'Release at rim'],[1750,'Free paper flight'],[2400,'Falling paper'],[3120,'Fade'],[3320,'Recovery']],
+  'office.blower': [[600,'Raise'],[1500,'Bellows contact'],[2400,'Ribbon'],[3500,'Lower']],
+  'office.fireworks': [[1056,'First burst'],[1984,'Second burst'],[3100,'Third burst'],[4500,'Fade']],
   'office.desk-pop': [[1880,'Flash'],[1970,'Recoil and casing'],[2050,'Ceiling reaction'],[3300,'Falling debris'],
     [5000,'Scoreboard lowered'],[12300,'Scoreboard holding'],[13000,'Scoreboard retracting'],[13800,'Scoreboard stowed']],
   'office.country-hat': [[1600,'Approach the crown'],[2400,'Seat the brim'],[4600,'Wear the hat'],[8000,'Remove the hat'],[9600,'Hat stowed']],
@@ -19,6 +24,9 @@ export const INSPECTION_VIEWS = Object.freeze({
   scene:     {label:'Production camera', box:null},
   wardrobe:  {label:'Worker and headwear', box:'225 -64 1120 630.73'},
   worker:    {label:'Worker and desk', box:'345 170 830 467.42'},
+  face:      {label:'Face and expression', box:'460 120 770 433.59'},
+  hands:     {label:'Hands and prop contacts', box:'440 320 720 405.33'},
+  effects:   {label:'Effects and hanging board', box:'215 -45 1110 625.1'},
   receiving: {label:'Feeder and courier', box:'0 345 490 275.95'},
   office:    {label:'Passer and copier', box:'222 362 545 306.92'},
   gathering: {label:'Birthday gathering', box:'330 185 900 506.84'},
@@ -61,6 +69,9 @@ export function createCaptureClock() {
 const allowedLayers={
   worker:['[data-layer="chair"]','[data-layer="robot-body"]','[data-layer="foreground-arms"]','[data-layer="desk-props"]','[data-layer="props"]','[data-layer="intake-paper"]'],
   wardrobe:['[data-layer="chair"]','[data-layer="robot-body"]','[data-layer="foreground-arms"]','[data-layer="desk-props"]','[data-layer="props"]'],
+  face:['[data-layer="chair"]','[data-layer="robot-body"]','[data-layer="foreground-arms"]','[data-layer="desk-props"]','[data-layer="props"]'],
+  hands:['[data-layer="robot-body"]','[data-layer="foreground-arms"]','[data-layer="desk-props"]','[data-layer="props"]','[data-layer="intake-paper"]'],
+  effects:['[data-layer="robot-body"]','[data-layer="foreground-arms"]','[data-layer="desk-props"]','[data-layer="props"]','[data-layer="office-life"]'],
   receiving:['[data-layer="office-life"]','[data-receiving-layer]'],
   office:['[data-layer="office-life"]'], gathering:['[data-layer="office-life"]'],
   story:['[data-layer="office-life"]','[data-layer="chair"]','[data-layer="robot-body"]','[data-layer="foreground-arms"]','[data-layer="desk-props"]','[data-layer="props"]']

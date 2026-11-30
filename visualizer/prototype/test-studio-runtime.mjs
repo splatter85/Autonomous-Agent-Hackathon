@@ -280,14 +280,14 @@ export function createStudioRuntime(env) {
     if(!captureClock.state)return;
     const story=mode==='life'&&activeId==='office.smoke-break'?state.life.story:null;
     if(mode==='receiving'&&!state.receiving)return;
-    if(mode==='life'&&!(hasBoard?deskPop:activeId==='office.smoke-break'?story:state.life.background))return;
+    if(mode==='life'&&!(hasBoard?deskPop:activeId==='office.smoke-break'?story:state.life.occurrence))return;
     const wardrobe=mode==='wardrobe'?state.wardrobe:null;
     if(mode==='wardrobe'&&!Number.isFinite(wardrobe?.elapsedMs))return;
-    const elapsed=deskPop?.view?.elapsedMs??story?.elapsedMs??wardrobe?.elapsedMs;
+    const elapsed=deskPop?.view?.elapsedMs??story?.elapsedMs??wardrobe?.elapsedMs??(mode==='life'?state.life.occurrence?.elapsedMs:null);
     if(!captureClock.observe(time,Number.isFinite(elapsed)?time-elapsed:null))return;
     if(wardrobe)phase=wardrobePhase(wardrobe);
     if(mode==='receiving')phase=state.receiving.stage;
-    if(mode==='life')phase=deskPop?.view?.stage??story?.stage??state.life.background;
+    if(mode==='life')phase=deskPop?.view?.stage??story?.stage??state.life.foreground??state.life.background;
     env.transport.paused=true;env.setPaused(true);
   }
   async function capture(){

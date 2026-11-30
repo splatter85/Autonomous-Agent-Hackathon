@@ -12,6 +12,26 @@ import {createDeskPopBoard} from './desk-pop-board.mjs';
 
 const NS='http://www.w3.org/2000/svg';
 const clamp=x=>Math.min(1,Math.max(0,x));
+const POPPER_RELEASE=.4, CONFETTI_END=.92;
+const CONFETTI_FLIGHT=[
+ [-122,207,-225],[-96,257,170],[-70,286,-230],[-45,228,245],[-22,266,-175],[2,304,190],
+ [21,233,-250],[45,280,225],[68,245,-160],[88,289,268],[111,221,-235],[135,252,205]
+];
+const CONFETTI_PAPER=[
+ {d:'M-5 -3 Q0 -5 6 -3 L5 3 Q-1 5 -6 3Z',fill:'#e1c176',stroke:'#806739'},
+ {d:'M-5 -4 Q0 -2 6 -3 L5 4 Q-1 4 -6 2Z',fill:'#90c6b6',stroke:'#3e7569'},
+ {d:'M-4 -5 L5 -3 L4 4 Q0 5 -5 2Z',fill:'#dfa697',stroke:'#9a6055'}
+];
+export function partyConfettiFrame(progress){
+ if(!Number.isFinite(progress)||progress<POPPER_RELEASE||progress>=CONFETTI_END)return null;
+ const age=(progress-POPPER_RELEASE)/(CONFETTI_END-POPPER_RELEASE);
+ const travel=1-(1-age)**2;
+ const opacity=1-smoothstep(clamp((age-.55)/.45));
+ return {opacity,pieces:CONFETTI_FLIGHT.map(([drift,lift,spin],i)=>({
+  x:drift*travel,y:(-lift+(lift+58)*age)*age,
+  angle:age*spin,scaleY:.4+.6*Math.abs(Math.cos(age*8+i*.7))
+ }))};
+}
 const APPROVAL_TARGETS={
  pixel:{x:965,y:475,angle:-50},
  nexus:{x:960,y:425,angle:-15},
@@ -224,7 +244,7 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
  let backgroundId=null,background=null,foregroundId=null,prop=null,lastCue=null,disposed=false,latest={deskPops:0,pace:1},hatOnHead=null,hatLow=false,gesturePlan=null,exchange=null,retirement=null,lastTime=0;
  function clearRetirement(){retirement?.remove();retirement=null;}
  function clearRear({retire=false}={}){if((exchange&&(exchange.greet||exchange.respond)&&!exchange.finished)||background?.vehicle?.needsCancel())onCancelCue();exchange=null;if(retire&&background?.vehicle){clearRetirement();retirement=background.vehicle.retire(scene.officeLayer,lastTime);}else clearRetirement();rear.replaceChildren();backgroundId=null;background=null;}
- function clearFront(){officeStory.cancel();deskPop.cancel();gesturePlan?.clip?.remove();prop?.remove();front.replaceChildren();foregroundId=null;prop=null;hatOnHead=null;hatLow=false;gesturePlan=null;if(!disposed&&front.parentNode!==scene.propsLayer)scene.propsLayer.append(front);}
+ function clearFront(){officeStory.cancel();deskPop.cancel();gesturePlan?.clip?.remove();gesturePlan?.confetti?.group.remove();prop?.remove();front.replaceChildren();foregroundId=null;prop=null;hatOnHead=null;hatLow=false;gesturePlan=null;if(!disposed&&front.parentNode!==scene.propsLayer)scene.propsLayer.append(front);}
  function updateRear(task,context){
   if(!task){if(backgroundId)clearRear({retire:context.busy&&!context.hidden&&!context.paused&&!context.reduced&&context.enabled!==false&&context.fresh!==false});return;}
   if(backgroundId!==task.id){clearRear();backgroundId=task.id;background=sceneBackground(rear,task,onCue);}
@@ -325,10 +345,9 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
    node(g,'path',{d:'M39 -8 H43 V-1 H39Z',fill:'#f4d6a1'});
   }else if(kind==='popper'){
    node(g,'path',{d:'M-12 24 L-10 -42 L14 -42 L11 24Z',fill:'#c6a66b',stroke:'#6b5e43','stroke-width':2});
-   node(g,'ellipse',{cx:2,cy:-42,rx:12,ry:4,fill:'#587b67',stroke:'#d1bf8d','stroke-width':2});
+   const rim=node(g,'g',{'data-popper-rim':true,transform:'translate(2 -42)'});
+   node(rim,'ellipse',{rx:12,ry:4,fill:'#587b67',stroke:'#d1bf8d','stroke-width':2});
    node(g,'path',{d:'M-10 -23 L14 -34 M-11 -8 L13 -19',stroke:'#607e74','stroke-width':5});
-   for(let i=0;i<12;i++)node(g,'path',{'data-confetti':i,d:'M0 -44 q4 -6 9 -3',
-    stroke:['#f5d591','#a5dfd2','#efaaa0'][i%3],'stroke-width':3.8,'stroke-linecap':'round',fill:'none'});
   }else if(kind==='fireworks'){
    for(let burst=0;burst<3;burst++){
     const shell=node(g,'g',{'data-firework-burst':burst,opacity:0});
@@ -453,21 +472,42 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
      folds.setAttribute('transform',`translate(0 8) scale(1 ${1-open*13/21}) translate(0 -8)`);
      for(const ribbon of prop.querySelectorAll('[data-blower-ribbon]')){ribbon.setAttribute('d',shape);ribbon.setAttribute('transform','translate(42 -4.5)');}
     }
-    if(kind==='popper')for(const piece of prop.querySelectorAll('[data-confetti]')){
-     const i=Number(piece.getAttribute('data-confetti')),u=clamp((t-.4)/.5);
-     const spread=Math.sin(i*2.4)*u*132;
-     const rise=-Math.sin(Math.PI*u)*72+(i%3-1)*u*24+u*u*37;
-     move(piece,spread,rise);piece.setAttribute('opacity',t>.4?1-u*.86:0);
-    }
+    if(kind==='popper')gesturePlan.confettiProgress=t;
    }
   }
-  const cueAt={thumbs:.2,hat:gesturePlan.dressing ? .31 : gesturePlan.canWear ? .39 : .14,fireworks:.15,popper:.4,blower:.24}[kind];
+  const cueAt={thumbs:.2,hat:gesturePlan.dressing ? .31 : gesturePlan.canWear ? .39 : .14,fireworks:.15,popper:POPPER_RELEASE,blower:.24}[kind];
   if(t>=cueAt&&lastCue!==task.id){
    lastCue=task.id;
    const x=kind==='fireworks'?1050:kind==='hat'&&hatOnHead?hatOnHead.x:pixelContact({...base,...pose},'right').x;
    onCue(kind==='thumbs'?'affirmation':kind,{id:'life-'+task.id,x,decorative:true});
   }
   return pose;
+ }
+ function updateConfetti(plan){
+  const progress=plan.confettiProgress,frame=partyConfettiFrame(progress);
+  if(!frame){
+   plan.confetti?.group.remove();
+   plan.confetti=null;
+   return;
+  }
+  if(!plan.confetti){
+   // On the release frame the composed hand owns the tube, but the paper
+   // starts a separate flight from its actual painted rim in room space.
+   if(progress>POPPER_RELEASE+.09)return;
+   const rim=prop.querySelector('[data-popper-rim]'),rimMatrix=rim.getCTM(),roomMatrix=scene.propsLayer.getCTM();
+   if(!rimMatrix||!roomMatrix)return;
+   const {e:x,f:y}=roomMatrix.inverse().multiply(rimMatrix);
+   if(!Number.isFinite(x)||!Number.isFinite(y))return;
+   const group=node(scene.propsLayer,'g',{'data-popper-confetti':true,'aria-hidden':'true','pointer-events':'none'});
+   move(group,x,y);
+   const pieces=CONFETTI_FLIGHT.map((_,i)=>node(group,'path',{'data-confetti':i,...CONFETTI_PAPER[i%CONFETTI_PAPER.length],'stroke-width':1.3,'stroke-linejoin':'round'}));
+   plan.confetti={group,pieces};
+  }
+  const {group,pieces}=plan.confetti;
+  group.setAttribute('opacity',frame.opacity);
+  for(const [i,{x,y,angle,scaleY}] of frame.pieces.entries()){
+   pieces[i].setAttribute('transform',`translate(${x} ${y}) rotate(${angle}) scale(1 ${scaleY})`);
+  }
  }
  function sample(time,context={}){
   if(disposed)return {foreground:null,background:null,reaction:null,pose:{},deskPops:latest.deskPops,pace:1};
@@ -536,6 +576,7 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
      const point=kind==='hat'?{x:34,y:0}:kind==='popper'?{x:0,y:18}:{x:0,y:0};
      const at=propAtGrip(grip,{point,rotation:['hat','blower','popper'].includes(kind)?0:grip.angle+70});
      move(prop,at.x,at.y,1,at.rotation);
+     if(kind==='popper')updateConfetti(gesturePlan);
     }
    }
    if(headOwned)prop.setAttribute('transform','translate(0 0)');
@@ -548,8 +589,9 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
   resetDeskPops(){scoreboard.cancel();lastDeskPop=null;policy.resetDeskPops();latest.deskPops=0;},
   cancel({retire=false}={}){if(disposed)return;storyError=null;shotError=null;scoreboard.cancel();lastDeskPop=null;lastSceneContext=null;policy.cancel();clearRear({retire});clearFront();latest={...latest,foreground:null,background:null,reaction:null};},
   snapshot(){
-   const task=latest.background;
+   const task=latest.background,occurrence=latest.foreground??task;
    return {...policy.snapshot(),foreground:latest.foreground?.kind??null,background:task?.kind??null,
+    occurrence:occurrence?{id:occurrence.id,kind:occurrence.kind,start:occurrence.start,elapsedMs:Math.max(0,lastTime-occurrence.start),progress:occurrence.progress}:null,
     reaction:latest.reaction?.kind??null,retiring:!!retirement,story:officeStory.snapshot(),storyError,
     shot:deskPop.snapshot(),shotError,lastDeskPop,scoreboard:scoreboard.snapshot(),
     ...(task?.kind===CART_STORY?{backgroundTask:{...task}}:{})};

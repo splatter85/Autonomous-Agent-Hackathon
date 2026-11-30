@@ -1,5 +1,5 @@
 import { createPixelRig } from './pixel-rig.js';
-import {atlasTravel, eyeFrameAt, installEyePatches, createViewBlend} from './awareness.js';
+import {atlasOpticPose, eyeFrameAt, installEyePatches, createViewBlend} from './awareness.js';
 import {installCastFingers,installSeatedSupport} from './cinematic-rig.js';
 import registration from './cast-registration.json' with {type:'json'};
 import {mountHeadAttachment} from './worker-attachments.mjs';
@@ -174,14 +174,17 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
     element(carrier,'ellipse',{cx:572,cy:361,rx:56,ry:54,fill:metalFill,stroke:'#26221b','stroke-width':2});
     sprite(carrier,'optic');
     const shutter=element(recess,'path',{d:'M470 295H670V360Q572 371 470 360ZM470 425H670V369Q572 359 470 369Z',fill:'#393b3a'});
+    const drowsyLid=element(recess,'path',{d:'M470 295H670V347Q572 373 470 347Z',fill:'#393b3a',stroke:'#777977','stroke-width':1.4});
     updateFace=pose=>{
-      const {x,y}=atlasTravel(pose.viewWeights||{[pose.view]:1},pose.gazeX,pose.gazeY);
-      const scale=pose.expression==='surprised'?1.12:pose.expression==='delighted'||pose.expression==='happy'?1.05:pose.expression==='determined'||pose.expression==='focused'?.94:1;
-      // The orb has no separate head. Its mounted lens dips within the existing aperture travel.
-      const dy = y + (11 - 3*Math.abs(x)/30 - y) * .78 * pose.headBob;
-      carrier.setAttribute('transform','translate('+x.toFixed(3)+' '+dy.toFixed(3)+') translate(572 361) scale('+scale+') translate(-572 -361)');
+      // The shell has no separate head. Only the mounted lens and lids perform.
+      const {x,y,scale,lid}=atlasOpticPose({
+        weights:pose.viewWeights||{[pose.view]:1},gazeX:pose.gazeX,gazeY:pose.gazeY,
+        expression:pose.expression,headBob:pose.headBob,blink:pose.blink
+      });
+      carrier.setAttribute('transform','translate('+x.toFixed(3)+' '+y.toFixed(3)+') translate(572 361) scale('+scale+') translate(-572 -361)');
       face.setAttribute('data-expression',pose.expression);
-      shutter.setAttribute('display',pose.blink||pose.expression==='sleepy'?'inline':'none');
+      shutter.setAttribute('display',lid==='closed'?'inline':'none');
+      drowsyLid.setAttribute('display',lid==='drowsy'?'inline':'none');
     };
   } else {
     sprite(face,'head');
