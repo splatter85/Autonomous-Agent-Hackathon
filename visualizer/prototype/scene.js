@@ -219,6 +219,13 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   node(plate,'image',{x:512,y:716,width:512,height:95,preserveAspectRatio:'none',
     href:assetBase.replace(/\/?$/,'/')+'c18-environments/walnut-front-surface.png'});
   for(const [kind,y,height] of [['desk',521,344],['tube',0,641]]){
+    if(kind==='tube'){
+      // Photographs are registered to this clockwork plate, not a screen-size
+      // overlay. Existing foreground masks thus keep physical contact/depth.
+      node(plate,'image',{'data-equipment-photo':'',
+        'data-equipment-photo-base':assetBase.replace(/\/?$/,'/')+'equipment-photographic/',
+        x:0,y:0,width:1536,height:865,preserveAspectRatio:'none',display:'none'});
+    }
     node(plate,'image',{'data-environment-plate':kind,x:0,y,width:1536,height,preserveAspectRatio:'none',display:'none'});
   }
   imageDef.addEventListener('error',()=>svg.setAttribute('data-room-image','unavailable'));

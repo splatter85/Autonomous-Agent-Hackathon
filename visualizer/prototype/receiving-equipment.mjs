@@ -167,20 +167,30 @@ function feeder(body,front,style,c) {
 }
 // A mechanical result display on the retro machine remains unknown unless a
 // caller supplies a source-owned cumulative count.
-function drawMachine(body,front,style,c,keepTray) {
+function drawMachine(body,front,style,c,keepTray,photo) {
   const shell = group(body,{'data-machine-shell':style,mask:keepTray});
   let moving = {};
-  if(style === 'retro') moving = retroMachine(shell,c);
-  if(style === 'industrial') moving = industrialMachine(shell,c);
-  if(style === 'smart') moving = smartMachine(shell,c);
+  if(photo) {
+    // Keep the registered emblems live. Do not re-draw the painted sheet,
+    // lens, shell or trim over the photograph of these same surfaces.
+    label(shell,267,488,'INTAKE','#282b26',13);
+    const dial=group(shell,{transform:'translate(267 496) rotate(-7)'});
+    rect(dial,0,0,58,16,3,'#262c29',{stroke:'#6f604d','stroke-width':1.1});
+    moving.digits=add(dial,'text',{'data-equipment-count':'received',x:29,y:11.5,
+      'text-anchor':'middle',fill:'#f6eacd','font-family':'monospace','font-weight':700,'font-size':10},'-');
+  } else {
+    if(style === 'retro') moving = retroMachine(shell,c);
+    if(style === 'industrial') moving = industrialMachine(shell,c);
+    if(style === 'smart') moving = smartMachine(shell,c);
+  }
   // The original optical status lamp is projected at (390,496) by scene.js.
-  if(style !== 'legacy') {
+  if(!photo&&style !== 'legacy') {
     oval(shell,390,496,16,16,'#293a3b',{stroke:style==='retro'?'#cbb280':'#a0afaa','stroke-width':2});
     oval(shell,390,496,10.8,11.8,'#192423');
     line(body,'M272 566 L338 608 L493 582',style==='retro'?'#e6c896':style==='industrial'?'#b2c3c3':'#bceae3',2.6);
   }
   const actuator = feeder(body,front,style,c);
-  const hatch = group(body,{'data-equipment-motion':'receiver-hatch'});
+  const hatch = group(body,{'data-equipment-motion':'receiver-hatch',...(photo?{display:'none'}:{})});
   const hatchColor = style==='retro'?c.cream:style==='industrial'?c.deepSteel:style==='smart'?c.ceramic:c.brass;
   path(hatch,'M229 440 Q235 435 249 435 L275 435 L278 443 L266 451 L242 453 L230 449Z',hatchColor,{stroke:'#4a5350','stroke-width':1.1});
   const gate = group(hatch);
@@ -189,10 +199,10 @@ function drawMachine(body,front,style,c,keepTray) {
   const approachLights = [];
   for(let i=0;i<3;i++) {
     const x=282+i*10, y=443-i*.8;
-    oval(body,x,y,3.5,2.4,'#3b4845',{stroke:'#7e8a7c','stroke-width':.8});
+    if(!photo)oval(body,x,y,3.5,2.4,'#3b4845',{stroke:'#7e8a7c','stroke-width':.8});
     approachLights.push(oval(body,x,y,2.3,1.45,style==='smart'?'#97f8e7':'#ffd38a',{opacity:0}));
   }
-  if(style==='retro'){
+  if(!photo&&style==='retro'){
     for(const x of [348,361]){
       oval(body,x,484,4.5,4.8,'#815d34',{stroke:'#c6ad83','stroke-width':1.2});
       oval(body,x-1,482.7,1.3,1.3,'#edbf77');
@@ -353,6 +363,7 @@ const unit = value => Number.isFinite(value) ? Math.min(1,Math.max(0,value)) : 0
 // input paper and the original status targets keep the same elements and geometry.
 export function installReceivingEquipment(svg,{idPrefix='receiving-equipment'}={}) {
   const tree=svg.querySelector('[data-scene]');
+  const photoPlate=tree?.querySelector('[data-equipment-photo]');
   const before = name => {
     const node=tree?.querySelector('[data-layer="'+name+'"]');
     if(!node)throw new Error('Install receiving equipment after the workstation scene.');
@@ -381,7 +392,7 @@ export function installReceivingEquipment(svg,{idPrefix='receiving-equipment'}={
   for(const side of ['inbound','outlet']){
     mounts[side]=group(pipeFront);
   }
-  let styles={}, activity={}, received=null, parts, disposed=false;
+  let styles={}, activity={}, received=null, parts, disposed=false, activePhoto=null;
   function paintCount(){
     if(parts?.digits) parts.digits.textContent=Number.isSafeInteger(received)&&received>=0?
       (received>999999?'999999+':String(received).padStart(4,'0')):'—';
@@ -415,17 +426,25 @@ export function installReceivingEquipment(svg,{idPrefix='receiving-equipment'}={
       if(!(key==='machine'?MACHINE_CHOICES:PIPE_CHOICES).some(o=>o.id===next[key]))
         throw new RangeError('Unknown receiving '+key+' choice: '+next[key]);
     }
-    const machineChanged=styles.machine!==next.machine;
+    const photo=photoPlate&&next.machine==='retro'&&next.inbound==='classic'&&next.outlet==='classic'?'retro':null;
+    const photoChanged=activePhoto!==photo;
+    if(photoChanged&&photoPlate){
+      photoPlate.setAttribute('display',photo?'inline':'none');
+      if(photo)photoPlate.setAttribute('href',photoPlate.getAttribute('data-equipment-photo-base')+photo+'.webp');
+      activePhoto=photo;
+    }
+    const machineChanged=photoChanged||styles.machine!==next.machine;
     const styleChanged=machineChanged||styles.inbound!==next.inbound||styles.outlet!==next.outlet;
     if(machineChanged){
       body.replaceChildren();feederFront.replaceChildren();trayFront.replaceChildren();
       trayTrim(trayFront,next.machine,colors);
-      parts=drawMachine(body,feederFront,next.machine,colors,keepTray);
+      parts=drawMachine(body,feederFront,next.machine,colors,keepTray,photo);
     }
-    for(const side of ['inbound','outlet'])if(styles[side]!==next[side]){
+    for(const side of ['inbound','outlet'])if(photoChanged||styles[side]!==next[side]){
       mounts[side].replaceChildren();
       if(side==='outlet'){support.replaceChildren();outletSupport(support,next[side],colors);}
-      shutters[side]=drawPipe(mounts[side],side,next[side],colors);
+      shutters[side]=drawPipe(mounts[side],side,photo?'legacy':next[side],colors);
+      if(photo)mounts[side].firstElementChild?.setAttribute('data-pipe-style',next[side]);
     }
     styles=next;
     if(machineChanged)paintCount();
@@ -440,6 +459,7 @@ export function installReceivingEquipment(svg,{idPrefix='receiving-equipment'}={
     dispose(){
       if(disposed)return;
       disposed=true;
+      photoPlate?.setAttribute('display','none');
       if(pendingLabel&&pendingLabelParent){
         if(pendingLabelNext?.parentNode===pendingLabelParent)pendingLabelParent.insertBefore(pendingLabel,pendingLabelNext);
         else pendingLabelParent.append(pendingLabel);
