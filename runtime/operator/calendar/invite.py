@@ -729,11 +729,18 @@ def ask(root: Path, *, order: str, to: str, from_address: str | None = None, smt
            'copy': copy.relative_to(root).as_posix(), 'draft': draft.relative_to(root).as_posix(), 'findings': findings}
     if dry_run:
         return dict(out, status='dry-run')
+    reply_module.require_owner_send_allowed(root)
     reply = {'state': 'pending', 'to': route['to'], 'reply_message_id': message['Message-ID'],
              'subject_sent': message['Subject'], 'copy': out['copy'],
              'body_sha256': hashlib.sha256(body.encode('utf-8')).hexdigest()}
     state['orders'][order] = {'status': result['status'], 'findings': findings, 'draft': out['draft'], 'reply': reply}
     write_json(inside(root, REQUESTS, write=True), state)
+    try:
+        reply_module.require_owner_send_allowed(root)
+    except DeskError:
+        reply['state'] = 'not-sent'
+        write_json(inside(root, REQUESTS, write=True), state)
+        raise
     try:
         transport(host, port, from_address, [route['to']], data)
     except (ConnectionRefusedError, smtplib.SMTPConnectError, smtplib.SMTPRecipientsRefused,

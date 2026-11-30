@@ -264,6 +264,20 @@ def require_current_task(root: Path, order: str) -> None:
                         f'--order {want}); nothing was sent')
 
 
+def require_owner_send_allowed(root: Path) -> None:
+    """Fail closed when an owner hold is active or the current Run record is unreadable."""
+    record = root / OBJECTIVES
+    try:
+        if record.is_symlink() or not record.is_file():
+            raise ValueError('missing')
+        data = json.loads(record.read_bytes())
+        run = data.get('run') if isinstance(data, dict) and data.get('schema') == 'ethos.current-objectives.v1' else None
+        if not isinstance(run, dict) or run.get('owner_hold') is not False:
+            raise ValueError('held or unknown')
+    except (OSError, ValueError):
+        raise DeskError('owner STOP is active or cannot be verified; no reply was sent') from None
+
+
 def send(root: Path, *, order: str, to: str, from_address: str | None = None, smtp_host: str | None = None,
          smtp_port: int | None = None, dry_run: bool = False, transport=smtp_transport, mailpit: str | None = None,
          get=None) -> dict:
@@ -338,6 +352,7 @@ def send(root: Path, *, order: str, to: str, from_address: str | None = None, sm
         return dict(result, status='dry-run')
     # A retry of an owner-released reply first reads the destination for the released attempt (outside the
     # ledger lock, like check), and reserves only if that attempt is unchanged and nothing of it was found.
+    require_owner_send_allowed(root)
     released = _released(reply)
     observed = _attempt(reply)
     if released:
@@ -370,6 +385,11 @@ def send(root: Path, *, order: str, to: str, from_address: str | None = None, sm
         ledger_module.save(root, ledger)
     write_text(draft, body)   # only the reserving sender writes the copies, so they are what was sent
     write_bytes(copy, data)
+    try:
+        require_owner_send_allowed(root)
+    except DeskError:
+        _record_state(root, order, 'not-sent', attempt)
+        raise
     try:
         transport(host, port, from_address, [reply['to']], data)
     except (ConnectionRefusedError, smtplib.SMTPConnectError, smtplib.SMTPRecipientsRefused,

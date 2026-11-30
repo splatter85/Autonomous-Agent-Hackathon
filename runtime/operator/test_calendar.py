@@ -45,6 +45,9 @@ class CalendarDesk(unittest.TestCase):
         for name in ('inbox', 'originals', 'desk-drop', 'work-orders', 'output', 'review-pile'):
             (self.root / name).mkdir()
 
+        (self.root / 'current-objectives.json').write_text(json.dumps({
+            'schema':'ethos.current-objectives.v1', 'run': {'owner_hold': False}}), encoding='utf-8')
+
     def order(self, number: str, fixture: str | None = None, *, data: bytes | None = None, email: bool = True,
               saved_as: str = 'attachments/001.bin') -> Path | None:
         """An order as Intake leaves it: order.md plus the attachment bytes (the spool saves .ics as .bin)."""

@@ -135,7 +135,8 @@ class DeskCase(unittest.TestCase):
         task = None if number is None else {'id': f'task-{number}', 'order': f'work-orders/{number}/order.md',
                                             'state': 'open', 'evidence': [], 'dependencies': []}
         (self.root / reply.OBJECTIVES).write_text(json.dumps({
-            'schema': 'ethos.current-objectives.v1', 'revision': 1, 'current_task': task, 'closed_tasks': []}),
+            'schema': 'ethos.current-objectives.v1', 'revision': 1, 'current_task': task, 'closed_tasks': [],
+            'run': {'owner_hold': False}}),
             encoding='utf-8')
 
     def sender_record(self, order_number: str, *, sender: str = SENDER, message_id: str = ORIGINAL_ID, **extra):
