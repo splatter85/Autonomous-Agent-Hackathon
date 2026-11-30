@@ -58,3 +58,10 @@ Start PS-01 first. PS-02 and PS-04 can begin independently; PS-03 depends on a r
 ## Gate we missed
 
 The code review did not replace trying the exact delivered archive on a clean environment. The release gate is download, install, real synthetic job, actual output, and signed Stop. Record approval and cleanup. A green unit suite, READY screen, handoff, rendered simulation, or successful prepared-machine run is evidence only for the step it actually exercised.
+
+## Pre-viewing checkpoint
+
+- PS-01: the exact 2618336 extraction on LivingRoom reached Ready for handoff. It verified the local Codex project, existing sign-in, four Luna Medium selections and portable Mailpit; no roles enrolled and no input was sent. Await Rick's approval of workspace-only Worker/Director and read-only Intake/Continuity, then a separate owner-signed Start for one synthetic localhost email.
+- PS-02: fifteen process-isolated cases passed against the exact ZIP; these simulate dependencies and are not a clean native install. The branch adds off-PATH official Windows discovery, a missing-window-launcher explanation and a safeguard against replacing shortcuts before Viewer verification. See [review](PS-02-REVIEW.md).
+- PS-03: a read-only stock-sample Codex Viewer adapter is implemented with explicit release, project and signed-run binding. Eleven disposable acceptance cases passed. The real Codex sample and independent binding are prerequisites for native acceptance. Do not market it as automatic or general support.
+- PS-04: do not start the 20-minute watch in this pass. PS-05 and PS-06 remain outside this pass. No release or contest changes.

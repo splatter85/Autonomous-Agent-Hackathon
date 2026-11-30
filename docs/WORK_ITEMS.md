@@ -20,7 +20,7 @@
       "id": "agent-desk-post-submission-01",
       "type": "stage",
       "parent_id": "agent-desk-post-submission",
-      "status": "active",
+      "status": "blocked",
       "title": "PS-01: Finish the native Codex run",
       "summary": "The exact new ZIP opened the wizard. An earlier guided ZIP reached Codex handoff with the exact native project, existing sign-in, and verified Mailpit. No native job is proven for the guided release.",
       "next_action": "From the release ZIP, enroll all four roles with approved scopes; confirm the selected model and effort per role; sign Run, send one synthetic shipment, verify the report and exactly one reply, then verify signed Stop and relaunch. Keep handoff a distinct state.",

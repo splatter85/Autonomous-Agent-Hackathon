@@ -295,8 +295,13 @@ def main():
     if (git("rev-parse", "HEAD").decode().strip() != args.candidate_commit
             or git("status", "--porcelain", "--untracked-files=no")):
         parser.error("The Codex bridge checkout does not match the clean expected pin")
+    external_bridge = args.codex_source / "tools" / "codex_av20_bridge.py"
+    if not external_bridge.is_file() or not git("ls-files", "--", "tools/codex_av20_bridge.py"):
+        parser.error("The pinned checkout does not contain its own Codex bridge")
     sys.path.insert(0, str(args.codex_source / "tools"))
     import codex_av20_bridge as base
+    if Path(base.__file__).resolve() != external_bridge.resolve():
+        parser.error("The Codex bridge did not load from the pinned checkout")
     latest = (sealed_viewer(base, args.package, args.package_sha256)
               if args.package else base.CurrentViewer(args.viewer_current))
     bridge = make_bridge(base)(args.binding, args.binding_sha256, args.candidate_commit,

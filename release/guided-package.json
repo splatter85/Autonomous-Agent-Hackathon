@@ -55,10 +55,13 @@
     "codex/tests/receiving_skills_rehearsal.py",
     "codex/tools/guided_native.py",
     "codex/tools/judge_setup.py",
+    "tools/codex_av20_bridge.py",
+    "tools/guided_codex_view.py",
     "docs/GUIDED-SETUP-QUALIFICATION.md",
     "docs/GUIDED-LIVINGROOM-VERIFICATION.md",
     "docs/GUIDED-VIEWER-FEATURES.md",
     "docs/GUIDED-VIEWER-SOAK.md",
+    "docs/GUIDED-CODEX-VIEWER.md",
     "docs/POST-SUBMISSION-INSTALLER.md"
   ],
   "mappedFiles": {
@@ -73,6 +76,8 @@
     "setup/guided_mailpit.py",
     "codex/tools/guided_native.py",
     "codex/ethos/guided_routes.py",
+    "tools/codex_av20_bridge.py",
+    "tools/guided_codex_view.py",
     "visualizer/prototype/index.html",
     "visualizer/viewer-release.json",
     "docs/POST-SUBMISSION-INSTALLER.md"
