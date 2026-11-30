@@ -717,7 +717,9 @@ def parse(argv=None):
     viewers.add_argument('--viewer-current', help='shared release root and current.json for normal viewing')
     ap.add_argument('--provider', default=None, help='model provider for a fresh enrollment (the Setup choice)')
     ap.add_argument('--model', default=None, help='model for a fresh enrollment (the Setup choice)')
-    ap.add_argument('--reasoning', default=None, help='reasoning effort for a fresh enrollment (the Setup choice)')
+    ap.add_argument('--reasoning', default=None,
+                    help='reasoning effort of a fresh enrollment for the Director, Continuity and Intake (the Setup '
+                         "choice); the Worker uses enroll.py's --worker-reasoning (default medium)")
     ap.add_argument('--timeout', type=float, default=None, help='seconds start.py waits (the Setup choice, default 900)')
     ap.add_argument('--stop', action='store_true', help=f'{STOP_NAME}: ask, then sign the owner STOP')
     args = ap.parse_args(argv)

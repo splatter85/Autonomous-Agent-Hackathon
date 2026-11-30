@@ -452,7 +452,8 @@ def start_plan(desk: Path, args) -> str:
     s = start_args(args)
     return f"""
 --start would then, without --dry-run (nothing below has been done):
-  enroll the four roles ({s.provider} / {s.model} / {s.reasoning}, qualified notes, permissions {s.permissions}),
+  enroll the four roles ({s.provider} / {s.model}; reasoning {s.reasoning} for the Director, Continuity and
+  Intake, the Worker at --worker-reasoning, default medium; qualified notes, permissions {s.permissions}),
   create the per-desk owner key outside the repository and the desk, hold a fresh desk (Run off until you sign
   start), read every session back, start one inbox watcher and one monitor supervisor (hidden), send one enrollment
   message to each role through the Hermes gateway, and print READY once all four are consumed and completed, every
@@ -556,7 +557,9 @@ def main(argv=None):
                             'guard; standard: also the optional role guard. Intake keeps its guard either way')
     start.add_argument('--provider', default=None, help='model provider for all four roles (enroll.py default)')
     start.add_argument('--model', default=None, help='model for all four roles (enroll.py default)')
-    start.add_argument('--reasoning', default=None, help='reasoning effort for all four roles (enroll.py default)')
+    start.add_argument('--reasoning', default=None,
+                       help='reasoning effort for the Director, Continuity and Intake (enroll.py default); the '
+                            "Worker uses enroll.py's --worker-reasoning (default medium)")
     start.add_argument('--timeout', type=float, default=900,
                        help='seconds to wait for the enrollment messages and idle roles (default 900)')
     args = ap.parse_args(argv)
