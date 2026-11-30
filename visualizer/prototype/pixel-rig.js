@@ -81,21 +81,42 @@ function turnForearmForHand(lower, hand, spec, offset) {
   return {lower:fittedLower, hand:fittedHand};
 }
 
-function writingElbow(shoulder, elbow, wrist, weight) {
-  const edge = shoulder.x + 14;
-  if (elbow.x >= edge) return elbow;
-  const dx = wrist.x-shoulder.x, dy = wrist.y-shoulder.y, reach = Math.hypot(dx,dy);
-  if (reach < 1e-5) return elbow;
-  // Find the outer elbow from the fitted wrist, with a small reserve for the
-  // perspective of the pen arm as it bends toward the center of the sheet.
-  const upper = 1.055*Math.hypot(elbow.x-shoulder.x,elbow.y-shoulder.y);
-  const lower = 1.055*Math.hypot(wrist.x-elbow.x,wrist.y-elbow.y);
-  const along = (upper*upper-lower*lower+reach*reach)/(2*reach);
-  const across = Math.sqrt(Math.max(0,upper*upper-along*along))*Math.sign(dy);
-  const outward = {x:shoulder.x+(dx*along+dy*across)/reach,y:shoulder.y+(dy*along-dx*across)/reach};
-  if (outward.x <= elbow.x) return elbow;
-  const travel = weight*Math.min(1,(edge-elbow.x)/(outward.x-elbow.x));
-  return {x:elbow.x+(outward.x-elbow.x)*travel,y:elbow.y+(outward.y-elbow.y)*travel};
+function writingElbow(shoulder, elbow, wrist, side, weight) {
+  const direction = side === "left" ? -1 : 1;
+  const reach = (elbow.x-shoulder.x)*direction;
+  const opening = side === "left" ? 47 : 43;
+  if (reach >= opening || wrist.y <= shoulder.y) return elbow;
+  const upper = Math.hypot(elbow.x-shoulder.x,elbow.y-shoulder.y);
+  const lower = Math.hypot(wrist.x-elbow.x,wrist.y-elbow.y);
+
+  function fit(x) {
+    const reachAt = (point,length) => Math.sqrt((length*1.26)**2-(x-point.x)**2);
+    let top = Math.max(shoulder.y,wrist.y-reachAt(wrist,lower));
+    let bottom = Math.min(wrist.y,shoulder.y+reachAt(shoulder,upper));
+    if (!(top <= bottom)) return null;
+    // Balance the projected link lengths so the bend reads as one arm.
+    for (let step=0;step<12;step++) {
+      const y = (top+bottom)/2;
+      const upperScale = Math.hypot(x-shoulder.x,y-shoulder.y)/upper;
+      const lowerScale = Math.hypot(wrist.x-x,wrist.y-y)/lower;
+      if (upperScale < lowerScale) top=y;
+      else bottom=y;
+    }
+    return {x,y:(top+bottom)/2};
+  }
+
+  const travel = direction*(opening-reach)*weight;
+  const target = fit(elbow.x+travel);
+  if (target) return target;
+  // A lifted or nearly straight arm may need a smaller opening on approach.
+  let low = 0, high = 1, result = elbow;
+  for (let step=0;step<10;step++) {
+    const fraction = (low+high)/2;
+    const trial = fit(elbow.x+travel*fraction);
+    if (trial) {result=trial;low=fraction;}
+    else high=fraction;
+  }
+  return result;
 }
 
 function fitWritingLink(frame, from, to, nextFrom, nextTo) {
@@ -290,10 +311,11 @@ export function createPixelRig({ chairLayer, bodyLayer, armLayer, assetBase, idP
         elbow = shoulder.inverse().multiply(fitted.lower);
         wrist = fitted.lower.inverse().multiply(fitted.hand);
       }
-      if (side === "right" && chain.hand.wristOffset && next.writingElbowRoom > 0) {
+      const writing = side === "left" ? next.leftGrip === "sheet" : chain.hand.wristOffset;
+      if (writing && next.writingElbowRoom > 0) {
         const lower = shoulder.multiply(elbow), hand = lower.multiply(wrist);
         const s = project(shoulder,spec.shoulder), e = project(lower,spec.elbow), w = project(hand,spec.wrist);
-        const opened = writingElbow(s,e,w,Math.min(1,next.writingElbowRoom));
+        const opened = writingElbow(s,e,w,side,Math.min(1,next.writingElbowRoom));
         if (opened !== e) {
           const fittedLower = fitWritingLink(lower,e,w,opened,w);
           shoulder = fitWritingLink(shoulder,s,e,s,opened);
