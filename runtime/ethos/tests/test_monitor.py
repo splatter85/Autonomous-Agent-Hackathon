@@ -710,6 +710,19 @@ class MonitorTest(unittest.TestCase):
                          [('000030', 'held: package differs', 10)])
         self.assertIn('PUB-01', found[0]['issue'])
 
+    def test_spool_attention_shows_a_set_aside_temp_file_for_a_day(self):
+        now = time.time()
+        (self.root / '.inbox-held.json').write_text(json.dumps(
+            {'schema': 'ethos.inbox-held.v1', 'updated': now - 1, 'held': [], 'set_aside': [
+                {'number': '000007', 'moved_to': '.inbox-quarantine/000007/.hermes-tmp.A.s', 'reason': 'r',
+                 'at': now - 120},
+                {'number': '000002', 'moved_to': '.inbox-quarantine/000002/.hermes-tmp.B.s', 'reason': 'r',
+                 'at': now - 2 * 86400}]}), encoding='utf-8')
+        found = monitor.spool_attention(self.root, now)
+        self.assertEqual([(item['item'], item['moved_to']) for item in found],
+                         [('000007', '.inbox-quarantine/000007/.hermes-tmp.A.s')])
+        self.assertIn('moved aside', found[0]['issue'])
+
     def test_spool_attention_never_raises_and_retries_a_locked_held_list_once(self):
         with patch.dict(sys.modules, {'inbox': None}):  # `import inbox` fails
             (found,) = monitor.spool_attention(self.root)

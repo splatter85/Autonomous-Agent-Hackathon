@@ -761,6 +761,7 @@ def ingest_backlog(root: Path, stale_seconds: float = 60.0) -> int:
 
 SPOOL_HELD_ATTENTION_SECONDS = 300
 SPOOL_FRESH_SECONDS = 60  # the watcher rewrites its held list every 2 s pass
+SET_ASIDE_ATTENTION_SECONDS = 86400  # a crash-left temp file moved aside is shown for a day (the archive keeps it)
 
 
 def spool_attention(root: Path, now: float | None = None) -> list[dict]:
@@ -816,6 +817,13 @@ def _spool_attention(root: Path, now: float) -> list[dict]:
             found.append({'issue': 'inbox item not archived; later items wait behind it (PUB-01)',
                           'item': row.get('number'), 'reason': row.get('reason'),
                           'held_minutes': int((now - since) // 60)})
+    aside = record.get('set_aside') if isinstance(record, dict) else None
+    for row in aside if isinstance(aside, list) else []:
+        at = row.get('at') if isinstance(row, dict) else None
+        if type(at) in (int, float) and now - at < SET_ASIDE_ATTENTION_SECONDS:
+            found.append({'issue': 'a write left unfinished in a complete order was moved aside and the item archived '
+                                   'without it; check that the order still has every work document',
+                          'item': row.get('number'), 'moved_to': row.get('moved_to')})
     return found
 
 

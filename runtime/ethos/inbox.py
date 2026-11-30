@@ -460,36 +460,82 @@ def newest_write_age(folder: Path) -> float:
     return float('inf') if newest is None else max(0.0, now - newest)
 
 
-STALE_TEMP_SECONDS = 60.0  # a Hermes temp file this old in a complete order's folder was left by a crash
+STALE_TEMP_SECONDS = 60.0  # a Hermes temp file unchanged this long in a complete order's folder was left by a crash
+TEMPS_SEEN = '.inbox-temps-seen.json'  # the watcher's observations of temp files: size, mtime, first seen
 
 
-def set_aside_stale_temps(root: Path, number: str, files: list) -> list[dict]:
-    """Move crash-orphaned Hermes temp files (older than STALE_TEMP_SECONDS) out of work-orders/N.
+def _load_temps_seen(root: Path) -> dict:
+    try:
+        data = json.loads((root / TEMPS_SEEN).read_bytes())
+        seen = data.get('seen') if isinstance(data, dict) else None
+        return {key: row for key, row in (seen or {}).items() if isinstance(row, dict)
+                and isinstance(row.get('sig'), list) and type(row.get('first')) in (int, float)
+                and type(row.get('scans')) is int}
+    except (OSError, ValueError, AttributeError):
+        return {}  # unreadable: every temp file is first seen again, so nothing is moved early
+
+
+def set_aside_stale_temps(root: Path, number: str, files: list, now: float | None = None) -> list[dict]:
+    """Move crash-orphaned Hermes temp files out of work-orders/N, judged by observation, not by their date.
 
     Only for a complete order, whose writer has finished. A temp file that never goes would keep the item
-    unarchived for good, and every later item waits behind it (PUB-01). It is moved, never deleted, to
-    QUARANTINE/N/<name>.<stamp> and logged in the scan result; a younger one still waits.
+    unarchived for good, and every later item waits behind it (PUB-01). Its size and modification time are
+    recorded at first sight (TEMPS_SEEN); it is stale only when a later scan finds it unchanged at least
+    STALE_TEMP_SECONDS after that first sight. Its own date is never trusted: a file copied with an old time,
+    or dated in the future by a skewed clock, waits the same minute as any other. It is moved, never deleted,
+    to QUARANTINE/N/<name>.<stamp>; the archive manifest lists it (complete_orders) and the held record shows
+    it (write_held). A temp file that changes starts its minute again.
     """
+    now = time.time() if now is None else now
+    temps = [row for row in files if Path(row['path']).name.startswith(publication.PENDING_WRITE)]
+    if not temps:
+        return []
+    seen = _load_temps_seen(root)
     aside = []
-    for row in files:
-        name = Path(row['path']).name
-        if not name.startswith(publication.PENDING_WRITE):
-            continue
+    for row in temps:
+        name, key = Path(row['path']).name, row['path']
         path = root / row['path']
         try:
-            age = time.time() - os.lstat(path).st_mtime
-            if age < STALE_TEMP_SECONDS:
-                continue
+            info = os.lstat(path)
+        except OSError:
+            seen.pop(key, None)
+            continue
+        sig = [info.st_size, info.st_mtime_ns]
+        mark = seen.get(key)
+        if mark is None or mark['sig'] != sig or now < mark['first']:  # new, changed, or the clock went back
+            seen[key] = {'sig': sig, 'first': now, 'scans': 1}
+            continue
+        mark['scans'] += 1
+        unchanged = now - mark['first']
+        if unchanged < STALE_TEMP_SECONDS or mark['scans'] < 2:
+            continue
+        try:
             folder = local_directory(root / QUARANTINE / number, create=True)
             stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
             target = folder / f'{name}.{stamp}'
             path.rename(target)
         except (OSError, ValueError):  # left in place: the item stays visibly held, retried next scan
             continue
-        aside.append({'number': number, 'reason': f'write-in-progress file {row["path"]} was {int(age)} s old in a '
-                                                  'complete order (left by a crash); moved aside, not deleted',
+        seen.pop(key, None)
+        aside.append({'number': number, 'kind': 'stale-temp', 'at': now,
+                      'reason': f'write-in-progress file {row["path"]} stayed unchanged for {int(unchanged)} s in a '
+                                'complete order (left by a crash); moved aside, not deleted',
                       'moved_to': f'{QUARANTINE}/{number}/{target.name}'})
+    seen = {key: mark for key, mark in seen.items() if (root / key).exists()}
+    try:
+        write_json(root / TEMPS_SEEN, {'schema': 'ethos.inbox-temps-seen.v1', 'seen': seen}, replace=True)
+    except (OSError, ValueError):
+        pass  # unrecorded: the next scan sees the files for the first time again (later, never earlier)
     return aside
+
+
+def set_aside_record(root: Path, number: str) -> list[str]:
+    """Temp files set aside from work-orders/N (QUARANTINE/N/.hermes-tmp.*), for the archive manifest."""
+    folder = root / QUARANTINE / number
+    if is_redirected(folder) or not folder.is_dir():
+        return []
+    return sorted(f'{QUARANTINE}/{number}/{p.name}' for p in folder.iterdir()
+                  if p.name.startswith(publication.PENDING_WRITE))
 
 
 def complete_orders(inbox: Path, orders: Path, originals: Path, no_work: Path, aside: list | None = None):
@@ -501,8 +547,9 @@ def complete_orders(inbox: Path, orders: Path, originals: Path, no_work: Path, a
     The package is sealed only once its newest file is ARCHIVE_SETTLE_SECONDS old: Intake writes
     the slip and the order in one turn, and the order can land before the slip's temp file exists
     (2026-11-30: order 000030 0.32 s ahead of it), so a temp-file check alone can seal too early.
-    A temp file older than STALE_TEMP_SECONDS is a crash leftover: it is moved aside (set_aside_stale_temps,
-    listed in ASIDE when given) and the package is sealed without it.
+    A temp file seen unchanged for STALE_TEMP_SECONDS is a crash leftover: it is moved aside
+    (set_aside_stale_temps, listed in ASIDE when given) and the package is sealed without it; the manifest
+    names it under set_aside.
     """
     settle = archive_settle_seconds()
     moved, no_work_moved, held = [], [], []
@@ -547,6 +594,9 @@ def complete_orders(inbox: Path, orders: Path, originals: Path, no_work: Path, a
                 held.append({'number': item.name, 'reason': 'work-order folder was written in the last '
                                                             f'{settle:g} s; archived once it settles'})
                 continue
+            set_aside = set_aside_record(orders.parent, item.name)
+            if set_aside:  # durable: the archive itself says which crash-left files were moved where
+                record = dict(record, set_aside=set_aside)
             write_json(item / publication.MANIFEST, record, replace=True)
             item.rename((no_work if answer == 'no' else originals) / item.name)
         except OSError as exc:
@@ -554,6 +604,25 @@ def complete_orders(inbox: Path, orders: Path, originals: Path, no_work: Path, a
             continue
         (no_work_moved if answer == 'no' else moved).append(item.name)
     return moved, no_work_moved, held
+
+
+def write_intake_page(root: Path, number: str, folder: Path) -> bool:
+    """The model-free Intake page (intake_step.py) written into the item's staging folder.
+
+    Written at capture, before the item is visible, so Intake never sees an item without its page or a
+    half-written one, and nothing else writes inbox/N afterwards: the page is part of the captured item,
+    archived with it. The run switch is left off the page (it would be stale); Intake reads it itself.
+    Any failure leaves no page and never stops the capture: Intake then reads the item's files.
+    """
+    try:
+        import intake_step
+        page, _ = intake_step.build(root, number, folder=folder, run_switch=False)
+        intake_step.write_page(root, number, page, folder=folder)
+        return True
+    except Exception:  # noqa: BLE001 - a page is an aid; the item must still be captured
+        for leftover in folder.glob('.intake-page-*'):
+            leftover.unlink(missing_ok=True)
+        return False
 
 
 SCAN_LOCK_TIMEOUT = 15
@@ -592,7 +661,7 @@ def scan(root: Path, mail: Mailpit | None) -> dict:
                 submissions += list(mail.list_messages(failed))
             except (OSError, ValueError, OverflowError, KeyError, TypeError, http.client.HTTPException) as exc:
                 mail_error = f'Mailpit list unavailable ({type(exc).__name__}); desk drops still scanned'
-        saved = []
+        saved, no_page = [], []
         mail_down = False
         for entry in sorted(submissions, key=lambda row: (row.received, row.kind, row.source_id)):
             identity = (entry.kind, entry.source_id)
@@ -628,6 +697,8 @@ def scan(root: Path, mail: Mailpit | None) -> dict:
                 write_json(root / HIGH_WATER, {'last': number}, replace=True)  # before the number is visible
                 counter = int(number)  # spent even if publishing fails below
                 published = publish_sender_record(root, record) if record else None  # just before the item
+                if not write_intake_page(root, number, scratch):
+                    no_page.append(number)
                 try:
                     scratch.rename(inbox / number)
                 except OSError:
@@ -647,7 +718,8 @@ def scan(root: Path, mail: Mailpit | None) -> dict:
         result = {'saved': saved, 'archived': moved, 'failed': failed,
                   'waiting': [p.name for p in numbered_items(inbox)]}
         for key, value in (('no_work', no_work_moved), ('held', held), ('quarantined', quarantined),
-                           ('skipped', skipped), ('mail_error', mail_error), ('sender_policy_error', policy_error)):
+                           ('skipped', skipped), ('mail_error', mail_error), ('sender_policy_error', policy_error),
+                           ('no_intake_page', no_page)):
             if value:
                 result[key] = value
         return result
@@ -806,24 +878,36 @@ def rebind(root: Path, number: str) -> dict:
 HELD_RECORD = '.inbox-held.json'  # the watcher's current held list; the monitor reads it for attention
 
 
-def write_held(root: Path, held: list, now: float | None = None) -> None:
+SET_ASIDE_KEPT = 50  # the newest set-aside rows the held record keeps (the archive manifests keep them all)
+
+
+def write_held(root: Path, held: list, now: float | None = None, set_aside: list | None = None) -> None:
     """Record what the archive is holding now, each with the time it was first seen held.
 
     The watcher's stdout is not watched by anyone; this file is what the monitor reads to show an
     item held long enough to stall every later item behind it (PUB-01). A number keeps its first
-    `since` while it stays held, across watcher restarts too.
+    `since` while it stays held, across watcher restarts too. Crash-left temp files moved aside
+    (SET_ASIDE rows from set_aside_stale_temps) are added to a `set_aside` list kept across passes, so the
+    monitor can show them.
     """
     now = time.time() if now is None else now
     try:
-        previous = json.loads((root / HELD_RECORD).read_bytes()).get('held') or []
+        previous_record = json.loads((root / HELD_RECORD).read_bytes())
+        previous = previous_record.get('held') or []
         first = {row['number']: row['since'] for row in previous
                  if isinstance(row, dict) and isinstance(row.get('number'), str)
                  and type(row.get('since')) in (int, float)}
+        kept = [row for row in previous_record.get('set_aside') or [] if isinstance(row, dict)]
     except (OSError, ValueError, AttributeError, TypeError):
-        first = {}
+        first, kept = {}, []
     rows = [{'number': row['number'], 'reason': row['reason'], 'since': first.get(row['number'], now)}
             for row in held]
-    write_json(root / HELD_RECORD, {'schema': 'ethos.inbox-held.v1', 'updated': now, 'held': rows}, replace=True)
+    new = [{'number': row.get('number'), 'moved_to': row.get('moved_to'), 'reason': row.get('reason'),
+            'at': row.get('at', now)} for row in set_aside or [] if isinstance(row, dict)]
+    record = {'schema': 'ethos.inbox-held.v1', 'updated': now, 'held': rows}
+    if kept or new:
+        record['set_aside'] = (kept + new)[-SET_ASIDE_KEPT:]
+    write_json(root / HELD_RECORD, record, replace=True)
 
 
 def run_loop(root: Path, mail, action: str) -> None:
@@ -842,7 +926,8 @@ def run_loop(root: Path, mail, action: str) -> None:
                 print(json.dumps(result), flush=True)  # a standing problem is reported once, not every 2 s
             reported = standing
             if action == 'watch':
-                write_held(root, result.get('held') or [])
+                write_held(root, result.get('held') or [], set_aside=[
+                    row for row in result.get('quarantined') or [] if row.get('kind') == 'stale-temp'])
             last_error = None
         except SCAN_ERRORS as exc:  # e.g. the scan lock is busy: report it, try again next pass
             if action == 'scan':
