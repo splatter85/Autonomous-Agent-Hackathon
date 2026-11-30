@@ -1,0 +1,18 @@
+{
+  "capture": {
+    "path": "RAM/record-2198f529425fa003510221f2f97c17050f3946aec1838335e3b18abba887e002.json",
+    "revision": 1,
+    "sha256": "cf551692b2fb2249031989176092c09f4086c9233f2b0e1203e7da948814e9f6",
+    "writes": 2
+  },
+  "currentVerified": true,
+  "sourceCommit": "8e3bfdb7b8485b53b9a3378d8c41e64c4ac1df3f",
+  "priorRecordsPreserved": 52,
+  "statuses": {
+    "agent-visualizer-polish-i": "active",
+    "agent-visualizer-polish-i-i1": "completed",
+    "agent-visualizer-polish-i-i2": "completed",
+    "agent-visualizer-polish-i-i3": "completed",
+    "agent-visualizer-polish-i-phase2": "planned"
+  }
+}
