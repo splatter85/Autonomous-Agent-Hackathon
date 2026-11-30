@@ -46,6 +46,7 @@ prototype/character-audio-polish.mjs
 prototype/cinematic-rig.js
 prototype/colleague-exchange.mjs
 prototype/desk-gestures.mjs
+prototype/desk-orders.mjs
 prototype/desk-policy.mjs
 prototype/desk-props.mjs
 prototype/entertainment-director.mjs
