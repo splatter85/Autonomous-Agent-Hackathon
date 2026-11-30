@@ -74,6 +74,9 @@ export function idlePose({character, elapsedSeconds, eligible, reducedMotion} = 
     pose.gazeX+=direction*(.22*first-.16*second);
     pose.gazeY+=vertical*first-vertical*.7*second;
     pose.tilt+=direction*(.65*first-.45*second);
+    // At the end of some eye shifts the head follows a few scene pixels.
+    const nod=envelope(local,1.7,.17,.37,.30)*active;
+    if(nod&&glanceNumber%3!==0)pose.idleHeadY=-vertical*20*nod;
   }
   return {label,pose};
 }

@@ -359,6 +359,7 @@ function solveWorkerContact(side,target,base=pose){
 }
 function renderRig(){
  renderedPose={...pose,...idleOverlay,...sensoryOverlay,...microOverlay,...wardrobeOverlay,...lifeOverlay,...deskOverlay,...receivingOverlay,...observedPaperPose,...studioOverlay,...musicGroove,...contactOverlay,headBob:Math.max(musicHeadBob,musicGroove.headBob??0)};
+ if(contactOverlay)renderedPose.idleHeadY=0;
  rig.setPose(renderedPose);head?.setPose(renderedPose);syncHeld();
  if(observedPen){
   const pinched=observedPaperPose.rightGripAmount===1&&svg.dataset.hideCharacter!=='true';

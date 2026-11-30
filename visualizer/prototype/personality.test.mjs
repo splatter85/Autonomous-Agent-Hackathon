@@ -21,7 +21,7 @@ test('idle is explicit and interruptions immediately release a sleeping overlay'
 });
 
 test('four deterministic performances use supported anatomy and contain only cosmetic pose fields', () => {
-  const allowed=new Set(['blink','recline','lean','tilt','gazeX','gazeY','expression']);
+  const allowed=new Set(['blink','recline','lean','tilt','gazeX','gazeY','expression','idleHeadY']);
   const traces=[];
   for(const id of characters){
     const labels=new Set(), signature=[];
@@ -59,7 +59,7 @@ test('crossing glance and cycle boundaries preserves continuous numeric posture'
   for(const [id,boundaries] of Object.entries(cases)){
     for(const t of boundaries){
       const before=sample(id,t-.0001)?.pose??{}, after=sample(id,t+.0001)?.pose??{};
-      for(const field of ['tilt','lean','gazeX','gazeY','recline'])
+      for(const field of ['tilt','lean','gazeX','gazeY','recline','idleHeadY'])
         assert.ok(Math.abs((before[field]??0)-(after[field]??0))<.003,id+' '+t+' '+field);
     }
   }
@@ -84,6 +84,10 @@ test('Pixel makes small alternating eye and head movements between larger idle g
   assert.ok(first.gazeX>.2&&second.gazeX<-.15);
   assert.ok(first.gazeY>0&&second.gazeY<0);
   assert.ok(first.tilt>0&&second.tilt<0);
+  assert.equal(resting.idleHeadY,undefined);
+  assert.ok(second.idleHeadY < -1 && sample('pixel',40.1).pose.idleHeadY > 1);
+  assert.equal(sample('pixel',78).pose.idleHeadY,undefined);
+  for(const id of characters.slice(1))assert.equal(sample(id,11.3).pose.idleHeadY,undefined);
   assert.deepEqual(sample('pixel',10.3),sample('pixel',10.3));
   assert.equal(sample('pixel',10.3,{eligible:false}),null);
   assert.equal(sample('pixel',10.3,{reducedMotion:true}),null);
