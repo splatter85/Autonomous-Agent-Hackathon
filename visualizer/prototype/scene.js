@@ -3,6 +3,9 @@ import {drawStamp,drawGenericForm,createImpression,STAMP_REST} from './mechanica
 import {installSceneFinishing} from './scene-finishing.js';
 const SVG = 'http://www.w3.org/2000/svg';
 
+// The front lip rises 34 scene units over the tray's 157-unit width.
+export const PENDING_PLATE = Object.freeze({ x: 351, y: 618, width: 141, height: 14, slope: -34 / 157 });
+
 export const SCENE_ANCHORS = Object.freeze({
   viewBox: [0, 0, 1536, 865],
   deskRear: { x: 768, y: 529 },
@@ -311,9 +314,12 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   completed.setAttribute("data-polish-count","completed");
   const review=counter(labels,957,668,'NEEDS REVIEW',158,'#37403a',url('brass'));
   review.setAttribute("data-polish-count","reviewCount");
-  const pendingLabel=node(labels,'g',{'data-indicator':'pending-label'});
-  node(pendingLabel,'rect',{x:303,y:620,width:166,height:29,rx:5,fill:'#253730',opacity:.94});
-  const pendingText=node(pendingLabel,'text',{x:386,y:639,'text-anchor':'middle','font-size':13,fill:'#fff4da'},'PENDING —');
+  const badge=PENDING_PLATE;
+  const pendingLabel=node(rims,'g',{'data-indicator':'pending-label','pointer-events':'none',
+    transform:`matrix(1 ${badge.slope} 0 1 ${badge.x} ${badge.y})`});
+  node(pendingLabel,'rect',{width:badge.width,height:badge.height,rx:2,fill:'#253730',stroke:'#aa8b61','stroke-width':.85});
+  const pendingText=node(pendingLabel,'text',{x:badge.width/2,y:10.5,'text-anchor':'middle','font-size':10,
+    'font-weight':650,'letter-spacing':.55,fill:'#fff4da'},'PENDING —');
   // Neutral engraved names identify the physical plates even while unlit.
   // Only the pre-existing source-controlled sign layers express active roles.
   for(const [x,name] of [[457,'DIRECTOR'],[1078,'CONTINUITY']]){
@@ -342,7 +348,13 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
     setPhysicalPresentation: finishing.update,
     setCastContact: finishing.setCastContact,
     getProp: name=>props[name],
-    placeProp(name,parent=deskPropsLayer){const prop=props[name];if(prop&&prop.parentNode!==parent)parent.append(prop);},
+    placeProp(name,parent=deskPropsLayer){
+      const prop=props[name];
+      if(prop&&prop.parentNode!==parent){
+        parent.append(prop);
+        finishing.placeShadow(name);
+      }
+    },
     setPaperShape,getPaperRollContact,setPaperBend,
     setInk(){inkPoints=[];ink.setAttribute('d','');ink.removeAttribute('data-stroke-id');},
     addInkPoint(x,y,row=0,strokeId){

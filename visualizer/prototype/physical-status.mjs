@@ -1,6 +1,9 @@
+import {PENDING_PLATE} from './scene.js';
+
 // Physical inspection targets are presentation only; no work facts are written.
+const {x,y,width,height,slope}=PENDING_PLATE;
 export const STATUS_TARGETS=Object.freeze([
- {facet:'intake',label:'Intake',x:303,y:620,width:166,height:29},
+ {facet:'intake',label:'Intake',x,y:y+width*slope,width,height:height-width*slope},
  {facet:'completed',label:'Completed work',x:1207,y:35,width:153,height:38},
  {facet:'dispatch',label:'Dispatch',x:1050,y:430,width:270,height:140},
  {facet:'review',label:'Needs review',x:957,y:668,width:158,height:38},

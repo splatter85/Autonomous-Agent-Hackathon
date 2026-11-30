@@ -7,10 +7,22 @@ import {installSceneFinishing} from './scene-finishing.js';
 class Node {
   constructor(){this.attrs={};this.children=[];}
   setAttribute(key,value){this.attrs[key]=String(value);}
-  append(child){this.children.push(child);}
+  append(child){
+    child.remove();
+    this.children.push(child);
+    child.parentNode=this;
+  }
+  remove(){
+    if(!this.parentNode)return;
+    this.parentNode.children.splice(this.parentNode.children.indexOf(this),1);
+    this.parentNode=null;
+  }
+  get previousSibling(){return this.parentNode?.children[this.parentNode.children.indexOf(this)-1];}
+  before(child){this.parentNode.insertBefore(child,this);}
   insertBefore(child,before){
-    this.children=this.children.filter(c=>c!==child);
+    child.remove();
     this.children.splice(this.children.indexOf(before),0,child);
+    child.parentNode=this;
   }
 }
 globalThis.document={createElementNS:()=>new Node()};
@@ -96,17 +108,29 @@ test('seated brass torso retains registered source art and the other torsos rema
 });
 
 test('light follows visible tube travel and shadows stay on the desk under their actual props',()=>{
-  const deskPropsLayer=new Node(),propsLayer=new Node(),defs=new Node();
-  const props={incoming:new Node(),cap:new Node()};
-  deskPropsLayer.append(props.cap);propsLayer.append(props.incoming);
-  const {update}=installSceneFinishing({defs,deskPropsLayer,propsLayer,props,id:n=>'test-'+n});
+  const deskPropsLayer=new Node(),propsLayer=new Node(),defs=new Node(),storage=new Node();
+  const props={incoming:new Node()};
+  for(const name of ['paper','note','pen','cap','capsule','stamp']){
+    props[name]=new Node();
+    deskPropsLayer.append(props[name]);
+  }
+  propsLayer.append(props.incoming);
+  const {update,placeShadow}=installSceneFinishing({defs,deskPropsLayer,propsLayer,props,id:n=>'test-'+n});
   const [floor]=deskPropsLayer.children;
   const [tube]=propsLayer.children;
   assert.equal(floor.attrs['data-detail'],'desk-contact-shadows');
   assert.equal(tube.attrs['clip-path'],'url(#test-tube-shells)');
   const pose={visible:true,x:796,y:603,scale:1};
-  update('cap',pose);assert.equal(floor.children[3].attrs.display,'inline');
-  update('cap',{...pose,y:550},'left');assert.equal(floor.children[3].attrs.display,'none');
+  const capShadow=props.cap.previousSibling;
+  assert.equal(capShadow.attrs['data-prop-shadow'],'cap');
+  update('cap',pose);assert.equal(capShadow.attrs.display,'inline');
+  update('cap',{...pose,y:550},'left');assert.equal(capShadow.attrs.display,'none');
+  const storedShadow=props.capsule.previousSibling;
+  storage.append(props.capsule);
+  placeShadow('capsule');
+  update('capsule',{...pose,x:894,y:606});
+  assert.deepEqual(storage.children,[storedShadow,props.capsule]);
+  assert.ok(!deskPropsLayer.children.includes(storedShadow));
   update('capsule',{...pose,x:1140,y:455},'right');assert.equal(tube.children[1].attrs.display,'none');
   update('capsule',{...pose,x:1140,y:455});assert.equal(tube.children[1].attrs.display,'inline');
   update('capsule',{visible:false});assert.equal(tube.children[1].attrs.display,'none');
