@@ -54,14 +54,27 @@ test('four deterministic performances use supported anatomy and contain only cos
 });
 
 test('crossing glance and cycle boundaries preserves continuous numeric posture', () => {
-  const cases={pixel:[11.3,22.6,74,85,112],nexus:[14.1,28.2,88,100,130],
-    atlas:[7.8,15.6,23.4,67,85,108],aureus:[17.3,34.6,99,109,146]};
+  const cases={pixel:[9.5,19,74,85,112],nexus:[12,24,88,100,130],
+    atlas:[6.8,13.6,20.4,67,85,108],aureus:[14.7,29.4,99,109,146]};
   for(const [id,boundaries] of Object.entries(cases)){
     for(const t of boundaries){
       const before=sample(id,t-.0001)?.pose??{}, after=sample(id,t+.0001)?.pose??{};
       for(const field of ['tilt','lean','gazeX','gazeY','recline'])
         assert.ok(Math.abs((before[field]??0)-(after[field]??0))<.003,id+' '+t+' '+field);
     }
+  }
+});
+
+test('idle glances recur at the character cadence and reverse direction',()=>{
+  for(const [character,period,peak] of [['pixel',9.5,4.5],['nexus',12,4.5],['atlas',6.8,2.5],['aureus',14.7,4.5]]){
+    const value=t=>{
+      const pose=sample(character,t).pose;
+      return character==='aureus'?pose.tilt:pose.gazeX;
+    };
+    assert.ok(value(peak)<-.1,character);
+    assert.ok(value(period+peak)>.1,character);
+    assert.equal(sample(character,period+peak,{eligible:false}),null);
+    assert.equal(sample(character,period+peak,{reducedMotion:true}),null);
   }
 });
 
