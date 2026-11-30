@@ -382,6 +382,25 @@ def _registered_report(desk, number, entry):
     return None
 
 
+def _calendar_replies(desk, eligible):
+    requests = _dict(_json(desk, 'output/calendar/requests.json'))
+    if type(requests.get('version')) is not int or requests['version'] != 1:
+        return set()
+    answers = set()
+    for number, entry in _dict(requests.get('orders')).items():
+        if number not in eligible or _dict(entry).get('status') not in ('conflict', 'invalid'):
+            continue
+        reply = _dict(entry.get('reply'))
+        receipt = _dict(_json(desk, f'output/calendar/replies/{number}-receipt.json', max_bytes=4096))
+        if (reply.get('state') == 'sent' and receipt.get('verified') is True and receipt.get('version') == 1
+                and receipt.get('order') == number and isinstance(reply.get('reply_message_id'), str)
+                and receipt.get('reply_message_id') == reply['reply_message_id']
+                and isinstance(reply.get('body_sha256'), str) and re.fullmatch(r'[0-9a-f]{64}', reply['body_sha256'])
+                and receipt.get('body_sha256') == reply['body_sha256'] and _iso(receipt.get('at'))):
+            answers.add(number)
+    return answers
+
+
 def _ledger(desk, facts, counts, state):
     ledger = _json(desk, 'output/receiving-ledger.json')
     if not isinstance(ledger, dict):
@@ -488,7 +507,7 @@ def read_desk(desk: Path, mailpit: str | None = None, *, captures: dict | None =
         eligible = (state['closed'] & state['known']) - state['held'] - state['no_work']
         calendar = read_desk_calendar(desk)
         bookings = {event['order_id'] for event in calendar['events']}
-        facts['completed'] = sorted(eligible & (state['outcomes'] | bookings))
+        facts['completed'] = sorted(eligible & (state['outcomes'] | bookings | _calendar_replies(desk, eligible)))
     run_state, set_by = state['run']
     summary = {
         'profile': SUMMARY_PROFILE, 'controls': CONTROLS_NOTE,

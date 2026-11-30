@@ -779,6 +779,25 @@ class WorkList(DeskViewBase):
         exact, _ = desk_view.read_work_list(self.desk, item_numbers={'000001'})
         self.assertEqual((len(exact), exact[0]['outBasis']), (1, 'reply-delivered'))
 
+    def test_accepted_conflict_reply_needs_its_own_current_receipt(self):
+        proof_desk(self.desk, self.outside)
+        edit_objectives(self.desk, lambda d: d['closed_tasks'].append({'order':'work-orders/000004/order.md'}))
+        reply = {'state':'sent', 'body_sha256':'a'*64, 'reply_message_id':'<testing@desk.test>'}
+        put(self.desk / 'output/calendar/requests.json', json.dumps(
+            {'version':1,'orders':{'000004':{'status':'conflict','reply':reply}}}))
+        read = lambda: desk_view.read_desk(self.desk)[0]['completed']
+        self.assertNotIn('000004', read())
+        path = self.desk / 'output/calendar/replies/000004-receipt.json'
+        record = dict(reply,order='000099',version=1,verified=True,at='2026-11-30T12:10:00Z')
+        put(path,json.dumps(record))
+        self.assertNotIn('000004', read())
+        record['order']='000004'
+        put(path,json.dumps(record))
+        self.assertIn('000004', read())
+        record['verified']=False
+        put(path,json.dumps(record))
+        self.assertNotIn('000004', read())
+
     def test_rows_carry_only_source_backed_stamps_words_and_file_kinds(self):
         proof_desk(self.desk, self.outside)
         rows, files = desk_view.read_work_list(self.desk)

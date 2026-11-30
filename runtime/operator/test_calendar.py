@@ -353,6 +353,26 @@ class AskSenderTest(CalendarDesk):
         self.assertEqual(sha256(attachment), digest)
         self.assertFalse((self.root / 'output' / 'calendar' / 'calendar.json').exists())
 
+    def test_checked_calendar_reply_receipt_requires_exact_raw_thread_and_revokes_on_duplicate(self):
+        n='000026'
+        self.order(n, 'impossible-stocktake.ics')
+        sent=self.ask(n)
+        raw=(self.root / sent['copy']).read_bytes()
+        msg=message_from_bytes(raw, policy=policy.default)
+        row={'ID':'mail-1','MessageID':msg['Message-ID'].strip('<>'),'To':[{'Address':SENDER}],
+             'Subject':msg['Subject']}
+        receipt=self.root / 'output/calendar/replies' / (n+'-receipt.json')
+        def verify(rows, body):
+            def get(path):
+                return body if path.endswith('/raw') else json.dumps({'messages':rows, 'total':len(rows)}).encode()
+            return invite.check_reply(self.root, order=n, mailpit='http://127.0.0.1:8025', get=get)
+        self.assertTrue(verify([row],raw)['destination_verified'])
+        self.assertTrue(json.loads(receipt.read_bytes())['verified'])
+        self.assertFalse(verify([row],raw.replace(b'In-Reply-To:',b'X-Wrong-Thread:'))['destination_verified'])
+        self.assertFalse(json.loads(receipt.read_bytes())['verified'])
+        self.assertFalse(verify([row,row],raw)['destination_verified'])
+        self.assertEqual(len(self.smtp.messages),1)
+
     def test_only_the_recorded_sender_over_loopback(self):
         self.order('000022', 'impossible-stocktake.ics')
         with self.assertRaisesRegex(DeskError, 'original sender'):

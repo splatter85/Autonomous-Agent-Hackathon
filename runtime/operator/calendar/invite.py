@@ -731,6 +731,7 @@ def ask(root: Path, *, order: str, to: str, from_address: str | None = None, smt
         return dict(out, status='dry-run')
     reply_module.require_owner_send_allowed(root)
     reply = {'state': 'pending', 'to': route['to'], 'reply_message_id': message['Message-ID'],
+             'message_id': route['message_id'], 'from_address': from_address,
              'subject_sent': message['Subject'], 'copy': out['copy'],
              'body_sha256': hashlib.sha256(body.encode('utf-8')).hexdigest()}
     state['orders'][order] = {'status': result['status'], 'findings': findings, 'draft': out['draft'], 'reply': reply}
@@ -763,11 +764,32 @@ def check_reply(root: Path, *, order: str, mailpit: str | None = None, get=None)
     reply = (state['orders'].get(order) or {}).get('reply') or {}
     if not reply.get('reply_message_id'):
         return {'order': order, 'state': reply.get('state', 'none'), 'found': 0, 'note': 'no reply was attempted'}
-    exact, partial = mailpit_matches(get, reply)
+    rows, partial = reply_module.mailpit_rows(get, reply)
+    exact = len(rows)
     if exact and reply['state'] == 'pending':
         reply['state'] = 'sent'
         write_json(inside(root, REQUESTS, write=True), state)
+    # A listed Message-ID proves too little for an outbound animation. Verify
+    # the current destination copy's actual thread, envelope and body. This
+    # per-order observation never sends mail or changes calendar/business state.
+    receipt_path = inside(root, REPLIES / f'{order}-receipt.json', write=True)
+    verified = False
+    if exact == 1 and partial == 0 and reply.get('message_id') and reply.get('from_address'):
+        raw = reply_module.mailpit_raw(get, rows[0])
+        checks = reply_module.destination_checks(raw, reply, reply['from_address']) if raw is not None else None
+        verified = bool(checks and all(value is True for value in checks.values()))
+    current = {'version': 1, 'order': order, 'reply_message_id': reply['reply_message_id'],
+               'body_sha256': reply.get('body_sha256'), 'verified': verified}
+    previous = {}
+    if receipt_path.is_file():
+        try:
+            previous = json.loads(receipt_path.read_text(encoding='utf-8'))
+        except (ValueError, OSError):
+            pass
+    if not isinstance(previous, dict) or any(previous.get(k) != v for k, v in current.items()):
+        write_json(receipt_path, dict(current, at=datetime.now(timezone.utc).isoformat()))
     result = {'order': order, 'message_id': reply['reply_message_id'], 'found': exact, 'partial': partial,
+              'destination_verified': verified,
               'state': reply['state']}
     if reply['state'] == 'pending':
         result['note'] = ('delivery is still uncertain: not finding the reply does not prove it was not sent. '
