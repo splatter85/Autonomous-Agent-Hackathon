@@ -79,6 +79,17 @@ test('late frames only animate remaining dust and never backfill an elapsed trim
   const f=fixture();f.begin();f.tick(1850);assert.ok(f.tick(2400,3).impact);
   assert.deepEqual(f.cues.map(c=>c[0]),['desk-pop']);f.owner.cancel();
 });
+test('muzzle smoke follows the witnessed shot and dissipates without surviving cancellation',()=>{
+  const f=fixture();f.begin();f.tick(1849);
+  const group=f.propsLayer.children[0],smoke=group.children.find(n=>n.getAttribute('data-desk-pop-smoke')!==null);
+  assert.equal(smoke.getAttribute('display'),'none');
+  f.tick(1850);
+  f.tick(2050);assert.equal(smoke.getAttribute('display'),'inline');
+  assert.equal(smoke.getAttribute('transform'),'translate(923 355)');
+  assert.ok(smoke.children.some(n=>Number(n.getAttribute('opacity'))>0));
+  f.tick(3000);assert.equal(smoke.getAttribute('display'),'none');
+  f.owner.cancel();assert.equal(f.propsLayer.children.length,0);
+});
 test('variants are fixed per occurrence and both grips must be reachable before admission',()=>{
   const hands=[];
   for(let v=0;v<DESK_POP_VARIANTS;v++){
