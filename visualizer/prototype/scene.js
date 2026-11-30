@@ -7,7 +7,7 @@ export const SCENE_ANCHORS = Object.freeze({
   viewBox: [0, 0, 1536, 865],
   deskRear: { x: 768, y: 529 },
   lamp: { x: 390, y: 496 },
-  intake: { x: 364, y: 577, rotation: -12 },
+  intake: { x: 364, y: 577, rotation: 9 },
   reading: { x: 645, y: 475 },
   writing: { x: 716, y: 630 },
   review: { x: 1033, y: 655 },
