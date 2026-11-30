@@ -16,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import unittest
 from unittest import mock
 from email import message_from_bytes, policy
@@ -120,7 +121,7 @@ class DeskCase(unittest.TestCase):
         (folder / 'packing-slip.csv').write_bytes(
             slip if slip is not None else (CASE / 'desk-drop' / 'packing-slip.csv').read_bytes())
         where = (f'- **From:** Fixture Supplier <{SENDER}>\n- **Message-ID:** {message_id}\n'
-                 f'- **Subject:** Shipment SH-OP2-731\n\n{destination}'
+                 f'- **Subject:** Shipment SH-OP2-731\n\n{destination}\n\nPLAIN FACTS\n'
                  if email else 'Desk drop: the result goes to output/receiving-report-PO-OP2-731.md.')
         text = f'# Work order {number}\n\nWork requested: Yes.\n\n{where}\n{body}'
         (folder / 'order.md').write_text(text + ('\nEND OF ORDER\n' if complete else ''), encoding='utf-8')
@@ -2335,6 +2336,13 @@ class NoReplyDecisionTest(DeskCase):
         for text in self.NO_REPLY:
             with self.subTest(text=text[:60]):
                 self.assertEqual(desk.result_destination(f'# Work order 1\n\n{text}\n\nEND OF ORDER\n')[0], 'no-reply')
+
+    def test_an_over_long_section_is_no_reply_and_quick(self):
+        long_line = 'Email: a reply to ' + 'a' * 50000 + '@x.test in the same thread.'
+        started = time.monotonic()
+        self.assertEqual(desk.result_destination(f'WHERE THE RESULT GOES\n\n{long_line}\n\nEND OF ORDER\n')[0],
+                         'no-reply')
+        self.assertLess(time.monotonic() - started, 1.0)
 
     def test_a_no_reply_order_is_registered_not_requested_and_never_sent(self):
         smtp = FakeSMTP()

@@ -107,6 +107,7 @@ def order_field(text: str, label: str) -> str | None:
 #   Email: a reply to the From address in the same thread.   |   Desk output folder, no reply: ...
 DESTINATION_HEADING = re.compile(r'\s*(?:#+\s*)?(?:\d+[.)]\s*)?(?:\*\*)?\s*where the result goes\s*(?:\*\*)?\s*:?'
                                  r'\s*(?:\*\*)?\s*(.*)', re.IGNORECASE)
+MAX_DESTINATION = 2000   # characters; a longer section is never read as a reply (and keeps the matching bounded)
 # The section ends at the skeleton's next heading, any Markdown or numbered heading, or END OF ORDER.
 SECTION_END = re.compile(r'\s*(?:#+\s*\S.*|(?:\d+[.)]\s*)?(?:\*\*)?\s*(?:PREMISE|OBJECTIVE|APPROVED DELIVERABLES\b.*'
                          r'|PLAIN FACTS|WORK DOCUMENTS|MISSING OR CONFLICTING|FOR THE DIRECTOR|LEFT OUT)\s*(?:\*\*)?'
@@ -147,6 +148,8 @@ def result_destination(text: str) -> tuple[str, str]:
                 current.append(line.strip())
     if not sections:
         return 'no-reply', 'the order has no WHERE THE RESULT GOES section, so no reply is in scope'
+    if any(len(' '.join(lines)) > MAX_DESTINATION for lines in sections):   # the skeleton's line is short
+        return 'no-reply', 'the order\'s WHERE THE RESULT GOES section is too long to be the plain reply line'
     firsts = [first_lines(lines) for lines in sections]
     if not all(firsts):
         return 'no-reply', 'the order\'s WHERE THE RESULT GOES section is empty, so no reply is in scope'
