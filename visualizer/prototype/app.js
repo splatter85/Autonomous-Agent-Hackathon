@@ -340,6 +340,9 @@ function sampleWardrobe({ambientIdle,handsFree,deskActive,lastOffice,lastWindow,
  return countryWardrobe.snapshot();
 }
 function deskSourceReady(){return deskSourceEligible({observation,attached:!!attachedSource,feedCurrent:feedStatus==='current',demoState:state});}
+function choreographyRolesQuiet(){
+ return observation?['director','continuity'].every(key=>observation.quality[key]==='current'&&observation[key]===false):!state.director&&!state.continuity;
+}
 // Reuse the bounded persisted discovery count; previews never advance a story.
 function comedyVariant(kind){return (discoveryJournal.snapshot().entries[kind]?.count??0)%2;}
 function deskAllowed(){return life.snapshot().scoreboard.phase==='absent'&&!countryWardrobe.snapshot().handling&&!disposed&&!receivingSample&&!busy&&!paused&&!document.hidden&&!manualOverride&&!appearanceLoading&&demoTransport!=='stopped'&&$('#office-life').checked&&!$('#reduced-motion').checked&&!Object.keys(held).length&&deskSourceReady();}
@@ -1197,6 +1200,10 @@ async function connectObservationSource(){
   const wasFreshIdle=idleEvidence({observation,feedCurrent:feedStatus==='current'});
   observation=view??emptyView;
   feedStatus=status;
+  if(!choreographyRolesQuiet()){
+   const hadGroove=musicGroove.leftShoulderLift||musicGroove.rightShoulderLift||musicGroove.shoulderRestDrop;
+   clearDance('role-priority');if(hadGroove)renderRig();
+  }
   if(status!=='current')clearReceiving('source-'+status);
   else {
    const arrival=arrivalFromObservation(observation,{status,provenance:source.provenance,cue:occurrence});
@@ -1548,12 +1555,12 @@ function idleFrame(now){
  const musicEligible=!STUDIO_MODE&&!disposed&&!paused&&!document.hidden&&!manualOverride&&!presentationReduced()&&demoTransport!=='stopped'&&!appearanceLoading&&!workInspectOpen&&!receivingSample&&!deskActive&&officeQuiet&&!idlePerformance.ownsPen&&(musicIdle||musicWorking);
  const playback=dj.getPerformancePlayback?.()??null;
  const stableWork=busy&&!observation&&state.phase==='working'||!!attachedSource&&feedStatus==='current'&&observation?.quality.activity==='current'&&observation.phase==='working'&&observation.activeItem!==null;
- const danceEligible=!STUDIO_MODE&&decorativeAllowed&&!reduced&&!presentationReduced()&&!appearanceLoading&&!workInspectOpen&&!receivingSample&&!deskActive&&officeQuiet&&!lastOffice.pending&&!lastWindow?.event&&!idlePerformance.ownsPen&&!wardrobe.handling&&(ambientIdle||stableWork);
+ const danceEligible=!STUDIO_MODE&&choreographyRolesQuiet()&&decorativeAllowed&&!reduced&&!presentationReduced()&&!appearanceLoading&&!workInspectOpen&&!receivingSample&&!deskActive&&officeQuiet&&!lastOffice.pending&&!lastWindow?.event&&!idlePerformance.ownsPen&&!wardrobe.handling&&(ambientIdle||stableWork);
  const dance=musicPerformance.step(playback,{eligible:danceEligible,scope:scope+'|'+room+'|'+character,character,now:animationTime});
  const rehearsingWork=STUDIO_MODE&&studioDance?.kind==='worker-working'&&!studioDance.done;
  const rehearsalWriting=rehearsingWork&&busy&&state.phase==='working'&&!!held.pen&&penDown&&!penClear&&motion.startsWith('Writing');
  const groovePlayback=rehearsingWork?studioPlayback(studioDance,animationTime):playback;
- const grooveEligible=(rehearsingWork?rehearsalWriting:musicEligible)&&groovePlayback?.playing&&Number.isFinite(groovePlayback.beat)&&Number.isFinite(groovePlayback.confidence)&&groovePlayback.confidence>=.72;
+ const grooveEligible=choreographyRolesQuiet()&&(rehearsingWork?rehearsalWriting:musicEligible)&&groovePlayback?.playing&&Number.isFinite(groovePlayback.beat)&&Number.isFinite(groovePlayback.confidence)&&groovePlayback.confidence>=.72;
  if(!grooveEligible)musicGrooveSince=null;else musicGrooveSince??=animationTime;
  const fade=grooveEligible?Math.min(1,Math.max(0,(animationTime-musicGrooveSince)/350)):0;
  const nextGroove=sampleSeatedGroove(groovePlayback,
@@ -1600,7 +1607,7 @@ function updateWorkload(){
 listen($('#music-volume'),'input',event=>{const value=dj.setVolume(Number(event.target.value)/100);if(value===0){clearDance('muted');clearMusicMotion();renderRig();}$('#music-volume-value').value=Math.round(value*100)+'%';if(value>0)dj.unlock();});
 listen($('#office-life'),'change',()=>{cancelLife();sound.cancelDecorative();sound.setAmbientRoom(null);if(!$('#office-life').checked)clearAtmosphere();microOverlay={};renderRig();});
 listen($('#preview-life'),'click',()=>{if(deskSnapshot()){$('#life-preview-status').textContent='Let this desk moment finish, or use Stop to put it away.';return;}if(observation||busy||paused||demoTransport==='stopped'||Object.keys(held).length){$('#life-preview-status').textContent='Finish or reset the sample before a decorative preview.';return;}manualOverride=false;cancelLife();sound.cancelDecorative();const kind=$('#life-kind').value;if(['desk-top','desk-keepsake','wrist-check','duck-squeak'].includes(kind)){if(!beginDesk(kind,{preview:true})){$('#life-preview-status').textContent='Desk play waits for a clear, quiet idle desk. Reset the sample to preview.';return;}}else life.preview(kind);$('#life-preview-status').textContent='Decorative demonstration only. Work facts stay unchanged; previews do not unlock discoveries.';});
-function dispose(){if(disposed)return;clearMusicMotion();receiving.dispose();receivingEquipment.dispose();statusResizeObserver?.disconnect();interruptPresentation('disposed',{force:true});cancelDesk();deskProps.dispose();clearAtmosphere();atmosphere.dispose();mechanical.dispose();polish.dispose();sandboxControl.dispose();idlePerformance.cancel();disposed=true;++epoch;++appearanceRequest;++roomRequest;++importRequest;uiLifetime.abort();observationFeed?.stop();unsubscribeSound();life.dispose();countryWardrobe.dispose();dj.dispose();sound.dispose();}
+function dispose(){if(disposed)return;if(STUDIO_MODE)studioRuntime?.api.command('stop');clearMusicMotion();clearDance('disposed');studioDance=null;receiving.dispose();receivingEquipment.dispose();statusResizeObserver?.disconnect();interruptPresentation('disposed',{force:true});cancelDesk();deskProps.dispose();clearAtmosphere();atmosphere.dispose();mechanical.dispose();polish.dispose();sandboxControl.dispose();idlePerformance.cancel();disposed=true;++epoch;++appearanceRequest;++roomRequest;++importRequest;uiLifetime.abort();observationFeed?.stop();unsubscribeSound();life.dispose();countryWardrobe.dispose();dj.dispose();sound.dispose();}
 listen(globalThis.window,'pagehide',event=>{clearMusicMotion();if(STUDIO_MODE)studioRuntime?.api.command('stop');if(!event.persisted)dispose();else{clearReceiving('pagehide');interruptPresentation('pagehide',{force:true});observationFeed?.stop();idlePerformance.cancel();cancelLife();clearAtmosphere();sound.setHidden(true);}});
 listen(globalThis.window,'pageshow',()=>{
  if(disposed)return;

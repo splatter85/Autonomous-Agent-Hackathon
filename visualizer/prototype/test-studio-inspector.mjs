@@ -5,7 +5,7 @@ const passage = [[1500,'Approach'],[3400,'Greeting'],[4450,'Worker reply']];
 const danceMarks=[[1000,'Shuffle entrance'],[4200,'Formation planted'],[6200,'Phrase accents'],[8300,'Formation transition'],[10500,'New formation'],[16000,'Finale'],[18500,'Rhythmic exit'],[20500,'Floor cleared']];
 const danceRecipes=Object.fromEntries(['side-pocket','walk-up','corner-answer','switchframe','prism-relay','compass-turn','formation-two','formation-three','formation-four','entrance-left','entrance-right','entrance-split'].map(id=>['dance.'+id,danceMarks]));
 danceRecipes['dance.worker-idle']=[[1000,'Left shoulder'],[1500,'Right shoulder'],[2250,'Shoulder exchange'],[3500,'Right shoulder'],[8100,'Settled']];
-danceRecipes['dance.worker-working']=[[15000,'Approaching the writing passage'],[16000,'Left writing accent'],[16500,'Right writing accent'],[17000,'Registered pen and paper']];
+danceRecipes['dance.worker-working']=[[15000,'Approaching the writing passage'],[16000,'Early writing passage'],[16500,'Writing motion'],[17000,'Registered pen and paper']];
 danceRecipes['dance.interrupt-work']=[[6000,'Dancing'],[9800,'Before work'],[10016,'Work priority'],[11600,'Clear floor and incoming work']];
 export const CAPTURE_RECIPES = Object.freeze(Object.fromEntries(Object.entries({
   ...danceRecipes,
@@ -28,7 +28,7 @@ export const CAPTURE_RECIPES = Object.freeze(Object.fromEntries(Object.entries({
 
 export const INSPECTION_VIEWS = Object.freeze({
   scene:     {label:'Production camera', box:null},
-  ensemble:  {label:'Dancers and floor', box:'250 240 1040 585.3'},
+  ensemble:  {label:'Dancers and floor', box:'0 240 1536 585.3'},
   wardrobe:  {label:'Worker and headwear', box:'225 -64 1120 630.73'},
   worker:    {label:'Worker and desk', box:'345 170 830 467.42'},
   face:      {label:'Face and expression', box:'460 120 770 433.59'},
