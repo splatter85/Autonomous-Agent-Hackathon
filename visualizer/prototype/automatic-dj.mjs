@@ -1,4 +1,5 @@
-import { createWorkloadEnergy, validateDjConfig, isSharedDjManifest, chooseTrack, planHandoff, DJ_AUDIO, isSupportedTrackDuration } from './automatic-dj-core.mjs';
+import { createWorkloadEnergy, validateDjConfig, isSharedDjManifest, chooseTrack, planHandoff, DJ_AUDIO,
+  isSupportedTrackDuration, measuredTrackGain } from './automatic-dj-core.mjs';
 
 import {createMusicMeter} from './music-motion.mjs';
 import {preparePerformanceGrid} from './performance-beat-grid.mjs';
@@ -71,9 +72,23 @@ async function readResponse(fetchFile, url, maxBytes, signal) {
   return readAsset(await fetchAsset(fetchFile, url, signal), maxBytes);
 }
 
-async function parseServedManifest(response) {
+async function parseServedManifest(response, {stockLoudness = false} = {}) {
   const bytes = await readAsset(response, 48 * 1024);
-  return validateDjConfig(JSON.parse(new TextDecoder().decode(bytes)));
+  return validateDjConfig(JSON.parse(new TextDecoder().decode(bytes)), {stockLoudness});
+}
+
+async function verifiedStockGain(track, bytes) {
+  if (!track.loudness || !globalThis.crypto?.subtle) return 1;
+  try {
+    // Stock filenames are base64url SHA-256 content addresses. Only apply
+    // measurements to the exact compressed bytes that were measured.
+    const digest = new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256', bytes));
+    const id = 'local-' + btoa(String.fromCharCode(...digest)).replaceAll('+', '-')
+      .replaceAll('/', '_').replace(/=+$/, '');
+    return id === track.id ? measuredTrackGain(track.loudness) : 1;
+  } catch {
+    return 1;
+  }
 }
 
 function withDeadline(signal, ms) {
@@ -86,6 +101,25 @@ function withDeadline(signal, ms) {
     clearTimeout(timer);
     signal.removeEventListener('abort', abort);
   } };
+}
+
+async function untilAbort(start, signal) {
+  signal.throwIfAborted();
+  let abort;
+  const canceled = new Promise((_, reject) => {
+    abort = () => reject(signal.reason ?? new Error('Music preparation canceled'));
+    signal.addEventListener('abort', abort, {once:true});
+  });
+  try {
+    // Web Audio decodeAudioData has no AbortSignal. A slow or retired decode
+    // must not own the current load slot or publish to a later playback lease.
+    return await Promise.race([Promise.resolve().then(() => {
+      signal.throwIfAborted();
+      return start();
+    }), canceled]);
+  } finally {
+    signal.removeEventListener('abort', abort);
+  }
 }
 
 function inspectBrowserDuration(bytes, track, signal) {
@@ -161,11 +195,12 @@ function makeMusicBus(context) {
 
 function makeDeck(context, bus, incoming, { at, offset, rate, initialGain, rateReturnAt = at, rateReturnSpan = 0 }) {
   const source = context.createBufferSource();
+  const level = context.createGain();
   const bass = context.createBiquadFilter();
   const filter = context.createBiquadFilter();
   const gain = context.createGain();
-  const nodes = [source, bass, filter, gain];
-  const { buffer, out, track, group } = incoming;
+  const nodes = [source, level, bass, filter, gain];
+  const { buffer, out, track, group, trackGain = 1 } = incoming;
   source.buffer = buffer;
   source.playbackRate.value = rate;
   bass.type = 'lowshelf';
@@ -173,8 +208,9 @@ function makeDeck(context, bus, incoming, { at, offset, rate, initialGain, rateR
   filter.type = 'lowpass';
   filter.frequency.value = Math.min(20000, context.sampleRate * .47);
   filter.Q.value = .1;
+  level.gain.value = trackGain;
   gain.gain.value = initialGain;
-  source.connect(bass).connect(filter).connect(gain).connect(bus.input);
+  source.connect(level).connect(bass).connect(filter).connect(gain).connect(bus.input);
   const rateSettledAt = rateReturnAt + rateReturnSpan;
 
   function positionAt(time) {
@@ -194,8 +230,8 @@ function makeDeck(context, bus, incoming, { at, offset, rate, initialGain, rateR
   const remaining = out - positionAt(rateSettledAt);
   const endAt = rateSettledAt + Math.max(0, remaining);
   let disposed = false;
-  const deck = { source, bass: bass.gain, filter: filter.frequency, gain: gain.gain, nodes, buffer,
-    track, group, startAt: at, endAt, positionAt, rateAt, rateSettledAt, ended: false,
+  const deck = { source, level, bass: bass.gain, filter: filter.frequency, gain: gain.gain, nodes, buffer,
+    track, group, trackGain, startAt: at, endAt, positionAt, rateAt, rateSettledAt, ended: false,
     occurrence:'deck-'+(++deckSequence), performanceGrid:incoming.performanceGrid ?? null,
     audibleTrack: Object.freeze({trackId:track.id,country:track.country===true}),
     close() {
@@ -238,7 +274,7 @@ function addEcho(context, bus, deck, plan) {
   wet.gain.setValueAtTime(0, end - plan.beatSeconds);
   wet.gain.linearRampToValueAtTime(.14, end - plan.beatSeconds * .4);
   wet.gain.linearRampToValueAtTime(0, end + plan.beatSeconds * 2);
-  deck.source.connect(delay);
+  deck.level.connect(delay);
   delay.connect(wet).connect(bus.input);
   delay.connect(feedback).connect(delay);
   return end + plan.beatSeconds * 2;
@@ -273,7 +309,24 @@ export function scheduleHandoff(context, bus, from, incoming, plan) {
     to.gain.linearRampToValueAtTime(1, end);
     fadeEnd(to);
     from.source.stop(end);
-    return { to, at, end, tail, technique, offset, rate };
+    return { to, at, end, tail, technique, offset, rate,
+      cancelBefore(now) {
+        if (!(now < at)) return false;
+        // Before the first mixed sample, the outgoing source can keep its
+        // original trim stop. Don't replace an already audible transition.
+        from.source.stop(from.endAt);
+        from.gain.cancelScheduledValues(at);
+        from.bass.cancelScheduledValues(at);
+        from.filter.cancelScheduledValues(at);
+        fadeEnd(from);
+        const extras = from.nodes.splice(retainedNodes);
+        if (extras.length) {
+          try { from.level.disconnect(extras[0]); } catch {}
+          for (const node of extras) node.disconnect();
+        }
+        to.close();
+        return true;
+      } };
   } catch (error) {
     to.close();
     for (const parameter of [from.gain, from.bass, from.filter]) {
@@ -284,7 +337,7 @@ export function scheduleHandoff(context, bus, from, incoming, plan) {
     }
     const extras = from.nodes.splice(retainedNodes);
     if (extras.length) {
-      try { from.source.disconnect(extras[0]); } catch {}
+      try { from.level.disconnect(extras[0]); } catch {}
       for (const node of extras) node.disconnect();
     }
     throw error;
@@ -297,7 +350,12 @@ function scheduleSequential(context, bus, incoming, at, technique) {
     to.gain.setValueAtTime(0, at);
     to.gain.linearRampToValueAtTime(1, at + .8);
     fadeEnd(to);
-    return { to, at, end: at, tail: at, technique, rate: 1 };
+    return { to, at, end: at, tail: at, technique, rate: 1,
+      cancelBefore(now) {
+        if (!(now < at)) return false;
+        to.close();
+        return true;
+      } };
   } catch (error) {
     to.close();
     throw error;
@@ -308,7 +366,7 @@ export function createAutomaticDj({
   onStatus = () => {}, contextFactory = defaultContext, fetchFile = globalThis.fetch?.bind(globalThis),
   locks = globalThis.navigator?.locks, browserDocument = globalThis.document, now = () => performance.now(),
   random = Math.random, storage, tickInterval = 250, inspectDuration = inspectBrowserDuration,
-  readLocalManifest = readLocalDjManifest, readLocalBytes = readLocalDjBytes
+  readLocalManifest = readLocalDjManifest, readLocalBytes = readLocalDjBytes, trackTimeoutMs = 10000
 } = {}) {
   if (storage === undefined) {
     try { storage = globalThis.localStorage; } catch {}
@@ -339,7 +397,7 @@ export function createAutomaticDj({
   let disposed = false;
   let startRequested = false;
   let loading;
-  let decoding = false;
+  let explicitQuiet = false;
   let interruptedAt = null;
   let standby;
   let analysisLifetime = new AbortController();
@@ -405,8 +463,8 @@ export function createAutomaticDj({
   let masterFrom = 0;
   let masterTo = 0;
 
-  function onContextState() {
-    if (disposed) return;
+  function onContextState(event) {
+    if (disposed || event?.target && event.target !== context) return;
     if (context?.state === 'closed') {
       discardDecks();
       releaseOwnership();
@@ -416,6 +474,11 @@ export function createAutomaticDj({
       graphError = false;
       blocked = true;
     } else if (context?.state === 'running') {
+      const expiredLease = interruptedAt !== null && now() - interruptedAt >= interruptedLease;
+      if (expiredLease && releaseLock) {
+        discardDecks();
+        releaseOwnership();
+      }
       everRunning = true;
       blocked = false;
       interruptedAt = null;
@@ -453,7 +516,9 @@ export function createAutomaticDj({
     // pending until allowed, so statechange also drives recovery.
     blocked = context.state !== 'running';
     try {
-      void Promise.resolve(context.resume()).then(onContextState, onContextState);
+      const resuming = context;
+      const settled = () => { if (resuming === context) onContextState(); };
+      void Promise.resolve(resuming.resume()).then(settled, settled);
     } catch {
       publish();
     }
@@ -482,7 +547,7 @@ export function createAutomaticDj({
         return parsed;
       }
       if (!response) throw new Error('Music manifest is unavailable');
-      return parseServedManifest(response);
+      return parseServedManifest(response, {stockLoudness:true});
     })
       .then(parsed => {
         if (disposed) return;
@@ -563,8 +628,8 @@ export function createAutomaticDj({
   function select(from = current, distinct = false, pickRandom = random) {
     let retainedGroup = from?.group ?? cachedGroup;
     if (retainedGroup && config.fallback[pressure.target].includes(retainedGroup)) retainedGroup = null;
-    const groups = new Set([pressure.target, ...config.fallback[pressure.target]]);
-    if (retainedGroup) groups.add(retainedGroup);
+    const groups = new Set([pressure.target, ...(!explicitQuiet ? config.fallback[pressure.target] : [])]);
+    if (retainedGroup && !explicitQuiet) groups.add(retainedGroup);
     const options = {current:from?.track,recent,failed,random:pickRandom};
     const pick = tracks => chooseTrack(distinct ? tracks.filter(track => track.id !== from.track.id) : tracks, options);
     for (const group of groups) {
@@ -591,21 +656,25 @@ export function createAutomaticDj({
     return true;
   }
 
-  async function load(selection, controller) {
-    const deadline = withDeadline(controller.signal, 10000);
-    const owner = context;
+  async function load(request) {
+    const {selection, controller, owner, lease} = request;
+    const deadline = withDeadline(controller.signal, trackTimeoutMs);
+    const belongs = () => loading === request && owner === context && lease === releaseLock &&
+      !controller.signal.aborted && !disposed;
     try {
-      const bytes = localLibrary ? await readLocalBytes(selection.track, deadline.signal)
-        : await readResponse(fetchFile, new URL(selection.track.src, configUrl), DJ_AUDIO.maxBytes, deadline.signal);
-      if (controller.signal.aborted || owner !== context || !releaseLock) return;
-      const duration = await inspectDuration(bytes, selection.track, deadline.signal);
-      if (controller.signal.aborted || owner !== context || !releaseLock) return;
+      const bytes = await untilAbort(() => localLibrary ? readLocalBytes(selection.track, deadline.signal)
+        : readResponse(fetchFile, new URL(selection.track.src, configUrl), DJ_AUDIO.maxBytes, deadline.signal), deadline.signal);
+      if (!belongs()) return;
+      const duration = await untilAbort(() => inspectDuration(bytes, selection.track, deadline.signal), deadline.signal);
+      if (!belongs()) return;
       if (!isSupportedTrackDuration(duration)) {
         throw new Error('Unsupported track duration');
       }
-      decoding = true;
-      const buffer = await owner.decodeAudioData(bytes.buffer);
-      if (controller.signal.aborted || owner !== context || !releaseLock) return;
+      const trackGain = selection.track.loudness
+        ? await untilAbort(() => verifiedStockGain(selection.track, bytes), deadline.signal) : 1;
+      if (!belongs()) return;
+      const buffer = await untilAbort(() => owner.decodeAudioData(bytes.buffer), deadline.signal);
+      if (!belongs()) return;
       if (deadline.signal.aborted) throw new Error('Track preparation exceeded its time limit');
       const out = selection.track.out ?? buffer.duration;
       if (!isSupportedTrackDuration(buffer.duration) || buffer.numberOfChannels > DJ_AUDIO.maxChannels ||
@@ -614,14 +683,16 @@ export function createAutomaticDj({
       const performanceGrid = {grid:null};
       void preparePerformanceGrid(buffer, analysisLifetime.signal)
         .then(grid => { performanceGrid.grid=grid; }).catch(() => {});
-      standby = { ...selection, in: selection.track.in, out: Math.min(out, buffer.duration), buffer, performanceGrid };
+      standby = { ...selection, in: selection.track.in, out: Math.min(out, buffer.duration), buffer, performanceGrid,
+        trackGain };
     } catch {
-      if (!controller.signal.aborted) failed.set(selection.track.id, now() + retryDelay);
+      if (belongs()) failed.set(selection.track.id, now() + retryDelay);
     } finally {
       deadline.clear();
-      decoding = false;
-      if (loading?.controller === controller) loading = null;
-      if (!disposed) tick();
+      if (loading === request) {
+        loading = null;
+        if (!disposed) tick();
+      }
     }
   }
 
@@ -724,15 +795,17 @@ export function createAutomaticDj({
       }
       return;
     }
-    if (loading || decoding || standby || !selection) return;
+    if (loading || standby || !selection) return;
     if (!current || earlyHandoff || current.endAt - at <= decodeAhead) {
       if (current?.track.id === selection.track.id) {
         standby = { ...selection, in: selection.track.in, out: selection.track.out ?? current.buffer.duration,
-          buffer: current.buffer, performanceGrid: current.performanceGrid, target: pressure.target };
+          buffer: current.buffer, performanceGrid: current.performanceGrid, trackGain:current.trackGain, target: pressure.target };
       } else {
         const controller = new AbortController();
-        loading = { controller };
-        void load({ ...selection, target: pressure.target }, controller);
+        const request = {controller, owner:context, lease:releaseLock,
+          selection:{...selection, target:pressure.target}};
+        loading = request;
+        void load(request);
       }
     }
   }
@@ -788,10 +861,31 @@ export function createAutomaticDj({
     const beats=(current.positionAt(at)-downbeat)*bpm/60;
     return {phase:((beats%1)+1)%1,bpm,trackId:current.track.id};
   }
+  function cancelPendingPressure() {
+    if (disposed) return;
+    if (loading && loading.selection.group !== 'calm') {
+      const obsolete = loading;
+      loading = null;
+      obsolete.controller.abort();
+    }
+    if (standby && standby.group !== 'calm') standby = null;
+    if (handoff && handoff.to.group !== 'calm') {
+      try {
+        if (handoff.cancelBefore(context?.currentTime)) handoff = null;
+      } catch {
+        // If the browser can no longer amend the outgoing stop, let the
+        // already committed transition finish rather than stop both decks.
+      }
+    }
+  }
   function tick() {
     if (disposed) return;
     if(now()>=duckUntil)clearDuck();
     pressure = energy.update(now());
+    if (explicitQuiet) {
+      pressure = {...pressure, target:'calm'};
+      cancelPendingPressure();
+    }
     acquireOwnership();
     const interruptedTooLong = interruptedAt !== null && now() - interruptedAt >= interruptedLease;
     if (releaseLock && (interruptedTooLong ||
@@ -864,10 +958,14 @@ export function createAutomaticDj({
     start, observe(value, options) {
       if (disposed) return false;
       const accepted = energy.observe(value, now(), options);
-      if (accepted) tick();
+      if (accepted) {
+        if (value !== null) explicitQuiet = ['paused', 'stopped'].includes(value.state);
+        tick();
+      }
       return accepted;
     },
-    unlock, setVolume, requestNextTrack, getState, getVolume: () => getState().volume,duckFor,clearDuck,getBeatPhase,getAudibleTrack,getPerformancePlayback,sampleMusicPulse,
+    unlock, setVolume, requestNextTrack, getState, getVolume: () => getState().volume,duckFor,clearDuck,
+    getBeatPhase,getAudibleTrack,getPerformancePlayback,sampleMusicPulse,cancelPendingPressure,
     dispose() {
       if (disposed) return;
       disposed = true;

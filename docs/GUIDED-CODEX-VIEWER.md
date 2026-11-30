@@ -76,7 +76,9 @@ feed, and both Work URLs by opening them. Signed owner STOP should show
 `stopped.owner` and retain proved links while the same monitor is still
 reporting current evidence. After monitor restart or a new signed Run, the old
 binding must return 503 for observations and 404 for Work links; repeat the
-independent check and rebind. A stale or shut-down monitor also fails closed.
+independent check and rebind. After a verified rebind, reload or reopen the
+Viewer. A stale tab never silently trusts a new feed identity. A stale or
+shut-down monitor also fails closed.
 
 The historical Splatter bridge and recordings establish provenance for the
 implementation only. They are not an authority or acceptance receipt for any

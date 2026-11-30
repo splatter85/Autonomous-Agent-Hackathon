@@ -4,6 +4,14 @@
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 export const STEP_FRAME_MS=1000/30;
 
+// Ordinary demo tweens count visible frame time, not a sleeping browser's
+// elapsed clock. Treat the first frame after a long stall as a fresh anchor.
+export function demoTweenFrameDelta(time, previous){
+  if(!Number.isFinite(time)||!Number.isFinite(previous))return 0;
+  const elapsed=time-previous;
+  return elapsed>250?0:Math.max(0,elapsed);
+}
+
 export function createTimeline({restart,onChange=()=>{}}={}) {
   let active=false,now=0,target=0,length=0,playing=false,measuring=false,seeking=false;
   const notify=()=>onChange(snapshot());

@@ -45,6 +45,19 @@ export function restingEvidence({observation,feedCurrent=false}={}) {
 }
 export const ambientEvidence = args => idleEvidence(args) || restingEvidence(args);
 
+// A producer can publish STOP and the next signed Start together, ending
+// idle. Existing decoration still belongs to the interrupted presentation.
+export function hardAmbientBoundary({status, observation, paperCuts=[]}={}){
+  const ownerStopped=view=>view?.quality?.activity==='current'&&view.phase==='stopped.owner';
+  return status!=='current'||ownerStopped(observation)||paperCuts.some(ownerStopped);
+}
+
+export function applyHardAmbientBoundary(context,cancel){
+  const hard=hardAmbientBoundary(context);
+  if(hard)cancel();
+  return hard;
+}
+
 // A current but occupied desk may retain a witnessed completion until a quiet
 // window. An imported, stale, or explicitly owner-stopped desk cannot do so.
 export const lifeEvidence = ({observation,feedCurrent=false,freshIdle=false,busy=false,stopped=false}={})=>({

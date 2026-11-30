@@ -22,12 +22,12 @@ import {createScene,intakeSheetPose,projectIntakePoint,SCENE_ANCHORS as A} from 
 import {createPixelRig} from './pixel-rig.js';
 import {createPixelHead} from './pixel-head.js';
 import {createPreviewState,applyPreviewEvent,counters} from './preview-state.js';
-import {createTimeline} from './animation-timeline.mjs';
+import {createTimeline,demoTweenFrameDelta} from './animation-timeline.mjs';
 import {mountScrubber} from './animation-scrubber.mjs';
 import {solveContact,elbowOutward,pixelContact,propAtGrip,routePoint,smoothstep,penGripAtNib,
  PEN_PINCH as penPinch,writingPenAngles} from './motion.js';
 import {createObservationState,importObservationText,MAX_OBSERVATION_BYTES,observationView} from './observations.js';
-import {createIdlePerformance,ambientEvidence as idleEvidence,lifeEvidence,workPace,createCastRotation} from './c18-idle.mjs';
+import {createIdlePerformance,ambientEvidence as idleEvidence,hardAmbientBoundary,applyHardAmbientBoundary,lifeEvidence,workPace,createCastRotation} from './c18-idle.mjs';
 import {projectDemoWork,projectObservedWorkPage,projectStatusWorkPage,OBSERVATION_PAGE_SIZE,compactWorkTitle,expandedWorkDetails,workRecordDetails} from './work-list.js';
 import {projectDeskOrders,WORK_LIST_PATH} from './desk-orders.mjs';
 import {mountDeskCalendar} from './desk-calendar.mjs';
@@ -214,7 +214,7 @@ const observedPaper=createObservedPaper(A);
 const celebratedDispatches=new Set();
 let observedCompletionCount=0;
 let focusProp=null,contactOverlay=null;
-let observedPaperStage='empty',observedPaperItem=null,observedDispatchPhase=null,observedPaperPose={},observedPen=null;
+let observedPaperStage='empty',observedPaperItem=null,observedPaperParked=false,observedDispatchPhase=null,observedPaperPose={},observedPen=null;
 function paperOwnsForeground(){return ['handoff','writing','return-pen','dispatch'].includes(observedPaperStage);}
 const feedLabels={connecting:'Connecting',current:'Current',stale:'Last known',unavailable:'Unavailable'};
 let manualOverride=false,idleApplied=false,idleLabel='';
@@ -1003,7 +1003,9 @@ function tween(duration,draw,token,{linear=false,semantic=false}={}){
   let elapsed=0,last,clock=presentationClock,drawn=false;
   function frame(time){
    if(token!==epoch){reject(cancelled);return;}
-   const dt=last===undefined||clock!==presentationClock?0:Math.max(0,time-last);last=time;clock=presentationClock;
+   const previous=clock===presentationClock?last:undefined;
+   const dt=STUDIO_MODE?(previous===undefined?0:Math.max(0,time-previous)):demoTweenFrameDelta(time,previous);
+   last=time;clock=presentationClock;
    const scrubbing=timeline.active;
    if(!scrubbing&&(paused||studioTransport.paused||document.hidden)){requestAnimationFrame(frame);return;}
    elapsed+=scrubbing?timeline.take(Math.max(0,duration-elapsed)):dt*studioTransport.speed;
@@ -1096,7 +1098,8 @@ function drawObservedPaper(){
   }
  }
  const {stage,paper,pen}=sample;
- const changed=stage!==observedPaperStage||(sample.item??null)!==observedPaperItem;
+ const parked=sample.parked===true;
+ const changed=stage!==observedPaperStage||(sample.item??null)!==observedPaperItem||parked!==observedPaperParked;
  if(!changed&&['empty','settled','tray'].includes(stage))return;
  if(observedPaperStage==='dispatch'&&(stage!=='dispatch'||observedPaperItem!==sample.item)){
   hide('cap');scene.setPaperShape(0);scene.setCapsuleOpen(false);scene.setCapsuleLoaded(0);
@@ -1106,8 +1109,8 @@ function drawObservedPaper(){
   observedDispatchPhase=null;
  }
  const previousItem=observedPaperItem;
- observedPaperStage=stage;observedPaperItem=sample.item??null;
- if(changed){paintPending();trace('observed.paper',{item:observedPaperItem,stage});}
+ observedPaperStage=stage;observedPaperItem=sample.item??null;observedPaperParked=parked;
+ if(changed){paintPending();trace('observed.paper',{item:observedPaperItem,stage,parked});}
  observedPaperPose={};
  observedPen=pen??null;
  if(stage!=='dispatch'||sample.item!==previousItem)
@@ -1701,11 +1704,19 @@ async function connectObservationSource(){
   }
   const sourceStopped=['stopped','stopped.owner'].includes(observation.phase)&&observation.quality.activity==='current';
   const crossedStop=paperCuts.some(cut=>cut.quality.activity==='current'&&['stopped','stopped.owner'].includes(cut.phase));
-  const ambientHardStop=status!=='current'||(sourceStopped&&observation.phase==='stopped.owner')||
-   paperCuts.some(cut=>cut.quality.activity==='current'&&cut.phase==='stopped.owner');
-  // A hard source boundary discards the ambient schedule even if Run changes
-  // again before the next render frame; ordinary Run-off can have quiet life.
-  if(ambientHardStop)entertainmentDirector.interrupt();
+  const ambientHardStop=applyHardAmbientBoundary({status,observation,paperCuts},()=>{
+   // Clear actors and props, not just the next scheduled cameo. A STOP and
+   // immediate Start in one publication must still end the old performance.
+   idlePerformance.cancel();
+   sound.cancelDecorative();
+   clearMusicMotion();
+   clearIdlePose();
+   cancelLife();
+   clearAtmosphere();
+   mechanical.clear();polish.clear();
+   sound.setAmbientRoom(null);
+   if(motion.startsWith('Idle ·'))phase('Settled source observations');
+  });
   if(status!=='current'||sourceStopped||crossedStop){
    sound.cancelByPrefix('observed-');
    clearReceiving(sourceStopped||crossedStop?'source-stopped':'source-'+status,{forget:status==='connecting'});
@@ -1738,18 +1749,21 @@ async function connectObservationSource(){
     sound.cancelDecorative();
    }
   }
-  if(wasFreshIdle&&!idleEvidence({observation,feedCurrent:status==='current'})){
+  if(!ambientHardStop&&wasFreshIdle&&!idleEvidence({observation,feedCurrent:status==='current'})){
    idlePerformance.cancel();
    sound.cancelDecorative();
    clearIdlePose();
-   cancelLife({preserveDesk:true,preserveAmbientDue:!ambientHardStop});
+   cancelLife({preserveDesk:true,preserveAmbientDue:true});
    if(motion.startsWith('Idle ·'))phase('Settled source observations');
   }
   observedPaper.observe(view,{status,animate:canAnimateObservedPaper(),time:animationTime,continuedFrom,paperCuts});
   drawObservedPaper();
   const sourceScope=observation.scope??source.scope;
   $('#source-status').textContent=`${feedLabel()} ${sourceScope.source} / ${sourceScope.run}. ${feedLabels[status]}. Worker ${sourceScope.worker}, queue ${sourceScope.queue}. Facets have separate availability.`;
-  renderState();updateWorkload();
+  renderState();
+  if(status==='current'&&paperCuts.some(cut=>cut.quality.activity==='current'&&cut.phase==='stopped.owner'))
+   dj.cancelPendingPressure?.(); // interrupt the fade, but project the final accepted workload
+  updateWorkload();
  }});
  observationFeed.start();
 }
@@ -1882,7 +1896,10 @@ function closePicker(){
  toggle.setAttribute('aria-expanded','false');
  if(restoreFocus)toggle.focus();
 }
-function characterSafe(){return !disposed&&!receivingSample&&!busy&&!paused&&!document.hidden&&!Object.keys(held).length&&!extraIntakeBusy;}
+function characterSafe(){
+ return !disposed&&!receivingSample&&!busy&&!paused&&!document.hidden&&!Object.keys(held).length&&!extraIntakeBusy&&
+  !paperOwnsForeground()&&!observedPaperParked;
+}
 function selectionStatus(message=''){$('#character-status').textContent=message;}
 function openPicker(){
  const expanded=$('#character-toggle').getAttribute('aria-expanded')==='true';
@@ -2044,7 +2061,7 @@ function idleFrame(now){
  animationTime+=dt;
  if(STUDIO_MODE&&studioRuntime?.frame(animationTime,dt)){renderRig();studioRuntime.afterFrame(animationTime);requestAnimationFrame(idleFrame);return;}
  if(attachedSource?.provenance==='producer'&&feedStatus==='current')drawObservedPaper();
- const reduced=$('#reduced-motion').checked,decorativeAllowed=(!STUDIO_MODE||studioRuntime?.allowsAmbience())&&$('#office-life').checked&&!manualOverride&&demoTransport!=='stopped'&&(!observation||(!!attachedSource&&feedStatus==='current'&&observation.quality.activity==='current'));
+ const reduced=$('#reduced-motion').checked,decorativeAllowed=(!STUDIO_MODE||studioRuntime?.allowsAmbience())&&$('#office-life').checked&&!manualOverride&&demoTransport!=='stopped'&&(!observation||(!!attachedSource&&!hardAmbientBoundary({status:feedStatus,observation})&&observation.quality.activity==='current'));
  polish.tick(animationTime,room,{visible:!document.hidden,reduced,environment:decorativeAllowed&&!$('#atmosphere-enabled').checked});mechanical.tick(animationTime,reduced);
  sound.setAmbientRoom(decorativeAllowed&&!reduced?room:null);
  // This clock belongs only to the explicitly authored demo source.
@@ -2061,7 +2078,11 @@ function idleFrame(now){
   competing:!$('#office-life').checked||countryWardrobe.snapshot().handling||!!(receivingContext.foreground||receivingContext.background||receivingContext.scoreboard?.phase!=='absent'||deskSnapshot()),
   cameraBusy:presentationCamera.snapshot().phase!=='wide',allowCamera:!busy||!held.paper&&!held.pen});
  if(presentingIntake.step(receivingSample)){drawObservedPaper();drawIntakeActivity();}
- if(previousReceiving&&!receivingSample)void settleCharacterChoice(false);
+ // Drain a request only after the paper and receipt release their cast.
+ // Preloading still rechecks characterSafe before mounting a new rig.
+ const mayDrainCharacter=!attachedSource||feedStatus==='current'&&observation?.quality.activity==='current';
+ if(!receivingSample&&mayDrainCharacter&&(previousReceiving||pendingCharacter||pendingArtworkRetry))
+  void settleCharacterChoice(false);
  const freshIdle=!paperOwnsForeground()&&idleEvidence({observation,feedCurrent:!!attachedSource&&feedStatus==='current',demoState:state});
  let deskActive=sampleDesk();
  const hadLife=Object.keys(lifeOverlay).length>0;
@@ -2176,12 +2197,15 @@ function idleFrame(now){
 function updateWorkload(){
  if(observation){
   const accepted=observationFeed?.getState?.(),stamp=Date.parse(accepted?.generatedAt),expires=Date.parse(accepted?.expiresAt),ttlMs=Math.min(60000,expires-Date.now());
-  const known=!!attachedSource&&feedStatus==='current'&&observation.quality.activity==='current'&&observation.workload?.pendingQuality==='current';
+  const known=!!attachedSource&&feedStatus==='current'&&observation.quality.activity==='current';
   const active=['working','reviewing'].includes(observation.phase)&&observation.activeItem!==null;
   const idle=observation.phase==='idle'&&observation.activeItem===null;
-  if(!known||(!active&&!idle)||!Number.isSafeInteger(stamp)||!(ttlMs>0)){dj.observe(null);return;}
+  const quiet=['stopped','stopped.owner'].includes(observation.phase)?'stopped':
+   ['waiting','waiting.input','waiting.approval','waiting.dependency'].includes(observation.phase)?'paused':null;
+  if(!known||(!quiet&&(!active&&!idle||observation.workload?.pendingQuality!=='current'))||!Number.isSafeInteger(stamp)||!(ttlMs>0)){dj.observe(null);return;}
   const scope=[observation.scope.source,observation.scope.run,observation.scope.worker,observation.scope.queue].join('/');
-  dj.observe({version:1,scope,sequence:stamp,mode:attachedSource.provenance==='fixture'?'replay':'live',state:active?'active':'idle',pending:observation.workload.pending,ttlMs});
+  dj.observe({version:1,scope,sequence:stamp,mode:attachedSource.provenance==='fixture'?'replay':'live',
+   state:quiet??(active?'active':'idle'),pending:quiet?0:observation.workload.pending,ttlMs});
   return;
  }
  const active=demoTransport==='active'&&busy&&state.activeItem!==null&&!['idle','stopped'].includes(state.phase);

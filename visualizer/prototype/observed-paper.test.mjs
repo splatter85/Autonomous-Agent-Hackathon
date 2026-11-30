@@ -115,6 +115,79 @@ test('an unrelated queue removal or an item still pending cannot animate the han
  assert.deepEqual(paper.sample(0).paper,mat);
 });
 
+test('active plus still queued cannot draw a sheet before its carrier finishes',()=>{
+ const model=createObservedPaper(anchors),id='000001';
+ accept(model,workCut(1,'idle',null,[],[]));
+ const carrier=model.deliveryStarted(id);
+ accept(model,workCut(2,'idle',null,[id],[]),{time:100});
+ accept(model,workCut(3,'working',id,[id],[]),{time:200});
+ assert.deepEqual(model.sample(200),{stage:'empty'});
+ model.deliveryEnded(id,carrier,true);
+ assert.equal(model.sample(300).stage,'print');
+ accept(model,workCut(4,'working',id,[id],[]),{time:400});
+ assert.equal(model.sample(1200).stage,'print');
+ const settledWork=model.sample(1250);
+ assert.equal(settledWork.stage,'writing'); // an overlapping queue cannot prove pickup
+ assert.deepEqual(settledWork.paper,mat);
+});
+
+test('a transient queue-freshness loss never snaps an already witnessed pickup to the mat',()=>{
+ const model=createObservedPaper(anchors),id='000001';
+ accept(model,workCut(1,'idle',null,[id],[]));
+ accept(model,workCut(2,'working',id,[],[]),{time:20});
+ assert.equal(model.sample(20).stage,'handoff');
+ const gripping=model.sample(600);
+ assert.ok(gripping.travel>0&&gripping.travel<1);
+ accept(model,cut(3,'working',id,[],{workerQueue:'unavailable'}),{time:600});
+ assert.deepEqual(model.sample(600),gripping);
+ assert.equal(model.sample(1819).stage,'handoff');
+ assert.equal(model.sample(1820).stage,'writing');
+});
+
+test('an admitted same-order native witness loss parks the existing ink without resetting the pickup',()=>{
+ const model=createObservedPaper(anchors),id='000001',scope={source:'source',run:'run',worker:'worker',queue:'queue'};
+ const view=(cursor,phase,active,pending=[])=>({...workCut(cursor,phase,active,pending,[]),scope});
+ accept(model,view(1,'idle',null,[id]));
+ accept(model,view(2,'working',id),{time:20});
+ model.sample(20); // begin the witnessed handoff
+ const writing=model.sample(3000);
+ assert.equal(writing.stage,'writing');
+ assert.equal(writing.pickup,1);
+ assert.ok(writing.ink.length>0);
+ assert.equal(model.takeCue(id,'pen-pickup'),true);
+ accept(model,view(3,'assigned',id),{time:3020});
+ const parked=model.sample(3020);
+ assert.equal(parked.stage,'settled');
+ assert.equal(parked.parked,true);
+ assert.equal(parked.item,id);
+ assert.deepEqual(parked.ink,writing.ink);
+ assert.equal(parked.pen,undefined);
+ assert.deepEqual(model.sample(9000),parked);
+ accept(model,view(4,'working',id),{time:9500});
+ assert.deepEqual(model.sample(9500),writing);
+ assert.equal(model.takeCue(id,'pen-pickup'),false);
+ accept(model,view(5,'assigned',id),{time:9600});
+ accept(model,{...view(5,'assigned',id),scope:{...scope,run:'different-run'}},{time:9700});
+ assert.deepEqual(model.sample(10000),{stage:'empty'});
+});
+
+test('if proof drops mid-handoff, the contact freezes until verified work; signed STOP cancels it',()=>{
+ const model=createObservedPaper(anchors),id='000001';
+ accept(model,workCut(1,'idle',null,[id],[]));
+ accept(model,workCut(2,'working',id,[],[]),{time:20});
+ model.sample(20);
+ const moving=model.sample(600);
+ assert.ok(moving.travel>0);
+ accept(model,workCut(3,'assigned',id,[],[]),{time:700});
+ assert.deepEqual(model.sample(5000),moving);
+ accept(model,workCut(4,'working',id,[],[]),{time:6000});
+ assert.deepEqual(model.sample(6000),moving);
+ assert.ok(model.sample(6100).travel>moving.travel);
+ accept(model,workCut(5,'stopped.owner',null,[],[]),{time:6100});
+ assert.deepEqual(model.sample(6500),{stage:'empty'});
+ assert.deepEqual(model.takeFinished(),[]);
+});
+
 test('Sonny shows each written mark at the nib and lifts without connecting the marks',()=>{
  const paper=createObservedPaper(anchors),opts={character:'nexus'};
  accept(paper,cut(2,'working','a',[]));

@@ -335,6 +335,22 @@ class GuidedPackageAcceptance(GuidedPackageFixture, unittest.TestCase):
     def setUp(self):
         self.prepare("drop")
 
+    def test_rejected_outer_projection_never_authorizes_work_links(self):
+        bridge = self.open()
+        artifacts = [f"/work-artifacts/000001/{part}" for part in ("input", "output")]
+        for expected_cursor in (None, "already-published"):
+            before = bridge.last_ms
+            if expected_cursor == "already-published":
+                self.assertIsNotNone(before)
+            with patch.object(bridge, "read_captures", side_effect=self.base.Hold("synthetic projection race")):
+                self.assertEqual(self.response(bridge, "/observations.json")[0], 503)
+                self.assertEqual(bridge.last_ms, before)
+                for path in artifacts:
+                    self.assertEqual(self.response(bridge, path)[0], 404)
+            self.assertEqual(self.response(bridge, "/observations.json")[0], 200)
+            for path in artifacts:
+                self.assertEqual(self.response(bridge, path)[0], 200)
+
     def test_guided_bundle_serves_exact_renderer_and_stock_links_through_stop_and_safe_rebind(self):
         bridge = self.open()
         code, headers, page = self.response(bridge,"/prototype/")

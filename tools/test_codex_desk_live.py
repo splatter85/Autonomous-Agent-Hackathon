@@ -2,6 +2,7 @@ import hashlib
 import json
 from pathlib import Path
 import tempfile
+import threading
 import unittest
 from types import SimpleNamespace
 
@@ -12,6 +13,8 @@ class StubBridge:
     def __init__(self, desk):
         self.desk = desk
         self.scope = {"queue": "receiving"}
+        self.lock = threading.Lock()
+        self.last_digest = None
 
     def current_source(self):
         raw = (self.desk / "current-objectives.json").read_bytes()
@@ -20,10 +23,14 @@ class StubBridge:
     def binding_matches(self):
         return True
 
-    def publication(self):
-        _, raw = self.current_source()
-        self.last_digest = hashlib.sha256(raw).hexdigest()
-        return json.dumps({"packets": [{"facts": {}}], "workRecords": []})
+    def publication(self, *, project=None):
+        with self.lock:
+            _, raw = self.current_source()
+            digest = hashlib.sha256(raw).hexdigest()
+            data = {"packets": [{"facts": {}}], "workRecords": []}
+            body = json.dumps(data).encode("utf-8") if project is None else project(data, digest)
+            self.last_digest = digest
+            return body
 
 
 BASE = SimpleNamespace(Bridge=StubBridge, Hold=ValueError,

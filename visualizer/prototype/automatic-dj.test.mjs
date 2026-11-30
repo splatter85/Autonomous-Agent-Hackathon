@@ -1,8 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import { setTimeout as wait } from 'node:timers/promises';
 import { createAutomaticDj, scheduleHandoff } from './automatic-dj.mjs';
-import { createWorkloadEnergy, validateDjConfig, chooseTrack, planHandoff } from './automatic-dj-core.mjs';
+import { createWorkloadEnergy, validateDjConfig, chooseTrack, planHandoff, DJ_AUDIO, DJ_LEVEL,
+  measuredTrackGain } from './automatic-dj-core.mjs';
 
 const scope = 'source/run/worker/queue';
 const observation = (sequence, pending, state = 'active', overrides = {}) => ({
@@ -26,6 +28,10 @@ const fixture = (bpm, periodic = true, duration = 40) => {
   });
   return { sampleRate, duration, numberOfChannels: 1, getChannelData: () => samples };
 };
+const dbAmplitude = db => 10 ** (db / 20);
+const stockId = bytes => 'local-' + createHash('sha256').update(bytes).digest('base64url');
+const measuredStock = (bytes, loudness) => ({...item(stockId(bytes), bytes[0]),
+  src:'music/' + stockId(bytes) + '.mp3', loudness});
 
 test('pressure requires persistence, freshness and bounded dwell', () => {
   const energy = createWorkloadEnergy();
@@ -93,6 +99,30 @@ test('manifest bounds local sources and accepts low analysis confidence as plain
   const invalidTiming = configured();
   invalidTiming.tracks[0].timing = timing(120, { confidence: .71 });
   assert.equal(validateDjConfig(invalidTiming).groups.calm[0].timing, null);
+});
+
+test('measured loudness targets -18 LUFS with conservative true-peak headroom and never boosts', () => {
+  assert.equal(measuredTrackGain({integratedLufs:-15, truePeakDbtp:-5}), dbAmplitude(-3));
+  assert.equal(measuredTrackGain({integratedLufs:-27, truePeakDbtp:2}), dbAmplitude(-5));
+  assert.equal(measuredTrackGain({integratedLufs:-25, truePeakDbtp:-8}), 1);
+  assert.equal(measuredTrackGain({integratedLufs:0, truePeakDbtp:6}), dbAmplitude(-18));
+  for (const invalid of [null, undefined, {}, {integratedLufs:-14}, {integratedLufs:'-14', truePeakDbtp:0},
+    {integratedLufs:-14, truePeakDbtp:Infinity}, {integratedLufs:-14, truePeakDbtp:30},
+    {integratedLufs:-80, truePeakDbtp:0}]) assert.equal(measuredTrackGain(invalid), 1);
+});
+
+test('only canonical stock entries can carry bundled measurements through config parsing', () => {
+  const raw = configured();
+  const stock = measuredStock(Uint8Array.of(120), {integratedLufs:-14, truePeakDbtp:-1, gain:12});
+  raw.tracks[0] = stock;
+  raw.groups.calm = [stock.id];
+  assert.equal(validateDjConfig(raw).groups.calm[0].loudness, null);
+  assert.deepEqual(validateDjConfig(raw, {stockLoudness:true}).groups.calm[0].loudness,
+    {integratedLufs:-14, truePeakDbtp:-1});
+  for (const src of [stock.src.replace('.mp3', '.wav'), 'music/custom/' + stock.id + '.mp3', 'music/faux.mp3']) {
+    raw.tracks[0].src = src;
+    assert.equal(validateDjConfig(raw, {stockLoudness:true}).groups.calm[0].loudness, null);
+  }
 });
 
 test('v1 music manifests allow 50 distinct tracks while keeping the 20-file folder cap', () => {
@@ -170,8 +200,12 @@ class AudioNode {
   ratio = new AudioParameter();
   attack = new AudioParameter();
   release = new AudioParameter();
-  connect(node) { return node; }
-  disconnect() { this.disconnected = true; }
+  connections = new Set();
+  connect(node) { this.connections.add(node); return node; }
+  disconnect(node) {
+    if (node) this.connections.delete(node);
+    else { this.connections.clear(); this.disconnected = true; }
+  }
   start(at, offset) { this.startedAt = at; this.offset = offset; }
   stop(at) { this.stops ??= []; this.stops.push(at); }
 }
@@ -226,6 +260,38 @@ test('late handoffs leave the outgoing natural fade and trim stop intact', () =>
   }
 });
 
+test('deck level applies to both dry and echo paths before complementary overlap envelopes', () => {
+  const context = new AudioContext(true);
+  const bus = {input:context.destination};
+  const a = {buffer:fixture(120), track:{id:'a'}, in:0, out:40, group:'high',
+    trackGain:measuredTrackGain({integratedLufs:-18,truePeakDbtp:0})};
+  const b = {buffer:fixture(120), track:{id:'b'}, in:0, out:40, group:'ramp',
+    trackGain:measuredTrackGain({integratedLufs:-18,truePeakDbtp:3})};
+  const outgoing = scheduleHandoff(context, bus, null, a, {technique:'sequential',at:1}).to;
+  const incoming = scheduleHandoff(context, bus, outgoing, b,
+    {technique:'beat-eq-echo',at:5,duration:4,offset:0,rate:1,beatSeconds:.5});
+  assert.deepEqual([...outgoing.source.connections], [outgoing.level], 'raw audio must not bypass the level stage');
+  assert.deepEqual([...incoming.to.source.connections], [incoming.to.level]);
+  assert.equal(outgoing.level.gain.value, a.trackGain);
+  assert.equal(incoming.to.level.gain.value, b.trackGain);
+  const delay = context.delays[0];
+  assert.ok(outgoing.level.connections.has(delay), 'echo sees the same attenuated signal as dry overlap');
+  const wet = [...delay.connections].find(node => node.connections.has(bus.input));
+  const feedback = [...delay.connections].find(node => node.connections.has(delay));
+  const wetMax = Math.max(...wet.gain.events.map(event => event.value));
+  const peakBound = dbAmplitude(DJ_LEVEL.peakCeilingDbtp) *
+    (1 + wetMax / (1 - feedback.gain.value)) * DJ_AUDIO.headroom;
+  assert.ok(peakBound < 1, 'dry + worst constructive nominal echo keep pre-guard mix below full scale');
+  for (const at of [5, 9]) {
+    const ending = outgoing.gain.events.find(event => event.at === at);
+    const beginning = incoming.to.gain.events.find(event => event.at === at);
+    assert.equal(ending.value + beginning.value, 1);
+  }
+  assert.equal(incoming.cancelBefore(4.99), true);
+  assert.equal(outgoing.level.connections.has(delay), false, 'cancel detaches only the echo branch');
+  assert.equal(outgoing.level.connections.size, 1, 'dry routing stays intact');
+});
+
 function singleLock() {
   let queued = [];
   let active = false;
@@ -266,6 +332,38 @@ async function until(check) {
   }
   assert.fail('State did not settle');
 }
+
+test('level is measurement-bound to exact stock bytes, excludes other catalogs and survives repeat', async () => {
+  const bytes = Uint8Array.of(120);
+  const raw = configured();
+  const stock = measuredStock(bytes, {integratedLufs:-14,truePeakDbtp:-1});
+  raw.tracks[0] = stock;
+  raw.groups.calm = [stock.id];
+  for (const mode of ['stock', 'altered', 'shared', 'local']) {
+    const context = new AudioContext(true);
+    const dj = createAutomaticDj({
+      contextFactory: () => context, locks: singleLock(), storage: {getItem:()=>'.35'},
+      inspectDuration: async () => 40, tickInterval:5,
+      readLocalManifest: async () => mode === 'local' ? raw : null,
+      readLocalBytes: async () => bytes,
+      fetchFile: async url => url.pathname.endsWith('.json')
+        ? new Response(JSON.stringify(raw), {headers:mode === 'shared' ? {'X-Workshop-Music-Library':'shared-v1'} : {}})
+        : new Response(mode === 'altered' ? Uint8Array.of(122) : bytes)
+    });
+    try {
+      dj.start();
+      await until(() => context.sources.length === 1);
+      const expected = mode === 'stock' ? dbAmplitude(-4) : 1;
+      const levelOf = source => [...source.connections][0].gain.value;
+      assert.equal(levelOf(context.sources[0]), expected, mode);
+      context.currentTime = 35;
+      await until(() => context.sources.length === 2);
+      assert.equal(levelOf(context.sources[1]), expected, `${mode} buffered repeat`);
+    } finally {
+      dj.dispose();
+    }
+  }
+});
 
 test('a shared soundtrack takes precedence without reading or replacing saved browser music', async () => {
   for (const shared of [true, false]) {
@@ -556,6 +654,113 @@ test('fresh Workshop music starts at full volume and preserves an explicit mute'
       dj.dispose();
     }
   }
+});
+
+test('a non-settling decode times out and another selected track can play', async()=>{
+  const config=configured();
+  config.tracks.push(item('calm-b',121));
+  config.groups.calm.push('calm-b');
+  const context=new AudioContext(true);
+  let decodes=0, finishOld;
+  context.decodeAudioData=()=>++decodes===1?new Promise(resolve=>{finishOld=resolve;}):Promise.resolve(fixture(121));
+  const dj=createAutomaticDj({contextFactory:()=>context,fetchFile:fetchFixture(config),locks:singleLock(),
+    random:()=>0,storage:null,inspectDuration:async()=>40,tickInterval:5,trackTimeoutMs:80});
+  try{
+    dj.start();
+    await until(()=>dj.getState().trackId==='calm-b');
+    assert.equal(decodes,2);
+    finishOld(fixture(120));
+    context.currentTime=1;
+    await until(()=>dj.getAudibleTrack()?.trackId==='calm-b');
+    assert.equal(context.sources.length,1,'retired native decode cannot start a deck later');
+  }finally{dj.dispose();}
+});
+
+test('a load from a released lease cannot block, clear, or overwrite a subsequent load',async()=>{
+  const context=new AudioContext(true),resolvers=[];
+  context.decodeAudioData=()=>new Promise(resolve=>resolvers.push(resolve));
+  const dj=createAutomaticDj({contextFactory:()=>context,fetchFile:fetchFixture(configured()),locks:singleLock(),
+    storage:null,inspectDuration:async()=>40,tickInterval:5});
+  try{
+    dj.start();
+    await until(()=>resolvers.length===1);
+    dj.setVolume(0);context.currentTime=1;
+    await until(()=>!dj.getState().ownsPlayback);
+    dj.setVolume(.4);dj.unlock();
+    await until(()=>resolvers.length===2);
+    resolvers[0](fixture(120));
+    await wait(25);
+    assert.equal(context.sources.length,0);
+    assert.equal(resolvers.length,2,'old finally did not clear the active loading gate');
+    resolvers[1](fixture(120));
+    await until(()=>context.sources.length===1);
+    context.currentTime=2;
+    assert.equal(dj.getAudibleTrack().trackId,'calm-a');
+  }finally{dj.dispose();}
+});
+
+test('an explicit STOP rolls back a future work mix even while AudioContext is suspended',async()=>{
+  const context=new AudioContext(true);
+  let now=0;
+  const dj=createAutomaticDj({now:()=>now,contextFactory:()=>context,fetchFile:fetchFixture(configured()),
+    locks:singleLock(),storage:null,inspectDuration:async()=>40,tickInterval:5});
+  try{
+    dj.start();
+    await until(()=>context.sources.length===1);
+    context.currentTime=12.11;dj.observe(observation(1,1));now=8001;
+    await until(()=>dj.getState().planned?.successorId==='ramp-a');
+    const plan=dj.getState().planned, incoming=context.sources[1], outgoing=context.sources[0];
+    const naturalStop=outgoing.stops[0];
+    assert.ok(plan.startsAt>context.currentTime);
+    assert.equal(outgoing.stops.at(-1),plan.endsAt);
+    context.setState('interrupted');
+    dj.observe(observation(2,0,'stopped'));
+    assert.equal(dj.getState().target,'calm');
+    assert.equal(dj.getState().planned,null);
+    assert.equal(outgoing.stops.at(-1),naturalStop,'restored outgoing track trim');
+    assert.equal(incoming.disconnected,true);
+    context.setState('running');
+    context.currentTime=(plan.startsAt+plan.endsAt)/2+.1;
+    assert.equal(dj.getAudibleTrack().trackId,'calm-a');
+  }finally{dj.dispose();}
+});
+
+test('STOP does not tear down an already audible mix; the next selection returns to calm',async()=>{
+  const context=new AudioContext(true);
+  let now=0;
+  const dj=createAutomaticDj({now:()=>now,contextFactory:()=>context,fetchFile:fetchFixture(configured()),
+    locks:singleLock(),storage:null,inspectDuration:async()=>40,tickInterval:5});
+  try{
+    dj.start();
+    await until(()=>context.sources.length===1);
+    context.currentTime=12.11;dj.observe(observation(1,1));now=8001;
+    await until(()=>dj.getState().planned?.successorId==='ramp-a');
+    const plan=dj.getState().planned;
+    context.currentTime=plan.startsAt+.01;
+    dj.observe(observation(2,0,'paused'));
+    assert.equal(dj.getState().target,'calm');
+    assert.deepEqual(dj.getState().planned,plan);
+    assert.notEqual(context.sources[1].disconnected,true);
+    context.currentTime=plan.endsAt+.2;
+    await until(()=>dj.getState().planned?.successorId==='calm-a');
+  }finally{dj.dispose();}
+});
+
+test('returning AudioContext cannot keep an expired lease just because its timer was delayed',async()=>{
+  const locks=singleLock(),contexts=[new AudioContext(true),new AudioContext(true)];
+  let now=0;
+  const djs=contexts.map(context=>createAutomaticDj({now:()=>now,contextFactory:()=>context,storage:null,
+    locks,fetchFile:fetchFixture(configured()),inspectDuration:async()=>40,tickInterval:300000}));
+  try{
+    djs.forEach(dj=>dj.start());
+    await until(()=>djs[0].getState().trackId && djs[1].getState().status==='other');
+    contexts[0].setState('interrupted');
+    now=12001;
+    contexts[0].setState('running');
+    await until(()=>djs[1].getState().trackId && djs[1].getState().ownsPlayback);
+    assert.ok(contexts[0].sources.every(node=>node.disconnected));
+    assert.equal(djs[0].getState().ownsPlayback,false);
+  }finally{djs.forEach(dj=>dj.dispose());}
 });
 
 test('empty selections keep the slider at zero and avoid constructing a context', async () => {

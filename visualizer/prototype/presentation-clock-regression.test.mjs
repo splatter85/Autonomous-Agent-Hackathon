@@ -4,10 +4,27 @@ import {setImmediate as settle} from 'node:timers/promises';
 import {createEntertainmentDirector,createEncounterTracker,createDiscoveryJournal} from './entertainment-director.mjs';
 import {createLifePolicy} from './living-workshop.mjs';
 import {createObservationFeed} from './observation-feed.mjs';
+import {applyHardAmbientBoundary} from './c18-idle.mjs';
+import {demoTweenFrameDelta} from './animation-timeline.mjs';
 
 const calm={enabled:true,idle:true,handsFree:true,scope:'desk/epoch',room:'bright',
   windowAllowed:false,keepAmbientDue:true,peripheralEligible:true,deskEligible:true,
   comedyEligible:true};
+
+test('first demo RAF after suspension keeps the active tween at its last visible pose',()=>{
+ const printMs=1100;
+ let previous=1980, traveled=440;
+ const frame=time=>{
+  traveled+=demoTweenFrameDelta(time,previous);
+  previous=time;
+  return Math.min(1,traveled/printMs);
+ };
+ assert.equal(frame(2000),460/printMs);
+ assert.equal(frame(302000),460/printMs,'the hidden gap is not printer progress');
+ assert.equal(frame(302016),476/printMs,'the next ordinary frame continues in place');
+ assert.equal(demoTweenFrameDelta(5000,undefined),0);
+ assert.equal(demoTweenFrameDelta(999,1000),0);
+});
 
 test('repeated receipt/work interruptions keep a due cameo without admitting it during foreground work',()=>{
  const firstGap=[18000,18000],gap=[35000,35000],events=[];
@@ -39,6 +56,24 @@ test('hard hidden, paused, stale and owner-held boundaries rewarm rather than bu
   assert.equal(d.step(11250,calm),null);
   assert.ok(d.step(11500,calm));
  }
+});
+
+test('coalesced signed STOP and Start cancel the active scene even when the last state is quiet',()=>{
+ const director=createEntertainmentDirector({random:()=>0,firstGap:[1000,1000]});
+ const life=createLifePolicy(),lifeContext={...calm,automatic:false,fresh:true};
+ director.step(0,calm);life.step(0,lifeContext);
+ life.request('birthday','old-run-cameo');
+ assert.equal(life.step(50,lifeContext).background.kind,'birthday');
+ const idle={phase:'idle',quality:{activity:'current'}};
+ const stop={phase:'stopped.owner',quality:{activity:'current'}};
+ const cancel=()=>{director.interrupt();life.cancel();};
+ assert.equal(applyHardAmbientBoundary({status:'current',observation:idle,paperCuts:[stop,idle]},cancel),true);
+ assert.equal(life.step(100,lifeContext).background,null);
+ assert.equal(director.step(250,calm),null);
+ assert.equal(director.step(1000,calm),null);
+ assert.ok(director.step(1250,calm));
+ assert.equal(applyHardAmbientBoundary({status:'current',observation:{...stop,phase:'stopped'}},cancel),false);
+ assert.equal(applyHardAmbientBoundary({status:'stale',observation:idle},cancel),true);
 });
 
 test('an interrupted or hidden birthday does not spend the one natural birthday payoff',()=>{

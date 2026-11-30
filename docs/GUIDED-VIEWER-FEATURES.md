@@ -6,6 +6,12 @@ Three modes are intentionally different:
 - **Disconnected preview:** the model-free Workshop runs authored cycles and occasional fiction. UI actions create no real assignments, mail, or calendar bookings. Inspecting an exported observation is quieter still: it shows already-recorded facts, without replaying work or cosmetic events.
 - **Animation Test Studio:** a separate rehearsal page at `visualizer/prototype/test-studio.html`, with named events, named phases and fixed context. It does not connect a harness or run the music library. Studio also ships in the Viewer export but is not the normal launcher. Neither preview nor Studio proves a live trigger.
 
+On LivingRoom, use **Agent Desk SIM - Animation Test Studio** for manual event
+playback, and **Agent Desk SIM - DJ and Jobs** for automatic music plus synthetic
+workload. Both use the same pinned visual files. They serve only those static
+files on loopback and have no Hermes, Codex, or desk controls. Reload an older
+tab by starting the current shortcut; an already open tab keeps its own release.
+
 | Feature | Live admission and what to verify | Disconnected way to see it / deliberate limits |
 | --- | --- | --- |
 | Email and desk-drop arrivals | A new, accepted receipt enters the animation lane. Email travels through the intake tube; a desk drop has its own delivery path. Check receipt, reading/waiting, print/tray, then observed worker pickup and writing. A receipt is not itself an approved order, and a print is not proof of completed work. | Preview a work cycle or select **Preview delivery** under receiving in the Animation lab. Authoring controls must never send a live sample. |

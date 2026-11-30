@@ -6,7 +6,6 @@ import json
 from pathlib import Path
 import re
 import sys
-import threading
 import math
 from http.server import ThreadingHTTPServer
 
@@ -19,7 +18,6 @@ def make_bridge(base):
     class LiveBridge(base.Bridge):
         def __init__(self, *args, **kwargs):
             super().__init__(*args, **kwargs)
-            self.observation_lock = threading.Lock()
             self.captures = {}
             self.claimed = set()
             self.packets = []
@@ -150,61 +148,62 @@ def make_bridge(base):
                     and reply.get("thread") == capture[1])
 
         def publication(self):
-            with self.observation_lock:
-                data = json.loads(super().publication())
-                state, raw = self.current_source()
-                if hashlib.sha256(raw).hexdigest() != self.last_digest:
-                    raise base.Hold("Native state changed during projection")
-                captures = self.read_captures()
-                orders = {item: self.read_order(item) for item in captures}
-                closed = {}
-                for task in state["closed"]:
-                    item = task.get("order_id") if isinstance(task, dict) else None
-                    if isinstance(item, str) and item in captures and task.get("state") == "closed":
-                        if item in closed:
-                            raise base.Hold("Ambiguous closed order")
-                        closed[item] = task
-                completed = sorted(item for item, task in closed.items()
-                                   if self.completed(item, task, orders[item], captures[item]))
-                facts = data["packets"][-1]["facts"]
-                run = state["run"]
-                if run["owner_stop"]:
-                    facts["activity"] = {"phase": "stopped.owner", "item": None}
-                elif "activity" not in facts:
-                    # In rolling mode a Worker can turn its own work off between
-                    # orders while Intake stays on. This is not an owner STOP,
-                    # and must not cut off the already-proven outbound animation.
-                    idle_between_orders = run.get("intake_on") is True and run.get("by") == "worker"
-                    facts["activity"] = {"phase": "idle" if run["on"] or idle_between_orders else "stopped", "item": None}
-                active = facts["activity"].get("item")
-                claimed = self.claimed | ({active} if active and facts["activity"]["phase"] == "working" else set())
-                # An assigned objective alone does not mean the robot picked up the sheet.
-                # Keep it in the tray until verified native work and never requeue it on a heartbeat.
-                facts.update(received=sorted(captures), completed=completed,
-                             workerQueue={"queueId": self.scope["queue"], "pending": [
-                                 {"submission": item, "item": item, "revision": 1}
-                                 for item in sorted(orders) if orders[item] and item not in closed and item not in claimed]})
-                if raw != base.read_bytes(self.desk / "current-objectives.json") or not self.binding_matches():
-                    raise base.Hold("Native state changed during capture or output readback")
-                if self.facts is not None and not set(self.facts["completed"]) <= set(completed):
-                    raise base.Hold("Previously verified completion proof is no longer available")
-                if facts != self.facts:
-                    if self.facts is not None:
-                        for item in sorted(set(captures) - set(self.captures)):
-                            self.seq += 1
-                            self.packets.append({"kind": "event", "seq": self.seq, "type": "received",
-                                                 "item": item, "capture": captures[item][0]})
-                    self.seq += 1
-                    self.packets.append({"kind": "snapshot", "seq": self.seq, "facts": facts})
-                    while len(self.packets) > MAX_PACKETS:
-                        index = next(i for i, packet in enumerate(self.packets[1:], 1)
-                                     if packet["kind"] == "snapshot")
-                        self.packets = self.packets[index:]
-                    self.facts = copy.deepcopy(facts)
-                self.captures = captures
-                self.claimed = claimed
-                data.update(packets=self.packets, recheckpoint=True)
-                return json.dumps(data, separators=(",", ":")).encode()
+            return super().publication(project=self._project_publication)
+
+        def _project_publication(self, data, digest):
+            state, raw = self.current_source()
+            if hashlib.sha256(raw).hexdigest() != digest:
+                raise base.Hold("Native state changed during projection")
+            captures = self.read_captures()
+            orders = {item: self.read_order(item) for item in captures}
+            closed = {}
+            for task in state["closed"]:
+                item = task.get("order_id") if isinstance(task, dict) else None
+                if isinstance(item, str) and item in captures and task.get("state") == "closed":
+                    if item in closed:
+                        raise base.Hold("Ambiguous closed order")
+                    closed[item] = task
+            completed = sorted(item for item, task in closed.items()
+                               if self.completed(item, task, orders[item], captures[item]))
+            facts = dict(data["packets"][-1]["facts"])
+            run = state["run"]
+            if run["owner_stop"]:
+                facts["activity"] = {"phase": "stopped.owner", "item": None}
+            elif "activity" not in facts:
+                # In rolling mode a Worker can turn its own work off between
+                # orders while Intake stays on. This is not an owner STOP,
+                # and must not cut off the already-proven outbound animation.
+                idle_between_orders = run.get("intake_on") is True and run.get("by") == "worker"
+                facts["activity"] = {"phase": "idle" if run["on"] or idle_between_orders else "stopped", "item": None}
+            active = facts["activity"].get("item")
+            claimed = self.claimed | ({active} if active and facts["activity"]["phase"] == "working" else set())
+            # An assigned objective alone does not mean the robot picked up the sheet.
+            # Keep it in the tray until verified native work and never requeue it on a heartbeat.
+            facts.update(received=sorted(captures), completed=completed,
+                         workerQueue={"queueId": self.scope["queue"], "pending": [
+                             {"submission": item, "item": item, "revision": 1}
+                             for item in sorted(orders) if orders[item] and item not in closed and item not in claimed]})
+            if raw != base.read_bytes(self.desk / "current-objectives.json") or not self.binding_matches():
+                raise base.Hold("Native state changed during capture or output readback")
+            if self.facts is not None and not set(self.facts["completed"]) <= set(completed):
+                raise base.Hold("Previously verified completion proof is no longer available")
+            if facts != self.facts:
+                if self.facts is not None:
+                    for item in sorted(set(captures) - set(self.captures)):
+                        self.seq += 1
+                        self.packets.append({"kind": "event", "seq": self.seq, "type": "received",
+                                             "item": item, "capture": captures[item][0]})
+                self.seq += 1
+                self.packets.append({"kind": "snapshot", "seq": self.seq, "facts": facts})
+                while len(self.packets) > MAX_PACKETS:
+                    index = next(i for i, packet in enumerate(self.packets[1:], 1)
+                                 if packet["kind"] == "snapshot")
+                    self.packets = self.packets[index:]
+                self.facts = copy.deepcopy(facts)
+            self.captures = captures
+            self.claimed = claimed
+            data.update(packets=self.packets, recheckpoint=True)
+            return json.dumps(data, separators=(",", ":")).encode()
 
     return LiveBridge
 

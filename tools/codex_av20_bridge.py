@@ -564,7 +564,10 @@ class Bridge:
             return None
         return int(observed_at * 1000) + MONITOR_FRESH_MS
 
-    def publication(self) -> bytes:
+    def publication(self, *, project=None) -> bytes:
+        # A renderer may add its final projection here, inside the same
+        # transaction consulted by work_artifact(). A rejected packet cannot
+        # grant Work hrefs or refresh the last accepted publication.
         with self.lock:
             state, raw = self.current_source()
             seq = state["revision"]
@@ -625,7 +628,12 @@ class Bridge:
                     "packets": [{"kind": "snapshot", "seq": packet_seq, "facts": facts}]}
             if has_work_list:
                 data["workRecords"] = list(work.values())
-            body = json.dumps(data, separators=(",", ":"), ensure_ascii=True).encode("utf-8")
+            try:
+                body = (json.dumps(data, separators=(",", ":"), ensure_ascii=True).encode("utf-8")
+                        if project is None else project(data, digest))
+            except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError):
+                self.published_work = {}
+                raise
             self.last_seq, self.last_digest, self.last_ms = seq, digest, now_ms
             self.last_packet_seq, self.last_facts = packet_seq, facts
             self.work_witnesses, self.published_work = stamps, work

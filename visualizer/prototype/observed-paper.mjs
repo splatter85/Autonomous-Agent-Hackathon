@@ -50,7 +50,7 @@ function writingSample(anchors,workTime,character,penRotation){
  * facts on the same item until its visible sheet reaches the completed tube.
  * None of these presentation times are work timestamps or publication facts. */
 export function createObservedPaper(anchors){
- let prior=null,front=null;
+ let prior=null,front=null,sourceScope=null;
  const jobs=new Map(),receipts=new Map(),finished=[];
 
  function reset(view=null){
@@ -70,7 +70,8 @@ export function createObservedPaper(anchors){
    if(!spare||(stage==='print'&&!required))return null;
    jobs.delete(spare.item);
   }
-  job={item,stage,index,at:null,working:false,reviewing:false,complete:false,completedAt:null,witnessed:true,cues:new Set()};
+  job={item,stage,index,at:null,working:false,reviewing:false,complete:false,completedAt:null,witnessed:true,
+   matAfterPrint:false,nativePause:null,lastFrame:null,cues:new Set()};
   jobs.set(item,job);
   return job;
  }
@@ -86,6 +87,11 @@ export function createObservedPaper(anchors){
   if(receipts.get(item)!==token)return;
   if(completed)token.waiting=false;
   else receipts.delete(item);
+ }
+ function resumeMotion(job,time){
+  if(job.nativePause===null)return;
+  if(job.at!==null)job.at=time-job.nativePause;
+  job.nativePause=null;
  }
 
  function accept(view,time,continuedFrom){
@@ -109,7 +115,15 @@ export function createObservedPaper(anchors){
    // input. Let its own carrier arrive and print; a missed working interval
    // supplies no pen strokes. A bare newly witnessed closure starts at the mat.
    const job=jobs.get(id)??admit(id,receipts.has(id)?'print':'dispatch',0,true);
-   if(job&&!job.complete){job.complete=true;job.waiting=false;job.completedAt=time;}
+   if(job&&!job.complete){
+    if(job.nativePause!==null){
+     // A settled Worker hand is not a new writing interval. A sheet already
+     // moving can finish its grip before dispatch without inventing pen strokes.
+     if(job.stage==='writing'){job.stage='settled';job.at=null;}
+     job.working=false;resumeMotion(job,time);
+    }
+    job.complete=true;job.waiting=false;job.completedAt=time;
+   }
   }
   if(active!==null&&!nowDone?.includes(active)){
    const working=view.phase==='working';
@@ -121,16 +135,25 @@ export function createObservedPaper(anchors){
    }
    if(job){
     job.waiting=false;
+    resumeMotion(job,time);
     if(!working){
      // A reviewing role proves a settled inspection, not that the original
      // carrier already emptied or that the Worker wrote a completed report.
      if(!['print','tray','handoff'].includes(job.stage)){job.stage='settled';job.at=null;}
+     job.matAfterPrint=false;
     }
-    else if(job.stage==='settled'||(job.stage==='handoff'&&!currentQueue(view))||
-      (['print','tray'].includes(job.stage)&&pending.includes(active))){
+    else if(job.stage==='print'&&receipts.has(active)){
+     // Preserve the specific carrier's order even if the newest queue cut
+     // still lists the active item. No pickup is inferred from that overlap.
+     if(currentQueue(view))job.matAfterPrint=pending.includes(active);
+    }
+    else if(job.stage==='settled'||(['print','tray'].includes(job.stage)&&pending.includes(active))){
      // The current source still lists this item in the queue. It does not
      // support a witnessed tray removal; show the ongoing work at the mat.
      job.stage='writing';job.at=null;
+     job.matAfterPrint=false;
+    }else if(pickup&&job.stage==='print'){
+     job.matAfterPrint=false;
     }
     job.working=working;
     job.reviewing=!working;
@@ -139,10 +162,22 @@ export function createObservedPaper(anchors){
   for(const [id,job] of jobs){
    if(job.complete&&nowDone===null){jobs.delete(id);continue;}
    if(job.complete||id===active)continue;
+   if(view.phase==='assigned'&&view.activeItem===id&&job.working){
+    if(['handoff','writing'].includes(job.stage)){
+     // The same admitted item is still assigned, but its native-turn proof
+     // temporarily dropped. Park the known sheet, not the previous turn clock.
+     job.nativePause??=job.lastFrame?.stage===job.stage?job.lastFrame.elapsed:0;
+    }else{
+     job.working=false;
+    }
+    continue;
+   }
    if(view.activeItem===id&&String(view.phase).startsWith('waiting')){
     // Waiting is a real pause, not a different order. Keep its receipt and
     // known work identity, without replaying a pickup seen before the pause.
     job.waiting=true;
+    job.nativePause=null;
+    job.lastFrame=null;
     if(job.stage==='handoff')job.stage='writing';
     if(job.stage==='writing')job.at=null;
     continue;
@@ -156,6 +191,9 @@ export function createObservedPaper(anchors){
   if(status!=='current'||!view||view.quality.activity!=='current'){
    reset();return;
   }
+  const scope=view.scope;
+  const scopeKey=scope?JSON.stringify([scope.source,scope.run,scope.worker,scope.queue]):null;
+  if(sourceScope!==scopeKey){sourceScope=scopeKey;reset(view);return;}
   if(!animate){reset(view);return;}
   if(paperCuts?.length){
    if(!prior||continuedFrom!==prior.cursor||paperCuts.some((cut,index)=>cut.cursor!==prior.cursor+index+1)){
@@ -194,20 +232,25 @@ export function createObservedPaper(anchors){
    const age=Math.max(0,time-job.at);
    if(job.stage==='print'){
     if(age<PRINT_MS)return {stage:'print',item,paper:intakeSheetPose(anchors.intake,job.index,age/PRINT_MS)};
-    job.stage='tray';job.at+=PRINT_MS;
+    if(job.matAfterPrint&&job.working){
+     job.stage='writing';job.at=time;
+    }else{
+     job.stage='tray';job.at+=PRINT_MS;
+    }
    }
    if(job.stage==='tray'){
     if(!job.working&&!job.reviewing&&!job.complete)return {stage:'tray',item,paper:intakeSheetPose(anchors.intake,job.index)};
     job.stage='handoff';job.at=time;
    }
    if(job.stage==='handoff'){
-    const elapsed=Math.max(0,time-job.at);
+    const elapsed=job.nativePause??Math.max(0,time-job.at);
     if(elapsed<HANDOFF_MS){
      const reach=smoothstep(Math.min(1,elapsed/460));
      const travel=smoothstep(Math.max(0,(elapsed-460)/(HANDOFF_MS-460)));
      const start=intakeSheetPose(anchors.intake,job.index);
      const paper=travel===0?start:{x:mix(start.x,mat.x,travel),y:mix(start.y,mat.y,travel)-76*Math.sin(Math.PI*travel),
       rotation:-14*Math.sin(Math.PI*travel),tray:1-travel};
+     job.lastFrame={stage:'handoff',elapsed};
      return {stage:'handoff',item,paper,reach,travel};
     }
     job.stage=job.working?'writing':job.complete?'dispatch':'settled';job.at+=HANDOFF_MS;
@@ -215,8 +258,14 @@ export function createObservedPaper(anchors){
    if(job.stage==='settled'&&!job.complete)return {stage:'settled',paper:mat};
    if(job.stage==='writing'){
     const workTime=Math.max(0,time-job.at);
-    if(!job.complete||workTime<MIN_WRITING_MS)
+    if(job.nativePause!==null){
+     const {ink,inkMark}=writingSample(anchors,job.nativePause,character,penRotation);
+     return {stage:'settled',item,paper:mat,ink,inkMark,parked:true};
+    }
+    if(!job.complete||workTime<MIN_WRITING_MS){
+     job.lastFrame={stage:'writing',elapsed:workTime};
      return {...writingSample(anchors,workTime,character,penRotation),item};
+    }
     const end=Math.max(job.completedAt,job.at+MIN_WRITING_MS);
     job.finalWriting=writingSample(anchors,end-job.at,character,penRotation);
     job.stage='return-pen';job.at=end;

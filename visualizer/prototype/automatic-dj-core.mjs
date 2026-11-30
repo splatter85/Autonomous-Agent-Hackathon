@@ -13,6 +13,7 @@ const workStates = new Set(['idle', 'active', 'paused', 'stopped', 'unavailable'
 const explicitQuiet = new Set(['paused', 'stopped', 'unavailable', 'unknown', 'disconnected']);
 const idPattern = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$/;
 const sourcePattern = /^music\/(?:[A-Za-z0-9_-]{1,64}\/){0,3}[A-Za-z0-9_-][A-Za-z0-9_.-]{0,87}\.(?:wav|mp3|m4a|aac|ogg|opus|flac)$/i;
+const stockIdPattern = /^local-[A-Za-z0-9_-]{43}$/;
 const labelPattern = /[\p{Cc}\p{Cf}<>]/u;
 const finiteBetween = (value, min, max) => Number.isFinite(value) && value >= min && value <= max;
 
@@ -131,7 +132,25 @@ function readTrim(value) {
   return { in: value.in, out: value.out ?? null };
 }
 
-export function validateDjConfig(value) {
+export const DJ_LEVEL = Object.freeze({targetLufs:-18, peakCeilingDbtp:-3, maxAttenuationDb:18});
+
+function readLoudness(value) {
+  if (!value || !finiteBetween(value.integratedLufs, -70, 0) ||
+      !finiteBetween(value.truePeakDbtp, -70, 6)) return null;
+  return {integratedLufs:value.integratedLufs, truePeakDbtp:value.truePeakDbtp};
+}
+
+// Target before the existing mix bus. Never boost a quiet or unmeasured track.
+// Leave margin for resampling, overlapping audio, the echo tap and other sounds.
+export function measuredTrackGain(value) {
+  const measured = readLoudness(value);
+  if (!measured) return 1;
+  const changeDb = Math.max(-DJ_LEVEL.maxAttenuationDb, Math.min(0,
+    DJ_LEVEL.targetLufs - measured.integratedLufs, DJ_LEVEL.peakCeilingDbtp - measured.truePeakDbtp));
+  return 10 ** (changeDb / 20);
+}
+
+export function validateDjConfig(value, {stockLoudness = false} = {}) {
   if (!value || value.version !== 1 || !Array.isArray(value.tracks) || value.tracks.length > MUSIC_LIBRARY_LIMIT ||
       !value.groups || !DJ_GROUPS.every(group => Array.isArray(value.groups[group])) ||
       Object.keys(value.groups).length !== DJ_GROUPS.length) throw new Error('Invalid music configuration');
@@ -145,7 +164,9 @@ export function validateDjConfig(value) {
         typeof track.label !== 'string' || !track.label.trim() || track.label.length > 100 ||
         labelPattern.test(track.label)) throw new Error('Invalid music track entry');
     tracks.set(track.id, { id: track.id, src: track.src, label: track.label.trim(), ...readTrim(track.trim),
-      timing: readTiming(track.timing) });
+      timing: readTiming(track.timing),
+      loudness: stockLoudness && stockIdPattern.test(track.id) && track.src === `music/${track.id}.mp3`
+        ? readLoudness(track.loudness) : null });
     sources.add(track.src.toLowerCase());
   }
 
