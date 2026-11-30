@@ -58,7 +58,7 @@ class GuidedViewerTest(unittest.TestCase):
         self.assertEqual(self.try_reuse(), 'reused')
         with self.assertRaisesRegex(launch.LaunchError, 'release selection'):
             self.try_reuse(served_pin=lambda *_:False)
-        with self.assertRaisesRegex(launch.LaunchError, 'release selection'):
+        with self.assertRaisesRegex(launch.LaunchError, 'listener does not belong'):
             self.try_reuse(owns_listener=lambda *_:False)
         self.assertEqual(record,launch.record_path(self.desk).read_bytes())
 
@@ -75,6 +75,63 @@ class GuidedViewerTest(unittest.TestCase):
             (self.next / names[0]).write_bytes(b'<head>new</head>')
             with self.assertRaises(launch.LaunchError) as changed: self.try_reuse()
             self.assertIn('--open-preview --port 0',changed.exception.action)
+
+    def test_same_sealed_root_requires_actual_listener_owner_and_release(self):
+        for overrides, message in [
+            ({'owns_listener': lambda *_:False}, 'listener does not belong'),
+            ({'served_pin': lambda *_:False}, 'release selection'),
+        ]:
+            proof = {'owns_listener':lambda *_:True} | overrides
+            with self.assertRaisesRegex(launch.LaunchError, message):
+                launch.ensure_viewer(self.desk, self.port, None, lambda *_:None,
+                                     viewer=str(self.fixed), started=lambda _:333, **proof)
+
+    def test_copied_receipt_and_same_release_cannot_cross_designated_desk(self):
+        other = self.root/'other-desk'
+        copied = launch.record_path(other)
+        copied.parent.mkdir(parents=True)
+        copied.write_bytes(launch.record_path(self.desk).read_bytes())
+        self.assertTrue(launch.serving_desk_identity(self.port,self.desk))
+        self.assertFalse(launch.serving_desk_identity(self.port,other))
+        with self.assertRaisesRegex(launch.LaunchError,'exact desk'):
+            launch.ensure_viewer(other,self.port,None,lambda *_:None,viewer=str(self.fixed),
+                started=lambda _:333,owns_listener=lambda *_:True)
+
+    def test_new_port_cannot_duplicate_another_recorded_live_viewer(self):
+        with self.assertRaisesRegex(launch.LaunchError,'recorded port'):
+            launch.ensure_viewer(self.desk,self.port+1,None,lambda *_:None,viewer=str(self.fixed),
+                started=lambda _:333,spawn=lambda *_:self.fail('must not create another'))
+
+    def test_fresh_launch_cannot_open_a_port_race_winner(self):
+        answers = iter([False, True])
+        former = launch.record_path(self.desk)
+        former.unlink()
+        with self.assertRaisesRegex(launch.LaunchError,'listener does not belong'):
+            launch.ensure_viewer(self.desk,self.port,None,lambda *_:None,viewer=str(self.fixed),
+                spawn=lambda *_:123,answers=lambda _:next(answers),free=lambda _:True,
+                started=lambda _:333,owns_listener=lambda *_:False)
+        self.assertEqual(launch.read_record(self.desk)['pid'],123)
+
+    def test_shared_pointer_validates_current_actual_manifest_not_old_record(self):
+        current = self.fixed.parent
+        pointer = {'release': self.fixed.name, 'commit': self.pin['commit'], 'manifestSha256': self.pin['sha256']}
+        (current/'current.json').write_text(json.dumps(pointer), encoding='utf8')
+        record = launch.record_path(self.desk)
+        data = launch.read_record(self.desk)
+        data.update(viewer_current=str(current), viewer=None, viewer_manifest=None)
+        record.write_text(json.dumps(data), encoding='utf8')
+        opts = dict(viewer_current=str(current), started=lambda _:333, owns_listener=lambda *_:True)
+        self.assertEqual(launch.ensure_viewer(self.desk,self.port,None,lambda *_:None, **opts), 'reused')
+        next_release = current/'next'
+        shutil.copytree(self.fixed, next_release)
+        manifest = next_release/'viewer-release.json'
+        candidate = json.loads(manifest.read_text(encoding='utf8'))
+        candidate['sourceCommit'] = 'b'*40
+        manifest.write_text(json.dumps(candidate), encoding='utf8')
+        pointer.update(release='next', commit='b'*40, manifestSha256=hashlib.sha256(manifest.read_bytes()).hexdigest())
+        (current/'current.json').write_text(json.dumps(pointer), encoding='utf8')
+        with self.assertRaisesRegex(launch.LaunchError,'release selection'):
+            launch.ensure_viewer(self.desk,self.port,None,lambda *_:None, **opts)
 
     def test_preview_switch_refuses_control_and_fixed_port(self):
         with self.assertRaises(SystemExit): desk_view.main(['--root',str(self.desk),'--serve','--open-preview','--control','--port','0'])

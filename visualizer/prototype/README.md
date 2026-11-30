@@ -147,7 +147,7 @@ Reproduce the combined checks with `qa/polish-bc-qualify.py` groups `regression`
 
 ## Automatic closeups (D1 / P34)
 
-The header's **Auto closeups** button controls occasional camera visits independently of **Cinema**. Automatic closeups are on initially and the choice persists with appearance preferences. Reduced motion pauses them, including an operating-system preference even if the demonstration checkbox is off. The button shows the paused state; its saved preference is retained.
+The ordinary live and disconnected Workshop uses a fixed wide scene regardless of **Cinema**, writing phase or Work-panel visibility. Automatic closeups are available only in the separate Animation Test Studio; the normal **View** panel does not offer them. In Studio, a rehearsal can prime the camera explicitly. The operating-system reduced-motion preference still prevents camera motion.
 
 The workstation stays wide for at least 20 seconds initially and at least 55 seconds between visits. Normal-speed writing has a short 650 ms approach, 550 ms hold and 650 ms return, beginning only after the first landed nib. Safe duck, keepsake, wrist and registered window moments use an 850 ms approach, 2.2-second hold and 1.05-second return. Every occurrence is consumed once; an event skipped during a quiet interval does not queue for later replay. Cast-specific fixed compositions retain the face/optic, hands, paper or object. The window composition includes the surrounding architecture.
 

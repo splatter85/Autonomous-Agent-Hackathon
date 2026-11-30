@@ -156,6 +156,12 @@ def confirms_enrollment_access(role: str, reply: str | None) -> bool:
         return False
     if re.fullmatch(rf'(?:{role}: enrolled[.] )?No access problem[.]?', lines[-1], re.IGNORECASE):
         return True
+    # Some native clients join the Director's two status lines. Accept only the exact
+    # positive status form observed in a completed enrollment; no free-text substring match.
+    if role == 'director':
+        return bool(re.fullmatch(
+            r'Director \(ETHOS Director v15\) Read both files; Run is off with owner hold in place, '
+            r'no work started[.] No access problem[.]?', ' '.join(' '.join(lines).split()), re.IGNORECASE))
     if role != 'intake':
         return False
     hold = (r'No access problem\s+[-\u2013\u2014]\s+Run is off, no item is opened, '
@@ -743,7 +749,8 @@ class Start:
         for role, reply in replies.items():
             problem = access_problem(reply)
             if problem or not confirms_enrollment_access(role, reply):
-                problems[role] = problem or 'missing a current enrollment reply confirming access'
+                problems[role] = problem or ('the current enrollment reply did not match the access confirmation format'
+                                             if reply else 'missing a current enrollment reply confirming access')
         for role in ROLES:
             self.note(f'{role} replied: {(self.report["replies"][role] or "(no reply text stored)")[:300]}')
         self.report['access_problems'] = problems

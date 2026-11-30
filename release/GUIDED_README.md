@@ -15,3 +15,5 @@
 **Can't find Intake?** It is a fourth role, not the Worker. On Hermes it may be in a dedicated profile rather than the default sidebar. Use the specific location shown for your desk; don't delete or overwrite another desk's profile to make it appear.
 
 **Stuck or looking for the original?** [Original ZIP instructions, what went wrong, and an agent repair prompt](docs/POST-SUBMISSION-INSTALLER.md). [Qualification checklist and limits](docs/GUIDED-SETUP-QUALIFICATION.md).
+
+[Viewer feature and timing checks](docs/GUIDED-VIEWER-FEATURES.md) | [What actually passed on LivingRoom](docs/GUIDED-LIVINGROOM-VERIFICATION.md)

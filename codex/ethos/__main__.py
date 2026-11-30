@@ -66,6 +66,13 @@ def main(argv=None):
         authority = OwnerAuthority(runtime, key)
     if args.action == "serve":
         runtime.mkdir(parents=True, exist_ok=True)
+        from .guided_routes import COORD, read as guided_plan
+        if runtime == repo / COORD / "desk" and guided_plan(repo) is not None:
+            from tools.judge_setup import verify_mailpit_receipt
+            try:
+                verify_mailpit_receipt(None, args.smtp_port)
+            except ValueError as exc:
+                parser.error(str(exc))
         from tools.guided_native import find_cli
         executable = args.codex if args.codex else find_cli()[0]
         Desk(

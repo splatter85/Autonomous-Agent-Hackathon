@@ -1,7 +1,8 @@
 import {installReceivingEquipment,MACHINE_CHOICES,PIPE_CHOICES,RECEIVING_STYLE_PRESETS,DEFAULT_RECEIVING_STYLE_PRESET} from './receiving-equipment.mjs';
 import {createReceivingDelivery} from './receiving-delivery.mjs';
-import {arrivalFromObservation} from './receiving-arrivals.mjs';
+import {arrivalFromObservation,createReceiptPresentation} from './receiving-arrivals.mjs';
 import {createObservedPaper} from './observed-paper.mjs';
+import {createIntakeLamp,paintIntakeLamp} from './intake-lamp.mjs';
 import {observedDispatchFrame} from './observed-dispatch.mjs';
 import {COURIER_VARIANTS} from './receiving-couriers.mjs';
 import {createEntertainmentDirector,createDiscoveryJournal,createEncounterTracker,mountDiscoveryJournal,officeDiscovery} from './entertainment-director.mjs';
@@ -26,7 +27,7 @@ import {mountScrubber} from './animation-scrubber.mjs';
 import {solveContact,elbowOutward,pixelContact,propAtGrip,routePoint,smoothstep,penGripAtNib,
  PEN_PINCH as penPinch,writingPenAngles} from './motion.js';
 import {createObservationState,importObservationText,MAX_OBSERVATION_BYTES,observationView} from './observations.js';
-import {createIdlePerformance,ambientEvidence as idleEvidence,workPace,createCastRotation} from './c18-idle.mjs';
+import {createIdlePerformance,ambientEvidence as idleEvidence,lifeEvidence,workPace,createCastRotation} from './c18-idle.mjs';
 import {projectDemoWork,projectObservedWorkPage,projectStatusWorkPage,OBSERVATION_PAGE_SIZE,compactWorkTitle,expandedWorkDetails,workRecordDetails} from './work-list.js';
 import {projectDeskOrders,WORK_LIST_PATH} from './desk-orders.mjs';
 import {mountDeskCalendar} from './desk-calendar.mjs';
@@ -245,27 +246,17 @@ const dj=STUDIO_MODE?silentStudioDj():createAutomaticDj({onStatus(status){
 }});
 const visualTrace=[];
 let receivingSample=null,receivingOverlay={},receivingSerial=0,lastReceivingAcknowledgment=null;
-const presentingIntake = new Set();
-let intakeLamp=null, intakeLabel=null;
+const presentingIntake=createReceiptPresentation({onStart:observedPaper.deliveryStarted,onEnd:observedPaper.deliveryEnded});
+const intakeDeliveryPending=item=>presentingIntake.pending(item);
+const sampleIntakeLamp=createIntakeLamp();
+let intakeLamp=null;
 function drawIntakeActivity(){
- if(!attachedSource||STUDIO_MODE)return;
- const reading=feedStatus==='current'&&observation?.intakeActivity;
- const phase=reading&&reading.deadline>Date.now()&&observation.receivedItems?.includes(reading.item)&&
-  !document.hidden&&!$('#hide-art').checked&&!['stopped','stopped.owner'].includes(observation.phase)&&
-  !presentingIntake.has(reading.item)?reading.phase:'';
+ if(STUDIO_MODE)return;
  intakeLamp??=svg.querySelector('[data-indicator="intake-lamp"]');
  if(!intakeLamp)return;
- const steady=$('#reduced-motion').checked;
- const display=phase?'inline':'none';
- if(intakeLamp.getAttribute('display')!==display)intakeLamp.setAttribute('display',display);
- if(intakeLamp.dataset.intakePhase===phase&&intakeLamp.dataset.intakeSteady===String(steady))return;
- intakeLamp.dataset.intakePhase=phase;intakeLamp.dataset.intakeSteady=String(steady);
- if(!intakeLabel){
-  intakeLabel=svg.ownerDocument.createElementNS('http://www.w3.org/2000/svg','text');
-  intakeLabel.setAttribute('data-intake-phase-label','');intakeLabel.setAttribute('text-anchor','middle');
-  intakeLabel.setAttribute('x','0');intakeLabel.setAttribute('y','27');intakeLamp.append(intakeLabel);
- }
- intakeLabel.textContent={reading:'Intake reading',waiting:'Awaiting Intake',checked:'Intake checked',flagged:'Intake flagged'}[phase]??'';
+ paintIntakeLamp(intakeLamp,sampleIntakeLamp({source:attachedSource,status:feedStatus,observation,state,epoch,
+  hidden:document.hidden||$('#hide-art').checked,reduced:$('#reduced-motion').checked,
+  deliveryPending:intakeDeliveryPending}));
 }
 const receivingEquipment=installReceivingEquipment(svg);
 const receiving=createReceivingDelivery({scene,equipment:receivingEquipment,
@@ -441,11 +432,11 @@ function renderRig(){
 }
 function cancelWardrobe(){countryWardrobe.cancel();wardrobeOverlay={};wardrobeBasePose=null;studioWardrobe=null;}
 function wardrobeSnapshot(){return studioWardrobe?{...countryWardrobe.snapshot(),elapsedMs:Math.max(0,animationTime-studioWardrobe.start),error:studioWardrobe.error??null}:null;}
-function cancelLife({preserveDesk=false,workInterrupt=false}={}){
+function cancelLife({preserveDesk=false,workInterrupt=false,preserveAmbientDue=workInterrupt}={}){
  const hadGroove=hasMusicGroove();
  clearDance(workInterrupt?'work-priority':'interruption');
  if(hadGroove)renderRig();
- interruptEntertainment(workInterrupt);
+ interruptEntertainment(preserveAmbientDue);
  const visible=Object.keys(lifeOverlay).length>0||Object.keys(deskOverlay).length>0||Object.keys(wardrobeOverlay).length>0;
  const keepHat=(preserveDesk||workInterrupt)&&countryWardrobe.snapshot().state==='worn'&&
   (!observation||!!attachedSource&&feedStatus==='current'&&observation.quality.activity==='current');
@@ -712,7 +703,8 @@ function openWorkInspection(facet='all',origin=null,{focusHeading=true}={}){
  // Consume the physical activation before restoring the wide camera.
  interruptPresentation('status-inspection',{force:true});
  physicalStatus.project({force:true});
- if(focusHeading){$('#work-heading').focus();$('#work-heading').scrollIntoView({block:'nearest'});}
+ // The Work overlay owns keyboard focus, not the page's scroll position.
+ if(focusHeading)$('#work-heading').focus({preventScroll:true});
  void pollDeskOrders();
 }
 function returnToWorkstation(origin){
@@ -725,7 +717,6 @@ function returnToWorkstation(origin){
  interruptPresentation('status-return',{force:true});physicalStatus.project({force:true});
  const destination=target?.isConnected&&!target.hidden&&target.getClientRects().length?target:svg;
  destination.focus({preventScroll:true});
- svg.scrollIntoView({block:'nearest'});
 }
 for(const button of statusButtons)listen(button,'click',()=>openWorkInspection(button.dataset.statusTarget,button));
 listen($('#inspect-work'),'click',event=>{
@@ -1082,7 +1073,8 @@ async function closeGrip(side,mode,token){await movePose({[side+'Grip']:mode,[si
 async function openGrip(side,token){await movePose({[side+'GripAmount']:0},220,token);showPose({[side+'Grip']:'open'});}
 function deskReset(){for(const n of Object.keys(held))detach(n);held={};hide('paper');hide('note');hide('cap');hide('incoming');put('queued',{visible:false,...A.intake,rotation:0,scale:1});scene.setPaperShape(0);scene.setInk(0);scene.setDocumentStamp('paper',null);scene.setDocumentStamp('note',null);put('stamp',{visible:true,...STAMP_REST});scene.setCapsuleGlint('intake',0);scene.setCapsuleGlint('outlet',0);scene.setCapsuleOpen(false);scene.setCapsuleLoaded(false);put('pen',{visible:true,...A.restingPen,scale:1});scene.placeProp('capsule',scene.storageLayer);put('capsule',{visible:true,...A.capsuleStorage,rotation:0,scale:1});}
 function canAnimateObservedPaper(){
- return attachedSource?.provenance==='producer'&&!document.hidden&&!paused&&!manualOverride&&
+ return attachedSource?.provenance==='producer'&&feedStatus==='current'&&
+  !['stopped','stopped.owner'].includes(observation?.phase)&&!document.hidden&&!paused&&!manualOverride&&
   !$('#reduced-motion').checked&&!$('#hide-art').checked;
 }
 function observedFoley(item,key,name,x,intensity){
@@ -1709,6 +1701,11 @@ async function connectObservationSource(){
   }
   const sourceStopped=['stopped','stopped.owner'].includes(observation.phase)&&observation.quality.activity==='current';
   const crossedStop=paperCuts.some(cut=>cut.quality.activity==='current'&&['stopped','stopped.owner'].includes(cut.phase));
+  const ambientHardStop=status!=='current'||(sourceStopped&&observation.phase==='stopped.owner')||
+   paperCuts.some(cut=>cut.quality.activity==='current'&&cut.phase==='stopped.owner');
+  // A hard source boundary discards the ambient schedule even if Run changes
+  // again before the next render frame; ordinary Run-off can have quiet life.
+  if(ambientHardStop)entertainmentDirector.interrupt();
   if(status!=='current'||sourceStopped||crossedStop){
    sound.cancelByPrefix('observed-');
    clearReceiving(sourceStopped||crossedStop?'source-stopped':'source-'+status,{forget:status==='connecting'});
@@ -1716,17 +1713,16 @@ async function connectObservationSource(){
    for(const occurrence of occurrences){
     const arrival=arrivalFromObservation(observation,{status,provenance:source.provenance,cue:occurrence});
     if(arrival&&!document.hidden&&!manualOverride&&!$('#hide-art').checked){
-     cancelLife({preserveDesk:true});if(deskSnapshot())interruptDesk();
+     cancelLife({preserveDesk:true,preserveAmbientDue:true});if(deskSnapshot())interruptDesk();
      const offer=receiving.offer(arrival);
      if(offer.accepted&&source.provenance==='producer'){
-      presentingIntake.add(arrival.item);
-      const receipt=observedPaper.deliveryStarted(arrival.item);
+      const registration=presentingIntake.start(arrival);
       void offer.done.then(result=>{
        if(disposed||attachedSource!==source)return;
-       presentingIntake.delete(arrival.item);
-       observedPaper.deliveryEnded(arrival.item,receipt,result.completed);
-       drawObservedPaper();
-       drawIntakeActivity();
+       if(presentingIntake.settle(arrival.id,registration,result.completed)){
+        drawObservedPaper();
+        drawIntakeActivity();
+       }
       });
      }
     }
@@ -1746,7 +1742,7 @@ async function connectObservationSource(){
    idlePerformance.cancel();
    sound.cancelDecorative();
    clearIdlePose();
-   cancelLife({preserveDesk:true});
+   cancelLife({preserveDesk:true,preserveAmbientDue:!ambientHardStop});
    if(motion.startsWith('Idle ·'))phase('Settled source observations');
   }
   observedPaper.observe(view,{status,animate:canAnimateObservedPaper(),time:animationTime,continuedFrom,paperCuts});
@@ -1993,6 +1989,7 @@ if(!STUDIO_MODE){
 for(const input of all('[data-sound-gain]'))listen(input,'input',()=>sound.setGain(input.dataset.soundGain,Number(input.value)/100));
 listen(document,'visibilitychange',()=>{
  ++presentationClock;sound.setHidden(document.hidden);
+ if(!document.hidden)observationFeed?.resumePresentation();
  if(attachedSource)drawObservedPaper();
  if(document.hidden){clearMusicMotion();if(STUDIO_MODE)studioRuntime?.api.command('stop');clearReceiving('hidden');interruptPresentation('hidden',{force:true});idlePerformance.cancel();cancelLife();mechanical.clear();polish.clear();clearAtmosphere();microOverlay={};sound.setAmbientRoom(null);dj.clearDuck();}
  else void settleCharacterChoice(false);
@@ -2063,6 +2060,7 @@ function idleFrame(now){
   highWorkload:workshopPressure>.3||extraIntakeBusy||receiving.pendingCount>1,
   competing:!$('#office-life').checked||countryWardrobe.snapshot().handling||!!(receivingContext.foreground||receivingContext.background||receivingContext.scoreboard?.phase!=='absent'||deskSnapshot()),
   cameraBusy:presentationCamera.snapshot().phase!=='wide',allowCamera:!busy||!held.paper&&!held.pen});
+ if(presentingIntake.step(receivingSample)){drawObservedPaper();drawIntakeActivity();}
  if(previousReceiving&&!receivingSample)void settleCharacterChoice(false);
  const freshIdle=!paperOwnsForeground()&&idleEvidence({observation,feedCurrent:!!attachedSource&&feedStatus==='current',demoState:state});
  let deskActive=sampleDesk();
@@ -2099,11 +2097,12 @@ function idleFrame(now){
  }
  const anchors=rig.getAnchors(),neck=anchors.sceneNeck??{x:768,y:450};
  if(life.snapshot().pending||lastOffice.foreground)clearMusicMotion({render:false});
- const lifeSample=life.sample(animationTime,{pose,character,room,resolveContact:rig.solveDecorativeContact,solveHand:solveWorkerContact,attachments:getWorkerAttachments(),country,headwearOccupied:wardrobe.state!=='absent',scope,enabled:$('#office-life').checked&&!manualOverride,reduced:$('#reduced-motion').checked,hidden:document.hidden,paused,stopped:demoTransport==='stopped',fresh:!observation||freshIdle,busy:busy||(!!observation&&!freshIdle),handsFree:handsFree&&!deskActive&&!wardrobe.handling,pressure:workshopPressure,automatic:false,admit:!musicPerformance.snapshot().active&&!wardrobe.handling&&!receivingSample&&!deskActive&&!lastWindow?.event&&!idlePerformance.ownsPen,crown:{x:neck.x,y:neck.y-({pixel:227,nexus:150,atlas:81,aureus:106}[character])}});
+ const lifeSample=life.sample(animationTime,{pose,character,room,resolveContact:rig.solveDecorativeContact,solveHand:solveWorkerContact,attachments:getWorkerAttachments(),country,headwearOccupied:wardrobe.state!=='absent',scope,enabled:$('#office-life').checked&&!manualOverride,reduced:$('#reduced-motion').checked,hidden:document.hidden,paused,...lifeEvidence({observation,feedCurrent:!!attachedSource&&feedStatus==='current',freshIdle,busy,stopped:demoTransport==='stopped'}),handsFree:handsFree&&!deskActive&&!wardrobe.handling,pressure:workshopPressure,automatic:false,admit:!musicPerformance.snapshot().active&&!wardrobe.handling&&!receivingSample&&!deskActive&&!lastWindow?.event&&!idlePerformance.ownsPen,crown:{x:neck.x,y:neck.y-({pixel:227,nexus:150,atlas:81,aureus:106}[character])}});
  lifeOverlay=lifeSample.pose;
  if(hadLife||Object.keys(lifeOverlay).length)renderRig();
  const officeTask=lifeSample.foreground??lifeSample.background;
- encounter.sample('office',officeDiscovery(officeTask),officeTask,animationTime);
+ if(encounter.sample('office',officeDiscovery(officeTask),officeTask,animationTime)&&officeTask.kind==='birthday')
+  life.recordBirthday(officeTask.id);
  const eligible=!wardrobe.handling&&!STUDIO_MODE&&$('#idle-motion').checked&&!receivingSample&&!manualOverride&&!busy&&freshIdle&&!Object.keys(held).length&&!deskActive;
  const officeQuiet=!wardrobe.handling&&lifeSample.scoreboard?.phase==='absent'&&!lifeSample.foreground&&!lifeSample.background&&!lifeSample.reaction;
  updateAtmosphere(dt,atmosphereEnabled,!musicPerformance.snapshot().active&&!receivingSample&&ambientIdle&&!busy&&handsFree&&officeQuiet&&!deskActive&&!idlePerformance.ownsPen&&!life.snapshot().pending);

@@ -67,7 +67,7 @@ Save the run trace and model usage for each build stage. Track the total build c
 
 ## Visualizer
 
-The Operator's Workshop shows four selectable robots at the same desk in two rooms. Expand an assignment in the Work list to read its history. A green check marks completion, and an amber triangle marks an unresolved review. The preview plays demonstration work cycles and has no live runtime connection.
+The Operator's Workshop shows four selectable Worker robots at the same desk in four rooms, with separate equipment and finish controls. Expand an assignment in the Work list to read its history. A green check marks completion, and an amber triangle marks an unresolved review. The disconnected preview plays demonstration work cycles and has no live runtime connection. See the [Viewer feature and trigger matrix](docs/GUIDED-VIEWER-FEATURES.md) for the difference between a live desk, the disconnected preview and Animation Test Studio.
 
 From the repository root, start a local static server.
 

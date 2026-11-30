@@ -40,6 +40,35 @@ export function arrivalFromObservation(view, {status, provenance, cue} = {}) {
   };
 }
 
+/** An accepted carrier owns the timing, not the work facts. A courier's handoff
+ * ends when the last of the sheet enters Intake, not when the courier exits.
+ * The registration object also fences late promises after a reset/rebind. */
+export function createReceiptPresentation({onStart, onEnd}) {
+  const waiting = new Map();
+  function settle(id, registration, completed) {
+    if (!registration || waiting.get(id) !== registration) return false;
+    waiting.delete(id);
+    onEnd(registration.item, registration.token, completed === true);
+    return true;
+  }
+  return {
+    start({id,item}) {
+      const registration = {item, token:onStart(item)};
+      waiting.set(id, registration);
+      return registration;
+    },
+    settle,
+    step(frame) {
+      return frame?.route === 'desk-drop' && frame.paper?.owner === 'intake' &&
+        settle(frame.id, waiting.get(frame.id), true);
+    },
+    pending(item) { return [...waiting.values()].some(registration => registration.item === item); },
+    clear() {
+      for (const [id, registration] of waiting) settle(id, registration, false);
+    }
+  };
+}
+
 /** Coalescing discards optional animation, never a source fact. IDs are retained
  * even when saturated or canceled, so a later callback cannot replay them. */
 export function createArrivalQueue({limit = 6, maxSeen = 2048} = {}) {

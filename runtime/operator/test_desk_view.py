@@ -192,6 +192,42 @@ class DeskViewBase(unittest.TestCase):
 
 
 class DeskFacts(DeskViewBase):
+    def test_intake_indicator_requires_fresh_monitor_and_matching_capture(self):
+        d = self.desk
+        init_desk(d)
+        number = '000005'
+        put(d / 'inbox' / number / 'source.json', json.dumps({
+            'number': number, 'source': 'mailpit', 'received_utc': '2026-11-29T01:00:00Z',
+            'subject': MARK}))
+        edit_objectives(d, lambda doc: doc.update(run={'enabled': True, 'owner_hold': False, 'set_by': 'setup'}))
+
+        def activity(phase, execution, *, age=1, heartbeat_age=0, seen_after_heartbeat=False, guarded=True):
+            now = time.time()
+            put(d / '.monitor' / 'monitor.json', json.dumps({
+                'state': 'running', 'guarded': guarded, 'at': now - heartbeat_age,
+                'records': {'intake': {'execution': execution,
+                    'intake_activity': {'item': number, 'phase': phase,
+                                        'at': now + 0.1 if seen_after_heartbeat else now - age}}}}))
+            return desk_view.read_desk(d)[1].get('intakeActivity')
+
+        live = activity('reading', 'active')
+        self.assertEqual(live['phase'], 'reading')
+        self.assertEqual(live['item'], number)
+        self.assertNotIn(MARK, json.dumps(live))
+        self.assertEqual(activity('waiting', 'idle')['phase'], 'waiting')
+        self.assertIsNone(activity('reading', 'idle'))
+        self.assertIsNone(activity('reading', 'active', heartbeat_age=24))
+        self.assertIsNone(activity('reading', 'active', age=24))
+        self.assertIsNone(activity('reading', 'active', seen_after_heartbeat=True))
+        self.assertIsNone(activity('reading', 'active', guarded=False))
+
+        put(d / 'review-pile' / f'{number}-inspection.md', MARK)
+        self.assertEqual(activity('checked', 'idle')['phase'], 'flagged')
+        edit_objectives(d, lambda doc: doc.update(run={'enabled': False, 'owner_hold': False, 'set_by': 'setup'}))
+        self.assertIsNone(activity('reading', 'active'))
+        edit_objectives(d, lambda doc: doc.update(run={'enabled': False, 'owner_hold': True, 'set_by': 'owner'}))
+        self.assertIsNone(activity('checked', 'idle'))
+
     def test_hostile_desk_maps_to_vocabulary_and_leaks_nothing(self):
         self.hostile_desk()
         mail = FakeMailpit([f'reply-1-{MARK}@desk.test', f'inbound-{MARK}@evil.test'])

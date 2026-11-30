@@ -574,10 +574,18 @@ def feed_locked(desk, schedule_path, log, items, built, plan, unsupported, host,
         append(log, event='stopped', reason=reason)
         return 2
     capacity = next((r for r in rows if r.get('event') == 'capacity'), None)
-    if max_pending is not None and capacity is None:
+    if (max_pending is not None or backlog_cap is not None) and capacity is None:
         pending, terminal = feed_state.workload(desk)
         capacity = append(log, event='capacity', pending=pending, terminal=terminal,
                           previous_labels=sorted(done))
+    def outstanding_work():
+        pending, terminal = feed_state.workload(desk)
+        sent = reserved_labels(read_log(log))
+        own = len(sent - set(capacity['previous_labels']))
+        # Reserve capacity for delivered mail or drops not imported yet, and for
+        # attempts whose result was uncertain. Never resend to fill the gap.
+        reserved = capacity['pending'] + own - max(0, terminal - capacity['terminal'])
+        return max(pending, reserved)
     last_send = max((r.get('dispatch_at', 0) for r in rows
                      if type(r.get('dispatch_at')) in (int, float)), default=0)
     for target, data, _ in plan:
@@ -607,13 +615,7 @@ def feed_locked(desk, schedule_path, log, items, built, plan, unsupported, host,
                     sleep(min(poll, max(0.0, earliest - clock())))
                     continue
                 if max_pending is not None:
-                    pending, terminal = feed_state.workload(desk)
-                    sent = reserved_labels(read_log(log))
-                    own = len(sent - set(capacity['previous_labels']))
-                    # Reserve capacity for delivered mail not imported yet. Persisted baseline
-                    # and attempt rows keep this reservation across a feeder restart.
-                    reserved = capacity['pending'] + own - max(0, terminal - capacity['terminal'])
-                    outstanding = max(pending, reserved)
+                    outstanding = outstanding_work()
                     if outstanding >= max_pending:
                         message = f'Waiting for the desk ({outstanding} pending, limit {max_pending})'
                         if waiting_reason != message:
@@ -627,9 +629,9 @@ def feed_locked(desk, schedule_path, log, items, built, plan, unsupported, host,
                 break
             if backlog_cap is not None:
                 # A fixed input timeline is never delayed for queue pressure; it ends at the cap instead.
-                pending, _ = feed_state.workload(desk)
-                if pending >= backlog_cap:
-                    raise BacklogCapped(f'backlog-capped: {pending} desk items waiting (cap {backlog_cap}); '
+                outstanding = outstanding_work()
+                if outstanding >= backlog_cap:
+                    raise BacklogCapped(f'backlog-capped: {outstanding} desk items waiting (cap {backlog_cap}); '
                                         'no further item is sent')
             if waiting_reason and admitted_epoch is not None:
                 feed_state.status(log.parent, 'running')

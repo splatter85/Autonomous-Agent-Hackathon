@@ -45,6 +45,14 @@ export function restingEvidence({observation,feedCurrent=false}={}) {
 }
 export const ambientEvidence = args => idleEvidence(args) || restingEvidence(args);
 
+// A current but occupied desk may retain a witnessed completion until a quiet
+// window. An imported, stale, or explicitly owner-stopped desk cannot do so.
+export const lifeEvidence = ({observation,feedCurrent=false,freshIdle=false,busy=false,stopped=false}={})=>({
+  fresh: !observation || (feedCurrent === true && observation.quality?.activity === 'current'),
+  busy: busy || (!!observation && !freshIdle),
+  stopped: stopped || observation?.phase === 'stopped.owner'
+});
+
 // This multiplier only changes presentation intervals during actual work.
 export function workPace({observation,feedCurrent=false,demoState}={}) {
   let pending;

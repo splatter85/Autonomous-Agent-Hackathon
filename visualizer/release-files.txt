@@ -67,6 +67,7 @@ prototype/music-setup.html
 prototype/observation-feed.mjs
 prototype/observation-source.json
 prototype/observations.js
+prototype/intake-lamp.mjs
 prototype/observed-paper.mjs
 prototype/observed-dispatch.mjs
 prototype/office-comedy.mjs

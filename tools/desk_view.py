@@ -453,6 +453,9 @@ def _mailpit(mailpit, facts, state):
             state['mail']['repliesFound'] = len(delivered)
 
 
+INTAKE_ACTIVITY_TTL = 22  # seconds; keep the optional indication bounded to verified evidence
+
+
 def _monitor(desk, state, facts):
     monitor = _json(desk, '.monitor/monitor.json')
     supervisor = _json(desk, '.monitor/supervisor.json')
@@ -477,14 +480,18 @@ def _monitor(desk, state, facts):
         if (monitor.get('state') == 'running' and monitor.get('guarded') is True
                 and phase in ('reading', 'waiting', 'checked') and isinstance(item, str) and NUMBER.fullmatch(item)
                 and intake.get('execution') in (('active', 'unknown') if phase == 'reading' else ('idle',))
-                and type(seen) in (int, float) and math.isfinite(seen) and 0 <= now-seen < 22
+                and type(at) in (int, float) and math.isfinite(at) and 0 <= now-at < INTAKE_ACTIVITY_TTL
+                and type(seen) in (int, float) and math.isfinite(seen) and 0 <= now-seen < INTAKE_ACTIVITY_TTL
+                and seen <= at
                 and state['run'][0] not in ('owner-stop', 'unknown')
+                and _dict(facts.get('activity')).get('phase') not in ('stopped', 'stopped.owner')
+                and item in facts.get('received', ())
                 and _capture(desk, item) is not None
                 and (phase != 'waiting' or item in (_names(desk, 'inbox', dirs=True) or ())
                      and complete_order(desk, item) not in ('yes', 'no'))):
             flagged = any(review.startswith(f'r-{item}-') for review in facts.get('reviews', []))
             state['intake_activity'] = {'phase': 'flagged' if flagged else phase, 'item': item,
-                                        'observedUntil': utc_stamp(int((seen+22)*1000))}
+                                        'observedUntil': utc_stamp(int((seen+INTAKE_ACTIVITY_TTL)*1000))}
     if isinstance(supervisor, dict):
         out['supervisor'] = _word(supervisor.get('state'), 'process')
     if isinstance(receipts, dict):

@@ -56,6 +56,9 @@
     "codex/tools/guided_native.py",
     "codex/tools/judge_setup.py",
     "docs/GUIDED-SETUP-QUALIFICATION.md",
+    "docs/GUIDED-LIVINGROOM-VERIFICATION.md",
+    "docs/GUIDED-VIEWER-FEATURES.md",
+    "docs/GUIDED-VIEWER-SOAK.md",
     "docs/POST-SUBMISSION-INSTALLER.md"
   ],
   "mappedFiles": {

@@ -57,7 +57,7 @@ export function createObservedPaper(anchors){
   prior=view;front=null;jobs.clear();receipts.clear();finished.length=0;
   if(isActive(view)){
    const job=admit(view.activeItem,view.phase==='working'?'writing':'settled');
-   job.working=view.phase==='working';job.witnessed=false;
+   job.working=view.phase==='working';job.reviewing=view.phase==='reviewing';job.witnessed=false;
   }
  }
  function admit(item,stage,index=0,required=false){
@@ -70,7 +70,7 @@ export function createObservedPaper(anchors){
    if(!spare||(stage==='print'&&!required))return null;
    jobs.delete(spare.item);
   }
-  job={item,stage,index,at:null,working:false,complete:false,completedAt:null,witnessed:true,cues:new Set()};
+  job={item,stage,index,at:null,working:false,reviewing:false,complete:false,completedAt:null,witnessed:true,cues:new Set()};
   jobs.set(item,job);
   return job;
  }
@@ -116,12 +116,16 @@ export function createObservedPaper(anchors){
    const pickup=working&&currentQueue(last)&&currentQueue(view)&&oldPending.includes(active)&&!pending.includes(active);
    let job=jobs.get(active);
    if(!job){
-    const stage=!working?'settled':receipts.has(active)?'print':pickup?'handoff':'writing';
+    const stage=receipts.has(active)?'print':!working?'settled':pickup?'handoff':'writing';
     job=admit(active,stage,pickup?oldPending.length-1:0,true);
    }
    if(job){
     job.waiting=false;
-    if(!working){job.stage='settled';job.at=null;}
+    if(!working){
+     // A reviewing role proves a settled inspection, not that the original
+     // carrier already emptied or that the Worker wrote a completed report.
+     if(!['print','tray','handoff'].includes(job.stage)){job.stage='settled';job.at=null;}
+    }
     else if(job.stage==='settled'||(job.stage==='handoff'&&!currentQueue(view))||
       (['print','tray'].includes(job.stage)&&pending.includes(active))){
      // The current source still lists this item in the queue. It does not
@@ -129,6 +133,7 @@ export function createObservedPaper(anchors){
      job.stage='writing';job.at=null;
     }
     job.working=working;
+    job.reviewing=!working;
    }
   }
   for(const [id,job] of jobs){
@@ -142,7 +147,7 @@ export function createObservedPaper(anchors){
     if(job.stage==='writing')job.at=null;
     continue;
    }
-   if(!pending.includes(id)||job.working){jobs.delete(id);receipts.delete(id);}
+   if(!pending.includes(id)||job.working||job.reviewing){jobs.delete(id);receipts.delete(id);}
   }
   prior=view;
  }
@@ -167,7 +172,7 @@ export function createObservedPaper(anchors){
   const current=jobs.get(front);
   if(current&&!current.waiting&&current.stage!=='tray')return current;
   const candidates=[...jobs.values()].filter(j=>!j.waiting);
-  const job=candidates.find(j=>j.complete||j.working||j.stage==='settled')??
+  const job=candidates.find(j=>j.complete||j.working||j.reviewing||j.stage==='settled')??
    candidates.find(j=>j.stage==='print'&&!receipts.get(j.item)?.waiting)??(current?.waiting?null:current);
   front=job?.item??null;
   return job;
@@ -192,7 +197,7 @@ export function createObservedPaper(anchors){
     job.stage='tray';job.at+=PRINT_MS;
    }
    if(job.stage==='tray'){
-    if(!job.working&&!job.complete)return {stage:'tray',item,paper:intakeSheetPose(anchors.intake,job.index)};
+    if(!job.working&&!job.reviewing&&!job.complete)return {stage:'tray',item,paper:intakeSheetPose(anchors.intake,job.index)};
     job.stage='handoff';job.at=time;
    }
    if(job.stage==='handoff'){
@@ -205,7 +210,7 @@ export function createObservedPaper(anchors){
       rotation:-14*Math.sin(Math.PI*travel),tray:1-travel};
      return {stage:'handoff',item,paper,reach,travel};
     }
-    job.stage=job.working?'writing':'dispatch';job.at+=HANDOFF_MS;
+    job.stage=job.working?'writing':job.complete?'dispatch':'settled';job.at+=HANDOFF_MS;
    }
    if(job.stage==='settled'&&!job.complete)return {stage:'settled',paper:mat};
    if(job.stage==='writing'){

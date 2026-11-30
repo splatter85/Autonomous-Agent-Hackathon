@@ -185,6 +185,7 @@ export function createObservationFeed(settings, {
   let pending = null;
   let pollTimer = null;
   let expiryTimer = null;
+  let settleNext = false;
 
   function getState() {
     const view = accepted && observationView(observation);
@@ -288,7 +289,10 @@ export function createObservationFeed(settings, {
         packets = packets.slice(boundary);
       }
       let next = observation;
-      let collectCues = !!accepted && status === 'current' && observation.synchronized;
+      // A sleeping tab/process can wake before an already-due expiry timer.
+      // Catch up to facts without portraying missed actions as new work.
+      let collectCues = !!accepted && accepted.expires > now() && !settleNext &&
+        status === 'current' && observation.synchronized;
       if (data.recheckpoint && packets[0].seq > (observation.cursor ?? -1)) {
         next = recheckpointObservation(observation, packets[0]);
         collectCues = false; // A covering jump is catch-up, not a current arrival.
@@ -315,6 +319,7 @@ export function createObservationFeed(settings, {
       accepted = {text, generated: data.generated, expires: data.expires,
         generatedAt: data.generatedAt, expiresAt: data.expiresAt, workRecords: data.workRecords,deskTotals:data.deskTotals,
         intakeActivity: data.intakeActivity};
+      settleNext = false;
       workRecordsCurrent = next.synchronized && data.workRecords !== null;
       scheduleExpiry(id);
       const nextStatus = !next.synchronized || Object.values(next.quality).includes('stale') &&
@@ -357,5 +362,15 @@ export function createObservationFeed(settings, {
     status = accepted ? 'stale' : 'unavailable';
   }
 
-  return {start, stop, getState};
+  function resumePresentation() {
+    if (!running) return;
+    settleNext = true;
+    if (accepted && accepted.expires <= now()) markStale();
+    if (!pending) {
+      clearTimer(pollTimer);
+      void poll(generation);
+    }
+  }
+
+  return {start, stop, getState, resumePresentation};
 }

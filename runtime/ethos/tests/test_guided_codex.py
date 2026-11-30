@@ -125,6 +125,51 @@ class CodexWizardTests(unittest.TestCase):
         self.assertIn("No verified archive",got["message"])
         self.assertIsNone(routes.read(self.root))
 
+    def test_mailpit_receipt_refuses_stale_process_and_foreign_ports_before_connecting(self):
+        from tools import guided_native
+        desk=self.home/"desk"; desk.mkdir(parents=True)
+        with patch.object(guided_native,"process_started",return_value=55):
+            c.judge.note_mailpit(4242,28025,21125)
+            with patch.object(guided_native,"owns_loopback_ports",return_value=True) as owns:
+                self.assertEqual(c.judge.verify_mailpit_receipt(28025,21125)["pid"],4242)
+                owns.assert_called_with(4242,(28025,21125))
+                with self.assertRaisesRegex(ValueError,'Dedicated Mailpit'):
+                    c.judge.verify_mailpit_receipt(28026,21125)
+            with (patch.object(guided_native,"owns_loopback_ports",return_value=False),
+                  patch.object(c.judge.http.client,"HTTPConnection") as connect):
+                with self.assertRaisesRegex(ValueError,'Dedicated Mailpit'):
+                    c.judge.check_mailpit(28025,21125)
+                connect.assert_not_called()
+        with (patch.object(guided_native,"process_started",return_value=71),
+              patch.object(guided_native,"owns_loopback_ports",return_value=True)):
+            with self.assertRaisesRegex(ValueError,'Dedicated Mailpit'):
+                c.judge.verify_mailpit_receipt(28025,21125)
+
+    def test_mailpit_receipt_does_not_accept_copied_desk(self):
+        from tools import guided_native
+        (self.home/"desk").mkdir(parents=True)
+        with (patch.object(guided_native,"process_started",return_value=55),
+              patch.object(guided_native,"owns_loopback_ports",return_value=True)):
+            c.judge.note_mailpit(4242,28025,21125)
+            other=self.dir/"copy"/"codex"
+            new_home=other/routes.COORD
+            (new_home/"desk").mkdir(parents=True)
+            name=c.judge.MAIL_PIT_RECORD_FILE
+            (new_home/name).write_bytes((self.home/name).read_bytes())
+            with (patch.object(c.judge,"ROOT",other), patch.object(c.judge,"JUDGE_HOME",new_home),
+                  patch.object(c.judge,"RUNTIME",new_home/"desk")):
+                with self.assertRaisesRegex(ValueError,'Dedicated Mailpit'):
+                    c.judge.verify_mailpit_receipt(28025,21125)
+
+    def test_native_start_holds_before_session_if_mailpit_check_fails(self):
+        with (patch.object(c.judge,"check_mailpit",side_effect=ValueError("wrong listener")),
+              patch.object(c.judge,"setup") as setup,
+              patch.object(c.judge,"Desk") as desk,
+              patch.object(c.judge.sys,"stderr")):
+            self.assertEqual(c.judge.main(["--start","--project","native-p1","--permissions",":sample"]),2)
+            setup.assert_not_called()
+            desk.assert_not_called()
+
     def test_pagination_cycles(self):
         server=Mock();server.request.return_value={"data":[],"nextCursor":"repeats"}
         with self.assertRaisesRegex(ValueError,"incomplete"):

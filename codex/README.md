@@ -87,7 +87,8 @@ use scoped broker tools and a read-only native configuration. See
    sample uses `:danger-full-access`. The signed Run in step 5 is a separate
    owner authorization and is not implied by setup readiness.
    This checks the project root, an empty Mailpit HTTP listing, and an SMTP
-   greeting. Confirm both ports belong to the same dedicated Mailpit. Sign-in,
+   greeting. The launcher also verifies both listening ports are owned by
+   this exact desk's dedicated Mailpit process. Sign-in,
    model and permission availability are not established by this preflight.
    Enrollment checks the native route and permissions. Follow any failure
    guidance before continuing.

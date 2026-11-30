@@ -262,6 +262,32 @@ class MonitorTest(unittest.TestCase):
         self.assertEqual(second['action'], 'wait')
         self.assertEqual(gw2.submits, [])
 
+    def test_intake_activity_follows_native_admission_not_next_waiting_item(self):
+        self.desk()
+        self.item('000008')
+        first, waiting = self.once('intake')
+        self.assertEqual(waiting['intake_activity']['phase'], 'waiting')
+        self.assertEqual(waiting['intake_activity']['item'], '000008')
+        request = first.submits[0][1]['input_id']
+        self.item('000007')  # a changed spool candidate must not relabel the running turn
+        self.admission('adm-1', request, 'started', generation=1)
+        active, reading = self.once('intake', gw=FakeGateway(running=True))
+        self.assertFalse(active.submits)
+        self.assertEqual(reading['intake_activity']['item'], '000008')
+        self.assertEqual(reading['intake_activity']['phase'], 'reading')
+        self.admission('unbound-turn', 'unbound-request', 'started', generation=2)
+        _, ambiguous = self.once('intake', gw=FakeGateway(running=True))
+        self.assertNotIn('intake_activity', ambiguous)
+        with closing(sqlite3.connect(self.db)) as conn, conn:
+            conn.execute("delete from session_admissions where admission_id='unbound-turn'")
+            conn.execute("update session_admissions set status='terminal', outcome='completed' where admission_id='adm-1'")
+        _, checked = self.once('intake')
+        self.assertEqual(checked['intake_activity']['phase'], 'checked')
+        self.assertEqual(checked['intake_activity']['item'], '000008')
+        self.desk(run=False, hold=True)
+        _, stopped = self.once('intake')
+        self.assertNotIn('intake_activity', stopped)
+
     def test_transport_loss_keeps_the_persisted_input_and_never_resubmits_it(self):
         self.desk()
         self.item()

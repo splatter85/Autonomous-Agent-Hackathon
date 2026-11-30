@@ -10,6 +10,7 @@ import {CART_STORY,CART_STORY_DURATION,storyVariant} from './office-comedy.mjs';
 import {createDeskPopPerformance,DESK_POP_DURATION_MS,DESK_POP_SHOT_MS,DESK_POP_VARIANTS} from './desk-pop-shot.mjs';
 import {createDeskPopBoard} from './desk-pop-board.mjs';
 import {createRocketPerformance,ROCKET_MS} from './rocket-performance.mjs';
+import {BIRTHDAY_DISCOVERY_PROGRESS} from './entertainment-director.mjs';
 
 const NS='http://www.w3.org/2000/svg';
 const clamp=x=>Math.min(1,Math.max(0,x));
@@ -85,7 +86,7 @@ export function createLifePolicy({seed=14741}={}){
     if(kind===CART_STORY)task.variant=pending.variant;
     if(kind==='desk-pop')task.variant=pending.variant??(popSerial++%DESK_POP_VARIANTS);
     if(kind==='passer'&&typeof pending.walking==='boolean')task.walking=pending.walking;
-    if(isBackground){background=task;if(kind==='birthday'&&!preview)birthdayUsed=true;}
+    if(isBackground)background=task;
     else {foreground=task;lastMedium=now;if(isMajor)lastMajor=now;}
     pending=null;
    }
@@ -93,7 +94,6 @@ export function createLifePolicy({seed=14741}={}){
   if(context.automatic!==false&&!foreground&&!background&&!pending&&!reaction&&pressure<.5&&now>=nextOffice){
    const kind=!birthdayUsed&&now>=300000&&random()<.14?'birthday':random()<.68?'passer':'coffee';
    background={kind,id:'ambient-'+(++serial),start:now,popCounted:false};
-   if(kind==='birthday')birthdayUsed=true;
    nextOffice=now+DURATIONS[kind]+60000+random()*60000;
   }
   if(background?.kind==='passer'&&background.walking===undefined){
@@ -109,7 +109,15 @@ export function createLifePolicy({seed=14741}={}){
   if(disposed||foreground?.kind!=='desk-pop'||foreground.id!==id||foreground.popCounted||now-foreground.start<DESK_POP_SHOT_MS||now-foreground.start>=DESK_POP_DURATION_MS)return null;
   foreground.popCounted=true;return ++deskPops;
  }
- return {request,step,recordDeskPop,resetDeskPops(){deskPops=0;},cancel(){finish();lastContext=null;},dispose(){disposed=true;finish();seen.clear();},snapshot:()=>({deskPops,birthdayUsed,seen:seen.size,pending:pending?.kind??null,nextPasserWalking:Boolean(passers%2)})};
+ // The app calls this after the encounter tracker witnesses a visible frame.
+ // A mere reservation/early interrupted entrance does not spend the party.
+ function recordBirthday(id){
+  if(disposed||birthdayUsed||background?.kind!=='birthday'||background.id!==id||
+     background.preview||now-background.start<BIRTHDAY_DISCOVERY_PROGRESS*DURATIONS.birthday||
+     now-background.start>=DURATIONS.birthday)return false;
+  birthdayUsed=true;return true;
+ }
+ return {request,step,recordDeskPop,recordBirthday,resetDeskPops(){deskPops=0;},cancel(){finish();lastContext=null;},dispose(){disposed=true;finish();seen.clear();},snapshot:()=>({deskPops,birthdayUsed,seen:seen.size,pending:pending?.kind??null,nextPasserWalking:Boolean(passers%2)})};
 }
 
 function node(parent,tag,attrs={},text){
@@ -639,7 +647,7 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
   const target=hatLow?scene.bodyLayer:scene.propsLayer;
   if(front.parentNode!==target)target.append(front);
  }
- return {sample,observe:policy.request,updateContacts,
+ return {sample,observe:policy.request,recordBirthday:policy.recordBirthday,updateContacts,
   preview(kind,{variant,walking}={}){storyError=null;shotError=null;rocketError=null;return policy.request(kind,'preview-'+Date.now()+'-'+Math.random(),{preview:true,variant,walking});},
   resetDeskPops(){scoreboard.cancel();lastDeskPop=null;policy.resetDeskPops();latest.deskPops=0;},
   cancel({retire=false}={}){if(disposed)return;storyError=null;shotError=null;rocketError=null;scoreboard.cancel();lastDeskPop=null;lastSceneContext=null;policy.cancel();clearRear({retire});clearFront();latest={...latest,foreground:null,background:null,reaction:null};},

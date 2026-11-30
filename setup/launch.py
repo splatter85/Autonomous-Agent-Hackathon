@@ -463,75 +463,128 @@ def checkout_matches_recorded_export(root: str, recorded: str, pin: dict) -> boo
         return False
 
 
+def serving_desk_identity(port: int, desk: Path) -> bool:
+    """Match the listener's already-public opaque desk scope, not a copied local receipt."""
+    from desk_view import SETUP_PATH, SOURCE, PRODUCER
+    url = viewer_base(port) + SETUP_PATH
+    try:
+        info = desk.stat()
+        identity = (f'{os.path.normcase(str(desk.resolve()))}|{info.st_dev}|{info.st_ino}|'
+                    f'{getattr(info, "st_birthtime_ns", "")}')
+        tag = hashlib.sha256(identity.encode()).hexdigest()[:24]
+        with _get(url) as reply:
+            if reply.status != 200 or reply.geturl() != url:
+                return False
+            raw = reply.read(4097)
+            if len(raw) > 4096:
+                return False
+        data = json.loads(raw)
+        scope = data['scope']
+        run = scope.get('run')
+        return (data.get('enabled') is True and data.get('producer') == PRODUCER
+                and scope.get('source') == SOURCE and isinstance(run, str)
+                and re.fullmatch(rf'hd-{tag}-g[0-9a-f]{{16}}', run) is not None)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return False
+
+
+def expected_shared_pin(root: str) -> dict:
+    from viewer_current import CurrentViewer
+    try:
+        _, manifest, digest = CurrentViewer(Path(root)).current()
+        return {'commit': manifest['sourceCommit'], 'sha256': digest}
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        raise LaunchError('Viewer export', 'the shared Viewer release pointer cannot be verified',
+                          'use the original verified releases folder without changing the running desk') from error
+
+
 def ensure_viewer(desk: Path, port: int, mailpit: str | None, log, spawn=None, answers=viewer_answers,
                   free=port_free, started=process_started, wait=VIEWER_WAIT, sleep=time.sleep,
                   viewer: str | None = None, viewer_current: str | None = None, served_pin=serving_fixed_pin,
-                  owns_listener=owns_viewer_listener) -> str:
-    """'reused' or 'started'. Never a second server for this desk; never another program's port.
-
-    The Viewer is this desk's only when DESK/.launch/viewer.json names its port, its pid and that pid's
-    creation time: a stale record whose pid now belongs to another process is not trusted."""
-    if spawn is None:  # spawn(name, argv); the real one also needs this desk
+                  owns_listener=owns_viewer_listener, served_desk=serving_desk_identity) -> str:
+    """Start/reuse only a verified PID, exact desk, and (when present) release pin."""
+    if spawn is None:
         spawn = lambda name, argv: spawn_hidden(desk, name, argv)
     record = read_record(desk)
+    old_pid, old_started, old_port = (record.get(k) for k in ('pid', 'started', 'port'))
     current_root = str(Path(viewer_current).resolve()) if viewer_current else None
     fixed_root = str(Path(viewer or REPO / 'visualizer').resolve()) if not current_root else None
     manifest_pin = fixed_viewer_manifest(fixed_root)
     fixed_pin_required = bool(viewer) or manifest_pin is not None
-    ours = (record.get('port') == port and record.get('started') is not None
-            and started(record.get('pid')) == record.get('started'))
+    active = (type(old_pid) is int and old_pid > 0 and type(old_started) is int and old_started > 0
+              and started(old_pid) == old_started)
+    preview = ('leave the running desk alone. To see THIS build without replacing it, open a '
+               'terminal in this setup folder and run:\n'
+               f'python tools/desk_view.py --serve --open-preview --port 0 --root "{desk}"\n'
+               'If no window opens, open the printed localhost address followed by /prototype/. This extra Viewer '
+               'is read-only. Ctrl+C in that terminal closes only the preview.')
+
+    def wrong_release():
+        return LaunchError('Viewer', 'the active Viewer uses a different or unverified release selection', preview)
+
+    def verify_listener(pid, since, expect):
+        if started(pid) != since or not owns_listener(pid, port):
+            raise LaunchError('Viewer', f'port {port} answered, but its listener does not belong to this launch',
+                              'leave the existing listener alone; do not close or control it. ' + preview)
+        if expect and not served_pin(port, expect):
+            raise wrong_release()
+        if not served_desk(port, desk) or started(pid) != since or not owns_listener(pid, port):
+            raise LaunchError('Viewer', 'the answering Viewer could not prove it serves this exact desk',
+                              'leave the existing listener alone and check the desk path. ' + preview)
+
+    if active and old_port != port:
+        raise LaunchError('Viewer', f'this desk already has a Viewer process on recorded port {old_port}',
+                          'keep the existing viewer port, or close only the verified Viewer before choosing a new one')
     if answers(port):
-        if ours:
-            recorded_root = record.get('viewer_current')
-            fixed_mismatch = (record.get('viewer') != fixed_root if 'viewer' in record
-                              else fixed_pin_required)
-            manifest_mismatch = record.get('viewer_manifest') != manifest_pin
-            if (fixed_mismatch and recorded_root is None and current_root is None
-                    and isinstance(record.get('viewer'), str) and manifest_pin and not manifest_mismatch):
-                # Distinct extraction folders are fine only when the destination audits and the
-                # serving process proves that same immutable release. Keep its actual path in the PID record.
-                fixed_mismatch = not (owns_listener(record['pid'], port) and served_pin(port, manifest_pin))
-            elif (fixed_mismatch and not current_root and not recorded_root and manifest_pin is None
-                  and isinstance(record.get('viewer_manifest'), dict) and isinstance(record.get('viewer'), str)
-                  and owns_listener(record['pid'], port)
-                  and checkout_matches_recorded_export(fixed_root, record['viewer'], record['viewer_manifest'])
-                  and served_pin(port, record['viewer_manifest'])):
-                fixed_mismatch = manifest_mismatch = False
-            if recorded_root != current_root or fixed_mismatch or manifest_mismatch:
-                raise LaunchError('Viewer', 'the active Viewer uses a different or unrecorded release selection',
-                                  'leave the running desk alone. To see THIS build without replacing it, open a '
-                                  'terminal in this setup folder and run:\n'
-                                  f'python tools/desk_view.py --serve --open-preview --port 0 --root "{desk}"\n'
-                                  'If no window opens, open the printed localhost address followed by /prototype/. This extra Viewer '
-                                  'is read-only. Ctrl+C in that terminal closes only the preview.')
-            log(f'Viewer already running on {viewer_base(port)} (pid {record.get("pid")}); reused')
-            return 'reused'
-        raise LaunchError('Viewer', f'port {port} already serves a Viewer that this launcher did not start '
-                          '(another desk, or one started by hand)',
-                          f'close that Viewer, or give this shortcut another port (--port N), then double-click '
-                          f'{DISPLAY_NAME} again')
+        if not active:
+            raise LaunchError('Viewer', f'port {port} already serves a Viewer that this launcher did not start '
+                              '(another desk, or one started by hand)', preview)
+        recorded_root = record.get('viewer_current')
+        fixed_mismatch = record.get('viewer') != fixed_root if 'viewer' in record else fixed_pin_required
+        manifest_mismatch = record.get('viewer_manifest') != manifest_pin
+        effective_pin = manifest_pin
+        if (fixed_mismatch and recorded_root is None and current_root is None
+                and isinstance(record.get('viewer'), str) and manifest_pin and not manifest_mismatch):
+            # Same sealed content in two extraction folders is safe only after the serving proof below.
+            fixed_mismatch = False
+        elif (fixed_mismatch and not current_root and not recorded_root and manifest_pin is None
+              and isinstance(record.get('viewer_manifest'), dict) and isinstance(record.get('viewer'), str)
+              and checkout_matches_recorded_export(fixed_root, record['viewer'], record['viewer_manifest'])):
+            fixed_mismatch = manifest_mismatch = False
+            effective_pin = record['viewer_manifest']
+        if recorded_root != current_root or fixed_mismatch or manifest_mismatch:
+            raise wrong_release()
+        if current_root:
+            effective_pin = expected_shared_pin(current_root)
+        verify_listener(old_pid, old_started, effective_pin)
+        log(f'Verified Viewer already running on {viewer_base(port)} (pid {old_pid}); reused')
+        return 'reused'
+    if active:
+        raise LaunchError('Viewer', 'this desk already has a Viewer process, but it has not answered yet',
+                          'check .start/viewer.log; do not launch a second copy')
     if not free(port):
-        raise LaunchError('Viewer', f'loopback port {port} is in use by another program',
-                          f'close that program, or give this shortcut another port (--port N), then double-click '
-                          f'{DISPLAY_NAME} again')
+        raise LaunchError('Viewer', f'loopback port {port} is in use by another program', preview)
+    effective_pin = expected_shared_pin(current_root) if current_root else manifest_pin
     pid = spawn('viewer', viewer_argv(desk, port, mailpit, viewer, current_root))
-    record_path(desk).parent.mkdir(parents=True, exist_ok=True)
-    record_path(desk).write_text(json.dumps({'pid': pid, 'port': port, 'started': started(pid), 'at': time.time(),
-                                             'viewer_current': current_root, 'viewer': fixed_root,
-                                             'viewer_manifest': manifest_pin}),
-                                 encoding='utf-8')
-    log(f'started the Viewer (pid {pid}) on {viewer_base(port)}' + ('' if mailpit else ' without Mailpit'))
+    since = started(pid)
+    if since is None:
+        raise LaunchError('Viewer', 'the Viewer exited as soon as it started or its process could not be verified',
+                          'read .start/viewer.log in the desk folder')
+    # Keep evidence even when bind/proof fails. A concurrent foreign server must not be opened.
+    desk_shortcut.atomic(record_path(desk), json.dumps({'pid': pid, 'port': port, 'started': since, 'at': time.time(),
+                                                       'viewer_current': current_root, 'viewer': fixed_root,
+                                                       'viewer_manifest': manifest_pin}).encode('utf-8'))
+    log(f'started Viewer process (pid {pid}) on {viewer_base(port)}; verifying its listener')
     deadline = time.monotonic() + wait
     while not answers(port):
-        if started(pid) is None:
+        if started(pid) != since:
             raise LaunchError('Viewer', 'the Viewer exited as soon as it started',
-                              'read .start/viewer.log in the desk folder, then double-click '
-                              f'{DISPLAY_NAME} again')
+                              'read .start/viewer.log in the desk folder')
         if time.monotonic() > deadline:
             raise LaunchError('Viewer', f'the Viewer did not answer on {viewer_base(port)} within {wait} s',
-                              'read .start/viewer.log in the desk folder, then double-click '
-                              f'{DISPLAY_NAME} again')
+                              'read .start/viewer.log in the desk folder')
         sleep(0.5)
+    verify_listener(pid, since, effective_pin)
     return 'started'
 
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import http.client
 import json
 import os
@@ -26,6 +27,7 @@ from ethos.state import replace_state_file
 ROOT = Path(__file__).resolve().parents[1]
 JUDGE_HOME = ROOT / ".agentware" / "judge-sample"
 RUNTIME = JUDGE_HOME / "desk"
+MAIL_PIT_RECORD_FILE = "mailpit-process.json"
 OBJECTIVE = (
     "Complete the synthetic receiving email using the owner-approved records "
     "runtime/records/p3-judge-sample-email-purchase-order.json and "
@@ -38,7 +40,7 @@ def judge_paths():
     key = JUDGE_HOME / "owner.key"
     verifier = RUNTIME / OwnerAuthority.VERIFIER
     paths = (ROOT / ".agentware", JUDGE_HOME, RUNTIME, key, verifier,
-             JUDGE_HOME / "judge-prompt.txt", JUDGE_HOME / "mailpit.db",
+             JUDGE_HOME / "judge-prompt.txt", JUDGE_HOME / "mailpit.db", JUDGE_HOME / MAIL_PIT_RECORD_FILE,
              JUDGE_HOME / "mailpit.db-wal", JUDGE_HOME / "mailpit.db-shm",
              *(RUNTIME / name for name in ("desk-drop", "inbox", "originals", "no-work", "work-orders",
                                            "review-pile", "records", "records/inbox-replies", "records/judge-mailpit.lock", "output", "notes",
@@ -163,6 +165,54 @@ def mailpit_executable():
     return found
 
 
+def _desk_tag():
+    info = RUNTIME.stat()
+    identity = (f"{os.path.normcase(str(RUNTIME.resolve()))}|{info.st_dev}|{info.st_ino}|"
+                f"{getattr(info, 'st_birthtime_ns', '')}")
+    return hashlib.sha256(identity.encode()).hexdigest()
+
+
+def note_mailpit(pid, http_port, smtp_port):
+    from tools.guided_native import process_started
+    started = process_started(pid)
+    if started is None:
+        raise ValueError("Could not establish the exact Mailpit process identity.")
+    receipt = {"pid":pid, "started":started, "desk":_desk_tag(), "http":http_port, "smtp":smtp_port}
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=JUDGE_HOME, delete=False) as out:
+        staging = Path(out.name)
+        try:
+            json.dump(receipt, out)
+            out.flush()
+            os.fsync(out.fileno())
+            out.close()
+            replace_state_file(staging, JUDGE_HOME / MAIL_PIT_RECORD_FILE)
+        finally:
+            staging.unlink(missing_ok=True)
+
+
+def verify_mailpit_receipt(http_port, smtp_port):
+    from tools.guided_native import owns_loopback_ports, process_started
+    try:
+        judge_paths()
+        with (JUDGE_HOME / MAIL_PIT_RECORD_FILE).open("rb") as f:
+            raw = f.read(1025)
+        if len(raw) > 1024:
+            raise ValueError("invalid Mailpit receipt")
+        data = json.loads(raw)
+        if http_port is None:
+            http_port = data["http"]
+        pid, since = data["pid"], data["started"]
+        if (type(pid) is int and pid > 0 and type(since) is int and since > 0
+                and type(http_port) is int and 1 <= http_port <= 65535 and http_port != smtp_port
+                and data["http"] == http_port and data["smtp"] == smtp_port and data["desk"] == _desk_tag()
+                and process_started(pid) == since and owns_loopback_ports(pid, (http_port, smtp_port))
+                and process_started(pid) == since):
+            return data
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    raise ValueError("Dedicated Mailpit not verified for this desk and both ports. Start this folder's Setup.cmd --mailpit in its own window, use its exact port numbers, and leave any other mailbox alone.")
+
+
 def run_mailpit(executable, http_port, smtp_port):
     key, verifier = judge_paths()
     if not key.is_file() or not verifier.is_file():
@@ -186,7 +236,16 @@ def run_mailpit(executable, http_port, smtp_port):
     try:
         with _lock(RUNTIME, "judge-mailpit.lock"):
             print(f"Starting the dedicated judge Mailpit at http://127.0.0.1:{http_port}. Keep this window open.", flush=True)
-            return subprocess.call(command, cwd=JUDGE_HOME, env=env)
+            child = subprocess.Popen(command, cwd=JUDGE_HOME, env=env)
+            try:
+                note_mailpit(child.pid, http_port, smtp_port)
+                return child.wait()
+            finally:
+                # This handle owns only the child just launched here. Never stop an existing port owner.
+                if child.poll() is None:
+                    child.terminate()
+                    child.wait()
+                (JUDGE_HOME / MAIL_PIT_RECORD_FILE).unlink(missing_ok=True)
     except PermissionError:
         raise ValueError("This desk's Mailpit is already running or its runtime is not writable.") from None
 
@@ -260,6 +319,7 @@ def guided_setup(executable, args, started):
 
 
 def check_mailpit(http_port, smtp_port):
+    before = verify_mailpit_receipt(http_port, smtp_port)
     # Numeric loopback, direct HTTP connection, no proxy or outbound message.
     connection = http.client.HTTPConnection("127.0.0.1", http_port, timeout=5)
     try:
@@ -278,6 +338,8 @@ def check_mailpit(http_port, smtp_port):
             greeting = stream.readline(1025)
             if not greeting.startswith(b"220 ") or not greeting.endswith(b"\n"):
                 raise ValueError("The SMTP port did not return a valid SMTP greeting.")
+    if verify_mailpit_receipt(http_port, smtp_port) != before:
+        raise ValueError("Mailpit changed during verification. Check this exact desk again.")
 
 
 def preflight(args):
@@ -303,7 +365,7 @@ def preflight(args):
         errors.append("Mailpit check. Start an empty dedicated loopback Mailpit and pass its HTTP and SMTP ports.")
     else:
         print(f"Loopback Mailpit API is empty on port {args.mailpit_http_port}; SMTP greeting received on port {args.smtp_port}.")
-        print("Confirm both ports belong to the same dedicated Mailpit; a greeting alone does not establish that.")
+        print("Windows verified both listening ports belong to this desk's dedicated Mailpit process.")
     if errors:
         for error in errors:
             print(f"Preflight failed at {error}", file=sys.stderr)
@@ -344,6 +406,12 @@ def main(argv=None):
         return preflight(args)
     if not args.start:
         print("Start Codex Desktop, sign in with ChatGPT, and keep it running.", flush=True)
+    if args.start:
+        try:
+            check_mailpit(args.mailpit_http_port, args.smtp_port)
+        except (OSError, ValueError, http.client.HTTPException) as error:
+            print(f"Setup held at dedicated Mailpit before starting any native role: {error}", file=sys.stderr)
+            return 2
     try:
         executable, authority = setup()
         if not args.start:

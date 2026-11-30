@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createEntertainmentDirector,officeDiscovery} from './entertainment-director.mjs';
 import {createLifePolicy} from './living-workshop.mjs';
+import {ambientEvidence,lifeEvidence} from './c18-idle.mjs';
 
 const base={enabled:true,idle:true,handsFree:true,scope:'test',room:'bright',windowAllowed:false,
  deskEligible:true,comedyEligible:true,peripheralEligible:true,keepAmbientDue:true};
@@ -36,4 +37,36 @@ test('regular foreground interruptions do not starve background but never schedu
  assert.ok(seen.size>1);
  assert.equal(d.step(90000,{...base,stopped:true}),null);
  assert.equal(d.step(90100,base),null); // hard STOP discarded timer; warm up again.
+});
+
+test('a witnessed completion survives fresh busy work without acting until idle',()=>{
+ const life=createLifePolicy();
+ const active={phase:'working',quality:{activity:'current'},activeItem:'B',
+  workload:{pending:1,pendingQuality:'current'}};
+ const ended={...active,phase:'idle',activeItem:null,workload:{pending:0,pendingQuality:'current'}};
+ const sample=(t,obs,flags={})=>life.step(t,{scope:'run-a',character:'pixel',enabled:true,handsFree:true,automatic:false,
+  ...lifeEvidence({observation:obs,feedCurrent:true,freshIdle:ambientEvidence({observation:obs,feedCurrent:true}),...flags})});
+ sample(0,active);
+ assert.equal(life.request('completion','a-witnessed-dispatch'),true);
+ assert.equal(sample(10,active).foreground,null);
+ assert.equal(life.snapshot().pending,'thumbs');
+ assert.equal(sample(2000,active).foreground,null);
+ assert.equal(sample(2500,ended).foreground?.kind,'thumbs');
+ assert.equal(life.snapshot().pending,null);
+ assert.equal(life.request('completion','a-witnessed-dispatch'),false);
+});
+
+test('a stale/imported/owner-stopped feed clears a pending celebration without a replay',()=>{
+ const busy={phase:'working',quality:{activity:'current'}}, idle={phase:'idle',quality:{activity:'current'}};
+ for(const blocked of [{observation:busy,feedCurrent:false},
+   {observation:{...busy,quality:{activity:'stale'}},feedCurrent:true},
+   {observation:{...busy,phase:'stopped.owner'},feedCurrent:true},{observation:busy,feedCurrent:true,stopped:true}]){
+  const life=createLifePolicy();
+  const base={scope:'run-a',character:'pixel',enabled:true,handsFree:true,automatic:false};
+  life.step(0,{...base,...lifeEvidence({observation:busy,feedCurrent:true})});
+  life.request('completion','closed-1');
+  assert.equal(life.step(1000,{...base,...lifeEvidence(blocked)}).foreground,null);
+  assert.equal(life.snapshot().pending,null);
+  assert.equal(life.step(2000,{...base,...lifeEvidence({observation:idle,feedCurrent:true,freshIdle:true})}).foreground,null);
+ }
 });

@@ -1,5 +1,6 @@
 // Local optional-event policy. No timer, rendering loop, network, or work mutation.
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+export const BIRTHDAY_DISCOVERY_PROGRESS=.60;
 const item=(id,label,group,threshold=.36,weight=1,rare=false)=>Object.freeze({id,label,group,threshold,weight,rare});
 const deskMoment=(id,label,threshold,prop)=>Object.freeze({
  ...item(id,label,'Workshop',threshold),channel:'desk',stage:'foreground',prop,cooldownMs:210000
@@ -9,7 +10,7 @@ export const DISCOVERIES=Object.freeze([
  item('popper','Confetti surprise','Workshop',.46),item('blower','Party blower','Workshop',.42),
  item('fireworks','Workshop fireworks','Workshop',.45),item('desk-pop','Desk pop','Workshop',.49),
  item('passer-rolling','Rolling colleague','Workshop',.45,3),item('passer-walking','Walking colleague','Workshop',.45,3),
- item('coffee','Coffee break','Workshop',.56,2),item('birthday','Birthday gathering','Workshop',.60,1,true),
+ item('coffee','Coffee break','Workshop',.56,2),item('birthday','Birthday gathering','Workshop',BIRTHDAY_DISCOVERY_PROGRESS,1,true),
  deskMoment('desk-top','A spin of the top',.56,'top'),
  deskMoment('desk-keepsake','A moment with a keepsake',.56,'keepsake'),
  deskMoment('wrist-check','Wrist articulation check',.52,null),
@@ -159,8 +160,9 @@ export function createEncounterTracker({director,journal,isVisible=()=>true}={})
   if(active.done||task.visible===false||(catalog.get(id).story&&task.payoff!==true)||task.progress<catalog.get(id).threshold||now<active.nextCheck)return;
   active.nextCheck=now+DIRECTOR_INTERVAL;
   if(isVisible()){
-   journal.observe({id,occurrence:channel+'/'+occurrence,progress:task.progress,preview:task.preview===true,visible:true});
+   const observed=journal.observe({id,occurrence:channel+'/'+occurrence,progress:task.progress,preview:task.preview===true,visible:true});
    active.done=true;
+   return observed;
   }
  }
  return {sample,clear:()=>channels.clear()};

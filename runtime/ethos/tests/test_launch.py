@@ -96,7 +96,8 @@ class LauncherTest(unittest.TestCase):
                                                  encoding='utf-8')
         spawn = mock.Mock()
         state = launch.ensure_viewer(self.desk, 8770, None, self.log, spawn=spawn, answers=lambda p: True,
-                                     started=lambda pid: 111 if pid == 4242 else None)
+                                     started=lambda pid: 111 if pid == 4242 else None,
+                                     owns_listener=lambda *_: True, served_desk=lambda *_: True)
         self.assertEqual(state, 'reused')
         spawn.assert_not_called()
 
@@ -123,7 +124,8 @@ class LauncherTest(unittest.TestCase):
                                       'viewer_current': None, 'viewer': fixed}), encoding='utf-8')
         spawn = mock.Mock()
         self.assertEqual(launch.ensure_viewer(self.desk, 8770, None, self.log, spawn=spawn,
-                         answers=lambda p: True, started=lambda pid: 111, viewer=fixed), 'reused')
+                         answers=lambda p: True, started=lambda pid: 111, viewer=fixed,
+                         owns_listener=lambda *_: True, served_desk=lambda *_: True), 'reused')
         with self.assertRaises(launch.LaunchError):
             launch.ensure_viewer(self.desk, 8770, None, self.log, spawn=spawn,
                                  answers=lambda p: True, started=lambda pid: 111,
@@ -206,7 +208,8 @@ class LauncherTest(unittest.TestCase):
         spawn = mock.Mock(return_value=777)
         state = launch.ensure_viewer(self.desk, 8770, 'http://127.0.0.1:1', self.log, spawn=spawn,
                                      answers=lambda p: next(answers), free=lambda p: True,
-                                     started=lambda pid: 555 if pid == 777 else None, sleep=lambda s: None)
+                                     started=lambda pid: 555 if pid == 777 else None, sleep=lambda s: None,
+                                     owns_listener=lambda *_: True, served_desk=lambda *_: True)
         self.assertEqual(state, 'started')
         spawn.assert_called_once_with('viewer', launch.viewer_argv(self.desk, 8770, 'http://127.0.0.1:1'))
         self.assertEqual({k: launch.read_record(self.desk)[k] for k in ('pid', 'started')}, {'pid': 777, 'started': 555})
@@ -217,7 +220,8 @@ class LauncherTest(unittest.TestCase):
         with mock.patch.object(launch, 'spawn_hidden', return_value=778) as real:
             state = launch.ensure_viewer(self.desk, 8770, None, self.log, answers=lambda p: next(answers),
                                          free=lambda p: True, started=lambda pid: 5 if pid == 778 else None,
-                                         sleep=lambda s: None)
+                                         sleep=lambda s: None, owns_listener=lambda *_: True,
+                                         served_desk=lambda *_: True)
         self.assertEqual(state, 'started')
         real.assert_called_once_with(self.desk, 'viewer', launch.viewer_argv(self.desk, 8770, None))
 

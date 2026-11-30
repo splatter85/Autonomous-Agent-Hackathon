@@ -115,3 +115,14 @@ class CombinedFlowTests(unittest.TestCase):
                 with self.assertRaises(wizard.Blocked):
                     app.preflight_selected(lambda line: None)
         backend.open_project_folder.assert_called_once_with()
+
+    def test_actual_director_single_line_confirmation_is_bounded(self):
+        import start
+        captured = ('Director (ETHOS Director v15) Read both files; Run is off with owner hold in place, '
+                    'no work started. No access problem')
+        self.assertTrue(start.confirms_enrollment_access('director', captured))
+        self.assertTrue(start.confirms_enrollment_access('director', captured.replace(') Read', ')\nRead')))
+        self.assertFalse(start.confirms_enrollment_access('worker', captured))
+        self.assertFalse(start.confirms_enrollment_access('director', 'ACCESS PROBLEM: read failed\n' + captured))
+        self.assertFalse(start.confirms_enrollment_access('director', captured.replace('Read both files', 'Cannot read both files')))
+        self.assertFalse(start.confirms_enrollment_access('director', 'Do not say No access problem'))
