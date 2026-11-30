@@ -12,6 +12,7 @@ assets/continuation-20261127/cast-and-room/aureus-portrait.png
 assets/continuation-20261127/cast-and-room/nexus-parts.png
 assets/continuation-20261127/cast-and-room/nexus-portrait.png
 assets/continuation-20261127/cast-and-room/study-registered.png
+assets/continuation-20261127/pixel-grips/pixel-writing-hand.png
 assets/generated-20261127/pixel-front-expression-study-v1.png
 assets/generated-20261127/pixel-head-down-thinking-hard-v1.png
 assets/generated-20261127/pixel-head-down-working-v1.png
@@ -45,6 +46,7 @@ prototype/character-audio-polish.mjs
 prototype/cinematic-rig.js
 prototype/colleague-exchange.mjs
 prototype/desk-gestures.mjs
+prototype/desk-orders.mjs
 prototype/desk-policy.mjs
 prototype/desk-props.mjs
 prototype/entertainment-director.mjs
@@ -99,6 +101,8 @@ prototype/music-tags.mjs
 prototype/office-story-audio.mjs
 prototype/country-wardrobe.mjs
 prototype/desk-pop-shot.mjs
+prototype/celebration-reach.mjs
+prototype/rocket-performance.mjs
 prototype/desk-pop-board.mjs
 prototype/worker-groove.mjs
 prototype/music-performance.mjs

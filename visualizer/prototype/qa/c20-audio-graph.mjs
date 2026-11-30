@@ -74,10 +74,10 @@ export async function captureEffects() {
 
 export async function decorations(kind){
   const stage=document.querySelector('#workstation'), s=pixelPreview.sound;
-  const name=kind==='thumbs'?'affirmation':kind;
+  const name=kind==='thumbs'?'affirmation':kind==='fireworks'?'rocket-flight':kind;
   const observed=[];
-  const marker={'fireworks':'[data-firework-burst="0"]','popper':'[data-confetti="0"]','desk-pop':'[data-pop-puff]'}[kind];
-  let firstMarkerFrame=null;
+  const marker={'fireworks':'[data-rocket-effects] path','popper':'[data-confetti="0"]','desk-pop':'[data-pop-puff]'}[kind];
+  let firstMarkerFrame=null,reportFrame=null,reportCueFrame=null;
   const select=document.querySelector('#life-kind');
   select.value=kind;
   document.querySelector('#preview-life').click();
@@ -87,6 +87,8 @@ export async function decorations(kind){
     const when=performance.now();
     await frame();
     if(marker && firstMarkerFrame===null && Number(stage.querySelector(marker)?.getAttribute('opacity'))>0)firstMarkerFrame=i;
+    if(kind==='fireworks'&&reportFrame===null&&Number(stage.querySelector('[data-firework-burst]')?.getAttribute('opacity'))>0)reportFrame=i;
+    if(kind==='fireworks'&&reportCueFrame===null&&s.trace().slice(initial).some(r=>r.name==='rocket-report'&&r.disposition==='played'))reportCueFrame=i;
     const row=s.trace().slice(initial).find(r=>r.name===name);
     if(row&&!observed.length){
       const prop=stage.querySelector('[data-celebration="'+kind+'"]');
@@ -99,11 +101,12 @@ export async function decorations(kind){
   const rows=s.trace().slice(initial).filter(r=>r.name===name);
   if(observed.length!==1||rows.length!==1||rows[0].disposition!=='played'||
     observed[0].life!==kind || observed[0].schedulerToFrameMs>80 ||
-    (kind==='fireworks'&&observed[0].bursts!==3))
+    (kind==='fireworks'&&observed[0].bursts!==1))
     throw Error('Celebration qualification failed '+JSON.stringify({kind,observed,rows}));
   if(marker && (firstMarkerFrame===null || Math.abs(firstMarkerFrame-observed[0].frame)>1))
     throw Error('Cue missed first rendered effect marker: '+JSON.stringify({kind,firstMarkerFrame,observed}));
-  return {kind,observation:observed[0],firstMarkerFrame,marker,ended:pixelPreview.getLife().foreground};
+  if(kind==='fireworks'&&(reportFrame===null||reportCueFrame===null||Math.abs(reportFrame-reportCueFrame)>1||s.trace().slice(initial).filter(r=>r.name==='rocket-report').length!==1))throw Error('Rocket report was not synchronized to its rendered burst');
+  return {kind,observation:observed[0],firstMarkerFrame,marker,reportFrame,reportCueFrame,ended:pixelPreview.getLife().foreground};
 }
 
 export async function wakeCases(){

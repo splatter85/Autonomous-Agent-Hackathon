@@ -1,6 +1,8 @@
 import {drawStamp,drawGenericForm,createImpression,STAMP_REST} from './mechanical-polish.mjs';
 /** The recovered, chair-free room is the fixed camera for every scene layer. */
+import {writingPenAngles} from './motion.js';
 import {installSceneFinishing} from './scene-finishing.js';
+const PIXEL_WRITING_ANGLE = writingPenAngles('pixel').barrel;
 const SVG = 'http://www.w3.org/2000/svg';
 
 // One fixed tray registration for every room and machine. The inner surface,
@@ -149,9 +151,9 @@ function paperFace(parent, parchment, generic=false) {
 
 function penFace(parent, metal) {
   // Local origin is the nib tip for an exact grip-to-paper registration.
-  node(parent,'path',{d:'M-69 -2.9 L-19 -3.5 L-12 -2.6 L-12 2.6 L-19 3.5 L-69 2.9 Q-73 0 -69 -2.9Z',fill:'#17312f',stroke:'#4b3930','stroke-width':.9});
+  node(parent,'path',{d:'M-69 -2.9 L-19 -3.5 L-10 -2.45 L0 0 L-10 2.45 L-19 3.5 L-69 2.9 Q-73 0 -69 -2.9Z',fill:'#17312f',stroke:'#4b3930','stroke-width':.9});
   node(parent,'path',{d:'M-71 -2.4 Q-72 -4 -67 -4 L-49 -4 L-45 -2.7 L-65 -2.8 L-67 -1Z',fill:metal});
-  node(parent,'path',{d:'M-16 -3.3 L-9 -2.5 L0 0 L-9 2.4 L-16 3.3Z',fill:metal,stroke:'#67543b','stroke-width':.7});
+  node(parent,'path',{d:'M-16 -3.15 L-10 -2.33 L0 0 L-10 2.33 L-16 3.15Z',fill:metal});
   node(parent,'path',{d:'M-68 -1.5 L-21 -2 M-10 0 H-1',stroke:'#d4d2b8','stroke-width':.7,opacity:.83});
 }
 
@@ -453,7 +455,10 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
       }
     },
     setPaper: pose=>positionProp(paper,pose),
-    setPen: pose=>positionProp(pen,pose),
+    setPen(pose) {
+      positionProp(pen,pose);
+      pen.toggleAttribute('data-pixel-writing-angle',pose?.rotation===PIXEL_WRITING_ANGLE);
+    },
     setCapsule: pose=>positionProp(capsule,pose),
     setIncoming: pose=>positionProp(incoming,pose),
     setCap: pose=>positionProp(cap,pose),

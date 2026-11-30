@@ -70,7 +70,7 @@ ENDPOINT, SUMMARY_ENDPOINT = '/observations.json', '/desk-summary.json'
 WORK_LIST_ENDPOINT, WORK_LIST_PROFILE = '/work-list.json', 'hermes-desk-view.work-list.v1'
 DESK_FILE_ROUTE = re.compile(r'/desk-file/([0-9]{6,9})/(message|ticket|order|slip|report|reply|attachment-[1-9])')
 MAX_DESK_FILE_BYTES = 2_000_000
-MAX_WORK_ROWS = 400
+MAX_WORK_ROWS = 100
 ATTACHMENT_NAME = r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}\.(?:csv|txt|pdf)'
 DESK_FILE_TYPES = {'.pdf': 'application/pdf'}  # everything else is shown as plain text
 SETUP_PATH = '/prototype/observation-source.json'
@@ -478,16 +478,19 @@ def read_desk(desk: Path, mailpit: str | None = None, *, captures: dict | None =
 
 # ---------------------------------------------------------------- work list and desk files (read only)
 
+EARLIEST_STAMP_S = 1_577_836_800  # 2020-01-01T00:00:00Z: an earlier desk stamp is a unit or clock error
+
+
 def _iso(value) -> str | None:
     """A source stamp (epoch seconds, or ISO text in UTC) as YYYY-MM-DDTHH:MM:SS.mmmZ; None otherwise."""
-    if type(value) in (int, float) and math.isfinite(value) and 0 < value < 10**11:
+    if type(value) in (int, float) and math.isfinite(value) and EARLIEST_STAMP_S <= value < 10**11:
         return utc_stamp(int(round(value * 1000)))
     if isinstance(value, str) and CAPTURE_STAMP.fullmatch(value):
         try:
             moment = datetime.fromisoformat(value.replace('Z', '+00:00'))
         except ValueError:
             return None
-        return utc_stamp(int(round(moment.timestamp() * 1000)))
+        return utc_stamp(int(round(moment.timestamp() * 1000))) if moment.timestamp() >= EARLIEST_STAMP_S else None
     return None
 
 
@@ -523,6 +526,37 @@ def desk_file(desk: Path, kind: str, number: str, relative) -> Path | None:
     return path
 
 
+def read_desk_file(desk: Path, kind: str, number: str, relative) -> bytes | None:
+    """The bytes of desk_file's path, read through one handle that is checked to be the same single-link
+    regular file the path check saw (no swap between the check and the read), at most the size cap."""
+    path = desk_file(desk, kind, number, relative)
+    if path is None:
+        return None
+    try:
+        seen = path.lstat()
+        fd = os.open(path, os.O_RDONLY | getattr(os, 'O_BINARY', 0) | getattr(os, 'O_NOFOLLOW', 0))
+    except OSError:
+        return None
+    try:
+        info = os.fstat(fd)
+        if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > MAX_DESK_FILE_BYTES
+                or (info.st_ino, info.st_dev) != (seen.st_ino, seen.st_dev)):
+            return None
+        chunks, left = [], MAX_DESK_FILE_BYTES + 1
+        while left > 0:
+            chunk = os.read(fd, min(left, 1 << 16))
+            if not chunk:
+                break
+            chunks.append(chunk)
+            left -= len(chunk)
+        body = b''.join(chunks)
+        return body if len(body) <= MAX_DESK_FILE_BYTES else None
+    except OSError:
+        return None
+    finally:
+        os.close(fd)
+
+
 def _receipt(receipt) -> dict:
     """A monitor wake receipt's own times: dispatched (woken) and settled, plus fixed words."""
     receipt = _dict(receipt)
@@ -534,7 +568,7 @@ def _receipt(receipt) -> dict:
         out['settledAt'] = settled
     if receipt.get('parked'):
         out['state'] = 'parked'
-    elif receipt.get('settled') is True:
+    elif receipt.get('settled') is True and settled:  # settled is claimed only with its own valid time
         out['state'] = 'settled'
     elif receipt.get('started') is True:
         out['state'] = 'working'
@@ -857,12 +891,18 @@ class DeskView:
             work = {'profile': WORK_LIST_PROFILE, 'generatedAt': generated_at, 'rows': [], 'unreadable': True}
         return json.dumps(work).encode()
 
-    def desk_file(self, number: str, kind: str) -> Path | None:
-        """Only a file the current work list published, checked again at the moment it is served."""
-        self.current()
+    def desk_file(self, number: str, kind: str) -> tuple[bytes, str] | None:
+        """(bytes, suffix) of a file the current work list published, checked again and read through one
+        handle when served. A listing younger than WORK_LIST_S is reused, so file requests do not rebuild
+        the desk under the lock."""
+        with self.lock:
+            fresh = self.work_text is not None and time.monotonic() - self.work_at <= WORK_LIST_S
+        if not fresh:
+            self.current()
         with self.lock:
             relative = self.files.get(number, {}).get(kind)
-        return desk_file(self.desk, kind, number, relative) if relative else None
+        body = read_desk_file(self.desk, kind, number, relative) if relative else None
+        return None if body is None else (body, Path(relative).suffix.lower())
 
     def current(self) -> dict:
         with self.lock:
@@ -932,14 +972,16 @@ def make_handler(view: DeskView, viewer: Path, port_ref: list, control=None, *, 
             if path.startswith('/desk-file/'):  # matched on the raw path: no decoding, no client path segments
                 match = DESK_FILE_ROUTE.fullmatch(path)
                 try:
-                    target = view.desk_file(*match.groups()) if match else None
-                    body = target.read_bytes() if target is not None else None
+                    found = view.desk_file(*match.groups()) if match else None
                 except Exception:  # noqa: BLE001  unreadable is simply not found
-                    body = None
-                if body is None or len(body) > MAX_DESK_FILE_BYTES:
+                    found = None
+                if found is None or len(found[0]) > MAX_DESK_FILE_BYTES:
                     return self._send(404, b'not found')
-                ctype = DESK_FILE_TYPES.get(target.suffix.lower(), 'text/plain; charset=utf-8')
-                headers = [('Content-Disposition', 'inline'), ('Cross-Origin-Resource-Policy', 'same-origin')]
+                body, suffix = found
+                ctype = DESK_FILE_TYPES.get(suffix, 'text/plain; charset=utf-8')
+                # A PDF is handed to the browser as a download, never rendered in the desk's origin.
+                disposition = 'attachment; filename="attachment.pdf"' if ctype == 'application/pdf' else 'inline'
+                headers = [('Content-Disposition', disposition), ('Cross-Origin-Resource-Policy', 'same-origin')]
                 if ctype.startswith('text/'):
                     headers.append(('Content-Security-Policy', "default-src 'none'; sandbox"))
                 return self._send(200, body, ctype, extra=headers)

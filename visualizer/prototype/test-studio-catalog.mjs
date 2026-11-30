@@ -68,7 +68,7 @@ for (const [key,label,phases,requires,source] of [
   ['count','Physical count change',['Counter flips','Counter click','Updated count remains'],['An eligible counter increases in the same scope. Initial counters and settled snapshots stay quiet.'],'polish.mjs#createScenePolish'],
   ['travel','Tube and fixture effects',['Flow guides and capsule reflections','Valve opens and vents','Puff dissipates','Machinery settles'],['Observe pneumatic intake or an outbound dispatch with motion enabled.'],'mechanical-polish.mjs#createMechanicalEffects'],
   ['indicators','Machine and role indicators',['Receiving','Scanning','Printing','Role lights follow accepted state'],['Work or role changes from the selected rehearsal.'],'polish.mjs#createScenePolish'],
-  ['contacts','Grip, layering and shadows',['Open','Sheet pinch','Pen pinch','Capsule support','Thumbs-up','Seated, desk and prop contact shadows'],['Hands follow the rig and choreographed ownership through work and celebration.'],'grips.js#GRIP_MODES']
+  ['contacts','Grip, layering and shadows',['Open','Sheet pinch','Pen pinch','Capsule support','Pistol grip','Thumbs-up','Seated, desk and prop contact shadows'],['Hands follow the rig and choreographed ownership through work and celebration.'],'grips.js#GRIP_MODES']
 ]) {
   const intervention = {overlap:'incoming',consultation:'director',continuity:'continuity','resolve-review':'resolve-review'}[key];
   add('work',key,label,intervention ? 'work' : null,intervention ? {intervention} : {},phases,requires,source);
@@ -160,7 +160,7 @@ for (const [kind,label,phases] of [
   ['hat','Party hat',['Lift hat','Seat it on the head','Remove','Lower']],
   ['popper','Party popper',['Raise popper','Release confetti','Confetti falls','Lower']],
   ['blower','Paper blower',['Raise pump','Compress bellows','Paper ribbon unfolds','Retract and lower']],
-  ['fireworks','Fireworks',['First burst','Second burst','Third burst','Fade']],
+  ['fireworks','Fireworks',['Retrieve rocket and lighter','Anticipation','Rocket flies','Sharp report','Return to rest']],
   ['desk-pop','Fictional desk pop',['Raise prop','Flash and recoil','Casing and ceiling reaction','Lower the prop','Scoreboard descends','Hold the total','Retract the board']],
   ['coffee','Copier coffee break',['Two colleagues enter','Lean on copier','First sip','Second sip','Leave']],
   ['birthday','Birthday gathering',['Enter','Bring table and cake','Raise banner','Gather','Lower banner','Remove table and cake','Exit']]
@@ -258,7 +258,7 @@ const audioNames = {
   'cart-roll':'Cart wheels','cart-chime':'Cart chime','top-contact':'Spinning top contact',
   'keepsake-contact':'Keepsake contact','joint-check':'Wrist check','duck-squeak':'Duck squeak',
   'pen-tap':'Pen tap','wake-soft':'Soft wake voice','wake-alarm':'Alarm clock','wake-bird':'Wake bird',
-  hat:'Party hat',fireworks:'Fireworks','desk-pop':'Fictional desk pop','desk-pop-impact':'Ceiling plaster and grit',popper:'Party popper',blower:'Paper blower',
+  hat:'Party hat',fireworks:'Fireworks (combined audition)','rocket-flight':'Rocket whistle','rocket-report':'Rocket report','desk-pop':'Fictional desk pop','desk-pop-impact':'Ceiling plaster and grit',popper:'Party popper',blower:'Paper blower',
   'office-lighter':'Lighter strike','office-drag':'Quiet drag','office-boss':'Bell’s reprimand','office-extinguish':'Stub extinguishes',
   'motif-success':'Success motif','motif-wonder':'Wonder motif','motif-rhythm':'Rhythm motif',
   director:'Director cue',continuity:'Continuity cue'

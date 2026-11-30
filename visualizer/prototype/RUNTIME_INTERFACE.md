@@ -109,6 +109,12 @@ The physical status controls open source-specific projections in the existing Wo
 
 The Pending plaque opens Intake: the pending Worker queue and cumulative Received count retain separate values, quality and watermarks. Completion remains independent of dispatch and delivery. Dispatch rows use transfer identity; an unnamed work binding is explicitly unavailable, and delivery-only evidence does not add dispatch membership. Reviews remain slip identities, including when their text matches another namespace. Each role retains its own accepted boolean, quality and field position; the panel creates no role work rows or invented history. Aggregate-only counts do not create individual work records.
 
+## Optional local work records
+
+An authorized version 2 producer may add `workRecords` to its same-origin publication envelope. It is a complete list of at most 128 allowlisted records for the Work panel. Each record has `item` (the original ASCII-digit order number), `receivedAt` and `completedAt` (original persisted UTC text or `null`), and Boolean `complete`, `input`, and `output`. `complete` requires a native work close. A closed assignment can have an unavailable completion time. `output` requires both closure and independently verified report bytes. The producer withholds a link when it cannot verify its destination. Omission from a new heartbeat clears the list. These records do not contribute to observation totals, ordering, motion or replay events.
+
+The current Work row derives `/work-artifacts/<item>/input` and `/work-artifacts/<item>/output` from Boolean availability. Producers that opt in must implement those exact read-only routes on the authorized numeric loopback origin. Stale and reconnecting rows can show last-known UTC evidence with the links withheld. Demo, fixture and saved-export modes never load these routes. The renderer accepts neither producer-supplied URLs nor filesystem paths.
+
 All views retain source/run/worker/queue provenance and distinguish authored demonstration, saved observations and a maintained fixture or producer. User inspection changes only presentation and focus. Actual ETHOS producer qualification, authorized attachment and independent destination evidence remain required under AV16. [D2 source projection review](work-notes/polish-d2-projection.md).
 
 ## AV20 / Package E optional original capture evidence

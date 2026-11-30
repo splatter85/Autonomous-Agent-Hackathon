@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {projectDeskOrders, deskFileHref, formatAge, WORK_LIST_PROFILE, WAKE_GRACE_S} from './desk-orders.mjs';
+import {projectDeskOrders, deskFileHref, formatAge, formatClock, WORK_LIST_PROFILE, WAKE_GRACE_S} from './desk-orders.mjs';
 
 const UTC = {timeZone:'UTC'};
 const list = (rows, generatedAt = '2026-11-30T09:00:00.000Z') => ({profile:WORK_LIST_PROFILE, generatedAt, rows, unreadable:false});
@@ -17,10 +17,10 @@ test('a finished order shows its number, source-backed In and Out, real wake rec
   assert.equal(available, true);
   assert.equal(row.number, '000132');
   assert.equal(row.stateText, 'Done');
-  assert.deepEqual(row.times.map(t => [t.text, t.iso]), [['In 08:57:47', '2026-11-30T08:57:47.960Z'],
-    ['Out 08:59:14 · reply delivered', '2026-11-30T08:59:14.000Z']]);
+  assert.deepEqual(row.times.map(t => [t.text, t.iso]), [['In Nov 30 08:57:47', '2026-11-30T08:57:47.960Z'],
+    ['Out Nov 30 08:59:14 · reply delivered', '2026-11-30T08:59:14.000Z']]);
   assert.deepEqual(row.wake.map(line => line.parts.map(p => p.text).join(' · ')),
-    ['Intake woken 08:58:03 · settled 08:58:40', 'Worker woken 08:58:24 · settled 08:59:46']);
+    ['Intake woken Nov 30 08:58:03 · settled Nov 30 08:58:40', 'Worker woken Nov 30 08:58:24 · settled Nov 30 08:59:46']);
   assert.equal(row.waiting, false);
   assert.deepEqual(row.links.map(g => [g.title, g.files.map(f => f.label)]),
     [['In', ['email', 'attachment']], ['Work', ['order', 'slip']], ['Out', ['report', 'reply']]]);
@@ -35,7 +35,7 @@ test('nothing is invented: a missing stamp or file is left out, never a placehol
   assert.deepEqual(row.wake, []);  // no In stamp and no receipts: no wait can be measured either
   const desk = projectDeskOrders(list([{number:'000013', inAt:'2026-11-30T06:03:58.982Z', source:'desk-drop',
     outAt:'2026-11-30T06:06:36.416Z', outBasis:'report-registered', state:'done', files:['ticket', 'attachment-1', 'attachment-2', 'report']}]), UTC).rows[0];
-  assert.equal(desk.times[1].text, 'Out 06:06:36 · report filed');
+  assert.equal(desk.times[1].text, 'Out Nov 30 06:06:36 · report filed');
   assert.deepEqual(desk.links[0].files.map(f => f.label), ['ticket', 'attachment 1', 'attachment 2']);
   assert.ok(!/unknown|—|--:--/.test(text(desk)));
 });
@@ -55,7 +55,7 @@ test('a late Worker wake reads as waiting, from receipts and the desk clock, not
   const woken = projectDeskOrders(list([{number:'000140', inAt:'2026-11-30T08:57:50.000Z', intake, state:'ordered',
     worker:{wokenAt:'2026-11-30T09:01:10.000Z', state:'working'}}], '2026-11-30T09:02:00.000Z'), UTC).rows[0];
   assert.equal(woken.waiting, false);
-  assert.match(text(woken), /Worker woken 09:01:10 | Worker working/);
+  assert.match(text(woken), /Worker woken Nov 30 09:01:10 \| Worker working/);
 
   const received = projectDeskOrders(list([{number:'000141', inAt:'2026-11-30T08:57:50.000Z', state:'received'}],
     '2026-11-30T08:59:00.000Z'), UTC).rows[0];
@@ -87,4 +87,23 @@ test('the Viewer opens the work list from ?work=open and links each real file in
   assert.match(app, /get\('work'\)==='open'\)openWorkInspection\('all'/);
   assert.match(app, /a\.target='_blank';a\.rel='noopener noreferrer'/);
   assert.match(html, /<div id="desk-orders" class="desk-orders"[^>]*hidden><\/div>\s*<div id="work-list">/);
+});
+
+test('every stamp shows its date as well as its time, in the viewer zone, with the exact UTC kept', () => {
+  assert.equal(formatClock('2026-11-30T09:14:05.120Z', UTC), 'Nov 30 09:14:05');
+  assert.equal(formatClock('2026-12-01T00:00:01.000Z', UTC), 'Dec 1 00:00:01');
+  assert.equal(formatClock('2026-11-30T23:30:00.000Z', {timeZone:'America/Chicago'}), 'Nov 30 17:30:00');
+  assert.equal(formatClock('2026-12-01T03:30:00.000Z', {timeZone:'America/Chicago'}), 'Nov 30 21:30:00');
+});
+
+test('a receipt with nothing provable draws no line, and a stale list keeps times but withholds links', () => {
+  const row = projectDeskOrders(list([{number:'000150', inAt:'2026-11-30T08:57:50.000Z', state:'done',
+    intake:{state:'settled'}, worker:{attempts:1}, files:['message', 'reply']}]), UTC).rows[0];
+  assert.deepEqual(row.wake, []);
+  assert.equal(row.links.length, 2);
+  const stale = projectDeskOrders(list([{number:'000150', inAt:'2026-11-30T08:57:50.000Z', state:'done',
+    files:['message', 'reply']}]), {...UTC, stale:true});
+  assert.equal(stale.stale, true);
+  assert.deepEqual(stale.rows[0].links, []);
+  assert.equal(stale.rows[0].times[0].text, 'In Nov 30 08:57:50');
 });

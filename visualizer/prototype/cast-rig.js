@@ -50,18 +50,18 @@ function placeLink(node, a, b, from, to, thickness) {
   transform(node,m);
 }
 
-function elbowBetween(shoulder, wrist, upper, lower, side, inwardAmount = 0, bendReserve = 0, outwardAmount = 0) {
+function elbowBetween(shoulder, wrist, upper, lower, side, inwardAmount = 0, bendReserve = 0, outwardAmount = 0, exactBranch = null) {
   const dx=wrist.x-shoulder.x, dy=wrist.y-shoulder.y;
   const d=Math.max(.0001,Math.hypot(dx,dy));
   // A fixed-view source cannot articulate perspective and depth. Long reaches
   // extend the links just enough to retain actual grip registration. Short
   // reaches foreshorten the longer bone and keep the joint inside both ends.
-  const stretch=Math.max(1,d/(upper+lower)*(1.001+bendReserve));
+  const stretch=Math.max(1,d/(upper+lower)*(exactBranch===null?1.001+bendReserve:1));
   const a=Math.min(upper*stretch,lower*stretch+d*.97);
   const b=Math.min(lower*stretch,a+d*.97);
   const along=(a*a-b*b+d*d)/(2*d);
   // Turning the elbow through depth foreshortens its projected bend.
-  const swivel=Math.cos(Math.PI*inwardAmount);
+  const swivel=exactBranch===null?Math.cos(Math.PI*inwardAmount):exactBranch;
   const branch=side==='right'?1-2*Math.max(0,Math.min(1,outwardAmount)):1;
   const across=Math.sqrt(Math.max(0,a*a-along*along))*(side==='left'?1:-1)*branch*swivel;
   return { x:shoulder.x+(along*dx-across*dy)/d, y:shoulder.y+(along*dy+across*dx)/d, stretch };
@@ -367,15 +367,15 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
       // to bend outward while the palms stay registered to the desk.
       // Ease it away with the resting pose; all held-object reaches retain
       // the original calibrated links and exact grip coordinates.
-      const relaxedLength=character==='aureus'&&!decorative?1+.15*restWeight:1;
+      const requestedScale=next[side+'CelebrationLinkScale']??(mode==='pistol'?next[side+'PistolLinkScale']:null);
+      const celebrationScale=decorative&&Number.isFinite(requestedScale)?Math.min(1.15,Math.max(1,requestedScale)):null;
+      const relaxedLength=celebrationScale??(character==='aureus'&&!decorative?1+.15*restWeight:1);
       const requestedInward=next[side+'ElbowInward'];
-      const inwardAmount=character==='atlas'&&Number.isFinite(requestedInward)
+      const inwardAmount=(character==='atlas'||mode==='pistol')&&Number.isFinite(requestedInward)
         ?Math.max(0,Math.min(1,requestedInward)):0;
-      // These projected writing reaches otherwise lock nearly straight.
-      // A little bend room opens the elbow while the hand stays registered.
-      const reserve=character==='nexus'?.04:character==='aureus'?.06:0;
-      let elbow=elbowBetween(shoulder,wrist,upper*relaxedLength,lower*relaxedLength,side,inwardAmount,
-        reserve*Math.max(0,Math.min(1,writingElbowRoom)),side==='right'?hatElbowOutward:0);
+  const swivel=Math.cos(Math.PI*inwardAmount);
+  const branch=side==='right'?1-2*Math.max(0,Math.min(1,outwardAmount)):1;
+  const across=Math.sqrt(Math.max(0,a*a-along*along))*(side==='left'?1:-1)*branch*swivel;
       const restDrop=character==='nexus'?Math.max(0,Math.min(8,next.shoulderRestDrop??0)):0;
       const lift=(next[side+'ShoulderLift']??0)-restDrop+shoulder.y-socket.y;
       const lifted=liftShoulderKeepingWrist(shoulder,elbow,wrist,lift,socket.x-shoulder.x);
@@ -391,9 +391,12 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
       placeLink(arm.fore,srcElbow,srcWrist,elbow,wrist,spec.scale);
       transform(arm.palm,handFrame);
       transform(arm.fingers,handFrame);
+      const alternateHand=mode==='pistol'?Math.max(0,Math.min(1,(amount-.25)/.5)):0;
+      arm.palm.setAttribute('opacity',1-alternateHand);
+      arm.fingers.setAttribute('opacity',1-alternateHand);
       const [gx,gy]=srcGrip;
       const sonnyPen=character==='nexus'&&side==='right'&&mode==='pen';
-      const bend=sonnyPen?.20:(character==='aureus'?{sheet:.16,pen:.25,capsule:.22}:{sheet:.28,pen:.48,capsule:.38})[mode]??0;
+      const bend=sonnyPen?.20:(character==='aureus'?{sheet:.16,pen:.25,capsule:.22,pistol:.32}:{sheet:.28,pen:.48,capsule:.38,pistol:.42})[mode]??0;
       // The opposed-digit salute is articulated at each knuckle; avoid
       // rotating its whole hand a second time around the contact origin.
       const knuckleTurn=mode==='thumbs-up'?0:amount*(side==='left'?-5:5);
@@ -414,6 +417,7 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
     setPose,getGazeFrame:()=>({...gazeFrame}),getGripPose:side=>visibleGrips[side]?{...visibleGrips[side]}:undefined,getGripLayer:side=>arms[side]?.propLayer,
     solveDecorativeContact:supportsDecorativeReach?solveDecorativeContact:undefined,
     getAttachments:()=>attachment.read(),
+    getDecorativeArmGeometry:side=>supportsDecorativeReach?{lengths:armLengths(side),shoulder:{...world[side+'Shoulder']}}:null,
     getAnchors:()=>({neck:{x:spec.neck[0],y:spec.neck[1]},...structuredClone(world)}),
     destroy(){driver.destroy();body.remove();front.remove();}
   };

@@ -20,7 +20,7 @@ const cases=[
  ['hat',8200,[[1728,'Lift'],[2576,'Seat'],[4192,'Wear'],[5568,'Retrieve'],[6624,'Lower']]],
  ['popper',3400,[[704,'Raise'],[1392,'Release'],[1600,'Spread'],[1840,'Peak'],[2112,'Start falling'],[2432,'Fall'],[2816,'Fade'],[3024,'Lower']]],
  ['blower',3800,[[768,'Raise'],[1200,'Compress'],[1856,'Unfurl'],[2512,'Retract'],[3440,'Lower']]],
- ['fireworks',4800,[[864,'First onset'],[1632,'Second onset'],[2544,'All bursts'],[3216,'Last burst'],[4368,'Fade']]],
+ ['fireworks',4800,[[864,'Retrieve'],[1600,'Ignition'],[2544,'Anticipation'],[3056,'Flight'],[3440,'Report'],[4368,'Fade']]],
  ['smoke-break',20600,[[2400,'Set tray'],[4672,'Light'],[5616,'Stow lighter'],[7328,'Drag'],[8624,'Exhale'],[12208,'Reprimand'],[15056,'Extinguish'],[18400,'Stow']]],
  ['desk-pop',14000,[[1440,'Raise'],[1872,'Flash'],[1968,'Recoil and casing'],[2064,'Impact'],[2704,'Debris'],[3504,'Lower'],[5008,'Board holds'],[13008,'Retract']]],
  ['birthday',42000,[[4000,'Enter'],[7600,'Table and cake'],[10800,'Raise banner'],[15808,'Gather'],[34000,'Lower banner'],[40304,'Exit']]],

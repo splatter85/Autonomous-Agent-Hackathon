@@ -86,6 +86,7 @@ function observedWork(view, pageIndex, pageSize, detailLimit, selected = null) {
   const origins = new Map((view.assignmentOrigins ?? []).map(entry => [entry.item, entry]));
   const received = new Map(evidence.received.items.map(item => [item.id, item.quality]));
   const completed = new Map(evidence.completed.items.map(item => [item.id, item.quality]));
+  const records = new Map((view.workRecords ?? []).map(record => [record.item, record]));
   const transfersByItem = new Map();
   for (const entry of view.transferEvidence ?? []) {
     if (!transfersByItem.has(entry.item)) transfersByItem.set(entry.item, []);
@@ -96,7 +97,7 @@ function observedWork(view, pageIndex, pageSize, detailLimit, selected = null) {
     if (!pendingByItem.has(entry.item)) pendingByItem.set(entry.item, []);
     pendingByItem.get(entry.item).push(entry);
   }
-  const ids = selected ?? new Set([view.activeItem, ...pendingByItem.keys(), ...received.keys(), ...completed.keys(), ...transfersByItem.keys()]);
+  const ids = selected ?? new Set([view.activeItem, ...pendingByItem.keys(), ...received.keys(), ...completed.keys(), ...transfersByItem.keys(), ...records.keys()]);
   ids.delete(null);
   const reviews = selected ? [] : view.reviews ?? [];
   const includeTotals = !selected && (!evidence.received.complete || !evidence.completed.complete || view.reviews == null);
@@ -117,12 +118,15 @@ function observedWork(view, pageIndex, pageSize, detailLimit, selected = null) {
       else remaining++;
     };
     let status;
-    if (received.has(id)) {
-      status = qualifiedLabel(received.get(id),'Received');
+    const workRecord = records.get(id);
+    const receivedQuality = received.get(id) ?? (workRecord ? view.workRecordsQuality : null);
+    const completionQuality = completed.get(id) ?? (workRecord?.complete ? view.workRecordsQuality : null);
+    if (receivedQuality) {
+      status = qualifiedLabel(receivedQuality,'Received');
       addDetail(status);
     }
-    if (completed.has(id)) {
-      status = qualifiedLabel(completed.get(id),'Completed');
+    if (completionQuality) {
+      status = qualifiedLabel(completionQuality,'Completed');
       addDetail(status);
     }
     const activity = id === view.activeItem && view.activity ? qualifiedLabel(view.quality.activity,view.activity) : null;
@@ -155,7 +159,8 @@ function observedWork(view, pageIndex, pageSize, detailLimit, selected = null) {
       status = qualifiedLabel(quality,'Transfer observed');
     }
     if (remaining) details.push(remaining+' more reported details');
-    rows.push({...workRow(id,status,completed.has(id),false,details),completionQuality: completed.get(id) ?? null,
+    rows.push({...workRow(id,status,!!completionQuality,false,details),completionQuality,
+      workRecord, workRecordsQuality: view.workRecordsQuality,
       origin: origins.get(id) ?? null, originQuality: view.quality.assignmentOrigins,
       observationSource: view.scope.source, detailOverflow: remaining});
   }
@@ -212,6 +217,20 @@ export function expandedWorkDetails(entry, {demoTitle} = {}) {
   const lines = [...prefix, ...evidence];
   const excess = Math.max(0, lines.length - OBSERVATION_ROW_DETAILS) + (entry.detailOverflow ?? 0);
   return excess ? [...lines.slice(0, OBSERVATION_ROW_DETAILS), excess + ' more reported details'] : lines;
+}
+
+export function workRecordDetails(entry) {
+  const record = entry.workRecord;
+  if (!record) return {times: [], links: []};
+  const current = entry.workRecordsQuality === 'current';
+  const times = [{label: 'Received', value: record.receivedAt}];
+  if (record.complete) times.push({label: 'Completed', value: record.completedAt});
+  const links = [];
+  if (current && /^[0-9]{1,128}$/.test(record.item) && entry.id === 'work:' + record.item) {
+    if (record.input) links.push({label: 'View input', href: `/work-artifacts/${record.item}/input`});
+    if (record.output) links.push({label: 'View output', href: `/work-artifacts/${record.item}/output`});
+  }
+  return {times, links, current};
 }
 
 const statusTitles = {
@@ -285,6 +304,9 @@ function statusItems(view, demo, facet, pageIndex) {
   const field = facet === 'intake' ? 'received' : facet;
   const recorded = view ? view.itemEvidence[field].items.map(entry => entry.id) : demo[field];
   const ids = new Set([...pending, ...recorded]);
+  for (const record of view?.workRecords ?? []) {
+    if (facet === 'intake' || record.complete) ids.add(record.item);
+  }
   if (view) return observedWork(view, pageIndex, OBSERVATION_PAGE_SIZE, OBSERVATION_ROW_DETAILS, ids);
 
   const page = statusPage([...ids], pageIndex);
